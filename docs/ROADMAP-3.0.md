@@ -1671,7 +1671,7 @@ neither model nor texture may look AI-generated (patterns are shaded and varied 
 **Batch 1, intake and exhaust (2026-11-27).** Redrawn and approved by the author the same day for committing, from preview renders;
 not yet seen in game. It goes under Exceptions in the v2.5.0 release record. The air intake's outline grew with its neck.
 
-**First, find out exactly what is wrong.** Nothing is redrawn from a guess.
+**First, find out exactly what is wrong.** Nothing is redrawn from a guess. The audit and its worst-first list (2026-11-28) are in [ART-AUDIT.md](ART-AUDIT.md).
 
 - Collect the complaints: what players name (which blocks, what about them: colour, shape, detail, scale), with the
   `triage-feedback` skill over the feedback channel, and ask in the channel for screenshots where the reports are vague.
