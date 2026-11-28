@@ -12,4 +12,12 @@ public interface OilSupply {
 	default double lubricity() {
 		return 1;
 	}
+
+	/**
+	 * Whether all the oil last delivered is a makeshift one that burns away as it is used (plant oil). An engine fed it is
+	 * always running on new oil, with no pan needed to change it.
+	 */
+	default boolean burnsOff() {
+		return false;
+	}
 }

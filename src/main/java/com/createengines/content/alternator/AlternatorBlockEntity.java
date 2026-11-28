@@ -14,6 +14,7 @@ import com.createengines.content.battery.BatteryBank;
 import com.createengines.content.battery.BatteryBlockEntity;
 import com.createengines.content.crankshaft.CrankshaftBlockEntity;
 import com.createengines.engine.GhostRotation;
+import com.createengines.engine.sim.BatteryEnergy;
 import com.createengines.engine.sim.ChargeRate;
 import com.simibubi.create.foundation.blockEntity.behaviour.BehaviourType;
 import com.simibubi.create.foundation.blockEntity.behaviour.BlockEntityBehaviour;
@@ -246,6 +247,9 @@ public class AlternatorBlockEntity extends KineticBlockEntity implements EngineM
 		boolean turning = getSpeed() != 0 && !isOverStressed();
 		List<BatteryBlockEntity> batteries = turning ? batteries() : List.of();
 		float budget = turning ? gearedSpeed() * CHARGE_PER_RPM * outputShare() : 0;
+		// A bank this alternator feeds takes nothing from a wire, full or not
+		for (BatteryBlockEntity battery : batteries)
+			battery.feedByAlternator();
 		boolean wanted = false;
 		for (BatteryBlockEntity battery : batteries)
 			if (!battery.isFull()) {
@@ -328,7 +332,8 @@ public class AlternatorBlockEntity extends KineticBlockEntity implements EngineM
 			if (output.energy <= 0)
 				break;
 			BlockPos at = worldPosition.relative(direction);
-			if (!level.isLoaded(at))
+			// A battery is charged in sparks (see tick): pushing energy into it as well would charge it twice for the same stress
+			if (!level.isLoaded(at) || level.getBlockEntity(at) instanceof BatteryBlockEntity)
 				continue;
 			IEnergyStorage neighbour = level.getCapability(Capabilities.EnergyStorage.BLOCK, at, direction.getOpposite());
 			if (neighbour == null || !neighbour.canReceive())
@@ -409,7 +414,7 @@ public class AlternatorBlockEntity extends KineticBlockEntity implements EngineM
 			GoggleLines.add(CELang.translate("goggles.alternator.limited", allowed)
 				.style(ChatFormatting.GRAY), tooltip, 1);
 		if (charging && chargeRate > 0)
-			GoggleLines.add(CELang.translate("goggles.alternator.rate", String.format(java.util.Locale.ROOT, "%.1f", chargeRate * 20))
+			GoggleLines.add(CELang.translate("goggles.alternator.rate", BatteryEnergy.shown(chargeRate))
 				.style(ChatFormatting.DARK_GREEN), tooltip, 1);
 		if (fellows > 1 && fellowRate > 0)
 			GoggleLines.add(CELang.translate("goggles.alternator.fellows", fellows, Math.round(chargeRate / fellowRate * 100))

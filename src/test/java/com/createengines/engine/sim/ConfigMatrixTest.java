@@ -36,6 +36,7 @@ class ConfigMatrixTest {
 		new Knob("overheatPenalty", v -> Tuning.overheatPenalty = v, 0.0, 1.0),
 		new Knob("heatPerFuel", v -> Tuning.heatPerFuel = v, 0.0, 10.0),
 		new Knob("torsionalFlex", v -> Tuning.torsionalFlex = v, 0.0, 2.0),
+		new Knob("wearRate", v -> Tuning.wearRate = v, 0.0, 10.0),
 		new Knob("altitudeStart", v -> Tuning.altitudeStart = v, -64.0, 100000.0),
 		new Knob("altitudeScale", v -> Tuning.altitudeScale = v, 1.0, 100000.0),
 		new Knob("altitudeFloor", v -> Tuning.altitudeFloor = v, 0.01, 1.0));

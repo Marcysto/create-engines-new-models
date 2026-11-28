@@ -555,3 +555,4 @@ tuning:sableAirPressure	true
 tuning:sparkFouling	true
 tuning:torsionalFlex	1.0
 tuning:wearMode	false
+tuning:wearRate	1.0

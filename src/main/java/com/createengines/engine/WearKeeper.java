@@ -24,6 +24,7 @@ import com.createengines.engine.sim.EngineSimulation;
 import com.createengines.engine.sim.Knock;
 import com.createengines.engine.sim.Wear;
 import com.createengines.engine.sim.WearFailures;
+import com.createengines.engine.sim.WearPace;
 import com.createengines.engine.sim.WearTotal;
 import com.createengines.engine.sim.Tuning;
 import com.createengines.engine.topology.CylinderFault;
@@ -231,7 +232,7 @@ public final class WearKeeper {
 				continue;
 			double boost = sims.get(i)
 				.boost();
-			be.addWear(TurboWear.wear(boost, temperature, film, dt));
+			be.addWear(TurboWear.wear(boost, temperature, film, WearPace.seconds(dt)));
 			if (roll(level, TurboWear.failureChance(be.wear(), boost, dt))) {
 				be.fail();
 				level.playSound(null, pos, CESounds.TURBO_FAIL.get(), SoundSource.BLOCKS, 1.2f, 1.0f);
@@ -307,6 +308,10 @@ public final class WearKeeper {
 	 */
 	public boolean tick(Level level, double rpm, double temperature, double film, double load) {
 		double dt = INTERVAL * EngineSimulation.TICK;
+		// What wears the parts: the speed against this engine's limit, and the span scaled by the wear rate. Failures and
+		// running dry keep to the real speed and time
+		double paced = WearPace.rpm(rpm, EngineController.engineLimit());
+		double span = WearPace.seconds(dt);
 		DoubleSupplier forcedFilm = filmOverride;
 		if (forcedFilm != null)
 			film = forcedFilm.getAsDouble();
@@ -337,11 +342,11 @@ public final class WearKeeper {
 			// A stopped crank's cylinders keep the figures of their last cycle, which is not knocking now
 			CycleStats last = model.lastCycle();
 			double early = rpm >= TURNING_FROM_RPM && last.result.fired() ? last.preignition : 0;
-			body.addWear(piston ? Wear.pistonWear(rpm, temperature, film, dt, forged) + Knock.pistonWear(early, rpm, dt, forged) : 0,
-				rod ? Wear.rodWear(body.rodKind(), rpm, temperature, film, load, dt) : 0);
-			head.addGasketWear(Wear.gasketWear(head.gasket(), rpm, temperature, model.intakePressure, dt));
+			body.addWear(piston ? Wear.pistonWear(paced, temperature, film, span, forged) + Knock.pistonWear(early, paced, span, forged) : 0,
+				rod ? Wear.rodWear(body.rodKind(), paced, temperature, film, load, span) : 0);
+			head.addGasketWear(Wear.gasketWear(head.gasket(), paced, temperature, model.intakePressure, span));
 			if (head.getBlockState().getValue(CylinderHeadBlock.HAS_SPARK_PLUG))
-				head.addPlugWear(PlugWear.wear(rpm, model.coil.installed(), model.fouling(), dt));
+				head.addPlugWear(PlugWear.wear(paced, model.coil.installed(), model.fouling(), span));
 			model.wear = worn(body, head);
 			if (!piston)
 				body.setDryTime(0);
@@ -388,9 +393,11 @@ public final class WearKeeper {
 			return false;
 		boolean first = cylinder.chamber() == 0;
 		if (first)
-			housing.addApexWear(ApexSeals.wear(rpm, temperature, film, dt));
+			housing.addApexWear(ApexSeals.wear(WearPace.rpm(rpm, EngineController.engineLimit()), temperature, film,
+				WearPace.seconds(dt)));
 		if (first && housing.getBlockState().getValue(RotorHousingBlock.HAS_SPARK_PLUG))
-			housing.addPlugWear(PlugWear.wear(rpm, model.coil.installed(), model.fouling(), dt));
+			housing.addPlugWear(PlugWear.wear(WearPace.rpm(rpm, EngineController.engineLimit()), model.coil.installed(), model.fouling(),
+				WearPace.seconds(dt)));
 		model.wear = rotorState(housing);
 		if (first && rpm >= TURNING_FROM_RPM && roll(level, ApexSeals.failureChance(housing.apexWear(), rpm, dt))) {
 			failApex(level, cylinder, housing);

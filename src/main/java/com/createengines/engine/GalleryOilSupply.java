@@ -31,6 +31,11 @@ public final class GalleryOilSupply implements OilSupply {
 		return lubricity;
 	}
 
+	@Override
+	public boolean burnsOff() {
+		return lubricity < 1;
+	}
+
 	public GalleryOilSupply(Level level, List<BlockPos> heads) {
 		this.level = level;
 		this.heads = heads;

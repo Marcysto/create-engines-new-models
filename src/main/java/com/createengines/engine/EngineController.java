@@ -161,28 +161,8 @@ public final class EngineController {
 		// Every head's tank feeds every injector, so fuel piped into any one head runs the whole engine
 		GalleryFuelSupply fuelGallery = new GalleryFuelSupply(level, layout.heads());
 		fuels = fuelGallery;
-		OilSupply oilGallery = new GalleryOilSupply(level, layout.heads());
-		// The pans are the engine's reserve and are drawn on first; the head tanks top up what they cannot give
-		OilSupply pans = new SumpOilSupply(level, layout.sumps());
-		oilSupply = new OilSupply() {
-			private double lubricity = 1;
-
-			@Override
-			public double draw(double mb) {
-				double fromPans = pans.draw(mb);
-				double fromGallery = fromPans < mb ? oilGallery.draw(mb - fromPans) : 0;
-				double total = fromPans + fromGallery;
-				oilDrawn += total;
-				if (total > 0)
-					lubricity = (fromPans * pans.lubricity() + fromGallery * oilGallery.lubricity()) / total;
-				return total;
-			}
-
-			@Override
-			public double lubricity() {
-				return lubricity;
-			}
-		};
+		oilSupply = new PanFirstOilSupply(new SumpOilSupply(level, layout.sumps()), new GalleryOilSupply(level, layout.heads()),
+			mb -> oilDrawn += mb);
 
 		// Wear (opt-in): a head whose gasket has blown stops its cylinder, and every other reading of the layout's faults sees that too
 		wearFaults = com.createengines.engine.sim.Tuning.wearMode ? WearKeeper.wearFaults(level, layout) : Map.of();

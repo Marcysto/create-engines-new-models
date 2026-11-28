@@ -27,6 +27,11 @@ public final class SumpOilSupply implements OilSupply {
 		return lubricity;
 	}
 
+	@Override
+	public boolean burnsOff() {
+		return lubricity < 1;
+	}
+
 	public SumpOilSupply(Level level, List<BlockPos> sumps) {
 		this.level = level;
 		this.sumps = sumps;

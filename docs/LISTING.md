@@ -101,14 +101,15 @@ and valves yourself, pipe in air and fuel, and the engine you built fires in ord
 - **Air, fuel and exhaust plumbing:** pipes, throttle bodies and fuel metering, with spark ignition where the fuel
   needs it
 - **Oil sump:** one block against the engine takes its oil, coolant and pilot fuel from any face
-- **Oil that goes off:** a running engine can change its own oil, pushing out Used Oil. An Oil Filter slows the ageing
+- **Oil that goes off:** a running engine can change its own oil, pushing out Used Oil. An Oil Filter slows the ageing.
+  Plant oil burns off as it is used, so an engine fed it stays on fresh oil
 - **Dual-fuel pilot injection:** a compression engine with no spark plug lights gasoline or ethanol with a small pilot
   shot of diesel
 - **Exhaust Heat Exchanger:** turns exhaust into basin heat, so an engine can cook its own fuel, and into boiler heat,
   so the exhaust can make steam for Create steam engines
 - **Other mods' fuels work:** anything tagged `c:diesel`, `c:gasoline`, `c:ethanol`, `c:kerosene`, `c:methanol`, `c:naphtha` or `c:plantoil`, or given an entry
   in the fuel data map
-- Starters, batteries and alternators, with Forge Energy output
+- Starters, batteries and alternators, with Forge Energy output, and batteries other mods' generators can charge
 
 ## 🚀 Make it powerful
 
@@ -230,6 +231,21 @@ that changes how an existing engine behaves says so in its changelog. More on
 
 Not released yet.
 
+- Changed behaviour, **batteries take Forge Energy**: another mod's generator or cable can now charge a battery, 200 FE to the
+  spark, into whatever room its bank has, a reserve battery first. Before, a battery only gave energy. A bank that a turning
+  Alternator charges takes nothing from a wire until the Alternator stops, so nothing charges twice, and an Alternator pushes
+  no energy into a battery beside it, which it charges as before.
+- **All electricity in FE:** battery sizes, charge and charge rates, in goggles and Ponder, now read in Forge Energy (200 FE to
+  the old spark): a Battery holds 40,000 FE, a Dry Cell 20,000 and a Large Battery 160,000, and rates are per tick instead of
+  per second. Only the figures read differently; batteries hold, charge and drain as before. A spark now means only ignition.
+- Fix, **plant oil as engine oil**: plant oil piped into a cylinder head (or a sump) now keeps the oil condition fresh as
+  long as it keeps arriving, with no oil exchange. Before, it aged like engine oil and only a sump's exchange renewed it.
+- New server setting, `balance.wearRate` (1 by default, 0 to 10): scales how fast parts wear in the wear mode.
+- Changed behaviour, **wear and RPM limits**: wear now goes by the engine's speed against its own limit (Create's
+  `maxRotationSpeed` and `balance.rpmScale`). With a limit of 512 an engine at 256 RPM wears as one at 128 did, a quarter
+  as fast. Nothing changes at the default limit of 256, and failure chances and running dry keep to the real speed.
+- New, Black Box: in the wear mode it shows the average wear rate, in percent of the build's life an hour of running.
+  Suggested, like the two above, by SilverThorn.
 - New, for addons (API 1.4): a `TorqueSource` can offer a copy of itself to the dynamometer (`ratingCopy`, `ratingState`), so an
   engine type of an addon's own adds stress capacity, which until now only the mod's cylinders did. An addon source that does
   not override them is rated as before: not at all.
