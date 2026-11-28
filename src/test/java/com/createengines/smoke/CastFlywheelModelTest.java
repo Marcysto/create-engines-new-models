@@ -157,6 +157,29 @@ class CastFlywheelModelTest {
 		assertTrue(max >= 15, "the rim ends at " + max);
 	}
 
+	/** Round, not a square with its corners knocked off: eight rim bars, all touching one circle about the shaft. */
+	@Test
+	void theRimIsRound() throws IOException {
+		java.util.Set<Long> directions = new java.util.TreeSet<>();
+		try (var reader = java.nio.file.Files.newBufferedReader(DIR.resolve("disc.json"))) {
+			for (var e : com.google.gson.JsonParser.parseReader(reader).getAsJsonObject().getAsJsonArray("elements")) {
+				var o = e.getAsJsonObject();
+				if (!o.getAsJsonObject("faces").getAsJsonObject("north").get("texture").getAsString().equals("#rim"))
+					continue;
+				var from = o.getAsJsonArray("from");
+				var to = o.getAsJsonArray("to");
+				double x = (from.get(0).getAsDouble() + to.get(0).getAsDouble()) / 2 - 8;
+				double z = (from.get(2).getAsDouble() + to.get(2).getAsDouble()) / 2 - 8;
+				assertEquals(6.5, Math.hypot(x, z), 0.01, "a rim bar is off the circle");
+				double turn = o.has("rotation") ? o.getAsJsonObject("rotation").get("angle").getAsDouble() : 0;
+				// A turn about Y takes +Z towards +X, so it adds to a bearing measured from +Z
+				double bearing = Math.toDegrees(Math.atan2(x, z)) + turn;
+				directions.add(Math.floorMod(Math.round(bearing / 45), 8L));
+			}
+		}
+		assertEquals(8, directions.size(), "the rim bars point " + directions);
+	}
+
 	/** The point of the redesign: the wheel is open between its spokes, so it reads as a wheel and not as a slab. */
 	@Test
 	void thereIsAnOpeningBetweenEachPairOfSpokes() throws IOException {
