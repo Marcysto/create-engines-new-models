@@ -1,8 +1,8 @@
-"""Writes the textures of the pistons and the Wankel rotor, drawn the way tools/generate_textures.py draws the metals.
+"""Writes the textures of the pistons, the Wankel rotor and the oil filter, drawn the way tools/generate_textures.py draws the metals.
 
 Run from the repository root: python tools/part_textures.py
 """
-from generate_textures import OXIDE, SIZE, STEEL, hashed, pick, write_png
+from generate_textures import CERAMIC, OXIDE, RED, SIZE, STEEL, hashed, pick, write_png
 
 # Rows of a piston's side, counted down from the top of its crown (y 6): one pixel to a row
 GROOVES = (1, 3)
@@ -82,6 +82,34 @@ def rotor_flank():
     return [[pixel(x, y) for x in range(SIZE)] for y in range(SIZE)]
 
 
+def oil_filter_can():
+    """The can from the side, eight pixels wide and nine high: gloss red under a lit shoulder, with a cream label round it."""
+
+    def pixel(x, y):
+        edge = 1.0 if x == 0 else -1.2 if x >= 7 else 0.0
+        if 3 <= y <= 5:
+            return pick(CERAMIC, (5.5 if y == 3 else 4.5 if y == 4 else 3.5) + edge)
+        level = {0: 6.0, 1: 4.8, 8: 2.0}.get(y, 3.8)
+        return pick(RED, level + edge + 0.4 * (hashed(x // 2, y, 53) - 0.5))
+
+    return [[pixel(x, y) for x in range(SIZE)] for y in range(SIZE)]
+
+
+def oil_filter_base():
+    """The base plate from above, laid by position: steel, the black gasket ring, and four inlet holes round the spigot."""
+    holes = {(6, 6), (9, 6), (6, 9), (9, 9)}
+
+    def pixel(x, y):
+        ring = int(max(abs(x - 7.5), abs(y - 7.5)))
+        if ring == 3:
+            return pick(OXIDE, 5 if x + y < 15 else 2)
+        if (x, y) in holes:
+            return pick(STEEL, 0)
+        return pick(STEEL, (11 if ring >= 4 else 8) + (1.0 if x + y < 15 else -0.5))
+
+    return [[pixel(x, y) for x in range(SIZE)] for y in range(SIZE)]
+
+
 def main():
     for name, rows in (
             ("piston_steel", piston_side(STEEL, 7.5)), ("piston_forged", piston_side(OXIDE, 5.0)),
@@ -91,7 +119,8 @@ def main():
             ("piston_dome", piston_crown(STEEL, (12.0, 11.0, 9.5, 6.0, 8.5, 5.0, 4.0, 3.0))),
             # Dark under the walls, a soft shine in the bottom of the bowl
             ("piston_dish", piston_crown(STEEL, (7.0, 6.0, 3.5, 1.5, 1.0, 1.0, 1.0, 1.0))),
-            ("rotor_face", rotor_face()), ("rotor_flank", rotor_flank())):
+            ("rotor_face", rotor_face()), ("rotor_flank", rotor_flank()),
+            ("oil_filter_can", oil_filter_can()), ("oil_filter_base", oil_filter_base())):
         write_png("block/" + name, rows)
 
 

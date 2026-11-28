@@ -1752,6 +1752,10 @@ not seen in game. Every piston has a crown with two ring grooves over a skirt cu
 rings now sit higher, in the crown. The rotors have painted end faces (side seal land, ring gear and bore), unframed flanks,
 thin dark apex seals and no hub box; the compression rotors carry one flank band each.
 
+**Oil Filter redrawn 2026-11-28** (author's request that day), approved by the author that day from a preview render; not seen
+in game. A spin-on canister: painted red with a cream label, a base plate with its gasket and inlet holes painted on, and no
+brass band.
+
 ## 2.6 Nitrous (author, 2026-11-28)
 
 The author moved nitrous oxide here from 2.5 on 2026-11-28. Nothing else is placed in 2.6 yet.

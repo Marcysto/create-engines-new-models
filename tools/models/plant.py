@@ -139,8 +139,12 @@ def sump():
     ]
     write("sump/block", textures, elements)
     write_item("sump/item", "sump/block")
-    # The oil filter that fits in the pan: a steel canister with a ribbed band and a threaded boss
+    # The oil filter that fits in the pan, a spin-on canister: a wrench nut under a painted can, then the base plate with its
+    # gasket and inlet holes painted on, and the threaded spigot
+    can = "create_engines:block/oil_filter_can"
     write("sump/filter_item",
-          {"can": IRON_BLOCK, "band": BRASS, "boss": IRON, "particle": IRON_BLOCK},
-          [box((4, 0, 4), (12, 9, 12), "can"), box((3.5, 3, 3.5), (12.5, 5, 12.5), "band"),
-           box((5, 9, 5), (11, 10, 11), "boss"), box((6.5, 10, 6.5), (9.5, 11.5, 9.5), "boss")])
+          {"can": can, "base": "create_engines:block/oil_filter_base", "metal": IRON_BLOCK, "thread": IRON, "particle": can},
+          [box((5.5, 1, 5.5), (10.5, 2.5, 10.5), "metal"),
+           box((4, 2.5, 4), (12, 11.5, 12), "can", uv={side: [0, 0, 8, 9] for side in ("north", "south", "east", "west")}),
+           box((3.5, 11.5, 3.5), (12.5, 13, 12.5), "metal", up="base"),
+           box((6.5, 13, 6.5), (9.5, 14.5, 9.5), "thread")])
