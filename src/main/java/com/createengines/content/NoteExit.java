@@ -51,13 +51,20 @@ final class NoteExit {
 		dullAmount = hz >= OPEN_HZ - 1 ? 1 : amount(hz);
 	}
 
+	/** One sample out, from an engine that is not dense. */
+	float next(float open, float shut, float follow, boolean muffled) {
+		return next(open, shut, follow, muffled, 1);
+	}
+
 	/**
 	 * One sample out, from what leaves the open outlets and what goes through mufflers.
 	 *
 	 * @param follow  how far the level is held steady, 0 (a slow engine's lope is left alone) to 1
 	 * @param muffled whether any outlet has a muffler
+	 * @param lift    how much a dense engine is turned up before the clip ({@link NoteDense}), 1 for any other. A muffler
+	 *                takes it away with the rest
 	 */
-	float next(float open, float shut, float follow, boolean muffled) {
+	float next(float open, float shut, float follow, boolean muffled, float lift) {
 		float mix = open + shut;
 		power += (mix * mix - power) * LEVEL_FOLLOW;
 		float boost = Math.clamp(TARGET_POWER / (power + 1e-6f), 0.25f, MOST_BOOST * MOST_BOOST);
@@ -68,10 +75,10 @@ final class NoteExit {
 			float piped = NoteMath.tanh(shut * levelled);
 			muffledOne = Denormals.flush(muffledOne + MUFFLE_AMOUNT * (piped - muffledOne));
 			muffledTwo = Denormals.flush(muffledTwo + MUFFLE_AMOUNT * (muffledOne - muffledTwo));
-			float clear = NoteMath.tanh(open * levelled);
+			float clear = NoteMath.tanh(open * levelled * lift);
 			out = EngineRoomMix.limit(clear + muffledTwo * MUFFLED_LEVEL);
 		} else {
-			out = NoteMath.tanh(mix * levelled);
+			out = NoteMath.tanh(mix * levelled * lift);
 			muffledOne = muffledTwo = 0;
 		}
 		if (dullAmount < 1) {

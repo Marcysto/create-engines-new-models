@@ -750,6 +750,29 @@ and regular rattles are what made the first takes sound like a cartoon (`Failure
     separate rise past 256, the uneven banks' late take-up and the boom and thump staying past 256 are gone. The author
     also asked for a plainer rise: not done, as 5 semitones or more per doubling leaves a muffled slow four silent for
     one 20 ms window (`NoteContinuityTest`). Not heard in game.
+- **Dense engines (2026-11-28).** The author found many cylinders at high revs, above all with `rpmScale`, one rough,
+  airy tone no louder than a modest engine, with a whistle. Offline renders: past about 30 firings a second the level
+  stayed near -10 dB, up to 70% of the sound was not periodic with the engine's cycle, and one firing harmonic on a
+  resonance could be 76% of it.
+  - *What changes* (`NoteDense`), from 36 firings a second, fully by 200. The random variation between firings (timing,
+    strength, which take of a sample) falls to 0.15 of itself and the roar to a quarter: at these rates they were hiss.
+    Each firing in the cycle is instead always up to 45% stronger or weaker, and a little late, the same every cycle, so
+    it growls. The resonances lose 65% of their gain (`NoteBody.flatten`), and the whole is 1 to 1.5 dB louder, more under
+    load. Under 36 firings a second the note renders as before, bit for bit.
+  - *The whistle* (`NoteWhistle`). Steadied, a harmonic that stuck out was no longer covered by hiss, and some speeds
+    whistled worse than before. Harmonics 2 to 8 from 290 Hz to 3 kHz are now followed by the crank angle, and what one
+    has beyond 0.12 of the sound's power is taken away. Strongest single tone from 512 to 2048 RPM in steps of 128,
+    before this change and now: 8 cylinders 37% and 24%, 12 35% and 19%, 16 76% and 19%, 24 44% and 17%.
+  - *Tried and heard as broken:* 6 dB more into the soft clip, and noise laid on each exhaust pulse for more edge. Both
+    sounded distorted or broken to the author. There is little room left under the clip, so dense engines are only a
+    little louder.
+  - *Cost:* a 24 at 2048 RPM went from about 200 to 300 ns a sample in a quick offline timing.
+  - *Left:* a single and a V-twin never fire often enough to count as dense, so they are as airy at high revs as before
+    (69% and 37% at 2048 RPM).
+  - The author judged offline renders of the steadied note; the whistle trim was committed on their say after the clips
+    were sent. None of it has been heard in game, and the sound bench and soak have not been run on it. It changes how
+    existing builds sound: a release exception to record for 2.5.0, asked for by the author.
+  - Tests: `NoteDenseTest`; the earlier note tests as they were, none changed.
 - **Never choppy, never clipping (2026-11-28).** The author's rule; the audit, its targets and what is still open are in
   [SOUND-FIT.md](SOUND-FIT.md).
   - *The other strokes* (`NoteStrokes`): exhaust, intake and compression, tables over the cycle made from the firing

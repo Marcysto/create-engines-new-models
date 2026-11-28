@@ -209,6 +209,7 @@ public final class EngineNoteSynth {
 	private final NoteSystem openSystem = new NoteSystem(0x6C8E9CF5);
 	private final NoteSystem shutSystem = new NoteSystem(0x3AD7B15B);
 	private float flowShare = 1;
+	private final NoteDense dense = new NoteDense();
 	/** The last of them the audio thread took up. */
 	private Prepared taken;
 	private float[] angles = new float[0];
@@ -634,7 +635,9 @@ public final class EngineNoteSynth {
 		float shut = (float) (behind + shared * firingMuffle + raps.shut() * sharp) * scale * 2;
 		// Only a fast engine is levelled, so the lope of a slow one is left alone, a stopping engine is not turned up, and a
 		// note of a pipe the firing rate happens to hit is turned down
-		float out = exit.next(open, shut, toneShare * Math.min(1f, combustion * 2), listening.most > 0.001f);
+		// Before the levelling, which brings the whole back up where much of it was one tone
+		open = dense.tame(open, phase * angles.length / CYCLE);
+		float out = exit.next(open, shut, toneShare * Math.min(1f, combustion * 2), listening.most > 0.001f, dense.lift());
 		if (!Float.isFinite(out)) {
 			reset();
 			return 0;
@@ -677,6 +680,11 @@ public final class EngineNoteSynth {
 		float fade = eventsPerSecond / CRACK_FADE_AT;
 		crackShare = 1 / (1 + fade * fade);
 		heardAs = opening.at(timbre, eventsPerSecond);
+		dense.follow(eventsPerSecond, load);
+		openBody.flatten(dense.share());
+		shutBody.flatten(dense.share());
+		openSystem.dense(dense.share());
+		shutSystem.dense(dense.share());
 		openSystem.pace(eventsPerSecond);
 		shutSystem.pace(eventsPerSecond);
 		float rate = eventsPerSecond * eventsPerSecond;
@@ -698,10 +706,10 @@ public final class EngineNoteSynth {
 		float crude = 1 - p.voice().precision();
 		// Capped in time as well as in degrees: a slow engine's few degrees are long enough to be heard as bad timing
 		float mostLate = rpm * 6 * MOST_LATE;
-		float scatter = rpm * 6 * SCATTER;
+		float scatter = rpm * 6 * SCATTER * dense.steady();
 		jitterDegrees = Math.min(Math.min(0.3f * closestFirings, mostLate),
 			scatter + 1.5f * idle + 8 * p.roughness() + 2 * crude);
-		strengthSpread = Math.min(0.6f, 0.2f + 0.15f * idle + 0.35f * p.roughness() + 0.1f * crude);
+		strengthSpread = Math.min(0.6f, 0.2f + 0.15f * idle + 0.35f * p.roughness() + 0.1f * crude) * dense.steady();
 		listening.follow(p.voice().muffle(), outlets);
 		for (int o = 0; o < MOST_OUTLETS; o++)
 			pipes[o].muffle(listening.muffled[o]);
@@ -741,6 +749,7 @@ public final class EngineNoteSynth {
 		raps.clear();
 		nextJitter = 0;
 		exit.clear();
+		dense.clear();
 		firingMuffle = 0;
 		firingOutlet = 0;
 		phase = 0;
@@ -772,8 +781,9 @@ public final class EngineNoteSynth {
 	private double drawJitter(int index) {
 		if (index >= angles.length || jitterDegrees <= 0)
 			return 0;
-		double most = Math.min(jitterDegrees, CYCLE - 0.01 - angles[index]);
-		return Math.max(0, most) * (noise() + 1) * 0.5;
+		double room = Math.max(0, CYCLE - 0.01 - angles[index]);
+		double random = Math.min(jitterDegrees, room) * (noise() + 1) * 0.5;
+		return Math.min(random + dense.late(index, closestFirings), room);
 	}
 
 	private void fire(int index, Params p) {
@@ -784,6 +794,7 @@ public final class EngineNoteSynth {
 		float[] lope = taken.lope();
 		if (index < lope.length)
 			strength *= lope[index];
+		strength *= dense.strength(index);
 		float depth = taken.depth();
 		boolean lit = (noise() + 1) * 0.5f < p.firingShare;
 		EngineNoteGesture playing = gesture;
@@ -832,6 +843,8 @@ public final class EngineNoteSynth {
 	/** The body of a firing into its outlet's pipe: the same take of the two loads either side, so load moves it smoothly. */
 	private void strikeBlow(int outlet, boolean compression, float size, float load, float gain) {
 		int take = blowTake[outlet] = nextTake(blowTake[outlet], unitNoise());
+		if (dense.oneTake())
+			take = 0;
 		float place = Math.min(1f, load) * (EngineGrains.LOADS - 1);
 		int under = Math.min((int) place, EngineGrains.LOADS - 2);
 		float over = place - under;

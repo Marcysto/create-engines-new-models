@@ -63,15 +63,34 @@ final class NoteBody {
 		}
 	}
 
+	/** How much of the resonances a fully dense engine loses, and of their sharpness, and what is heard dry gains. */
+	private static final float FLATTENED = 0.65f;
+	private static final float WIDENED = 0.55f;
+	private static final float DRIER = 0.8f;
+	/** The flattening moves in steps, so the resonances are retuned only now and then. */
+	private static final float STEPS = 16;
+	private float flat;
+
+	/** Flattens both resonances for a dense engine, 0 (as built) to 1: one narrow peak picking out one harmonic whistles. */
+	void flatten(float share) {
+		float stepped = Math.round(share * STEPS) / STEPS;
+		if (stepped != flat) {
+			flat = stepped;
+			tuned = null;
+		}
+	}
+
 	/** What has gone in, as heard through this engine's exhaust system. */
 	float next(float sample, NoteTimbre timbre) {
 		if (timbre != tuned) {
 			tuned = timbre;
-			low.tune(timbre.lowHz() * bend, LOW_Q);
-			high.tune(timbre.highHz() * bend, HIGH_Q);
+			low.tune(timbre.lowHz() * bend, LOW_Q * (1 - WIDENED * flat));
+			high.tune(timbre.highHz() * bend, HIGH_Q * (1 - WIDENED * flat));
 		}
-		float whole = (sample * timbre.dry() + low.next(sample) * timbre.lowGain() + high.next(sample) * timbre.highGain())
-			* timbre.level();
+		// Each is multiplied on its own, in this order, so an engine that is not dense sounds to the bit as it did
+		float rung = 1 - FLATTENED * flat;
+		float whole = (sample * timbre.dry() * (1 + DRIER * flat) + low.next(sample) * timbre.lowGain() * rung
+			+ high.next(sample) * timbre.highGain() * rung) * timbre.level();
 		deep = Denormals.flush(deep + DEEP * (whole - deep));
 		return whole - timbre.thin() * deep;
 	}

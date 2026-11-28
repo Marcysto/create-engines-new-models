@@ -115,6 +115,14 @@ final class NoteSystem {
 		return (float) (1 - Math.exp(-2 * Math.PI * hz / RATE));
 	}
 
+	/** What a dense engine leaves of the roar ({@link NoteDense#roar}). */
+	private float kept = 1;
+
+	/** Takes up how dense the engine is, 0 to 1. */
+	void dense(float share) {
+		kept = NoteDense.roar(share);
+	}
+
 	/** Sets how the roar behaves for firings coming this often. It falls by about the same from one to the next. */
 	void pace(float firingsASecond) {
 		double apart = Math.clamp(1 / (firingsASecond + 0.01), SHORTEST, LONGEST);
@@ -154,7 +162,7 @@ final class NoteSystem {
 			1 + (BARE_FLUTTER + (FLUTTER_DEPTH - BARE_FLUTTER) * covered) * FLUTTER_GAIN * flutter);
 		float noise = (roarTop - roarFloor + (rasp - roarTop) * RASP_SHARE * covered) * uneven;
 		strength = Denormals.flush(strength + EASE * ((float) Math.sqrt(Math.max(power, FLOOR_SHARE * usual)) - strength));
-		float roar = noise * strength * ROAR_GAIN * (BARE_GAIN + (1 - BARE_GAIN) * covered) * timbre.roar();
+		float roar = noise * strength * ROAR_GAIN * (BARE_GAIN + (1 - BARE_GAIN) * covered) * timbre.roar() * kept;
 
 		topOne = Denormals.flush(topOne + topAmount * (pulse + roar - topOne));
 		topTwo = Denormals.flush(topTwo + topAmount * (topOne - topTwo));

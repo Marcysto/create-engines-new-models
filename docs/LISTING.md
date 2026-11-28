@@ -317,6 +317,9 @@ Not released yet.
   (Create's speed limit and the mod's RPM scale), so 64 to 256 RPM sounds the same rise as 512 to 2048 with the limit
   raised to match. At that limit the voice is where it was; slower engines, idles included, now sound deeper. This
   changes how existing engines sound.
+- Sound, **many cylinders at high revs growl**: from about 36 firings a second, big or fast engines lose most of their
+  airy hiss and the tones that whistled, each cylinder is heard a little differently, and they are slightly louder.
+  Engines firing less often are unchanged by this. This changes how existing engines sound.
 - Sound, **slow engines no longer fall silent between firings**: you now hear the other strokes of the cycle, a quiet
   steady bed of gas, bearings and gears, and a longer tail on each firing. Engines firing often are as before. This
   changes how existing engines sound.
