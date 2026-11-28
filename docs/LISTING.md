@@ -115,8 +115,8 @@ and valves yourself, pipe in air and fuel, and the engine you built fires in ord
 - **Forced induction:** stacked, twin and variable-geometry turbochargers (with anti-lag), plain and variable-drive
   superchargers, and intercoolers
 - **Precision parts:** precision cylinders, heads, pistons and injectors
-- **Compression:** high compression pistons and rotors for more power without boost, low compression ones for far more
-  boost on gasoline, and up to three piston rings on each piston
+- **Compression:** high compression pistons and rotors for more power without boost (the piston hardest to crank and
+  strongest at speed), low compression ones for far more boost on gasoline, and up to three piston rings on each piston
 - **Thin air:** above y 128 the air thins, so a naturally aspirated engine loses power as it climbs and a turbo or
   supercharger earns its place. Made for Create Aeronautics aircraft; engines at or below y 128 are unaffected, and a
   config switch turns it off
@@ -263,11 +263,13 @@ Not released yet.
   long bell-like rings and evenly timed rattles are gone: metal now strikes short and dull, scraping is rough, and leaks hiss and spit
   unevenly. The sounds play at the same moments, at the same loudness and range. This changes how existing builds sound.
 - New, **High-Compression Piston** and **Low-Compression Piston**, each made from a new Forged Piston (an iron sheet deployed on it, or
-  a Mechanical Saw). Both keep the forged piston's light weight, low drag and longer life, and change only the compression: 20% more
-  or 20% less. On a four cylinder precision engine on the Dynamometer, against forged pistons: high compression makes about 5% more with
-  no boost on gasoline, diesel and ethanol, about 5 to 7% less on gasoline from 1.0 of boost, and still gains on ethanol; low
-  compression makes about 6% less with no boost and about 6% more on gasoline at 1.5. A diesel with no spark plug lights on a low
-  compression piston as it does on a forged one.
+  a Mechanical Saw). Both keep the forged piston's light weight and longer life, and change the compression: 20% more or 20% less.
+  The high compression piston is also harder to crank and pays off with speed: extra drag that fades out by 96 RPM, and about a third
+  less of the drag that grows with speed. On a four cylinder precision engine on the Dynamometer, against forged pistons with no boost:
+  high compression has about 4 to 6% less torque at 16 RPM, draws level near 60, and is ahead by about 7% at 128 RPM and 19% at 256
+  (29% on diesel), about 9% more peak power. On gasoline it makes about 4 to 5% less peak power from 1.0 of boost, and still gains on
+  ethanol. Low compression keeps the forged piston's drag, makes about 6% less with no boost and about 6% more on gasoline at 1.5. A
+  diesel with no spark plug lights on a low compression piston as it does on a forged one.
 - New, **High-Compression Rotor** and **Low-Compression Rotor**, made from a Rotor the same two ways. Without boost, high makes about
   8% more and low about 11% less. A rotor's charge runs too cool to light early on its own, so these two carry their boost trade
   directly on fuels that light early sooner than ethanol: with a blower, high makes about 4 to 6% less than a stock rotor and low
@@ -287,7 +289,7 @@ Not released yet.
   on, and mends a blown gasket, a broken or warped head, a seized piston, failed apex seals and a failed turbo in place. It clears a thrown
   rod's wreck (the lost piston and rod still have to be fitted). It also mends a whole stack held in the other hand, and a Deployer can use
   it. Sneaking with it on a head takes the gasket out, as with the Service Kit.
-- Packs can retune the two compression factors with `part_effects/high_compression.json` and `low_compression.json`.
+- Packs can retune the two compression pistons with `part_effects/high_compression.json` and `low_compression.json`.
 - The server's `precisionBonus` setting scales the new compression parts as it does the precision ones.
 - Looks, **intake and exhaust parts redrawn** to be simpler and closer to Create: manifolds, throttle, MAF sensor, heat exchanger,
   air intake (with a thicker neck, and an outline to match), intercooler, air filter, exhaust outlet, muffler and soot trap.

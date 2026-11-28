@@ -1471,6 +1471,12 @@ built, where it differs from the design above, and what is open:
 - Open: nothing seen in game (models in a cylinder, the Ponder scene, goggle lines). A Bank Builder fits standard and forged pistons
   only, and no rings. `pitest` was re-run and is at its limit, unchanged.
 
+**High compression piston retuned 2026-11-27** (author's request that day: more drag at low speed where it is harder to crank,
+and more of a bonus over the forged piston once going; this replaces "keeps its drag" above for that piston). It has
+`HIGH_COMPRESSION_CRANK_DRAG` = 0.15 of extra drag torque per cylinder at a standstill, gone by 96 RPM, and `friction_viscous`
+0.65. Rotors and the low compression piston are unchanged. The figures are in the 2.5.0 changelog. First pass, not yet approved
+or tried in game.
+
 ### Rotary depth: rotor variants and an exhaust niche (author, 2026-11-23; proposed)
 
 **The author accepted these on 2026-11-23, from a list of rotary ideas; nothing is built.** (Port variants, the first idea on that

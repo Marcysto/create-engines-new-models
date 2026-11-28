@@ -233,6 +233,7 @@ public final class EngineController {
 			model.pilotSupply = pilots;
 			model.ringSeal = PrecisionParts.ringSeal(cylinder.precision());
 			model.lightingHeat = cylinder.rotary() ? 1 : PrecisionParts.lightingHeat(cylinder.precision());
+			model.crankDrag = cylinder.rotary() ? 0 : PrecisionParts.crankDrag(cylinder.precision());
 			if (cylinder.rotary()) {
 				model.rotorEarlyLoss = PrecisionParts.rotorEarlyLoss(cylinder.precision());
 				model.rotorBoostGain = PrecisionParts.rotorBoostGain(cylinder.precision());

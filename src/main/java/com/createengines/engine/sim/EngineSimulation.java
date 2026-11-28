@@ -172,12 +172,12 @@ public final class EngineSimulation {
 		// Every stall test is a comparison, which NaN fails: a corrupt speed would otherwise never stop
 		if (!Double.isFinite(omega))
 			omega = 0;
-		measureFriction();
 		if (floorOmega > STALL_OMEGA) {
 			if (omega <= STALL_OMEGA)
 				setDirection(floorDirection);
 			omega = Math.max(omega, floorOmega);
 		}
+		measureFriction();
 		double remaining = TICK;
 		while (remaining > 1e-9 && omega > STALL_OMEGA) {
 			double delta = Math.min(stepLimit(omega, minStepDegrees, maxStepDegrees, stepsPerTick), Math.toDegrees(omega * remaining));
@@ -460,6 +460,9 @@ public final class EngineSimulation {
 			TorqueSource source = sources.get(i);
 			fixed += source.frictionStatic() * staticFactor;
 			perOmega += source.frictionViscous() * viscousFactor;
+			// Fades with speed, which barely moves within a tick, so it is taken at the speed the tick began with
+			if (source instanceof CylinderModel cylinder)
+				fixed += cylinder.crankDragAt(omega) * drag;
 		}
 		stepFriction = fixed;
 		stepViscousFriction = perOmega;

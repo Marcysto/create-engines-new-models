@@ -37,6 +37,7 @@ class PistonVariantTest {
 				model.ignition = IgnitionSource.UNLIMITED;
 			model.ringSeal = PrecisionParts.ringSeal(parts);
 			model.lightingHeat = PrecisionParts.lightingHeat(parts);
+			model.crankDrag = PrecisionParts.crankDrag(parts);
 			models.add(model);
 		}
 		return models;
@@ -144,6 +145,7 @@ class PistonVariantTest {
 			assertEquals(before, PrecisionParts.spec(parts));
 			assertEquals(1.0, PrecisionParts.ringSeal(parts));
 			assertEquals(1.0, PrecisionParts.lightingHeat(parts));
+			assertEquals(0.0, PrecisionParts.crankDrag(parts));
 			assertNull(PrecisionParts.compression(parts));
 			assertEquals(0, PrecisionParts.rings(parts));
 		}
@@ -152,16 +154,17 @@ class PistonVariantTest {
 	}
 
 	@Test
-	void compressionMovesTheCompressionRatioAndNothingElse() {
+	void compressionMovesTheRatioAndOnlyHighCutsSpeedFriction() {
 		CylinderSpec stock = PrecisionParts.spec(FORGED);
 		CylinderSpec high = PrecisionParts.spec(HIGH);
 		CylinderSpec low = PrecisionParts.spec(LOW);
 		assertEquals(stock.compressionRatio() * CylinderSpec.HIGH_COMPRESSION, high.compressionRatio(), 1e-9);
 		assertEquals(stock.compressionRatio() * CylinderSpec.LOW_COMPRESSION, low.compressionRatio(), 1e-9);
+		assertEquals(stock.frictionViscous() * CylinderSpec.HIGH_COMPRESSION_VISCOUS, high.frictionViscous(), 1e-12);
+		assertEquals(stock.frictionViscous(), low.frictionViscous());
 		for (CylinderSpec other : new CylinderSpec[] {high, low}) {
 			assertEquals(stock.inertia(), other.inertia());
 			assertEquals(stock.frictionStatic(), other.frictionStatic());
-			assertEquals(stock.frictionViscous(), other.frictionViscous());
 			assertEquals(stock.maxFuelPerShot(), other.maxFuelPerShot());
 			assertEquals(stock.intakeFlow(), other.intakeFlow());
 		}
@@ -197,6 +200,96 @@ class PistonVariantTest {
 		assertEquals(model.ringSeal, copy.ringSeal);
 		assertEquals(model.lightingHeat, copy.lightingHeat);
 		assertTrue(copy.ringSeal > 1 && copy.lightingHeat > 1);
+	}
+
+	/** Net torque at each of the Dynamometer's speeds, no boost. */
+	private static double[] curve(int parts, FuelSpec fuel) {
+		List<CylinderModel> models = bank(parts, fuel, new Camshaft());
+		EngineSimulation sim = new EngineSimulation(models, 4 * 0.35 + 1, 9 * 0.01);
+		for (CylinderModel model : models)
+			model.resetGas(0);
+		return Dynamometer.torqueCurve(sim);
+	}
+
+	@Test
+	void highCompressionDragsAtLowSpeedAndGainsMoreTheFasterItTurns() throws java.io.IOException {
+		StringBuilder lines = new StringBuilder();
+		for (FuelSpec fuel : new FuelSpec[] {FuelSpec.GASOLINE, FuelSpec.DIESEL, FuelSpec.ETHANOL}) {
+			double[] forged = curve(FORGED, fuel);
+			double[] high = curve(HIGH, fuel);
+			for (int i = 0; i < forged.length; i++)
+				lines.append(String.format(Locale.ROOT, " %d=%+.1f%%", (int) Dynamometer.SPEEDS[i], 100 * change(high[i], forged[i])));
+			lines.append((char) 10);
+			java.nio.file.Files.createDirectories(java.nio.file.Path.of("build/art"));
+			java.nio.file.Files.writeString(java.nio.file.Path.of("build/art/curve.txt"), lines);
+			for (int i = 0; i < forged.length; i++) {
+				double speed = Dynamometer.SPEEDS[i];
+				double change = change(high[i], forged[i]);
+				if (speed <= 32)
+					assertTrue(change < 0, "weaker than forged at " + speed + ": " + lines);
+				if (speed >= 128)
+					assertTrue(change > 0.045, "well ahead at " + speed + ": " + lines);
+			}
+			assertTrue(change(high[15], forged[15]) > change(high[7], forged[7]) + 0.04, "the bonus grows with speed: " + lines);
+		}
+	}
+
+	@Test
+	void crankDragFadesOutAndOnlyHighCompressionHasIt() {
+		CylinderModel high = bank(HIGH, FuelSpec.GASOLINE, new Camshaft()).get(0);
+		CylinderModel forged = bank(FORGED, FuelSpec.GASOLINE, new Camshaft()).get(0);
+		assertEquals(CylinderSpec.HIGH_COMPRESSION_CRANK_DRAG, high.crankDragAt(0), 1e-12);
+		double fade = EngineSimulation.rpmToOmega(CylinderSpec.CRANK_DRAG_FADE_RPM);
+		assertEquals(CylinderSpec.HIGH_COMPRESSION_CRANK_DRAG / 2, high.crankDragAt(fade / 2), 1e-12);
+		assertEquals(0.0, high.crankDragAt(fade));
+		assertEquals(0.0, high.crankDragAt(10 * fade));
+		for (double omega : new double[] {0, fade / 2, fade})
+			assertEquals(0.0, forged.crankDragAt(omega));
+		assertEquals(0.0, PrecisionParts.crankDrag(LOW));
+		assertEquals(forged.frictionStatic(), high.frictionStatic());
+		CylinderModel copy = high.copyOnto(new Camshaft());
+		assertEquals(high.crankDrag, copy.crankDrag);
+	}
+
+	@Test
+	void crankDragAddsToTheFrictionOfANewAndAWornCylinder() {
+		for (Wear.State wear : new Wear.State[] {Wear.NONE, Wear.of(0.7, Wear.Gasket.STOCK, 0)}) {
+			CylinderModel high = bank(HIGH, FuelSpec.GASOLINE, new Camshaft()).get(0);
+			high.wear = wear;
+			double omega = EngineSimulation.rpmToOmega(CylinderSpec.CRANK_DRAG_FADE_RPM / 4);
+			double drag = high.crankDragAt(omega);
+			double with = high.frictionAt(omega, 1);
+			high.crankDrag = 0;
+			assertTrue(drag > 0);
+			assertEquals(high.frictionAt(omega, 1) + drag, with, 1e-12);
+		}
+	}
+
+	/** Speed lost to the crank drag in one tick of an unfuelled engine whose oil is in this condition. */
+	private static double lostToCrankDrag(double oilCondition) {
+		double[] after = new double[2];
+		for (int i = 0; i < 2; i++) {
+			List<CylinderModel> models = bank(HIGH, FuelSpec.GASOLINE, new Camshaft());
+			for (CylinderModel model : models) {
+				model.fuelSupply = FuelSupply.NONE;
+				if (i == 0)
+					model.crankDrag = 0;
+				model.resetGas(0);
+			}
+			EngineSimulation sim = new EngineSimulation(models, 4 * 0.35 + 1, 9 * 0.01);
+			sim.lubrication().setCondition(oilCondition);
+			sim.restore(0, EngineSimulation.rpmToOmega(32), 1);
+			sim.tickFree(0, EngineSimulation.rpmToOmega(256));
+			after[i] = sim.omega();
+		}
+		return after[0] - after[1];
+	}
+
+	@Test
+	void spentOilMakesTheCrankDragHeavierWithTheRestOfTheFriction() {
+		double fresh = lostToCrankDrag(1);
+		assertTrue(fresh > 0, "crank drag slows the crank: " + fresh);
+		assertTrue(lostToCrankDrag(0) > fresh * 1.05, "spent " + lostToCrankDrag(0) + " against fresh " + fresh);
 	}
 
 	@Test

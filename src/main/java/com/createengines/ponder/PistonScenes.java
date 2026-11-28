@@ -40,7 +40,7 @@ public final class PistonScenes {
 			.showText(120)
 			.attachKeyFrame()
 			.colored(PonderPalette.RED)
-			.text("A High-Compression Piston squeezes the charge harder: more power from the same fuel with no boost. Under heavy boost a spark engine lights early sooner, so give it ethanol or methanol.")
+			.text("A High-Compression Piston squeezes the charge harder: harder to crank and weaker at low speed, but much stronger once the engine is turning fast. Under heavy boost give it ethanol or methanol.")
 			.pointAt(util.vector()
 				.centerOf(2, 2, 2))
 			.placeNearTarget();
@@ -64,7 +64,7 @@ public final class PistonScenes {
 		scene.overlay()
 			.showText(100)
 			.attachKeyFrame()
-			.text("Both are made from a Forged Piston and keep its light weight and low drag. Rotor Housings take High-Compression and Low-Compression Rotors the same way.")
+			.text("Both are made from a Forged Piston and keep its light weight. Rotor Housings take High-Compression and Low-Compression Rotors the same way.")
 			.pointAt(util.vector()
 				.centerOf(2, 2, 2))
 			.placeNearTarget();

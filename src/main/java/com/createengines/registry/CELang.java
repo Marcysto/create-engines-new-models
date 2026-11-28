@@ -417,12 +417,12 @@ public final class CELang {
 		raw("goggles.intake_air", "Polluted intake air: %1$s%% less air");
 		raw("goggles.intake_air.hint", "An Air Filter in every intake line takes most of it back, or move the intakes to cleaner air");
 		raw("part.rings_full", "This piston has all the rings it takes");
-		raw("goggles.piston.high", "High-compression piston: more power without boost, less room for boost on a spark fuel");
+		raw("goggles.piston.high", "High-compression piston: drags at low speed, stronger at high speed, less room for boost on a spark fuel");
 		raw("goggles.piston.low", "Low-compression piston: less power without boost, far more room for boost on gasoline");
 		raw("goggles.piston.rings", "Piston rings: %1$s of %2$s");
 		raw("goggles.rotor.high", "High-compression rotor: more power without boost, less room for boost");
 		raw("goggles.rotor.low", "Low-compression rotor: less power without boost, more room for boost on gasoline");
-		raw("tooltip.part.high_compression_piston", "More power without boost. Boosted gasoline lights early sooner");
+		raw("tooltip.part.high_compression_piston", "Hard to crank, strong at high speed. Boosted gasoline lights early sooner");
 		raw("tooltip.part.low_compression_piston", "Less power without boost. Gasoline takes far more boost");
 		raw("tooltip.part.high_compression_rotor", "More power without boost. Boosted gasoline lights early sooner");
 		raw("tooltip.part.low_compression_rotor", "Less power without boost. Gasoline takes far more boost");

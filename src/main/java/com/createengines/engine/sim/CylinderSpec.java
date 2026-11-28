@@ -180,6 +180,14 @@ public record CylinderSpec(double compressionRatio, double rodRatio, double inta
 	public static final double HIGH_COMPRESSION = 1.2;
 	/** What a low compression piston or rotor does to it: less without boost, and gasoline takes far more boost. */
 	public static final double LOW_COMPRESSION = 0.8;
+	/** A high compression piston's share of the friction that grows with speed: the harder squeeze pays off once it is turning. */
+	public static final double HIGH_COMPRESSION_VISCOUS = 0.65;
+	/**
+	 * What makes a high compression piston harder to crank: extra drag torque on its cylinder at a standstill, fading in a
+	 * straight line to nothing at {@link #CRANK_DRAG_FADE_RPM}.
+	 */
+	public static final double HIGH_COMPRESSION_CRANK_DRAG = 0.15;
+	public static final double CRANK_DRAG_FADE_RPM = 96;
 	/**
 	 * A rotor's long chamber runs too cool for any compression here to light a charge early by temperature alone, so the two
 	 * rotors that are a choice carry their half of the trade directly, per atmosphere of boost (up to one), on a fuel that

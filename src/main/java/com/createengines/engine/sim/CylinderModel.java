@@ -114,6 +114,8 @@ public final class CylinderModel implements Breather {
 	public double rotorEarlyLoss = 0;
 	/** A low compression rotor's gain per atmosphere of boost; 0 for every other cylinder. */
 	public double rotorBoostGain = 0;
+	/** A high compression piston's extra drag torque at a standstill (see {@link #crankDragAt}); 0 for every other cylinder. */
+	public double crankDrag = 0;
 	public FuelSupply fuelSupply = FuelSupply.NONE;
 	/**
 	 * A second, easily ignited fuel (diesel, say) a cylinder with no spark plug can inject a little of to light a main
@@ -301,6 +303,7 @@ public final class CylinderModel implements Breather {
 		copy.lightingHeat = lightingHeat;
 		copy.rotorEarlyLoss = rotorEarlyLoss;
 		copy.rotorBoostGain = rotorBoostGain;
+		copy.crankDrag = crankDrag;
 		copy.intakeFactor = intakeFactor;
 		copy.fuelTrim = fuelTrim;
 		copy.pilotSupply = pilotSupply;
@@ -401,11 +404,21 @@ public final class CylinderModel implements Breather {
 	@Override
 	public double frictionAt(double omega, double film) {
 		if (wear == Wear.NONE)
-			return spec.frictionAt(omega, film);
+			return spec.frictionAt(omega, film) + crankDragAt(omega);
 		// Only the share of the friction that grows with speed is the rod's to change
 		double rod = (wear.viscous() - 1) * spec.frictionViscous() * omega * Lubrication.viscousFactor(film);
-		return (spec.frictionAt(omega, film) + rod) * wear.drag();
+		return (spec.frictionAt(omega, film) + rod) * wear.drag() + crankDragAt(omega);
 	}
+
+	/**
+	 * Drag from squeezing a charge the crank is turning too slowly to carry through: {@link #crankDrag} at a standstill,
+	 * none from {@link CylinderSpec#CRANK_DRAG_FADE_RPM} up. It is gas and not a bearing, so oil makes no difference to it.
+	 */
+	public double crankDragAt(double omega) {
+		return crankDrag == 0 ? 0 : crankDrag * Math.max(0, 1 - omega / CRANK_DRAG_FADE_OMEGA);
+	}
+
+	private static final double CRANK_DRAG_FADE_OMEGA = EngineSimulation.rpmToOmega(CylinderSpec.CRANK_DRAG_FADE_RPM);
 
 	@Override
 	public double advance(double angle, double rotaryAngle, int direction, double delta, double dt) {

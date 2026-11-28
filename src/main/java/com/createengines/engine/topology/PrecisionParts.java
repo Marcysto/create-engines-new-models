@@ -55,6 +55,11 @@ public final class PrecisionParts {
 		return has(parts, LOW_COMPRESSION) ? CylinderSpec.LOW_ROTOR_BOOST_GAIN * Tuning.precisionBonus : 0;
 	}
 
+	/** A high compression piston's extra drag at a standstill: 0 for any other piston. Not for rotors. */
+	public static double crankDrag(int parts) {
+		return has(parts, HIGH_COMPRESSION) ? CylinderSpec.HIGH_COMPRESSION_CRANK_DRAG * Tuning.precisionBonus : 0;
+	}
+
 	/** The compression part among these, or null for a stock piston or rotor. */
 	public static PartEffects.@Nullable Part compression(int parts) {
 		if (has(parts, HIGH_COMPRESSION))

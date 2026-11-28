@@ -133,8 +133,9 @@ key this version does not know is refused, so a typo is found instead of ignored
 | `injector_flow` | how much more than the usual most the injector can deliver (matters under boost) |
 
 Two more files, `high_compression` and `low_compression`, are what a high or a low compression piston or rotor multiplies in
-(a compression piston is a Forged Piston reshaped, so `piston` applies to it too). They read the same keys. What the two
-compression **rotors** gain and lose under boost is not in these files.
+(a compression piston is a Forged Piston reshaped, so `piston` applies to it too). They read the same keys, but a rotor takes
+only `compression_ratio` from them. The high compression piston's extra drag at low speed, and what the two compression
+**rotors** gain and lose under boost, are not in these files.
 
 **The built-in values** (what the shipped files hold):
 
@@ -144,7 +145,7 @@ compression **rotors** gain and lose under boost is not in these files.
 | `head` | `breathing` 1.5, `ignition_delay` 0.8 |
 | `piston` | `inertia` 0.7, `friction_static` 0.8, `friction_viscous` 0.7 |
 | `injector` | `ignition_delay` 0.8, `burn_duration` 0.7, `injector_flow` 1.3 |
-| `high_compression` | `compression_ratio` 1.2 |
+| `high_compression` | `compression_ratio` 1.2, `friction_viscous` 0.65 |
 | `low_compression` | `compression_ratio` 0.8 |
 
 **The blend rule.** The server's `precisionBonus` setting (default 1) decides how far each effect applies:
