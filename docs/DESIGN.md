@@ -208,7 +208,7 @@ mix, not a better piston engine.
 ### Art (2026-11-08)
 
 The models stay simple boxes in Create's manner, built by `tools/generate_models.py`, and use Create's own casings and shafts.
-`tools/generate_textures.py` draws everything else, and its metals are built the way Create's are, from Create's colours: a dark
+`tools/generate_textures.py` draws everything else (the pistons' and rotor's own textures are in `tools/part_textures.py`), and its metals are built the way Create's are, from Create's colours: a dark
 outer rim, a bright inner rim lit along the top and left, and an inside of broad low-contrast strokes (diagonal on brass and
 copper, horizontal on iron and steel). Vanilla's copper, magma, lava, smooth stone and trapdoor are gone from the models, and water's
 textures from the fluids, which now have a thin and a thick greyscale set tinted in `CEFluids`. The advancement tab has its

@@ -72,7 +72,7 @@ mod misses, it is mostly one of these:
 ## Left alone
 
 - Already redrawn and approved: intake and exhaust parts, rotor housing, rotor, ignition coil, injector assist, crankshaft, crank
-  throw, compression pistons and rotors, intake pipe textures, both starters, the Sump. The roadmap records each batch.
+  throw, compression pistons and rotors (these and the other pistons and rotors were redrawn again that day), intake pipe textures, both starters, the Sump. The roadmap records each batch.
 - The precision head's redraw was refused, so it keeps its bolts.
 - Cam parts and Cast Flywheel: uncommitted changes were in the working copy during the audit, so they were not judged.
 - Cylinder, Cylinder Head and their precision versions use Create's casings and read well in render.

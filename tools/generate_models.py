@@ -12,16 +12,16 @@ The models are drawn by the modules in tools/models/, one per subject.
 from models.airflow import air_intake, exhaust_outlet, framed_blueprint, maker_plate, pipes, rain_cap
 from models.casing import engine_casing
 from models.crank import cam_lobe, camshaft, crank_throw, crankshaft
-from models.cylinder import cylinder, piston, rod
+from models.cylinder import cylinder, rod
 from models.electric import alternator, battery, starter
 from models.fittings import air_filter, black_box, dyno, intercooler, jerry_can, muffler, soot, soot_trap
 from models.flywheel import cast_flywheel, dual_mass_flywheel
 from models.head import head, valve
 from models.induction import supercharger, turbo_port, turbocharger, variable_supercharger, variable_turbocharger
+from models.piston import compression_pistons, forged_piston, piston, piston_rings
 from models.plant import flare_stack, radiator, refinery, sump, transmission
 from models.precision import (
-    bank_builder, compression_pistons, forged_piston, governor, headphones, piston_rings, precision_cylinder,
-    precision_head, precision_injector_item, timing_tool)
+    bank_builder, governor, headphones, precision_cylinder, precision_head, precision_injector_item, timing_tool)
 from models.rotor import rotor_housing
 from models.valvegear import pushrod, rocker
 from models.wrecks import wear_wrecks

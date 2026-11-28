@@ -1740,6 +1740,11 @@ deck on a tub, then a stepped oil pan): the old pan with one rib in place of two
 the author's request it also turns to face whoever places it (a new `facing` state, south for pans already placed, ignored
 by blueprint comparison). Not seen in game.
 
+**All pistons and rotors redrawn 2026-11-28** (author's request that day), approved by the author that day from preview renders;
+not seen in game. Every piston has a crown with two ring grooves over a skirt cut back round the wrist pin, and the fitted
+rings now sit higher, in the crown. The rotors have painted end faces (side seal land, ring gear and bore), unframed flanks,
+thin dark apex seals and no hub box; the compression rotors carry one flank band each.
+
 ## 2.6 Nitrous (author, 2026-11-28)
 
 The author moved nitrous oxide here from 2.5 on 2026-11-28. Nothing else is placed in 2.6 yet.

@@ -1,17 +1,18 @@
 {
   "parent": "block/block",
   "textures": {
-    "piston": "create_engines:block/black_oxide",
+    "piston": "create_engines:block/piston_forged",
+    "top": "create_engines:block/piston_forged_top",
     "pin": "create_engines:block/steel",
-    "particle": "create_engines:block/black_oxide",
-    "ring": "create_engines:block/enamel_red",
+    "particle": "create_engines:block/piston_forged",
+    "band": "create_engines:block/enamel_red",
     "dome": "create_engines:block/piston_dome"
   },
   "elements": [
     {
       "from": [
         3,
-        -2,
+        1.5,
         3
       ],
       "to": [
@@ -24,40 +25,40 @@
           "texture": "#piston",
           "uv": [
             0,
-            0,
-            16,
-            16
+            1,
+            10,
+            4.5
           ]
         },
         "south": {
           "texture": "#piston",
           "uv": [
             0,
-            0,
-            16,
-            16
+            1,
+            10,
+            4.5
           ]
         },
         "east": {
           "texture": "#piston",
           "uv": [
             0,
-            0,
-            16,
-            16
+            1,
+            10,
+            4.5
           ]
         },
         "west": {
           "texture": "#piston",
           "uv": [
             0,
-            0,
-            16,
-            16
+            1,
+            10,
+            4.5
           ]
         },
         "up": {
-          "texture": "#piston"
+          "texture": "#top"
         },
         "down": {
           "texture": "#piston"
@@ -67,45 +68,101 @@
     {
       "from": [
         2.9,
-        3.2,
+        1.5,
         2.9
       ],
       "to": [
         13.1,
-        3.8,
+        2.1,
         13.1
       ],
       "faces": {
         "north": {
-          "texture": "#ring"
+          "texture": "#band"
         },
         "south": {
-          "texture": "#ring"
+          "texture": "#band"
         },
         "east": {
-          "texture": "#ring"
+          "texture": "#band"
         },
         "west": {
-          "texture": "#ring"
+          "texture": "#band"
         },
         "up": {
-          "texture": "#ring"
+          "texture": "#band"
         },
         "down": {
-          "texture": "#ring"
+          "texture": "#band"
+        }
+      }
+    },
+    {
+      "from": [
+        3,
+        -2,
+        4.25
+      ],
+      "to": [
+        13,
+        1.5,
+        11.75
+      ],
+      "faces": {
+        "north": {
+          "texture": "#piston",
+          "uv": [
+            0,
+            4.5,
+            10,
+            8
+          ]
+        },
+        "south": {
+          "texture": "#piston",
+          "uv": [
+            0,
+            4.5,
+            10,
+            8
+          ]
+        },
+        "east": {
+          "texture": "#piston",
+          "uv": [
+            0,
+            4.5,
+            10,
+            8
+          ]
+        },
+        "west": {
+          "texture": "#piston",
+          "uv": [
+            0,
+            4.5,
+            10,
+            8
+          ]
+        },
+        "up": {
+          "texture": "#piston"
+        },
+        "down": {
+          "texture": "#piston"
         }
       }
     },
     {
       "from": [
         6.5,
-        -1,
-        2.6
+        -1.25,
+        3.1
       ],
       "to": [
         9.5,
-        2,
-        13.4
+        1.25,
+        12.9
       ],
       "faces": {
         "north": {

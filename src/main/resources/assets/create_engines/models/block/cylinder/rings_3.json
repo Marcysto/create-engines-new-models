@@ -8,44 +8,76 @@
     {
       "from": [
         2.75,
-        1.8,
+        4.3,
         2.75
       ],
       "to": [
         13.25,
+        4.8,
+        13.25
+      ],
+      "faces": {
+        "north": {
+          "texture": "#ring"
+        },
+        "south": {
+          "texture": "#ring"
+        },
+        "east": {
+          "texture": "#ring"
+        },
+        "west": {
+          "texture": "#ring"
+        },
+        "up": {
+          "texture": "#ring"
+        },
+        "down": {
+          "texture": "#ring"
+        }
+      }
+    },
+    {
+      "from": [
+        2.75,
+        3.3,
+        2.75
+      ],
+      "to": [
+        13.25,
+        3.8,
+        13.25
+      ],
+      "faces": {
+        "north": {
+          "texture": "#ring"
+        },
+        "south": {
+          "texture": "#ring"
+        },
+        "east": {
+          "texture": "#ring"
+        },
+        "west": {
+          "texture": "#ring"
+        },
+        "up": {
+          "texture": "#ring"
+        },
+        "down": {
+          "texture": "#ring"
+        }
+      }
+    },
+    {
+      "from": [
+        2.75,
         2.3,
-        13.25
-      ],
-      "faces": {
-        "north": {
-          "texture": "#ring"
-        },
-        "south": {
-          "texture": "#ring"
-        },
-        "east": {
-          "texture": "#ring"
-        },
-        "west": {
-          "texture": "#ring"
-        },
-        "up": {
-          "texture": "#ring"
-        },
-        "down": {
-          "texture": "#ring"
-        }
-      }
-    },
-    {
-      "from": [
-        2.75,
-        0.6,
         2.75
       ],
       "to": [
         13.25,
-        1.1,
+        2.8,
         13.25
       ],
       "faces": {
@@ -60,62 +92,6 @@
         },
         "west": {
           "texture": "#ring"
-        },
-        "up": {
-          "texture": "#ring"
-        },
-        "down": {
-          "texture": "#ring"
-        }
-      }
-    },
-    {
-      "from": [
-        2.75,
-        -0.6,
-        2.75
-      ],
-      "to": [
-        13.25,
-        -0.1,
-        13.25
-      ],
-      "faces": {
-        "north": {
-          "texture": "#ring",
-          "uv": [
-            2.75,
-            0.1,
-            13.25,
-            0.6
-          ]
-        },
-        "south": {
-          "texture": "#ring",
-          "uv": [
-            2.75,
-            0.1,
-            13.25,
-            0.6
-          ]
-        },
-        "east": {
-          "texture": "#ring",
-          "uv": [
-            2.75,
-            0.1,
-            13.25,
-            0.6
-          ]
-        },
-        "west": {
-          "texture": "#ring",
-          "uv": [
-            2.75,
-            0.1,
-            13.25,
-            0.6
-          ]
         },
         "up": {
           "texture": "#ring"

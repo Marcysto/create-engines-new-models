@@ -3,7 +3,7 @@
 import math
 
 from models.core import (
-    AXIS, AXIS_TOP, BLUE, BRASS, COIL_CAN, COPPER_CASING, CUT_COPPER, DARK, IRON, IRON_BLOCK, QUARTZ, RED, box,
+    AXIS, AXIS_TOP, BLUE, BRASS, COIL_CAN, COPPER_CASING, DARK, IRON, IRON_BLOCK, QUARTZ, RED, box,
     shaft, write, write_item)
 from models.head import can
 
@@ -31,8 +31,8 @@ def rotor_rows(radius=ROTOR_RADIUS, step=1.5):
 
 
 def rotor_elements(y0=5.0, y1=11.0):
-    """The rotor: a slab, an apex seal at each corner and a hub. The hub and seals stand a little proud of the slab on
-    both faces, and nothing else shares a plane with it, so nothing flickers as it turns."""
+    """The rotor: a slab with its end faces painted by position, and a dark apex seal at each corner. The seals stand a
+    little proud of the slab on both faces, and nothing else shares a plane with it, so nothing flickers as it turns."""
     elements = []
     for z0, z1, half in rotor_rows():
         elements.append(box((8 - half, y0, z0), (8 + half, y1, z1), "rotor", up="face", down="face"))
@@ -40,12 +40,12 @@ def rotor_elements(y0=5.0, y1=11.0):
         a = math.radians(angle)
         x = 8 + (ROTOR_RADIUS - 0.2) * math.sin(a)
         z = 8 - (ROTOR_RADIUS - 0.2) * math.cos(a)
-        elements.append(box((x - 0.6, y0 - 0.15, z - 0.6), (x + 0.6, y1 + 0.15, z + 0.6), "seal"))
-    elements.append(box((6, y0 - 0.1, 6), (10, y1 + 0.1, 10), "hub", up="face", down="face"))
+        elements.append(box((x - 0.45, y0 - 0.15, z - 0.45), (x + 0.45, y1 + 0.15, z + 0.45), "seal"))
     return elements
 
 
-ROTOR_TEXTURES = {"rotor": IRON_BLOCK, "face": CUT_COPPER, "seal": BRASS, "hub": DARK, "particle": IRON_BLOCK}
+ROTOR_TEXTURES = {"rotor": "create_engines:block/rotor_flank", "face": "create_engines:block/rotor_face", "seal": DARK,
+                  "particle": "create_engines:block/rotor_flank"}
 
 
 def rotor_band(y0, y1, proud, tex):
@@ -58,20 +58,13 @@ def rotor_band(y0, y1, proud, tex):
 
 
 def rotor_domes(thickness):
-    """The high compression rotor's mark, matching the high compression piston: flanks built out in steel, a red band
-    round the middle."""
-    return (rotor_band(8 - thickness * 0.3, 8 - 0.5, 0.35, "crown")
-            + rotor_band(8 - 0.5, 8 + 0.5, 0.5, "high")
-            + rotor_band(8 + 0.5, 8 + thickness * 0.3, 0.35, "crown"))
+    """The high compression rotor's mark: its flanks built out by one broad red band."""
+    return rotor_band(8 - thickness * 0.22, 8 + thickness * 0.22, 0.45, "high")
 
 
 def rotor_dishes(thickness):
-    """The low compression rotor's mark, matching the low compression piston: a blue channel round the flanks between
-    two steel lips."""
-    lip = thickness * 0.3
-    return (rotor_band(8 - lip, 8 - lip + 0.7, 0.4, "crown")
-            + rotor_band(8 - lip + 0.7, 8 + lip - 0.7, 0.1, "low")
-            + rotor_band(8 + lip - 0.7, 8 + lip, 0.4, "crown"))
+    """The low compression rotor's mark: a narrow blue band lying almost flush in its flanks."""
+    return rotor_band(8 - thickness * 0.12, 8 + thickness * 0.12, 0.1, "low")
 
 
 def rotor_housing():
@@ -113,8 +106,7 @@ def rotor_housing():
            box((6, 5.05, 8 + e - 2), (10, 10.95, 8 + e + 2), "journal")])
     write("rotor_housing/rotor", ROTOR_TEXTURES, rotor_elements())
     write("rotor_housing/rotor_item", ROTOR_TEXTURES, rotor_elements(6.0, 10.0))
-    textures = dict(ROTOR_TEXTURES, crown=IRON_BLOCK)
     for suffix, y0, y1 in (("", 5.0, 11.0), ("_item", 6.0, 10.0)):
         stock = rotor_elements(y0, y1)
-        write("rotor_housing/high_compression_rotor" + suffix, dict(textures, high=RED), stock + rotor_domes(y1 - y0))
-        write("rotor_housing/low_compression_rotor" + suffix, dict(textures, low=BLUE), stock + rotor_dishes(y1 - y0))
+        write("rotor_housing/high_compression_rotor" + suffix, dict(ROTOR_TEXTURES, high=RED), stock + rotor_domes(y1 - y0))
+        write("rotor_housing/low_compression_rotor" + suffix, dict(ROTOR_TEXTURES, low=BLUE), stock + rotor_dishes(y1 - y0))

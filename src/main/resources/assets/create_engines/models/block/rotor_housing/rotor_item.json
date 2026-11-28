@@ -1,11 +1,10 @@
 {
   "parent": "block/block",
   "textures": {
-    "rotor": "create_engines:block/steel",
-    "face": "create_engines:block/copper_panel",
-    "seal": "create_engines:block/brass",
-    "hub": "create_engines:block/black_oxide",
-    "particle": "create_engines:block/steel"
+    "rotor": "create_engines:block/rotor_flank",
+    "face": "create_engines:block/rotor_face",
+    "seal": "create_engines:block/black_oxide",
+    "particle": "create_engines:block/rotor_flank"
   },
   "elements": [
     {
@@ -170,14 +169,14 @@
     },
     {
       "from": [
-        7.4,
+        7.55,
         5.85,
-        3.0
+        3.15
       ],
       "to": [
-        8.6,
+        8.45,
         10.15,
-        4.2
+        4.05
       ],
       "faces": {
         "north": {
@@ -202,14 +201,14 @@
     },
     {
       "from": [
-        11.2105,
+        11.3605,
         5.85,
-        9.6
+        9.75
       ],
       "to": [
-        12.4105,
+        12.2605,
         10.15,
-        10.8
+        10.65
       ],
       "faces": {
         "north": {
@@ -234,14 +233,14 @@
     },
     {
       "from": [
-        3.5895,
+        3.7395,
         5.85,
-        9.6
+        9.75
       ],
       "to": [
-        4.7895,
+        4.6395,
         10.15,
-        10.8
+        10.65
       ],
       "faces": {
         "north": {
@@ -261,38 +260,6 @@
         },
         "down": {
           "texture": "#seal"
-        }
-      }
-    },
-    {
-      "from": [
-        6,
-        5.9,
-        6
-      ],
-      "to": [
-        10,
-        10.1,
-        10
-      ],
-      "faces": {
-        "north": {
-          "texture": "#hub"
-        },
-        "south": {
-          "texture": "#hub"
-        },
-        "east": {
-          "texture": "#hub"
-        },
-        "west": {
-          "texture": "#hub"
-        },
-        "up": {
-          "texture": "#face"
-        },
-        "down": {
-          "texture": "#face"
         }
       }
     }

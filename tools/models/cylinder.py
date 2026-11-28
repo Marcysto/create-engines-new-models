@@ -1,9 +1,9 @@
-"""Cylinder, piston and connecting rod."""
+"""Cylinder and connecting rod."""
 
 from models.core import BRASS, CASING, GLASS, IRON, IRON_BLOCK, box, write
 
 
-# --- cylinder, piston, rod -----------------------------------------------------------------------------------------
+# --- cylinder, rod -------------------------------------------------------------------------------------------------
 
 def glass_panels():
     """A pane in each side, set between the corner posts and the rims, so the bore is enclosed but still visible."""
@@ -23,12 +23,6 @@ def cylinder():
                      box((0, y0, 3), (3, y1, 13), "rim"), box((13, y0, 3), (16, y1, 13), "rim")]
     elements += glass_panels()
     write("cylinder/block", textures, elements, render_type="minecraft:cutout")
-
-
-def piston():
-    textures = {"piston": IRON_BLOCK, "ring": IRON, "particle": IRON_BLOCK}
-    write("cylinder/piston", textures,
-          [box((3, -2, 3), (13, 6, 13), "piston"), box((2.9, 4, 2.9), (13.1, 4.6, 13.1), "ring")])
 
 
 def rod_elements(big_y, small_y, beam_from, beam_to):
