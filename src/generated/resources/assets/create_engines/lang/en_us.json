@@ -574,6 +574,7 @@
   "create_engines.goggles.recorder.states": "State   %1$s",
   "create_engines.goggles.recorder.warmth": "Temperature  %1$s  now %2$s°C",
   "create_engines.goggles.recorder.wear": "Wear    %1$s  %2$s%% of the build's life used",
+  "create_engines.goggles.recorder.wear_rate": "Average wear: %1$s%% an hour of running",
   "create_engines.goggles.ripple": "Speed ripple: %1$s%%",
   "create_engines.goggles.ripple.rough": "Running rough",
   "create_engines.goggles.rotor": "Rotor Housing",

@@ -537,7 +537,10 @@ and regular rattles are what made the first takes sound like a cartoon (`Failure
   with no fuel injected is `NO_FUEL`, with the oil gone `DRY`, with a load above capacity `OVERLOAD`, else `UNKNOWN`; going
   overloaded is `OVERLOAD`. The tape is saved with the block (so it survives a restart) and boiled down to 40 columns every
   other second for the goggles, which draw speed, load (against what the engine could give) and warmth (against the 0.7 a
-  warm engine sits at) as rows of bars, a row of state shades, and the last few events, more when sneaking. Only the
+  warm engine sits at) as rows of bars, a row of state shades, and the last few events, more when sneaking. In the wear
+  mode it also shows the average wear rate (`engine.WearAverage`): how much the build's unrounded wear total climbed in the
+  tape's seconds with the engine turning, in percent an hour, leaving out seconds in which a part failed or the total fell
+  (a repair or a new part), and shown from ten such seconds. Only the
   boiled-down readout goes to clients. It records only while it touches an engine, and a gap is not marked. An advancement,
   Black Box Thinking, is awarded when a running, coasting or overloaded engine is logged stalling. It was built for the
   questions "why is it cold" and "why did it stall", which the simulation knows and the player could not see.
@@ -1051,6 +1054,9 @@ Variable-Drive Supercharger = Variable-Geometry Turbocharger.**
   Engine Oil, Used Oil, Coolant or Pilot Fuel. The signal is 0 for an empty tank and 1 to 15 as it fills, 15 only when
   full (`SumpBlockEntity.comparatorSignal`), refreshed every ten ticks, so a pump can top the oil up or an alarm can
   sound when it runs low. Advancement: Dipstick (`SUMP_METERED`, a comparator reading the pan of a running engine).
+- **A burn-off oil stays fresh (2026-11-28).** While all the oil an engine draws is a poor lubricant (plant oil), from a
+  head or a pan (`OilSupply.burnsOff`), its condition climbs back to new, a quarter a second, with no oil exchange. Engine
+  oil still ages and needs the exchange. Plant oil still lubricates at 0.6.
 - **Only engine oil wears into used oil (2026-11-17).** The oil exchange used to turn anything the oil tank accepted, plant
   oil and the `c:plantoil`-style tags included, into Used Oil, and the recycling recipes turn Used Oil into Engine Oil. That
   let a poor lubricant skip the slime or glycerin that engine oil costs (about 0.6 engine oil per plant oil, 0.75

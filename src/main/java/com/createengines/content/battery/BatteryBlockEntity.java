@@ -187,7 +187,7 @@ public class BatteryBlockEntity extends SmartBlockEntity implements IHaveGoggleI
 		float drawn = Math.max(0, Math.min(deliverable(), sparks));
 		// Wear mode: a deep discharge, and drawing on a cold battery, wear it (how full it was when the draw began is what counts)
 		if (drawn > 0 && Tuning.wearMode)
-			wearBy(BatteryWear.drawWear(tier(), drawn, chargeFraction(), Tuning.batteryCold ? cold : 0));
+			wearBy(BatteryWear.drawWear(tier(), drawn, chargeFraction(), Tuning.batteryCold ? cold : 0) * Tuning.wearRate);
 		charge -= drawn;
 		return drawn;
 	}

@@ -324,6 +324,7 @@ public final class CELang {
 		raw("goggles.fault.submerged", "Underwater: nothing burns in an engine that sits in water, wherever its pipes lead");
 		raw("goggles.recorder.wear", "Wear    %1$s  %2$s%% of the build's life used");
 		raw("goggles.recorder.replay.wear", "Build wear then: %1$s%%");
+		raw("goggles.recorder.wear_rate", "Average wear: %1$s%% an hour of running");
 		raw("goggles.wear.knock", "Knocking: the early lighting is wearing this piston faster");
 		raw("goggles.wear.piston", "Piston wear: %1$s%%");
 		raw("goggles.wear.rod", "Connecting rod wear: %1$s%%");
