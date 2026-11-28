@@ -125,23 +125,18 @@ def radiator():
 
 
 def sump():
-    """An oil pan: a shallow sheet-metal tub under a bolted flange, with a drain plug, dipstick and filler."""
+    """An oil pan: a shallow sheet-metal tub under a flange, with one strengthening rib, a drain plug, dipstick and filler."""
     textures = {"pan": DARK, "flange": IRON, "rib": IRON_BLOCK, "bolt": BRASS, "cap": COPPER, "particle": DARK}
     elements = [
         box((2, 0, 2), (14, 11, 14), "pan"),
-        box((1, 3, 1), (15, 4, 15), "rib"),
-        box((1, 7, 1), (15, 8, 15), "rib"),
+        box((1, 5, 1), (15, 6, 15), "rib"),
         box((0, 11, 0), (16, 14, 16), "flange"),
         box((1, 14, 1), (15, 16, 15), "pan"),
-        # Drain plug in the bottom edge, dipstick tube and handle, filler cap
+        # Drain plug in the bottom edge, dipstick handle, filler cap
         box((6, 0, 13.5), (10, 2.5, 14.5), "bolt"),
-        box((12, 14, 12), (13.5, 16, 13.5), "cap"),
         box((11.5, 16, 11.5), (14, 17.5, 14), "cap"),
         box((3, 16, 3), (6, 17.2, 6), "bolt"),
     ]
-    for x in (0.7, 14.3):
-        for z in (0.7, 14.3):
-            elements.append(box((x, 14, z), (x + 1, 14.6, z + 1), "bolt"))
     write("sump/block", textures, elements)
     write_item("sump/item", "sump/block")
     # The oil filter that fits in the pan: a steel canister with a ribbed band and a threaded boss

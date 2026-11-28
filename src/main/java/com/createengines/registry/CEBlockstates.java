@@ -15,6 +15,7 @@ import com.createengines.engine.sim.BatteryChemistry;
 import com.createengines.content.cylinder.CylinderBlock;
 import com.createengines.content.head.CylinderHeadBlock;
 import com.createengines.content.rotor.RotorHousingBlock;
+import com.createengines.content.sump.SumpBlock;
 import com.simibubi.create.AllBlocks;
 import com.simibubi.create.api.behaviour.display.DisplaySource;
 import com.simibubi.create.content.decoration.encasing.EncasingRegistry;
@@ -76,6 +77,15 @@ final class CEBlockstates {
 			case EAST -> 270;
 			default -> 0;
 		};
+	}
+
+	/** The oil pan's model has its drain plug to the south, and is turned from there to the way the pan faces. */
+	static <T extends SumpBlock> void sumpBlockstate(DataGenContext<Block, T> c, RegistrateBlockstateProvider p) {
+		p.getVariantBuilder(c.get())
+			.forAllStates(s -> net.neoforged.neoforge.client.model.generators.ConfiguredModel.builder()
+				.modelFile(AssetLookup.partialBaseModel(c, p))
+				.rotationY(southTurn(s.getValue(SumpBlock.FACING)))
+				.build());
 	}
 
 	/**

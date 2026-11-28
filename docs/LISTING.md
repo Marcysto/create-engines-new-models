@@ -294,6 +294,10 @@ Not released yet.
 - Looks, **both starters redrawn** to be simpler: a plain motor between two casing flanges, a solenoid on the side and a cross
   pinion. The Heavy Starter is told apart by its brass flanges. The outline follows the new shape; nothing about how they work
   changes. Resource packs that retexture them will show differences.
+- Looks, **the Oil Sump simplified**: one rib in place of two, no corner studs and no dipstick tube. It now turns: a pan you
+  place puts its drain plug towards you, and a wrench on its top turns it. Pans already placed face south, as before. Which way
+  a pan faces changes nothing about the engine, and a blueprint treats it as the same build. Resource packs that retexture it
+  will show differences.
 - Changed, outlines: the selection outline and collision of the **intake and exhaust parts** follow their models again after the
   redraw: Air Intake, Exhaust Outlet, Air Filter, Intercooler, Muffler, Soot Trap, both Turbochargers (open at the waist), both
   Superchargers (out to their pipe flanges), and the body on a Throttle, Mass Airflow Sensor and Heat Exchanger. No IDs, saved

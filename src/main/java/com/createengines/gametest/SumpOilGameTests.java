@@ -17,6 +17,11 @@ import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.Fluids;
+import com.createengines.content.sump.SumpBlock;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.context.DirectionalPlaceContext;
+import net.minecraft.world.level.block.Mirror;
+import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction;
@@ -279,5 +284,25 @@ public class SumpOilGameTests {
 				"A dry engine should top out well below an oiled one's 150+: " + summary);
 			helper.succeed();
 		});
+	}
+
+	/** An oil pan puts its drain plug towards whoever places it, turns with a structure, and was facing south before it could. */
+	@GameTest(template = "empty")
+	public static void anOilPanTurnsToFaceWhoPlacesIt(GameTestHelper helper) {
+		BlockState standard = CEBlocks.SUMP.getDefaultState();
+		helper.assertTrue(standard.getValue(SumpBlock.FACING) == Direction.SOUTH,
+			"A pan saved before it could turn must load facing south, as it looked");
+		for (Direction looking : Direction.Plane.HORIZONTAL) {
+			BlockState placed = CEBlocks.SUMP.get()
+				.getStateForPlacement(new DirectionalPlaceContext(helper.getLevel(),
+					helper.absolutePos(new BlockPos(3, 1, 2)), looking, ItemStack.EMPTY, Direction.UP));
+			helper.assertTrue(placed.getValue(SumpBlock.FACING) == looking.getOpposite(),
+				"Placed looking " + looking + " the pan faces " + placed.getValue(SumpBlock.FACING));
+		}
+		helper.assertTrue(standard.rotate(Rotation.CLOCKWISE_90)
+			.getValue(SumpBlock.FACING) == Direction.WEST, "A quarter turn takes south to west");
+		helper.assertTrue(standard.mirror(Mirror.LEFT_RIGHT)
+			.getValue(SumpBlock.FACING) == Direction.NORTH, "Mirrored front to back the pan faces north");
+		helper.succeed();
 	}
 }

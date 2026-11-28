@@ -1735,6 +1735,11 @@ approved by the author that day from preview renders; not seen in game.
 (the pinion was still over-modelled, the all-brass heavy motor and the copper solenoid looked wrong); outline refitted; not seen
 in game.
 
+**Sump simplified 2026-11-28**, approved by the author that day from preview renders after two refused redraws (a casing
+deck on a tub, then a stepped oil pan): the old pan with one rib in place of two, no corner studs and no dipstick tube. At
+the author's request it also turns to face whoever places it (a new `facing` state, south for pans already placed, ignored
+by blueprint comparison). Not seen in game.
+
 ## 2.6 Nitrous (author, 2026-11-28)
 
 The author moved nitrous oxide here from 2.5 on 2026-11-28. Nothing else is placed in 2.6 yet.

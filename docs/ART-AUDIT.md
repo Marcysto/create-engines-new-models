@@ -39,7 +39,6 @@ mod misses, it is mostly one of these:
 | Battery, Large Battery, Dry Cell | 35 (31) each | Almost all slivers: ruled side stripes, rows of cell caps, a proud brass band | One box, two terminals, detail painted |
 | Supercharger, Variable Supercharger | 26 and 29 (10, 12) | Thin hoops around a barrel, stuck-on plates, studs. Reads as a crate, not a blower | Visible rotor behind a window, no hoops |
 | Alternator | 20 (13) | Stacked bands and slots, a protruding collar, stray knobs, studs | Casing frame with the winding and a shaft end showing |
-| Sump | 13 (7) | Pale stacked rings, two coloured pads on the lid, studs | Plain pan with a painted drain and filler |
 
 ### 2. Simplify the model and repaint
 
@@ -73,14 +72,14 @@ mod misses, it is mostly one of these:
 ## Left alone
 
 - Already redrawn and approved: intake and exhaust parts, rotor housing, rotor, ignition coil, injector assist, crankshaft, crank
-  throw, compression pistons and rotors, intake pipe textures, both starters. The roadmap records each batch.
+  throw, compression pistons and rotors, intake pipe textures, both starters, the Sump. The roadmap records each batch.
 - The precision head's redraw was refused, so it keeps its bolts.
 - Cam parts and Cast Flywheel: uncommitted changes were in the working copy during the audit, so they were not judged.
 - Cylinder, Cylinder Head and their precision versions use Create's casings and read well in render.
 
 ## Suggested order
 
-1. **Sample:** Battery, Sump and Alternator. They are small jobs that between them show all five faults.
+1. **Sample:** Battery and Alternator (the Sump, the third, is done). Small jobs that show most of the faults.
 2. **Shared textures:** `cast_iron`, `rivet_plate` and the studs, which change many blocks at once.
 3. **The rest of tier 1,** the turbochargers and flywheel one at a time.
 4. Tiers 2 to 4.

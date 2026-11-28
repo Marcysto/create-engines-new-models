@@ -467,7 +467,7 @@ public final class CEBlocks {
 		.properties(p -> part(p)
 			.mapColor(MapColor.METAL))
 		.transform(TagGen.pickaxeOnly())
-		.blockstate((c, p) -> BlockStateGen.simpleBlock(c, p, s -> AssetLookup.partialBaseModel(c, p)))
+		.blockstate(CEBlockstates::sumpBlockstate)
 		.item()
 		.transform(ModelGen.customItemModel())
 		.register();
