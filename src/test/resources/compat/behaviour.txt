@@ -549,6 +549,7 @@ tuning:oilDilution	true
 tuning:overheatPenalty	1.0
 tuning:pilotInjection	true
 tuning:precisionBonus	1.0
+tuning:revResponse	1.0
 tuning:rotaryEngines	true
 tuning:rotaryPower	1.0
 tuning:sableAirPressure	true

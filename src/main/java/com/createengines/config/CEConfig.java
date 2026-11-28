@@ -49,6 +49,7 @@ public final class CEConfig {
 	public static final ModConfigSpec.DoubleValue OVERHEAT_PENALTY;
 	public static final ModConfigSpec.DoubleValue HEAT_PER_FUEL;
 	public static final ModConfigSpec.DoubleValue TORSIONAL_FLEX;
+	public static final ModConfigSpec.DoubleValue REV_RESPONSE;
 	public static final ModConfigSpec.DoubleValue ALTERNATOR_ENERGY;
 	public static final ModConfigSpec.DoubleValue RPM_SCALE;
 
@@ -207,6 +208,12 @@ public final class CEConfig {
 				"crank line it falls by 2.5 percent a throw at 1.0. A vee or flat has half as many throws as cylinders,",
 				"and cranks geared together one to one are separate lines. 0 turns it off.")
 			.defineInRange("torsionalFlex", 1.0, 0.0, 2.0));
+		REV_RESPONSE = value("balance.revResponse", builder.comment(
+				"How many times as quickly engines speed up and slow down: at 2 an engine answers its throttle or rack",
+				"about twice as fast, as if everything turning on its crank weighed half as much. It then also runs rougher,",
+				"most of all at idle, so a rough engine is rated for less stress and may want more flywheel. 1 leaves engines",
+				"as they are, below 1 makes them lazier.")
+			.defineInRange("revResponse", 1.0, 0.5, 4.0));
 		ALTERNATOR_ENERGY = value("balance.alternatorEnergy", builder.comment(
 				"Forge Energy an Alternator makes each tick for every RPM of its shaft, while something is",
 				"drawing it. It puts 2 stress units on the shaft for each RPM while it does, so the default of 2 makes",
@@ -381,6 +388,7 @@ public final class CEConfig {
 		Tuning.overheatPenalty = OVERHEAT_PENALTY.get();
 		Tuning.heatPerFuel = HEAT_PER_FUEL.get();
 		Tuning.torsionalFlex = TORSIONAL_FLEX.get();
+		Tuning.revResponse = REV_RESPONSE.get();
 		Tuning.forcedInduction = FORCED_INDUCTION.get();
 		Tuning.sparkFouling = SPARK_FOULING.get();
 		Tuning.oilDilution = OIL_DILUTION.get();

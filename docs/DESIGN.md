@@ -527,6 +527,11 @@ and regular rattles are what made the first takes sound like a cartoon (`Failure
   say, which is the intent.
 
 
+**Rev response.** The Throttle already follows its signal every tick, so a slow answer is the mass on the crank. The
+author asked for faster revving as an option, leaving existing builds alone. `balance.revResponse` divides the inertia
+the crank is stepped with (`EngineSimulation`, and the ripple it predicts); the inertia goggles show is unchanged. Gas
+work and friction are untouched, so the extra ripple, and the rating roughness takes for it, follow from the physics.
+
 ### Flight recorder and the engine note (2026-11-02)
 
 - **Black Box** (`content.blackbox`, `engine.FlightRecorder`). A block set against any block of an engine, as the dynamometer

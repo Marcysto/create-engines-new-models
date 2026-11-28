@@ -365,6 +365,9 @@ Not released yet.
 - Sound, **intake roar** turned down by about 5 dB at every speed and load. It swells and quickens as before.
 - Fixed a small gap between a turbocharger's side and an exhaust outlet or pipe joined to it: a joined side now has a port
   flange.
+- New server setting, `balance.revResponse` (1 by default, 0.5 to 4): how many times as quickly engines speed up and slow
+  down. At 2 an engine answers its throttle about twice as fast, as if its crank weighed half as much, and runs rougher
+  for it, most of all at idle, so a rough one is rated for less stress. At 1 engines rev as before.
 - New server setting, `balance.heatPerFuel` (1 by default, 0 to 10): scales the heat that burning fuel puts into an engine's
   block, for every fuel, on top of a pack's per-fuel `heat_factor`. At 1 engines heat as before.
 - Sound, **walls and rooms are left to sound mods**: an engine's note is no longer muffled by blocks between you and it, and

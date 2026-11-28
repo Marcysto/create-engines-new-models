@@ -26,6 +26,9 @@ public final class Tuning {
 	/** Scales the heat a heat exchanger takes from the exhaust. */
 	public static volatile double heatRecovery = 1;
 
+	/** {@code balance.revResponse}: how many times as quickly a crank speeds up and slows down, see {@link EngineSimulation}. */
+	public static volatile double revResponse = 1;
+
 	public static volatile boolean forcedInduction = true;
 	public static volatile boolean sparkFouling = true;
 	public static volatile boolean oilDilution = true;
@@ -81,6 +84,7 @@ public final class Tuning {
 		overheatPenalty = 1;
 		heatPerFuel = 1;
 		torsionalFlex = 1;
+		revResponse = 1;
 		forcedInduction = true;
 		sparkFouling = true;
 		oilDilution = true;

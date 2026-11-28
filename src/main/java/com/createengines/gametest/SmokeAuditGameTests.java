@@ -547,6 +547,7 @@ public class SmokeAuditGameTests {
 			new Knob("fuelConsumption", v -> Tuning.fuelConsumption = v, 0.05, 20),
 			new Knob("torsionalFlex", v -> Tuning.torsionalFlex = v, 0, 2),
 			new Knob("wearRate", v -> Tuning.wearRate = v, 0, 10),
+			new Knob("revResponse", v -> Tuning.revResponse = v, 0.5, 4),
 			new Knob("coolingBonus", v -> Tuning.coolingBonus = v, 0, 3),
 			new Knob("overheatPenalty", v -> Tuning.overheatPenalty = v, 0, 1),
 			new Knob("heatPerFuel", v -> Tuning.heatPerFuel = v, 0, 10),
