@@ -1,7 +1,5 @@
 """Crankshaft, throw, camshaft and cam lobe."""
 
-import math
-
 from models.core import AXIS, AXIS_TOP, BRASS, CASING, DARK, IRON, IRON_BLOCK, box, shaft, write
 
 
@@ -34,74 +32,42 @@ def crank_throw():
 
 
 def camshaft():
-    textures = {"axis": AXIS, "end": AXIS_TOP, "bearing": CASING, "groove": DARK, "particle": AXIS}
+    """A bearing on the cam line, in the crankshaft's pattern and smaller."""
+    textures = {"axis": AXIS, "end": AXIS_TOP, "journal": IRON, "bearing": CASING, "strap": BRASS, "particle": AXIS}
     elements = [
         shaft((6.5, 0, 6.5), (9.5, 16, 9.5)),
-        box((5.5, 1, 5.5), (10.5, 3, 10.5), "bearing"),
-        box((5.5, 13, 5.5), (10.5, 15, 10.5), "bearing"),
-        box((5, 6.5, 5), (11, 9.5, 11), "bearing"),
-        box((5.25, 7.5, 5.25), (10.75, 8.5, 10.75), "groove"),
+        box((5.5, 2, 5.5), (10.5, 4, 10.5), "journal"),
+        box((5.5, 12, 5.5), (10.5, 14, 10.5), "journal"),
+        box((5, 5.5, 5), (11, 10.5, 11), "bearing"),
+        box((4, 7, 6.5), (12, 9, 9.5), "strap"),
     ]
     write("camshaft/block", textures, elements)
 
 
-def cam_profile(base_r=3.0, nose_r=1.0, nose_at=4.5, step=0.25):
-    """The outline of a tangent cam, nose towards +Z, as non-overlapping rows (z0, z1, half width) a quarter pixel
-    deep: the hull of a base circle and a small nose circle, which is the union of circles whose radius runs from
-    one to the other along the line between their centres."""
-    def half_width(z):
-        best = 0.0
-        for i in range(2001):
-            t = i / 2000
-            d = (base_r + (nose_r - base_r) * t) ** 2 - (z - nose_at * t) ** 2
-            if d > 0:
-                best = max(best, math.sqrt(d))
-        return best
-
-    rows = []
-    z = -base_r
-    while z < nose_at + nose_r - 1e-6:
-        w = round(half_width(z + step / 2) / step) * step
-        if w > 0:
-            if rows and rows[-1][2] == w:
-                rows[-1][1] = z + step
-            else:
-                rows.append([z, z + step, w])
-        z += step
-    return rows
+# One cam as (z0, z1, half width) about the shaft, nose towards +Z: a body and a nose. It keeps the base radius of 3
+# behind and the nose's reach of 5.5, which is what the valve gear is drawn against
+CAM_STEPS = ((-3, 2.5, 2.75), (2.5, 5.5, 1.5))
 
 
-def cam_disc(y0, y1, rows):
-    """One cam, lying across the shaft between heights y0 and y1. Faces that a neighbouring row covers are left out."""
-    elements = []
-    for i, (z0, z1, w) in enumerate(rows):
-        faces = {face: {"texture": "#lobe"} for face in ("east", "west", "up", "down")}
-        if i == 0 or rows[i - 1][2] < w:
-            faces["north"] = {"texture": "#lobe"}
-        if i == len(rows) - 1 or rows[i + 1][2] < w:
-            faces["south"] = {"texture": "#lobe"}
-        elements.append({"from": [8 - w, y0, 8 + z0], "to": [8 + w, y1, 8 + z1], "faces": faces})
-    return elements
+def cam_disc(y0, y1):
+    """One cam, lying across the shaft between heights y0 and y1."""
+    return [box((8 - w, y0, 8 + z0), (8 + w, y1, 8 + z1), "lobe") for z0, z1, w in CAM_STEPS]
 
 
 def cam_lobe():
-    """The set of lobes on a camshaft: an intake, an exhaust and an injector cam, each a smooth egg with its nose
-    towards +Z at angle zero, on the shaft between bearing collars and spaced by thin rings."""
-    textures = {"axis": AXIS, "end": AXIS_TOP, "lobe": IRON, "spacer": DARK, "bearing": CASING, "particle": IRON}
-    elements = [
+    """The set of lobes on a camshaft: an intake, an exhaust and an injector cam, each with its nose towards +Z at angle
+    zero, on the shaft between two bearing collars."""
+    textures = {"axis": AXIS, "end": AXIS_TOP, "lobe": IRON, "bearing": CASING, "particle": IRON}
+    body = [
         shaft((6.5, 0, 6.5), (9.5, 16, 9.5)),
         box((5.5, 2, 5.5), (10.5, 3, 10.5), "bearing"),
         box((5.5, 13, 5.5), (10.5, 14, 10.5), "bearing"),
     ]
-    elements += [box((5.75, y, 5.75), (10.25, y + 1, 10.25), "spacer") for y in (3, 6, 9, 12)]
-    rows = cam_profile()
-    for y in (4, 7, 10):
-        elements += cam_disc(y, y + 2, rows)
-    write("cam_lobe/block", textures, elements)
+    lobes = (("intake", 4), ("exhaust", 7), ("injector", 10))
+    write("cam_lobe/block", textures, body + [e for _, y in lobes for e in cam_disc(y, y + 2)])
 
     # The same set in pieces, for the renderer: each lobe is turned on its own to the angle its valve needs, so the
-    # shaft with its collars and spacers and the three lobes are drawn apart (the whole set above is the item)
-    body = elements[:3 + 4]
+    # shaft with its collars and the three lobes are drawn apart (the whole set above is the item)
     write("cam_lobe/shaft", textures, body)
-    for name, y in (("intake", 4), ("exhaust", 7), ("injector", 10)):
-        write("cam_lobe/" + name, textures, cam_disc(y, y + 2, rows))
+    for name, y in lobes:
+        write("cam_lobe/" + name, textures, cam_disc(y, y + 2))

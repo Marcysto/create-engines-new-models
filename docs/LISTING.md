@@ -247,6 +247,9 @@ Not released yet.
   half the charge and energy it gave before; below 1 it gives and takes more than before. Nothing changes at 1.
 - Visual, cast flywheel: the rim is now an even octagon where it was a square with stepped corners. Same size, mass and
   collision shape.
+- Looks, **the camshaft and cam lobes simplified**: the camshaft is two journals and a strapped bearing, and each cam is a
+  stepped body and nose with no spacer rings between them. Nothing about timing or how they work changes. Resource packs
+  that retexture them will show differences.
 - Effects, **flames and sparks** redrawn. Exhaust flames are the mod's own tongues of fire instead of vanilla's torch flame:
   they leave the pipe as a jet, cool from yellow to red and break up. Sparks are streaks that bounce and skid along the floor. A
   backfire now flashes at the mouth, throws a cone of flame and a few sparks, and leaves a dirty puff, and exhaust smoke
