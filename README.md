@@ -107,7 +107,8 @@ Minecraft 1.21.1 · NeoForge 21.1.219 or newer · Create 6.0.10 (build 257 or ne
   turbochargers, apex seals and batteries wear with speed, heat, load, boost and lack of oil. A badly worn rod can be
   thrown, a gasket blown or a turbo failed, a dry piston seized, and a spark engine that knocks wears faster. A very hot
   block can blow a sound gasket, seize an oiled piston and warp a head. Four head gaskets (stock, cardboard, rubber,
-  copper), Apex Seals and a Service Kit to put light wear right (and a Creative Service Kit that mends anything). Off, nothing wears. The numbers are in
+  copper), Apex Seals and a Service Kit to put light wear right (and a Creative Service Kit that mends anything). Off, nothing wears. `balance.wearRate` sets how
+  fast parts wear, and speed is measured against the engine's own RPM limit. The numbers are in
   [docs/WEAR.md](docs/WEAR.md)
 - **Light and Heavy Connecting Rods**: a light rod drags a little less and gives the crank less to swing, so the engine
   revs up sooner but runs rougher. A heavy one drags a little more and adds mass, so it runs smoother (a lumpy engine
@@ -132,6 +133,7 @@ Minecraft 1.21.1 · NeoForge 21.1.219 or newer · Create 6.0.10 (build 257 or ne
 - Flywheels that matter: a rough engine is rated for less, and rotating mass smooths it out
 - A 13-gear transmission with an Auto mode that shifts to suit the engine, and a **Dynamometer** that draws an engine's torque and power curves
 - A **Black Box** flight recorder that keeps ten minutes of an engine's speed, load and temperature and says why it stalled
+  (and, in the wear mode, how fast the build is wearing on average)
 - An exhaust note made up from the engine's speed, firing order and build, rising in pitch as it revs and growling with many cylinders at speed, so a V-twin lopes, a six
   hums and a dead cylinder limps; each exhaust run rings its own pipe (a crossplane V8 burbles where a flat-plane does not), a diesel knocks, the cams
   casing dulls it, distance muffles it, and a build full of engines blends into one sound instead of a wall of bangs
@@ -165,7 +167,7 @@ Minecraft 1.21.1 · NeoForge 21.1.219 or newer · Create 6.0.10 (build 257 or ne
 The server config (`serverconfig/create_engines-v2-server.toml` in the world) is grouped into `[calibration]`
 (`stressPerTorque`, the inertia and friction values), `[limits]` (how far the scanner follows a crankshaft, a manifold or a
 coupling, how big a battery bank gets, and the range a Throttle Body's dial offers), `[balance]` multipliers (`fuelConsumption`, `precisionBonus`, `boostStrength`, `rotaryPower`, `heatRecoveryOutput`,
-`coolingBonus`, `heatPerFuel`, `torsionalFlex`, `alternatorEnergy`, `rpmScale`), `[features]` switches (`forcedInduction`, `sparkFouling`, `oilDilution`,
+`coolingBonus`, `heatPerFuel`, `torsionalFlex`, `alternatorEnergy`, `rpmScale`, `wearRate`), `[features]` switches (`forcedInduction`, `sparkFouling`, `oilDilution`,
 `oilAgeing`, `engineTemperature`, `pilotInjection`, `rotaryEngines`, `heatRecovery`, `batteryCold`, `crankingDraw`, `meterAllHeads`,
 `wearMode`) and `[compat]` (`altitudeThinning`, `sableAirPressure`, `altitudeStart`, `altitudeScale`, `altitudeFloor`, `fuelFire`,
 `fuelFireByVolatility`, and `pollution`, `pollutionRate`, `carbonRate`, `sulfurRate`, `pollutionAreaCap` and

@@ -493,6 +493,11 @@ Not taken: the flying rod, the crank jolt, and camera shake and a warning.
 
 ### Build status (2026-11-24, unreleased, not seen in game)
 
+**Added 2026-11-28** (SilverThorn's suggestions, asked for by the author): `balance.wearRate` (0 to 10) scales how fast
+parts wear; wear speed is measured against the engine's RPM limit (`engine.sim.WearPace`: Create's `maxRotationSpeed` over
+`rpmScale`, 256 being the table's own); the Black Box shows an average wear rate. Failure chances and running dry keep to
+real RPM.
+
 **Built, with tests.** `features.wearMode` (off by default; `Tuning.wearMode`, `CEConfig.WEAR_MODE`, a `ConfigMatrixTest` switch, a CONFIG.md row,
 `tuning:wearMode false` appended to `compat/behaviour.txt`). Everything below does nothing with it off, and an engine that has it off runs
 bit for bit as before (`WearEngineTest.aSoundStateIsBitForBitTheEngineWithNoWear`, `WearGameTests`).

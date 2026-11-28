@@ -15,6 +15,8 @@ public final class Lubrication {
 	public static final double OIL_PER_PART_REV = 0.01;
 	/** Film gained per second while the supply keeps up. */
 	private static final double RISE_PER_SECOND = 0.25;
+	/** Condition won back per second while an oil that burns off keeps arriving. */
+	private static final double RENEW_PER_SECOND = 0.25;
 	/** Film lost per revolution with no oil to replace it. */
 	private static final double DECAY_PER_REV = 1 / 500d;
 	/** Extra speed-independent friction, as a multiple of normal, for a completely dry part. */
@@ -174,6 +176,9 @@ public final class Lubrication {
 			condition = 1;
 			dilution = 0;
 		}
+		// An oil that burns away as it is used is replaced as fast as it goes, so what is in the engine freshens to new
+		if (satisfied > 0 && supply.burnsOff())
+			condition = Math.min(1, condition + RENEW_PER_SECOND * seconds);
 		if (film < satisfied)
 			film = Math.min(satisfied, film + RISE_PER_SECOND * seconds);
 		else

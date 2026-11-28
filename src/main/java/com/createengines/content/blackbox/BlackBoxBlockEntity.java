@@ -233,6 +233,7 @@ public class BlackBoxBlockEntity extends SmartBlockEntity implements IHaveGoggle
 				sent.putIntArray("States", readout.states());
 				sent.putIntArray("Events", readout.flatEvents());
 				sent.putIntArray("Wear", readout.wear());
+				sent.putFloat("WearRate", readout.wearRate());
 				tag.put("Readout", sent);
 			}
 			FlightRecorder.Moment shown = moment;
@@ -260,6 +261,8 @@ public class BlackBoxBlockEntity extends SmartBlockEntity implements IHaveGoggle
 		tape.putIntArray("Changes", saved.changes());
 		tape.putIntArray("Faults", saved.faults());
 		tape.putIntArray("Wear", saved.wear());
+		tape.putIntArray("ExactWear", saved.exactWear());
+		tape.putIntArray("Failures", saved.failures());
 		tag.put("Tape", tape);
 		tag.putBoolean("Awarded", awarded);
 	}
@@ -272,7 +275,7 @@ public class BlackBoxBlockEntity extends SmartBlockEntity implements IHaveGoggle
 			CompoundTag sent = tag.getCompound("Readout");
 			readout = tag.contains("Readout") ? Readout.of(sent.getInt("Span"), sent.getIntArray("Rpm"),
 				sent.getIntArray("Load"), sent.getIntArray("Warmth"), sent.getIntArray("States"), sent.getIntArray("Events"),
-				sent.getIntArray("Wear"))
+				sent.getIntArray("Wear"), sent.contains("WearRate") ? sent.getFloat("WearRate") : -1f)
 				: null;
 			moment = tag.contains("Moment") ? momentOf(tag.getCompound("Moment")) : null;
 			return;
@@ -281,7 +284,7 @@ public class BlackBoxBlockEntity extends SmartBlockEntity implements IHaveGoggle
 			CompoundTag tape = tag.getCompound("Tape");
 			recorder.restore(new FlightRecorder.Saved(tape.getIntArray("Rpm"), tape.getIntArray("Load"),
 				tape.getIntArray("Warmth"), tape.getIntArray("States"), tape.getIntArray("Changes"),
-				tape.getIntArray("Faults"), tape.getIntArray("Wear")));
+				tape.getIntArray("Faults"), tape.getIntArray("Wear"), tape.getIntArray("ExactWear"), tape.getIntArray("Failures")));
 			readout = recorder.readout();
 			// A loaded block pins its replay again from the dial the first time it ticks
 			pinned = -1;
@@ -338,6 +341,9 @@ public class BlackBoxBlockEntity extends SmartBlockEntity implements IHaveGoggle
 			int wearNow = Math.max(0, current.wearNow());
 			GoggleLines.add(CELang.translate("goggles.recorder.wear", bars(clampedWear(current.wear()), 100), wearNow)
 				.style(wearNow >= 50 ? ChatFormatting.RED : wearNow >= 35 ? ChatFormatting.GOLD : ChatFormatting.GRAY), tooltip, 1);
+			if (current.wearRate() >= 0)
+				GoggleLines.add(CELang.translate("goggles.recorder.wear_rate", String.format(Locale.ROOT, "%.2f", current.wearRate()))
+					.style(ChatFormatting.GRAY), tooltip, 1);
 		}
 		replayLines(tooltip, isPlayerSneaking);
 

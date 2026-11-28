@@ -701,15 +701,15 @@ public final class CELang {
 
 		raw("goggles.battery", "Battery");
 		raw("goggles.battery.charge", "Charge: %1$s%%");
-		raw("goggles.battery.size", "This one holds %1$s sparks");
+		raw("goggles.battery.size", "This one holds %1$s FE");
 		raw("goggles.battery.flat", "Flat: an alternator has to charge it");
-		raw("goggles.battery.bank", "Bank of %1$s batteries: %2$s of %3$s sparks");
-		raw("goggles.battery.draining", "Draining %1$s sparks a second: about %2$s left");
-		raw("goggles.battery.charging", "Charging %1$s sparks a second: full in about %2$s");
+		raw("goggles.battery.bank", "Bank of %1$s batteries: %2$s of %3$s FE");
+		raw("goggles.battery.draining", "Draining %1$s FE a tick: about %2$s left");
+		raw("goggles.battery.charging", "Charging %1$s FE a tick: full in about %2$s");
 		raw("goggles.battery.cold", "Cold: it can give only %1$s%% of its capacity");
 		raw("goggles.battery.reserve", "Reserve: on. Kept for the starter and the spark plugs");
 		raw("goggles.battery.reserve_off", "Reserve: off. It gives to everything that draws on the bank");
-		raw("goggles.battery.reserve_split", "%1$s of %2$s batteries in this bank are a reserve, holding %3$s sparks; %4$s sparks are open to injector assists and other mods' wires");
+		raw("goggles.battery.reserve_split", "%1$s of %2$s batteries in this bank are a reserve, holding %3$s FE; %4$s FE are open to injector assists and other mods' wires");
 		raw("goggles.battery.reserve_hint", "Use a wrench on a battery to switch its reserve. A reserve is spent last, and is the first thing an alternator tops up");
 		raw("battery.reserve.on", "Reserve on: this battery is kept for the starter and the plugs");
 		raw("battery.reserve.off", "Reserve off: this battery gives to everything");
@@ -721,7 +721,7 @@ public final class CELang {
 		raw("goggles.alternator.energy", "Up to %1$s FE a tick");
 		raw("goggles.turbo.working", "Working at %1$s%% of its boost limit");
 		raw("goggles.supercharger.working", "Working at %1$s%% of its boost limit");
-		raw("goggles.alternator.rate", "Making %1$s sparks of charge a second");
+		raw("goggles.alternator.rate", "Charging batteries with %1$s FE a tick");
 		raw("value.alternator_rate", "Charge Rate");
 		raw("goggles.alternator.limited", "Set to %1$s%% of full output: a lighter load for a smaller charge");
 		raw("goggles.alternator.share", "Taking %1$s%% of the engine's rated torque");

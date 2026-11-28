@@ -69,6 +69,7 @@ public final class CEConfig {
 	public static final ModConfigSpec.BooleanValue FUEL_FIRE_BY_VOLATILITY;
 	public static final ModConfigSpec.BooleanValue METER_ALL_HEADS;
 	public static final ModConfigSpec.BooleanValue WEAR_MODE;
+	public static final ModConfigSpec.DoubleValue WEAR_RATE;
 	public static final ModConfigSpec.DoubleValue ALTITUDE_START;
 	public static final ModConfigSpec.DoubleValue ALTITUDE_SCALE;
 	public static final ModConfigSpec.DoubleValue ALTITUDE_FLOOR;
@@ -195,6 +196,12 @@ public final class CEConfig {
 				"above 1 engines run hotter, below 1 cooler. Friction and outside heat sources are not scaled,",
 				"and neither is the exhaust heat an Exhaust Heat Exchanger takes. Needs engineTemperature.")
 			.defineInRange("heatPerFuel", 1.0, 0.0, 10.0));
+		WEAR_RATE = value("balance.wearRate", builder.comment(
+				"Scales how fast parts wear in the wear mode (wearMode): 2 wears them twice as fast, 0.5 half as fast,",
+				"and 0 stops wear building up. It does not change the chance that an already worn part fails, or",
+				"what heat and running dry break. Speed is measured against the engine's own limit (Create's",
+				"maxRotationSpeed and rpmScale), so raising that limit does not by itself wear engines out sooner.")
+			.defineInRange("wearRate", 1.0, 0.0, 10.0));
 		TORSIONAL_FLEX = value("balance.torsionalFlex", builder.comment(
 				"Scales the rating an engine loses to a long crankshaft: past 8 throws on one unbroken",
 				"crank line it falls by 2.5 percent a throw at 1.0. A vee or flat has half as many throws as cylinders,",
@@ -390,6 +397,7 @@ public final class CEConfig {
 		Tuning.fuelFireByVolatility = FUEL_FIRE_BY_VOLATILITY.get();
 		Tuning.meterAllHeads = METER_ALL_HEADS.get();
 		Tuning.wearMode = WEAR_MODE.get();
+		Tuning.wearRate = WEAR_RATE.get();
 		Tuning.altitudeStart = ALTITUDE_START.get();
 		Tuning.altitudeScale = ALTITUDE_SCALE.get();
 		Tuning.altitudeFloor = ALTITUDE_FLOOR.get();

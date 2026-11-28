@@ -445,7 +445,7 @@ public class BatteryBlockEntity extends SmartBlockEntity implements IHaveGoggleI
 		int percent = Math.round(capacity <= 0 ? 0 : held / capacity * 100);
 		GoggleLines.add(CELang.translate("goggles.battery.charge", percent)
 			.style(percent == 0 ? ChatFormatting.RED : percent < 20 ? ChatFormatting.GOLD : ChatFormatting.GREEN), tooltip, 1);
-		GoggleLines.add(CELang.translate("goggles.battery.size", Math.round(capacity()))
+		GoggleLines.add(CELang.translate("goggles.battery.size", BatteryEnergy.shown(capacity()))
 			.style(ChatFormatting.GRAY), tooltip, 1);
 		// Shown from new on, so that a player can see it has started to move
 		if (Tuning.wearMode) {
@@ -457,7 +457,7 @@ public class BatteryBlockEntity extends SmartBlockEntity implements IHaveGoggleI
 					.style(ChatFormatting.DARK_GRAY), tooltip, 2);
 		}
 		if (bank.size() > 1)
-			GoggleLines.add(CELang.translate("goggles.battery.bank", bank.size(), Math.round(held), Math.round(capacity))
+			GoggleLines.add(CELang.translate("goggles.battery.bank", bank.size(), BatteryEnergy.shown(held), BatteryEnergy.shown(capacity))
 				.style(ChatFormatting.GRAY), tooltip, 1);
 		// Every battery says whether it is a reserve, so a player can tell a plain one from one that is set aside
 		int reserves = BatteryBank.reserveCount(bank);
@@ -470,7 +470,7 @@ public class BatteryBlockEntity extends SmartBlockEntity implements IHaveGoggleI
 				case "goggles.battery.reserve_split" -> {
 					// What is held back, and what is left for the draws that may not touch it
 					float kept = BatteryBank.reserveCharge(bank);
-					GoggleLines.add(CELang.translate(key, reserves, bank.size(), Math.round(kept), Math.round(held - kept))
+					GoggleLines.add(CELang.translate(key, reserves, bank.size(), BatteryEnergy.shown(kept), BatteryEnergy.shown(held - kept))
 						.style(ChatFormatting.LIGHT_PURPLE), tooltip, 2);
 				}
 				default -> GoggleLines.add(CELang.translate(key)
@@ -482,11 +482,11 @@ public class BatteryBlockEntity extends SmartBlockEntity implements IHaveGoggleI
 				.style(ChatFormatting.GRAY), tooltip, 1);
 		float perTick = BatteryBank.rate(bank);
 		if (perTick <= -0.005f)
-			GoggleLines.add(CELang.translate("goggles.battery.draining", perSecond(-perTick),
+			GoggleLines.add(CELang.translate("goggles.battery.draining", BatteryEnergy.shown(-perTick),
 					duration(BatteryChemistry.ticksLeft(held, -perTick)))
 				.style(ChatFormatting.GOLD), tooltip, 1);
 		else if (perTick >= 0.005f && held < capacity)
-			GoggleLines.add(CELang.translate("goggles.battery.charging", perSecond(perTick),
+			GoggleLines.add(CELang.translate("goggles.battery.charging", BatteryEnergy.shown(perTick),
 					duration(BatteryChemistry.ticksLeft(capacity - held, perTick)))
 				.style(ChatFormatting.GREEN), tooltip, 1);
 		if (Tuning.batteryCold && cold >= 0.05f && tier().coldLoss() > 0) {
@@ -501,10 +501,6 @@ public class BatteryBlockEntity extends SmartBlockEntity implements IHaveGoggleI
 			GoggleLines.add(CELang.translate("goggles.battery.no_engine")
 				.style(ChatFormatting.GOLD), tooltip, 1);
 		return true;
-	}
-
-	private static String perSecond(float perTick) {
-		return String.format(java.util.Locale.ROOT, "%.1f", perTick * 20);
 	}
 
 	/** Ticks as a short span of time: "40 s", "3 min". */

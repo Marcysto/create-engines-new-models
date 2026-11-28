@@ -64,6 +64,10 @@ class WearTableTest {
 		out.append("reference speed of " + f(Wear.REFERENCE_RPM, 0) + " RPM, with a floor of ");
 		out.append(f(Wear.IDLE_FLOOR * 100, 0) + "% when it is barely turning. Heat adds 2.5 per unit over normal and " + f(Wear.HOT_RISE, 0)
 			+ " more per unit past hot (" + f(Wear.HOT, 1) + "), no oil up to five times. A rod's figures are at half load.\n\n");
+		out.append("Speeds are for an engine limited to " + OutputGearing.KEPT_RPM + " RPM, Create's default. Where `maxRotationSpeed` and `balance.rpmScale` give the engine another limit,\n");
+		out.append("wear goes by the share of that limit: with a limit of " + 2 * OutputGearing.KEPT_RPM + " RPM an engine at 256 RPM wears as the 128 RPM column. The server setting `balance.wearRate`\n");
+		out.append("divides every time here (2 halves them, 0 stops wear); it also scales spark plug, turbocharger, apex seal and battery wear. Neither changes the failure chances,\n");
+		out.append("heat damage or running dry below.\n\n");
 		out.append("| Part | " + join(RPMS, " RPM | ") + " RPM |\n| --- |" + " ---: |".repeat(RPMS.length) + "\n");
 		out.append(row("Piston, warm", rpm -> Wear.pistonWear(rpm, warm, 1, 1)));
 		out.append(row("Piston, hot", rpm -> Wear.pistonWear(rpm, hot, 1, 1)));
