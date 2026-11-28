@@ -1692,9 +1692,11 @@ uses about 1 bucket per hour.
 
 ### 5.5 Intake and exhaust networks (M1 fidelity)
 
-Each port network has openings (Air Intake or Exhaust Outlet) and member cylinders. M1 flow rule: a port's effective
-flow coefficient = `base × min(1, openings·capacity / cylinders)`, or 0 if there is no unobstructed opening. That plugs
-straight into R3. Manifold pressure dynamics (needed for forced induction and turbos) come later. The port network is
+Each port network has openings (Air Intake or Exhaust Outlet) and member cylinders. A port's effective flow
+coefficient is `base × engine.sim.PortFlow.factor(openings, heads)`, the same for intake and exhaust: `1 - e^(-18.4 r)` for
+`r` openings per head, an opening that touches another counting half, and 0 with no unobstructed opening. So one opening for
+four heads is nearly all of it (until 2.5 the constant was 2.3, which wanted a mouth on every head). That plugs straight
+into R3. Manifold pressure dynamics (needed for forced induction and turbos) come later. The port network is
 already the object that will hold that state.
 
 Considered and rejected: using Create fluid pipes for air and exhaust. Air isn't a Create fluid, and we only need

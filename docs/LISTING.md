@@ -86,8 +86,8 @@ and valves yourself, pipe in air and fuel, and the engine you built fires in ord
   build, build it from the parts you carry with the Bank Builder, export it as a Create schematic, share it as text, or hang
   it on a wall in a Framed Blueprint
 - **Cams beside the block:** a V can run one camshaft in its valley and keep every head face free for pipes
-- **Breathing with diminishing returns:** each extra intake or exhaust opening on a head adds less than the last, and
-  openings that touch count half, so a tidy layout beats a forest of mouths
+- **Breathing with diminishing returns:** one intake or exhaust opening is enough for four heads, so a V8 needs only
+  two of each, and openings that touch count half
 - **Torsional flex:** past eight throws on one unbroken crankshaft an engine's rating falls a little for each extra
   throw, to at most 35 percent. A V12 or flat twelve loses nothing, and nothing is ever harmed
 
@@ -229,6 +229,11 @@ that changes how an existing engine behaves says so in its changelog. More on
 
 Not released yet.
 
+- Changed behaviour, **breathing**: an engine now needs far fewer intake and exhaust openings. One opening for four heads
+  breathes at about 99 percent (was 44), so a V8 with two of each makes virtually what one with eight of each does. One
+  opening per head is 100 percent (was 90), one for two heads 99.99 (was 67), one for eight 90 (was 25). Openings that
+  touch still count half. Existing engines with fewer than about two openings per head make more power than before, most
+  at the top of the rev range.
 - Fix, `balance.rpmScale`: an engine's own alternator on its shaft is now geared with it. Above 1 it took more of the engine
   than at 1, and could overstress it; it now takes the same SU and makes the same charge and Forge Energy as at 1. At 2 that is
   half the charge and energy it gave before; below 1 it gives and takes more than before. Nothing changes at 1.

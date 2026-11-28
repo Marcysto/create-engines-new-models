@@ -5,14 +5,15 @@ package com.createengines.engine.sim;
  * before it, and openings crowded against each other count for half.
  *
  * <p>1.x was {@code min(1, 2 * openings / heads)}, so one opening served two heads completely and anything past that was
- * wasted. Now {@code 1 - e^(-K * r)} for {@code r} openings per head: one opening per head is about 90 percent, two is
- * about 99 percent, and one opening for two heads is about two thirds. A six cylinder engine at 0.5 breathing makes about 4
- * percent less peak torque and loses much more at the top of the rev range (measured on the dyno, 6 cylinders).
+ * wasted. Now {@code 1 - e^(-K * r)} for {@code r} openings per head. 2.0 to 2.4 had {@code K = 2.3}, which wanted a mouth
+ * on every head and more. Since 2.5 one opening for four heads is about 99 percent, so a V8 with two intakes and two
+ * exhausts makes virtually what one with eight of each does, and one opening for eight heads is about 90 percent. Torque,
+ * above all at the top of the rev range, falls off quickly below that.
  */
 public final class PortFlow {
 
 	/** Steepness of the curve. */
-	public static final double K = 2.3;
+	public static final double K = 18.4;
 
 	/** What an opening is worth when another opening is right beside it. */
 	public static final double CROWDED = 0.5;

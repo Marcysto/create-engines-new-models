@@ -723,7 +723,7 @@
   "create_engines.ponder.airflow.header": "Intake and Exhaust",
   "create_engines.ponder.airflow.text_1": "Every cylinder head needs an intake and an exhaust on its free faces.",
   "create_engines.ponder.airflow.text_2": "Intake Manifolds are pipes. They connect to the heads, pipes and openings beside them, and run from the heads to an Air Intake.",
-  "create_engines.ponder.airflow.text_3": "Exhaust Manifolds do the same for an Exhaust Outlet, as pipes can bend and join like a real exhaust. One opening for each head gives nearly all the air it can breathe. An opening shared by two heads gives about two thirds, a second opening on a head adds little, and openings touching each other count for half.",
+  "create_engines.ponder.airflow.text_3": "Exhaust Manifolds do the same for an Exhaust Outlet, as pipes can bend and join like a real exhaust. One opening for every four heads gives nearly all the air they can breathe, on the intake and the exhaust alike: a V8 needs only two of each. Openings touching each other count for half.",
   "create_engines.ponder.airflow.text_4": "A Wrench cuts or restores the pipe connection on the side you click, so two runs can lie side by side without joining.",
   "create_engines.ponder.airflow.text_5": "Openings need a clear mouth. Covering the air intake starves every cylinder on it; an engine that cannot exhaust chokes on its own burned gas.",
   "create_engines.ponder.airflow.text_6": "Smoke from the outlet follows each firing. Black smoke means more fuel than air: the engine is running rich. Turn down the Fuel Metering on its cylinder heads.",

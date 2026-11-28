@@ -251,6 +251,20 @@ public class CrossoverGameTests {
 		helper.succeed();
 	}
 
+	/** 2.5: a V8 does not need a mouth on every head. */
+	@GameTest(template = "empty")
+	public static void aV8WithTwoOpeningsBreathesLikeOneWithEight(GameTestHelper helper) {
+		java.util.List<BlockPos> eight = new java.util.ArrayList<>();
+		for (int i = 0; i < 8; i++)
+			eight.add(new BlockPos(3 * i, 0, 0));
+		double all = network(eight, 8).flowFactor();
+		double shared = network(eight.subList(0, 2), 8).flowFactor();
+		double perBank = network(eight.subList(0, 1), 4).flowFactor();
+		if (!(all - shared < 0.015 && all - perBank < 0.015))
+			helper.fail("two openings (" + shared + ", " + perBank + ") must breathe nearly as eight do (" + all + ")");
+		helper.succeed();
+	}
+
 	@GameTest(template = "empty")
 	public static void openingsBesideEachOtherBreatheLessThanOnesApart(GameTestHelper helper) {
 		java.util.List<BlockPos> apart = java.util.List.of(new BlockPos(0, 0, 0), new BlockPos(5, 0, 0), new BlockPos(0, 0, 5));

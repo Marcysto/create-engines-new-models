@@ -75,7 +75,7 @@ public final class AirFuelScenes {
 		scene.idle(15);
 		scene.overlay()
 			.showText(150)
-			.text("Exhaust Manifolds do the same for an Exhaust Outlet, as pipes can bend and join like a real exhaust. One opening for each head gives nearly all the air it can breathe. An opening shared by two heads gives about two thirds, a second opening on a head adds little, and openings touching each other count for half.")
+			.text("Exhaust Manifolds do the same for an Exhaust Outlet, as pipes can bend and join like a real exhaust. One opening for every four heads gives nearly all the air they can breathe, on the intake and the exhaust alike: a V8 needs only two of each. Openings touching each other count for half.")
 			.pointAt(util.vector()
 				.topOf(3, 4, 4))
 			.placeNearTarget();

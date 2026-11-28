@@ -64,8 +64,8 @@ class PonderCoverageTest {
 		// Compressor readout, and the blow-off jet
 		says(lang, "turbocharger", missing, "share of that limit", "thinning jet");
 		says(lang, "supercharger", missing, "share of its boost limit");
-		// Port count: diminishing returns
-		says(lang, "airflow", missing, "One opening for each head", "two thirds");
+		// Port count: how few openings an engine needs (2.5)
+		says(lang, "airflow", missing, "One opening for every four heads", "a V8 needs only two of each");
 		// Auto shift profiles, Black Box replay, Display Link sources
 		says(lang, "transmission", missing, "Economy");
 		says(lang, "black_box", missing, "Replay dial");
