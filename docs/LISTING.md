@@ -232,9 +232,9 @@ that changes how an existing engine behaves says so in its changelog. More on
 Not released yet.
 
 - Changed behaviour, **batteries take Forge Energy**: another mod's generator or cable can now charge a battery, 200 FE to the
-  spark, into whatever room its bank has, a reserve battery first. Before, a battery only gave energy. A cable that reaches
-  both an Alternator and that engine's own batteries now charges them from both. An Alternator does not push energy into a
-  battery beside it, which it charges as before.
+  spark, into whatever room its bank has, a reserve battery first. Before, a battery only gave energy. A bank that a turning
+  Alternator charges takes nothing from a wire until the Alternator stops, so nothing charges twice, and an Alternator pushes
+  no energy into a battery beside it, which it charges as before.
 - **All electricity in FE:** battery sizes, charge and charge rates, in goggles and Ponder, now read in Forge Energy (200 FE to
   the old spark): a Battery holds 40,000 FE, a Dry Cell 20,000 and a Large Battery 160,000, and rates are per tick instead of
   per second. Only the figures read differently; batteries hold, charge and drain as before. A spark now means only ignition.

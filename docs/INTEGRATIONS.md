@@ -83,7 +83,9 @@ is not set to reserve, and their generators can charge it, as fast as they send,
 other way: no mod can feed energy into an engine or the Alternator. Charging a battery from another mod has been tested only
 through the capability itself, not with a particular mod's cable. See "Checked how" for which mods were actually tried.
 
-A cable joined to both an Alternator and the batteries that Alternator charges fills them twice over for the same stress.
+A bank that a turning Alternator charges (one touching it, or one of its engine's) takes nothing from a wire, so that a cable
+cannot feed it the same Alternator's energy and charge it twice for one load. It takes energy again two seconds after the
+Alternator stops. Wires can still draw from it.
 
 ## Sound and shader mods
 

@@ -247,6 +247,9 @@ public class AlternatorBlockEntity extends KineticBlockEntity implements EngineM
 		boolean turning = getSpeed() != 0 && !isOverStressed();
 		List<BatteryBlockEntity> batteries = turning ? batteries() : List.of();
 		float budget = turning ? gearedSpeed() * CHARGE_PER_RPM * outputShare() : 0;
+		// A bank this alternator feeds takes nothing from a wire, full or not
+		for (BatteryBlockEntity battery : batteries)
+			battery.feedByAlternator();
 		boolean wanted = false;
 		for (BatteryBlockEntity battery : batteries)
 			if (!battery.isFull()) {

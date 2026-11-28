@@ -69,6 +69,10 @@ public class BatteryBlockEntity extends SmartBlockEntity implements IHaveGoggleI
 	private float rate;
 	private float lastCharge = -1;
 	private int lastSignal = -1;
+	/** The game time up to which a turning alternator counts as feeding this battery. Not saved: the alternator says it again at once. */
+	private long alternatorUntil = Long.MIN_VALUE;
+	/** Ticks that count lasts after the alternator's last tick: enough that a shaft flickering overstressed does not let a wire in. */
+	private static final int ALTERNATOR_HOLD = 40;
 
 	/** The last walk of this battery's bank, shared with the rest of the bank (see {@link BatteryBank#look}). */
 	@Nullable BatteryBank.Look look;
@@ -182,6 +186,17 @@ public class BatteryBlockEntity extends SmartBlockEntity implements IHaveGoggleI
 		return (float) BatteryChemistry.deliverable(charge, capacity(), cold, Tuning.batteryCold, tier().coldLoss());
 	}
 
+	/** Called by a turning alternator every tick for each battery it charges: see {@link #energyOutput}. */
+	public void feedByAlternator() {
+		if (level != null)
+			alternatorUntil = level.getGameTime() + ALTERNATOR_HOLD;
+	}
+
+	/** Whether a turning alternator is feeding this battery, or was within the last two seconds. */
+	public boolean fedByAlternator() {
+		return level != null && level.getGameTime() <= alternatorUntil;
+	}
+
 	/** Takes up to {@code sparks} of charge and returns how much was actually there to give. */
 	public float draw(float sparks) {
 		float drawn = Math.max(0, Math.min(deliverable(), sparks));
@@ -202,6 +217,8 @@ public class BatteryBlockEntity extends SmartBlockEntity implements IHaveGoggleI
 	/**
 	 * The Forge Energy this battery offers on every face, for other mods' wires: the whole bank's deliverable charge can be taken
 	 * out (a cold bank offers only what it can deliver), and the whole bank's room can be filled by another mod's generator.
+	 * A bank that a turning alternator feeds takes nothing from a wire: the wire could be carrying that alternator's own energy,
+	 * which would charge the bank twice for the same stress.
 	 */
 	public net.neoforged.neoforge.energy.IEnergyStorage energyOutput() {
 		return output;
@@ -213,6 +230,8 @@ public class BatteryBlockEntity extends SmartBlockEntity implements IHaveGoggleI
 			if (toReceive <= 0 || level == null || level.isClientSide)
 				return 0;
 			List<BatteryBlockEntity> bank = bank();
+			if (BatteryBank.fedByAlternator(bank))
+				return 0;
 			int in = Math.min(toReceive, BatteryEnergy.toEnergyNeeded(BatteryBank.room(bank)));
 			if (in > 0 && !simulate)
 				BatteryBank.fill(bank, (float) BatteryEnergy.toSparks(in));

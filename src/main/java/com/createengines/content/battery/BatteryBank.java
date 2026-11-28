@@ -108,6 +108,15 @@ public final class BatteryBank {
 		return total;
 	}
 
+	/** Whether a turning alternator feeds any member, and so the whole bank. */
+	public static boolean fedByAlternator(List<BatteryBlockEntity> bank) {
+		for (int i = 0, n = bank.size(); i < n; i++)
+			if (bank.get(i)
+				.fedByAlternator())
+				return true;
+		return false;
+	}
+
 	/** Sparks of room left across the members. */
 	public static float room(List<BatteryBlockEntity> bank) {
 		float total = 0;
