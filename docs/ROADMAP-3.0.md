@@ -1516,6 +1516,13 @@ each variant moves the quantity it says and no other, a property test for finite
 row, a GameTest for each rotor fitted, saved and reloaded, a `LegacyWorldGameTests` case with a 2.0 rotary, and `pitest` re-run
 since `engine/sim` changes.
 
+**Built 2026-11-28** (author: "start the new rotary stuff"). Author's answers that day: both the lightweight and the precision
+rotor are offered, and every rotor but the stock one gets the exhaust niche. First-pass figures the author has not approved: the
+lightweight rotor has the forged piston's inertia scale, the precision rotor all three of its scales, and the exhaust niche is
+15% more turbine and exchanger heat (`ROTOR_EXHAUST_ENERGY`). `RotorVariantTest` prints the Dynamometer table; the changelog in
+[LISTING.md](LISTING.md) sums it up. Apex seals wear on a precision rotor as on any other. Open: the figures, recipes and
+anything seen in game.
+
 ### Polluted intake air (author, 2026-11-23; opt-in)
 
 Suggested by SilverThorn on Discord ("pollution of the realms chunk pollution effecting engine air", marked "not needed but could
@@ -1611,6 +1618,11 @@ beyond the idea.
 - **Tests (new with the feature):** existing engines unchanged (`compat/behaviour.txt` and `compat/trajectories.txt`
   untouched), dyno figures shown to the author before any number is fixed, ripple measured for each balanced type against the
   Cast Flywheel, blueprint round trip, save and reload, and `pitest` re-run since `engine/sim` changes.
+
+**Built 2026-11-28, first part** (author's answers that day: new blocks, balanced versions later, and a light throw's weakness
+is flex plus wear). Lightweight and heavy-duty crank throws with their inertia and flex weights; the figures are a first pass
+the author has not approved (`CrankType`). **Still to build:** a lightweight throw wearing and breaking under load with the wear
+mode on, with its repair, damage look and readouts. Not seen in game.
 
 ### Look, sound and performance (was 2.4 Paint and Polish; merged into 2.3 by the author on 2026-11-23, then moved with the rest to 2.4 on 2026-11-24, and to 2.5 on 2026-11-25)
 

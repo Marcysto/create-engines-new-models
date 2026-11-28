@@ -1,0 +1,10 @@
+{
+  "type": "create:deploying",
+  "ingredients": [
+    {"item": "create_engines:crank_throw"},
+    {"item": "minecraft:iron_block"}
+  ],
+  "results": [
+    {"id": "create_engines:heavy_crank_throw"}
+  ]
+}

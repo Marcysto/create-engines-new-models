@@ -31,6 +31,35 @@ def crank_throw():
     write("crank_throw/block", textures, elements)
 
 
+def light_crank_throw():
+    """The standard throw pared down: bright slim webs round the pin, and only a short counterweight."""
+    textures = {"axis": AXIS, "end": AXIS_TOP, "web": IRON_BLOCK, "pin": IRON_BLOCK, "weight": IRON, "particle": IRON_BLOCK}
+    elements = [shaft((6, 0, 6), (10, 3.5, 10)), shaft((6, 12.5, 6), (10, 16, 10))]
+    for y0 in (3.5, 11):
+        elements.append(box((5.5, y0, 6.5), (10.5, y0 + 1.5, 15), "web"))
+        elements.append(box((4.5, y0, 3.5), (11.5, y0 + 1.5, 6.5), "weight"))
+    elements.append(box((6.5, 5, 10.5), (9.5, 11, 13.5), "pin"))
+    write("light_crank_throw/block", textures, elements)
+
+
+def heavy_crank_throw():
+    """The standard throw built up: thick dark webs and a counterweight as wide as the block allows."""
+    textures = {"axis": AXIS, "end": AXIS_TOP, "web": DARK, "pin": IRON_BLOCK, "weight": DARK, "particle": DARK}
+    elements = [shaft((6, 0, 6), (10, 3, 10)), shaft((6, 13, 6), (10, 16, 10))]
+    for y0 in (3, 10):
+        elements.append(box((3.5, y0, 6.5), (12.5, y0 + 3, 15), "web"))
+        elements.append(box((1, y0, 1), (15, y0 + 3, 6.5), "weight"))
+    elements.append(box((5.5, 6, 9.5), (10.5, 10, 14.5), "pin"))
+    write("heavy_crank_throw/block", textures, elements)
+
+
+def crank_throws():
+    """Every kind of crank throw."""
+    crank_throw()
+    light_crank_throw()
+    heavy_crank_throw()
+
+
 def camshaft():
     """A bearing on the cam line, in the crankshaft's pattern and smaller."""
     textures = {"axis": AXIS, "end": AXIS_TOP, "journal": IRON, "bearing": CASING, "strap": BRASS, "particle": AXIS}

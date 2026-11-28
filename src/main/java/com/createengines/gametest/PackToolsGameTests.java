@@ -281,7 +281,8 @@ public class PackToolsGameTests {
 			com.createengines.registry.CEItems.ROTOR, com.createengines.registry.CEItems.OIL_FILTER,
 			com.createengines.registry.CEItems.HIGH_COMPRESSION_PISTON, com.createengines.registry.CEItems.LOW_COMPRESSION_PISTON,
 			com.createengines.registry.CEItems.PISTON_RING, com.createengines.registry.CEItems.HIGH_COMPRESSION_ROTOR,
-			com.createengines.registry.CEItems.LOW_COMPRESSION_ROTOR))
+			com.createengines.registry.CEItems.LOW_COMPRESSION_ROTOR, com.createengines.registry.CEItems.LIGHTWEIGHT_ROTOR,
+			com.createengines.registry.CEItems.PRECISION_ROTOR))
 			if (com.createengines.client.compat.ViewerEntries.parts()
 				.stream()
 				.noneMatch(part -> part.part()

@@ -20,6 +20,8 @@ public final class PartTooltips {
 		new Note(CEItems.LOW_COMPRESSION_PISTON, "tooltip.part.low_compression_piston"),
 		new Note(CEItems.HIGH_COMPRESSION_ROTOR, "tooltip.part.high_compression_rotor"),
 		new Note(CEItems.LOW_COMPRESSION_ROTOR, "tooltip.part.low_compression_rotor"),
+		new Note(CEItems.LIGHTWEIGHT_ROTOR, "tooltip.part.lightweight_rotor"),
+		new Note(CEItems.PRECISION_ROTOR, "tooltip.part.precision_rotor"),
 		new Note(CEItems.PISTON_RING, "tooltip.part.piston_ring"));
 
 	private PartTooltips() {

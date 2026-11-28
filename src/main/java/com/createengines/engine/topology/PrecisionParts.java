@@ -31,6 +31,30 @@ public final class PrecisionParts {
 	private static final int RING_SHIFT = 6;
 	private static final int RING_MASK = 3 << RING_SHIFT;
 
+	/** A lightweight rotor. Like the compression rotors, outside {@link #ALL}. */
+	public static final int LIGHTWEIGHT_ROTOR = 256;
+	/** A precision rotor: the lightweight one finished, with less drag too. */
+	public static final int PRECISION_ROTOR = 512;
+
+	/** The part effect of a rotor that is not the stock one, or null for the stock rotor. */
+	public static PartEffects.@Nullable Part rotor(int parts) {
+		if (has(parts, LIGHTWEIGHT_ROTOR))
+			return PartEffects.Part.LIGHTWEIGHT_ROTOR;
+		return has(parts, PRECISION_ROTOR) ? PartEffects.Part.PRECISION_ROTOR : compression(parts);
+	}
+
+	/** The scale on what a turbo or heat exchanger gets from a chamber's exhaust: exactly 1 with the stock rotor. */
+	public static double rotorExhaustEnergy(int parts) {
+		return rotor(parts) == null ? 1 : Tuning.blend(CylinderSpec.ROTOR_EXHAUST_ENERGY, Tuning.precisionBonus);
+	}
+
+	/** Gives a rotary chamber what its rotor does beyond its {@link #rotarySpec}. */
+	public static void fitRotor(CylinderModel model, int parts) {
+		model.rotorEarlyLoss = rotorEarlyLoss(parts);
+		model.rotorBoostGain = rotorBoostGain(parts);
+		model.exhaustEnergy = rotorExhaustEnergy(parts);
+	}
+
 	/** These bits with {@code rings} piston rings in them. */
 	public static int withRings(int parts, int rings) {
 		return parts & ~RING_MASK | Math.clamp(rings, 0, CylinderSpec.MAX_RINGS) << RING_SHIFT;
@@ -91,9 +115,9 @@ public final class PrecisionParts {
 		return Integer.bitCount(parts & ALL);
 	}
 
-	/** The physical description of a rotary chamber built from these parts; only the injector applies to a rotor. */
+	/** The physical description of a rotary chamber built from these parts: its injector and its rotor. */
 	public static CylinderSpec rotarySpec(int parts) {
-		return CylinderSpec.buildRotary(has(parts, INJECTOR), compression(parts));
+		return CylinderSpec.buildRotary(has(parts, INJECTOR), rotor(parts));
 	}
 
 	/** The physical description of a cylinder built from these parts. */

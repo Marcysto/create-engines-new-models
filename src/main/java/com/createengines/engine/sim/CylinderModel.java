@@ -114,6 +114,8 @@ public final class CylinderModel implements Breather {
 	public double rotorEarlyLoss = 0;
 	/** A low compression rotor's gain per atmosphere of boost; 0 for every other cylinder. */
 	public double rotorBoostGain = 0;
+	/** A scale on the heat a turbo or heat exchanger gets from this exhaust; above 1 only for the rotors that are a choice. */
+	public double exhaustEnergy = 1;
 	/** A high compression piston's extra drag torque at a standstill (see {@link #crankDragAt}); 0 for every other cylinder. */
 	public double crankDrag = 0;
 	public FuelSupply fuelSupply = FuelSupply.NONE;
@@ -303,6 +305,7 @@ public final class CylinderModel implements Breather {
 		copy.lightingHeat = lightingHeat;
 		copy.rotorEarlyLoss = rotorEarlyLoss;
 		copy.rotorBoostGain = rotorBoostGain;
+		copy.exhaustEnergy = exhaustEnergy;
 		copy.crankDrag = crankDrag;
 		copy.intakeFactor = intakeFactor;
 		copy.fuelTrim = fuelTrim;
@@ -378,7 +381,7 @@ public final class CylinderModel implements Breather {
 	/** Heat this cylinder put into its exhaust during the last whole tick. */
 	@Override
 	public double exhaustHeatLastTick() {
-		return ports.exhaustHeatLastTick();
+		return ports.exhaustHeatLastTick() * exhaustEnergy;
 	}
 
 	// --- TorqueSource: what the crank asks of a cylinder ---

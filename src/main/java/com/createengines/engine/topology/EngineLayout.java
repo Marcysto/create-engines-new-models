@@ -5,6 +5,7 @@ import java.util.Set;
 
 import org.jetbrains.annotations.Nullable;
 
+import com.createengines.engine.sim.CrankType;
 import com.createengines.content.airflow.PortKind;
 import com.createengines.engine.sim.IntakeAir;
 import com.createengines.engine.sim.PortFlow;
@@ -93,7 +94,7 @@ public record EngineLayout(BlockPos primary, Axis axis, List<Segment> segments, 
 	 * @param throwAngle this block's own throw angle, as set on it
 	 * @param sense      +1 if this block turns the way the engine's first crank line does, -1 if gearing turns it the other way
 	 */
-	public record Segment(BlockPos pos, boolean isThrow, double throwAngle, int sense) {
+	public record Segment(BlockPos pos, boolean isThrow, double throwAngle, int sense, CrankType type) {
 	}
 
 	/**

@@ -35,7 +35,7 @@ Units and inertias. The simulation's numbers are converted to Create's here.
 |---|---|---|---|
 | `stressPerTorque` | `78.7` | 1.0 to 10000.0 | Stress Capacity (SU per RPM) produced by one unit of simulated engine torque. A crude single cylinder makes roughly 0.4 units at moderate speed. Calibrated so a tuned straight-12 on gasoline (about 60k SU at its best speed) is several times a Create steam engine (16k SU), which it costs far more to build and fuel. |
 | `journalInertia` | `0.15` | 0.0 to 100.0 | Rotational inertia of a crankshaft journal block. |
-| `throwInertia` | `0.2` | 0.0 to 100.0 | Rotational inertia of a crank throw block. |
+| `throwInertia` | `0.2` | 0.0 to 100.0 | Rotational inertia of a standard crank throw; a lightweight one has half of it, a heavy-duty one twice. |
 | `flywheelInertia` | `2.5` | 0.0 to 100.0 | Rotational inertia a Create Flywheel adds when coaxial with the crank. |
 | `castFlywheelInertia` | `1.6` | 0.0 to 100.0 | Rotational inertia a Cast Flywheel adds when coaxial with the crank. |
 | `dualMassPrimaryInertia` | `0.45` | 0.0 to 100.0 | Rotational inertia of a Dual-Mass Flywheel's primary mass, bolted to the crank. It sets rev response, spool and starter load, like any flywheel. |

@@ -237,6 +237,10 @@ Not released yet.
   engine made of an addon's sources read Coasting while running itself, and one with no cylinders at all read as failing to
   be built.
 - New example addon, `examples/opposed-piston-addon`: an opposed-piston two-stroke diesel between two geared crankshafts.
+- New, **Lightweight Crank Throw** (a Crank Throw on a Mechanical Saw) and **Heavy-Duty Crank Throw** (a block of iron deployed
+  on one). The lightweight one has half the inertia, so the engine picks up speed sooner, but counts as one and a half throws
+  towards torsional flex (free up to 5 on a line). The heavy-duty one has twice the inertia and counts as half (free up to
+  16). The Crank Throw is unchanged.
 - Changed behaviour, **breathing**: an engine now needs far fewer intake and exhaust openings. One opening for four heads
   breathes at about 99 percent (was 44), so a V8 with two of each makes virtually what one with eight of each does. One
   opening per head is 100 percent (was 90), one for two heads 99.99 (was 67), one for eight 90 (was 25). Openings that
@@ -279,6 +283,13 @@ Not released yet.
   8% more and low about 11% less. A rotor's charge runs too cool to light early on its own, so these two carry their boost trade
   directly on fuels that light early sooner than ethanol: with a blower, high makes about 4 to 6% less than a stock rotor and low
   about 5 to 9% more. High shows its loss as pre-ignition in the goggles. The stock rotor is unchanged.
+- New, **Lightweight Rotor** (a brass sheet deployed on a Rotor) and **Precision Rotor** (a Rotor, a precision mechanism and two
+  brass sheets). Both have 30% less inertia; the precision one also has 20% less standing drag and 30% less of the drag that grows
+  with speed. On one rotor with a precision injector on the Dynamometer, the precision rotor makes about 17% more peak power and
+  the lightweight one the same as stock. Unloaded from 96 to 192 RPM they take about 11% and 19% less time.
+- Every rotor but the stock one gives a turbo and an Exhaust Heat Exchanger 15% more from its exhaust, without heating the engine
+  more. This includes the compression rotors above. In the same measurement a turbo held at 256 RPM reaches about 14% more boost
+  with a lightweight or precision rotor.
 - New, **Piston Rings** (an iron sheet with a zinc nugget deployed on it): right-click a fitted piston with up to three. Each adds
   about 1.3% power, about 4% with all three. They work with the wear mode off and never wear. With the rod out, sneak with an empty
   hand to take them off one at a time; they come out with a seized piston, drop when the cylinder is broken and are destroyed with the

@@ -97,7 +97,7 @@ public final class CEConfig {
 			.defineInRange("stressPerTorque", 78.7, 1.0, 10000.0));
 		JOURNAL_INERTIA = value("calibration.journalInertia", builder.comment("Rotational inertia of a crankshaft journal block.")
 			.defineInRange("journalInertia", 0.15, 0.0, 100.0));
-		THROW_INERTIA = value("calibration.throwInertia", builder.comment("Rotational inertia of a crank throw block.")
+		THROW_INERTIA = value("calibration.throwInertia", builder.comment("Rotational inertia of a standard crank throw; a lightweight one has half of it, a heavy-duty one twice.")
 			.defineInRange("throwInertia", 0.2, 0.0, 100.0));
 		FLYWHEEL_INERTIA = value("calibration.flywheelInertia",
 			builder.comment("Rotational inertia a Create Flywheel adds when coaxial with the crank.")

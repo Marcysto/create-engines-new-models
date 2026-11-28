@@ -1,7 +1,7 @@
 """Precision parts, governor, tools and headphones."""
 
 from models.core import (
-    BLACK, BLUE, BRASS, BRASS_CASING, COIL_CAN, DARK, DISH, DOME, GLASS, IRON, IRON_BLOCK, QUARTZ, RED, box, write, write_item)
+    BLACK, BLUE, BRASS, BRASS_CASING, COIL_CAN, DARK, GLASS, IRON, IRON_BLOCK, QUARTZ, RED, box, write, write_item)
 from models.cylinder import glass_panels
 from models.head import assist_elements, coil_elements
 

@@ -6,7 +6,6 @@ import org.joml.Matrix4f;
 import com.createengines.client.render.ChamberVolume;
 import com.createengines.content.camshaft.CamLobeBlock;
 import com.createengines.content.camshaft.CamshaftBlockEntity;
-import com.createengines.content.crankshaft.CrankThrowBlock;
 import com.createengines.content.crankshaft.CrankshaftBlockEntity;
 import com.createengines.content.cylinder.CylinderBlock;
 import com.createengines.content.cylinder.CylinderBlockEntity;
@@ -81,9 +80,7 @@ public final class EnginePartRenderers {
 		protected void render(CrankshaftBlockEntity be, float renderTime, PoseStack ms, MultiBufferSource buffer,
 							  int light) {
 			BlockState state = be.getBlockState();
-			PartialModel model = state.getBlock() instanceof CrankThrowBlock ? CEPartialModels.CRANK_THROW
-				: CEPartialModels.CRANKSHAFT;
-			draw(model, state, EnginePoses.rotatingPart(state.getValue(BlockStateProperties.AXIS),
+			draw(CEPartialModels.crank(state), state, EnginePoses.rotatingPart(state.getValue(BlockStateProperties.AXIS),
 				EnginePoses.crankAngle(be, renderTime)), ms, buffer, light);
 		}
 	}
@@ -151,7 +148,7 @@ public final class EnginePartRenderers {
 			draw(CEPartialModels.ROTOR_ECCENTRIC, state, EnginePoses.rotatingPart(state.getValue(BlockStateProperties.AXIS),
 				EnginePoses.crankAngle(be, renderTime)), ms, buffer, light);
 			if (state.getValue(RotorHousingBlock.HAS_ROTOR))
-				draw(CEPartialModels.rotor(state.getValue(RotorHousingBlock.COMPRESSION)), state, EnginePoses.rotor(be, renderTime), ms,
+				draw(CEPartialModels.rotors()[CEPartialModels.rotorIndex(state)], state, EnginePoses.rotor(be, renderTime), ms,
 					buffer, light);
 			if (be.showsApexFailed())
 				draw(CEPartialModels.ROTOR_WRECK, state, EnginePoses.axisFrame(state.getValue(BlockStateProperties.AXIS)), ms,

@@ -3,7 +3,7 @@ package com.createengines.content.rotor;
 import java.util.function.Consumer;
 
 import com.createengines.content.EnginePoses;
-import com.createengines.content.PartCompression;
+
 import com.createengines.content.StructureCulling;
 import com.createengines.registry.CEPartialModels;
 
@@ -27,7 +27,7 @@ public class RotorHousingVisual extends AbstractBlockEntityVisual<RotorHousingBl
 	implements SimpleDynamicVisual {
 
 	private final TransformedInstance eccentric;
-	/** One instance for each kind of rotor, by compression; only the fitted one shows. */
+	/** One instance for each kind of rotor; only the fitted one shows. */
 	private final TransformedInstance[] rotors;
 	/** The wear mode's: the seals sprung out of a housing whose set has failed. Hidden unless it has. */
 	private final TransformedInstance wreck;
@@ -39,10 +39,10 @@ public class RotorHousingVisual extends AbstractBlockEntityVisual<RotorHousingBl
 		axis = blockState.getValue(BlockStateProperties.AXIS);
 		eccentric = instancerProvider().instancer(InstanceTypes.TRANSFORMED, Models.partial(CEPartialModels.ROTOR_ECCENTRIC))
 			.createInstance();
-		rotors = new TransformedInstance[PartCompression.values().length];
-		for (PartCompression compression : PartCompression.values())
-			rotors[compression.ordinal()] = instancerProvider()
-				.instancer(InstanceTypes.TRANSFORMED, Models.partial(CEPartialModels.rotor(compression)))
+		rotors = new TransformedInstance[CEPartialModels.rotors().length];
+		for (int i = 0; i < rotors.length; i++)
+			rotors[i] = instancerProvider()
+				.instancer(InstanceTypes.TRANSFORMED, Models.partial(CEPartialModels.rotors()[i]))
 				.createInstance();
 		wreck = instancerProvider().instancer(InstanceTypes.TRANSFORMED, Models.partial(CEPartialModels.ROTOR_WRECK))
 			.createInstance();
@@ -82,9 +82,7 @@ public class RotorHousingVisual extends AbstractBlockEntityVisual<RotorHousingBl
 		// A rotor is only there if one has been fitted
 		boolean fitted = blockEntity.getBlockState()
 			.getValue(RotorHousingBlock.HAS_ROTOR);
-		int which = blockEntity.getBlockState()
-			.getValue(RotorHousingBlock.COMPRESSION)
-			.ordinal();
+		int which = CEPartialModels.rotorIndex(blockEntity.getBlockState());
 		for (int i = 0; i < rotors.length; i++) {
 			rotors[i].setVisible(fitted && i == which);
 			rotors[i].setIdentityTransform()

@@ -110,3 +110,6 @@ def rotor_housing():
         stock = rotor_elements(y0, y1)
         write("rotor_housing/high_compression_rotor" + suffix, dict(ROTOR_TEXTURES, high=RED), stock + rotor_domes(y1 - y0))
         write("rotor_housing/low_compression_rotor" + suffix, dict(ROTOR_TEXTURES, low=BLUE), stock + rotor_dishes(y1 - y0))
+        # The two lighter rotors are marked by their apex seals: pale on the lightweight rotor, brass on the precision one
+        write("rotor_housing/lightweight_rotor" + suffix, dict(ROTOR_TEXTURES, seal=IRON_BLOCK), stock)
+        write("rotor_housing/precision_rotor" + suffix, dict(ROTOR_TEXTURES, seal=BRASS), stock)

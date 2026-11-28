@@ -424,8 +424,12 @@ public final class CELang {
 		raw("goggles.rotor.low", "Low-compression rotor: less power without boost, more room for boost on gasoline");
 		raw("tooltip.part.high_compression_piston", "Hard to crank, strong at high speed. Boosted gasoline lights early sooner");
 		raw("tooltip.part.low_compression_piston", "Less power without boost. Gasoline takes far more boost");
-		raw("tooltip.part.high_compression_rotor", "More power without boost. Boosted gasoline lights early sooner");
-		raw("tooltip.part.low_compression_rotor", "Less power without boost. Gasoline takes far more boost");
+		raw("tooltip.part.high_compression_rotor", "More power without boost. Boosted gasoline lights early sooner. Feeds a turbo or heat exchanger more");
+		raw("tooltip.part.low_compression_rotor", "Less power without boost. Gasoline takes far more boost. Feeds a turbo or heat exchanger more");
+		raw("goggles.rotor.lightweight", "Lightweight rotor: picks up speed sooner");
+		raw("goggles.rotor.precision", "Precision rotor: lighter, with less drag");
+		raw("tooltip.part.lightweight_rotor", "Picks up speed sooner. Feeds a turbo or heat exchanger more");
+		raw("tooltip.part.precision_rotor", "Lighter, with less drag. Feeds a turbo or heat exchanger more");
 		raw("tooltip.part.piston_ring", "Goes on a fitted piston, up to %1$s. Each adds a little power, and none wears");
 
 		raw("goggles.radiator", "Radiator");
@@ -697,7 +701,7 @@ public final class CELang {
 		raw("goggles.pilot_lit", "A pilot shot is lighting the charge");
 		raw("goggles.flex", "Torsional flex: -%1$s%% of rating (%2$s throws)");
 		raw("goggles.flex.hint",
-			"A long crank twists under load. Past %1$s throws on one unbroken crankshaft it costs rating. A vee or a flat puts two cylinders on a throw, and cranks geared together one to one are separate lines");
+			"A long crank twists under load. Past %1$s throws on one unbroken crankshaft it costs rating. A vee or a flat puts two cylinders on a throw, and cranks geared together one to one are separate lines. A lightweight throw counts as one and a half, a heavy-duty one as half");
 
 		raw("goggles.battery", "Battery");
 		raw("goggles.battery.charge", "Charge: %1$s%%");
