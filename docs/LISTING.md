@@ -331,6 +331,7 @@ Not released yet.
   recordings could clip when played back. Those recordings were made again, a little lower at their sharpest moments.
 - Sound, **dry bearings** no longer shriek: the loop that plays while an engine is short of oil is now a quieter, lower grind
   with a short rough chirp on each turn, in place of a high squeal that never let up. It plays at the same times and range.
+- Sound, **intake roar** turned down by about 5 dB at every speed and load. It swells and quickens as before.
 - Fixed a small gap between a turbocharger's side and an exhaust outlet or pipe joined to it: a joined side now has a port
   flange.
 - New server setting, `balance.heatPerFuel` (1 by default, 0 to 10): scales the heat that burning fuel puts into an engine's
