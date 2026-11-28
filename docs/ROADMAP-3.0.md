@@ -1406,6 +1406,13 @@ library Pym, and carries the tiny ones as items, between dimensions too. This is
   those of the build, and how thrust and mass scale is Pocket Sized's design. Anything else changes existing behaviour.
 - **Claim:** while it is alpha, say "tested with 0.32.0", not "supported", and name the versions.
 
+**Progress (2026-11-28).** Steps 2 and 3 were started. The 1.3.3 row is not green ([COMPAT.md](COMPAT.md)). Pym's source shows
+that moving a structure to another plot rewrites only each block entity's own position. `PocketPlaceGameTests` moves a running
+one-cylinder engine that way, with and without a new engine built where it was: it runs, and the crankshaft positions its blocks send clients are the new
+place. The test leaves out Create's own saved rotation links: kept, even a plain Create motor and shafts stayed disconnected,
+and the engine's primary crankshaft was destroyed. Whether Pocket Sized meets that has not been tried. Pocket Sized itself has
+not been loaded, and the test covers none of banks, turbos, batteries beyond the test engine, wear, paint or a dimension change.
+
 **Order:** (1) the Petrochem row and lubricant decision, small and independent. (2) Aeronautics 1.3.3 on NeoForge 21.1.247 in a
 private copy, turning its own row green. (3) The Pocket Sized row: the pocket-and-place GameTests if its API can drive them
 (`Detached`; not yet checked), otherwise a hands-on list for the author. (4) Look and listen, then fix what that shows.
