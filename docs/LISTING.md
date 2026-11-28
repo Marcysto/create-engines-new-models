@@ -308,9 +308,10 @@ Not released yet.
   have less top, and a rotary has far less noise in it.
   This changes how existing engines sound.
 - Sound, **revving is heard as pitch**: the exhaust and its rumble now rise as an engine revs and fall as it slows or
-  stalls, where before the same sound only came faster. Past 256 RPM, where a pack or setting allows it, they rise more
-  gently, and a crossplane V8 only once it has opened up. At 256 RPM the voice is where it was; slower engines, idles
-  included, now sound deeper, and faster ones higher. This changes how existing engines sound.
+  stalls, where before the same sound only came faster. The rise is measured against the fastest your shafts may turn
+  (Create's speed limit and the mod's RPM scale), so 64 to 256 RPM sounds the same rise as 512 to 2048 with the limit
+  raised to match. At that limit the voice is where it was; slower engines, idles included, now sound deeper. This
+  changes how existing engines sound.
 - Sound, **slow engines no longer fall silent between firings**: you now hear the other strokes of the cycle, a quiet
   steady bed of gas, bearings and gears, and a longer tail on each firing. Engines firing often are as before. This
   changes how existing engines sound.

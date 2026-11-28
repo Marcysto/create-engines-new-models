@@ -744,6 +744,12 @@ and regular rattles are what made the first takes sound like a cartoon (`Failure
     before), which may be heard as a whine. Nobody has judged it by ear, in a render or in game; the sound bench and
     soak have not been run on it.
   - Tests: `NoteRevTest`; the earlier note tests as they were, none changed.
+  - *Measured against the limit (2026-11-28).* The author asked for the rise to follow Create's speed limit and
+    `balance.rpmScale`. It is now 4 semitones for each doubling from a quarter of the fastest the shaft may turn
+    (`OutputGearing.shaftLimit`) up to it, where the voice is as tuned, so 64 to 256 and 512 to 2048 are one rise. The
+    separate rise past 256, the uneven banks' late take-up and the boom and thump staying past 256 are gone. The author
+    also asked for a plainer rise: not done, as 5 semitones or more per doubling leaves a muffled slow four silent for
+    one 20 ms window (`NoteContinuityTest`). Not heard in game.
 - **Never choppy, never clipping (2026-11-28).** The author's rule; the audit, its targets and what is still open are in
   [SOUND-FIT.md](SOUND-FIT.md).
   - *The other strokes* (`NoteStrokes`): exhaust, intake and compression, tables over the cycle made from the firing

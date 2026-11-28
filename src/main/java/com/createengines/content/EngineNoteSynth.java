@@ -263,16 +263,19 @@ public final class EngineNoteSynth {
 		flow.sized(size);
 		for (int o = 0; o < MOST_OUTLETS; o++) {
 			pipes[o].tune(PIPE_HZ * pitch(size, voice.pipe(o)) * OUTLET_DETUNE[o]);
-			booms[o].tune(boomNote(voice.pipe(o)) * OUTLET_DETUNE[o] * deep());
+			booms[o].tune(boomNote(voice.pipe(o)) * OUTLET_DETUNE[o] * revved);
 		}
 	}
 
 	/** Where the revs have the voice ({@link NoteRev}). */
 	private float revved = 1;
 
-	/** The boom and the thump follow the revs only up to the usual limit: past it they stay, as the engine's weight. */
-	private float deep() {
-		return Math.min(1, revved);
+	/** The fastest the shaft may turn, which the rise in pitch is measured against. */
+	private volatile float topRpm = NoteRev.USUAL_TOP;
+
+	/** Tells the note the fastest this world lets the shaft turn ({@link NoteRev}). */
+	public void setTopRpm(float rpm) {
+		topRpm = rpm;
 	}
 
 	/** Where an outlet's pipe rings now, in hertz. */
@@ -287,7 +290,7 @@ public final class EngineNoteSynth {
 		revved = times;
 		for (int o = 0; o < MOST_OUTLETS; o++) {
 			pipes[o].bend(times);
-			booms[o].tune(boomNote(tunedVoice.pipe(o)) * OUTLET_DETUNE[o] * deep());
+			booms[o].tune(boomNote(tunedVoice.pipe(o)) * OUTLET_DETUNE[o] * revved);
 		}
 		openBody.bend(times);
 		shutBody.bend(times);
@@ -662,8 +665,7 @@ public final class EngineNoteSynth {
 	private float boomShare;
 
 	private void refreshSlow() {
-		rev(NoteRev.of(rpm,
-			timbre.burbles() ? Math.max(NoteRev.FULL_RPM, NoteOpening.openedBy(angles.length)) : NoteRev.FULL_RPM));
+		rev(NoteRev.of(rpm, topRpm));
 		float eventsPerSecond = angles.length * rpm / 120f;
 		firingsASecond = eventsPerSecond;
 		float stretch = Math.clamp(RINGS_ON_BELOW / (eventsPerSecond + 0.01f), 1f, MOST_STRETCH);
@@ -813,7 +815,7 @@ public final class EngineNoteSynth {
 			// A long run takes it lower, a stub higher
 			float run = (float) Math.sqrt(pipeTone(p.voice().pipe(firingOutlet)));
 			under.thump((0.92f + 0.16f * (cylinderGain(index) - 0.88f) / 0.24f) * (1.22f - 0.44f * p.size) * run
-				* deep());
+				* revved);
 			// A small, hot cylinder cracks harder than a big, cool one, and the grains by size crack higher
 			float crack = strength * (CRACK_FLOOR + (1 - CRACK_FLOOR) * p.sharpness) * (0.7f + 0.3f * Math.min(1f, p.load)) * burn;
 			crackTake = nextTake(crackTake, unitNoise());

@@ -28,6 +28,12 @@ public final class OutputGearing {
 		return Math.min(setting, Math.max(1, createMax / KEPT_RPM));
 	}
 
+	/** The fastest an engine's shaft may turn, RPM, with {@code setting} as {@code balance.rpmScale}. */
+	public static double shaftLimit(double setting, double createMax) {
+		double scale = scale(setting, createMax);
+		return engineLimit(scale, createMax) * scale;
+	}
+
 	/** The fastest the engine itself may turn, RPM, so that its shaft stays within Create's limit. */
 	public static double engineLimit(double scale, double createMax) {
 		// Slowed down, the engine keeps the limit it has at 1, so it runs as it does there
