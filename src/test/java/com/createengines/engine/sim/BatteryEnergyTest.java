@@ -25,6 +25,17 @@ class BatteryEnergyTest {
 	}
 
 	@Test
+	void chargeIsShownAsWholeGroupedEnergy() {
+		assertEquals("40,000", BatteryEnergy.shown(200));
+		assertEquals("160,000", BatteryEnergy.shown(800));
+		assertEquals("100", BatteryEnergy.shown(0.5));
+		// A float sum a hair under a full battery still reads as full
+		assertEquals("40,000", BatteryEnergy.shown(199.99999f));
+		assertEquals("0", BatteryEnergy.shown(-1));
+		assertEquals("0", BatteryEnergy.shown(Double.NaN));
+	}
+
+	@Test
 	void hostileValuesGiveNothingAndNeverOverflow() {
 		assertEquals(0, BatteryEnergy.toEnergy(-5));
 		assertEquals(0, BatteryEnergy.toEnergy(Double.NaN));

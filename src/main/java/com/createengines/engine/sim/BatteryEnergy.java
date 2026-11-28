@@ -27,6 +27,14 @@ public final class BatteryEnergy {
 		return (int) Math.min(Integer.MAX_VALUE, Math.ceil(Math.max(0, sparks) * FE_PER_SPARK));
 	}
 
+	/**
+	 * {@code sparks} of charge, or of charge a tick, as the FE figure a player reads: the nearest whole number, its thousands
+	 * grouped. Charge is counted in sparks inside the mod and shown in FE everywhere.
+	 */
+	public static String shown(double sparks) {
+		return String.format(java.util.Locale.ROOT, "%,d", Math.round(Math.max(0, sparks) * FE_PER_SPARK));
+	}
+
 	/** The sparks that {@code energy} FE is worth. */
 	public static double toSparks(int energy) {
 		return Math.max(0, energy) / (double) FE_PER_SPARK;

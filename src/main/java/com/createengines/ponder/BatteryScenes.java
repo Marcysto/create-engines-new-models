@@ -51,7 +51,7 @@ public final class BatteryScenes {
 		scene.overlay()
 			.showText(110)
 			.attachKeyFrame()
-			.text("The Battery holds 200 sparks. Two other sizes sit beside it: the small Dry Cell and the big Large Battery. All three work the same way and look after the same plugs and starters.")
+			.text("The Battery holds 40,000 FE. Two other sizes sit beside it: the small Dry Cell and the big Large Battery. All three work the same way and look after the same plugs and starters.")
 			.pointAt(util.vector()
 				.topOf(1, 2, 3))
 			.placeNearTarget();
@@ -67,7 +67,7 @@ public final class BatteryScenes {
 		scene.overlay()
 			.showText(130)
 			.attachKeyFrame()
-			.text("A Dry Cell holds 100 sparks, half a Battery, but the cold does not touch it. Put it outdoors in a snowy biome, or away from any heat, and it still gives everything it holds.")
+			.text("A Dry Cell holds 20,000 FE, half a Battery, but the cold does not touch it. Put it outdoors in a snowy biome, or away from any heat, and it still gives everything it holds.")
 			.pointAt(util.vector()
 				.topOf(0, 2, 3))
 			.placeNearTarget();
@@ -83,7 +83,7 @@ public final class BatteryScenes {
 		scene.overlay()
 			.showText(150)
 			.attachKeyFrame()
-			.text("A Large Battery holds 800 sparks, four Batteries in one block, the bank for a big engine with several starters and plugs. In the deepest cold it can give up only a quarter of it, so keep it somewhere warm.")
+			.text("A Large Battery holds 160,000 FE, four Batteries in one block, the bank for a big engine with several starters and plugs. In the deepest cold it can give up only a quarter of it, so keep it somewhere warm.")
 			.pointAt(util.vector()
 				.topOf(1, 2, 4))
 			.placeNearTarget();
@@ -173,7 +173,7 @@ public final class BatteryScenes {
 			.showText(150)
 			.attachKeyFrame()
 			.colored(PonderPalette.GREEN)
-			.text("An Injector Assist, right-clicked onto a head that has an injector, spends half a spark on every shot to atomise the fuel finer: it lights sooner, burns faster and the injector can pass half again as much at its limit. Take it off before the injector.")
+			.text("An Injector Assist, right-clicked onto a head that has an injector, spends 100 FE on every shot to atomise the fuel finer: it lights sooner, burns faster and the injector can pass half again as much at its limit. Take it off before the injector.")
 			.pointAt(util.vector()
 				.topOf(head))
 			.placeNearTarget();
@@ -186,7 +186,7 @@ public final class BatteryScenes {
 			.showText(150)
 			.attachKeyFrame()
 			.colored(PonderPalette.BLUE)
-			.text("An Ignition Coil sits on the Spark Plug of a head or a Rotor Housing and spends half a spark more on each spark that has fuel to light. The hotter spark lights a leaner mixture, burns the charge a little faster and burns through soot that would foul a plain plug.")
+			.text("An Ignition Coil sits on the Spark Plug of a head or a Rotor Housing and spends 100 FE more on each spark that has fuel to light. The hotter spark lights a leaner mixture, burns the charge a little faster and burns through soot that would foul a plain plug.")
 			.pointAt(util.vector()
 				.topOf(head))
 			.placeNearTarget();

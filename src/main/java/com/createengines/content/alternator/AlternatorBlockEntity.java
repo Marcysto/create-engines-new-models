@@ -14,6 +14,7 @@ import com.createengines.content.battery.BatteryBank;
 import com.createengines.content.battery.BatteryBlockEntity;
 import com.createengines.content.crankshaft.CrankshaftBlockEntity;
 import com.createengines.engine.GhostRotation;
+import com.createengines.engine.sim.BatteryEnergy;
 import com.createengines.engine.sim.ChargeRate;
 import com.simibubi.create.foundation.blockEntity.behaviour.BehaviourType;
 import com.simibubi.create.foundation.blockEntity.behaviour.BlockEntityBehaviour;
@@ -410,7 +411,7 @@ public class AlternatorBlockEntity extends KineticBlockEntity implements EngineM
 			GoggleLines.add(CELang.translate("goggles.alternator.limited", allowed)
 				.style(ChatFormatting.GRAY), tooltip, 1);
 		if (charging && chargeRate > 0)
-			GoggleLines.add(CELang.translate("goggles.alternator.rate", String.format(java.util.Locale.ROOT, "%.1f", chargeRate * 20))
+			GoggleLines.add(CELang.translate("goggles.alternator.rate", BatteryEnergy.shown(chargeRate))
 				.style(ChatFormatting.DARK_GREEN), tooltip, 1);
 		if (fellows > 1 && fellowRate > 0)
 			GoggleLines.add(CELang.translate("goggles.alternator.fellows", fellows, Math.round(chargeRate / fellowRate * 100))
