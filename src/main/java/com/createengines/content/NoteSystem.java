@@ -118,9 +118,9 @@ final class NoteSystem {
 	/** What a dense engine leaves of the roar ({@link NoteDense#roar}). */
 	private float kept = 1;
 
-	/** Takes up how dense the engine is, 0 to 1. */
-	void dense(float share) {
-		kept = NoteDense.roar(share);
+	/** Takes up how much of the hiss is being taken out, 0 to 1. */
+	void hush(float hush) {
+		kept = NoteDense.roar(hush);
 	}
 
 	/** Sets how the roar behaves for firings coming this often. It falls by about the same from one to the next. */

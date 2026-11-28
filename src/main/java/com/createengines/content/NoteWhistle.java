@@ -10,7 +10,7 @@ package com.createengines.content;
 final class NoteWhistle {
 
 	/** The most of the sound's power one harmonic may keep. */
-	static final float MOST = 0.12f;
+	static final float MOST = 0.11f;
 	/** The harmonics of the firing rate that are followed: the first is the note itself. */
 	private static final int FIRST = 2;
 	private static final int LAST = 8;

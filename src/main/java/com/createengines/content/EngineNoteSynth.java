@@ -601,7 +601,8 @@ public final class EngineNoteSynth {
 		boolean breathing = !flow.isStill();
 		if (breathing)
 			flow.advance();
-		float breath = timbre.flow() * flowShare;
+		// Uneven banks keep their rush: it is much of what keeps a revving crossplane V8 from being mostly bass
+		float breath = timbre.flow() * flowShare * (timbre.burbles() ? 1 : dense.flow());
 		// Each outlet's grains and rush of gas go through its own pipe
 		for (int o = 0; o < outlets; o++) {
 			float boom = booms[o].isStill() ? 0 : booms[o].next();
@@ -683,8 +684,8 @@ public final class EngineNoteSynth {
 		dense.follow(eventsPerSecond, load);
 		openBody.flatten(dense.share());
 		shutBody.flatten(dense.share());
-		openSystem.dense(dense.share());
-		shutSystem.dense(dense.share());
+		openSystem.hush(dense.hush());
+		shutSystem.hush(dense.hush());
 		openSystem.pace(eventsPerSecond);
 		shutSystem.pace(eventsPerSecond);
 		float rate = eventsPerSecond * eventsPerSecond;

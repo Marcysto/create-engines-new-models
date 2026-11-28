@@ -72,7 +72,9 @@ class NoteDenseTest {
 	@Test
 	void anEngineThatIsNotDenseIsLeftExactlyAsItWas() {
 		NoteDense dense = new NoteDense();
-		dense.follow(NoteDense.FROM, 1);
+		dense.follow(NoteDense.HUSH_FROM, 1);
+		assertEquals(0, dense.hush());
+		assertEquals(1, dense.flow());
 		assertEquals(0, dense.share());
 		assertEquals(1, dense.lift());
 		assertEquals(1, dense.steady());
@@ -93,6 +95,22 @@ class NoteDenseTest {
 			before = share;
 		}
 		assertEquals(1, before);
+	}
+
+	@Test
+	void theHissGoesBeforeTheRestBeginsAndStaysGone() {
+		float before = 0;
+		for (float rate = 0; rate <= 600; rate++) {
+			float hush = NoteDense.hush(rate);
+			assertTrue(hush >= before && hush <= 1 && hush >= NoteDense.share(rate), "at " + rate);
+			before = hush;
+		}
+		assertEquals(1, NoteDense.hush(NoteDense.HUSH_BY));
+		// A four at 2048 RPM, which the author heard as airy
+		NoteDense four = new NoteDense();
+		four.follow(4 * 2048 / 120f, 1);
+		assertTrue(four.steady() < 0.35f && four.flow() < 0.4f && NoteDense.roar(four.hush()) < 0.35f,
+			four.steady() + " " + four.flow() + " " + four.hush());
 	}
 
 	@Test

@@ -767,8 +767,13 @@ and regular rattles are what made the first takes sound like a cartoon (`Failure
     sounded distorted or broken to the author. There is little room left under the clip, so dense engines are only a
     little louder.
   - *Cost:* a 24 at 2048 RPM went from about 200 to 300 ns a sample in a quick offline timing.
-  - *Left:* a single and a V-twin never fire often enough to count as dense, so they are as airy at high revs as before
-    (69% and 37% at 2048 RPM).
+  - *A four was airy too* (the author, the same day). The hiss now goes sooner than the rest begins, from 28 firings a
+    second and fully by 90 (a four at 2048 RPM fires 68): the random variation, a share of the roar, and 0.7 of the rush of
+    gas down the pipes. Uneven banks keep their rush, or a revving crossplane V8 turned mostly bass. The author picked
+    this from clips; with all the gas gone the top speed sounded low-passed. The harmonic trim went from 0.12 to 0.11.
+    Strongest tone now: 8 cylinders 28%, 12 19%, 16 19%, 24 16%. This supersedes the 36 and the figures above for it.
+  - *Left:* a single never fires often enough for any of this, and a V-twin barely does, so they are about as airy at
+    high revs as before.
   - The author judged offline renders of the steadied note; the whistle trim was committed on their say after the clips
     were sent. None of it has been heard in game, and the sound bench and soak have not been run on it. It changes how
     existing builds sound: a release exception to record for 2.5.0, asked for by the author.
