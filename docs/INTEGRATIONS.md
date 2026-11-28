@@ -76,8 +76,14 @@ without it. The overlay is Jade's, so WTHIT and The One Probe are not covered: t
 The **Alternator** already makes Forge Energy (FE): it fills a small buffer from its shaft, offers it on every face and pushes it
 into any neighbour that takes it. The shaft only feels stress while energy is really being drawn. That is the whole integration:
 any mod's energy block, cable or machine that offers the NeoForge energy capability takes it, with no code of ours. The rate is
-the `alternatorEnergy` setting (FE per RPM per tick). Nothing goes the other way: no other mod can feed energy into an engine
-or the Alternator. See "Checked how" for which mods were actually tried.
+the `alternatorEnergy` setting (FE per RPM per tick). The Alternator pushes nothing into a **Battery**, which it charges itself.
+
+A **Battery** offers the same capability both ways, at 200 FE to the spark: other mods' wires can draw its bank's charge that
+is not set to reserve, and their generators can charge it, as fast as they send, until the bank is full. Nothing else goes the
+other way: no mod can feed energy into an engine or the Alternator. Charging a battery from another mod has been tested only
+through the capability itself, not with a particular mod's cable. See "Checked how" for which mods were actually tried.
+
+A cable joined to both an Alternator and the batteries that Alternator charges fills them twice over for the same stress.
 
 ## Sound and shader mods
 

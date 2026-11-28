@@ -14,6 +14,17 @@ class BatteryEnergyTest {
 	}
 
 	@Test
+	void fillingRoomRoundsUpSoThatABatteryCanBeFilled() {
+		assertEquals(200, BatteryEnergy.toEnergyNeeded(1));
+		assertEquals(1, BatteryEnergy.toEnergyNeeded(0.001));
+		assertEquals(101, BatteryEnergy.toEnergyNeeded(0.501));
+		assertEquals(0, BatteryEnergy.toEnergyNeeded(0));
+		assertEquals(0, BatteryEnergy.toEnergyNeeded(-5));
+		assertEquals(0, BatteryEnergy.toEnergyNeeded(Double.NaN));
+		assertEquals(Integer.MAX_VALUE, BatteryEnergy.toEnergyNeeded(Double.POSITIVE_INFINITY));
+	}
+
+	@Test
 	void hostileValuesGiveNothingAndNeverOverflow() {
 		assertEquals(0, BatteryEnergy.toEnergy(-5));
 		assertEquals(0, BatteryEnergy.toEnergy(Double.NaN));

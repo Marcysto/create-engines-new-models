@@ -200,8 +200,8 @@ public class BatteryBlockEntity extends SmartBlockEntity implements IHaveGoggleI
 	}
 
 	/**
-	 * The Forge Energy this battery offers on every face, for other mods' wires: the whole bank's deliverable charge, take only.
-	 * Nothing can be put in, so no other mod's generator can charge a battery, and a cold bank offers only what it can deliver.
+	 * The Forge Energy this battery offers on every face, for other mods' wires: the whole bank's deliverable charge can be taken
+	 * out (a cold bank offers only what it can deliver), and the whole bank's room can be filled by another mod's generator.
 	 */
 	public net.neoforged.neoforge.energy.IEnergyStorage energyOutput() {
 		return output;
@@ -210,7 +210,13 @@ public class BatteryBlockEntity extends SmartBlockEntity implements IHaveGoggleI
 	private final net.neoforged.neoforge.energy.IEnergyStorage output = new net.neoforged.neoforge.energy.IEnergyStorage() {
 		@Override
 		public int receiveEnergy(int toReceive, boolean simulate) {
-			return 0;
+			if (toReceive <= 0 || level == null || level.isClientSide)
+				return 0;
+			List<BatteryBlockEntity> bank = bank();
+			int in = Math.min(toReceive, BatteryEnergy.toEnergyNeeded(BatteryBank.room(bank)));
+			if (in > 0 && !simulate)
+				BatteryBank.fill(bank, (float) BatteryEnergy.toSparks(in));
+			return in;
 		}
 
 		@Override
@@ -242,7 +248,7 @@ public class BatteryBlockEntity extends SmartBlockEntity implements IHaveGoggleI
 
 		@Override
 		public boolean canReceive() {
-			return false;
+			return true;
 		}
 	};
 

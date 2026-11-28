@@ -108,7 +108,7 @@ and valves yourself, pipe in air and fuel, and the engine you built fires in ord
   so the exhaust can make steam for Create steam engines
 - **Other mods' fuels work:** anything tagged `c:diesel`, `c:gasoline`, `c:ethanol`, `c:kerosene`, `c:methanol`, `c:naphtha` or `c:plantoil`, or given an entry
   in the fuel data map
-- Starters, batteries and alternators, with Forge Energy output
+- Starters, batteries and alternators, with Forge Energy output, and batteries other mods' generators can charge
 
 ## 🚀 Make it powerful
 
@@ -230,6 +230,10 @@ that changes how an existing engine behaves says so in its changelog. More on
 
 Not released yet.
 
+- Changed behaviour, **batteries take Forge Energy**: another mod's generator or cable can now charge a battery, 200 FE to the
+  spark, into whatever room its bank has, a reserve battery first. Before, a battery only gave energy. A cable that reaches
+  both an Alternator and that engine's own batteries now charges them from both. An Alternator does not push energy into a
+  battery beside it, which it charges as before.
 - New, for addons (API 1.4): a `TorqueSource` can offer a copy of itself to the dynamometer (`ratingCopy`, `ratingState`), so an
   engine type of an addon's own adds stress capacity, which until now only the mod's cylinders did. An addon source that does
   not override them is rated as before: not at all.

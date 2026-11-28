@@ -328,7 +328,8 @@ public class AlternatorBlockEntity extends KineticBlockEntity implements EngineM
 			if (output.energy <= 0)
 				break;
 			BlockPos at = worldPosition.relative(direction);
-			if (!level.isLoaded(at))
+			// A battery is charged in sparks (see tick): pushing energy into it as well would charge it twice for the same stress
+			if (!level.isLoaded(at) || level.getBlockEntity(at) instanceof BatteryBlockEntity)
 				continue;
 			IEnergyStorage neighbour = level.getCapability(Capabilities.EnergyStorage.BLOCK, at, direction.getOpposite());
 			if (neighbour == null || !neighbour.canReceive())

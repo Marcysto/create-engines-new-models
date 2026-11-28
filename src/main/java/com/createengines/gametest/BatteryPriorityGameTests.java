@@ -132,6 +132,38 @@ public class BatteryPriorityGameTests {
 	}
 
 	@GameTest(template = "empty", batch = BATCH)
+	public static void anotherModsWireChargesTheWholeBank(GameTestHelper helper) {
+		BatteryBlockEntity a = place(helper, A, 0);
+		BatteryBlockEntity b = place(helper, B, 0);
+		IEnergyStorage wire = a.energyOutput();
+		helper.assertTrue(wire.canReceive(), "A battery takes energy");
+		int offered = wire.receiveEnergy(BatteryEnergy.toEnergy(100), true);
+		helper.assertTrue(offered == BatteryEnergy.toEnergy(100) && near(a.charge() + b.charge(), 0),
+			"Asking puts nothing in: " + offered + ", " + (a.charge() + b.charge()));
+		int in = wire.receiveEnergy(BatteryEnergy.toEnergy(100), false);
+		helper.assertTrue(in == BatteryEnergy.toEnergy(100) && near(a.charge(), 50) && near(b.charge(), 50),
+			"100 sparks' worth is shared by the bank: " + in + ", " + a.charge() + ", " + b.charge());
+		float room = a.room() + b.room();
+		in = wire.receiveEnergy(Integer.MAX_VALUE, false);
+		helper.assertTrue(in == BatteryEnergy.toEnergyNeeded(room) && a.isFull() && b.isFull(),
+			"It takes only what there is room for: " + in + " for " + room);
+		helper.assertTrue(wire.receiveEnergy(1000, false) == 0, "and a full bank takes none");
+		helper.assertTrue(wire.receiveEnergy(-1000, false) == 0, "nor does a negative amount do anything");
+		helper.succeed();
+	}
+
+	@GameTest(template = "empty", batch = BATCH)
+	public static void aWireCanFillAReserveWhichFillsFirst(GameTestHelper helper) {
+		BatteryBlockEntity a = place(helper, A, 0);
+		BatteryBlockEntity b = place(helper, B, 0);
+		b.setReserve(true);
+		a.energyOutput()
+			.receiveEnergy(BatteryEnergy.toEnergy(50), false);
+		helper.assertTrue(near(b.charge(), 50) && near(a.charge(), 0), "The reserve fills first: " + a.charge() + ", " + b.charge());
+		helper.succeed();
+	}
+
+	@GameTest(template = "empty", batch = BATCH)
 	public static void theReserveIsSavedAndAnOldSaveIsNone(GameTestHelper helper) {
 		BatteryBlockEntity battery = place(helper, A, 100);
 		CompoundTag plain = battery.saveWithoutMetadata(helper.getLevel()
