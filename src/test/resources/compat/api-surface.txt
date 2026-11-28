@@ -1,4 +1,4 @@
-# version 1.3.0
+# version 1.4.0
 # The frozen public API, as ApiSurfaceTest reads it from the source. Never edit a line: removing or changing one
 # is a major change. A new line is a minor change (bump ApiVersion.MINOR) and is added with API_REGEN=1.
 AbstractTorqueSource :: protected AbstractTorqueSource()
@@ -75,6 +75,8 @@ StatusLine :: public static final int MAX_ARGS = 4
 StatusLine :: public static final int MAX_TEXT = 96
 TorqueSource :: boolean fired()
 TorqueSource :: default List<StatusLine> status()
+TorqueSource :: default Object ratingState()
+TorqueSource :: default TorqueSource ratingCopy()
 TorqueSource :: default void setIntake(double pressure, double temperature)
 TorqueSource :: double advance(double angle, double rotaryAngle, int direction, double delta, double dt)
 TorqueSource :: double availableWork()

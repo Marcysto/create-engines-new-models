@@ -13,6 +13,7 @@ import com.createengines.engine.sim.Dynamometer;
 import com.createengines.engine.sim.Roughness;
 import com.createengines.engine.sim.Torsion;
 import com.createengines.engine.sim.Supercharger;
+import com.createengines.engine.sim.TorqueSource;
 import com.createengines.engine.sim.Turbocharger;
 
 /** The engine's torque curve, what it is rated at and the stress capacity it publishes. Part of {@link EngineController}. */
@@ -72,6 +73,15 @@ final class EngineRating {
 			key.add(model.coil.installed() && model.coil.powered());
 			Camshaft camshaft = model.camshaft();
 			key.add(camshaft != null && camshaft.isPhaseLocked());
+		}
+		// What packs and addons drive the crank with, as far as each says its rating depends on anything
+		List<TorqueSource> sources = engine.sim.sources();
+		for (int i = engine.sim.cylinders().size(); i < sources.size(); i++) {
+			try {
+				key.add(sources.get(i).ratingState());
+			} catch (RuntimeException e) {
+				EngineProviders.reportSourceFailure(engine.layout.primary(), e);
+			}
 		}
 		for (Turbocharger turbo : engine.sim.turbos())
 			key.add((int) Math.round(turbo.limit * 20));

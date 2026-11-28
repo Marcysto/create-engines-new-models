@@ -218,7 +218,8 @@ All optional; none is needed to play.
   the 1.x keys went. **[docs/DATA.md](docs/DATA.md)**: every data file (fuels, part effects, part stats, refining recipes, tags).
 - **[docs/ADDONS.md](docs/ADDONS.md)**: the addon author's guide: depend on the mod, write an `EngineSourceProvider` and a
   `TorqueSource` (a working example is built and tested with the mod), listen to engines, and what is frozen.
-  **[docs/API.md](docs/API.md)** lists the frozen surface and the API's own version.
+  **[docs/API.md](docs/API.md)** lists the frozen surface and the API's own version. Two whole example addons are in
+  [examples/](examples): [a parts addon](examples/racing-addon) and [an opposed-piston engine](examples/opposed-piston-addon).
 - In game, **`/ce`** (game master) shows what the config and the data packs are really doing: `/ce config`, `/ce fuels`,
   `/ce parts`, `/ce api`, and `/ce preset <casual|standard|expert>` (admin) to apply a preset.
 

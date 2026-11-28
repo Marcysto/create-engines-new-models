@@ -577,6 +577,11 @@ public final class EngineSimulation {
 		induction.attached.add(source);
 	}
 
+	/** Whether {@code source} was added with {@link #addAttachedSource}. */
+	boolean isAttached(Breather source) {
+		return induction.attached.contains(source);
+	}
+
 	/** Every source on the crank: the cylinders, then any added ones. */
 	public List<TorqueSource> sources() {
 		return java.util.Collections.unmodifiableList(sources);

@@ -181,7 +181,8 @@ The guides are in the repository: [PACKS.md](https://github.com/R-unic/create-en
 
 A public API under its own version, frozen at 2.0: read any engine (`EngineApi.viewAt`), listen to its state changes
 and milestones, and register an `EngineSourceProvider` with a `TorqueSource` to put another kind of engine on a crankshaft,
-with boost, goggle lines and blueprint support. A working example is built and tested with the mod. See
+with boost, stress capacity, goggle lines and blueprint support. Working examples are built and tested: a parts addon and an
+opposed-piston two-stroke engine. See
 [ADDONS.md](https://github.com/R-unic/create-engines/blob/master/docs/ADDONS.md) and
 [API.md](https://github.com/R-unic/create-engines/blob/master/docs/API.md).
 
@@ -229,6 +230,13 @@ that changes how an existing engine behaves says so in its changelog. More on
 
 Not released yet.
 
+- New, for addons (API 1.4): a `TorqueSource` can offer a copy of itself to the dynamometer (`ratingCopy`, `ratingState`), so an
+  engine type of an addon's own adds stress capacity, which until now only the mod's cylinders did. An addon source that does
+  not override them is rated as before: not at all.
+- Fix, for addons: an engine whose own source says it fired now shows as Running. Before, only the mod's cylinders could, so an
+  engine made of an addon's sources read Coasting while running itself, and one with no cylinders at all read as failing to
+  be built.
+- New example addon, `examples/opposed-piston-addon`: an opposed-piston two-stroke diesel between two geared crankshafts.
 - Changed behaviour, **breathing**: an engine now needs far fewer intake and exhaust openings. One opening for four heads
   breathes at about 99 percent (was 44), so a V8 with two of each makes virtually what one with eight of each does. One
   opening per head is 100 percent (was 90), one for two heads 99.99 (was 67), one for eight 90 (was 25). Openings that

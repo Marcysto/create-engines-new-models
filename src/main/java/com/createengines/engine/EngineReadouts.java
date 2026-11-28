@@ -60,6 +60,11 @@ final class EngineReadouts {
 		for (CylinderModel model : engine.models)
 			if (model != null && model.lastCycle().result.fired())
 				return EngineState.RUNNING;
+		// A source a pack or addon added that says it lit its own charge keeps an engine running as a cylinder does
+		List<TorqueSource> sources = engine.sim.sources();
+		for (int i = engine.sim.cylinders().size(); i < sources.size(); i++)
+			if (sources.get(i).fired())
+				return EngineState.RUNNING;
 		// Still turning, but nothing is burning fuel: it will run down
 		return EngineState.COASTING;
 	}
@@ -232,7 +237,15 @@ final class EngineReadouts {
 		}
 		boolean running = state == EngineState.RUNNING || state == EngineState.OVERLOADED || state == EngineState.CRANKING
 			|| state == EngineState.COASTING;
-		return Diagnosis.assess(running, engine.models.size(), firing, causes, roughness, engine.sim.lubrication()
+		int working = engine.models.size();
+		// An engine with no cylinders at all, driven by a pack's or addon's own sources, is not an unbuilt one while one fires
+		if (working == 0) {
+			for (TorqueSource source : engine.sim.sources())
+				if (source.fired())
+					firing++;
+			working = firing;
+		}
+		return Diagnosis.assess(running, working, firing, causes, roughness, engine.sim.lubrication()
 			.effective(), engine.sim.thermal()
 				.cold());
 	}
