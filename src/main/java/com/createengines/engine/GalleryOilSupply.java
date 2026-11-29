@@ -42,8 +42,7 @@ public final class GalleryOilSupply implements OilSupply {
 	}
 
 	private @Nullable FluidTank tank(BlockPos pos) {
-		return level.isLoaded(pos) && level.getBlockEntity(pos) instanceof GalleryMember head
-			? head.oilTank() : null;
+		return LoadedBlocks.blockEntity(level, pos) instanceof GalleryMember head ? head.oilTank() : null;
 	}
 
 	@Override

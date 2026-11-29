@@ -399,6 +399,9 @@ Not released yet.
 - Faster: **engine sound costs less processor time**. Generating an engine's note takes about a tenth less, a turbo or
   supercharger's whine about a sixth less, and the game no longer rebuilds part of each engine's sound every tick, which
   mattered most with many large engines in earshot. They sound the same.
+- Faster: **the Alternator costs a server less**. A running one no longer builds new lists of its batteries or asks each
+  neighbour for its energy storage anew every tick, and an engine's fuel and oil galleries look each head up once. They work
+  as before.
 - Existing builds run as before: no existing part, number or saved state changed.
 
 ## Changelog for 2.4.0

@@ -1,7 +1,6 @@
 package com.createengines.content.alternator;
 
 import java.util.ArrayList;
-import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Set;
 
@@ -15,6 +14,7 @@ import com.createengines.content.battery.BatteryBank;
 import com.createengines.content.battery.BatteryBlockEntity;
 import com.createengines.content.crankshaft.CrankshaftBlockEntity;
 import com.createengines.engine.GhostRotation;
+import com.createengines.engine.LoadedBlocks;
 import com.createengines.engine.sim.BatteryEnergy;
 import com.createengines.engine.sim.ChargeRate;
 import com.simibubi.create.foundation.blockEntity.behaviour.BehaviourType;
@@ -29,6 +29,7 @@ import com.createengines.content.GoggleLines;
 import com.createengines.registry.CELang;
 import com.simibubi.create.content.kinetics.base.KineticBlockEntity;
 
+import it.unimi.dsi.fastutil.objects.ReferenceOpenHashSet;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -36,8 +37,10 @@ import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.NbtUtils;
 import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
+import net.neoforged.neoforge.capabilities.BlockCapabilityCache;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.energy.IEnergyStorage;
 
@@ -69,6 +72,8 @@ public class AlternatorBlockEntity extends KineticBlockEntity implements EngineM
 	private static final float RATE_SMOOTHING = 0.05f;
 	/** Ticks between working out the share of the engine's torque and what the other alternators make. */
 	private static final int READOUT_INTERVAL = 10;
+	/** Kept: {@code Direction.values()} makes a new array each time it is asked. */
+	private static final Direction[] SIDES = Direction.values();
 
 	private static final BehaviourType<ScrollValueBehaviour> RATE_TYPE = new BehaviourType<>("alternator_charge_rate");
 
@@ -103,6 +108,14 @@ public class AlternatorBlockEntity extends KineticBlockEntity implements EngineM
 	 * has looked.
 	 */
 	private double gearing = 1;
+	/** The positions touching this one, in {@link #SIDES} order: made when first needed. */
+	private BlockPos[] touching;
+	/** What takes energy at each of those, as NeoForge keeps it while blocks change. */
+	@SuppressWarnings("unchecked")
+	private final BlockCapabilityCache<IEnergyStorage, Direction>[] takers = new BlockCapabilityCache[SIDES.length];
+	/** The batteries of the tick being run, in the order found, and the same ones for looking up: kept, so finding them allocates nothing. */
+	private final List<BatteryBlockEntity> found = new ArrayList<>();
+	private final Set<BatteryBlockEntity> seen = new ReferenceOpenHashSet<>();
 
 	public AlternatorBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state) {
 		super(type, pos, state);
@@ -226,17 +239,43 @@ public class AlternatorBlockEntity extends KineticBlockEntity implements EngineM
 		return lastStressApplied;
 	}
 
-	private List<BatteryBlockEntity> batteries() {
-		Set<BlockPos> positions = new LinkedHashSet<>();
-		for (Direction direction : Direction.values())
-			positions.add(worldPosition.relative(direction));
-		positions.addAll(engineBatteries);
-		// A battery touching the alternator brings its whole bank with it
-		Set<BatteryBlockEntity> found = new LinkedHashSet<>();
-		for (BlockPos pos : positions)
-			if (level.isLoaded(pos) && level.getBlockEntity(pos) instanceof BatteryBlockEntity battery)
-				found.addAll(battery.bank());
-		return new ArrayList<>(found);
+	private BlockPos[] touching() {
+		if (touching == null) {
+			touching = new BlockPos[SIDES.length];
+			for (int side = 0; side < SIDES.length; side++)
+				touching[side] = worldPosition.relative(SIDES[side]);
+		}
+		return touching;
+	}
+
+	/**
+	 * The batteries this alternator charges: those touching it, then those of its engine, each with its whole bank. None
+	 * while the shaft is not turning. The list is reused by the next tick.
+	 */
+	private List<BatteryBlockEntity> batteries(boolean turning) {
+		found.clear();
+		seen.clear();
+		if (!turning)
+			return found;
+		List<BatteryBlockEntity> last = null;
+		for (BlockPos pos : touching())
+			last = addBank(pos, last);
+		for (int i = 0; i < engineBatteries.size(); i++)
+			last = addBank(engineBatteries.get(i), last);
+		return found;
+	}
+
+	/** Adds the bank of the battery at {@code pos}, if there is one, and returns the last bank added. */
+	private List<BatteryBlockEntity> addBank(BlockPos pos, List<BatteryBlockEntity> last) {
+		if (!(LoadedBlocks.blockEntity(level, pos) instanceof BatteryBlockEntity battery))
+			return last;
+		List<BatteryBlockEntity> bank = battery.bank();
+		// The members of a bank share one list, so a second battery of it brings nothing new
+		if (bank != last)
+			for (int i = 0; i < bank.size(); i++)
+				if (seen.add(bank.get(i)))
+					found.add(bank.get(i));
+		return bank;
 	}
 
 	@Override
@@ -246,7 +285,7 @@ public class AlternatorBlockEntity extends KineticBlockEntity implements EngineM
 			return;
 		ghost.tick(this);
 		boolean turning = getSpeed() != 0 && !isOverStressed();
-		List<BatteryBlockEntity> batteries = turning ? batteries() : List.of();
+		List<BatteryBlockEntity> batteries = batteries(turning);
 		float budget = turning ? (float) (gearedSpeed() * CHARGE_PER_RPM * outputShare() * Balance.alternatorCharge) : 0;
 		// A bank this alternator feeds takes nothing from a wire, full or not
 		for (BatteryBlockEntity battery : batteries)
@@ -292,13 +331,14 @@ public class AlternatorBlockEntity extends KineticBlockEntity implements EngineM
 	 */
 	private boolean updateReadout() {
 		float share = 0;
-		if (primaryPos != null && level.isLoaded(primaryPos) && level.getBlockEntity(primaryPos) instanceof CrankshaftBlockEntity crank
+		if (primaryPos != null && LoadedBlocks.blockEntity(level, primaryPos) instanceof CrankshaftBlockEntity crank
 			&& crank.publishedCapacity() > 0)
 			share = Math.min(1, loadPerRpm() / crank.publishedCapacity());
 		int count = 0;
 		float total = 0;
-		for (BlockPos pos : engineAlternators)
-			if (level.isLoaded(pos) && level.getBlockEntity(pos) instanceof AlternatorBlockEntity other) {
+		// By index: an iterator would be the only thing a tick allocates
+		for (int i = 0; i < engineAlternators.size(); i++)
+			if (LoadedBlocks.blockEntity(level, engineAlternators.get(i)) instanceof AlternatorBlockEntity other) {
 				count++;
 				total += other.chargeRate;
 			}
@@ -329,14 +369,13 @@ public class AlternatorBlockEntity extends KineticBlockEntity implements EngineM
 			int stored = output.fill(Math.min(whole, output.space()));
 			energyCarry = stored < whole ? 0 : made - whole;
 		}
-		for (Direction direction : Direction.values()) {
+		for (int side = 0; side < SIDES.length; side++) {
 			if (output.energy <= 0)
 				break;
-			BlockPos at = worldPosition.relative(direction);
 			// A battery is charged in sparks (see tick): pushing energy into it as well would charge it twice for the same stress
-			if (!level.isLoaded(at) || level.getBlockEntity(at) instanceof BatteryBlockEntity)
+			if (LoadedBlocks.blockEntity(level, touching()[side]) instanceof BatteryBlockEntity)
 				continue;
-			IEnergyStorage neighbour = level.getCapability(Capabilities.EnergyStorage.BLOCK, at, direction.getOpposite());
+			IEnergyStorage neighbour = takerAt(side);
 			if (neighbour == null || !neighbour.canReceive())
 				continue;
 			int moved = neighbour.receiveEnergy(output.energy, false);
@@ -346,6 +385,17 @@ public class AlternatorBlockEntity extends KineticBlockEntity implements EngineM
 		idleTicks = output.drawn > 0 ? 0 : Math.min(SUPPLY_GRACE, idleTicks + 1);
 		output.drawn = 0;
 		return turning && idleTicks < SUPPLY_GRACE;
+	}
+
+	/** The energy storage touching face {@code side}, or null; none where the chunk is not loaded. */
+	private @Nullable IEnergyStorage takerAt(int side) {
+		BlockPos at = touching()[side];
+		Direction from = SIDES[side].getOpposite();
+		if (!(level instanceof ServerLevel server))
+			return level.getCapability(Capabilities.EnergyStorage.BLOCK, at, from);
+		if (takers[side] == null || takers[side].level() != server)
+			takers[side] = BlockCapabilityCache.create(Capabilities.EnergyStorage.BLOCK, server, at, from);
+		return takers[side].getCapability();
 	}
 
 	private static float finite(float value) {
