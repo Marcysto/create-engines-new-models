@@ -19,6 +19,8 @@ import com.createengines.content.head.CylinderHeadBlockEntity;
 import com.createengines.content.sump.SumpBlockEntity;
 import com.createengines.engine.EngineState;
 import com.createengines.engine.EngineSummary;
+import com.createengines.engine.topology.EngineLayout;
+import com.createengines.engine.topology.EngineScanner;
 import com.createengines.gametest.TutorialScript.Check;
 import com.createengines.gametest.TutorialScript.Kind;
 import com.createengines.gametest.TutorialScript.Step;
@@ -75,9 +77,10 @@ public final class TutorialSteps {
 		steps.add(place("crankshaft", CEBlocks.CRANKSHAFT::get, STAND, UP, v(3.5, 3.0, 2.5), v(1.0, 4.8, 4.2)).lasting(7));
 		steps.add(place("crank_throw", CEBlocks.CRANK_THROW::get, new BlockPos(3, 3, 2), WEST, v(3.0, 3.5, 2.5), v(0.4, 4.7, 4.2)).lasting(6));
 		steps.add(place("crank_end", CEBlocks.CRANKSHAFT::get, THROW, WEST, v(2.0, 3.5, 2.5), v(-0.6, 4.7, 4.2)).lasting(4.5));
-		steps.add(place("shaft", AllBlocks.SHAFT::get, new BlockPos(3, 3, 2), EAST, v(4.0, 3.5, 2.5), v(6.6, 4.7, 4.2)).lasting(4.5));
-		steps.add(place("cogwheel", AllBlocks.COGWHEEL::get, new BlockPos(4, 3, 2), EAST, v(5.0, 3.5, 2.5), v(7.6, 4.7, 4.2)).lasting(4.5));
-		steps.add(place("flywheel", CEBlocks.CAST_FLYWHEEL::get, new BlockPos(5, 3, 2), EAST, v(6.0, 3.5, 2.5), v(8.6, 4.9, 4.2)).lasting(8));
+		// The flywheel sits right on the crank's line: the engine looks no further along it than a cogwheel
+		steps.add(use("flywheel", () -> new ItemStack(CEBlocks.CAST_FLYWHEEL.get()), new BlockPos(3, 3, 2), EAST,
+			v(4.0, 3.5, 2.5), v(6.6, 4.7, 4.2), countedFlywheel(new BlockPos(4, 3, 2))).lasting(9.5));
+		steps.add(place("cogwheel", AllBlocks.COGWHEEL::get, new BlockPos(4, 3, 2), EAST, v(5.0, 3.5, 2.5), v(7.6, 4.7, 4.2)).lasting(8));
 
 		// The cylinder and its head
 		steps.add(place("cylinder", CEBlocks.CYLINDER::get, THROW, UP, v(2.15, 4.0, 2.2), v(0.3, 5.9, 4.8)).lasting(6));
@@ -181,6 +184,17 @@ public final class TutorialSteps {
 			if (summary != null && summary.state() == EngineState.RUNNING)
 				return null;
 			return "the engine is not running: " + summary;
+		};
+	}
+
+	/** A Cast Flywheel at {@code pos} whose weight the engine counts, which is the reason it is there. */
+	private static Check countedFlywheel(BlockPos pos) {
+		return (level, at) -> {
+			if (!level.getBlockState(at.offset(pos))
+				.is(CEBlocks.CAST_FLYWHEEL.get()))
+				return "no Cast Flywheel at " + pos.toShortString();
+			EngineLayout layout = EngineScanner.scan(level, at.offset(PRIMARY));
+			return layout != null && layout.flywheelInertia() > 0 ? null : "the engine does not count the flywheel";
 		};
 	}
 

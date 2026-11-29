@@ -459,7 +459,8 @@ python tools/tutorial/record.py --post-only  # cuts the last recordings again (n
 ```
 
 - **What it shows.** One pad. Through the player's own eyes, with the hotbar and crosshair on, a one-cylinder diesel is built
-  block by block (crank, flywheel, cylinder and its parts, camshaft beside the block, air intake, exhaust outlet, oil sump,
+  block by block (crank, a flywheel on its line, cylinder and its parts, camshaft beside the block, air intake, exhaust
+  outlet, oil sump,
   starter on a hand crank, a tank and pump on the head), timed with the Timing Tool and cranked into life. It is then stopped,
   given a turbocharger (with its pipe run) and started again, and last a MAF sensor. Create's goggles are worn for the looks at
   the running engine.

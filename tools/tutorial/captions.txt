@@ -14,9 +14,8 @@ step intro: We're going to build a one-cylinder diesel, get it running, then add
 step crankshaft: Place a Crankshaft on any solid block. It lines up with the way you're looking.
 step crank_throw: Put a Crank Throw next to it. This is what the piston pushes on.
 step crank_end: Add another Crankshaft on the other side.
-step shaft: A normal Create Shaft takes the power out.
-step cogwheel: Add a Cogwheel to drive the camshaft later.
-step flywheel: Put a Cast Flywheel on the end. With only one cylinder, it keeps things turning between firings.
+step flywheel: Put a Cast Flywheel right against the Crankshaft. With only one cylinder, it keeps things turning between firings.
+step cogwheel: Then add a Cogwheel to drive the camshaft later. Past a cogwheel, a flywheel wouldn't count.
 
 chapter cylinder: Cylinder
 step cylinder: Place a Cylinder on the Crank Throw, facing away from the crank.
