@@ -365,6 +365,8 @@ Not released yet.
 - Sound, **intake roar** turned down by about 5 dB at every speed and load. It swells and quickens as before.
 - Fixed a small gap between a turbocharger's side and an exhaust outlet or pipe joined to it: a joined side now has a port
   flange.
+- New client settings: `engineShake`, `exhaustFlames` and `heatSteam`, each on by default, turn off a rough engine's bucking,
+  the flame and sparks at openings, and the steam of a hot engine.
 - New server setting, `balance.revResponse` (1 by default, 0.5 to 4): how many times as quickly engines speed up and slow
   down. At 2 an engine answers its throttle about twice as fast, as if its crank weighed half as much, and runs rougher
   for it, most of all at idle, so a rough one is rated for less stress. At 1 engines rev as before.

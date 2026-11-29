@@ -21,7 +21,7 @@ public final class ExhaustFire {
 	 * different speeds around {@code speed}, and once in a while a stray ember.
 	 */
 	public static void flames(Level level, Vec3 at, Vec3 normal, int count, double speed) {
-		if (CEClientConfig.photosensitive())
+		if (!CEClientConfig.exhaustFlames())
 			return;
 		RandomSource random = level.random;
 		glow(level, at, normal.scale(0.03), GlowParticleOptions.fire(0xFFB848, 0xE03000, 0.08f, 0.6f, 1.5f, 4));
@@ -33,7 +33,7 @@ public final class ExhaustFire {
 
 	/** Sparks thrown from {@code at}, {@code push} their common velocity and {@code scatter} how far each strays from it. */
 	public static void sparks(Level level, Vec3 at, Vec3 push, int count, double scatter) {
-		if (CEClientConfig.photosensitive())
+		if (!CEClientConfig.exhaustFlames())
 			return;
 		RandomSource random = level.random;
 		for (int i = 0; i < count; i++) {
@@ -49,7 +49,7 @@ public final class ExhaustFire {
 	 * and the dirty puff it leaves behind.
 	 */
 	public static void backfire(Level level, Vec3 at, Vec3 normal) {
-		if (CEClientConfig.photosensitive())
+		if (!CEClientConfig.exhaustFlames())
 			return;
 		RandomSource random = level.random;
 		glow(level, at, Vec3.ZERO, GlowParticleOptions.fire(0xFFE0A0, 0xFF6000, 0.3f, 0.85f, 1.6f, 3));

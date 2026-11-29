@@ -15,6 +15,9 @@ public final class CEClientConfig {
 	public static final ModConfigSpec SPEC;
 	public static final ModConfigSpec.BooleanValue PARTICLES;
 	public static final ModConfigSpec.BooleanValue PHOTOSENSITIVE;
+	public static final ModConfigSpec.BooleanValue ENGINE_SHAKE;
+	public static final ModConfigSpec.BooleanValue EXHAUST_FLAMES;
+	public static final ModConfigSpec.BooleanValue HEAT_STEAM;
 	public static final ModConfigSpec.DoubleValue BANG_VOLUME;
 	public static final ModConfigSpec.DoubleValue EFFECT_DENSITY;
 	public static final ModConfigSpec.DoubleValue BOOST_VOLUME;
@@ -37,6 +40,12 @@ public final class CEClientConfig {
 				"firing, flame and sparks at the exhaust and intake, and the glowing gas and flame tongues drawn inside each",
 				"cylinder. Smoke, steam, sound and the rest of the effects are unchanged.")
 			.define("photosensitive", false));
+		ENGINE_SHAKE = value("effects.engineShake", builder.comment("A rough engine's pistons slap about in their bores and shake dust off the block. Off, they run straight.")
+			.define("engineShake", true));
+		EXHAUST_FLAMES = value("effects.exhaustFlames", builder.comment("Flames, sparks and backfire fireballs at exhaust and intake openings. Off, smoke and sound stay.")
+			.define("exhaustFlames", true));
+		HEAT_STEAM = value("effects.heatSteam", builder.comment("Rain boiling off a hot engine, steam from an overheating one and the shimmer over a dry-cooled one.")
+			.define("heatSteam", true));
 		builder.pop();
 		builder.push("volume");
 		BANG_VOLUME = value("volume.bang", builder.comment("Volume of a cylinder's firing bang. 0 mutes it.")
@@ -79,6 +88,21 @@ public final class CEClientConfig {
 	/** Whether flashing and flickering effects are left out; see the setting's comment. */
 	public static boolean photosensitive() {
 		return PHOTOSENSITIVE.get();
+	}
+
+	/** Whether a rough engine is drawn bucking. */
+	public static boolean engineShake() {
+		return ENGINE_SHAKE.get();
+	}
+
+	/** Whether flame and sparks are drawn at openings: not when switched off, nor in photosensitive mode. */
+	public static boolean exhaustFlames() {
+		return EXHAUST_FLAMES.get() && !PHOTOSENSITIVE.get();
+	}
+
+	/** Whether a hot engine steams and shimmers. */
+	public static boolean heatSteam() {
+		return HEAT_STEAM.get();
 	}
 
 	public static float bangVolume() {

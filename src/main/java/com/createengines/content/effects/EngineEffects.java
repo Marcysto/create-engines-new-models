@@ -365,7 +365,7 @@ public final class EngineEffects {
 	 * called a few times a second; a smooth engine sheds none.
 	 */
 	public static void rockDust(Level level, BlockPos block, @Nullable EngineSummary engine) {
-		if (engine == null || !CEClientConfig.particles() || !(engine.state() == EngineState.RUNNING
+		if (engine == null || !CEClientConfig.particles() || !CEClientConfig.engineShake() || !(engine.state() == EngineState.RUNNING
 			|| engine.state() == EngineState.OVERLOADED) || !nearViewer(level, block)
 			|| level.random.nextFloat() >= EngineRock.dustChance(engine.roughness()))
 			return;
@@ -394,7 +394,7 @@ public final class EngineEffects {
 	 * hot, and a running engine with no coolant to keep it down shimmers. Meant to be called a few times a second.
 	 */
 	public static void heat(Level level, BlockPos block, @Nullable EngineSummary engine) {
-		if (engine == null || engine.temperature() < STEAMING || !CEClientConfig.particles() || !nearViewer(level, block))
+		if (engine == null || engine.temperature() < STEAMING || !CEClientConfig.particles() || !CEClientConfig.heatSteam() || !nearViewer(level, block))
 			return;
 		BlockPos above = block.above();
 		if (!level.getBlockState(above)
