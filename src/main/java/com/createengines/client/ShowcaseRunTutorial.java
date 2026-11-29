@@ -18,7 +18,6 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.GameType;
@@ -34,8 +33,9 @@ import net.neoforged.neoforge.event.tick.ServerTickEvent;
 /**
  * The tutorial video's run ({@code -PshowcaseSet=tutorial}, recorded and cut by tools/tutorial): on one pad the player builds
  * an engine through their own eyes, with the crosshair on each block as it is placed. The steps are
- * {@link TutorialSteps}, played by {@link TutorialScript} on the server's ticks; this only moves the eyes between them,
- * keeps the interface and writes down when each step began. Part of {@link ShowcaseRun}, and like it kept out of the jar.
+ * {@link TutorialSteps}, played by {@link TutorialScript} on the server's ticks and clicked from the player's own game
+ * ({@link ShowcaseRunTutorialHands}); this moves the eyes between them, keeps the interface and writes down when each step
+ * began. Part of {@link ShowcaseRun}, and like it kept out of the jar.
  */
 final class ShowcaseRunTutorial {
 
@@ -79,6 +79,7 @@ final class ShowcaseRunTutorial {
 		NeoForge.EVENT_BUS.addListener(ShowcaseRunTutorial::onRenderFrame);
 		NeoForge.EVENT_BUS.addListener(ShowcaseRunTutorial::onFov);
 		NeoForge.EVENT_BUS.addListener(ShowcaseRunHooks::onPlaySound);
+		NeoForge.EVENT_BUS.addListener(ShowcaseRunTutorialHands::onRealClick);
 		return true;
 	}
 
@@ -173,19 +174,15 @@ final class ShowcaseRunTutorial {
 			currentNanos = System.nanoTime();
 			current = current + 1;
 			stepTick = 0;
+			ShowcaseRunTutorialHands.sneak(next.kind() == TutorialScript.Kind.SNEAK_USE
+				|| next.kind() == TutorialScript.Kind.CRANK_BACK);
 			player.setItemSlot(EquipmentSlot.HEAD,
 				next.goggles() ? new ItemStack(com.simibubi.create.AllItems.GOGGLES.get()) : ItemStack.EMPTY);
 			player.getAbilities().flying = true;
 			player.onUpdateAbilities();
 			CreateEngines.LOGGER.info("Showcase tutorial step {} {}", current + 1, next.name());
 		}
-		if (TutorialScript.tick(level, player, origin, ALL.get(current), stepTick++))
-			Minecraft.getInstance()
-				.execute(() -> {
-					LocalPlayer local = Minecraft.getInstance().player;
-					if (local != null)
-						local.swing(InteractionHand.MAIN_HAND);
-				});
+		TutorialScript.tick(player, origin, ALL.get(current), stepTick++, ShowcaseRunTutorialHands.INSTANCE);
 	}
 
 	private static void report(ServerLevel level, Step step) {

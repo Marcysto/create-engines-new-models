@@ -462,15 +462,19 @@ python tools/tutorial/record.py --post-only  # cuts the last recordings again (n
   given a turbocharger (with its pipe run) and started again, and last a MAF sensor. Create's goggles are worn for the looks at
   the running engine.
 - **The steps.** `gametest/TutorialSteps` lists them (what is held, what is clicked, where the player stands); `gametest/TutorialScript`
-  plays them with the game's own right click, on the server's ticks. `client/ShowcaseRunTutorial` moves the eyes between steps,
-  going round the engine, and writes when each step began.
+  plays them with the game's own right click, on the server's ticks. In the video each click is made from the player's own
+  game (`client/ShowcaseRunTutorialHands`), so blocks sound, swing and break as they do for a player; the GameTest clicks on
+  the server. `client/ShowcaseRunTutorial` moves the eyes between steps, going round the engine, and writes when each step
+  began.
 - **Keeping it true.** The GameTest `TutorialGameTests` plays every step with a player and checks the world after each, that the
-  crosshair can see what the step clicks from a player's reach, and that the engine runs, boosts and reads on the MAF sensor.
+  crosshair can see what the step clicks from a player's reach, that a look through goggles is at something with a readout, and
+  that the engine runs, boosts and reads on the MAF sensor.
   A change to the mod that breaks the lesson fails there. `TutorialCaptionsTest` keeps one caption per step, in order.
 - **Recording.** `record.py` shares the trailer's recorder (screen, speakers, the sync flash). It runs in a private copy,
-  `create-engines-tutorial-video`, with no shaders (`--shaders` for the trailer's pack) and the mod's default settings: the
-  trailer's heavy crank is not used. It takes the screen for about four minutes. A step that goes wrong in the game is listed at
-  the end of the run.
+  `create-engines-tutorial-video`, with the trailer's shader pack (`--no-shaders` without) and the mod's default settings:
+  the trailer's heavy crank is not used. Run it with a Python that has `soundcard`, `numpy` and `Pillow`; it refuses to start
+  without them. It takes the screen for about four minutes. A step that goes wrong in the game is listed at the end of the
+  run.
 - **The cut.** `tools/tutorial/post.py` keeps the whole run, adds the title, each step's words at the top (`captions.txt`, in
   Minecraft's font) with the chapter and step number, and the outro; the game's sound only, no music. The result is
   `run/tutorial/tutorial.mp4` with `tutorial.srt` and `description.txt` (chapters).

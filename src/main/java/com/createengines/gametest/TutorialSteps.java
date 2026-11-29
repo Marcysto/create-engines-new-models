@@ -130,7 +130,8 @@ public final class TutorialSteps {
 		// Timing, starting, and a look through goggles
 		steps.add(use("timing", () -> CEItems.TIMING_TOOL.asStack(), THROW, NORTH, v(2.12, 3.32, 2.25), v(0.0, 4.8, -0.6), null));
 		steps.add(crankBack("start", 9, HAND_CRANK, v(-1.4, 1.9, 5.0), running()));
-		steps.add(look("running", 7, v(-0.2, 6.0, 5.6), v(2.5, 5.5, 2.7), true, running()));
+		// On the first Crankshaft, whose goggle readout is the whole engine's
+		steps.add(look("running", 7, v(-2.0, 5.2, 4.8), v(1.5, 3.5, 2.5), true, running()));
 	}
 
 	private static void turbo(List<Step> steps) {

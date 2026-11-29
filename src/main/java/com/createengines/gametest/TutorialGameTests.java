@@ -7,6 +7,7 @@ import java.util.UUID;
 import com.createengines.CreateEngines;
 import com.createengines.gametest.TutorialScript.Step;
 import com.mojang.authlib.GameProfile;
+import com.simibubi.create.api.equipment.goggles.IHaveGoggleInformation;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTest;
@@ -51,6 +52,7 @@ public class TutorialGameTests {
 		BlockPos origin = helper.absolutePos(new BlockPos(12, 1, 8));
 		var player = player(helper);
 		TutorialScript.prepare(level, origin);
+		TutorialScript.Hands hands = TutorialScript.serverHands(level, player, origin);
 		List<Step> steps = TutorialSteps.all();
 		List<String> wrong = new ArrayList<>();
 		// {which step, ticks into it}
@@ -59,9 +61,11 @@ public class TutorialGameTests {
 			if (at[0] >= steps.size())
 				return;
 			Step step = steps.get(at[0]);
-			TutorialScript.tick(level, player, origin, step, at[1]);
+			TutorialScript.tick(player, origin, step, at[1], hands);
 			// What the crosshair is on when the step is first seen: the viewer must be able to see the thing pointed at
-			if (at[1] == 0 && step.kind() != TutorialScript.Kind.LOOK) {
+			if (at[1] == 0 && (step.kind() != TutorialScript.Kind.LOOK || step.goggles())) {
+				if (step.goggles() && !(level.getBlockEntity(origin.offset(step.pos())) instanceof IHaveGoggleInformation))
+					wrong.add(step.name() + ": goggles show nothing on what the player looks at");
 				Vec3 eye = step.eye()
 					.add(Vec3.atLowerCornerOf(origin));
 				Vec3 beyond = step.aim()

@@ -1,20 +1,22 @@
 """Records the tutorial video and cuts it.
 
-    python tools/tutorial/record.py [--shaders] [--no-copy] [--post-only]
+    python tools/tutorial/record.py [--no-shaders] [--no-copy] [--post-only]
 
 The same machinery as the trailer's (tools/trailer/record.py): the project is copied to a private folder beside it
 (create-engines-tutorial-video), the game runs there with `-PshowcaseSet=tutorial`, and ffmpeg and a recording of the speakers
 start when the game logs `Showcase tutorial ready` and stop after the last step. The game goes fullscreen at 1920x1080 for
 about four minutes: leave the machine alone, keep other windows off the game, the speakers on and nothing else playing.
 
-The game runs without shaders, so a viewer sees what they will see in their own game; --shaders runs it with Iris and the
-trailer's shader pack. The trailer's heavier crank is not used: the engine behaves as it does for a player.
+The game runs with Iris and the trailer's shader pack, as the trailer does; --no-shaders runs it without them. The
+trailer's heavier crank is not used: the engine behaves as it does for a player. The sound is half the lesson, so the run
+stops before it starts if this Python cannot record the speakers (pip install soundcard numpy Pillow).
 
 The result is run/tutorial/tutorial.mp4, with a .srt of its words and a video description, and the raw recordings beside
 them. --post-only cuts the last recordings again (after a change to captions.txt) without playing the game. A step that
 went wrong in the game is listed at the end: look into it before the video is used.
 """
 import argparse
+import importlib.util
 import json
 import shutil
 import subprocess
@@ -40,7 +42,7 @@ def problems(run_dir):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--shaders", action="store_true", help="run the game with Iris and the trailer's shader pack")
+    parser.add_argument("--no-shaders", action="store_true", help="run the game without Iris and the shader pack")
     parser.add_argument("--no-copy", action="store_true", help="run in the private copy as it is")
     parser.add_argument("--post-only", action="store_true")
     args = parser.parse_args()
@@ -50,10 +52,14 @@ def main():
     meta = OUT / "meta.json"
     wrong = []
     if not args.post_only:
+        missing = [name for name in ("soundcard", "numpy", "PIL") if importlib.util.find_spec(name) is None]
+        if missing:
+            sys.exit(f"{sys.executable} lacks {', '.join(missing)}: the video would have no sound or no words. "
+                     "pip install soundcard numpy Pillow, or run this with a Python that has them.")
         trailer.PRIVATE = ROOT.parent / (ROOT.name + "-tutorial-video")
         if not args.no_copy:
             trailer.sync()
-        task, run_dir = ("runShowcaseShaders", "run/showcase-shaders") if args.shaders else ("runShowcase", "run/showcase")
+        task, run_dir = ("runShowcase", "run/showcase") if args.no_shaders else ("runShowcaseShaders", "run/showcase-shaders")
         # Recorded in a folder of its own and moved over the last take only when it has worked
         new = OUT / "new"
         shutil.rmtree(new, ignore_errors=True)

@@ -17,8 +17,10 @@ import net.minecraft.util.Mth;
 /**
  * Plays the steps of {@link TutorialSteps} with a real player: the item goes in their hand, they stand where the step says
  * and look at its aim, and the game's own right click does the rest. The tutorial video ({@code client/ShowcaseRunTutorial})
- * and the GameTest that proves the tutorial still works play the same steps through here, so what the video shows is what
- * the mod does.
+ * and the GameTest that proves the tutorial still works play the same steps on the same ticks through here, so what the
+ * video shows is what the mod does. Who makes each click is theirs ({@link Hands}): the video clicks from the player's own
+ * game, which is what makes the sounds, swings and particles a player gets; the GameTest, with no client, clicks on the
+ * server.
  */
 public final class TutorialScript {
 
@@ -30,6 +32,40 @@ public final class TutorialScript {
 	/** Ticks at the start and end of a cranking step in which the crank is left alone. */
 	public static final int CRANK_LEAD = 20;
 	public static final int CRANK_TAIL = 20;
+	/** Ticks between the clicks of a held hand crank: the game's own rate for a held right click. */
+	public static final int CRANK_EVERY = 4;
+
+	/** How a step's clicks reach the world. */
+	public interface Hands {
+		/** One right click with what is held. A held hand crank is one of these every {@link #CRANK_EVERY} ticks. */
+		void use(Step step, BlockPos at, BlockHitResult hit);
+
+		/** The block is broken. */
+		void breakBlock(Step step, BlockPos at);
+	}
+
+	/** Clicks made on the server for a player with no client, as the GameTest plays the steps. */
+	public static Hands serverHands(ServerLevel level, ServerPlayer player, BlockPos origin) {
+		return new Hands() {
+			@Override
+			public void use(Step step, BlockPos at, BlockHitResult hit) {
+				if (step.kind() == Kind.CRANK || step.kind() == Kind.CRANK_BACK) {
+					// The crank's own block does exactly this when clicked
+					if (level.getBlockEntity(at) instanceof HandCrankBlockEntity crank)
+						crank.turn(step.kind() == Kind.CRANK_BACK);
+					return;
+				}
+				ready(player, origin, step);
+				ItemStack held = player.getItemInHand(InteractionHand.MAIN_HAND);
+				player.gameMode.useItemOn(player, level, held, InteractionHand.MAIN_HAND, hit);
+			}
+
+			@Override
+			public void breakBlock(Step step, BlockPos at) {
+				level.destroyBlock(at, false, player);
+			}
+		};
+	}
 
 	public enum Kind {
 		/** Right click: a block placed, a part fitted, a fluid poured, a tool used. */
@@ -87,38 +123,29 @@ public final class TutorialScript {
 			.get());
 	}
 
-	/**
-	 * Plays tick {@code tick} (0 to {@code step.ticks() - 1}) of a step. Returns whether the step's click or break happened on
-	 * this tick, for the client to swing the arm.
-	 */
-	public static boolean tick(ServerLevel level, ServerPlayer player, BlockPos origin, Step step, int tick) {
+	/** Plays tick {@code tick} (0 to {@code step.ticks() - 1}) of a step: its click or break, if it falls on this tick. */
+	public static void tick(ServerPlayer player, BlockPos origin, Step step, int tick, Hands hands) {
 		if (tick == 0)
 			ready(player, origin, step);
 		BlockPos at = origin.offset(step.pos());
+		BlockHitResult hit = new BlockHitResult(step.aim()
+			.add(Vec3.atLowerCornerOf(origin)), step.face(), at, false);
 		switch (step.kind()) {
 			case USE:
 			case SNEAK_USE:
-				if (tick != ACT_AT)
-					return false;
-				ready(player, origin, step);
-				ItemStack held = player.getItemInHand(InteractionHand.MAIN_HAND);
-				player.gameMode.useItemOn(player, level, held, InteractionHand.MAIN_HAND, new BlockHitResult(step.aim()
-					.add(Vec3.atLowerCornerOf(origin)), step.face(), at, false));
-				return true;
+				if (tick == ACT_AT)
+					hands.use(step, at, hit);
+				return;
 			case BREAK:
-				if (tick != ACT_AT)
-					return false;
-				level.destroyBlock(at, false, player);
-				return true;
+				if (tick == ACT_AT)
+					hands.breakBlock(step, at);
+				return;
 			case CRANK:
 			case CRANK_BACK:
-				if (tick < CRANK_LEAD || tick >= step.ticks() - CRANK_TAIL)
-					return false;
-				if (level.getBlockEntity(at) instanceof HandCrankBlockEntity crank)
-					crank.turn(step.kind() == Kind.CRANK_BACK);
-				return tick % 6 == 0;
+				if (tick >= CRANK_LEAD && tick < step.ticks() - CRANK_TAIL && (tick - CRANK_LEAD) % CRANK_EVERY == 0)
+					hands.use(step, at, hit);
+				return;
 			default:
-				return false;
 		}
 	}
 }
