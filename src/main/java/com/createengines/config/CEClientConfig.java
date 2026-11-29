@@ -18,6 +18,7 @@ public final class CEClientConfig {
 	public static final ModConfigSpec.BooleanValue ENGINE_SHAKE;
 	public static final ModConfigSpec.BooleanValue EXHAUST_FLAMES;
 	public static final ModConfigSpec.BooleanValue HEAT_STEAM;
+	public static final ModConfigSpec.BooleanValue CAMERA_RUMBLE;
 	public static final ModConfigSpec.DoubleValue BANG_VOLUME;
 	public static final ModConfigSpec.DoubleValue EFFECT_DENSITY;
 	public static final ModConfigSpec.DoubleValue BOOST_VOLUME;
@@ -47,6 +48,9 @@ public final class CEClientConfig {
 			.define("exhaustFlames", true));
 		HEAT_STEAM = value("effects.heatSteam", builder.comment("Rain boiling off a hot engine, steam from an overheating one and the shimmer over a dry-cooled one.")
 			.define("heatSteam", true));
+		CAMERA_RUMBLE = value("effects.cameraRumble", builder.comment("Standing beside a big, slow engine under load, the view shakes very slightly. Vanilla's",
+				"Distortion Effects slider scales it, and at 0 there is none. Off, the view stays still.")
+			.define("cameraRumble", true));
 		builder.pop();
 		builder.comment("How loud each part of an engine is. Looks are in [effects].")
 			.push("volume");
@@ -105,6 +109,11 @@ public final class CEClientConfig {
 	/** Whether a hot engine steams and shimmers. */
 	public static boolean heatSteam() {
 		return HEAT_STEAM.get();
+	}
+
+	/** Whether the view shakes very slightly beside a big engine; see the setting's comment. */
+	public static boolean cameraRumble() {
+		return CAMERA_RUMBLE.get();
 	}
 
 	public static float bangVolume() {

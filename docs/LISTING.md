@@ -438,6 +438,16 @@ Not released yet.
   mattered most with many large engines in earshot. They sound the same.
 - Faster: **the Alternator costs a server less**. A running one no longer builds new lists of its batteries or asks each
   neighbour for its energy storage anew every tick, and an engine's fuel and oil galleries look each head up once. They work
+- Sound, **Doppler**: an engine's note, with its bangs and blower whine, and the turbo, supercharger, bearing and intake
+  loops rise in pitch while the engine and you close on each other and fall while you part, so an Aeronautics craft flying
+  past rises and then drops. It goes by how fast the distance between the two changes, so riding the craft whose engine it
+  is, you hear no shift. Under 3 blocks a second (a walk) nothing changes, a teleport is ignored, and the shift is at most a
+  fifth either way. A shifted note stays in time with its engine. Engines heard only in the shared voice of a big room of
+  engines, and one-off sounds such as failures, are not shifted.
+- Effects, **a very subtle rumble**: standing within a few blocks of a big, slow engine under load, the view shakes very
+  slightly (a tenth of a degree or so at the most). A diesel is felt most, an engine of two cylinders or one past 1000 RPM
+  not at all, and several engines shake no more than the strongest. Vanilla's Distortion Effects slider scales it (at 0
+  there is none), and a new client setting, `effects.cameraRumble` (on by default), turns it off.
   as before.
 - No ID or saved data key was removed or renamed, but **existing builds do not all behave as before**: see the lines above on
   breathing, batteries and the Alternator, plant oil, wear and RPM limits, `power.rpmScale`, the server config's new sections,

@@ -50,6 +50,9 @@ public class CreateEnginesClient {
 		NeoForge.EVENT_BUS.addListener(com.createengines.client.PartTooltips::onTooltip);
 		NeoForge.EVENT_BUS.addListener(com.createengines.client.BuildPreview::onRender);
 		NeoForge.EVENT_BUS.addListener(com.createengines.client.ShaftClock::onRenderFrame);
+		NeoForge.EVENT_BUS.addListener(com.createengines.client.CameraRumble::onCameraAngles);
+		com.createengines.content.effects.RumbleReports.member = com.createengines.client.CameraRumble::member;
+		com.createengines.content.effects.RumbleReports.engine = com.createengines.client.CameraRumble::engine;
 		NeoForge.EVENT_BUS.addListener(CreateEnginesClient::onLoggingOut);
 		NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.client.event.ClientTickEvent.Post event) ->
 			com.createengines.content.effects.EngineEffects.tickFlashes());
@@ -105,6 +108,7 @@ public class CreateEnginesClient {
 		com.createengines.content.MachineLoopSound.clear();
 		com.createengines.content.starter.StarterWhirSound.clear();
 		com.createengines.client.RainCaps.clear();
+		com.createengines.client.CameraRumble.clear();
 	}
 
 	/**
