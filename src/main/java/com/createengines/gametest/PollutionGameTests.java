@@ -325,7 +325,8 @@ public class PollutionGameTests {
 	 * Two identical rich engines, one with a Soot Trap in its exhaust. What the trap catches is not released as the extra carbon of
 	 * a rich run, so the trapped engine puts out the carbon of burning fuel alone and the open one the carbon of its soot as well.
 	 */
-	@GameTest(template = "empty", timeoutTicks = 1800)
+	// The second engine stands well past the small template, where a neighbouring test can be placed over it
+	@GameTest(template = "empty_large", timeoutTicks = 1800)
 	public static void aSootTrapCutsTheCarbonOfARichEngine(GameTestHelper helper) {
 		if (!PollutionCompat.active()) {
 			helper.succeed();
