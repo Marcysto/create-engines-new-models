@@ -258,8 +258,6 @@ that changes how an existing engine behaves says so in its changelog. More on
 
 ## Changelog for 2.5.0
 
-Not released yet.
-
 - Fix, **moving an engine no longer copies its parts**: when a Create contraption or an Aeronautics (Sable) structure took an
   engine, its pistons, rods, rings, injectors, plugs, ignition coils, rotors and casing plates also dropped as items, while the
   moved engine kept them. A Sable structure also spilled a head's gasket, a sump's oil filter, a soot trap's soot, a framed

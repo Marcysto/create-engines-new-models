@@ -221,6 +221,23 @@ public class LegacyWorldGameTests {
 		loadAndCheck(helper, "engine_v2_3_0_rotary.snbt", "2.3.0");
 	}
 
+	// Recorded from the v2.4.0 source: what 2.5 (compression parts, the Air Filter, batteries taking FE) must still load.
+
+	@GameTest(template = "empty_large", timeoutTicks = 400)
+	public static void aDieselEngineSavedBy240Loads(GameTestHelper helper) {
+		loadAndCheck(helper, "engine_v2_4_0_diesel.snbt", "2.4.0");
+	}
+
+	@GameTest(template = "empty_large", timeoutTicks = 400)
+	public static void aSparkEngineSavedBy240Loads(GameTestHelper helper) {
+		loadAndCheck(helper, "engine_v2_4_0_spark.snbt", "2.4.0");
+	}
+
+	@GameTest(template = "empty_large", timeoutTicks = 400)
+	public static void aRotaryEngineSavedBy240Loads(GameTestHelper helper) {
+		loadAndCheck(helper, "engine_v2_4_0_rotary.snbt", "2.4.0");
+	}
+
 	private static void loadAndCheck(GameTestHelper helper, String fixture, String saver) {
 		Path file = fixtureDir().resolve(fixture);
 		if (!Files.exists(file)) {
