@@ -1,0 +1,147 @@
+package com.createengines;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
+import java.io.IOException;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.ArrayList;
+import java.util.LinkedHashMap;
+import java.util.LinkedHashSet;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+
+import org.junit.jupiter.api.Test;
+
+import com.google.gson.JsonElement;
+import com.google.gson.JsonObject;
+import com.google.gson.JsonParser;
+
+/**
+ * The compatibility scores (docs/COMPAT.md): src/smoke/compat-rows.json says what CI runs, build.gradle has those runs,
+ * and the README and the mod page show one badge for each row and no other.
+ */
+class CompatBadgeDocsTest {
+
+	private static final String BADGE = "https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com"
+		+ "%2FR-unic%2Fcreate-engines%2Fbadges%2Fcompat%2F";
+
+	private static String read(String file) throws IOException {
+		return Files.readString(Path.of(file), StandardCharsets.UTF_8)
+			.replace("\r\n", "\n");
+	}
+
+	private static List<JsonObject> rows() throws IOException {
+		List<JsonObject> rows = new ArrayList<>();
+		for (JsonElement row : JsonParser.parseString(read("src/smoke/compat-rows.json"))
+			.getAsJsonObject()
+			.getAsJsonArray("rows"))
+			rows.add(row.getAsJsonObject());
+		return rows;
+	}
+
+	/** Gradle run task to its game folder, for every run configuration that judges the game. */
+	private static Map<String, String> buildRuns() throws IOException {
+		Map<String, String> runs = new LinkedHashMap<>();
+		Matcher config = Pattern.compile("(?m)^ {8}((smokeAudit|gameTestServer)\\w*) \\{\\n((?: {12}.*\\n)+)")
+			.matcher(read("build.gradle"));
+		while (config.find()) {
+			Matcher folder = Pattern.compile("gameDirectory = file\\('([^']+)'\\)")
+				.matcher(config.group(3));
+			assertTrue(folder.find(), config.group(1) + " has no game folder");
+			String name = config.group(1);
+			runs.put("run" + Character.toUpperCase(name.charAt(0)) + name.substring(1), folder.group(1));
+		}
+		assertTrue(runs.size() > 10, "build.gradle's run configurations were not found: " + runs);
+		return runs;
+	}
+
+	@Test
+	void everyRowRunsSomethingBuildGradleHasInItsOwnFolder() throws IOException {
+		Map<String, String> runs = buildRuns();
+		Set<String> ids = new LinkedHashSet<>();
+		for (JsonObject row : rows()) {
+			String id = row.get("id")
+				.getAsString();
+			assertTrue(id.matches("[a-z0-9.-]+"), id + " is not safe as a file name");
+			assertTrue(ids.add(id), id + " is listed twice");
+			assertFalse(row.getAsJsonObject("loads")
+				.isEmpty(), id + " names no mod the log must show");
+			assertFalse(row.getAsJsonArray("runs")
+				.isEmpty(), id);
+			for (JsonElement element : row.getAsJsonArray("runs")) {
+				JsonObject run = element.getAsJsonObject();
+				String task = run.get("task")
+					.getAsString();
+				assertEquals(runs.get(task), run.get("dir")
+					.getAsString(), id + ": " + task + " and its game folder, as build.gradle has them");
+			}
+			if (row.has("allow"))
+				for (JsonElement allow : row.getAsJsonArray("allow"))
+					assertTrue(Files.exists(Path.of(allow.getAsString())), id + ": " + allow);
+		}
+	}
+
+	@Test
+	void everyCompatibilityRunHasARowAndSoABadge() throws IOException {
+		Set<String> covered = new LinkedHashSet<>();
+		for (JsonObject row : rows())
+			for (JsonElement run : row.getAsJsonArray("runs"))
+				covered.add(run.getAsJsonObject()
+					.get("task")
+					.getAsString());
+		List<String> missing = buildRuns().keySet()
+			.stream()
+			.filter(task -> !covered.contains(task))
+			.toList();
+		assertEquals(List.of(), missing,
+			"add a row to src/smoke/compat-rows.json, and its badge to README.md and docs/LISTING.md (docs/COMPAT.md)");
+	}
+
+	private static void showsEveryBadgeOnce(String where, String text) throws IOException {
+		Set<String> expected = new LinkedHashSet<>();
+		for (JsonObject row : rows()) {
+			String badge = "![" + row.get("label")
+				.getAsString() + "](" + BADGE + row.get("id")
+					.getAsString() + ".json)";
+			expected.add(badge);
+			assertEquals(1, Pattern.compile(Pattern.quote(badge))
+				.matcher(text)
+				.results()
+				.count(), where + " should show once: " + badge);
+		}
+		Matcher shown = Pattern.compile("!\\[[^\\]]*\\]\\(" + Pattern.quote(BADGE) + "[^)]*\\)")
+			.matcher(text);
+		while (shown.find())
+			assertTrue(expected.contains(shown.group()), where + " shows a badge no row makes: " + shown.group());
+	}
+
+	@Test
+	void theReadmeShowsEveryRow() throws IOException {
+		showsEveryBadgeOnce("README.md", read("README.md"));
+	}
+
+	@Test
+	void theModPageShowsEveryRow() throws IOException {
+		// Only the fenced description under "## Description" is sent to the site
+		Matcher description = Pattern.compile("(?s)\\n## Description\\n\\n```markdown\\n(.*?)\\n```\\n")
+			.matcher(read("docs/LISTING.md"));
+		assertTrue(description.find(), "docs/LISTING.md has no description");
+		showsEveryBadgeOnce("The description in docs/LISTING.md", description.group(1));
+	}
+
+	@Test
+	void ciRunsTheRowsTheFileLists() throws IOException {
+		String workflow = read(".github/workflows/compat.yml");
+		assertTrue(workflow.contains("src/smoke/compat-rows.json"));
+		assertTrue(workflow.contains("scripts/compat-row.sh"));
+		assertTrue(workflow.contains("scripts/publish-compat-badges.sh"));
+		assertTrue(read("scripts/compat-row.sh").contains("com.createengines.smoke.CompatScore"));
+	}
+}

@@ -350,12 +350,31 @@ public final class EngineNoteSynth {
 		clock.joinRunningStream();
 	}
 
+	/** The pitch the sound engine plays this voice at, and how far its sound is behind, in seconds ({@link NoteDoppler}). */
+	private volatile float dopplerPitch = 1;
+	private volatile double dopplerLag;
+
+	/**
+	 * Called by the game thread with the pitch its sound instance now plays at for a Doppler shift, and the lag that goes with
+	 * it. Played faster, the firings are heard faster, so the cycle is aimed at where the cam was {@code lagSeconds} before
+	 * the sample is heard, and the lock follows the shifted rate instead of pulling it back to the engine's. A voice never
+	 * shifted keeps 1 and 0, and aims exactly as before.
+	 */
+	public void setDoppler(float pitch, double lagSeconds) {
+		if (Float.isFinite(pitch) && pitch > 0 && Double.isFinite(lagSeconds)) {
+			dopplerPitch = pitch;
+			dopplerLag = lagSeconds;
+		}
+	}
+
 	/** Takes up what the game thread last saw or asked for; on the audio thread, before each block of samples. */
 	void applyLock(long nowNanos) {
 		applyLock();
-		long heard = clock.heardAt(rendered, nowNanos);
+		float pitch = dopplerPitch;
+		long heard = clock.heardAt(rendered, nowNanos, pitch);
 		blockSample = rendered;
 		blockHeard = heard;
+		blockPitch = pitch;
 		Sighting seen = sighting;
 		// A stall winds the cycle down itself: the cam has already stopped, or is about to
 		if (dying())
@@ -366,7 +385,9 @@ public final class EngineNoteSynth {
 		if (seen == null || rpm < 1)
 			return;
 		sighting = null;
-		double target = seen.degrees + rpm * 6.0 * (heard - seen.atNanos) * 1e-9;
+		double lag = dopplerLag;
+		double target = lag == 0 ? seen.degrees + rpm * 6.0 * (heard - seen.atNanos) * 1e-9
+			: seen.degrees + rpm * 6.0 * ((heard - seen.atNanos) * 1e-9 - lag);
 		target = (target % CYCLE + CYCLE) % CYCLE;
 		double error = ((target - phase) % CYCLE + CYCLE * 1.5) % CYCLE - CYCLE / 2;
 		if (!locked)
@@ -382,12 +403,14 @@ public final class EngineNoteSynth {
 	/** The first sample of the block being rendered, and when it is heard. */
 	private long blockSample;
 	private long blockHeard;
+	/** The pitch the block is played at: shifted, its samples go by faster or slower than their count. */
+	private float blockPitch = 1;
 
 	/** Says when a bang that went off with the sample just rendered is heard. */
 	private void cueStarted() {
 		NoteCue cue = bangs.takeStarted();
 		if (cue != null)
-			cue.heardAt(blockHeard + (long) ((rendered - blockSample) * 1e9 / SAMPLE_RATE));
+			cue.heardAt(blockHeard + (long) ((rendered - blockSample) * 1e9 / SAMPLE_RATE / blockPitch));
 	}
 
 	/** Where in its 720 degree cycle the next sample is. */

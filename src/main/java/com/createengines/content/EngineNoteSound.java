@@ -78,6 +78,8 @@ public final class EngineNoteSound extends AbstractTickableSoundInstance {
 	private final EngineNoteMix mix;
 	private final NoteWhines whines;
 	private final EngineNoteDrive drive = new EngineNoteDrive();
+	/** The note's Doppler shift, from how fast the engine and the listener close or part. */
+	private final NoteDoppler doppler = new NoteDoppler();
 	private final long startedAt;
 	private float fade;
 	private float gain;
@@ -371,6 +373,20 @@ public final class EngineNoteSound extends AbstractTickableSoundInstance {
 		return summary != null && summary.firingAngles().length > 0;
 	}
 
+	/**
+	 * How far the listener is from a sound at {@code at}, in blocks, both where they really are in the world: on a moving
+	 * structure a block's own position is on Sable's plot, far from where it is seen. Infinite with no listener. For the
+	 * Doppler shift ({@link NoteDoppler}), so it takes the camera's entity, which a player riding a craft moves with.
+	 */
+	static double heardFrom(@Nullable net.minecraft.world.level.Level level, Vec3 at) {
+		net.minecraft.world.entity.Entity listener = Minecraft.getInstance()
+			.getCameraEntity();
+		if (level == null || listener == null)
+			return Double.POSITIVE_INFINITY;
+		return Math.sqrt(listener.getEyePosition()
+			.distanceToSqr(com.createengines.compat.sable.SableCompat.worldPosition(level, at)));
+	}
+
 	/** How far the player is from {@code from}, in blocks. */
 	static double distance(Vec3 from) {
 		Player player = Minecraft.getInstance().player;
@@ -406,6 +422,11 @@ public final class EngineNoteSound extends AbstractTickableSoundInstance {
 		double away = distance(from);
 		synth.setDistance((float) (away / EngineChorus.REACH));
 		mix.setAir(NoteAir.cutoff(away));
+		// The whole stream is played shifted (the note, its bangs and the blowers it carries), and its cycle aimed to match.
+		// Measured from the crankshaft, which stays put on its engine, not the middle of the exhaust openings, which moves
+		// as they report
+		pitch = doppler.step(heardFrom(crank.getLevel(), Vec3.atCenterOf(at)));
+		synth.setDoppler(pitch, doppler.lag());
 		if (summary == null) {
 			// A broken-up engine has no stall left to play
 			synth.endGesture();

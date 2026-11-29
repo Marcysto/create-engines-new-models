@@ -137,8 +137,12 @@ public class CrankshaftBlockEntity extends GeneratingKineticBlockEntity implemen
 	private void tickClient() {
 		if (throwAngle != null)
 			dryBearingSparks();
+		// Every crankshaft says how near the player is, so a long engine is felt along all of it
+		if (primaryPos != null)
+			com.createengines.content.effects.RumbleReports.member.near(primaryPos, worldPosition, level);
 		if (summary == null || !worldPosition.equals(primaryPos))
 			return;
+		com.createengines.content.effects.RumbleReports.engine.running(worldPosition, summary);
 		if (ambience == null)
 			ambience = new EngineAmbience(this);
 		// The note first, so that a catch the ambience hears has a note to play it, not a recording under one starting

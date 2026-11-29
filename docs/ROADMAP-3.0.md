@@ -37,8 +37,8 @@ question, not an obstacle ([CLAUDE.md](../CLAUDE.md)).
 | 2.2 | Proving Ground | Verification debts: server-from-jar, the step-size finding; **the battery tiers**, then **charge priority, electric injector assist and ignition coils**, with electrolysis to be decided (author, 2026-11-23) | Medium |
 | 2.3 | Wear and Tear | **The opt-in wear mode and nothing else** (author, 2026-11-24): pistons, rods, gaskets (stock and three tiers), rotary apex seals and batteries wear, precision parts wear slower, a rod can be thrown (a flag, a misfire, a broken head, with spectacle) and a gasket can blow, light wear is repaired by an automatable, durable Service Kit and the rest by replacing the part, worn parts keep their wear as items, and the Black Box and Display Link report each part and a total; off by default, nothing runs with it off, and gaskets and seals are not required with it off | Medium to large |
 | 2.4 | Running Hot | **Temperature in degrees, overheating you can reach** (a soft power loss in both modes, an exception the author approved on 2026-11-25), heat that follows work, **the Radiator** (closed loop, sheds more with a fan or on a moving contraption), and **the wear overhaul, part 2** (heat drives wear and failures, rod wear from load, plug and turbo wear wired, gasket recipes) (author, 2026-11-25), **a full sound rework** (each engine's note built from its banks, exhausts, cylinder size, cam and fuel instead of one shared firing sound; client-side only, and bearable with many engines running in a build) (author, 2026-11-25), and **splitting the giant source files**, with no behaviour change (author, 2026-11-26) | Large |
-| 2.5 | Open Garage (was 2.4 until 2026-11-25) | Reach: a new API minor (**fuel supply, a shared combustion model and animation for addon engines**, author, 2026-11-26), energy and probe mods, the next Create, a second example addon; **Create: Petrochem and Create: Pocket Sized support** (author, 2026-11-27; planned); **piston rings**, **polluted intake air**, **high- and low-compression piston variants**, **rotor variants (a precision rotor among them) with an exhaust niche**, (author, 2026-11-23), a **W layout for the Bank Builder** (author, 2026-11-24), **light, standard and heavy-duty crank types** (author, 2026-11-27; proposed), then **look, sound and performance** only where the 2.0.x pass found something (all of it was 2.3 until the author moved it, 2026-11-24; its sound went to 2.4's sound rework, 2026-11-25); **displacement noise in the engine note** (author, 2026-11-27; a first version is in); **a texture rework, with some new models, so the mod looks like part of Create** (author, 2026-11-25, from player complaints; moved from 2.4 on 2026-11-26) | Medium to large |
-| 2.6 | Nitrous | **Nitrous oxide**: a liquid, a vaporiser and a gas in the intake manifolds (author, 2026-11-23; moved from 2.5 on 2026-11-28); nothing built | Medium |
+| 2.5 | Open Garage (was 2.4 until 2026-11-25) | Reach: a new API minor (**fuel supply, a shared combustion model and animation for addon engines**, author, 2026-11-26), energy and probe mods, the next Create, a second example addon; **Create: Petrochem and Create: Pocket Sized support** (author, 2026-11-27; planned); **piston rings**, **polluted intake air**, **high- and low-compression piston variants**, **rotor variants (a precision rotor among them) with an exhaust niche**, (author, 2026-11-23), a **W layout for the Bank Builder** (author, 2026-11-24), **light, standard and heavy-duty crank types** (author, 2026-11-27; proposed), then **look, sound and performance** only where the 2.0.x pass found something (all of it was 2.3 until the author moved it, 2026-11-24; its sound went to 2.4's sound rework, 2026-11-25); **displacement noise in the engine note** (author, 2026-11-27; a first version is in); **a texture rework, with some new models, so the mod looks like part of Create** (author, 2026-11-25, from player complaints; moved from 2.4 on 2026-11-26); **Doppler on moving engines** and **a very subtle close-range rumble** (author, 2026-11-29; built, not heard or seen in game) | Medium to large |
+| 2.6 | Nitrous | **Nitrous oxide**: a liquid, a vaporiser and a gas in the intake manifolds (author, 2026-11-23; moved from 2.5 on 2026-11-28); a **compression brake** that lets an engine hold a network back, and **intake air from the biome** as an option, off by default (author, 2026-11-29); a **Create: Power Grid test row** (author, 2026-11-29); nothing built | Medium to large |
 | 3.0 | Clean Slate | The second breaking cleanup: drop 1.x migrations, regenerate baselines, API 2.0 | Large |
 
 **Shipped so far (tags):** 2.0.0 (2026-11-21), 2.0.1 and 2.0.2 (2026-11-22), 2.1.0 (2026-11-23), 2.2.0 (2026-11-24), 2.3.0 (2026-11-25) and 2.4.0 (2026-11-27). 2.5 is in progress and
@@ -1368,6 +1368,7 @@ the plan below. Much of it has not been seen or heard in game: the notes in each
 - A first version of displacement noise.
 - Lightweight and precision rotors with the rotary exhaust niche, and lightweight and heavy-duty crank throws (merged from
   `rotary-cranks` later that day). The trailer still owes the throws a shot.
+- Doppler on moving engines, and a very subtle close-range rumble (author, 2026-11-29; built the same day, not heard or seen in game).
 
 **In `open-garage`, not planned below:**
 
@@ -1793,6 +1794,60 @@ cylinder's crank angle, output stays finite and within level, and a stopped engi
 
 **Risks.** Too much reads as static or wind, and at high speed the pulses may run together into a steady hiss.
 
+### Doppler on moving engines (author, 2026-11-29; planned, not built)
+
+**Picked by the author on 2026-11-29 from a list of new ideas, for 2.5.0.**
+
+- **What it is.** An engine's note, its bangs and its blower sounds rise in pitch as the engine comes toward the listener and fall
+  as it goes away: an Aeronautics craft flying past rises and then drops. The listener's own movement counts too (flying with an
+  elytra past an engine that stands still).
+- **Client-side sound only.** No rating, sim number or saved key moves. Without Sable nothing moves but the listener, so a player
+  standing beside a standing engine hears no change.
+- **Velocities.** The engine's from the Sable structure it is on, at the engine's position. The listener's from the camera
+  entity. Both are smoothed, so a jittery position never makes the note warble, and the shift is limited (a first figure: a fifth
+  either way), so a teleport or a structure jumping a chunk never squeals.
+**Built 2026-11-29, not heard in game.** As below, with two differences found while building: the shift comes from how fast the
+distance between the engine and the listener changes, not from two velocities, so a player riding the craft hears no shift
+whatever Sable does to their position; and under 3 blocks a second nothing moves, so a walk or a jittery position never warbles.
+Sable already shifts the sounds it carries, about 1 percent at 50 blocks a second; ours comes on top. The shared room voice and
+one-off sounds are not shifted. The note's clock and aim follow the shift, so it stays in time with its flames. Details in
+[DESIGN.md](DESIGN.md), "Doppler and the close-range rumble".
+
+- **Other sound mods.** Check that the shift reaches the speaker with Sound Physics loaded, which takes over walls and rooms
+  ("Walls and echo removed").
+- **Budget.** One multiplier for each voice. Measured on the sound bench, within the 4% sound-thread budget.
+- **It changes how existing builds sound** when they move. The author asked for it; it goes under Exceptions in the
+  [v2.5.0 record](releases/v2.5.0.md) when built.
+
+**Tests:** a pure function of the two velocities and the line between them (coming closer raises the pitch, going away lowers
+it, passing side-on and with nothing moving leaves it at exactly 1, limited and finite for a NaN or huge velocity), and the
+smoothing (a single-tick jump moves the pitch by no more than its limit).
+
+### A very subtle close-range rumble (author, 2026-11-29; planned, not built)
+
+**Picked by the author on 2026-11-29 for 2.5.0, "but very subtle".** Very subtle is the bar it is held to.
+
+- **What it is.** Standing next to a big engine under load, the camera shakes very slightly. "Big" means displacement and slow
+  firing: a large slow diesel is the one you feel, and a small fast engine is not felt at all. It grows with load and with how
+  rough the engine runs, fades over a few blocks (a first figure: gone by six) and is gone when the engine stops.
+- **How subtle.** A first figure of a fraction of a degree at the most, at the most at point-blank range. The author tunes it by
+  eye before it ships.
+- **Several engines do not add up.** The strongest one near the player counts, so a hall of engines shakes no more than its
+  biggest.
+- **Accessibility.** It is scaled by vanilla's Distortion Effects slider (at 0 there is none) and has a client setting to turn it
+**Built 2026-11-29, not seen in game**, as below: at most 0.12 degrees of roll (and 0.4 of that in pitch), full within 1.5 blocks
+and gone by 6, the client setting `effects.cameraRumble`. Every crankshaft of an engine reports how near the player is, so a long
+engine is felt along its whole length. The figures are first guesses for the author to tune by eye.
+
+  off.
+- **Client-side only.** No rating, sim number or saved key. It never moves the player's aim in a way that matters. Worked out once
+  a client tick from the engines the effects code already tracks, with no new scan of the world.
+- **It changes how existing builds look** close up. The author asked for it; it goes under Exceptions in the
+  [v2.5.0 record](releases/v2.5.0.md) when built.
+
+**Tests:** a pure function of distance, size, load and roughness (zero past its range, zero with the engine stopped, zero with
+Distortion Effects at 0 or the setting off, the strongest engine and not the sum, never above its limit, finite for any input).
+
 ### Looking like Create: a texture rework and some models (author, 2026-11-25; moved from 2.4 to 2.5 on 2026-11-26)
 
 **Why.** Many players say the mod does not fit Create to look at: its blocks stand out in a Create factory instead of reading as
@@ -1895,7 +1950,10 @@ output stud, and its outline loses the lugs with them.
 
 ## 2.6 Nitrous (author, 2026-11-28)
 
-The author moved nitrous oxide here from 2.5 on 2026-11-28. Nothing else is placed in 2.6 yet.
+The author moved nitrous oxide here from 2.5 on 2026-11-28. On 2026-11-29 the author picked two more ideas from a list of new
+ones, and they are placed here: the **compression brake** and **intake air from the biome**. Two others from the same list are
+written down without a place (see "Written down, not placed" after this release). The same day the author also placed a
+**Create: Power Grid test row** here.
 
 ### Nitrous oxide: a liquid, a vaporiser and a gas in the intake (author, 2026-11-23; proposed)
 
@@ -1955,6 +2013,129 @@ in, vaporiser on, a cylinder downstream gains; a cylinder on another network doe
 reload with the gas on; chunk unload), a `LegacyWorldGameTests` case showing a 2.0 world with intake manifolds runs the same, a soak test of the draw on the tick path, and `pitest`
 re-run, since `engine/sim` changes. The fluid joins `compat/manifest.txt` when it ships.
 
+### Compression brake: an engine that holds a network back (author, 2026-11-29; proposed)
+
+**Picked by the author on 2026-11-29 from a list of new ideas. Nothing is built; this is a first design.**
+
+- **What it is.** A **Compression Brake** is a new block on a camshaft line, beside the cam lobes. With a redstone signal, and
+  the line's fuel cut, it opens the exhaust valves near top dead centre. The air each piston has squeezed escapes instead of
+  pushing the piston back down, so the crank takes work out of the network instead of putting it in. Create has nothing that
+  brakes rotation, so this fills a real gap.
+- **Where it matters.** With its fuel cut, an engine already coasts to a stop within a couple of seconds, and longer with a
+  flywheel. With the brake on it stops sooner. On a network that something else keeps turning (a waterwheel bank, a second
+  engine, an Aeronautics craft coming down on its propellers), the braked engine is a load on that network.
+- **The open part, settled first: how Create lets a block be a load.** In Create a consumer adds stress. It does not slow a
+  network, and a network has no momentum of its own. Before any design, read what a crank line does today when another
+  source on its network turns it faster than its own engine runs, and build only what fits those rules. The likely shape: the
+  braked engine adds a stress impact that rises with speed, and its own coast-down is shorter. No mixin into Create.
+- **It brakes only with the fuel cut**, so it can never fight a firing engine. A Rotor Housing has no valves and ignores it.
+  The Ponder page and the goggle line say so.
+- **Sound.** The brake's bark: a hard staccato from the exhaust at each valve it opens, sent through the outlet's modelled pipe
+  like the rest of the note. The Muffler quiets it. Client-side, within the sound thread's budget (4% of a core).
+- **No new punishment and no new dial.** Redstone is its only control. Whether that signal is on/off or graded by strength
+  is the author's call (the proposal is on/off). Nothing wears, with the wear mode on or off.
+- **Existing builds are untouched.** With no brake fitted, nothing changes. `compat/behaviour.txt` and
+  `compat/trajectories.txt` are not touched; entries for the brake are appended.
+
+**Decisions needed from the author:** how strong it is (measured as coast-down time and stress taken at a few speeds, and shown
+as a table before anything is fixed), on/off or graded redstone, and its recipe.
+
+**Built like the rest of 2.x:** lang, a goggle line (Braking, and the stress it takes), a Ponder page beside the fuel cut, a
+recipe, a model from the generator scripts with its outline in `PartBoxes`, casing if the cam line has it, a blueprint round
+trip, and a place in the 2.6 trailer.
+
+**Tests:** a pure sim class for the brake's load (zero with the brake off or the fuel on, rising with speed, finite and bounded
+for any input), GameTests (a braked engine stops sooner than an unbraked one; with another source driving the network the
+brake adds load; the fuel on means no braking; a Rotor Housing ignores it; save and reload; chunk unload), a
+`LegacyWorldGameTests` case showing a 2.0 world with a cam line runs the same, and `pitest`, since `engine/sim` changes.
+
+### Intake air from the biome and dimension (author, 2026-11-29; proposed; an option, off by default in 2.x)
+
+**Picked by the author on 2026-11-29 from a list of new ideas. Nothing is built; this is a first design.**
+
+- **What it is.** The air an engine breathes takes its temperature from the biome at its intake. The temperature is vanilla's
+  biome temperature, so other mods' biomes work with no extra code, and the Nether is hot. Cold air is denser: more charge for
+  each stroke, and a cooler charge further from gasoline's pre-ignition line. Hot air (desert, badlands, the Nether) gives less
+  charge and a hotter one, which is where an intercooler or a turbo earns its place. The Battery already reads the biome of
+  the cell it is in from a loaded chunk (`BatteryBlockEntity`), and the same way is used here.
+- **It stacks with thin air.** Altitude, or Sable's air pressure, sets how much air there is; the biome sets how warm it is.
+  The two multiply.
+- **Why an option in 2.x.** It moves the numbers of every existing engine outside a temperate biome, so in 2.x it is a server
+  setting, off by default, in the same config topic as the thin-air settings (name to settle when built). With it off,
+  `compat/behaviour.txt` and `compat/trajectories.txt` are untouched. Turning it on by default is listed as a 3.0 candidate.
+- **Bounded.** The spread from the coldest to the hottest biome is measured and shown to the author as a table first. A cold
+  biome must not become a must: one intercooler should close most of a hot biome's gap.
+- **Read once a scan**, when the engine's intake network is found, not every tick.
+- **Goggles** show the intake air in degrees while the option is on (the engine's own temperature is already in degrees).
+
+**Decision needed from the author:** whether the biome also sets the starting temperature of a cold engine, so a cold engine
+in a snowy biome takes longer to warm up. The proposal: no, only the air charge changes, so the Running Hot model is left alone.
+
+**Tests:** a pure function from biome temperature to charge density and charge temperature (exactly 1 and unchanged with the
+option off, rising in the cold and falling in the heat, bounded and finite for any temperature a mod could give), a
+`ConfigMatrixTest` row, GameTests (the same engine in a snowy and a desert biome with the option on; identical with it off;
+in the Nether), and `pitest`.
+
+### A Create: Power Grid test row (author, 2026-11-29; planned)
+
+**Placed here by the author on 2026-11-29.** More than one comment on the 2.2.0 trailers asked for it, and one of them had
+7 likes. What follows was read from Modrinth and the mod's source on that date. Nothing was loaded or run with it. It is called
+supported only once its row in [COMPAT.md](COMPAT.md) is green.
+
+**[Create: Power Grid](https://modrinth.com/mod/power-grid)** (`powergrid`, 0.6.2 of 2026-09-14, NeoForge 1.21.1, Apache-2.0,
+[source](https://github.com/patryk3211/PowerGrid), branch `architectury-1.21.1/dev`). The Modrinth slug `create-power-grid` is
+a modpack, not this mod.
+
+- **What its mod file requires:** Create (built against 6.0.10-280; the range in the file is a bare version, and whether
+  NeoForge reads it as a minimum was not checked) and Architectury API (13.0.8 at build). NeoForge `[21,)`, built on 21.1.231.
+  This build is on 21.1.228, so check first whether it loads here. If it does not, the row sets `neo_version` the way the
+  Petrochem row does. TFMG `[1.3.0,1.4.0)` and Sable `[2.0.3,)` are optional.
+- **How its electricity works:** a circuit of its own, worked out from voltage and current, not Forge Energy. Two blocks bridge
+  to Forge Energy. The **FE Inverter** takes FE on its facing side only and drives a voltage source on the circuit
+  (`febridge/FEInverterBlockEntity`). The **Device Connector** pushes FE out into the block it faces
+  (`deviceconnector/forge/FEBridgeEnergyStorage`). Its FE conversion settings (`forgeEnergyPerWatt`, `forgeEnergyPerVolt`) were
+  not read. It also has its own generator driven by rotation and an Electric Motor; to this mod those are ordinary Create
+  stress and need nothing.
+- **Expected to work with no code**, both ways through Forge Energy:
+  1. *Into its circuit:* an Alternator pushes FE into any neighbour that takes it, so one beside an FE Inverter's facing side
+     should feed the circuit. A Battery only offers FE to be drawn and pushes nothing, and the inverter only takes, so a battery
+     beside an inverter is expected to give nothing. Record that as it is, not as a fault.
+  2. *Out of its circuit:* a Device Connector facing a Battery should charge it through the FE input that is new in 2.5, into
+     the room the bank has, a reserve battery first.
+  3. *No loop:* an engine's Alternator into an inverter, its circuit to a Device Connector, and that connector back into the
+     same engine's battery. The bank takes no FE while the Alternator turns (`BatteryBlockEntity.feedByAlternator`), so nothing
+     charges twice. Check that energy never comes back larger than it went in.
+- **Work:** if the mod loads on this build, add a `runGameTestServerPowerGrid` row beside the energy row. Copy in its jar and
+  Architectury's, and add a GameTest class of its own that does nothing without the mod, the way `PollutionGameTests` does,
+  and fails unless the mod loaded. Its tests are the three cases above, each with the energy measured at both ends. The FE
+  Inverter can also go into the existing row's `create_engines.energySinks` list if that test can be told which side faces
+  it. Then one pass in a world: an engine's alternator running a Power Grid lamp or motor, and a Power Grid generator charging
+  a battery, with the goggles' FE figures checked against Power Grid's own readout. Check the log and recipes with both mods
+  loaded, and JEI or EMI.
+- **Claim:** the listing, README and COMPAT.md say nothing about Power Grid until the row is green. After that, say "tested with
+  0.6.2", which ways the energy flows, and the versions. Until then the answer to anyone who asks is the one already given:
+  batteries speak Forge Energy, so it should work, but it is untested.
+
+**Open for the author:** whether the row joins `compatMatrix` (and so the release gate) or stays outside it, like Petrochem,
+if it needs a newer NeoForge.
+
+## Written down, not placed (author, 2026-11-29)
+
+**Neither is planned for any release.** The author said each "could have a place" but is unsure, and asked for them to be
+written down so they are not lost. They are placed only when the author says so.
+
+- **Cylinder deactivation.** A redstone signal on one cam lobe cuts fuel to that cylinder alone. Today a signal on a camshaft
+  line cuts the whole line. At light load a V8 runs as a V4 and burns less fuel, and the note changes with it (the dropped
+  cylinders go quiet, the rest lope). The point is fuel economy, which matters because the fuel chain is real work. It would
+  add no new dial (redstone, as the fuel cut is), and an engine with no signal on a lobe would run as it does today. Open:
+  whether the saving is worth it once measured on the dyno, and how the goggles tell a deliberately dropped cylinder from a
+  misfire.
+- **Water-methanol injection.** Spraying water, or water with methanol, into the intake cools the charge and holds off
+  pre-ignition under boost, so the player spends water to run more boost (the way some WWII aero engines did). Water is not a
+  fuel and methanol already is, so the Declined entry "new fuels" is not touched. If it ever comes, it comes with or after 2.6's
+  nitrous, because it would use the same route: an inline part on the intake network. Open: whether it overlaps nitrous's
+  charge cooling and the intercooler too much to earn a block.
+
 ## 3.0 Clean Slate
 
 The one planned breaking release after 2.0. Like 2.0, it is the only place the promise may be broken, so everything lands in one
@@ -1970,6 +2151,7 @@ reviewed change with the author's decision on each line. **Candidates, collected
 - **The Create floor.** Move to whatever Create is current (rule 7) and drop the older range if the two cannot coexist.
 - **Fuel retunes held back from 2.1.** Any change to an existing fuel's cold, soot, pollution or tolerance numbers that 2.1 could
   not make additively (plant oil and biodiesel above all), listed under Exceptions with the dyno table.
+- **Intake air from the biome on by default** (2.6 ships it as an option, off by default), with the dyno table of what it moves.
 - **Revisit what stayed on hold:** variable valve timing (only if a dyno sweep shows it pays), the throttle body decision, the basin
   recipes against the refinery numbers, and the dual-mass flywheel's numbers after a year of players.
 
