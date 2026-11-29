@@ -189,15 +189,7 @@ public final class EngineNoteSynth {
 	private float jitterDegrees;
 	private float strengthSpread = 0.1f;
 
-	/**
-	 * What the game thread last asked for, with what follows from it worked out there (the closest two
-	 * firings), so the audio thread allocates nothing. One object, so the audio thread never sees the parts of two.
-	 */
-	private record Prepared(Params params, float closest, int outlets, float[] lope, float depth, NoteTimbre timbre,
-							NoteStrokes strokes) {
-	}
-
-	private volatile Prepared prepared = prepare(Params.SILENT);
+	private volatile NotePrepared prepared = NotePrepared.of(Params.SILENT, null);
 	/** The kind of engine the note is heard as, kept from the last that listed its firings. */
 	private NoteTimbre timbre = prepared.timbre();
 	/** That tone as it sounds at the present speed. */
@@ -211,7 +203,7 @@ public final class EngineNoteSynth {
 	private float flowShare = 1;
 	private final NoteDense dense = new NoteDense();
 	/** The last of them the audio thread took up. */
-	private Prepared taken;
+	private NotePrepared taken;
 	private float[] angles = new float[0];
 
 	private double phase;
@@ -429,25 +421,16 @@ public final class EngineNoteSynth {
 	public void set(Params next) {
 		if (dying())
 			return;
-		Prepared made = prepare(NoteInput.clean(next));
+		NotePrepared made = NotePrepared.of(NoteInput.clean(next), prepared);
 		prepared = made;
-		if (made.params.combustion > 0 && made.params.rpm > 1 && made.params.firingAngles.length > 0)
+		if (made.params().combustion() > 0 && made.params().rpm() > 1 && made.params().firingAngles().length > 0)
 			lastTurning = made;
-	}
-
-	private static Prepared prepare(Params clean) {
-		int ringing = Math.min(MOST_OUTLETS, clean.voice.outlets());
-		float[] lope = EngineNoteVoicing.lope(clean.firingAngles, clean.voice.outlet());
-		return new Prepared(clean, NoteInput.closest(clean.firingAngles), ringing, lope,
-			EngineNoteVoicing.depth(clean.firingAngles.length), NoteTimbre.of(lope, NoteInput.meanRun(clean.voice, ringing),
-				NoteInput.unequalRuns(clean.voice, ringing), clean.voice.ignition() == Ignition.COMPRESSION,
-				clean.voice.rotary()), NoteStrokes.of(clean.firingAngles));
 	}
 
 	/** The catch or stall being played, if any. */
 	private volatile EngineNoteGesture gesture;
 	/** What was last asked for while the engine turned, which a stall winds down from. */
-	private Prepared lastTurning;
+	private NotePrepared lastTurning;
 	/** How much of the note burns while a stall winds down, whatever little the engine was burning as it stopped. */
 	private static final float DYING_COMBUSTION = 0.85f;
 
@@ -461,13 +444,13 @@ public final class EngineNoteSynth {
 	float perform(EngineNoteGesture.Kind kind) {
 		float from = 0;
 		if (kind.dies()) {
-			Prepared held = lastTurning;
+			NotePrepared held = lastTurning;
 			if (held == null)
 				return -1;
 			lastTurning = null;
 			gesture = null;
 			prepared = held;
-			from = held.params.rpm;
+			from = held.params().rpm();
 		}
 		gesture = new EngineNoteGesture(kind, from);
 		return from;
@@ -544,7 +527,7 @@ public final class EngineNoteSynth {
 			if (playing.over()) {
 				if (playing.kind.dies()) {
 					// The crank has stopped: quiet at once, and not back up to speed before the game thread next says so
-					prepared = prepare(Params.SILENT);
+					prepared = NotePrepared.of(Params.SILENT, null);
 					rpm = combustion = 0;
 					locked = false;
 					correction = 0;
@@ -555,7 +538,7 @@ public final class EngineNoteSynth {
 				playing = null;
 			}
 		}
-		Prepared state = prepared;
+		NotePrepared state = prepared;
 		Params p = state.params();
 		rpm += (p.rpm - rpm) * FOLLOW;
 		load += (p.load - load) * FOLLOW;
@@ -582,7 +565,8 @@ public final class EngineNoteSynth {
 		}
 
 		double advance = rpm * 6.0 / SAMPLE_RATE;
-		double trim = Math.clamp(correction * LOCK_FOLLOW, -LOCK_SLEW * advance, LOCK_SLEW * advance);
+		// Clamped by hand: Math.clamp goes the long way round when both bounds are zero, as they are while nothing turns
+		double trim = Math.min(LOCK_SLEW * advance, Math.max(correction * LOCK_FOLLOW, -LOCK_SLEW * advance));
 		correction -= trim;
 		phase += advance + trim;
 		fireDue(p);

@@ -78,7 +78,7 @@ final class BoostWhine {
 			+ 0.11f * tone(6000, 0.3f, pitch) + 0.11f * tone(1000, 0.5f * drift + 0.6f, pitch);
 		float air = band(2) * (0.8f + 0.2f * sine(38, 0.25f));
 		float mix = 0.5f * core + 0.21f * band(0) + 0.075f * band(1) + 0.168f * air + 0.085f * band(3);
-		return (float) Math.tanh(TURBO_DRIVE * mix);
+		return NoteMath.tanh(TURBO_DRIVE * mix);
 	}
 
 	/** The air singing along with the blower's first two tones, and its soft whir. */
@@ -102,7 +102,7 @@ final class BoostWhine {
 		}
 		float thrum = tone(87, 0.11f, pitch) + 0.6f * tone(174, 0.62f, pitch) + 0.3f * tone(261, 0.35f, pitch);
 		float mix = 0.25f * whine + 0.17f * thrum + 0.07f * band(0) + 0.04f * band(1) + 0.1f * band(2);
-		return (float) Math.tanh(BLOWER_DRIVE * mix) * BLOWER_LEVEL;
+		return NoteMath.tanh(BLOWER_DRIVE * mix) * BLOWER_LEVEL;
 	}
 
 	/** The next sample of the {@code index}th band, from noise of its own. */

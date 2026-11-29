@@ -798,7 +798,8 @@ purpose: tank and battery capacities (saved contents could overflow a smaller on
 - **Never choppy, never clipping (2026-11-28).** The author's rule; the audit, its targets and what is still open are in
   [SOUND-FIT.md](SOUND-FIT.md).
   - *The other strokes* (`NoteStrokes`): exhaust, intake and compression, tables over the cycle made from the firing
-    angles. Valve taps were in the audit's plan and are not built: the author had had the valve sounds removed.
+    angles and kept while those stay the same (`NotePrepared`). Valve taps were in the audit's plan and are not built: the
+    author had had the valve sounds removed.
   - *The bed* (`NoteBed`): gas round the pipe's note, a little rumble and two gear tones, with the strokes over it. Its
     level hangs from the loudest moment of the last two cycles, it stands aside while a firing is loud, it dulls with
     mufflers, casing and distance, and it is all there up to 9 firings a second and gone from 24.
@@ -807,6 +808,19 @@ purpose: tank and battery capacities (saved contents could overflow a smaller on
   - *One limiter, last* (`EngineRoomMix.limit`), in the synthesizer, the engine's own stream (now mixed in floats) and the
     shared room. Recordings that play once are held under -1 dBFS true peak by `tools/sound_levels.py`.
   - Tests: `NoteContinuityTest` (32 to 256 RPM), `SoundTruePeakTest`; the earlier note tests as they were, none changed.
+- **Cheaper to run (2026-11-29).** Savings that cost nothing audible, found by profiling the game among sixteen engines
+  and the synthesizer by itself; the figures are quick offline timings on a busy machine, so rough.
+  - *The game thread's update* (`NotePrepared`). Every audible engine's note was handed new figures each tick, and the
+    stroke tables were rebuilt from sines every time although the firings had not changed. They and each firing's weight
+    are now kept until the firings or outlets change. A 16 cylinder update went from about 300 to 0.5 microseconds.
+  - *Grains* (`GrainBus`) are added to the ring in straight runs, which the processor does several samples at a time.
+  - *The cycle's lock* is clamped with `min` and `max`: `Math.clamp` went the long way round for a note not yet turning.
+  - The three above leave every sample bit for bit as it was.
+  - *Curves from the table* (`NoteMath`): the limiter (`EngineRoomMix.limit`), the blowers' soft clip (`BoostWhine`) and
+    the whistle trim's sine and cosine (`NoteWhistle`) now read it, as the note's clip already did. This does move
+    samples, by at most about 0.06 of one 16 bit step (some 130 dB under the sound).
+  - *Result:* the note costs about 8 to 11% less a sample, and a blower's voice 16 to 18% less.
+  - Tests: `NotePreparedTest`, `NoteMathTest`; the earlier note tests as they were, none changed.
 - **Sounds on moving structures (2026-11-26).** Sable plays any sound that starts on a moving structure inside a wrapper
   of its own, so `SoundManager.isActive` says no to the instance this mod made. Every note, loop and starter whir there
   was taken for dropped and started again over itself, about every second or two, until the game had no sound channel

@@ -26,6 +26,17 @@ class NoteMathTest {
 		assertTrue(Float.isNaN(NoteMath.tanh(Float.NaN)), "the note resets itself on a NaN, so it must get through");
 	}
 
+	/** The limiter reads the soft clip from the table: it stays the curve it was, either side of its knee. */
+	@Test
+	void theLimiterReadFromTheTableIsTheCurve() {
+		for (int i = -500_000; i <= 500_000; i++) {
+			float sample = i / 100_000f;
+			float size = Math.abs(sample);
+			double curve = size <= 0.8f ? size : 0.8f + (1 - 0.8f) * Math.tanh((size - 0.8f) / (1 - 0.8f));
+			assertEquals(Math.copySign(curve, sample), EngineRoomMix.limit(sample), CLOSE, "at " + sample);
+		}
+	}
+
 	@Test
 	void theSineTableIsCloseToTheSine() {
 		for (int i = 0; i <= 1_000_000; i++) {

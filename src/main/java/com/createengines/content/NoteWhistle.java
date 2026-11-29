@@ -34,8 +34,8 @@ final class NoteWhistle {
 	float next(float sample, double turns, float firingsASecond, float share) {
 		power = Denormals.flush(power + FOLLOW * (sample * sample - power));
 		double angle = 2 * Math.PI * (turns - Math.floor(turns));
-		float stepCos = (float) Math.cos(angle);
-		float stepSin = (float) Math.sin(angle);
+		float stepCos = NoteMath.sin(angle + Math.PI / 2);
+		float stepSin = NoteMath.sin(angle);
 		float cos = stepCos;
 		float sin = stepSin;
 		float taken = 0;

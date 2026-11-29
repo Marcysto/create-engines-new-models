@@ -90,6 +90,6 @@ final class EngineRoomMix implements EngineNotePcm.Renderer {
 		float size = Math.abs(sample);
 		if (size <= KNEE)
 			return sample;
-		return Math.copySign(KNEE + (1 - KNEE) * (float) Math.tanh((size - KNEE) / (1 - KNEE)), sample);
+		return Math.copySign(KNEE + (1 - KNEE) * NoteMath.tanh((size - KNEE) / (1 - KNEE)), sample);
 	}
 }

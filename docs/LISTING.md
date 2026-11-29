@@ -384,6 +384,9 @@ Not released yet.
 - Sound, **walls and rooms are left to sound mods**: an engine's note is no longer muffled by blocks between you and it, and
   no longer gets a reflection indoors. Distance still dulls it, and casing and mufflers work as before. Without a mod such
   as Sound Physics Remastered, an engine behind a wall is now heard as clearly as one in the open.
+- Faster: **engine sound costs less processor time**. Generating an engine's note takes about a tenth less, a turbo or
+  supercharger's whine about a sixth less, and the game no longer rebuilds part of each engine's sound every tick, which
+  mattered most with many large engines in earshot. They sound the same.
 - Existing builds run as before: no existing part, number or saved state changed.
 
 ## Changelog for 2.4.0

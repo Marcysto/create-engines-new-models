@@ -19,12 +19,20 @@ final class NoteStrokes {
 	private final float[] exhaust = new float[STEPS];
 	private final float[] intake = new float[STEPS];
 	private final float[] compression = new float[STEPS];
+	/** The firing angles the tables were made from, copied. */
+	private final float[] from;
 
-	private NoteStrokes() {
+	private NoteStrokes(float[] angles) {
+		from = angles.clone();
+	}
+
+	/** Whether these tables are the ones {@code angles} would make. */
+	boolean isFor(float[] angles) {
+		return java.util.Arrays.equals(from, angles);
 	}
 
 	static NoteStrokes of(float[] angles) {
-		NoteStrokes made = new NoteStrokes();
+		NoteStrokes made = new NoteStrokes(angles);
 		for (float angle : angles)
 			for (int i = 0; i < STEPS; i++) {
 				double since = ((i * CYCLE / STEPS - angle) % CYCLE + CYCLE) % CYCLE;
