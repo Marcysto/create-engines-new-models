@@ -38,7 +38,8 @@ question, not an obstacle ([CLAUDE.md](../CLAUDE.md)).
 | 2.3 | Wear and Tear | **The opt-in wear mode and nothing else** (author, 2026-11-24): pistons, rods, gaskets (stock and three tiers), rotary apex seals and batteries wear, precision parts wear slower, a rod can be thrown (a flag, a misfire, a broken head, with spectacle) and a gasket can blow, light wear is repaired by an automatable, durable Service Kit and the rest by replacing the part, worn parts keep their wear as items, and the Black Box and Display Link report each part and a total; off by default, nothing runs with it off, and gaskets and seals are not required with it off | Medium to large |
 | 2.4 | Running Hot | **Temperature in degrees, overheating you can reach** (a soft power loss in both modes, an exception the author approved on 2026-11-25), heat that follows work, **the Radiator** (closed loop, sheds more with a fan or on a moving contraption), and **the wear overhaul, part 2** (heat drives wear and failures, rod wear from load, plug and turbo wear wired, gasket recipes) (author, 2026-11-25), **a full sound rework** (each engine's note built from its banks, exhausts, cylinder size, cam and fuel instead of one shared firing sound; client-side only, and bearable with many engines running in a build) (author, 2026-11-25), and **splitting the giant source files**, with no behaviour change (author, 2026-11-26) | Large |
 | 2.5 | Open Garage (was 2.4 until 2026-11-25) | Reach: a new API minor (**fuel supply, a shared combustion model and animation for addon engines**, author, 2026-11-26), energy and probe mods, the next Create, a second example addon; **Create: Petrochem and Create: Pocket Sized support** (author, 2026-11-27; planned); **piston rings**, **polluted intake air**, **high- and low-compression piston variants**, **rotor variants (a precision rotor among them) with an exhaust niche**, (author, 2026-11-23), a **W layout for the Bank Builder** (author, 2026-11-24), **light, standard and heavy-duty crank types** (author, 2026-11-27; proposed), then **look, sound and performance** only where the 2.0.x pass found something (all of it was 2.3 until the author moved it, 2026-11-24; its sound went to 2.4's sound rework, 2026-11-25); **displacement noise in the engine note** (author, 2026-11-27; a first version is in); **a texture rework, with some new models, so the mod looks like part of Create** (author, 2026-11-25, from player complaints; moved from 2.4 on 2026-11-26); **Doppler on moving engines** and **a very subtle close-range rumble** (author, 2026-11-29; built, not heard or seen in game) | Medium to large |
-| 2.6 | Nitrous | **Nitrous oxide**: a liquid, a vaporiser and a gas in the intake manifolds (author, 2026-11-23; moved from 2.5 on 2026-11-28); a **compression brake** that lets an engine hold a network back, and **intake air from the biome** as an option, off by default (author, 2026-11-29); a **Create: Power Grid test row** (author, 2026-11-29); **engines in the dry hulls of Create: Atmospherics** (author, 2026-11-29); nothing built | Medium to large |
+| 2.6 | Nitrous | **Nitrous oxide**: a liquid, a vaporiser and a gas in the intake manifolds (author, 2026-11-23; moved from 2.5 on 2026-11-28); a **compression brake** that lets an engine hold a network back, and **intake air from the biome** as an option, off by default (author, 2026-11-29); a **Create: Power Grid test row** (author, 2026-11-29); **engines in the dry hulls of Create: Atmospherics** (author, 2026-11-29); **the baseline translations** (author, 2026-11-29); nothing built | Medium to large |
+| 2.7 | Many Tongues (working title) | **A translation harness** that translates all new and changed text by machine (author, 2026-11-29; placed here rather than in 3.0 by choice, as the author left it open); nothing built | Small to medium |
 | 3.0 | Clean Slate | The second breaking cleanup: drop 1.x migrations, regenerate baselines, API 2.0 | Large |
 
 **Shipped so far (tags):** 2.0.0 (2026-11-21), 2.0.1 and 2.0.2 (2026-11-22), 2.1.0 (2026-11-23), 2.2.0 (2026-11-24), 2.3.0 (2026-11-25) and 2.4.0 (2026-11-27). 2.5 is in progress and
@@ -2156,6 +2157,72 @@ according to its Modrinth version entry. The separate "ATMOSPHERICS" fog mod is 
   it runs; with the region removed it chokes again; an intake outside the region stays flooded), then one pass in a world
   with Atmospherics loaded (a hull below the waterline, the Ballast Valve flooding and draining the engine room).
 - **Claim:** the listing, README and COMPAT.md say nothing about Atmospherics until that pass is done.
+
+### Translations: the baseline (author, 2026-11-29; planned)
+
+Spanish, Russian, Portuguese, Mandarin, Hindi, Arabic and French. Measured on 2026-11-29: 1,279 strings, about 16,900 words,
+of which Ponder is 353 strings and about 10,200 words. **There are no reviewers but the mod's casual players** (the author,
+2026-11-29), so every language is machine translated, says so on the listing, and is corrected from player reports.
+
+| Order | Language | Files | Note |
+| --- | --- | --- | --- |
+| 1 | Mandarin (Simplified) | `zh_cn` | pilot |
+| 2 | Russian | `ru_ru` | pilot; long lines, plural forms |
+| 3 | Portuguese (Brazil) | `pt_br` | long lines |
+| 4 | Spanish | `es_es`, copied to `es_mx` and `es_ar` | long lines |
+| 5 | French | `fr_fr` | long lines |
+| 6 | Arabic | `ar_sa` | right to left; Ponder ships no Arabic, so its own buttons stay English |
+| 7 | Hindi | `hi_in` | **dropped if it renders badly** (author) |
+
+- **Hindi rendering test, first.** Mojang's tracker has reports of Devanagari vowel signs and combining characters drawing
+  wrongly. About 20 strings are shown in game and compared with the same strings drawn by a browser. If vowel signs are
+  misplaced or letters come apart, Hindi is dropped; no font renderer is written for it.
+- **Arabic in game:** Minecraft shapes and reorders the text but does not mirror layouts. Goggle wrapping, the blueprint
+  screen and lines that mix numbers and units are looked at.
+- **Text built in code becomes translatable:** the gasket tier name in `WearService`, the missing-parts list in
+  `BlueprintBuilder` (item names resolved on the server), the blueprint mismatch lines (block IDs and a detail string) and the
+  "Chief Engineer" item name. Sentences assembled from fragments are checked, since gender and case will not agree. Operator
+  command messages, script values, units and number formats stay as they are.
+- **Plurals:** Minecraft has no plural rules, so the "(s)" strings get wording that works for any count.
+- **Files and stale text.** Translations live under `src/main/resources`; `en_us` stays generated. Ponder keys are numbered by
+  position, so each translation records a hash of the English it was made from. A stale one is left out of the jar and the
+  player reads English.
+- **Glossary first:** about 80 engineering terms per language, using Create's own wording where it has one.
+- **Order of text:** names, tooltips and goggles, advancements, Ponder. The two pilots go all the way through first. Bulk
+  translation waits until 2.6's English text has settled.
+- **Tests:** no unknown keys, arguments matching the English, no empty values, glossary terms used, the right script for the
+  language, no stale entry at release, and the lang template test extended to the new files. A per-language smoke pass
+  screenshots goggles, Ponder, advancements, tooltips and recipe viewers and flags text wider than its space.
+- **Compatibility:** new files only; no ID, key or saved data moves.
+- Not included: the listing page, the docs and trailer captions.
+
+## 2.7 Many Tongues (working title; author, 2026-11-29)
+
+### The translation harness (planned)
+
+The author asked for a harness that translates all new and changed text automatically once the baseline exists. It goes in
+2.7, not 3.0: it only adds a tool, and until it exists every English change leaves players reading English in that spot.
+
+- **One command** finds what is missing or stale in every language, translates it, checks it and writes the files. The release
+  gate runs it, and it can be run by hand at any time.
+- **Never part of the Gradle build.** The build and CI stay offline and give the same result every time. They only check the
+  committed files; the translations are committed and reviewed as a diff like other changes.
+- **Finding work:** by the hash of the English. A string that only moved to another key (a Ponder line inserted above it) keeps
+  its translation without a new model call. Removed keys are pruned.
+- **Context sent with each string:** the glossary, the key, neighbouring strings (the whole Ponder scene), the space it has to
+  fit and the previous translation. Only mod text is sent.
+- **Checks in place of a human reviewer:** the structural tests above, a length budget by place, and a second, independent
+  model pass that judges meaning against the English. A string that fails is retried, then left in English and listed; it is
+  never written anyway.
+- **Player corrections** go in an override file per language that the harness never overwrites. When the English under an
+  override changes, the override is set aside and reported. Reports arrive through Discord and the issue tracker.
+- **Model access** sits behind one small interface, so the provider can change. The first one planned is the Claude Code
+  command line, which needs no separate API key.
+- **Tests:** the harness runs against a fake translator (new, changed, moved and removed strings, overrides, broken arguments,
+  an interrupted run, a second run that changes nothing).
+- **Docs:** a page on adding a language and fixing a string, and the rule in the release template.
+
+**Open:** which account and model pay for the runs.
 
 ## Written down, not placed (author, 2026-11-29)
 
