@@ -8,15 +8,14 @@ than that, as the game works it out; a space advances four.
 import json
 import sys
 import zipfile
-from pathlib import Path
+from functools import lru_cache
 
 from PIL import Image
 
-ROOT = Path(__file__).resolve().parents[2]
+from media import ROOT
+
 SHEET = "assets/minecraft/textures/font/ascii.png"
 TABLE = "assets/minecraft/font/include/default.json"
-
-_glyphs = None
 
 
 def _find_jar():
@@ -26,11 +25,9 @@ def _find_jar():
     return jars[-1]
 
 
+@lru_cache(maxsize=None)
 def _load():
     """Maps each character to (image, advance): the glyph cropped to its width, and how far the pen moves."""
-    global _glyphs
-    if _glyphs is not None:
-        return _glyphs
     with zipfile.ZipFile(_find_jar()) as jar:
         table = json.loads(jar.read(TABLE).decode("utf-8"))
         with jar.open(SHEET) as handle:
@@ -45,14 +42,9 @@ def _load():
             if char in ("\u0000", " "):
                 continue
             cell = sheet.crop((col * cell_w, row * cell_h, (col + 1) * cell_w, (row + 1) * cell_h))
-            alpha = cell.getchannel("A")
-            width = 0
-            for x in range(cell_w):
-                if any(alpha.getpixel((x, y)) > 0 for y in range(cell_h)):
-                    width = x + 1
-            glyphs[char] = (cell, width + 1)
+            lit = cell.getchannel("A").getbbox()
+            glyphs[char] = (cell, (lit[2] if lit else 0) + 1)
     glyphs[" "] = (None, 4)
-    _glyphs = glyphs
     return glyphs
 
 
@@ -61,18 +53,22 @@ def width(text):
     return sum(glyphs[c][1] for c in text if c in glyphs)
 
 
-def render(text, scale=4, color=(255, 255, 255), shadow=True, box=None, pad=0):
-    """Returns an RGBA image of the text, enlarged by an integer scale with hard pixels.
+def _stamp(base, cell, color, at):
+    """Draws a glyph's shape in one colour."""
+    clear = Image.new("RGBA", cell.size, (0, 0, 0, 0))
+    base.alpha_composite(Image.composite(Image.new("RGBA", cell.size, color), clear, cell.getchannel("A")), at)
 
-    shadow draws the game's dark copy one pixel down and right. box, if given, is an (r, g, b, a) fill behind the text with pad
-    (in output pixels) around it.
-    """
+
+def render(text, scale=4, color=(255, 255, 255), shadow=True):
+    """Returns an RGBA image of the text, enlarged by an integer scale with hard pixels. `shadow` draws the game's dark copy one
+    pixel down and right."""
     glyphs = _load()
     unknown = sorted({c for c in text if c not in glyphs})
     if unknown:
         print(f"mcfont: no glyph for {unknown} in {text!r}", file=sys.stderr)
     w, h = width(text) + 1, 9  # one extra pixel each way for the shadow
     base = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    dark = (color[0] // 4, color[1] // 4, color[2] // 4, 255)
     x = 0
     for char in text:
         if char not in glyphs:
@@ -80,17 +76,10 @@ def render(text, scale=4, color=(255, 255, 255), shadow=True, box=None, pad=0):
         cell, advance = glyphs[char]
         if cell is not None:
             if shadow:
-                dark = Image.new("RGBA", cell.size, (color[0] // 4, color[1] // 4, color[2] // 4, 255))
-                base.alpha_composite(Image.composite(dark, Image.new("RGBA", cell.size, (0, 0, 0, 0)), cell.getchannel("A")), (x + 1, 1))
-            tint = Image.new("RGBA", cell.size, color + (255,))
-            base.alpha_composite(Image.composite(tint, Image.new("RGBA", cell.size, (0, 0, 0, 0)), cell.getchannel("A")), (x, 0))
+                _stamp(base, cell, dark, (x + 1, 1))
+            _stamp(base, cell, color + (255,), (x, 0))
         x += advance
-    base = base.resize((w * scale, h * scale), Image.NEAREST)
-    if box is None:
-        return base
-    framed = Image.new("RGBA", (base.width + 2 * pad, base.height + 2 * pad), box)
-    framed.alpha_composite(base, (pad, pad))
-    return framed
+    return base.resize((w * scale, h * scale), Image.NEAREST)
 
 
 if __name__ == "__main__":

@@ -382,7 +382,11 @@ python tools/trailer/record.py --post-only  # cuts the last recordings again (ne
   network shows it as shafts and presses that surge and jump. `record.py` gives the trailer's private game folder five times the
   inertia on the crank blocks and flywheels (`TRAILER_CONFIG`; a ripple goes as one over the inertia). It touches nothing in the mod.
   The shots named above that need a lively crank take it off their own engine.
-- **How it is cut.** `post.py` takes the order and the length of every piece of the full cut from `tools/trailer/edit.txt`
+- **The post-production code.** `post.py` is the command; each stage has a file beside it: `plan.py` (the words, the edits, the
+  shots and their pickups, and from them the pieces of a cut), `cards.py` (everything drawn), `render.py` (one piece to a video
+  file), `soundtrack.py` (the mix) and `export.py` (`.srt`, descriptions, thumbnails). `media.py` holds what these share with
+  `record.py` and the sound scripts.
+- **How it is cut.** `plan.py` takes the order and the length of every piece of the full cut from `tools/trailer/edit.txt`
   (`<shot> <seconds> [at=] [speed=] [lift=] [engine] [quiet] [cold] [end]`; every piece a whole number of half bars, 1.5 s at the music's 80
   beats a minute, so the cuts fall on the beat). It renders each piece on its own: its stretch of the recording (sped up when the
   line says so; `lift=` first brightens the shadows of a dim shot), a light grade (a slight S-curve, a hint of warm highlights and cool shadows, a faint vignette), a 2.2:1 letterbox, and a caption at
@@ -396,7 +400,7 @@ python tools/trailer/record.py --post-only  # cuts the last recordings again (ne
   Earlier versions' features are a montage of a beat and a half each, under one caption. The 16:9 thumbnail uses the same title;
   `tools/listing_art.py` makes the golden listing tile `docs/images/listing_gold.png`.
   All the text is drawn in Minecraft's own font by `mcfont.py`, from the game's font bitmap.
-- **The sound.** Mixed in numpy: the game's sound of each piece (sped pieces keep their pitch), brought to one level; the music
+- **The sound.** Mixed in numpy (`soundtrack.py`): the game's sound of each piece (sped pieces keep their pitch), brought to one level; the music
   from the title on, which drops to 40% under an `engine` piece while the engines come up; and the hits (`tools/trailer/sfx.py`,
   synthesised: an impact, a riser, a sting). The mix is brought to -14 LUFS, a true peak of -2 dB, by a two-pass loudnorm. The
   music is the first file in `tools/trailer/music/` if there is one, otherwise a backing track that `tools/trailer/music.py`
@@ -422,7 +426,7 @@ python tools/trailer/record.py --post-only  # cuts the last recordings again (ne
   that the AI lines are there and AI.md exists.
 - **The gameplay clips.** The first-person shots keep the player's hand and the item in it; the recorder hides the hotbar, the
   crosshair and the picked item's name (`ShowcaseRunHooks.onRenderGuiLayer`).
-- **The video description.** Every full cut also writes `run/trailer/description.txt` (`post.py`, so `--post-only` too): the pitch, the links, chapters from the `chapter <shot>` lines (a chapter under ten seconds long is dropped, as YouTube would ignore it), the version line and the AI notice with the address of [AI.md](AI.md). The words, links and chapters are in `captions.txt`; the Modrinth and CurseForge addresses are not there yet (post.py does not guess them).
+- **The video description.** Every full cut also writes `run/trailer/description.txt` (`export.py`, so `--post-only` too): the pitch, the links, chapters from the `chapter <shot>` lines (a chapter under ten seconds long is dropped, as YouTube would ignore it), the version line and the AI notice with the address of [AI.md](AI.md). The words, links and chapters are in `captions.txt`; the Modrinth and CurseForge addresses are not there yet (`export.py` does not guess them).
 - **Output.** `run/trailer/trailer.mp4`, `trailer_teaser.mp4`, `trailer_vertical.mp4`, `thumbnail.png`, `thumbnail_vertical.png`, `description.txt` and `description_vertical.txt`, with the raw recordings and the shot timings beside them.
 - **Keeping it current.** `src/smoke/trailer-parts.txt` has a line for every block and item saying which shot shows it, or why none
   does. `TrailerCoverageTest` fails when a new part has no line, when a line names a shot that does not exist, when a shot has no

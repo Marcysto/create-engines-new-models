@@ -1206,6 +1206,10 @@ behaviour change, `compat/` untouched, no API name removed, one subject per comm
 | `ponder/InductionScenes.java`, `ponder/CrankScenes.java` | 812, 808 | Just over the limit after the first split: turbo and supercharger scenes apart from intercooler and heat; crank and cam scenes apart. |
 | `tools/sound_audit.py`, `tools/trailer/post.py` | 967, 957 | By check (sound_audit) and by stage (post: cut, captions, audio, export). Output byte-identical, checked as for `generate_models.py`. |
 
+`tools/trailer/post.py` was split by stage on 2026-11-29 (`plan.py`, `cards.py`, `render.py`, `soundtrack.py`, `export.py`,
+with `media.py` for what they share); every ffmpeg command and every delivered file of all three cuts was compared before and
+after, and matched. `sound_audit.py` is still to split.
+
 Close behind (600 to 800 lines, to watch, not to split yet): `WearGameTests` 794, `CELang` 739, `EngineSimulation` 720,
 `ShowcaseRunSoundBench` 708, `BankBuilderItem` 631, `RotorHousingBlockEntity` 628, `EngineNoteSound` 619, `CylinderModel` 614,
 `CrankshaftBlockEntity` 613, `ColumnPortBlockEntity` 603, `PackToolsGameTests` 601.

@@ -23,7 +23,6 @@ captions.txt or the music) without playing the game.
 import argparse
 import collections
 import json
-import os
 import re
 import shutil
 import subprocess
@@ -33,20 +32,16 @@ import time
 import wave
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[2]
+from media import HERE, RATE as SAMPLE_RATE, ROOT, find_ffmpeg, write_wav
+
 PRIVATE = ROOT.parent / (ROOT.name + "-trailer")
 OUT = ROOT / "run" / "trailer"
-SAMPLE_RATE = 48000
-
-
-def find_ffmpeg():
-    found = shutil.which("ffmpeg")
-    if found:
-        return found
-    packages = Path(os.environ.get("LOCALAPPDATA", "")) / "Microsoft" / "WinGet" / "Packages"
-    for candidate in sorted(packages.glob("Gyan.FFmpeg*/**/bin/ffmpeg.exe")):
-        return str(candidate)
-    sys.exit("ffmpeg not found: winget install Gyan.FFmpeg")
+# Each cut's video and its thumbnail, in OUT
+CUTS = {
+    "full": ("trailer.mp4", "thumbnail.png"),
+    "teaser": ("trailer_teaser.mp4", None),
+    "vertical": ("trailer_vertical.mp4", "thumbnail_vertical.png"),
+}
 
 
 def encoder_args(ffmpeg):
@@ -125,12 +120,7 @@ class SoundRecorder:
         audio = np.concatenate(self.chunks)
         peak = float(np.abs(audio).max())
         print(f"game sound: {len(audio) / SAMPLE_RATE:.1f} s recorded, peak {peak:.3f}" + ("  (SILENT: are the speakers on?)" if peak < 1e-3 else ""))
-        data = (np.clip(audio, -1, 1) * 32767).astype("<i2")
-        with wave.open(str(path), "wb") as handle:
-            handle.setnchannels(2)
-            handle.setsampwidth(2)
-            handle.setframerate(SAMPLE_RATE)
-            handle.writeframes(data.tobytes())
+        write_wav(path, audio, SAMPLE_RATE)
         return self.started
 
 # The engines turn slowly in the showcase (40 to 70 rpm) and a light crank's speed ripples by several percent each cycle, which
@@ -236,7 +226,6 @@ def measured_offsets(ffmpeg, raw, sound_path, sync_file, first_shot, video_start
     return picture, sound
 
 
-
 def sync():
     PRIVATE.mkdir(exist_ok=True)
     # robocopy returns 0-7 for success; /XD also protects the private copy's own run, build and .gradle from /MIR
@@ -252,7 +241,7 @@ def record(ffmpeg, raw, sound_path, task, run_dir, extra=()):
         # The game without shaders keeps its own options; give it the trailer's (sound on, music off, a short render distance)
         options = PRIVATE / run_dir / "options.txt"
         options.parent.mkdir(parents=True, exist_ok=True)
-        shutil.copy(ROOT / "tools" / "trailer" / "options.txt", options)
+        shutil.copy(HERE / "options.txt", options)
     (PRIVATE / run_dir / "trailer_sync.json").unlink(missing_ok=True)
     trailer_config(run_dir)
     encoder = encoder_args(ffmpeg)  # probed now: doing it after the game's ready line would make the picture start late
@@ -300,7 +289,7 @@ def record(ffmpeg, raw, sound_path, task, run_dir, extra=()):
     if not ended:
         sys.exit("the game closed before the tour ended (closed by hand, or it crashed): nothing was cut from the partial take. "
                  "The game's log is in " + str(PRIVATE / run_dir / "logs"))
-    shots =json.loads((PRIVATE / run_dir / "trailer_shots.json").read_text(encoding="utf-8"))
+    shots = json.loads((PRIVATE / run_dir / "trailer_shots.json").read_text(encoding="utf-8"))
     shutil.copy(PRIVATE / run_dir / "trailer_shots.json", raw.parent / "trailer_shots.json")
     first_shot = shots["startEpochMs"] / 1000.0
     picture = first_shot - (video_started[0] or time.time())
@@ -317,22 +306,20 @@ def record(ffmpeg, raw, sound_path, task, run_dir, extra=()):
 
 
 def main():
-    parser = argparse.ArgumentParser()
+    parser = argparse.ArgumentParser(description="Records the trailer and cuts it.")
     parser.add_argument("--no-shaders", action="store_true", help="run the game without Iris and the shader pack")
     parser.add_argument("--no-aeronautics", action="store_true", help="run the game without Create Aeronautics and Sable (no wheeled-car shots)")
     parser.add_argument("--no-copy", action="store_true", help="run in the private copy as it is")
-    parser.add_argument("--no-music", action="store_true")
-    parser.add_argument("--music")
-    parser.add_argument("--post-only", action="store_true")
+    parser.add_argument("--no-music", action="store_true", help="the game's sound and the hits only")
+    parser.add_argument("--music", help="a music file to use")
+    parser.add_argument("--post-only", action="store_true", help="cut the last recordings again without playing the game")
     parser.add_argument("--pickup", metavar="SHOTS",
                         help="record only these shots (comma-separated) again, into run/trailer/pickups, and cut them in over "
                              "the main recording")
-    parser.add_argument("--only", choices=("full", "teaser", "vertical"), help="cut only this one")
+    parser.add_argument("--only", choices=tuple(CUTS), help="cut only this one")
     args = parser.parse_args()
 
     ffmpeg = find_ffmpeg()
-    raw = OUT / "raw.mp4"
-    sound = OUT / "game.wav"
     meta = OUT / "meta.json"
     if not args.post_only:
         if not args.no_copy:
@@ -356,23 +343,26 @@ def main():
         print(f"first shot begins {offset:.2f} s into the picture"
               + (f" and {audio_offset:.2f} s into the sound" if audio_offset is not None else ""))
     saved = json.loads(meta.read_text(encoding="utf-8"))
+    for cut in CUTS:
+        if not args.only or args.only == cut:
+            subprocess.run(post_command(cut, saved, args), check=True)
 
-    for cut, name in (("full", "trailer.mp4"), ("teaser", "trailer_teaser.mp4"), ("vertical", "trailer_vertical.mp4")):
-        if args.only and args.only != cut:
-            continue
-        command = [sys.executable, str(Path(__file__).with_name("post.py")), "--raw", str(raw), "--shots",
-                   str(OUT / "trailer_shots.json"), "--offset", f"{saved['offset']:.3f}", "--out", str(OUT / name), "--cut", cut]
-        if sound.is_file() and saved.get("audio_offset") is not None:
-            command += ["--audio", str(sound), "--audio-offset", f"{saved['audio_offset']:.3f}"]
-        if cut == "full":
-            command += ["--thumbnail", str(OUT / "thumbnail.png")]
-        if cut == "vertical":
-            command += ["--thumbnail", str(OUT / "thumbnail_vertical.png")]
-        if args.no_music:
-            command.append("--no-music")
-        if args.music:
-            command += ["--music", args.music]
-        subprocess.run(command, check=True)
+
+def post_command(cut, saved, args):
+    """The post.py run that makes one cut from the main recording; `saved` is its meta.json."""
+    name, thumbnail = CUTS[cut]
+    sound = OUT / "game.wav"
+    command = [sys.executable, str(HERE / "post.py"), "--raw", str(OUT / "raw.mp4"), "--shots",
+               str(OUT / "trailer_shots.json"), "--offset", f"{saved['offset']:.3f}", "--out", str(OUT / name), "--cut", cut]
+    if sound.is_file() and saved.get("audio_offset") is not None:
+        command += ["--audio", str(sound), "--audio-offset", f"{saved['audio_offset']:.3f}"]
+    if thumbnail:
+        command += ["--thumbnail", str(OUT / thumbnail)]
+    if args.no_music:
+        command.append("--no-music")
+    if args.music:
+        command += ["--music", args.music]
+    return command
 
 
 if __name__ == "__main__":
