@@ -305,6 +305,33 @@ def record(ffmpeg, raw, sound_path, task, run_dir, extra=()):
     return picture, (first_shot - sound_started) if sound_started else None
 
 
+def record_take(ffmpeg, take, task, run_dir, extra):
+    """Records a take (the main one in OUT, or a pickup's folder). It is made in a folder of its own and moved into `take`
+    only when the recording has worked, so a failed run leaves the last good take, and its pickups, as they were."""
+    staging = OUT / "recording"
+    shutil.rmtree(staging, ignore_errors=True)  # what a failed run left
+    staging.mkdir(parents=True)
+    offset, audio_offset = record(ffmpeg, staging / "raw.mp4", staging / "game.wav", task, run_dir, extra)
+    (staging / "meta.json").write_text(json.dumps({"offset": offset, "audio_offset": audio_offset}), encoding="utf-8")
+    keep_take(staging, take)
+    print(f"first shot begins {offset:.2f} s into the picture"
+          + (f" and {audio_offset:.2f} s into the sound" if audio_offset is not None else ""))
+
+
+def keep_take(staging, take):
+    """Puts the files of a finished recording in `take`, in place of what was there."""
+    take.mkdir(parents=True, exist_ok=True)
+    # The picture goes first: it is the file likeliest to be held open (by a player), and if it cannot be replaced nothing has changed
+    (staging / "raw.mp4").replace(take / "raw.mp4")
+    for old in ("meta.json", "game.wav"):  # a run that recorded no sound must not keep the last run's
+        (take / old).unlink(missing_ok=True)
+    if take == OUT:
+        shutil.rmtree(OUT / "pickups", ignore_errors=True)  # a whole new recording makes every pickup stale
+    for new in staging.iterdir():
+        new.replace(take / new.name)
+    staging.rmdir()
+
+
 def main():
     parser = argparse.ArgumentParser(description="Records the trailer and cuts it.")
     parser.add_argument("--no-shaders", action="store_true", help="run the game without Iris and the shader pack")
@@ -329,19 +356,11 @@ def main():
         else:
             task, run_dir = "runShowcaseShaders", "run/showcase-shaders"
         extra = ["-PwithAeronautics"] if task == "runShowcaseShaders" and not args.no_aeronautics else []
+        take = OUT
         if args.pickup:
             take = OUT / "pickups" / args.pickup.replace(",", "+")
-            take.mkdir(parents=True, exist_ok=True)
             extra.append(f"-PtrailerShots={args.pickup}")
-        else:
-            take = OUT
-            shutil.rmtree(OUT / "pickups", ignore_errors=True)  # a whole new recording makes every pickup stale
-        (take / "game.wav").unlink(missing_ok=True)
-        (take / "meta.json").unlink(missing_ok=True)
-        offset, audio_offset = record(ffmpeg, take / "raw.mp4", take / "game.wav", task, run_dir, extra)
-        (take / "meta.json").write_text(json.dumps({"offset": offset, "audio_offset": audio_offset}), encoding="utf-8")
-        print(f"first shot begins {offset:.2f} s into the picture"
-              + (f" and {audio_offset:.2f} s into the sound" if audio_offset is not None else ""))
+        record_take(ffmpeg, take, task, run_dir, extra)
     if not meta.is_file():
         sys.exit(f"{meta} is not there: record the trailer first (run without --post-only)")
     saved = json.loads(meta.read_text(encoding="utf-8"))
