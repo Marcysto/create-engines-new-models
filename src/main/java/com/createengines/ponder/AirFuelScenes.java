@@ -335,7 +335,7 @@ public final class AirFuelScenes {
 		scene.overlay()
 			.showText(110)
 			.attachKeyFrame()
-			.text("It also puts the size of the breath out as redstone: 15 for a boosted cylinder half again as full as its bore. Goggles show the air charge and how much fuel is being cut or added.")
+			.text("Engineer's Goggles on it show the air charge of a breath and how much fuel is being cut or added.")
 			.pointAt(util.vector()
 				.topOf(3, 3, 2))
 			.placeNearTarget();

@@ -119,7 +119,7 @@ public final class CELang {
 		raw("goggles.maf.within", "Every shot already matches the air");
 		raw("goggles.maf.target", "Holding the mixture to: %1$s%% of balanced");
 		raw("goggles.maf.hint",
-			"Sets each injector's shot from the air its cylinder drew in, trimming a shot that is too big and topping up one that is too small, up to the most the injector can give. Fuel Metering no longer applies. The redstone output is the size of the breath, 15 for one half as large again as the bore");
+			"Sets each injector's shot from the air its cylinder drew in, trimming a shot that is too big and topping up one that is too small, up to the most the injector can give. Fuel Metering no longer applies");
 
 		raw("goggles.heat_exchanger", "Exhaust Heat Exchanger");
 		raw("goggles.heat_exchanger.heat", "Exhaust heat: %1$s HU/s");
