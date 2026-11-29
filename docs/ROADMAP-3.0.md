@@ -45,6 +45,8 @@ question, not an obstacle ([CLAUDE.md](../CLAUDE.md)).
 not released, and 3.0 is not started; 2.3.1 was dropped by the author on 2026-11-25 and its fixes go out in 2.4. Each shipped release has its sign-off record in [releases](releases), which lists what the machine gate did not see in a running
 game and what the author's Part 3 pass covered; the "built, not seen in game" notes below are the state at the time of building, kept for the record.
 
+**Where 2.5 stands** is summed up at the top of its section ("2.5 Open Garage"); its row above is the plan.
+
 2.2 to 2.5 are independent of 2.1 and of each other; they can swap places or be cut, and 2.1 does not wait on either.
 
 ## 2.0.x Shakedown II
@@ -1351,6 +1353,46 @@ Both go under Exceptions in the next release record. Neither changes how an engi
 
 ## 2.5 Open Garage
 
+### Where 2.5 stands (2026-11-29)
+
+Not released. What changes for a player is owned by the 2.5.0 changelog in [LISTING.md](LISTING.md); this only places it against
+the plan below. Much of it has not been seen or heard in game: the notes in each section say what.
+
+**In `open-garage`, from the plan:**
+
+- High and low compression pistons and rotors, and piston rings.
+- Polluted intake air and the Air Filter.
+- API 1.4, so far only the stress rating of an addon's own engine, and a second example addon (`examples/opposed-piston-addon`).
+- The Create: Petrochem test row and its lubricant.
+- The art redraws listed under "Looking like Create", with their outlines.
+- A first version of displacement noise.
+
+**In `open-garage`, not planned below:**
+
+- Forge Energy into batteries from other mods' wires, with all electricity shown in FE.
+- A wear rate setting and readout, plant oil kept fresh as engine oil, and a Creative Service Kit.
+- Many more server and client settings, among them `revResponse` and `heatPerFuel`, and the server config regrouped by topic.
+- Far fewer intake and exhaust openings needed for an engine to breathe.
+- A long run of sound changes, redrawn flames and sparks, and walls and rooms left to sound mods.
+- Cheaper engine sound and Alternator, and the server performance plan, closed.
+- A new 2.5 trailer, composed but not run in game or recorded, with no vertical cut (author).
+
+**Built on a branch, not in `open-garage`:** the lightweight and precision rotors with the rotary exhaust niche, and the
+lightweight and heavy-duty crank throws (`rotary-cranks`). The trailer still owes the throws a shot.
+
+**Planned and not built:**
+
+- Fuel supply, a shared combustion model and animation for addon engines.
+- WTHIT and The One Probe. Whether FE into batteries covers "Forge Energy input for engines" is the author's call.
+- Moving to a newer Create. The Aeronautics row is still red ([COMPAT.md](COMPAT.md)).
+- The Create: Petrochem world pass, and the Create: Pocket Sized row.
+- Balanced crank types.
+
+**Not part of 2.5 any more:** the W layout (and the X) shipped in v2.4.0; nitrous is 2.6.
+
+**Open before a release:** the v2.5.0 record is not started and the version is still the last release's. The author has not
+approved the first-pass figures named in the sections below, and the Exceptions they note are owed to that record.
+
 **Sound budget raised from 2% to 4% of a core (author, 2026-11-29).** The continuous engine note and the changes after it
 cost about twice as much a sample, and cheaper ways found without changing the sound did not close the gap. The sound
 bench of 2026-11-28 (run `20261128-230714`) read 3.33% with sixteen engines and 2.42% in the room scene, against 1.86% on
@@ -1378,6 +1420,9 @@ against without being required.
   `triage-feedback` skill reads it) before choosing anything here. Nothing is built from a guess.
 
 ### An addon's own engine type: fuel, combustion and animation (author, 2026-11-26; proposed)
+
+**Since (2026-11-29):** API 1.4 does not carry any of the three yet. It added the stress rating, and the opposed-piston example
+addon supplies its own gas, timing, burning and fuel tank, so "Nothing is built" below still holds for what was asked.
 
 **Asked for by the author on 2026-11-26**, after asking whether the addon API could support an opposed-piston engine. **All three are
 wanted. Nothing is built; the shapes below are a first design.** Today an addon can put such an engine on the crank as a `TorqueSource`
