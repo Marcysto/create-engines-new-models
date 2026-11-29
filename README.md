@@ -205,21 +205,22 @@ All optional; none is needed to play.
   is read back into the engine unless a server turns on `exhaust.pollutedIntake` (off by default): then dirty air at an intake costs
   an engine some of its power, and an **Air Filter** in the intake takes most of that back. Another player has used it and reports it works. `exhaust.pollution`, `pollutionRate` (a quarter of the full amount by default), `carbonRate`, `sulfurRate`, `pollutionAreaCap` (off by default; set, an outlet stops releasing into air that is already thick) and `pollutionEngineCeiling` (most gas one engine may release per minute) control it.
 - **Create: Diesel Generators**: its diesel, biodiesel, gasoline, ethanol and plant oil are listed in the common fuel tags, so
-  they burn in these engines. This is only the tags (each entry optional); a game with that mod installed has not been run.
+  they burn in these engines. A GameTest checks this with the mod loaded, and runs an engine on its diesel and its gasoline.
 - **KubeJS** (server scripts) and **CC: Tweaked** (a peripheral on a crankshaft, cylinder, head or rotor housing) can watch an
   engine, read-only: see [docs/INTEGRATIONS.md](docs/INTEGRATIONS.md).
 - **Jade** shows an engine's state when you look at its crankshaft, cylinder, head or rotor housing.
 - **Create Crafts & Additions**: an Alternator's Forge Energy charges its accumulators and motors (tested). Other mods' energy
   blocks should take it too; see [docs/INTEGRATIONS.md](docs/INTEGRATIONS.md) for which were tried.
-- **Create Ultimate Factory** is recommended for building the factory around your engines. Nothing in this mod depends on it. The author has played the two together and reports it works well; no automated test runs with it.
-- **Create: The Factory Must Grow** (Community Edition 1.3.3a): its diesel, gasoline, kerosene and naphtha burn in these engines, and its crude oil, heavy oil, lubrication oil and LPG do not. A GameTest checks that fuel path with the mod loaded. Its own engines and generators have not been tried against ours.
+- **Create Ultimate Factory** is recommended for building the factory around your engines. Nothing in this mod depends on it. The author has played the two together and reports it works well; an automated run checks that their recipes do not clash.
+- **Create: The Factory Must Grow** (Community Edition 1.3.3a): its diesel, gasoline, kerosene and naphtha burn in these engines, and its crude oil, heavy oil, lubrication oil and LPG do not. GameTests check that fuel path with the mod loaded and run an engine on its diesel and its gasoline. Its own engines and generators have not been run against ours.
 - **JEI** and **EMI** list every fuel, every refining route and every engine part. EMI is tested in an automated game; JEI by hand, alongside Create Ultimate Factory. Sodium (also with Iris), Sound Physics
   Remastered, AmbientSounds and Flywheel on or off are tested to start and run together; no shader pack was tried.
 
 ### Compatibility scores
 
-The share of automated checks that passed with each mod loaded, at each version tested, updated by CI. What is counted,
-and what a score does not show: [docs/COMPAT.md](docs/COMPAT.md#compatibility-scores).
+How many of each mod's compatibility checks pass, at each version tested, updated by CI.
+**[Every check and every known gap](docs/COMPAT-CHECKS.md)**; what is counted, and what a score does not show, is in
+[docs/COMPAT.md](docs/COMPAT.md#compatibility-scores).
 
 | Mod | Score at each tested version |
 |---|---|
@@ -230,6 +231,8 @@ and what a score does not show: [docs/COMPAT.md](docs/COMPAT.md#compatibility-sc
 | Create: Petrochem | ![Petrochem 1.3.3](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FR-unic%2Fcreate-engines%2Fbadges%2Fcompat%2Fpetrochem-1.3.3.json) |
 | Create: Pocket Sized | ![Pocket Sized 0.32.0](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FR-unic%2Fcreate-engines%2Fbadges%2Fcompat%2Fpocket-0.32.0.json) |
 | Create Crafts & Additions | ![Crafts & Additions 1.6.0](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FR-unic%2Fcreate-engines%2Fbadges%2Fcompat%2Fcreateaddition-1.6.0.json) |
+| Create: Diesel Generators | ![Diesel Generators 1.3.16](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FR-unic%2Fcreate-engines%2Fbadges%2Fcompat%2Fcreatedieselgenerators-1.3.16.json) |
+| Create Ultimate Factory | ![Ultimate Factory 2.2.4](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FR-unic%2Fcreate-engines%2Fbadges%2Fcompat%2Ffactory-2.2.4.json) |
 | KubeJS | ![KubeJS 2101.7.2](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FR-unic%2Fcreate-engines%2Fbadges%2Fcompat%2Fkubejs-2101.7.2.json) |
 | CC: Tweaked | ![CC: Tweaked 1.120.2](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FR-unic%2Fcreate-engines%2Fbadges%2Fcompat%2Fcc-tweaked-1.120.2.json) |
 | JEI | ![JEI 19.70.0.469](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FR-unic%2Fcreate-engines%2Fbadges%2Fcompat%2Fjei-19.70.0.469.json) |
@@ -241,8 +244,6 @@ and what a score does not show: [docs/COMPAT.md](docs/COMPAT.md#compatibility-sc
 | Flywheel switched off | ![Flywheel 1.0.6 off](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FR-unic%2Fcreate-engines%2Fbadges%2Fcompat%2Fflywheel-off-1.0.6.json) |
 | Sound Physics Remastered | ![Sound Physics Remastered 1.5.2](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FR-unic%2Fcreate-engines%2Fbadges%2Fcompat%2Fsound-physics-1.5.2.json) |
 | AmbientSounds | ![AmbientSounds 6.3.11](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FR-unic%2Fcreate-engines%2Fbadges%2Fcompat%2Fambientsounds-6.3.11.json) |
-
-Create: Diesel Generators and Create Ultimate Factory have no automated test, so no score.
 
 ## For pack makers and addon authors
 

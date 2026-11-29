@@ -205,9 +205,9 @@ All optional; none is needed to play.
 
 ### Compatibility scores
 
-The share of automated checks that passed with each mod loaded, at each version tested, updated by CI. A score says the
-game and this mod's tests ran that way beside the mod, not that every combination of the two was played.
-[What is counted](https://github.com/R-unic/create-engines/blob/master/docs/COMPAT.md#compatibility-scores).
+How many of each mod's compatibility checks pass, at each version tested, updated by CI. Not everything works with every
+mod: **[every check and every known gap](https://github.com/R-unic/create-engines/blob/master/docs/COMPAT-CHECKS.md)**.
+A score covers only the checks listed there, not every way of playing the two together.
 
 | Mod | Score at each tested version |
 |---|---|
@@ -218,6 +218,8 @@ game and this mod's tests ran that way beside the mod, not that every combinatio
 | Create: Petrochem | ![Petrochem 1.3.3](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FR-unic%2Fcreate-engines%2Fbadges%2Fcompat%2Fpetrochem-1.3.3.json) |
 | Create: Pocket Sized | ![Pocket Sized 0.32.0](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FR-unic%2Fcreate-engines%2Fbadges%2Fcompat%2Fpocket-0.32.0.json) |
 | Create Crafts & Additions | ![Crafts & Additions 1.6.0](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FR-unic%2Fcreate-engines%2Fbadges%2Fcompat%2Fcreateaddition-1.6.0.json) |
+| Create: Diesel Generators | ![Diesel Generators 1.3.16](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FR-unic%2Fcreate-engines%2Fbadges%2Fcompat%2Fcreatedieselgenerators-1.3.16.json) |
+| Create Ultimate Factory | ![Ultimate Factory 2.2.4](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FR-unic%2Fcreate-engines%2Fbadges%2Fcompat%2Ffactory-2.2.4.json) |
 | KubeJS | ![KubeJS 2101.7.2](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FR-unic%2Fcreate-engines%2Fbadges%2Fcompat%2Fkubejs-2101.7.2.json) |
 | CC: Tweaked | ![CC: Tweaked 1.120.2](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FR-unic%2Fcreate-engines%2Fbadges%2Fcompat%2Fcc-tweaked-1.120.2.json) |
 | JEI | ![JEI 19.70.0.469](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FR-unic%2Fcreate-engines%2Fbadges%2Fcompat%2Fjei-19.70.0.469.json) |
@@ -229,8 +231,6 @@ game and this mod's tests ran that way beside the mod, not that every combinatio
 | Flywheel switched off | ![Flywheel 1.0.6 off](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FR-unic%2Fcreate-engines%2Fbadges%2Fcompat%2Fflywheel-off-1.0.6.json) |
 | Sound Physics Remastered | ![Sound Physics Remastered 1.5.2](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FR-unic%2Fcreate-engines%2Fbadges%2Fcompat%2Fsound-physics-1.5.2.json) |
 | AmbientSounds | ![AmbientSounds 6.3.11](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FR-unic%2Fcreate-engines%2Fbadges%2Fcompat%2Fambientsounds-6.3.11.json) |
-
-Create: Diesel Generators and Create Ultimate Factory have no automated test, so no score.
 
 ## ✅ Requirements
 

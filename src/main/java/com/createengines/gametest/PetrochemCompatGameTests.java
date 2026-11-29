@@ -76,6 +76,7 @@ public class PetrochemCompatGameTests {
 			"petrochem:heavy_naphta"})
 			helper.assertTrue(CEDataMaps.fuel(fluid(helper, id)) == null,
 				id + " is not an engine fuel but burns as " + CEDataMaps.fuel(fluid(helper, id)));
+		CompatChecks.passed("petrochem.fuels");
 		helper.succeed();
 	}
 
@@ -102,6 +103,7 @@ public class PetrochemCompatGameTests {
 		helper.assertTrue(sump.usedTank()
 			.isEmpty(), "No used oil should come of it: " + sump.usedTank()
 				.getFluidAmount() + " mB");
+		CompatChecks.passed("petrochem.lubricant");
 		helper.succeed();
 	}
 
@@ -116,6 +118,7 @@ public class PetrochemCompatGameTests {
 			.getSource());
 		accepts(helper, "petrochem:gasoline_engine_fuel", CEFluids.KEROSENE.get()
 			.getSource());
+		CompatChecks.passed("petrochem.takes-ours");
 		helper.succeed();
 	}
 
@@ -140,7 +143,7 @@ public class PetrochemCompatGameTests {
 		if (absent(helper))
 			return;
 		TestEngine.build(helper.getLevel(), helper.absolutePos(BlockPos.ZERO), false);
-		runsOn(helper, fluid(helper, "petrochem:diesel"));
+		runsOn(helper, "petrochem.runs-diesel", fluid(helper, "petrochem:diesel"));
 	}
 
 	@GameTest(template = "empty", timeoutTicks = 900)
@@ -148,11 +151,11 @@ public class PetrochemCompatGameTests {
 		if (absent(helper))
 			return;
 		TestEngine.buildSpark(helper.getLevel(), helper.absolutePos(BlockPos.ZERO), true);
-		runsOn(helper, fluid(helper, "petrochem:gasoline"));
+		runsOn(helper, "petrochem.runs-gasoline", fluid(helper, "petrochem:gasoline"));
 	}
 
 	/** Swaps whatever is in the head's tank for {@code fuel}, lets go of the starter and expects the engine to carry on. */
-	private static void runsOn(GameTestHelper helper, Fluid fuel) {
+	private static void runsOn(GameTestHelper helper, String check, Fluid fuel) {
 		CylinderHeadBlockEntity head = helper.getBlockEntity(TestEngine.HEAD);
 		head.tank()
 			.drain(Integer.MAX_VALUE, FluidAction.EXECUTE);
@@ -170,6 +173,7 @@ public class PetrochemCompatGameTests {
 				.getFluid() == fuel && head.tank()
 				.getFluidAmount() < 250, "It should have burnt some of the fuel it was given: " + head.tank()
 				.getFluidAmount());
+			CompatChecks.passed(check);
 			helper.succeed();
 		});
 	}

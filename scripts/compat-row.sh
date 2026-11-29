@@ -26,13 +26,14 @@ while read -r task; do
     echo "::warning::$task did not pass"
 done < <(field '.runs[].task')
 
-args=(--label "$label" --out "$out" --allow src/smoke/log-allowlist.txt)
+args=(--label "$label" --out "$out" --allow src/smoke/log-allowlist.txt --catalog src/smoke/compat-checks.txt)
 mapfile -t more < <(field '
   (.runs[] | (if (.task | startswith("runSmokeAudit")) then "--audit" else "--gametest" end), .dir),
   (.allow // [] | .[] | "--allow", .),
   (.loads // {} | to_entries[] | "--load", "\(.key)=\(.value)"),
   (if .jar then "--jar", .jar else empty end),
-  (if .forbid then "--forbid", .forbid else empty end)')
+  (if .forbid then "--forbid", .forbid else empty end),
+  (.checks // [] | .[] | "--checks", .)')
 
 rm -f "$out"
 java -cp build/classes/java/main com.createengines.smoke.CompatScore "${args[@]}" "${more[@]}"

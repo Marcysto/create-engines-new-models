@@ -1,0 +1,206 @@
+# Compatibility checks
+
+Generated from [compat-checks.txt](../src/smoke/compat-checks.txt): do not edit this page. What the scores count is in
+[COMPAT.md](COMPAT.md#compatibility-scores). This page lists what is expected to work and what is known not to; the
+badges show what the latest CI run found.
+
+| Mark | Meaning |
+|---|---|
+| ✅ | tested, expected to work |
+| ❌ | known not to work: counts against the score |
+| ❔ | not tested: not counted |
+
+## Create
+
+1 known gap.
+
+| | Check | Why not |
+|---|---|---|
+| ✅ | Create's pipes and pumps connect to a head and a sump on every face |  |
+| ✅ | A Display Link reads a crankshaft, a sump, a battery and a transmission |  |
+| ✅ | Engineer's Goggles read the engine's blocks |  |
+| ✅ | A Threshold Switch reads how full an oil sump is |  |
+| ❌ | A Threshold Switch reads how full a battery is | the switch reads nothing from a battery, which only offers energy |
+| ✅ | A Deployer fits a piston into a cylinder |  |
+| ✅ | A Schematicannon asks for the parts fitted in a block |  |
+| ✅ | A Schematicannon keeps a part's dial settings |  |
+| ✅ | A clipboard copies a dial setting from one part to another |  |
+| ✅ | The Wrench picks up every block of this mod |  |
+| ✅ | An engine moved by a contraption keeps its parts and fuel and drops nothing |  |
+
+## Create: Diesel Generators
+
+No known gap.
+
+| | Check | Why not |
+|---|---|---|
+| ✅ | Its diesel, biodiesel, gasoline, ethanol and plant oil burn here as those fuels |  |
+| ✅ | This mod's diesel, gasoline, ethanol and plant oil are in the fuel tags its engines burn |  |
+| ✅ | An engine runs on its diesel |  |
+| ✅ | A spark engine runs on its gasoline |  |
+| ✅ | None of its recipes takes what one of this mod's takes |  |
+
+## Create: The Factory Must Grow
+
+2 known gaps.
+
+| | Check | Why not |
+|---|---|---|
+| ✅ | Its diesel, gasoline, kerosene and naphtha burn here, and its other oils do not |  |
+| ✅ | An engine runs on its diesel |  |
+| ✅ | A spark engine runs on its gasoline |  |
+| ✅ | This mod's diesel, gasoline and kerosene are in the fuel tags its engines burn |  |
+| ❌ | Its lubrication oil oils an engine | tfmg:lubrication_oil is not in this mod's lubricant tag |
+| ❌ | Its cooling fluid cools an engine | only water and this mod's coolant cool an engine |
+| ✅ | Its accumulator takes the Forge Energy an Alternator makes |  |
+| ✅ | None of its recipes takes what one of this mod's takes |  |
+
+## Create: Petrochem
+
+No known gap.
+
+| | Check | Why not |
+|---|---|---|
+| ✅ | Its diesel, gasoline and kerosene burn here, and its other oils do not |  |
+| ✅ | An engine runs on its diesel |  |
+| ✅ | A spark engine runs on its gasoline |  |
+| ✅ | Its engines take this mod's diesel, gasoline and kerosene |  |
+| ✅ | Its lubricant oils an engine |  |
+| ✅ | Its sulfuric acid, which counts as lava, does not set spilt fuel alight |  |
+| ✅ | None of its recipes takes what one of this mod's takes |  |
+
+## Create Crafts & Additions
+
+1 known gap.
+
+| | Check | Why not |
+|---|---|---|
+| ✅ | This mod's Alternator charges its accumulators and motors |  |
+| ✅ | Its alternator charges this mod's battery |  |
+| ✅ | Its wires can draw from this mod's battery |  |
+| ✅ | Its seed oil burns as plant oil |  |
+| ✅ | Its seed oil oils an engine in a pinch |  |
+| ❌ | Its bioethanol burns as ethanol | it is tagged c:biofuel only, which this mod does not read as a fuel |
+| ✅ | This mod's diesel, gasoline, ethanol and plant oil are in the fuel tags its liquid burner takes |  |
+| ✅ | None of its recipes takes what one of this mod's takes |  |
+
+## Create Ultimate Factory
+
+No known gap.
+
+| | Check | Why not |
+|---|---|---|
+| ✅ | None of its recipes takes what one of this mod's takes |  |
+
+## CC: Tweaked
+
+1 known gap.
+
+| | Check | Why not |
+|---|---|---|
+| ✅ | A computer's program reads a running engine |  |
+| ✅ | A computer reads a battery's charge |  |
+| ✅ | A computer reads an oil sump's tanks |  |
+| ❌ | A computer reads a transmission's gear | a transmission offers a computer no method |
+
+## KubeJS
+
+No known gap.
+
+| | Check | Why not |
+|---|---|---|
+| ✅ | A server script is told when an engine starts running |  |
+| ✅ | A server script can ask about a running engine |  |
+| ✅ | A script can add a refining recipe as JSON |  |
+| ✅ | A script can add a refining recipe by its name, given as one object |  |
+
+## Curios
+
+No known gap.
+
+| | Check | Why not |
+|---|---|---|
+| ✅ | A player has a Curios head slot for the headphones |  |
+| ✅ | Headphones in a Curios head slot count as worn |  |
+| ✅ | Headphones in Curios work with goggles on the head |  |
+
+## Jade
+
+4 known gaps.
+
+| | Check | Why not |
+|---|---|---|
+| ✅ | The overlay shows an engine over a crankshaft, cylinder, head and rotor housing |  |
+| ✅ | The overlay shows an engine's speed |  |
+| ❌ | The overlay shows an engine's temperature | the overlay has no temperature line |
+| ❌ | The overlay shows an engine's load | the overlay has no load line |
+| ❌ | The overlay shows the condition of an engine's oil | the oil's condition is sent to the overlay and never shown |
+| ✅ | The overlay can show a battery's charge |  |
+| ✅ | The overlay can show an oil sump's fluids |  |
+| ❌ | The overlay shows a transmission's gear | this mod gives Jade nothing for a transmission |
+
+## Pollution of the Realms
+
+1 known gap.
+
+| | Check | Why not |
+|---|---|---|
+| ✅ | A running engine puts carbon and sulfur into the air |  |
+| ✅ | An engine that is only cranked puts out nothing |  |
+| ✅ | The setting turns an engine's pollution off |  |
+| ✅ | Ethanol gives carbon and no sulfur |  |
+| ✅ | An outlet stops releasing into air at the cap |  |
+| ✅ | A Soot Trap cuts the carbon of a rich engine |  |
+| ✅ | A blocked or flooded outlet releases nothing |  |
+| ✅ | An air intake reads the pollution beside it |  |
+| ❌ | A burning Flare Stack puts pollution into the air | the Flare Stack is scenery, and nothing releases gas from it (no automated test) |
+
+## Create Aeronautics, with Sable
+
+No known gap.
+
+| | Check | Why not |
+|---|---|---|
+| ✅ | An engine taken onto a moving structure keeps its parts and fuel and drops nothing |  |
+| ✅ | An engine runs on a moving structure |  |
+
+## Create: Pocket Sized
+
+2 known gaps.
+
+| | Check | Why not |
+|---|---|---|
+| ✅ | A pocketed engine keeps everything it saved |  |
+| ✅ | A coupled engine pocketed at rest starts where it is put |  |
+| ✅ | A spark engine pocketed at rest starts where it is put |  |
+| ✅ | An engine carried to the End starts there |  |
+| ✅ | A running coupled engine put back on its own plot keeps running |  |
+| ✅ | A running spark engine put back on its own plot keeps running |  |
+| ✅ | An engine runs at the smallest and largest sizes |  |
+| ❌ | An engine pocketed while running and set down on another plot keeps its drive train | Pocket Sized keeps Create's rotation links to the old plot, so a turning drive train comes apart (plain Create shafts do too) (no automated test) |
+| ❌ | An engine shrunk to the smallest size and left to gravity stays on the ground | it fell below the world in 6 of 6 tries (rows of plain shafts in 3 of 6) (no automated test) |
+| ❔ | A pocketed engine survives a server restart | not tried |
+
+## Iris
+
+No known gap, and not everything is tested.
+
+| | Check | Why not |
+|---|---|---|
+| ❔ | Engines draw correctly under a shader pack | no run loads a shader pack |
+
+## Sound Physics Remastered
+
+No known gap, and not everything is tested.
+
+| | Check | Why not |
+|---|---|---|
+| ❔ | Its reverb and occlusion act on an engine's note | no run listens, and the note is made as it plays |
+
+## AmbientSounds
+
+No known gap, and not everything is tested.
+
+| | Check | Why not |
+|---|---|---|
+| ❔ | Engines sit well beside its ambience | nobody has listened to the two together |

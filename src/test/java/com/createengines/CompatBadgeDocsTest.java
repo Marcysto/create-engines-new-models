@@ -19,6 +19,8 @@ import java.util.regex.Pattern;
 
 import org.junit.jupiter.api.Test;
 
+import com.createengines.smoke.CompatCatalog;
+
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
@@ -59,6 +61,12 @@ class CompatBadgeDocsTest {
 			runs.put("run" + Character.toUpperCase(name.charAt(0)) + name.substring(1), folder.group(1));
 		}
 		assertTrue(runs.size() > 10, "build.gradle's run configurations were not found: " + runs);
+		// The rows gradle/compat-rows.gradle makes in a loop: [name: 'X', folder: 'run/gametest-x', ...]
+		Matcher made = Pattern.compile("\\[name: '(\\w+)', folder: '([^']+)'")
+			.matcher(read("gradle/compat-rows.gradle"));
+		while (made.find())
+			runs.put("runGameTestServer" + made.group(1), made.group(2));
+		assertTrue(read("build.gradle").contains("apply from: 'gradle/compat-rows.gradle'"));
 		return runs;
 	}
 
@@ -104,6 +112,26 @@ class CompatBadgeDocsTest {
 			"add a row to src/smoke/compat-rows.json, and its badge to README.md and docs/LISTING.md (docs/COMPAT.md)");
 	}
 
+	@Test
+	void everyListedCheckIsSomeRowsAndEveryRowsModIsListed() throws IOException {
+		CompatCatalog catalog = CompatCatalog.read(Path.of("src/smoke/compat-checks.txt"));
+		Set<String> counted = new LinkedHashSet<>();
+		for (JsonObject row : rows())
+			if (row.has("checks"))
+				for (JsonElement mod : row.getAsJsonArray("checks")) {
+					assertFalse(catalog.of(mod.getAsString())
+						.isEmpty(), row.get("id") + " counts " + mod + ", which lists no check");
+					counted.add(mod.getAsString());
+				}
+		List<String> unused = catalog.all()
+			.stream()
+			.map(CompatCatalog.Check::mod)
+			.distinct()
+			.filter(mod -> !counted.contains(mod))
+			.toList();
+		assertEquals(List.of(), unused, "listed checks that count in no row's score");
+	}
+
 	private static void showsEveryBadgeOnce(String where, String text) throws IOException {
 		Set<String> expected = new LinkedHashSet<>();
 		for (JsonObject row : rows()) {
@@ -142,6 +170,8 @@ class CompatBadgeDocsTest {
 		assertTrue(workflow.contains("src/smoke/compat-rows.json"));
 		assertTrue(workflow.contains("scripts/compat-row.sh"));
 		assertTrue(workflow.contains("scripts/publish-compat-badges.sh"));
-		assertTrue(read("scripts/compat-row.sh").contains("com.createengines.smoke.CompatScore"));
+		String script = read("scripts/compat-row.sh");
+		assertTrue(script.contains("com.createengines.smoke.CompatScore"));
+		assertTrue(script.contains("--catalog src/smoke/compat-checks.txt") && script.contains("\"--checks\""));
 	}
 }

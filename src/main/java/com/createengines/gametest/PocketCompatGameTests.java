@@ -140,6 +140,7 @@ public class PocketCompatGameTests {
 			rig.assertAsRemembered(level, rig.plot, "the placed engine");
 			assertEquals(helper, rig.pointers, pointers(level, rig.twinPlot), "the twin's blocks point elsewhere");
 			rig.cleanUp(level);
+			CompatChecks.passed("pocket.keeps-state");
 			helper.succeed();
 		});
 	}
@@ -147,17 +148,17 @@ public class PocketCompatGameTests {
 	@GameTest(template = "empty_large", batch = BATCH, timeoutTicks = 900)
 	public static void aCoupledBankEnginePocketedAtRestStartsWhereItIsPut(GameTestHelper helper) {
 		if (!absent(helper))
-			pocketAtRest(helper, TestEngine::buildEverything);
+			pocketAtRest(helper, "pocket.bank-at-rest", TestEngine::buildEverything);
 	}
 
 	@GameTest(template = "empty_large", batch = BATCH, timeoutTicks = 900)
 	public static void aSparkEnginePocketedAtRestStartsWhereItIsPut(GameTestHelper helper) {
 		if (!absent(helper))
-			pocketAtRest(helper, PocketCompatGameTests::buildSpark);
+			pocketAtRest(helper, "pocket.spark-at-rest", PocketCompatGameTests::buildSpark);
 	}
 
 	/** Moved at rest onto another plot, with a twin on the one it left, then started where it is. */
-	private static void pocketAtRest(GameTestHelper helper, BiConsumer<Level, BlockPos> build) {
+	private static void pocketAtRest(GameTestHelper helper, String check, BiConsumer<Level, BlockPos> build) {
 		ServerLevel level = helper.getLevel();
 		Rig rig = new Rig(helper, build, true);
 		rig.stop();
@@ -172,6 +173,7 @@ public class PocketCompatGameTests {
 			assertRunning(helper, level, rig.in(TestEngine.PRIMARY), "started after being pocketed and placed");
 			rig.assertAsRemembered(level, rig.plot, "the placed engine");
 			rig.cleanUp(level);
+			CompatChecks.passed(check);
 			helper.succeed();
 		});
 	}
@@ -208,6 +210,7 @@ public class PocketCompatGameTests {
 			PocketTestSupport.remove(end, rig.plot.id());
 			end.setBlock(ground, Blocks.AIR.defaultBlockState(), Block.UPDATE_ALL);
 			end.setChunkForced(chunk.x, chunk.z, false);
+			CompatChecks.passed("pocket.end");
 			helper.succeed();
 		});
 	}
@@ -215,17 +218,17 @@ public class PocketCompatGameTests {
 	@GameTest(template = "empty_large", batch = BATCH, timeoutTicks = 900)
 	public static void aRunningCoupledBankEngineKeepsRunningOnItsOwnPlot(GameTestHelper helper) {
 		if (!absent(helper))
-			pocketWhileRunning(helper, TestEngine::buildEverything);
+			pocketWhileRunning(helper, "pocket.bank-running", TestEngine::buildEverything);
 	}
 
 	@GameTest(template = "empty_large", batch = BATCH, timeoutTicks = 900)
 	public static void aRunningSparkEngineKeepsRunningOnItsOwnPlot(GameTestHelper helper) {
 		if (!absent(helper))
-			pocketWhileRunning(helper, PocketCompatGameTests::buildSpark);
+			pocketWhileRunning(helper, "pocket.spark-running", PocketCompatGameTests::buildSpark);
 	}
 
 	/** Pocketed while running and put straight back, onto the plot it left. */
-	private static void pocketWhileRunning(GameTestHelper helper, BiConsumer<Level, BlockPos> build) {
+	private static void pocketWhileRunning(GameTestHelper helper, String check, BiConsumer<Level, BlockPos> build) {
 		ServerLevel level = helper.getLevel();
 		Rig rig = new Rig(helper, build, false);
 		// The starter is let go before anything moves, so an engine that stops stays stopped
@@ -243,6 +246,7 @@ public class PocketCompatGameTests {
 			assertRunning(helper, level, rig.in(TestEngine.PRIMARY), "after being pocketed and placed");
 			rig.assertAsRemembered(level, rig.plot, "the placed engine");
 			rig.cleanUp(level);
+			CompatChecks.passed(check);
 			helper.succeed();
 		});
 	}
@@ -280,6 +284,7 @@ public class PocketCompatGameTests {
 			assertRunning(helper, level, rig.in(TestEngine.PRIMARY), "at 8x");
 			rig.assertAsRemembered(level, rig.plot, "the engine at 8x");
 			rig.cleanUp(level);
+			CompatChecks.passed("pocket.sizes");
 			helper.succeed();
 		});
 	}

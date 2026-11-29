@@ -17,13 +17,15 @@ import java.util.regex.Pattern;
  * and the mod page show: the share of that row's checks that passed with the other mod loaded. It writes the JSON a
  * shields.io endpoint badge reads. CI runs it after each row (scripts/compat-row.sh).
  *
- * <p>A client audit counts its own checks plus the log check, exactly as {@link SmokeVerify} does. A GameTest run counts
- * its tests plus one check for a clean log. Rows with several runs add them up. A percentage is only given when every
- * run finished and the log shows the named mods, at the named versions, were really loaded: otherwise the badge says
- * what went wrong. It is rounded down, so a single failure never reads as 100%.
+ * <p>The checks are the row's mods' own, from {@link CompatCatalog}, plus two for each run: that everything the run itself
+ * checks passes with the mod loaded (every GameTest, or the whole client audit), and that its log has no error. A listed
+ * check with no result counts as failed, and so does a gap known only by hand; an untested one is counted apart. A
+ * percentage is only given when every run finished and the log shows the named mods, at the named versions, were really
+ * loaded: otherwise the badge says what went wrong. It is rounded down, so a single failure never reads as 100%.
  *
  * <p>Arguments: {@code --label TEXT --out FILE (--audit DIR | --gametest DIR)... [--allow FILE]...
- * [--load MODID=VERSION]... [--jar NAME] [--forbid TEXT]}. Pure Java with no Minecraft imports.
+ * [--load MODID=VERSION]... [--jar NAME] [--forbid TEXT] [--catalog FILE --checks MOD...]}. Pure Java with no Minecraft
+ * imports.
  */
 public final class CompatScore {
 
@@ -41,28 +43,33 @@ public final class CompatScore {
 		public String jar;
 		/** Log text that means the row's setting was not applied. */
 		public String forbid;
+		/** The list of checks, and the mods in it whose checks this row's badge counts. */
+		public CompatCatalog catalog;
+		public final List<String> checks = new ArrayList<>();
 	}
 
 	/** {@code problem} is null for a row that has a score. */
-	public record Score(int passed, int total, String problem) {
+	public record Score(int passed, int total, int untested, String problem) {
+
+		public Score(int passed, int total) {
+			this(passed, total, 0, null);
+		}
 
 		public String message() {
 			if (problem != null)
 				return problem;
-			if (passed == total)
-				return "100% (" + passed + "/" + total + ")";
-			int permille = permille();
-			return permille / 10 + "." + permille % 10 + "% (" + passed + "/" + total + ")";
+			String share = passed == total ? "100%" : permille() / 10 + "." + permille() % 10 + "%";
+			return share + " (" + passed + "/" + total + ")" + (untested == 0 ? "" : ", " + untested + " untested");
 		}
 
 		public String color() {
 			if (problem != null)
 				return "red";
 			if (passed == total)
-				return "brightgreen";
-			if (permille() >= 950)
+				return untested == 0 ? "brightgreen" : "green";
+			if (permille() >= 800)
 				return "yellow";
-			return permille() >= 800 ? "orange" : "red";
+			return permille() >= 500 ? "orange" : "red";
 		}
 
 		private int permille() {
@@ -70,11 +77,13 @@ public final class CompatScore {
 		}
 
 		static Score failed(String problem) {
-			return new Score(0, 0, problem);
+			return new Score(0, 0, 0, problem);
 		}
 	}
 
 	static final String DID_NOT_FINISH = "did not finish";
+	/** Where a run's game folder holds its compatibility check results (the GameTests' CompatChecks writes them). */
+	static final String RESULTS = "smoke/compat-checks.tsv";
 
 	private static final Pattern TESTS_COMPLETE = Pattern.compile("=+ (\\d+) GAME TESTS COMPLETE");
 	private static final Pattern ALL_PASSED = Pattern.compile("All \\d+ required tests passed");
@@ -102,11 +111,15 @@ public final class CompatScore {
 				}
 				case "--jar" -> row.jar = args[++i];
 				case "--forbid" -> row.forbid = args[++i];
+				case "--catalog" -> row.catalog = CompatCatalog.read(Path.of(args[++i]));
+				case "--checks" -> row.checks.add(args[++i]);
 				default -> throw new IllegalArgumentException("unknown argument " + args[i]);
 			}
 		}
 		if (row.label == null || out == null || row.runs.isEmpty())
 			throw new IllegalArgumentException("--label, --out and at least one --audit or --gametest are required");
+		if (!row.checks.isEmpty() && row.catalog == null)
+			throw new IllegalArgumentException("--checks needs --catalog");
 		Score score = score(row);
 		if (out.getParent() != null)
 			Files.createDirectories(out.getParent());
@@ -130,6 +143,8 @@ public final class CompatScore {
 	public static Score score(Row row) throws IOException {
 		int passed = 0;
 		int total = 0;
+		// Check id to whether every run that reported it passed it
+		Map<String, Boolean> results = new LinkedHashMap<>();
 		for (Run run : row.runs) {
 			Path log = run.dir()
 				.resolve("logs/latest.log");
@@ -145,8 +160,33 @@ public final class CompatScore {
 				return Score.failed(wrong);
 			passed += one.passed();
 			total += one.total();
+			Path reported = run.dir()
+				.resolve(RESULTS);
+			if (Files.exists(reported))
+				for (String line : read(reported)) {
+					String[] fields = line.split("\t", 3);
+					if (fields.length >= 2)
+						results.merge(fields[0], fields[1].equals("PASS"), Boolean::logicalAnd);
+				}
 		}
-		return total == 0 ? Score.failed(DID_NOT_FINISH) : new Score(passed, total, null);
+		if (total == 0)
+			return Score.failed(DID_NOT_FINISH);
+		int untested = 0;
+		for (String mod : row.checks) {
+			List<CompatCatalog.Check> listed = row.catalog.of(mod);
+			if (listed.isEmpty())
+				return Score.failed("no checks listed for " + mod);
+			for (CompatCatalog.Check check : listed) {
+				if (check.kind() == CompatCatalog.Kind.UNTESTED) {
+					untested++;
+					continue;
+				}
+				total++;
+				if (check.tested() && results.getOrDefault(check.id(), false))
+					passed++;
+			}
+		}
+		return new Score(passed, total, untested, null);
 	}
 
 	private static List<String> read(Path file) throws IOException {
@@ -173,9 +213,18 @@ public final class CompatScore {
 		if (!Boolean.parseBoolean(properties.getProperty("completed", "false")))
 			return Score.failed(DID_NOT_FINISH);
 		SmokeReport report = SmokeVerify.verify("compat", dir, null, null, false);
-		LogScanner.report(scanner(row).scan(lines), report);
-		int passed = report.count(SmokeReport.Status.PASS);
-		return new Score(passed, passed + report.count(SmokeReport.Status.FAIL), null);
+		return both(report.count(SmokeReport.Status.FAIL) == 0, clean(row, lines));
+	}
+
+	/** A run's two checks: that all it checks itself passed, and that its log has no error. */
+	private static Score both(boolean allPassed, boolean cleanLog) {
+		return new Score((allPassed ? 1 : 0) + (cleanLog ? 1 : 0), 2);
+	}
+
+	private static boolean clean(Row row, List<String> lines) throws IOException {
+		return scanner(row).scan(lines)
+			.stream()
+			.noneMatch(finding -> finding.severity() == LogScanner.Severity.FAIL);
 	}
 
 	private static Score gameTests(Row row, List<String> lines) throws IOException {
@@ -201,10 +250,7 @@ public final class CompatScore {
 		List<String> others = lines.stream()
 			.filter(line -> !line.contains(".LogTestReporter/]"))
 			.toList();
-		boolean clean = scanner(row).scan(others)
-			.stream()
-			.noneMatch(finding -> finding.severity() == LogScanner.Severity.FAIL);
-		return new Score(tests - failed + (clean ? 1 : 0), tests + 1, null);
+		return both(failed == 0, clean(row, others));
 	}
 
 	/** Why this run does not prove what the badge's label says, or null when it does. */
