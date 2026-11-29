@@ -238,6 +238,23 @@ public class LegacyWorldGameTests {
 		loadAndCheck(helper, "engine_v2_4_0_rotary.snbt", "2.4.0");
 	}
 
+	// Recorded from 2.5.0's own source, for the releases after it.
+
+	@GameTest(template = "empty_large", timeoutTicks = 400)
+	public static void aDieselEngineSavedBy250Loads(GameTestHelper helper) {
+		loadAndCheck(helper, "engine_v2_5_0_diesel.snbt", "2.5.0");
+	}
+
+	@GameTest(template = "empty_large", timeoutTicks = 400)
+	public static void aSparkEngineSavedBy250Loads(GameTestHelper helper) {
+		loadAndCheck(helper, "engine_v2_5_0_spark.snbt", "2.5.0");
+	}
+
+	@GameTest(template = "empty_large", timeoutTicks = 400)
+	public static void aRotaryEngineSavedBy250Loads(GameTestHelper helper) {
+		loadAndCheck(helper, "engine_v2_5_0_rotary.snbt", "2.5.0");
+	}
+
 	private static void loadAndCheck(GameTestHelper helper, String fixture, String saver) {
 		Path file = fixtureDir().resolve(fixture);
 		if (!Files.exists(file)) {
