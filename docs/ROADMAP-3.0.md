@@ -2208,21 +2208,30 @@ The author asked for a harness that translates all new and changed text automati
 - **Never part of the Gradle build.** The build and CI stay offline and give the same result every time. They only check the
   committed files; the translations are committed and reviewed as a diff like other changes.
 - **Finding work:** by the hash of the English. A string that only moved to another key (a Ponder line inserted above it) keeps
-  its translation without a new model call. Removed keys are pruned.
-- **Context sent with each string:** the glossary, the key, neighbouring strings (the whole Ponder scene), the space it has to
-  fit and the previous translation. Only mod text is sent.
-- **Checks in place of a human reviewer:** the structural tests above, a length budget by place, and a second, independent
-  model pass that judges meaning against the English. A string that fails is retried, then left in English and listed; it is
-  never written anyway.
+  its translation without a new request. Removed keys are pruned.
+- **Translator: a free translation API** (the author, 2026-11-29). The first choice is **Azure Translator's free tier (F0)**,
+  listed on 2026-11-29 as 2 million characters a month. The English is 90,250 characters, about 632,000 for seven languages.
+  - Not DeepL: its monthly free API plan is no longer sold, and third-party pages describe the replacement as 1 million
+    characters once, with no reset. Google Cloud Translation's free 500,000 a month needs a billing account and is under
+    one full run.
+  - Only the English of the strings is sent. Arguments such as `%1$s` and the mod's name are marked as not to be translated.
+  - Glossary terms go through Azure's dynamic dictionary. It forces one form of a word, which may read wrong in languages
+    that inflect, so each term is tried before it is relied on.
+  - The key is read from an environment variable and never committed. The harness counts characters and stops before the
+    free allowance runs out.
+  - The translator sits behind one small interface, so it can be changed.
+- **Checks in place of a human reviewer:** the structural tests above and a length budget by place. A string that fails is
+  left in English and listed; it is never written anyway.
 - **Player corrections** go in an override file per language that the harness never overwrites. When the English under an
   override changes, the override is set aside and reported. Reports arrive through Discord and the issue tracker.
-- **Model access** sits behind one small interface, so the provider can change. The first one planned is the Claude Code
-  command line, which needs no separate API key.
 - **Tests:** the harness runs against a fake translator (new, changed, moved and removed strings, overrides, broken arguments,
-  an interrupted run, a second run that changes nothing).
+  a spent allowance, an interrupted run, a second run that changes nothing).
 - **Docs:** a page on adding a language and fixing a string, and the rule in the release template.
 
-**Open:** which account and model pay for the runs.
+**To settle first:** a sample of about 100 strings (goggle lines and Ponder) in Mandarin and Russian, from Azure and from an
+AI model. The free API is not assumed to be the better one: it gets no free-text description of what a string means. Also
+to check: whether signing up needs a payment card, and Azure's current limits (its pricing page counts a month, its
+service-limits page an hour).
 
 ## Written down, not placed (author, 2026-11-29)
 
