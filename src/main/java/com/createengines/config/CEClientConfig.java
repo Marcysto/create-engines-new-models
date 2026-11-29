@@ -30,7 +30,8 @@ public final class CEClientConfig {
 
 	static {
 		ModConfigSpec.Builder builder = new ModConfigSpec.Builder();
-		builder.push("effects");
+		builder.comment("What an engine looks like: particles, flashes, shake and steam. Volumes are in [volume].")
+			.push("effects");
 		PARTICLES = value("effects.particles", builder.comment("Flame, sparks, smoke, steam and the gas drawn through a cylinder. Off, engines run without particles.")
 			.define("particles", true));
 		EFFECT_DENSITY = value("effects.density", builder.comment("How often each cylinder may bang and puff, against the default. Below 1 thins the",
@@ -47,7 +48,8 @@ public final class CEClientConfig {
 		HEAT_STEAM = value("effects.heatSteam", builder.comment("Rain boiling off a hot engine, steam from an overheating one and the shimmer over a dry-cooled one.")
 			.define("heatSteam", true));
 		builder.pop();
-		builder.push("volume");
+		builder.comment("How loud each part of an engine is. Looks are in [effects].")
+			.push("volume");
 		BANG_VOLUME = value("volume.bang", builder.comment("Volume of a cylinder's firing bang. 0 mutes it.")
 			.defineInRange("bang", 1.0, 0.0, 2.0));
 		ENGINE_NOTE_VOLUME = value("volume.engineNote", builder.comment("Volume of the engine's exhaust note, made up from its speed and firing order as it runs.",

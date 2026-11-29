@@ -247,7 +247,7 @@ final class EngineInputs {
 
 	/**
 	 * Sets the metering of every injector of this engine except the one at {@code source} to {@code value} (the
-	 * {@code features.meterAllHeads} setting, see {@code MeteringFollow}). A head whose shot is held by a MAF sensor or a closed
+	 * {@code fuel.meterAllHeads} setting, see {@code MeteringFollow}). A head whose shot is held by a MAF sensor or a closed
 	 * rack is left alone, as in {@link #tuneFuel}. Returns how many heads were set.
 	 */
 	public int setAllMetering(Level level, BlockPos source, int value) {

@@ -156,7 +156,7 @@ class ConfigMatrixTest {
 	}
 
 	/**
-	 * Settings of {@code CEConfig} that are not {@link Tuning} fields, each with where its extremes are run. A setting added
+	 * Settings of {@code CEConfig} that are neither {@link Tuning} fields nor {@link Balance} ones (see {@link BalanceMatrixTest}), each with where its extremes are run. A setting added
 	 * to the config but to neither the matrix nor this list fails {@link #everyConfigSettingIsInTheMatrixOrNamedHere}.
 	 */
 	private static final java.util.Map<String, String> OUTSIDE_TUNING = java.util.Map.ofEntries(
@@ -204,7 +204,9 @@ class ConfigMatrixTest {
 		while (matcher.find()) {
 			found++;
 			String name = matcher.group(1);
-			if (!inMatrix.contains(name) && !OUTSIDE_TUNING.containsKey(name))
+			if (!inMatrix.contains(name) && !OUTSIDE_TUNING.containsKey(name) && java.util.Arrays.stream(Balance.class.getFields())
+				.noneMatch(field -> field.getName()
+					.equals(name)))
 				unaccounted.add(name);
 		}
 		assertTrue(found >= 30, "only " + found + " settings were found in the config source; the pattern no longer reads it");

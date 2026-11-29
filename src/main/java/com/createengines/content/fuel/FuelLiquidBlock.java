@@ -46,7 +46,7 @@ public class FuelLiquidBlock extends LiquidBlock {
 	}
 
 	/**
-	 * How flammable the fuel in this block is, 1 (every fuel alike, as in 2.0.1) unless {@code compat.fuelFireByVolatility} is on.
+	 * How flammable the fuel in this block is, 1 (every fuel alike, as in 2.0.1) unless {@code fuel.fuelFireByVolatility} is on.
 	 * Only fuel lying in the world is ever read: nothing here touches an engine's tank or a running engine.
 	 */
 	private static double flammability(BlockState state) {

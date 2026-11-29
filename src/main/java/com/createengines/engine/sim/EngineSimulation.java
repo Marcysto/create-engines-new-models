@@ -207,7 +207,7 @@ public final class EngineSimulation {
 	}
 
 	/**
-	 * The inertia a mass on this crank behaves with: its own divided by {@code balance.revResponse}. The mass itself, as
+	 * The inertia a mass on this crank behaves with: its own divided by {@code crankshaft.revResponse}. The mass itself, as
 	 * {@link #inertia()} reports it, is unchanged.
 	 */
 	private static double turningInertia(double mass) {

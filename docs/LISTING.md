@@ -164,11 +164,11 @@ machines on that shaft turn faster too and take more SU, so gear them down or po
 
 ## 📦 For modpack makers
 
-The server config (`serverconfig/create_engines-v2-server.toml`) has `[balance]` multipliers, `[features]` switches and
-`[compat]` settings, so a pack can rebalance without code. Turning a feature off never removes blocks; they stop doing that
-job. Three presets ship in the jar (casual, standard, expert), and `/ce preset <name>` applies one. The client config
-(`create_engines-v2-client.toml`) thins out engine sound and particles on a big engine. A 1.x config is read once and carried
-over, and the log says what moved.
+The server config (`config/create_engines-v2-server.toml`) is grouped by what a setting is about (power, fuel, boost, heat,
+oil, electrics, exhaust, altitude, wear and limits), and a comment at the top says what is where, so a pack can rebalance
+without code. Turning a feature off never removes blocks; they stop doing that job. Three presets ship in the jar (casual,
+standard, expert), and `/ce preset <name>` applies one. The client config (`create_engines-v2-client.toml`) thins out engine
+sound and particles on a big engine. Settings from earlier versions are carried over, and the log says so.
 
 Everything else is data: fuel properties are a datapack data map (`data_maps/fluid/fuel.json`), so other mods' fluids can be
 made into fuels; the four precision parts are `part_effects/<part>.json`; a cylinder or the rotary chamber can be retuned with
@@ -240,9 +240,9 @@ Not released yet.
   per second. Only the figures read differently; batteries hold, charge and drain as before. A spark now means only ignition.
 - Fix, **plant oil as engine oil**: plant oil piped into a cylinder head (or a sump) now keeps the oil condition fresh as
   long as it keeps arriving, with no oil exchange. Before, it aged like engine oil and only a sump's exchange renewed it.
-- New server setting, `balance.wearRate` (1 by default, 0 to 10): scales how fast parts wear in the wear mode.
+- New server setting, `wear.wearRate` (1 by default, 0 to 10): scales how fast parts wear in the wear mode.
 - Changed behaviour, **wear and RPM limits**: wear now goes by the engine's speed against its own limit (Create's
-  `maxRotationSpeed` and `balance.rpmScale`). With a limit of 512 an engine at 256 RPM wears as one at 128 did, a quarter
+  `maxRotationSpeed` and `power.rpmScale`). With a limit of 512 an engine at 256 RPM wears as one at 128 did, a quarter
   as fast. Nothing changes at the default limit of 256, and failure chances and running dry keep to the real speed.
 - New, Black Box: in the wear mode it shows the average wear rate, in percent of the build's life an hour of running. Repairs,
   swapped parts and failures are left out of it.
@@ -259,7 +259,7 @@ Not released yet.
   opening per head is 100 percent (was 90), one for two heads 99.99 (was 67), one for eight 90 (was 25). Openings that
   touch still count half. Existing engines with fewer than about two openings per head make more power than before, most
   at the top of the rev range.
-- Fix, `balance.rpmScale`: an engine's own alternator on its shaft is now geared with it. Above 1 it took more of the engine
+- Fix, `power.rpmScale`: an engine's own alternator on its shaft is now geared with it. Above 1 it took more of the engine
   than at 1, and could overstress it; it now takes the same SU and makes the same charge and Forge Energy as at 1. At 2 that is
   half the charge and energy it gave before; below 1 it gives and takes more than before. Nothing changes at 1.
 - Visual, cast flywheel: the rim is now an even octagon where it was a square with stepped corners. Same size, mass and
@@ -302,7 +302,7 @@ Not released yet.
   piston when a rod is thrown.
 - New, a Ponder scene, "Choosing a Piston", goggle lines and item tooltips for all of the above.
 - New, **Air Filter**, for packs with Pollution of the Realms, and polluted intake air for it to clean: a new server setting,
-  `compat.pollutedIntake`, **off by default**. On, carbon and sulfur in the air in front of an intake cost an engine up to 8% of its
+  `exhaust.pollutedIntake`, **off by default**. On, carbon and sulfur in the air in front of an intake cost an engine up to 8% of its
   air density (a running engine feels about two and a half times that), reaching the most at `pollutionAreaCap` steps of gas, or 150
   with no cap. A filter in the intake run takes 80% of that back, or 40% where the air can go round it. It never wears or clogs. The
   crankshaft's goggles say what dirty air is costing. Wool or paper, coal or charcoal and copper sheets; without the pollution mod
@@ -375,18 +375,23 @@ Not released yet.
   flange.
 - Fixed flickering faces on a MAF sensor with a pipe joined to its top, and smaller overlaps of the same kind on the
   throttle body and the exhaust heat exchanger.
-- Many more server settings, all 1 by default so engines run as before, in five new sections of the config file:
-  `[engine]` (`roughnessPenalty`, `starterStress`, `refiningSpeed`), `[wear]` (a rate for each kind of part, `failureChance`
-  and `seizeRate`), `[fluids]` (oil use, ageing and dilution, `coolantUse`, cold and dry friction, `sootYield`,
-  `sparkFoulingRate`), `[induction]` (turbo response and back-pressure, anti-lag fuel, intercooling, supercharger stress,
-  radiator strength) and `[electric]` (spark cost, cold battery loss, cranking draw, alternator charge and stress, electric
-  starter speed).
+- **The server config is regrouped by what a setting is about**: `[power]`, `[crankshaft]`, `[fuel]`, `[induction]`,
+  `[heat]`, `[oil]`, `[electrical]`, `[exhaust]`, `[altitude]`, `[wear]` and `[limits]`, with a comment at the top of the
+  file saying what is where. It replaces `[calibration]`, `[balance]`, `[features]` and `[compat]`. **No setting resets**:
+  the first time an existing file loads, each value moves to its new section (the game keeps a backup of the old file),
+  including a world's own copy in `serverconfig/` and a pack's `defaultconfigs/`. No setting changed its name or meaning,
+  but anything that names one by its path needs the new section; [CONFIG.md](CONFIG.md) lists every move.
+- Many more server settings, all 1 by default so engines run as before: the starter's stress, refining speed, a wear rate
+  for each kind of part with `failureChance` and `seizeRate`, oil use, ageing and dilution, `coolantUse`, cold and dry
+  friction, `sootYield`, `sparkFoulingRate`, turbo response and back-pressure, anti-lag fuel, intercooling, supercharger
+  stress, radiator strength, spark cost, cold battery loss, cranking draw, alternator charge and stress, electric starter
+  speed and `roughnessPenalty`.
 - New client settings: `engineShake`, `exhaustFlames` and `heatSteam`, each on by default, turn off a rough engine's bucking,
   the flame and sparks at openings, and the steam of a hot engine.
-- New server setting, `balance.revResponse` (1 by default, 0.5 to 4): how many times as quickly engines speed up and slow
+- New server setting, `crankshaft.revResponse` (1 by default, 0.5 to 4): how many times as quickly engines speed up and slow
   down. At 2 an engine answers its throttle about twice as fast, as if its crank weighed half as much, and runs rougher
   for it, most of all at idle, so a rough one is rated for less stress. At 1 engines rev as before.
-- New server setting, `balance.heatPerFuel` (1 by default, 0 to 10): scales the heat that burning fuel puts into an engine's
+- New server setting, `heat.heatPerFuel` (1 by default, 0 to 10): scales the heat that burning fuel puts into an engine's
   block, for every fuel, on top of a pack's per-fuel `heat_factor`. At 1 engines heat as before.
 - Sound, **walls and rooms are left to sound mods**: an engine's note is no longer muffled by blocks between you and it, and
   no longer gets a reflection indoors. Distance still dulls it, and casing and mufflers work as before. Without a mod such

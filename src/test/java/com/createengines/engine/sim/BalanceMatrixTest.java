@@ -17,7 +17,7 @@ import org.junit.jupiter.api.Test;
 
 /**
  * {@link ConfigMatrixTest} for the finer balance settings: every {@link Balance} field at the ends of the range
- * {@code CEBalanceConfig} gives it, one at a time and in combined extremes, over the fuzzed engines of
+ * {@code CEConfig} gives it, one at a time and in combined extremes, over the fuzzed engines of
  * {@link SimStressTest}. The ranges are read from that file, so a widened one cannot dodge the matrix.
  */
 class BalanceMatrixTest {
@@ -33,11 +33,15 @@ class BalanceMatrixTest {
 
 	/** Each setting's default, minimum and maximum, as the config declares them. */
 	private static Map<String, double[]> ranges() throws Exception {
-		String source = Files.readString(Path.of("src/main/java/com/createengines/config/CEBalanceConfig.java"));
+		String source = Files.readString(Path.of("src/main/java/com/createengines/config/CEConfig.java"));
 		Matcher m = Pattern.compile("defineInRange\\(\"(\\w+)\",\\s*([-0-9.]+),\\s*([-0-9.]+),\\s*([-0-9.]+)\\)")
 			.matcher(source);
+		java.util.Set<String> fields = java.util.Arrays.stream(Balance.class.getFields())
+			.map(Field::getName)
+			.collect(java.util.stream.Collectors.toSet());
 		Map<String, double[]> out = new LinkedHashMap<>();
 		while (m.find())
+			if (fields.contains(m.group(1)))
 			out.put(m.group(1), new double[] {Double.parseDouble(m.group(2)), Double.parseDouble(m.group(3)),
 				Double.parseDouble(m.group(4))});
 		return out;

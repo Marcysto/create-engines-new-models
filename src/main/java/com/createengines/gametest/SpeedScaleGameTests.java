@@ -15,7 +15,7 @@ import net.minecraft.world.level.block.Blocks;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
-/** {@code balance.rpmScale}: a faster shaft carrying the same SU from the same engine. */
+/** {@code power.rpmScale}: a faster shaft carrying the same SU from the same engine. */
 @GameTestHolder(CreateEngines.MOD_ID)
 @PrefixGameTestTemplate(false)
 public class SpeedScaleGameTests {

@@ -103,11 +103,11 @@ Minecraft 1.21.1 · NeoForge 21.1.219 or newer · Create 6.0.10 (build 257 or ne
   other hand lays the engine out from the parts you carry, it exports as a Create schematic, it copies out as text and pastes
   in again (the server checks every block and dial), and a Framed Blueprint hangs it on a wall
 - Governors and MAF sensors for the late game
-- **Wear and tear, opt-in** (`features.wearMode`, off by default): pistons, connecting rods, head gaskets, spark plugs,
+- **Wear and tear, opt-in** (`wear.wearMode`, off by default): pistons, connecting rods, head gaskets, spark plugs,
   turbochargers, apex seals and batteries wear with speed, heat, load, boost and lack of oil. A badly worn rod can be
   thrown, a gasket blown or a turbo failed, a dry piston seized, and a spark engine that knocks wears faster. A very hot
   block can blow a sound gasket, seize an oiled piston and warp a head. Four head gaskets (stock, cardboard, rubber,
-  copper), Apex Seals and a Service Kit to put light wear right (and a Creative Service Kit that mends anything). Off, nothing wears. `balance.wearRate` sets how
+  copper), Apex Seals and a Service Kit to put light wear right (and a Creative Service Kit that mends anything). Off, nothing wears. `wear.wearRate` sets how
   fast parts wear, and speed is measured against the engine's own RPM limit. The numbers are in
   [docs/WEAR.md](docs/WEAR.md)
 - **Light and Heavy Connecting Rods**: a light rod drags a little less and gives the crank less to swing, so the engine
@@ -128,7 +128,7 @@ Minecraft 1.21.1 · NeoForge 21.1.219 or newer · Create 6.0.10 (build 257 or ne
 - **Thin air**: above y 128 the air thins (to about 0.85 of sea level at the build limit, and less beyond it), so a
   naturally aspirated engine loses power as it climbs and a turbocharger or supercharger earns its place. It matters most
   for engines on Create Aeronautics aircraft, where the air is Sable's own air pressure at the engine's height. Without Sable,
-  engines at or below y 128 are unaffected. The thinnest air an engine is given is a quarter of sea level. `compat.altitudeThinning`
+  engines at or below y 128 are unaffected. The thinnest air an engine is given is a quarter of sea level. `altitude.altitudeThinning`
   turns it off, and `sableAirPressure`, `altitudeStart`, `altitudeScale` and `altitudeFloor` tune it
 - Flywheels that matter: a rough engine is rated for less, and rotating mass smooths it out
 - A 13-gear transmission with an Auto mode that shifts to suit the engine, and a **Dynamometer** that draws an engine's torque and power curves
@@ -164,26 +164,20 @@ Minecraft 1.21.1 · NeoForge 21.1.219 or newer · Create 6.0.10 (build 257 or ne
 
 ## Configuration
 
-The server config (`serverconfig/create_engines-v2-server.toml` in the world) is grouped into `[calibration]`
-(`stressPerTorque`, the inertia and friction values), `[limits]` (how far the scanner follows a crankshaft, a manifold or a
-coupling, how big a battery bank gets, and the range a Throttle Body's dial offers), `[balance]` multipliers (`fuelConsumption`, `precisionBonus`, `boostStrength`, `rotaryPower`, `heatRecoveryOutput`,
-`coolingBonus`, `heatPerFuel`, `torsionalFlex`, `revResponse`, `alternatorEnergy`, `rpmScale`, `wearRate`), `[features]` switches (`forcedInduction`, `sparkFouling`, `oilDilution`,
-`oilAgeing`, `engineTemperature`, `pilotInjection`, `rotaryEngines`, `heatRecovery`, `batteryCold`, `crankingDraw`, `meterAllHeads`,
-`wearMode`), the finer multipliers in `[engine]`, `[wear]`, `[fluids]`, `[induction]` and `[electric]` (starting, refining,
-wear part by part, oil, coolant and soot, turbos, blowers and radiators, batteries, alternators and electric starting; all 1
-by default) and `[compat]` (`altitudeThinning`, `sableAirPressure`, `altitudeStart`, `altitudeScale`, `altitudeFloor`, `fuelFire`,
-`fuelFireByVolatility`, and `pollution`, `pollutionRate`, `carbonRate`, `sulfurRate`, `pollutionAreaCap` and
-`pollutionEngineCeiling` and `pollutedIntake` for Pollution of the Realms; every setting with its default and range is in
-[docs/CONFIG.md](docs/CONFIG.md)), so a modpack can rebalance without code. Turning a feature off
-never removes blocks; they stop doing that job. The first time a world loads in 2.0 it reads the 1.x file
-(`create_engines-server.toml`) beside it and carries every value over, and the log says what moved. The client config
-(`create_engines-v2-client.toml`: `[effects]` `particles`, `density` and `photosensitive`, `[volume]` `bang`, `engineNote`, `mechanical` and
-`boost`) thins out engine sound and particles on a big engine, and carries its values over the same way. `photosensitive`
-takes out everything that flashes or flickers (firing flashes, flame and sparks, the glowing gas inside the cylinders).
+The server config (`config/create_engines-v2-server.toml`; a world's `serverconfig/` folder can hold its own copy) is grouped
+by what a setting is about, and the comment at the top of the file says what is where: `[power]`, `[crankshaft]`, `[fuel]`,
+`[induction]`, `[heat]`, `[oil]`, `[electrical]`, `[exhaust]`, `[altitude]`, `[wear]` and `[limits]`. A switch sits in the same
+section as the numbers that tune it, and every setting with its default and range is in [docs/CONFIG.md](docs/CONFIG.md), so a
+modpack can rebalance without code. Turning a feature off never removes blocks; they stop doing that job. A file from an
+earlier version keeps all its values: they move to the new sections the first time it loads, and a 1.x file is read once and
+carried over. The log says what happened. The client config (`create_engines-v2-client.toml`: `[effects]` `particles`,
+`density` and `photosensitive`, `[volume]` `bang`, `engineNote`, `mechanical` and `boost`) thins out engine sound and particles
+on a big engine. `photosensitive` takes out everything that flashes or flickers (firing flashes, flame and sparks, the glowing
+gas inside the cylinders).
 Fuel properties are a datapack data map (`data_maps/fluid/fuel.json`), so other mods' fluids can be made into fuels.
 
-For pack makers, three config presets ship in the jar (`config_presets/casual.toml`, `standard.toml`, `expert.toml`): copy
-their `[balance]` and `[features]` tables over the ones in the config. **Frozen at 2.0 and only added to since (the API's own version is in docs/API.md):**
+For pack makers, three config presets ship in the jar (`config_presets/casual.toml`, `standard.toml`, `expert.toml`): apply
+one with `/ce preset <name>`, or copy its lines into the same sections of the config. **Frozen at 2.0 and only added to since (the API's own version is in docs/API.md):**
 parts as data (`part_effects/<part>.json` for the four precision parts and the two compression factors, and a part stats data map,
 `data_maps/block/part_stats.json`, with optional scales on a cylinder's stats, keyed by `create_engines:cylinder`,
 `create_engines:precision_cylinder` or `create_engines:rotor_housing`), and a public API (`com.createengines.api`:
@@ -200,8 +194,8 @@ All optional; none is needed to play.
   Contraptions beyond those have not been tried, so treat it as early.
 - **Pollution of the Realms**: engines put carbon and sulfur into the air through an open exhaust outlet, in proportion to the
   fuel they burn (more carbon when they run rich, less with a Soot Trap fitted; sulfur follows how dirty the fuel is). Nothing
-  is read back into the engine unless a server turns on `compat.pollutedIntake` (off by default): then dirty air at an intake costs
-  an engine some of its power, and an **Air Filter** in the intake takes most of that back. Another player has used it and reports it works. `compat.pollution`, `pollutionRate` (a quarter of the full amount by default), `carbonRate`, `sulfurRate`, `pollutionAreaCap` (off by default; set, an outlet stops releasing into air that is already thick) and `pollutionEngineCeiling` (most gas one engine may release per minute) control it.
+  is read back into the engine unless a server turns on `exhaust.pollutedIntake` (off by default): then dirty air at an intake costs
+  an engine some of its power, and an **Air Filter** in the intake takes most of that back. Another player has used it and reports it works. `exhaust.pollution`, `pollutionRate` (a quarter of the full amount by default), `carbonRate`, `sulfurRate`, `pollutionAreaCap` (off by default; set, an outlet stops releasing into air that is already thick) and `pollutionEngineCeiling` (most gas one engine may release per minute) control it.
 - **Create: Diesel Generators**: its diesel, biodiesel, gasoline, ethanol and plant oil are listed in the common fuel tags, so
   they burn in these engines. This is only the tags (each entry optional); a game with that mod installed has not been run.
 - **KubeJS** (server scripts) and **CC: Tweaked** (a peripheral on a crankshaft, cylinder, head or rotor housing) can watch an
@@ -234,7 +228,7 @@ Create caps rotation at 256 RPM by default, and engines hit that ceiling. We rec
 512 (higher works too). The engine simulation is built to stay cheap at speed, and its torque rating follows the
 limit you set. Everything else on the kinetic network still obeys Create's own rules.
 
-For faster shafts without stronger engines, set `balance.rpmScale` ([docs/CONFIG.md](docs/CONFIG.md)): at 2, with Create's
+For faster shafts without stronger engines, set `power.rpmScale` ([docs/CONFIG.md](docs/CONFIG.md)): at 2, with Create's
 limit at 512, an engine that gave its SU at 256 RPM gives the same SU at 512. Other machines on its shaft turn faster too
 and take more SU, so a build can overstress where it did not at 1.
 

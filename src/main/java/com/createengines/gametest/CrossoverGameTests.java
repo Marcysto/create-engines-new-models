@@ -2,15 +2,21 @@ package com.createengines.gametest;
 
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.LinkedHashMap;
+import java.util.List;
 import java.util.Map;
 
 import com.createengines.CreateEngines;
 import com.createengines.advancement.LegacyProgress;
 import com.createengines.compat.pollution.PollutionCompat;
+import com.createengines.config.CEConfig;
 import com.createengines.config.ConfigCarryOver;
 import com.createengines.config.ConfigFiles;
 import com.createengines.content.airflow.PortOpeningBlock;
 import com.createengines.registry.CEBlocks;
+import com.electronwill.nightconfig.core.CommentedConfig;
+import com.electronwill.nightconfig.core.concurrent.SynchronizedConfig;
+import com.electronwill.nightconfig.toml.TomlFormat;
 
 import net.minecraft.advancements.AdvancementHolder;
 import net.minecraft.advancements.AdvancementProgress;
@@ -137,14 +143,14 @@ public class CrossoverGameTests {
 			ConfigCarryOver.Result result = ConfigCarryOver.carry(ConfigCarryOver.SERVER, flat);
 			if (!Double.valueOf(40.0)
 				.equals(result.moved()
-					.get("calibration.stressPerTorque")))
+					.get("power.stressPerTorque")))
 				helper.fail("stressPerTorque did not carry: " + result.moved());
 			if (!Integer.valueOf(128)
 				.equals(result.moved()
 					.get("limits.maxCrankSegments")))
 				helper.fail("maxCrankSegments did not carry: " + result.moved());
 			if (!Boolean.FALSE.equals(result.moved()
-				.get("features.sparkFouling")))
+				.get("electrical.sparkFouling")))
 				helper.fail("sparkFouling did not carry: " + result.moved());
 			if (!result.skipped()
 				.isEmpty())
@@ -159,6 +165,39 @@ public class CrossoverGameTests {
 		} finally {
 			Files.deleteIfExists(file);
 		}
+		helper.succeed();
+	}
+
+	/** A server file from before the topic sections goes through the game's own correction, which would otherwise reset it. */
+	@GameTest(template = "empty")
+	public static void aServerFileFromBeforeTheTopicSectionsKeepsItsValuesWhenCorrected(GameTestHelper helper) {
+		// The kind of config the loader reads a file into, which keeps the file's order
+		CommentedConfig file = new SynchronizedConfig(TomlFormat.instance(), LinkedHashMap::new);
+		file.set("calibration.stressPerTorque", 40.0);
+		file.set("balance.fuelConsumption", 0.6);
+		file.set("features.wearMode", true);
+		file.set("compat.pollutionAreaCap", 150);
+		file.set("induction.radiatorStrength", 2.5);
+		file.set("limits.maxCrankSegments", 128);
+		file.set("meta.carriedOver", true);
+		CEConfig.SPEC.correct(file);
+		Map<String, Object> wanted = Map.of("power.stressPerTorque", 40.0, "fuel.fuelConsumption", 0.6, "wear.wearMode", true,
+			"exhaust.pollutionAreaCap", 150, "heat.radiatorStrength", 2.5, "limits.maxCrankSegments", 128, "meta.carriedOver", true,
+			"wear.wearRate", 1.0);
+		wanted.forEach((path, value) -> {
+			if (!value.equals(file.get(path)))
+				helper.fail(path + " should be " + value + " but is " + file.get(path));
+		});
+		List<String> sections = file.entrySet()
+			.stream()
+			.map(entry -> entry.getKey())
+			.toList();
+		List<String> expected = List.of("meta", "power", "crankshaft", "fuel", "induction", "heat", "oil", "electrical", "exhaust",
+			"altitude", "wear", "limits");
+		if (!sections.equals(expected))
+			helper.fail("the file should hold the topic sections in order, not " + sections);
+		if (!CEConfig.SPEC.isCorrect(file))
+			helper.fail("nothing should be left to correct");
 		helper.succeed();
 	}
 

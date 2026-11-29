@@ -13,7 +13,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
-/** {@code balance.wearRate} on a running engine. */
+/** {@code wear.wearRate} on a running engine. */
 @GameTestHolder(CreateEngines.MOD_ID)
 @PrefixGameTestTemplate(false)
 public class WearRateGameTests {

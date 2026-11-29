@@ -827,9 +827,9 @@ public class SmokeAuditGameTests {
 			String key = path.substring(path.lastIndexOf('.') + 1)
 				.toLowerCase(java.util.Locale.ROOT);
 			// Two keys are not spelled like their field: the output scale and the switch of heat recovery
-			boolean tuned = tuningNames.contains(key) || path.equals("balance.heatRecoveryOutput");
+			boolean tuned = tuningNames.contains(key) || path.equals("heat.heatRecoveryOutput");
 			// The pollution switch only gates another mod's gas, which the rates swept here at 0 cover
-			if (!covered.contains(entry.getValue()) && !tuned && !path.equals("compat.pollution"))
+			if (!covered.contains(entry.getValue()) && !tuned && !path.equals("exhaust.pollution"))
 				missed.add(path);
 		}
 		report.check("config", "every setting of " + config.getSimpleName() + " is swept", missed.isEmpty(), "not swept: " + missed);

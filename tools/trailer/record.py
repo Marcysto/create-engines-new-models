@@ -147,7 +147,7 @@ def trailer_config(run_dir):
     path = PRIVATE / run_dir / "config" / "create_engines-v2-server.toml"
     path.parent.mkdir(parents=True, exist_ok=True)
     text = path.read_text(encoding="utf-8") if path.is_file() else ""
-    for section, values in (("calibration", TRAILER_CONFIG), ("features", TRAILER_FEATURES)):
+    for section, values in (("crankshaft", TRAILER_CONFIG), ("wear", TRAILER_FEATURES)):
         header = f"[{section}]"
         if header not in text:
             text += header + chr(10)

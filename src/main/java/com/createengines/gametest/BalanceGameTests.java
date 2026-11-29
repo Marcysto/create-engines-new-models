@@ -202,7 +202,7 @@ public class BalanceGameTests {
 		});
 	}
 
-	/** With {@code engine.starterStress} at 0 a starter's input feels nothing while it cranks; back at 1 it does. */
+	/** With {@code electrical.starterStress} at 0 a starter's input feels nothing while it cranks; back at 1 it does. */
 	@GameTest(template = "empty", batch = "balance-starter", timeoutTicks = 200)
 	public static void aStarterFeelsAsMuchStressAsItsSettingSays(GameTestHelper helper) {
 		boolean[] free = {true};

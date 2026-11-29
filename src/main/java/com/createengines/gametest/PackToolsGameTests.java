@@ -66,8 +66,8 @@ public class PackToolsGameTests {
 			int values = 0;
 			for (String table : config.valueMap()
 				.keySet()) {
-				if (!table.equals("balance") && !table.equals("features")) {
-					problems.add(name + " has a [" + table + "] table; presets only set [balance] and [features]");
+				if (table.equals("limits") || table.equals("meta")) {
+					problems.add(name + " has a [" + table + "] table; a preset leaves the limits and the bookkeeping alone");
 					continue;
 				}
 				CommentedConfig inner = config.get(table);
@@ -95,7 +95,8 @@ public class PackToolsGameTests {
 	public static void theStandardPresetIsExactlyTheShippedDefaults(GameTestHelper helper) throws Exception {
 		CommentedConfig config = preset("standard");
 		List<String> problems = new ArrayList<>();
-		for (String table : List.of("balance", "features")) {
+		for (String table : config.valueMap()
+			.keySet()) {
 			CommentedConfig inner = config.get(table);
 			for (var entry : inner.valueMap()
 				.entrySet()) {

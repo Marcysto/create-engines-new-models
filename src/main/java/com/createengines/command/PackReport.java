@@ -42,7 +42,7 @@ public final class PackReport {
 			"/ce parts             what the data packs did to the cylinder parts, which blocks name a part of their own, and any file that was refused",
 			"/ce api               the API version and the addon providers registered",
 			"/ce dump              writes every report above, and the mods loaded, to create_engines-dump.txt, for a bug report",
-			"/ce preset <name>     set the [balance] and [features] settings to a shipped preset (casual, standard, expert)");
+			"/ce preset <name>     apply the balance and switches of a shipped preset (casual, standard, expert)");
 	}
 
 	/** Every server setting with its value, a star on the ones that differ from the default. */
@@ -65,7 +65,8 @@ public final class PackReport {
 		}
 		out.add(changed == 0 ? "Every server setting is at its default." : changed + " of " + lines.size()
 			+ " server settings differ from the defaults (marked *).");
-		out.add("File: serverconfig/" + CEConfig.FILE + " in the world; a modpack ships its starting values in defaultconfigs/.");
+		out.add("File: config/" + CEConfig.FILE + ", or the world's serverconfig/ if it has one; a modpack ships its starting values "
+			+ "in defaultconfigs/.");
 		out.addAll(lines);
 		return out;
 	}

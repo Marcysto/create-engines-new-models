@@ -8,7 +8,7 @@ import java.util.List;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Test;
 
-/** {@code balance.revResponse}: how quickly a crank speeds up and slows down. */
+/** {@code crankshaft.revResponse}: how quickly a crank speeds up and slows down. */
 class RevResponseTest {
 
 	private static final double MAX_OMEGA = EngineSimulation.rpmToOmega(256);

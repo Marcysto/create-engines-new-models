@@ -1297,6 +1297,14 @@ which `CylinderInputs` answers from a `CylinderModel`, live and without copying.
 speed walks the whole driven network twice, and the sync traffic a player receives was never counted. The plan, its measurements
 and the author's decisions are in [SERVER-PERFORMANCE.md](SERVER-PERFORMANCE.md).
 
+### Server config regrouped by topic (2026-11-29; in 2.5)
+
+**Exception owed in the 2.5.0 record, with the author's name:** shipped server config keys change section within 2.x
+(`calibration.*`, `balance.*`, `features.*`, `compat.*` move to topic sections; only `limits.*` stays). Approved by the author
+2026-11-29, answering "full regroup but add automatic migration". Values are moved when an existing file loads
+([CONFIG.md](CONFIG.md), "From older versions"); no setting is renamed or changes meaning. Anything naming a key by its path
+(a script, a pack's own tooling) has to follow. **Hands-on:** open a 2.4 world with a changed setting and check it kept it.
+
 ### Test guards changed after 2.4.0 (2026-11-27)
 
 Both go under Exceptions in the next release record. Neither changes how an engine runs.

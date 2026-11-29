@@ -9,8 +9,8 @@ test with `WEAR_TABLE_REGEN=1`, and the diff of this file is the review.
 Hours of running from new to spent (wear 1), one engine on good oil, no boost. Wear grows with the square of speed up to four times the
 reference speed of 128 RPM, with a floor of 2% when it is barely turning. Heat adds 2.5 per unit over normal and 10 more per unit past hot (1.0), no oil up to five times. A rod's figures are at half load.
 
-Speeds are for an engine limited to 256 RPM, Create's default. Where `maxRotationSpeed` and `balance.rpmScale` give the engine another limit,
-wear goes by the share of that limit: with a limit of 512 RPM an engine at 256 RPM wears as the 128 RPM column. The server setting `balance.wearRate`
+Speeds are for an engine limited to 256 RPM, Create's default. Where `maxRotationSpeed` and `power.rpmScale` give the engine another limit,
+wear goes by the share of that limit: with a limit of 512 RPM an engine at 256 RPM wears as the 128 RPM column. The server setting `wear.wearRate`
 divides every time here (2 halves them, 0 stops wear); it also scales spark plug, turbocharger, apex seal and battery wear. Neither changes the failure chances,
 heat damage or running dry below.
 

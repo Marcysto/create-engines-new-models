@@ -1,7 +1,7 @@
 package com.createengines.engine.sim;
 
 /**
- * The {@code balance.rpmScale} setting: a loss-free gearing between the engine and the shaft it drives. The engine itself
+ * The {@code power.rpmScale} setting: a loss-free gearing between the engine and the shaft it drives. The engine itself
  * is simulated exactly as it is at 1; its shaft turns {@code scale} times as fast and offers its stress capacity per RPM
  * divided by {@code scale}, so capacity times speed (the total SU), and what the engine burns to make it, do not change.
  * <p>
@@ -20,7 +20,7 @@ public final class OutputGearing {
 	/**
 	 * The scale in force.
 	 *
-	 * @param setting   {@code balance.rpmScale}
+	 * @param setting   {@code power.rpmScale}
 	 * @param createMax Create's {@code maxRotationSpeed}, RPM
 	 */
 	public static double scale(double setting, double createMax) {
@@ -28,7 +28,7 @@ public final class OutputGearing {
 		return Math.min(setting, Math.max(1, createMax / KEPT_RPM));
 	}
 
-	/** The fastest an engine's shaft may turn, RPM, with {@code setting} as {@code balance.rpmScale}. */
+	/** The fastest an engine's shaft may turn, RPM, with {@code setting} as {@code power.rpmScale}. */
 	public static double shaftLimit(double setting, double createMax) {
 		double scale = scale(setting, createMax);
 		return engineLimit(scale, createMax) * scale;

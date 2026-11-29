@@ -6,7 +6,7 @@ package com.createengines.content;
  * resonances ring. Held still, revving only made the same sound come faster. So they all sit lower in a slow engine, rise
  * together as it revs, and fall again as it slows or stalls. The firings themselves keep the crank's time.
  * <p>
- * The rise is measured against the fastest the shaft may turn (Create's speed limit and {@code balance.rpmScale}), not
+ * The rise is measured against the fastest the shaft may turn (Create's speed limit and {@code power.rpmScale}), not
  * in fixed RPM: from a quarter of the limit up to it is the same rise whether that is 64 to 256 or 512 to 2048. Pure
  * Java, so it is tested.
  */

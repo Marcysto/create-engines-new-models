@@ -663,7 +663,7 @@ public final class EngineController {
 		return false;
 	}
 
-	/** How many times as fast as the engine its shaft turns ({@code balance.rpmScale}, see {@link OutputGearing}). */
+	/** How many times as fast as the engine its shaft turns ({@code power.rpmScale}, see {@link OutputGearing}). */
 	static double speedScale() {
 		return OutputGearing.scale(CEConfig.RPM_SCALE.get(), AllConfigs.server().kinetics.maxRotationSpeed.get());
 	}

@@ -16,7 +16,7 @@ import net.minecraft.world.level.Level;
 import com.simibubi.create.foundation.blockEntity.behaviour.scrollValue.ScrollValueBehaviour;
 
 /**
- * The opt-in {@code features.meterAllHeads} setting: when a player sets the fuel metering of one head (or rotor housing), every
+ * The opt-in {@code fuel.meterAllHeads} setting: when a player sets the fuel metering of one head (or rotor housing), every
  * other injector of that engine is set to the same figure. It writes each head's own dial and never locks one, so every head
  * stays editable afterwards, and heads held by a MAF sensor or a closed rack are left alone, as {@code tuneFuel} leaves them.
  * Off by default, and nothing saved changes until a player turns a dial with it on.

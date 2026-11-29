@@ -99,7 +99,7 @@ public class AlternatorBlockEntity extends KineticBlockEntity implements EngineM
 	private int ticks;
 	/**
 	 * How much faster this shaft turns than the engine sees it: other than 1 only for an alternator of the engine on its own
-	 * scaled shaft ({@code balance.rpmScale}). Saved, so a loaded world does not feel the unscaled stress before the engine
+	 * scaled shaft ({@code power.rpmScale}). Saved, so a loaded world does not feel the unscaled stress before the engine
 	 * has looked.
 	 */
 	private double gearing = 1;

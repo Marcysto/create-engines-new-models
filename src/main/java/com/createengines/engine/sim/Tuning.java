@@ -26,7 +26,7 @@ public final class Tuning {
 	/** Scales the heat a heat exchanger takes from the exhaust. */
 	public static volatile double heatRecovery = 1;
 
-	/** {@code balance.revResponse}: how many times as quickly a crank speeds up and slows down, see {@link EngineSimulation}. */
+	/** {@code crankshaft.revResponse}: how many times as quickly a crank speeds up and slows down, see {@link EngineSimulation}. */
 	public static volatile double revResponse = 1;
 
 	public static volatile boolean forcedInduction = true;
@@ -56,7 +56,7 @@ public final class Tuning {
 	public static volatile boolean meterAllHeads = false;
 	/** Whether pistons, rods and head gaskets wear, and can fail, see {@link Wear}. Off, nothing wears and nothing here runs. */
 	public static volatile boolean wearMode = false;
-	/** {@code balance.wearRate}: how many times as fast parts wear. */
+	/** {@code wear.wearRate}: how many times as fast parts wear. */
 	public static volatile double wearRate = 1;
 	/** Height from which the air thins when no pressure is read from Sable, see {@link Altitude#START}. */
 	public static volatile double altitudeStart = Altitude.START;

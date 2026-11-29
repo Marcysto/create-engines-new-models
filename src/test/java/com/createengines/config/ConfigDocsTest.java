@@ -19,7 +19,7 @@ import org.junit.jupiter.api.Test;
  * docs/CONFIG.md lists every setting of the two config files with its default, its range and what the config's own comment
  * says, and what each shipped preset sets. Those tables are generated from the source and the preset files and held to them
  * here, so the reference can never drift from the mod: a setting added, renamed, re-ranged or re-worded without the doc
- * fails until {@code DOCS_REGEN=1 ./gradlew test --tests "*ConfigDocsTest"} rewrites the three generated blocks (the text
+ * fails until {@code DOCS_REGEN=1 ./gradlew test --tests "*ConfigDocsTest"} rewrites the generated blocks (the text
  * around them is written by hand and never touched).
  */
 class ConfigDocsTest {
@@ -107,27 +107,66 @@ class ConfigDocsTest {
 		Map<String, Map<String, Map<String, String>>> all = new LinkedHashMap<>();
 		for (String name : PRESET_NAMES)
 			all.put(name, preset(name));
-		StringBuilder out = new StringBuilder();
-		for (String table : List.of("balance", "features")) {
-			if (out.length() > 0)
-				out.append('\n');
-			out.append("| `[").append(table).append("]` setting | casual | standard | expert |\n|---|---|---|---|\n");
-			for (String key : all.get("standard").get(table).keySet()) {
-				out.append("| `").append(key).append("`");
+		StringBuilder out = new StringBuilder("| Setting | casual | standard | expert |\n|---|---|---|---|\n");
+		for (Map.Entry<String, Map<String, String>> table : all.get("standard").entrySet())
+			for (String key : table.getValue().keySet()) {
+				out.append("| `").append(table.getKey()).append('.').append(key).append("`");
 				for (String name : PRESET_NAMES)
-					out.append(" | `").append(all.get(name).get(table).get(key)).append("`");
+					out.append(" | `").append(all.get(name).get(table.getKey()).get(key)).append("`");
 				out.append(" |\n");
 			}
+		return out.toString().stripTrailing();
+	}
+
+	/** Each section of the server file in its order, with the settings under it. */
+	private static Map<String, List<String>> serverSections() throws IOException {
+		Map<String, List<String>> sections = new LinkedHashMap<>();
+		Matcher m = SETTING.matcher(source("CEConfig.java"));
+		while (m.find()) {
+			String path = m.group(1);
+			int dot = path.indexOf('.');
+			sections.computeIfAbsent(path.substring(0, dot), section -> new ArrayList<>()).add(path.substring(dot + 1));
 		}
+		return sections;
+	}
+
+	private static Map<String, String> sectionComments(String source) {
+		Map<String, String> comments = new LinkedHashMap<>();
+		Matcher m = SECTION.matcher(source);
+		while (m.find())
+			comments.put(m.group(2), join(m.group(1)));
+		return comments;
+	}
+
+	/** Where to find what: one row a section, so a reader need not search the tables. */
+	private static String indexBlock() throws IOException {
+		Map<String, String> comments = sectionComments(source("CEConfig.java"));
+		StringBuilder out = new StringBuilder("| Section | What is in it | Settings |\n|---|---|---|\n");
+		serverSections().forEach((section, keys) -> out.append("| [`[").append(section).append("]`](#").append(section)
+			.append(") | ").append(comments.get(section)).append(" | `").append(String.join("`, `", keys)).append("` |\n"));
+		return out.toString().stripTrailing();
+	}
+
+	/** Which keys left which of the old sections for which new one. */
+	private static String movedBlock() {
+		Map<String, List<String>> rows = new LinkedHashMap<>();
+		ConfigCarryOver.REGROUP.forEach((from, to) -> {
+			if (!from.equals(to))
+				rows.computeIfAbsent("| `[" + to.substring(0, to.indexOf('.')) + "]` | `[" + from.substring(0, from.indexOf('.'))
+					+ "]` | ", row -> new ArrayList<>()).add(to.substring(to.indexOf('.') + 1));
+		});
+		StringBuilder out = new StringBuilder("| Now in | Was in | Settings |\n|---|---|---|\n");
+		rows.forEach((row, keys) -> out.append(row).append('`').append(String.join("`, `", keys)).append("` |\n"));
 		return out.toString().stripTrailing();
 	}
 
 	private static Map<String, String> generated() throws IOException {
 		Map<String, String> blocks = new LinkedHashMap<>();
-		blocks.put("server-settings", settingsBlock(source("CEConfig.java"), "CEConfig.java") + "\n\n"
-			+ settingsBlock(source("CEBalanceConfig.java"), "CEBalanceConfig.java"));
+		blocks.put("server-index", indexBlock());
+		blocks.put("server-settings", settingsBlock(source("CEConfig.java"), "CEConfig.java"));
 		blocks.put("client-settings", settingsBlock(source("CEClientConfig.java"), "CEClientConfig.java"));
 		blocks.put("presets", presetsBlock());
+		blocks.put("moved", movedBlock());
 		return blocks;
 	}
 
@@ -147,7 +186,18 @@ class ConfigDocsTest {
 		assertTrue(blocks.get("client-settings").contains("| `density` | `1.0` | 0.1 to 4.0 |"), blocks.get("client-settings"));
 		// Photosensitive mode is opt-in: a player who never touched it sees the effects they always saw
 		assertTrue(blocks.get("client-settings").contains("| `photosensitive` | `false` | on or off |"), blocks.get("client-settings"));
-		assertTrue(blocks.get("presets").contains("| `fuelConsumption` | `0.6`"), blocks.get("presets"));
+		assertTrue(blocks.get("presets").contains("| `fuel.fuelConsumption` | `0.6`"), blocks.get("presets"));
+	}
+
+	@Test
+	void theCommentAtTheTopOfTheFileNamesEverySectionInOrder() throws IOException {
+		String index = sectionComments(source("CEConfig.java")).get("meta");
+		List<String> named = Pattern.compile("\\[(\\w+)\\]")
+			.matcher(index)
+			.results()
+			.map(found -> found.group(1))
+			.toList();
+		assertEquals(List.copyOf(serverSections().keySet()), named, "the file's own index must list the sections it has");
 	}
 
 	@Test
