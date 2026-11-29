@@ -79,7 +79,8 @@ the unit floor fall every time a GameTest was added (0.1459 against 0.15 at 2.0,
 floor was set to 0.21). The first run needs the network once, to fetch the JaCoCo agent.
 `.github/workflows/verify.yml` runs these on every push and pull request, plus a job that fails if `runData` changes
 anything under `src/generated`. `.github/workflows/compat.yml` runs the compatibility rows, GameTests and client audits
-with another mod loaded, for the README's scores ([COMPAT.md](COMPAT.md#compatibility-scores)).
+with another mod loaded, for the README's scores ([COMPAT.md](COMPAT.md#compatibility-scores); every check is
+in [COMPAT-CHECKS.md](COMPAT-CHECKS.md)).
 
 ## Proof it can fail
 

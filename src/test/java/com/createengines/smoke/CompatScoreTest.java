@@ -103,23 +103,23 @@ class CompatScoreTest {
 	}
 
 	@Test
-	void aCleanGameTestRunCountsEveryTestAndTheLog() throws IOException {
+	void aCleanRunCountsTwoChecksHoweverManyTestsItHas() throws IOException {
 		var score = CompatScore.score(row(server(gameTests("clean", 757, 0))));
-		assertEquals("100% (758/758)", score.message());
+		assertEquals("100% (2/2)", score.message());
 		assertEquals("brightgreen", score.color());
 	}
 
 	@Test
-	void aFailedTestIsCountedOnceAlthoughTheGameLogsItAsAnError() throws IOException {
+	void aFailedTestFailsTheSuiteCheckAndNotTheLogCheckAsWell() throws IOException {
 		var score = CompatScore.score(row(server(gameTests("one", 757, 1, testFailure("aThing")))));
-		assertEquals("99.8% (757/758)", score.message());
-		assertEquals("yellow", score.color());
+		assertEquals("50.0% (1/2)", score.message());
+		assertEquals("orange", score.color());
 	}
 
 	@Test
 	void anErrorInTheLogFailsTheLogCheckEvenWhenEveryTestPassed() throws IOException {
 		var score = CompatScore.score(row(server(gameTests("dirty", 757, 0, modError()))));
-		assertEquals("99.8% (757/758)", score.message());
+		assertEquals("50.0% (1/2)", score.message());
 	}
 
 	@Test
@@ -128,47 +128,103 @@ class CompatScoreTest {
 		Path allow = temp.resolve("allow.txt");
 		Files.writeString(allow, "# its own broken recipe\nrecipe other:thing\n");
 		row.allow.add(allow);
-		assertEquals("100% (11/11)", CompatScore.score(row)
+		assertEquals("100% (2/2)", CompatScore.score(row)
 			.message());
 	}
 
 	@Test
-	void optionalTestFailuresCountToo() throws IOException {
+	void optionalTestFailuresFailTheSuiteCheckToo() throws IOException {
 		Path dir = gameTests("optional", 10, 0, info("2 optional tests failed"));
-		assertEquals("81.8% (9/11)", CompatScore.score(row(server(dir)))
+		assertEquals("50.0% (1/2)", CompatScore.score(row(server(dir)))
 			.message());
 	}
 
 	@Test
 	void aPercentageIsRoundedDownSoOneFailureNeverReadsAsAll() {
-		assertEquals("99.9% (9999/10000)", new CompatScore.Score(9999, 10000, null).message());
-		assertEquals("99.9% (99999/100000)", new CompatScore.Score(99999, 100000, null).message());
+		assertEquals("99.9% (9999/10000)", new CompatScore.Score(9999, 10000).message());
+		assertEquals("99.9% (99999/100000)", new CompatScore.Score(99999, 100000).message());
 	}
 
 	@Test
 	void theColourFollowsTheShare() {
-		assertEquals("brightgreen", new CompatScore.Score(20, 20, null).color());
-		assertEquals("yellow", new CompatScore.Score(19, 20, null).color());
-		assertEquals("orange", new CompatScore.Score(16, 20, null).color());
-		assertEquals("red", new CompatScore.Score(15, 20, null).color());
+		assertEquals("brightgreen", new CompatScore.Score(20, 20).color());
+		assertEquals("green", new CompatScore.Score(20, 20, 1, null).color());
+		assertEquals("yellow", new CompatScore.Score(16, 20).color());
+		assertEquals("orange", new CompatScore.Score(10, 20).color());
+		assertEquals("red", new CompatScore.Score(9, 20).color());
 	}
 
 	@Test
-	void aCleanAuditCountsItsChecksTheCompletionAndTheLog() throws IOException {
-		var score = CompatScore.score(row(client(audit("audit", 20, 0, true))));
-		assertEquals("100% (22/22)", score.message());
+	void aCleanAuditIsTwoChecks() throws IOException {
+		assertEquals("100% (2/2)", CompatScore.score(row(client(audit("audit", 20, 0, true))))
+			.message());
 	}
 
 	@Test
-	void auditFailuresAndLogErrorsLowerTheScore() throws IOException {
-		var score = CompatScore.score(row(client(audit("failing", 17, 2, true, modError()))));
-		assertEquals("85.7% (18/21)", score.message());
+	void auditFailuresAndLogErrorsEachFailTheirCheck() throws IOException {
+		assertEquals("50.0% (1/2)", CompatScore.score(row(client(audit("failing", 17, 2, true))))
+			.message());
+		assertEquals("0.0% (0/2)", CompatScore.score(row(client(audit("both", 17, 2, true, modError()))))
+			.message());
 	}
 
 	@Test
 	void severalRunsAddUp() throws IOException {
 		var score = CompatScore.score(row(server(gameTests("a", 9, 0)), client(audit("b", 8, 0, true))));
-		assertEquals("100% (20/20)", score.message());
+		assertEquals("100% (4/4)", score.message());
+	}
+
+	private static final List<String> LIST = List.of("[other] The Other Mod", "other.works | it works",
+		"other.also | it also works", "other.gap | it should | gap: it does not", "other.seen | seen by hand | known: broken",
+		"other.never | never tried | untested: no run");
+
+	private static void report(Path dir, String... lines) throws IOException {
+		Files.createDirectories(dir.resolve("smoke"));
+		Files.write(dir.resolve(CompatScore.RESULTS), List.of(lines));
+	}
+
+	private CompatScore.Row listed(CompatScore.Run... runs) {
+		var row = row(runs);
+		row.catalog = CompatCatalog.parse(LIST);
+		row.checks.add("other");
+		return row;
+	}
+
+	@Test
+	void theListedChecksCountAndAGapCountsAgainstTheScore() throws IOException {
+		Path dir = gameTests("listed", 5, 0);
+		report(dir, "other.works\tPASS\t", "other.also\tPASS\t", "other.gap\tFAIL\tit does not", "stranger.check\tPASS\t");
+		var score = CompatScore.score(listed(server(dir)));
+		// two of the four tested or known checks, and the run's two
+		assertEquals("66.6% (4/6), 1 untested", score.message());
+	}
+
+	@Test
+	void aCheckThatNeverReportedHasNotPassed() throws IOException {
+		Path dir = gameTests("silent", 5, 0);
+		report(dir, "other.works\tPASS\t");
+		assertEquals("50.0% (3/6), 1 untested", CompatScore.score(listed(server(dir)))
+			.message());
+		assertEquals("33.3% (2/6), 1 untested", CompatScore.score(listed(server(gameTests("none", 5, 0))))
+			.message());
+	}
+
+	@Test
+	void aCheckMustPassInEveryRunThatReportsIt() throws IOException {
+		Path first = gameTests("first", 5, 0);
+		Path second = gameTests("second", 5, 0);
+		report(first, "other.works\tPASS\t", "other.also\tPASS\t");
+		report(second, "other.works\tFAIL\tnot here");
+		assertEquals("62.5% (5/8), 1 untested", CompatScore.score(listed(server(first), server(second)))
+			.message());
+	}
+
+	@Test
+	void aModWithNothingListedGivesNoNumber() throws IOException {
+		var row = listed(server(gameTests("unlisted", 5, 0)));
+		row.checks.add("nobody");
+		assertEquals("no checks listed for nobody", CompatScore.score(row)
+			.message());
 	}
 
 	@Test
@@ -249,10 +305,13 @@ class CompatScoreTest {
 		Path allow = temp.resolve("none.txt");
 		Files.writeString(allow, "");
 		Path out = temp.resolve("badges/other.json");
+		Path list = temp.resolve("checks.txt");
+		Files.write(list, List.of("[other] The Other Mod", "other.works | it works"));
+		report(dir, "other.works\tPASS\t");
 		CompatScore.main(new String[] {"--label", "Other \"1.2.3\"", "--out", out.toString(), "--gametest",
 			dir.toString(), "--audit", audit.toString(), "--allow", allow.toString(), "--load", "other=1.2.3",
-			"--forbid", "never printed"});
-		assertEquals("{\"schemaVersion\":1,\"label\":\"Other \\\"1.2.3\\\"\",\"message\":\"100% (10/10)\","
+			"--forbid", "never printed", "--catalog", list.toString(), "--checks", "other"});
+		assertEquals("{\"schemaVersion\":1,\"label\":\"Other \\\"1.2.3\\\"\",\"message\":\"100% (5/5)\","
 			+ "\"color\":\"brightgreen\"}\n", Files.readString(out));
 	}
 
@@ -261,5 +320,7 @@ class CompatScoreTest {
 		assertThrows(IllegalArgumentException.class, () -> CompatScore.main(new String[] {"--label", "x"}));
 		assertThrows(IllegalArgumentException.class, () -> CompatScore.main(new String[] {"--nonsense"}));
 		assertThrows(IllegalArgumentException.class, () -> CompatScore.main(new String[] {"--load", "noversion"}));
+		assertThrows(IllegalArgumentException.class, () -> CompatScore.main(new String[] {"--label", "x", "--out", "y",
+			"--gametest", "z", "--checks", "other"}));
 	}
 }

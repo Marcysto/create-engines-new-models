@@ -101,6 +101,7 @@ public class EnergyCompatGameTests {
 			}
 			// Every sink is judged before the test fails, so one mod's problem does not hide another's
 			helper.assertTrue(problems.isEmpty(), String.join("; ", problems));
+			CompatChecks.passed("createaddition.alternator");
 			helper.succeed();
 		});
 	}

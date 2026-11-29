@@ -5,6 +5,7 @@
       "id": "create-6.0.10-257",
       "label": "Create 6.0.10-257",
       "gradle": ["-Pcreate_version=6.0.10-257"],
+      "checks": ["create"],
       "loads": {"create": "6.0.10"},
       "jar": "create-1.21.1-6.0.10-257",
       "runs": [{"task": "runGameTestServer", "dir": "run/gametest"}]
@@ -13,6 +14,7 @@
       "id": "create-6.0.10-281",
       "label": "Create 6.0.10-281",
       "gradle": ["-Pcreate_version=6.0.10-281"],
+      "checks": ["create"],
       "loads": {"create": "6.0.10"},
       "jar": "create-1.21.1-6.0.10-281",
       "runs": [
@@ -25,6 +27,7 @@
       "label": "Create 6.0.11-346",
       "gradle": ["-Pcreate_version=6.0.11-346", "-Pponder_version=1.0.92"],
       "dropSlim": true,
+      "checks": ["create"],
       "loads": {"create": "6.0.11"},
       "jar": "create-1.21.1-6.0.11-346",
       "runs": [
@@ -36,6 +39,7 @@
       "id": "aeronautics-1.3.2",
       "label": "Aeronautics 1.3.2",
       "gradle": ["-Paeronautics_version=44pLdPGg"],
+      "checks": ["aeronautics"],
       "loads": {"aeronautics": "1.3.2", "sable": "2.0.6"},
       "runs": [
         {"task": "runSmokeAuditAeronautics", "dir": "run/smoke-client-aeronautics"},
@@ -46,6 +50,7 @@
       "id": "aeronautics-1.3.3",
       "label": "Aeronautics 1.3.3",
       "gradle": ["-Pneo_version=21.1.247", "-Paeronautics_version=demX2roU"],
+      "checks": ["aeronautics"],
       "loads": {"aeronautics": "1.3.3", "sable": "2.0.6"},
       "runs": [
         {"task": "runSmokeAuditAeronautics", "dir": "run/smoke-client-aeronautics"},
@@ -55,12 +60,14 @@
     {
       "id": "pollution-9.1.14.0",
       "label": "Pollution of the Realms 9.1.14.0",
+      "checks": ["adpother"],
       "loads": {"adpother": "9.1.14.0"},
       "runs": [{"task": "runGameTestServerPollution", "dir": "run/gametest-pollution"}]
     },
     {
       "id": "tfmg-1.3.3a",
       "label": "TFMG 1.3.3a",
+      "checks": ["tfmg"],
       "loads": {"tfmg": "1.3.3a"},
       "runs": [{"task": "runGameTestServerTfmg", "dir": "run/gametest-tfmg"}]
     },
@@ -68,6 +75,7 @@
       "id": "petrochem-1.3.3",
       "label": "Petrochem 1.3.3",
       "gradle": ["-Pneo_version=21.1.230"],
+      "checks": ["petrochem"],
       "loads": {"petrochem": "1.3.3"},
       "allow": ["src/smoke/log-allowlist-petrochem.txt"],
       "runs": [{"task": "runGameTestServerPetrochem", "dir": "run/gametest-petrochem"}]
@@ -75,20 +83,43 @@
     {
       "id": "createaddition-1.6.0",
       "label": "Crafts & Additions 1.6.0",
+      "checks": ["createaddition"],
       "loads": {"createaddition": "1.6.0"},
       "runs": [{"task": "runGameTestServerEnergy", "dir": "run/gametest-energy"}]
     },
     {
+      "id": "createdieselgenerators-1.3.16",
+      "label": "Diesel Generators 1.3.16",
+      "checks": ["createdieselgenerators"],
+      "loads": {"createdieselgenerators": "1.21.1-1.3.16"},
+      "runs": [{"task": "runGameTestServerDieselGenerators", "dir": "run/gametest-diesel-generators"}]
+    },
+    {
+      "id": "factory-2.2.4",
+      "label": "Ultimate Factory 2.2.4",
+      "checks": ["create_ultimate_factory"],
+      "loads": {"create_ultimate_factory": "2.2.4"},
+      "runs": [{"task": "runGameTestServerFactory", "dir": "run/gametest-factory"}]
+    },
+    {
       "id": "kubejs-2101.7.2",
       "label": "KubeJS 2101.7.2",
+      "checks": ["kubejs"],
       "loads": {"kubejs": "2101.7.2"},
-      "runs": [{"task": "runSmokeAuditKubejs", "dir": "run/smoke-client-kubejs"}]
+      "runs": [
+        {"task": "runSmokeAuditKubejs", "dir": "run/smoke-client-kubejs"},
+        {"task": "runGameTestServerKubejs", "dir": "run/gametest-kubejs"}
+      ]
     },
     {
       "id": "cc-tweaked-1.120.2",
       "label": "CC: Tweaked 1.120.2",
+      "checks": ["computercraft"],
       "loads": {"computercraft": "1.120.2"},
-      "runs": [{"task": "runSmokeAuditCc", "dir": "run/smoke-client-cc"}]
+      "runs": [
+        {"task": "runSmokeAuditCc", "dir": "run/smoke-client-cc"},
+        {"task": "runGameTestServerCc", "dir": "run/gametest-cc"}
+      ]
     },
     {
       "id": "jei-19.70.0.469",
@@ -106,14 +137,22 @@
     {
       "id": "jade-15.10.6",
       "label": "Jade 15.10.6",
+      "checks": ["jade"],
       "loads": {"jade": "15.10.6"},
-      "runs": [{"task": "runSmokeAuditJade", "dir": "run/smoke-client-jade"}]
+      "runs": [
+        {"task": "runSmokeAuditJade", "dir": "run/smoke-client-jade"},
+        {"task": "runGameTestServerJade", "dir": "run/gametest-jade"}
+      ]
     },
     {
       "id": "curios-9.5.1",
       "label": "Curios 9.5.1",
+      "checks": ["curios"],
       "loads": {"curios": "9.5.1"},
-      "runs": [{"task": "runSmokeAuditCurios", "dir": "run/smoke-client-curios"}]
+      "runs": [
+        {"task": "runSmokeAuditCurios", "dir": "run/smoke-client-curios"},
+        {"task": "runGameTestServerCurios", "dir": "run/gametest-curios"}
+      ]
     },
     {
       "id": "sodium-0.8.13",
@@ -124,6 +163,7 @@
     {
       "id": "iris-1.8.14-beta.1",
       "label": "Iris 1.8.14-beta.1",
+      "checks": ["iris"],
       "loads": {"iris": "1.8.14-beta.1", "sodium": "0.8.13"},
       "runs": [{"task": "runSmokeAuditIris", "dir": "run/smoke-client-iris"}]
     },
@@ -137,12 +177,14 @@
     {
       "id": "sound-physics-1.5.2",
       "label": "Sound Physics Remastered 1.5.2",
+      "checks": ["sound_physics_remastered"],
       "loads": {"sound_physics_remastered": "1.21.1-1.5.2"},
       "runs": [{"task": "runSmokeAuditSoundPhysics", "dir": "run/smoke-client-sound-physics"}]
     },
     {
       "id": "ambientsounds-6.3.11",
       "label": "AmbientSounds 6.3.11",
+      "checks": ["ambientsounds"],
       "loads": {"ambientsounds": "6.3.11"},
       "runs": [{"task": "runSmokeAuditAmbientSounds", "dir": "run/smoke-client-ambient-sounds"}]
     }

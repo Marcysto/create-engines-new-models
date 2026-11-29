@@ -103,3 +103,7 @@ loaded and fails unless the other mod found this one's plugin or peripheral. For
 requires a script listener to receive them; for CC: Tweaked it asks the world for the peripheral on a running engine's
 crankshaft and reads the engine through it. What has **not** been checked is a real script or a real computer program run by a
 player: the rows prove the wiring, not the wording of the examples above.
+
+The GameTest runs behind the compatibility scores go further: a real computer runs a program that reads an engine, and a
+real server script hears one start. What each integration does not do is listed in
+[COMPAT-CHECKS.md](COMPAT-CHECKS.md).

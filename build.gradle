@@ -800,6 +800,9 @@ tasks.register('jarServer', JavaExec) {
     dependsOn 'classes', 'jar'
 }
 
+// The compatibility GameTest runs behind the README's scores (docs/COMPAT.md)
+apply from: 'gradle/compat-rows.gradle'
+
 // One command for everything unattended: unit tests, the GameTests with their log check, and the client audit.
 tasks.register('smoke') {
     group = 'verification'

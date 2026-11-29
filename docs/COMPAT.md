@@ -33,7 +33,8 @@ Run it in a private copy of the checkout (see docs/SMOKE.md "Running it"). Each 
 | Create Aeronautics 1.2.1 + Sable 1.2.2 | `runSmokeAuditAeronautics` and `runShowcaseAeronautics` (Modrinth jars in the row's `mods` folder; not part of `compatMatrix` while red). 1.2.1 was the newest that accepted NeoForge 21.1.219; the build is now on 21.1.228, which the v2.0.0 record runs with Aeronautics 1.3.2 and Sable 2.0.6 | **red, 2026-11-18, private copy: audit 1059 passed, 1 warning (turbo_blowoff sound never started), 1 failure: a log error from Simulated about its own model (`simulated:block/rope_connector/block_horizontal` references a missing `minecraft:block`); not allow-listed, that is the author's call. The showcase with the bundle loaded draws this mod's injectors, spark plugs and pushrod feet with wrong (pink, green, black) textures; the same showcase with no addon, and with Sable alone, draws them correctly, so it is the Aeronautics bundle (Simulated, Aeronautics, Offroad) and not Sable or Veil. Cause not found; the audit passes with it on screen because it checks models and sprites exist, not pixels.** **Author-tested, 2026-11-18 (stage 0, first pass):** a Precision V-twin on a wheeled contraption (tires, a seat, driven in a `clientAeronautics` client, Aeronautics 1.2.1 + Sable 1.2.2) works, and the engine draws with correct textures after the atlas fix (ee3333d). Particles and sound were fine on the moving vehicle (the author's report; by ear and eye, not measured). Saving and reloading the world with the engine on the contraption also worked (author's report, same vehicle). Not tested: any other engine type (rotary, steam, boosted, multi-cylinder banks), propellers, levitite or other flying contraptions, assembling or disassembling with the engine running, multiplayer. One engine on one vehicle is a data point, not a support promise. **2026-11-28, private worktree at 4d3f829 plus the pocket-and-place test, NeoForge 21.1.228, Aeronautics 1.3.2 + Sable 2.0.6:** `runSmokeAuditAeronautics` passed (1647 checks, 0 failures, 2 warnings); `runGameTestServerSable` failed the speed budget (2.1 ms a tick for 16 engines against 2 ms, on a busy machine) beside an early form of the new test. **Same day, NeoForge 21.1.247, Aeronautics 1.3.3 + Sable 2.0.6** (set by `ORG_GRADLE_PROJECT_neo_version` and `ORG_GRADLE_PROJECT_aeronautics_version`, the build not moved): `runGameTestServerSable` passed every required test but the speed budget (4.8 ms, CPU near 96%); audit run 1 had 1646 checks and **1 failure** (no engine note in the 100 ticks after sound was paused, resumed and reloaded; not seen on 1.3.2 or without Aeronautics, one run each, cause unknown); audit run 2 **crashed while loading**, before any check (Create's registration: "Found unused register callbacks"; seen once, cause unknown); audit run 3, same code, **passed** (1647 checks, 0 failures, 2 warnings, the sound check included), which does not explain runs 1 and 2. The row stays red |
 | Create: The Factory Must Grow (Community Edition) 1.3.3a | `runGameTestServerTfmg` (part of `compatMatrix`) (the jar copied into `mods`; `TfmgCompatGameTests` fails unless TFMG loaded and its diesel, gasoline, kerosene and naphtha, still and flowing, burn as the fuels they are tagged as, and crude oil, heavy oil, lubrication oil and LPG do not) | 2026-11-24, in the working tree (not a private copy): `runGameTestServerTfmg` passes its 1 test with TFMG loaded, 0 failures, 10 log warnings that are stale advancement ids in a temp progress file, not TFMG's. Only the fuel path is covered: TFMG's own engines, generators and the Create Diesel path were not tried against ours, and nobody has run both in a world |
 | Create: Petrochem 1.3.3 | `runGameTestServerPetrochem` with `ORG_GRADLE_PROJECT_neo_version=21.1.230` set (the jar asks for NeoForge 21.1.230 or newer; this build is on 21.1.228, so it is not part of `compatMatrix` or the gate). The jar is copied into the row's `mods` folder; `PetrochemCompatGameTests` fails unless Petrochem loaded, its diesel, gasoline and kerosene, still and flowing, burn as those fuels, its crude, fuel oil, LPG and naphthas do not, its lubricant oils at full strength and an oil exchange makes no used oil from it, a diesel engine runs on its diesel and a spark engine on its gasoline, and its engines' loaded fuel recipes accept this mod's diesel, gasoline and kerosene | **green, 2026-11-27, private copy** (the working tree, which also held six changed block model files and another session's unfinished engine sound code): all 727 required tests passed, the five Petrochem ones among them, with a log the check accepts. The Petrochem jar ships 16 test and example recipes under a `gearbox` namespace that cannot load. This row alone ignores their errors (`src/smoke/log-allowlist-petrochem.txt`, approved by the author, 2026-11-27; `PetrochemLogAllowlistTest` checks that other loading errors still fail). Its engines were not run, and nobody has used the two mods together in a world; JEI and EMI with both loaded, and a sulfuric acid spill (Petrochem puts it in `minecraft:lava`) beside fuel, are unchecked |
-| Create Ultimate Factory | none: no run configuration, not part of `compatMatrix` | **author-tested, no machine row.** The author played with it in their own world on 2026-11-24 and reports it works great alongside this mod (its version and the NeoForge version were not recorded, and what was built with it was not recorded). Nothing in this mod depends on it. No audit, GameTest or log check has run with it loaded |
+| Create: Diesel Generators 1.3.16 | `runGameTestServerDieselGenerators` (not part of `compatMatrix`) | Its fuels burn here, an engine runs on its diesel and its gasoline, its engines' fuel tags hold this mod's fuels and no recipe clashes (`CompatFuelModGameTests`). Its engines were not run on our fuel, and nobody has used the two together in a world |
+| Create Ultimate Factory | `runGameTestServerFactory` (not part of `compatMatrix`) | **author-tested, and a GameTest row.** The author played with it in their own world on 2026-11-24 and reports it works great alongside this mod (its version and the NeoForge version were not recorded, and what was built with it was not recorded). Nothing in this mod depends on it. The GameTest row (2.2.4) checks that the suite passes with it, the log is clean and none of its recipes takes what one of this mod's takes; no client was run |
 | Pollution of the Realms 9.1.14.0 (mod id `adpother`) | `runGameTestServerPollution` (`PollutionGameTests`, which only do anything with the mod loaded). Not part of `compatMatrix` | Machine: the v2.0.0 record has the plain and the Pollution GameTest runs passing (docs/releases/v2.0.0.md); not re-run for this entry. **Played by another player** (reported to the author, 2026-11-24; their version and pack not recorded, and the author has not seen it): the compat works for them. One report is a data point, not a measurement of the rates |
 | Other Create addons | the list is the author's to choose | **open: no addons chosen** |
 
@@ -45,31 +46,44 @@ without it (the second is a Minecraft behaviour, the first is covered by the leg
 
 ## Compatibility scores
 
-The README and the mod page show one badge for each mod at each version tested: the share of checks that passed in CI with
-that mod loaded. The badges are updated by [the Compatibility workflow](../.github/workflows/compat.yml) on every push to
-`master`, once a week, and on demand. It runs each row of [compat-rows.json](../src/smoke/compat-rows.json) on its own
-machine (`scripts/compat-row.sh`) and publishes the badge files to the `badges` branch, which holds nothing else. A run
-started by hand on another branch leaves its scores in the run's artifacts and publishes nothing.
+The README and the mod page show one badge for each mod at each version tested: how many of that mod's compatibility
+checks passed in CI. [COMPAT-CHECKS.md](COMPAT-CHECKS.md) lists every check, with each known gap and why. The badges are
+updated by [the Compatibility workflow](../.github/workflows/compat.yml) on every push to `master`, once a week, and on
+demand. It runs each row of [compat-rows.json](../src/smoke/compat-rows.json) on its own machine (`scripts/compat-row.sh`)
+and publishes the badge files to the `badges` branch, which holds nothing else. A run started by hand on another branch
+leaves its scores in the run's artifacts and publishes nothing.
 
 A score does not replace the table above, which is where a mod is called supported or not, and where each row says what
 was never tried.
 
 What is counted (`CompatScore`):
 
-- A client audit: each of its checks, and the clean-log check, as its verify task counts them. Warnings count neither way.
-- A GameTest run: every test in the run (the whole suite, not only the tests about that mod), plus one check that the log
-  has no error. A failed test is counted once, although the game also logs it as an error.
+- Each check listed for the row's mods in [compat-checks.txt](../src/smoke/compat-checks.txt): something the two mods are
+  expected to do together. It passes only if a run reported it passing and none reported it failing. A known gap counts
+  as failed, and so does one seen only by hand. A check nobody can answer yet is `untested`: the badge says how many
+  there are, and they count neither way.
+- Two checks for each run, whatever its size: that everything the run itself checks passes with the mod loaded (every
+  GameTest of the suite, or the whole client audit), and that its log has no error.
 - A row with several runs adds them up. The percentage is rounded down, so one failure never shows as 100%.
 - No percentage is shown when a run did not finish, or when the log does not show the mod at the version on the badge (or
   Flywheel refused the setting that turns it off). The badge says which.
+
+A score is only as wide as its list: a row with few checks (the badge shows how many) says little. A known gap's test
+passes while the gap is open, so the release gate stays green; when the gap closes the test fails until the list says so.
+Listing a new gap is the author's decision, never a way to quiet a failing check.
+
+The mods' GameTest rows run by name (`./gradlew runGameTestServerCc`, and `Kubejs`, `Curios`, `Jade`,
+`DieselGenerators`, `Factory`, made in [compat-rows.gradle](../gradle/compat-rows.gradle)). They are not part of
+`compatMatrix` or the release gate.
 
 CI runs on Linux with a virtual display, software rendering and no sound device. A check that fails only for that reason
 still counts against the score: the score is what that run measured, and the run's logs and report are kept with it. Rows
 that need a newer NeoForge than the build's are given it by their `gradle` entry.
 
-To add a mod or a version: add a row to `compat-rows.json` and its badge to the tables in README.md and
-docs/LISTING.md (`CompatBadgeDocsTest` fails until all three agree, and when a compatibility run in `build.gradle` has no
-row). Old versions keep their rows for as long as they are listed as tested.
+To add a check: list it in `compat-checks.txt`, report it from a GameTest (`CompatChecks`), and regenerate the page
+(`COMPAT_DOCS_REGEN=1`, `CompatChecksDocsTest`). To add a mod or a version: add a row to `compat-rows.json` and its badge
+to the tables in README.md and docs/LISTING.md (`CompatBadgeDocsTest` fails until all three agree, and when a
+compatibility run has no row). Old versions keep their rows for as long as they are listed as tested.
 
 ## Last recorded results
 
