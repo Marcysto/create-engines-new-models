@@ -56,6 +56,23 @@ public class CompatFuelModGameTests {
 		CompatChecks.check(helper, check, () -> CompatRigs.recipeClashes(helper.getLevel(), mod));
 	}
 
+	/** The recipe checks below mean nothing unless the finder finds a clash: every recipe clashes with itself. */
+	@GameTest(template = "empty")
+	public static void theRecipeClashFinderFindsARecipeAgainstItself(GameTestHelper helper) {
+		String found = CompatRigs.recipeClashes(helper.getLevel(), CreateEngines.MOD_ID);
+		helper.assertTrue(found != null, "no recipe was found to take what it takes itself");
+		for (var recipe : helper.getLevel()
+			.getRecipeManager()
+			.getRecipes())
+			if (recipe.id()
+				.getNamespace()
+				.equals(CreateEngines.MOD_ID) && (recipe.value() instanceof net.minecraft.world.item.crafting.ShapedRecipe
+					|| recipe.value() instanceof com.simibubi.create.content.processing.recipe.ProcessingRecipe<?, ?>))
+				helper.assertTrue(found.contains(recipe.id() + " takes what " + recipe.id() + " takes"),
+					"the finder misses " + recipe.id() + " against itself");
+		helper.succeed();
+	}
+
 	// Create: Diesel Generators
 
 	@GameTest(template = "empty")

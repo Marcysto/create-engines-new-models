@@ -151,6 +151,16 @@ public final class CEItems {
 		.model((c, p) -> p.withExistingParent(c.getName(), p.modLoc("block/rotor_housing/low_compression_rotor_item")))
 		.register();
 
+	/** A rotor with its flanks lightened: less for the shaft to swing, so it picks up speed sooner. */
+	public static final ItemEntry<Item> LIGHTWEIGHT_ROTOR = REGISTRATE.item("lightweight_rotor", Item::new)
+		.model((c, p) -> p.withExistingParent(c.getName(), p.modLoc("block/rotor_housing/lightweight_rotor_item")))
+		.register();
+
+	/** A machined rotor with ground seals: light, and with less drag. The rotary's forged piston. */
+	public static final ItemEntry<Item> PRECISION_ROTOR = REGISTRATE.item("precision_rotor", Item::new)
+		.model((c, p) -> p.withExistingParent(c.getName(), p.modLoc("block/rotor_housing/precision_rotor_item")))
+		.register();
+
 	/** Fitted in an oil pan: the oil ages more slowly and fuel is cleaned out of it faster. Nothing wears out. */
 	public static final ItemEntry<Item> OIL_FILTER = REGISTRATE.item("oil_filter", Item::new)
 		.model((c, p) -> p.withExistingParent(c.getName(), p.modLoc("block/sump/filter_item")))

@@ -35,8 +35,8 @@ final class CompatComputer {
 	private static final int ID = 7301;
 
 	/**
-	 * Waits for the engine to run, then writes one line for each thing it could read. The computer faces north: the
-	 * crankshaft is behind it, the transmission in front, the battery to one side and the sump on top.
+	 * Waits for the engine to run, then writes one line for each thing it could read from the blocks around it: the
+	 * crankshaft, a transmission, a battery and a sump.
 	 */
 	private static final String PROGRAM = """
 		local seen = {}
@@ -55,10 +55,8 @@ final class CompatComputer {
 		      if tank.amount and tank.amount > 0 then seen.sump = true end
 		    end
 		  end
-		  if name == "front" then
-		    for method in pairs(methods) do
-		      if method:lower():find("gear") then seen.transmission = true end
-		    end
+		  for method in pairs(methods) do
+		    if method:lower():find("gear") then seen.transmission = true end
 		  end
 		end
 		local file = fs.open("seen.txt", "w")

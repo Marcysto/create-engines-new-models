@@ -108,6 +108,8 @@ public final class EngineDials {
 		int throwMax = 360 / CrankshaftBlockEntity.THROW_ANGLE_STEP - 1;
 		Dial throwAngle = new Dial("throw_angle", 0, throwMax, e -> ((CrankshaftBlockEntity) e).throwAngle);
 		add(t, CEBlocks.CRANK_THROW, throwAngle);
+		add(t, com.createengines.registry.CECrankBlocks.LIGHT_CRANK_THROW, throwAngle);
+		add(t, com.createengines.registry.CECrankBlocks.HEAVY_CRANK_THROW, throwAngle);
 		add(t, CEBlocks.ROTOR_HOUSING, throwAngle, metering(e -> ((RotorHousingBlockEntity) e).metering));
 		add(t, CEBlocks.CAM_LOBE, new Dial("lobe_angle", 0, (int) (360 / CamshaftBlockEntity.LOBE_ANGLE_STEP) - 1,
 			e -> ((CamshaftBlockEntity) e).lobeAngle));

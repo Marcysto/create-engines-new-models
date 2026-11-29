@@ -1,5 +1,6 @@
 package com.createengines.content.crankshaft;
 
+import com.createengines.engine.sim.CrankType;
 import com.createengines.content.CasingStyle;
 import com.createengines.content.Encasing;
 import com.createengines.engine.topology.EngineTopology;
@@ -74,6 +75,11 @@ public class CrankshaftBlock extends RotatedPillarKineticBlock implements IBE<Cr
 		return false;
 	}
 
+	/** The kind of throw this is; anything that is not a lightweight or heavy-duty throw counts as standard. */
+	public CrankType crankType() {
+		return CrankType.STANDARD;
+	}
+
 	@Override
 	public boolean hasShaftTowards(LevelReader world, BlockPos pos, BlockState state, Direction face) {
 		return face.getAxis() == state.getValue(AXIS);
@@ -102,7 +108,7 @@ public class CrankshaftBlock extends RotatedPillarKineticBlock implements IBE<Cr
 
 	@Override
 	public void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean isMoving) {
-		Encasing.dropOnRemove(state, level, pos, newState);
+		Encasing.dropOnRemove(state, level, pos, newState, isMoving);
 		super.onRemove(state, level, pos, newState, isMoving);
 		EngineTopology.markDirty(level, pos);
 	}

@@ -52,8 +52,8 @@ public class CompatScriptGameTests {
 				: "CreateEngines.engineAt does not give a script the running engine");
 			results.put("kubejs.recipe-custom", recipe(helper, "ce_compat_custom") ? null
 				: "event.custom cannot add a refining recipe");
-			results.put("kubejs.recipe-builder", recipe(helper, "ce_compat_built") ? null
-				: "event.recipes.create_engines.refining does not exist, so a refining recipe is hand-written JSON");
+			results.put("kubejs.recipe-named", recipe(helper, "ce_compat_named") ? null
+				: "event.recipes.create_engines.refining does not add a refining recipe");
 			CompatChecks.settleAll(helper, results);
 		});
 	}

@@ -16,18 +16,16 @@ CreateEnginesEvents.stateChanged(event => {
 })
 
 ServerEvents.recipes(event => {
-  event.custom({
-    type: 'create_engines:refining',
-    // A feed no recipe of this mod takes, so the trial recipe changes nothing else in the run
+  // A feed no recipe of this mod takes, so the trial recipes change nothing else in the run
+  let recipe = amount => ({
     feed: { fluid: 'create:chocolate', amount: 1000 },
-    product: { id: 'create_engines:diesel', amount: 100 },
+    product: { id: 'create_engines:diesel', amount: amount },
     heat: 'heated',
     speed: 1.0
-  }).id('kubejs:ce_compat_custom')
+  })
 
-  try {
-    event.recipes.create_engines.refining('create_engines:diesel', 'create:chocolate').id('kubejs:ce_compat_built')
-  } catch (error) {
-    console.info(`no recipe builder for refining: ${error}`)
-  }
+  event.custom(Object.assign({ type: 'create_engines:refining' }, recipe(100))).id('kubejs:ce_compat_custom')
+
+  // This mod ships no recipe schema, so the builder by name takes the whole recipe as one object
+  event.recipes.create_engines.refining(recipe(101)).id('kubejs:ce_compat_named')
 })

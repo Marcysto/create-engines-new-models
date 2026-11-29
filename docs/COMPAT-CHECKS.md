@@ -12,7 +12,7 @@ badges show what the latest CI run found.
 
 ## Create
 
-No known gap.
+1 known gap.
 
 | | Check | Why not |
 |---|---|---|
@@ -20,7 +20,7 @@ No known gap.
 | ✅ | A Display Link reads a crankshaft, a sump, a battery and a transmission |  |
 | ✅ | Engineer's Goggles read the engine's blocks |  |
 | ✅ | A Threshold Switch reads how full an oil sump is |  |
-| ✅ | A Threshold Switch reads how full a battery is |  |
+| ❌ | A Threshold Switch reads how full a battery is | the switch reads nothing from a battery, which only offers energy |
 | ✅ | A Deployer fits a piston into a cylinder |  |
 | ✅ | A Schematicannon asks for the parts fitted in a block |  |
 | ✅ | A Schematicannon keeps a part's dial settings |  |
@@ -35,24 +35,24 @@ No known gap.
 | | Check | Why not |
 |---|---|---|
 | ✅ | Its diesel, biodiesel, gasoline, ethanol and plant oil burn here as those fuels |  |
-| ✅ | Its engines take this mod's diesel, gasoline, ethanol and plant oil |  |
+| ✅ | This mod's diesel, gasoline, ethanol and plant oil are in the fuel tags its engines burn |  |
 | ✅ | An engine runs on its diesel |  |
 | ✅ | A spark engine runs on its gasoline |  |
 | ✅ | None of its recipes takes what one of this mod's takes |  |
 
 ## Create: The Factory Must Grow
 
-No known gap.
+2 known gaps.
 
 | | Check | Why not |
 |---|---|---|
 | ✅ | Its diesel, gasoline, kerosene and naphtha burn here, and its other oils do not |  |
 | ✅ | An engine runs on its diesel |  |
 | ✅ | A spark engine runs on its gasoline |  |
-| ✅ | Its engines take this mod's diesel, gasoline and kerosene |  |
-| ✅ | Its lubrication oil oils an engine |  |
-| ✅ | Its cooling fluid cools an engine |  |
-| ✅ | An Alternator's energy feeds its electric machines |  |
+| ✅ | This mod's diesel, gasoline and kerosene are in the fuel tags its engines burn |  |
+| ❌ | Its lubrication oil oils an engine | tfmg:lubrication_oil is not in this mod's lubricant tag |
+| ❌ | Its cooling fluid cools an engine | only water and this mod's coolant cool an engine |
+| ✅ | Its accumulator takes the Forge Energy an Alternator makes |  |
 | ✅ | None of its recipes takes what one of this mod's takes |  |
 
 ## Create: Petrochem
@@ -71,7 +71,7 @@ No known gap.
 
 ## Create Crafts & Additions
 
-No known gap.
+1 known gap.
 
 | | Check | Why not |
 |---|---|---|
@@ -80,8 +80,8 @@ No known gap.
 | ✅ | Its wires can draw from this mod's battery |  |
 | ✅ | Its seed oil burns as plant oil |  |
 | ✅ | Its seed oil oils an engine in a pinch |  |
-| ✅ | Its bioethanol burns as ethanol |  |
-| ✅ | Its liquid burner takes this mod's diesel, gasoline, ethanol and plant oil |  |
+| ❌ | Its bioethanol burns as ethanol | it is tagged c:biofuel only, which this mod does not read as a fuel |
+| ✅ | This mod's diesel, gasoline, ethanol and plant oil are in the fuel tags its liquid burner takes |  |
 | ✅ | None of its recipes takes what one of this mod's takes |  |
 
 ## Create Ultimate Factory
@@ -94,14 +94,14 @@ No known gap.
 
 ## CC: Tweaked
 
-No known gap.
+1 known gap.
 
 | | Check | Why not |
 |---|---|---|
 | ✅ | A computer's program reads a running engine |  |
 | ✅ | A computer reads a battery's charge |  |
 | ✅ | A computer reads an oil sump's tanks |  |
-| ✅ | A computer reads a transmission's gear |  |
+| ❌ | A computer reads a transmission's gear | a transmission offers a computer no method |
 
 ## KubeJS
 
@@ -112,7 +112,7 @@ No known gap.
 | ✅ | A server script is told when an engine starts running |  |
 | ✅ | A server script can ask about a running engine |  |
 | ✅ | A script can add a refining recipe as JSON |  |
-| ✅ | A script can add a refining recipe by name, as it does other recipes |  |
+| ✅ | A script can add a refining recipe by its name, given as one object |  |
 
 ## Curios
 
@@ -126,18 +126,18 @@ No known gap.
 
 ## Jade
 
-No known gap.
+4 known gaps.
 
 | | Check | Why not |
 |---|---|---|
 | ✅ | The overlay shows an engine over a crankshaft, cylinder, head and rotor housing |  |
 | ✅ | The overlay shows an engine's speed |  |
-| ✅ | The overlay shows an engine's temperature |  |
-| ✅ | The overlay shows an engine's load |  |
-| ✅ | The overlay shows the condition of an engine's oil |  |
+| ❌ | The overlay shows an engine's temperature | the overlay has no temperature line |
+| ❌ | The overlay shows an engine's load | the overlay has no load line |
+| ❌ | The overlay shows the condition of an engine's oil | the oil's condition is sent to the overlay and never shown |
 | ✅ | The overlay can show a battery's charge |  |
 | ✅ | The overlay can show an oil sump's fluids |  |
-| ✅ | The overlay shows a transmission's gear |  |
+| ❌ | The overlay shows a transmission's gear | this mod gives Jade nothing for a transmission |
 
 ## Pollution of the Realms
 
@@ -163,6 +163,23 @@ No known gap.
 |---|---|---|
 | ✅ | An engine taken onto a moving structure keeps its parts and fuel and drops nothing |  |
 | ✅ | An engine runs on a moving structure |  |
+
+## Create: Pocket Sized
+
+2 known gaps.
+
+| | Check | Why not |
+|---|---|---|
+| ✅ | A pocketed engine keeps everything it saved |  |
+| ✅ | A coupled engine pocketed at rest starts where it is put |  |
+| ✅ | A spark engine pocketed at rest starts where it is put |  |
+| ✅ | An engine carried to the End starts there |  |
+| ✅ | A running coupled engine put back on its own plot keeps running |  |
+| ✅ | A running spark engine put back on its own plot keeps running |  |
+| ✅ | An engine runs at the smallest and largest sizes |  |
+| ❌ | An engine pocketed while running and set down on another plot keeps its drive train | Pocket Sized keeps Create's rotation links to the old plot, so a turning drive train comes apart (plain Create shafts do too) (no automated test) |
+| ❌ | An engine shrunk to the smallest size and left to gravity stays on the ground | it fell below the world in 6 of 6 tries (rows of plain shafts in 3 of 6) (no automated test) |
+| ❔ | A pocketed engine survives a server restart | not tried |
 
 ## Iris
 

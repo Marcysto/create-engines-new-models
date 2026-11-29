@@ -46,6 +46,8 @@ public final class MachineLoopSound extends AbstractTickableSoundInstance {
 	private float currentPitch;
 	/** How far the loop has crossed over to its engine's note, which is carrying it, 0 to 1. */
 	private float handover;
+	/** The loop's Doppler shift, from how fast the machine and the listener close or part. */
+	private final NoteDoppler doppler = new NoteDoppler();
 
 	private MachineLoopSound(Object owner, BlockPos at, SoundEvent sound, float loudest, LoopSource source, long startedAt) {
 		super(sound, SoundSource.BLOCKS, SoundInstance.createUnseededRandom());
@@ -170,7 +172,8 @@ public final class MachineLoopSound extends AbstractTickableSoundInstance {
 			return;
 		}
 		volume = loudest * source.loopVolume() * level * fade * NoteHandover.roomGain(handover);
-		pitch = Mth.clamp(currentPitch, 0.5f, 2f);
+		Minecraft minecraft = Minecraft.getInstance();
+		pitch = Mth.clamp(currentPitch * doppler.step(EngineNoteSound.heardFrom(minecraft.level, new Vec3(x, y, z))), 0.5f, 2f);
 		SoundProbe.level(getLocation().getPath(), this, volume, pitch);
 	}
 

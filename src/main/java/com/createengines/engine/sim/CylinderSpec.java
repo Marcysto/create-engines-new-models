@@ -88,15 +88,23 @@ public record CylinderSpec(double compressionRatio, double rodRatio, double inta
 		return buildRotary(precisionInjector, null);
 	}
 
-	/** As above, with a rotor of another compression: {@code compression} is the high or low compression part, or null. */
-	public static CylinderSpec buildRotary(boolean precisionInjector, PartEffects.@Nullable Part compression) {
-		if (compression == null)
+	/**
+	 * As above, with a rotor that is not the stock one: {@code rotor} is its part, or null. A rotor takes the compression factor
+	 * from a compression part, and the compression, drag and inertia from a lightweight or precision one.
+	 */
+	public static CylinderSpec buildRotary(boolean precisionInjector, PartEffects.@Nullable Part rotor) {
+		if (rotor == null)
 			return buildStockRotary(precisionInjector);
 		CylinderSpec stock = buildStockRotary(precisionInjector);
-		double ratio = stock.compressionRatio * Tuning.blend(PartEffects.of(compression).compression(), Tuning.precisionBonus);
+		PartEffects.Effect effect = PartEffects.of(rotor);
+		boolean moves = rotor == PartEffects.Part.LIGHTWEIGHT_ROTOR || rotor == PartEffects.Part.PRECISION_ROTOR;
+		double bonus = Tuning.precisionBonus;
+		double ratio = stock.compressionRatio * Tuning.blend(effect.compression(), bonus);
 		return new CylinderSpec(Math.max(PartStats.MIN_COMPRESSION, ratio), stock.rodRatio, stock.intakeFlow, stock.exhaustFlow,
-			stock.maxFuelPerShot, stock.ignitionDelay, stock.burnDuration, stock.frictionStatic, stock.frictionViscous,
-			stock.inertia, stock.displacement, stock.injectorFlow);
+			stock.maxFuelPerShot, stock.ignitionDelay, stock.burnDuration,
+			stock.frictionStatic * (moves ? Tuning.blend(effect.frictionStatic(), bonus) : 1),
+			stock.frictionViscous * (moves ? Tuning.blend(effect.frictionViscous(), bonus) : 1),
+			stock.inertia * (moves ? Tuning.blend(effect.inertia(), bonus) : 1), stock.displacement, stock.injectorFlow);
 	}
 
 	private static CylinderSpec buildStockRotary(boolean precisionInjector) {
@@ -154,7 +162,9 @@ public record CylinderSpec(double compressionRatio, double rodRatio, double inta
 		// Each part multiplies in what its effect says (data: see PartEffects). A scale of 1 leaves the stat as it was exactly.
 		PartEffects.Part[] parts = PartEffects.Part.values();
 		boolean[] fitted = { precisionBore, precisionHead, precisionPiston, precisionInjector,
-			compressionPart == PartEffects.Part.HIGH_COMPRESSION, compressionPart == PartEffects.Part.LOW_COMPRESSION };
+			compressionPart == PartEffects.Part.HIGH_COMPRESSION, compressionPart == PartEffects.Part.LOW_COMPRESSION,
+			// The rotors' own parts never go in a cylinder
+			false, false };
 		for (int i = 0; i < parts.length + own.size(); i++) {
 			if (i < parts.length && !fitted[i])
 				continue;
@@ -196,6 +206,11 @@ public record CylinderSpec(double compressionRatio, double rodRatio, double inta
 	public static final double HIGH_ROTOR_EARLY_LOSS = 0.08;
 	/** ...and a low compression rotor, with room in its deep pockets, gets this share more from the burn. */
 	public static final double LOW_ROTOR_BOOST_GAIN = 0.12;
+	/**
+	 * Every rotor that is a choice runs its exhaust out fuller of energy: a turbo gets this much of what a stock rotor would give
+	 * it, and so does an exhaust heat exchanger. It does not heat the engine more.
+	 */
+	public static final double ROTOR_EXHAUST_ENERGY = 1.15;
 	/** The most piston rings one piston takes. */
 	public static final int MAX_RINGS = 3;
 	/** Each piston ring seals the charge a little better: this share more heat from the same burn. */

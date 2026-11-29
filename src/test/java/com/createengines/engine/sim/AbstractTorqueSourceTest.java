@@ -132,6 +132,19 @@ class AbstractTorqueSourceTest {
 	}
 
 	@Test
+	void aSourceOnTheCrankIsToldWhenTheEngineIsTurnedTheOtherWay() {
+		EngineSimulation sim = new EngineSimulation(List.of(), 1, 0);
+		Motor motor = new Motor(0, 0, 0, 0);
+		sim.addSource(motor);
+		sim.setDirection(-3);
+		assertEquals(-1, motor.directionSeen());
+		sim.setDirection(0);
+		assertEquals(-1, motor.directionSeen(), "no direction leaves it as it was");
+		sim.setDirection(2);
+		assertEquals(1, motor.directionSeen());
+	}
+
+	@Test
 	void aSourceOnTheCrankIsToldTheEnginesAirAndColdnessEveryTick() {
 		EngineSimulation sim = bare(30);
 		int[] intakeCalls = {0};

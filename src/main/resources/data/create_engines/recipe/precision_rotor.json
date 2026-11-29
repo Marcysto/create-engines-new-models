@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "R": {"item": "create_engines:rotor"},
+    "B": {"item": "create:brass_sheet"},
+    "M": {"item": "create:precision_mechanism"}
+  },
+  "pattern": [" B ", "BRB", " M "],
+  "result": {
+    "count": 1,
+    "id": "create_engines:precision_rotor"
+  }
+}

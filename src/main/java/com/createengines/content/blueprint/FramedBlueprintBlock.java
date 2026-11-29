@@ -264,7 +264,8 @@ public class FramedBlueprintBlock extends DirectionalBlock implements IWrenchabl
 
 	@Override
 	protected void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean movedByPiston) {
-		if (!state.is(newState.getBlock()) && !level.isClientSide && level.getBlockEntity(pos) instanceof FramedBlueprintBlockEntity frame
+		if (!state.is(newState.getBlock()) && !level.isClientSide && !movedByPiston
+			&& level.getBlockEntity(pos) instanceof FramedBlueprintBlockEntity frame
 			&& frame.plan() != null)
 			Containers.dropItemStack(level, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, frame.take());
 		super.onRemove(state, level, pos, newState, movedByPiston);

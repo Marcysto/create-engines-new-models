@@ -1,0 +1,160 @@
+{
+  "variants": {
+    "axis=x,casing_style=louvred,encased=false,windowed=false": {
+      "model": "create_engines:block/light_crank_throw/block",
+      "x": 90,
+      "y": 90
+    },
+    "axis=x,casing_style=louvred,encased=false,windowed=true": {
+      "model": "create_engines:block/light_crank_throw/block",
+      "x": 90,
+      "y": 90
+    },
+    "axis=x,casing_style=louvred,encased=true,windowed=false": {
+      "model": "create_engines:block/engine_louvred_casing/encased",
+      "x": 90,
+      "y": 90
+    },
+    "axis=x,casing_style=louvred,encased=true,windowed=true": {
+      "model": "create_engines:block/engine_casing/window",
+      "x": 90,
+      "y": 90
+    },
+    "axis=x,casing_style=plain,encased=false,windowed=false": {
+      "model": "create_engines:block/light_crank_throw/block",
+      "x": 90,
+      "y": 90
+    },
+    "axis=x,casing_style=plain,encased=false,windowed=true": {
+      "model": "create_engines:block/light_crank_throw/block",
+      "x": 90,
+      "y": 90
+    },
+    "axis=x,casing_style=plain,encased=true,windowed=false": {
+      "model": "create_engines:block/engine_casing/encased",
+      "x": 90,
+      "y": 90
+    },
+    "axis=x,casing_style=plain,encased=true,windowed=true": {
+      "model": "create_engines:block/engine_casing/window",
+      "x": 90,
+      "y": 90
+    },
+    "axis=x,casing_style=riveted,encased=false,windowed=false": {
+      "model": "create_engines:block/light_crank_throw/block",
+      "x": 90,
+      "y": 90
+    },
+    "axis=x,casing_style=riveted,encased=false,windowed=true": {
+      "model": "create_engines:block/light_crank_throw/block",
+      "x": 90,
+      "y": 90
+    },
+    "axis=x,casing_style=riveted,encased=true,windowed=false": {
+      "model": "create_engines:block/engine_riveted_casing/encased",
+      "x": 90,
+      "y": 90
+    },
+    "axis=x,casing_style=riveted,encased=true,windowed=true": {
+      "model": "create_engines:block/engine_casing/window",
+      "x": 90,
+      "y": 90
+    },
+    "axis=y,casing_style=louvred,encased=false,windowed=false": {
+      "model": "create_engines:block/light_crank_throw/block"
+    },
+    "axis=y,casing_style=louvred,encased=false,windowed=true": {
+      "model": "create_engines:block/light_crank_throw/block"
+    },
+    "axis=y,casing_style=louvred,encased=true,windowed=false": {
+      "model": "create_engines:block/engine_louvred_casing/encased"
+    },
+    "axis=y,casing_style=louvred,encased=true,windowed=true": {
+      "model": "create_engines:block/engine_casing/window"
+    },
+    "axis=y,casing_style=plain,encased=false,windowed=false": {
+      "model": "create_engines:block/light_crank_throw/block"
+    },
+    "axis=y,casing_style=plain,encased=false,windowed=true": {
+      "model": "create_engines:block/light_crank_throw/block"
+    },
+    "axis=y,casing_style=plain,encased=true,windowed=false": {
+      "model": "create_engines:block/engine_casing/encased"
+    },
+    "axis=y,casing_style=plain,encased=true,windowed=true": {
+      "model": "create_engines:block/engine_casing/window"
+    },
+    "axis=y,casing_style=riveted,encased=false,windowed=false": {
+      "model": "create_engines:block/light_crank_throw/block"
+    },
+    "axis=y,casing_style=riveted,encased=false,windowed=true": {
+      "model": "create_engines:block/light_crank_throw/block"
+    },
+    "axis=y,casing_style=riveted,encased=true,windowed=false": {
+      "model": "create_engines:block/engine_riveted_casing/encased"
+    },
+    "axis=y,casing_style=riveted,encased=true,windowed=true": {
+      "model": "create_engines:block/engine_casing/window"
+    },
+    "axis=z,casing_style=louvred,encased=false,windowed=false": {
+      "model": "create_engines:block/light_crank_throw/block",
+      "x": 90,
+      "y": 180
+    },
+    "axis=z,casing_style=louvred,encased=false,windowed=true": {
+      "model": "create_engines:block/light_crank_throw/block",
+      "x": 90,
+      "y": 180
+    },
+    "axis=z,casing_style=louvred,encased=true,windowed=false": {
+      "model": "create_engines:block/engine_louvred_casing/encased",
+      "x": 90,
+      "y": 180
+    },
+    "axis=z,casing_style=louvred,encased=true,windowed=true": {
+      "model": "create_engines:block/engine_casing/window",
+      "x": 90,
+      "y": 180
+    },
+    "axis=z,casing_style=plain,encased=false,windowed=false": {
+      "model": "create_engines:block/light_crank_throw/block",
+      "x": 90,
+      "y": 180
+    },
+    "axis=z,casing_style=plain,encased=false,windowed=true": {
+      "model": "create_engines:block/light_crank_throw/block",
+      "x": 90,
+      "y": 180
+    },
+    "axis=z,casing_style=plain,encased=true,windowed=false": {
+      "model": "create_engines:block/engine_casing/encased",
+      "x": 90,
+      "y": 180
+    },
+    "axis=z,casing_style=plain,encased=true,windowed=true": {
+      "model": "create_engines:block/engine_casing/window",
+      "x": 90,
+      "y": 180
+    },
+    "axis=z,casing_style=riveted,encased=false,windowed=false": {
+      "model": "create_engines:block/light_crank_throw/block",
+      "x": 90,
+      "y": 180
+    },
+    "axis=z,casing_style=riveted,encased=false,windowed=true": {
+      "model": "create_engines:block/light_crank_throw/block",
+      "x": 90,
+      "y": 180
+    },
+    "axis=z,casing_style=riveted,encased=true,windowed=false": {
+      "model": "create_engines:block/engine_riveted_casing/encased",
+      "x": 90,
+      "y": 180
+    },
+    "axis=z,casing_style=riveted,encased=true,windowed=true": {
+      "model": "create_engines:block/engine_casing/window",
+      "x": 90,
+      "y": 180
+    }
+  }
+}

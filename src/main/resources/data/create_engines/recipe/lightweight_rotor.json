@@ -1,0 +1,10 @@
+{
+  "type": "create:deploying",
+  "ingredients": [
+    {"item": "create_engines:rotor"},
+    {"item": "create:brass_sheet"}
+  ],
+  "results": [
+    {"id": "create_engines:lightweight_rotor"}
+  ]
+}

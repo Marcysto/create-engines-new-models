@@ -131,7 +131,7 @@ public final class EngineScanner {
 		/** Re-expresses this line's direction of rotation as relative to a line that turns {@code base}. */
 		void relativeTo(int base) {
 			sense *= base;
-			segments.replaceAll(s -> new Segment(s.pos(), s.isThrow(), s.throwAngle(), sense));
+			segments.replaceAll(s -> new Segment(s.pos(), s.isThrow(), s.throwAngle(), sense, s.type()));
 		}
 	}
 
@@ -160,7 +160,8 @@ public final class EngineScanner {
 			boolean isThrow = ((CrankshaftBlock) state.getBlock()).isThrow();
 			double throwAngle =
 				isThrow && level.getBlockEntity(cursor) instanceof CrankshaftBlockEntity be ? be.throwAngle() : 0;
-			line.segments.add(new Segment(cursor.immutable(), isThrow, throwAngle, sense));
+			line.segments.add(new Segment(cursor.immutable(), isThrow, throwAngle, sense,
+				((CrankshaftBlock) state.getBlock()).crankType()));
 			members.add(cursor.immutable());
 			cursor = cursor.relative(forward);
 		}
@@ -529,8 +530,7 @@ public final class EngineScanner {
 		draft.ignitionCoil = draft.sparkPlug && state.getValue(RotorHousingBlock.HAS_COIL);
 		if (state.getValue(RotorHousingBlock.FINE_INJECTOR))
 			draft.precision |= PrecisionParts.INJECTOR;
-		draft.precision |= state.getValue(RotorHousingBlock.COMPRESSION)
-			.bits();
+		draft.precision |= state.getValue(RotorHousingBlock.COMPRESSION).bits() | state.getValue(RotorHousingBlock.MAKE).bits();
 		if (!Tuning.rotaryEngines)
 			draft.faults |= CylinderFault.ROTARY_DISABLED.bit();
 		if (!state.getValue(RotorHousingBlock.HAS_ROTOR))

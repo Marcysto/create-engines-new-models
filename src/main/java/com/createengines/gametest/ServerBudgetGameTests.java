@@ -37,6 +37,7 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
 import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.phys.AABB;
+import net.neoforged.fml.ModList;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction;
 import net.neoforged.neoforge.fluids.capability.templates.FluidTank;
@@ -273,6 +274,16 @@ public class ServerBudgetGameTests {
 	/** Two Create fluid tanks given every fill and drain the head's fuel and oil get, as a measure; not part of the engine. */
 	private static final String TANK = "reference tanks";
 
+	/**
+	 * What Create Simulated (in the Aeronautics bundle) adds to each packet of a kinetic block entity: its mixin saves
+	 * {@code ConnectedToExtraKinetics} in every one, a byte under a 24 letter name, 28 bytes. Measured 2026-11-29: the same
+	 * packets as without it, each kinetic one larger by exactly this.
+	 */
+	private static long simulatedBytes() {
+		return ModList.get()
+			.isLoaded("simulated") ? 28 : 0;
+	}
+
 	private static String group(String type) {
 		return switch (type) {
 			case "create_engines:cylinder_head" -> HEADS;
@@ -384,9 +395,10 @@ public class ServerBudgetGameTests {
 			if (t == from + COUNTED)
 				checkTraffic(helper, "1 cylinder", watcher[0], Map.of(
 					HEADS, new WatchingPlayer.Traffic(26, 7618),
-					CRANK, new WatchingPlayer.Traffic(13, 7999),
+					// Two of the crankshaft's packets, and all the others, are kinetic block entities
+					CRANK, new WatchingPlayer.Traffic(13, 7999 + 2 * simulatedBytes()),
 					CYLINDERS, new WatchingPlayer.Traffic(2, 578),
-					OTHER, new WatchingPlayer.Traffic(9, 1378)), 45);
+					OTHER, new WatchingPlayer.Traffic(9, 1378 + 9 * simulatedBytes())), 45);
 		});
 	}
 

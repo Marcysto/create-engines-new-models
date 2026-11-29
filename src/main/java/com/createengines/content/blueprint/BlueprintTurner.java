@@ -104,7 +104,7 @@ public final class BlueprintTurner {
 			// A rotor housing's mark is the rest direction of its own axis, so its angle is the same whichever way it faces;
 			// only a crank throw, whose pin points at a cylinder, has to be worked out again
 			if (part.block()
-				.endsWith(":crank_throw") && part.dials()
+				.endsWith("crank_throw") && part.dials()
 					.containsKey("throw_angle")) {
 				Integer angle = throwAngle(part, state, turned, rotation, mirror);
 				if (angle == null)

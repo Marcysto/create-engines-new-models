@@ -567,6 +567,10 @@ public class RotorHousingBlockEntity extends CrankshaftBlockEntity implements Ga
 			GoggleLines.add(CELang.translate("goggles.rotor." + state.getValue(RotorHousingBlock.COMPRESSION)
 					.getSerializedName())
 				.style(ChatFormatting.AQUA), tooltip, 1);
+		if (state.getValue(RotorHousingBlock.MAKE) != RotorMake.STANDARD)
+			GoggleLines.add(CELang.translate("goggles.rotor." + state.getValue(RotorHousingBlock.MAKE)
+					.getSerializedName())
+				.style(ChatFormatting.AQUA), tooltip, 1);
 		if (state.getValue(RotorHousingBlock.HAS_INJECTOR)) {
 			GoggleLines.add(CELang.translate("goggles.head.metering", Math.round(meteringFraction() * 100))
 				.style(ChatFormatting.AQUA), tooltip, 1);

@@ -37,7 +37,7 @@ question, not an obstacle ([CLAUDE.md](../CLAUDE.md)).
 | 2.2 | Proving Ground | Verification debts: server-from-jar, the step-size finding; **the battery tiers**, then **charge priority, electric injector assist and ignition coils**, with electrolysis to be decided (author, 2026-11-23) | Medium |
 | 2.3 | Wear and Tear | **The opt-in wear mode and nothing else** (author, 2026-11-24): pistons, rods, gaskets (stock and three tiers), rotary apex seals and batteries wear, precision parts wear slower, a rod can be thrown (a flag, a misfire, a broken head, with spectacle) and a gasket can blow, light wear is repaired by an automatable, durable Service Kit and the rest by replacing the part, worn parts keep their wear as items, and the Black Box and Display Link report each part and a total; off by default, nothing runs with it off, and gaskets and seals are not required with it off | Medium to large |
 | 2.4 | Running Hot | **Temperature in degrees, overheating you can reach** (a soft power loss in both modes, an exception the author approved on 2026-11-25), heat that follows work, **the Radiator** (closed loop, sheds more with a fan or on a moving contraption), and **the wear overhaul, part 2** (heat drives wear and failures, rod wear from load, plug and turbo wear wired, gasket recipes) (author, 2026-11-25), **a full sound rework** (each engine's note built from its banks, exhausts, cylinder size, cam and fuel instead of one shared firing sound; client-side only, and bearable with many engines running in a build) (author, 2026-11-25), and **splitting the giant source files**, with no behaviour change (author, 2026-11-26) | Large |
-| 2.5 | Open Garage (was 2.4 until 2026-11-25) | Reach: a new API minor (**fuel supply, a shared combustion model and animation for addon engines**, author, 2026-11-26), energy and probe mods, the next Create, a second example addon; **Create: Petrochem and Create: Pocket Sized support** (author, 2026-11-27; planned); **piston rings**, **polluted intake air**, **high- and low-compression piston variants**, **rotor variants (a precision rotor among them) with an exhaust niche**, (author, 2026-11-23), a **W layout for the Bank Builder** (author, 2026-11-24), **light, standard and heavy-duty crank types** (author, 2026-11-27; proposed), then **look, sound and performance** only where the 2.0.x pass found something (all of it was 2.3 until the author moved it, 2026-11-24; its sound went to 2.4's sound rework, 2026-11-25); **displacement noise in the engine note** (author, 2026-11-27; a first version is in); **a texture rework, with some new models, so the mod looks like part of Create** (author, 2026-11-25, from player complaints; moved from 2.4 on 2026-11-26); **Doppler on moving engines** and **a very subtle close-range rumble** (author, 2026-11-29; planned) | Medium to large |
+| 2.5 | Open Garage (was 2.4 until 2026-11-25) | Reach: a new API minor (**fuel supply, a shared combustion model and animation for addon engines**, author, 2026-11-26), energy and probe mods, the next Create, a second example addon; **Create: Petrochem and Create: Pocket Sized support** (author, 2026-11-27; planned); **piston rings**, **polluted intake air**, **high- and low-compression piston variants**, **rotor variants (a precision rotor among them) with an exhaust niche**, (author, 2026-11-23), a **W layout for the Bank Builder** (author, 2026-11-24), **light, standard and heavy-duty crank types** (author, 2026-11-27; proposed), then **look, sound and performance** only where the 2.0.x pass found something (all of it was 2.3 until the author moved it, 2026-11-24; its sound went to 2.4's sound rework, 2026-11-25); **displacement noise in the engine note** (author, 2026-11-27; a first version is in); **a texture rework, with some new models, so the mod looks like part of Create** (author, 2026-11-25, from player complaints; moved from 2.4 on 2026-11-26); **Doppler on moving engines** and **a very subtle close-range rumble** (author, 2026-11-29; built, not heard or seen in game) | Medium to large |
 | 2.6 | Nitrous | **Nitrous oxide**: a liquid, a vaporiser and a gas in the intake manifolds (author, 2026-11-23; moved from 2.5 on 2026-11-28); a **compression brake** that lets an engine hold a network back, and **intake air from the biome** as an option, off by default (author, 2026-11-29); a **Create: Power Grid test row** (author, 2026-11-29); nothing built | Medium to large |
 | 3.0 | Clean Slate | The second breaking cleanup: drop 1.x migrations, regenerate baselines, API 2.0 | Large |
 
@@ -1366,6 +1366,9 @@ the plan below. Much of it has not been seen or heard in game: the notes in each
 - The Create: Petrochem test row and its lubricant.
 - The art redraws listed under "Looking like Create", with their outlines.
 - A first version of displacement noise.
+- Lightweight and precision rotors with the rotary exhaust niche, and lightweight and heavy-duty crank throws (merged from
+  `rotary-cranks` later that day). The trailer still owes the throws a shot.
+- Doppler on moving engines, and a very subtle close-range rumble (author, 2026-11-29; built the same day, not heard or seen in game).
 
 **In `open-garage`, not planned below:**
 
@@ -1377,17 +1380,14 @@ the plan below. Much of it has not been seen or heard in game: the notes in each
 - Cheaper engine sound and Alternator, and the server performance plan, closed.
 - A new 2.5 trailer, composed but not run in game or recorded, with no vertical cut (author).
 
-**Built on a branch, not in `open-garage`:** the lightweight and precision rotors with the rotary exhaust niche, and the
-lightweight and heavy-duty crank throws (`rotary-cranks`). The trailer still owes the throws a shot.
-
 **Planned and not built:**
 
 - Fuel supply, a shared combustion model and animation for addon engines.
 - WTHIT and The One Probe. Whether FE into batteries covers "Forge Energy input for engines" is the author's call.
 - Moving to a newer Create. The Aeronautics row is still red ([COMPAT.md](COMPAT.md)).
-- The Create: Petrochem world pass, and the Create: Pocket Sized row.
+- The Create: Petrochem world pass, and the look and sound of a pocket-sized engine (the Pocket Sized test row is built,
+  [COMPAT.md](COMPAT.md)).
 - Balanced crank types.
-- Doppler on moving engines, and a very subtle close-range rumble (author, 2026-11-29).
 
 **Not part of 2.5 any more:** the W layout (and the X) shipped in v2.4.0; nitrous is 2.6.
 
@@ -1454,7 +1454,7 @@ runs, burns fuel from the supply and stalls without it. Its animation is checked
 above or a third is open. The same work should check what else an engine made only of addon sources lacks (status and cylinder
 counts, sound, knock, wear, readouts); none of those was checked, and they are not part of this request.
 
-### Create: Petrochem and Create: Pocket Sized (author, 2026-11-27; planned, Petrochem test row built)
+### Create: Petrochem and Create: Pocket Sized (author, 2026-11-27; both test rows built)
 
 **Asked for by the author on 2026-11-27: plan support for both.** What follows about the two mods was read from their public pages and
 source on that date; nothing was built, loaded or run with either. Each is called supported only once its row in
@@ -1520,6 +1520,13 @@ one-cylinder engine that way, with and without a new engine built where it was: 
 place. The test leaves out Create's own saved rotation links: kept, even a plain Create motor and shafts stayed disconnected,
 and the engine's primary crankshaft was destroyed. Whether Pocket Sized meets that has not been tried. Pocket Sized itself has
 not been loaded, and the test covers none of banks, turbos, batteries beyond the test engine, wear, paint or a dimension change.
+
+**Progress (2026-11-29).** The Pocket Sized row is built (`runGameTestServerPocket`; [COMPAT.md](COMPAT.md) has what ran and
+what it found). Pocket Sized does meet the stale rotation links: a drive train that was turning comes apart when it is placed
+on another plot, with plain Create blocks too, so it is not this mod's to mend. Writing the row found a bug that was this
+mod's: parts were copied whenever a contraption or a moving structure took an engine. It is fixed. Open for the author: whether
+to report the links to Pocket Sized's author, and what the listing may say (it claims nothing yet). Steps 2 (the Aeronautics row
+turned green on 1.3.3) and 4 (look and listen) are still open.
 
 **Order:** (1) the Petrochem row and lubricant decision, small and independent. (2) Aeronautics 1.3.3 on NeoForge 21.1.247 in a
 private copy, turning its own row green. (3) The Pocket Sized row: the pocket-and-place GameTests if its API can drive them
@@ -1624,6 +1631,13 @@ each variant moves the quantity it says and no other, a property test for finite
 row, a GameTest for each rotor fitted, saved and reloaded, a `LegacyWorldGameTests` case with a 2.0 rotary, and `pitest` re-run
 since `engine/sim` changes.
 
+**Built 2026-11-28** (author: "start the new rotary stuff"). Author's answers that day: both the lightweight and the precision
+rotor are offered, and every rotor but the stock one gets the exhaust niche. First-pass figures the author has not approved: the
+lightweight rotor has the forged piston's inertia scale, the precision rotor all three of its scales, and the exhaust niche is
+15% more turbine and exchanger heat (`ROTOR_EXHAUST_ENERGY`). `RotorVariantTest` prints the Dynamometer table; the changelog in
+[LISTING.md](LISTING.md) sums it up. Apex seals wear on a precision rotor as on any other. Open: the figures, recipes and
+anything seen in game.
+
 ### Polluted intake air (author, 2026-11-23; opt-in)
 
 Suggested by SilverThorn on Discord ("pollution of the realms chunk pollution effecting engine air", marked "not needed but could
@@ -1720,6 +1734,15 @@ beyond the idea.
   untouched), dyno figures shown to the author before any number is fixed, ripple measured for each balanced type against the
   Cast Flywheel, blueprint round trip, save and reload, and `pitest` re-run since `engine/sim` changes.
 
+**Built 2026-11-28, first part** (author's answers that day: new blocks, balanced versions later, and a light throw's weakness
+is flex plus wear). Lightweight and heavy-duty crank throws with their inertia and flex weights; the figures are a first pass
+the author has not approved (`CrankType`). **Still to build:** a lightweight throw wearing and breaking under load with the wear
+mode on, with its repair, damage look and readouts. Not seen in game.
+
+**Later the same day:** the author dropped wear for crank throws, so nothing above is still to build for it, and asked that each
+throw have its niche. The lightweight and heavy-duty throws now also change each cylinder's friction, and `CrankNicheTest`
+holds each type to being the best somewhere. The figures are still unapproved.
+
 ### Look, sound and performance (was 2.4 Paint and Polish; merged into 2.3 by the author on 2026-11-23, then moved with the rest to 2.4 on 2026-11-24, and to 2.5 on 2026-11-25)
 
 **The sound parts below (the Sound bullet, and the sound half of Rotary sound and look) moved to 2.4's sound rework** (author,
@@ -1791,6 +1814,13 @@ cylinder's crank angle, output stays finite and within level, and a stopped engi
 - **Velocities.** The engine's from the Sable structure it is on, at the engine's position. The listener's from the camera
   entity. Both are smoothed, so a jittery position never makes the note warble, and the shift is limited (a first figure: a fifth
   either way), so a teleport or a structure jumping a chunk never squeals.
+**Built 2026-11-29, not heard in game.** As below, with two differences found while building: the shift comes from how fast the
+distance between the engine and the listener changes, not from two velocities, so a player riding the craft hears no shift
+whatever Sable does to their position; and under 3 blocks a second nothing moves, so a walk or a jittery position never warbles.
+Sable already shifts the sounds it carries, about 1 percent at 50 blocks a second; ours comes on top. The shared room voice and
+one-off sounds are not shifted. The note's clock and aim follow the shift, so it stays in time with its flames. Details in
+[DESIGN.md](DESIGN.md), "Doppler and the close-range rumble".
+
 - **Other sound mods.** Check that the shift reaches the speaker with Sound Physics loaded, which takes over walls and rooms
   ("Walls and echo removed").
 - **Budget.** One multiplier for each voice. Measured on the sound bench, within the 4% sound-thread budget.
@@ -1813,6 +1843,10 @@ smoothing (a single-tick jump moves the pitch by no more than its limit).
 - **Several engines do not add up.** The strongest one near the player counts, so a hall of engines shakes no more than its
   biggest.
 - **Accessibility.** It is scaled by vanilla's Distortion Effects slider (at 0 there is none) and has a client setting to turn it
+**Built 2026-11-29, not seen in game**, as below: at most 0.12 degrees of roll (and 0.4 of that in pitch), full within 1.5 blocks
+and gone by 6, the client setting `effects.cameraRumble`. Every crankshaft of an engine reports how near the player is, so a long
+engine is felt along its whole length. The figures are first guesses for the author to tune by eye.
+
   off.
 - **Client-side only.** No rating, sim number or saved key. It never moves the player's aim in a way that matters. Worked out once
   a client tick from the engines the effects code already tracks, with no new scan of the world.

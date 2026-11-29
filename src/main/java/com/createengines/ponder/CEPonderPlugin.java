@@ -22,9 +22,11 @@ public class CEPonderPlugin implements PonderPlugin {
 	public void registerScenes(PonderSceneRegistrationHelper<ResourceLocation> helper) {
 		PonderSceneRegistrationHelper<ItemProviderEntry<?, ?>> scenes = helper.withKeyFunction(RegistryEntry::getId);
 
-		scenes.forComponents(CEBlocks.CRANKSHAFT, CEBlocks.CRANK_THROW)
+		scenes.forComponents(CEBlocks.CRANKSHAFT, CEBlocks.CRANK_THROW, com.createengines.registry.CECrankBlocks.LIGHT_CRANK_THROW,
+				com.createengines.registry.CECrankBlocks.HEAVY_CRANK_THROW)
 			.addStoryBoard("crankshaft", CrankScenes::crankshaft);
-		scenes.forComponents(CEBlocks.CRANKSHAFT, CEBlocks.CRANK_THROW)
+		scenes.forComponents(CEBlocks.CRANKSHAFT, CEBlocks.CRANK_THROW, com.createengines.registry.CECrankBlocks.LIGHT_CRANK_THROW,
+				com.createengines.registry.CECrankBlocks.HEAVY_CRANK_THROW)
 			.addStoryBoard("coupled_cranks", DrivelineScenes::coupledCranks);
 		// The injector's own page is about metering it; it is registered ahead of the cylinder scene so it comes first
 		scenes.forComponents(CEItems.FUEL_INJECTOR)
@@ -55,7 +57,8 @@ public class CEPonderPlugin implements PonderPlugin {
 				CEItems.PRECISION_INJECTOR)
 			.addStoryBoard("precision_parts", ToolScenes::precisionParts);
 		scenes.forComponents(CEItems.HIGH_COMPRESSION_PISTON, CEItems.LOW_COMPRESSION_PISTON, CEItems.PISTON_RING,
-				CEItems.HIGH_COMPRESSION_ROTOR, CEItems.LOW_COMPRESSION_ROTOR, CEItems.FORGED_PISTON, CEItems.ROTOR)
+				CEItems.HIGH_COMPRESSION_ROTOR, CEItems.LOW_COMPRESSION_ROTOR, CEItems.LIGHTWEIGHT_ROTOR, CEItems.PRECISION_ROTOR,
+				CEItems.FORGED_PISTON, CEItems.ROTOR)
 			.addStoryBoard("precision_parts", PistonScenes::compressionAndRings);
 		scenes.forComponents(CEBlocks.CYLINDER_HEAD)
 			.addStoryBoard("mixture", AirFuelScenes::mixture);

@@ -110,7 +110,32 @@ final class CompatRigs {
 		return clashes.isEmpty() ? null : String.join(", ", clashes);
 	}
 
+	/** Two patterns of one size where every square of theirs takes what ours puts there, as laid or mirrored. */
+	private static boolean samePattern(ShapedRecipe ours, ShapedRecipe theirs) {
+		int width = ours.getWidth();
+		int height = ours.getHeight();
+		if (width != theirs.getWidth() || height != theirs.getHeight())
+			return false;
+		for (boolean mirrored : new boolean[] {false, true}) {
+			boolean same = true;
+			for (int row = 0; row < height && same; row++)
+				for (int column = 0; column < width && same; column++) {
+					Ingredient wanted = ours.getIngredients()
+						.get(row * width + column);
+					Ingredient there = theirs.getIngredients()
+						.get(row * width + (mirrored ? width - 1 - column : column));
+					same = wanted.isEmpty() ? there.isEmpty() : !there.isEmpty() && there.test(first(wanted));
+				}
+			if (same)
+				return true;
+		}
+		return false;
+	}
+
 	private static boolean clash(ServerLevel level, RecipeHolder<?> ours, RecipeHolder<?> theirs) {
+		// Patterns are compared square by square: Create's mechanical crafting is bigger than a crafting grid
+		if (ours.value() instanceof ShapedRecipe shaped && theirs.value() instanceof ShapedRecipe other)
+			return samePattern(shaped, other);
 		if (ours.value() instanceof CraftingRecipe crafting && theirs.value() instanceof CraftingRecipe other) {
 			List<ItemStack> grid = new ArrayList<>();
 			for (Ingredient ingredient : crafting.getIngredients())
@@ -132,16 +157,17 @@ final class CompatRigs {
 					.size() != other.getFluidIngredients()
 						.size())
 				return false;
+			// Each ingredient of ours uses up one of theirs, so a recipe of nine of one thing needs nine
 			List<Ingredient> items = new ArrayList<>(other.getIngredients());
 			for (Ingredient wanted : processing.getIngredients()) {
 				ItemStack stack = first(wanted);
-				if (!items.removeIf(ingredient -> ingredient.test(stack)))
+				if (!takeOne(items, ingredient -> ingredient.test(stack)))
 					return false;
 			}
 			List<SizedFluidIngredient> fluids = new ArrayList<>(other.getFluidIngredients());
 			for (SizedFluidIngredient wanted : processing.getFluidIngredients()) {
 				FluidStack[] stacks = wanted.getFluids();
-				if (stacks.length == 0 || !fluids.removeIf(ingredient -> ingredient.ingredient()
+				if (stacks.length == 0 || !takeOne(fluids, ingredient -> ingredient.ingredient()
 					.test(stacks[0])))
 					return false;
 			}
@@ -149,6 +175,16 @@ final class CompatRigs {
 				.isEmpty() || !processing.getFluidIngredients()
 					.isEmpty();
 		}
+		return false;
+	}
+
+	/** Removes the first of {@code from} that matches, and says whether one did. */
+	private static <T> boolean takeOne(List<T> from, java.util.function.Predicate<T> matches) {
+		for (int i = 0; i < from.size(); i++)
+			if (matches.test(from.get(i))) {
+				from.remove(i);
+				return true;
+			}
 		return false;
 	}
 

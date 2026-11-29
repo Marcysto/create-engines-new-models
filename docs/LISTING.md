@@ -216,6 +216,7 @@ A score covers only the checks listed there, not every way of playing the two to
 | Pollution of the Realms | ![Pollution of the Realms 9.1.14.0](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FR-unic%2Fcreate-engines%2Fbadges%2Fcompat%2Fpollution-9.1.14.0.json) |
 | Create: The Factory Must Grow | ![TFMG 1.3.3a](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FR-unic%2Fcreate-engines%2Fbadges%2Fcompat%2Ftfmg-1.3.3a.json) |
 | Create: Petrochem | ![Petrochem 1.3.3](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FR-unic%2Fcreate-engines%2Fbadges%2Fcompat%2Fpetrochem-1.3.3.json) |
+| Create: Pocket Sized | ![Pocket Sized 0.32.0](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FR-unic%2Fcreate-engines%2Fbadges%2Fcompat%2Fpocket-0.32.0.json) |
 | Create Crafts & Additions | ![Crafts & Additions 1.6.0](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FR-unic%2Fcreate-engines%2Fbadges%2Fcompat%2Fcreateaddition-1.6.0.json) |
 | Create: Diesel Generators | ![Diesel Generators 1.3.16](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FR-unic%2Fcreate-engines%2Fbadges%2Fcompat%2Fcreatedieselgenerators-1.3.16.json) |
 | Create Ultimate Factory | ![Ultimate Factory 2.2.4](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FR-unic%2Fcreate-engines%2Fbadges%2Fcompat%2Ffactory-2.2.4.json) |
@@ -259,6 +260,10 @@ that changes how an existing engine behaves says so in its changelog. More on
 
 Not released yet.
 
+- Fix, **moving an engine no longer copies its parts**: when a Create contraption or an Aeronautics (Sable) structure took an
+  engine, its pistons, rods, rings, injectors, plugs, ignition coils, rotors and casing plates also dropped as items, while the
+  moved engine kept them. A Sable structure also spilled a head's gasket, a sump's oil filter, a soot trap's soot, a framed
+  blueprint and a refining column's catalyst the same way. A moved block now drops nothing; breaking one drops what it did before.
 - Changed behaviour, **batteries take Forge Energy**: another mod's generator or cable can now charge a battery, 200 FE to the
   spark, into whatever room its bank has, a reserve battery first. Before, a battery only gave energy. A bank that a turning
   Alternator charges takes nothing from a wire until the Alternator stops, so nothing charges twice, and an Alternator pushes
@@ -282,6 +287,12 @@ Not released yet.
   engine made of an addon's sources read Coasting while running itself, and one with no cylinders at all read as failing to
   be built.
 - New example addon, `examples/opposed-piston-addon`: an opposed-piston two-stroke diesel between two geared crankshafts.
+- New, **Lightweight Crank Throw** (a Crank Throw on a Mechanical Saw) and **Heavy-Duty Crank Throw** (a block of iron deployed
+  on one), each best at something. The lightweight one has half the inertia and less friction on each cylinder, so it picks up
+  speed soonest and makes about 3% more stress on a short engine that already runs smooth, but counts as one and a half
+  throws towards torsional flex (free up to 5 on a line) and runs a long rough one worse. The heavy-duty one has twice the
+  inertia, counts as half (free up to 16) and has more friction: it is best for one or two cylinders on a slow network and
+  for very long lines, and slow to rev. The Crank Throw is unchanged and stays ahead on a line of six to eight throws.
 - Changed behaviour, **breathing**: an engine now needs far fewer intake and exhaust openings. One opening for four heads
   breathes at about 99 percent (was 44), so a V8 with two of each makes virtually what one with eight of each does. One
   opening per head is 100 percent (was 90), one for two heads 99.99 (was 67), one for eight 90 (was 25). Openings that
@@ -324,6 +335,13 @@ Not released yet.
   8% more and low about 11% less. A rotor's charge runs too cool to light early on its own, so these two carry their boost trade
   directly on fuels that light early sooner than ethanol: with a blower, high makes about 4 to 6% less than a stock rotor and low
   about 5 to 9% more. High shows its loss as pre-ignition in the goggles. The stock rotor is unchanged.
+- New, **Lightweight Rotor** (a brass sheet deployed on a Rotor) and **Precision Rotor** (a Rotor, a precision mechanism and two
+  brass sheets). Both have 30% less inertia; the precision one also has 20% less standing drag and 30% less of the drag that grows
+  with speed. On one rotor with a precision injector on the Dynamometer, the precision rotor makes about 17% more peak power and
+  the lightweight one the same as stock. Unloaded from 96 to 192 RPM they take about 11% and 19% less time.
+- Every rotor but the stock one gives a turbo and an Exhaust Heat Exchanger 15% more from its exhaust, without heating the engine
+  more. This includes the compression rotors above. In the same measurement a turbo held at 256 RPM reaches about 14% more boost
+  with a lightweight or precision rotor.
 - New, **Piston Rings** (an iron sheet with a zinc nugget deployed on it): right-click a fitted piston with up to three. Each adds
   about 1.3% power, about 4% with all three. They work with the wear mode off and never wear. With the rod out, sneak with an empty
   hand to take them off one at a time; they come out with a seized piston, drop when the cylinder is broken and are destroyed with the
@@ -438,6 +456,16 @@ Not released yet.
   mattered most with many large engines in earshot. They sound the same.
 - Faster: **the Alternator costs a server less**. A running one no longer builds new lists of its batteries or asks each
   neighbour for its energy storage anew every tick, and an engine's fuel and oil galleries look each head up once. They work
+- Sound, **Doppler**: an engine's note, with its bangs and blower whine, and the turbo, supercharger, bearing and intake
+  loops rise in pitch while the engine and you close on each other and fall while you part, so an Aeronautics craft flying
+  past rises and then drops. It goes by how fast the distance between the two changes, so riding the craft whose engine it
+  is, you hear no shift. Under 3 blocks a second (a walk) nothing changes, a teleport is ignored, and the shift is at most a
+  fifth either way. A shifted note stays in time with its engine. Engines heard only in the shared voice of a big room of
+  engines, and one-off sounds such as failures, are not shifted.
+- Effects, **a very subtle rumble**: standing within a few blocks of a big, slow engine under load, the view shakes very
+  slightly (a tenth of a degree or so at the most). A diesel is felt most, an engine of two cylinders or one past 1000 RPM
+  not at all, and several engines shake no more than the strongest. Vanilla's Distortion Effects slider scales it (at 0
+  there is none), and a new client setting, `effects.cameraRumble` (on by default), turns it off.
   as before.
 - No ID or saved data key was removed or renamed, but **existing builds do not all behave as before**: see the lines above on
   breathing, batteries and the Alternator, plant oil, wear and RPM limits, `power.rpmScale`, the server config's new sections,

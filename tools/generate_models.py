@@ -11,7 +11,7 @@ The models are drawn by the modules in tools/models/, one per subject.
 
 from models.airflow import air_intake, exhaust_outlet, framed_blueprint, maker_plate, pipes, rain_cap
 from models.casing import engine_casing
-from models.crank import cam_lobe, camshaft, crank_throw, crankshaft
+from models.crank import cam_lobe, camshaft, crank_throws, crankshaft
 from models.cylinder import cylinder, rod
 from models.electric import alternator, battery, starter
 from models.fittings import air_filter, black_box, dyno, intercooler, jerry_can, muffler, soot, soot_trap
@@ -40,7 +40,7 @@ def main():
     bank_builder()
     headphones()
     crankshaft()
-    crank_throw()
+    crank_throws()
     camshaft()
     cam_lobe()
     cylinder()

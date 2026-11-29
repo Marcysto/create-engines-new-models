@@ -40,7 +40,7 @@ public class SootTrapBlock extends ExhaustCanisterBlock implements IBE<SootTrapB
 
 	@Override
 	protected void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean movedByPiston) {
-		if (!level.isClientSide && !state.is(newState.getBlock())
+		if (!level.isClientSide && !movedByPiston && !state.is(newState.getBlock())
 			&& level.getBlockEntity(pos) instanceof SootTrapBlockEntity trap)
 			trap.dropContents();
 		super.onRemove(state, level, pos, newState, movedByPiston);

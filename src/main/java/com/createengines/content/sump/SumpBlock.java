@@ -133,7 +133,7 @@ public class SumpBlock extends Block implements IWrenchable, IBE<SumpBlockEntity
 
 	@Override
 	protected void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean movedByPiston) {
-		if (!level.isClientSide && !state.is(newState.getBlock())
+		if (!level.isClientSide && !movedByPiston && !state.is(newState.getBlock())
 			&& level.getBlockEntity(pos) instanceof SumpBlockEntity sump && sump.filtered())
 			Block.popResource(level, pos, CEItems.OIL_FILTER.asStack());
 		IBE.onRemove(state, level, pos, newState);

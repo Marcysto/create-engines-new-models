@@ -1,0 +1,10 @@
+{
+  "type": "create:cutting",
+  "ingredients": [
+    {"item": "create_engines:crank_throw"}
+  ],
+  "processing_time": 100,
+  "results": [
+    {"id": "create_engines:light_crank_throw"}
+  ]
+}

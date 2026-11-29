@@ -2,6 +2,7 @@ package com.createengines.content;
 
 import org.jetbrains.annotations.Nullable;
 
+import com.createengines.content.rotor.RotorMake;
 import com.simibubi.create.content.schematics.requirement.ItemRequirement;
 
 import com.tterrag.registrate.util.entry.ItemEntry;
@@ -27,7 +28,8 @@ import net.minecraft.world.level.block.state.properties.EnumProperty;
  * <p>
  * A slot can also take a precision version of its part. That fills the same property and sets a second one beside it,
  * so everything that asks only whether a piston or an injector is fitted needn't care which it is. A slot for a piston or
- * a rotor also takes high and low compression versions, which a third property tells apart.
+ * a rotor also takes high and low compression versions, which a third property tells apart. A rotor's slot takes a
+ * lightweight and a precision one too, told apart by one more.
  */
 public final class PartInstallation {
 
@@ -39,36 +41,45 @@ public final class PartInstallation {
 	 */
 	public record Slot(BooleanProperty property, ItemEntry<Item> item, @Nullable BooleanProperty grade,
 					   @Nullable ItemEntry<Item> gradeItem, @Nullable BooleanProperty requires, @Nullable String needs,
-					   @Nullable Compressions compressions) {
+					   @Nullable Compressions compressions, @Nullable Makes makes) {
 
 		public Slot(BooleanProperty property, ItemEntry<Item> item) {
-			this(property, item, null, null, null, null, null);
+			this(property, item, null, null, null, null, null, null);
 		}
 
 		public Slot(BooleanProperty property, ItemEntry<Item> item, @Nullable BooleanProperty grade,
 					@Nullable ItemEntry<Item> gradeItem) {
-			this(property, item, grade, gradeItem, null, null, null);
+			this(property, item, grade, gradeItem, null, null, null, null);
 		}
 
 		/** A part that only fits where {@code requires} is already fitted (an injector assist on a head with an injector). */
 		public Slot(BooleanProperty property, ItemEntry<Item> item, BooleanProperty requires) {
-			this(property, item, null, null, requires, "needs_injector", null);
+			this(property, item, null, null, requires, "needs_injector", null, null);
 		}
 
 		/** The same, saying {@code needs} (a lang key under {@code create_engines.part.}) when the part it sits on is missing. */
 		public Slot(BooleanProperty property, ItemEntry<Item> item, BooleanProperty requires, String needs) {
-			this(property, item, null, null, requires, needs, null);
+			this(property, item, null, null, requires, needs, null, null);
 		}
 
 		/** This slot, also taking a high and a low compression version of its part; they count as the precision grade, if there is one. */
 		public Slot withCompressions(EnumProperty<PartCompression> which, ItemEntry<Item> high, ItemEntry<Item> low) {
-			return new Slot(property, item, grade, gradeItem, requires, needs, new Compressions(which, high, low));
+			return new Slot(property, item, grade, gradeItem, requires, needs, new Compressions(which, high, low), makes);
+		}
+
+		/** This slot, also taking a lightweight and a precision version of its rotor. */
+		public Slot withMakes(EnumProperty<RotorMake> which, ItemEntry<Item> lightweight, ItemEntry<Item> precision) {
+			return new Slot(property, item, grade, gradeItem, requires, needs, compressions,
+				new Makes(which, lightweight, precision));
 		}
 
 		/** The item that comes out of this slot as it stands in {@code state}. */
 		public ItemStack fitted(BlockState state) {
 			if (compressions != null && state.getValue(compressions.property()) != PartCompression.STANDARD)
 				return compressions.item(state.getValue(compressions.property()))
+					.asStack();
+			if (makes != null && state.getValue(makes.property()) != RotorMake.STANDARD)
+				return makes.item(state.getValue(makes.property()))
 					.asStack();
 			return grade != null && state.getValue(grade) ? gradeItem.asStack() : item.asStack();
 		}
@@ -78,6 +89,8 @@ public final class PartInstallation {
 			BlockState next = state.setValue(property, false);
 			if (grade != null)
 				next = next.setValue(grade, false);
+			if (makes != null)
+				next = next.setValue(makes.property(), RotorMake.STANDARD);
 			return compressions == null ? next : next.setValue(compressions.property(), PartCompression.STANDARD);
 		}
 
@@ -88,6 +101,12 @@ public final class PartInstallation {
 			if (gradeItem != null && gradeItem.isIn(stack))
 				return state.setValue(property, true)
 					.setValue(grade, true);
+			if (makes != null)
+				for (RotorMake make : new RotorMake[] {RotorMake.LIGHTWEIGHT, RotorMake.PRECISION})
+					if (makes.item(make)
+						.isIn(stack))
+						return state.setValue(property, true)
+							.setValue(makes.property(), make);
 			if (compressions == null)
 				return null;
 			for (PartCompression compression : new PartCompression[] {PartCompression.HIGH, PartCompression.LOW})
@@ -105,6 +124,13 @@ public final class PartInstallation {
 	public record Compressions(EnumProperty<PartCompression> property, ItemEntry<Item> high, ItemEntry<Item> low) {
 		ItemEntry<Item> item(PartCompression compression) {
 			return compression == PartCompression.HIGH ? high : low;
+		}
+	}
+
+	/** The lightweight and precision versions of a rotor slot's part, and the property that says which is in. */
+	public record Makes(EnumProperty<RotorMake> property, ItemEntry<Item> lightweight, ItemEntry<Item> precision) {
+		ItemEntry<Item> item(RotorMake make) {
+			return make == RotorMake.LIGHTWEIGHT ? lightweight : precision;
 		}
 	}
 
@@ -183,13 +209,15 @@ public final class PartInstallation {
 		return needed;
 	}
 
-	public static void dropParts(BlockState state, Level level, BlockPos pos, BlockState newState, Slot... slots) {
-		dropParts(state, level, pos, newState, Dresser.NONE, slots);
+	public static void dropParts(BlockState state, Level level, BlockPos pos, BlockState newState, boolean moved, Slot... slots) {
+		dropParts(state, level, pos, newState, moved, Dresser.NONE, slots);
 	}
 
 	/** As above, with the parts that drop carrying the wear {@code dresser} gives them. */
-	public static void dropParts(BlockState state, Level level, BlockPos pos, BlockState newState, Dresser dresser, Slot... slots) {
-		if (level.isClientSide || state.is(newState.getBlock()))
+	public static void dropParts(BlockState state, Level level, BlockPos pos, BlockState newState, boolean moved, Dresser dresser,
+		Slot... slots) {
+		// A moved block (a contraption, a moving structure) takes its parts with it: dropping them too would copy them
+		if (level.isClientSide || moved || state.is(newState.getBlock()))
 			return;
 		for (Slot slot : slots)
 			if (state.getValue(slot.property()))
