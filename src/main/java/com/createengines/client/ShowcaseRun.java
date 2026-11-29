@@ -130,7 +130,7 @@ public final class ShowcaseRun {
 	}
 
 	public static void register() {
-		if (!Boolean.getBoolean(PROPERTY))
+		if (!Boolean.getBoolean(PROPERTY) || ShowcaseRunTutorial.takesOver())
 			return;
 		CreateEngines.LOGGER.info("Showcase run enabled");
 		NeoForge.EVENT_BUS.addListener(ShowcaseRun::onClientTick);

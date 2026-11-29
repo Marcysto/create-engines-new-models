@@ -235,17 +235,20 @@ def sync():
         sys.exit(f"robocopy failed ({result.returncode})")
 
 
-def record(ffmpeg, raw, sound_path, task, run_dir, extra=()):
-    """Plays the game and records it; returns how many seconds into the picture and into the sound the first shot began."""
+def record(ffmpeg, raw, sound_path, task, run_dir, extra=(), name="trailer", config=None):
+    """Plays the game and records it; returns how many seconds into the picture and into the sound the first shot began.
+
+    name is the showcase set to run, which names the lines the game logs and the shot list it writes (tools/tutorial uses
+    this too); config writes the game folder's config for it (the trailer's by default)."""
     if task != "runShowcaseShaders":
         # The game without shaders keeps its own options; give it the trailer's (sound on, music off, a short render distance)
         options = PRIVATE / run_dir / "options.txt"
         options.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy(HERE / "options.txt", options)
     (PRIVATE / run_dir / "trailer_sync.json").unlink(missing_ok=True)
-    trailer_config(run_dir)
+    (config or trailer_config)(run_dir)
     encoder = encoder_args(ffmpeg)  # probed now: doing it after the game's ready line would make the picture start late
-    game = subprocess.Popen([str(PRIVATE / "gradlew.bat"), task, "-PshowcaseSet=trailer", *extra, "--offline", "--console=plain"],
+    game = subprocess.Popen([str(PRIVATE / "gradlew.bat"), task, f"-PshowcaseSet={name}", *extra, "--offline", "--console=plain"],
                             cwd=PRIVATE, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, encoding="utf-8",
                             errors="replace")
     video = None
@@ -255,7 +258,7 @@ def record(ffmpeg, raw, sound_path, task, run_dir, extra=()):
     tail = collections.deque(maxlen=40)
     for line in game.stdout:
         tail.append(line.rstrip())
-        if "Showcase trailer ready" in line and video is None:
+        if f"Showcase {name} ready" in line and video is None:
             raw.parent.mkdir(parents=True, exist_ok=True)
             video = subprocess.Popen(
                 [ffmpeg, "-y", "-hide_banner", "-f", "gdigrab", "-framerate", "60", "-draw_mouse", "0", "-i", "desktop",
@@ -269,17 +272,17 @@ def record(ffmpeg, raw, sound_path, task, run_dir, extra=()):
                         video_started[0] = time.time()
             threading.Thread(target=watch, daemon=True).start()
             print("recording started")
-        if "after the trailer" in line and video is not None and not ended:
+        if f"after the {name}" in line and video is not None and not ended:
             ended = True
             time.sleep(1.5)
             video.stdin.write("q")
             video.stdin.flush()
-        if "Showcase trailer" in line or "Showcase screenshot" in line:
+        if f"Showcase {name}" in line or "Showcase screenshot" in line:
             print(line.rstrip())
     game.wait()
     if video is None:
         print(chr(10).join(tail))
-        sys.exit("the game never reached the trailer; the end of Gradle's output is above, the game's own log is in "
+        sys.exit(f"the game never reached the {name}; the end of Gradle's output is above, the game's own log is in "
                  + str(PRIVATE / run_dir / "logs"))
     if not ended:
         video.stdin.write("q")
@@ -289,8 +292,8 @@ def record(ffmpeg, raw, sound_path, task, run_dir, extra=()):
     if not ended:
         sys.exit("the game closed before the tour ended (closed by hand, or it crashed): nothing was cut from the partial take. "
                  "The game's log is in " + str(PRIVATE / run_dir / "logs"))
-    shots = json.loads((PRIVATE / run_dir / "trailer_shots.json").read_text(encoding="utf-8"))
-    shutil.copy(PRIVATE / run_dir / "trailer_shots.json", raw.parent / "trailer_shots.json")
+    shots = json.loads((PRIVATE / run_dir / f"{name}_shots.json").read_text(encoding="utf-8"))
+    shutil.copy(PRIVATE / run_dir / f"{name}_shots.json", raw.parent / f"{name}_shots.json")
     first_shot = shots["startEpochMs"] / 1000.0
     picture = first_shot - (video_started[0] or time.time())
     measured_picture, measured_sound = measured_offsets(ffmpeg, raw, sound_path, PRIVATE / run_dir / "trailer_sync.json",

@@ -1,0 +1,124 @@
+package com.createengines.gametest;
+
+import com.createengines.registry.CECasingBlocks;
+import com.simibubi.create.content.kinetics.crank.HandCrankBlockEntity;
+
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.Vec3;
+import net.minecraft.util.Mth;
+
+/**
+ * Plays the steps of {@link TutorialSteps} with a real player: the item goes in their hand, they stand where the step says
+ * and look at its aim, and the game's own right click does the rest. The tutorial video ({@code client/ShowcaseRunTutorial})
+ * and the GameTest that proves the tutorial still works play the same steps through here, so what the video shows is what
+ * the mod does.
+ */
+public final class TutorialScript {
+
+	private TutorialScript() {
+	}
+
+	/** Ticks into a step at which its click or break happens: long enough to see what is about to be done. */
+	public static final int ACT_AT = 28;
+	/** Ticks at the start and end of a cranking step in which the crank is left alone. */
+	public static final int CRANK_LEAD = 20;
+	public static final int CRANK_TAIL = 20;
+
+	public enum Kind {
+		/** Right click: a block placed, a part fitted, a fluid poured, a tool used. */
+		USE,
+		/** The same with sneak held, which places a pump facing the way the player looks. */
+		SNEAK_USE,
+		/** The block is broken. */
+		BREAK,
+		/** A hand crank held down for most of the step. */
+		CRANK,
+		/** The same with sneak held, which turns the crank the other way. */
+		CRANK_BACK,
+		/** Nothing is touched: the player looks. */
+		LOOK
+	}
+
+	/** Returns null when the world is as the step should have left it, otherwise what is wrong. */
+	@FunctionalInterface
+	public interface Check {
+		String check(ServerLevel level, BlockPos origin);
+	}
+
+	public record Step(String name, Kind kind, java.util.function.Supplier<ItemStack> item, BlockPos pos, Direction face,
+		Vec3 aim, Vec3 eye, double seconds, boolean goggles, Check check) {
+
+		public int ticks() {
+			return (int) Math.round(seconds * 20);
+		}
+	}
+
+	/** What stands on the pad before the first step: the leg the crankshaft is started on. */
+	public static void prepare(ServerLevel level, BlockPos origin) {
+		for (int y = 0; y <= TutorialSteps.STAND.getY(); y++)
+			level.setBlock(origin.offset(TutorialSteps.STAND.getX(), y, TutorialSteps.STAND.getZ()),
+				CECasingBlocks.ENGINE_CASING.getDefaultState(), Block.UPDATE_ALL);
+	}
+
+	/** The player's yaw and pitch from the step's eye to its aim. */
+	public static float[] look(Vec3 eye, Vec3 aim) {
+		Vec3 to = aim.subtract(eye);
+		float yaw = (float) (Mth.atan2(to.z, to.x) * Mth.RAD_TO_DEG) - 90;
+		float pitch = (float) -(Mth.atan2(to.y, Math.hypot(to.x, to.z)) * Mth.RAD_TO_DEG);
+		return new float[] { yaw, pitch };
+	}
+
+	/** Stands the player where the step looks from, with its item in their main hand. */
+	public static void ready(ServerPlayer player, BlockPos origin, Step step) {
+		Vec3 eye = step.eye()
+			.add(Vec3.atLowerCornerOf(origin));
+		float[] look = look(step.eye(), step.aim());
+		player.setShiftKeyDown(step.kind() == Kind.SNEAK_USE || step.kind() == Kind.CRANK_BACK);
+		player.moveTo(eye.x, eye.y - player.getEyeHeight(), eye.z, look[0], look[1]);
+		player.setYHeadRot(look[0]);
+		player.setItemInHand(InteractionHand.MAIN_HAND, step.item()
+			.get());
+	}
+
+	/**
+	 * Plays tick {@code tick} (0 to {@code step.ticks() - 1}) of a step. Returns whether the step's click or break happened on
+	 * this tick, for the client to swing the arm.
+	 */
+	public static boolean tick(ServerLevel level, ServerPlayer player, BlockPos origin, Step step, int tick) {
+		if (tick == 0)
+			ready(player, origin, step);
+		BlockPos at = origin.offset(step.pos());
+		switch (step.kind()) {
+			case USE:
+			case SNEAK_USE:
+				if (tick != ACT_AT)
+					return false;
+				ready(player, origin, step);
+				ItemStack held = player.getItemInHand(InteractionHand.MAIN_HAND);
+				player.gameMode.useItemOn(player, level, held, InteractionHand.MAIN_HAND, new BlockHitResult(step.aim()
+					.add(Vec3.atLowerCornerOf(origin)), step.face(), at, false));
+				return true;
+			case BREAK:
+				if (tick != ACT_AT)
+					return false;
+				level.destroyBlock(at, false, player);
+				return true;
+			case CRANK:
+			case CRANK_BACK:
+				if (tick < CRANK_LEAD || tick >= step.ticks() - CRANK_TAIL)
+					return false;
+				if (level.getBlockEntity(at) instanceof HandCrankBlockEntity crank)
+					crank.turn(step.kind() == Kind.CRANK_BACK);
+				return tick % 6 == 0;
+			default:
+				return false;
+		}
+	}
+}
