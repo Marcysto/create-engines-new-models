@@ -38,7 +38,7 @@ question, not an obstacle ([CLAUDE.md](../CLAUDE.md)).
 | 2.3 | Wear and Tear | **The opt-in wear mode and nothing else** (author, 2026-11-24): pistons, rods, gaskets (stock and three tiers), rotary apex seals and batteries wear, precision parts wear slower, a rod can be thrown (a flag, a misfire, a broken head, with spectacle) and a gasket can blow, light wear is repaired by an automatable, durable Service Kit and the rest by replacing the part, worn parts keep their wear as items, and the Black Box and Display Link report each part and a total; off by default, nothing runs with it off, and gaskets and seals are not required with it off | Medium to large |
 | 2.4 | Running Hot | **Temperature in degrees, overheating you can reach** (a soft power loss in both modes, an exception the author approved on 2026-11-25), heat that follows work, **the Radiator** (closed loop, sheds more with a fan or on a moving contraption), and **the wear overhaul, part 2** (heat drives wear and failures, rod wear from load, plug and turbo wear wired, gasket recipes) (author, 2026-11-25), **a full sound rework** (each engine's note built from its banks, exhausts, cylinder size, cam and fuel instead of one shared firing sound; client-side only, and bearable with many engines running in a build) (author, 2026-11-25), and **splitting the giant source files**, with no behaviour change (author, 2026-11-26) | Large |
 | 2.5 | Open Garage (was 2.4 until 2026-11-25) | Reach: a new API minor (**fuel supply, a shared combustion model and animation for addon engines**, author, 2026-11-26), energy and probe mods, the next Create, a second example addon; **Create: Petrochem and Create: Pocket Sized support** (author, 2026-11-27; planned); **piston rings**, **polluted intake air**, **high- and low-compression piston variants**, **rotor variants (a precision rotor among them) with an exhaust niche**, (author, 2026-11-23), a **W layout for the Bank Builder** (author, 2026-11-24), **light, standard and heavy-duty crank types** (author, 2026-11-27; proposed), then **look, sound and performance** only where the 2.0.x pass found something (all of it was 2.3 until the author moved it, 2026-11-24; its sound went to 2.4's sound rework, 2026-11-25); **displacement noise in the engine note** (author, 2026-11-27; a first version is in); **a texture rework, with some new models, so the mod looks like part of Create** (author, 2026-11-25, from player complaints; moved from 2.4 on 2026-11-26); **Doppler on moving engines** and **a very subtle close-range rumble** (author, 2026-11-29; planned) | Medium to large |
-| 2.6 | Nitrous | **Nitrous oxide**: a liquid, a vaporiser and a gas in the intake manifolds (author, 2026-11-23; moved from 2.5 on 2026-11-28); a **compression brake** that lets an engine hold a network back, and **intake air from the biome** as an option, off by default (author, 2026-11-29); nothing built | Medium to large |
+| 2.6 | Nitrous | **Nitrous oxide**: a liquid, a vaporiser and a gas in the intake manifolds (author, 2026-11-23; moved from 2.5 on 2026-11-28); a **compression brake** that lets an engine hold a network back, and **intake air from the biome** as an option, off by default (author, 2026-11-29); a **Create: Power Grid test row** (author, 2026-11-29); nothing built | Medium to large |
 | 3.0 | Clean Slate | The second breaking cleanup: drop 1.x migrations, regenerate baselines, API 2.0 | Large |
 
 **Shipped so far (tags):** 2.0.0 (2026-11-21), 2.0.1 and 2.0.2 (2026-11-22), 2.1.0 (2026-11-23), 2.2.0 (2026-11-24), 2.3.0 (2026-11-25) and 2.4.0 (2026-11-27). 2.5 is in progress and
@@ -1926,7 +1926,8 @@ output stud, and its outline loses the lugs with them.
 
 The author moved nitrous oxide here from 2.5 on 2026-11-28. On 2026-11-29 the author picked two more ideas from a list of new
 ones, and they are placed here: the **compression brake** and **intake air from the biome**. Two others from the same list are
-written down without a place (see "Written down, not placed" after this release).
+written down without a place (see "Written down, not placed" after this release). The same day the author also placed a
+**Create: Power Grid test row** here.
 
 ### Nitrous oxide: a liquid, a vaporiser and a gas in the intake (author, 2026-11-23; proposed)
 
@@ -2048,6 +2049,49 @@ in a snowy biome takes longer to warm up. The proposal: no, only the air charge 
 option off, rising in the cold and falling in the heat, bounded and finite for any temperature a mod could give), a
 `ConfigMatrixTest` row, GameTests (the same engine in a snowy and a desert biome with the option on; identical with it off;
 in the Nether), and `pitest`.
+
+### A Create: Power Grid test row (author, 2026-11-29; planned)
+
+**Placed here by the author on 2026-11-29.** More than one comment on the 2.2.0 trailers asked for it, and one of them had
+7 likes. What follows was read from Modrinth and the mod's source on that date. Nothing was loaded or run with it. It is called
+supported only once its row in [COMPAT.md](COMPAT.md) is green.
+
+**[Create: Power Grid](https://modrinth.com/mod/power-grid)** (`powergrid`, 0.6.2 of 2026-09-14, NeoForge 1.21.1, Apache-2.0,
+[source](https://github.com/patryk3211/PowerGrid), branch `architectury-1.21.1/dev`). The Modrinth slug `create-power-grid` is
+a modpack, not this mod.
+
+- **What its mod file requires:** Create (built against 6.0.10-280; the range in the file is a bare version, and whether
+  NeoForge reads it as a minimum was not checked) and Architectury API (13.0.8 at build). NeoForge `[21,)`, built on 21.1.231.
+  This build is on 21.1.228, so check first whether it loads here. If it does not, the row sets `neo_version` the way the
+  Petrochem row does. TFMG `[1.3.0,1.4.0)` and Sable `[2.0.3,)` are optional.
+- **How its electricity works:** a circuit of its own, worked out from voltage and current, not Forge Energy. Two blocks bridge
+  to Forge Energy. The **FE Inverter** takes FE on its facing side only and drives a voltage source on the circuit
+  (`febridge/FEInverterBlockEntity`). The **Device Connector** pushes FE out into the block it faces
+  (`deviceconnector/forge/FEBridgeEnergyStorage`). Its FE conversion settings (`forgeEnergyPerWatt`, `forgeEnergyPerVolt`) were
+  not read. It also has its own generator driven by rotation and an Electric Motor; to this mod those are ordinary Create
+  stress and need nothing.
+- **Expected to work with no code**, both ways through Forge Energy:
+  1. *Into its circuit:* an Alternator pushes FE into any neighbour that takes it, so one beside an FE Inverter's facing side
+     should feed the circuit. A Battery only offers FE to be drawn and pushes nothing, and the inverter only takes, so a battery
+     beside an inverter is expected to give nothing. Record that as it is, not as a fault.
+  2. *Out of its circuit:* a Device Connector facing a Battery should charge it through the FE input that is new in 2.5, into
+     the room the bank has, a reserve battery first.
+  3. *No loop:* an engine's Alternator into an inverter, its circuit to a Device Connector, and that connector back into the
+     same engine's battery. The bank takes no FE while the Alternator turns (`BatteryBlockEntity.feedByAlternator`), so nothing
+     charges twice. Check that energy never comes back larger than it went in.
+- **Work:** if the mod loads on this build, add a `runGameTestServerPowerGrid` row beside the energy row. Copy in its jar and
+  Architectury's, and add a GameTest class of its own that does nothing without the mod, the way `PollutionGameTests` does,
+  and fails unless the mod loaded. Its tests are the three cases above, each with the energy measured at both ends. The FE
+  Inverter can also go into the existing row's `create_engines.energySinks` list if that test can be told which side faces
+  it. Then one pass in a world: an engine's alternator running a Power Grid lamp or motor, and a Power Grid generator charging
+  a battery, with the goggles' FE figures checked against Power Grid's own readout. Check the log and recipes with both mods
+  loaded, and JEI or EMI.
+- **Claim:** the listing, README and COMPAT.md say nothing about Power Grid until the row is green. After that, say "tested with
+  0.6.2", which ways the energy flows, and the versions. Until then the answer to anyone who asks is the one already given:
+  batteries speak Forge Energy, so it should work, but it is untested.
+
+**Open for the author:** whether the row joins `compatMatrix` (and so the release gate) or stays outside it, like Petrochem,
+if it needs a newer NeoForge.
 
 ## Written down, not placed (author, 2026-11-29)
 
