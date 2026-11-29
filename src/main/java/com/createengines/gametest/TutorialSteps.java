@@ -52,7 +52,8 @@ public final class TutorialSteps {
 	public static final BlockPos PRIMARY = new BlockPos(1, 3, 2);
 	public static final BlockPos THROW = new BlockPos(2, 3, 2);
 	public static final BlockPos HEAD = new BlockPos(2, 5, 2);
-	public static final BlockPos TURBO = new BlockPos(2, 5, 3);
+	/** Where the exhaust and then the turbo sit: off the end of the head, so nothing stands over the cam lobe's rockers. */
+	public static final BlockPos TURBO = new BlockPos(1, 5, 2);
 	public static final BlockPos MAF = new BlockPos(2, 5, 1);
 	public static final BlockPos SUMP = new BlockPos(3, 3, 1);
 	public static final BlockPos HAND_CRANK = new BlockPos(1, 1, 2);
@@ -68,58 +69,58 @@ public final class TutorialSteps {
 	}
 
 	private static void engine(List<Step> steps) {
-		steps.add(look("intro", 5, v(-2.6, 6.2, 7.4), v(3.0, 3.6, 2.5), false, null));
+		steps.add(look("intro", 12, v(-2.6, 6.2, 7.4), v(3.0, 3.6, 2.5), false, null));
 
 		// The bottom end: the crankshaft, then what it turns
-		steps.add(place("crankshaft", CEBlocks.CRANKSHAFT::get, STAND, UP, v(3.5, 3.0, 2.5), v(1.0, 4.8, 4.2)));
-		steps.add(place("crank_throw", CEBlocks.CRANK_THROW::get, new BlockPos(3, 3, 2), WEST, v(3.0, 3.5, 2.5), v(0.4, 4.7, 4.2)));
-		steps.add(place("crank_end", CEBlocks.CRANKSHAFT::get, THROW, WEST, v(2.0, 3.5, 2.5), v(-0.6, 4.7, 4.2)));
-		steps.add(place("shaft", AllBlocks.SHAFT::get, new BlockPos(3, 3, 2), EAST, v(4.0, 3.5, 2.5), v(6.6, 4.7, 4.2)));
-		steps.add(place("cogwheel", AllBlocks.COGWHEEL::get, new BlockPos(4, 3, 2), EAST, v(5.0, 3.5, 2.5), v(7.6, 4.7, 4.2)));
-		steps.add(place("flywheel", CEBlocks.CAST_FLYWHEEL::get, new BlockPos(5, 3, 2), EAST, v(6.0, 3.5, 2.5), v(8.6, 4.9, 4.2)));
+		steps.add(place("crankshaft", CEBlocks.CRANKSHAFT::get, STAND, UP, v(3.5, 3.0, 2.5), v(1.0, 4.8, 4.2)).lasting(7));
+		steps.add(place("crank_throw", CEBlocks.CRANK_THROW::get, new BlockPos(3, 3, 2), WEST, v(3.0, 3.5, 2.5), v(0.4, 4.7, 4.2)).lasting(6));
+		steps.add(place("crank_end", CEBlocks.CRANKSHAFT::get, THROW, WEST, v(2.0, 3.5, 2.5), v(-0.6, 4.7, 4.2)).lasting(4.5));
+		steps.add(place("shaft", AllBlocks.SHAFT::get, new BlockPos(3, 3, 2), EAST, v(4.0, 3.5, 2.5), v(6.6, 4.7, 4.2)).lasting(4.5));
+		steps.add(place("cogwheel", AllBlocks.COGWHEEL::get, new BlockPos(4, 3, 2), EAST, v(5.0, 3.5, 2.5), v(7.6, 4.7, 4.2)).lasting(4.5));
+		steps.add(place("flywheel", CEBlocks.CAST_FLYWHEEL::get, new BlockPos(5, 3, 2), EAST, v(6.0, 3.5, 2.5), v(8.6, 4.9, 4.2)).lasting(8));
 
 		// The cylinder and its head
-		steps.add(place("cylinder", CEBlocks.CYLINDER::get, THROW, UP, v(2.15, 4.0, 2.2), v(0.3, 5.9, 4.8)));
+		steps.add(place("cylinder", CEBlocks.CYLINDER::get, THROW, UP, v(2.15, 4.0, 2.2), v(0.3, 5.9, 4.8)).lasting(6));
 		steps.add(use("rod", () -> CEItems.CONNECTING_ROD.asStack(), new BlockPos(2, 4, 2), SOUTH, v(2.5, 4.5, 3.0),
-			v(0.6, 5.6, 5.2), property(new BlockPos(2, 4, 2), CylinderBlock.HAS_ROD)));
+			v(0.6, 5.6, 5.2), property(new BlockPos(2, 4, 2), CylinderBlock.HAS_ROD)).lasting(4));
 		steps.add(use("piston", () -> CEItems.PISTON.asStack(), new BlockPos(2, 4, 2), SOUTH, v(2.5, 4.5, 3.0),
-			v(0.6, 5.6, 5.2), property(new BlockPos(2, 4, 2), CylinderBlock.HAS_PISTON)));
-		steps.add(place("head", CEBlocks.CYLINDER_HEAD::get, new BlockPos(2, 4, 2), UP, v(2.5, 5.0, 2.5), v(0.4, 6.9, 4.8)));
+			v(0.6, 5.6, 5.2), property(new BlockPos(2, 4, 2), CylinderBlock.HAS_PISTON)).lasting(3.5));
+		steps.add(place("head", CEBlocks.CYLINDER_HEAD::get, new BlockPos(2, 4, 2), UP, v(2.5, 5.0, 2.5), v(0.4, 6.9, 4.8)).lasting(3.5));
 		steps.add(use("injector", () -> CEItems.FUEL_INJECTOR.asStack(), HEAD, SOUTH, v(2.15, 5.18, 3.0), v(0.6, 6.4, 5.2),
-			property(HEAD, CylinderHeadBlock.HAS_INJECTOR)));
+			property(HEAD, CylinderHeadBlock.HAS_INJECTOR)).lasting(6));
 
 		// The camshaft beside the cylinder, geared to the crank by a large cogwheel on the small one
-		steps.add(place("cam_lobe", CEBlocks.CAM_LOBE::get, new BlockPos(2, 4, 2), SOUTH, v(2.5, 4.5, 3.0), v(-0.6, 5.7, 4.9)));
+		steps.add(place("cam_lobe", CEBlocks.CAM_LOBE::get, new BlockPos(2, 4, 2), SOUTH, v(2.5, 4.5, 3.0), v(-0.6, 5.7, 4.9)).lasting(7));
 		steps.add(place("camshaft", CEBlocks.CAMSHAFT::get, new BlockPos(2, 4, 3), EAST, v(3.0, 4.5, 3.5), v(5.6, 5.8, 6.0)));
 		steps.add(place("camshaft_2", CEBlocks.CAMSHAFT::get, new BlockPos(3, 4, 3), EAST, v(4.0, 4.5, 3.5), v(6.4, 5.8, 6.0)));
 		steps.add(place("large_cogwheel", AllBlocks.LARGE_COGWHEEL::get, new BlockPos(4, 4, 3), EAST, v(5.0, 4.5, 3.5),
-			v(7.4, 5.8, 6.0)));
+			v(7.4, 5.8, 6.0)).lasting(7.5));
 
 		// Breathing and oil
-		steps.add(place("air_intake", CEBlocks.AIR_INTAKE::get, HEAD, NORTH, v(2.15, 5.18, 2.0), v(0.5, 6.6, -0.8)));
-		steps.add(place("exhaust_outlet", CEBlocks.EXHAUST_OUTLET::get, HEAD, SOUTH, v(2.15, 5.18, 3.0), v(0.3, 6.8, 5.6)));
-		steps.add(place("sump", CEBlocks.SUMP::get, new BlockPos(3, 3, 2), NORTH, v(3.12, 3.32, 2.25), v(5.4, 4.8, -0.2)));
+		steps.add(place("air_intake", CEBlocks.AIR_INTAKE::get, HEAD, NORTH, v(2.15, 5.18, 2.0), v(0.5, 6.6, -0.8)).lasting(4.5));
+		steps.add(place("exhaust_outlet", CEBlocks.EXHAUST_OUTLET::get, HEAD, WEST, v(2.0, 5.18, 2.15), v(-0.6, 6.8, 0.3)).lasting(6.5));
+		steps.add(place("sump", CEBlocks.SUMP::get, new BlockPos(3, 3, 2), NORTH, v(3.12, 3.32, 2.25), v(5.4, 4.8, -0.2)).lasting(6));
 		steps.add(use("oil", () -> CEFluids.ENGINE_OIL.getBucket()
 			.map(ItemStack::new)
 			.orElse(ItemStack.EMPTY), SUMP, NORTH, v(3.12, 3.18, 1.05), v(5.2, 4.8, -1.4), (level, at) -> {
 				return level.getBlockEntity(at.offset(SUMP)) instanceof SumpBlockEntity sump && sump.tank()
 					.getFluidAmount() > 0 ? null : "the sump holds no oil";
-			}));
+			}).lasting(6.5));
 
 		// The starter and the crank that turns it
-		steps.add(place("starter", CEBlocks.STARTER::get, PRIMARY, DOWN, v(1.12, 3.25, 2.3), v(-1.0, 1.9, 4.6)));
+		steps.add(place("starter", CEBlocks.STARTER::get, PRIMARY, DOWN, v(1.12, 3.25, 2.3), v(-1.0, 1.9, 4.6)).lasting(4.5));
 		steps.add(place("hand_crank", AllBlocks.HAND_CRANK::get, new BlockPos(1, 2, 2), DOWN, v(1.5, 2.02, 2.5),
-			v(-1.0, 0.9, 4.6)));
+			v(-1.0, 0.9, 4.6)).lasting(5.5));
 
 		// Fuel: a tank on a pump on the head, the pump cranked by hand
-		steps.add(sneakPlace("pump", AllBlocks.MECHANICAL_PUMP::get, HEAD, UP, v(2.15, 5.98, 2.2), v(1.7, 9.0, 1.3)));
-		steps.add(place("tank", AllBlocks.FLUID_TANK::get, new BlockPos(2, 6, 2), UP, v(2.5, 6.98, 2.5), v(0.6, 8.8, 0.4)));
+		steps.add(sneakPlace("pump", AllBlocks.MECHANICAL_PUMP::get, HEAD, UP, v(2.15, 5.98, 2.2), v(1.7, 9.0, 1.3)).lasting(7));
+		steps.add(place("tank", AllBlocks.FLUID_TANK::get, new BlockPos(2, 6, 2), UP, v(2.5, 6.98, 2.5), v(0.6, 8.8, 0.4)).lasting(3.5));
 		steps.add(use("diesel", () -> CEFluids.DIESEL.getBucket()
 			.map(ItemStack::new)
-			.orElse(ItemStack.EMPTY), new BlockPos(2, 7, 2), NORTH, v(2.5, 7.5, 2.05), v(1.0, 8.5, -0.8), null));
-		steps.add(place("pump_cog", AllBlocks.COGWHEEL::get, new BlockPos(2, 6, 2), EAST, v(2.85, 6.5, 2.5), v(5.0, 8.2, 0.6)));
+			.orElse(ItemStack.EMPTY), new BlockPos(2, 7, 2), NORTH, v(2.5, 7.5, 2.05), v(1.0, 8.5, -0.8), null).lasting(3.5));
+		steps.add(place("pump_cog", AllBlocks.COGWHEEL::get, new BlockPos(2, 6, 2), EAST, v(2.85, 6.5, 2.5), v(5.0, 8.2, 0.6)).lasting(4));
 		steps.add(place("pump_crank", AllBlocks.HAND_CRANK::get, new BlockPos(3, 6, 2), UP, v(3.5, 6.62, 2.5),
-			v(5.4, 8.6, 0.4)));
+			v(5.4, 8.6, 0.4)).lasting(3.5));
 		steps.add(crank("pump_fuel", 6, PUMP_CRANK, v(5.4, 9.0, 0.2), (level, at) -> {
 			if (level.getBlockEntity(at.offset(HEAD)) instanceof CylinderHeadBlockEntity head && head.tank()
 				.getFluidAmount() > 0)
@@ -128,7 +129,7 @@ public final class TutorialSteps {
 		}));
 
 		// Timing, starting, and a look through goggles
-		steps.add(use("timing", () -> CEItems.TIMING_TOOL.asStack(), THROW, NORTH, v(2.12, 3.32, 2.25), v(0.0, 4.8, -0.6), null));
+		steps.add(use("timing", () -> CEItems.TIMING_TOOL.asStack(), THROW, NORTH, v(2.12, 3.32, 2.25), v(0.0, 4.8, -0.6), null).lasting(6.5));
 		steps.add(crankBack("start", 9, HAND_CRANK, v(-1.4, 1.9, 5.0), running()));
 		// On the first Crankshaft, whose goggle readout is the whole engine's
 		steps.add(look("running", 7, v(-2.0, 5.2, 4.8), v(1.5, 3.5, 2.5), true, running()));
@@ -136,30 +137,26 @@ public final class TutorialSteps {
 
 	private static void turbo(List<Step> steps) {
 		steps.add(place("stop", () -> net.minecraft.world.level.block.Blocks.REDSTONE_BLOCK, new BlockPos(3, 4, 3), SOUTH,
-			v(3.15, 4.5, 3.62), v(5.6, 5.6, 6.4)));
-		steps.add(remove("remove_exhaust", TURBO, SOUTH, v(2.5, 5.5, 3.5), v(0.2, 6.8, 5.8)));
-		steps.add(place("turbo", CEBlocks.TURBOCHARGER::get, HEAD, SOUTH, v(2.15, 5.18, 3.0), v(0.3, 6.8, 5.6)));
-		steps.add(place("turbo_intake", CEBlocks.AIR_INTAKE::get, TURBO, SOUTH, v(2.2, 5.25, 3.95), v(0.2, 6.8, 6.8)));
-		steps.add(place("turbo_outlet", CEBlocks.EXHAUST_OUTLET::get, TURBO, UP, v(2.2, 5.9, 3.2), v(0.2, 7.9, 6.0)));
-		steps.add(remove("remove_intake", MAF, NORTH, v(2.5, 5.5, 1.5), v(0.5, 6.6, -0.8)));
+			v(3.15, 4.5, 3.62), v(5.6, 5.6, 6.4)).lasting(7));
+		steps.add(remove("remove_exhaust", TURBO, WEST, v(1.5, 5.5, 2.5), v(-0.8, 6.8, 0.2)).lasting(3.5));
+		steps.add(place("turbo", CEBlocks.TURBOCHARGER::get, HEAD, WEST, v(2.0, 5.18, 2.15), v(-0.6, 6.8, 0.3)).lasting(6));
+		steps.add(place("turbo_intake", CEBlocks.AIR_INTAKE::get, TURBO, WEST, v(1.05, 5.25, 2.2), v(-1.8, 6.8, 0.2)).lasting(4.5));
+		steps.add(place("turbo_outlet", CEBlocks.EXHAUST_OUTLET::get, TURBO, UP, v(1.8, 5.9, 2.2), v(-1.0, 7.9, 0.2)).lasting(3.5));
+		steps.add(remove("remove_intake", MAF, NORTH, v(2.5, 5.5, 1.5), v(0.5, 6.6, -0.8)).lasting(4.5));
 		Supplier<Block> pipe = CEBlocks.INTAKE_MANIFOLD::get;
-		steps.add(place("pipe", pipe, TURBO, WEST, v(2.05, 5.28, 3.2), v(-1.0, 6.9, 5.8)));
-		steps.add(place("pipe_2", pipe, new BlockPos(1, 5, 3), WEST, v(1.33, 5.5, 3.5), v(-1.8, 6.9, 5.4)));
-		steps.add(place("pipe_3", pipe, new BlockPos(0, 5, 3), NORTH, v(0.5, 5.5, 3.33), v(-2.4, 6.9, 1.4)));
-		steps.add(place("pipe_4", pipe, new BlockPos(0, 5, 2), NORTH, v(0.5, 5.5, 2.33), v(-2.4, 6.9, 0.2)));
-		steps.add(place("pipe_5", pipe, new BlockPos(0, 5, 1), EAST, v(0.67, 5.5, 1.5), v(1.6, 7.4, -1.4)));
-		steps.add(place("pipe_6", pipe, new BlockPos(1, 5, 1), EAST, v(1.67, 5.5, 1.5), v(3.0, 7.2, -1.2)));
-		steps.add(remove("release", STOP, SOUTH, v(3.5, 4.5, 4.95), v(5.6, 5.6, 6.8)));
+		steps.add(place("pipe", pipe, TURBO, NORTH, v(1.8, 5.28, 2.05), v(-0.8, 6.9, -1.0)).lasting(5.5));
+		steps.add(place("pipe_2", pipe, new BlockPos(1, 5, 1), EAST, v(1.67, 5.5, 1.5), v(3.0, 7.2, -1.2)).lasting(7.5));
+		steps.add(remove("release", STOP, SOUTH, v(3.5, 4.5, 4.95), v(5.6, 5.6, 6.8)).lasting(3.5));
 		steps.add(crankBack("restart", 9, HAND_CRANK, v(-1.4, 1.9, 5.0), running()));
-		steps.add(look("boost", 8, v(0.0, 6.4, 6.2), v(2.5, 5.5, 3.5), true, (level, at) -> {
+		steps.add(look("boost", 8, v(-1.2, 6.4, 0.0), v(1.5, 5.5, 2.5), true, (level, at) -> {
 			EngineSummary summary = summary(level, at);
 			return summary != null && summary.boost() > 0 ? null : "the turbo made no boost";
 		}));
 	}
 
 	private static void maf(List<Step> steps) {
-		steps.add(remove("remove_pipe", MAF, NORTH, v(2.5, 5.5, 1.33), v(3.8, 6.6, -1.0)));
-		steps.add(place("maf", CEBlocks.MAF_SENSOR::get, HEAD, NORTH, v(2.15, 5.18, 2.0), v(3.8, 6.6, -1.0)));
+		steps.add(remove("remove_pipe", MAF, NORTH, v(2.5, 5.5, 1.33), v(3.8, 6.6, -1.0)).lasting(4));
+		steps.add(place("maf", CEBlocks.MAF_SENSOR::get, HEAD, NORTH, v(2.15, 5.18, 2.0), v(3.8, 6.6, -1.0)).lasting(6.5));
 		steps.add(look("maf_reading", 8, v(3.9, 6.5, -1.0), v(2.5, 5.5, 1.5), true, (level, at) -> {
 			if (!(level.getBlockEntity(at.offset(MAF)) instanceof MafSensorBlockEntity maf) || !maf.onEngine())
 				return "the MAF sensor is not on the engine";

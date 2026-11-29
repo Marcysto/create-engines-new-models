@@ -22,6 +22,10 @@ class TutorialCaptionsTest {
 
 	private static final Path STEPS = Path.of("src/main/java/com/createengines/gametest/TutorialSteps.java");
 	private static final Path CAPTIONS = Path.of("tools/tutorial/captions.txt");
+	/** A reading pace for words over moving pictures, and the time to find them and look back at the engine. */
+	private static final double CHARACTERS_A_SECOND = 15;
+	private static final double SETTLE_SECONDS = 1.5;
+	private static final double TITLE_SECONDS = 4;
 	/** A step in the source: one of the makers, with the step's name as its first argument. */
 	private static final Pattern STEP = Pattern.compile("steps\\.add\\((?:place|sneakPlace|use|remove|crank|crankBack|look)\\(\"([a-z0-9_]+)\"");
 
@@ -62,6 +66,52 @@ class TutorialCaptionsTest {
 		for (String[] line : words)
 			assertTrue(!line[1].isEmpty(), "Step " + line[0] + " has no words (`-` keeps the words before it)");
 		assertTrue(!words.get(0)[1].equals("-"), "The first step has no words before it to keep");
+	}
+
+	/** How long each step is held, from its statement in the source: its own `lasting`, else its maker's time. */
+	private static List<Double> seconds() throws IOException {
+		List<Double> held = new ArrayList<>();
+		String source = Files.readString(STEPS, StandardCharsets.UTF_8);
+		Matcher found = STEP.matcher(source);
+		List<Integer> starts = new ArrayList<>();
+		while (found.find())
+			starts.add(found.start());
+		for (int i = 0; i < starts.size(); i++) {
+			String statement = source.substring(starts.get(i), i + 1 < starts.size() ? starts.get(i + 1) : source.length());
+			Matcher longer = Pattern.compile("\\.lasting\\(([0-9.]+)\\)")
+				.matcher(statement);
+			Matcher own = Pattern.compile("^steps\\.add\\((?:look|crank|crankBack)\\(\"[a-z0-9_]+\", ([0-9.]+)")
+				.matcher(statement);
+			if (longer.find())
+				held.add(Double.parseDouble(longer.group(1)));
+			else if (own.find())
+				held.add(Double.parseDouble(own.group(1)));
+			else
+				held.add(statement.startsWith("steps.add(remove(") ? 2.5 : 3.0);
+		}
+		return held;
+	}
+
+	@Test
+	void everyCaptionStaysLongEnoughToRead() throws IOException {
+		List<String[]> words = lines("step");
+		List<Double> held = seconds();
+		assertEquals(words.size(), held.size());
+		List<String> hurried = new ArrayList<>();
+		for (int i = 0; i < words.size(); i++) {
+			if (words.get(i)[1].equals("-"))
+				continue;
+			double shown = held.get(i);
+			for (int next = i + 1; next < words.size() && words.get(next)[1].equals("-"); next++)
+				shown += held.get(next);
+			// The title covers the first words' opening seconds (TITLE_SECONDS in tools/tutorial/post.py)
+			if (i == 0)
+				shown -= TITLE_SECONDS;
+			double needed = SETTLE_SECONDS + words.get(i)[1].length() / CHARACTERS_A_SECOND;
+			if (shown < needed)
+				hurried.add(String.format("%s is shown for %.1f s and needs %.1f", words.get(i)[0], shown, needed));
+		}
+		assertTrue(hurried.isEmpty(), "Captions too quick to read: " + hurried);
 	}
 
 	@Test

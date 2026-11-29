@@ -91,6 +91,11 @@ public final class TutorialScript {
 	public record Step(String name, Kind kind, java.util.function.Supplier<ItemStack> item, BlockPos pos, Direction face,
 		Vec3 aim, Vec3 eye, double seconds, boolean goggles, Check check) {
 
+		/** The same step held for longer, so that its words can be read (TutorialCaptionsTest measures them). */
+		public Step lasting(double longer) {
+			return new Step(name, kind, item, pos, face, aim, eye, longer, goggles, check);
+		}
+
 		public int ticks() {
 			return (int) Math.round(seconds * 20);
 		}

@@ -469,7 +469,8 @@ python tools/tutorial/record.py --post-only  # cuts the last recordings again (n
 - **Keeping it true.** The GameTest `TutorialGameTests` plays every step with a player and checks the world after each, that the
   crosshair can see what the step clicks from a player's reach, that a look through goggles is at something with a readout, and
   that the engine runs, boosts and reads on the MAF sensor.
-  A change to the mod that breaks the lesson fails there. `TutorialCaptionsTest` keeps one caption per step, in order.
+  A change to the mod that breaks the lesson fails there. `TutorialCaptionsTest` keeps one caption per step, in order, and each up long enough to
+  read (a step with more words is held longer, `Step.lasting`).
 - **Recording.** `record.py` shares the trailer's recorder (screen, speakers, the sync flash). It runs in a private copy,
   `create-engines-tutorial-video`, with the trailer's shader pack (`--no-shaders` without) and the mod's default settings:
   the trailer's heavy crank is not used. Run it with a Python that has `soundcard`, `numpy` and `Pillow`; it refuses to start

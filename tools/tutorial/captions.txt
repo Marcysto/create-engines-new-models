@@ -33,7 +33,7 @@ step large_cogwheel: A Large Cogwheel against the small one makes the camshaft s
 
 chapter air_intake: Air, oil and starter
 step air_intake: Put an Air Intake on one side of the head,
-step exhaust_outlet: and an Exhaust Outlet on the other.
+step exhaust_outlet: and an Exhaust Outlet on the end, clear of the rockers over the Cam Lobe.
 step sump: Place an Oil Sump against the crankshaft. That's the oil pan.
 step oil: Fill it with a bucket of Engine Oil, or the engine will drag and run slow.
 step starter: Put a Starter under the first Crankshaft.
@@ -57,14 +57,10 @@ step stop: Shut it off first by powering the camshaft with redstone. That cuts t
 step remove_exhaust: Break the Exhaust Outlet,
 step turbo: and put a Turbocharger there, with the compressor facing away.
 step turbo_intake: Add an Air Intake to the compressor end,
-step turbo_outlet: and an Exhaust Outlet on its side.
+step turbo_outlet: and an Exhaust Outlet on top.
 step remove_intake: Remove the old Air Intake from the head.
 step pipe: Run Intake Manifold pipe from the turbo around to the head.
-step pipe_2: -
-step pipe_3: -
-step pipe_4: -
-step pipe_5: -
-step pipe_6: Once the last piece connects to the head, the engine gets its air through the turbo.
+step pipe_2: Once the last piece connects to the head, the engine gets its air through the turbo.
 step release: Take the redstone away,
 step restart: then sneak-crank it again.
 step boost: Look at the turbo with goggles to see boost. Extra air only helps if there's fuel to go with it.
