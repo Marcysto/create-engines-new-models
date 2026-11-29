@@ -1366,6 +1366,8 @@ the plan below. Much of it has not been seen or heard in game: the notes in each
 - The Create: Petrochem test row and its lubricant.
 - The art redraws listed under "Looking like Create", with their outlines.
 - A first version of displacement noise.
+- Lightweight and precision rotors with the rotary exhaust niche, and lightweight and heavy-duty crank throws (merged from
+  `rotary-cranks` later that day). The trailer still owes the throws a shot.
 
 **In `open-garage`, not planned below:**
 
@@ -1376,9 +1378,6 @@ the plan below. Much of it has not been seen or heard in game: the notes in each
 - A long run of sound changes, redrawn flames and sparks, and walls and rooms left to sound mods.
 - Cheaper engine sound and Alternator, and the server performance plan, closed.
 - A new 2.5 trailer, composed but not run in game or recorded, with no vertical cut (author).
-
-**Built on a branch, not in `open-garage`:** the lightweight and precision rotors with the rotary exhaust niche, and the
-lightweight and heavy-duty crank throws (`rotary-cranks`). The trailer still owes the throws a shot.
 
 **Planned and not built:**
 
