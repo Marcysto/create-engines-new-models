@@ -250,7 +250,7 @@ Other useful tasks: `./gradlew test` (simulation unit tests), `./gradlew runGame
 see docs/SMOKE.md) and `./gradlew runVisualSmokeTest` (builds an engine and saves screenshots to `run/screenshots/`).
 
 The trailer is made by a harness, so it can be cut again when the mod changes: `python tools/trailer/record.py` plays the
-game with shaders, records it and writes the full trailer, a teaser, a vertical cut for Shorts, thumbnails and the video descriptions to
+game with shaders, records it and writes the full trailer, a teaser, the thumbnail and the video description (and a vertical cut when there is one) to
 `run/trailer/` (it needs ffmpeg and Pillow; the full cut is kept to 240 seconds). `python tools/gallery.py` retakes the mod
 page's pictures, each kept under 2 MB. Both are in [docs/SMOKE.md](docs/SMOKE.md) and open a real game window, so do not run
 them while doing something else on the machine.

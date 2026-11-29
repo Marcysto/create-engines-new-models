@@ -1,7 +1,7 @@
 # Art audit: looking like Create
 
-Step one of the rework in [ROADMAP-3.0.md](ROADMAP-3.0.md), "Looking like Create". Audited 2026-11-28. Nothing has been redrawn
-from this list; each batch still needs a sample and the author's say-so.
+Step one of the rework in [ROADMAP-3.0.md](ROADMAP-3.0.md), "Looking like Create". Audited 2026-11-28; the list shows the art as
+it was then. What has been redrawn since is recorded there, and each further batch still needs a sample and the author's say-so.
 
 ## The complaint
 

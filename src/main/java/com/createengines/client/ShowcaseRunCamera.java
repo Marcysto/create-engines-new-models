@@ -293,13 +293,11 @@ final class ShowcaseRunCamera {
 
 	static final List<Cue> CUES = new ArrayList<>();
 	static final java.util.Set<Cue> FIRED = new java.util.HashSet<>();
-	/** Shots seen through the player's own eyes, with the shot's item (the Bank Builder, a filter, a dye) in hand, not a spectator's camera. */
+	/** Shots seen through the player's own eyes, with the shot's item (the Bank Builder, a filter) in hand, not a spectator's camera. */
 	static final java.util.Map<String, java.util.function.Supplier<ItemStack>> FIRST_PERSON = java.util.Map.of(
 		"grow_engine", () -> new ItemStack(CEItems.BANK_BUILDER.get()),
-		"bank_wx", () -> new ItemStack(CEItems.BANK_BUILDER.get()),
-		"heat_critical", () -> ItemStack.EMPTY,
+		"fe_goggles", () -> ItemStack.EMPTY,
 		"headphones_on", () -> new ItemStack(CEItems.HEADPHONES.get()),
-		"casing_dye", () -> new ItemStack(net.minecraft.world.item.Items.RED_DYE),
 		"service_sump", () -> new ItemStack(CEItems.OIL_FILTER.get()));
 
 	/**
@@ -347,19 +345,16 @@ final class ShowcaseRunCamera {
 		// let go to run on its own.
 		for (int i = 0; i < stages.length; i++)
 			layStage("grow_engine", 0.2 + 2.0 * i, stages[i], i == stages.length - 1);
-		// A W of twelve cylinders, then an X of sixteen, on the same bare pad before the growing engine takes it
-		layStage("bank_wx", 0.2, new Stage(BankBuilderItem.Layout.W, 4, true, plain), false);
-		layStage("bank_wx", 3.0, new Stage(BankBuilderItem.Layout.X, 4, true, plain), true);
-		CUES.add(new Cue("bank_wx", 5.5, () -> withPlayer((level, player) ->
-			level.removeBlock(pad(10).offset(0, CY - 1, CZ), false))));
 		CUES.add(new Cue("grow_engine", 0.2 + 2.0 * (stages.length - 1) + 2.5, () -> withPlayer((level, player) ->
 			level.removeBlock(pad(10).offset(0, CY - 1, CZ), false))));
 		CUES.add(new Cue("grow_engine", 14.5, () -> shot("trailer_grow_end")));
 		// More stills, of what a shot's middle does not show, to check it without watching
-		for (var still : java.util.List.of(java.util.Map.entry("heat_critical", 5.0), java.util.Map.entry("exhaust_mouth", 0.1),
-			java.util.Map.entry("far_boom", 8.8), java.util.Map.entry("rods_light_heavy", 5.0),
-			java.util.Map.entry("gasket_saw", 5.0), java.util.Map.entry("radiator_fan_basin", 5.8),
-			java.util.Map.entry("bank_wx", 2.5), java.util.Map.entry("bank_wx", 5.8)))
+		for (var still : java.util.List.of(java.util.Map.entry("title_sequence", 2.1), java.util.Map.entry("antilag_flames", 1.1),
+			java.util.Map.entry("antilag_flames", 3.5), java.util.Map.entry("night_rev", 6.6),
+			java.util.Map.entry("fe_goggles", 5.5), java.util.Map.entry("wear_gasket_blown", 3.0),
+			java.util.Map.entry("rods_light_heavy", 5.0), java.util.Map.entry("gasket_saw", 5.0),
+			java.util.Map.entry("radiator_fan_basin", 5.8), java.util.Map.entry("finale_door", 0.1),
+			java.util.Map.entry("finale_door", 8.8)))
 			CUES.add(new Cue(still.getKey(), still.getValue(),
 				() -> shot("check_" + still.getKey() + "_" + Math.round(still.getValue() * 10))));
 		// The heavy starter turns the cold V16 over (a redstone block under its input, as the other pads' starters get while they
@@ -375,17 +370,6 @@ final class ShowcaseRunCamera {
 			withPlayer((level, player) -> player.gameMode.useItem(player, level, player.getItemInHand(InteractionHand.MAIN_HAND),
 				InteractionHand.MAIN_HAND));
 		}));
-		// Dye on the casing pillars, one after another, from the first-person view
-		net.minecraft.world.item.Item[] dyes = { net.minecraft.world.item.Items.RED_DYE, net.minecraft.world.item.Items.ORANGE_DYE,
-			net.minecraft.world.item.Items.LIME_DYE, net.minecraft.world.item.Items.CYAN_DYE, net.minecraft.world.item.Items.BLUE_DYE,
-			net.minecraft.world.item.Items.PURPLE_DYE, net.minecraft.world.item.Items.PINK_DYE,
-			net.minecraft.world.item.Items.YELLOW_DYE };
-		int[] pillars = { 2, 5, 6, 9, 10, 13, 14, 17 };
-		for (int i = 0; i < dyes.length; i++) {
-			net.minecraft.world.item.Item dye = dyes[i];
-			int x = pillars[i];
-			CUES.add(new Cue("casing_dye", 0.5 + 0.65 * i, () -> useOn(casingPillar(x, 2), Direction.NORTH, new ItemStack(dye))));
-		}
 		// An oil filter into the pan (the item's and the pan's own code)
 		CUES.add(new Cue("service_sump", 0.8, () -> useOn(pad(SERVICE_BAY).offset(1, CY, CZ - 1), Direction.NORTH,
 			new ItemStack(CEItems.OIL_FILTER.get()))));
@@ -446,9 +430,9 @@ final class ShowcaseRunCamera {
 		withPlayer((level, player) -> {
 			player.setGameMode(firstPerson ? GameType.CREATIVE : GameType.SPECTATOR);
 			// The headphones come off between shots, so only the shot that puts them on is muffled
-			// The first shot reads the block through Create's goggles
+			// One shot reads a battery through Create's goggles
 			player.setItemSlot(net.minecraft.world.entity.EquipmentSlot.HEAD,
-				shot.name().equals("heat_critical") ? new ItemStack(com.simibubi.create.AllItems.GOGGLES.get()) : ItemStack.EMPTY);
+				shot.name().equals("fe_goggles") ? new ItemStack(com.simibubi.create.AllItems.GOGGLES.get()) : ItemStack.EMPTY);
 			if (firstPerson) {
 				// Only the shot's own item on the hotbar (the Bank Builder, an oil filter, a dye); the parts the Bank Builder builds
 				// with move up into the main inventory

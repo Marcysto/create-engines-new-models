@@ -87,11 +87,6 @@ final class ShowcaseRunWorks {
 			.setValue(com.simibubi.create.content.kinetics.simpleRelays.encased.EncasedCogwheelBlock.BOTTOM_SHAFT, true);
 	}
 
-	/** The pillar blocks of {@link #casing} that the dye clip paints: x along the line, one above the shaft. */
-	static BlockPos casingPillar(int x, int above) {
-		return pad(CASING_BAY).offset(x, CY + above, CZ);
-	}
-
 	/**
 	 * A precision turbocharged V16 with the heavy starter under its first journal. It is built without its redstone block, so
 	 * it stands cold until a cue lays one (see {@code defineCues}), and the heavy starter turns it over until it catches.
