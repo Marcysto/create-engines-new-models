@@ -46,7 +46,8 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 /**
  * What an engine costs a real server that no timing budget sees: how often it makes Create re-propagate a network, how
  * much of the network one of those marks to be sent, and what a watching player is sent. All are counts, the same on
- * every machine, so each is pinned at the figure measured; docs/SERVER-PERFORMANCE.md has what each costs.
+ * every machine, so each is pinned at the figure measured; docs/ROADMAP-3.0.md, "Server load on real servers", has what each
+ * costs.
  * <p>
  * A number here moves only when the change is meant to move it. Each test runs in a batch of its own.
  */

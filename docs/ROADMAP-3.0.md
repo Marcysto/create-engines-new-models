@@ -1294,9 +1294,40 @@ which `CylinderInputs` answers from a `CylinderModel`, live and without copying.
 - **Not done: reading inputs only when a player changes them**, which can change when a setting takes effect.
 
 **Server load on real servers, planned (2026-11-29).** Big Create networks and players watching are in no budget: each published
-speed walks the whole driven network twice, and the sync traffic a player receives was never counted. The plan, its measurements
-and the author's decisions are in [SERVER-PERFORMANCE.md](SERVER-PERFORMANCE.md). Built the same day: the Alternator and gallery
-fixes, and budgets for publishing and sync traffic. Open there: the head sync (the author's call) and the step 4 decisions.
+speed walks the whole driven network twice, and the sync traffic a player receives was never counted.
+
+**Measured and built the same day.** The Alternator and gallery fixes are in, and `ServerBudgetGameTests` pins how often an
+engine publishes, what one publish marks and what a watching player is sent. The plan had its own page, deleted once its fixes
+were settled (in git history, with every measurement). Times below are from the author's development machine.
+
+**Written off, with the figure:**
+
+- **Cylinder head sync** (the author, 2026-11-29). The first probe had a head sending 2.6 times what a Create tank does, but
+  it refilled the head and never the tank. Given the same fills and drains, two Create tanks (fuel and oil) and a head were each
+  sent 26 packets in 20 s, the head's 7618 bytes against 6594. A slower sync would make goggles lag for about 50 B/s.
+- **Capacity publishing:** 0.2 to 0.35 ms a publish on an 815-block network, at most 14 publishes in 20 s.
+- **The periodic rescan:** 0.15 to 0.43 ms for a 12-cylinder line, once in 100 ticks.
+- **Tickers on parts with no server work:** 5 to 8 µs a tick for a whole 12-cylinder line.
+- **The sync tick and its milestone scan:** about 8 µs a tick for a 12-cylinder line.
+
+**Open:**
+
+- **Speed publishing, the author's call.** Every publish is Create's full propagation: 1.3 to 2.7 ms on a 79-block network and
+  8 to 13 ms (4.5 MB allocated) on an 815-block one, the same as a creative motor pays, and a watching player is sent about
+  84 KB at 815. An engine publishes 15 times while starting, 4 while warming, none once steady and up to 14 times in 20 s
+  starved of fuel, so the only lever is publishing less often, never oftener than every 10 ticks (Create breaks a source that
+  flickers faster). It changes when machines follow the engine. Recommended: a server option, off in 2.x and on in 3.0, that
+  widens the 4% deadband to about 10% on networks of more than about 100 members (`KineticNetwork.getSize`), with start, stop
+  and reverse still immediate. Estimated, not measured: about 6 publishes while starting instead of 15, 2 warming instead of 4.
+- **Engine glow on a starved engine, the author's call.** It flips up to 9 times in 20 s. The server pays little (3 to 5 µs a
+  flip) and the clients' rebuilds are unmeasured. Keeping a head lit a few syncs after it last fired changes when an observer
+  on it pulses.
+- **The gearing trigger, only if a real bank shows it.** Placing one kinetic block beside sixteen 12-cylinder engines rescans
+  them all in one tick, about 4 ms (worked out, not measured). A narrower trigger must still notice a change no block reports.
+- **The bar these were judged by** was proposed, not confirmed: a cost over the engine's own simulation (0.04 ms a tick), a
+  spike over 1 ms, or more sync traffic than a Create machine of the same size.
+- **Small, only when the file is being changed anyway:** `PaintMigration.onChunkLoad` could stop reading palettes once a world
+  is migrated, and the `Operators` events could use an `instanceof` in place of a registry lookup.
 
 ### Server config regrouped by topic (2026-11-29; in 2.5)
 
