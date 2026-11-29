@@ -85,7 +85,8 @@ anything under `src/generated`.
 A harness that has only ever passed has proved nothing. `scripts/smoke-mutations.ps1` breaks a *copy* of the mod in
 known ways and lists what must turn red. The first ten rows below were verified 2026-11-16, the next two on 2026-11-18 (the
 client set, in a private copy: every EXPECT line appeared among the failures), and the last two (the `threads` and `jar`
-sets) on 2026-11-25, each caught by the check named:
+sets) on 2026-11-25, each caught by the check named. The last five rows were verified 2026-11-29 with the `server` set,
+its slow-tick break taken back out so the run stayed inside its time limit:
 
 | Break | Caught by |
 |---|---|
@@ -103,15 +104,20 @@ sets) on 2026-11-25, each caught by the check named:
 | a model face whose texture coordinates run past the edge of its sprite (the 1.4.0 purple rockers and pushrods) | `[models] partial model ROCKER keeps its texture coordinates inside its sprites` (the baked quads), and `ModelUvAssetsTest` for the model files |
 | an engine note the sound engine dropped is never replaced | `[threads] an engine note comes back after the sound engine reloaded` |
 | a package the server needs left out of the jar | `[server] the run stopped` (`jarServer`) |
+| a loader that throws on a NaN | `[hostile] battery state 0 NOT_A_NUMBER` |
+| a `Tuning` field left out of the sweep | `[tuning] every Tuning setting is swept` |
+| an engine's speed republished for any change at all | `anEnginePublishesNoMoreOftenThanMeasured` (30 speeds starting, at most 15) |
+| a published speed marking a block that is not on the network | `aPublishedSpeedSendsEveryBlockOfTheNetworkAndNoMore` |
+| every cylinder head sent every five ticks | `aWatchedOneCylinderEngineSendsNoMoreThanMeasured` and the twelve-cylinder one (heads: 104 packets, at most 26) |
 
 Building this found real holes in the harness itself, all fixed: an empty tag does not look empty (vanilla swaps in a
 barrier named "Empty Tag", so a naive check passes it), a crash lost every finding made before it, and a run that died
 at launch was judged by the previous run's stale report. If a mutation stops being caught, a check has been weakened:
 fix the check, not the list. Re-run it after changing any audit.
 
-The script also makes four breaks that **have not been verified** yet, for the checks added 2026-11-25: a loader that throws on
-a NaN, a `Tuning` field left out of the sweep, an untranslated line in an item tooltip, and a goggle readout that claims
-lines it did not write. Run the `server` and `client` sets, then add them to the table.
+The script also makes two breaks that **have not been verified** yet, for the checks added 2026-11-25: an untranslated line
+in an item tooltip, and a goggle readout that claims lines it did not write. Run the `client` set, then add them to the
+table.
 
 ## Found and fixed: the engine that stayed dead
 

@@ -1295,7 +1295,8 @@ which `CylinderInputs` answers from a `CylinderModel`, live and without copying.
 
 **Server load on real servers, planned (2026-11-29).** Big Create networks and players watching are in no budget: each published
 speed walks the whole driven network twice, and the sync traffic a player receives was never counted. The plan, its measurements
-and the author's decisions are in [SERVER-PERFORMANCE.md](SERVER-PERFORMANCE.md).
+and the author's decisions are in [SERVER-PERFORMANCE.md](SERVER-PERFORMANCE.md). Built the same day: the Alternator and gallery
+fixes, and budgets for publishing and sync traffic. Open there: the head sync (the author's call) and the step 4 decisions.
 
 ### Server config regrouped by topic (2026-11-29; in 2.5)
 

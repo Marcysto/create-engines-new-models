@@ -51,7 +51,7 @@ public class StressScaleGameTests {
 	}
 
 	/** An engine with {@code count} cylinders in a line, {@code 3} blocks apart, all on one cam and one starter. */
-	private static void buildLine(Level level, BlockPos origin, int count, boolean fuelled) {
+	static void buildLine(Level level, BlockPos origin, int count, boolean fuelled) {
 		int pitch = 3;
 		int lastThrow = 2 + pitch * (count - 1);
 		int crankEnd = lastThrow + 1;

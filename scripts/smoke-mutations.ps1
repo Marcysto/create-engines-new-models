@@ -1,6 +1,6 @@
 <#
 .SYNOPSIS
-  Proves the smoke harness can fail: breaks a PRIVATE COPY of the mod in sixteen known ways and checks each break is caught.
+  Proves the smoke harness can fail: breaks a PRIVATE COPY of the mod in nineteen known ways and checks each break is caught.
 
 .DESCRIPTION
   A harness that has only ever passed has proved nothing. This breaks things on purpose (a deleted loot table, a missing
@@ -14,14 +14,14 @@
     robocopy <checkout> <copy> /MIR /XD run build .gradle .git
 
   Then, from anywhere:
-    ./scripts/smoke-mutations.ps1 -Copy <copy> -Set server    # GameTests: loot, hostile NBT, recipe, slow tick (about 6 min)
+    ./scripts/smoke-mutations.ps1 -Copy <copy> -Set server    # GameTests: loot, hostile NBT, recipe, slow tick, server budgets (about 6 min)
     ./scripts/smoke-mutations.ps1 -Copy <copy> -Set client    # client audit: lang, model, Ponder, sound, memory leak (about 3 min)
     ./scripts/smoke-mutations.ps1 -Copy <copy> -Set threads   # client audit: a voice that never comes back after a sound reload
     ./scripts/smoke-mutations.ps1 -Copy <copy> -Set jar       # jarServer: a class the server needs is missing from the jar
     ./scripts/smoke-mutations.ps1 -Copy <copy> -Set crash     # a missing particle sprite crashes the game; the cause must survive
   Read the output of each: every line starting EXPECT must appear among the failures. Re-run robocopy to undo.
 
-  Last verified 2026-11-27: all caught. The slow-tick break of the server set can hold the run past the task's 20-minute limit; copy
+  Last verified 2026-11-27: all caught (the server set again 2026-11-29, without its slow-tick break). The slow-tick break of the server set can hold the run past the task's 20-minute limit; copy
   EngineController.java back and run the set again to see the others. If one stops being caught, a check has been weakened; fix the check, not this list.
 #>
 param(
@@ -59,6 +59,14 @@ switch ($Set) {
         $expect += 'EXPECT [hostile] battery state 0 NOT_A_NUMBER - IllegalStateException: mutation: bad number'
         Edit-File "$d\src\main\java\com\createengines\engine\sim\Tuning.java" 'public static volatile boolean wearMode = false;' "public static volatile boolean wearMode = false;`n`tpublic static volatile boolean mutationUnswept = false;"
         $expect += 'EXPECT [tuning] every Tuning setting is swept'
+        # The server budgets: a speed republished for any change at all, a block marked that is not on the network, and a head
+        # sent every few ticks
+        Edit-File "$d\src\main\java\com\createengines\engine\EngineController.java" 'Math.abs(current) * 0.04f);' 'Math.abs(current) * 0.0f);'
+        $expect += 'EXPECT anenginepublishesnomoreoftenthanmeasured (speeds published, at most)'
+        Edit-File "$d\src\main\java\com\createengines\content\crankshaft\CrankshaftBlockEntity.java" "publishedSpeed = speed;`n`t`tupdateGeneratedRotation();" "publishedSpeed = speed;`n`t`tupdateGeneratedRotation();`n`t`tif (level instanceof net.minecraft.server.level.ServerLevel mutationLevel) mutationLevel.getChunkSource().blockChanged(worldPosition.above(6));"
+        $expect += 'EXPECT apublishedspeedsendseveryblockofthenetworkandnomore (and nothing outside it)'
+        Edit-File "$d\src\main\java\com\createengines\content\head\CylinderHeadBlockEntity.java" "super.tick();`n`t`tif (level == null || !level.isClientSide || !(showsBlown()" "super.tick();`n`t`tif (level != null && !level.isClientSide && level.getGameTime() % 5 == 0) sendData();`n`t`tif (level == null || !level.isClientSide || !(showsBlown()"
+        $expect += 'EXPECT awatchedonecylinderenginesendsnomorethanmeasured and the twelve-cylinder one (cylinder heads)'
         $task = 'runGameTestServer'
     }
     'client' {

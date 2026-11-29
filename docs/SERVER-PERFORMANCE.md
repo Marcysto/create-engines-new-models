@@ -2,8 +2,9 @@
 
 What the mod costs a real server: big Create networks and players watching, which no GameTest budget covers. Our code was
 read, and Create's and Minecraft's code was checked where a finding says so. Step 0, the measurements, was done on 2026-11-29
-(see [Measured](#measured-2026-11-29)). **No code has changed.** Every later step waits on the author or is still to build.
-Each finding says whether it is measured, verified in library code, read from our code, or still a guess.
+(see [Measured](#measured-2026-11-29)), and steps 1 and 2 were built the same day (see [Built](#built-2026-11-29)). Step 3
+and step 4 wait on the author. Each finding says whether it is measured, verified in library code, read from our code, or
+still a guess. The findings and figures below are as measured, before step 1.
 
 ## What is already known (measured before this plan)
 
@@ -88,7 +89,10 @@ that called `sendData` that tick. Encoding and compression for each player run o
 those tags costs the main thread next to nothing. The head is the part over the bar: it sends 2.6 times what a Create fluid
 tank sends when drained at the same rate. The crank summary is the other large share (400 B/s on one cylinder).
 
-- **Options (behaviour-preserving for the sim):** step 3. Note that the client reads the head fluid for goggles and visuals.
+- **Options (behaviour-preserving for the sim):** step 3. The client reads the head fluid for its goggles only.
+- **The comparison was not a fair one** (2026-11-29, building step 2). The probe filled the head up every 10 ticks and
+  never filled the reference tank, so about half the head's packets answered fills the tank never had. See
+  [Built](#built-2026-11-29).
 
 ### F4. The alternator allocates and does capability lookups every tick (read from code, cheap to fix)
 
@@ -222,11 +226,39 @@ most), 173 KB allocated. Of the 1-cylinder engine: 23 to 64 µs, 24 KB.
 | --- | --- |
 | F1 speed publishing | **Over.** 2 ms at 79 blocks and 8 to 13 ms at 815, against the 1 ms spike bar; 0.1 to 0.5 ms a tick averaged on 815 blocks while starting, warming or starved, against 0.04 ms. |
 | F2 capacity publishing | Under: about 0.01 ms a tick at most. |
-| F3 sync traffic | **Over for heads** by the Create comparison (2.6 times a Create tank). Small in bytes, and no main-thread cost. |
+| F3 sync traffic | **Over for heads** by the Create comparison (2.6 times a Create tank). Small in bytes, and no main-thread cost. The comparison was unfair: see [Built](#built-2026-11-29). |
 | F6 rescans | Under for the periodic rescan. The gearing trigger is worked out at about 4 ms beside sixteen 12-cylinder engines, over the spike bar but rare. |
 | F7 idle tickers | Under: 5 to 8 µs a tick for a whole 12-cylinder line. |
 | F8 glow | Under on the server. The flicker itself is real when fuel runs short; its client cost is unmeasured. |
 | H sync tick | Under: about 8 µs a tick. |
+
+## Built (2026-11-29)
+
+**Step 1.** The alternator (F4) and the galleries (F5) are fixed. One change from the plan below: neighbouring batteries are
+looked up each tick, not remembered. One lookup a side allocates nothing, and a remembered neighbour could miss a battery
+placed without a block update, or one in a chunk that loaded later. A running alternator with nothing to charge allocates
+nothing a tick (`AlternatorGameTests`; it was 3.2 bytes until the last iterator went). Sharing charge between batteries
+with room still allocates (`BatteryBank.fill`), which was not part of this plan.
+
+**Step 2.** `ServerBudgetGameTests` pins the publish counts of C (all six windows came out as measured), the positions one
+publish marks (79 of 79 on a 79-block network), and what a watching player is sent over 400 ticks:
+
+| | 1 cylinder | 12 cylinders |
+| --- | --- | --- |
+| Cylinder heads | 26 packets, 7618 bytes | 96 packets, 28128 bytes |
+| Crank summary | 13 packets, 7999 bytes | 4 packets, 3212 bytes |
+| Cylinders | 2 packets, 578 bytes | 12 packets, 3468 bytes |
+| Other block entities | 9 packets, 1378 bytes | none |
+| Changed blocks of the mod | 45 | 112 |
+
+Block changes are counted as blocks, not packets or bytes: GameTests are placed at a random spot each run, which decides how
+many changes share a packet.
+
+**F3 measured again, fairly.** Two Create fluid tanks given every fill and drain the head's fuel and oil tanks got sent
+**26 packets, the same as the head**, and 6594 bytes against its 7618: the head sends 16% more, in bigger packets, not 2.6
+times as much. Most of the 2.6 was the probe's own refilling. By the bar below the head is only just over it (about 50 B/s
+a running 1-cylinder engine), and step 3's aim of the single drained tank's 146 B/s no longer has a fair reference.
+**Recommended: write step 3's head fix off**, since it would make goggles lag for little saved. The author's call.
 
 ## The plan
 
@@ -258,7 +290,7 @@ The parts that needed care:
   `ChunkHolder.changedBlocksPerSection` by reflection. The chunk tick that clears it runs before block entities tick, so the
   end of a tick sees all of that tick's changes.
 
-### Step 1. Behaviour-preserving fixes that need no figures
+### Step 1. Behaviour-preserving fixes that need no figures (done)
 
 Each is its own commit with its tests. Neither touches `engine/sim`, so `compat/behaviour.txt` and `compat/trajectories.txt`
 cannot move; check they did not.
@@ -275,7 +307,7 @@ cannot move; check they did not.
 - **The galleries (F5).** `LoadedBlocks.blockEntity` in `GalleryFuelSupply` and `GalleryOilSupply`. The fuel GameTests
   must pass unchanged. Leave the data-map lookup: E shows the parts' own ticks are already cheap.
 
-### Step 2. Budgets, from the figures
+### Step 2. Budgets, from the figures (done)
 
 The costs that grow with network size and players become budgets, in a new GameTest class (not `SmokeAuditGameTests`,
 which is already too long), each in its own GameTest batch so the mock player never sits beside another test:
@@ -290,7 +322,7 @@ All three are counts, which are the same on every machine, so they can be pinned
 not budgets (a time limit would need the headroom the crowd budget has, 2 ms against 0.62 measured). Each new budget gets a
 break in `scripts/smoke-mutations.ps1` that turns it red, and a row in [SMOKE.md](SMOKE.md), "Proof it can fail".
 
-### Step 3. Fixes the figures justify
+### Step 3. Fixes the figures justify (not built: see [Built](#built-2026-11-29))
 
 - **Head tank sync (F3).** Sync a head's tanks only when the fill level the client shows changes (or on a longer cooldown),
   in place of Create's 8-tick lazy sync, aiming at no more than a Create tank sends at the same drain (146 B/s against the
@@ -336,8 +368,8 @@ their figures, and this page is deleted.
 ### Done looks like
 
 - ~~"Measured" filled in, with each finding marked over or under the bar.~~ Done 2026-11-29.
-- The alternator and gallery fixes committed with their tests.
-- The publishing, network-size and sync-traffic budgets in the GameTest suite, each proved able to fail.
+- ~~The alternator and gallery fixes committed with their tests.~~ Done 2026-11-29.
+- ~~The publishing, network-size and sync-traffic budgets in the GameTest suite, each proved able to fail.~~ Done 2026-11-29.
 - The head sync fixed and its budget lowered; the gearing trigger fixed or written off with a figure from a real bank.
 - The author's answers on the bar, F1 and F8, and whatever they chose built and recorded.
 
