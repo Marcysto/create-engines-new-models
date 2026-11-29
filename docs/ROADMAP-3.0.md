@@ -1393,6 +1393,9 @@ lightweight and heavy-duty crank throws (`rotary-cranks`). The trailer still owe
 **Open before a release:** the v2.5.0 record is not started and the version is still the last release's. The author has not
 approved the first-pass figures named in the sections below, and the Exceptions they note are owed to that record.
 
+**Added later on 2026-11-29:** the [v2.5.0 record](releases/v2.5.0.md) is started, with those Exceptions listed; nothing in its gate
+has run.
+
 **Sound budget raised from 2% to 4% of a core (author, 2026-11-29).** The continuous engine note and the changes after it
 cost about twice as much a sample, and cheaper ways found without changing the sound did not close the gap. The sound
 bench of 2026-11-28 (run `20261128-230714`) read 3.33% with sixteen engines and 2.42% in the room scene, against 1.86% on
