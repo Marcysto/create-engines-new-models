@@ -59,7 +59,7 @@ public final class ApexSeals {
 		// A step that is not a finite span of time wears nothing, and no one step can spend more than a whole set
 		if (!Double.isFinite(dt))
 			return 0;
-		return Math.min(1, Math.max(0, dt) / LIFE * speedFactor(rpm) * heatFactor(temperature) * dryFactor(film));
+		return Math.min(1, Math.max(0, dt) / LIFE * speedFactor(rpm) * heatFactor(temperature) * dryFactor(film) * Balance.sealWear);
 	}
 
 	/** The share of its burn a chamber keeps with seals this worn: 1 when sound, falling with the square of the wear. */
@@ -76,7 +76,7 @@ public final class ApexSeals {
 		if (!Double.isFinite(dt))
 			return 0;
 		double past = Math.max(0, (Wear.clamp(wear) - Wear.FAILURE_FROM) / (1 - Wear.FAILURE_FROM));
-		return Math.min(1, Wear.FAILURE_RATE * past * past * past * Math.max(1, speedFactor(rpm)) * Math.max(0, dt));
+		return Math.min(1, Wear.FAILURE_RATE * past * past * past * Math.max(1, speedFactor(rpm)) * Math.max(0, dt) * Balance.failureChance);
 	}
 
 	/** What a chamber reads from seals this worn: it keeps less of its burn, and drags no harder (the seals leak; they do not bind). */

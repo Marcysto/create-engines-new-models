@@ -424,7 +424,7 @@ public final class EngineSimulation {
 			return;
 		}
 		if (mean > Mixture.RICH_UNBURNED)
-			lubrication.dilute((mean - Mixture.RICH_UNBURNED) * DILUTION_PER_CYCLE);
+			lubrication.dilute((mean - Mixture.RICH_UNBURNED) * DILUTION_PER_CYCLE * Balance.oilDilutionRate);
 		else
 			lubrication.boilOff(BOIL_OFF_PER_CYCLE);
 	}

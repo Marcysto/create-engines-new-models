@@ -116,6 +116,74 @@ Other mods, and how the world around an engine answers it.
 | `sulfurRate` | `1.0` | 0.0 to 10.0 | Scales the sulfur an engine puts out, on top of pollutionRate. 0 means no sulfur, only carbon. |
 | `pollutionAreaCap` | `0` | 0 to 100000 | An outlet stops releasing while the air in the 7 by 7 by 7 block cube in front of it already holds this many steps of gas (carbon and sulfur together; one block holds 3 of a gas at most). It starts again as the gas thins or spreads, so a factory stays hazy rather than growing unlivable. 0, the default, turns the cap off; 150 is a starting guess (about 15 percent of the cube's capacity), not a tuned figure. Each outlet reads its air every 3 seconds and counts what it has released since. |
 | `pollutionEngineCeiling` | `0.0` | 0.0 to 100000.0 | The most steps of each gas one engine may release per minute of running, however much it burns. 0 turns the ceiling off. |
+
+### `[engine]`
+
+How an engine is rated and started, and the refinery.
+
+| Setting | Default | Range | What it does |
+|---|---|---|---|
+| `roughnessPenalty` | `1.0` | 0.0 to 2.0 | The rating an engine loses for uneven running. 0 rates rough engines as smooth ones. |
+| `starterStress` | `1.0` | 0.0 to 10.0 | Stress a starter's input shaft feels while it turns an engine over. |
+| `refiningSpeed` | `1.0` | 0.1 to 10.0 | Feed a refining column passes each tick. |
+
+### `[wear]`
+
+The wear mode (features.wearMode) part by part. Nothing here does anything while the mode is off.
+
+| Setting | Default | Range | What it does |
+|---|---|---|---|
+| `pistonWear` | `1.0` | 0.0 to 10.0 | How fast pistons wear in the wear mode, on top of balance.wearRate. 0 stops it. |
+| `rodWear` | `1.0` | 0.0 to 10.0 | How fast connecting rods wear in the wear mode, on top of balance.wearRate. 0 stops it. |
+| `gasketWear` | `1.0` | 0.0 to 10.0 | How fast head gaskets wear in the wear mode, on top of balance.wearRate. 0 stops it. |
+| `sealWear` | `1.0` | 0.0 to 10.0 | How fast a rotor's apex seals wear in the wear mode, on top of balance.wearRate. 0 stops it. |
+| `turboWear` | `1.0` | 0.0 to 10.0 | How fast turbochargers wear in the wear mode, on top of balance.wearRate. 0 stops it. |
+| `plugWear` | `1.0` | 0.0 to 10.0 | How fast spark plugs wear in the wear mode, on top of balance.wearRate. 0 stops it. |
+| `knockWear` | `1.0` | 0.0 to 10.0 | The extra piston wear a knocking engine takes in the wear mode. 0 makes knock harmless to pistons. |
+| `batteryWear` | `1.0` | 0.0 to 10.0 | How fast drawing charge wears a battery in the wear mode, on top of balance.wearRate. 0 stops it. |
+| `failureChance` | `1.0` | 0.0 to 10.0 | The chance that a badly worn rod, gasket, apex seal set or turbo fails. 0 means worn parts never fail. |
+| `seizeRate` | `1.0` | 0.0 to 10.0 | How fast a cylinder running dry (or far too hot) works towards seizing in the wear mode. 0 means pistons never seize. |
+
+### `[fluids]`
+
+Oil, coolant, soot and the friction they govern.
+
+| Setting | Default | Range | What it does |
+|---|---|---|---|
+| `oilUse` | `1.0` | 0.05 to 10.0 | Engine oil used for each turn of each moving part. |
+| `oilAgeRate` | `1.0` | 0.0 to 10.0 | How fast engine oil goes off with use. Needs oilAgeing. |
+| `oilDilutionRate` | `1.0` | 0.0 to 10.0 | How fast unburned fuel thins the oil of a rich-running engine. Needs oilDilution. |
+| `coolantUse` | `1.0` | 0.05 to 10.0 | Coolant used to carry off the same heat, and boiled off by a radiator. |
+| `dryFriction` | `1.0` | 0.0 to 3.0 | The extra friction of an engine short of oil. 0 lets a dry engine turn as freely as an oiled one. |
+| `coldFriction` | `1.0` | 0.0 to 3.0 | The extra friction of a cold engine. Needs engineTemperature. |
+| `sootYield` | `1.0` | 0.0 to 10.0 | Soot a Soot Trap gathers from the same unburned fuel. 0 gathers none. |
+| `sparkFoulingRate` | `1.0` | 0.0 to 10.0 | How fast a spark plug fouls on a rich mixture. Needs sparkFouling. |
+
+### `[induction]`
+
+Turbochargers, superchargers, intercoolers and radiators.
+
+| Setting | Default | Range | What it does |
+|---|---|---|---|
+| `turboResponse` | `1.0` | 0.25 to 4.0 | How quickly turbochargers spool up and down: at 2 the wheels act half as heavy. |
+| `turboBackPressure` | `1.0` | 0.0 to 3.0 | The exhaust back-pressure a turbine puts on its engine. |
+| `antiLagFuel` | `1.0` | 0.1 to 10.0 | Fuel anti-lag burns for the same effect. |
+| `intercooling` | `1.0` | 0.0 to 1.5 | How much of the compressed air's extra heat an Intercooler takes out. |
+| `superchargerStress` | `1.0` | 0.0 to 10.0 | Stress a Supercharger puts on its shaft for the boost it makes. |
+| `radiatorStrength` | `1.0` | 0.1 to 10.0 | Heat a Radiator sheds. |
+
+### `[electric]`
+
+Batteries, spark, alternators and electric starting.
+
+| Setting | Default | Range | What it does |
+|---|---|---|---|
+| `sparkCost` | `1.0` | 0.1 to 10.0 | Battery charge one spark takes. |
+| `batteryColdLoss` | `1.0` | 0.0 to 2.0 | The share of its charge the cold keeps back from a battery. Needs batteryCold. |
+| `crankingDrawRate` | `1.0` | 0.0 to 10.0 | Battery charge a starter draws while it turns a spark engine over. Needs crankingDraw. |
+| `alternatorCharge` | `1.0` | 0.0 to 10.0 | Battery charge an Alternator makes at the same shaft speed. Forge Energy output is set by balance.alternatorEnergy. |
+| `alternatorStress` | `1.0` | 0.0 to 10.0 | Stress an Alternator puts on its shaft while it charges or supplies. |
+| `electricStarterSpeed` | `1.0` | 0.5 to 3.0 | The speed a starter turns an engine at on battery power alone, against the usual 48 RPM. |
 <!-- /generated:server-settings -->
 
 ### `[meta]`

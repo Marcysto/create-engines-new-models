@@ -7,6 +7,7 @@ import java.util.Set;
 
 import org.jetbrains.annotations.Nullable;
 
+import com.createengines.engine.sim.Balance;
 import com.createengines.advancement.Achievements;
 import com.createengines.advancement.Milestone;
 import com.createengines.config.CEConfig;
@@ -203,7 +204,7 @@ public class AlternatorBlockEntity extends KineticBlockEntity implements EngineM
 
 	/** Stress per RPM while charging or supplying: it shrinks as the shaft is geared up, so the SU stays the same. */
 	private float loadPerRpm() {
-		return (float) (CHARGING_STRESS * outputShare() / gearing);
+		return (float) (CHARGING_STRESS * outputShare() * Balance.alternatorStress / gearing);
 	}
 
 	@Override
@@ -246,7 +247,7 @@ public class AlternatorBlockEntity extends KineticBlockEntity implements EngineM
 		ghost.tick(this);
 		boolean turning = getSpeed() != 0 && !isOverStressed();
 		List<BatteryBlockEntity> batteries = turning ? batteries() : List.of();
-		float budget = turning ? gearedSpeed() * CHARGE_PER_RPM * outputShare() : 0;
+		float budget = turning ? (float) (gearedSpeed() * CHARGE_PER_RPM * outputShare() * Balance.alternatorCharge) : 0;
 		// A bank this alternator feeds takes nothing from a wire, full or not
 		for (BatteryBlockEntity battery : batteries)
 			battery.feedByAlternator();

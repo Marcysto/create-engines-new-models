@@ -5,6 +5,7 @@ import java.util.Locale;
 
 import org.jetbrains.annotations.Nullable;
 
+import com.createengines.engine.sim.Balance;
 import com.createengines.content.EngineNoteSound;
 import com.createengines.content.GoggleLines;
 import com.createengines.content.LoopSource;
@@ -163,7 +164,7 @@ public class SuperchargerBlockEntity extends KineticBlockEntity implements Engin
 	 */
 	public void updateBlower(BlockPos primary, int cylinders, float boost, float bypass) {
 		float next = cylinders * STRESS_PER_CYLINDER * (float) Math.min(1.7, boost / Supercharger.FULL_BOOST)
-			* (variableDrive() ? (float) Supercharger.VARIABLE_DRAG : 1) / (float) gearing;
+			* (variableDrive() ? (float) Supercharger.VARIABLE_DRAG : 1) * (float) Balance.superchargerStress / (float) gearing;
 		boolean changed = !primary.equals(primaryPos) || cylinders != served || Math.abs(boost - this.boost) >= 0.01f
 			|| Math.abs(bypass - this.bypass) >= 0.05f;
 		primaryPos = primary;

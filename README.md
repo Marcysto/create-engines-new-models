@@ -169,7 +169,9 @@ The server config (`serverconfig/create_engines-v2-server.toml` in the world) is
 coupling, how big a battery bank gets, and the range a Throttle Body's dial offers), `[balance]` multipliers (`fuelConsumption`, `precisionBonus`, `boostStrength`, `rotaryPower`, `heatRecoveryOutput`,
 `coolingBonus`, `heatPerFuel`, `torsionalFlex`, `revResponse`, `alternatorEnergy`, `rpmScale`, `wearRate`), `[features]` switches (`forcedInduction`, `sparkFouling`, `oilDilution`,
 `oilAgeing`, `engineTemperature`, `pilotInjection`, `rotaryEngines`, `heatRecovery`, `batteryCold`, `crankingDraw`, `meterAllHeads`,
-`wearMode`) and `[compat]` (`altitudeThinning`, `sableAirPressure`, `altitudeStart`, `altitudeScale`, `altitudeFloor`, `fuelFire`,
+`wearMode`), the finer multipliers in `[engine]`, `[wear]`, `[fluids]`, `[induction]` and `[electric]` (starting, refining,
+wear part by part, oil, coolant and soot, turbos, blowers and radiators, batteries, alternators and electric starting; all 1
+by default) and `[compat]` (`altitudeThinning`, `sableAirPressure`, `altitudeStart`, `altitudeScale`, `altitudeFloor`, `fuelFire`,
 `fuelFireByVolatility`, and `pollution`, `pollutionRate`, `carbonRate`, `sulfurRate`, `pollutionAreaCap` and
 `pollutionEngineCeiling` and `pollutedIntake` for Pollution of the Realms; every setting with its default and range is in
 [docs/CONFIG.md](docs/CONFIG.md)), so a modpack can rebalance without code. Turning a feature off

@@ -816,6 +816,10 @@ public class SmokeAuditGameTests {
 		for (var field : Tuning.class.getDeclaredFields())
 			tuningNames.add(field.getName()
 				.toLowerCase(java.util.Locale.ROOT));
+		// The finer settings have a sweep of their own, BalanceSweepGameTests, over every Balance field
+		for (var field : com.createengines.engine.sim.Balance.class.getDeclaredFields())
+			tuningNames.add(field.getName()
+				.toLowerCase(java.util.Locale.ROOT));
 		TreeSet<String> missed = new TreeSet<>();
 		for (var entry : com.createengines.config.CEConfig.values()
 			.entrySet()) {

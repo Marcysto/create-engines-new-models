@@ -345,7 +345,7 @@ public final class Wear {
 
 	/** Wear a piston takes in {@code dt} seconds; a forged precision piston lasts {@link #PRECISION_LIFE} times as long as a standard one. */
 	public static double pistonWear(double rpm, double temperature, double film, double dt, boolean precision) {
-		return step(dt, PISTON_LIFE * (precision ? PRECISION_LIFE : 1), speedFactor(rpm) * heatFactor(temperature) * dryFactor(film));
+		return step(dt, PISTON_LIFE * (precision ? PRECISION_LIFE : 1), speedFactor(rpm) * heatFactor(temperature) * dryFactor(film) * Balance.pistonWear);
 	}
 
 	/** Wear a connecting rod takes in {@code dt} seconds on a warm engine at half load: see {@link #rodWear(double, double, double, double, double)}. */
@@ -360,12 +360,12 @@ public final class Wear {
 
 	/** As above, for a rod of this kind, which takes the load its own way (see {@link Rod}). */
 	public static double rodWear(Rod rod, double rpm, double temperature, double film, double load, double dt) {
-		return step(dt, ROD_LIFE, speedFactor(rpm) * heatFactor(temperature) * dryFactor(film) * rod.loadFactor(load));
+		return step(dt, ROD_LIFE, speedFactor(rpm) * heatFactor(temperature) * dryFactor(film) * rod.loadFactor(load) * Balance.rodWear);
 	}
 
 	/** Wear a head gasket takes in {@code dt} seconds: heat and boost on top of speed. */
 	public static double gasketWear(Gasket gasket, double rpm, double temperature, double intakePressure, double dt) {
-		return step(dt, GASKET_LIFE * gasket.life, speedFactor(rpm) * heatFactor(temperature) * boostFactor(intakePressure, gasket));
+		return step(dt, GASKET_LIFE * gasket.life, speedFactor(rpm) * heatFactor(temperature) * boostFactor(intakePressure, gasket) * Balance.gasketWear);
 	}
 
 	/**
@@ -393,7 +393,7 @@ public final class Wear {
 		double scoring = (finite(film, 1) < SEIZE_FILM ? 1 : 0) + (critical(temperature) ? HEAT_SEIZE_SHARE : 0);
 		if (scoring > 0) {
 			double rate = scoring * Math.clamp(rpm / REFERENCE_RPM, SEIZE_SLOWEST, SEIZE_FASTEST) / (precision ? PRECISION_LIFE : 1);
-			return Math.min(SEIZE_AFTER, was + span * rate);
+			return Math.min(SEIZE_AFTER, was + span * rate * Balance.seizeRate);
 		}
 		return Math.max(0, was - SEIZE_RECOVERY * span);
 	}
@@ -455,7 +455,7 @@ public final class Wear {
 		double past = Math.max(0, (clamp(wear) - FAILURE_FROM) / (1 - FAILURE_FROM));
 		double speed = Math.clamp(finite(rpm, 0) / REFERENCE_RPM, 1, SPEED_CAP);
 		double chance = PART_FAILURE_RATE * past * past * past * speed * heatRisk(temperature) * Math.max(0, dt);
-		return Math.min(1, chance);
+		return Math.min(1, chance * Balance.failureChance);
 	}
 
 	/** How many times likelier heat makes a worn part fail: 1 up to {@link #HOT}, 3 at {@link #CRITICAL}, 6 at {@link #CRITICAL_SPAN} past it. */

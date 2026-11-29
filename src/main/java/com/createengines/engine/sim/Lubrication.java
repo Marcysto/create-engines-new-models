@@ -113,7 +113,7 @@ public final class Lubrication {
 		// A dry engine has no oil to wear out
 		if (film <= DRY_FILM)
 			return;
-		setCondition(condition - revolutions * AGE_PER_REV * stress);
+		setCondition(condition - revolutions * AGE_PER_REV * stress * Balance.oilAgeRate);
 	}
 
 	/** How hard the oil is being worked at this temperature (0 ambient, 1 normal running): hot oil and thinned oil age faster. */
@@ -147,12 +147,12 @@ public final class Lubrication {
 
 	/** Multiplier on speed-independent friction at this film. */
 	public static double staticFactor(double film) {
-		return 1 + DRY_STATIC * (1 - film);
+		return 1 + DRY_STATIC * (1 - film) * Balance.dryFriction;
 	}
 
 	/** Multiplier on speed-dependent friction at this film. */
 	public static double viscousFactor(double film) {
-		return 1 + DRY_VISCOUS * (1 - film);
+		return 1 + DRY_VISCOUS * (1 - film) * Balance.dryFriction;
 	}
 
 	/**
@@ -163,7 +163,7 @@ public final class Lubrication {
 	 * @param parts       how many moving parts need oil
 	 */
 	public void update(double revolutions, double seconds, double parts, OilSupply supply) {
-		double demand = parts * OIL_PER_PART_REV * revolutions;
+		double demand = parts * OIL_PER_PART_REV * revolutions * Balance.oilUse;
 		if (demand <= 0)
 			return;
 		double satisfied = Math.min(1, supply.draw(demand) / demand);

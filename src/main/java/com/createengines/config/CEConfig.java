@@ -343,6 +343,8 @@ public final class CEConfig {
 			.defineInRange("pollutionEngineCeiling", 0.0, 0.0, 100000.0));
 		builder.pop();
 
+		CEBalanceConfig.define(builder, BY_PATH);
+
 		builder.comment("Set once the 1.x file has been read. Leave it alone.")
 			.push("meta");
 		CARRIED_OVER = builder.define("carriedOver", false);
@@ -409,6 +411,7 @@ public final class CEConfig {
 		Tuning.altitudeStart = ALTITUDE_START.get();
 		Tuning.altitudeScale = ALTITUDE_SCALE.get();
 		Tuning.altitudeFloor = ALTITUDE_FLOOR.get();
+		CEBalanceConfig.apply();
 		// The throttle dial ranges come from the config, so the blueprint table is rebuilt on the next read
 		com.createengines.content.blueprint.EngineDials.invalidate();
 	}

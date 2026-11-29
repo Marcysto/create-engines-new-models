@@ -124,7 +124,8 @@ class ConfigDocsTest {
 
 	private static Map<String, String> generated() throws IOException {
 		Map<String, String> blocks = new LinkedHashMap<>();
-		blocks.put("server-settings", settingsBlock(source("CEConfig.java"), "CEConfig.java"));
+		blocks.put("server-settings", settingsBlock(source("CEConfig.java"), "CEConfig.java") + "\n\n"
+			+ settingsBlock(source("CEBalanceConfig.java"), "CEBalanceConfig.java"));
 		blocks.put("client-settings", settingsBlock(source("CEClientConfig.java"), "CEClientConfig.java"));
 		blocks.put("presets", presetsBlock());
 		return blocks;

@@ -365,6 +365,12 @@ Not released yet.
 - Sound, **intake roar** turned down by about 5 dB at every speed and load. It swells and quickens as before.
 - Fixed a small gap between a turbocharger's side and an exhaust outlet or pipe joined to it: a joined side now has a port
   flange.
+- Many more server settings, all 1 by default so engines run as before, in five new sections of the config file:
+  `[engine]` (`roughnessPenalty`, `starterStress`, `refiningSpeed`), `[wear]` (a rate for each kind of part, `failureChance`
+  and `seizeRate`), `[fluids]` (oil use, ageing and dilution, `coolantUse`, cold and dry friction, `sootYield`,
+  `sparkFoulingRate`), `[induction]` (turbo response and back-pressure, anti-lag fuel, intercooling, supercharger stress,
+  radiator strength) and `[electric]` (spark cost, cold battery loss, cranking draw, alternator charge and stress, electric
+  starter speed).
 - New client settings: `engineShake`, `exhaustFlames` and `heatSteam`, each on by default, turn off a rough engine's bucking,
   the flame and sparks at openings, and the steam of a hot engine.
 - New server setting, `balance.revResponse` (1 by default, 0.5 to 4): how many times as quickly engines speed up and slow

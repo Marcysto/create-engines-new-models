@@ -532,6 +532,14 @@ author asked for faster revving as an option, leaving existing builds alone. `ba
 the crank is stepped with (`EngineSimulation`, and the ripple it predicts); the inertia goggles show is unchanged. Gas
 work and friction are untouched, so the extra ripple, and the rating roughness takes for it, follow from the physics.
 
+**Finer settings (2026-11-28).** The author asked for as much as possible to be configurable. The new ones are all
+multipliers on a shipped figure, applied at the one place that figure is used, with a default of 1 so no existing build
+moves (`compat/behaviour.txt` records every default). The sim reads `engine/sim/Balance`, a second set of plain fields
+beside `Tuning`, each spelled as its config key; `CEBalanceConfig` defines them and copies them across, and their sweeps
+(`BalanceMatrixTest`, `BalanceGameTests`) are their own, because the older sweeps are at their time limits. Left fixed on
+purpose: tank and battery capacities (saved contents could overflow a smaller one), scan and format limits already under
+`[limits]`, per-part figures a datapack already owns, and thresholds that define states (temperature bands, mixture bands).
+
 ### Flight recorder and the engine note (2026-11-02)
 
 - **Black Box** (`content.blackbox`, `engine.FlightRecorder`). A block set against any block of an engine, as the dynamometer

@@ -42,7 +42,8 @@ public final class BatteryChemistry {
 
 	/** The charge one spark takes from a battery when the engine is {@code cold} (0 warm, 1 as cold as it gets): 1 warm, up to 2 as cold as it gets. */
 	public static double sparkCost(double cold, boolean enabled) {
-		return enabled ? SPARK_COST * (1 + COLD_SPARK_COST * Math.clamp(cold, 0, 1)) : SPARK_COST;
+		double cost = SPARK_COST * Balance.sparkCost;
+		return enabled ? cost * (1 + COLD_SPARK_COST * Math.clamp(cold, 0, 1)) : cost;
 	}
 
 	/** How cold the air round a battery is, 0 to 1, from its biome's temperature: 0 from {@link #COMFORTABLE_BIOME} up, 1 at freezing and below. */
@@ -69,7 +70,8 @@ public final class BatteryChemistry {
 
 	/** The same for a battery that loses {@code coldLoss} (0 to 1) of its capacity when as cold as it gets: see {@link BatteryTier#coldLoss()}. */
 	public static double deliverableLimit(double capacity, double cold, boolean enabled, double coldLoss) {
-		return enabled ? capacity * (1 - Math.clamp(coldLoss, 0, 1) * Math.clamp(cold, 0, 1)) : capacity;
+		double kept = Math.clamp(Math.clamp(coldLoss, 0, 1) * Balance.batteryColdLoss, 0, 1);
+		return enabled ? capacity * (1 - kept * Math.clamp(cold, 0, 1)) : capacity;
 	}
 
 	/** The charge a battery holding {@code charge} can actually give now. */
@@ -96,7 +98,7 @@ public final class BatteryChemistry {
 	public static double crankDraw(double cold, double deliverableShare) {
 		if (Double.isNaN(deliverableShare))
 			return 0;
-		return CRANK_DRAW * (1 + Math.clamp(cold, 0, 1)) * Math.clamp(deliverableShare / SAG_BELOW, 0, 1);
+		return CRANK_DRAW * (1 + Math.clamp(cold, 0, 1)) * Math.clamp(deliverableShare / SAG_BELOW, 0, 1) * Balance.crankingDrawRate;
 	}
 
 	/** A comparator's reading for a bank holding {@code share} of its capacity: 0 only when it is empty, 15 only when it is full. */

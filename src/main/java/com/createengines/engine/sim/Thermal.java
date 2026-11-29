@@ -293,7 +293,7 @@ public final class Thermal {
 		double quality = coolant.quality();
 		if (above > 0 && quality > 0) {
 			double carried = COOLANT_CONDUCTANCE * n * quality * above;
-			double wanted = carried * COOLANT_PER_HEAT / quality * dt;
+			double wanted = carried * COOLANT_PER_HEAT / quality * dt * Balance.coolantUse;
 			double given = wanted <= 0 ? 0 : coolant.draw(wanted);
 			double share = wanted <= 0 ? 0 : Math.min(1, given / wanted);
 			pan = carried * share;
@@ -330,7 +330,7 @@ public final class Thermal {
 
 	/** Multiplier on all friction: a cold engine drags. */
 	public double drag() {
-		return 1 + MAX_COLD_FRICTION * felt();
+		return 1 + MAX_COLD_FRICTION * felt() * Balance.coldFriction;
 	}
 
 	/**

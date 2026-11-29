@@ -85,7 +85,8 @@ final class Soiling {
 				if (current.sparks > 0)
 					fouling = Math.max(0, fouling - FOULING_SCRUB);
 			} else if (unburned > Mixture.RICH_UNBURNED)
-				fouling = Math.min(1, fouling + FOULING_RATE * unburned * (burningFuel == null ? 1 : burningFuel.sootFactor()));
+				fouling = Math.min(1, fouling + FOULING_RATE * unburned * (burningFuel == null ? 1 : burningFuel.sootFactor())
+					* Balance.sparkFoulingRate);
 			else
 				fouling = Math.max(0, fouling - FOULING_BURN_OFF);
 		}
