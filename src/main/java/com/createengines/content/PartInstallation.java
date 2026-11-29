@@ -183,13 +183,15 @@ public final class PartInstallation {
 		return needed;
 	}
 
-	public static void dropParts(BlockState state, Level level, BlockPos pos, BlockState newState, Slot... slots) {
-		dropParts(state, level, pos, newState, Dresser.NONE, slots);
+	public static void dropParts(BlockState state, Level level, BlockPos pos, BlockState newState, boolean moved, Slot... slots) {
+		dropParts(state, level, pos, newState, moved, Dresser.NONE, slots);
 	}
 
 	/** As above, with the parts that drop carrying the wear {@code dresser} gives them. */
-	public static void dropParts(BlockState state, Level level, BlockPos pos, BlockState newState, Dresser dresser, Slot... slots) {
-		if (level.isClientSide || state.is(newState.getBlock()))
+	public static void dropParts(BlockState state, Level level, BlockPos pos, BlockState newState, boolean moved, Dresser dresser,
+		Slot... slots) {
+		// A moved block (a contraption, a moving structure) takes its parts with it: dropping them too would copy them
+		if (level.isClientSide || moved || state.is(newState.getBlock()))
 			return;
 		for (Slot slot : slots)
 			if (state.getValue(slot.property()))

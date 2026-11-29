@@ -1386,7 +1386,8 @@ lightweight and heavy-duty crank throws (`rotary-cranks`). The trailer still owe
 - Fuel supply, a shared combustion model and animation for addon engines.
 - WTHIT and The One Probe. Whether FE into batteries covers "Forge Energy input for engines" is the author's call.
 - Moving to a newer Create. The Aeronautics row is still red ([COMPAT.md](COMPAT.md)).
-- The Create: Petrochem world pass, and the Create: Pocket Sized row.
+- The Create: Petrochem world pass, and the look and sound of a pocket-sized engine (the Pocket Sized test row is built,
+  [COMPAT.md](COMPAT.md)).
 - Balanced crank types.
 
 **Not part of 2.5 any more:** the W layout (and the X) shipped in v2.4.0; nitrous is 2.6.
@@ -1454,7 +1455,7 @@ runs, burns fuel from the supply and stalls without it. Its animation is checked
 above or a third is open. The same work should check what else an engine made only of addon sources lacks (status and cylinder
 counts, sound, knock, wear, readouts); none of those was checked, and they are not part of this request.
 
-### Create: Petrochem and Create: Pocket Sized (author, 2026-11-27; planned, Petrochem test row built)
+### Create: Petrochem and Create: Pocket Sized (author, 2026-11-27; both test rows built)
 
 **Asked for by the author on 2026-11-27: plan support for both.** What follows about the two mods was read from their public pages and
 source on that date; nothing was built, loaded or run with either. Each is called supported only once its row in
@@ -1520,6 +1521,13 @@ one-cylinder engine that way, with and without a new engine built where it was: 
 place. The test leaves out Create's own saved rotation links: kept, even a plain Create motor and shafts stayed disconnected,
 and the engine's primary crankshaft was destroyed. Whether Pocket Sized meets that has not been tried. Pocket Sized itself has
 not been loaded, and the test covers none of banks, turbos, batteries beyond the test engine, wear, paint or a dimension change.
+
+**Progress (2026-11-29).** The Pocket Sized row is built (`runGameTestServerPocket`; [COMPAT.md](COMPAT.md) has what ran and
+what it found). Pocket Sized does meet the stale rotation links: a drive train that was turning comes apart when it is placed
+on another plot, with plain Create blocks too, so it is not this mod's to mend. Writing the row found a bug that was this
+mod's: parts were copied whenever a contraption or a moving structure took an engine. It is fixed. Open for the author: whether
+to report the links to Pocket Sized's author, and what the listing may say (it claims nothing yet). Steps 2 (the Aeronautics row
+turned green on 1.3.3) and 4 (look and listen) are still open.
 
 **Order:** (1) the Petrochem row and lubricant decision, small and independent. (2) Aeronautics 1.3.3 on NeoForge 21.1.247 in a
 private copy, turning its own row green. (3) The Pocket Sized row: the pocket-and-place GameTests if its API can drive them
