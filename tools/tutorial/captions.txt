@@ -9,63 +9,63 @@ subtitle: Create: Engine Engineer tutorial
 outro: And that's your first engine.
 outro_sub: Create: Engine Engineer
 
-chapter intro: Crankshaft
-step intro: We're going to build a one-cylinder diesel, get it running, then add a turbo and a MAF sensor.
-step crankshaft: Place a Crankshaft on any solid block. It lines up with the way you're looking.
-step crank_throw: Put a Crank Throw next to it. This is what the piston pushes on.
-step crank_end: Add another Crankshaft on the other side.
-step flywheel: Put a Cast Flywheel right against the Crankshaft. With only one cylinder, it keeps things turning between firings.
-step cogwheel: Then add a Cogwheel to drive the camshaft later. Past a cogwheel, a flywheel wouldn't count.
+chapter intro: Bottom end
+step intro: Let's build a diesel, start it, then add a turbo and a MAF sensor.
+step crankshaft: Crankshaft, Crank Throw, Crankshaft. The piston pushes on the throw.
+step crank_throw: -
+step crank_end: -
+step flywheel: A Cast Flywheel against the crank, then a Cogwheel. Past the cog it wouldn't count.
+step cogwheel: -
 
 chapter cylinder: Cylinder
-step cylinder: Place a Cylinder on the Crank Throw, facing away from the crank.
-step rod: Right-click it with a Connecting Rod,
-step piston: then with an Engine Piston.
-step head: Put a Cylinder Head on top.
-step injector: Add a Fuel Injector to the head. Diesels don't need a spark plug.
+step cylinder: A Cylinder on the throw, a Connecting Rod and Piston in it, then a Head and Fuel Injector.
+step rod: -
+step piston: -
+step head: -
+step injector: -
 
 chapter cam_lobe: Camshaft
-step cam_lobe: Place a Cam Lobe next to the cylinder. It works the valves through pushrods.
-step camshaft: Run Camshaft blocks from the lobe, at the same height.
+step cam_lobe: Cam Lobe, Camshafts and a Large Cogwheel: the camshaft turns at half the crank's speed.
+step camshaft: -
 step camshaft_2: -
-step large_cogwheel: A Large Cogwheel against the small one makes the camshaft spin at half the crank's speed.
+step large_cogwheel: -
 
 chapter air_intake: Air, oil and starter
-step air_intake: Put an Air Intake on one side of the head,
-step exhaust_outlet: and an Exhaust Outlet on the end, clear of the rockers over the Cam Lobe.
-step sump: Place an Oil Sump against the crankshaft. That's the oil pan.
-step oil: Fill it with a bucket of Engine Oil, or the engine will drag and run slow.
-step starter: Put a Starter under the first Crankshaft.
-step hand_crank: Add a Hand Crank to its shaft. You don't need any redstone.
+step air_intake: Air Intake on one side, Exhaust Outlet on the end, clear of the rockers.
+step exhaust_outlet: -
+step sump: An Oil Sump on the crank, filled with Engine Oil.
+step oil: -
+step starter: A Starter under the crank, with a Hand Crank on it.
+step hand_crank: -
 
 chapter pump: Fuel
-step pump: Now fuel. Sneak and place a Mechanical Pump on the head, pointing down into it.
-step tank: Put a Fluid Tank on the pump,
-step diesel: and fill it with Diesel.
-step pump_cog: Add a Cogwheel next to the pump,
-step pump_crank: with a Hand Crank to turn it.
-step pump_fuel: Crank it for a few seconds to get fuel into the head.
+step pump: Sneak-place a Mechanical Pump into the head, then a Fluid Tank of Diesel on it.
+step tank: -
+step diesel: -
+step pump_cog: A Cogwheel and Hand Crank drive the pump. Crank until fuel reaches the head.
+step pump_crank: -
+step pump_fuel: -
 
 chapter timing: Starting it
-step timing: Use the Timing Tool on the engine so the cam is timed to the piston.
-step start: Sneak and hold right-click on the starter's Hand Crank until it catches.
-step running: Let go and it keeps running. Engineer's Goggles show you what each part is doing.
+step timing: Time the cam with the Timing Tool.
+step start: Sneak and hold right-click on the starter's crank until it catches.
+step running: Engineer's Goggles show what the engine is doing.
 
 chapter stop: Adding a turbo
-step stop: Shut it off first by powering the camshaft with redstone. That cuts the fuel.
-step remove_exhaust: Break the Exhaust Outlet,
-step turbo: and put a Turbocharger there, with the compressor facing away.
-step turbo_intake: Add an Air Intake to the compressor end,
-step turbo_outlet: and an Exhaust Outlet on top.
-step remove_intake: Remove the old Air Intake from the head.
-step pipe: Run Intake Manifold pipe from the turbo around to the head.
-step pipe_2: Once the last piece connects to the head, the engine gets its air through the turbo.
-step release: Take the redstone away,
-step restart: then sneak-crank it again.
-step boost: Look at the turbo with goggles to see boost. Extra air only helps if there's fuel to go with it.
+step stop: Redstone on the camshaft shuts it off.
+step remove_exhaust: Swap the exhaust for a Turbocharger, compressor outward, with an intake and outlet.
+step turbo: -
+step turbo_intake: -
+step turbo_outlet: -
+step remove_intake: Remove the old intake and pipe the turbo's air to the head with Intake Manifold.
+step pipe: -
+step pipe_2: -
+step release: Take the redstone away and sneak-crank it again.
+step restart: -
+step boost: Goggles show boost. Extra air only helps with fuel to match.
 
 chapter remove_pipe: Adding a MAF sensor
-step remove_pipe: Break the pipe next to the head
-step maf: and put a MAF Sensor there. It weighs the air and sets the fuel to match.
-step maf_reading: Goggles show the air charge and the fuel correction, so you don't have to tune it by hand.
-step outro: From here, try more cylinders, a muffler or a radiator. Press W on any part to Ponder it.
+step remove_pipe: Swap the pipe by the head for a MAF Sensor: it sets the fuel to match the air.
+step maf: -
+step maf_reading: Goggles show its air charge and fuel correction.
+step outro: Try more cylinders next. Press W on any part to Ponder it.

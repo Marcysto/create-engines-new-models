@@ -25,7 +25,9 @@ class TutorialCaptionsTest {
 	/** A reading pace for words over moving pictures, and the time to find them and look back at the engine. */
 	private static final double CHARACTERS_A_SECOND = 15;
 	private static final double SETTLE_SECONDS = 1.5;
-	private static final double TITLE_SECONDS = 4;
+	private static final double TITLE_SECONDS = 3;
+	/** TutorialSteps' QUICK: how long a step with no time of its own is held. */
+	private static final double QUICK_SECONDS = 1.5;
 	/** A step in the source: one of the makers, with the step's name as its first argument. */
 	private static final Pattern STEP = Pattern.compile("steps\\.add\\((?:place|sneakPlace|use|remove|crank|crankBack|look)\\(\"([a-z0-9_]+)\"");
 
@@ -87,7 +89,7 @@ class TutorialCaptionsTest {
 			else if (own.find())
 				held.add(Double.parseDouble(own.group(1)));
 			else
-				held.add(statement.startsWith("steps.add(remove(") ? 2.5 : 3.0);
+				held.add(QUICK_SECONDS);
 		}
 		return held;
 	}

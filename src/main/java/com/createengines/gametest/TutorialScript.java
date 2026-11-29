@@ -28,7 +28,7 @@ public final class TutorialScript {
 	}
 
 	/** Ticks into a step at which its click or break happens: long enough to see what is about to be done. */
-	public static final int ACT_AT = 28;
+	public static final int ACT_AT = 20;
 	/** Ticks at the start and end of a cranking step in which the crank is left alone. */
 	public static final int CRANK_LEAD = 20;
 	public static final int CRANK_TAIL = 20;

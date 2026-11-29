@@ -48,7 +48,7 @@ final class ShowcaseRunTutorial {
 	private static final int FLASH_AFTER = 80;
 	private static final int LEAD_IN = 160;
 	/** Seconds the eyes take to move from one step's place to the next. */
-	private static final double MOVE = 1.0;
+	private static final double MOVE = 0.8;
 	private static final float FOV = 70;
 	/** The middle of the engine, which the eyes go round, not through, from one step to the next. */
 	private static final double CENTRE_X = 2.8;
