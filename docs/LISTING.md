@@ -448,6 +448,8 @@ Not released yet.
   for it, most of all at idle, so a rough one is rated for less stress. At 1 engines rev as before.
 - New server setting, `heat.heatPerFuel` (1 by default, 0 to 10): scales the heat that burning fuel puts into an engine's
   block, for every fuel, on top of a pack's per-fuel `heat_factor`. At 1 engines heat as before.
+- Sound, **pouring**: a bucket of any of the mod's fluids is now heard, with the game's bucket sounds, as it fills or
+  empties a sump, a tank or any other fluid holder. It was silent.
 - Sound, **walls and rooms are left to sound mods**: an engine's note is no longer muffled by blocks between you and it, and
   no longer gets a reflection indoors. Distance still dulls it, and casing and mufflers work as before. Without a mod such
   as Sound Physics Remastered, an engine behind a wall is now heard as clearly as one in the open.

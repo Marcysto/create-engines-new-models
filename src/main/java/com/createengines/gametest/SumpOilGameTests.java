@@ -23,10 +23,13 @@ import net.minecraft.world.item.context.DirectionalPlaceContext;
 import net.minecraft.world.level.block.Mirror;
 import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.neoforged.neoforge.common.SoundAction;
+import net.neoforged.neoforge.common.SoundActions;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
+import net.neoforged.neoforge.registries.NeoForgeRegistries;
 
 /** Engine oil, oil pans, sumps and their comparators and coolant. Test engines as in {@link EngineGameTests}. */
 @GameTestHolder(CreateEngines.MOD_ID)
@@ -55,6 +58,26 @@ public class SumpOilGameTests {
 			.fill(diesel, FluidAction.SIMULATE) == 0, "An oil tank refuses fuel");
 		helper.assertTrue(pan.tank()
 			.fill(plant, FluidAction.EXECUTE) == 200, "An oil tank takes plant oil");
+		helper.succeed();
+	}
+
+	/** Every one of the mod's fluids is heard when a bucket pours it into a tank or fills from one. */
+	@GameTest(template = "empty", batch = "fluid_sounds")
+	public static void everyFluidIsHeardPouringFromABucket(GameTestHelper helper) {
+		int checked = 0;
+		for (var entry : NeoForgeRegistries.FLUID_TYPES.entrySet()) {
+			if (!entry.getKey()
+				.location()
+				.getNamespace()
+				.equals(CreateEngines.MOD_ID))
+				continue;
+			checked++;
+			for (var action : new SoundAction[] { SoundActions.BUCKET_EMPTY, SoundActions.BUCKET_FILL })
+				helper.assertTrue(entry.getValue()
+					.getSound(action) != null, entry.getKey()
+						.location() + " has no sound for " + action.name());
+		}
+		helper.assertTrue(checked >= 11, "Only " + checked + " of the mod's fluid types were found");
 		helper.succeed();
 	}
 
