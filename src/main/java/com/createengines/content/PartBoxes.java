@@ -14,12 +14,10 @@ public final class PartBoxes {
 	/** Facings in the order of {@code net.minecraft.core.Direction}, so an index is the direction's ordinal. */
 	public static final int DOWN = 0, UP = 1, NORTH = 2, SOUTH = 3, WEST = 4, EAST = 5;
 
-	/** Alternator: the drum, its end plates and posts with the shaft through, and the terminals on one side. */
+	/** Alternator: the drum and its end housings with the shaft through, and the rectifier pack on one side. */
 	public static final double[][] ALTERNATOR = {
 		{1.5, 0, 1.5, 14.5, 16, 14.5},
-		{0.5, 4.5, 7, 2, 6, 9},
-		{14, 4.5, 7, 15.5, 6, 9},
-		{14.25, 9.75, 5.5, 15.75, 12.25, 10.5}};
+		{14, 9.5, 5.5, 15.5, 12.5, 10.5}};
 
 	/** Black box: the case with its lid, and the carrying handle on top. */
 	public static final double[][] BLACK_BOX = {

@@ -146,32 +146,23 @@ def battery_shell(n=False, e=False, s=False, w=False, u=False):
         return element
 
     elements = [
-        # The body, in three lengths round the band and the lid ring, whose faces would share its planes on a joined side
-        part((x0, 0, z0), (x1, 5, z1), "body", omit=("up",)),
-        part((x0, 8, z0), (x1, 12, z1), "body", omit=("up", "down")),
-        part((tx0, 5, tz0), (tx1, 8, tz1), "band"),
+        # The body, one box up to the lid ring; the ring stands half a pixel proud and carries the charge lamps
+        part((x0, 0, z0), (x1, 12, z1), "body", omit=("up",)),
         part((tx0, 12, tz0), (tx1, 13.5, tz1), "lid"),
     ]
     if u:
         elements.append(part((x0, 13.5, z0), (x1, 16, z1), "body", omit=("down",)))
     else:
-        elements.append(part((3, 13.5, 3), (13, 14, 13), "cap", omit=("down",)))
-        # Positive terminal (brass) and negative (iron), each a tapered post
+        # The top plate and the two terminals, positive (brass) and negative (iron), each one plain post
         elements += [
-            part((4, 14, 6), (6.5, 15, 8.5), "band", omit=("down",)),
-            part((4.75, 15, 6.75), (5.75, 16, 7.75), "band", omit=("down",)),
-            part((9.5, 14, 6), (12, 15, 8.5), "pole", omit=("down",)),
-            part((10.25, 15, 6.75), (11.25, 16, 7.75), "pole", omit=("down",)),
+            part((3, 13.5, 3), (13, 14, 13), "cap", omit=("down",)),
+            part((4, 14, 6), (6.5, 15.5, 8.5), "band", omit=("down",)),
+            part((9.5, 14, 6), (12, 15.5, 8.5), "pole", omit=("down",)),
         ]
         # Filler caps over the six cells
         for x in (3.5, 6.75, 10):
             for z in (3.25, 10.75):
                 elements.append(part((x, 14, z), (x + 2.5, 14.6, z + 2), "vent", omit=("down",)))
-    # Hold-down straps on the two long faces, where nothing is joined
-    if not w:
-        elements += [part((1.7, 0, 5), (2, 5, 6.5), "lid"), part((1.7, 0, 9.5), (2, 5, 11), "lid")]
-    if not e:
-        elements += [part((14, 0, 5), (14.3, 5, 6.5), "lid"), part((14, 0, 9.5), (14.3, 5, 11), "lid")]
     # A piece whose every face looks into a neighbour (the middle of the body, with all four sides joined) is nothing to draw, and a
     # model with an element that has no faces does not load at all: the game shows the missing model for the whole block
     return [e for e in elements + strips if e["faces"]]
@@ -182,11 +173,10 @@ def battery_joins_name(n, e, s, w, u):
 
 
 def battery_tier_textures(kind):
-    """The materials of each tier of battery. The plain battery is zinc, brass and andesite, as it always was; the next tier will
-    need its own materials, to read apart on a bank. The dry cell is copper-cased with an iron band; the large battery is a steel
-    tank with a brass band and a black lid."""
+    """The materials of each tier of battery, which read apart on a bank by the body: the plain battery is zinc under an andesite
+    top, the dry cell copper-cased, the large battery a steel tank with a black top. "band" is the positive terminal's brass."""
     if kind == "dry_cell":
-        return {"body": COPPER_CASING, "band": IRON, "cap": CASING, "pole": IRON, "lid": DARK, "vent": IRON_BLOCK, "dark": BLACK,
+        return {"body": COPPER_CASING, "band": BRASS, "cap": CASING, "pole": IRON, "lid": DARK, "vent": IRON_BLOCK, "dark": BLACK,
                 "particle": COPPER_CASING}
     if kind == "large_battery":
         return {"body": IRON_BLOCK, "band": BRASS, "cap": DARK, "pole": IRON, "lid": DARK, "vent": CASING, "dark": BLACK,
@@ -247,23 +237,13 @@ def battery_gauge_side(side, texture, lit_cells):
 
 
 def alternator():
-    textures = {"body": COPPER_CASING, "band": IRON, "cap": CASING, "vent": DARK, "bolt": BRASS, "lug": IRON_BLOCK,
-                "particle": COPPER_CASING}
+    textures = {"body": COPPER_CASING, "band": IRON, "cap": CASING, "particle": COPPER_CASING}
     elements = [
+        # The copper body between two end housings, the stator ring round its middle and the rectifier pack on one side
         box((2, 3, 2), (14, 13, 14), "body"),
         box((1.5, 6.5, 1.5), (14.5, 9.5, 14.5), "band"),
         box((3, 1, 3), (13, 3, 13), "cap"),
         box((3, 13, 3), (13, 15, 13), "cap"),
+        box((14, 9.5, 5.5), (15.5, 12.5, 10.5), "band"),
     ]
-    # Cooling slots in the end housings
-    for y in (4, 10.5):
-        elements += [box((4, y, 1.75), (12, y + 1, 2), "vent"), box((4, y, 14), (12, y + 1, 14.25), "vent"),
-                     box((1.75, y, 4), (2, y + 1, 12), "vent"), box((14, y, 4), (14.25, y + 1, 12), "vent")]
-    # Through-bolts at the corners, mounting lugs and the rectifier pack with its output stud
-    for x in (2.2, 12.8):
-        for z in (2.2, 12.8):
-            elements.append(box((x, 1, z), (x + 1, 15, z + 1), "bolt"))
-    elements += [box((0.5, 4.5, 7), (2, 6, 9), "lug"), box((14, 4.5, 7), (15.5, 6, 9), "lug"),
-                 box((14.25, 9.75, 5.5), (15.75, 12.25, 10.5), "band"),
-                 box((15.75, 10.25, 7.25), (16, 11.25, 8.25), "bolt")]
     write("alternator/block", textures, elements)

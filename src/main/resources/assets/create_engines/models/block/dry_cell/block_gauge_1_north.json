@@ -3,7 +3,7 @@
   "ambientocclusion": false,
   "textures": {
     "body": "create:block/copper_casing",
-    "band": "create_engines:block/cast_iron",
+    "band": "create_engines:block/brass",
     "cap": "create:block/andesite_casing",
     "pole": "create_engines:block/cast_iron",
     "lid": "create_engines:block/black_oxide",

@@ -1728,6 +1728,9 @@ anchor, Ponder scenes and the smoke screenshots.
 - A small sample first (two or three blocks, before and after, next to Create's), shown to the author before anything bigger; then
   batches, each approved by the author on a contact sheet before it is merged.
 - Cosmetic only: no rating, recipe or behaviour changes (rule 4).
+- **When a model changes, its hitbox changes with it** (author, 2026-11-29), in the same commit: the selection outline and
+  collision follow the new shape (`PartBoxes`, held to the model by `HitboxFitTest`, or the block's own shape), so nothing you
+  can see is unclickable and no empty air is clickable.
 - Within 2.x a redrawn model counts as a change to how existing builds look ([CLAUDE.md](../CLAUDE.md), "Genuinely intended
   behaviour changes"): it needs the author's say-so naming the batch, and each batch is listed under Exceptions in the v2.5.0 release record
   with who approved it. Resource packs that retexture this mod will show the old look on reworked blocks; the changelog
@@ -1780,6 +1783,12 @@ thin dark apex seals and no hub box; the compression rotors carry one flank band
 **Oil Filter redrawn 2026-11-28** (author's request that day), approved by the author that day from a preview render; not seen
 in game. A spin-on canister: painted red with a cream label, a base plate with its gasket and inlet holes painted on, and no
 brass band.
+
+**Batteries and Alternator trimmed 2026-11-29**, approved by the author that day from preview renders after one round (keep the
+cells and the charge meter); not seen in game. The Battery, Dry Cell and Large Battery lose the brass band, the hold-down straps
+and the stepped terminals: one body, the lid ring with its charge lamps, the top plate with its six cell caps, and two plain
+terminals. The Dry Cell's positive terminal is brass. The Alternator loses its cooling slots, corner studs, mounting lugs and
+output stud, and its outline loses the lugs with them.
 
 ## 2.6 Nitrous (author, 2026-11-28)
 

@@ -2,7 +2,7 @@
   "parent": "block/block",
   "textures": {
     "body": "create:block/copper_casing",
-    "band": "create_engines:block/cast_iron",
+    "band": "create_engines:block/brass",
     "cap": "create:block/andesite_casing",
     "pole": "create_engines:block/cast_iron",
     "lid": "create_engines:block/black_oxide",
@@ -19,41 +19,6 @@
       ],
       "to": [
         14,
-        5,
-        16
-      ],
-      "faces": {
-        "east": {
-          "texture": "#body",
-          "uv": [
-            1,
-            11,
-            15,
-            16
-          ]
-        },
-        "west": {
-          "texture": "#body",
-          "uv": [
-            1,
-            11,
-            15,
-            16
-          ]
-        },
-        "down": {
-          "texture": "#body"
-        }
-      }
-    },
-    {
-      "from": [
-        2,
-        8,
-        0
-      ],
-      "to": [
-        14,
         12,
         16
       ],
@@ -64,7 +29,7 @@
             1,
             4,
             15,
-            8
+            16
           ]
         },
         "west": {
@@ -73,52 +38,11 @@
             1,
             4,
             15,
-            8
-          ]
-        }
-      }
-    },
-    {
-      "from": [
-        1.5,
-        5,
-        0
-      ],
-      "to": [
-        14.5,
-        8,
-        16
-      ],
-      "faces": {
-        "east": {
-          "texture": "#band",
-          "uv": [
-            1,
-            8,
-            15,
-            11
-          ]
-        },
-        "west": {
-          "texture": "#band",
-          "uv": [
-            1,
-            8,
-            15,
-            11
-          ]
-        },
-        "up": {
-          "texture": "#band",
-          "uv": [
-            1.5,
-            1,
-            14.5,
-            15
+            16
           ]
         },
         "down": {
-          "texture": "#band"
+          "texture": "#body"
         }
       }
     },
@@ -195,134 +119,6 @@
             15,
             2.5
           ]
-        }
-      }
-    },
-    {
-      "from": [
-        1.7,
-        0,
-        5
-      ],
-      "to": [
-        2,
-        5,
-        6.5
-      ],
-      "faces": {
-        "north": {
-          "texture": "#lid"
-        },
-        "south": {
-          "texture": "#lid"
-        },
-        "east": {
-          "texture": "#lid"
-        },
-        "west": {
-          "texture": "#lid"
-        },
-        "up": {
-          "texture": "#lid"
-        },
-        "down": {
-          "texture": "#lid"
-        }
-      }
-    },
-    {
-      "from": [
-        1.7,
-        0,
-        9.5
-      ],
-      "to": [
-        2,
-        5,
-        11
-      ],
-      "faces": {
-        "north": {
-          "texture": "#lid"
-        },
-        "south": {
-          "texture": "#lid"
-        },
-        "east": {
-          "texture": "#lid"
-        },
-        "west": {
-          "texture": "#lid"
-        },
-        "up": {
-          "texture": "#lid"
-        },
-        "down": {
-          "texture": "#lid"
-        }
-      }
-    },
-    {
-      "from": [
-        14,
-        0,
-        5
-      ],
-      "to": [
-        14.3,
-        5,
-        6.5
-      ],
-      "faces": {
-        "north": {
-          "texture": "#lid"
-        },
-        "south": {
-          "texture": "#lid"
-        },
-        "east": {
-          "texture": "#lid"
-        },
-        "west": {
-          "texture": "#lid"
-        },
-        "up": {
-          "texture": "#lid"
-        },
-        "down": {
-          "texture": "#lid"
-        }
-      }
-    },
-    {
-      "from": [
-        14,
-        0,
-        9.5
-      ],
-      "to": [
-        14.3,
-        5,
-        11
-      ],
-      "faces": {
-        "north": {
-          "texture": "#lid"
-        },
-        "south": {
-          "texture": "#lid"
-        },
-        "east": {
-          "texture": "#lid"
-        },
-        "west": {
-          "texture": "#lid"
-        },
-        "up": {
-          "texture": "#lid"
-        },
-        "down": {
-          "texture": "#lid"
         }
       }
     },
