@@ -254,9 +254,10 @@ public class CylinderBlock extends DirectionalBlock
 
 	@Override
 	protected void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean movedByPiston) {
-		Encasing.dropOnRemove(state, level, pos, newState);
-		PartInstallation.dropParts(state, level, pos, newState, (slot, part) -> WearService.dress(level, pos, slot, part), PARTS);
-		if (!level.isClientSide && !state.is(newState.getBlock()) && state.getValue(RINGS) > 0)
+		Encasing.dropOnRemove(state, level, pos, newState, movedByPiston);
+		PartInstallation.dropParts(state, level, pos, newState, movedByPiston, (slot, part) -> WearService.dress(level, pos, slot, part),
+			PARTS);
+		if (!level.isClientSide && !movedByPiston && !state.is(newState.getBlock()) && state.getValue(RINGS) > 0)
 			Block.popResource(level, pos, new ItemStack(CEItems.PISTON_RING.get(), state.getValue(RINGS)));
 		IBE.onRemove(state, level, pos, newState);
 		EngineTopology.markDirty(level, pos);

@@ -209,7 +209,7 @@ public class ManifoldBlock extends Block implements AirflowPort, IWrenchable {
 
 	@Override
 	protected void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean movedByPiston) {
-		Encasing.dropOnRemove(state, level, pos, newState);
+		Encasing.dropOnRemove(state, level, pos, newState, movedByPiston);
 		super.onRemove(state, level, pos, newState, movedByPiston);
 		EngineTopology.markDirty(level, pos);
 	}

@@ -1443,6 +1443,38 @@ Four things the author asked for after looking at the tree in game.
   the sheet's source frame (`FramedBlueprintBlockEntity.sheetSource`). A frame with nothing to show is wrenched as it always was. Taking the
   blueprint out sets the turn back to upright, and it is not part of the blueprint item.
 
+### Doppler and the close-range rumble (2.5, 2026-11-29)
+
+Both asked for by the author on 2026-11-29 from a list of new ideas; the rumble "very subtle". Client only, no rating or saved key.
+
+- **Doppler** (`NoteDoppler`, plain Java). Each tick a voice reads the distance between the listener (the camera's entity, at its
+  eyes) and its source, both where they really are in the world (`SableCompat.worldPosition`). The rate that distance changes,
+  smoothed (a quarter of the way to each reading), gives the shift: the speed of sound (343 blocks a second) over itself plus the
+  parting speed. Under 3 blocks a second nothing moves (a walk, a jittery position); a step of more than 8 blocks in a tick is a
+  teleport and reads as no motion; the shift is at most a fifth either way and moves at most 0.03 a tick. Going by the distance
+  and not by velocities means a player riding the craft whose engine it is hears no shift, whatever Sable does to their position.
+  Sable already gives the sounds it carries an OpenAL velocity, but with a speed of sound of 1800 and a Doppler factor of 0.4 (read
+  from its `MovingSoundInstanceDelegate`), so a pass at 50 blocks a second moves them about 1 percent; ours comes on top.
+- **Where it applies.** The engine note's sound instance plays at the shift, so its bangs and the blowers it carries shift with
+  it; `MachineLoopSound` multiplies its loops' pitch by their own. The shared room voice mixes several engines and is not shifted,
+  nor are one-off sounds. The note is measured from its crankshaft, which stays put, not from the middle of its exhaust openings,
+  which moves as they report.
+- **Keeping the note in time.** Played at 1.2 the stream is read a fifth faster, and the note's clock (`EngineNoteClock`) would put
+  each sample late, and its lock would pull the firings back to the engine's own rate. So the clock counts the stretch (exactly 0 for
+  a voice never shifted, so unshifted notes aim exactly as before), the queue ahead is shortened by the pitch, and the synth aims its
+  cycle at where the cam was `NoteDoppler.lag()` seconds before the sample is heard. The lag grows by one minus the pitch each second,
+  which is the change in the sound's travel time, and leaks back to none over about three seconds (at most 0.3 seconds either way),
+  so a standing engine is heard in time with its flames as before.
+- **Rumble** (`EngineRumble`, plain Java; `client.CameraRumble` draws it, reached through `RumbleReports`, which the client fills in
+  at start, so common code names no client class). Each crankshaft says each client tick how near the player is, so a
+  long engine is felt along its whole length; the primary brings the summary. Strength is nearness (full within 1.5 blocks, none
+  from 6) times size (none at two cylinders, full at twelve) times slowness (full to 250 RPM, none from 1000) times load (0.35 to 1),
+  roughness (0.75 to 1) and kind (a spark engine 0.6 of a diesel), only while burning. The strongest engine counts, not the sum.
+  It settles a seventh of the way each tick, is scaled by Distortion Effects, and rolls the view by at most 0.12 degrees (two sines,
+  7.3 and 11.7 Hz) with a pitch nod of 0.4 of that, added in `ViewportEvent.ComputeCameraAngles`; the crosshair does not move enough
+  to matter. Off with `effects.cameraRumble`.
+- **Not done:** neither has been heard or seen in game, and the figures above are first guesses for the author to tune.
+
 ## 1. The one idea everything hangs on
 
 An engine is a **rotor** (crankshaft + anything rigidly coaxial with it) with **inertia**, acted on by **torque

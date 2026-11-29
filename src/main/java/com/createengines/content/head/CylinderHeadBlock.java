@@ -190,13 +190,14 @@ public class CylinderHeadBlock extends DirectionalBlock
 	@Override
 	protected void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean movedByPiston) {
 		// A gasket that was fitted comes out with the head when it is broken up, as worn as it was (a broken head's is lost with it)
-		if (!level.isClientSide && !state.is(newState.getBlock())
+		if (!level.isClientSide && !movedByPiston && !state.is(newState.getBlock())
 			&& level.getBlockEntity(pos) instanceof CylinderHeadBlockEntity head && !head.showsBroken()) {
 			ItemStack gasket = head.gasketStack();
 			if (!gasket.isEmpty())
 				Block.popResource(level, pos, gasket);
 		}
-		PartInstallation.dropParts(state, level, pos, newState, (slot, part) -> WearService.dressPlug(level, pos, slot.property() == HAS_SPARK_PLUG, part), PARTS);
+		PartInstallation.dropParts(state, level, pos, newState, movedByPiston,
+			(slot, part) -> WearService.dressPlug(level, pos, slot.property() == HAS_SPARK_PLUG, part), PARTS);
 		IBE.onRemove(state, level, pos, newState);
 		if (!EngineGlow.onlyGlowChanged(state, newState))
 			EngineTopology.markDirty(level, pos);
