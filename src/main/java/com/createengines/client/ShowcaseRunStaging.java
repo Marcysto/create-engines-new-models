@@ -92,16 +92,6 @@ final class ShowcaseRunStaging {
 		CreateEngines.LOGGER.info("Showcase bay {}: stock crank, inertia {} to {}", bay, before, sim.inertia());
 	}
 
-	/** Gives the engine on a pad the recorder's heavy crank back, if {@link #light} took it off. */
-	static void heavy(ServerLevel level, int bay) {
-		EngineSimulation sim = simulation(level, bay);
-		if (sim == null)
-			return;
-		Double before = LIGHTENED.remove(sim);
-		if (before != null)
-			setInertia(sim, before);
-	}
-
 	private static void setInertia(EngineSimulation sim, double value) {
 		try {
 			Field field = EngineSimulation.class.getDeclaredField("inertia");

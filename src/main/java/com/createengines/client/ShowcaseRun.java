@@ -109,7 +109,7 @@ public final class ShowcaseRun {
 	static final int CASING_BAY = 15;
 	static final int BIGBLOCK_BAY = 16;
 	static final int SERVICE_BAY = 17;
-	static final int FUEL_BAY = 18;
+
 	/** The pad of the twin-rotor rotary. */
 	static final int ROTARY_BAY = 4;
 	/**
@@ -253,11 +253,6 @@ public final class ShowcaseRun {
 					factory(level, player, pad(8));
 				} catch (RuntimeException e) {
 					CreateEngines.LOGGER.error("Showcase: the factory pad failed to build", e);
-				}
-				try {
-					ShowcaseRunFuels.build(level, pad(FUEL_BAY), CZ);
-				} catch (RuntimeException e) {
-					CreateEngines.LOGGER.error("Showcase: the fuel tanks failed to build", e);
 				}
 				try {
 					refinery(level, pad(9));
@@ -443,19 +438,16 @@ public final class ShowcaseRun {
 		View over = new View("hero", 6, 4, CZ, -40, 14, 10);
 		SCENES.add(new Scene("heat", ShowcaseRunFeatures.HEAT_BAY, crank, true, List.of(over)));
 		SCENES.add(new Scene("tuning", ShowcaseRunFeatures.TUNING_BAY, crank, true, List.of(over)));
-		SCENES.add(new Scene("sound", ShowcaseRunFeatures.SOUND_BAY, crank, true, List.of(over)));
+
 		SCENES.add(new Scene("gasket", ShowcaseRunFeatures.GASKET_BAY, null, false, List.of(over)));
 		SCENES.add(new Scene("night", ShowcaseRunFeatures.NIGHT_BAY, crank, true, List.of(over)));
-		SCENES.add(new Scene("coldstart", ShowcaseRunFeatures.HOOK_BAY, crank, false, List.of(over)));
+		SCENES.add(new Scene("new_parts", ShowcaseRunFeatures.NEW_PARTS_BAY, null, false, List.of(over)));
 		// The pads of ShowcaseRunSounds and ShowcaseRunWear
 		SCENES.add(new Scene("open_v8", ShowcaseRunSounds.V8_BAY, crank, true, List.of(over)));
-		SCENES.add(new Scene("diesel", ShowcaseRunSounds.DIESEL_BAY, crank, true, List.of(over)));
+
 		SCENES.add(new Scene("wear", ShowcaseRunWear.WEAR_BAY, crank, true, List.of(over)));
 		SCENES.add(new Scene("rods", ShowcaseRunWear.ROD_BAY, crank, true, List.of(over)));
 		SCENES.add(new Scene("wear_parts", ShowcaseRunWear.PARTS_BAY, null, false, List.of(over)));
-		// The five fuels, a tank of each
-		SCENES.add(new Scene("fuels", FUEL_BAY, null, false, List.of(
-			new View("row", 7.5, 2.5, CZ, 0, 10, 10))));
 		// An inline six on a moving structure, driving itself on wheels: only with Create Aeronautics (its Offroad wheels) and Sable in
 		// the run. Its views are offsets from the craft, which the camera follows (see pose)
 		if (aero())

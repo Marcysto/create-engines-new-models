@@ -50,9 +50,9 @@ engine_window_cased_shaft: casing_styles
 engine_window_casing: casing_styles
 ethanol: skip - fluid
 exhaust_manifold: inline6_pass
-exhaust_outlet: inline6_pass
+exhaust_outlet: flat6_pipes
 flare_stack: refinery_flare
-forged_piston: skip - inside the cylinder
+forged_piston: new_pistons
 framed_blueprint: later - a shot of a framed blueprint rebuilding an engine
 fuel_injector: inline6_pass
 gasoline: skip - fluid
@@ -71,7 +71,7 @@ large_battery: electric_battery
 maf_sensor: tuning_maf
 maker_plate: casing_styles
 methanol: skip - fluid
-muffler: inline6_pass
+muffler: flat6_pipes
 oil_filter: service_sump
 piston: skip - inside the cylinder
 plant_oil: skip - fluid
@@ -90,7 +90,7 @@ sugar_mash: skip - fluid
 radiator: radiator_fan_basin
 sump: instruments_governor
 supercharger: skip - the variable-drive supercharger, which the trailer shows, is the same part with a drive
-throttle: inline6_pass
+throttle: flat6_pipes
 timing_tool: skip - a tool; every engine in the trailer is timed with it
 transmission: factory_gearbox
 turbocharger: inline6_turbo
@@ -103,11 +103,11 @@ rubber_gasket: gasket_saw
 copper_gasket: gasket_line
 incomplete_copper_gasket: skip - the half-made Copper Gasket of its sequenced assembly, an intermediate, not a part
 service_kit: wear_parts
-creative_service_kit: skip - a creative-only tool, a variant of the Service Kit
+creative_service_kit: new_rings
 apex_seals: wear_parts
-high_compression_piston: skip - inside the cylinder, a variant of the forged piston
-low_compression_piston: skip - inside the cylinder, a variant of the forged piston
-high_compression_rotor: skip - inside the housing, a variant of the rotor
-low_compression_rotor: skip - inside the housing, a variant of the rotor
-piston_ring: skip - inside the cylinder
+high_compression_piston: new_pistons
+low_compression_piston: new_pistons
+high_compression_rotor: new_pistons
+low_compression_rotor: new_pistons
+piston_ring: new_rings
 air_filter: skip - only in packs with Pollution of the Realms, which the trailer is not shot with

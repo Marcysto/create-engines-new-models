@@ -365,8 +365,6 @@ final class ShowcaseRunBuild {
 			serviceStock(level);
 			refineryStock(level);
 			ShowcaseRunFeatures.stock(level);
-			if (TRAILER)
-				ShowcaseRunFuels.fill(level, pad(FUEL_BAY), CZ);
 			// (the refinery and the service bay are fed by their own pumps and funnels: see refinery() and serviceStock())
 		});
 	}

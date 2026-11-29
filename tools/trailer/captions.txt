@@ -6,15 +6,17 @@
 # outro, outro_sub       the closing card (post.py adds the version line from gradle.properties)
 # outro_links         the line under that telling viewers the download links are in the video description
 # outro_notice           the AI notice at the foot of the closing card
-# ai_docs                the line under the AI notice on the vertical cut's end piece, saying where to read how AI is used
-# ai_docs_url            the address of that page (docs/AI.md), under the AI notice in both video descriptions
-# vertical_description   the first line of the Shorts description (post.py writes run/trailer/description_vertical.txt)
+# ai_docs                the line under the AI notice on a vertical cut's end piece, saying where to read how AI is used
+# ai_docs_url            the address of that page (docs/AI.md), under the AI notice in the video descriptions
 # caption <shot>         the line shown over that shot in the full trailer (every shot has one; a `quiet` piece of edit.txt
 #                        does not show its own, the one before stays up)
-# short_shots            the shots of the teaser, in order, three seconds each (the vertical cut has its own edit, vertical.txt)
+# short_shots            the shots of the teaser, in order, three seconds each
 # short_caption <shot>   the few big words over each of those
 # thumbnail              the shot the thumbnail is taken from (the middle of it)
-# vertical_thumbnail     the shot the 9:16 thumbnail (Shorts) is taken from, vertical_thumbnail_at seconds into it; vertical_title is its two big lines split by |, vertical_sub the small one; vertical_thumbnail_zoom (1 or more) takes a smaller window, vertical_thumbnail_x and _y (0..1, default 0.5) place it. vertical_badge is an optional second small line on its own plate. Each version's trailer has its own frame and badge
+# vertical_*             only for a version that has a vertical cut (tools/trailer/vertical.txt, which 2.5 has not):
+#                        vertical_description (the first line of its description), vertical_thumbnail (the shot its 9:16
+#                        thumbnail is taken from, vertical_thumbnail_at seconds into it; _zoom, _x and _y place the window),
+#                        vertical_title (two big lines split by |), vertical_sub and vertical_badge (small lines)
 # description            the pitch at the top of the video description (post.py writes run/trailer/description.txt with every full cut)
 # link <name>            a line of the description's Links list: "link GitHub: https://..." (add the Modrinth and CurseForge pages here
 #                        once their addresses are fixed; post.py never guesses them)
@@ -32,95 +34,66 @@ outro_notice: Built with AI: nearly all of this mod, its sounds and models, and 
 ai_docs: How AI is used: docs/AI.md on GitHub (R-unic/create-engines)
 ai_docs_url: https://github.com/R-unic/create-engines/blob/master/docs/AI.md
 
-description: Version 2.4, Running Hot, of real combustion engines for Create: a reworked engine sound you can hear from the pipe out, wear and failures, running hot and cooling it, and W and X engines. Everything in this trailer is made in the game with the mod.
-vertical_description: Real combustion engines for Create: hear every pipe, wear them out, keep them cool.
+description: Version 2.5, Open Garage, of real combustion engines for Create: redrawn parts, high and low compression pistons and rotors, piston rings, electricity in FE, easier breathing and engines that each sound like themselves. Everything in this trailer is made in the game with the mod.
 
 link GitHub: https://github.com/R-unic/create-engines
 link Report a bug: https://github.com/R-unic/create-engines/issues
 link Discord: https://discord.gg/QYVpy2dqGE
 
-chapter title_sequence: Sound
-chapter exhaust_mouth: Sound
-chapter wear_gasket_blown: Wear
-chapter running_hot: Overheating
-chapter bank_wx: New layouts
-chapter first_rises: Other features
-chapter night_pull: Evening
+chapter title_sequence: After dark
+chapter antilag_flames: After dark
+chapter electric_heads: A new look
+chapter new_pistons: New parts
+chapter voice_flat6: New voices
+chapter grow_engine: Everything else
+chapter finale_door: Open Garage
 
-caption heat_critical: If it gets past critical, the gasket blows.
-caption title_sequence: Combustion engines for Create
-caption cold_start: Here the starter is cranking a cold V8 until it catches.
-caption exhaust_mouth: The sound is generated from the engine's own exhaust.
-caption exhaust_stub: With a short exhaust you get a bark.
-caption exhaust_long: A longer one sounds deeper and more hollow.
-caption v8_crossplane: A crossplane V8 with a pipe on each bank burbles.
-caption v8_flatplane: A flat-plane V8 doesn't.
-caption muffler_off: This is without a muffler,
-caption muffler_on: and with one it's quieter and duller.
-caption muffler_bank: You can also muffle just one bank.
-caption diesel_knock: Diesels don't use spark plugs, and they knock at idle.
-caption inline6_turbo: You can add a turbo,
-caption blown_i6_blower: or run a supercharger and cool the intake air.
-caption far_boom: From far away you mostly hear the low end.
-caption headphones_on: If it's too loud, there are noise-cancelling headphones.
-caption rods_light_heavy: Light rods rev up quicker, heavy rods run smoother.
-caption wear_parts: With wear on, parts wear out. There's a Service Kit.
-caption wear_gasket_blown: A blown gasket is easy to spot from across the room.
-caption wear_apex: When a rotary's apex seals fail, they pop out.
-caption wear_turbo: A worn turbo makes less boost and can eventually break.
-caption gasket_saw: Rubber gaskets are cut from belts with a Mechanical Saw.
-caption gasket_line: Press copper onto one to get a Copper Gasket.
-caption running_hot: If it overheats, it steams and loses power.
-caption running_cooled: Radiators filled with coolant keep the temperature down.
-caption radiator_fan_basin: You can blow a fan at a radiator, or heat a basin on it.
-caption bank_wx: The Bank Builder can build W and X engines now.
-caption rotary_orbit: There's a twin-rotor rotary too.
-caption first_rises: The older stuff is all still here.
-caption hero_v8: A V8 made in Create.
-caption inline6_pass: Inline, flat, V and rotary engines.
-caption flat6_track: A flat engine, with opposed cylinders.
-caption grow_engine: Add to it one click at a time, up to a boosted V16.
-caption tuning_vgt: Variable-geometry turbos have moving vanes.
-caption tuning_maf: The MAF sensor adjusts fuel to match the airflow.
+caption title_sequence: Update 2.5: Open Garage
+caption antilag_flames: Anti-lag now spits flame from the exhaust too.
+caption night_rev: Revving is heard as pitch.
+caption electric_heads: Heads, coils and injector assists are redrawn.
+caption inline6_turbo: So are the intake and exhaust parts,
+caption flat6_pipes: mufflers, throttles and openings included.
+caption blown_i6_blower: Intercoolers too,
+caption tuning_maf: and the airflow sensor.
+caption rotary_orbit: The rotor housing has a new shape.
+caption heavy_starter: Both starters are simpler.
+caption service_sump: The oil pan is simpler, and can be turned.
+caption electric_battery: Batteries are cleaner,
+caption electric_alternator: and so is the alternator.
+caption first_rises: The cast flywheel is now an even octagon.
+caption new_pistons: High and low compression pistons and rotors.
+caption new_rings: Piston rings, and a Service Kit for creative.
+caption fe_goggles: Batteries read in FE, and cables can charge them.
+caption breathing: One opening now feeds four heads well.
+caption voice_flat6: Engines sound less alike: a flat six,
+caption voice_v8: a crossplane V8,
+caption voice_rotary: and a rotary.
+caption wear_gasket_blown: Failures sound like machinery now.
+caption grow_engine: And everything from before is still here.
 caption instruments_dyno: The dynamometer shows what it actually makes.
 caption instruments_governor: The governor keeps it at the speed you pick.
-caption electric_alternator: The alternator charges batteries off the crank.
-caption electric_battery: There are three battery sizes, and they link together.
-caption electric_heads: Ignition coils and injector assists run off that power.
-caption service_sump: You can put an oil filter in the pan.
-caption service_radiator: Radiators hold coolant and let the heat out into the air.
-caption service_oil: Clean your used oil in a heated mixer.
-caption service_cans: Cans can be filled, belted over and emptied into the tank.
-caption casing_styles: Shafts and cogs have four casing styles
-caption casing_dye: and can be dyed any of the sixteen colours.
-caption heavy_starter: A heavy starter can crank a cold V16.
+caption inline6_pass: Inline, flat, V and rotary engines.
+caption tuning_vgt: Variable-geometry turbos have moving vanes.
+caption rods_light_heavy: Light rods rev up quicker, heavy rods run smoother.
+caption headphones_on: There are noise-cancelling headphones.
+caption casing_styles: Shafts and cogs have four casing styles.
+caption service_cans: Cans can be filled, belted over and emptied.
+caption radiator_fan_basin: Radiators keep it cool.
+caption wear_parts: With wear on, parts wear out.
+caption gasket_saw: Rubber gaskets are cut from belts.
+caption gasket_line: Press copper onto one for a Copper Gasket.
 caption factory_flywheel: A dual-mass flywheel smooths things out.
-caption factory_gearbox: The gearbox has thirteen gears, manual or automatic.
-caption factory_line: And you can run your Create machines off it.
+caption factory_gearbox: The gearbox has thirteen gears.
+caption refinery_column: You can refine your own fuel.
+caption refinery_flare: The column makes four fuels.
 caption rover_departs: With Create Aeronautics you can drive it around.
-caption rover_wheels: Here the crank turns a wheel through two gearboxes.
-caption fuel_tanks: It runs on diesel, gasoline, ethanol, kerosene or methanol.
-caption v8_exhaust_dusk: That's five fuels.
-caption refinery_column: You can refine your own fuel in a column.
-caption refinery_base: Pump in the feed and funnel in coal as a catalyst.
-caption refinery_tops: Another pump takes the fuel out of the top.
-caption refinery_flare: It makes diesel, kerosene, gasoline and methanol.
-caption night_pull: Rev it and let off for blow-off and anti-lag.
-caption factory_wide: Start with one cylinder and work up to a factory.
+caption finale_door: Open the garage and build something.
 
-short_shots: exhaust_mouth v8_crossplane wear_gasket_blown bank_wx
-short_caption exhaust_mouth: New engine sounds
-short_caption v8_crossplane: Crossplane V8
-short_caption wear_gasket_blown: Parts wear out
-short_caption bank_wx: W and X engines
+short_shots: antilag_flames new_pistons inline6_turbo voice_rotary
+short_caption antilag_flames: More flame
+short_caption new_pistons: New pistons
+short_caption inline6_turbo: A new look
+short_caption voice_rotary: New voices
 
-thumbnail: heat_critical
-
-vertical_thumbnail: wear_turbo
-vertical_thumbnail_at: 1.5
-vertical_thumbnail_zoom: 1.55
-vertical_thumbnail_x: 0.52
-vertical_thumbnail_y: 0.08
-vertical_title: WORKING|ENGINES
-vertical_sub: for Create
-vertical_badge: Update 2.4
+thumbnail: antilag_flames

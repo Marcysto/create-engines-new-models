@@ -14,10 +14,10 @@
    speakers play, so a notification would be in the trailer. (Needs `pip install soundcard`; without it the trailer has
    only the music.)
 3. Hands both recordings to post.py with the offsets between their starts and the first shot, for the full trailer, the
-   teaser and the vertical cut for Shorts (its edit in vertical.txt), and the thumbnails.
+   teaser and, when there is a vertical.txt, the vertical cut for Shorts, and the thumbnails.
 
-The cuts land in run/trailer of this project (trailer.mp4, trailer_teaser.mp4, trailer_vertical.mp4, each with a .srt, and
-thumbnail.png and thumbnail_vertical.png, and the descriptions), with the raw recordings next to them. --post-only cuts the last recordings again (after a change to
+The cuts land in run/trailer of this project (trailer.mp4 and trailer_teaser.mp4, each with a .srt, thumbnail.png and the
+description; a vertical cut adds its own of each), with the raw recordings next to them. --post-only cuts the last recordings again (after a change to
 captions.txt or the music) without playing the game.
 """
 import argparse
@@ -368,7 +368,8 @@ def main():
         sys.exit(f"{meta} is not there: record the trailer first (run without --post-only)")
     saved = json.loads(meta.read_text(encoding="utf-8"))
     for cut in CUTS:
-        if not args.only or args.only == cut:
+        # A version has a vertical cut only when it has an edit for one
+        if args.only == cut or (not args.only and (cut != "vertical" or (HERE / "vertical.txt").exists())):
             subprocess.run(post_command(cut, saved, args), check=True)
 
 
