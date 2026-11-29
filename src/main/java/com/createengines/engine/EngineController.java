@@ -216,10 +216,9 @@ public final class EngineController {
 			model.ringSeal = PrecisionParts.ringSeal(cylinder.precision());
 			model.lightingHeat = cylinder.rotary() ? 1 : PrecisionParts.lightingHeat(cylinder.precision());
 			model.crankDrag = cylinder.rotary() ? 0 : PrecisionParts.crankDrag(cylinder.precision());
-			if (cylinder.rotary()) {
-				model.rotorEarlyLoss = PrecisionParts.rotorEarlyLoss(cylinder.precision());
-				model.rotorBoostGain = PrecisionParts.rotorBoostGain(cylinder.precision());
-			}
+			model.throwFriction = CrankLines.friction(layout, cylinder.throwPos());
+			if (cylinder.rotary())
+				PrecisionParts.fitRotor(model, cylinder.precision());
 			// Underwater, nothing gets in or out, wherever the pipes lead
 			boolean submerged = CylinderFault.SUBMERGED.in(cylinder.faults());
 			model.intakeFactor = submerged ? 0 : flow(cylinder.intake());
@@ -236,15 +235,15 @@ public final class EngineController {
 			wear.refresh(level);
 		else
 			wear.applyFitted(level);
-		int[] lineThrows = throwsPerLine(layout);
-		flexLoss = Torsion.loss(lineThrows);
+		int[] lineThrows = CrankLines.throwsPerLine(layout);
+		flexLoss = Torsion.loss(lineThrows, CrankLines.weights(layout));
 		longestLine = Arrays.stream(lineThrows)
 			.max()
 			.orElse(0);
 
 		double inertia = idleInertia + layout.flywheelInertia();
 		for (EngineLayout.Segment segment : layout.segments())
-			inertia += segment.isThrow() ? CEConfig.THROW_INERTIA.get() : CEConfig.JOURNAL_INERTIA.get();
+			inertia += segment.isThrow() ? CEConfig.THROW_INERTIA.get() * segment.type().inertia : CEConfig.JOURNAL_INERTIA.get();
 		double friction = idleStatic + layout.segments()
 			.size() * CEConfig.BEARING_FRICTION.get();
 		sim = new EngineSimulation(working, inertia, friction, idleViscous);
@@ -716,31 +715,6 @@ public final class EngineController {
 	/** What a dynamometer block shows; asking for it counts as a dynamometer reading this engine. */
 	public Curve curve() {
 		return ratings.curve();
-	}
-
-	/**
-	 * How many throws sit on each of the engine's crank lines. The scanner lists the crank blocks line by line, and a
-	 * line is unbroken, so a block that is not the next one along the axis from the one before it begins a new line.
-	 */
-	private static int[] throwsPerLine(EngineLayout layout) {
-		List<EngineLayout.Segment> segments = layout.segments();
-		boolean[] isThrow = new boolean[segments.size()];
-		boolean[] startsLine = new boolean[segments.size()];
-		Direction up = Direction.fromAxisAndDirection(layout.axis(), Direction.AxisDirection.POSITIVE);
-		for (int i = 0; i < isThrow.length; i++) {
-			isThrow[i] = segments.get(i)
-				.isThrow();
-			if (i == 0)
-				continue;
-			BlockPos before = segments.get(i - 1)
-				.pos();
-			BlockPos here = segments.get(i)
-				.pos();
-			startsLine[i] = !before.relative(up)
-				.equals(here) && !before.relative(up.getOpposite())
-					.equals(here);
-		}
-		return Torsion.throwsPerLine(isThrow, startsLine);
 	}
 
 	/** Called when this engine is being replaced or dismantled: stop driving the network. */

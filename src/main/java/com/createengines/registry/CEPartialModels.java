@@ -1,7 +1,8 @@
 package com.createengines.registry;
 
 import com.createengines.CreateEngines;
-import com.createengines.content.PartCompression;
+import com.createengines.content.crankshaft.CrankThrowBlock;
+import com.createengines.content.rotor.RotorHousingBlock;
 import com.createengines.content.cylinder.CylinderBlock;
 import com.createengines.engine.sim.Wear;
 
@@ -13,6 +14,8 @@ public final class CEPartialModels {
 
 	public static final PartialModel CRANKSHAFT = block("crankshaft/block");
 	public static final PartialModel CRANK_THROW = block("crank_throw/block");
+	private static final PartialModel LIGHT_CRANK_THROW = block("light_crank_throw/block");
+	private static final PartialModel HEAVY_CRANK_THROW = block("heavy_crank_throw/block");
 	public static final PartialModel CAMSHAFT = block("camshaft/block");
 	public static final PartialModel CAM_LOBE = block("cam_lobe/block");
 	/** A lobe set's shaft, collars and spacers, and then its three lobes, each turned on its own. */
@@ -30,6 +33,8 @@ public final class CEPartialModels {
 	private static final PartialModel[] PISTON_RINGS = {block("cylinder/rings_1"), block("cylinder/rings_2"), block("cylinder/rings_3")};
 	public static final PartialModel HIGH_COMPRESSION_ROTOR = block("rotor_housing/high_compression_rotor");
 	public static final PartialModel LOW_COMPRESSION_ROTOR = block("rotor_housing/low_compression_rotor");
+	public static final PartialModel LIGHTWEIGHT_ROTOR = block("rotor_housing/lightweight_rotor");
+	public static final PartialModel PRECISION_ROTOR = block("rotor_housing/precision_rotor");
 	public static final PartialModel CONNECTING_ROD = block("cylinder/rod");
 	public static final PartialModel LIGHT_CONNECTING_ROD = block("cylinder/light_rod");
 	public static final PartialModel HEAVY_CONNECTING_ROD = block("cylinder/heavy_rod");
@@ -57,6 +62,17 @@ public final class CEPartialModels {
 	public static final PartialModel DUAL_MASS_SECONDARY = block("dual_mass_flywheel/secondary");
 
 	private CEPartialModels() {
+	}
+
+	/** What turns in a crankshaft or throw block in {@code state}. */
+	public static PartialModel crank(BlockState state) {
+		if (!(state.getBlock() instanceof CrankThrowBlock block))
+			return CRANKSHAFT;
+		return switch (block.crankType()) {
+			case STANDARD -> CRANK_THROW;
+			case LIGHT -> LIGHT_CRANK_THROW;
+			case HEAVY -> HEAVY_CRANK_THROW;
+		};
 	}
 
 	/** The model a cylinder draws for the rod fitted in it. */
@@ -87,12 +103,21 @@ public final class CEPartialModels {
 		return PISTON_RINGS[count - 1];
 	}
 
-	/** The model a rotor housing draws for the rotor fitted in it. */
-	public static PartialModel rotor(PartCompression compression) {
-		return switch (compression) {
-			case STANDARD -> ROTOR;
-			case HIGH -> HIGH_COMPRESSION_ROTOR;
-			case LOW -> LOW_COMPRESSION_ROTOR;
+	/** Every rotor a housing draws, in the order {@link #rotorIndex} numbers them. */
+	public static PartialModel[] rotors() {
+		return new PartialModel[] {ROTOR, HIGH_COMPRESSION_ROTOR, LOW_COMPRESSION_ROTOR, LIGHTWEIGHT_ROTOR, PRECISION_ROTOR};
+	}
+
+	/** Which of {@link #rotors} a housing in {@code state} draws. */
+	public static int rotorIndex(BlockState state) {
+		return switch (state.getValue(RotorHousingBlock.MAKE)) {
+			case LIGHTWEIGHT -> 3;
+			case PRECISION -> 4;
+			case STANDARD -> switch (state.getValue(RotorHousingBlock.COMPRESSION)) {
+				case STANDARD -> 0;
+				case HIGH -> 1;
+				case LOW -> 2;
+			};
 		};
 	}
 

@@ -111,3 +111,7 @@ high_compression_rotor: skip - inside the housing, a variant of the rotor
 low_compression_rotor: skip - inside the housing, a variant of the rotor
 piston_ring: skip - inside the cylinder
 air_filter: skip - only in packs with Pollution of the Realms, which the trailer is not shot with
+lightweight_rotor: skip - inside the housing, a variant of the rotor
+precision_rotor: skip - inside the housing, a variant of the rotor
+light_crank_throw: later - a new crank kind, wants a shot beside the standard throw in the 2.5 trailer
+heavy_crank_throw: later - a new crank kind, wants a shot beside the standard throw in the 2.5 trailer

@@ -83,6 +83,8 @@ public final class ViewerEntries {
 		parts.add(new Part(CEItems.ROTOR.asStack(), stacks(CEBlocks.ROTOR_HOUSING.asStack()), false));
 		parts.add(new Part(CEItems.HIGH_COMPRESSION_ROTOR.asStack(), stacks(CEBlocks.ROTOR_HOUSING.asStack()), false));
 		parts.add(new Part(CEItems.LOW_COMPRESSION_ROTOR.asStack(), stacks(CEBlocks.ROTOR_HOUSING.asStack()), false));
+		parts.add(new Part(CEItems.LIGHTWEIGHT_ROTOR.asStack(), stacks(CEBlocks.ROTOR_HOUSING.asStack()), false));
+		parts.add(new Part(CEItems.PRECISION_ROTOR.asStack(), stacks(CEBlocks.ROTOR_HOUSING.asStack()), true));
 		parts.add(new Part(CEItems.OIL_FILTER.asStack(), stacks(CEBlocks.SUMP.asStack()), false));
 		return parts;
 	}

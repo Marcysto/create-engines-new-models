@@ -66,7 +66,7 @@ Crankshaft and flywheels: their weight and friction set how fast engines rev and
 | `revResponse` | `1.0` | 0.5 to 4.0 | How many times as quickly engines speed up and slow down: at 2 an engine answers its throttle or rack about twice as fast, as if everything turning on its crank weighed half as much. It then also runs rougher, most of all at idle, so a rough engine is rated for less stress and may want more flywheel. 1 leaves engines as they are, below 1 makes them lazier. |
 | `torsionalFlex` | `1.0` | 0.0 to 2.0 | Scales the rating an engine loses to a long crankshaft: past 8 throws on one unbroken crank line it falls by 2.5 percent a throw at 1.0. A vee or flat has half as many throws as cylinders, and cranks geared together one to one are separate lines. 0 turns it off. |
 | `journalInertia` | `0.15` | 0.0 to 100.0 | Rotational inertia of a crankshaft journal block. |
-| `throwInertia` | `0.2` | 0.0 to 100.0 | Rotational inertia of a crank throw block. |
+| `throwInertia` | `0.2` | 0.0 to 100.0 | Rotational inertia of a standard crank throw; a lightweight one has half of it, a heavy-duty one twice. |
 | `bearingFriction` | `0.01` | 0.0 to 10.0 | Friction torque per crankshaft block. |
 | `flywheelInertia` | `2.5` | 0.0 to 100.0 | Rotational inertia a Create Flywheel adds when coaxial with the crank. |
 | `castFlywheelInertia` | `1.6` | 0.0 to 100.0 | Rotational inertia a Cast Flywheel adds when coaxial with the crank. |

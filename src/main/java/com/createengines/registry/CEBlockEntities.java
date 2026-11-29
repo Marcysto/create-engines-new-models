@@ -64,7 +64,7 @@ public final class CEBlockEntities {
 	public static final BlockEntityEntry<CrankshaftBlockEntity> CRANKSHAFT = REGISTRATE
 		.blockEntity("crankshaft", CrankshaftBlockEntity::new)
 		.visual(() -> CrankshaftVisual::new, false)
-		.validBlocks(CEBlocks.CRANKSHAFT, CEBlocks.CRANK_THROW)
+		.validBlocks(CEBlocks.CRANKSHAFT, CEBlocks.CRANK_THROW, CECrankBlocks.LIGHT_CRANK_THROW, CECrankBlocks.HEAVY_CRANK_THROW)
 		.renderer(() -> EnginePartRenderers.Crankshaft::new)
 		.register();
 

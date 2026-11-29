@@ -39,6 +39,13 @@ Minecraft 1.21.1 · NeoForge 21.1.219 or newer · Create 6.0.10 (build 257 or ne
 - **Torsional flex**: a crank twists under load, so past eight throws on one unbroken crankshaft an engine's rating
   falls by 2.5 percent a throw, to at most 35 percent. A straight twelve loses about a tenth; a V12 or flat twelve (six throws) loses nothing,
   and cranks geared together one to one count as separate lines. It takes from the rating only, never harms anything
+- **Crank types**, each best at something:
+  - **Lightweight Crank Throw**: half the inertia and less friction. Revs soonest and makes the most of a short engine that
+    already runs smooth (up to five throws, on a flywheel or with many cylinders); counts as one and a half throws towards flex
+  - **Crank Throw**: the all-rounder and the cheapest, ahead on a line of six to eight throws
+  - **Heavy-Duty Crank Throw**: twice the inertia and counts as half towards flex. Best for one or two cylinders on a slow
+    network and for very long lines; more friction, slow to rev
+- **Rotor choices**: high and low compression, lightweight and precision rotors
 - Cam lobes that sit beside the cylinder block, so a V can run one camshaft in its valley and keep every head face
   free for pipes
 - **Breathing with diminishing returns**: one intake or exhaust opening is enough for four heads (about 99 percent; one

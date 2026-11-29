@@ -60,6 +60,8 @@
     "create_engines:engine_window_cased_shaft",
     "create_engines:engine_window_cased_cogwheel",
     "create_engines:engine_window_cased_large_cogwheel",
-    "create_engines:transmission"
+    "create_engines:transmission",
+    "create_engines:light_crank_throw",
+    "create_engines:heavy_crank_throw"
   ]
 }

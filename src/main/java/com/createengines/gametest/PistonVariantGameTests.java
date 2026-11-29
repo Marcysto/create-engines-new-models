@@ -12,6 +12,7 @@ import com.createengines.engine.EngineSummary;
 import com.createengines.content.cylinder.CylinderBlock;
 import com.createengines.content.cylinder.CylinderBlockEntity;
 import com.createengines.content.rotor.RotorHousingBlock;
+import com.createengines.content.rotor.RotorMake;
 import com.createengines.registry.CEBlocks;
 import com.createengines.registry.CEItems;
 
@@ -190,6 +191,30 @@ public class PistonVariantGameTests {
 		helper.succeed();
 	}
 
+	@GameTest(template = "empty", batch = BATCH)
+	public static void eachLighterRotorGoesInPricesAndComesOutAsItself(GameTestHelper helper) {
+		for (var entry : List.of(CEItems.LIGHTWEIGHT_ROTOR, CEItems.PRECISION_ROTOR)) {
+			RotorMake make = entry == CEItems.LIGHTWEIGHT_ROTOR ? RotorMake.LIGHTWEIGHT : RotorMake.PRECISION;
+			helper.setBlock(AT, CEBlocks.ROTOR_HOUSING.getDefaultState());
+			Player player = holding(helper, entry.asStack());
+			helper.useBlock(AT, player);
+			var fitted = helper.getBlockState(AT);
+			helper.assertTrue(fitted.getValue(RotorHousingBlock.HAS_ROTOR) && fitted.getValue(RotorHousingBlock.MAKE) == make
+				&& fitted.getValue(RotorHousingBlock.COMPRESSION) == PartCompression.STANDARD, "fitted as " + fitted);
+			var cost = BlueprintBuilder.cost(fitted);
+			helper.assertTrue(cost.stream()
+				.anyMatch(entry::isIn) && cost.stream()
+				.noneMatch(CEItems.ROTOR::isIn), "a housing costs the rotor fitted: " + cost);
+			player.setShiftKeyDown(true);
+			helper.useBlock(AT, player);
+			var emptied = helper.getBlockState(AT);
+			helper.assertTrue(!emptied.getValue(RotorHousingBlock.HAS_ROTOR)
+				&& emptied.getValue(RotorHousingBlock.MAKE) == RotorMake.STANDARD, "left as " + emptied);
+			helper.assertTrue(carried(player, entry.get()) == 1 && carried(player, CEItems.ROTOR.get()) == 0, "the same rotor comes back");
+		}
+		helper.succeed();
+	}
+
 	@GameTest(template = "empty", timeoutTicks = 900)
 	public static void aDieselOnALowCompressionPistonStartsAndRunsWithNoPlug(GameTestHelper helper) {
 		runsOnItsOwn(helper, PartCompression.LOW);
@@ -220,7 +245,7 @@ public class PistonVariantGameTests {
 	@GameTest(template = "empty", batch = BATCH)
 	public static void everyNewPartHasARecipeTheGameCanRead(GameTestHelper helper) {
 		for (String name : new String[] {"high_compression_piston", "low_compression_piston", "high_compression_rotor", "low_compression_rotor",
-			"piston_ring"}) {
+			"piston_ring", "lightweight_rotor", "precision_rotor"}) {
 			var recipe = helper.getLevel()
 				.getRecipeManager()
 				.byKey(ResourceLocation.fromNamespaceAndPath(CreateEngines.MOD_ID, name));

@@ -1,5 +1,6 @@
 package com.createengines.content.crankshaft;
 
+import com.createengines.engine.sim.CrankType;
 import com.createengines.content.CasingStyle;
 import com.createengines.content.Encasing;
 import com.createengines.engine.topology.EngineTopology;
@@ -72,6 +73,11 @@ public class CrankshaftBlock extends RotatedPillarKineticBlock implements IBE<Cr
 
 	public boolean isThrow() {
 		return false;
+	}
+
+	/** The kind of throw this is; anything that is not a lightweight or heavy-duty throw counts as standard. */
+	public CrankType crankType() {
+		return CrankType.STANDARD;
 	}
 
 	@Override

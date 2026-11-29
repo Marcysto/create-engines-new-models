@@ -137,6 +137,10 @@ Two more files, `high_compression` and `low_compression`, are what a high or a l
 only `compression_ratio` from them. The high compression piston's extra drag at low speed, and what the two compression
 **rotors** gain and lose under boost, are not in these files.
 
+`lightweight_rotor` and `precision_rotor` are what those two rotors multiply in. A rotor reads `compression_ratio`,
+`friction_static`, `friction_viscous` and `inertia` from them, and a piston cylinder never reads them. The extra exhaust energy
+every rotor but the stock one gives a turbo or heat exchanger is not in a file.
+
 **The built-in values** (what the shipped files hold):
 
 | Part | Keys it sets |

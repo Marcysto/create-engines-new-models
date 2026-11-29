@@ -154,7 +154,7 @@ public final class CEConfig {
 			.defineInRange("torsionalFlex", 1.0, 0.0, 2.0));
 		JOURNAL_INERTIA = value("crankshaft.journalInertia", builder.comment("Rotational inertia of a crankshaft journal block.")
 			.defineInRange("journalInertia", 0.15, 0.0, 100.0));
-		THROW_INERTIA = value("crankshaft.throwInertia", builder.comment("Rotational inertia of a crank throw block.")
+		THROW_INERTIA = value("crankshaft.throwInertia", builder.comment("Rotational inertia of a standard crank throw; a lightweight one has half of it, a heavy-duty one twice.")
 			.defineInRange("throwInertia", 0.2, 0.0, 100.0));
 		BEARING_FRICTION = value("crankshaft.bearingFriction", builder.comment("Friction torque per crankshaft block.")
 			.defineInRange("bearingFriction", 0.01, 0.0, 10.0));

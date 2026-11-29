@@ -21,7 +21,9 @@ public final class PartEffects {
 	public enum Part {
 		BORE, HEAD, PISTON, INJECTOR,
 		/** A high or low compression piston or rotor. A rotor takes only the compression factor from these. */
-		HIGH_COMPRESSION, LOW_COMPRESSION;
+		HIGH_COMPRESSION, LOW_COMPRESSION,
+		/** A rotary's lightweight and precision rotors. */
+		LIGHTWEIGHT_ROTOR, PRECISION_ROTOR;
 
 		public String fileName() {
 			return name().toLowerCase(Locale.ROOT);
@@ -65,6 +67,9 @@ public final class PartEffects {
 		map.put(Part.HIGH_COMPRESSION, new Effect(CylinderSpec.HIGH_COMPRESSION, 1, 1, 1, 1,
 			CylinderSpec.HIGH_COMPRESSION_VISCOUS, 1, 1));
 		map.put(Part.LOW_COMPRESSION, new Effect(CylinderSpec.LOW_COMPRESSION, 1, 1, 1, 1, 1, 1, 1));
+		map.put(Part.LIGHTWEIGHT_ROTOR, new Effect(1, 1, 1, 1, 1, 1, CylinderSpec.PRECISION_PISTON_INERTIA, 1));
+		map.put(Part.PRECISION_ROTOR, new Effect(1, 1, 1, 1, CylinderSpec.PRECISION_PISTON_STATIC,
+			CylinderSpec.PRECISION_PISTON_VISCOUS, CylinderSpec.PRECISION_PISTON_INERTIA, 1));
 		return Map.copyOf(map);
 	}
 
