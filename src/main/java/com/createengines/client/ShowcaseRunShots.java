@@ -101,10 +101,12 @@ final class ShowcaseRunShots {
 		shots.add(new Shot("first_rises", "first", box(0, 1, 1.4, 5, 5, 3.6), -92, -48, 5, 16, 0.92, 1.06, 0, 6, NO_TIME));
 	}
 
-	/** The new pistons, rotors, rings and the creative kit on depots; then FE in the goggles and the sparse openings. */
+	/** The new pistons, rotors, rings and the creative kit on depots, and the crank throws turning; then FE in the goggles and the sparse openings. */
 	private static void newParts(List<Shot> shots) {
-		shots.add(new Shot("new_pistons", "new_parts", box(1, 0.8, 4.5, 8, 2.4, 5.5), -18, 14, 34, 39, 1, 1.12, 0, 6, NO_TIME));
-		shots.add(new Shot("new_rings", "new_parts", box(8.6, 0.8, 4.4, 11.4, 2.4, 5.6), 22, -8, 38, 33, 0.9, 1.04, 0, 6, NO_TIME));
+		shots.add(new Shot("new_pistons", "new_parts", box(1, 0.8, 4.5, 10, 2.4, 5.5), -18, 14, 34, 39, 1, 1.12, 0, 6, NO_TIME));
+		shots.add(new Shot("new_rings", "new_parts", box(10.6, 0.8, 4.4, 13.4, 2.4, 5.6), 22, -8, 38, 33, 0.9, 1.04, 0, 6, NO_TIME));
+		shots.add(new Shot("crank_throws", "throws", box(1.5, 1.4, 4.4, 10.5, 3.6, 5.6), -34, -12, 20, 14, 1.02, 1.16, 0, 6,
+			NO_TIME));
 		shots.add(new Shot("fe_goggles", "electric", box(1, 5, 5, 2, 6, 6), -56, -48, 8, 8, 1, 1, 0, 6, NO_TIME));
 		// High over the open V8: one intake and one exhaust opening on each bank of four heads
 		shots.add(new Shot("breathing", "open_v8", box(0, 1, 2.5, 10, 7, 7.5), -12, 30, 48, 37, 0.96, 1.08, 0, 6, NO_TIME));

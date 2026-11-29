@@ -17,6 +17,8 @@ import com.createengines.content.tool.BankBuilderItem;
 import com.createengines.content.turbo.TurbochargerBlockEntity;
 import com.createengines.engine.sim.Turbocharger;
 import com.createengines.registry.CEBlocks;
+import com.createengines.registry.CECasingBlocks;
+import com.createengines.registry.CECrankBlocks;
 import com.createengines.registry.CEFluids;
 import com.createengines.registry.CEItems;
 import com.simibubi.create.AllBlocks;
@@ -45,7 +47,8 @@ import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 
 /**
  * More of the trailer's pads and what happens on them (see {@link ShowcaseRun}, which holds the shot list): the engine that
- * carries the radiators, the variable turbocharger and MAF sensor, the 2.5 pistons, rotors and rings on depots, the Copper
+ * carries the radiators, the variable turbocharger and MAF sensor, the 2.5 pistons, rotors and rings on depots, its crank
+ * throws on a bare line, the Copper
  * Gasket line, and the engine of the night shots. The engines, machines, particles and sounds are the mod's and Create's
  * own. What is staged: as the night shots begin the harness warms that engine once and gives it the mod's own crank
  * inertia back (see {@link ShowcaseRunStaging#light}). Everything else, the rev and the anti-lag included, is the
@@ -59,10 +62,13 @@ final class ShowcaseRunFeatures {
 	static final int GASKET_BAY = 22;
 	static final int NIGHT_BAY = 23;
 	static final int NEW_PARTS_BAY = 24;
+	static final int THROWS_BAY = 26;
 
 	/** The block temperature the night engine is warmed to as its shot begins: 95 degrees. */
 	private static final double WARM_BLOCK = 0.75;
 	private static final int HOT_THROWS = 6;
+	/** How fast the motor turns the row of crank throws. */
+	private static final int THROWS_RPM = 48;
 
 	private static final int NIGHT_THROWS = 4;
 	/** The night engine's idle stop, in steps of five percent: low enough to rev up from, and still counted as on the throttle. */
@@ -84,22 +90,51 @@ final class ShowcaseRunFeatures {
 		ShowcaseRun.attempt("the gasket line", () -> gasketLine(level, pad(GASKET_BAY)));
 		ShowcaseRun.attempt("the night engine", () -> night(level, player, pad(NIGHT_BAY)));
 		ShowcaseRun.attempt("the new parts", () -> newParts(level, pad(NEW_PARTS_BAY)));
+		ShowcaseRun.attempt("the crank throws", () -> crankThrows(level, pad(THROWS_BAY)));
 	}
 
 	/**
-	 * The 2.5 parts, each on a depot of its own: the three pistons, then the three rotors, a gap apart; and further along
-	 * the Piston Ring and the Creative Service Kit.
+	 * The 2.5 parts, each on a depot of its own: the three pistons, then the five rotors (high, stock and low compression,
+	 * lightweight and precision), a gap apart; and further along the Piston Ring and the Creative Service Kit.
 	 */
 	private static void newParts(ServerLevel level, BlockPos at) {
-		ShowcaseRunBuild.dais(level, at, 12);
+		ShowcaseRunBuild.dais(level, at, 14);
 		depot(level, at, 1, CEItems.HIGH_COMPRESSION_PISTON.get());
 		depot(level, at, 2, CEItems.FORGED_PISTON.get());
 		depot(level, at, 3, CEItems.LOW_COMPRESSION_PISTON.get());
 		depot(level, at, 5, CEItems.HIGH_COMPRESSION_ROTOR.get());
 		depot(level, at, 6, CEItems.ROTOR.get());
 		depot(level, at, 7, CEItems.LOW_COMPRESSION_ROTOR.get());
-		depot(level, at, 9, CEItems.PISTON_RING.get());
-		depot(level, at, 10, CEItems.CREATIVE_SERVICE_KIT.get());
+		depot(level, at, 8, CEItems.LIGHTWEIGHT_ROTOR.get());
+		depot(level, at, 9, CEItems.PRECISION_ROTOR.get());
+		depot(level, at, 11, CEItems.PISTON_RING.get());
+		depot(level, at, 12, CEItems.CREATIVE_SERVICE_KIT.get());
+	}
+
+	/**
+	 * One crank line turned by a motor, with a pair of each throw along it, half a turn apart: lightweight, then standard,
+	 * then heavy-duty, a shaft between the kinds. It carries no cylinders, so the whole of each throw shows.
+	 */
+	private static void crankThrows(ServerLevel level, BlockPos at) {
+		ShowcaseRunBuild.dais(level, at, 12);
+		for (int x : new int[] { 1, 10 }) {
+			set(level, at, x, 1, CZ, CECasingBlocks.ENGINE_CASING.getDefaultState());
+			set(level, at, x, 2, CZ, axisX(CEBlocks.CRANKSHAFT.getDefaultState()));
+		}
+		BlockState[] kinds = { CECrankBlocks.LIGHT_CRANK_THROW.getDefaultState(), CEBlocks.CRANK_THROW.getDefaultState(),
+			CECrankBlocks.HEAVY_CRANK_THROW.getDefaultState() };
+		for (int kind = 0; kind < kinds.length; kind++)
+			for (int i = 0; i < 2; i++) {
+				int x = 2 + 3 * kind + i;
+				set(level, at, x, 2, CZ, axisX(kinds[kind]));
+				if (level.getBlockEntity(at.offset(x, 2, CZ)) instanceof CrankshaftBlockEntity crank)
+					crank.throwAngle.setValue(i * 180 / CrankshaftBlockEntity.THROW_ANGLE_STEP);
+				else
+					CreateEngines.LOGGER.warn("Showcase: no crank throw at {} along the line", x);
+			}
+		for (int x : new int[] { 4, 7 })
+			set(level, at, x, 2, CZ, axisX(AllBlocks.SHAFT.getDefaultState()));
+		ShowcaseRunBuild.motor(level, at.offset(0, 2, CZ), Direction.EAST, THROWS_RPM);
 	}
 
 	/** A Create depot at {@code x} along a pad's dais, showing one of {@code item}. */
