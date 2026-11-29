@@ -32,18 +32,18 @@
 # A shot may be used more than once (a long shot split so its words can change half-way). A shot that is not in this run
 # (the Aeronautics shots without Sable) is left out.
 
-exhaust_mouth       4.5   at=0     engine                         | Every note / from the pipe
-v8_crossplane       4.5   at=1.0   x=0.57 engine flash            | Crossplane / burble
-exhaust_stub        3     at=3.0   fit zoom=1.2 engine            | Short pipe / barks
-exhaust_long        3     at=3.0   fit zoom=1.2 engine            | Long pipe / booms
-muffler_bank        3     at=5.0   x=0.57 engine                  | Muffle / one bank
-inline6_turbo       4.5   at=0.75  engine                         | New turbo / whistle
-rods_light_heavy    3     at=1.5   fit zoom=1.6 engine flash      | Light rods / or heavy
-wear_gasket_blown   4.5   at=0.75  engine flash                   | Run it / to failure
-gasket_line         3     at=3.0   fit zoom=1.3                   | Press a / copper gasket
-running_hot         4.5   at=1.0   engine flash                   | Too / hot?
-radiator_fan_basin  4.5   at=1.0                                  | Fit a / radiator
-bank_wx             4.5   at=0.25  x=0.57 flash                   | Now build / a W or X
-rover_departs       4.5   at=4.0   fit zoom=1.35 engine flash     | With Aeronautics / drive it
-night_pull          6     at=5.25  x=0.43 lift=1 engine flash     | Lift off. / Bang
+exhaust_mouth       4.5   at=0     engine                         | Listen to / the exhaust
+v8_crossplane       4.5   at=1.0   x=0.57 engine flash            | Crossplane / V8
+exhaust_stub        3     at=3.0   fit zoom=1.2 engine            | With a / short pipe
+exhaust_long        3     at=3.0   fit zoom=1.2 engine            | With a / long pipe
+muffler_bank        3     at=5.0   x=0.57 engine                  | Muffler on / one bank
+inline6_turbo       4.5   at=0.75  engine                         | Adding a / turbo
+rods_light_heavy    3     at=1.5   fit zoom=1.6 engine flash      | Light or / heavy rods
+wear_gasket_blown   4.5   at=0.75  engine flash                   | Parts can / break
+gasket_line         3     at=3.0   fit zoom=1.3                   | Making a / copper gasket
+running_hot         4.5   at=1.0   engine flash                   | It can / overheat
+radiator_fan_basin  4.5   at=1.0                                  | Add a / radiator
+bank_wx             4.5   at=0.25  x=0.57 flash                   | W and X / engines
+rover_departs       4.5   at=4.0   fit zoom=1.35 engine flash     | Drive it with / Aeronautics
+night_pull          6     at=5.25  x=0.43 lift=1 engine flash     | Let off for / backfires
 far_boom            7.5   at=0     speed=0.8 fit engine end

@@ -23,7 +23,7 @@
 # the mod does.
 
 title: Create: Engine Engineer
-subtitle: Real combustion engines for Create
+subtitle: Combustion engines for Create
 outro: Create: Engine Engineer
 outro_sub: Modrinth | CurseForge
 outro_links: Links in the description
@@ -39,80 +39,80 @@ link GitHub: https://github.com/R-unic/create-engines
 link Report a bug: https://github.com/R-unic/create-engines/issues
 link Discord: https://discord.gg/QYVpy2dqGE
 
-chapter title_sequence: Hear it
-chapter exhaust_mouth: Hear it
-chapter wear_gasket_blown: Wear it out
-chapter running_hot: Running hot
-chapter bank_wx: New builds
-chapter first_rises: Everything else
-chapter night_pull: At dusk
+chapter title_sequence: Sound
+chapter exhaust_mouth: Sound
+chapter wear_gasket_blown: Wear
+chapter running_hot: Overheating
+chapter bank_wx: New layouts
+chapter first_rises: Other features
+chapter night_pull: Evening
 
-caption heat_critical: Run it past critical and the gasket lets go.
-caption title_sequence: Real combustion engines for Create
-caption cold_start: The starter turns a cold V8 over until it catches.
-caption exhaust_mouth: Every note is made from the engine's own exhaust.
-caption exhaust_stub: A short stub of exhaust barks.
-caption exhaust_long: A long run sounds deeper and hollow.
-caption v8_crossplane: A crossplane V8, one exhaust a bank, burbles.
-caption v8_flatplane: A flat-plane V8 does not.
-caption muffler_off: Here it is with no muffler.
-caption muffler_on: With a muffler: quieter and duller.
-caption muffler_bank: Muffle one bank and only its firings go dull.
-caption diesel_knock: No spark plug: compression ignition knocks at idle.
-caption inline6_turbo: Bolt on a turbocharger.
-caption blown_i6_blower: Or drive a supercharger, then cool the charge.
-caption far_boom: Far off, the crack fades and the boom carries.
-caption headphones_on: Too loud? Noise-cancelling headphones.
-caption rods_light_heavy: Light rods rev sooner and run rougher; heavy ones smoother.
-caption wear_parts: Four gaskets, a Service Kit, and parts that wear.
-caption wear_gasket_blown: Wear mode: a blown gasket shows from across the room.
-caption wear_apex: A rotary's apex seals spring out when they fail.
-caption wear_turbo: A worn turbo loses boost, and can fail outright.
-caption gasket_saw: A Mechanical Saw cuts a belt into rubber gaskets.
-caption gasket_line: Press copper onto rubber to make a Copper Gasket.
-caption running_hot: Run too hot and the block steams and loses power.
-caption running_cooled: Fit radiators full of coolant to cool it down.
-caption radiator_fan_basin: Blow a fan at a radiator; heat a basin on top.
-caption bank_wx: The Bank Builder now lays W and X engines.
-caption rotary_orbit: Even a twin-rotor rotary.
-caption first_rises: And all that came before, from one cylinder up.
-caption hero_v8: A V8, built in Create.
-caption inline6_pass: Inline, flat, V or rotary.
-caption flat6_track: Flat, opposed cylinders.
-caption grow_engine: Grow it a click at a time, up to a boosted V16.
-caption tuning_vgt: A variable-geometry turbo moves its vanes.
-caption tuning_maf: A MAF sensor trims fuel to match the air.
-caption instruments_dyno: Put it on the dynamometer and read the truth.
-caption instruments_governor: A governor holds the speed you set.
-caption electric_alternator: An alternator turns crank power into charge.
-caption electric_battery: Batteries in three sizes join into one bank.
-caption electric_heads: Spend it on ignition coils and injector assists.
-caption service_sump: Fit an oil filter in the pan.
-caption service_radiator: A radiator keeps its coolant and sheds the heat to the air.
-caption service_oil: Used oil goes through a heated mixer and comes back clean.
-caption service_cans: Fill cans, belt them along, drain them into the tank.
-caption casing_styles: Four casing styles for the shafts and cogs.
-caption casing_dye: In any of sixteen colours.
-caption heavy_starter: A heavy starter cranks a cold V16 to life.
-caption factory_flywheel: A dual-mass flywheel smooths out the crank.
-caption factory_gearbox: Thirteen gears, by hand or shifted for you.
-caption factory_line: Then put the power to work on Create's machines.
-caption rover_departs: With Create Aeronautics, put it on wheels and drive.
-caption rover_wheels: The crank drives a wheel through two gearboxes.
-caption fuel_tanks: Run diesel, gasoline, ethanol, kerosene or methanol.
-caption v8_exhaust_dusk: Five fuels to run on.
-caption refinery_column: Refine your own fuel in a full-size column.
-caption refinery_base: A pump feeds it, a funnel adds the coal catalyst.
-caption refinery_tops: A second pump draws the finished fuel off the top.
-caption refinery_flare: One column: diesel, kerosene, gasoline and methanol.
-caption night_pull: Rev it, lift off: blow-off and anti-lag.
-caption factory_wide: From one cylinder to a working factory.
+caption heat_critical: If it gets past critical, the gasket blows.
+caption title_sequence: Combustion engines for Create
+caption cold_start: Here the starter is cranking a cold V8 until it catches.
+caption exhaust_mouth: The sound is generated from the engine's own exhaust.
+caption exhaust_stub: With a short exhaust you get a bark.
+caption exhaust_long: A longer one sounds deeper and more hollow.
+caption v8_crossplane: A crossplane V8 with a pipe on each bank burbles.
+caption v8_flatplane: A flat-plane V8 doesn't.
+caption muffler_off: This is without a muffler,
+caption muffler_on: and with one it's quieter and duller.
+caption muffler_bank: You can also muffle just one bank.
+caption diesel_knock: Diesels don't use spark plugs, and they knock at idle.
+caption inline6_turbo: You can add a turbo,
+caption blown_i6_blower: or run a supercharger and cool the intake air.
+caption far_boom: From far away you mostly hear the low end.
+caption headphones_on: If it's too loud, there are noise-cancelling headphones.
+caption rods_light_heavy: Light rods rev up quicker, heavy rods run smoother.
+caption wear_parts: With wear on, parts wear out. There's a Service Kit.
+caption wear_gasket_blown: A blown gasket is easy to spot from across the room.
+caption wear_apex: When a rotary's apex seals fail, they pop out.
+caption wear_turbo: A worn turbo makes less boost and can eventually break.
+caption gasket_saw: Rubber gaskets are cut from belts with a Mechanical Saw.
+caption gasket_line: Press copper onto one to get a Copper Gasket.
+caption running_hot: If it overheats, it steams and loses power.
+caption running_cooled: Radiators filled with coolant keep the temperature down.
+caption radiator_fan_basin: You can blow a fan at a radiator, or heat a basin on it.
+caption bank_wx: The Bank Builder can build W and X engines now.
+caption rotary_orbit: There's a twin-rotor rotary too.
+caption first_rises: The older stuff is all still here.
+caption hero_v8: A V8 made in Create.
+caption inline6_pass: Inline, flat, V and rotary engines.
+caption flat6_track: A flat engine, with opposed cylinders.
+caption grow_engine: Add to it one click at a time, up to a boosted V16.
+caption tuning_vgt: Variable-geometry turbos have moving vanes.
+caption tuning_maf: The MAF sensor adjusts fuel to match the airflow.
+caption instruments_dyno: The dynamometer shows what it actually makes.
+caption instruments_governor: The governor keeps it at the speed you pick.
+caption electric_alternator: The alternator charges batteries off the crank.
+caption electric_battery: There are three battery sizes, and they link together.
+caption electric_heads: Ignition coils and injector assists run off that power.
+caption service_sump: You can put an oil filter in the pan.
+caption service_radiator: Radiators hold coolant and let the heat out into the air.
+caption service_oil: Clean your used oil in a heated mixer.
+caption service_cans: Cans can be filled, belted over and emptied into the tank.
+caption casing_styles: Shafts and cogs have four casing styles
+caption casing_dye: and can be dyed any of the sixteen colours.
+caption heavy_starter: A heavy starter can crank a cold V16.
+caption factory_flywheel: A dual-mass flywheel smooths things out.
+caption factory_gearbox: The gearbox has thirteen gears, manual or automatic.
+caption factory_line: And you can run your Create machines off it.
+caption rover_departs: With Create Aeronautics you can drive it around.
+caption rover_wheels: Here the crank turns a wheel through two gearboxes.
+caption fuel_tanks: It runs on diesel, gasoline, ethanol, kerosene or methanol.
+caption v8_exhaust_dusk: That's five fuels.
+caption refinery_column: You can refine your own fuel in a column.
+caption refinery_base: Pump in the feed and funnel in coal as a catalyst.
+caption refinery_tops: Another pump takes the fuel out of the top.
+caption refinery_flare: It makes diesel, kerosene, gasoline and methanol.
+caption night_pull: Rev it and let off for blow-off and anti-lag.
+caption factory_wide: Start with one cylinder and work up to a factory.
 
 short_shots: exhaust_mouth v8_crossplane wear_gasket_blown bank_wx
-short_caption exhaust_mouth: Hear every pipe
-short_caption v8_crossplane: Crossplane burble
-short_caption wear_gasket_blown: Wear it out
-short_caption bank_wx: Build a W or X
+short_caption exhaust_mouth: New engine sounds
+short_caption v8_crossplane: Crossplane V8
+short_caption wear_gasket_blown: Parts wear out
+short_caption bank_wx: W and X engines
 
 thumbnail: heat_critical
 
