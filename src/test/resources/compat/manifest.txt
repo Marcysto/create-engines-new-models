@@ -47,10 +47,12 @@ data:data/create_engines/loot_table/blocks/flare_stack.json	51ef82edad0f2b6fdbd0
 data:data/create_engines/loot_table/blocks/framed_blueprint.json	8f33e4ad7fdb742d0d9bef5f35a149c2c0be99ad
 data:data/create_engines/loot_table/blocks/governor.json	51f870f396385db054fde9b8931c37d91a261623
 data:data/create_engines/loot_table/blocks/heat_exchanger.json	5bd16a70b9f44bf37a0fe63b7b0d76b80a7a2940
+data:data/create_engines/loot_table/blocks/heavy_crank_throw.json	e51f5006de0c672b71f0c8e028a27b77328e58ec
 data:data/create_engines/loot_table/blocks/heavy_starter.json	205c33942a04e8e1b6779f98a210a8d1bddc3906
 data:data/create_engines/loot_table/blocks/intake_manifold.json	ca901293ed17f24b76bd7bd164614a94ff21aef2
 data:data/create_engines/loot_table/blocks/intercooler.json	eb140f399ac429e74c4cbcc583cbe763f2f19229
 data:data/create_engines/loot_table/blocks/large_battery.json	fa592fc6e418eb72245c2624385bc6f5aa04f4bb
+data:data/create_engines/loot_table/blocks/light_crank_throw.json	e6a9bc4f358d7271300f148e880f07aab4956460
 data:data/create_engines/loot_table/blocks/maf_sensor.json	a987ca9024d0a1d4b8b78f4fe2017a5e160e6746
 data:data/create_engines/loot_table/blocks/maker_plate.json	e9f250566c609adbba83e7eac8716e2a45262eb9
 data:data/create_engines/loot_table/blocks/muffler.json	200c1c89d2c4aa040e8749b66a3dad5759bc4d64
@@ -117,6 +119,7 @@ data:data/create_engines/recipe/gray_dye_from_soot.json	93786b6d66421c7497d65d2c
 data:data/create_engines/recipe/headphones.json	0d1e437f7a545a0ea34e6a6df527a83b30ba2d76
 data:data/create_engines/recipe/heat_exchanger.json	804cf6ffb809adb2c0a29a0fd01164bf529daa98
 data:data/create_engines/recipe/heavy_connecting_rod.json	fe487d327fbc56322ed6454ecbe37405f21c8883
+data:data/create_engines/recipe/heavy_crank_throw.json	96e6159a05b92956584607c8b0ec433efdd41c65
 data:data/create_engines/recipe/heavy_starter.json	ccc4d22ab03e041add5c8e9e2f78ffdb677af937
 data:data/create_engines/recipe/high_compression_piston.json	81b3cec179fb3e7ae6f56e3218db70123a748f35
 data:data/create_engines/recipe/high_compression_rotor.json	ba2c795ef6aca68d24a612c7a9d427e830eb0d1a
@@ -127,6 +130,8 @@ data:data/create_engines/recipe/intercooler.json	aa47c3b438eb83b21bb4ce13390d718
 data:data/create_engines/recipe/jerry_can.json	18375f370fffe6e3d27a729549ce274650ed451f
 data:data/create_engines/recipe/large_battery.json	0b7663626558605f5dfa3f70483c8be12a89414e
 data:data/create_engines/recipe/light_connecting_rod.json	2571680513563a0559c8741ef614965105c23423
+data:data/create_engines/recipe/light_crank_throw.json	20c19f313455a9bd0b07a92107de0f148f342fb4
+data:data/create_engines/recipe/lightweight_rotor.json	bc6bf327404306e6930f8aef19a36ec15e14492a
 data:data/create_engines/recipe/low_compression_piston.json	856cde175d87ce9abe24e0ad7fee1475028bbeff
 data:data/create_engines/recipe/low_compression_rotor.json	8de2f9fca675ff51cc4185853f91dfbee0945eda
 data:data/create_engines/recipe/maf_sensor.json	8eae49b79a9f798037a0079678e818863569641a
@@ -154,6 +159,7 @@ data:data/create_engines/recipe/piston_ring.json	e4e9002a96bd092e2da44133c1444c2
 data:data/create_engines/recipe/precision_cylinder.json	3001ddbbd605cddb49996647c143ac072fa66d5d
 data:data/create_engines/recipe/precision_cylinder_head.json	a1b87ea035deaa6e1ae80fe92d128cc1c37f3192
 data:data/create_engines/recipe/precision_injector.json	0a9bcad7700759f4fe70c3f441f0843f1aa7599f
+data:data/create_engines/recipe/precision_rotor.json	d30a2de3509c2ce8f48df1d5a0059117efd37926
 data:data/create_engines/recipe/radiator.json	8273c477b18f6fe3238b308d25fdf662df1c9fd5
 data:data/create_engines/recipe/rain_cap.json	54ea71a03612b41c88607626218c8298b24e5f84
 data:data/create_engines/recipe/reboiler.json	09f9f117a491ccef7428868560bb1f5f0a98d594
@@ -214,6 +220,9 @@ enumvalue:ColumnSectionBlock:tint
 enumvalue:PartCompression:high
 enumvalue:PartCompression:low
 enumvalue:PartCompression:standard
+enumvalue:RotorMake:lightweight
+enumvalue:RotorMake:precision
+enumvalue:RotorMake:standard
 nbt:AlternatorBlockEntity:Batteries
 nbt:AlternatorBlockEntity:ChargeRate
 nbt:AlternatorBlockEntity:ChargeRateSetting
@@ -249,6 +258,8 @@ nbt:BlackBoxBlockEntity:States
 nbt:BlackBoxBlockEntity:Tape
 nbt:BlackBoxBlockEntity:Warmth
 nbt:BlackBoxBlockEntity:Wear
+nbt:BlackBoxBlockEntity:WearAdded
+nbt:BlackBoxBlockEntity:WearRate
 nbt:BlueprintGameTests:Plan
 nbt:BlueprintGameTests:Turn
 nbt:BlueprintGameTests:axis
@@ -314,8 +325,10 @@ nbt:CylinderHeadBlockEntity:PlugWear
 nbt:CylinderHeadBlockEntity:StockFitted
 nbt:CylinderHeadBlockEntity:Warped
 nbt:CylinderStatus:Charge
+nbt:CylinderStatus:ExhaustMuffle
 nbt:CylinderStatus:Faults
 nbt:CylinderStatus:Fouling
+nbt:CylinderStatus:FuelCut
 nbt:CylinderStatus:Ignition
 nbt:CylinderStatus:Inlets
 nbt:CylinderStatus:Lean
@@ -367,6 +380,13 @@ nbt:EngineSummary:Pilot
 nbt:EngineSummary:Ripple
 nbt:EngineSummary:Roughness
 nbt:EngineSummary:Rpm
+nbt:EngineSummary:SoundCompression
+nbt:EngineSummary:SoundEnclosure
+nbt:EngineSummary:SoundMuffles
+nbt:EngineSummary:SoundOutlets
+nbt:EngineSummary:SoundPipes
+nbt:EngineSummary:SoundPrecision
+nbt:EngineSummary:SoundRotary
 nbt:EngineSummary:Sources
 nbt:EngineSummary:Starter
 nbt:EngineSummary:State
@@ -500,10 +520,12 @@ nbt:TurboStatus:Charge
 nbt:TurboStatus:Compressor
 nbt:TurboStatus:Heat
 nbt:TurboStatus:OffThrottle
+nbt:TurboStatus:Outlets
 nbt:TurboStatus:Spool
 nbt:TurboStatus:Turbine
 nbt:TurboStatus:Vanes
 nbt:TurboStatus:Wastegate
+nbt:TurbochargerBlockEntity:Engine
 nbt:TurbochargerBlockEntity:ScrollValue
 nbt:TurbochargerBlockEntity:Status
 nbt:TurbochargerBlockEntity:Wear
@@ -552,6 +574,7 @@ prop:RotorHousingBlock:coil
 prop:RotorHousingBlock:compression
 prop:RotorHousingBlock:fine_injector
 prop:RotorHousingBlock:injector
+prop:RotorHousingBlock:make
 prop:RotorHousingBlock:rotor
 prop:RotorHousingBlock:spark_plug
 reg:CEComponents:blueprint
@@ -563,6 +586,7 @@ reg:CEParticles:exhaust_flame
 reg:CEParticles:gas
 reg:CEParticles:glow
 reg:CEParticles:spark
+reg:CERecipes:new_part
 reg:CERecipes:refining
 reg:CESounds:advancement_sting
 reg:CESounds:apex_fail
@@ -570,9 +594,9 @@ reg:CESounds:bearing_squeal
 reg:CESounds:cylinder_fire
 reg:CESounds:engine_catch
 reg:CESounds:engine_catch_hard
-reg:CESounds:engine_settle
 reg:CESounds:engine_clatter
 reg:CESounds:engine_note
+reg:CESounds:engine_settle
 reg:CESounds:engine_stall
 reg:CESounds:engine_stall_lugged
 reg:CESounds:engine_stall_starved
@@ -624,10 +648,12 @@ reg:block:flare_stack
 reg:block:framed_blueprint
 reg:block:governor
 reg:block:heat_exchanger
+reg:block:heavy_crank_throw
 reg:block:heavy_starter
 reg:block:intake_manifold
 reg:block:intercooler
 reg:block:large_battery
+reg:block:light_crank_throw
 reg:block:maf_sensor
 reg:block:maker_plate
 reg:block:muffler
@@ -720,12 +746,14 @@ reg:item:incomplete_copper_gasket
 reg:item:injector_assist
 reg:item:jerry_can
 reg:item:light_connecting_rod
+reg:item:lightweight_rotor
 reg:item:low_compression_piston
 reg:item:low_compression_rotor
 reg:item:oil_filter
 reg:item:piston
 reg:item:piston_ring
 reg:item:precision_injector
+reg:item:precision_rotor
 reg:item:rotor
 reg:item:rubber_gasket
 reg:item:service_kit
