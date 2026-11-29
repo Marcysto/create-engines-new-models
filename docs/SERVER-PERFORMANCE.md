@@ -1,9 +1,9 @@
 # Server performance plan (2026-11-29)
 
 What the mod costs a real server: big Create networks and players watching, which no GameTest budget covers. Our code was
-read, and Create's and Minecraft's code was checked where a finding says so. **Nothing new has been measured and no code has
-changed.** Step 0 measures; every later step waits on its figures or on the author. Each finding says whether it is measured,
-verified in library code, read from our code, or still a guess.
+read, and Create's and Minecraft's code was checked where a finding says so. Step 0, the measurements, was done on 2026-11-29
+(see [Measured](#measured-2026-11-29)). **No code has changed.** Every later step waits on the author or is still to build.
+Each finding says whether it is measured, verified in library code, read from our code, or still a guess.
 
 ## What is already known (measured before this plan)
 
@@ -31,7 +31,7 @@ network size or with players watching are in any budget.
 
 ## Findings, most likely to matter first
 
-### F1. Each published speed change walks the whole network twice (verified in Create's code, unmeasured, likely the biggest)
+### F1. Each published speed change walks the whole network twice (verified in Create's code; measured, over the bar)
 
 `EngineController.publishSpeed` calls `CrankshaftBlockEntity.publishSpeed`, which calls Create's `updateGeneratedRotation`.
 Read in Create's bytecode (`python tools/ce_lib.py code GeneratingKineticBlockEntity -m applyNewSpeed`), one speed change in
@@ -46,26 +46,31 @@ the same direction does at least this:
 So each published speed touches every block on the network four times and syncs it twice. With a player in range that is a
 block-entity update for every network block (the chunk's changed set holds each position once a tick, so once each, not
 twice). Our calls are rate-limited: at once on start, stop or reverse, otherwise at most every `PUBLISH_INTERVAL` = 10 ticks,
-and only for a change of at least 4% (or at least 1 RPM). Each call still costs time proportional to the size of the
-player's factory network. An engine under a changing load, a governor hunting, or a warm-up can republish every half
-second. Most Create sources change speed only when a player acts, so an engine is likely the most frequent republisher on
-the network it drives. The 2026-11-19 profile saw this as "Create's rotation propagation behind `publishSpeed`" on tiny
-networks only.
+and only for a change of at least 4% (or at least 1 RPM). Most Create sources change speed only when a player acts, so an
+engine is likely the most frequent republisher on the network it drives.
 
-- **Measure:** A and C in step 0.
-- **Options:** all change what Create networks see, so they are **behaviour changes and the author's call** (step 4).
+**Measured** (A to C): about 2 ms a publish on a 79-block network and 8 to 13 ms (4.5 MB allocated) on an 815-block one, the
+same as a Create creative motor pays on the same network, so the cost is Create's propagation and the lever is how often we
+call it. An engine publishes 15 times while it starts, 4 while it warms up, none once steady, and up to 14 times in 20 s when
+starved of fuel. Changing that is a **behaviour change and the author's call** (step 4).
 
-### F2. Capacity changes touch every network member (verified in Create's code, unmeasured)
+Create also breaks a block whose speed flickers too often (`propagateNewSource` destroys it once its flicker score passes
+128). The probe tripped that by publishing every tick; the 10-tick interval keeps engines clear of it, so no change may
+publish more often than that.
+
+### F2. Capacity changes touch every network member (verified in Create's code; measured, under the bar)
 
 `EngineRating.publishCapacity` publishes on a change of at least 5% every `CAPACITY_INTERVAL` = 5 ticks, a drift every
 `SETTLE_INTERVAL` = 40, or at once when it drops to 0. That calls `notifyStressCapacityChange`, then Create's
 `KineticNetwork.updateCapacityFor` and `updateCapacity`, which calls `sync()`. Verified in bytecode: `sync` calls
 `updateFromNetwork` on every member, which always calls `setChanged()` and sends data only for a member whose overstressed
 state flips. Verified in source: `setChanged` runs `Level.updateNeighbourForOutputSignal`, which reads all six neighbours and
-calls `onNeighborChange` on each. So no packets in the normal case, but six neighbour reads for every member, up to 4 times a
-second. Measured with F1 (A and C). Changing the cadence is a behaviour change (author's call, step 4).
+calls `onNeighborChange` on each. So no packets in the normal case, but six neighbour reads for every member.
 
-### F3. Sync traffic is in no budget (verified in Minecraft's and Create's code, unmeasured)
+**Measured** (A, C): 0.2 to 0.35 ms a publish on an 815-block network, and at most 14 publishes in 20 s (a governed engine):
+about 0.01 ms a tick. Under the bar; leave it.
+
+### F3. Sync traffic is in no budget (verified in Minecraft's and Create's code; measured, over the bar for heads only)
 
 Verified in source: `ChunkHolder.broadcastChanges` builds block-update packets, and the block-entity tags that go with them,
 only for players tracking the chunk, and clears the changed set either way. The GameTest server has no players, so every
@@ -78,9 +83,12 @@ that called `sendData` that tick. Encoding and compression for each player run o
 - Every block on the driven network, on each published speed (F1).
 - The crank summary, at most every 10 ticks, when `EngineSummary.differsFrom` says so. The tag is about 35 fields plus arrays.
 - Each cylinder's `CylinderStatus` on change, and turbos, superchargers, cams, batteries and radiators on their own intervals.
-- **Measure:** D in step 0.
-- **Options (behaviour-preserving for the sim):** sync head tanks less often, or only the fill level the client shows. Keep
-  the summary out of update tags that do not need it. Note that the client reads the head fluid for goggles and visuals.
+
+**Measured** (D): a running engine sends a watching player about 0.9 KB/s (one cylinder) or 1.8 KB/s (twelve), and building
+those tags costs the main thread next to nothing. The head is the part over the bar: it sends 2.6 times what a Create fluid
+tank sends when drained at the same rate. The crank summary is the other large share (400 B/s on one cylinder).
+
+- **Options (behaviour-preserving for the sim):** step 3. Note that the client reads the head fluid for goggles and visuals.
 
 ### F4. The alternator allocates and does capability lookups every tick (read from code, cheap to fix)
 
@@ -94,30 +102,34 @@ and a `level.getCapability(EnergyStorage)` on six sides every tick. **Fix:** ste
 lookups, where `LoadedBlocks.blockEntity` does one. `availableFluid()` walks the heads and does a data-map lookup on every
 `fuel()` call. Minor. **Fix:** step 1.
 
-### F6. Rescans: a periodic safety net, plus wide triggers (unmeasured)
+### F6. Rescans: a periodic safety net, plus wide triggers (measured, under the bar but for one case)
 
 - `EngineTopology` rescans every engine in full every `REVALIDATE_INTERVAL` = 100 ticks, spread over ticks by position hash.
   The cost is proportional to engine size, and lands in one tick.
 - `gearingChanged`: any `IRotate` block placed or broken (by a player or a deployer) marks every engine within 64 blocks for
   a full rescan. `rebuildNear` walks every layout and segment in the level for each call.
 - `CrankshaftBlock.neighborChanged` marks the engine dirty for any neighbour update along the crank axis.
-- **Measure:** F in step 0. **Options:** step 3. Both need care, because the revalidation is the safety net for changes no
-  block reports.
 
-### F7. Tickers on parts that do nothing on the server (unmeasured, probably small)
+**Measured** (F): one scan of the 12-cylinder line is 0.15 to 0.43 ms and allocates 173 KB. Spread over 100 ticks, that is
+about 3 µs a tick: under the bar. Worked out, not measured: one kinetic block placed beside sixteen such engines rescans all
+of them in one tick, about 4 ms, which is over the spike bar but happens only while someone builds beside a big bank. Step 3.
+
+### F7. Tickers on parts that do nothing on the server (measured, under the bar)
 
 Create's `IBE` gives every `SmartBlockEntity` a ticker on both sides. Cylinders, turbos, superchargers and starters only run
-behaviours on the server. **Heads must keep ticking:** the tank's sync cooldown lives in `SmartFluidTankBehaviour.tick`.
-**Measure:** E in step 0.
+behaviours on the server. **Measured** (E): 52 to 92 ns a part, 4.5 to 7.9 µs a tick for all of the 12-cylinder line's parts
+together. Under the bar; leave them.
 
-### F8. Engine glow can flicker on a misfiring engine (read from code, the flicker is a guess)
+### F8. Engine glow flickers on a starved engine (read from code; measured, under the bar on the server)
 
 `EngineReadouts.syncDiagnostics` sets the glow every sync from `state()`, which is RUNNING (lit) when any cylinder's last
-cycle fired and COASTING (dark) otherwise. Nothing smooths it. An engine that misfires often (starved of fuel, soiled plugs, a
-lean mix, one cylinder at low RPM) can flip between the two on successive syncs. Each flip is `EngineGlow.set`, a
-`setBlock(..., UPDATE_ALL)` on every head and housing: light updates, neighbour updates and a chunk-section rebuild on every
-client in range. Clean starts and stops are fine. **Measure:** G in step 0. An observer facing a head sees every flip, so
-smoothing the glow changes redstone timing (author's call, step 4).
+cycle fired and COASTING (dark) otherwise. Nothing smooths it. Each flip is `EngineGlow.set`, a `setBlock(..., UPDATE_ALL)` on
+every head and housing: light updates, neighbour updates and a chunk-section rebuild on every client in range.
+
+**Measured** (G): an engine fed half the fuel it burns flips 9 times in 20 s; fed a quarter, 5; fed nearly all, 0 to 2. A flip
+costs the server 3 to 5 µs, so the server cost is under the bar. The client's rebuild and light work per flip were not
+measured. The flicker is visible, and an observer facing a head sees every flip, so smoothing it changes redstone timing
+(author's call, step 4).
 
 ### Checked and fine
 
@@ -131,7 +143,90 @@ world. That is cheap, and could be an `instanceof` or a set. Neither is worth a 
 file is being changed anyway.
 
 Also open from [ROADMAP-3.0.md](ROADMAP-3.0.md), "Speed (server tick)": inputs that are read every tick, the status objects
-`syncDiagnostics` rebuilds, and `reportMilestones` on every sync. Measured by H in step 0.
+`syncDiagnostics` rebuilds, and `reportMilestones` on every sync. **Measured** (H): under the bar.
+
+## Measured (2026-11-29)
+
+Three runs of the probe (step 0) on the GameTest server, on the author's development machine, in the private copy
+`../create-engines-perfprobe`. It was mirrored from the working tree at `b5fb6a5`, which also held another session's
+uncommitted config work, and every required GameTest passed in each run. Each probe test ran in a batch of its own, so no
+other test shared its ticks. Times are the smallest to the largest sample of run 3 unless a range says it spans runs; counts
+were the same in every run that took them. The engines are the 1-cylinder `TestEngine` and the 12-cylinder line of
+`StressScaleGameTests`, both on diesel, running at about 164 RPM. The probe itself is not committed: step 2 turns the parts
+worth keeping into tests.
+
+**Probe faults, fixed for run 3.** Run 1 changed speeds several times inside one tick, and run 2 once a tick. Create's flicker
+rule broke a block after six publishes and cut the engine off its network (see F1). Run 3 publishes every 10 ticks, as an
+engine may. Run 1 also timed the 12-cylinder sync test out, and run 2 counted another test's alternator nearby; run 3 counts
+only positions inside the test.
+
+**A and B. One publish against the size of the network.** The network is a plane of small cogwheels on the engine's output
+shaft, which is a dense worst case: every cog meshes with four. A line of shafts was not measured. Every publish marked
+every block of the network to be sent.
+
+| Network (blocks) | A speed publish | Allocated | A capacity publish | Update tags, built once for watching players |
+| --- | --- | --- | --- | --- |
+| 12 (the engine alone) | 0.11 to 0.18 ms | 39 KB | 7 to 14 µs | 0.08 ms, 2.3 KB |
+| 79 (64 cogs) | 1.3 to 2.7 ms | 390 KB | 21 to 37 µs | 0.10 ms, 9.2 KB |
+| 271 (256 cogs) | 2.5 to 4.6 ms | 1.5 MB | 0.07 to 0.18 ms | 0.42 ms, 29 KB |
+| 815 (800 cogs) | 8.0 to 13.2 ms | 4.5 MB | 0.21 to 0.35 ms | 0.56 ms, 84 KB |
+| 801, B: a creative motor in place of the engine | 10.3 to 11.6 ms (10.5 to 12.7 in run 2) | 4.5 MB | | 0.70 ms, 82 KB |
+
+**C. How often an engine publishes,** in 400-tick windows (20 s), on the 1-cylinder engine:
+
+| Phase | Speed publishes | Capacity publishes |
+| --- | --- | --- |
+| Starting: cranking and catching, 80 to 139 RPM (300 ticks) | 15 | 9 |
+| Warming, 139 to 163 RPM | 4 | 1 |
+| Steady | 0 | 1 |
+| Load steps: three presses through a clutch, switched four times (142 to 164 RPM) | 2 | 0 |
+| Governed at 80 RPM | 0 | 14 (9 while warming) |
+| Starved (from G): fed half, a quarter, an eighth of what it burns | 1 to 4, 8 to 11, 11 to 14 | 3 to 10 |
+
+Together with A, an engine driving 800 cogs pays about 0.5 ms a tick while it starts, 0.1 ms while it warms, nothing once
+steady and up to 0.35 ms when starved, in ticks that each take 8 to 13 ms. With a player watching, each publish also sends
+that player about 84 KB.
+
+**D. What one watching player is sent,** a mock player with the server building real packets, measured as uncompressed bytes
+in the play protocol, over 400 ticks of a running engine:
+
+| Source | 1 cylinder | 12 cylinders |
+| --- | --- | --- |
+| Heads | 381 B/s (1.3 packets a second) | 1406 B/s (4.8 a second, 0.4 a head) |
+| Crank summary | 400 B/s (0.65 a second) | 161 B/s (0.2 a second) |
+| Cylinders | 29 B/s | 173 B/s |
+| Other engine parts, and the block updates sent with each | 94 B/s | 64 B/s |
+| The engine in all | about 0.9 KB/s | about 1.8 KB/s |
+| Reference: a Create fluid tank drained at the 1-cylinder head's rate | 146 B/s (0.55 a second) | |
+
+A further 145 B/s was not sorted by position: Create's chain conveyor and server speed and NeoForge's time (136 B/s, not
+ours), and a few sounds (8 B/s). Building one update tag costs about 0.7 µs (from A), so a few a second is nothing on the
+main thread.
+
+**E. Idle tickers.** Every block entity of the 12-cylinder line but the primary crank (37 camshafts, 35 crank blocks, 12
+cylinders, 12 heads, a starter, the motor and a few shafts): 52 to 92 ns each, 4.5 to 7.9 µs a tick together (three runs).
+
+**F. Rescans.** `EngineScanner.scan` of the 12-cylinder line: medians 0.15, 0.27 and 0.27 ms over the three runs (0.43 ms at
+most), 173 KB allocated. Of the 1-cylinder engine: 23 to 64 µs, 24 KB.
+
+**G. Glow flips** in 400 ticks, fuel cut to 1 mB every 40, 80, 160 or 320 ticks (about 93%, 47%, 23% and 12% of the burn):
+0 to 2, 9, 5, and 2 to 3. One flip: 3 to 5 µs (the first, 48 µs).
+
+**H. The sync tick.** Two crank ticks in every ten stand out: on the 12-cylinder line, 46 to 84 µs and 34 to 58 µs against
+16 to 26 µs for the rest; on one cylinder, 6 to 13 µs and 5 to 9 µs against 2.6 to 4.4 µs. About 8 µs a tick averaged on the
+12-cylinder line, 1.3 µs on one cylinder.
+
+**Against the bar:**
+
+| Finding | Verdict |
+| --- | --- |
+| F1 speed publishing | **Over.** 2 ms at 79 blocks and 8 to 13 ms at 815, against the 1 ms spike bar; 0.1 to 0.5 ms a tick averaged on 815 blocks while starting, warming or starved, against 0.04 ms. |
+| F2 capacity publishing | Under: about 0.01 ms a tick at most. |
+| F3 sync traffic | **Over for heads** by the Create comparison (2.6 times a Create tank). Small in bytes, and no main-thread cost. |
+| F6 rescans | Under for the periodic rescan. The gearing trigger is worked out at about 4 ms beside sixteen 12-cylinder engines, over the spike bar but rare. |
+| F7 idle tickers | Under: 5 to 8 µs a tick for a whole 12-cylinder line. |
+| F8 glow | Under on the server. The flicker itself is real when fuel runs short; its client cost is unmeasured. |
+| H sync tick | Under: about 8 µs a tick. |
 
 ## The plan
 
@@ -142,45 +237,26 @@ than the engine's own simulation does (0.04 ms an engine, measured 2026-11-19); 
 1 ms (2% of the 50 ms tick); or when an engine sends a watching player more than a Create machine of the same size does (the
 references in D). Below the bar, the finding is written off here with its figure, not fixed.
 
-### Step 0. Measure (a probe in a private copy)
+### Step 0. Measure (done, 2026-11-29)
 
-Keep it out of the main checkout. `ce_run.py --copy` mirrors over a copy, so:
+The figures are in [Measured](#measured-2026-11-29). How it was run, so it can be run again:
 
 1. `python tools/ce_run.py compile --copy perfprobe` creates `../create-engines-perfprobe`.
-2. Add a GameTest class, PerfProbeGameTests, to the copy's `gametest` package only. Make its tests not required, and have
-   them log their results under a marker.
-3. Run it with the copy's own script: `python ../create-engines-perfprobe/tools/ce_run.py gametest`, without `--copy`, so the
-   copy is not mirrored again. Run it in the background. The copy's first run has a clean `run/`.
+2. A GameTest class, PerfProbeGameTests, in the copy's `gametest` package only: five tests, none required, each in a batch
+   of its own, logging under the marker `[perfprobe]`. Running `--copy perfprobe` again mirrors over the copy and deletes it.
+3. Run with the copy's own script: `python ../create-engines-perfprobe/tools/ce_run.py gametest`, without `--copy`, in the
+   background. A run takes about 4.5 minutes with the rest of the suite.
 
-Measurements. Repeat each timing at least three times and give the spread, as `StressScaleGameTests` shows machine load
-moves single ticks by a factor of three.
+The parts that needed care:
 
-- **A. Cost against network size (F1, F2).** Time `crank.publishSpeed(v)` (alternating two values) and `publishCapacity` on
-  networks of 0, 64, 256 and about 800 blocks. Build a plane of small cogwheels with axis X in the YZ plane of `empty_large`
-  (48x20x48, about 800 cogs), joined to the crank's end shaft. Record µs and bytes allocated per call.
-- **B. The reference network.** The same plane driven by a Create creative motor whose speed is changed the same way: the
-  cost any Create source pays, so the extra share that is ours is plain.
-- **C. How often (F1, F2).** Speed and capacity publishes over 400 ticks: steady, under load steps, warming up from cold,
-  and with a governor holding a speed. Poll `getGeneratedSpeed()` and the published capacity each tick.
-- **D. Sync traffic with a player (F3).** `GameTestHelper.makeMockServerPlayerInLevel` puts a real `ServerPlayer` in the
-  player list on an `EmbeddedChannel`, so the server tracks chunks for it and builds the packets. Drain the channel's outbound
-  messages every tick: count packets by type, and size each block-entity tag with `NbtIo.write`. Check first that packets
-  reach the queue at all (the connection's protocol state may need setting), and remove the player afterwards, since it is in
-  the shared player list. Cross-check by reading `ChunkHolder.changedBlocksPerSection` by reflection at the end of each tick
-  (verified: the chunk tick that clears it runs before block entities tick, so the end of a tick sees all of that tick's
-  changes). Report packets and bytes a second for the 1-cylinder and 12-cylinder lines, with fuel draining. References: a
-  Create fluid tank drained by a pump at the same rate, and network B.
-- **E. Idle tickers (F7).** `StressRigs.cost` for every block entity of the 12-cylinder line (copy
-  `StressScaleGameTests.buildLine` or call it by reflection), split by part.
-- **F. Rescans (F6).** `EngineScanner.scan` µs for the crowd engine and the 12-cylinder line; and how many rescans a deployer
-  placing and breaking a cogwheel every 20 ticks within 64 blocks causes over 400 ticks.
-- **G. Glow flips (F8).** `setBlock` calls from `EngineGlow.set` over 400 ticks on a fuel-starved one-cylinder engine and on
-  one at its lowest running speed.
-- **H. The sync tick.** The crank's tick when `ticks % SYNC_INTERVAL == 0` against a plain tick, on the 12-cylinder line:
-  the price of `syncDiagnostics` and `reportMilestones`.
-
-Write the figures into a new section of this page, "Measured", with the date, the machine and the copy's commit. Then mark
-each finding as over or under the bar.
+- **D:** the probe's player is a `ServerPlayer` on an `EmbeddedChannel`, as in `GameTestHelper.makeMockServerPlayerInLevel`,
+  but built by hand so that NeoForge's ad-hoc channel set can be set to one that holds every channel before the player
+  joins. Otherwise NeoForge refuses modded payloads to it ("may not be sent to the client"). The probe acknowledges chunk
+  batches and sends chunks itself each tick, since nothing ticks the player's connection, and sizes every packet with the
+  play protocol's codec.
+- **A:** at most one publish every 10 ticks (Create's flicker rule, F1), and the positions marked are read from
+  `ChunkHolder.changedBlocksPerSection` by reflection. The chunk tick that clears it runs before block entities tick, so the
+  end of a tick sees all of that tick's changes.
 
 ### Step 1. Behaviour-preserving fixes that need no figures
 
@@ -189,82 +265,81 @@ cannot move; check they did not.
 
 - **The alternator (F4).** One `BlockCapabilityCache` per side for the FE push (NeoForge keeps it current as blocks change),
   a static `Direction[]` in place of `Direction.values()` (as `Signals` keeps one; `EngineController.SIDES` is
-  package-private), and `LoadedBlocks.blockEntity`. Cache the
-  neighbouring `BatteryBlockEntity`s, cleared when a neighbour changes or the engine reattaches (`attachToEngine`), but keep
-  calling `bank()` on each, since a bank can grow at its far end without the alternator hearing of it. Reuse one list for the
-  batteries in place of three new collections. Tests: the alternator GameTests pass unchanged; new GameTests that an FE
-  receiver placed beside a running alternator starts receiving at once and one broken stops it cleanly, that a battery placed
-  beside it mid-run starts charging, and that a battery added at the far end of an attached bank is charged too; and a
-  `StressRigs.cost` check that a running alternator's tick allocates nothing.
+  package-private), and `LoadedBlocks.blockEntity`. Cache the neighbouring `BatteryBlockEntity`s, cleared when a neighbour
+  changes or the engine reattaches (`attachToEngine`), but keep calling `bank()` on each, since a bank can grow at its far
+  end without the alternator hearing of it. Reuse one list for the batteries in place of three new collections. Tests: the
+  alternator GameTests pass unchanged; new GameTests that an FE receiver placed beside a running alternator starts receiving
+  at once and one broken stops it cleanly, that a battery placed beside it mid-run starts charging, and that a battery added
+  at the far end of an attached bank is charged too; and a `StressRigs.cost` check that a running alternator's tick allocates
+  nothing.
 - **The galleries (F5).** `LoadedBlocks.blockEntity` in `GalleryFuelSupply` and `GalleryOilSupply`. The fuel GameTests
-  must pass unchanged. Leave the data-map lookup unless E shows it.
+  must pass unchanged. Leave the data-map lookup: E shows the parts' own ticks are already cheap.
 
 ### Step 2. Budgets, from the figures
 
-Once step 0 has numbers, the costs that grow with network size and players become budgets, in a new GameTest class (not
-`SmokeAuditGameTests`, which is already too long), each in its own GameTest batch so the mock player never sits beside
-another test:
+The costs that grow with network size and players become budgets, in a new GameTest class (not `SmokeAuditGameTests`,
+which is already too long), each in its own GameTest batch so the mock player never sits beside another test:
 
-- **Network size.** The work for one published speed on a 256-block network, and how often a steady engine and a loaded one
-  publish over 400 ticks.
-- **Sync traffic.** Packets and bytes a second for a running 12-cylinder line with one player watching.
+- **Publishing.** Speed and capacity publishes over each window of C, pinned at the counts measured (15 and 9 starting, 4
+  and 1 warming, 0 and 1 steady, 0 and 14 governed). A change that publishes more often fails.
+- **Network size.** One publish marks every block of the network and no more (the marked count equals the network's size).
+- **Sync traffic.** Packets and bytes a second for a running 1-cylinder and 12-cylinder engine with one player watching,
+  pinned at the figures in D. The mock player must be set up as in step 0.
 
-Prefer counts to times: a count of publishes, packets or bytes is the same on every machine, so it can be pinned at the
-measured figure. A time limit needs the headroom the crowd budget has (2 ms against 0.62 measured). Each new budget gets a
+All three are counts, which are the same on every machine, so they can be pinned at the measured figure; the times in A are
+not budgets (a time limit would need the headroom the crowd budget has, 2 ms against 0.62 measured). Each new budget gets a
 break in `scripts/smoke-mutations.ps1` that turns it red, and a row in [SMOKE.md](SMOKE.md), "Proof it can fail".
 
 ### Step 3. Fixes the figures justify
 
-Only the findings over the bar. Each keeps the sim untouched, and its budget from step 2 shows the gain.
-
 - **Head tank sync (F3).** Sync a head's tanks only when the fill level the client shows changes (or on a longer cooldown),
-  in place of Create's 8-tick lazy sync. It changes no factory and no save, but goggles and the fuel visuals update less
-  often, so the changelog says by how much. Test: the client-side fill level, read from the update tag, still follows a
-  draining head within the new interval, and a fill from empty shows at once.
-- **The summary (F3).** Keep it out of update tags that do not carry what changed.
-- **Revalidation (F6).** Before the full rescan every 100 ticks, check a cheap hash of the states the scan reads and skip it
-  when nothing moved. Narrow `gearingChanged` to engines whose crank network the changed block touches. Both must still catch
-  a change no block reports: add a GameTest that swaps an engine part with `setBlock` flags that skip neighbour updates and
-  checks that the engine notices within 100 ticks, if none exists.
-- **Idle tickers (F7).** Return no server ticker for cylinders, turbos, superchargers and starters, never heads. Test: every
-  GameTest for those parts passes, and their Create behaviours (value boxes, goggles) still work on a server.
-- **The sync tick (H).** The ROADMAP-3.0 ideas: build a part's status only when it changed, and an early exit for
-  `reportMilestones`, which must never miss a milestone (test: each milestone still awards after the change).
+  in place of Create's 8-tick lazy sync, aiming at no more than a Create tank sends at the same drain (146 B/s against the
+  head's 381). It changes no factory and no save, but goggles and the fuel visuals update less often, so the changelog says
+  by how much. Test: the client-side fill level, read from the update tag, still follows a draining head within the new
+  interval, and a fill from empty shows at once. The sync-traffic budget from step 2 is lowered to the new figure.
+- **The gearing trigger (F6), only if a real bank shows it.** Narrow `gearingChanged` to engines whose crank network the
+  changed block touches. It must still catch a change no block reports: add a GameTest that swaps an engine part with
+  `setBlock` flags that skip neighbour updates and checks that the engine notices within 100 ticks, if none exists.
+
+Written off with their figures (under the bar): capacity publishing (F2), the periodic rescan (F6), idle tickers (F7), the
+glow's server cost (F8), and the sync tick with its milestone scan (H). The crank summary's 400 B/s is the next-largest
+share of F3; it is under the bar on its own and stays as it is unless step 3's head fix leaves the engine over.
 
 ### Step 4. The author's decisions
 
-These change what a factory does, so within 2.x each needs the author's yes naming it, an option existing builds do not use,
+These change what a factory sees, so within 2.x each needs the author's yes naming it, an option existing builds do not use,
 or 3.0 ([COMPATIBILITY.md](COMPATIBILITY.md), rule 2).
 
-- **Speed publishing (F1).** Options: a wider deadband or longer interval on big networks; quantised published speeds;
-  publishing only a settled speed (the mean over the interval). All of them make machines on the network follow the engine
-  later or in coarser steps. Recommended, if A and C put it over the bar: a server option, off by default in 2.x and on in
-  3.0, that publishes only a settled speed with a wider deadband once the network has more than about 100 members (Create
-  keeps the size, `KineticNetwork.getSize`). If C shows a loaded engine rarely republishes, leave it.
-- **Capacity publishing (F2).** The same shape. Keep the drop to 0 immediate: it is what stops a network when the engine
-  dies.
-- **Glow (F8).** If G shows flips, keep a head lit for a few syncs after its last firing. It changes when an observer on a
-  head pulses, so it needs the author's yes as an exception, or an option. Recommended as an exception: a flickering light
-  is a visible defect, and an observer on a head is a rare build.
+- **Speed publishing (F1).** Every publish is Create's full propagation, so the only lever is publishing less often, and
+  never more often than every 10 ticks (Create's flicker rule). Options: a wider deadband on big networks; a longer interval
+  on big networks; quantised published speeds; publishing only a settled speed. All of them make machines on the network
+  follow the engine later or in coarser steps. Recommended: a server option, off by default in 2.x and on in 3.0, that
+  widens the 4% deadband to about 10% once the network has more than about 100 members (Create keeps the size,
+  `KineticNetwork.getSize`). Start, stop and reverse stay immediate. Estimated from C, not measured: starting would drop
+  from 15 publishes to about 6, warming from 4 to about 2. The publishing budget from step 2 gets a second set of counts with
+  the option on.
+- **Glow (F8).** Keep a head lit for a few syncs after its last firing, so a starved engine stops flickering. The server
+  saves almost nothing (3 to 5 µs a flip); the reason is the visible flicker and the client's rebuilds. It changes when an
+  observer on a head pulses, so it needs the author's yes as an exception, or an option. Recommended only if the author
+  wants the flicker gone; otherwise leave it.
 
-Questions for the author, once step 0 is done: is the bar above right; which of F1, F2 and F8 to take, and how (exception,
-option, or 3.0).
+Questions for the author: is the bar above right; is F1 taken, and how (option, exception, or 3.0); is F8 worth an exception.
 
 ### Where it ships
 
-Steps 0 to 3 go in 2.5 Open Garage, the release being built on `open-garage`. None needs a release exception, since none
+Steps 1 to 3 go in 2.5 Open Garage, the release being built on `open-garage`. None needs a release exception, since none
 changes what a factory does; the head sync's slower display is said in the changelog. A step 4 change ships in 2.5 only with
 its exception recorded in that release's record with the author's approval, or behind its option; otherwise it waits for
-3.0. When steps 0 to 3 are done, the open items move to [ROADMAP-3.0.md](ROADMAP-3.0.md), "Speed (server tick)", with
+3.0. When steps 1 to 3 are done, the open items move to [ROADMAP-3.0.md](ROADMAP-3.0.md), "Speed (server tick)", with
 their figures, and this page is deleted.
 
 ### Done looks like
 
-- "Measured" filled in, with each finding marked over or under the bar.
+- ~~"Measured" filled in, with each finding marked over or under the bar.~~ Done 2026-11-29.
 - The alternator and gallery fixes committed with their tests.
-- The network-size and sync-traffic budgets in the GameTest suite, each proved able to fail.
-- Each of F3, F6, F7 and H fixed or written off with its figure.
-- The author's answers on F1, F2 and F8, and whatever they chose built and recorded.
+- The publishing, network-size and sync-traffic budgets in the GameTest suite, each proved able to fail.
+- The head sync fixed and its budget lowered; the gearing trigger fixed or written off with a figure from a real bank.
+- The author's answers on the bar, F1 and F8, and whatever they chose built and recorded.
 
 ## Rules for whoever builds the fixes
 
