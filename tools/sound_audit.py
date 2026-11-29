@@ -37,8 +37,8 @@ TICK_HZ = 20
 PLACE_SCENES = {"moving": ("held", "leave", "pass", "pass_back")}
 RUNNING_PHASES = ("alone", "crowd_early", "crowd_waiting", "crowd_settled", "pace", "stay", "idle", "sweep", "settle", "load_approach", "load_on", "load_off", "restarted", "one", "sixteen",
                   *(phase for phases in PLACE_SCENES.values() for phase in phases))
-# The roadmap's budget for the sound thread, as a share of one core
-CPU_LIMIT_SHARE = 0.02
+# The roadmap's budget for the sound thread, as a share of one core: 2% until 2.5, raised by the author (docs/ROADMAP-3.0.md)
+CPU_LIMIT_SHARE = 0.04
 # Two notes of one engine for longer than this are stacked copies, not one handing over to the next
 STACKED_SECONDS = 1.0
 ROOM_LIMIT_DB = 6.0

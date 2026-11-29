@@ -207,7 +207,7 @@ Proposed, for the author to accept or change:
 
 ## 6. Cost and rules
 
-- The sound thread was at 1.86% of a core against a 2% budget before the continuous note added about a quarter to its
+- The sound thread was at 1.86% of a core against a 2% budget (4% since 2026-11-29) before the continuous note added about a quarter to its
   cost. More events and a bed will not fit without measuring: reuse grains, make the bed one filter for the whole
   engine, and run the soak.
 - Existing engines would sound different, so this needs an entry under Exceptions in the release record, with the

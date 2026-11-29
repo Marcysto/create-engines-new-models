@@ -1076,7 +1076,7 @@ by ear; the trailer's engine shots are re-recorded with the new note.
 
 **Performance:** the 1.2.0 out-of-memory fix stays the standard; the voice cap and the out-of-earshot pause from the optimisation list land
 with it. More resonators per engine must still keep the sound thread under 2% of one core with the cap's worth of voices
-(`PerfBudgetTest`).
+(`PerfBudgetTest`). *Raised to 4% for 2.5: see "Open Garage".*
 
 **Tests:**
 
@@ -1302,6 +1302,12 @@ Both go under Exceptions in the next release record. Neither changes how an engi
   that gets dearer with speed under that limit.
 
 ## 2.5 Open Garage
+
+**Sound budget raised from 2% to 4% of a core (author, 2026-11-29).** The continuous engine note and the changes after it
+cost about twice as much a sample, and cheaper ways found without changing the sound did not close the gap. The sound
+bench of 2026-11-28 (run `20261128-230714`) read 3.33% with sixteen engines and 2.42% in the room scene, against 1.86% on
+2026-11-26. It leaves little room: the figure is timed by the clock, so a busy machine reads higher. The 2.5.0 release
+record lists this under Exceptions, approved by R-unic ("yeah let's set it to 4%").
 
 **Was 2.4 until the author moved it on 2026-11-25** to make room for 2.4 Running Hot; nothing in it changed. Older notes below that say "2.4" for these items mean this release.
 
@@ -1670,7 +1676,7 @@ firings.
 load and coasting, for the author to judge by ear. The idea is dropped if it does not clearly help.
 
 **Rules if it is built.** Client-side sound only: no rating, sim number or saved key moves. It changes how existing builds sound, so it
-needs the author's say-so after hearing the sample. The sound thread stays within 2.4's budget (under 2% of one core with the voice
+needs the author's say-so after hearing the sample. The sound thread stays within its budget (under 4% of one core with the voice
 cap's worth of voices and banks), measured, with little room to spare at the last soak. Tests: the layer rises and falls at each
 cylinder's crank angle, output stays finite and within level, and a stopped engine is silent.
 
