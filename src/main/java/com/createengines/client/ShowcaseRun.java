@@ -442,6 +442,7 @@ public final class ShowcaseRun {
 		SCENES.add(new Scene("gasket", ShowcaseRunFeatures.GASKET_BAY, null, false, List.of(over)));
 		SCENES.add(new Scene("night", ShowcaseRunFeatures.NIGHT_BAY, crank, true, List.of(over)));
 		SCENES.add(new Scene("new_parts", ShowcaseRunFeatures.NEW_PARTS_BAY, null, false, List.of(over)));
+		SCENES.add(new Scene("throws", ShowcaseRunFeatures.THROWS_BAY, null, false, List.of(over)));
 		// The pads of ShowcaseRunSounds and ShowcaseRunWear
 		SCENES.add(new Scene("open_v8", ShowcaseRunSounds.V8_BAY, crank, true, List.of(over)));
 

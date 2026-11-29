@@ -40,6 +40,7 @@ first_rises           3     at=1.5
 # New parts and new rules
 new_pistons           4.5   at=0.75
 new_rings             3     at=1.5
+crank_throws          3     at=1.5
 fe_goggles            4.5   at=0.75
 breathing             4.5   at=0.75
 # New voices

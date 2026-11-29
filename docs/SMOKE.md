@@ -348,11 +348,12 @@ python tools/trailer/record.py --post-only  # cuts the last recordings again (ne
   used-oil pump's motor is switched on at tick 600, after the charcoal and clay have arrived: with only 250 mB of used oil
   and no charcoal or clay the basin cokes it, which is the mod's own recipe. The toasts and chat the first-person clips earn
   are cleared every frame, and this mod's advancement sting and the game's toast sounds are dropped from the run's sound.
-- **The pads of `client/ShowcaseRunFeatures`** (bays 19, 20 and 22 to 24): a boosted gasoline six that `radiator_fan_basin`
+- **The pads of `client/ShowcaseRunFeatures`** (bays 19, 20, 22 to 24 and 26): a boosted gasoline six that `radiator_fan_basin`
   fits with radiators, a fan, a basin and a Mixer; a diesel four with a variable-geometry turbo and a MAF sensor; a belt
   where two Deployers and two Presses make Copper Gaskets from Rubber ones; a twin-turbo gasoline V8 with anti-lag, for the
   three shots after dark, where its throttles are opened by their idle stops and it is lifted off with redstone on its
-  camshaft; and the new pistons, rotors, Piston Ring and Creative Service Kit on depots. As the first shot begins the harness
+  camshaft; the new pistons, rotors, Piston Ring and Creative Service Kit on depots; and, on bay 26, a bare crank line
+  turned by a motor with a pair of each crank throw. As the first shot begins the harness
   warms the V8 once and, by reflection, gives it the mod's own crank inertia back in place of the recorder's five times (see
   "A steady crank" below), or it would be too sluggish to be seen revving.
 - **The other pads** (bays 25 and 27 to 29; `client/ShowcaseRunWear` and `client/ShowcaseRunSounds`): a turbocharged
