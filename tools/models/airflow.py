@@ -160,22 +160,22 @@ def core(style):
     if style == "throttle":
         return [box((4, 4, 4), (12, 12, 12), "body"),
                 # the spindle, the pedal lever and the position sensor
-                box((7, 12, 7), (9, 14, 9), "bolt"),
-                box((6, 14, 7), (11, 15, 9), "bolt"),
+                box((7, 12, 7), (9, 13.95, 9), "bolt"),
+                box((6, 13.95, 7), (10.95, 15, 9), "bolt"),
                 box((11, 12.5, 7), (12, 15, 9), "grip"),
                 box((8.5, 12, 9.5), (11.5, 13.5, 11.5), "dark")]
     if style == "maf":
         return [box((4, 4, 4), (12, 12, 12), "body"),
-                # the electronics housing and its plug
-                box((5, 12, 5), (11, 14, 11), "dark"),
-                box((6, 14, 8), (10, 16, 12.5), "plug")]
+                # the electronics housing and its plug, kept just inside the arm that can run up through them
+                box((5.05, 12, 5.05), (10.95, 13.95, 10.95), "dark"),
+                box((6, 13.95, 8), (10, 15.95, 12.45), "plug")]
     if style == "heat":
         return [box((4, 4, 4), (12, 12, 12), "body"),
                 # two broad fins and the hot plate a basin sits on
-                box((2.5, 5, 2.5), (13.5, 6.5, 13.5), "fin"),
+                box((2.5, 5.05, 2.5), (13.5, 6.5, 13.5), "fin"),
                 box((2.5, 8.5, 2.5), (13.5, 10, 13.5), "fin"),
                 box((2, 12, 2), (14, 15, 14), "plate"),
-                box((3.5, 15, 3.5), (12.5, 15.5, 12.5), "body")]
+                box((3.55, 15, 3.55), (12.45, 15.5, 12.45), "body")]
     return [box((4.5, 4.5, 4.5), (11.5, 11.5, 11.5), "pipe")]
 
 

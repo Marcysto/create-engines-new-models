@@ -8,6 +8,7 @@ import com.createengines.smoke.PrecisionHeadZFightTest.Box;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.ArrayList;
 import java.util.List;
 
 import org.junit.jupiter.api.Test;
@@ -23,7 +24,11 @@ class IntakeExhaustModelsTest {
 	private static final String[] IN_LINE = {"intercooler", "air_filter", "muffler", "soot_trap"};
 
 	private static List<Box> boxes(String part) throws IOException {
-		return PrecisionHeadZFightTest.read(MODELS.resolve(part).resolve("block.json"));
+		return boxes(part, "block");
+	}
+
+	private static List<Box> boxes(String part, String model) throws IOException {
+		return PrecisionHeadZFightTest.read(MODELS.resolve(part).resolve(model + ".json"));
 	}
 
 	@Test
@@ -41,6 +46,23 @@ class IntakeExhaustModelsTest {
 			assertEquals(0, boxes.stream().mapToDouble(b -> b.from()[1]).min().orElseThrow(), 1e-6, part);
 			assertEquals(16, boxes.stream().mapToDouble(b -> b.to()[1]).max().orElseThrow(), 1e-6, part);
 		}
+	}
+
+	/** An arm runs into the same space as what a fitting carries on its core, so the two must not lie flush. */
+	@Test
+	void noArmOfAPipeFittingSharesAPlaneWithItsCore() throws IOException {
+		List<String> all = new ArrayList<>();
+		for (String part : new String[] {"intake_manifold", "exhaust_manifold", "throttle", "maf_sensor",
+			"heat_exchanger"}) {
+			List<Box> core = boxes(part, "core");
+			for (String direction : new String[] {"north", "south", "east", "west", "up", "down"}) {
+				List<Box> both = new ArrayList<>(core);
+				both.addAll(boxes(part, "arm_" + direction));
+				for (String found : PrecisionHeadZFightTest.fights(both))
+					all.add(part + " " + direction + ": " + found);
+			}
+		}
+		assertTrue(all.isEmpty(), "z-fighting faces: " + all);
 	}
 
 	/** Copper pipe that joins the intake wears the intake's own textures, laid in patches, not plain copper. */

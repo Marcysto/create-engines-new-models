@@ -365,6 +365,8 @@ Not released yet.
 - Sound, **intake roar** turned down by about 5 dB at every speed and load. It swells and quickens as before.
 - Fixed a small gap between a turbocharger's side and an exhaust outlet or pipe joined to it: a joined side now has a port
   flange.
+- Fixed flickering faces on a MAF sensor with a pipe joined to its top, and smaller overlaps of the same kind on the
+  throttle body and the exhaust heat exchanger.
 - Many more server settings, all 1 by default so engines run as before, in five new sections of the config file:
   `[engine]` (`roughnessPenalty`, `starterStress`, `refiningSpeed`), `[wear]` (a rate for each kind of part, `failureChance`
   and `seizeRate`), `[fluids]` (oil use, ageing and dilution, `coolantUse`, cold and dry friction, `sootYield`,
