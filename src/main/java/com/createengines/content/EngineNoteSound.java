@@ -96,7 +96,7 @@ public final class EngineNoteSound extends AbstractTickableSoundInstance {
 	private EngineNoteSound(CrankshaftBlockEntity crank) {
 		super(CESounds.ENGINE_NOTE.get(), SoundSource.BLOCKS, SoundInstance.createUnseededRandom());
 		this.crank = crank;
-		this.startedAt = crank.getLevel().getGameTime();
+		this.startedAt = VoiceClock.now();
 		this.synth = new EngineNoteSynth(crank.getBlockPos()
 			.hashCode());
 		this.mix = new EngineNoteMix(synth);
@@ -130,8 +130,8 @@ public final class EngineNoteSound extends AbstractTickableSoundInstance {
 		BlockPos at = crank.getBlockPos();
 		if (!audibleEngines.test(at))
 			return;
-		long now = crank.getLevel().getGameTime();
-		EngineRoomScene.offer(crank, now);
+		EngineRoomScene.offer(crank, crank.getLevel().getGameTime());
+		long now = VoiceClock.now();
 		SoundManager sounds = Minecraft.getInstance()
 			.getSoundManager();
 		EngineNoteSound current = PLAYING.get(at);
@@ -355,8 +355,9 @@ public final class EngineNoteSound extends AbstractTickableSoundInstance {
 		return crank.getBlockPos();
 	}
 
-	long age(long now) {
-		return now - startedAt;
+	/** Client ticks since the note started. */
+	long age() {
+		return VoiceClock.now() - startedAt;
 	}
 
 	/** Gives the voice up: the note crosses over to the shared voice and ends. */
@@ -432,7 +433,7 @@ public final class EngineNoteSound extends AbstractTickableSoundInstance {
 			LOGGER.debug("Engine note at {} ended: {}, rpm {}, combustion {}, in range {}", at,
 				summary == null ? "no summary" : "state " + summary.state(), wanted.rpm(), wanted.combustion(), near);
 			if (PLAYING.remove(at, this))
-				BUDGET.finished(at, crank.getLevel() == null ? 0 : crank.getLevel().getGameTime());
+				BUDGET.finished(at, VoiceClock.now());
 			stop();
 			return;
 		}
@@ -441,7 +442,7 @@ public final class EngineNoteSound extends AbstractTickableSoundInstance {
 		if (current != null && stall.tick(current.reads, System.nanoTime())) {
 			LOGGER.debug("Engine note at {} stalled: no stream reads for {} ticks, restarting it", at, StreamStallWatch.STALLED_TICKS);
 			if (PLAYING.remove(at, this))
-				lost(crank.getLevel() == null ? 0 : crank.getLevel().getGameTime());
+				lost(VoiceClock.now());
 			stop();
 			return;
 		}
@@ -513,7 +514,7 @@ public final class EngineNoteSound extends AbstractTickableSoundInstance {
 			// Every gain in the room is set in the stream, so the source's stays put
 			volume = LOUDEST * CEClientConfig.engineNoteVolume();
 			attenuation = SoundInstance.Attenuation.NONE;
-			startedAt = Minecraft.getInstance().level == null ? 0 : Minecraft.getInstance().level.getGameTime();
+			startedAt = VoiceClock.now();
 		}
 
 		/** Starts the shared voice, or returns null if the sound engine would not take it. */
@@ -535,8 +536,7 @@ public final class EngineNoteSound extends AbstractTickableSoundInstance {
 		boolean alive() {
 			if (isStopped())
 				return false;
-			long now = Minecraft.getInstance().level == null ? 0 : Minecraft.getInstance().level.getGameTime();
-			return !VoiceClock.settled(now, startedAt) || MachineLoopSound.stillPlaying(Minecraft.getInstance()
+			return !VoiceClock.settled(VoiceClock.now(), startedAt) || MachineLoopSound.stillPlaying(Minecraft.getInstance()
 				.getSoundManager(), this);
 		}
 

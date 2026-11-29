@@ -53,6 +53,9 @@ public class CreateEnginesClient {
 		NeoForge.EVENT_BUS.addListener(CreateEnginesClient::onLoggingOut);
 		NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.client.event.ClientTickEvent.Post event) ->
 			com.createengines.content.effects.EngineEffects.tickFlashes());
+		// What the engine notes, loops and starter whirs are aged and rested by
+		NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.client.event.ClientTickEvent.Pre event) ->
+			com.createengines.content.VoiceClock.tick());
 		// The headphones: muffle on the sound card, and the tooltip's word on whether the card can
 		com.createengines.content.headphones.HeadphonesItem.filterAvailable = com.createengines.client.HeadphoneMuffle::filtering;
 		modEventBus.addListener(com.createengines.client.HeadphoneMuffle::onSoundEngineLoad);

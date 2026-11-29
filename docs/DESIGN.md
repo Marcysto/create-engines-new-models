@@ -584,6 +584,11 @@ purpose: tank and battery capacities (saved contents could overflow a smaller on
     seconds is replaced at once (`VoiceBudget.lost`), the room voice standing in meanwhile; a younger one, or one the sound
     engine declined, waits out the budget's two-second rest, so no engine starts more than one voice in that time. The
     sting keeps tenth-of-a-second reads. A read is now 1600 samples exactly, at the 32 kHz of the step 2 note.
+  - *The clock* (2026-11-29). A voice's age and rest, for notes, machine loops and the starter's whir, are counted in the
+    client's own ticks (`VoiceClock`). They were counted in the world's game time, which the server sets on the client
+    every second: with the server behind, or just after a resource reload had paused the game, a note that had played for
+    seconds counted as new, was made to rest, and stayed away long after. The client audit's pause, resume and reload
+    check failed on loaded machines for this reason. Test: `VoiceClockTest`.
   - *Looking ahead.* Speed and load are carried along their trend by the queue plus the synthesizer's own follow, about
     0.24 s (`EngineNoteDrive`, `NoteLookahead`): only after two moves the same way, at most 15% past the speed and 0.15
     past the load. A single step is not extrapolated.

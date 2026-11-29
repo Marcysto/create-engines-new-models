@@ -113,14 +113,14 @@ final class EngineRoomScene {
 	}
 
 	/** With every voice taken, the farthest note held long enough gives way to an engine much nearer than it: one at a time. */
-	private static void handOver(long now) {
+	private static void handOver() {
 		if (!EngineNoteSound.voicesFull() || nearestWithout == null || EngineNoteSound.anyYielding())
 			return;
 		EngineNoteSound farthest = null;
 		double most = -1;
 		for (EngineNoteSound note : EngineNoteSound.notes()) {
 			double away = EngineNoteSound.distance(source(note.at()));
-			if (away > most && NoteHandover.mayYield(note.age(now), away, nearestWithout.distance)) {
+			if (away > most && NoteHandover.mayYield(note.age(), away, nearestWithout.distance)) {
 				most = away;
 				farthest = note;
 			}
@@ -186,7 +186,7 @@ final class EngineRoomScene {
 		}
 		ceiling = EngineChorus.ceiling(levels, count);
 		waiting.sort((a, b) -> Double.compare(a.distance, b.distance));
-		handOver(now);
+		handOver();
 		SLOTS.choose(waiting);
 		for (int s = 0; s < EngineRoomMix.SLOTS; s++) {
 			Heard heard = SLOTS.get(s);

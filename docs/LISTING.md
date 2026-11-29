@@ -364,6 +364,8 @@ Not released yet.
 - Sound, **dry bearings** no longer shriek: the loop that plays while an engine is short of oil is now a quieter, lower grind
   with a short rough chirp on each turn, in place of a high squeal that never let up. It plays at the same times and range.
 - Sound, **intake roar** turned down by about 5 dB at every speed and load. It swells and quickens as before.
+- Fixed engine and machine sounds staying silent for a long while after being cut off, for instance by changing resource
+  packs, while the server was lagging.
 - Fixed a small gap between a turbocharger's side and an exhaust outlet or pipe joined to it: a joined side now has a port
   flange.
 - Fixed flickering faces on a MAF sensor with a pipe joined to its top, and smaller overlaps of the same kind on the

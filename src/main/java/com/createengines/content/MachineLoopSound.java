@@ -74,7 +74,7 @@ public final class MachineLoopSound extends AbstractTickableSoundInstance {
 		if (minecraft.level == null || !near(at))
 			return;
 		SoundManager sounds = minecraft.getSoundManager();
-		long now = minecraft.level.getGameTime();
+		long now = VoiceClock.now();
 		if (now < lastPrune || now - lastPrune >= PRUNE_TICKS) {
 			lastPrune = now;
 			// Loops the sound engine dropped without ticking would otherwise keep their sources alive until the world is left
@@ -176,9 +176,7 @@ public final class MachineLoopSound extends AbstractTickableSoundInstance {
 
 	private void finish() {
 		if (PLAYING.remove(owner, this)) {
-			Minecraft minecraft = Minecraft.getInstance();
-			if (minecraft.level != null)
-				BUDGET.finished(owner, minecraft.level.getGameTime());
+			BUDGET.finished(owner, VoiceClock.now());
 		}
 		stop();
 	}
