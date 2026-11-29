@@ -326,6 +326,15 @@ Not released yet.
 - Looks, **both starters redrawn** to be simpler: a plain motor between two casing flanges, a solenoid on the side and a cross
   pinion. The Heavy Starter is told apart by its brass flanges. The outline follows the new shape; nothing about how they work
   changes. Resource packs that retexture them will show differences.
+- Looks, **the crankshaft and crank throw redrawn** to be simpler: the main bearing loses its bolts, joint line, oil feeds and
+  thrust collars, and each web is an arm and a counterweight with a plain pin between them. Nothing about how they work changes.
+  Resource packs that retexture them will show differences.
+- Looks, **all pistons and rotors redrawn**: every piston has a crown with two ring grooves over a skirt cut back round the wrist
+  pin, and fitted Piston Rings sit in the crown. Rotors have painted end faces, unframed flanks, thin dark apex seals and no hub
+  box. The compression pistons show a stepped dome or a dish, and they and the compression rotors carry a red or blue band.
+  Nothing about how they work changes. Resource packs that retexture them will show differences.
+- Looks, **the Oil Filter redrawn** as a spin-on canister: painted red with a cream label, with its gasket and inlet holes painted
+  on the base, in place of the grey can with a brass band. Resource packs that retexture it will show differences.
 - Looks, **the Oil Sump simplified**: one rib in place of two, no corner studs and no dipstick tube. It now turns: a pan you
   place puts its drain plug towards you, and a wrench on its top turns it. Pans already placed face south, as before. Which way
   a pan faces changes nothing about the engine, and a blueprint treats it as the same build. Resource packs that retexture it
@@ -402,7 +411,9 @@ Not released yet.
 - Faster: **the Alternator costs a server less**. A running one no longer builds new lists of its batteries or asks each
   neighbour for its energy storage anew every tick, and an engine's fuel and oil galleries look each head up once. They work
   as before.
-- Existing builds run as before: no existing part, number or saved state changed.
+- No ID or saved data key was removed or renamed, but **existing builds do not all behave as before**: see the lines above on
+  breathing, batteries and the Alternator, plant oil, wear and RPM limits, `power.rpmScale`, the server config's new sections,
+  and how engines sound and look.
 
 ## Changelog for 2.4.0
 
