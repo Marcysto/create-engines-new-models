@@ -490,7 +490,7 @@ reason no longer holds.
 
 * New block, item, fluid, recipe, sound or particle: nothing to do. The audits walk the registries, so new content is
   covered the moment it registers; a gap (no loot table, no translation, no item model) fails on its own. A block that is
-  *meant* to have no item or no Ponder page goes in `ServerAudit.NO_ITEM` / `PonderAudit.NO_PAGE_NEEDED` with a reason.
+  *meant* to have no item or no Ponder page (or an item meant to have no page) goes in `ServerAudit.NO_ITEM` / `PonderAudit.NO_PAGE_NEEDED` with a reason.
 * New setting: add it to the tuning or config sweep in `SmokeAuditGameTests`; the sweep fails and names it until you do.
 * New goggle readout or item tooltip: nothing to do. A readout that only appears in a state the fleet and gallery never
   reach (a failed part, say) is not read; put that state in the fleet or give it its own GameTest.
@@ -500,10 +500,11 @@ reason no longer holds.
   about scale, time or lifecycle rather than one rule.
 * New sound event: the fleet must make it play, or it shows as "never started"; add its trigger to the fleet in
   `SmokeAudit.fleet`.
-  One documented exception: sounds that fire by chance by design (`CHANCE_SOUNDS` in `SmokeAudit`: the cooling tick, the
-  pre-ignition knock and spit, the flare whoosh, and the wear mode's failures and warnings) are started by hand at the end
-  of the run if the fleet did not, and a check fails
-  if the sound engine never hears them. A sound that is not random must still be started by the fleet. The whistle
+  Two documented exceptions are started by hand at the end of the run if the fleet did not, and a check fails if the sound
+  engine never hears them: sounds that fire by chance by design (`CHANCE_SOUNDS` in `SmokeAudit`: the cooling tick, the
+  pre-ignition knock and spit, the flare whoosh, and the wear mode's failures and warnings), and recordings the fleet has
+  no reason to play (`FALLBACK_SOUNDS`: the catches and stalls an engine's note normally synthesises, and the retired
+  clatter loop). Any other sound must still be started by the fleet. The whistle
   needs the camera within 48 blocks of the turbo, so the run stands there while the wheel is up to speed.
 * A new class of failure you were bitten by: write the check that would have caught it first, in a layer that can fail
   the build, add a unit test that the check fires (and a line to the mutation script), then fix the bug.
