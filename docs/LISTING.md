@@ -434,11 +434,13 @@ that changes how an existing engine behaves says so in its changelog. More on
   the first time an existing file loads, each value moves to its new section (the game keeps a backup of the old file),
   including a world's own copy in `serverconfig/` and a pack's `defaultconfigs/`. No setting changed its name or meaning,
   but anything that names one by its path needs the new section; [CONFIG.md](CONFIG.md) lists every move.
-- Many more server settings, all 1 by default so engines run as before: the starter's stress, refining speed, a wear rate
-  for each kind of part with `failureChance` and `seizeRate`, oil use, ageing and dilution, `coolantUse`, cold and dry
-  friction, `sootYield`, `sparkFoulingRate`, turbo response and back-pressure, anti-lag fuel, intercooling, supercharger
-  stress, radiator strength, spark cost, cold battery loss, cranking draw, alternator charge and stress, electric starter
-  speed and `roughnessPenalty`.
+- Many more server settings, all 1 by default so engines run as before. Starting and electrics: `starterStress`,
+  `electricStarterSpeed`, `crankingDrawRate`, `batteryColdLoss`, `sparkCost`, `sparkFoulingRate`, `alternatorCharge` and
+  `alternatorStress`. Fuel, oil, heat and running: `refiningSpeed`, `oilUse`, `oilAgeRate`, `oilDilutionRate`,
+  `coolantUse`, `radiatorStrength`, `coldFriction`, `dryFriction`, `sootYield` and `roughnessPenalty`. Forced induction:
+  `turboResponse`, `turboBackPressure`, `antiLagFuel`, `intercooling` and `superchargerStress`. Wear: a rate for each kind
+  of part (`pistonWear`, `rodWear`, `gasketWear`, `sealWear`, `turboWear`, `plugWear`, `knockWear` and `batteryWear`),
+  `failureChance` and `seizeRate`.
 - New client settings: `engineShake`, `exhaustFlames` and `heatSteam`, each on by default, turn off a rough engine's bucking,
   the flame and sparks at openings, and the steam of a hot engine.
 - New server setting, `crankshaft.revResponse` (1 by default, 0.5 to 4): how many times as quickly engines speed up and slow
