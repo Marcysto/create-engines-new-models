@@ -1806,6 +1806,13 @@ cylinder's crank angle, output stays finite and within level, and a stopped engi
 
 **Picked by the author on 2026-11-29 from a list of new ideas, for 2.5.0.**
 
+**Built 2026-11-29, not heard in game.** As below, with two differences found while building: the shift comes from how fast the
+distance between the engine and the listener changes, not from two velocities, so a player riding the craft hears no shift
+whatever Sable does to their position; and under 3 blocks a second nothing moves, so a walk or a jittery position never warbles.
+Sable already shifts the sounds it carries, about 1 percent at 50 blocks a second; ours comes on top. The shared room voice and
+one-off sounds are not shifted. The note's clock and aim follow the shift, so it stays in time with its flames. Details in
+[DESIGN.md](DESIGN.md), "Doppler and the close-range rumble".
+
 - **What it is.** An engine's note, its bangs and its blower sounds rise in pitch as the engine comes toward the listener and fall
   as it goes away: an Aeronautics craft flying past rises and then drops. The listener's own movement counts too (flying with an
   elytra past an engine that stands still).
@@ -1814,13 +1821,6 @@ cylinder's crank angle, output stays finite and within level, and a stopped engi
 - **Velocities.** The engine's from the Sable structure it is on, at the engine's position. The listener's from the camera
   entity. Both are smoothed, so a jittery position never makes the note warble, and the shift is limited (a first figure: a fifth
   either way), so a teleport or a structure jumping a chunk never squeals.
-**Built 2026-11-29, not heard in game.** As below, with two differences found while building: the shift comes from how fast the
-distance between the engine and the listener changes, not from two velocities, so a player riding the craft hears no shift
-whatever Sable does to their position; and under 3 blocks a second nothing moves, so a walk or a jittery position never warbles.
-Sable already shifts the sounds it carries, about 1 percent at 50 blocks a second; ours comes on top. The shared room voice and
-one-off sounds are not shifted. The note's clock and aim follow the shift, so it stays in time with its flames. Details in
-[DESIGN.md](DESIGN.md), "Doppler and the close-range rumble".
-
 - **Other sound mods.** Check that the shift reaches the speaker with Sound Physics loaded, which takes over walls and rooms
   ("Walls and echo removed").
 - **Budget.** One multiplier for each voice. Measured on the sound bench, within the 4% sound-thread budget.
@@ -1835,6 +1835,10 @@ smoothing (a single-tick jump moves the pitch by no more than its limit).
 
 **Picked by the author on 2026-11-29 for 2.5.0, "but very subtle".** Very subtle is the bar it is held to.
 
+**Built 2026-11-29, not seen in game**, as below: at most 0.12 degrees of roll (and 0.4 of that in pitch), full within 1.5 blocks
+and gone by 6, the client setting `effects.cameraRumble`. Every crankshaft of an engine reports how near the player is, so a long
+engine is felt along its whole length. The figures are first guesses for the author to tune by eye.
+
 - **What it is.** Standing next to a big engine under load, the camera shakes very slightly. "Big" means displacement and slow
   firing: a large slow diesel is the one you feel, and a small fast engine is not felt at all. It grows with load and with how
   rough the engine runs, fades over a few blocks (a first figure: gone by six) and is gone when the engine stops.
@@ -1843,10 +1847,6 @@ smoothing (a single-tick jump moves the pitch by no more than its limit).
 - **Several engines do not add up.** The strongest one near the player counts, so a hall of engines shakes no more than its
   biggest.
 - **Accessibility.** It is scaled by vanilla's Distortion Effects slider (at 0 there is none) and has a client setting to turn it
-**Built 2026-11-29, not seen in game**, as below: at most 0.12 degrees of roll (and 0.4 of that in pitch), full within 1.5 blocks
-and gone by 6, the client setting `effects.cameraRumble`. Every crankshaft of an engine reports how near the player is, so a long
-engine is felt along its whole length. The figures are first guesses for the author to tune by eye.
-
   off.
 - **Client-side only.** No rating, sim number or saved key. It never moves the player's aim in a way that matters. Worked out once
   a client tick from the engines the effects code already tracks, with no new scan of the world.

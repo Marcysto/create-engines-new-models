@@ -453,11 +453,6 @@ Not released yet.
 - Sound, **walls and rooms are left to sound mods**: an engine's note is no longer muffled by blocks between you and it, and
   no longer gets a reflection indoors. Distance still dulls it, and casing and mufflers work as before. Without a mod such
   as Sound Physics Remastered, an engine behind a wall is now heard as clearly as one in the open.
-- Faster: **engine sound costs less processor time**. Generating an engine's note takes about a tenth less, a turbo or
-  supercharger's whine about a sixth less, and the game no longer rebuilds part of each engine's sound every tick, which
-  mattered most with many large engines in earshot. They sound the same.
-- Faster: **the Alternator costs a server less**. A running one no longer builds new lists of its batteries or asks each
-  neighbour for its energy storage anew every tick, and an engine's fuel and oil galleries look each head up once. They work
 - Sound, **Doppler**: an engine's note, with its bangs and blower whine, and the turbo, supercharger, bearing and intake
   loops rise in pitch while the engine and you close on each other and fall while you part, so an Aeronautics craft flying
   past rises and then drops. It goes by how fast the distance between the two changes, so riding the craft whose engine it
@@ -468,6 +463,11 @@ Not released yet.
   slightly (a tenth of a degree or so at the most). A diesel is felt most, an engine of two cylinders or one past 1000 RPM
   not at all, and several engines shake no more than the strongest. Vanilla's Distortion Effects slider scales it (at 0
   there is none), and a new client setting, `effects.cameraRumble` (on by default), turns it off.
+- Faster: **engine sound costs less processor time**. Generating an engine's note takes about a tenth less, a turbo or
+  supercharger's whine about a sixth less, and the game no longer rebuilds part of each engine's sound every tick, which
+  mattered most with many large engines in earshot. They sound the same.
+- Faster: **the Alternator costs a server less**. A running one no longer builds new lists of its batteries or asks each
+  neighbour for its energy storage anew every tick, and an engine's fuel and oil galleries look each head up once. They work
   as before.
 - No ID or saved data key was removed or renamed, but **existing builds do not all behave as before**: see the lines above on
   breathing, batteries and the Alternator, plant oil, wear and RPM limits, `power.rpmScale`, the server config's new sections,
