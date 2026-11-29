@@ -43,6 +43,34 @@ pages render, engines run and power their networks, and the fleet leaks nothing.
 Not yet automated for any row: a world saved without the mod opening with it, and a world saved with the mod opening
 without it (the second is a Minecraft behaviour, the first is covered by the legacy-world GameTests).
 
+## Compatibility scores
+
+The README and the mod page show one badge for each mod at each version tested: the share of checks that passed in CI with
+that mod loaded. The badges are updated by [the Compatibility workflow](../.github/workflows/compat.yml) on every push to
+`master`, once a week, and on demand. It runs each row of [compat-rows.json](../src/smoke/compat-rows.json) on its own
+machine (`scripts/compat-row.sh`) and publishes the badge files to the `badges` branch, which holds nothing else. A run
+started by hand on another branch leaves its scores in the run's artifacts and publishes nothing.
+
+A score does not replace the table above, which is where a mod is called supported or not, and where each row says what
+was never tried.
+
+What is counted (`CompatScore`):
+
+- A client audit: each of its checks, and the clean-log check, as its verify task counts them. Warnings count neither way.
+- A GameTest run: every test in the run (the whole suite, not only the tests about that mod), plus one check that the log
+  has no error. A failed test is counted once, although the game also logs it as an error.
+- A row with several runs adds them up. The percentage is rounded down, so one failure never shows as 100%.
+- No percentage is shown when a run did not finish, or when the log does not show the mod at the version on the badge (or
+  Flywheel refused the setting that turns it off). The badge says which.
+
+CI runs on Linux with a virtual display, software rendering and no sound device. A check that fails only for that reason
+still counts against the score: the score is what that run measured, and the run's logs and report are kept with it. Rows
+that need a newer NeoForge than the build's are given it by their `gradle` entry.
+
+To add a mod or a version: add a row to `compat-rows.json` and its badge to the tables in README.md and
+docs/LISTING.md (`CompatBadgeDocsTest` fails until all three agree, and when a compatibility run in `build.gradle` has no
+row). Old versions keep their rows for as long as they are listed as tested.
+
 ## Last recorded results
 
 Run 2026-11-16, private copy, Create 6.0.10, NeoForge 21.1.219:

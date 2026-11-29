@@ -78,7 +78,8 @@ GameTests, the smoke audit, the showcase and visual smoke classes) out: it is te
 the unit floor fall every time a GameTest was added (0.1459 against 0.15 at 2.0, with the mod's own code at 0.2133, so the
 floor was set to 0.21). The first run needs the network once, to fetch the JaCoCo agent.
 `.github/workflows/verify.yml` runs these on every push and pull request, plus a job that fails if `runData` changes
-anything under `src/generated`.
+anything under `src/generated`. `.github/workflows/compat.yml` runs the compatibility rows, GameTests and client audits
+with another mod loaded, for the README's scores ([COMPAT.md](COMPAT.md#compatibility-scores)).
 
 ## Proof it can fail
 
