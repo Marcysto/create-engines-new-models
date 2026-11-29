@@ -108,7 +108,7 @@ public class CrankshaftBlock extends RotatedPillarKineticBlock implements IBE<Cr
 
 	@Override
 	public void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean isMoving) {
-		Encasing.dropOnRemove(state, level, pos, newState);
+		Encasing.dropOnRemove(state, level, pos, newState, isMoving);
 		super.onRemove(state, level, pos, newState, isMoving);
 		EngineTopology.markDirty(level, pos);
 	}

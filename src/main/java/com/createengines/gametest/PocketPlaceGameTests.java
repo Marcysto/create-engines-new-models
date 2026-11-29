@@ -29,8 +29,9 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
  * block saved inside its data is left pointing at where the engine was. Plain GameTests: neither mod is needed.
  * <p>
  * Create's own rotation links are left out of the move. They hold positions too, and kept, they leave even a plain Create
- * motor and its shafts disconnected (and destroy an engine's primary crankshaft): that is Create's to mend, and whether
- * Pocket Sized meets it has not been tried. What is tested here is every position this mod saves.
+ * motor and its shafts disconnected (and destroy an engine's primary crankshaft): that is not this mod's to mend. Pocket
+ * Sized does meet it (docs/COMPAT.md); {@link PocketCompatGameTests} moves engines with the mod itself. What is tested here
+ * is every position this mod saves, in the normal run.
  */
 @GameTestHolder(CreateEngines.MOD_ID)
 @PrefixGameTestTemplate(false)

@@ -10,6 +10,7 @@ import com.createengines.content.head.CylinderHeadBlockEntity;
 import com.createengines.content.rotor.RotorHousingBlock;
 import com.createengines.content.rotor.RotorHousingBlockEntity;
 import com.createengines.content.starter.StarterBlock;
+import com.createengines.content.turbo.TurbochargerBlock;
 import com.createengines.engine.CrankGeometry;
 import com.createengines.registry.CEBlocks;
 import com.createengines.registry.CEFluids;
@@ -137,6 +138,31 @@ public final class TestEngine {
 		if (battery)
 			level.setBlock(origin.offset(BATTERY), CEBlocks.BATTERY.getDefaultState(), Block.UPDATE_ALL);
 			level.setBlock(origin.offset(ALTERNATOR), axisX(CEBlocks.ALTERNATOR.getDefaultState()), Block.UPDATE_ALL);
+	}
+
+	/**
+	 * Two banks, two coupled crank lines, a turbocharger, a supercharger on a motor of its own, a sump and a battery on
+	 * {@link #build}: between them the blocks that save where their crankshaft is. For the tests that move an engine.
+	 */
+	public static void buildEverything(Level level, BlockPos origin) {
+		build(level, origin, true);
+		addSideCylinder(level, origin);
+		addCoupledLine(level, origin);
+		BiConsumer<BlockPos, BlockState> set = (pos, state) -> level.setBlock(origin.offset(pos), state, Block.UPDATE_ALL);
+		set.accept(EXHAUST, CEBlocks.TURBOCHARGER.getDefaultState()
+			.setValue(TurbochargerBlock.FACING, Direction.WEST));
+		set.accept(EXHAUST.south(), CEBlocks.EXHAUST_OUTLET.getDefaultState()
+			.setValue(PortOpeningBlock.FACING, Direction.SOUTH));
+		BlockPos blower = HEAD.east();
+		set.accept(blower.east(), CEBlocks.AIR_INTAKE.getDefaultState()
+			.setValue(PortOpeningBlock.FACING, Direction.EAST));
+		set.accept(blower, CEBlocks.SUPERCHARGER.getDefaultState()
+			.setValue(BlockStateProperties.AXIS, Axis.Y));
+		set.accept(blower.below(), AllBlocks.CREATIVE_MOTOR.getDefaultState()
+			.setValue(CreativeMotorBlock.FACING, Direction.UP));
+		((CreativeMotorBlockEntity) level.getBlockEntity(origin.offset(blower.below()))).generatedSpeed.setValue(64);
+		set.accept(new BlockPos(3, 1, 2), CEBlocks.SUMP.getDefaultState());
+		set.accept(BATTERY, CEBlocks.BATTERY.getDefaultState());
 	}
 
 	/** The rotor housing of {@link #buildRotary}, where the throw is on the piston engines. */

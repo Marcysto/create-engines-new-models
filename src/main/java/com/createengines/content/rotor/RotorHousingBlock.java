@@ -173,7 +173,7 @@ public class RotorHousingBlock extends CrankshaftBlock implements AirflowPort, S
 	public void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean isMoving) {
 		if (EngineGlow.onlyGlowChanged(state, newState))
 			return;
-		PartInstallation.dropParts(state, level, pos, newState, (slot, part) -> com.createengines.content.WearService
+		PartInstallation.dropParts(state, level, pos, newState, isMoving, (slot, part) -> com.createengines.content.WearService
 			.dressPlug(level, pos, slot.property() == HAS_SPARK_PLUG, part), PARTS);
 		super.onRemove(state, level, pos, newState, isMoving);
 	}

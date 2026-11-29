@@ -112,7 +112,7 @@ public class ColumnPortBlock extends Block implements IWrenchable, IBE<ColumnPor
 
 	@Override
 	protected void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean movedByPiston) {
-		if (!level.isClientSide && !state.is(newState.getBlock())
+		if (!level.isClientSide && !movedByPiston && !state.is(newState.getBlock())
 			&& level.getBlockEntity(pos) instanceof ColumnPortBlockEntity port)
 			port.dropCatalyst();
 		IBE.onRemove(state, level, pos, newState);
