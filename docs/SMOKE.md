@@ -440,37 +440,6 @@ python tools/trailer/record.py --post-only  # cuts the last recordings again (ne
 - **What it cannot see.** The test cannot tell that a part is really on screen in its shot, and nobody has heard the synthesised music
   played through speakers. A person watches the cut before it is posted.
 
-## The tutorial video
-
-A second harness records a tutorial: how to get a basic engine running, then two upgrades. It is a development aid like the
-trailer, kept out of the jar and the coverage count.
-
-```
-python tools/tutorial/record.py              # plays the game, records screen and sound, cuts the video
-python tools/tutorial/record.py --post-only  # cuts the last recordings again (new captions)
-```
-
-- **What it shows.** One pad. Through the player's own eyes, with the hotbar and crosshair on, a one-cylinder diesel is built
-  block by block (crank, flywheel, cylinder and its parts, camshaft beside the block, air intake, exhaust outlet, oil sump,
-  starter on a hand crank, a tank and pump on the head), timed with the Timing Tool and cranked into life. It is then stopped,
-  given a turbocharger (with its pipe run) and started again, and last a MAF sensor. Create's goggles are worn for the looks at
-  the running engine.
-- **The steps.** `gametest/TutorialSteps` lists them (what is held, what is clicked, where the player stands); `gametest/TutorialScript`
-  plays them with the game's own right click, on the server's ticks. `client/ShowcaseRunTutorial` moves the eyes between steps,
-  going round the engine, and writes when each step began.
-- **Keeping it true.** The GameTest `TutorialGameTests` plays every step with a player and checks the world after each, that the
-  crosshair can see what the step clicks from a player's reach, and that the engine runs, boosts and reads on the MAF sensor.
-  A change to the mod that breaks the lesson fails there. `TutorialCaptionsTest` keeps one caption per step, in order.
-- **Recording.** `record.py` shares the trailer's recorder (screen, speakers, the sync flash). It runs in a private copy,
-  `create-engines-tutorial-video`, with no shaders (`--shaders` for the trailer's pack) and the mod's default settings: the
-  trailer's heavy crank is not used. It takes the screen for about four minutes. A step that goes wrong in the game is listed at
-  the end of the run.
-- **The cut.** `tools/tutorial/post.py` keeps the whole run, adds the title, each step's words at the top (`captions.txt`, in
-  Minecraft's font) with the chapter and step number, and the outro; the game's sound only, no music. The result is
-  `run/tutorial/tutorial.mp4` with `tutorial.srt` and `description.txt` (chapters).
-- **What it cannot see.** Nothing checks that the camera frames a step well or that the words read in time: a person watches
-  the video before it is posted.
-
 ## The gallery pictures
 
 `python tools/gallery.py` takes the mod page's engine pictures again with the trailer's shader pack: it runs `runShowcaseShaders`
