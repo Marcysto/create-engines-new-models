@@ -28,7 +28,7 @@ LINE = 58            # the most characters on a line before the words wrap
 TOP = 36             # where the words' box begins, from the top of the picture
 GOLD = (255, 170, 0)
 BOX = (12, 12, 15, 185)
-TITLE_SECONDS = 4.0
+TITLE_SECONDS = 3.0
 OUTRO_AFTER = 2.0    # seconds into the last step before the outro's words come in
 FADE = 0.6
 
@@ -60,10 +60,10 @@ def wrap(text, width=LINE):
 
 
 def cards(shots, words):
-    """The captions as (start, end, chapter, step number, text): a `-` step lengthens the one before."""
+    """The captions as (start, end, chapter, caption number, text): a `-` step lengthens the one before."""
     out = []
     chapter = ""
-    for number, shot in enumerate(shots, 1):
+    for shot in shots:
         name = shot["name"]
         chapter = words["chapters"].get(name, chapter)
         text = words["steps"].get(name)
@@ -73,7 +73,7 @@ def cards(shots, words):
             start, _, was, first, said = out[-1]
             out[-1] = (start, shot["end"], was, first, said)
         else:
-            out.append((shot["start"], shot["end"], chapter, number, text))
+            out.append((shot["start"], shot["end"], chapter, len(out) + 1, text))
     return out
 
 
@@ -157,7 +157,7 @@ def main():
         for start, end, chapter, number, text in captions:
             begin = max(start, TITLE_SECONDS)
             if end > begin:
-                layers.append((caption_image(chapter, number, len(shots), text), begin, end, str(TOP)))
+                layers.append((caption_image(chapter, number, len(captions), text), begin, end, str(TOP)))
         layers.append((big_image(words["title"], words["subtitle"]), 0, TITLE_SECONDS, "(H-h)/3"))
         layers.append((big_image(words["outro"], words["outro_sub"]), outro_from, total, "H-h-190"))
 

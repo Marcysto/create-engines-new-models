@@ -5,7 +5,7 @@
 The same machinery as the trailer's (tools/trailer/record.py): the project is copied to a private folder beside it
 (create-engines-tutorial-video), the game runs there with `-PshowcaseSet=tutorial`, and ffmpeg and a recording of the speakers
 start when the game logs `Showcase tutorial ready` and stop after the last step. The game goes fullscreen at 1920x1080 for
-about four minutes: leave the machine alone, keep other windows off the game, the speakers on and nothing else playing.
+about three minutes: leave the machine alone, keep other windows off the game, the speakers on and nothing else playing.
 
 The game runs with Iris and the trailer's shader pack, as the trailer does; --no-shaders runs it without them. The
 trailer's heavier crank is not used: the engine behaves as it does for a player. The sound is half the lesson, so the run
