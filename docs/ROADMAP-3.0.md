@@ -1293,6 +1293,10 @@ which `CylinderInputs` answers from a `CylinderModel`, live and without copying.
   early exit for milestones could lose an advancement if it missed a change.
 - **Not done: reading inputs only when a player changes them**, which can change when a setting takes effect.
 
+**Server load on real servers, planned (2026-11-29).** Big Create networks and players watching are in no budget: each published
+speed walks the whole driven network twice, and the sync traffic a player receives was never counted. The plan, its measurements
+and the author's decisions are in [SERVER-PERFORMANCE.md](SERVER-PERFORMANCE.md).
+
 ### Test guards changed after 2.4.0 (2026-11-27)
 
 Both go under Exceptions in the next release record. Neither changes how an engine runs.
