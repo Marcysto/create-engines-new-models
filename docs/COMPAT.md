@@ -100,3 +100,12 @@ The warnings are the audit's existing ones and are not specific to a row. Both r
 1.4 development, 2026-11-17, private copy (`ce-stage2-copy`), Create 6.0.10-281: `./gradlew compatMatrix` green. Flywheel off 1053 checks, Sodium 0.8.13 1053, EMI 1.1.24 1056 (the three extra are the EMI fuel and part page checks), each with 0 failures and 0 warnings. These are development numbers from before any release record; they were taken with the blueprint, frame, import, API and pack-tool work in the tree but not committed.
 
 1.4.0 release gate, 2026-11-17, private copy, Create 6.0.10-281, f1c04bd: `./gradlew compatMatrix` green. Flywheel off 1059 checks, Sodium 0.8.13 1059, EMI 1.1.24 1062, each with 0 failures and 0 warnings. Create 6.0.10-257 and 6.0.11-346 (Ponder 1.0.92, `:slim` dropped in the copy): GameTests only, "All 305 required tests passed" on be47755. JEI: unchanged, machine row still open.
+
+2026-11-29, the listed compatibility checks, in a private worktree, GameTest runs only: `runGameTestServer`, `Sable`,
+`Pollution`, `Tfmg`, `Energy`, `Cc`, `Kubejs`, `Curios`, `Jade`, `DieselGenerators` and `Factory` on NeoForge 21.1.228,
+`Petrochem` on 21.1.230 and `Pocket` on 21.1.247. Every run passed all 821 tests. Eight ran on 3ed4569; the Diesel
+Generators, Factory, TFMG, Petrochem and Energy runs on the same code just before it was committed. Each check behaved as
+[COMPAT-CHECKS.md](COMPAT-CHECKS.md) lists it, with ten gaps from tests. Only the Diesel Generators run failed its log
+check (its own loot table, see its row). No client audit was run, Aeronautics 1.3.3 was run only inside the Pocket Sized
+row, the Create version rows were not re-run, and the CI workflow has still never run.
+
