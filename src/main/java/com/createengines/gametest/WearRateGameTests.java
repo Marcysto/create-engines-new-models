@@ -1,6 +1,7 @@
 package com.createengines.gametest;
 
 import com.createengines.CreateEngines;
+import com.createengines.content.crankshaft.CrankshaftBlockEntity;
 import com.createengines.content.cylinder.CylinderBlockEntity;
 import com.createengines.engine.sim.Tuning;
 
@@ -39,6 +40,31 @@ public class WearRateGameTests {
 		helper.runAtTickTime(450, () -> {
 			CylinderBlockEntity cylinder = helper.getBlockEntity(TestEngine.CYLINDER);
 			helper.assertTrue(cylinder.pistonWear() > 0, "and it wears once the rate is back: " + cylinder.pistonWear());
+			helper.succeed();
+		});
+	}
+
+	@GameTest(template = "empty", timeoutTicks = 500, batch = RATE)
+	public static void aPartWornByHandIsNotCountedAsWearFromRunning(GameTestHelper helper) {
+		GameTestConfig.wearMode(true);
+		Tuning.wearRate = 1;
+		TestEngine.build(helper.getLevel(), helper.absolutePos(BlockPos.ZERO), true);
+		helper.runAtTickTime(300, () -> {
+			CylinderBlockEntity cylinder = helper.getBlockEntity(TestEngine.CYLINDER);
+			cylinder.addWear(0.4, 0.4);
+		});
+		// Two whole wearing steps after it, none of which may count that jump
+		for (int tick = 301; tick <= 345; tick++)
+			helper.runAtTickTime(tick, () -> {
+				CrankshaftBlockEntity crank = helper.getBlockEntity(TestEngine.PRIMARY);
+				float added = crank.controller()
+					.wearAdded();
+				helper.assertTrue(added < 0.01f, "Only running counts: " + added);
+			});
+		helper.runAtTickTime(450, () -> {
+			CrankshaftBlockEntity crank = helper.getBlockEntity(TestEngine.PRIMARY);
+			helper.assertTrue(crank.controller()
+				.wearAdded() > 0, "and a running engine adds some");
 			helper.succeed();
 		});
 	}

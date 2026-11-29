@@ -111,6 +111,8 @@ public final class EngineController {
 	private final Map<BlockPos, Integer> wearFaults;
 	/** The wear mode's total for the whole build (see {@code WearTotal}), refreshed with each wearing step; none with the mode off. */
 	final com.createengines.engine.sim.WearTotal.Held wearTotal = new com.createengines.engine.sim.WearTotal.Held();
+	/** What running added to that total in the last wearing step: what the Black Box reads its wear rate from. */
+	private final com.createengines.engine.sim.WearGain wearGain = new com.createengines.engine.sim.WearGain();
 	/** How many parts of each kind have failed in this build (see {@code WearFailures}), counted when the engine is built: a failure has it rebuilt. */
 	final long wearFailures;
 	/** Oil drawn from the pans and heads during the current tick, mB, and its smoothed rate in mB per minute: for goggles. */
@@ -578,14 +580,27 @@ public final class EngineController {
 		// How hard the rods are pulling: what the network asks of the engine against all it can give
 		double rated = ratings.ratedTorque();
 		double pull = rated > 0 ? Math.min(1, Math.max(0, smoothedLoad / rated)) : com.createengines.engine.sim.Wear.REFERENCE_LOAD;
+		// Read just before the parts wear, so that nothing done to them since the last step counts as wear
+		WearKeeper.Reading before = step ? WearKeeper.read(level, layout) : null;
 		boolean failed = step && wear.tick(level, EngineSimulation.omegaToRpm(Math.abs(sim.omega())), sim.thermal()
 			.temperature(), sim.lubrication()
 			.film(), pull) || step && wear.tickTurbos(level, turbos, sim.thermal()
 				.temperature(), sim.lubrication()
 				.film(), sim.isStopped());
-		if (!failed && wearTotal.wanted(step))
+		if (before != null) {
+			WearKeeper.Reading after = WearKeeper.read(level, layout);
+			wearGain.step(before.total(), failed ? com.createengines.engine.sim.WearTotal.NONE : after.total(), after.batteries(),
+				after.parts());
+			if (!failed)
+				wearTotal.read((float) after.total());
+		} else if (!failed && wearTotal.wanted(false))
 			wearTotal.read(WearKeeper.total(level, layout));
 		return failed;
+	}
+
+	/** What the last wearing step added to the build's wear total, 0 to 1, or below 0 for no reading (the wear mode off among them). */
+	public float wearAdded() {
+		return wearGain.added();
 	}
 
 	/** A cylinder's faults as the scanner found them, plus the wear mode's (a blown gasket, a broken head, a thrown rod), which are not the scanner's to know. */

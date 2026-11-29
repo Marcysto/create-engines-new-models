@@ -551,9 +551,10 @@ purpose: tank and battery capacities (saved contents could overflow a smaller on
   overloaded is `OVERLOAD`. The tape is saved with the block (so it survives a restart) and boiled down to 40 columns every
   other second for the goggles, which draw speed, load (against what the engine could give) and warmth (against the 0.7 a
   warm engine sits at) as rows of bars, a row of state shades, and the last few events, more when sneaking. In the wear
-  mode it also shows the average wear rate (`engine.WearAverage`): how much the build's unrounded wear total climbed in the
-  tape's seconds with the engine turning, in percent an hour, leaving out seconds in which a part failed or the total fell
-  (a repair or a new part), and shown from ten such seconds. Only the
+  mode it also shows the average wear rate (`engine.WearAverage`): what running added to the build's wear total
+  (`engine.sim.WearGain`: the total just after a wearing step less the total just before it, plus battery draw wear) in
+  the tape's seconds with the engine turning, in percent an hour. Repairs, parts swapped in or out and failures move the
+  total but not the rate. It is shown from ten such seconds. Only the
   boiled-down readout goes to clients. It records only while it touches an engine, and a gap is not marked. An advancement,
   Black Box Thinking, is awarded when a running, coasting or overloaded engine is logged stalling. It was built for the
   questions "why is it cold" and "why did it stall", which the simulation knows and the player could not see.

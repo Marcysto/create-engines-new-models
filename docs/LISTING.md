@@ -244,7 +244,8 @@ Not released yet.
 - Changed behaviour, **wear and RPM limits**: wear now goes by the engine's speed against its own limit (Create's
   `maxRotationSpeed` and `balance.rpmScale`). With a limit of 512 an engine at 256 RPM wears as one at 128 did, a quarter
   as fast. Nothing changes at the default limit of 256, and failure chances and running dry keep to the real speed.
-- New, Black Box: in the wear mode it shows the average wear rate, in percent of the build's life an hour of running.
+- New, Black Box: in the wear mode it shows the average wear rate, in percent of the build's life an hour of running. Repairs,
+  swapped parts and failures are left out of it.
   Suggested, like the two above, by SilverThorn.
 - New, for addons (API 1.4): a `TorqueSource` can offer a copy of itself to the dynamometer (`ratingCopy`, `ratingState`), so an
   engine type of an addon's own adds stress capacity, which until now only the mod's cylinders did. An addon source that does

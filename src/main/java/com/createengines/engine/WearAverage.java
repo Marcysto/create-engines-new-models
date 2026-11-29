@@ -1,10 +1,9 @@
 package com.createengines.engine;
 
 /**
- * The average rate a build's wear total has climbed at over a stretch of a Black Box tape. It is fed the tape's seconds
- * in order. Only seconds the engine spent turning count, and a second that wear cannot be read from is left out: one with
- * no total, one in which a part failed (it jumps to spent), and one in which the total fell (a part was repaired or
- * replaced).
+ * The average rate running has worn a build at over a stretch of a Black Box tape. It is fed what each of the tape's
+ * seconds added to the build's wear total (see {@code WearGain}), which is only what wearing did: a repair, a part swapped
+ * in or out and a failure move the total but add nothing here. Only seconds the engine spent turning count.
  */
 final class WearAverage {
 
@@ -17,13 +16,12 @@ final class WearAverage {
 	/**
 	 * One second of the tape.
 	 *
-	 * @param before the wear total a second earlier, 0 to 1, or below 0 for none
-	 * @param after  the wear total at this second, likewise
+	 * @param added what that second added to the wear total, 0 to 1, or below 0 where it is not known
 	 */
-	void add(float before, float after, boolean turning, boolean failed) {
-		if (!turning || failed || !(before >= 0) || !(after >= before))
+	void add(float added, boolean turning) {
+		if (!turning || !(added >= 0))
 			return;
-		gained += after - before;
+		gained += added;
 		seconds++;
 	}
 

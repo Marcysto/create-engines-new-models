@@ -146,7 +146,8 @@ public class BlackBoxBlockEntity extends SmartBlockEntity implements IHaveGoggle
 		EngineSummary summary = findSummary();
 		boolean found = summary != null;
 		if (found)
-			recorder.record(FlightRecorder.Sample.of(summary));
+			recorder.record(FlightRecorder.Sample.of(summary)
+				.withWearAdded(wearAdded()));
 		boolean foundChanged = found != engineFound;
 		engineFound = found;
 		if (found)
@@ -196,6 +197,17 @@ public class BlackBoxBlockEntity extends SmartBlockEntity implements IHaveGoggle
 			}
 		}
 		return null;
+	}
+
+	/** What the last second of running added to the wear total of the engine just found, or below 0 for no reading. */
+	private float wearAdded() {
+		if (crankFound == null || !(LoadedBlocks.blockEntity(level, crankFound) instanceof CrankshaftBlockEntity crank))
+			return -1;
+		if (crank.controller() == null && crank.primaryPos() != null
+			&& LoadedBlocks.blockEntity(level, crank.primaryPos()) instanceof CrankshaftBlockEntity primary)
+			crank = primary;
+		return crank.controller() == null ? -1 : crank.controller()
+			.wearAdded();
 	}
 
 	/** The figures of the engine the crank at {@code pos} is part of, or null if no crank is there or it is in no engine. */
@@ -261,8 +273,7 @@ public class BlackBoxBlockEntity extends SmartBlockEntity implements IHaveGoggle
 		tape.putIntArray("Changes", saved.changes());
 		tape.putIntArray("Faults", saved.faults());
 		tape.putIntArray("Wear", saved.wear());
-		tape.putIntArray("ExactWear", saved.exactWear());
-		tape.putIntArray("Failures", saved.failures());
+		tape.putIntArray("WearAdded", saved.wearAdded());
 		tag.put("Tape", tape);
 		tag.putBoolean("Awarded", awarded);
 	}
@@ -284,7 +295,7 @@ public class BlackBoxBlockEntity extends SmartBlockEntity implements IHaveGoggle
 			CompoundTag tape = tag.getCompound("Tape");
 			recorder.restore(new FlightRecorder.Saved(tape.getIntArray("Rpm"), tape.getIntArray("Load"),
 				tape.getIntArray("Warmth"), tape.getIntArray("States"), tape.getIntArray("Changes"),
-				tape.getIntArray("Faults"), tape.getIntArray("Wear"), tape.getIntArray("ExactWear"), tape.getIntArray("Failures")));
+				tape.getIntArray("Faults"), tape.getIntArray("Wear"), tape.getIntArray("WearAdded")));
 			readout = recorder.readout();
 			// A loaded block pins its replay again from the dial the first time it ticks
 			pinned = -1;

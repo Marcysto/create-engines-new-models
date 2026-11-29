@@ -125,12 +125,27 @@ public final class WearKeeper {
 	 * nothing for the one that is not there (an unfinished build is not a worn one).
 	 */
 	public static float total(Level level, EngineLayout layout) {
+		return (float) read(level, layout).total();
+	}
+
+	/**
+	 * The build's wear as read at one moment.
+	 *
+	 * @param total     {@link #total}, unrounded
+	 * @param parts     how many parts it is the mean of
+	 * @param batteries all the wear its batteries have taken from being drawn on since they loaded, added up
+	 */
+	record Reading(double total, int parts, double batteries) {
+	}
+
+	static Reading read(Level level, EngineLayout layout) {
 		// A cylinder counts four parts at most (a rotor housing two) and a battery one
 		double[] parts = new double[4 * layout.cylinders()
 			.size() + layout.turbos()
 				.size() + layout.batteries()
 				.size()];
 		int count = 0;
+		double drawn = 0;
 		for (Cylinder cylinder : layout.cylinders()) {
 			if (cylinder.rotary()) {
 				// The chambers of one housing share its seals and plug, which are counted once
@@ -165,9 +180,11 @@ public final class WearKeeper {
 			if (turbo(level, turbo.pos()) instanceof TurbochargerBlockEntity be)
 				parts[count++] = be.failed() ? 1.0 : be.wear();
 		for (BlockPos pos : layout.batteries())
-			if (level.isLoaded(pos) && LoadedBlocks.blockEntity(level, pos) instanceof com.createengines.content.battery.BatteryBlockEntity battery)
+			if (level.isLoaded(pos) && LoadedBlocks.blockEntity(level, pos) instanceof com.createengines.content.battery.BatteryBlockEntity battery) {
 				parts[count++] = battery.wear();
-		return WearTotal.meanOfFirst(parts, count);
+				drawn += battery.drawnWear();
+			}
+		return new Reading(WearTotal.exactMean(parts, count), count, drawn);
 	}
 
 	/**

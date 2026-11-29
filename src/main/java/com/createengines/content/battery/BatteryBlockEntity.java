@@ -55,6 +55,8 @@ public class BatteryBlockEntity extends SmartBlockEntity implements IHaveGoggleI
 	private float charge;
 	/** Wear mode: how worn the battery is, 0 new to 1 spent. Saved only once there is some, so a battery that never wore saves what it always did. */
 	private double wear;
+	/** All the wear drawing on it has added since it loaded, for the engine's wear rate. Not saved. */
+	private double drawnWear;
 	/** Held back for the starter and the spark plugs: other mods' wires and electric parts cannot draw on it ({@link com.createengines.engine.sim.ChargePriority}). */
 	private boolean reserve;
 	private @Nullable BlockPos primaryPos;
@@ -122,11 +124,18 @@ public class BatteryBlockEntity extends SmartBlockEntity implements IHaveGoggleI
 		return wear;
 	}
 
+	/** All the wear drawing on this battery has added since it loaded: it only ever climbs, repairs and all. */
+	public double drawnWear() {
+		return drawnWear;
+	}
+
 	private void wearBy(double amount) {
 		if (!(amount > 0))
 			return;
 		int before = BatteryWear.shownStep(wear);
+		double was = wear;
 		wear = Wear.clamp(wear + amount);
+		drawnWear += wear - was;
 		// What it held above its new, smaller capacity is gone
 		charge = Math.min(charge, capacity());
 		// Clients are told, and the save marked, when the wear the goggles show moves: a draw happens many times a second

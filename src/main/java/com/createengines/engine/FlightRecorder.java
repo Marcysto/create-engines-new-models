@@ -30,8 +30,8 @@ public final class FlightRecorder {
 	/** The most state changes kept; the oldest go first. */
 	public static final int MAX_EVENTS = 24;
 
-	/** Steps the unrounded wear total is saved in, from new to spent. */
-	private static final int EXACT_SCALE = 10_000_000;
+	/** Steps what a second added to the wear total is saved in, out of a whole build's life. */
+	private static final int ADDED_SCALE = 1_000_000_000;
 
 	/** What was wrong when the engine changed state, as far as the figures say. */
 	public enum Cause {
@@ -54,9 +54,21 @@ public final class FlightRecorder {
 	 * @param temperature 0 ambient, 0.7 a warm engine on a steady load
 	 * @param fuel        mB a minute being injected
 	 * @param lubrication how well oiled it is, 0 to 1
+	 * @param wearAdded   what running added to the wear total in the last second, 0 to 1, or -1 where it is not known
 	 */
 	public record Sample(EngineState state, float rpm, float load, float capacity, float temperature, float fuel,
-						 float lubrication, Diagnosis.Cause fault, float wear, long failures) {
+						 float lubrication, Diagnosis.Cause fault, float wear, long failures, float wearAdded) {
+
+		/** A sample with no reading of what the last second wore. */
+		public Sample(EngineState state, float rpm, float load, float capacity, float temperature, float fuel,
+					  float lubrication, Diagnosis.Cause fault, float wear, long failures) {
+			this(state, rpm, load, capacity, temperature, fuel, lubrication, fault, wear, failures, -1f);
+		}
+
+		/** This sample with what the last second added to the wear total. */
+		public Sample withWearAdded(float added) {
+			return new Sample(state, rpm, load, capacity, temperature, fuel, lubrication, fault, wear, failures, added);
+		}
 
 		/** A sample that blames nothing, for the places that only have the figures. */
 		public Sample(EngineState state, float rpm, float load, float capacity, float temperature, float fuel,
@@ -118,7 +130,7 @@ public final class FlightRecorder {
 	 * @param events   state changes, oldest first
 	 * @param wear     the whole build's mean wear total in each column, in percent, -1 where it was not recorded (the wear mode was off), or no
 	 *                 columns at all for a readout from before the wear total
-	 * @param wearRate   how fast the wear total climbed on average while the engine turned, in percent an hour (see
+	 * @param wearRate   how fast running added to the wear total on average while the engine turned, in percent an hour (see
 	 *                   {@link WearAverage}), or -1 where there is too little to say
 	 */
 	public record Readout(int span, int[] rpm, int[] load, int[] warmth, int[] states, List<Event> events, int[] wear,
@@ -214,10 +226,8 @@ public final class FlightRecorder {
 	private final byte[] faults = new byte[CAPACITY];
 	/** The wear total at each sample, in percent, or -1 where there was none. */
 	private final byte[] wear = new byte[CAPACITY];
-	/** The wear total at each sample, 0 to 1 and unrounded, or -1 where there was none: what the wear rate is read from. */
-	private final float[] exactWear = new float[CAPACITY];
-	/** Whether a part failed at each sample. */
-	private final boolean[] failures = new boolean[CAPACITY];
+	/** What each sample's second added to the wear total, or -1 where it is not known: what the wear rate is read from. */
+	private final float[] wearAdded = new float[CAPACITY];
 	/** Samples taken since the recorder began. */
 	private long count;
 	private final Deque<Change> changes = new ArrayDeque<>();
@@ -236,7 +246,6 @@ public final class FlightRecorder {
 			while (changes.size() > MAX_EVENTS)
 				changes.removeFirst();
 		}
-		boolean failed = false;
 		// A part that has failed since the last look is an event of its own, at the state the engine was in: the Black Box says what broke and when
 		if (previous != null)
 			for (com.createengines.engine.sim.WearFailures.Kind kind : com.createengines.engine.sim.WearFailures.Kind.values())
@@ -244,7 +253,6 @@ public final class FlightRecorder {
 					changes.addLast(new Change(count, sample.state, sample.state, Cause.values()[Cause.ROD_THROWN.ordinal() + kind.ordinal()]));
 					while (changes.size() > MAX_EVENTS)
 						changes.removeFirst();
-					failed = true;
 				}
 		int slot = (int) (count % CAPACITY);
 		rpm[slot] = sample.rpm;
@@ -253,8 +261,7 @@ public final class FlightRecorder {
 		states[slot] = (byte) sample.state.ordinal();
 		faults[slot] = (byte) sample.fault.ordinal();
 		wear[slot] = (byte) WearTotal.percent(sample.wear);
-		exactWear[slot] = sample.wear >= 0 ? Math.min(1, sample.wear) : WearTotal.NONE;
-		failures[slot] = failed;
+		wearAdded[slot] = sample.wearAdded >= 0 ? Math.min(1, sample.wearAdded) : WearTotal.NONE;
 		count++;
 		last = sample;
 	}
@@ -372,9 +379,9 @@ public final class FlightRecorder {
 	/** The average wear rate over the tape, see {@link WearAverage}. */
 	private float wearRate() {
 		WearAverage average = new WearAverage();
-		for (long n = oldest() + 1; n < count; n++) {
+		for (long n = oldest(); n < count; n++) {
 			int slot = slot(n);
-			average.add(exactWear[slot(n - 1)], exactWear[slot], rpm[slot] >= 1, failures[slot]);
+			average.add(wearAdded[slot], rpm[slot] >= 1);
 		}
 		return average.perHour();
 	}
@@ -383,11 +390,11 @@ public final class FlightRecorder {
 
 	/** Everything the recorder holds, as plain arrays: samples oldest first, and the changes as four numbers each. */
 	public record Saved(int[] rpm, int[] load, int[] warmth, int[] states, int[] changes, int[] faults, int[] wear,
-						int[] exactWear, int[] failures) {
+						int[] wearAdded) {
 
 		/** A tape saved before the wear rate was kept: it has nothing to read one from. */
 		public Saved(int[] rpm, int[] load, int[] warmth, int[] states, int[] changes, int[] faults, int[] wear) {
-			this(rpm, load, warmth, states, changes, faults, wear, new int[0], new int[0]);
+			this(rpm, load, warmth, states, changes, faults, wear, new int[0]);
 		}
 
 		/** A tape saved before faults were kept: it blames nothing. */
@@ -409,8 +416,7 @@ public final class FlightRecorder {
 		int[] savedStates = new int[size];
 		int[] savedFaults = new int[size];
 		int[] savedWear = new int[size];
-		int[] savedExact = new int[size];
-		int[] savedFailed = new int[size];
+		int[] savedAdded = new int[size];
 		long first = count - size;
 		for (int i = 0; i < size; i++) {
 			int slot = slot(first + i);
@@ -420,8 +426,7 @@ public final class FlightRecorder {
 			savedStates[i] = states[slot];
 			savedFaults[i] = faults[slot];
 			savedWear[i] = wear[slot];
-			savedExact[i] = exactWear[slot] >= 0 ? Math.round(exactWear[slot] * EXACT_SCALE) : -1;
-			savedFailed[i] = failures[slot] ? 1 : 0;
+			savedAdded[i] = wearAdded[slot] >= 0 ? (int) Math.round((double) wearAdded[slot] * ADDED_SCALE) : -1;
 		}
 		int[] flat = new int[changes.size() * 4];
 		int i = 0;
@@ -431,7 +436,7 @@ public final class FlightRecorder {
 			flat[i++] = change.to.ordinal();
 			flat[i++] = change.cause.ordinal();
 		}
-		return new Saved(savedRpm, savedLoad, savedWarmth, savedStates, flat, savedFaults, savedWear, savedExact, savedFailed);
+		return new Saved(savedRpm, savedLoad, savedWarmth, savedStates, flat, savedFaults, savedWear, savedAdded);
 	}
 
 	public void restore(Saved saved) {
@@ -449,9 +454,8 @@ public final class FlightRecorder {
 			faults[i] = (byte) (i < saved.faults.length ? Math.clamp(saved.faults[i], 0, Diagnosis.Cause.values().length - 1) : 0);
 			// A tape from before the wear total, or a damaged one, has none; a saved figure is kept to 0 to 100
 			wear[i] = (byte) (i < saved.wear.length && saved.wear[i] >= 0 ? Math.min(100, saved.wear[i]) : -1);
-			exactWear[i] = i < saved.exactWear.length && saved.exactWear[i] >= 0
-				? Math.min(1, saved.exactWear[i] / (float) EXACT_SCALE) : WearTotal.NONE;
-			failures[i] = i < saved.failures.length && saved.failures[i] != 0;
+			wearAdded[i] = i < saved.wearAdded.length && saved.wearAdded[i] >= 0
+				? Math.min(1, saved.wearAdded[i] / (float) ADDED_SCALE) : WearTotal.NONE;
 		}
 		count = size;
 		Cause[] causes = Cause.values();
