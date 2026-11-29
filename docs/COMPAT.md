@@ -105,7 +105,7 @@ The warnings are the audit's existing ones and are not specific to a row. Both r
 `Pollution`, `Tfmg`, `Energy`, `Cc`, `Kubejs`, `Curios`, `Jade`, `DieselGenerators` and `Factory` on NeoForge 21.1.228,
 `Petrochem` on 21.1.230 and `Pocket` on 21.1.247. Every run passed all 821 tests. Eight ran on 3ed4569; the Diesel
 Generators, Factory, TFMG, Petrochem and Energy runs on the same code just before it was committed. Each check behaved as
-[COMPAT-CHECKS.md](COMPAT-CHECKS.md) lists it, with ten gaps from tests. Only the Diesel Generators run failed its log
+[COMPAT-CHECKS.md](COMPAT-CHECKS.md) lists it, with nine gaps from tests. Only the Diesel Generators run failed its log
 check (its own loot table, see its row). No client audit was run, Aeronautics 1.3.3 was run only inside the Pocket Sized
 row, the Create version rows were not re-run, and the CI workflow has still never run.
 
