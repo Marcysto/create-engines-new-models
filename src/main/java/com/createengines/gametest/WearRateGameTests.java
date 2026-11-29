@@ -3,7 +3,6 @@ package com.createengines.gametest;
 import com.createengines.CreateEngines;
 import com.createengines.content.crankshaft.CrankshaftBlockEntity;
 import com.createengines.content.cylinder.CylinderBlockEntity;
-import com.createengines.engine.sim.Tuning;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.AfterBatch;
@@ -18,24 +17,34 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 @PrefixGameTestTemplate(false)
 public class WearRateGameTests {
 
-	// The rate is one setting for the whole server, so this runs alone in its own batch
-	private static final String RATE = "wear-rate";
+	// The rate is one setting for the whole server and the two tests want different ones, so each runs in its own batch
+	private static final String ZERO = "wear-rate-zero";
+	private static final String BY_HAND = "wear-rate-by-hand";
 
-	@AfterBatch(batch = RATE)
-	public static void restore(ServerLevel level) {
-		Tuning.wearRate = 1;
+	@AfterBatch(batch = ZERO)
+	public static void restoreAfterZero(ServerLevel level) {
+		restore();
+	}
+
+	@AfterBatch(batch = BY_HAND)
+	public static void restoreAfterByHand(ServerLevel level) {
+		restore();
+	}
+
+	private static void restore() {
+		GameTestConfig.wearRate(1);
 		GameTestConfig.wearMode(false);
 	}
 
-	@GameTest(template = "empty", timeoutTicks = 500, batch = RATE)
+	@GameTest(template = "empty", timeoutTicks = 500, batch = ZERO)
 	public static void aWearRateOfZeroStopsARunningEngineWearing(GameTestHelper helper) {
 		GameTestConfig.wearMode(true);
-		Tuning.wearRate = 0;
+		GameTestConfig.wearRate(0);
 		TestEngine.build(helper.getLevel(), helper.absolutePos(BlockPos.ZERO), true);
 		helper.runAtTickTime(300, () -> {
 			CylinderBlockEntity cylinder = helper.getBlockEntity(TestEngine.CYLINDER);
 			helper.assertTrue(cylinder.pistonWear() == 0 && cylinder.rodWear() == 0, "Nothing wears at a rate of 0: " + cylinder.pistonWear());
-			Tuning.wearRate = 1;
+			GameTestConfig.wearRate(1);
 		});
 		helper.runAtTickTime(450, () -> {
 			CylinderBlockEntity cylinder = helper.getBlockEntity(TestEngine.CYLINDER);
@@ -44,10 +53,10 @@ public class WearRateGameTests {
 		});
 	}
 
-	@GameTest(template = "empty", timeoutTicks = 500, batch = RATE)
+	@GameTest(template = "empty", timeoutTicks = 500, batch = BY_HAND)
 	public static void aPartWornByHandIsNotCountedAsWearFromRunning(GameTestHelper helper) {
 		GameTestConfig.wearMode(true);
-		Tuning.wearRate = 1;
+		GameTestConfig.wearRate(1);
 		TestEngine.build(helper.getLevel(), helper.absolutePos(BlockPos.ZERO), true);
 		helper.runAtTickTime(300, () -> {
 			CylinderBlockEntity cylinder = helper.getBlockEntity(TestEngine.CYLINDER);
