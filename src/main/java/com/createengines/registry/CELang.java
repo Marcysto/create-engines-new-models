@@ -430,6 +430,11 @@ public final class CELang {
 		raw("goggles.rotor.lightweight", "Lightweight rotor: picks up speed sooner");
 		raw("goggles.rotor.precision", "Precision rotor: lighter, with less drag");
 		raw("tooltip.part.lightweight_rotor", "Picks up speed sooner. Feeds a turbo or heat exchanger more");
+		raw("tooltip.part.crank_throw", "The all-rounder: best on a line of six to eight throws");
+		raw("tooltip.part.light_crank_throw",
+			"Revs soonest, least friction: best on a short, smooth engine. Little mass, and flexes past 5 throws");
+		raw("tooltip.part.heavy_crank_throw",
+			"Smooths one or two cylinders on a slow network; stiff to 16 throws. More friction, slow to rev");
 		raw("tooltip.part.precision_rotor", "Lighter, with less drag. Feeds a turbo or heat exchanger more");
 		raw("tooltip.part.piston_ring", "Goes on a fitted piston, up to %1$s. Each adds a little power, and none wears");
 

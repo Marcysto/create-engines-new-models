@@ -214,6 +214,7 @@ public final class EngineController {
 			model.ringSeal = PrecisionParts.ringSeal(cylinder.precision());
 			model.lightingHeat = cylinder.rotary() ? 1 : PrecisionParts.lightingHeat(cylinder.precision());
 			model.crankDrag = cylinder.rotary() ? 0 : PrecisionParts.crankDrag(cylinder.precision());
+			model.throwFriction = CrankLines.friction(layout, cylinder.throwPos());
 			if (cylinder.rotary())
 				PrecisionParts.fitRotor(model, cylinder.precision());
 			// Underwater, nothing gets in or out, wherever the pipes lead

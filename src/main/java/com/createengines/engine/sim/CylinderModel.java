@@ -118,6 +118,8 @@ public final class CylinderModel implements Breather {
 	public double exhaustEnergy = 1;
 	/** A high compression piston's extra drag torque at a standstill (see {@link #crankDragAt}); 0 for every other cylinder. */
 	public double crankDrag = 0;
+	/** What the kind of crank throw this cylinder sits on adds to its friction torque ({@link CrankType#friction}). */
+	public double throwFriction = 0;
 	public FuelSupply fuelSupply = FuelSupply.NONE;
 	/**
 	 * A second, easily ignited fuel (diesel, say) a cylinder with no spark plug can inject a little of to light a main
@@ -307,6 +309,7 @@ public final class CylinderModel implements Breather {
 		copy.rotorBoostGain = rotorBoostGain;
 		copy.exhaustEnergy = exhaustEnergy;
 		copy.crankDrag = crankDrag;
+		copy.throwFriction = throwFriction;
 		copy.intakeFactor = intakeFactor;
 		copy.fuelTrim = fuelTrim;
 		copy.pilotSupply = pilotSupply;
@@ -396,7 +399,7 @@ public final class CylinderModel implements Breather {
 
 	@Override
 	public double frictionStatic() {
-		return wear == Wear.NONE ? spec.frictionStatic() : spec.frictionStatic() * wear.drag();
+		return (wear == Wear.NONE ? spec.frictionStatic() : spec.frictionStatic() * wear.drag()) + throwFriction;
 	}
 
 	@Override
@@ -406,11 +409,12 @@ public final class CylinderModel implements Breather {
 
 	@Override
 	public double frictionAt(double omega, double film) {
+		double added = crankDragAt(omega) + throwFriction * Lubrication.staticFactor(film);
 		if (wear == Wear.NONE)
-			return spec.frictionAt(omega, film) + crankDragAt(omega);
+			return spec.frictionAt(omega, film) + added;
 		// Only the share of the friction that grows with speed is the rod's to change
 		double rod = (wear.viscous() - 1) * spec.frictionViscous() * omega * Lubrication.viscousFactor(film);
-		return (spec.frictionAt(omega, film) + rod) * wear.drag() + crankDragAt(omega);
+		return (spec.frictionAt(omega, film) + rod) * wear.drag() + added;
 	}
 
 	/**

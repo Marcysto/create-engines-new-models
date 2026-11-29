@@ -517,7 +517,11 @@ and regular rattles are what made the first takes sound like a cartoon (`Failure
   and an engine with several lines loses the average of the lines' losses weighted by their throws, so a short line
   does not hide a long one. Each throw counts towards its line's eight by its `CrankType` (`CrankLines.weights`): a standard
   one 1, so those lines are rated as before; a lightweight one 1.5, free up to 5; a heavy-duty one 0.5, free up to 16. The
-  types also scale a throw's inertia (0.5 and 2). The two new blocks are registered in `CECrankBlocks`. Throws, not cylinders, are counted, so a vee or flat (two cylinders to a throw) puts a V12 at six
+  types also scale a throw's inertia (0.5 and 2) and add friction torque to each cylinder on the throw (-0.015 and 0.015,
+  `CylinderModel.throwFriction`, set from the layout by `CrankLines.friction`). Each type is meant to be the best at
+  something, and `CrankNicheTest` rates whole engines to hold it: light on a short smooth engine and for revving, standard
+  on a line of six to eight, heavy on one or two cylinders at 64 RPM and on a line of twelve. A throw has no wear of its own
+  (the author dropped it on 2026-11-28). The two new blocks are registered in `CECrankBlocks`. Throws, not cylinders, are counted, so a vee or flat (two cylinders to a throw) puts a V12 at six
   throws and a V16 at eight, both free, where a straight twelve (12 throws) loses 10 percent and a straight sixteen 20; a V24 loses 10 and a V30 17.5.
   Two coupled straight eights lose nothing. It is applied to the rated torque and the dynamometer curve in
   `EngineController`, as roughness is, and never to the running engine; a rotor's eccentric counts as a throw. The controller

@@ -1629,6 +1629,10 @@ is flex plus wear). Lightweight and heavy-duty crank throws with their inertia a
 the author has not approved (`CrankType`). **Still to build:** a lightweight throw wearing and breaking under load with the wear
 mode on, with its repair, damage look and readouts. Not seen in game.
 
+**Later the same day:** the author dropped wear for crank throws, so nothing above is still to build for it, and asked that each
+throw have its niche. The lightweight and heavy-duty throws now also change each cylinder's friction, and `CrankNicheTest`
+holds each type to being the best somewhere. The figures are still unapproved.
+
 ### Look, sound and performance (was 2.4 Paint and Polish; merged into 2.3 by the author on 2026-11-23, then moved with the rest to 2.4 on 2026-11-24, and to 2.5 on 2026-11-25)
 
 **The sound parts below (the Sound bullet, and the sound half of Rotary sound and look) moved to 2.4's sound rework** (author,

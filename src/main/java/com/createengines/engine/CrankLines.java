@@ -29,6 +29,15 @@ final class CrankLines {
 		return Torsion.weightPerLine(throwFlags(layout), lineStarts(layout), flex);
 	}
 
+	/** What the kind of the throw at {@code throwPos} adds to a cylinder's friction; nothing for a rotor's eccentric. */
+	static double friction(EngineLayout layout, BlockPos throwPos) {
+		for (EngineLayout.Segment segment : layout.segments())
+			if (segment.pos()
+				.equals(throwPos))
+				return segment.type().friction;
+		return 0;
+	}
+
 	private static boolean[] throwFlags(EngineLayout layout) {
 		List<EngineLayout.Segment> segments = layout.segments();
 		boolean[] isThrow = new boolean[segments.size()];

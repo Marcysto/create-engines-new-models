@@ -254,9 +254,11 @@ Not released yet.
   be built.
 - New example addon, `examples/opposed-piston-addon`: an opposed-piston two-stroke diesel between two geared crankshafts.
 - New, **Lightweight Crank Throw** (a Crank Throw on a Mechanical Saw) and **Heavy-Duty Crank Throw** (a block of iron deployed
-  on one). The lightweight one has half the inertia, so the engine picks up speed sooner, but counts as one and a half throws
-  towards torsional flex (free up to 5 on a line). The heavy-duty one has twice the inertia and counts as half (free up to
-  16). The Crank Throw is unchanged.
+  on one), each best at something. The lightweight one has half the inertia and less friction on each cylinder, so it picks up
+  speed soonest and makes about 3% more stress on a short engine that already runs smooth, but counts as one and a half
+  throws towards torsional flex (free up to 5 on a line) and runs a long rough one worse. The heavy-duty one has twice the
+  inertia, counts as half (free up to 16) and has more friction: it is best for one or two cylinders on a slow network and
+  for very long lines, and slow to rev. The Crank Throw is unchanged and stays ahead on a line of six to eight throws.
 - Changed behaviour, **breathing**: an engine now needs far fewer intake and exhaust openings. One opening for four heads
   breathes at about 99 percent (was 44), so a V8 with two of each makes virtually what one with eight of each does. One
   opening per head is 100 percent (was 90), one for two heads 99.99 (was 67), one for eight 90 (was 25). Openings that
