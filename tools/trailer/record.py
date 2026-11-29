@@ -342,6 +342,8 @@ def main():
         (take / "meta.json").write_text(json.dumps({"offset": offset, "audio_offset": audio_offset}), encoding="utf-8")
         print(f"first shot begins {offset:.2f} s into the picture"
               + (f" and {audio_offset:.2f} s into the sound" if audio_offset is not None else ""))
+    if not meta.is_file():
+        sys.exit(f"{meta} is not there: record the trailer first (run without --post-only)")
     saved = json.loads(meta.read_text(encoding="utf-8"))
     for cut in CUTS:
         if not args.only or args.only == cut:

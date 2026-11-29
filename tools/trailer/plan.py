@@ -209,6 +209,14 @@ class Piece:
         return self.dur * self.speed
 
 
+def shot_named(shots, name, key):
+    """The shot a `key:` line of captions.txt names; stops the run, saying which, if the recording lacks it."""
+    shot = shots.get(name)
+    if shot is None:
+        sys.exit(f"captions.txt: {key} names {name}, which is not in this recording")
+    return shot
+
+
 def _filmed(edit, shots, file):
     """Each line of an edit with its shot and the options every cut shares as a Piece's fields. A shot the recording lacks is
     left out; a line asking for more than its shot holds stops the run."""
@@ -254,7 +262,7 @@ def plan_short(shots, words):
     """The pieces of the teaser: a title card, the `short_shots` with their big words, and an end card."""
     pieces = [Piece(kind="card", name="open", dur=BAR, mix="card", fade_in=0.3)]
     for name in words["short_shots"].split():
-        shot = shots[name]
+        shot = shot_named(shots, name, "short_shots")
         # The middle three seconds of the shot: the camera is under way and has not finished
         pieces.append(Piece(kind="shot", name=name, take=shot.take, src=shot.start + (shot.length - SHORT_SHOT) / 2,
                             dur=SHORT_SHOT, mix="music", big=words["short_captions"].get(name), flash=True, hit=0.6))

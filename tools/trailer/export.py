@@ -7,7 +7,7 @@ from PIL import Image, ImageDraw, ImageEnhance, ImageFilter
 import mcfont
 from cards import COPPER, GOLD, INK, WHITE, create_lettering, logo, outlined, row_shade, wordmark
 from media import ffmpeg_command
-from plan import versions
+from plan import shot_named, versions
 
 TALLEST_TITLE = 21  # a short title stops here, so the small line under it stays out of the bottom fifth
 BADGE_ROOM = 150  # how far the words move up when there is a badge, so it stays out of the bottom fifth too
@@ -97,7 +97,7 @@ def _save(image, path):
 
 def thumbnail(ffmpeg, words, shots, work, path):
     """A 1280x720 still for the mod pages: a frame from the middle of the `thumbnail` shot, the wordmark."""
-    shot = shots[words["thumbnail"]]
+    shot = shot_named(shots, words["thumbnail"], "thumbnail")
     image = _grab(ffmpeg, shot, shot.length / 2, "scale=1280:720:flags=lanczos", work / "frame.png").convert("RGBA")
     half = image.height // 2
     image.alpha_composite(row_shade(image.size, (0, 0, 0), range(half, image.height),
@@ -123,7 +123,7 @@ def vertical_thumbnail(ffmpeg, words, shots, work, path):
     """A 1080x1920 still for YouTube Shorts and the like: one close frame at full height, hot colour, the title in huge outlined
     letters in the upper middle. The bottom fifth and the right edge are left clear, where the app draws its own buttons and
     title, and the logo sits top left, where nothing is drawn."""
-    shot = shots[words["vertical_thumbnail"]]
+    shot = shot_named(shots, words["vertical_thumbnail"], "vertical_thumbnail")
     after = float(words.get("vertical_thumbnail_at", shot.length / 2))
     image = _grab(ffmpeg, shot, after, tall_crop(words), work / "frame_tall.png").convert("RGB")
     image = ImageEnhance.Color(image).enhance(1.35)
