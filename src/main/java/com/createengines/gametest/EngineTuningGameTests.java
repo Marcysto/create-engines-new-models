@@ -180,7 +180,7 @@ public class EngineTuningGameTests {
 	/**
 	 * A MAF sensor in the intake. The injector is set to the largest shot it allows, which would run this engine rich at
 	 * speed; the MAF sensor holds it to the air the cylinder breathed, so it burns clean, and the sensor belongs to the
-	 * engine and puts what it reads out as redstone.
+	 * engine and puts out no redstone, which would trip a blower or a rack beside it.
 	 */
 	@GameTest(template = "empty", timeoutTicks = 1300)
 	public static void aMafSensorReadsAndTrimsAnEngine(GameTestHelper helper) {
@@ -202,19 +202,26 @@ public class EngineTuningGameTests {
 
 			MafSensorBlockEntity maf = helper.getBlockEntity(intake);
 			helper.assertTrue(maf.onEngine(), "The MAF sensor should belong to the engine");
-			helper.assertTrue(maf.signal() > 0, "It should put out a signal for the air the engine breathes");
-			helper.assertTrue(helper.getLevel()
-				.getSignal(helper.absolutePos(intake), Direction.NORTH) == maf.signal(),
-				"Its signal should reach the blocks around it");
+			assertNoRedstone(helper, intake);
 
 			helper.succeed();
 		});
 	}
 
+	/** A pipe sensor powers nothing: no side, no comparator, and redstone dust does not join it. */
+	private static void assertNoRedstone(GameTestHelper helper, BlockPos pos) {
+		BlockState state = helper.getBlockState(pos);
+		BlockPos at = helper.absolutePos(pos);
+		for (Direction side : Direction.values())
+			helper.assertTrue(helper.getLevel()
+				.getSignal(at, side) == 0, "The sensor should power nothing: " + side);
+		helper.assertFalse(state.isSignalSource(), "Redstone dust should not join the sensor");
+		helper.assertFalse(state.hasAnalogOutputSignal(), "A comparator should not read the sensor");
+	}
+
 	/**
-	 * A MAF sensor puts its reading out as redstone on every side. Beside a camshaft that signal used to close the fuel
-	 * rack (1 - signal/15), so the engine ran as lean as the signal was strong while the sensor read it as balanced. A
-	 * sensor's output no longer counts for the rack; a redstone block there still does.
+	 * A MAF sensor beside a camshaft: it used to put out redstone there and close the fuel rack (1 - signal/15). It puts
+	 * out none now, and the engine runs.
 	 */
 	@GameTest(template = "empty", timeoutTicks = 1300)
 	public static void aMafSensorBesideTheCamshaftDoesNotCloseTheRack(GameTestHelper helper) {
@@ -229,14 +236,38 @@ public class EngineTuningGameTests {
 		helper.runAtTickTime(900, () -> {
 			MafSensorBlockEntity maf = helper.getBlockEntity(sensor);
 			helper.assertTrue(maf.onEngine(), "The sensor should be on the engine's intake: " + summary(helper));
-			helper.assertTrue(maf.signal() > 0, "It should be putting out a signal");
-			helper.assertTrue(Signals.bestNeighbour(helper.getLevel(), helper.absolutePos(cam)) > 0,
-				"The camshaft should have the sensor's signal beside it, or this proves nothing");
+			assertNoRedstone(helper, sensor);
+			helper.assertTrue(Signals.bestNeighbour(helper.getLevel(), helper.absolutePos(cam)) == 0,
+				"The camshaft should have no signal beside it");
 			CylinderStatus status = cylinder(helper);
 			helper.assertTrue(status.result() == CycleResult.FIRED,
 				"The engine should run with the sensor beside the camshaft: " + status + ", " + summary(helper));
 			helper.assertTrue(status.mixture() > 0.6f && status.mixture() < 1.3f,
-				"The sensor's signal must not starve the engine: " + status);
+				"The sensor must not starve the engine: " + status);
+			helper.succeed();
+		});
+	}
+
+	/**
+	 * An Exhaust Heat Exchanger still puts its heat out as redstone. A sensor's output is not a command to the fuel rack,
+	 * so one touching the camshaft does not close it.
+	 */
+	@GameTest(template = "empty", timeoutTicks = 800)
+	public static void aHeatExchangerBesideTheCamshaftDoesNotCloseTheRack(GameTestHelper helper) {
+		buildSingleCylinder(helper, true);
+		BlockPos exchanger = new BlockPos(3, 4, 2);
+		BlockPos cam = new BlockPos(3, 4, 3);
+		helper.setBlock(exchanger, CEBlocks.HEAT_EXCHANGER.getDefaultState());
+		// On no engine's pipes, so it is handed its heat here and holds the signal from then on
+		helper.runAtTickTime(2, () -> helper.<HeatExchangerBlockEntity>getBlockEntity(exchanger)
+			.reading(1000));
+		helper.runAtTickTime(300, () -> helper.setBlock(STARTER_POWER, Blocks.AIR));
+		helper.runAtTickTime(700, () -> {
+			helper.assertTrue(Signals.bestNeighbour(helper.getLevel(), helper.absolutePos(cam)) > 0,
+				"The camshaft should have the exchanger's signal beside it, or this proves nothing");
+			CylinderStatus status = cylinder(helper);
+			helper.assertTrue(status.result() == CycleResult.FIRED,
+				"The engine should run with the exchanger beside the camshaft: " + status + ", " + summary(helper));
 			helper.succeed();
 		});
 	}
