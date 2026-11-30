@@ -172,12 +172,13 @@ public final class EngineSimulation {
 		// Every stall test is a comparison, which NaN fails: a corrupt speed would otherwise never stop
 		if (!Double.isFinite(omega))
 			omega = 0;
-		measureFriction();
 		if (floorOmega > STALL_OMEGA) {
 			if (omega <= STALL_OMEGA)
 				setDirection(floorDirection);
 			omega = Math.max(omega, floorOmega);
 		}
+		measureFriction();
+		double turning = turningInertia(inertia);
 		double remaining = TICK;
 		while (remaining > 1e-9 && omega > STALL_OMEGA) {
 			double delta = Math.min(stepLimit(omega, minStepDegrees, maxStepDegrees, stepsPerTick), Math.toDegrees(omega * remaining));
@@ -185,10 +186,10 @@ public final class EngineSimulation {
 			double dt = radians / omega;
 			double gasWork = advance(delta, dt);
 			double friction = stepFrictionTorque() * radians;
-			double energy = 0.5 * inertia * omega * omega + gasWork - friction - loadTorque * radians;
+			double energy = 0.5 * turning * omega * omega + gasWork - friction - loadTorque * radians;
 			cycleFrictionWork += friction;
 			tickFrictionWork += friction;
-			double floorEnergy = 0.5 * inertia * floorOmega * floorOmega;
+			double floorEnergy = 0.5 * turning * floorOmega * floorOmega;
 			if (floorOmega > STALL_OMEGA && energy < floorEnergy) {
 				crankingWork += floorEnergy - energy;
 				energy = floorEnergy;
@@ -199,10 +200,18 @@ public final class EngineSimulation {
 				stall();
 				return;
 			}
-			omega = Math.min(Math.sqrt(2 * energy / inertia), maxOmega);
+			omega = Math.min(Math.sqrt(2 * energy / turning), maxOmega);
 		}
 		if (omega <= STALL_OMEGA)
 			stall();
+	}
+
+	/**
+	 * The inertia a mass on this crank behaves with: its own divided by {@code crankshaft.revResponse}. The mass itself, as
+	 * {@link #inertia()} reports it, is unchanged.
+	 */
+	private static double turningInertia(double mass) {
+		return mass / Tuning.revResponse;
 	}
 
 	/** The most crank degrees one step may cover at {@code omega}; see {@link #MIN_STEP_DEGREES}. */
@@ -415,7 +424,7 @@ public final class EngineSimulation {
 			return;
 		}
 		if (mean > Mixture.RICH_UNBURNED)
-			lubrication.dilute((mean - Mixture.RICH_UNBURNED) * DILUTION_PER_CYCLE);
+			lubrication.dilute((mean - Mixture.RICH_UNBURNED) * DILUTION_PER_CYCLE * Balance.oilDilutionRate);
 		else
 			lubrication.boilOff(BOIL_OFF_PER_CYCLE);
 	}
@@ -460,6 +469,9 @@ public final class EngineSimulation {
 			TorqueSource source = sources.get(i);
 			fixed += source.frictionStatic() * staticFactor;
 			perOmega += source.frictionViscous() * viscousFactor;
+			// Fades with speed, which barely moves within a tick, so it is taken at the speed the tick began with
+			if (source instanceof CylinderModel cylinder)
+				fixed += cylinder.crankDragAt(omega) * drag;
 		}
 		stepFriction = fixed;
 		stepViscousFriction = perOmega;
@@ -575,6 +587,11 @@ public final class EngineSimulation {
 	public void addAttachedSource(Breather source) {
 		addSource(source);
 		induction.attached.add(source);
+	}
+
+	/** Whether {@code source} was added with {@link #addAttachedSource}. */
+	boolean isAttached(Breather source) {
+		return induction.attached.contains(source);
 	}
 
 	/** Every source on the crank: the cylinders, then any added ones. */
@@ -702,7 +719,7 @@ public final class EngineSimulation {
 			return 0;
 		// With no secondary mass this is the crank's own inertia exactly (a zero share of nothing is added)
 		double seen = DualMass.effectiveInertia(inertia, isolatedInertia, omegaToRpm(omega), isolationResonanceRpm);
-		return swing.result() / (seen * omega * omega);
+		return swing.result() / (turningInertia(seen) * omega * omega);
 	}
 
 	/** Fuel injected per second over the last cycle, mB/s. */

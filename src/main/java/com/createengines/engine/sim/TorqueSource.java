@@ -69,6 +69,29 @@ public interface TorqueSource {
 	double availableWork();
 
 	/**
+	 * A new source that does what this one would with all the fuel (or charge) it could ask for, for the engine's dynamometer to
+	 * measure: <b>what a source returns here is what counts toward the stress capacity the engine offers</b>. Null, the default,
+	 * leaves the source out of the rating, so it turns the crank but adds no capacity. Return null too while this source cannot
+	 * work at all (a dry tank).
+	 * <p>
+	 * It is asked on the server thread, once for every speed measured. Each answer is stepped on a crank of its own from angle 0,
+	 * so it must share nothing that stepping changes with this source: in particular it must not draw this source's fuel. It must
+	 * not be this source. <b>Added in API 1.4.</b>
+	 */
+	default TorqueSource ratingCopy() {
+		return null;
+	}
+
+	/**
+	 * What {@link #ratingCopy()} depends on, as a value that stays {@code equals} while the engine would measure the same, such as
+	 * whether there is fuel. The engine looks about once a second and measures again when it changes. Keep it coarse: a figure
+	 * that moves every tick has the engine rated for ever. The default, null, never changes. <b>Added in API 1.4.</b>
+	 */
+	default Object ratingState() {
+		return null;
+	}
+
+	/**
 	 * The air this source breathes, once a tick, after the engine's turbochargers and superchargers have set it: pressure
 	 * as a multiple of the atmosphere (1 is none, 2 is a full extra atmosphere) and temperature relative to ambient. It is
 	 * the average of what the engine's cylinders draw, or, on an engine with none, what its compressors make in series;

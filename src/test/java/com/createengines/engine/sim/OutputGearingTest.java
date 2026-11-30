@@ -37,6 +37,15 @@ class OutputGearingTest {
 	}
 
 	@Test
+	void theShaftReachesCreatesLimitUnlessTheScaleSlowsIt() {
+		assertEquals(256, OutputGearing.shaftLimit(1, 256));
+		assertEquals(256, OutputGearing.shaftLimit(2, 256));
+		assertEquals(512, OutputGearing.shaftLimit(2, 512));
+		assertEquals(2048, OutputGearing.shaftLimit(1, 2048));
+		assertEquals(128, OutputGearing.shaftLimit(0.5, 256));
+	}
+
+	@Test
 	void slowedTheEngineKeepsItsOwnLimit() {
 		double scale = OutputGearing.scale(0.5, 256);
 		assertEquals(0.5, scale);

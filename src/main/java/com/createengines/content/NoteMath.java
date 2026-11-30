@@ -3,8 +3,8 @@ package com.createengines.content;
 /**
  * The curves a note works out every sample, read from tables. {@link Math#tanh} is worked out in Java and, clipping every
  * sample of every note, was the largest part of what a note cost the sound thread; the sine is dear enough to be worth it
- * too. Between their entries the tables are out by less than a tenth of the smallest step of a 16 bit sample. Pure Java,
- * so it is tested.
+ * too. The limiter and the blowers' voices read the same tables. Between their entries the tables are out by less than a
+ * tenth of the smallest step of a 16 bit sample. Pure Java, so it is tested.
  */
 final class NoteMath {
 

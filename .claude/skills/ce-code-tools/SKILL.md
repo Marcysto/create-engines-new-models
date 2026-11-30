@@ -11,8 +11,8 @@ description: Cheap ways to read, look up and edit code in Create Engines. Use be
 shows which methods hold a match. It also takes Markdown (`docs/ROADMAP.md`, `docs/ROADMAP-3.0.md`, `docs/DESIGN.md`) and
 prints headings with ranges. Then use Read with `offset` and `limit`. Read a whole file only when most of it matters.
 
-The costly ones: `EngineController.java`, `EngineScanner.java`, `EngineSimulation.java`, `CylinderModel.java`,
-`EngineGameTests.java`, `ShowcaseRun.java`, `tools/generate_models.py` and the docs above.
+The costly ones: `EngineSimulation.java`, `CylinderModel.java`, `CylinderBlockEntity.java`, `EngineNoteSynth.java`,
+`SmokeAuditGameTests.java` and the docs above.
 
 ## Library code: `tools/ce_lib.py`
 
@@ -39,7 +39,7 @@ Never search `~/.gradle` with `find` (it takes minutes) and never unzip jars by 
 
 | Script | Notes |
 |---|---|
-| `tools/generate_models.py` | block models; run from the repo root; safe to rerun |
+| `tools/generate_models.py` | block models, drawn by the modules in `tools/models/` (one per subject); run from the repo root; safe to rerun |
 | `tools/generate_textures.py` | run with `/c/Python315/python.exe` (another zlib rewrites every PNG's bytes) |
 | `tools/generate_sounds.py` | run with `/c/Python312/python.exe` (numpy, scipy, Pillow); `--wav DIR name...` previews; takes `sndfile.dll` from Audacity 4 |
 | `tools/ponder_schematics.py` | rewrites every `.nbt` when run: to add one, exec the helpers plus only the new tail from a scratchpad script |

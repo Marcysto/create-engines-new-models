@@ -9,7 +9,7 @@ data file. If you are writing a mod that adds to engines, read [ADDONS.md](ADDON
 | You want to | Use | Where it is described |
 |---|---|---|
 | Make every engine thirstier, stronger, cleaner or more demanding | the server config, or a preset | [CONFIG.md](CONFIG.md) |
-| Turn a feature off (turbos, oil ageing, rotary engines, heat recovery...) | `[features]` in the server config | [CONFIG.md](CONFIG.md) |
+| Turn a feature off (turbos, oil ageing, rotary engines, heat recovery...) | its section of the server config | [CONFIG.md](CONFIG.md) |
 | Make another mod's fluid an engine fuel | a fuel tag or the `fuel` data map | [DATA.md](DATA.md#fuels-the-fuel-data-map) |
 | Change what a precision part does | `part_effects` | [DATA.md](DATA.md#part-effects-the-four-precision-parts) |
 | Retune a whole kind of cylinder, or the rotary chamber | the `part_stats` data map | [DATA.md](DATA.md#part-stats-retuning-a-whole-kind-of-cylinder) |
@@ -26,7 +26,7 @@ can add those; see [ADDONS.md](ADDONS.md).
 ```
 yourpack/
   defaultconfigs/
-    create_engines-v2-server.toml          starting balance for new worlds
+    create_engines-v2-server.toml          starting balance where there is no config yet
   config/
     create_engines-v2-client.toml          (a player's own; rarely shipped)
   kubejs/                                  or any datapack folder / zip
@@ -54,16 +54,15 @@ The quickest way is a **preset**. Three ship: `casual` (thrifty, nothing to look
 /ce preset expert
 ```
 
-That sets the `[balance]` and `[features]` settings, saves the file and applies them at once. To ship it, copy the two tables
-from `config_presets/expert.toml` inside the mod's jar into `defaultconfigs/create_engines-v2-server.toml`, or run the command
-once in a test world and copy the resulting `serverconfig/create_engines-v2-server.toml`.
+That sets the preset's settings, saves the file and applies them at once. To ship it, run the command once in a test world and
+copy the resulting `config/create_engines-v2-server.toml` into `defaultconfigs/`.
 
 To change one dial, edit the file (or `defaultconfigs/`). The ones packs reach for first:
 
-- `balance.fuelConsumption`: thirst, with power unchanged.
-- `calibration.stressPerTorque`: how strong **every** engine is next to Create's own machines.
-- `balance.precisionBonus`: 0 makes precision parts cosmetic.
-- `features.*`: turn a mechanic off. It never removes blocks.
+- `fuel.fuelConsumption`: thirst, with power unchanged.
+- `power.stressPerTorque`: how strong **every** engine is next to Create's own machines.
+- `power.precisionBonus`: 0 makes precision parts cosmetic.
+- a section's switch, such as `induction.forcedInduction` or `oil.oilAgeing`: turns a mechanic off. It never removes blocks.
 
 ### 2. Make another mod's fluid an engine fuel
 
@@ -165,7 +164,7 @@ except `/ce preset`, which needs level 3.
 | `/ce parts` | what each precision part is doing (built-in values or a pack's), each `part_effects` file read at the last reload and whether it was used, which blocks of a pack's or an addon's own name a part effect (and a `!` line when the file they name was not read), and the `part_stats` entry of each kind of cylinder |
 | `/ce api` | the API version and every addon provider registered, by class |
 | `/ce dump` | writes `create_engines-dump.txt` (in the folder the game or server runs in): the mods loaded with their versions, then the API, config, fuels and parts reports, so one file answers a bug report. Needs level 2 like the rest |
-| `/ce preset <name>` | sets `[balance]` and `[features]` to `casual`, `standard` or `expert` and saves; with no name, lists them |
+| `/ce preset <name>` | applies the `casual`, `standard` or `expert` balance and switches and saves; with no name, lists them |
 
 When the server starts it also logs one warning for each fuel in a data pack with an impossible number. It is silent when there
 are none.
@@ -175,7 +174,7 @@ are none.
 | Symptom | Likely cause |
 |---|---|
 | A fluid does not run an engine | `/ce fuels` does not list it: it is in no fuel tag and has no data map entry. The data map file is at the wrong path (check `data_maps/fluid/fuel.json`), the id is misspelt, or a required key is missing (the log says why NeoForge refused the file) |
-| A config change does nothing | the world has its own `serverconfig/` copy; `defaultconfigs/` only seeds worlds that have none. Run `/ce config` to see what is in use |
+| A config change does nothing | the world has its own `serverconfig/` copy, which wins over `config/`; `defaultconfigs/` only seeds a game that has no file yet. Run `/ce config` to see what is in use |
 | A config value came back to its default | it was outside the range (the tables in [CONFIG.md](CONFIG.md) give each range); NeoForge corrects it when it loads the file |
 | A `part_effects` file seems ignored | `/ce parts` shows `NOT used` and the reason: a value outside 0.1 to 10, a key this version does not know, or not a number |
 | New part values do nothing to an engine | engines keep what they were built with until they rebuild |

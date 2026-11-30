@@ -1,4 +1,4 @@
-# Public API (frozen at 2.0, API version 1.3.0)
+# Public API (frozen at 2.0, API version 1.4.0)
 
 The API has its own version, `com.createengines.api.ApiVersion`, which follows semantic versioning and is not the mod's number.
 
@@ -16,6 +16,8 @@ The API has its own version, `com.createengines.api.ApiVersion`, which follows s
 - **Added in 1.1:** `PartBlocks` (make and register a cylinder or head block of your own, and read which part effect a block names) and
   `EngineBuilding` (time a cam lobe from code). They exist so that an addon names nothing of this mod outside `com.createengines.api`:
   anything an addon needs that is not here is a gap in the API to be filled with a new public surface, never an import of an internal class.
+- **Added in 1.4:** `TorqueSource.ratingCopy()` and `ratingState()`: a source offers a copy of itself to the dynamometer, and so
+  adds stress capacity (see [ADDONS.md](ADDONS.md), "Stress capacity").
 - **Added in 1.3:** an optional `heat_factor` in the `fuel` data map: how much heat burning the fuel puts into the block (1 by default).
 - **Added in 1.2:** `PartBlocks.flywheel` (make a flywheel block of your own, with its masses in the `flywheel` data map). `register` takes it
   as it takes a cylinder.
@@ -63,7 +65,7 @@ other mod's block is still refused. Placing it needs the addon installed, as wit
 ## Parts as data
 
 A cylinder is the crude one with the effects of the parts it was built with multiplied in. `data/create_engines/part_effects/`
-holds one file per part (`bore`, `head`, `piston`, `injector`), each a JSON object of optional scales (1 changes nothing, range
+holds one file per part (`bore`, `head`, `piston`, `injector`, `high_compression`, `low_compression`), each a JSON object of optional scales (1 changes nothing, range
 0.1 to 10): `compression_ratio`, `breathing` (intake and exhaust valve flow), `ignition_delay`, `burn_duration`,
 `friction_static`, `friction_viscous`, `inertia`, `injector_flow`. The mod ships the built-in values as these files
 (`PartEffectsTest` pins them to the constants), so a pack changes a part by providing the same path. The server's precision bonus

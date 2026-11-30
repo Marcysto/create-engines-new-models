@@ -154,7 +154,7 @@ public final class Dynamometer {
 	/** Net torque and free-running speed ripple at {@code rpm}. */
 	private static double[] measure(EngineSimulation engine, double rpm) {
 		Map<Camshaft, Camshaft> camshafts = new IdentityHashMap<>();
-		Map<CylinderModel, CylinderModel> copyOf = new IdentityHashMap<>();
+		Map<Breather, Breather> copyOf = new IdentityHashMap<>();
 		List<CylinderModel> copies = new ArrayList<>();
 		boolean ported = false;
 		for (CylinderModel cylinder : engine.cylinders()) {
@@ -179,6 +179,7 @@ public final class Dynamometer {
 		}
 		EngineSimulation dyno =
 			new EngineSimulation(copies, engine.baseInertia(), engine.baseFriction(), engine.baseViscousFriction());
+		addRatedSources(engine, dyno, copyOf);
 		// The air is as thin up here for the rating as for the engine
 		dyno.setAmbientDensity(engine.ambientDensity());
 		dyno.setIsolatedMass(engine.isolatedInertia(), engine.isolationResonanceRpm());
@@ -218,6 +219,32 @@ public final class Dynamometer {
 		for (int t = 0; t < ticks; t++)
 			dyno.tickDriven(omega, engine.direction());
 		return new double[] {dyno.netTorque(), dyno.predictedRipple()};
+	}
+
+	/**
+	 * Puts a rating copy of every added source that offers one on the dynamometer's crank, before the turbochargers are copied
+	 * so that one attached to a port is boosted as it is on the engine. A source that offers none, or fails to, is left out.
+	 */
+	private static void addRatedSources(EngineSimulation engine, EngineSimulation dyno, Map<Breather, Breather> copyOf) {
+		List<TorqueSource> sources = engine.sources();
+		for (int i = engine.cylinders().size(); i < sources.size(); i++) {
+			TorqueSource live = sources.get(i);
+			TorqueSource copy;
+			try {
+				copy = live.ratingCopy();
+			} catch (RuntimeException e) {
+				System.getLogger(Dynamometer.class.getName())
+					.log(System.Logger.Level.WARNING, "A source's ratingCopy failed, so it is not rated", e);
+				continue;
+			}
+			if (copy == null || copy == live)
+				continue;
+			if (live instanceof Breather attached && copy instanceof Breather twin && engine.isAttached(attached)) {
+				dyno.addAttachedSource(twin);
+				copyOf.put(attached, twin);
+			} else
+				dyno.addSource(copy);
+		}
 	}
 
 	private static FuelSupply unlimited(FuelSpec fuel) {

@@ -62,10 +62,10 @@ public final class BlueprintDiff {
 			else if (!have.block()
 				.equals(want.block()))
 				differences.put(entry.getKey(), new Mismatch(Kind.BLOCK, want.x(), want.y(), want.z(), want.block(), have.block()));
-			else if (!have.state()
-				.equals(want.state()))
+			else if (!built(have)
+				.equals(built(want)))
 				differences.put(entry.getKey(),
-					new Mismatch(Kind.STATE, want.x(), want.y(), want.z(), want.block(), stateDifference(want.state(), have.state())));
+					new Mismatch(Kind.STATE, want.x(), want.y(), want.z(), want.block(), stateDifference(built(want), built(have))));
 		}
 		for (Map.Entry<Cell, Blueprint.Part> entry : found.entrySet())
 			if (!wanted.containsKey(entry.getKey())) {
@@ -79,6 +79,19 @@ public final class BlueprintDiff {
 			out.add(mismatch);
 		}
 		return out;
+	}
+
+	/**
+	 * A part's state as far as it says how the engine is built. Which way an oil pan's drain plug points is looks only: a
+	 * blueprint carries it, so a copy is built to match, but a pan turned another way is still the same build.
+	 */
+	private static Map<String, String> built(Blueprint.Part part) {
+		if (!part.block()
+			.equals("create_engines:sump"))
+			return part.state();
+		Map<String, String> state = new TreeMap<>(part.state());
+		state.remove("facing");
+		return state;
 	}
 
 	/** Whether the engine is the same build as the blueprint. */

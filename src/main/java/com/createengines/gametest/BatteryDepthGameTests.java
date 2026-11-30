@@ -210,11 +210,11 @@ public class BatteryDepthGameTests {
 		});
 	}
 
-	@GameTest(template = "empty", batch = "battery-cold")
+	@GameTest(template = "empty", timeoutTicks = 400, batch = "battery-cold")
 	public static void aColdBatteryKeepsItsChargeButGivesHalfAndAHeatSourceBesideItGivesItBack(GameTestHelper helper) {
 		BatteryBlockEntity.biomeTemperatureOverride = 0f;
 		BatteryBlockEntity battery = place(helper, A, BatteryBlockEntity.CAPACITY);
-		helper.runAtTickTime(45, () -> {
+		WhenTicking.at(helper, A).thenExecuteAfter(45, () -> {
 			helper.assertTrue(battery.coldness() > 0.99f, "A battery in a freezing biome is as cold as it gets: " + battery.coldness());
 			helper.assertTrue(Math.abs(battery.deliverable() - 100) < 1e-3, "It can give only half of its capacity: " + battery.deliverable());
 			helper.assertTrue(battery.charge() == BatteryBlockEntity.CAPACITY, "The charge is all still there");
@@ -224,8 +224,7 @@ public class BatteryDepthGameTests {
 			battery.charge(100);
 			helper.setBlock(A.east(), AllBlocks.BLAZE_BURNER.getDefaultState()
 				.setValue(BlazeBurnerBlock.HEAT_LEVEL, BlazeBurnerBlock.HeatLevel.SEETHING));
-		});
-		helper.runAtTickTime(100, () -> {
+		}).thenExecuteAfter(55, () -> {
 			// A burner with no fuel settles at smouldering whatever it was placed as, so what is asserted is that it warms and gives some back
 			helper.assertTrue(battery.coldness() < 0.7f, "A blaze burner beside it takes some of the cold off: " + battery.coldness());
 			helper.assertTrue(battery.deliverable() > 120, "and gives some of the capacity back: " + battery.deliverable());
@@ -234,13 +233,14 @@ public class BatteryDepthGameTests {
 		});
 	}
 
-	@GameTest(template = "empty", batch = "battery-cold-off")
+	@GameTest(template = "empty", timeoutTicks = 400, batch = "battery-cold-off")
 	public static void withBatteryColdOffAColdBatteryGivesEverything(GameTestHelper helper) {
 		BatteryBlockEntity.biomeTemperatureOverride = 0f;
 		boolean before = Tuning.batteryCold;
 		GameTestConfig.batteryCold(false);
 		BatteryBlockEntity battery = place(helper, A, BatteryBlockEntity.CAPACITY);
-		helper.runAtTickTime(45, () -> {
+		WhenTicking.at(helper, A).thenExecuteAfter(45, () -> {
+			helper.assertTrue(battery.coldness() > 0.99f, "It is in the cold: " + battery.coldness());
 			helper.assertTrue(Math.abs(battery.deliverable() - 200) < 1e-3, "With the feature off the cold keeps nothing back: " + battery.deliverable());
 			GameTestConfig.batteryCold(before);
 			BatteryBlockEntity.biomeTemperatureOverride = null;

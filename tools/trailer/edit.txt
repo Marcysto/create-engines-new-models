@@ -14,78 +14,58 @@
 # end       the end piece: the title, the links and the AI notice come in over its footage, with a sting, after its own
 #           caption has had its time. Last, and only once. There is no end card after it.
 #
-# A shot that is not in this run (the Aeronautics shots without Sable) is left out of the cut. A chapter (captions.txt
+# A shot that is not in this run (the Aeronautics shot without Sable) is left out of the cut. A chapter (captions.txt
 # `chapter <shot>:`) starts with a flash and a hit, and its name is the small gold line over the captions in it.
 
-# The order follows ShowcaseRunShots only where the light changes (day, then the refinery's late sun, then dusk). Inside the
-# day it is cut for what is on screen: the biggest camera moves come first and look-alike pads are kept apart. at= is chosen
-# so that what a cue does in a shot is on screen: a gasket blowing, the rods changing. An engine whose exhaust or timing has
-# just been changed misfires for a few seconds, so those pieces start late in their shots.
+# 2.5, Open Garage: short, flames first. The order is that of ShowcaseRunShots. at= is chosen so that what a cue does in
+# a shot is on screen: a lift off the throttle, the V8 opening up, a gasket letting go, the rods changing.
 
-# The title card comes first, before anything else (author, 2026-11-27), and is brief
-title_sequence        4.5   at=0
-# Hear it: the pull-back first, the two V8 notes, the exhausts, then other engines, ending on the long dolly away
-exhaust_mouth         4.5   at=0 engine
-v8_crossplane         4.5   at=1.0 engine
-v8_flatplane          4.5   at=4.5 engine
-exhaust_stub          4.5   at=1.5 engine
-exhaust_long          4.5   at=1.5 engine
-inline6_turbo         4.5   at=0.75 engine
-blown_i6_blower       3     at=0 engine
-muffler_off           3     at=3.0 engine
-muffler_on            3     at=3.0 engine
-muffler_bank          4.5   at=4.5 engine
-rods_light_heavy      6     at=0 engine
-cold_start            4.5   at=0 engine
-diesel_knock          3     at=1.5 engine
-headphones_on         3     at=0.5 engine
-far_boom              4.5   at=1.5 engine
-# Wear it out: the failures first, then the parts and how they are made
-wear_gasket_blown     3     at=1.0 engine
-wear_apex             3     at=0 engine
-wear_turbo            3     at=0 engine
-wear_parts            4.5   at=0.75
-gasket_saw            3     at=1.5
-gasket_line           6     at=1.5
-# Running hot
-running_hot           4.5   at=1.0 engine
-heat_critical         4.5   at=1.5 engine
-running_cooled        4.5   at=0.75 engine
-radiator_fan_basin    4.5   at=1.0
-# New builds
-bank_wx               6     at=0
-rotary_orbit          3     at=0 engine
+# A brief title, already over flames
+title_sequence        3     at=1.5 engine
+# After dark
+antilag_flames        4.5   at=0.75 lift=0.5 engine
+night_rev             6     at=1.5 lift=0.5 engine
+# The new look: one family of parts at a time
+electric_heads        3     at=1.0
+inline6_turbo         3     at=1.5
+flat6_pipes           3     at=1.5
+blown_i6_blower       1.5   at=0.75
+tuning_maf            1.5   at=0.75 quiet
+rotary_orbit          3     at=1.5
+heavy_starter         3     at=0.5   engine
+service_sump          3     at=0.0
+electric_battery      3     at=1.5
+electric_alternator   1.5   at=0.75 quiet
+first_rises           3     at=1.5
+# New parts and new rules
+new_pistons           4.5   at=0.75
+new_rings             3     at=1.5
+crank_throws          3     at=1.5
+fe_goggles            4.5   at=0.75
+breathing             4.5   at=0.75
+# New voices
+voice_flat6           3     at=1.5  engine
+voice_v8              4.5   at=0.75 engine
+voice_rotary          3     at=1.5  engine
+wear_gasket_blown     3     at=1.0  engine
 # Everything else: a montage under one caption
-first_rises           1.5
-hero_v8               1.5   quiet
-inline6_pass          1.5   quiet
-flat6_track           1.5   quiet
-grow_engine           1.5   at=12.5   quiet
-tuning_vgt            1.5   quiet
-tuning_maf            1.5   quiet
+grow_engine           1.5   at=12.5
 instruments_dyno      1.5   quiet
 instruments_governor  1.5   quiet
-electric_alternator   1.5   quiet
-electric_battery      1.5   quiet
-electric_heads        1.5   quiet
-service_sump          1.5   at=0.5    quiet
-service_radiator      1.5   quiet
-service_oil           1.5   quiet
-service_cans          1.5   at=2.0    quiet
+inline6_pass          1.5   quiet
+tuning_vgt            1.5   quiet
+rods_light_heavy      1.5   at=2.25 quiet
+headphones_on         1.5   at=1.5  quiet
 casing_styles         1.5   quiet
-casing_dye            1.5   at=2.0    quiet
-heavy_starter         1.5   at=1.5    quiet
+service_cans          1.5   at=2.0  quiet
+radiator_fan_basin    1.5   quiet
+wear_parts            1.5   quiet
+gasket_saw            1.5   at=1.5  quiet
+gasket_line           1.5   quiet
 factory_flywheel      1.5   quiet
-factory_gearbox       1.5   at=1.5    quiet
-factory_line          1.5   quiet
-rover_departs         1.5   at=4.5    quiet
-rover_wheels          1.5   quiet
-fuel_tanks            1.5   quiet
-v8_exhaust_dusk       1.5   quiet
+factory_gearbox       1.5   at=1.5  quiet
 refinery_column       1.5   quiet
-refinery_base         1.5   quiet
-refinery_tops         1.5   quiet
 refinery_flare        1.5   quiet
-# Finale
-night_pull            10.5  at=0.75 lift=1 engine
-factory_wide          7.5   at=0.75 lift=0.4 end
+rover_departs         1.5   at=4.5  quiet
+# Out of the garage
+finale_door           7.5   at=0    end

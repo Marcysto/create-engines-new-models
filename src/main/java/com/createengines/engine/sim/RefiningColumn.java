@@ -50,7 +50,7 @@ public final class RefiningColumn {
 	public static double ratePerTick(int width, int height) {
 		if (width < MIN_WIDTH || width > MAX_WIDTH || height < 1)
 			throw new IllegalArgumentException("a column is " + MIN_WIDTH + " to " + MAX_WIDTH + " blocks wide and at least 1 tall");
-		return RATE_PER_BLOCK * width * width * height;
+		return RATE_PER_BLOCK * width * width * height * Balance.refiningSpeed;
 	}
 
 	/** Feed still covered by catalyst already loaded, mB. */

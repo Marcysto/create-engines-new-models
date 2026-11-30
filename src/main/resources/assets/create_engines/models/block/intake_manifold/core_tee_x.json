@@ -1,12 +1,12 @@
 {
   "parent": "block/block",
   "textures": {
-    "pipe": "create_engines:block/copper_panel",
+    "pipe": "create_engines:block/intake_pipe",
     "bead": "create_engines:block/copper",
-    "flange": "create_engines:block/copper",
+    "flange": "create_engines:block/intake_flange",
     "gasket": "create_engines:block/black_oxide",
     "bolt": "create_engines:block/brass",
-    "particle": "create_engines:block/copper_panel"
+    "particle": "create_engines:block/copper"
   },
   "elements": [
     {
@@ -22,86 +22,126 @@
       ],
       "faces": {
         "north": {
-          "texture": "#pipe"
+          "texture": "#pipe",
+          "uv": [
+            0,
+            0,
+            7,
+            6
+          ]
         },
         "south": {
-          "texture": "#pipe"
+          "texture": "#pipe",
+          "uv": [
+            0,
+            0,
+            7,
+            6
+          ]
         },
         "east": {
-          "texture": "#pipe"
+          "texture": "#pipe",
+          "uv": [
+            0,
+            6,
+            7,
+            13
+          ]
         },
         "west": {
-          "texture": "#pipe"
+          "texture": "#pipe",
+          "uv": [
+            0,
+            6,
+            7,
+            13
+          ]
         },
         "up": {
-          "texture": "#pipe"
+          "texture": "#pipe",
+          "uv": [
+            0,
+            0,
+            7,
+            6
+          ]
         },
         "down": {
-          "texture": "#pipe"
+          "texture": "#pipe",
+          "uv": [
+            0,
+            0,
+            7,
+            6
+          ]
         }
       }
     },
     {
       "from": [
-        4.25,
-        4.25,
-        4.25
-      ],
-      "to": [
-        11.75,
-        11.75,
-        11.75
-      ],
-      "faces": {
-        "north": {
-          "texture": "#bead"
-        },
-        "south": {
-          "texture": "#bead"
-        },
-        "east": {
-          "texture": "#bead"
-        },
-        "west": {
-          "texture": "#bead"
-        },
-        "up": {
-          "texture": "#bead"
-        },
-        "down": {
-          "texture": "#bead"
-        }
-      }
-    },
-    {
-      "from": [
-        6.5,
+        6,
         4,
         4
       ],
       "to": [
-        9.5,
+        10,
         12,
         12
       ],
       "faces": {
         "north": {
-          "texture": "#flange"
+          "texture": "#pipe",
+          "uv": [
+            8,
+            0,
+            12,
+            8
+          ]
         },
         "south": {
-          "texture": "#flange"
+          "texture": "#pipe",
+          "uv": [
+            8,
+            0,
+            12,
+            8
+          ]
         },
         "east": {
-          "texture": "#flange"
+          "texture": "#pipe",
+          "uv": [
+            8,
+            8,
+            16,
+            16
+          ]
         },
         "west": {
-          "texture": "#flange"
+          "texture": "#pipe",
+          "uv": [
+            8,
+            8,
+            16,
+            16
+          ]
         },
         "up": {
-          "texture": "#flange"
+          "texture": "#pipe",
+          "uv": [
+            8,
+            0,
+            12,
+            8
+          ]
         },
         "down": {
-          "texture": "#flange"
+          "texture": "#pipe",
+          "uv": [
+            8,
+            0,
+            12,
+            8
+          ]
         }
       }
     }

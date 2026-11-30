@@ -18,9 +18,20 @@ final class GrainBus {
 	void strike(float[] grain, float gain) {
 		if (gain == 0)
 			return;
-		for (int i = 0; i < grain.length; i++)
-			ring[(at + i) & (LONGEST - 1)] += grain[i] * gain;
+		// In straight runs up to the end of the ring: the processor adds several samples at once to a run, which it cannot
+		// where every index is wrapped
+		for (int done = 0, to = at; done < grain.length; to = 0) {
+			int run = Math.min(grain.length - done, LONGEST - to);
+			add(grain, done, to, run, gain);
+			done += run;
+		}
 		pending = Math.max(pending, grain.length);
+	}
+
+	private void add(float[] grain, int from, int to, int run, float gain) {
+		float[] into = ring;
+		for (int i = 0; i < run; i++)
+			into[to + i] += grain[from + i] * gain;
 	}
 
 	/** The next sample. */

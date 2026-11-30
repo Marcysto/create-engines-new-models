@@ -14,7 +14,7 @@ import java.util.Map;
  * <li>a rest after a voice finishes before its owner may start another, and</li>
  * <li>a cap on starts in any one second.</li>
  * </ul>
- * Pure Java so it can be tested; game time is passed in.
+ * Pure Java so it can be tested; the time is passed in, in {@link VoiceClock} ticks.
  */
 public final class VoiceBudget {
 

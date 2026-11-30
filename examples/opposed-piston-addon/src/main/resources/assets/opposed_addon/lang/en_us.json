@@ -1,0 +1,5 @@
+{
+  "block.opposed_addon.opposed_cylinder": "Opposed Piston Cylinder",
+  "opposed_addon.fuel": "Opposed cylinder: %s mB diesel",
+  "opposed_addon.dry": "Opposed cylinder: out of diesel"
+}

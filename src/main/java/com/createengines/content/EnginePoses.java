@@ -233,7 +233,7 @@ public final class EnginePoses {
 			.rotate(new Quaternionf().rotationTo(UP, rodDirection))
 			.translate(-0.5f, 0, -0.5f);
 		// A rough engine's pistons slap about across the bore, by how rough its rating says it is
-		if (connected && crank.engineSummary() != null) {
+		if (connected && crank.engineSummary() != null && com.createengines.config.CEClientConfig.engineShake()) {
 			float[] stray = EngineRock.stray(crank.engineSummary()
 				.roughness(), crankAngle(crank, renderTime), (int) cylinder.getBlockPos()
 					.asLong());

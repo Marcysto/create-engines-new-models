@@ -33,7 +33,7 @@ public final class Knock {
 		double hard = intensity(preignitionLoss);
 		if (!Double.isFinite(dt))
 			return 0;
-		return Math.min(1, Math.max(0, dt) / LIFE * hard * hard * Wear.speedFactor(rpm));
+		return Math.min(1, Math.max(0, dt) / LIFE * hard * hard * Wear.speedFactor(rpm) * Balance.knockWear);
 	}
 
 	/** A piston's knock wear for a standard or a precision piston, which lasts {@link Wear#PRECISION_LIFE} times as long against it too. */

@@ -36,26 +36,29 @@ before relying on it.
 | Unbroken lines | A crankshaft and a camshaft are each one unbroken line of their own blocks, which is what a plain Create Shaft cannot stand in for. A Shaft between two crank blocks on one axis (found by walking the shafts and flywheels past each end of the line, `EngineScanner.countFlywheels`) sets `EngineLayout.broken`: the engine goes inert like an unloaded one and reports `EngineState.BROKEN` until journals replace the shaft. A Shaft between two camshaft blocks (`EngineScanner.shaftBeyond`) marks that `CamLine` broken: the cylinders it served get `CylinderFault.BROKEN_CAM` and no cam, so they misfire. Shafts and flywheels at a line's ends are fine (flywheels add inertia); only a shaft with more of the line beyond it breaks it. Gearing between lines is unaffected (that is how coupled cranks work). GameTests `aShaftInTheCrankLineBreaksTheEngine` and `aShaftInTheCamshaftLeavesTheLobeWithNoCam`. |
 | Head ports | Decided by what is attached: an intake pipe or Air Intake on any free face is the intake, likewise exhaust. A pipe only counts if it is open towards the head (see *Pipes* below). |
 | Fuel injection | The Fuel Injector is a part installed in the head. Every head on a crankshaft shares one fuel gallery, so fuel piped into any one head feeds the whole engine. Fuel is piped into any head face. |
-| Fuel rack | Redstone on any block of a camshaft line closes that line's rack (15 = fuel cut off), like an inline injection pump. A sensor's own output does not count (`Signals.bestNeighbourIgnoring`, `EngineController.readFuelRacks`): a MAF sensor that touches the camshaft used to close the rack it was trimming and starve the engine, so a sensor can sit anywhere. Other redstone still closes it. |
+| Fuel rack | Redstone on any block of a camshaft line closes that line's rack (15 = fuel cut off), like an inline injection pump. A sensor block's own output does not count (`Signals.bestNeighbourIgnoring`, `EngineInputs.readFuelRacks`), so an Exhaust Heat Exchanger can touch a camshaft. Other redstone still closes it. |
 | Fuels | **Plant Oil** (compact seeds; rustic, harder to ignite), **Diesel** (heated mixing of Plant Oil with coal or charcoal; ignites readily, more energy) and **Gasoline** (heated mixing of Diesel with blaze powder; too hard to light by compression at any speed this engine turns, so it needs a spark plug). Properties come from the `create_engines:fuel` data map. |
 | Pipes | **Intake and Exhaust Manifolds are pipes**: six `north/east/…` open-end properties, a core and an arm model per open end, a matching collision shape. A pipe opens towards every compatible neighbour when it is placed, and a block placed beside pipes later (head, opening) opens them towards itself. Pipes only ever *close* by themselves (an end that lost its neighbour); a Wrench cuts or restores the connection nearest the point clicked, so two runs can lie side by side without joining. Pipes of different kinds never join. An opening connects only through its back (opposite its mouth), to a pipe or straight to a head. The scanner follows open ends from each head to its openings; both ends of a join have to agree. Anything that implements `AirflowPort` and sits in a pipe run (a turbocharger, an intercooler) is part of the airflow without the pipes or the scanner knowing about it, and the pipe graph is the natural place for forced-induction pressure later. |
 | Fuel metering | Each head's injector has a **Fuel Metering** value box (10% to 200% of the usual shot, 100% by default). The injector delivers that much whatever the engine is doing; nothing matches it to the air the cylinder drew in (the earlier air-matched "smoke limiter" is gone). Breathing falls with speed, so a setting is right at one speed, rich above it and lean below it. Rich fuel is wasted (smoke), soaks up heat the piston would have had (less power), and drowns a spark; lean is weak. The torque rating (the dynamometer) uses the metering you chose, so a badly tuned engine is rated lower. Goggles on a cylinder read the mixture (balanced / n× rich / n× lean). The camshaft redstone fuel rack still scales the shot on top. A MAF sensor on the intake replaces this setting: it sets the shot from the air instead (see *Engine management*). |
 | Air-fuel ratio | The mixture has a sweet spot, **0.8 to 1.25 times balanced** (the band goggles call *balanced*), and `sim.Mixture` **rewards getting into it more than it punishes missing it**. *Payoff:* at the band's edges a charge burns as an ordinary one; towards exactly balanced the flame gets up to 15% faster and the fuel gives up to 20% more heat, so the same fuel makes noticeably more work (a balanced charge makes well over a fifth more work per mB than a lean one and about half as much again as a rich one). *Off the band* the flame slows a little and a little less of the fuel's energy is useful, but only to a modest floor (heat 0.85, flame speed 0.7 lean / 0.8 rich), so an untuned engine is merely ordinary. *Drawbacks of rich, beyond the fuel wasted as smoke, which stay but are gentle:* **plug fouling** (a spark plug gains soot each cycle in proportion to the unburned share of the fuel, 0.2 per cycle at most, and loses 0.08 each cycle it fires clean; soot pulls the richest mixture the plug can light from 1.8 down to 1.25 at full fouling, so a fouled engine misfires *FOULED* until the injector is leaned, after which the plug cleans itself; diesels have no plug to foul) and **oil thinning** (unburned fuel washes into the oil at up to 0.06 of its strength per rotor cycle, up to half its strength however well it is supplied, so friction climbs; it boils back out at 0.04 per clean cycle). *Drawbacks of lean:* weaker, slower burning and, in a spark engine, a misfire below 0.5. Because the dyno rates torque at the engine's own metering, tuning also moves the rating, and an engine in the band is rated higher. Goggles show plug soot per cylinder and oil thinning on the crank; the dyno measures the oil as it is without thinning it. Achievements: Dialed In, Fouled Up, Gas in the Oil. |
 | Spark ignition | A **Spark Plug** is a part installed in the head (like the injector) and fires once per cycle at 10° before firing TDC. It lights the fuel waiting in the cylinder whatever its temperature, provided the mixture is between 0.5 and 1.8 times balanced; outside that the cylinder misfires *too lean* or *too rich*. A plug with no charge behind it misfires *no spark*. A cylinder with a plug can still compression-ignite a fuel that gets hot enough (diesel in a spark engine runs on, with a flat battery too). |
-| Batteries and alternators | A **Battery** is a plain block that stores charge, counted in sparks (200 at most), and loses one per spark. Any battery touching a crankshaft block or a cylinder head belongs to that engine and supplies every plug on it. It makes no charge itself. An **Alternator** is a Create kinetic block with a shaft through it: while the shaft turns it makes 0.01 spark per RPM per tick (for 2 SU/RPM of stress, only while a battery has room) and shares that between every battery touching it and, if it touches the crankshaft or a head, every battery of that engine. On the crank's own shaft line, cranking charges the battery and the running engine keeps it topped up; with no alternator turning, the engine runs only until the battery is flat. A plug with no battery on the engine reports *no battery* in goggles. Spark charge is not exposed as FE (it only runs plugs). Separately, an alternator offers **Forge Energy** on every face: a buffer of 20 ticks of output that cables and machines can draw from, and which it also pushes into any neighbour that takes energy, at `alternatorEnergy` FE per RPM per tick (2 by default, so one stress unit is about one FE a tick; 0 turns it off). The buffer fills for nothing, but the shaft only carries 2 SU/RPM of stress while energy has left the buffer in the last half second, so an alternator with nothing attached costs nothing. The Mains Power advancement is for it. |
+| Batteries and alternators | A **Battery** is a plain block that stores charge, 40,000 FE at most, and loses 200 FE per spark. Players read every charge and rate in FE; inside the mod, in its saved data and in the figures below named in sparks, charge is counted in sparks of 200 FE (`BatteryEnergy`). Any battery touching a crankshaft block or a cylinder head belongs to that engine and supplies every plug on it. It makes no charge itself. An **Alternator** is a Create kinetic block with a shaft through it: while the shaft turns it charges with 2 FE (0.01 spark) per RPM per tick (for 2 SU/RPM of stress, only while a battery has room) and shares that between every battery touching it and, if it touches the crankshaft or a head, every battery of that engine. On the crank's own shaft line, cranking charges the battery and the running engine keeps it topped up; with no alternator turning, the engine runs only until the battery is flat. A plug with no battery on the engine reports *no battery* in goggles. A battery also offers its bank as **Forge Energy** on every face, at 200 FE to the spark (`BatteryEnergy`): another mod's wire can draw what is not set to reserve, and another mod's generator or cable can charge it, as fast as it can send, into whatever room the bank has, a reserve first. An alternator never pushes FE into a battery, which it already charges with sparks, and a bank a turning alternator feeds takes no FE from any wire, until 2 s after it stops (`BatteryBlockEntity.feedByAlternator`), so its energy cannot come back round a cable and charge the bank twice. Separately, an alternator offers **Forge Energy** on every face: a buffer of 20 ticks of output that cables and machines can draw from, and which it also pushes into any neighbour that takes energy, at `alternatorEnergy` FE per RPM per tick (2 by default, so one stress unit is about one FE a tick; 0 turns it off). The buffer fills for nothing, but the shaft only carries 2 SU/RPM of stress while energy has left the buffer in the last half second, so an alternator with nothing attached costs nothing. The Mains Power advancement is for it. |
 | Turbocharger | A **Turbocharger** is a directional block (`FACING` points along its shaft at the compressor; the turbine is the other end) that sits in an exhaust run and an intake run at once. It implements `AirflowPort`: intake pipes join its compressor face and its four sides, exhaust pipes its turbine face and its four sides (a side face takes whichever kind arrives). A head can be bolted straight to its compressor face (intake) or turbine face (exhaust), but not a side face, which needs a pipe to say which kind. The scanner floods through it like a pipe block and records it on both port networks, so `EngineLayout.turbos()` gives each one its intake and exhaust network. In the sim (`engine.sim.Turbocharger`, pure Java, ticked by `EngineSimulation`) the turbine takes the heat the cylinders send out of their exhaust valves (only cylinders that burned fuel, so a motored engine can't spin it), the compressor takes shaft power in proportion to speed cubed, and the wheel's energy is what is left over: boost builds with about a second of lag and dies with the fuel. Boost raises the intake pressure each cylinder draws on, and compressing the air heats it, giving some of the density back. The turbine holds the exhaust above ambient (0.5 bar per bar of boost), so the cylinders push against back-pressure. A wastegate opens as the boost passes its limit (value box, 0.1 to 1.5 bar, default 0.6); a redstone signal on the turbo forces it open (blow-off). The dynamometer runs copies of the turbos with a five-second spool before measuring, so the rated torque includes boost. More air only makes power if the injectors are turned up (Fuel Metering), and a hotter charge brings gasoline closer to pre-igniting: both fall out of the existing rules. Goggles show boost, wheel speed, wastegate, back-pressure and which side is not on an engine. |
 | Stacked boost | Every stage of forced induction on an engine is applied together by `EngineSimulation.applyInduction` at the end of each tick, not by the stage itself, so two of them no longer overwrite each other. For each cylinder the compressors on its intake run in turn: pressure ratios (1 + boost) and temperature ratios multiply, so two turbos at 0.6 bar make 1.56 bar, not 0.6. That is for stages in **series**; see *Series and parallel* below. Intercoolers then act on the result, and every turbine on its exhaust run adds its back-pressure (they sum). What series buys is a boost one turbo cannot make, and what it costs is back-pressure, lag and the pumping loss that goes with it. Turbos on separate intake networks (one per bank) are independent. `TurboStatus.charge` is the boost on the air a turbo feeds, all stages and coolers counted, and goggles show it when it differs from that turbo's own. Advancements: Compound Interest (two turbos at 0.2 bar or more on one cylinder). |
 | Series and parallel | The scanner tests every turbocharger and supercharger on a port network: it follows the pipes again as if that block were removed, and if no opening can still be reached from the heads, every bit of air goes through it and it is **in series**; otherwise the air can go round it and it is **in parallel** (`PortNetwork.parallel`). Intake and exhaust sides are judged separately. Parallel stages share the flow: the cylinder gets the *average* of their pressures and temperatures instead of the product, parallel turbines average their back-pressure instead of adding it, and parallel turbines split the exhaust heat while a series turbine gets all of it. Each turbo in a bank of *n* moves 1/*n* of the air (`Turbocharger.flow`): half the compressor work and a smaller wheel (inertia goes with the square of the flow), so a twin-turbo bank reaches about one big turbo's boost and gets there sooner, where a compound pair reaches a higher boost, later. |
 | Supercharger | A **Supercharger** is a Create kinetic block (`RotatedPillarKineticBlock`, shaft through it along `AXIS`) and an `InlineDuct`: intake pipes join the four faces round the shaft, never the shaft's ends, and a head can be bolted to any of them. `engine.sim.Supercharger` makes `0.9 bar x (rpm / 128)^2` from the shaft speed alone, following it with a 0.2 s lag, held at the Boost Limit value box (default 0.5 bar, up to 1.5) by a bypass valve that a redstone signal opens fully. No exhaust and no wheel to spool, so it boosts a motored or stalled engine and from the first turn of the crank; the trade is stress. The block puts `4 SU/RPM x cylinders fed x (boost / 0.9)` on its own shaft (updated by the engine every ten ticks), so on the crank's own shaft line it comes out of the engine's output; driven by another source it costs the engine nothing. A blower is a cruder pump than a turbine compressor (efficiency 0.55 against 0.7), so it heats the air more. The dynamometer cannot read a shaft, so a blower copy turns with the crank at the ratio of shaft speed to crank speed last seen on the live engine (`Supercharger.driveRatio`, 1 until the engine has run), and the rating key includes that ratio rounded to a quarter. Achievements: Blown Away, Whine On, Twincharged (a turbo and a blower at 0.2 bar or more on one cylinder). |
 | Intercooler | An **Intercooler** is a plain block with an `AXIS` (`InlineDuct`; intake pipes join its two ends). In the sim (`engine.sim.Intercooler`) it removes 60% of the compression heat the compressors put in (`T = 1 + (T - 1) x 0.4`) and costs 4% of the boost in pressure, after all the compressors whatever order the blocks sit in; two in a row each take their share of what is left. Cooler air is denser and further from pre-igniting. It is the answer to a blower's heat and to the turbo+blower stack. No block entity, so no goggles. Achievements: Chill Out, Cool Customer (a firing engine at 0.3 bar or more through one). |
 | Inline ducts | `InlineDuct extends AirflowPort` is what the scanner treats as a pipe junction (the air goes in at one accepting face and out of another): the turbocharger, supercharger and intercooler implement it, and `kindFacingHead` says what a head bolted straight to a face sees. A new pipe-run part is a block that implements it plus, if the sim cares, a list on `PortNetwork` and `EngineLayout`. |
-| Achievements | Advancements live in `advancement/CEAdvancements` as a table, one row per advancement: datagen (`runData`) turns the rows into the advancement JSON and the lang entries. A part gets a `has(...)` row (obtained). Something the engine or a block does gets a `Milestone` constant, fired where it happens (`Achievements.award(level, blocks, milestone)` credits only the engine's operator: the one player who last placed or used one of those blocks, tracked by `Operators`/`OperatorLog` and saved with the level) and a row that waits for it with `on(...)`. One trigger type, `create_engines:event`, carries the milestone name. The engine's own thresholds (`EngineMilestones`, pure Java and unit tested) are checked every ten ticks from `EngineController.syncDiagnostics`, no more than once per milestone per ten seconds. **Every new feature adds rows here.** |
-| Engine management | Opt-in, like the governor: with no MAF sensor fitted an engine behaves exactly as before, so a rich-running fault is still there to hit. A **MAF Sensor** is an inline intake pipe (`SensorBlock`, a `ManifoldBlock`, so it joins and scans like a throttle body). It sets each injector's shot from the air the cylinder drew in, whichever way that moves it: `CylinderModel.airMatch` (the sensor's Mixture Target, 80% to 125% of balanced, default 100%) makes the shot `air / airPerMb × target`, trimmed back when the air thins with speed and topped up when it could burn more than the injector was set to give. Fuel Metering therefore no longer applies on a network with a sensor. The most the injector can give is `CylinderModel.INJECTOR_CAPACITY` (2× the usual shot, Fuel Metering's top setting), so very heavy boost can still run leaner than the target. The rack still scales the matched shot (a closed rack is *no fuel*), and so does a compression engine's governor; a spark engine's throttle is already in the air, so its fuel trim is not applied twice. `CycleStats.mafCut` and `mafAdded` say how much of the shot the sensor held back or added. A cut to nothing for want of air reads *no air*, not *no fuel*. The leanest sensor on a network wins; the dyno rating uses the same matched shot. Its redstone output (and comparator output) is the size of the breath, 0 to 15 for 0 to 1.5 bores; goggles say whether it is cutting or adding. `Sensors` (pure Java) turns readings into signals and is unit tested with the sensor's two-way metering (`EngineManagementTest`, plus the `aMafSensorReadsAndTrimsAnEngine` and `aMafSensorTopsUpALeanEngine` GameTests). Recipe uses brass sheets and electron tubes. Ponder page: `maf_sensor`. Achievements: Weighing the Air, Penny Pincher, Topping Up. The lambda sensor and the rev limiter were removed: nothing in the simulation punishes overspeed or rewards reading the exhaust once the MAF sensor feeds both ways, and a governor holds a speed better than a fuel cut. |
-| Lubrication | **Engine Oil** (heated mixing of Plant Oil with a slime ball) is piped into any cylinder head, into a second tank beside the fuel tank, and shared along touching heads like fuel. It lubricates the whole engine: crank blocks and every piston and rod. Turning uses it up (about 0.01 mB per part per crank revolution); while the supply keeps up the film builds to full in a few seconds, and without oil it thins over a few hundred revolutions. A dry part drags: friction doubles, and speed-dependent friction quadruples, so a dry engine tops out at roughly half the speed and has less torque to spare, but it still runs. A new engine starts dry. Goggles show the lubrication. |
-| Oil sump | A **Sump** is an oil pan: a block with one engine-oil tank (1000 mB) and a fluid capability on every face, so Create pipes and pumps fill it and a bucket (right-click) fills or empties it. Touching any crankshaft block or cylinder head, it belongs to that engine (`EngineLayout.sumps()`), and the engine draws its lubrication oil from the pans before the heads' own oil tanks (`SumpOilSupply`). The point is face economy: Create pipes carry one fluid at a time, so a head used to need a fuel line and an oil line, two of its five free faces. Oil lubricates the whole engine anyway, so it now has one place to come in, away from the heads, and the head keeps only its fuel line. Heads still accept oil on any face, for engines built before the sump existed. Fluid only moves through pipes and pumps (or by hand); nothing pulls from adjacent tanks. |
+| Achievements | Advancements live in `advancement/CEAdvancements` as a table, one row per advancement: datagen (`runData`) turns the rows into the advancement JSON and the lang entries. A part gets a `has(...)` row (obtained). Something the engine or a block does gets a `Milestone` constant, fired where it happens (`Achievements.award(level, blocks, milestone)` credits only the engine's operator: the one player who last placed or used one of those blocks, tracked by `Operators`/`OperatorLog` and saved with the level) and a row that waits for it with `on(...)`. One trigger type, `create_engines:event`, carries the milestone name. The engine's own thresholds (`EngineMilestones`, pure Java and unit tested) are checked every ten ticks from `EngineReadouts.syncDiagnostics`, no more than once per milestone per ten seconds. **Every new feature adds rows here.** |
+| Engine management | Opt-in, like the governor: with no MAF sensor fitted an engine behaves exactly as before, so a rich-running fault is still there to hit. A **MAF Sensor** is an inline intake pipe (`SensorBlock`, a `ManifoldBlock`, so it joins and scans like a throttle body). It sets each injector's shot from the air the cylinder drew in, whichever way that moves it: `CylinderModel.airMatch` (the sensor's Mixture Target, 80% to 125% of balanced, default 100%) makes the shot `air / airPerMb × target`, trimmed back when the air thins with speed and topped up when it could burn more than the injector was set to give. Fuel Metering therefore no longer applies on a network with a sensor. The most the injector can give is `CylinderModel.INJECTOR_CAPACITY` (2× the usual shot, Fuel Metering's top setting), so very heavy boost can still run leaner than the target. The rack still scales the matched shot (a closed rack is *no fuel*), and so does a compression engine's governor; a spark engine's throttle is already in the air, so its fuel trim is not applied twice. `CycleStats.mafCut` and `mafAdded` say how much of the shot the sensor held back or added. A cut to nothing for want of air reads *no air*, not *no fuel*. The leanest sensor on a network wins; the dyno rating uses the same matched shot. It puts out no redstone and no comparator signal, so it cannot trip a blower's bypass or anything else beside the pipe run; goggles show the air charge and whether it is cutting or adding. `Sensors` (pure Java) works out the air charge and is unit tested with the sensor's two-way metering (`EngineManagementTest`, plus the `aMafSensorReadsAndTrimsAnEngine` and `aMafSensorTopsUpALeanEngine` GameTests). Recipe uses brass sheets and electron tubes. Ponder page: `maf_sensor`. Achievements: Weighing the Air, Penny Pincher, Topping Up. The lambda sensor and the rev limiter were removed: nothing in the simulation punishes overspeed or rewards reading the exhaust once the MAF sensor feeds both ways, and a governor holds a speed better than a fuel cut. |
+| Lubrication | **Engine Oil** (heated mixing of Plant Oil with a slime ball) is piped into any cylinder head, into a second tank beside the fuel tank, and shared along touching heads like fuel. It lubricates the whole engine: crank blocks and every piston and rod. Turning uses it up (about 0.01 mB per part per crank revolution); while the supply keeps up the film builds to full in a few seconds, and without oil it thins over a few hundred revolutions. A dry part drags: friction doubles, and speed-dependent friction quadruples, so a dry engine tops out at roughly half the speed and has less torque to spare, but it still runs. A new engine starts dry. Goggles show the lubrication. Another mod's fluid in the `create_engines:lubricants` tag (Create: Petrochem's lubricant) oils as well as engine oil; an oil exchange burns it off, as it does a poor lubricant, so it never becomes used oil (author, 2026-11-27). |
+| Oil sump | A **Sump** is an oil pan: a block with one engine-oil tank (1000 mB) and a fluid capability on every face, so Create pipes and pumps fill it and a bucket (right-click) fills or empties it. Touching any crankshaft block or cylinder head, it belongs to that engine (`EngineLayout.sumps()`), and the engine draws its lubrication oil from the pans before the heads' own oil tanks (`SumpOilSupply`). The point is face economy: Create pipes carry one fluid at a time, so a head used to need a fuel line and an oil line, two of its five free faces. Oil lubricates the whole engine anyway, so it now has one place to come in, away from the heads, and the head keeps only its fuel line. Heads still accept oil on any face, for engines built before the sump existed. Since 2.5 the pan has a horizontal `facing`, the side of its drain plug: looks only, `south` by default so that pans saved without it load as they looked, and ignored by the blueprint comparison. Fluid only moves through pipes and pumps (or by hand); nothing pulls from adjacent tanks. |
 | Pushrod cams | A Cam Lobe works a cylinder it touches at the **head or at the cylinder block** (head first, then the block's four side faces, skipping the bore axis; the lobe's axis must not point into the face). The block position is a pushrod cam: the cylinder's timing, cam line and goggle readouts are the same, and the head draws no valve stems because the stems are inside. The point is face economy for compact engines: a head already spends faces on its cylinder, its two neighbours in the gallery, fuel and the intake and exhaust, so a V12 built of dense banks had no face left for a camshaft. A cam beside the block leaves both for pipes. A lobe that serves several cylinders times the first with its angle and the rest at the same offset from their own top dead centres (see *Valley cam lobes*), so one camshaft in the valley of a V works both banks. A 90° V12 (six throws, two cylinders each) cannot fire at exactly even intervals, because the second cylinder of every throw is 90° from the first and 60° does not divide that; goggles show the intervals it does get. Overlong goggle lines wrap to the screen (`content/GoggleLines`), and Ponder has pages for firing order (`firing_order`), the compact V (`compact_v`) and the air-fuel recipe (`mixture`). |
-| Governor | A **Governor** touches a crankshaft block or head (like a battery) and holds the crank at its Governed Speed (value box storing an exact RPM, 20 to 1000: the panel has a row of exact speeds up to 256 and a row in steps of 5 above that, so it can govern an engine under a raised Create RPM limit, and older saves, which held the setting in steps of 5, are converted when they load; the lowest on an engine governs). A redstone signal on the block commands a share of that setting: none leaves it alone, 1 to 15 asks for that fraction (`Governor.commanded`, never below 20 RPM), so a circuit can set an engine's speed; the lowest commanded speed governs and goggles say when redstone has turned it down. `sim.Governor` is a proportional controller with droop (full rack at 10% below the setting) and a slow reset that integrates the droop away, frozen while the rack is saturated so a start-up or an overload leaves no overshoot. Its output is a rack position, 0 to 1, put in `CylinderModel.governor`: a compression engine is governed on fuel alone, a spark engine on its air (throttle opening 8% to 100%) with the throttle linkage trimming the fuel, because a charge that is too lean will not light. It is deliberately outside the rating: the dynamometer copies leave it at 1, so a governor holds speed with the torque in hand and takes none away. The analog output is the rack position (15 wide open), which reads as a load meter through a comparator; with the rack at 100% the load is more than the engine can hold at that speed. The block is deliberately not a signal source: a block that powered its neighbours would feed its own output back in through any dust beside it as a command. It also burns less fuel than a racing engine when nothing loads it (`GovernorTest`). Achievements: Steady as She Goes, Cruise Control, Speed Dial. |
+| Governor | A **Governor** touches a crankshaft block or head (like a battery) and holds the crank at its Governed Speed (value box storing an exact RPM, 20 to 1000: the panel has a row of exact speeds up to 256 and a row in steps of 5 above that, so it can govern an engine under a raised Create RPM limit; where Create's `maxRotationSpeed` is above 1000 the top follows it, in steps wider than 5 past 1280, and lowering the limit never rewrites a set speed, and older saves, which held the setting in steps of 5, are converted when they load; the lowest on an engine governs). A redstone signal on the block commands a share of that setting: none leaves it alone, 1 to 15 asks for that fraction (`Governor.commanded`, never below 20 RPM), so a circuit can set an engine's speed; the lowest commanded speed governs and goggles say when redstone has turned it down. `sim.Governor` is a proportional controller with droop (full rack at 10% below the setting) and a slow reset that integrates the droop away, frozen while the rack is saturated so a start-up or an overload leaves no overshoot. Its output is a rack position, 0 to 1, put in `CylinderModel.governor`: a compression engine is governed on fuel alone, a spark engine on its air (throttle opening 8% to 100%) with the throttle linkage trimming the fuel, because a charge that is too lean will not light. It is deliberately outside the rating: the dynamometer copies leave it at 1, so a governor holds speed with the torque in hand and takes none away. The analog output is the rack position (15 wide open), which reads as a load meter through a comparator; with the rack at 100% the load is more than the engine can hold at that speed. The block is deliberately not a signal source: a block that powered its neighbours would feed its own output back in through any dust beside it as a command. It also burns less fuel than a racing engine when nothing loads it (`GovernorTest`). Achievements: Steady as She Goes, Cruise Control, Speed Dial. |
 | Firing order tool | A **Timing Tool** (item) sets an engine's throws and cam lobes for the player. `engine.topology.FiringPlanner` (pure Java) takes each working cylinder's throw, bore offset and lobe and searches throw angles (15 degree steps) and the crank revolution each cylinder fires on by simulated annealing, minimising uneven spacing, then neighbours firing in a row, with a penalty for a cylinder sharing a lobe with another it fires at a different time. Four styles, changed by sneak-use: smooth (any angle), cross-plane (quarter turns), flat-plane (half turns) and cams only (throws left alone, lobes chosen exactly). It reports the firing order and spacing in the action bar, says when a layout cannot fire evenly (a 90 degree V12) or when a lobe is shared, and counts any cylinder it skipped. Achievements: Timing Light, Right on Time. |
+| Compression parts and rings | A cylinder's `compression` state (and a rotor housing's) is stock, high or low, scaling the compression ratio by `CylinderSpec.HIGH_COMPRESSION` or `LOW_COMPRESSION` through the `high_compression` and `low_compression` part effects. Compression pistons also set `forged_piston`. A high compression piston also adds drag at low speed (`CylinderModel.crankDragAt`, gone by `CylinderSpec.CRANK_DRAG_FADE_RPM`) and has less viscous friction. A low compression piston with no plug judges lighting at the stock piston's temperature (`CylinderModel.lightingHeat`). Rotors run too cool to pre-ignite, so the two compression rotors carry their boost trade directly (`rotorEarlyLoss`, `rotorBoostGain`). `rings` (0 to 3) is block state too, each ring `CylinderSpec.RING_GAIN` more heat from a burn. All travel in the `PrecisionParts` bits. |
+| Rotor variants | A rotor housing's `make` state is stock, lightweight or precision (`RotorMake`), never set beside a compression. The `lightweight_rotor` and `precision_rotor` part effects scale the chamber's inertia and drag. Every rotor but the stock one sets `CylinderModel.exhaustEnergy` to `CylinderSpec.ROTOR_EXHAUST_ENERGY`, which scales the heat turbos and heat exchangers read, not what warms the block (`PrecisionParts.fitRotor`). |
+| Polluted intake air | Off by default (`exhaust.pollutedIntake`). `EngineAmbient.readIntakeAir` reads the gas in front of every intake opening (`PollutionCompat.gasAtMouth`, cached), `IntakeAir` turns it into a loss for each intake line, less behind an Air Filter (`PortNetwork.filtering`), and the mean scales the ambient density beside altitude. The Air Filter and the Intercooler share `IntakeCoreBlock`. The filter is always registered; its recipe and creative entry need the pollution mod. |
 | Precision parts | Four parts that each improve the crude cylinder in one way, and add up (`CylinderSpec.build`, `PrecisionParts`): a **Precision Cylinder** block (machined liner: 1.2x compression, 0.7x static and 0.8x viscous wall friction), a **Precision Cylinder Head** block (four valves: 1.5x valve flow, 0.8x ignition delay), a **Forged Piston** item (0.7x inertia, 0.8x and 0.7x friction) and a **Precision Injector** item (0.8x ignition delay, 0.7x burn time). The two items install into the same slots as the ordinary piston and injector: `PartInstallation.Slot` sets the slot's own property and a second grade property beside it, so everything that asks only whether a piston or injector is fitted is untouched. Recipes consume Create's Precision Mechanism (pistons and injectors come two to a craft) and need the crude part first. On a straight-12 on gasoline each part is worth 3 to 30 percent of peak power (the head most, as it helps at speed) and all four about 60 percent, before a turbo. Achievements: Tighter Tolerances, Four Valves a Cylinder, Forged in Fire, Common Rail, Blueprinted. |
 | Coupled crankshafts | Crank lines that Create's gearing holds at exactly the same speed are one engine. `EngineScanner` finds them by walking the kinetic connections out from the crank (`CrankCoupling`, which asks Create's `RotationPropagator`, by reflection, which blocks are connected and by what speed ratio, so cogwheels, gearboxes, chain drives, belts and bevels all couple, and so does an engine that is standing still). Any crank block at a ratio of exactly +1 or -1 within `maxCouplingWalk` kinetic blocks joins, up to `maxCoupledLines` lines. The lines are put in position order, and the first line's start is the primary: the only generator, with the other lines carrying rotation. Each line has a *sense*, +1 if the gearing turns it the way the first line turns and -1 if the other way, and a cylinder's top dead centre in the engine's frame is its sense times its own, so the simulation needs no knowledge of coupling at all: every cylinder of every line is on the one rotor by the usual formula. Drawing follows, a line being shown at the primary's angle times its sense (Create draws a shaft at time times speed, so no phase offset arises). The Timing Tool plans a reversed line as its mirror image, flipping the sign of both its bore offsets and its throw angles, and a starter turns the engine the way its line's sense gives. Batteries, oil pans, governors and starters touching any line belong to the engine; fuel and oil are one gallery. Goggles name the count. Achievements: In Step (four or more cylinders firing on coupled cranks), Hypercar Money (sixteen firing cylinders). |
 | Rotary engines | A **Rotor Housing** is a Wankel: a link of the crankshaft line (it extends `CrankshaftBlock`, so it carries rotation, sets its **eccentric angle** in a value box like a throw, and is found by the same line walk) that is also its own cylinder and its own head. Right-click it with an **Engine Rotor**, a Fuel Injector (or Precision Injector) and a Spark Plug; sneak-right-click removes them. It is plumbed like a head: an intake pipe or Air Intake on one side, an exhaust on another (`AirflowPort`, the scanner counts it as a head on the pipe networks), fuel and oil piped in on any side, shared along the crank like a head's (`GalleryMember`, the interface the head and the housing both implement). There is **no camshaft and no valve**: the ports are cut in the housing, so `CamProfile.ROTARY` times them from the chamber's own cycle angle. The rotor turns at a third of the shaft and a chamber goes through two volume cycles per rotor turn, so a chamber's four-stroke cycle is **1080 shaft degrees** and its cycle angle is 2/3 of the shaft's (`CylinderModel.rotary`, `ROTARY_SCALE`); its three chambers are 360 shaft degrees apart, so a rotor fires **once a shaft turn, as often as two pistons**. The scanner turns one housing into three `EngineLayout.Cylinder` entries (`chamber` 0 to 2; -1 is a piston), so everything downstream (controller, dynamometer, turbos, intake and exhaust networks, MAF sensors, governor, goggles) sees three chambers and needed no change; a housing with no rotor is one disabled entry that drags nothing. Because 720 is not a multiple of 1080, `EngineSimulation` keeps a second angle (`rotaryAngle`, wrapped at 1080) that the chambers are timed from, and a rebuilt engine takes it from the engine it replaces so the chambers' gas stays with the right face. `CylinderSpec.ROTARY` is a chamber 0.65 of an ordinary cylinder's swept volume (`displacement`, a new spec field: gas, work and shot size scale with it), with lower compression (9.5), ports that breathe better than valves (32 against 20, so it keeps its torque at speed where a piston chokes), a slow burn (0.09 s against 0.06) and more wall friction but little inertia. A chamber **never compression-ignites** (`ported` chambers skip autoignition), so the housing needs a spark plug (`CylinderFault.NO_PLUG`) and a battery like any spark engine. `RotorEngine` numbers, on gasoline at 200% metering and a MAF sensor: one rotor peaks at about 2.2 cylinders' worth of power and is flat to 224 RPM (`RotaryEngineTest`). A housing has no cam, so the Timing Tool skips it (set the eccentric angles by hand: 180 degrees for two rotors, 120 for three) and a camshaft's redstone fuel rack does not reach it (use a Governor). The casing is an ordinary block model (open frame, so the rotor shows); `RotorHousingVisual` and `EnginePartRenderers.RotorHousing` draw the eccentric and the rotor, whose centre rides the eccentric and which spins at a third of its angle (`EnginePoses.rotor`, drawn with an exaggerated eccentricity). Bang and exhaust smoke follow the drawn shaft (`RotorHousingBlockEntity.tickClient`). Recipes: brass sheets, a copper casing and a crank throw for the housing, brass sheets and iron for the rotor. Achievements: Going in Circles, Triangle Offense, Valve? What Valve? (`ROTARY_ENGINE`), Apex Predator (`ROTARY_REVS`), Two Triangles (`TWIN_ROTORS`). |
@@ -125,8 +128,8 @@ before relying on it.
   `IRotate` block) makes every engine within 64 blocks look again at once (`EngineTopology.gearingChanged`). Anything
   else that changes the gearing (a deployer, a piston, a redstone gearshift that reverses a coupled line) is found at the
   next rescan, at most five seconds later.
-- Pipes are arms around a core, with a fitting of their own picked by which sides are open: a plain coupling for a straight run, a cast elbow for a bend, a tee across the run for a branch, and the bulged node for anything else (`core_*` models, chosen in `CEBlocks.pipeBlockstate`). They are still boxes, not curved.
-  The block models are generated by `tools/generate_models.py`; edit it and rerun rather than the JSON or the sheets.
+- Pipes are arms around a core, with a fitting of their own picked by which sides are open: a plain coupling for a straight run, a cast elbow for a bend, a tee across the run for a branch, and the bulged node for anything else (`core_*` models, chosen in `CEBlockstates.pipeBlockstate`). They are still boxes, not curved.
+  The block models are generated by `tools/generate_models.py` from `tools/models/`; edit those and rerun rather than the JSON or the sheets.
   Animated parts (piston, rod, valve, crank, cam) keep the pivot and envelope the renderers expect, with detail inside it.
 - **Old saves lose their manifolds' connections.** Manifolds used to be stateless; one placed before pipes existed has no
   open ends until a wrench opens them.
@@ -185,7 +188,9 @@ mix, not a better piston engine.
   times (closed) a fixed turbine's back-pressure.
 - **Anti-lag** (a 0 to 3 setting beside the boost limit): while every cylinder on the turbine is off the throttle (fuel
   cut, rack shut, throttle closed or governed back) and the engine is turning, it draws `ANTI_LAG_FUEL` mB per second per
-  level from the fuel gallery and adds `ANTI_LAG_HEAT` per level to the turbine. The wastegate was already a boost limit
+  level from the fuel gallery and adds `ANTI_LAG_HEAT` per level to the turbine. Its flames show at the turbo's turbine end
+  and come out of the openings of that exhaust run as well, one at random each time (none from a covered or flooded one),
+  without extra sparks; the turbo is sent the openings' positions for it. The wastegate was already a boost limit
   dial plus a redstone dump.
 - **Bank Builder** (`BankBuilderItem`): use on a crank throw to place a cylinder and head, and fit pistons, rods and
   injectors from the player's inventory, on the clicked face of every throw: inline (that face), vee (and the face a
@@ -204,7 +209,7 @@ mix, not a better piston engine.
 ### Art (2026-11-08)
 
 The models stay simple boxes in Create's manner, built by `tools/generate_models.py`, and use Create's own casings and shafts.
-`tools/generate_textures.py` draws everything else, and its metals are built the way Create's are, from Create's colours: a dark
+`tools/generate_textures.py` draws everything else (the pistons' and rotor's own textures are in `tools/part_textures.py`), and its metals are built the way Create's are, from Create's colours: a dark
 outer rim, a bright inner rim lit along the top and left, and an inside of broad low-contrast strokes (diagonal on brass and
 copper, horizontal on iron and steel). Vanilla's copper, magma, lava, smooth stone and trapdoor are gone from the models, and water's
 textures from the fluids, which now have a thin and a thick greyscale set tinted in `CEFluids`. The advancement tab has its
@@ -216,7 +221,7 @@ circles or per-pixel noise, and do not posterise to a few colours.
 
 ### Config surface, a refining chain and exhaust heat (2026-10-31)
 
-- **Server config** (`CEConfig`, `[balance]` and `[features]`): `fuelConsumption`, `precisionBonus`, `boostStrength`,
+- **Server config** (`CEConfig`, then `[balance]` and `[features]`; regrouped by topic on 2026-11-29): `fuelConsumption`, `precisionBonus`, `boostStrength`,
   `rotaryPower`, `heatRecoveryOutput`, and switches for `forcedInduction`, `sparkFouling`, `oilDilution`,
   `rotaryEngines` and `heatRecovery`. The simulation is plain Java and never reads the spec (a unit test has no loaded
   config), so `CEConfig.onConfig` copies the values into `engine.sim.Tuning` on every load and reload and the sim reads
@@ -471,6 +476,13 @@ faces; and anything that needs doing regularly (an oil change) can be automated 
   beside it as an outside heat source.
 
 
+### Failure sounds (re-made 2026-11-27)
+
+The wear mode's failures and the dry piston's warning are synthesized by `tools/failure_sounds.py`. A recording of a breaking
+engine has no clean pitch: struck metal is many unrelated modes that die at once, weight is low noise, scraping is uneven
+stick-slip through a few broad resonances, a leak is fluttering noise, and no gap repeats. Held or sweeping tones, long rings
+and regular rattles are what made the first takes sound like a cartoon (`FailureSoundsTest` guards against the tones).
+
 ### Turbo and supercharger sounds, and torsional flex (2026-11-02)
 
 - **Sounds** (reworked 2026-11-26). Synthesized by `tools/generate_sounds.py` (which falls back to ffmpeg's libvorbis
@@ -503,7 +515,13 @@ faces; and anything that needs doing regularly (an oil change) can be automated 
 - **Torsional flex** (`engine.sim.Torsion`). The rating loses `0.025` per throw beyond eight on a crank line (it was 0.045 to at most 0.45 until 2026-11-02, when a V24 and V30
   were rated below a V16; now at most 0.35),
   and an engine with several lines loses the average of the lines' losses weighted by their throws, so a short line
-  does not hide a long one. Throws, not cylinders, are counted, so a vee or flat (two cylinders to a throw) puts a V12 at six
+  does not hide a long one. Each throw counts towards its line's eight by its `CrankType` (`CrankLines.weights`): a standard
+  one 1, so those lines are rated as before; a lightweight one 1.5, free up to 5; a heavy-duty one 0.5, free up to 16. The
+  types also scale a throw's inertia (0.5 and 2) and add friction torque to each cylinder on the throw (-0.015 and 0.015,
+  `CylinderModel.throwFriction`, set from the layout by `CrankLines.friction`). Each type is meant to be the best at
+  something, and `CrankNicheTest` rates whole engines to hold it: light on a short smooth engine and for revving, standard
+  on a line of six to eight, heavy on one or two cylinders at 64 RPM and on a line of twelve. A throw has no wear of its own
+  (the author dropped it on 2026-11-28). The two new blocks are registered in `CECrankBlocks`. Throws, not cylinders, are counted, so a vee or flat (two cylinders to a throw) puts a V12 at six
   throws and a V16 at eight, both free, where a straight twelve (12 throws) loses 10 percent and a straight sixteen 20; a V24 loses 10 and a V30 17.5.
   Two coupled straight eights lose nothing. It is applied to the rated torque and the dynamometer curve in
   `EngineController`, as roughness is, and never to the running engine; a rotor's eccentric counts as a throw. The controller
@@ -516,6 +534,26 @@ faces; and anything that needs doing regularly (an oil change) can be automated 
   say, which is the intent.
 
 
+**Rev response.** The Throttle already follows its signal every tick, so a slow answer is the mass on the crank. The
+author asked for faster revving as an option, leaving existing builds alone. `crankshaft.revResponse` divides the inertia
+the crank is stepped with (`EngineSimulation`, and the ripple it predicts); the inertia goggles show is unchanged. Gas
+work and friction are untouched, so the extra ripple, and the rating roughness takes for it, follow from the physics.
+
+**Finer settings (2026-11-28).** The author asked for as much as possible to be configurable. The new ones are all
+multipliers on a shipped figure, applied at the one place that figure is used, with a default of 1 so no existing build
+moves (`compat/behaviour.txt` records every default). The sim reads `engine/sim/Balance`, a second set of plain fields
+beside `Tuning`, each spelled as its config key; `CEBalanceConfig` defines them and copies them across, and their sweeps
+(`BalanceMatrixTest`, `BalanceGameTests`) are their own, because the older sweeps are at their time limits. Left fixed on
+purpose: tank and battery capacities (saved contents could overflow a smaller one), scan and format limits already under
+`[limits]`, per-part figures a datapack already owns, and thresholds that define states (temperature bands, mixture bands).
+
+**Settings grouped by topic (2026-11-29).** Author's call: the server file is sectioned by what a setting is about, not by
+whether it is a switch, a multiplier or a unit, and the comment at its top indexes it. The author approved moving shipped
+keys within 2.x, on condition of an automatic migration. The file keeps its name, so a pack's `defaultconfigs` and a world's
+own `serverconfig` copy are still found. `ModConfigSpecMixin` hands the file to `ConfigRegroup` before the game corrects it,
+the one moment the old values are still readable (correcting drops an unknown key and defaults the new one). Wrapping the
+spec instead was rejected: config screens look for a `ModConfigSpec`. The table of moves is `ConfigCarryOver.REGROUP`.
+
 ### Flight recorder and the engine note (2026-11-02)
 
 - **Black Box** (`content.blackbox`, `engine.FlightRecorder`). A block set against any block of an engine, as the dynamometer
@@ -526,7 +564,11 @@ faces; and anything that needs doing regularly (an oil change) can be automated 
   with no fuel injected is `NO_FUEL`, with the oil gone `DRY`, with a load above capacity `OVERLOAD`, else `UNKNOWN`; going
   overloaded is `OVERLOAD`. The tape is saved with the block (so it survives a restart) and boiled down to 40 columns every
   other second for the goggles, which draw speed, load (against what the engine could give) and warmth (against the 0.7 a
-  warm engine sits at) as rows of bars, a row of state shades, and the last few events, more when sneaking. Only the
+  warm engine sits at) as rows of bars, a row of state shades, and the last few events, more when sneaking. In the wear
+  mode it also shows the average wear rate (`engine.WearAverage`): what running added to the build's wear total
+  (`engine.sim.WearGain`: the total just after a wearing step less the total just before it, plus battery draw wear) in
+  the tape's seconds with the engine turning, in percent an hour. Repairs, parts swapped in or out and failures move the
+  total but not the rate. It is shown from ten such seconds. Only the
   boiled-down readout goes to clients. It records only while it touches an engine, and a gap is not marked. An advancement,
   Black Box Thinking, is awarded when a running, coasting or overloaded engine is logged stalling. It was built for the
   questions "why is it cold" and "why did it stall", which the simulation knows and the player could not see.
@@ -556,6 +598,11 @@ faces; and anything that needs doing regularly (an oil change) can be automated 
     seconds is replaced at once (`VoiceBudget.lost`), the room voice standing in meanwhile; a younger one, or one the sound
     engine declined, waits out the budget's two-second rest, so no engine starts more than one voice in that time. The
     sting keeps tenth-of-a-second reads. A read is now 1600 samples exactly, at the 32 kHz of the step 2 note.
+  - *The clock* (2026-11-29). A voice's age and rest, for notes, machine loops and the starter's whir, are counted in the
+    client's own ticks (`VoiceClock`). They were counted in the world's game time, which the server sets on the client
+    every second: with the server behind, or just after a resource reload had paused the game, a note that had played for
+    seconds counted as new, was made to rest, and stayed away long after. The client audit's pause, resume and reload
+    check failed on loaded machines for this reason. Test: `VoiceClockTest`.
   - *Looking ahead.* Speed and load are carried along their trend by the queue plus the synthesizer's own follow, about
     0.24 s (`EngineNoteDrive`, `NoteLookahead`): only after two moves the same way, at most 15% past the speed and 0.15
     past the load. A single step is not extrapolated.
@@ -593,13 +640,18 @@ faces; and anything that needs doing regularly (an oil change) can be automated 
     on average. `EngineNotePerfTest` measured 136 to 246 ns a sample against its 600, at 32,000 samples a second.
   - Tests: `EngineGrainTest`, and every earlier note test unchanged.
 - **One-shots in the note (sound plan step 3, 2026-11-26).**
-  - *Backfire and spit.* An engine with a note plays them in its own stream (`NoteBangs`): a big blow-down, its crack, the
-    flame and the sparks' fizz for a backfire, a darkening jet, a small blow-down and a fizz for a spit. They have a pipe
-    and a last stage of their own, so the note itself is sample for sample what it would be without them. One waits for the
-    engine's next firing, for at most a tenth of a second, and rings that outlet's pipe with its muffler. Which cylinder's
-    flame set it off is not followed: it goes out of whichever outlet fires next. The stream is made ahead of what is
-    seen, so it is heard up to about a quarter of a second after its flash. An engine without a note plays
-    `exhaust_pop` or `exhaust_spit` at once.
+  - *Backfire and spit.* An engine with a note plays them in its own stream (`NoteBangs`). A backfire is a big blow-down
+    that opens over 6 ms, a soft crack, dull burning gas (130 to 1100 Hz, down the pipe and straight from the mouth) and a
+    thud that drops from above the pipe's note to under it, then none, one or two weaker ones 55 to 155 ms apart. A spit is
+    a small blow-down and one soft breath that darkens from 2600 to 650 Hz. Neither clips, and little of either is above
+    3 kHz (retuned 2026-11-27: the author found them too sharp, wrong in character and late; the backfire had risen in
+    0.3 ms into hard clipping and over half the spit was above 2 kHz). They have a pipe and a last stage of their own, so
+    the note itself is sample for sample what it would be without them. One waits for the engine's next firing, for at most
+    a tenth of a second, and rings that outlet's pipe with its muffler. Which cylinder's flame set it off is not followed:
+    it goes out of whichever outlet fires next. The stream is made ahead of what is seen, so the bang is heard up to about
+    a quarter of a second after it is asked for, and its flame and sparks wait for it: the sound thread says on the bang's
+    cue (`NoteCue`) when it is heard, and `content.effects.HeldFlashes` shows them then, to within a tick, or after half a
+    second if the note was lost. An engine without a note plays `exhaust_pop` or `exhaust_spit` at once, with its flash.
   - *A stall's end.* When the wind-down ends, the note rocks its own crank to rest, three blow-downs and a sigh, as hard as
     that kind of stall fetches up (`EngineNoteGesture.Kind.slam`, `sigh`). `engine_settle` plays only if the note was lost
     part way through. A note started on the same tick as a catch comes in at once, not faded, and the note is now started
@@ -611,32 +663,22 @@ faces; and anything that needs doing regularly (an oil change) can be automated 
     against a capture from the game.
   - *Pitch.* A one-off strays at most 3% either way from its pitch (`content.effects.Pitches`). Pitches that tell you
     something (the take a catch or stall picks, how near a dry piston is to seizing) are as they were.
-  - Tests: `NoteBangsTest`, `SoundAssetsTest`.
-- **The world around the note (sound plan step 4, 2026-11-26).** It works on what a note's stream and the room voice play,
-  after everything else, so the synthesizer is as it was. Recorded sounds and loops are left to the game. In clear air
-  within 8 blocks and out of doors, the stream is sample for sample what it was.
+  - Tests: `NoteBangsTest`, `NoteBangShapeTest`, `HeldFlashesTest`, `SoundAssetsTest`.
+- **The air around the note (sound plan step 4, 2026-11-26; walls and rooms taken out 2026-11-27).** It works on what a
+  note's stream and the room voice play, after everything else, so the synthesizer is as it was. Recorded sounds and loops
+  are left to the game. Within 8 blocks the stream is sample for sample what it was.
   - *Air.* A two-pole low-pass (`NoteAir`), from 12 kHz just past 8 blocks down to 700 Hz at the note's 32-block reach,
-    on top of the synthesizer's own dulling with distance. It takes no level of its own.
-  - *Walls.* Once a second for each engine, one line from the camera to where the engine is heard
-    (`NoteSurroundings.walls`). The walls are the blocks' length of it that runs through full blocks, to the nearest whole
-    one, so a one-block wall at a slant is one and a clipped corner none. The last 1.5 blocks at the engine's end and half
-    a block at the listener's don't count. Leaves, anything smaller than a block and unloaded chunks let sound by. One,
-    two and three or more walls put the filter at 1400, 750 and 450 Hz and pass 0.7, 0.55 and 0.45 of the level; the
-    duller of the air's filter and the walls' is used. The change glides over about a quarter of a second. A blower's
-    whine carried in a note is muffled with it.
-  - *Room.* Once a second, 14 rays from the camera, 12 blocks long (`NoteSurroundings.room`). It is a room as far as most
-    of them hit something and so do the five that point up, steeply enough that a pit's walls don't count as its roof.
-    The reflection (`NoteEcho`) is two taps, the second 1.6 times as late and 0.6 as loud, low-passed at 3 kHz, with
-    nothing fed back. The first comes after the rays' mean there-and-back time (8 to 50 ms) at up to 0.3 of the engine's
-    level, and the whole is turned down by what they add, so indoors is no louder. Each stream has its own; a change of
-    delay cross-fades.
+    on top of the synthesizer's own dulling with distance. It takes no level of its own. The change glides over about a
+    quarter of a second.
+  - *Walls and rooms.* The mod does neither. It first counted the blocks in a line to each engine and added a short room
+    reflection indoors; the author had both removed, to leave them to mods made for it, such as Sound Physics Remastered.
+    How an engine's streamed note sounds under that mod has not been heard.
   - *Moving engines.* Nothing of this mod's. Sable already sets a velocity on every sound placed on a moving structure,
-    so the game's audio library shifts its pitch (`MovingSoundInstanceDelegate`); a second shift would double it. A
-    structure's own blocks are not seen as walls. The room voice is now placed by where its engines are in the world, not
-    by where their blocks are kept. None of this has been heard on a moving structure.
-  - *Cost.* Measured by `NoteSurroundingsTest`, which holds the filters under 60 ns a sample and a second's looking (six
-    engines and the room) under a millisecond.
-  - Tests: `NoteSurroundingsTest`.
+    so the game's audio library shifts its pitch (`MovingSoundInstanceDelegate`); a second shift would double it. The room
+    voice is placed by where its engines are in the world, not by where their blocks are kept. None of this has been heard
+    on a moving structure.
+  - *Cost.* `NoteAirTest` holds the filter under 60 ns a sample.
+  - Tests: `NoteAirTest`.
 - **Deep engines (2026-11-26).** The author found no build that rumbled as a V8 should; the nearest was a W24 on very long
   manifolds. A V8 was voiced as eight small cylinders (higher pipes and thumps, a brighter crack), and at idle each
   firing died before the next.
@@ -655,6 +697,149 @@ faces; and anything that needs doing regularly (an oil change) can be automated 
     lower than before. The sound bench has recorded it in game (step 5 of the sound plan); nobody has
     judged it by ear.
   - Tests: `EngineNoteDepthTest`, and every earlier note test unchanged.
+- **Kinds of engine (2026-11-27).** The author found engines too alike and the note fake or synthetic: every build was the
+  same pipe over the same thump. Two things were added, and nothing about timing or rhythm changed.
+  - *Rush of gas* (`NoteFlow`). Each firing sends noise (350 to 2600 Hz) down its outlet's pipe, opening over 2.5 ms and
+    falling to about a third in 9 to 22 ms by cylinder size, more under load. It is turned down as firings crowd.
+  - *Resonances* (`NoteTimbre`, `NoteBody`). What leaves the pipes goes through two band-passes that do not move with the
+    engine's speed, beside some of the sound as it was; the boom and the thump go round them. Where they sit, and how much
+    rush and thump there is, goes by the kind of engine: by how many firings it lists (1, 2, 3, 4, 5, 6, 8, 10, 12, 16 and
+    up), a burble for six or more firings whose banks fire unevenly (a crossplane V8), and a buzz for a rotary. A longer
+    mean run moves both down and a stub up; unequal runs lower and dull them; compression ignition lowers both and rushes
+    less. The table is in `NoteTimbre`.
+  - *Rotary.* A twin rotary fires as an even four does, so the server now says when every cylinder of an engine is a rotor
+    chamber (`EngineSound.rotary`, synced as `SoundRotary`, written only then; nothing saved changes).
+  - *Measured offline* at 420 RPM, in the bands that carry sound: a crossplane and a flat-plane V8 were 0.1 dB apart and
+    are about 7; an even four and a rotary went from 1.7 to about 6, a four and a six from 2.5 to about 5. A flat four on
+    unequal runs is still close to an inline four (about 2). Level is within about 3 dB of before, and most builds are
+    brighter above 1 kHz. Nobody has judged any of it by ear.
+  - Tests: `NoteTimbreTest`, `EngineSoundTest`, `RotaryGameTests.aRotaryEngineStartsAndRunsOnGasoline`.
+- **One continuous sound (2026-11-27).** The author found few of the kinds sounded good, the idling crossplane V8 best.
+  Against openly licensed recordings of idling engines from Wikimedia Commons (two crossplane V8s, a flat-plane V8, a
+  straight six, a flat four; used only to measure, none ship), the difference was the space between firings. A real
+  engine's level there fell about 4 to 13 dB; ours fell about 40 to 70 dB above 250 Hz, a click and a clean ring each time.
+  The crossplane V8 had the smallest fall and the least top, nearest the recordings.
+  - *The system* (`NoteSystem`), between the pipes and the resonances, so the kind of engine colours all of it. Four
+    all-pass chambers (4 to 17 ms) spread each pulse. A *roar*, uneven noise mostly 70 to 420 Hz, follows each pulse's
+    power, falls with the time between firings (12 to 200 ms), and never goes under a tenth of the usual power. Two
+    one-pole low-passes then take off the top. How much roar and where the top goes are in `NoteTimbre`.
+  - *Crack and knock* go through a low-pass near 2.6 kHz. *Casing* now filters at 640 Hz instead of 1350 Hz, because the
+    darker note had less top for it to take. A diesel's go through one near 1.4 kHz (`NoteRaps`).
+  - *Heard bare.* The author heard the roar at low speeds as bitcrushed: sparse noise wavering about 70 times a second.
+    Below 10 firings a second it is now at 0.35 of its strength, without its higher grain and nearly steady, coming in
+    fully by 50 a second; its strength also moves no faster than about 6 ms. The rush of gas is turned down likewise.
+  - *Variation.* Even a smooth engine at load now varies a fifth in strength from firing to firing and up to 0.7 ms in
+    time, so its harmonics are less needle-sharp.
+  - *Three kinds.* The author named the straight six, the crossplane V8 (far too quiet at speed) and the diesel six. The
+    six's resonances came down from 520 Hz to 340. A burble keeps its deep voice at idle and opens between 16 and 42
+    firings a second (`NoteOpening`, `NoteTimbre.opened`): the low resonance rises a little, the high one grows, and the
+    deepest bass (`NoteBody`), the boom, the thump and the tone are thinned. A diesel has a low body of its own near
+    155 Hz, more roar and more clatter, instead of only sitting lower. The six changed least: it still has more at 350 to 500 Hz than the recording, and darker, it
+    could not be told from a four.
+  - *Limits.* More roar than this hid the crack, the firing's timing and a muffled bank, which the note tests check.
+  - *Next round.* The author found the six and the V12 still a bit bright, the crossplane V8 still too bassy, and the
+    twin rotary like a diesel truck. The six's and the V12's resonances moved down, with lower top rolloffs and less roar:
+    each is about 7 dB weaker above 1 kHz at 1100 RPM. The V8 loses more bass as it revs; at 420 RPM it can change
+    little, because opened further there it can't be told from a flat-plane (`NoteTimbreTest`). Against two rotary
+    recordings from Wikimedia Commons (an RX-7 and an RX-8), the rotary was noise from 250 Hz to 2 kHz. It now has much
+    less roar and rush, resonances at 380 and 1700 Hz instead of 850 and 2100, and is about 7 dB weaker above 1 kHz. It
+    still has less than the recordings from 60 to 250 Hz: given that, it could not be told from a four.
+  - *Whistle.* The author then heard a high-middle whistle in the V12: at 1100 RPM one tone at 440 Hz, its fourth
+    firing harmonic on a pipe overtone with the resonance moved to 480 beside it, held about half the note's power. The
+    V12's resonances are now at 300 and 750 Hz with more heard dry. The tone is 5 dB weaker. Resonances that cut it
+    further left the V12 mostly bass and much quieter to the ear, or too like a four. Above 1 kHz it is now about 5 dB
+    weaker than before the round above.
+  - *Measured offline.* At the idles rendered, multi-cylinder engines fall about 10 to 25 dB between 250 Hz and 4 kHz,
+    a single and a twin more. The new stage costs 25 to 40 ns a sample by the run, about a quarter on top of
+    a note; the in-game sound bench and soak have not been run on it. The author judged offline renders round by round;
+    none of it has been heard in game.
+  - Tests: `NoteSystemTest`; the earlier note tests as they were, none changed.
+- **Revs heard as pitch (2026-11-27).** The author asked for revving to sound like revving, without sounding like one
+  recording sped up. Engines mostly turn at 256 RPM at the most, so a four fires about 9 times a second there and a V12
+  26: a rhythm, not a note. The pitch heard was that of the pipes and resonances, which stood still. Between idle and
+  256 RPM the spectrum of an offline render did not move at all.
+  - *The rise* (`NoteRev`). Pipes, booms, both resonances, the roar's band, the top rolloff and the thump move together,
+    4 semitones for each doubling of speed from 64 to 256 RPM (about 6.7 from 80), and, as the author then asked, 2 for
+    each doubling from 256 to 2048. Past 256 the boom and thump stay, as the engine's weight. Catches and stalls follow
+    it too.
+    Firing times, crack, knock, casing, mufflers and distance do not move. This supersedes the resonances standing still
+    in *Resonances* above.
+  - *Anchored at 256.* There the voice is exactly as tuned before. Anchored at idle instead, so that it only rose above
+    that tuning, seven of the earlier note tests failed (the V8's low share, casing and distance dulling, and kinds told
+    apart among them). So idles are now deeper.
+  - *Uneven banks past 256.* They open up with speed already (*One continuous sound*), a V8 until about 630 RPM, and
+    take up the rise past 256 only from there. Raised on top of the opening, or with the boom and thump rising past 256,
+    `NoteTimbreTest` could no longer tell kinds apart at 420 RPM (3.8 to 3.9 dB where 4 is asked).
+  - *Measured offline.* At 90 RPM the new voice lines up best 5.4 to 6.2 semitones under the old one for a four, a six
+    and a crossplane V8 (6 asked for); the match is loose, as what stays still is in it too, and the V12's was unclear.
+    At 256 RPM old and new line up unshifted. The slow single and four are mostly separate bangs, where the change is
+    harder to see on a spectrogram than on a six or V12. Held at 512 and 1024 RPM against the voice as tuned before, the
+    average frequency moved +0.4 and +4.0 semitones for the four, +6.2 and +4.1 for the six, +1.5 and +1.7 for the V12,
+    and -0.4 and +0.7 for the crossplane V8: it moves unevenly there, as the firings' own tones stand still and the
+    resonances pass over them. At 1024 the six has one tone at 308 Hz with 58% of its power (18% on its strongest
+    before), which may be heard as a whine. Nobody has judged it by ear, in a render or in game; the sound bench and
+    soak have not been run on it.
+  - Tests: `NoteRevTest`; the earlier note tests as they were, none changed.
+  - *Measured against the limit (2026-11-28).* The author asked for the rise to follow Create's speed limit and
+    `power.rpmScale`. It is now 4 semitones for each doubling from a quarter of the fastest the shaft may turn
+    (`OutputGearing.shaftLimit`) up to it, where the voice is as tuned, so 64 to 256 and 512 to 2048 are one rise. The
+    separate rise past 256, the uneven banks' late take-up and the boom and thump staying past 256 are gone. The author
+    also asked for a plainer rise: not done, as 5 semitones or more per doubling leaves a muffled slow four silent for
+    one 20 ms window (`NoteContinuityTest`). Not heard in game.
+- **Dense engines (2026-11-28).** The author found many cylinders at high revs, above all with `rpmScale`, one rough,
+  airy tone no louder than a modest engine, with a whistle. Offline renders: past about 30 firings a second the level
+  stayed near -10 dB, up to 70% of the sound was not periodic with the engine's cycle, and one firing harmonic on a
+  resonance could be 76% of it.
+  - *What changes* (`NoteDense`), from 36 firings a second, fully by 200. The random variation between firings (timing,
+    strength, which take of a sample) falls to 0.15 of itself and the roar to a quarter: at these rates they were hiss.
+    Each firing in the cycle is instead always up to 45% stronger or weaker, and a little late, the same every cycle, so
+    it growls. The resonances lose 65% of their gain (`NoteBody.flatten`), and the whole is 1 to 1.5 dB louder, more under
+    load. Under 36 firings a second the note renders as before, bit for bit.
+  - *The whistle* (`NoteWhistle`). Steadied, a harmonic that stuck out was no longer covered by hiss, and some speeds
+    whistled worse than before. Harmonics 2 to 8 from 290 Hz to 3 kHz are now followed by the crank angle, and what one
+    has beyond 0.12 of the sound's power is taken away. Strongest single tone from 512 to 2048 RPM in steps of 128,
+    before this change and now: 8 cylinders 37% and 24%, 12 35% and 19%, 16 76% and 19%, 24 44% and 17%.
+  - *Tried and heard as broken:* 6 dB more into the soft clip, and noise laid on each exhaust pulse for more edge. Both
+    sounded distorted or broken to the author. There is little room left under the clip, so dense engines are only a
+    little louder.
+  - *Cost:* a 24 at 2048 RPM went from about 200 to 300 ns a sample in a quick offline timing.
+  - *A four was airy too* (the author, the same day). The hiss now goes sooner than the rest begins, from 28 firings a
+    second and fully by 90 (a four at 2048 RPM fires 68): the random variation, a share of the roar, and 0.7 of the rush of
+    gas down the pipes. Uneven banks keep their rush, or a revving crossplane V8 turned mostly bass. The author picked
+    this from clips; with all the gas gone the top speed sounded low-passed. The harmonic trim went from 0.12 to 0.11.
+    Strongest tone now: 8 cylinders 28%, 12 19%, 16 19%, 24 16%. This supersedes the 36 and the figures above for it.
+  - *Left:* a single never fires often enough for any of this, and a V-twin barely does, so they are about as airy at
+    high revs as before.
+  - The author judged offline renders of the steadied note; the whistle trim was committed on their say after the clips
+    were sent. None of it has been heard in game, and the sound bench and soak have not been run on it. It changes how
+    existing builds sound: a release exception to record for 2.5.0, asked for by the author.
+  - Tests: `NoteDenseTest`; the earlier note tests as they were, none changed.
+- **Never choppy, never clipping (2026-11-28).** The author's rule; the audit, its targets and what is still open are in
+  [SOUND-FIT.md](SOUND-FIT.md).
+  - *The other strokes* (`NoteStrokes`): exhaust, intake and compression, tables over the cycle made from the firing
+    angles and kept while those stay the same (`NotePrepared`). Valve taps were in the audit's plan and are not built: the
+    author had had the valve sounds removed.
+  - *The bed* (`NoteBed`): gas round the pipe's note, a little rumble and two gear tones, with the strokes over it. Its
+    level hangs from the loudest moment of the last two cycles, it stands aside while a firing is loud, it dulls with
+    mufflers, casing and distance, and it is all there up to 9 firings a second and gone from 24.
+  - *Longer tails.* The roar may take up to 0.4 s to fall (was 0.2), and the thump and boom ring up to 1.6 times longer
+    under 8 firings a second. The pipes' ring is as it was.
+  - *One limiter, last* (`EngineRoomMix.limit`), in the synthesizer, the engine's own stream (now mixed in floats) and the
+    shared room. Recordings that play once are held under -1 dBFS true peak by `tools/sound_levels.py`.
+  - Tests: `NoteContinuityTest` (32 to 256 RPM), `SoundTruePeakTest`; the earlier note tests as they were, none changed.
+- **Cheaper to run (2026-11-29).** Savings that cost nothing audible, found by profiling the game among sixteen engines
+  and the synthesizer by itself; the figures are quick offline timings on a busy machine, so rough.
+  - *The game thread's update* (`NotePrepared`). Every audible engine's note was handed new figures each tick, and the
+    stroke tables were rebuilt from sines every time although the firings had not changed. They and each firing's weight
+    are now kept until the firings or outlets change. A 16 cylinder update went from about 300 to 0.5 microseconds.
+  - *Grains* (`GrainBus`) are added to the ring in straight runs, which the processor does several samples at a time.
+  - *The cycle's lock* is clamped with `min` and `max`: `Math.clamp` went the long way round for a note not yet turning.
+  - The three above leave every sample bit for bit as it was.
+  - *Curves from the table* (`NoteMath`): the limiter (`EngineRoomMix.limit`), the blowers' soft clip (`BoostWhine`) and
+    the whistle trim's sine and cosine (`NoteWhistle`) now read it, as the note's clip already did. This does move
+    samples, by at most about 0.06 of one 16 bit step (some 130 dB under the sound).
+  - *Result:* the note costs about 8 to 11% less a sample, and a blower's voice 16 to 18% less.
+  - Tests: `NotePreparedTest`, `NoteMathTest`; the earlier note tests as they were, none changed.
 - **Sounds on moving structures (2026-11-26).** Sable plays any sound that starts on a moving structure inside a wrapper
   of its own, so `SoundManager.isActive` says no to the instance this mod made. Every note, loop and starter whir there
   was taken for dropped and started again over itself, about every second or two, until the game had no sound channel
@@ -674,7 +859,7 @@ faces; and anything that needs doing regularly (an oil change) can be automated 
   middling outlet, spark, all precision) is the note as it was, for a summary that carries no sound
   (an older world). The server works the voice out as `engine.EngineSound` and syncs it in the summary (new keys `SoundOutlets`,
   `SoundPipes`, `SoundCompression`, `SoundPrecision`, `SoundEnclosure`, `SoundMuffles`, written only for an
-  engine that has them): `EngineController.computeSoundBase` gives each cylinder the outlet of its exhaust run (in the order cylinders meet
+  engine that has them): `EngineExhaust.computeSoundBase` gives each cylinder the outlet of its exhaust run (in the order cylinders meet
   them, a fifth run sharing the fourth outlet), each outlet the length of its run (`PortNetwork.run`, the blocks the gas
   goes through from a head to the nearest opening, averaged over the heads, through `EngineSound.pipeLength`: a lone opening
   is a stub, thirteen blocks a long run, by the logarithm of the blocks, so the first pipes move the pitch most; `pipeTone`
@@ -755,7 +940,7 @@ faces; and anything that needs doing regularly (an oil change) can be automated 
   neighbour (`EngineTopology.fluidMoved`). An engine in a dry pocket walled off from the water
   runs, intake and exhaust mouths included, because nothing is against it. That is the 1.0 ruling (the user's, 2026-11-13):
   an engine works wherever its own faces are dry (`anEngineInADryPocketKeepsRunning`).
-- **Blocks are wash-proof.** Every block is registered through `CEBlocks.part`, which adds `forceSolidOn()`:
+- **Blocks are wash-proof.** Every block is registered through `CEBlockstates.part`, which adds `forceSolidOn()`:
   crankshafts, cams and pipes have shapes too slight to count as solid, and flowing water used to break them and
   drop them as items. Found when the submerged GameTest's water took the crank journal out.
 - One advancement, That's Not Air, for cranking an engine that is underwater either way. GameTests:
@@ -766,10 +951,10 @@ faces; and anything that needs doing regularly (an oil change) can be automated 
   far past rich the mixture is, white while the block is below `Thermal.COLD_BELOW`, blue with oil dilution, a pale mist
   for unlit fuel, a darker thicker cloud for thirty ticks after catching. A rich engine working hard licks flame; unlit
   fuel into the pipe of a warm, otherwise firing engine pops three times in ten (`exhaust_pop`, on the bang volume: five takes,
-  each a crack, a blow-down down the note's own pipe, a soft rush of flame and the sparks fizzing after it, some with a
-  smaller pop or two, made by `tools/exhaust_pop_sounds.py`; an engine with a note plays its own, see "One-shots in the
+  each a blow-down down the note's own pipe with burning gas and a thud, some with a smaller pop or two, made by
+  `tools/exhaust_pop_sounds.py`; an engine with a note plays its own, see "One-shots in the
   note"). A charge boost lit early spits from the pipe with orange
-  flashes (`exhaust_spit`, on the mechanical volume: a hiss of burning gas, a small puff and a fizz, from the same file);
+  flashes (`exhaust_spit`, on the mechanical volume: a soft breath of burning gas and a small puff, from the same file);
   `preignition_knock` is only the wear mode's ping at a cylinder.
   Each firing leaves by one outlet picked at random and throws fewer puffs past four cylinders, so particles do not
   multiply with outlets or grow in step with cylinders.
@@ -777,14 +962,19 @@ faces; and anything that needs doing regularly (an oil change) can be automated 
   and fades, and is drawn from four white puffs made by `tools/generate_textures.py` in the manner of vanilla's
   campfire smoke (vanilla's own are grey, so they cannot be tinted white, and its small smoke set shrinks to a speck).
   The game's particle shader discards anything fainter than 0.1, so no look starts below about 0.25.
-  `exhaust_flame` is vanilla's flame, short-lived and aimed; `spark` is one bright pixel that falls and cools.
+  `exhaust_flame` and `spark` are drawn along their velocity (`StreakParticle`; the arithmetic is `FlameMotion`, pure
+  and unit-tested). A flame tongue is four frames of its own that cool from pale yellow to a sooty brown and break into
+  rags, drawn out into a jet while fast; a spark is a streak as long as it is fast, which bounces and skids off blocks,
+  goes out in water and flickers at the end. `ExhaustFire` composes them: a lick of flame is a glow at the mouth,
+  tongues at spread speeds and now and then an ember; a backfire is a flash, a cone of flame, three sparks
+  and a dirty puff. The photosensitive setting drops all of it. Gas puffs sway more as they age.
 - **Around the engine** (`EngineEffects`). A wisp of air drawn into an intake on each intake stroke; bubbles from any
   flooded mouth and off the wet faces of a submerged cylinder while the crank turns; rain boiling off a head above temperature 0.35, and a shimmer over a running one
   above 0.62 (so coolant shows); sparks off crank throws below 30 percent lubrication and off a starter's pinion; a
   burst of white air when a blow-off valve opens.
 - **Machinery sounds** (`EngineAmbience`, kept by the primary crank on the client; levels in `MechanicalNoise`, pure).
   `engine_catch` on CRANKING or STALLED to RUNNING and `engine_stall` on a turning engine reaching STALLED, each at most
-  once in three seconds; `bearing_squeal` (below 30 percent lubrication) as a `MachineLoopSound` loop; `metal_tick` at random for about twenty
+  once in three seconds; `bearing_squeal` (below 30 percent lubrication) as a `MachineLoopSound` loop (since 2.5.0 a grind with a short rough chirp each turn, not the held 2.45 kHz shriek it was); `metal_tick` at random for about twenty
   seconds after a warm engine stops, from a heat figure the client lets decay. All on the new `mechanicalVolume`
   setting. Recordings are synthesized by `tools/generate_sounds.py`, which can now write WAV previews (`--wav DIR`).
   The catch and the stall are synthesized by `tools/start_stall_sounds.py`: uneven firings of the note's grains down its
@@ -824,7 +1014,7 @@ faces; and anything that needs doing regularly (an oil change) can be automated 
   air, no cam, no fuel, no spark, no plug, no exhaust, no ignition, lean, rich, fouled) and rates the engine
   (`assess`): Healthy, Running rough or Failing, with the cause hitting most cylinders (ties to the more fundamental
   one), dry oil, uneven firing (the existing roughness loss, `ROUGH_LOSS` 5 percent) or a cold block. It is computed in
-  `EngineController.diagnose`, carried in `EngineSummary` and shown as one line and its cause under the engine state.
+  `EngineReadouts.diagnose`, carried in `EngineSummary` and shown as one line and its cause under the engine state.
   A cylinder's goggles add a "Why:" line for a misfire. A cylinder left out of the simulation for a missing part counts
   as one that is not firing. A stopped engine with a cause is Failing: it cannot run as it is.
 - **Dyno comparison.** `DynoBlockEntity` keeps the last whole curve it saw and, when the engine's curve starts being
@@ -911,6 +1101,9 @@ Variable-Drive Supercharger = Variable-Geometry Turbocharger.**
   Engine Oil, Used Oil, Coolant or Pilot Fuel. The signal is 0 for an empty tank and 1 to 15 as it fills, 15 only when
   full (`SumpBlockEntity.comparatorSignal`), refreshed every ten ticks, so a pump can top the oil up or an alarm can
   sound when it runs low. Advancement: Dipstick (`SUMP_METERED`, a comparator reading the pan of a running engine).
+- **A burn-off oil stays fresh (2026-11-28).** While all the oil an engine draws is a poor lubricant (plant oil), from a
+  head or a pan (`OilSupply.burnsOff`), its condition climbs back to new, a quarter a second, with no oil exchange. Engine
+  oil still ages and needs the exchange. Plant oil still lubricates at 0.6.
 - **Only engine oil wears into used oil (2026-11-17).** The oil exchange used to turn anything the oil tank accepted, plant
   oil and the `c:plantoil`-style tags included, into Used Oil, and the recycling recipes turn Used Oil into Engine Oil. That
   let a poor lubricant skip the slime or glycerin that engine oil costs (about 0.6 engine oil per plant oil, 0.75
@@ -964,7 +1157,7 @@ Variable-Drive Supercharger = Variable-Geometry Turbocharger.**
   `tools/derive_cog_casing.py`; they drop the shaft or cog when broken, as Create's do), and it covers cylinders and plain
   intake and exhaust manifolds (not throttles or sensors) with the same `encased` state as the shaft parts: a clad cylinder
   or pipe is a plain casing cube, closed to the piston and rod, and keeps its block entity and connections. Create's
-  cogwheel block entities stay Create's, so they look at neighbouring cogs while ticking and `StressGameTests` skips them in
+  cogwheel block entities stay Create's, so they look at neighbouring cogs while ticking and `StressWorldGameTests` skips them in
   the unloaded-chunk test. It **covers shaft parts**: use one on a crankshaft, crank throw, camshaft or cam lobe and the part gets an
   `encased` block state (`content.Encasing`). A cased part is the same block with the same block entity, so the engine
   scan, sim and visuals are untouched; only its render shape flips from the animated renderer to the block model
@@ -1046,8 +1239,8 @@ list of IDs are in each release's record (`docs/releases/`) and changelog (`docs
 
 ### Battery depth (2.0, 2026-11-19)
 
-The author's roadmap item "Battery depth": five additions to the battery, all for 2.0. A plain battery is still 200 sparks, drawn
-one per plug firing and refilled by an alternator; what changed is below. The numbers are in `BatteryChemistry` (no Minecraft types,
+The author's roadmap item "Battery depth": five additions to the battery, all for 2.0. A plain battery is still 40,000 FE, drawn
+200 per plug firing and refilled by an alternator; what changed is below. The numbers are in `BatteryChemistry` (no Minecraft types,
 `BatteryChemistryTest`); `BatteryBlockEntity`, `BatteryBank`, `BatteryIgnition` and `EngineController` apply them.
 
 - **Banks.** Batteries that touch are one bank (`BatteryBank`): capacity is the sum, charging and drawing are shared out in proportion
@@ -1062,16 +1255,16 @@ one per plug firing and refilled by an alternator; what changed is below. The nu
   heat source beside it (a blaze burner, heat exchanger or lit campfire, by Create's heat level: 0.4, 0.8, 1 of the cold taken off),
   looked at every two seconds. A cold battery keeps its charge but delivers at most half of its capacity when as cold as it gets, and
   gets it back when warmed. A cold engine (`Thermal.felt`, which a warming starter reduces) makes each spark cost up to twice as much.
-  `features.batteryCold` turns both off.
+  `electrical.batteryCold` turns both off.
 - **Cranking draw.** A starter turning a spark engine over (an engine with a working spark plug and a battery; compression engines are
-  not touched) takes 0.15 sparks a tick from the bank, up to twice that in a cold engine, falling in proportion once the bank is under
+  not touched) takes 30 FE a tick from the bank, up to twice that in a cold engine, falling in proportion once the bank is under
   10% and to nothing from an empty one. The starter's goggles say when the batteries are that low. **The roadmap also said a weak battery
   should crank slowly and give up partway; that part was built and dropped.** The starter is driven by a shaft, and a spark engine
   started from the flat battery it is placed with (an alternator on the crank line charges it by cranking) did not catch at a reduced
   cranking speed: seven existing GameTests failed (two gasoline engines, a rotary, two ethanol engines, the flooded plug and the drained battery),
   the rotary one still cranking at 50 RPM after five seconds. A starter that gave up at an empty bank would have left every such engine
   dead from the moment it was built. The draw falls with the bank for the same reason: a draw that did not would take all of the little an
-  alternator makes in the ticks its shaft is not overstressed, and the engine would never start. `features.crankingDraw` turns it off.
+  alternator makes in the ticks its shaft is not overstressed, and the engine would never start. `electrical.crankingDraw` turns it off.
 - **Comparator.** `getAnalogOutputSignal` on every battery reads its whole bank, 0 only when empty and 15 only when full. The battery
   tells its comparators when the reading changes (checked every half second). Output only: no redstone input.
 - **Gauge.** The goggles show the bank's charge and size, the rate it is gaining or losing and the time that gives, and the cold.
@@ -1081,15 +1274,15 @@ one per plug firing and refilled by an alternator; what changed is below. The nu
   The block entity's lamp-strip changes do not count as placing or removing it (`BatteryBlock.onPlace`/`onRemove` ignore a
   state change of the same block), which would otherwise rebuild the engine each time.
 - **Display Link.** Battery Charge reads the bank, not the single battery.
-- **Saved data.** `BatteryBlockEntity` gained `Cold` (read back clamped to 0 to 1); `Charge` is now clamped to 0 to 200 and a NaN
+- **Saved data.** `BatteryBlockEntity` gained `Cold` (read back clamped to 0 to 1); `Charge` (in sparks) is now clamped to 0 to 200 and a NaN
   reads as 0. The starter gained `BatteryWeak`. Nothing was removed or renamed.
 
 ### Battery tiers (moved to 2.2, 2026-11-23)
 
-**No tier block ships in 2.1.** The Dry Cell (100 sparks, the cold does not touch it) and the Large Battery (800 sparks, three quarters lost to the cold)
+**No tier block ships in 2.1.** The Dry Cell (20,000 FE, the cold does not touch it) and the Large Battery (160,000 FE, three quarters lost to the cold)
 were built and then moved to 2.2 (author, 2026-11-23); the Electric Motor that was to be their consumer was dropped the same day. What stays in the tree is the
 machinery, with one tier: `BatteryTier` (no Minecraft types, `BatteryTierTest`) holds `PLAIN` only, `BatteryBlock` takes a tier, and `BatteryBlockEntity`
-reads its capacity and cold loss from its block. The plain battery is exactly what it was (200 sparks, half lost to the cold; `BatteryTierTest` pins it),
+reads its capacity and cold loss from its block. The plain battery is exactly what it was (40,000 FE, half lost to the cold; `BatteryTierTest` pins it),
 so no existing engine or world changes. The removed blocks' files are saved in `../create-engines-deferred/` (`dry-cell`, `large-battery`).
 
 What the tiers did, for when they return:
@@ -1117,7 +1310,7 @@ dial is `charge_rate`. Nothing was removed or renamed.
 
 From the roadmap's "Part depth (2.0)": the items that needed no new block and no author call. Each is listed with what was checked first.
 
-- **Alternator readout (item 2).** The goggles say how fast it is putting charge into batteries (`goggles.alternator.rate`, sparks a second, a one-second
+- **Alternator readout (item 2).** The goggles say how fast it is putting charge into batteries (`goggles.alternator.rate`, FE a tick, a one-second
   smoothing of what `BatteryBank.fill` actually took) and what share of the engine's rated torque its stress takes (`goggles.alternator.share`:
   its 2 SU a RPM over the crankshaft's `publishedCapacity`, shown only while it is charging or supplying). Information only: nothing it does changed.
 - **Several alternators (item 3).** Checked first: they already add up, each filling the bank in proportion to the room and each putting its own 2 SU a RPM on
@@ -1178,7 +1371,7 @@ sounds untouched, records muffled, worn like Create's goggles). **Heard by no on
 streamed sound clicks when the filter goes on mid-sound is still to be listened for.**
 
 - **The item.** `HeadphonesItem` (`create_engines:headphones`, stack of one) is `Equipable` for the head slot, so using it puts it on (and it can be swapped
-  in the inventory like a helmet). The model is `block/headphones/item`, drawn in `tools/generate_models.py` `headphones()` to sit on the 10-pixel head the
+  in the inventory like a helmet). The model is `block/headphones/item`, drawn in `tools/models/precision.py` `headphones()` to sit on the 10-pixel head the
   game draws a head-slot item at (a steel band over the crown, a padded cup over each ear, a brass plate and a red lamp on the left cup), with a `head`
   display transform and the usual inventory, ground and hand ones. It uses the mod's own metal textures and vanilla grey wool: no new texture file.
   Recipe: 3 iron sheets, 2 brass sheets and 2 wool (any colour), `data/create_engines/recipe/headphones.json`. Not balanced against anything.
@@ -1234,7 +1427,7 @@ Four things the author asked for after looking at the tree in game.
   and the lid ring stays, so each cell of a stack still reads as a cell. The hold-down straps are only on a side that is not joined. The body is
   cut round the band and the lid (three lengths) so no face of one lies in the plane of a face of another. The lamp strip is a separate model per
   side (`block_dark_<side>`, `block_gauge_<stage>_<side>`), laid over the shell by the blockstate only on a side that is not joined, so a
-  wall of batteries has its lamps on the outer faces only. The blockstate is `CEBlocks.batteryBlockstate`, a multipart of the 32 shells and the
+  wall of batteries has its lamps on the outer faces only. The blockstate is `CEBlockstates.batteryBlockstate`, a multipart of the 32 shells and the
   lamp pieces. **Blueprints do not record the joins or the lamp strip** (`BatteryBlock.isOnlyForLooks`): they depend on what stands next to a
   battery, which a blueprint does not carry, and a recorded join would make an engine built beside another battery a different build.
 - **The purple on the dark lamps.** The dark lamp cells named a texture (`#dark`) that the model never defined, so they drew the purple and
@@ -1249,6 +1442,38 @@ Four things the author asked for after looking at the tree in game.
   saved before has none and is upright, and a value out of range is read in range). A wrench on any frame of a joined sheet turns the drawing of
   the sheet's source frame (`FramedBlueprintBlockEntity.sheetSource`). A frame with nothing to show is wrenched as it always was. Taking the
   blueprint out sets the turn back to upright, and it is not part of the blueprint item.
+
+### Doppler and the close-range rumble (2.5, 2026-11-29)
+
+Both asked for by the author on 2026-11-29 from a list of new ideas; the rumble "very subtle". Client only, no rating or saved key.
+
+- **Doppler** (`NoteDoppler`, plain Java). Each tick a voice reads the distance between the listener (the camera's entity, at its
+  eyes) and its source, both where they really are in the world (`SableCompat.worldPosition`). The rate that distance changes,
+  smoothed (a quarter of the way to each reading), gives the shift: the speed of sound (343 blocks a second) over itself plus the
+  parting speed. Under 3 blocks a second nothing moves (a walk, a jittery position); a step of more than 8 blocks in a tick is a
+  teleport and reads as no motion; the shift is at most a fifth either way and moves at most 0.03 a tick. Going by the distance
+  and not by velocities means a player riding the craft whose engine it is hears no shift, whatever Sable does to their position.
+  Sable already gives the sounds it carries an OpenAL velocity, but with a speed of sound of 1800 and a Doppler factor of 0.4 (read
+  from its `MovingSoundInstanceDelegate`), so a pass at 50 blocks a second moves them about 1 percent; ours comes on top.
+- **Where it applies.** The engine note's sound instance plays at the shift, so its bangs and the blowers it carries shift with
+  it; `MachineLoopSound` multiplies its loops' pitch by their own. The shared room voice mixes several engines and is not shifted,
+  nor are one-off sounds. The note is measured from its crankshaft, which stays put, not from the middle of its exhaust openings,
+  which moves as they report.
+- **Keeping the note in time.** Played at 1.2 the stream is read a fifth faster, and the note's clock (`EngineNoteClock`) would put
+  each sample late, and its lock would pull the firings back to the engine's own rate. So the clock counts the stretch (exactly 0 for
+  a voice never shifted, so unshifted notes aim exactly as before), the queue ahead is shortened by the pitch, and the synth aims its
+  cycle at where the cam was `NoteDoppler.lag()` seconds before the sample is heard. The lag grows by one minus the pitch each second,
+  which is the change in the sound's travel time, and leaks back to none over about three seconds (at most 0.3 seconds either way),
+  so a standing engine is heard in time with its flames as before.
+- **Rumble** (`EngineRumble`, plain Java; `client.CameraRumble` draws it, reached through `RumbleReports`, which the client fills in
+  at start, so common code names no client class). Each crankshaft says each client tick how near the player is, so a
+  long engine is felt along its whole length; the primary brings the summary. Strength is nearness (full within 1.5 blocks, none
+  from 6) times size (none at two cylinders, full at twelve) times slowness (full to 250 RPM, none from 1000) times load (0.35 to 1),
+  roughness (0.75 to 1) and kind (a spark engine 0.6 of a diesel), only while burning. The strongest engine counts, not the sum.
+  It settles a seventh of the way each tick, is scaled by Distortion Effects, and rolls the view by at most 0.12 degrees (two sines,
+  7.3 and 11.7 Hz) with a pitch nod of 0.4 of that, added in `ViewportEvent.ComputeCameraAngles`; the crosshair does not move enough
+  to matter. Off with `effects.cameraRumble`.
+- **Not done:** neither has been heard or seen in game, and the figures above are first guesses for the author to tune.
 
 ## 1. The one idea everything hangs on
 
@@ -1524,9 +1749,10 @@ record per-cycle stats: work per cylinder, fired/misfire reason, peak p, ω_min/
 Cost: about 20 sub-steps × 12 cylinders × a few dozen flops is negligible. Energy-based integration stays stable at
 large crank-angle steps and handles stalling mid-tick naturally.
 
-**RPM scale.** `balance.rpmScale` is applied only where the engine meets its shaft (`OutputGearing`, `EngineController`):
+**RPM scale.** `power.rpmScale` is applied only where the engine meets its shaft (`OutputGearing`, `EngineController`):
 published speed ×scale, SU per RPM ÷scale, shaft speeds read back ÷scale, and a supercharger on the engine's network has
-its stress per RPM ÷scale. `engine/sim` never sees it, so saved motion and the behaviour guards are unaffected.
+its stress per RPM ÷scale. So has an alternator of the engine on that network, and it makes charge and Forge Energy from
+its shaft speed ÷scale (saved as `Gearing`, so a loaded world feels no unscaled stress first). `engine/sim` never sees it, so saved motion and the behaviour guards are unaffected.
 
 **Running above Create's default 256 RPM limit.** The limit is a server setting (`kinetics.maxRotationSpeed` in
 `create-server.toml`), and we recommend raising it: nothing in the mod assumes 256. The simulation is kept cheap so that
@@ -1579,9 +1805,11 @@ uses about 1 bucket per hour.
 
 ### 5.5 Intake and exhaust networks (M1 fidelity)
 
-Each port network has openings (Air Intake or Exhaust Outlet) and member cylinders. M1 flow rule: a port's effective
-flow coefficient = `base × min(1, openings·capacity / cylinders)`, or 0 if there is no unobstructed opening. That plugs
-straight into R3. Manifold pressure dynamics (needed for forced induction and turbos) come later. The port network is
+Each port network has openings (Air Intake or Exhaust Outlet) and member cylinders. A port's effective flow
+coefficient is `base × engine.sim.PortFlow.factor(openings, heads)`, the same for intake and exhaust: `1 - e^(-18.4 r)` for
+`r` openings per head, an opening that touches another counting half, and 0 with no unobstructed opening. So one opening for
+four heads is nearly all of it (until 2.5 the constant was 2.3, which wanted a mouth on every head). That plugs straight
+into R3. Manifold pressure dynamics (needed for forced induction and turbos) come later. The port network is
 already the object that will hold that state.
 
 Considered and rejected: using Create fluid pipes for air and exhaust. Air isn't a Create fluid, and we only need

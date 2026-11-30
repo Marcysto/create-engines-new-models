@@ -83,6 +83,14 @@ class BehaviourBaselineTest {
 			}
 		}
 
+		for (Field field : Balance.class.getFields()) {
+			try {
+				out.put("balance:" + field.getName(), String.valueOf(field.get(null)));
+			} catch (IllegalAccessException e) {
+				throw new IllegalStateException(e);
+			}
+		}
+
 		Map<String, FuelSpec> fuels = new TreeMap<>();
 		for (Field field : FuelSpec.class.getFields()) {
 			if (Modifier.isStatic(field.getModifiers()) && field.getType() == FuelSpec.class) {

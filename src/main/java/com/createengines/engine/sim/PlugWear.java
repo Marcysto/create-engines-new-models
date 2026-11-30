@@ -29,7 +29,7 @@ public final class PlugWear {
 		if (!Double.isFinite(dt))
 			return 0;
 		double soot = Double.isFinite(fouling) ? Math.clamp(fouling, 0, 1) : 0;
-		return Math.min(1, Math.max(0, dt) / LIFE * Wear.speedFactor(rpm) * (coiled ? COIL_FACTOR : 1) * (1 + (FOULING_FACTOR - 1) * soot));
+		return Math.min(1, Math.max(0, dt) / LIFE * Wear.speedFactor(rpm) * (coiled ? COIL_FACTOR : 1) * (1 + (FOULING_FACTOR - 1) * soot) * Balance.plugWear);
 	}
 
 	/** The share of sparks a plug this worn misses: nothing until {@link #MISFIRE_FROM}, then rising with the square. */

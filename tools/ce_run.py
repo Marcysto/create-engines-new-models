@@ -47,7 +47,8 @@ GATE = ['smoke', 'check', 'runGameTestServerPollution', 'runGameTestServerSable'
 RERUN = re.compile(r'^(test|pitest|runSmokeAudit\w*|runGameTestServer\w*)$')
 GAMETEST_DIRS = {'runGameTestServer': 'run/gametest', 'smoke': 'run/gametest',
                  'runGameTestServerPollution': 'run/gametest-pollution', 'runGameTestServerSable': 'run/gametest-sable',
-                 'runGameTestServerTfmg': 'run/gametest-tfmg', 'runGameTestServerEnergy': 'run/gametest-energy'}
+                 'runGameTestServerTfmg': 'run/gametest-tfmg', 'runGameTestServerPetrochem': 'run/gametest-petrochem',
+                 'runGameTestServerEnergy': 'run/gametest-energy', 'runGameTestServerPocket': 'run/gametest-pocket'}
 
 
 def clip(text, width=300):
@@ -73,7 +74,8 @@ def sync_copy(name):
     os.makedirs(dest, exist_ok=True)
     open(os.path.join(dest, MARKER), 'w').close()
     r = subprocess.run(['robocopy', REPO, dest, '/MIR', '/XD', 'run', 'build', '.gradle', '.git', '__pycache__',
-                        '/XF', MARKER, '/NFL', '/NDL', '/NJH', '/NJS', '/NP'], capture_output=True, text=True)
+                        # In a worktree .git is a file: copied, it would make the copy act as that worktree
+                        '/XF', MARKER, '.git', '/NFL', '/NDL', '/NJH', '/NJS', '/NP'], capture_output=True, text=True)
     if r.returncode >= 8:  # robocopy: 0-7 are success
         sys.exit(f'robocopy failed ({r.returncode}):\n{r.stdout[-2000:]}')
     # Items pile up in a reused GameTest world until a later run runs out of memory, and a failed config sweep leaves

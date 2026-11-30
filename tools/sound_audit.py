@@ -13,8 +13,7 @@ that no firing explains; volume or pitch moving in 50 ms stairs; how long after 
 loudness against a furnace, a minecart and a Mechanical Press heard from the same spot; the room of sixteen against one of
 its engines; how alike one firing sounds to the next; how long newly made audio waits in a stream's queue, which is how
 late a change of throttle is heard (worked out from the log, not heard); what making the
-sound costs the sound thread and looking round the world costs the game thread; how walls, a room and a moving structure
-change what is heard; and whether one engine ever plays two notes at once.
+sound costs the sound thread; how a moving structure changes what is heard; and whether one engine ever plays two notes at once.
 
 Lag is measured against a clap the game plays through its own sound, so 0 ms means "as late as any sound the game plays at
 once". It is not the delay to the ear. The audit finds faults; the author's listening is still what signs off.
@@ -35,13 +34,11 @@ NOTE_RATE = 32000
 TICK_HZ = 20
 # An engine is meant to be heard through these phases, all from the listening distance
 # The scenes that move one idling engine's surroundings and nothing else, each phase held against the scene's first
-PLACE_SCENES = {"walls": ("open", "wall1", "wall2", "wall3", "open_again"),
-                "indoors": ("outdoors", "indoors", "outdoors_again"),
-                "moving": ("held", "leave", "pass", "pass_back")}
+PLACE_SCENES = {"moving": ("held", "leave", "pass", "pass_back")}
 RUNNING_PHASES = ("alone", "crowd_early", "crowd_waiting", "crowd_settled", "pace", "stay", "idle", "sweep", "settle", "load_approach", "load_on", "load_off", "restarted", "one", "sixteen",
                   *(phase for phases in PLACE_SCENES.values() for phase in phases))
-# The roadmap's budget for the sound thread, as a share of one core
-CPU_LIMIT_SHARE = 0.02
+# The roadmap's budget for the sound thread, as a share of one core: 2% until 2.5, raised by the author (docs/ROADMAP-3.0.md)
+CPU_LIMIT_SHARE = 0.04
 # Two notes of one engine for longer than this are stacked copies, not one handing over to the next
 STACKED_SECONDS = 1.0
 ROOM_LIMIT_DB = 6.0
@@ -125,6 +122,25 @@ def silent_gaps(mono, shortest):
         return [(0.0, len(mono) / RATE)] if float(np.percentile(levels, 99)) < 10 ** (-65 / 20) else None
     floor = max(float(np.median(levels)) * 0.01, 10 ** (-75 / 20))
     return [(a * 0.005, (b - a) * 0.005) for a, b in runs(levels < floor) if (b - a) * 0.005 >= shortest]
+
+
+def continuity(mono):
+    """(fall in dB, share of quiet time) as docs/SOUND-FIT.md defines them: the spread of a 20 ms loudness envelope above
+    30 Hz (95th less 5th percentile), and the share of time more than 25 dB under the loud parts."""
+    if len(mono) < RATE // 10:
+        return None
+    heard = signal.sosfilt(signal.butter(2, 30, btype="highpass", fs=RATE, output="sos"), mono)
+    size, hop = RATE // 50, RATE // 200
+    power = np.concatenate([[0], np.cumsum(heard ** 2)])
+    starts = np.arange(0, len(heard) - size, hop)
+    level = 10 * np.log10((power[starts + size] - power[starts]) / size + 1e-14)
+    loud, low = np.percentile(level, [95, 5])
+    return float(loud - low), float(np.mean(level < loud - 25))
+
+
+def rail_samples(audio):
+    """Samples at the 16-bit limit, in either ear."""
+    return int(np.sum(np.abs(audio) >= 32767 / 32768))
 
 
 def padded_holes(mono):
@@ -271,7 +287,7 @@ def alikeness(mono, onsets):
 
 
 def brightness(mono):
-    """The middle of the sound's spectrum in Hz (the power-weighted mean frequency, above 20 Hz): what a wall or the air
+    """The middle of the sound's spectrum in Hz (the power-weighted mean frequency, above 20 Hz): what the air
     takes the top off. None for silence."""
     if len(mono) < RATE // 2:
         return None
@@ -281,17 +297,15 @@ def brightness(mono):
     return float((frequencies[kept] * power[kept]).sum() / total) if total > 1e-14 else None
 
 
-def cost(renders, looks, seconds):
-    """What a stretch's sound cost, from the log's [(samples, nanos)] of audio made and [nanos] of looking round the world:
-    shares of one core over ``seconds``, and the slowest single piece of each. Clock time, so a thread the machine set
+def cost(renders, seconds):
+    """What a stretch's sound cost, from the log's [(samples, nanos)] of audio made: its share of one core over
+    ``seconds``, and the slowest single piece. Clock time, so a thread the machine set
     aside half way through counts in full."""
     if not renders or seconds <= 0:
         return None
     samples, spent = sum(n for n, _ in renders), sum(ns for _, ns in renders)
     return {"sound_core_share": spent / 1e9 / seconds, "ns_per_sample": spent / max(samples, 1),
-            "worst_read_ms": max(ns for _, ns in renders) / 1e6,
-            "looks": len(looks), "look_core_share": sum(looks) / 1e9 / seconds,
-            "worst_look_ms": max(looks) / 1e6 if looks else None}
+            "worst_read_ms": max(ns for _, ns in renders) / 1e6}
 
 
 def stacked_seconds(levels):
@@ -491,7 +505,7 @@ def analyse_phase(run, phase, start, end, heard_after):
     result = {"seconds": rounded((end - start) / 1000), "lufs": rounded(integrated_lufs(stereo)),
               "momentary": rounded(momentary_lufs(stereo)),
               "peak_db": rounded(db(np.abs(mono).max())) if len(mono) else None,
-              "brightness_hz": rounded(brightness(mono), 0)}
+              "brightness_hz": rounded(brightness(mono), 0), "rail_samples": rail_samples(stereo)}
     states = run.between("state", start, end)
     if states:
         result["rpm"] = [rounded(min(s["rpm"] for s in states)), rounded(max(s["rpm"] for s in states))]
@@ -513,6 +527,9 @@ def analyse_phase(run, phase, start, end, heard_after):
     result["clicks"] = [rounded(t, 3) for t in clicks(mono, [f + heard_after for f in firings], after=0.07, before=0.05)]
     result["stairs_heard"] = [rounded(t, 2) for t in audio_stairs(mono)]
     if phase in RUNNING_PHASES:
+        held = continuity(mono)
+        if held:
+            result["fall_db"], result["quiet_share"] = rounded(held[0]), rounded(held[1], 3)
         shortest = max(0.06, 1.5 * typical) if typical else 0.06
         gaps = silent_gaps(mono, shortest)
         if gaps is None:
@@ -569,8 +586,7 @@ def analyse(run):
             total["worst_db"] = rounded(max(total["worst_db"], loud))
             total["worst_semitones"] = rounded(max(total["worst_semitones"], pitch), 2)
         entry["level_steps"] = steps
-        spent = cost([(e["n"], e["ns"]) for e in run.between("render", start, end)],
-                     [e["ns"] for e in run.between("look", start, end)], (end - start) / 1000)
+        spent = cost([(e["n"], e["ns"]) for e in run.between("render", start, end)], (end - start) / 1000)
         entry["cost"] = None if spent is None else {k: None if v is None else round(float(v), 5) for k, v in spent.items()}
         entry["notes_stacked_s"] = rounded(stacked_seconds(
             [(e["t"], e["id"]) for e in run.between("level", start, end) if e["voice"] == "note"]))
@@ -661,13 +677,12 @@ def cost_lines(report):
     lines = ["", "## What the sound costs", "",
              f"The sound thread's budget is {100 * CPU_LIMIT_SHARE:.0f}% of one core. Averaged over each whole scene, by the "
              "clock, so time the thread was set aside counts too. The note streams and the room voice only: the game's own "
-             "mixing is not in it. `Looking` is the game thread feeling for walls and rooms.", "",
-             "| Scene | Sound thread | ns a sample | Slowest read ms | Looking | Slowest look ms |", "|---|---|---|---|---|---|"]
+             "mixing is not in it.", "",
+             "| Scene | Sound thread | ns a sample | Slowest read ms |", "|---|---|---|---|"]
     for name, c in spent.items():
         over = " **over**" if c["sound_core_share"] > CPU_LIMIT_SHARE else ""
-        worst = "–" if c["worst_look_ms"] is None else f"{c['worst_look_ms']:.3f}"
         lines.append(f"| {name} | {100 * c['sound_core_share']:.2f}%{over} | {c['ns_per_sample']:.0f} | "
-                     f"{c['worst_read_ms']:.2f} | {100 * c['look_core_share']:.3f}% | {worst} |")
+                     f"{c['worst_read_ms']:.2f} |")
     return lines
 
 
@@ -686,6 +701,21 @@ def place_lines(report):
                 change = None if p["lufs"] is None or first["lufs"] is None else rounded(p["lufs"] - first["lufs"])
                 lines.append(f"| {phase} | {shown(p['lufs'])} | {shown(change)} | {shown(p.get('brightness_hz'))} |")
     return lines
+
+
+def continuity_lines(report):
+    rows = []
+    for name, entry in report["scenes"].items():
+        for phase, p in entry["phases"].items():
+            if name != "reference" and (p.get("rail_samples") or "fall_db" in p):
+                rows.append(f"| {name} | {phase} | {shown(p.get('fall_db'))} | {shown(p.get('quiet_share'))} | "
+                            f"{p.get('rail_samples', 0)} |")
+    if not rows:
+        return []
+    return ["", "## Continuity and clipping", "",
+            "Targets (docs/SOUND-FIT.md): fall at most 20 dB from 5 firings a second and 25 dB under that, no quiet time, and no "
+            "sample at the 16-bit limit. Taken from the speakers, so everything the game plays is in it.", "",
+            "| Scene | Phase | Fall dB | Quiet share | Samples at the limit |", "|---|---|---|---|---|"] + rows
 
 
 def markdown(report, old=None):
@@ -733,7 +763,7 @@ def markdown(report, old=None):
                   f"{shown(soak.get('stayed_db'))} dB. Closest any second came to being played again: "
                   f"{shown(soak.get('exact_repeat'))} (limit {REPEAT_LIMIT}). Against the loudest of the game's other sounds, "
                   f"each from 6 blocks: {shown(soak.get('over_loudest_other_db'))} dB."]
-    lines += wait_lines(report) + cost_lines(report) + place_lines(report)
+    lines += continuity_lines(report) + wait_lines(report) + cost_lines(report) + place_lines(report)
     lines += ["", "## Each phase", ""]
     for name, entry in report["scenes"].items():
         if name == "reference":
@@ -823,6 +853,13 @@ def self_test():
     assert abs(integrated_lufs(np.stack([tone * 2, 0 * tone], axis=1)) - -3.01) < 0.1, "loudness of a full scale 997 Hz sine"
     assert integrated_lufs(np.zeros(RATE)) is None
 
+    steady_noise = np.random.default_rng(9).standard_normal(4 * RATE) * 0.1
+    fall, quiet = continuity(steady_noise)
+    assert fall < 3 and quiet == 0, (fall, quiet)
+    fall, quiet = continuity(thumps(9, times))
+    assert fall > 25 and quiet > 0.3, (fall, quiet)
+    assert rail_samples(np.array([[1.0, 0.0], [-1.0, 0.5]])) == 2
+
     assert silent_gaps(clean, 0.06) == [], "no gap in clean sound"
     sparse = thumps(9, times) - 0.01 * np.sin(2 * np.pi * 55 * np.arange(9 * RATE) / RATE)
     assert silent_gaps(sparse, 0.06) is None, "quiet between a slow engine's firings is not judged"
@@ -898,10 +935,10 @@ def self_test():
     assert brightness(dull) < 0.2 * brightness(noise), "less top is less bright"
     assert brightness(np.zeros(RATE)) is None
 
-    spent = cost([(1600, 2_000_000)] * 20, [100_000, 300_000], 1.0)
+    spent = cost([(1600, 2_000_000)] * 20, 1.0)
     assert abs(spent["sound_core_share"] - 0.04) < 1e-9 and spent["ns_per_sample"] == 1250, spent
-    assert spent["worst_look_ms"] == 0.3 and spent["looks"] == 2, spent
-    assert cost([], [], 1.0) is None
+    assert spent["worst_read_ms"] == 2, spent
+    assert cost([], 1.0) is None
 
     random = np.random.default_rng(11)
     fresh = random.standard_normal(12 * RATE) * 0.1

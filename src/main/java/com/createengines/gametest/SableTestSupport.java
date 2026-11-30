@@ -12,7 +12,10 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.block.Blocks;
 
-/** The only GameTest class that names Sable's types, so the tests load without the mod. Used by {@link SableGameTests}. */
+/**
+ * Sable's types are named here and in {@link PocketTestSupport} only, so the tests load without the mod. Used by
+ * {@link SableGameTests} and {@link PocketCompatGameTests}.
+ */
 final class SableTestSupport {
 
 	/** A block inside a moving structure, and where the structure is. */

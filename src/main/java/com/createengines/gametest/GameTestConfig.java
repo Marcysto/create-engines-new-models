@@ -23,6 +23,11 @@ final class GameTestConfig {
 		Tuning.wearMode = on;
 	}
 
+	static void wearRate(double rate) {
+		save(CEConfig.WEAR_RATE, rate);
+		Tuning.wearRate = rate;
+	}
+
 	static void batteryCold(boolean on) {
 		save(CEConfig.BATTERY_COLD, on);
 		Tuning.batteryCold = on;

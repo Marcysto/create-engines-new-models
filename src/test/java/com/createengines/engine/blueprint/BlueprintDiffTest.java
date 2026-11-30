@@ -145,4 +145,18 @@ class BlueprintDiffTest {
 		assertEquals(9, changes.get(4).from());
 		assertEquals(5, changes.get(4).to());
 	}
+
+	@Test
+	void anOilPanTurnedAnotherWayIsTheSameBuildButOtherBlocksFacingsStillCount() {
+		Blueprint asBuilt = new Blueprint("a", "", List.of(part(0, 0, 0, "create_engines:sump", Map.of(), Map.of()),
+			part(1, 0, 0, "create_engines:starter", Map.of("facing", "north"), Map.of())));
+		Blueprint panTurned = new Blueprint("b", "", List.of(
+			part(0, 0, 0, "create_engines:sump", Map.of("facing", "west"), Map.of()),
+			part(1, 0, 0, "create_engines:starter", Map.of("facing", "north"), Map.of())));
+		assertTrue(BlueprintDiff.sameBuild(asBuilt, panTurned));
+		assertTrue(BlueprintDiff.sameBuild(panTurned, asBuilt));
+		Blueprint starterTurned = new Blueprint("c", "", List.of(part(0, 0, 0, "create_engines:sump", Map.of(), Map.of()),
+			part(1, 0, 0, "create_engines:starter", Map.of("facing", "east"), Map.of())));
+		assertFalse(BlueprintDiff.sameBuild(asBuilt, starterTurned));
+	}
 }

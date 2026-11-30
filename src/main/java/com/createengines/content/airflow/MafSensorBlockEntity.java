@@ -3,7 +3,7 @@ package com.createengines.content.airflow;
 import java.util.List;
 
 import com.createengines.content.GoggleLines;
-import com.createengines.engine.sim.Sensors;
+
 import com.createengines.registry.CELang;
 import com.simibubi.create.foundation.blockEntity.SmartBlockEntity;
 import com.simibubi.create.foundation.blockEntity.behaviour.BehaviourType;
@@ -20,7 +20,7 @@ import net.minecraft.world.level.block.state.BlockState;
 
 /**
  * The mixture a {@link MafSensorBlock} holds its network's shots to, and the last breath it weighed. The simulation
- * does the trimming and the topping up; this holds the setting it reads and what goggles and redstone show.
+ * does the trimming and the topping up; this holds the setting it reads and what goggles show.
  */
 public class MafSensorBlockEntity extends SensorBlockEntity {
 
@@ -83,7 +83,8 @@ public class MafSensorBlockEntity extends SensorBlockEntity {
 		this.charge = charge;
 		this.cut = cut;
 		this.added = added;
-		setSignal(Sensors.mafSignal(charge));
+		// Older versions saved a redstone output: dropping it tells whatever it left powered to look again
+		setSignal(0);
 		if (changed)
 			displayChanged();
 	}
@@ -140,8 +141,6 @@ public class MafSensorBlockEntity extends SensorBlockEntity {
 		}
 		GoggleLines.add(CELang.translate("goggles.maf.target", Math.round(targetMixture() * 100))
 			.style(ChatFormatting.DARK_AQUA), tooltip, 1);
-		GoggleLines.add(CELang.translate("goggles.sensor.signal", signal())
-			.style(ChatFormatting.DARK_GRAY), tooltip, 1);
 		if (isPlayerSneaking)
 			GoggleLines.add(CELang.translate("goggles.maf.hint")
 				.style(ChatFormatting.DARK_GRAY), tooltip, 2);

@@ -33,15 +33,36 @@ final class EngineNoteClock {
 		joining = true;
 	}
 
+	/**
+	 * Nanoseconds the samples so far have taken to play beyond (or short of) their count at the plain rate, from the times the
+	 * voice was played at another pitch ({@link NoteDoppler}). Stays exactly 0 for a voice never shifted.
+	 */
+	private double stretch;
+	private long lastSample = -1;
+
 	/** When the sample numbered {@code sample}, being rendered at {@code nowNanos}, is heard, in the same nanoseconds. */
 	long heardAt(long sample, long nowNanos) {
-		long into = (long) (sample * 1e9 / EngineNoteSynth.SAMPLE_RATE);
+		return heardAt(sample, nowNanos, 1);
+	}
+
+	/**
+	 * The same for a voice the sound engine plays at {@code pitch}: at 1.2 its samples go a fifth faster, so each is heard
+	 * sooner than its count alone says.
+	 */
+	long heardAt(long sample, long nowNanos, float pitch) {
+		boolean shifted = pitch != 1 && pitch > 0 && Float.isFinite(pitch);
+		if (shifted && lastSample >= 0 && sample > lastSample)
+			stretch += (sample - lastSample) * 1e9 / EngineNoteSynth.SAMPLE_RATE * (1 / pitch - 1);
+		lastSample = sample;
+		long into = (long) (sample * 1e9 / EngineNoteSynth.SAMPLE_RATE + stretch);
+		// The chunks queued ahead play at the pitch too
+		long lead = shifted ? (long) (LEAD / pitch * 1e9) : (long) (LEAD * 1e9);
 		if (!started) {
 			started = true;
-			startNanos = nowNanos - into + (joining ? (long) (LEAD * 1e9) : 0);
+			startNanos = nowNanos - into + (joining ? lead : 0);
 		} else if (joining || sample >= PRIMED_SAMPLES) {
 			// The chunks read at the start say nothing about it: they were not waiting on one to finish playing
-			long late = nowNanos + (long) (LEAD * 1e9) - into - startNanos;
+			long late = nowNanos + lead - into - startNanos;
 			startNanos += late > RESET * 1e9 ? late : Math.min(late, (long) (CREEP * 1e9));
 		}
 		return startNanos + into;

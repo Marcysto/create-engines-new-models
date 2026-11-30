@@ -47,9 +47,18 @@ public class CreateEnginesClient {
 		modEventBus.addListener(CreateEnginesClient::registerColumnColours);
 		modEventBus.addListener(com.createengines.client.SharedCasingModels::onModifyBakingResult);
 		NeoForge.EVENT_BUS.addListener(FuelTooltips::onTooltip);
+		NeoForge.EVENT_BUS.addListener(com.createengines.client.PartTooltips::onTooltip);
 		NeoForge.EVENT_BUS.addListener(com.createengines.client.BuildPreview::onRender);
 		NeoForge.EVENT_BUS.addListener(com.createengines.client.ShaftClock::onRenderFrame);
+		NeoForge.EVENT_BUS.addListener(com.createengines.client.CameraRumble::onCameraAngles);
+		com.createengines.content.effects.RumbleReports.member = com.createengines.client.CameraRumble::member;
+		com.createengines.content.effects.RumbleReports.engine = com.createengines.client.CameraRumble::engine;
 		NeoForge.EVENT_BUS.addListener(CreateEnginesClient::onLoggingOut);
+		NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.client.event.ClientTickEvent.Post event) ->
+			com.createengines.content.effects.EngineEffects.tickFlashes());
+		// What the engine notes, loops and starter whirs are aged and rested by
+		NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.client.event.ClientTickEvent.Pre event) ->
+			com.createengines.content.VoiceClock.tick());
 		// The headphones: muffle on the sound card, and the tooltip's word on whether the card can
 		com.createengines.content.headphones.HeadphonesItem.filterAvailable = com.createengines.client.HeadphoneMuffle::filtering;
 		modEventBus.addListener(com.createengines.client.HeadphoneMuffle::onSoundEngineLoad);
@@ -95,9 +104,11 @@ public class CreateEnginesClient {
 	/** The sound engine drops every voice when the world closes; forget ours too, or they keep that world's machines alive. */
 	private static void onLoggingOut(ClientPlayerNetworkEvent.LoggingOut event) {
 		com.createengines.content.EngineNoteSound.clear();
+		com.createengines.content.effects.EngineEffects.clearFlashes();
 		com.createengines.content.MachineLoopSound.clear();
 		com.createengines.content.starter.StarterWhirSound.clear();
 		com.createengines.client.RainCaps.clear();
+		com.createengines.client.CameraRumble.clear();
 	}
 
 	/**

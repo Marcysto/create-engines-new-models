@@ -1,0 +1,71 @@
+# The words of the tutorial video, read by tools/tutorial/post.py and set in Minecraft's own font. One `step <name>:` line
+# for every step of gametest/TutorialSteps, in the order of the video (TutorialCaptionsTest keeps the two in step). A step
+# whose words are `-` shows the words of the step before, which stay up over it. `chapter <step>:` names the part of the
+# video that starts at that step; its name stands above the words until the next chapter, and the video description lists it.
+# Say only what the mod does.
+
+title: Your First Engine
+subtitle: Create: Engine Engineer tutorial
+outro: And that's your first engine.
+outro_sub: Create: Engine Engineer
+
+chapter intro: Bottom end
+step intro: Let's build a diesel, start it, then add a turbo and a MAF sensor.
+step crankshaft: Crankshaft, Crank Throw, Crankshaft. The piston pushes on the throw.
+step crank_throw: -
+step crank_end: -
+step flywheel: A Cast Flywheel against the crank, then a Cogwheel. Past the cog it wouldn't count.
+step cogwheel: -
+
+chapter cylinder: Cylinder
+step cylinder: A Cylinder on the throw, a Connecting Rod and Piston in it, then a Head and Fuel Injector.
+step rod: -
+step piston: -
+step head: -
+step injector: -
+
+chapter cam_lobe: Camshaft
+step cam_lobe: Cam Lobe, Camshafts and a Large Cogwheel: the camshaft turns at half the crank's speed.
+step camshaft: -
+step camshaft_2: -
+step large_cogwheel: -
+
+chapter air_intake: Air, oil and starter
+step air_intake: Air Intake on one side, Exhaust Outlet on the end, clear of the rockers.
+step exhaust_outlet: -
+step sump: An Oil Sump on the crank, filled with Engine Oil.
+step oil: -
+step starter: A Starter under the crank, with a Hand Crank on it.
+step hand_crank: -
+
+chapter pump: Fuel
+step pump: Sneak-place a Mechanical Pump into the head, then a Fluid Tank of Diesel on it.
+step tank: -
+step diesel: -
+step pump_cog: A Cogwheel and Hand Crank drive the pump. Crank until fuel reaches the head.
+step pump_crank: -
+step pump_fuel: -
+
+chapter timing: Starting it
+step timing: Time the cam with the Timing Tool.
+step start: Sneak and hold right-click on the starter's crank until it catches.
+step running: Engineer's Goggles show what the engine is doing.
+
+chapter stop: Adding a turbo
+step stop: Redstone on the camshaft shuts it off.
+step remove_exhaust: Swap the exhaust for a Turbocharger, compressor outward, with an intake and outlet.
+step turbo: -
+step turbo_intake: -
+step turbo_outlet: -
+step remove_intake: Remove the old intake and pipe the turbo's air to the head with Intake Manifold.
+step pipe: -
+step pipe_2: -
+step release: Take the redstone away and sneak-crank it again.
+step restart: -
+step boost: Goggles show boost. Extra air only helps with fuel to match.
+
+chapter remove_pipe: Adding a MAF sensor
+step remove_pipe: Swap the pipe by the head for a MAF Sensor: it sets the fuel to match the air.
+step maf: -
+step maf_reading: Goggles show its air charge and fuel correction.
+step outro: Try more cylinders next. Press W on any part to Ponder it.

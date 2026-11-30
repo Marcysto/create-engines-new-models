@@ -39,11 +39,18 @@ Minecraft 1.21.1 · NeoForge 21.1.219 or newer · Create 6.0.10 (build 257 or ne
 - **Torsional flex**: a crank twists under load, so past eight throws on one unbroken crankshaft an engine's rating
   falls by 2.5 percent a throw, to at most 35 percent. A straight twelve loses about a tenth; a V12 or flat twelve (six throws) loses nothing,
   and cranks geared together one to one count as separate lines. It takes from the rating only, never harms anything
+- **Crank types**, each best at something:
+  - **Lightweight Crank Throw**: half the inertia and less friction. Revs soonest and makes the most of a short engine that
+    already runs smooth (up to five throws, on a flywheel or with many cylinders); counts as one and a half throws towards flex
+  - **Crank Throw**: the all-rounder and the cheapest, ahead on a line of six to eight throws
+  - **Heavy-Duty Crank Throw**: twice the inertia and counts as half towards flex. Best for one or two cylinders on a slow
+    network and for very long lines; more friction, slow to rev
+- **Rotor choices**: high and low compression, lightweight and precision rotors
 - Cam lobes that sit beside the cylinder block, so a V can run one camshaft in its valley and keep every head face
   free for pipes
-- **Breathing with diminishing returns**: each extra intake or exhaust opening on a head adds less than the last (one
-  opening per head breathes at about 90 percent, two at about 99), and openings that touch count half, so a tidy layout
-  beats a forest of mouths. The loss is mostly at the top of the rev range
+- **Breathing with diminishing returns**: one intake or exhaust opening is enough for four heads (about 99 percent; one
+  for eight about 90), so a V8 needs only two of each. Openings that touch count half, so a tidy layout beats a forest of
+  mouths. The loss is mostly at the top of the rev range
 - A **Bank Builder** that lays out a whole inline, V, flat, W or X bank in one click (it fits the spark plugs you carry, and
   lays a cam line beside the bank if you carry a camshaft and cam lobes), and a **Timing Tool** that sets the
   firing order for you
@@ -71,7 +78,7 @@ Minecraft 1.21.1 · NeoForge 21.1.219 or newer · Create 6.0.10 (build 257 or ne
 - Oil film and lubrication, starters, batteries and alternators. **Batteries join into banks** like tanks (capacity adds up,
   a comparator reads the charge, lamps on the lid show it), a cold battery gives less and a cold engine costs more charge per
   spark, and a starter cranking a spark engine draws charge (both can be switched off). A starter on a hand crank needs no redstone
-- Forge Energy out of an alternator, and other mods' fuels (anything tagged `c:diesel`, `c:gasoline`, `c:ethanol`, `c:kerosene`, `c:methanol`, `c:naphtha` or `c:plantoil`, or given an entry in the fuel data map) in the engines
+- Forge Energy out of an alternator, in and out of batteries, and other mods' fuels (anything tagged `c:diesel`, `c:gasoline`, `c:ethanol`, `c:kerosene`, `c:methanol`, `c:naphtha` or `c:plantoil`, or given an entry in the fuel data map) in the engines
 - An **oil sump that is the engine's service port**: one block against the engine takes its oil, its coolant and its
   pilot fuel from any face, so the cylinder heads keep their faces for air and fuel
 - **Oil that goes off**: a spent charge drags a little more (never stops or damages anything). Set the sump's Oil
@@ -103,11 +110,12 @@ Minecraft 1.21.1 · NeoForge 21.1.219 or newer · Create 6.0.10 (build 257 or ne
   other hand lays the engine out from the parts you carry, it exports as a Create schematic, it copies out as text and pastes
   in again (the server checks every block and dial), and a Framed Blueprint hangs it on a wall
 - Governors and MAF sensors for the late game
-- **Wear and tear, opt-in** (`features.wearMode`, off by default): pistons, connecting rods, head gaskets, spark plugs,
+- **Wear and tear, opt-in** (`wear.wearMode`, off by default): pistons, connecting rods, head gaskets, spark plugs,
   turbochargers, apex seals and batteries wear with speed, heat, load, boost and lack of oil. A badly worn rod can be
   thrown, a gasket blown or a turbo failed, a dry piston seized, and a spark engine that knocks wears faster. A very hot
   block can blow a sound gasket, seize an oiled piston and warp a head. Four head gaskets (stock, cardboard, rubber,
-  copper), Apex Seals and a Service Kit to put light wear right. Off, nothing wears. The numbers are in
+  copper), Apex Seals and a Service Kit to put light wear right (and a Creative Service Kit that mends anything). Off, nothing wears. `wear.wearRate` sets how
+  fast parts wear, and speed is measured against the engine's own RPM limit. The numbers are in
   [docs/WEAR.md](docs/WEAR.md)
 - **Light and Heavy Connecting Rods**: a light rod drags a little less and gives the crank less to swing, so the engine
   revs up sooner but runs rougher. A heavy one drags a little more and adds mass, so it runs smoother (a lumpy engine
@@ -127,14 +135,16 @@ Minecraft 1.21.1 · NeoForge 21.1.219 or newer · Create 6.0.10 (build 257 or ne
 - **Thin air**: above y 128 the air thins (to about 0.85 of sea level at the build limit, and less beyond it), so a
   naturally aspirated engine loses power as it climbs and a turbocharger or supercharger earns its place. It matters most
   for engines on Create Aeronautics aircraft, where the air is Sable's own air pressure at the engine's height. Without Sable,
-  engines at or below y 128 are unaffected. The thinnest air an engine is given is a quarter of sea level. `compat.altitudeThinning`
+  engines at or below y 128 are unaffected. The thinnest air an engine is given is a quarter of sea level. `altitude.altitudeThinning`
   turns it off, and `sableAirPressure`, `altitudeStart`, `altitudeScale` and `altitudeFloor` tune it
 - Flywheels that matter: a rough engine is rated for less, and rotating mass smooths it out
 - A 13-gear transmission with an Auto mode that shifts to suit the engine, and a **Dynamometer** that draws an engine's torque and power curves
 - A **Black Box** flight recorder that keeps ten minutes of an engine's speed, load and temperature and says why it stalled
-- An exhaust note made up from the engine's speed, firing order and build, so a V-twin lopes, a six hums and a dead cylinder
-  limps; each exhaust run rings its own pipe (a crossplane V8 burbles where a flat-plane does not), a diesel knocks, the cams
-  casing dulls it, distance and walls muffle it, a room answers it, and a build full of engines blends into one sound instead of a wall of bangs
+  (and, in the wear mode, how fast the build is wearing on average)
+- An exhaust note made up from the engine's speed, firing order and build, rising in pitch as it revs and growling with many cylinders at speed, so a V-twin lopes, a six
+  hums and a dead cylinder limps; each exhaust run rings its own pipe (a crossplane V8 burbles where a flat-plane does not), a diesel knocks, the cams
+  casing dulls it, distance muffles it, a passing engine rises and then drops in pitch (Doppler), and a build full of engines blends
+  into one sound instead of a wall of bangs. Standing beside a big, slow engine under load, the view shakes very slightly
 - A **Muffler** that quiets the note, the bangs and the pops (and dulls the note) without costing the engine any power, and **Engine Casing**
   that joins into one plate and clads cylinders, pipes, cams, and Create's own shafts and cogwheels to hide the sprawl, in
   plain, riveted, louvred and window styles and any of Create's dye colours. A **Rain Cap** flaps on an exhaust outlet, and
@@ -162,25 +172,21 @@ Minecraft 1.21.1 · NeoForge 21.1.219 or newer · Create 6.0.10 (build 257 or ne
 
 ## Configuration
 
-The server config (`serverconfig/create_engines-v2-server.toml` in the world) is grouped into `[calibration]`
-(`stressPerTorque`, the inertia and friction values), `[limits]` (how far the scanner follows a crankshaft, a manifold or a
-coupling, how big a battery bank gets, and the range a Throttle Body's dial offers), `[balance]` multipliers (`fuelConsumption`, `precisionBonus`, `boostStrength`, `rotaryPower`, `heatRecoveryOutput`,
-`coolingBonus`, `torsionalFlex`, `alternatorEnergy`, `rpmScale`), `[features]` switches (`forcedInduction`, `sparkFouling`, `oilDilution`,
-`oilAgeing`, `engineTemperature`, `pilotInjection`, `rotaryEngines`, `heatRecovery`, `batteryCold`, `crankingDraw`, `meterAllHeads`,
-`wearMode`) and `[compat]` (`altitudeThinning`, `sableAirPressure`, `altitudeStart`, `altitudeScale`, `altitudeFloor`, `fuelFire`,
-`fuelFireByVolatility`, and `pollution`, `pollutionRate`, `carbonRate`, `sulfurRate`, `pollutionAreaCap` and
-`pollutionEngineCeiling` for Pollution of the Realms; every setting with its default and range is in
-[docs/CONFIG.md](docs/CONFIG.md)), so a modpack can rebalance without code. Turning a feature off
-never removes blocks; they stop doing that job. The first time a world loads in 2.0 it reads the 1.x file
-(`create_engines-server.toml`) beside it and carries every value over, and the log says what moved. The client config
-(`create_engines-v2-client.toml`: `[effects]` `particles`, `density` and `photosensitive`, `[volume]` `bang`, `engineNote`, `mechanical` and
-`boost`) thins out engine sound and particles on a big engine, and carries its values over the same way. `photosensitive`
-takes out everything that flashes or flickers (firing flashes, flame and sparks, the glowing gas inside the cylinders).
+The server config (`config/create_engines-v2-server.toml`; a world's `serverconfig/` folder can hold its own copy) is grouped
+by what a setting is about, and the comment at the top of the file says what is where: `[power]`, `[crankshaft]`, `[fuel]`,
+`[induction]`, `[heat]`, `[oil]`, `[electrical]`, `[exhaust]`, `[altitude]`, `[wear]` and `[limits]`. A switch sits in the same
+section as the numbers that tune it, and every setting with its default and range is in [docs/CONFIG.md](docs/CONFIG.md), so a
+modpack can rebalance without code. Turning a feature off never removes blocks; they stop doing that job. A file from an
+earlier version keeps all its values: they move to the new sections the first time it loads, and a 1.x file is read once and
+carried over. The log says what happened. The client config (`create_engines-v2-client.toml`: `[effects]` `particles`,
+`density` and `photosensitive`, `[volume]` `bang`, `engineNote`, `mechanical` and `boost`) thins out engine sound and particles
+on a big engine. `photosensitive` takes out everything that flashes or flickers (firing flashes, flame and sparks, the glowing
+gas inside the cylinders).
 Fuel properties are a datapack data map (`data_maps/fluid/fuel.json`), so other mods' fluids can be made into fuels.
 
-For pack makers, three config presets ship in the jar (`config_presets/casual.toml`, `standard.toml`, `expert.toml`): copy
-their `[balance]` and `[features]` tables over the ones in the config. **Frozen at 2.0 and only added to since (the API's own version is in docs/API.md):**
-parts as data (`part_effects/<part>.json` for the four precision parts, and a part stats data map,
+For pack makers, three config presets ship in the jar (`config_presets/casual.toml`, `standard.toml`, `expert.toml`): apply
+one with `/ce preset <name>`, or copy its lines into the same sections of the config. **Frozen at 2.0 and only added to since (the API's own version is in docs/API.md):**
+parts as data (`part_effects/<part>.json` for the four precision parts and the two compression factors, and a part stats data map,
 `data_maps/block/part_stats.json`, with optional scales on a cylinder's stats, keyed by `create_engines:cylinder`,
 `create_engines:precision_cylinder` or `create_engines:rotor_housing`), and a public API (`com.createengines.api`:
 `EngineApi.viewAt`, two events, `EngineStateChangeEvent` and `EngineMilestoneEvent`, on `NeoForge.EVENT_BUS`, and an
@@ -196,18 +202,48 @@ All optional; none is needed to play.
   Contraptions beyond those have not been tried, so treat it as early.
 - **Pollution of the Realms**: engines put carbon and sulfur into the air through an open exhaust outlet, in proportion to the
   fuel they burn (more carbon when they run rich, less with a Soot Trap fitted; sulfur follows how dirty the fuel is). Nothing
-  is read back into the engine. Another player has used it and reports it works. `compat.pollution`, `pollutionRate` (a quarter of the full amount by default), `carbonRate`, `sulfurRate`, `pollutionAreaCap` (off by default; set, an outlet stops releasing into air that is already thick) and `pollutionEngineCeiling` (most gas one engine may release per minute) control it.
+  is read back into the engine unless a server turns on `exhaust.pollutedIntake` (off by default): then dirty air at an intake costs
+  an engine some of its power, and an **Air Filter** in the intake takes most of that back. Another player has used it and reports it works. `exhaust.pollution`, `pollutionRate` (a quarter of the full amount by default), `carbonRate`, `sulfurRate`, `pollutionAreaCap` (off by default; set, an outlet stops releasing into air that is already thick) and `pollutionEngineCeiling` (most gas one engine may release per minute) control it.
 - **Create: Diesel Generators**: its diesel, biodiesel, gasoline, ethanol and plant oil are listed in the common fuel tags, so
-  they burn in these engines. This is only the tags (each entry optional); a game with that mod installed has not been run.
+  they burn in these engines. A GameTest checks this with the mod loaded, and runs an engine on its diesel and its gasoline.
 - **KubeJS** (server scripts) and **CC: Tweaked** (a peripheral on a crankshaft, cylinder, head or rotor housing) can watch an
   engine, read-only: see [docs/INTEGRATIONS.md](docs/INTEGRATIONS.md).
 - **Jade** shows an engine's state when you look at its crankshaft, cylinder, head or rotor housing.
 - **Create Crafts & Additions**: an Alternator's Forge Energy charges its accumulators and motors (tested). Other mods' energy
   blocks should take it too; see [docs/INTEGRATIONS.md](docs/INTEGRATIONS.md) for which were tried.
-- **Create Ultimate Factory** is recommended for building the factory around your engines. Nothing in this mod depends on it. The author has played the two together and reports it works well; no automated test runs with it.
-- **Create: The Factory Must Grow** (Community Edition 1.3.3a): its diesel, gasoline, kerosene and naphtha burn in these engines, and its crude oil, heavy oil, lubrication oil and LPG do not. A GameTest checks that fuel path with the mod loaded. Its own engines and generators have not been tried against ours.
+- **Create Ultimate Factory** is recommended for building the factory around your engines. Nothing in this mod depends on it. The author has played the two together and reports it works well; an automated run checks that their recipes do not clash.
+- **Create: The Factory Must Grow** (Community Edition 1.3.3a): its diesel, gasoline, kerosene and naphtha burn in these engines, and its crude oil, heavy oil, lubrication oil and LPG do not. GameTests check that fuel path with the mod loaded and run an engine on its diesel and its gasoline. Its own engines and generators have not been run against ours.
 - **JEI** and **EMI** list every fuel, every refining route and every engine part. EMI is tested in an automated game; JEI by hand, alongside Create Ultimate Factory. Sodium (also with Iris), Sound Physics
   Remastered, AmbientSounds and Flywheel on or off are tested to start and run together; no shader pack was tried.
+
+### Compatibility scores
+
+How many of each mod's compatibility checks pass, at each version tested, updated by CI.
+**[Every check and every known gap](docs/COMPAT-CHECKS.md)**; what is counted, and what a score does not show, is in
+[docs/COMPAT.md](docs/COMPAT.md#compatibility-scores).
+
+| Mod | Score at each tested version |
+|---|---|
+| Create | ![Create 6.0.10-257](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FR-unic%2Fcreate-engines%2Fbadges%2Fcompat%2Fcreate-6.0.10-257.json) ![Create 6.0.10-281](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FR-unic%2Fcreate-engines%2Fbadges%2Fcompat%2Fcreate-6.0.10-281.json) ![Create 6.0.11-346](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FR-unic%2Fcreate-engines%2Fbadges%2Fcompat%2Fcreate-6.0.11-346.json) |
+| Create Aeronautics, with Sable | ![Aeronautics 1.3.2](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FR-unic%2Fcreate-engines%2Fbadges%2Fcompat%2Faeronautics-1.3.2.json) ![Aeronautics 1.3.3](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FR-unic%2Fcreate-engines%2Fbadges%2Fcompat%2Faeronautics-1.3.3.json) |
+| Pollution of the Realms | ![Pollution of the Realms 9.1.14.0](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FR-unic%2Fcreate-engines%2Fbadges%2Fcompat%2Fpollution-9.1.14.0.json) |
+| Create: The Factory Must Grow | ![TFMG 1.3.3a](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FR-unic%2Fcreate-engines%2Fbadges%2Fcompat%2Ftfmg-1.3.3a.json) |
+| Create: Petrochem | ![Petrochem 1.3.3](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FR-unic%2Fcreate-engines%2Fbadges%2Fcompat%2Fpetrochem-1.3.3.json) |
+| Create: Pocket Sized | ![Pocket Sized 0.32.0](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FR-unic%2Fcreate-engines%2Fbadges%2Fcompat%2Fpocket-0.32.0.json) |
+| Create Crafts & Additions | ![Crafts & Additions 1.6.0](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FR-unic%2Fcreate-engines%2Fbadges%2Fcompat%2Fcreateaddition-1.6.0.json) |
+| Create: Diesel Generators | ![Diesel Generators 1.3.16](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FR-unic%2Fcreate-engines%2Fbadges%2Fcompat%2Fcreatedieselgenerators-1.3.16.json) |
+| Create Ultimate Factory | ![Ultimate Factory 2.2.4](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FR-unic%2Fcreate-engines%2Fbadges%2Fcompat%2Ffactory-2.2.4.json) |
+| KubeJS | ![KubeJS 2101.7.2](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FR-unic%2Fcreate-engines%2Fbadges%2Fcompat%2Fkubejs-2101.7.2.json) |
+| CC: Tweaked | ![CC: Tweaked 1.120.2](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FR-unic%2Fcreate-engines%2Fbadges%2Fcompat%2Fcc-tweaked-1.120.2.json) |
+| JEI | ![JEI 19.70.0.469](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FR-unic%2Fcreate-engines%2Fbadges%2Fcompat%2Fjei-19.70.0.469.json) |
+| EMI | ![EMI 1.1.24](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FR-unic%2Fcreate-engines%2Fbadges%2Fcompat%2Femi-1.1.24.json) |
+| Jade | ![Jade 15.10.6](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FR-unic%2Fcreate-engines%2Fbadges%2Fcompat%2Fjade-15.10.6.json) |
+| Curios | ![Curios 9.5.1](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FR-unic%2Fcreate-engines%2Fbadges%2Fcompat%2Fcurios-9.5.1.json) |
+| Sodium | ![Sodium 0.8.13](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FR-unic%2Fcreate-engines%2Fbadges%2Fcompat%2Fsodium-0.8.13.json) |
+| Iris, with Sodium | ![Iris 1.8.14-beta.1](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FR-unic%2Fcreate-engines%2Fbadges%2Fcompat%2Firis-1.8.14-beta.1.json) |
+| Flywheel switched off | ![Flywheel 1.0.6 off](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FR-unic%2Fcreate-engines%2Fbadges%2Fcompat%2Fflywheel-off-1.0.6.json) |
+| Sound Physics Remastered | ![Sound Physics Remastered 1.5.2](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FR-unic%2Fcreate-engines%2Fbadges%2Fcompat%2Fsound-physics-1.5.2.json) |
+| AmbientSounds | ![AmbientSounds 6.3.11](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FR-unic%2Fcreate-engines%2Fbadges%2Fcompat%2Fambientsounds-6.3.11.json) |
 
 ## For pack makers and addon authors
 
@@ -217,7 +253,8 @@ All optional; none is needed to play.
   the 1.x keys went. **[docs/DATA.md](docs/DATA.md)**: every data file (fuels, part effects, part stats, refining recipes, tags).
 - **[docs/ADDONS.md](docs/ADDONS.md)**: the addon author's guide: depend on the mod, write an `EngineSourceProvider` and a
   `TorqueSource` (a working example is built and tested with the mod), listen to engines, and what is frozen.
-  **[docs/API.md](docs/API.md)** lists the frozen surface and the API's own version.
+  **[docs/API.md](docs/API.md)** lists the frozen surface and the API's own version. Two whole example addons are in
+  [examples/](examples): [a parts addon](examples/racing-addon) and [an opposed-piston engine](examples/opposed-piston-addon).
 - In game, **`/ce`** (game master) shows what the config and the data packs are really doing: `/ce config`, `/ce fuels`,
   `/ce parts`, `/ce api`, and `/ce preset <casual|standard|expert>` (admin) to apply a preset.
 
@@ -228,8 +265,9 @@ Create caps rotation at 256 RPM by default, and engines hit that ceiling. We rec
 512 (higher works too). The engine simulation is built to stay cheap at speed, and its torque rating follows the
 limit you set. Everything else on the kinetic network still obeys Create's own rules.
 
-For faster shafts without stronger engines, set `balance.rpmScale` ([docs/CONFIG.md](docs/CONFIG.md)): at 2, with Create's
-limit at 512, an engine that gave its SU at 256 RPM gives the same SU at 512.
+For faster shafts without stronger engines, set `power.rpmScale` ([docs/CONFIG.md](docs/CONFIG.md)): at 2, with Create's
+limit at 512, an engine that gave its SU at 256 RPM gives the same SU at 512. Other machines on its shaft turn faster too
+and take more SU, so a build can overstress where it did not at 1.
 
 ## Building
 
@@ -242,7 +280,7 @@ Other useful tasks: `./gradlew test` (simulation unit tests), `./gradlew runGame
 see docs/SMOKE.md) and `./gradlew runVisualSmokeTest` (builds an engine and saves screenshots to `run/screenshots/`).
 
 The trailer is made by a harness, so it can be cut again when the mod changes: `python tools/trailer/record.py` plays the
-game with shaders, records it and writes the full trailer, a teaser, a vertical cut for Shorts, thumbnails and the video descriptions to
+game with shaders, records it and writes the full trailer, a teaser, the thumbnail and the video description (and a vertical cut when there is one) to
 `run/trailer/` (it needs ffmpeg and Pillow; the full cut is kept to 240 seconds). `python tools/gallery.py` retakes the mod
 page's pictures, each kept under 2 MB. Both are in [docs/SMOKE.md](docs/SMOKE.md) and open a real game window, so do not run
 them while doing something else on the machine.

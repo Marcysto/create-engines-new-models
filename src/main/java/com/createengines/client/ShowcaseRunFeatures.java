@@ -12,17 +12,21 @@ import java.util.List;
 import com.createengines.CreateEngines;
 import com.createengines.client.ShowcaseRunStaging.Cued;
 import com.createengines.content.airflow.ManifoldBlock;
-import com.createengines.content.airflow.PortOpeningBlock;
 import com.createengines.content.crankshaft.CrankshaftBlockEntity;
 import com.createengines.content.tool.BankBuilderItem;
 import com.createengines.content.turbo.TurbochargerBlockEntity;
 import com.createengines.engine.sim.Turbocharger;
 import com.createengines.registry.CEBlocks;
+import com.createengines.registry.CECasingBlocks;
+import com.createengines.registry.CECrankBlocks;
 import com.createengines.registry.CEFluids;
 import com.createengines.registry.CEItems;
 import com.simibubi.create.AllBlocks;
 import com.simibubi.create.AllItems;
 import com.simibubi.create.content.kinetics.base.DirectionalAxisKineticBlock;
+import com.simibubi.create.content.kinetics.belt.transport.TransportedItemStack;
+import com.simibubi.create.content.logistics.depot.DepotBehaviour;
+import com.simibubi.create.content.logistics.depot.DepotBlockEntity;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -30,6 +34,7 @@ import net.minecraft.core.Direction.Axis;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
@@ -42,50 +47,36 @@ import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 
 /**
  * More of the trailer's pads and what happens on them (see {@link ShowcaseRun}, which holds the shot list): the engine that
- * runs hot until radiators are fitted, the variable turbocharger and MAF sensor, the engine whose exhaust is rebuilt between
- * shots to be heard, the cold start, the Copper Gasket line, and the night pull. The engines, machines, particles and sounds are the mod's
- * and Create's own. What is staged: the harness holds the hot engine's block temperature up while its shot runs, as a showcase
- * engine running free does not make enough heat to overheat in a few seconds; and as the night pull begins it warms that
- * engine once and gives it the mod's own crank inertia back (see {@link ShowcaseRunStaging#light}). Everything else, the cooling and the rev
- * included, is the simulation's.
+ * carries the radiators, the variable turbocharger and MAF sensor, the 2.5 pistons, rotors and rings on depots, its crank
+ * throws on a bare line, the Copper
+ * Gasket line, and the engine of the night shots. The engines, machines, particles and sounds are the mod's and Create's
+ * own. What is staged: as the night shots begin the harness warms that engine once and gives it the mod's own crank
+ * inertia back (see {@link ShowcaseRunStaging#light}). Everything else, the rev and the anti-lag included, is the
+ * simulation's.
  */
 final class ShowcaseRunFeatures {
 
 	static final int HEAT_BAY = 19;
 	static final int TUNING_BAY = 20;
-	static final int SOUND_BAY = 21;
+
 	static final int GASKET_BAY = 22;
 	static final int NIGHT_BAY = 23;
-	static final int HOOK_BAY = 24;
+	static final int NEW_PARTS_BAY = 24;
+	static final int THROWS_BAY = 26;
 
-	/** The block temperature the hot engine is held at, in the simulation's units: 190 degrees, well past critical. */
-	private static final double HOT_BLOCK = 1.7;
 	/** The block temperature the night engine is warmed to as its shot begins: 95 degrees. */
 	private static final double WARM_BLOCK = 0.75;
 	private static final int HOT_THROWS = 6;
-	private static final int SOUND_THROWS = 4;
+	/** How fast the motor turns the row of crank throws. */
+	private static final int THROWS_RPM = 48;
+
 	private static final int NIGHT_THROWS = 4;
 	/** The night engine's idle stop, in steps of five percent: low enough to rev up from, and still counted as on the throttle. */
 	private static final int NIGHT_IDLE = 3;
-	/** How far east the long exhaust runs before its opening, in pipes. */
-	private static final int LONG_PIPES = 9;
-
 	private static final int GASKET_FROM = 0;
 	private static final int GASKET_TO = 10;
 
 	private ShowcaseRunFeatures() {
-	}
-
-	/** What the sound pad's exhaust ends in. */
-	private enum Exhaust {
-		/** A short pipe and an opening. */
-		STRAIGHT,
-		/** The same with a Muffler in place of the last pipe. */
-		MUFFLED,
-		/** An opening straight on every head, with no pipe. */
-		STUB,
-		/** A long run of pipe to the opening. */
-		LONG
 	}
 
 	private static final List<BlockPos> DEPLOYERS = new ArrayList<>();
@@ -93,74 +84,77 @@ final class ShowcaseRunFeatures {
 	private static BlockPos gasketEnd;
 
 	static void build(ServerLevel level, ServerPlayer player) {
-		ShowcaseRun.attempt("the hot engine", () -> ShowcaseRun.bank(level, player, pad(HEAT_BAY), BankBuilderItem.Layout.INLINE, HOT_THROWS,
+		ShowcaseRun.attempt("the hot engine", () -> ShowcaseRunBuild.bank(level, player, pad(HEAT_BAY), BankBuilderItem.Layout.INLINE, HOT_THROWS,
 			new ShowcaseRun.Kit(ShowcaseRun.Fuel.GASOLINE, 1, false, 0, false, false, false)));
 		ShowcaseRun.attempt("the tuning pad", () -> tuning(level, player, pad(TUNING_BAY)));
-		ShowcaseRun.attempt("the sound pad", () -> {
-			ShowcaseRun.bank(level, player, pad(SOUND_BAY), BankBuilderItem.Layout.INLINE, SOUND_THROWS,
-				ShowcaseRun.Kit.plain(ShowcaseRun.Fuel.GASOLINE));
-			exhaust(level, Exhaust.STRAIGHT);
-		});
 		ShowcaseRun.attempt("the gasket line", () -> gasketLine(level, pad(GASKET_BAY)));
 		ShowcaseRun.attempt("the night engine", () -> night(level, player, pad(NIGHT_BAY)));
-		ShowcaseRun.attempt("the cold start", () -> coldStart(level, player, pad(HOOK_BAY)));
+		ShowcaseRun.attempt("the new parts", () -> newParts(level, pad(NEW_PARTS_BAY)));
+		ShowcaseRun.attempt("the crank throws", () -> crankThrows(level, pad(THROWS_BAY)));
 	}
 
 	/**
-	 * A cold turbocharged inline four on a Heavy Starter, its stack open: nothing on it turns until the starter's cue. An
-	 * inline, so its crank and rods are in the open under the cylinders and the camera sees them start.
+	 * The 2.5 parts, each on a depot of its own: the three pistons, then the five rotors (high, stock and low compression,
+	 * lightweight and precision), a gap apart; and further along the Piston Ring and the Creative Service Kit.
 	 */
-	private static void coldStart(ServerLevel level, ServerPlayer player, BlockPos at) {
-		ShowcaseRun.coldBank(level, player, at, BankBuilderItem.Layout.INLINE, NIGHT_THROWS,
-			new ShowcaseRun.Kit(ShowcaseRun.Fuel.GASOLINE, 1, false, 0, false, false, false));
+	private static void newParts(ServerLevel level, BlockPos at) {
+		ShowcaseRunBuild.dais(level, at, 14);
+		depot(level, at, 1, CEItems.HIGH_COMPRESSION_PISTON.get());
+		depot(level, at, 2, CEItems.FORGED_PISTON.get());
+		depot(level, at, 3, CEItems.LOW_COMPRESSION_PISTON.get());
+		depot(level, at, 5, CEItems.HIGH_COMPRESSION_ROTOR.get());
+		depot(level, at, 6, CEItems.ROTOR.get());
+		depot(level, at, 7, CEItems.LOW_COMPRESSION_ROTOR.get());
+		depot(level, at, 8, CEItems.LIGHTWEIGHT_ROTOR.get());
+		depot(level, at, 9, CEItems.PRECISION_ROTOR.get());
+		depot(level, at, 11, CEItems.PISTON_RING.get());
+		depot(level, at, 12, CEItems.CREATIVE_SERVICE_KIT.get());
 	}
 
-	private static void hookStarter(ServerLevel level, boolean on) {
-		level.setBlock(pad(HOOK_BAY).offset(1, CY - 1, CZ - 1),
-			on ? Blocks.REDSTONE_BLOCK.defaultBlockState() : Blocks.AIR.defaultBlockState(), Block.UPDATE_ALL);
+	/**
+	 * One crank line turned by a motor, with a pair of each throw along it, half a turn apart: lightweight, then standard,
+	 * then heavy-duty, a shaft between the kinds. It carries no cylinders, so the whole of each throw shows.
+	 */
+	private static void crankThrows(ServerLevel level, BlockPos at) {
+		ShowcaseRunBuild.dais(level, at, 12);
+		for (int x : new int[] { 1, 10 }) {
+			set(level, at, x, 1, CZ, CECasingBlocks.ENGINE_CASING.getDefaultState());
+			set(level, at, x, 2, CZ, axisX(CEBlocks.CRANKSHAFT.getDefaultState()));
+		}
+		BlockState[] kinds = { CECrankBlocks.LIGHT_CRANK_THROW.getDefaultState(), CEBlocks.CRANK_THROW.getDefaultState(),
+			CECrankBlocks.HEAVY_CRANK_THROW.getDefaultState() };
+		for (int kind = 0; kind < kinds.length; kind++)
+			for (int i = 0; i < 2; i++) {
+				int x = 2 + 3 * kind + i;
+				set(level, at, x, 2, CZ, axisX(kinds[kind]));
+				if (level.getBlockEntity(at.offset(x, 2, CZ)) instanceof CrankshaftBlockEntity crank)
+					crank.throwAngle.setValue(i * 180 / CrankshaftBlockEntity.THROW_ANGLE_STEP);
+				else
+					CreateEngines.LOGGER.warn("Showcase: no crank throw at {} along the line", x);
+			}
+		for (int x : new int[] { 4, 7 })
+			set(level, at, x, 2, CZ, axisX(AllBlocks.SHAFT.getDefaultState()));
+		ShowcaseRunBuild.motor(level, at.offset(0, 2, CZ), Direction.EAST, THROWS_RPM);
+	}
+
+	/** A Create depot at {@code x} along a pad's dais, showing one of {@code item}. */
+	static void depot(ServerLevel level, BlockPos at, int x, Item item) {
+		BlockPos pos = at.offset(x, 1, CZ);
+		level.setBlock(pos, AllBlocks.DEPOT.getDefaultState(), Block.UPDATE_ALL);
+		if (level.getBlockEntity(pos) instanceof DepotBlockEntity depot) {
+			var held = depot.getBehaviour(DepotBehaviour.TYPE);
+			if (held != null)
+				held.setHeldItem(new TransportedItemStack(new ItemStack(item)));
+			depot.sendData();
+		}
 	}
 
 	/** A diesel four with a variable-geometry turbocharger, and a MAF sensor in the intake pipe on the turbo's way in. */
 	private static void tuning(ServerLevel level, ServerPlayer player, BlockPos at) {
-		ShowcaseRun.bank(level, player, at, BankBuilderItem.Layout.INLINE, 4,
+		ShowcaseRunBuild.bank(level, player, at, BankBuilderItem.Layout.INLINE, 4,
 			new ShowcaseRun.Kit(ShowcaseRun.Fuel.DIESEL, 1, true, 0, false, false, false));
 		// The last pipe between the throttle off the compressor and the intake row (an inline's intake is on its north side)
-		ShowcaseRun.pipe(level, at.offset(6, CY + 2, CZ - 1), (ManifoldBlock) CEBlocks.MAF_SENSOR.get());
-	}
-
-	/** Rebuilds the sound pad's exhaust, everything east of the last head. */
-	private static void exhaust(ServerLevel level, Exhaust shape) {
-		BlockPos at = pad(SOUND_BAY);
-		int lastThrow = SOUND_THROWS + 1;
-		int y = CY + 2;
-		int z = CZ + 1;
-		for (int x = 2; x <= lastThrow + LONG_PIPES + 2; x++)
-			set(level, at, x, y, z, Blocks.AIR.defaultBlockState());
-		if (shape == Exhaust.STUB) {
-			for (int x = 2; x <= lastThrow; x++)
-				set(level, at, x, y, z, CEBlocks.EXHAUST_OUTLET.getDefaultState()
-					.setValue(PortOpeningBlock.FACING, Direction.SOUTH));
-			return;
-		}
-		int pipes = switch (shape) {
-			case STUB -> throw new IllegalStateException("built above");
-			case STRAIGHT, MUFFLED -> 1;
-			case LONG -> LONG_PIPES;
-		};
-		int outlet = lastThrow + pipes + 1;
-		set(level, at, outlet, y, z, CEBlocks.EXHAUST_OUTLET.getDefaultState()
-			.setValue(PortOpeningBlock.FACING, Direction.EAST));
-		if (shape == Exhaust.MUFFLED)
-			set(level, at, lastThrow + 1, y, z, axisX(CEBlocks.MUFFLER.getDefaultState()));
-		// The row over the heads, and the run past them
-		for (int x = 2; x < outlet; x++)
-			if (shape != Exhaust.MUFFLED || x != lastThrow + 1)
-				ShowcaseRun.pipe(level, at.offset(x, y, z), CEBlocks.EXHAUST_MANIFOLD.get());
-		// Each joins up again to whatever is beside it now
-		for (int x = 2; x < outlet; x++)
-			if (level.getBlockState(at.offset(x, y, z))
-				.is(CEBlocks.EXHAUST_MANIFOLD.get()))
-				ShowcaseRun.pipe(level, at.offset(x, y, z), CEBlocks.EXHAUST_MANIFOLD.get());
+		ShowcaseRunBuild.pipe(level, at.offset(6, CY + 2, CZ - 1), (ManifoldBlock) CEBlocks.MAF_SENSOR.get());
 	}
 
 	/**
@@ -169,12 +163,12 @@ final class ShowcaseRunFeatures {
 	 */
 	private static void gasketLine(ServerLevel level, BlockPos at) {
 		DEPLOYERS.clear();
-		ShowcaseRun.dais(level, at, GASKET_TO + 2);
+		ShowcaseRunBuild.dais(level, at, GASKET_TO + 2);
 		BlockState shaftZ = AllBlocks.SHAFT.getDefaultState()
 			.setValue(BlockStateProperties.AXIS, Axis.Z);
 		set(level, at, GASKET_FROM, 1, CZ, shaftZ);
 		set(level, at, GASKET_TO, 1, CZ, shaftZ);
-		ShowcaseRun.motor(level, at.offset(GASKET_FROM, 1, CZ + 1), Direction.NORTH, 24);
+		ShowcaseRunBuild.motor(level, at.offset(GASKET_FROM, 1, CZ + 1), Direction.NORTH, 24);
 		com.simibubi.create.content.kinetics.belt.item.BeltConnectorItem.createBelts(level, at.offset(GASKET_FROM, 1, CZ),
 			at.offset(GASKET_TO, 1, CZ));
 		set(level, at, GASKET_TO + 1, 1, CZ, AllBlocks.DEPOT.getDefaultState());
@@ -186,7 +180,7 @@ final class ShowcaseRunFeatures {
 			.setValue(DirectionalAxisKineticBlock.AXIS_ALONG_FIRST_COORDINATE, true);
 		BlockState press = AllBlocks.MECHANICAL_PRESS.getDefaultState()
 			.setValue(BlockStateProperties.HORIZONTAL_FACING, Direction.WEST);
-		ShowcaseRun.motor(level, at.offset(1, 3, CZ), Direction.EAST, 128);
+		ShowcaseRunBuild.motor(level, at.offset(1, 3, CZ), Direction.EAST, 128);
 		for (int x = 2; x <= 8; x++) {
 			boolean machine = x % 2 == 0;
 			boolean deploys = x == 2 || x == 6;
@@ -202,7 +196,7 @@ final class ShowcaseRunFeatures {
 	 * {@link #defineCues}). No load and no rich fuel: either holds it to a slow, uneven crawl.
 	 */
 	private static void night(ServerLevel level, ServerPlayer player, BlockPos at) {
-		ShowcaseRun.bank(level, player, at, BankBuilderItem.Layout.VEE, NIGHT_THROWS,
+		ShowcaseRunBuild.bank(level, player, at, BankBuilderItem.Layout.VEE, NIGHT_THROWS,
 			new ShowcaseRun.Kit(ShowcaseRun.Fuel.GASOLINE, 2, false, 0, false, false, false));
 		set(level, at, NIGHT_THROWS + 5, CY, CZ, Blocks.AIR.defaultBlockState());
 		for (BlockEntity part : ShowcaseRunStaging.parts(level, NIGHT_BAY, NIGHT_THROWS))
@@ -241,44 +235,30 @@ final class ShowcaseRunFeatures {
 	}
 
 	static void defineCues(java.util.function.BiConsumer<String, Cued> cue) {
-		// The hot engine: its block is held past critical while the first shot runs, so it steams all the way through
-		for (int quarter = 0; quarter < 24; quarter++)
-			cue.accept("running_hot", new Cued(quarter * 0.25, level -> ShowcaseRunStaging.heat(level, HEAT_BAY, HOT_BLOCK)));
-		// ... and still is when the next begins; then two full radiators go on, and the simulation cools it by itself
-		for (int quarter = 0; quarter < 8; quarter++)
-			cue.accept("running_cooled", new Cued(quarter * 0.25, level -> ShowcaseRunStaging.heat(level, HEAT_BAY, HOT_BLOCK)));
-		cue.accept("running_cooled", new Cued(2.0, level -> radiator(level, 2)));
-		cue.accept("running_cooled", new Cued(2.5, level -> radiator(level, 4)));
-
-		cue.accept("muffler_off", new Cued(0, level -> exhaust(level, Exhaust.STRAIGHT)));
-		cue.accept("muffler_on", new Cued(0, level -> exhaust(level, Exhaust.MUFFLED)));
-		cue.accept("exhaust_stub", new Cued(0, level -> exhaust(level, Exhaust.STUB)));
-		cue.accept("exhaust_long", new Cued(0, level -> exhaust(level, Exhaust.LONG)));
-		// What the note is being made of, so a take whose two runs sound alike can be told from the log
-		for (String shot : List.of("exhaust_stub", "exhaust_long"))
-			cue.accept(shot, new Cued(3, level -> {
-				if (level.getBlockEntity(pad(SOUND_BAY).offset(1, CY, CZ)) instanceof CrankshaftBlockEntity crank
-					&& crank.summary() != null)
-					CreateEngines.LOGGER.info("Showcase {}: pipe lengths {}", shot, java.util.Arrays.toString(crank.summary()
-						.sound()
-						.pipes()));
-			}));
-
-		// The vertical cut's opening: the starter turns a cold V8 over until it catches
-		cue.accept("cold_start", new Cued(0.2, level -> hookStarter(level, true)));
-		cue.accept("cold_start", new Cued(1.8, level -> hookStarter(level, false)));
-
-		// The night pull: warm and idling, the throttles open and it revs, then two lifts off, each long enough for the valve to
-		// open and the anti-lag to bang, and back on
-		cue.accept("night_pull", new Cued(0, level -> {
+		// The title shot: the night engine is warmed, given its stock crank, opened up and lifted off twice, so the title has
+		// flames under it
+		cue.accept("title_sequence", new Cued(0, level -> {
 			ShowcaseRunStaging.heat(level, NIGHT_BAY, WARM_BLOCK);
 			ShowcaseRunStaging.light(level, NIGHT_BAY);
+			throttles(level, true);
 		}));
-		cue.accept("night_pull", new Cued(1.5, level -> throttles(level, true)));
-		cue.accept("night_pull", new Cued(7.0, level -> lift(level, true)));
-		cue.accept("night_pull", new Cued(8.25, level -> lift(level, false)));
-		cue.accept("night_pull", new Cued(9.5, level -> lift(level, true)));
-		cue.accept("night_pull", new Cued(10.5, level -> lift(level, false)));
+		lifts(cue, "title_sequence", 2.0, 3.0, 4.0, 5.0);
+		// Close on the openings while the anti-lag flickers out of them
+		lifts(cue, "antilag_flames", 1.0, 2.2, 3.4, 4.6);
+		// From idle the throttles open and the note climbs; one lift near the end
+		cue.accept("night_rev", new Cued(0, level -> throttles(level, false)));
+		cue.accept("night_rev", new Cued(2.0, level -> throttles(level, true)));
+		lifts(cue, "night_rev", 6.5, 8.0);
+		// Back to idle once the camera has left
+		cue.accept("electric_heads", new Cued(0, level -> throttles(level, false)));
+	}
+
+	/** Lifts off and gets back on, in turn, at the given seconds into a shot. */
+	private static void lifts(java.util.function.BiConsumer<String, Cued> cue, String shot, double... at) {
+		for (int i = 0; i < at.length; i++) {
+			boolean off = i % 2 == 0;
+			cue.accept(shot, new Cued(at[i], level -> lift(level, off)));
+		}
 	}
 
 	static void radiator(ServerLevel level, int x) {

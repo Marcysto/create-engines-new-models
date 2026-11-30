@@ -78,6 +78,8 @@ public final class EngineNoteSound extends AbstractTickableSoundInstance {
 	private final EngineNoteMix mix;
 	private final NoteWhines whines;
 	private final EngineNoteDrive drive = new EngineNoteDrive();
+	/** The note's Doppler shift, from how fast the engine and the listener close or part. */
+	private final NoteDoppler doppler = new NoteDoppler();
 	private final long startedAt;
 	private float fade;
 	private float gain;
@@ -96,7 +98,7 @@ public final class EngineNoteSound extends AbstractTickableSoundInstance {
 	private EngineNoteSound(CrankshaftBlockEntity crank) {
 		super(CESounds.ENGINE_NOTE.get(), SoundSource.BLOCKS, SoundInstance.createUnseededRandom());
 		this.crank = crank;
-		this.startedAt = crank.getLevel().getGameTime();
+		this.startedAt = VoiceClock.now();
 		this.synth = new EngineNoteSynth(crank.getBlockPos()
 			.hashCode());
 		this.mix = new EngineNoteMix(synth);
@@ -107,8 +109,8 @@ public final class EngineNoteSound extends AbstractTickableSoundInstance {
 		// The fade is in the stream, which starts from nothing, so the source's volume does not move
 		volume = LOUDEST * CEClientConfig.engineNoteVolume();
 		Vec3 from = moveToExhaust();
-		// Set before the stream is first read, so a note starting behind a wall starts muffled
-		EngineRoomScene.surround(crank.getBlockPos(), distance(from), mix);
+		// Set before the stream is first read, so a note starting far off starts dull
+		mix.setAir(NoteAir.cutoff(distance(from)));
 	}
 
 	private Vec3 moveToExhaust() {
@@ -130,8 +132,8 @@ public final class EngineNoteSound extends AbstractTickableSoundInstance {
 		BlockPos at = crank.getBlockPos();
 		if (!audibleEngines.test(at))
 			return;
-		long now = crank.getLevel().getGameTime();
-		EngineRoomScene.offer(crank, now);
+		EngineRoomScene.offer(crank, crank.getLevel().getGameTime());
+		long now = VoiceClock.now();
 		SoundManager sounds = Minecraft.getInstance()
 			.getSoundManager();
 		EngineNoteSound current = PLAYING.get(at);
@@ -280,25 +282,25 @@ public final class EngineNoteSound extends AbstractTickableSoundInstance {
 	 * Has the note of the engine whose primary crankshaft is at {@code primary} play a backfire out of the pipe it next fires
 	 * down. {@code loudness} is what the recording would have played at, the player's volume setting and any muffler in it.
 	 *
-	 * @return false if there is no note to play it, and the recording should play instead
+	 * @return the cue that says when it is heard, or null if there is no note to play it and the recording should play
+	 *         instead
 	 */
-	public static boolean pop(@Nullable BlockPos primary, float loudness, float pitch) {
+	public static NoteCue pop(@Nullable BlockPos primary, float loudness, float pitch) {
 		return bang(primary, NoteBangs.Kind.POP, loudness / POP_LOUDNESS, pitch);
 	}
 
 	/** The same for the spit of a charge that boost lit early. */
-	public static boolean spit(@Nullable BlockPos primary, float loudness, float pitch) {
+	public static NoteCue spit(@Nullable BlockPos primary, float loudness, float pitch) {
 		return bang(primary, NoteBangs.Kind.SPIT, loudness / SPIT_LOUDNESS, pitch);
 	}
 
-	private static boolean bang(@Nullable BlockPos primary, NoteBangs.Kind kind, float loudness, float pitch) {
+	private static NoteCue bang(@Nullable BlockPos primary, NoteBangs.Kind kind, float loudness, float pitch) {
 		float setting = CEClientConfig.engineNoteVolume();
 		EngineNoteSound note = primary == null ? null : PLAYING.get(primary);
 		if (note == null || note.yielding || setting <= 0 || !isPlayingFor(primary) || !hasFirings(note.crank))
-			return false;
+			return null;
 		// The stream is played at the note's own volume setting, which the bang's loudness must not be multiplied by again
-		note.synth.bang(kind, loudness / setting, pitch);
-		return true;
+		return note.synth.bang(kind, loudness / setting, pitch);
 	}
 
 	/** Forgets every voice, for when the player leaves a world: the sound engine has already dropped them. */
@@ -355,8 +357,9 @@ public final class EngineNoteSound extends AbstractTickableSoundInstance {
 		return crank.getBlockPos();
 	}
 
-	long age(long now) {
-		return now - startedAt;
+	/** Client ticks since the note started. */
+	long age() {
+		return VoiceClock.now() - startedAt;
 	}
 
 	/** Gives the voice up: the note crosses over to the shared voice and ends. */
@@ -370,17 +373,24 @@ public final class EngineNoteSound extends AbstractTickableSoundInstance {
 		return summary != null && summary.firingAngles().length > 0;
 	}
 
+	/**
+	 * How far the listener is from a sound at {@code at}, in blocks, both where they really are in the world: on a moving
+	 * structure a block's own position is on Sable's plot, far from where it is seen. Infinite with no listener. For the
+	 * Doppler shift ({@link NoteDoppler}), so it takes the camera's entity, which a player riding a craft moves with.
+	 */
+	static double heardFrom(@Nullable net.minecraft.world.level.Level level, Vec3 at) {
+		net.minecraft.world.entity.Entity listener = Minecraft.getInstance()
+			.getCameraEntity();
+		if (level == null || listener == null)
+			return Double.POSITIVE_INFINITY;
+		return Math.sqrt(listener.getEyePosition()
+			.distanceToSqr(com.createengines.compat.sable.SableCompat.worldPosition(level, at)));
+	}
+
 	/** How far the player is from {@code from}, in blocks. */
 	static double distance(Vec3 from) {
 		Player player = Minecraft.getInstance().player;
 		return player == null ? Double.POSITIVE_INFINITY : Math.sqrt(player.distanceToSqr(from));
-	}
-
-	/** Where the player hears from, which the camera says, or null with no world to hear in. */
-	static @Nullable Vec3 ear() {
-		Minecraft minecraft = Minecraft.getInstance();
-		return minecraft.player == null ? null : minecraft.gameRenderer.getMainCamera()
-			.getPosition();
 	}
 
 	private static boolean near(CrankshaftBlockEntity crank) {
@@ -411,7 +421,12 @@ public final class EngineNoteSound extends AbstractTickableSoundInstance {
 		Vec3 from = moveToExhaust();
 		double away = distance(from);
 		synth.setDistance((float) (away / EngineChorus.REACH));
-		EngineRoomScene.surround(at, away, mix);
+		mix.setAir(NoteAir.cutoff(away));
+		// The whole stream is played shifted (the note, its bangs and the blowers it carries), and its cycle aimed to match.
+		// Measured from the crankshaft, which stays put on its engine, not the middle of the exhaust openings, which moves
+		// as they report
+		pitch = doppler.step(heardFrom(crank.getLevel(), Vec3.atCenterOf(at)));
+		synth.setDoppler(pitch, doppler.lag());
 		if (summary == null) {
 			// A broken-up engine has no stall left to play
 			synth.endGesture();
@@ -439,7 +454,7 @@ public final class EngineNoteSound extends AbstractTickableSoundInstance {
 			LOGGER.debug("Engine note at {} ended: {}, rpm {}, combustion {}, in range {}", at,
 				summary == null ? "no summary" : "state " + summary.state(), wanted.rpm(), wanted.combustion(), near);
 			if (PLAYING.remove(at, this))
-				BUDGET.finished(at, crank.getLevel() == null ? 0 : crank.getLevel().getGameTime());
+				BUDGET.finished(at, VoiceClock.now());
 			stop();
 			return;
 		}
@@ -448,7 +463,7 @@ public final class EngineNoteSound extends AbstractTickableSoundInstance {
 		if (current != null && stall.tick(current.reads, System.nanoTime())) {
 			LOGGER.debug("Engine note at {} stalled: no stream reads for {} ticks, restarting it", at, StreamStallWatch.STALLED_TICKS);
 			if (PLAYING.remove(at, this))
-				lost(crank.getLevel() == null ? 0 : crank.getLevel().getGameTime());
+				lost(VoiceClock.now());
 			stop();
 			return;
 		}
@@ -520,7 +535,7 @@ public final class EngineNoteSound extends AbstractTickableSoundInstance {
 			// Every gain in the room is set in the stream, so the source's stays put
 			volume = LOUDEST * CEClientConfig.engineNoteVolume();
 			attenuation = SoundInstance.Attenuation.NONE;
-			startedAt = Minecraft.getInstance().level == null ? 0 : Minecraft.getInstance().level.getGameTime();
+			startedAt = VoiceClock.now();
 		}
 
 		/** Starts the shared voice, or returns null if the sound engine would not take it. */
@@ -542,8 +557,7 @@ public final class EngineNoteSound extends AbstractTickableSoundInstance {
 		boolean alive() {
 			if (isStopped())
 				return false;
-			long now = Minecraft.getInstance().level == null ? 0 : Minecraft.getInstance().level.getGameTime();
-			return !VoiceClock.settled(now, startedAt) || MachineLoopSound.stillPlaying(Minecraft.getInstance()
+			return !VoiceClock.settled(VoiceClock.now(), startedAt) || MachineLoopSound.stillPlaying(Minecraft.getInstance()
 				.getSoundManager(), this);
 		}
 

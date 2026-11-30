@@ -3,9 +3,12 @@ package com.createengines.engine.sim;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import java.util.ArrayList;
+import java.util.List;
+
 import org.junit.jupiter.api.Test;
 
-/** Port count in 2.0: every opening helps, each less than the last, and a tidy layout beats a crowd. */
+/** Port count: every opening helps, each less than the last, and since 2.5 one for four heads is nearly all of it. */
 class PortFlowTest {
 
 	@Test
@@ -17,9 +20,10 @@ class PortFlowTest {
 	}
 
 	@Test
-	void oneOpeningPerHeadIsCloseToFullAndTwoIsNearlyAll() {
-		assertTrue(PortFlow.factor(6, 6) > 0.89 && PortFlow.factor(6, 6) < 0.92);
-		assertTrue(PortFlow.factor(12, 6) > 0.98);
+	void oneOpeningForFourHeadsIsNearlyFullAndOneForEightIsAboutNineTenths() {
+		assertTrue(PortFlow.factor(2, 8) > 0.985, "a V8 with two openings");
+		assertTrue(PortFlow.factor(1, 8) > 0.89 && PortFlow.factor(1, 8) < 0.91);
+		assertTrue(PortFlow.factor(8, 8) - PortFlow.factor(2, 8) < 0.015);
 	}
 
 	@Test
@@ -40,9 +44,41 @@ class PortFlowTest {
 	}
 
 	@Test
-	void oneOpeningForTwoHeadsIsNoLongerFullBreathing() {
-		assertTrue(PortFlow.factor(1, 2) < 0.7, "1.x counted this as 1.0");
-		assertTrue(PortFlow.factor(1, 2) > 0.6);
+	void anOpeningForManyHeadsStillStarvesThem() {
+		assertTrue(PortFlow.factor(1, 16) < 0.7);
+	}
+
+	/** What the factor is for: the torque a V8 makes on the dynamometer. */
+	@Test
+	void aV8MakesVirtuallyTheSameTorqueOnTwoOpeningsAsOnEight() {
+		Tuning.reset();
+		for (CylinderSpec spec : new CylinderSpec[] {CylinderSpec.CRUDE, CylinderSpec.build(true, true, true, true)}) {
+			double[] two = v8Torque(spec, PortFlow.factor(2, 8));
+			double[] eight = v8Torque(spec, PortFlow.factor(8, 8));
+			// 1.5 percent of the figure, or of half the stall torque where the curve crosses nothing
+			for (int i = 0; i < two.length; i++)
+				assertEquals(eight[i], two[i], 0.015 * Math.max(Math.abs(eight[i]), eight[0] / 2),
+					Dynamometer.SPEEDS[i] + " RPM");
+		}
+	}
+
+	private static double[] v8Torque(CylinderSpec spec, double breathing) {
+		Camshaft cam = new Camshaft();
+		List<CylinderModel> models = new ArrayList<>();
+		for (int i = 0; i < 8; i++) {
+			CylinderModel model = new CylinderModel(spec, CamProfile.BASIC, i * 90 % 360, cam, i * 45);
+			model.fuelSupply = MixtureTest.unlimited(FuelSpec.GASOLINE);
+			model.metering = 2;
+			model.airMatch = 1;
+			model.ignition = IgnitionSource.UNLIMITED;
+			model.intakeFactor = breathing;
+			model.exhaustFactor = breathing;
+			models.add(model);
+		}
+		EngineSimulation sim = new EngineSimulation(models, 8 * 0.35 + 1, 17 * 0.01);
+		for (CylinderModel model : models)
+			model.resetGas(0);
+		return Dynamometer.torqueCurve(sim);
 	}
 
 	@Test

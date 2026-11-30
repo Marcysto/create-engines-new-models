@@ -76,8 +76,16 @@ without it. The overlay is Jade's, so WTHIT and The One Probe are not covered: t
 The **Alternator** already makes Forge Energy (FE): it fills a small buffer from its shaft, offers it on every face and pushes it
 into any neighbour that takes it. The shaft only feels stress while energy is really being drawn. That is the whole integration:
 any mod's energy block, cable or machine that offers the NeoForge energy capability takes it, with no code of ours. The rate is
-the `alternatorEnergy` setting (FE per RPM per tick). Nothing goes the other way: no other mod can feed energy into an engine
-or the Alternator. See "Checked how" for which mods were actually tried.
+the `alternatorEnergy` setting (FE per RPM per tick). The Alternator pushes nothing into a **Battery**, which it charges itself.
+
+A **Battery** offers the same capability both ways, at 200 FE to the spark: other mods' wires can draw its bank's charge that
+is not set to reserve, and their generators can charge it, as fast as they send, until the bank is full. Nothing else goes the
+other way: no mod can feed energy into an engine or the Alternator. Charging a battery from another mod has been tested only
+through the capability itself, not with a particular mod's cable. See "Checked how" for which mods were actually tried.
+
+A bank that a turning Alternator charges (one touching it, or one of its engine's) takes nothing from a wire, so that a cable
+cannot feed it the same Alternator's energy and charge it twice for one load. It takes energy again two seconds after the
+Alternator stops. Wires can still draw from it.
 
 ## Sound and shader mods
 
@@ -95,3 +103,7 @@ loaded and fails unless the other mod found this one's plugin or peripheral. For
 requires a script listener to receive them; for CC: Tweaked it asks the world for the peripheral on a running engine's
 crankshaft and reads the engine through it. What has **not** been checked is a real script or a real computer program run by a
 player: the rows prove the wiring, not the wording of the examples above.
+
+The GameTest runs behind the compatibility scores go further: a real computer runs a program that reads an engine, and a
+real server script hears one start. What each integration does not do is listed in
+[COMPAT-CHECKS.md](COMPAT-CHECKS.md).

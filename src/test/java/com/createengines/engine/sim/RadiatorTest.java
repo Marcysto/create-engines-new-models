@@ -32,11 +32,15 @@ class RadiatorTest {
 
 		@Override
 		public double quality(int i) {
+			// A real supply has nothing past its last radiator
+			java.util.Objects.checkIndex(i, count);
 			return quality;
 		}
 
 		@Override
 		public double airflow(int i) {
+			// A real supply has nothing past its last radiator
+			java.util.Objects.checkIndex(i, count);
 			return airflow;
 		}
 

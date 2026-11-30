@@ -108,11 +108,11 @@ public final class Radiator {
 
 	/** Heat per second one radiator sheds from a block at {@code temperature}: nothing at or below the thermostat. */
 	public static double shed(double temperature, double quality, double airflow) {
-		return CONDUCTANCE * quality * Math.max(0, temperature - Thermal.THERMOSTAT) * airflow;
+		return CONDUCTANCE * quality * Math.max(0, temperature - Thermal.THERMOSTAT) * airflow * Balance.radiatorStrength;
 	}
 
 	/** Coolant boiled off by shedding {@code shed} a second for {@code dt} seconds: nothing below critical. */
 	public static double boiled(double temperature, double shed, double quality, double dt) {
-		return temperature < Wear.CRITICAL || quality <= 0 ? 0 : shed * BOIL_PER_HEAT / quality * dt;
+		return temperature < Wear.CRITICAL || quality <= 0 ? 0 : shed * BOIL_PER_HEAT / quality * dt * Balance.coolantUse;
 	}
 }

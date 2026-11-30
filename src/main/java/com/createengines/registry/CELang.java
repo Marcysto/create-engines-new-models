@@ -54,6 +54,7 @@ public final class CELang {
 		raw("value.governed_speed", "Governed Speed");
 		raw("value.governed_speed.exact", "Exact RPM");
 		raw("value.governed_speed.coarse", "RPM in fives");
+		raw("value.governed_speed.steps", "RPM in steps of %s");
 
 		raw("goggles.governor", "Governor");
 		raw("goggles.governor.no_engine", "Not touching a crankshaft block or a cylinder head");
@@ -118,7 +119,7 @@ public final class CELang {
 		raw("goggles.maf.within", "Every shot already matches the air");
 		raw("goggles.maf.target", "Holding the mixture to: %1$s%% of balanced");
 		raw("goggles.maf.hint",
-			"Sets each injector's shot from the air its cylinder drew in, trimming a shot that is too big and topping up one that is too small, up to the most the injector can give. Fuel Metering no longer applies. The redstone output is the size of the breath, 15 for one half as large again as the bore");
+			"Sets each injector's shot from the air its cylinder drew in, trimming a shot that is too big and topping up one that is too small, up to the most the injector can give. Fuel Metering no longer applies");
 
 		raw("goggles.heat_exchanger", "Exhaust Heat Exchanger");
 		raw("goggles.heat_exchanger.heat", "Exhaust heat: %1$s HU/s");
@@ -323,6 +324,7 @@ public final class CELang {
 		raw("goggles.fault.submerged", "Underwater: nothing burns in an engine that sits in water, wherever its pipes lead");
 		raw("goggles.recorder.wear", "Wear    %1$s  %2$s%% of the build's life used");
 		raw("goggles.recorder.replay.wear", "Build wear then: %1$s%%");
+		raw("goggles.recorder.wear_rate", "Average wear: %1$s%% an hour of running");
 		raw("goggles.wear.knock", "Knocking: the early lighting is wearing this piston faster");
 		raw("goggles.wear.piston", "Piston wear: %1$s%%");
 		raw("goggles.wear.rod", "Connecting rod wear: %1$s%%");
@@ -334,6 +336,7 @@ public final class CELang {
 		raw("goggles.wear.gasket.copper", "Copper");
 		raw("goggles.wear.gasket_blown", "Head gasket blown or missing: the cylinder under it is stopped until a gasket is fitted");
 		raw("tooltip.wear", "Worn: %1$s%%");
+		raw("tooltip.creative_service_kit", "Mends any wear or failure back to new, and never runs out");
 		raw("tooltip.gasket.seals", "Seals a cylinder head: about %1$s%% more power than a head with none fitted, with or without the wear mode");
 		raw("message.wear.gasket_removed", "Gasket taken out, with its wear");
 		raw("message.wear.no_gasket_to_take", "No gasket has been fitted here to take out");
@@ -411,6 +414,29 @@ public final class CELang {
 		raw("goggles.head.coil.hint", "It draws only from batteries that are not a reserve. With none to spare the plug sparks exactly as it would without it");
 		raw("goggles.head.no_coil", "Right-click with an Ignition Coil to spend battery charge on a hotter spark");
 		raw("part.needs_plug", "Fit a spark plug first: the coil sits on it");
+		raw("part.needs_piston", "Fit a piston first: the ring goes on it");
+		raw("goggles.intake_air", "Polluted intake air: %1$s%% less air");
+		raw("goggles.intake_air.hint", "An Air Filter in every intake line takes most of it back, or move the intakes to cleaner air");
+		raw("part.rings_full", "This piston has all the rings it takes");
+		raw("goggles.piston.high", "High-compression piston: drags at low speed, stronger at high speed, less room for boost on a spark fuel");
+		raw("goggles.piston.low", "Low-compression piston: less power without boost, far more room for boost on gasoline");
+		raw("goggles.piston.rings", "Piston rings: %1$s of %2$s");
+		raw("goggles.rotor.high", "High-compression rotor: more power without boost, less room for boost");
+		raw("goggles.rotor.low", "Low-compression rotor: less power without boost, more room for boost on gasoline");
+		raw("tooltip.part.high_compression_piston", "Hard to crank, strong at high speed. Boosted gasoline lights early sooner");
+		raw("tooltip.part.low_compression_piston", "Less power without boost. Gasoline takes far more boost");
+		raw("tooltip.part.high_compression_rotor", "More power without boost. Boosted gasoline lights early sooner. Feeds a turbo or heat exchanger more");
+		raw("tooltip.part.low_compression_rotor", "Less power without boost. Gasoline takes far more boost. Feeds a turbo or heat exchanger more");
+		raw("goggles.rotor.lightweight", "Lightweight rotor: picks up speed sooner");
+		raw("goggles.rotor.precision", "Precision rotor: lighter, with less drag");
+		raw("tooltip.part.lightweight_rotor", "Picks up speed sooner. Feeds a turbo or heat exchanger more");
+		raw("tooltip.part.crank_throw", "The all-rounder: best on a line of six to eight throws");
+		raw("tooltip.part.light_crank_throw",
+			"Revs soonest, least friction: best on a short, smooth engine. Little mass, and flexes past 5 throws");
+		raw("tooltip.part.heavy_crank_throw",
+			"Smooths one or two cylinders on a slow network; stiff to 16 throws. More friction, slow to rev");
+		raw("tooltip.part.precision_rotor", "Lighter, with less drag. Feeds a turbo or heat exchanger more");
+		raw("tooltip.part.piston_ring", "Goes on a fitted piston, up to %1$s. Each adds a little power, and none wears");
 
 		raw("goggles.radiator", "Radiator");
 		raw("goggles.radiator.no_engine", "Not touching an engine's crankshaft, cylinder or cylinder head, or the engine has not run lately");
@@ -519,6 +545,7 @@ public final class CELang {
 		REGISTRATE.addRawLang("tag.fluid.c.kerosene", "Kerosene");
 		REGISTRATE.addRawLang("tag.fluid.c.methanol", "Methanol");
 		REGISTRATE.addRawLang("tag.fluid.c.plantoil", "Plant Oil");
+		REGISTRATE.addRawLang("tag.fluid.create_engines.lubricants", "Lubricants");
 		REGISTRATE.addRawLang("tag.fluid.create_engines.poor_lubricants", "Poor Lubricants");
 		REGISTRATE.addRawLang("tag.item.create_engines.ferments_mash", "Mash Ingredients");
 		// The weights engine blocks have on a moving structure (Create Aeronautics, through Sable): data/sable/physics_block_properties
@@ -680,19 +707,19 @@ public final class CELang {
 		raw("goggles.pilot_lit", "A pilot shot is lighting the charge");
 		raw("goggles.flex", "Torsional flex: -%1$s%% of rating (%2$s throws)");
 		raw("goggles.flex.hint",
-			"A long crank twists under load. Past %1$s throws on one unbroken crankshaft it costs rating. A vee or a flat puts two cylinders on a throw, and cranks geared together one to one are separate lines");
+			"A long crank twists under load. Past %1$s throws on one unbroken crankshaft it costs rating. A vee or a flat puts two cylinders on a throw, and cranks geared together one to one are separate lines. A lightweight throw counts as one and a half, a heavy-duty one as half");
 
 		raw("goggles.battery", "Battery");
 		raw("goggles.battery.charge", "Charge: %1$s%%");
-		raw("goggles.battery.size", "This one holds %1$s sparks");
+		raw("goggles.battery.size", "This one holds %1$s FE");
 		raw("goggles.battery.flat", "Flat: an alternator has to charge it");
-		raw("goggles.battery.bank", "Bank of %1$s batteries: %2$s of %3$s sparks");
-		raw("goggles.battery.draining", "Draining %1$s sparks a second: about %2$s left");
-		raw("goggles.battery.charging", "Charging %1$s sparks a second: full in about %2$s");
+		raw("goggles.battery.bank", "Bank of %1$s batteries: %2$s of %3$s FE");
+		raw("goggles.battery.draining", "Draining %1$s FE a tick: about %2$s left");
+		raw("goggles.battery.charging", "Charging %1$s FE a tick: full in about %2$s");
 		raw("goggles.battery.cold", "Cold: it can give only %1$s%% of its capacity");
 		raw("goggles.battery.reserve", "Reserve: on. Kept for the starter and the spark plugs");
 		raw("goggles.battery.reserve_off", "Reserve: off. It gives to everything that draws on the bank");
-		raw("goggles.battery.reserve_split", "%1$s of %2$s batteries in this bank are a reserve, holding %3$s sparks; %4$s sparks are open to injector assists and other mods' wires");
+		raw("goggles.battery.reserve_split", "%1$s of %2$s batteries in this bank are a reserve, holding %3$s FE; %4$s FE are open to injector assists and other mods' wires");
 		raw("goggles.battery.reserve_hint", "Use a wrench on a battery to switch its reserve. A reserve is spent last, and is the first thing an alternator tops up");
 		raw("battery.reserve.on", "Reserve on: this battery is kept for the starter and the plugs");
 		raw("battery.reserve.off", "Reserve off: this battery gives to everything");
@@ -704,7 +731,7 @@ public final class CELang {
 		raw("goggles.alternator.energy", "Up to %1$s FE a tick");
 		raw("goggles.turbo.working", "Working at %1$s%% of its boost limit");
 		raw("goggles.supercharger.working", "Working at %1$s%% of its boost limit");
-		raw("goggles.alternator.rate", "Making %1$s sparks of charge a second");
+		raw("goggles.alternator.rate", "Charging batteries with %1$s FE a tick");
 		raw("value.alternator_rate", "Charge Rate");
 		raw("goggles.alternator.limited", "Set to %1$s%% of full output: a lighter load for a smaller charge");
 		raw("goggles.alternator.share", "Taking %1$s%% of the engine's rated torque");

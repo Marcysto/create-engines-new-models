@@ -9,8 +9,10 @@ import com.createengines.engine.sim.Muffling;
  * modelled pipe of the outlet it goes out of ({@link ExhaustPipe}), so an even straight six hums at one pitch, a V-twin
  * potato-potatoes, a four with a dead cylinder limps, and a rotary buzzes, all from the same code and nothing recorded.
  * <p>
- * Under the pipe are a low thump on each firing, a faint mechanical bed that turns with the crank and, where firings run
- * together, a tone at their rate.
+ * Each firing also sends a rush of gas down its pipe ({@link NoteFlow}), and what leaves the pipes goes through the
+ * resonances of the kind of engine it is ({@link NoteTimbre}). Under that are a low thump on each firing, a faint
+ * mechanical bed that turns with the crank and, where firings run together, a tone at their rate. Between a slow
+ * engine's firings are its other strokes and a steady bed ({@link NoteBed}).
  * <p>
  * What the engine is built of shapes it ({@link Voice}): each exhaust outlet rings its own pipe, tuned by the run's length and
  * the cylinders' size, so the firings an outlet gets, even or uneven, are heard as that outlet's rhythm; compression-ignition
@@ -81,9 +83,16 @@ public final class EngineNoteSynth {
 	 * @param enclosure  how much of the engine is clad in casing, 0 to 1: a clad engine is heard dulled, its crack muffled
 	 * @param muffle     for each outlet, how much of its gas goes through a muffler, 0 to 1. Empty: every outlet is muffled as
 	 *                   much as {@link #setMuffling} says
+	 * @param rotary     rotor housings rather than cylinders: it buzzes
 	 */
 	public record Voice(int[] outlet, float[] pipeLength, Ignition ignition, float precision, float enclosure,
-						float[] muffle) {
+						float[] muffle, boolean rotary) {
+
+		/** A piston engine's voice. */
+		public Voice(int[] outlet, float[] pipeLength, Ignition ignition, float precision, float enclosure,
+					 float[] muffle) {
+			this(outlet, pipeLength, ignition, precision, enclosure, muffle, false);
+		}
 
 		/** A voice whose outlets are all muffled alike, as {@link #setMuffling} says. */
 		public Voice(int[] outlet, float[] pipeLength, Ignition ignition, float precision, float enclosure) {
@@ -98,7 +107,7 @@ public final class EngineNoteSynth {
 			if (sound == null || sound == EngineSound.NONE)
 				return PLAIN;
 			return new Voice(sound.outlets(), sound.pipes(), sound.compression() ? Ignition.COMPRESSION : Ignition.SPARK,
-				sound.precision(), sound.enclosure(), sound.muffles());
+				sound.precision(), sound.enclosure(), sound.muffles(), sound.rotary());
 		}
 
 		/** A voice for an engine with no casing round it. */
@@ -165,9 +174,7 @@ public final class EngineNoteSynth {
 	private final GrainBus[] blows = new GrainBus[MOST_OUTLETS];
 	/** Each outlet's low boom, which a big engine has. */
 	private final NoteBoom[] booms = new NoteBoom[MOST_OUTLETS];
-	/** Cracks and knocks, which do not ring the pipe: those out of open outlets, and those through mufflers. */
-	private final GrainBus openRaps = new GrainBus();
-	private final GrainBus shutRaps = new GrainBus();
+	private final NoteRaps raps = new NoteRaps();
 	/** The take last struck of each kind, so the next is another. */
 	private final int[] blowTake = new int[MOST_OUTLETS];
 	private int crackTake;
@@ -182,16 +189,21 @@ public final class EngineNoteSynth {
 	private float jitterDegrees;
 	private float strengthSpread = 0.1f;
 
-	/**
-	 * What the game thread last asked for, with what follows from it worked out there (the closest two
-	 * firings), so the audio thread allocates nothing. One object, so the audio thread never sees the parts of two.
-	 */
-	private record Prepared(Params params, float closest, int outlets, float[] lope, float depth) {
-	}
-
-	private volatile Prepared prepared = new Prepared(Params.SILENT, (float) CYCLE, 1, new float[0], 0);
+	private volatile NotePrepared prepared = NotePrepared.of(Params.SILENT, null);
+	/** The kind of engine the note is heard as, kept from the last that listed its firings. */
+	private NoteTimbre timbre = prepared.timbre();
+	/** That tone as it sounds at the present speed. */
+	private final NoteOpening opening = new NoteOpening();
+	private NoteTimbre heardAs = timbre;
+	private final NoteBody openBody = new NoteBody();
+	private final NoteBody shutBody = new NoteBody();
+	private final NoteFlow flow = new NoteFlow();
+	private final NoteSystem openSystem = new NoteSystem(0x6C8E9CF5);
+	private final NoteSystem shutSystem = new NoteSystem(0x3AD7B15B);
+	private float flowShare = 1;
+	private final NoteDense dense = new NoteDense();
 	/** The last of them the audio thread took up. */
-	private Prepared taken;
+	private NotePrepared taken;
 	private float[] angles = new float[0];
 
 	private double phase;
@@ -203,6 +215,8 @@ public final class EngineNoteSynth {
 	/** The one-offs played in this note's own stream: backfires, spits and a stopped crank rocking to rest. */
 	private final NoteBangs bangs = new NoteBangs();
 	private final NoteExit exit = new NoteExit();
+	private final NoteBed bed = new NoteBed();
+	private float firingsASecond;
 	private int random;
 
 	public EngineNoteSynth(int seed) {
@@ -239,10 +253,42 @@ public final class EngineNoteSynth {
 	private void tune(float size, Voice voice) {
 		tunedSize = size;
 		tunedVoice = voice;
+		flow.sized(size);
 		for (int o = 0; o < MOST_OUTLETS; o++) {
 			pipes[o].tune(PIPE_HZ * pitch(size, voice.pipe(o)) * OUTLET_DETUNE[o]);
-			booms[o].tune(boomNote(voice.pipe(o)) * OUTLET_DETUNE[o]);
+			booms[o].tune(boomNote(voice.pipe(o)) * OUTLET_DETUNE[o] * revved);
 		}
+	}
+
+	/** Where the revs have the voice ({@link NoteRev}). */
+	private float revved = 1;
+
+	/** The fastest the shaft may turn, which the rise in pitch is measured against. */
+	private volatile float topRpm = NoteRev.USUAL_TOP;
+
+	/** Tells the note the fastest this world lets the shaft turn ({@link NoteRev}). */
+	public void setTopRpm(float rpm) {
+		topRpm = rpm;
+	}
+
+	/** Where an outlet's pipe rings now, in hertz. */
+	double pipeNote(int outlet) {
+		return pipes[outlet].note();
+	}
+
+	/** Moves everything that rings to where it does at these revs. */
+	private void rev(float times) {
+		if (times == revved)
+			return;
+		revved = times;
+		for (int o = 0; o < MOST_OUTLETS; o++) {
+			pipes[o].bend(times);
+			booms[o].tune(boomNote(tunedVoice.pipe(o)) * OUTLET_DETUNE[o] * revved);
+		}
+		openBody.bend(times);
+		shutBody.bend(times);
+		openSystem.bend(times);
+		shutSystem.bend(times);
 	}
 
 	/** Where an outlet's boom sits, in hertz: a longer run takes it a little lower, but never out of hearing. */
@@ -304,10 +350,31 @@ public final class EngineNoteSynth {
 		clock.joinRunningStream();
 	}
 
+	/** The pitch the sound engine plays this voice at, and how far its sound is behind, in seconds ({@link NoteDoppler}). */
+	private volatile float dopplerPitch = 1;
+	private volatile double dopplerLag;
+
+	/**
+	 * Called by the game thread with the pitch its sound instance now plays at for a Doppler shift, and the lag that goes with
+	 * it. Played faster, the firings are heard faster, so the cycle is aimed at where the cam was {@code lagSeconds} before
+	 * the sample is heard, and the lock follows the shifted rate instead of pulling it back to the engine's. A voice never
+	 * shifted keeps 1 and 0, and aims exactly as before.
+	 */
+	public void setDoppler(float pitch, double lagSeconds) {
+		if (Float.isFinite(pitch) && pitch > 0 && Double.isFinite(lagSeconds)) {
+			dopplerPitch = pitch;
+			dopplerLag = lagSeconds;
+		}
+	}
+
 	/** Takes up what the game thread last saw or asked for; on the audio thread, before each block of samples. */
 	void applyLock(long nowNanos) {
 		applyLock();
-		long heard = clock.heardAt(rendered, nowNanos);
+		float pitch = dopplerPitch;
+		long heard = clock.heardAt(rendered, nowNanos, pitch);
+		blockSample = rendered;
+		blockHeard = heard;
+		blockPitch = pitch;
 		Sighting seen = sighting;
 		// A stall winds the cycle down itself: the cam has already stopped, or is about to
 		if (dying())
@@ -318,7 +385,9 @@ public final class EngineNoteSynth {
 		if (seen == null || rpm < 1)
 			return;
 		sighting = null;
-		double target = seen.degrees + rpm * 6.0 * (heard - seen.atNanos) * 1e-9;
+		double lag = dopplerLag;
+		double target = lag == 0 ? seen.degrees + rpm * 6.0 * (heard - seen.atNanos) * 1e-9
+			: seen.degrees + rpm * 6.0 * ((heard - seen.atNanos) * 1e-9 - lag);
 		target = (target % CYCLE + CYCLE) % CYCLE;
 		double error = ((target - phase) % CYCLE + CYCLE * 1.5) % CYCLE - CYCLE / 2;
 		if (!locked)
@@ -329,6 +398,19 @@ public final class EngineNoteSynth {
 		} else if (++astray >= 2)
 			// One wild reading is a hitch; two are a different place in the cycle
 			jump(target);
+	}
+
+	/** The first sample of the block being rendered, and when it is heard. */
+	private long blockSample;
+	private long blockHeard;
+	/** The pitch the block is played at: shifted, its samples go by faster or slower than their count. */
+	private float blockPitch = 1;
+
+	/** Says when a bang that went off with the sample just rendered is heard. */
+	private void cueStarted() {
+		NoteCue cue = bangs.takeStarted();
+		if (cue != null)
+			cue.heardAt(blockHeard + (long) ((rendered - blockSample) * 1e9 / SAMPLE_RATE / blockPitch));
 	}
 
 	/** Where in its 720 degree cycle the next sample is. */
@@ -362,21 +444,16 @@ public final class EngineNoteSynth {
 	public void set(Params next) {
 		if (dying())
 			return;
-		Prepared made = prepare(clean(next));
+		NotePrepared made = NotePrepared.of(NoteInput.clean(next), prepared);
 		prepared = made;
-		if (made.params.combustion > 0 && made.params.rpm > 1 && made.params.firingAngles.length > 0)
+		if (made.params().combustion() > 0 && made.params().rpm() > 1 && made.params().firingAngles().length > 0)
 			lastTurning = made;
-	}
-
-	private static Prepared prepare(Params clean) {
-		return new Prepared(clean, closest(clean.firingAngles), Math.min(MOST_OUTLETS, clean.voice.outlets()),
-			EngineNoteVoicing.lope(clean.firingAngles, clean.voice.outlet()), EngineNoteVoicing.depth(clean.firingAngles.length));
 	}
 
 	/** The catch or stall being played, if any. */
 	private volatile EngineNoteGesture gesture;
 	/** What was last asked for while the engine turned, which a stall winds down from. */
-	private Prepared lastTurning;
+	private NotePrepared lastTurning;
 	/** How much of the note burns while a stall winds down, whatever little the engine was burning as it stopped. */
 	private static final float DYING_COMBUSTION = 0.85f;
 
@@ -390,13 +467,13 @@ public final class EngineNoteSynth {
 	float perform(EngineNoteGesture.Kind kind) {
 		float from = 0;
 		if (kind.dies()) {
-			Prepared held = lastTurning;
+			NotePrepared held = lastTurning;
 			if (held == null)
 				return -1;
 			lastTurning = null;
 			gesture = null;
 			prepared = held;
-			from = held.params.rpm;
+			from = held.params().rpm();
 		}
 		gesture = new EngineNoteGesture(kind, from);
 		return from;
@@ -409,8 +486,8 @@ public final class EngineNoteSynth {
 	}
 
 	/** Plays a backfire or a spit in this note, from the game thread: see {@link NoteBangs}. */
-	void bang(NoteBangs.Kind kind, float strength, float pitch) {
-		bangs.ask(kind, strength, pitch);
+	NoteCue bang(NoteBangs.Kind kind, float strength, float pitch) {
+		return bangs.ask(kind, strength, pitch);
 	}
 
 	/** Whether a stalled engine's crank is still rocking to rest. */
@@ -424,63 +501,19 @@ public final class EngineNoteSynth {
 		return current != null && current.kind.dies();
 	}
 
-	/**
-	 * What the synthesizer is willing to follow. A NaN or infinity from the engine would poison the filters and the phase
-	 * for good, leaving that engine mute until the world reloads, so anything unusable becomes silence or a sane limit.
-	 */
-	private static Params clean(Params p) {
-		float[] angles = p.firingAngles == null ? new float[0] : p.firingAngles;
-		for (float angle : angles)
-			if (!Float.isFinite(angle) || angle < 0 || angle >= CYCLE)
-				return Params.SILENT;
-		return new Params(finite(p.rpm, 0, 20000), angles, finite(p.firingShare, 0, 1), finite(p.load, 0, 1.3f),
-			finite(p.combustion, 0, 1), finite(p.size, 0, 1), finite(p.sharpness, 0, 1), finite(p.roughness, 0, 1),
-			clean(p.voice, angles.length));
-	}
-
-	/** A voice the synthesizer can follow: an outlet for every firing, each within range, and sane lengths. */
-	private static Voice clean(Voice voice, int firings) {
-		if (voice == null)
-			return Voice.PLAIN;
-		int[] outlet = new int[firings];
-		if (voice.outlet != null && voice.outlet.length == firings)
-			for (int i = 0; i < firings; i++)
-				outlet[i] = Math.clamp(voice.outlet[i], 0, MOST_OUTLETS - 1);
-		float[] pipes = new float[MOST_OUTLETS];
-		for (int o = 0; o < MOST_OUTLETS; o++)
-			pipes[o] = voice.pipeLength != null && o < voice.pipeLength.length ? finite(voice.pipeLength[o], 0, 1) : 0.5f;
-		return new Voice(outlet, pipes, voice.ignition == null ? Ignition.SPARK : voice.ignition,
-			finite(voice.precision, 0, 1),
-			finite(voice.enclosure, 0, 1), muffles(voice.muffle));
-	}
-
-	private static float[] muffles(float[] wanted) {
-		if (wanted == null || wanted.length == 0)
-			return new float[0];
-		float[] muffles = new float[MOST_OUTLETS];
-		for (int o = 0; o < MOST_OUTLETS; o++)
-			muffles[o] = o < wanted.length ? finite(wanted[o], 0, 1) : 0;
-		return muffles;
-	}
-
-	private volatile float wantedFar;
-	private float far;
+	private final NoteListening listening = new NoteListening();
 
 	/**
 	 * How far the listener is, 0 (beside it) to 1 (at the edge of hearing), from the game thread. Far off, the crack and the
 	 * knock fade first and the note is heard duller: only the boom of the exhaust carries.
 	 */
 	public void setDistance(float share) {
-		wantedFar = Float.isFinite(share) ? Math.clamp(share, 0f, 1f) : 0f;
+		listening.wantedFar = NoteListening.share(share);
 	}
 
-	private volatile float wantedMuffling;
-	/** How muffled each outlet is, following what is asked. */
-	private final float[] muffled = new float[MOST_OUTLETS];
 	/** The outlet of the latest firing, and how muffled what every cylinder shares is now. */
 	private int firingOutlet;
 	private float firingMuffle;
-	private float mostMuffled;
 	private static final float MUFFLE_SWITCH = (float) (1 - Math.exp(-1 / (0.002 * SAMPLE_RATE)));
 	/**
 	 * How much of the exhaust goes through a muffler, 0 to 1, from the game thread, for a voice that does not say outlet by
@@ -488,11 +521,7 @@ public final class EngineNoteSynth {
 	 * is heard quieter and duller, its crack and knock going first.
 	 */
 	public void setMuffling(float share) {
-		wantedMuffling = Float.isFinite(share) ? Math.clamp(share, 0f, 1f) : 0f;
-	}
-
-	private static float finite(float value, float min, float max) {
-		return Float.isFinite(value) ? Math.clamp(value, min, max) : 0;
+		listening.wantedMuffling = NoteListening.share(share);
 	}
 
 	/** Whether there is nothing left to hear: the engine is quiet and the pipe has stopped ringing. */
@@ -500,8 +529,9 @@ public final class EngineNoteSynth {
 		for (int o = 0; o < MOST_OUTLETS; o++)
 			if (!blows[o].idle() || o < outlets && !(pipes[o].isSilent() && booms[o].isSilent()))
 				return false;
-		return prepared.params().combustion <= 0 && combustion < 0.001f && openRaps.idle() && shutRaps.idle()
-			&& under.isSilent() && bangs.idle();
+		return prepared.params().combustion <= 0 && combustion < 0.001f && raps.idle()
+			&& openSystem.isSilent() && shutSystem.isSilent()
+			&& under.isSilent() && flow.isStill() && bed.isSilent() && bangs.idle();
 	}
 
 	/** Fills {@code out[offset, offset + count)} with 16-bit samples. */
@@ -520,7 +550,7 @@ public final class EngineNoteSynth {
 			if (playing.over()) {
 				if (playing.kind.dies()) {
 					// The crank has stopped: quiet at once, and not back up to speed before the game thread next says so
-					prepared = prepare(Params.SILENT);
+					prepared = NotePrepared.of(Params.SILENT, null);
 					rpm = combustion = 0;
 					locked = false;
 					correction = 0;
@@ -531,7 +561,7 @@ public final class EngineNoteSynth {
 				playing = null;
 			}
 		}
-		Prepared state = prepared;
+		NotePrepared state = prepared;
 		Params p = state.params();
 		rpm += (p.rpm - rpm) * FOLLOW;
 		load += (p.load - load) * FOLLOW;
@@ -544,6 +574,8 @@ public final class EngineNoteSynth {
 			taken = state;
 			outletOf = p.voice.outlet();
 			outlets = state.outlets();
+			if (p.firingAngles.length > 0)
+				timbre = state.timbre();
 			closestFirings = state.closest();
 			// Each sync brings a new array, mostly with the same firings in it: finding the place again would skip one still waiting
 			if (!java.util.Arrays.equals(p.firingAngles, angles)) {
@@ -556,47 +588,75 @@ public final class EngineNoteSynth {
 		}
 
 		double advance = rpm * 6.0 / SAMPLE_RATE;
-		double trim = Math.clamp(correction * LOCK_FOLLOW, -LOCK_SLEW * advance, LOCK_SLEW * advance);
+		// Clamped by hand: Math.clamp goes the long way round when both bounds are zero, as they are while nothing turns
+		double trim = Math.min(LOCK_SLEW * advance, Math.max(correction * LOCK_FOLLOW, -LOCK_SLEW * advance));
 		correction -= trim;
 		phase += advance + trim;
 		fireDue(p);
 		if (phase >= CYCLE) {
 			phase %= CYCLE;
+			bed.turned();
 			nextEvent = 0;
 			nextJitter = drawJitter(0);
 			fireDue(p);
 		}
 
-		double body = 0;
-		double shutBody = 0;
-		// Each outlet's grains go through its own pipe
+		float piped = 0;
+		float pipedShut = 0;
+		double boomed = 0;
+		double boomedShut = 0;
+		boolean breathing = !flow.isStill();
+		if (breathing)
+			flow.advance();
+		// Uneven banks keep their rush: it is much of what keeps a revving crossplane V8 from being mostly bass
+		float breath = timbre.flow() * flowShare * (timbre.burbles() ? 1 : dense.flow());
+		// Each outlet's grains and rush of gas go through its own pipe
 		for (int o = 0; o < outlets; o++) {
 			float boom = booms[o].isStill() ? 0 : booms[o].next();
-			double outletSound = (pipes[o].next(blows[o].take()) + boom * BOOM_WEIGHT * boomShare)
-				* OUTLET_WEIGHT[o];
-			body += outletSound * (1 - muffled[o]);
-			shutBody += outletSound * muffled[o];
+			float into = blows[o].take();
+			if (breathing)
+				into += flow.next(o) * breath;
+			float mouth = pipes[o].next(into) * OUTLET_WEIGHT[o];
+			double under55 = boom * BOOM_WEIGHT * boomShare * OUTLET_WEIGHT[o];
+			piped += mouth * (1 - listening.muffled[o]);
+			pipedShut += mouth * listening.muffled[o];
+			boomed += under55 * (1 - listening.muffled[o]);
+			boomedShut += under55 * listening.muffled[o];
 		}
+		// The boom is under the resonances, not through them: they would take it away
+		double body = openBody.next(openSystem.next(piped, heardAs), heardAs) + boomed;
+		double behind = listening.most > 0.001f
+			? shutBody.next(shutSystem.next(pipedShut, heardAs), heardAs) + boomedShut
+			: pipedShut + boomedShut;
 
 		if ((slowTick++ & (SLOW_EVERY - 1)) == 0)
 			refreshSlow();
-		float shared = under.next(noise(), phase, rpm, combustion, pileUp, toneShare);
+		float shared = under.next(noise(), phase, rpm, combustion, pileUp * heardAs.thump(),
+			toneShare * (1 - heardAs.thin()));
 
 		// Far off or behind casing, the sharp parts go first
 		float sharp = highShare;
 		// What every cylinder shares is muffled as the outlet of the latest firing is, so a muffled bank is heard as muffled
 		// firings between open ones
-		firingMuffle += MUFFLE_SWITCH * (muffled[firingOutlet] - firingMuffle);
-		float open = (float) (body + shared * (1 - firingMuffle) + openRaps.take() * sharp) * scale * 2;
-		float shut = (float) (shutBody + shared * firingMuffle + shutRaps.take() * sharp) * scale * 2;
+		firingMuffle += MUFFLE_SWITCH * (listening.muffled[firingOutlet] - firingMuffle);
+		float open = (float) (body + shared * (1 - firingMuffle) + raps.open() * sharp) * scale * 2;
+		float shut = (float) (behind + shared * firingMuffle + raps.shut() * sharp) * scale * 2;
 		// Only a fast engine is levelled, so the lope of a slow one is left alone, a stopping engine is not turned up, and a
 		// note of a pipe the firing rate happens to hit is turned down
-		float out = exit.next(open, shut, toneShare * Math.min(1f, combustion * 2), mostMuffled > 0.001f);
+		// Before the levelling, which brings the whole back up where much of it was one tone
+		open = dense.tame(open, phase * angles.length / CYCLE);
+		float out = exit.next(open, shut, toneShare * Math.min(1f, combustion * 2), listening.most > 0.001f, dense.lift());
 		if (!Float.isFinite(out)) {
 			reset();
 			return 0;
 		}
-		return bangs.idle() ? out : EngineRoomMix.limit(out + bangs.next());
+		out += bed.next(out, state.strokes(), phase, rpm, combustion, firingsASecond,
+			Math.max(listening.most, 1 - highShare), pipes[0].note());
+		if (bangs.idle())
+			return EngineRoomMix.limit(out);
+		out = EngineRoomMix.limit(out + bangs.next());
+		cueStarted();
+		return out;
 	}
 
 	/**
@@ -604,10 +664,10 @@ public final class EngineNoteSynth {
 	 * (two square roots, a power and divisions) are worked out once every {@link #SLOW_EVERY} samples, about 0.7 ms, instead
 	 * of for every sample.
 	 */
-	private static final int SLOW_EVERY = 16;
-	/** Per-slow-step shares of the way distance (about a fifth of a second) and muffling (about a fourteenth) move. */
-	private static final float SLOW_GLIDE = (float) (SLOW_EVERY / (0.18 * SAMPLE_RATE));
-	private static final float MUFFLE_GLIDE = (float) (SLOW_EVERY / (0.073 * SAMPLE_RATE));
+	static final int SLOW_EVERY = 16;
+	/** Firings a second under which the thump and the boom ring longer, in proportion to the gap, and the most. */
+	private static final float RINGS_ON_BELOW = 8;
+	private static final float MOST_STRETCH = 1.6f;
 	private int slowTick;
 	private float pileUp = 1;
 	private float crackShare = 1;
@@ -616,46 +676,65 @@ public final class EngineNoteSynth {
 	private float boomShare;
 
 	private void refreshSlow() {
+		rev(NoteRev.of(rpm, topRpm));
 		float eventsPerSecond = angles.length * rpm / 120f;
+		firingsASecond = eventsPerSecond;
+		float stretch = Math.clamp(RINGS_ON_BELOW / (eventsPerSecond + 0.01f), 1f, MOST_STRETCH);
+		under.ring(stretch);
+		for (NoteBoom boom : booms)
+			boom.ring(stretch);
 		float pile = eventsPerSecond / THUMPS_BEFORE_PILE_UP;
 		pileUp = 1 / (float) Math.sqrt(1 + pile * pile);
 		float fade = eventsPerSecond / CRACK_FADE_AT;
 		crackShare = 1 / (1 + fade * fade);
+		heardAs = opening.at(timbre, eventsPerSecond);
+		dense.follow(eventsPerSecond, load);
+		openBody.flatten(dense.share());
+		shutBody.flatten(dense.share());
+		openSystem.hush(dense.hush());
+		shutSystem.hush(dense.hush());
+		openSystem.pace(eventsPerSecond);
+		shutSystem.pace(eventsPerSecond);
 		float rate = eventsPerSecond * eventsPerSecond;
 		toneShare = rate / (rate + TONE_FROM * TONE_FROM);
 		scale = LEVEL / (float) Math.pow(1 + 0.03f * eventsPerSecond, 0.7);
+		flowShare = Math.min(1f, BARE_BREATH + eventsPerSecond / BREATHS_COVERED_AT)
+			/ (float) Math.sqrt(1 + eventsPerSecond / BREATHS_BEFORE_PILE_UP);
 		// The boom is there to carry from one firing to the next. Where they come close enough to carry themselves it goes,
 		// steeply, or it would ring on what differs between them and blur the engine's rhythm
 		float crowd = eventsPerSecond / BOOMS_BEFORE_PILE_UP;
-		boomShare = taken == null ? 0 : taken.depth() / (1 + crowd * crowd * crowd * crowd);
+		boomShare = taken == null ? 0 : taken.depth() * (1 - heardAs.thin()) / (1 + crowd * crowd * crowd * crowd);
 		float knocks = eventsPerSecond / KNOCK_FADE_AT;
 		knockShare = Math.max(KNOCK_FLOOR, 1 / (1 + knocks * knocks));
 		// No two firings alike: a little apart in time and strength, more at idle, on a rough engine and with crude parts
 		Params p = prepared.params();
+		raps.ignition(p.voice().ignition() == Ignition.COMPRESSION);
 		// Idle is below half load; a working engine fires as evenly as its parts allow
 		float idle = Math.max(0f, 1 - 2 * load);
 		float crude = 1 - p.voice().precision();
 		// Capped in time as well as in degrees: a slow engine's few degrees are long enough to be heard as bad timing
 		float mostLate = rpm * 6 * MOST_LATE;
-		jitterDegrees = Math.min(Math.min(0.3f * closestFirings, mostLate), 1.5f * idle + 8 * p.roughness() + 2 * crude);
-		strengthSpread = Math.min(0.6f, 0.1f + 0.15f * idle + 0.35f * p.roughness() + 0.1f * crude);
-		// Distance follows over about a fifth of a second (this runs every 16 samples)
-		far += (wantedFar - far) * SLOW_GLIDE;
-		float[] asked = p.voice().muffle();
-		float most = 0;
-		for (int o = 0; o < MOST_OUTLETS; o++) {
-			muffled[o] += ((asked.length > o ? asked[o] : wantedMuffling) - muffled[o]) * MUFFLE_GLIDE;
-			if (o < outlets)
-				most = Math.max(most, muffled[o]);
-		}
-		mostMuffled = most;
+		float scatter = rpm * 6 * SCATTER * dense.steady();
+		jitterDegrees = Math.min(Math.min(0.3f * closestFirings, mostLate),
+			scatter + 1.5f * idle + 8 * p.roughness() + 2 * crude);
+		strengthSpread = Math.min(0.6f, 0.2f + 0.15f * idle + 0.35f * p.roughness() + 0.1f * crude) * dense.steady();
+		listening.follow(p.voice().muffle(), outlets);
 		for (int o = 0; o < MOST_OUTLETS; o++)
-			pipes[o].muffle(muffled[o]);
+			pipes[o].muffle(listening.muffled[o]);
 		float clad = p.voice().enclosure();
-		highShare = (1 - 0.8f * far) * (1 - 0.7f * clad);
-		exit.dulledBy(clad, far);
-		bangs.dulledBy(clad, far);
+		highShare = (1 - 0.8f * listening.far) * (1 - 0.7f * clad);
+		exit.dulledBy(clad, listening.far);
+		bangs.dulledBy(clad, listening.far);
 	}
+
+	/** Firings a second at which the rushes of gas have begun to run together, and each is turned down. */
+	private static final float BREATHS_BEFORE_PILE_UP = 60;
+	/** How much of a rush is heard with firings far apart, where it is bare, and about how often covers it. */
+	private static final float BARE_BREATH = 0.4f;
+	private static final float BREATHS_COVERED_AT = 80;
+
+	/** How far apart in time, in seconds, even a smooth engine's firings fall from where the cam puts them. */
+	private static final float SCATTER = 0.0007f;
 
 	/** The latest a firing's variation may make it, in seconds: too little to be heard against the flash it belongs to. */
 	static final float MOST_LATE = 0.006f;
@@ -675,10 +754,10 @@ public final class EngineNoteSynth {
 			blows[o].clear();
 			booms[o].clear();
 		}
-		openRaps.clear();
-		shutRaps.clear();
+		raps.clear();
 		nextJitter = 0;
 		exit.clear();
+		dense.clear();
 		firingMuffle = 0;
 		firingOutlet = 0;
 		phase = 0;
@@ -688,6 +767,12 @@ public final class EngineNoteSynth {
 		correction = 0;
 		rpm = load = combustion = 0;
 		under.clear();
+		bed.clear();
+		flow.clear();
+		openBody.clear();
+		openSystem.clear();
+		shutSystem.clear();
+		shutBody.clear();
 		bangs.clear();
 	}
 
@@ -704,30 +789,20 @@ public final class EngineNoteSynth {
 	private double drawJitter(int index) {
 		if (index >= angles.length || jitterDegrees <= 0)
 			return 0;
-		double most = Math.min(jitterDegrees, CYCLE - 0.01 - angles[index]);
-		return Math.max(0, most) * (noise() + 1) * 0.5;
-	}
-
-	/** The fewest degrees between two firings, going round the cycle. */
-	private static float closest(float[] angles) {
-		if (angles.length < 2)
-			return (float) CYCLE;
-		float least = (float) CYCLE;
-		for (int i = 0; i < angles.length; i++) {
-			float next = i + 1 < angles.length ? angles[i + 1] : angles[0] + (float) CYCLE;
-			least = Math.min(least, next - angles[i]);
-		}
-		return least;
+		double room = Math.max(0, CYCLE - 0.01 - angles[index]);
+		double random = Math.min(jitterDegrees, room) * (noise() + 1) * 0.5;
+		return Math.min(random + dense.late(index, closestFirings), room);
 	}
 
 	private void fire(int index, Params p) {
 		firingOutlet = index < outletOf.length ? outletOf[index] : 0;
-		bangs.fired(pipes[firingOutlet].note(), muffled[firingOutlet]);
-		// Up to strengthSpread weaker than the cylinder's best, a tenth on a smooth engine at load (as it always was)
-		float strength = cylinderGain(index) * (1 + 0.1f - strengthSpread * 0.5f * (noise() + 1));
+		bangs.fired(pipes[firingOutlet].note(), listening.muffled[firingOutlet]);
+		// Up to strengthSpread weaker than the cylinder's best, a fifth on a smooth engine at load
+		float strength = cylinderGain(index) * (1 + 0.15f - strengthSpread * 0.5f * (noise() + 1));
 		float[] lope = taken.lope();
 		if (index < lope.length)
 			strength *= lope[index];
+		strength *= dense.strength(index);
 		float depth = taken.depth();
 		boolean lit = (noise() + 1) * 0.5f < p.firingShare;
 		EngineNoteGesture playing = gesture;
@@ -744,23 +819,27 @@ public final class EngineNoteSynth {
 		under.pressure(strength * burn);
 		boolean compression = p.voice().ignition() == Ignition.COMPRESSION;
 		strikeBlow(firingOutlet, compression, p.size, lit ? p.load() : 0, strength * burn * BODY_WEIGHT);
+		// A hard-worked cylinder empties with more of a rush than an idling one
+		flow.breathe(firingOutlet, strength * burn * BODY_WEIGHT * (lit ? 0.55f + 0.45f * Math.min(1f, p.load()) : 0.3f));
 		if (depth > 0)
 			booms[firingOutlet].strike(strength * burn);
 		if (lit && compression) {
 			// A diesel knocks hardest at idle and light load, where the charge lights all at once
 			float knock = strength * burn * (0.6f + 0.6f * (1 - Math.min(1f, p.load())));
 			knockTake = nextTake(knockTake, unitNoise());
-			strikeRap(grains.knock(knockTake), knock * knockShare * KNOCK_WEIGHT);
+			raps.strike(grains.knock(knockTake), knock * knockShare * KNOCK_WEIGHT, listening.muffled[firingOutlet]);
 		}
 		if (lit) {
 			// A bigger cylinder thumps lower, and each has its own pitch within that
 			// A long run takes it lower, a stub higher
 			float run = (float) Math.sqrt(pipeTone(p.voice().pipe(firingOutlet)));
-			under.thump((0.92f + 0.16f * (cylinderGain(index) - 0.88f) / 0.24f) * (1.22f - 0.44f * p.size) * run);
+			under.thump((0.92f + 0.16f * (cylinderGain(index) - 0.88f) / 0.24f) * (1.22f - 0.44f * p.size) * run
+				* revved);
 			// A small, hot cylinder cracks harder than a big, cool one, and the grains by size crack higher
 			float crack = strength * (CRACK_FLOOR + (1 - CRACK_FLOOR) * p.sharpness) * (0.7f + 0.3f * Math.min(1f, p.load)) * burn;
 			crackTake = nextTake(crackTake, unitNoise());
-			strikeRap(grains.crack(sizeSet(p.size), crackTake), crack * crackShare * CRACK_WEIGHT * (1 - DEEP_SOFTER * depth));
+			raps.strike(grains.crack(sizeSet(p.size), crackTake), crack * crackShare * CRACK_WEIGHT * (1 - DEEP_SOFTER * depth),
+				listening.muffled[firingOutlet]);
 		}
 	}
 
@@ -772,17 +851,13 @@ public final class EngineNoteSynth {
 	/** The body of a firing into its outlet's pipe: the same take of the two loads either side, so load moves it smoothly. */
 	private void strikeBlow(int outlet, boolean compression, float size, float load, float gain) {
 		int take = blowTake[outlet] = nextTake(blowTake[outlet], unitNoise());
+		if (dense.oneTake())
+			take = 0;
 		float place = Math.min(1f, load) * (EngineGrains.LOADS - 1);
 		int under = Math.min((int) place, EngineGrains.LOADS - 2);
 		float over = place - under;
 		blows[outlet].strike(grains.body(compression, sizeSet(size), under, take), gain * (1 - over));
 		blows[outlet].strike(grains.body(compression, sizeSet(size), under + 1, take), gain * over);
-	}
-
-	/** A crack or a knock, through the muffler as far as the firing's outlet goes through one. */
-	private void strikeRap(float[] grain, float gain) {
-		openRaps.strike(grain, gain * (1 - muffled[firingOutlet]));
-		shutRaps.strike(grain, gain * muffled[firingOutlet]);
 	}
 
 	/** A take other than {@code previous}, each of the others as likely, for {@code pick} from 0 to 1. */

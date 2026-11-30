@@ -64,7 +64,7 @@ public final class StarterWhirSound extends AbstractTickableSoundInstance {
 					.getZ() + 0.5))
 			return;
 		SoundManager sounds = minecraft.getSoundManager();
-		long now = minecraft.level.getGameTime();
+		long now = VoiceClock.now();
 		StarterWhirSound current = PLAYING.get(starter);
 		// A new instance gets a moment to start; one the sound engine declined is only tried again after that
 		if (current != null && (!VoiceClock.settled(now, current.startedAt) || !current.isStopped() && MachineLoopSound.stillPlaying(sounds, current)))

@@ -50,8 +50,37 @@ public final class Torsion {
 		return counts;
 	}
 
+	/**
+	 * How hard each line's throws count towards flex: the sum of each throw's {@link CrankType#flex}, line by line, in the order
+	 * of {@link #throwsPerLine}. A line of standard throws weighs exactly its number of throws.
+	 *
+	 * @param flex for each crank block in order, what it counts as if it is a throw
+	 */
+	public static double[] weightPerLine(boolean[] isThrow, boolean[] startsLine, double[] flex) {
+		double[] weights = new double[throwsPerLine(isThrow, startsLine).length];
+		int line = -1;
+		for (int i = 0; i < isThrow.length; i++) {
+			if (i == 0 || startsLine[i])
+				line++;
+			if (isThrow[i])
+				weights[line] += flex[i];
+		}
+		return weights;
+	}
+
+	/** As {@link #loss(int[])}, with each line flexing by its weight rather than its number of throws. */
+	public static double loss(int[] throwsPerLine, double[] weightPerLine) {
+		int total = 0;
+		double weighted = 0;
+		for (int i = 0; i < throwsPerLine.length; i++) {
+			total += throwsPerLine[i];
+			weighted += throwsPerLine[i] * lineLoss(weightPerLine[i]);
+		}
+		return total == 0 ? 0 : weighted / total;
+	}
+
 	/** The share of the rating one line of {@code throwsOnLine} throws loses at the shipped balance. */
-	public static double lineLoss(int throwsOnLine) {
+	public static double lineLoss(double throwsOnLine) {
 		return Math.min(MAX_LOSS, Math.max(0, throwsOnLine - FREE_THROWS) * LOSS_PER_THROW);
 	}
 

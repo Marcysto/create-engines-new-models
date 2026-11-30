@@ -43,6 +43,7 @@ evidence, and never rerun until it passes.
 | GameTests "never finished" | crash, or another server holds the world lock |
 | `OutOfMemoryError`, hang after "All N required tests passed" | stale `run/gametest/world` (`--copy` deletes it) |
 | Many unrelated config tests red | a broken config sweep left extreme values in `run/gametest/config` (`--copy` deletes it) |
+| All tests pass, then "Could not save data", "Failed to save level" | another run used the same `--copy` name and deleted the test world mid-run: make the name yours alone, or use a detached worktree of the commit |
 | A mid-test config value reverts | the config file watcher: save the value and restore it on disk too |
 | Client `NoSuchMethodError` | it was running during a rebuild: restart it |
 
@@ -56,6 +57,8 @@ GameTest server and rewrites the server toml in a loop, flipping `Tuning` toggle
   neighbouring test. Use `empty_large` (48x20x48) for anything long.
 - Mock players from `makeMockServerPlayerInLevel` make Create throw "sync_edge_group may not be sent to the client"
   intermittently: do not test advancement awards with them.
+- Run something every tick with `EveryTick.run(helper, task)`, never `helper.onEachTick`: the vanilla method costs the square
+  of the timeout (`GameTestTickingTest` fails it).
 - The unit test classpath has no Minecraft: keep sim, recorder and synth classes free of `net.minecraft` imports.
 
 ## In-game looks and sound
@@ -65,8 +68,8 @@ A green run says nothing about looks or sound. Short client runs, each opens a w
 `-PsmokeWear` (about 7 min;
   needs `wearMode = true` in that checkout's `run/config` server toml, or no damage is drawn). See `docs/SMOKE.md`. Report anything not looked at or listened to as unverified.
 
-- `-PsmokeScenes` ends with `VisualSmokeTest.newBlocks`. A vanilla comparator's `FACING` is its input side. A Ponder speech
+- `-PsmokeScenes` ends with `VisualSmokeTestScenes.newBlocks`. A vanilla comparator's `FACING` is its input side. A Ponder speech
   bubble can hide what a step is about: check the neighbouring frames. Crop `-PsmokeEffects` screenshots with Pillow before
   judging them.
-- Sound: `SoundAssetsTest`, plus `soundCheck`/`soundReport` in `VisualSmokeTest.effects` (the report lists events never
+- Sound: `SoundAssetsTest`, plus `soundCheck`/`soundReport` in `VisualSmokeTestEffects.effects` (the report lists events never
   started).

@@ -21,8 +21,13 @@ public final class Tuning {
 	public static volatile double coolingBonus = 1;
 	/** How much of the power an overheating engine loses: 1 as designed, 0 none. */
 	public static volatile double overheatPenalty = 1;
+	/** Scales the heat that burned fuel puts into the block, on top of each fuel's heat factor. */
+	public static volatile double heatPerFuel = 1;
 	/** Scales the heat a heat exchanger takes from the exhaust. */
 	public static volatile double heatRecovery = 1;
+
+	/** {@code crankshaft.revResponse}: how many times as quickly a crank speeds up and slows down, see {@link EngineSimulation}. */
+	public static volatile double revResponse = 1;
 
 	public static volatile boolean forcedInduction = true;
 	public static volatile boolean sparkFouling = true;
@@ -51,6 +56,8 @@ public final class Tuning {
 	public static volatile boolean meterAllHeads = false;
 	/** Whether pistons, rods and head gaskets wear, and can fail, see {@link Wear}. Off, nothing wears and nothing here runs. */
 	public static volatile boolean wearMode = false;
+	/** {@code wear.wearRate}: how many times as fast parts wear. */
+	public static volatile double wearRate = 1;
 	/** Height from which the air thins when no pressure is read from Sable, see {@link Altitude#START}. */
 	public static volatile double altitudeStart = Altitude.START;
 	/** Blocks of climb per e-fold of thinning when no pressure is read from Sable, see {@link Altitude#SCALE}. */
@@ -75,7 +82,9 @@ public final class Tuning {
 		heatRecovery = 1;
 		coolingBonus = 1;
 		overheatPenalty = 1;
+		heatPerFuel = 1;
 		torsionalFlex = 1;
+		revResponse = 1;
 		forcedInduction = true;
 		sparkFouling = true;
 		oilDilution = true;
@@ -92,6 +101,7 @@ public final class Tuning {
 		fuelFireByVolatility = true;
 		meterAllHeads = false;
 		wearMode = false;
+		wearRate = 1;
 		altitudeStart = Altitude.START;
 		altitudeScale = Altitude.SCALE;
 		altitudeFloor = Altitude.FLOOR;

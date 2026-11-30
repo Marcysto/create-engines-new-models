@@ -84,7 +84,7 @@ public final class BatteryWear {
 		if (!Double.isFinite(drawn))
 			return 0;
 		double perSpark = 1 / (tier.capacity() * profile(tier).cycles());
-		return Math.min(1, Math.max(0, drawn) * perSpark * depthFactor(tier, share) * coldFactor(tier, cold));
+		return Math.min(1, Math.max(0, drawn) * perSpark * depthFactor(tier, share) * coldFactor(tier, cold) * Balance.batteryWear);
 	}
 
 	/** The wear as goggles word it, in percent: a decimal below 10, where a whole number would sit still for minutes of running. */

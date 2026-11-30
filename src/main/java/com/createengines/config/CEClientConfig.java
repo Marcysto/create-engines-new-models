@@ -15,6 +15,10 @@ public final class CEClientConfig {
 	public static final ModConfigSpec SPEC;
 	public static final ModConfigSpec.BooleanValue PARTICLES;
 	public static final ModConfigSpec.BooleanValue PHOTOSENSITIVE;
+	public static final ModConfigSpec.BooleanValue ENGINE_SHAKE;
+	public static final ModConfigSpec.BooleanValue EXHAUST_FLAMES;
+	public static final ModConfigSpec.BooleanValue HEAT_STEAM;
+	public static final ModConfigSpec.BooleanValue CAMERA_RUMBLE;
 	public static final ModConfigSpec.DoubleValue BANG_VOLUME;
 	public static final ModConfigSpec.DoubleValue EFFECT_DENSITY;
 	public static final ModConfigSpec.DoubleValue BOOST_VOLUME;
@@ -27,7 +31,8 @@ public final class CEClientConfig {
 
 	static {
 		ModConfigSpec.Builder builder = new ModConfigSpec.Builder();
-		builder.push("effects");
+		builder.comment("What an engine looks like: particles, flashes, shake and steam. Volumes are in [volume].")
+			.push("effects");
 		PARTICLES = value("effects.particles", builder.comment("Flame, sparks, smoke, steam and the gas drawn through a cylinder. Off, engines run without particles.")
 			.define("particles", true));
 		EFFECT_DENSITY = value("effects.density", builder.comment("How often each cylinder may bang and puff, against the default. Below 1 thins the",
@@ -37,8 +42,18 @@ public final class CEClientConfig {
 				"firing, flame and sparks at the exhaust and intake, and the glowing gas and flame tongues drawn inside each",
 				"cylinder. Smoke, steam, sound and the rest of the effects are unchanged.")
 			.define("photosensitive", false));
+		ENGINE_SHAKE = value("effects.engineShake", builder.comment("A rough engine's pistons slap about in their bores and shake dust off the block. Off, they run straight.")
+			.define("engineShake", true));
+		EXHAUST_FLAMES = value("effects.exhaustFlames", builder.comment("Flames, sparks and backfire fireballs at exhaust and intake openings. Off, smoke and sound stay.")
+			.define("exhaustFlames", true));
+		HEAT_STEAM = value("effects.heatSteam", builder.comment("Rain boiling off a hot engine, steam from an overheating one and the shimmer over a dry-cooled one.")
+			.define("heatSteam", true));
+		CAMERA_RUMBLE = value("effects.cameraRumble", builder.comment("Standing beside a big, slow engine under load, the view shakes very slightly. Vanilla's",
+				"Distortion Effects slider scales it, and at 0 there is none. Off, the view stays still.")
+			.define("cameraRumble", true));
 		builder.pop();
-		builder.push("volume");
+		builder.comment("How loud each part of an engine is. Looks are in [effects].")
+			.push("volume");
 		BANG_VOLUME = value("volume.bang", builder.comment("Volume of a cylinder's firing bang. 0 mutes it.")
 			.defineInRange("bang", 1.0, 0.0, 2.0));
 		ENGINE_NOTE_VOLUME = value("volume.engineNote", builder.comment("Volume of the engine's exhaust note, made up from its speed and firing order as it runs.",
@@ -79,6 +94,26 @@ public final class CEClientConfig {
 	/** Whether flashing and flickering effects are left out; see the setting's comment. */
 	public static boolean photosensitive() {
 		return PHOTOSENSITIVE.get();
+	}
+
+	/** Whether a rough engine is drawn bucking. */
+	public static boolean engineShake() {
+		return ENGINE_SHAKE.get();
+	}
+
+	/** Whether flame and sparks are drawn at openings: not when switched off, nor in photosensitive mode. */
+	public static boolean exhaustFlames() {
+		return EXHAUST_FLAMES.get() && !PHOTOSENSITIVE.get();
+	}
+
+	/** Whether a hot engine steams and shimmers. */
+	public static boolean heatSteam() {
+		return HEAT_STEAM.get();
+	}
+
+	/** Whether the view shakes very slightly beside a big engine; see the setting's comment. */
+	public static boolean cameraRumble() {
+		return CAMERA_RUMBLE.get();
 	}
 
 	public static float bangVolume() {

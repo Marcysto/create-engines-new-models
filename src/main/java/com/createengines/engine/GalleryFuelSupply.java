@@ -35,8 +35,7 @@ public final class GalleryFuelSupply implements FuelSupply {
 	}
 
 	private @Nullable FluidTank tank(BlockPos pos) {
-		return level.isLoaded(pos) && level.getBlockEntity(pos) instanceof GalleryMember head
-			? head.tank() : null;
+		return LoadedBlocks.blockEntity(level, pos) instanceof GalleryMember head ? head.tank() : null;
 	}
 
 	/** The fluid the engine is burning, or would burn next, if any. */

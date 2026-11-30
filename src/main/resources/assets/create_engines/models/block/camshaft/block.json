@@ -3,8 +3,9 @@
   "textures": {
     "axis": "create:block/axis",
     "end": "create:block/axis_top",
+    "journal": "create_engines:block/cast_iron",
     "bearing": "create:block/andesite_casing",
-    "groove": "create_engines:block/black_oxide",
+    "strap": "create_engines:block/brass",
     "particle": "create:block/axis"
   },
   "elements": [
@@ -43,76 +44,76 @@
     {
       "from": [
         5.5,
-        1,
+        2,
         5.5
       ],
       "to": [
         10.5,
-        3,
+        4,
         10.5
       ],
       "faces": {
         "north": {
-          "texture": "#bearing"
+          "texture": "#journal"
         },
         "south": {
-          "texture": "#bearing"
+          "texture": "#journal"
         },
         "east": {
-          "texture": "#bearing"
+          "texture": "#journal"
         },
         "west": {
-          "texture": "#bearing"
+          "texture": "#journal"
         },
         "up": {
-          "texture": "#bearing"
+          "texture": "#journal"
         },
         "down": {
-          "texture": "#bearing"
+          "texture": "#journal"
         }
       }
     },
     {
       "from": [
         5.5,
-        13,
+        12,
         5.5
       ],
       "to": [
         10.5,
-        15,
+        14,
         10.5
       ],
       "faces": {
         "north": {
-          "texture": "#bearing"
+          "texture": "#journal"
         },
         "south": {
-          "texture": "#bearing"
+          "texture": "#journal"
         },
         "east": {
-          "texture": "#bearing"
+          "texture": "#journal"
         },
         "west": {
-          "texture": "#bearing"
+          "texture": "#journal"
         },
         "up": {
-          "texture": "#bearing"
+          "texture": "#journal"
         },
         "down": {
-          "texture": "#bearing"
+          "texture": "#journal"
         }
       }
     },
     {
       "from": [
         5,
-        6.5,
+        5.5,
         5
       ],
       "to": [
         11,
-        9.5,
+        10.5,
         11
       ],
       "faces": {
@@ -138,33 +139,33 @@
     },
     {
       "from": [
-        5.25,
-        7.5,
-        5.25
+        4,
+        7,
+        6.5
       ],
       "to": [
-        10.75,
-        8.5,
-        10.75
+        12,
+        9,
+        9.5
       ],
       "faces": {
         "north": {
-          "texture": "#groove"
+          "texture": "#strap"
         },
         "south": {
-          "texture": "#groove"
+          "texture": "#strap"
         },
         "east": {
-          "texture": "#groove"
+          "texture": "#strap"
         },
         "west": {
-          "texture": "#groove"
+          "texture": "#strap"
         },
         "up": {
-          "texture": "#groove"
+          "texture": "#strap"
         },
         "down": {
-          "texture": "#groove"
+          "texture": "#strap"
         }
       }
     }

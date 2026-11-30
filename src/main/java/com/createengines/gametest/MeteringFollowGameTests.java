@@ -16,7 +16,7 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
-/** The {@code features.meterAllHeads} setting: one head's metering dial is copied to the others of its engine, and only when on. */
+/** The {@code fuel.meterAllHeads} setting: one head's metering dial is copied to the others of its engine, and only when on. */
 @GameTestHolder(CreateEngines.MOD_ID)
 @PrefixGameTestTemplate(false)
 public class MeteringFollowGameTests {

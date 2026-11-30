@@ -14,8 +14,8 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 
 /**
- * What a {@link SensorBlock} knows. The engine pushes a reading in every tick; the redstone signal follows it at once,
- * and what goggles show is sent to clients at most twice a second.
+ * What a {@link SensorBlock} knows. The engine pushes a reading in every tick; the redstone signal, for a block that has
+ * one, follows it at once, and what goggles show is sent to clients at most twice a second.
  */
 public abstract class SensorBlockEntity extends SmartBlockEntity implements IHaveGoggleInformation, EngineMember {
 

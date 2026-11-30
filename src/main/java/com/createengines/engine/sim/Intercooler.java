@@ -43,7 +43,7 @@ public final class Intercooler {
 	void cool() {
 		for (int i = 0, n = charge.size(); i < n; i++) {
 			Breather cylinder = charge.get(i);
-			cylinder.setIntakeTemperature(1 + (cylinder.intakeTemperature() - 1) * (1 - EFFECTIVENESS));
+			cylinder.setIntakeTemperature(1 + (cylinder.intakeTemperature() - 1) * (1 - Math.min(1, EFFECTIVENESS * Balance.intercooling)));
 			cylinder.setIntakePressure(1 + (cylinder.intakePressure() - 1) * (1 - PRESSURE_DROP));
 		}
 	}

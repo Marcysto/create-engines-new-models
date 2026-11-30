@@ -24,6 +24,7 @@ import com.createengines.engine.sim.EngineSimulation;
 import com.createengines.engine.sim.Knock;
 import com.createengines.engine.sim.Wear;
 import com.createengines.engine.sim.WearFailures;
+import com.createengines.engine.sim.WearPace;
 import com.createengines.engine.sim.WearTotal;
 import com.createengines.engine.sim.Tuning;
 import com.createengines.engine.topology.CylinderFault;
@@ -124,12 +125,27 @@ public final class WearKeeper {
 	 * nothing for the one that is not there (an unfinished build is not a worn one).
 	 */
 	public static float total(Level level, EngineLayout layout) {
+		return (float) read(level, layout).total();
+	}
+
+	/**
+	 * The build's wear as read at one moment.
+	 *
+	 * @param total     {@link #total}, unrounded
+	 * @param parts     how many parts it is the mean of
+	 * @param batteries all the wear its batteries have taken from being drawn on since they loaded, added up
+	 */
+	record Reading(double total, int parts, double batteries) {
+	}
+
+	static Reading read(Level level, EngineLayout layout) {
 		// A cylinder counts four parts at most (a rotor housing two) and a battery one
 		double[] parts = new double[4 * layout.cylinders()
 			.size() + layout.turbos()
 				.size() + layout.batteries()
 				.size()];
 		int count = 0;
+		double drawn = 0;
 		for (Cylinder cylinder : layout.cylinders()) {
 			if (cylinder.rotary()) {
 				// The chambers of one housing share its seals and plug, which are counted once
@@ -164,9 +180,11 @@ public final class WearKeeper {
 			if (turbo(level, turbo.pos()) instanceof TurbochargerBlockEntity be)
 				parts[count++] = be.failed() ? 1.0 : be.wear();
 		for (BlockPos pos : layout.batteries())
-			if (level.isLoaded(pos) && LoadedBlocks.blockEntity(level, pos) instanceof com.createengines.content.battery.BatteryBlockEntity battery)
+			if (level.isLoaded(pos) && LoadedBlocks.blockEntity(level, pos) instanceof com.createengines.content.battery.BatteryBlockEntity battery) {
 				parts[count++] = battery.wear();
-		return WearTotal.meanOfFirst(parts, count);
+				drawn += battery.drawnWear();
+			}
+		return new Reading(WearTotal.exactMean(parts, count), count, drawn);
 	}
 
 	/**
@@ -231,7 +249,7 @@ public final class WearKeeper {
 				continue;
 			double boost = sims.get(i)
 				.boost();
-			be.addWear(TurboWear.wear(boost, temperature, film, dt));
+			be.addWear(TurboWear.wear(boost, temperature, film, WearPace.seconds(dt)));
 			if (roll(level, TurboWear.failureChance(be.wear(), boost, dt))) {
 				be.fail();
 				level.playSound(null, pos, CESounds.TURBO_FAIL.get(), SoundSource.BLOCKS, 1.2f, 1.0f);
@@ -307,6 +325,10 @@ public final class WearKeeper {
 	 */
 	public boolean tick(Level level, double rpm, double temperature, double film, double load) {
 		double dt = INTERVAL * EngineSimulation.TICK;
+		// What wears the parts: the speed against this engine's limit, and the span scaled by the wear rate. Failures and
+		// running dry keep to the real speed and time
+		double paced = WearPace.rpm(rpm, EngineController.engineLimit());
+		double span = WearPace.seconds(dt);
 		DoubleSupplier forcedFilm = filmOverride;
 		if (forcedFilm != null)
 			film = forcedFilm.getAsDouble();
@@ -337,11 +359,11 @@ public final class WearKeeper {
 			// A stopped crank's cylinders keep the figures of their last cycle, which is not knocking now
 			CycleStats last = model.lastCycle();
 			double early = rpm >= TURNING_FROM_RPM && last.result.fired() ? last.preignition : 0;
-			body.addWear(piston ? Wear.pistonWear(rpm, temperature, film, dt, forged) + Knock.pistonWear(early, rpm, dt, forged) : 0,
-				rod ? Wear.rodWear(body.rodKind(), rpm, temperature, film, load, dt) : 0);
-			head.addGasketWear(Wear.gasketWear(head.gasket(), rpm, temperature, model.intakePressure, dt));
+			body.addWear(piston ? Wear.pistonWear(paced, temperature, film, span, forged) + Knock.pistonWear(early, paced, span, forged) : 0,
+				rod ? Wear.rodWear(body.rodKind(), paced, temperature, film, load, span) : 0);
+			head.addGasketWear(Wear.gasketWear(head.gasket(), paced, temperature, model.intakePressure, span));
 			if (head.getBlockState().getValue(CylinderHeadBlock.HAS_SPARK_PLUG))
-				head.addPlugWear(PlugWear.wear(rpm, model.coil.installed(), model.fouling(), dt));
+				head.addPlugWear(PlugWear.wear(paced, model.coil.installed(), model.fouling(), span));
 			model.wear = worn(body, head);
 			if (!piston)
 				body.setDryTime(0);
@@ -388,9 +410,11 @@ public final class WearKeeper {
 			return false;
 		boolean first = cylinder.chamber() == 0;
 		if (first)
-			housing.addApexWear(ApexSeals.wear(rpm, temperature, film, dt));
+			housing.addApexWear(ApexSeals.wear(WearPace.rpm(rpm, EngineController.engineLimit()), temperature, film,
+				WearPace.seconds(dt)));
 		if (first && housing.getBlockState().getValue(RotorHousingBlock.HAS_SPARK_PLUG))
-			housing.addPlugWear(PlugWear.wear(rpm, model.coil.installed(), model.fouling(), dt));
+			housing.addPlugWear(PlugWear.wear(WearPace.rpm(rpm, EngineController.engineLimit()), model.coil.installed(), model.fouling(),
+				WearPace.seconds(dt)));
 		model.wear = rotorState(housing);
 		if (first && rpm >= TURNING_FROM_RPM && roll(level, ApexSeals.failureChance(housing.apexWear(), rpm, dt))) {
 			failApex(level, cylinder, housing);
@@ -443,8 +467,7 @@ public final class WearKeeper {
 		BlockPos pos = cylinder.pos();
 		BlockState state = body.getBlockState();
 		boolean fuel = fuelAt(level, cylinder);
-		level.setBlockAndUpdate(pos, state.setValue(CylinderBlock.HAS_PISTON, false)
-			.setValue(CylinderBlock.FORGED_PISTON, false)
+		level.setBlockAndUpdate(pos, CylinderBlock.withoutPiston(state)
 			.setValue(CylinderBlock.HAS_ROD, false));
 		body.throwRod();
 		CylinderHeadBlockEntity head = head(level, cylinder);

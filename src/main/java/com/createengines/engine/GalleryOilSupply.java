@@ -31,14 +31,18 @@ public final class GalleryOilSupply implements OilSupply {
 		return lubricity;
 	}
 
+	@Override
+	public boolean burnsOff() {
+		return lubricity < 1;
+	}
+
 	public GalleryOilSupply(Level level, List<BlockPos> heads) {
 		this.level = level;
 		this.heads = heads;
 	}
 
 	private @Nullable FluidTank tank(BlockPos pos) {
-		return level.isLoaded(pos) && level.getBlockEntity(pos) instanceof GalleryMember head
-			? head.oilTank() : null;
+		return LoadedBlocks.blockEntity(level, pos) instanceof GalleryMember head ? head.oilTank() : null;
 	}
 
 	@Override

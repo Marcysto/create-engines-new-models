@@ -1,0 +1,15 @@
+{
+  "variants": {
+    "axis=z": {
+      "model": "opposed_addon:block/opposed_cylinder"
+    },
+    "axis=x": {
+      "model": "opposed_addon:block/opposed_cylinder",
+      "y": 90
+    },
+    "axis=y": {
+      "model": "opposed_addon:block/opposed_cylinder",
+      "x": 90
+    }
+  }
+}

@@ -64,6 +64,10 @@ class WearTableTest {
 		out.append("reference speed of " + f(Wear.REFERENCE_RPM, 0) + " RPM, with a floor of ");
 		out.append(f(Wear.IDLE_FLOOR * 100, 0) + "% when it is barely turning. Heat adds 2.5 per unit over normal and " + f(Wear.HOT_RISE, 0)
 			+ " more per unit past hot (" + f(Wear.HOT, 1) + "), no oil up to five times. A rod's figures are at half load.\n\n");
+		out.append("Speeds are for an engine limited to " + OutputGearing.KEPT_RPM + " RPM, Create's default. Where `maxRotationSpeed` and `power.rpmScale` give the engine another limit,\n");
+		out.append("wear goes by the share of that limit: with a limit of " + 2 * OutputGearing.KEPT_RPM + " RPM an engine at 256 RPM wears as the 128 RPM column. The server setting `wear.wearRate`\n");
+		out.append("divides every time here (2 halves them, 0 stops wear); it also scales spark plug, turbocharger, apex seal and battery wear. Neither changes the failure chances,\n");
+		out.append("heat damage or running dry below.\n\n");
 		out.append("| Part | " + join(RPMS, " RPM | ") + " RPM |\n| --- |" + " ---: |".repeat(RPMS.length) + "\n");
 		out.append(row("Piston, warm", rpm -> Wear.pistonWear(rpm, warm, 1, 1)));
 		out.append(row("Piston, hot", rpm -> Wear.pistonWear(rpm, hot, 1, 1)));
@@ -146,7 +150,7 @@ class WearTableTest {
 
 		out.append("## Repair\n\n");
 		out.append("A Service Kit has " + 24 + " uses. It sets wear above " + f(Wear.REPAIRED_TO, 2) + " and up to " + f(Wear.REPAIRABLE, 2)
-			+ " back to " + f(Wear.REPAIRED_TO, 2) + "; heavier wear needs a new part. A crafting recipe that builds on a part that wears, a blueprint, a Schematicannon and the Bank Builder take only new ones.\n\n");
+			+ " back to " + f(Wear.REPAIRED_TO, 2) + "; heavier wear needs a new part. The Creative Service Kit has no recipe and no limit on uses: it sets any wear back to new and undoes every failure. A crafting recipe that builds on a part that wears, a blueprint, a Schematicannon and the Bank Builder take only new ones.\n\n");
 
 		out.append("## Running dry\n\n");
 		out.append("A running engine whose oil film is below " + f(Wear.SEIZE_FILM, 2) + " counts a cylinder towards seizing, and oil takes the count down "

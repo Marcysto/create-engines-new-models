@@ -115,7 +115,7 @@ public class SableGameTests {
 			return;
 		}
 		boolean[] flooding = {false};
-		helper.onEachTick(() -> {
+		EveryTick.run(helper, () -> {
 			// The water goes round wherever the structure is now, so a falling structure stays in it
 			if (flooding[0])
 				fillAround(level, SableCompat.worldBlockPos(level, cylinderPos), 4, net.minecraft.world.level.block.Blocks.WATER);
@@ -174,6 +174,27 @@ public class SableGameTests {
 			if (level.isLoaded(pos) && level.getBlockState(pos)
 				.getBlock() != block)
 				level.setBlock(pos, block.defaultBlockState(), 2);
+	}
+
+	/** Assembling moves every block, and a moved block must keep what is fitted in it, not drop a copy of it as well. */
+	@GameTest(template = "empty_large")
+	public static void assemblingAnEngineDropsNoneOfItsParts(GameTestHelper helper) {
+		if (!SableCompat.installed()) {
+			helper.succeed();
+			return;
+		}
+		var level = helper.getLevel();
+		BlockPos origin = helper.absolutePos(new BlockPos(2, 2, 2));
+		TestEngine.buildEverything(level, origin);
+		var around = new net.minecraft.world.phys.AABB(origin).inflate(12);
+		SableTestSupport.assemble(level, origin, origin.offset(7, 5, 5), origin.getY() + 2);
+		var dropped = level.getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class, around)
+			.stream()
+			.map(item -> item.getItem()
+				.toString())
+			.toList();
+		helper.assertTrue(dropped.isEmpty(), "Making the engine a structure dropped copies: " + dropped);
+		helper.succeed();
 	}
 
 	/** The weights ship as data for Sable; the weight an engine block really gets is what the files say. */

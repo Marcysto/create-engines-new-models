@@ -49,7 +49,7 @@ public final class CeCommand {
 			.then(Commands.literal("preset")
 				.requires(source -> source.hasPermission(3))
 				.executes(context -> send(context.getSource(), List.of("Presets: " + String.join(", ", ConfigPresets.NAMES)
-					+ ". /ce preset <name> sets the [balance] and [features] settings to that preset.")))
+					+ ". /ce preset <name> applies that preset's balance and switches.")))
 				.then(Commands.argument("name", StringArgumentType.word())
 					.suggests((context, builder) -> SharedSuggestionProvider.suggest(ConfigPresets.NAMES, builder))
 					.executes(context -> preset(context.getSource(), StringArgumentType.getString(context, "name"))))));

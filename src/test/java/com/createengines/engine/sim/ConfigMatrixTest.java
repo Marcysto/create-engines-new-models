@@ -34,7 +34,10 @@ class ConfigMatrixTest {
 		new Knob("heatRecovery", v -> Tuning.heatRecovery = v, 0.1, 10.0),
 		new Knob("coolingBonus", v -> Tuning.coolingBonus = v, 0.0, 3.0),
 		new Knob("overheatPenalty", v -> Tuning.overheatPenalty = v, 0.0, 1.0),
+		new Knob("heatPerFuel", v -> Tuning.heatPerFuel = v, 0.0, 10.0),
 		new Knob("torsionalFlex", v -> Tuning.torsionalFlex = v, 0.0, 2.0),
+		new Knob("wearRate", v -> Tuning.wearRate = v, 0.0, 10.0),
+		new Knob("revResponse", v -> Tuning.revResponse = v, 0.5, 4.0),
 		new Knob("altitudeStart", v -> Tuning.altitudeStart = v, -64.0, 100000.0),
 		new Knob("altitudeScale", v -> Tuning.altitudeScale = v, 1.0, 100000.0),
 		new Knob("altitudeFloor", v -> Tuning.altitudeFloor = v, 0.01, 1.0));
@@ -153,7 +156,7 @@ class ConfigMatrixTest {
 	}
 
 	/**
-	 * Settings of {@code CEConfig} that are not {@link Tuning} fields, each with where its extremes are run. A setting added
+	 * Settings of {@code CEConfig} that are neither {@link Tuning} fields nor {@link Balance} ones (see {@link BalanceMatrixTest}), each with where its extremes are run. A setting added
 	 * to the config but to neither the matrix nor this list fails {@link #everyConfigSettingIsInTheMatrixOrNamedHere}.
 	 */
 	private static final java.util.Map<String, String> OUTSIDE_TUNING = java.util.Map.ofEntries(
@@ -182,6 +185,7 @@ class ConfigMatrixTest {
 		java.util.Map.entry("carbonRate", "no effect on the sim: it only reports gas to another mod; EmissionsTest"),
 		java.util.Map.entry("sulfurRate", "no effect on the sim: it only reports gas to another mod; EmissionsTest"),
 		java.util.Map.entry("pollutionAreaCap", "no effect on the sim: it only limits gas sent to another mod; PollutionGameTests"),
+		java.util.Map.entry("pollutedIntake", "no effect on the sim tuning: it scales the air density by what is read at the intakes; IntakeAirTest, AirFilterGameTests"),
 		java.util.Map.entry("pollutionEngineCeiling", "no effect on the sim: it only reports gas to another mod; EmissionsTest"),
 		java.util.Map.entry("carriedOver", "bookkeeping of the 1.x file carry-over, ConfigCarryOverTest"));
 
@@ -200,7 +204,9 @@ class ConfigMatrixTest {
 		while (matcher.find()) {
 			found++;
 			String name = matcher.group(1);
-			if (!inMatrix.contains(name) && !OUTSIDE_TUNING.containsKey(name))
+			if (!inMatrix.contains(name) && !OUTSIDE_TUNING.containsKey(name) && java.util.Arrays.stream(Balance.class.getFields())
+				.noneMatch(field -> field.getName()
+					.equals(name)))
 				unaccounted.add(name);
 		}
 		assertTrue(found >= 30, "only " + found + " settings were found in the config source; the pattern no longer reads it");
