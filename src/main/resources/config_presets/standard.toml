@@ -1,27 +1,37 @@
 # Create: Engine Engineer, preset "Standard": the shipped balance, written out.
 #
-# How to use a preset: stop the game, open the world's serverconfig/create_engines-v2-server.toml, and copy the [balance] and
-# [features] tables from here over the ones there (leave [calibration] and [limits] alone). A modpack can ship the same
-# tables in its defaultconfigs folder. Every key here is an existing setting: a preset adds no dial of its own.
+# How to use a preset: run /ce preset standard in the world, or stop the game and copy each line below into the same section of
+# config/create_engines-v2-server.toml (or the world's own copy in serverconfig/, if it has one). A modpack can ship the same
+# lines in its defaultconfigs folder. Every key here is an existing setting: a preset adds no dial of its own.
 
-[balance]
-	fuelConsumption = 1.0
+[power]
 	precisionBonus = 1.0
-	boostStrength = 1.0
+	rotaryEngines = true
 	rotaryPower = 1.0
-	heatRecoveryOutput = 1.0
-	coolingBonus = 1.0
-	torsionalFlex = 1.0
-	alternatorEnergy = 2.0
 
-[features]
+[crankshaft]
+	torsionalFlex = 1.0
+
+[fuel]
+	fuelConsumption = 1.0
+	pilotInjection = true
+
+[induction]
 	forcedInduction = true
-	sparkFouling = true
-	oilDilution = true
-	oilAgeing = true
+	boostStrength = 1.0
+
+[heat]
 	engineTemperature = true
+	coolingBonus = 1.0
+	heatRecovery = true
+	heatRecoveryOutput = 1.0
+
+[oil]
+	oilAgeing = true
+	oilDilution = true
+
+[electrical]
+	sparkFouling = true
 	batteryCold = true
 	crankingDraw = true
-	pilotInjection = true
-	rotaryEngines = true
-	heatRecovery = true
+	alternatorEnergy = 2.0

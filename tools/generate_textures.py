@@ -22,6 +22,8 @@ import os
 import struct
 import zlib
 
+from handmade import may_write
+
 ROOT = "src/main/resources/assets/create_engines/textures"
 SIZE = 16
 
@@ -34,6 +36,8 @@ def write_png(path, rows):
         return struct.pack(">I", len(data)) + kind + data + struct.pack(">I", zlib.crc32(kind + data) & 0xFFFFFFFF)
 
     full = os.path.join(ROOT, path + ".png")
+    if not may_write(full):
+        return
     os.makedirs(os.path.dirname(full), exist_ok=True)
     with open(full, "wb") as fh:
         fh.write(b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", struct.pack(">IIBBBBB", len(rows[0]), len(rows), 8, 6, 0, 0, 0)) +
@@ -47,7 +51,11 @@ def write_strip(path, frames, frametime, interpolate=False):
     meta = {"animation": {"frametime": frametime}}
     if interpolate:
         meta["animation"]["interpolate"] = True
-    with open(os.path.join(ROOT, path + ".png.mcmeta"), "w", newline="\n") as fh:
+    animation = os.path.join(ROOT, path + ".png.mcmeta")
+    # The animation of a hand-made strip is hand-made too
+    if not may_write(os.path.join(ROOT, path + ".png")) or not may_write(animation):
+        return
+    with open(animation, "w", newline="\n") as fh:
         json.dump(meta, fh, indent=2)
         fh.write("\n")
 
@@ -158,6 +166,64 @@ def copper_panel():
     return rimmed(COPPER, inside)
 
 
+def painted(*pieces):
+    """A tile put together from patches drawn by hand, each given as (column, row, lines). A character is a step of the
+    copper ramp (0 darkest, c lightest)."""
+    rows = [[COPPER[6]] * SIZE for _ in range(SIZE)]
+    for column, row, lines in pieces:
+        for y, line in enumerate(lines):
+            for x, c in enumerate(line):
+                rows[row + y][column + x] = COPPER[int(c, 16)]
+    return rows
+
+
+def intake_flange():
+    """The bolted flange of an intake pipe. Top left, 9 by 9: its face, a lit rim and a rivet in each corner. Under it, 9
+    by 2: its edge. The models say which patch each face shows."""
+    face = ("999999995",
+            "977777764",
+            "97a666a64",
+            "976666564",
+            "976666664",
+            "976666664",
+            "97a666a64",
+            "966566554",
+            "544444443")
+    edge = ("999999998",
+            "555555554")
+    return painted((0, 0, face), (0, 9, edge))
+
+
+def intake_pipe():
+    """The cast copper of an intake pipe, drawn running left to right. Top left, 7 by 6: the tube, with a raised joint
+    across it. Under it, 7 by 7: a junction. Top middle, 4 by 8: the collar of a tee, and under that, 8 by 8: the collar
+    seen end on."""
+    tube = ("6664766",
+            "8886a88",
+            "7775977",
+            "6664866",
+            "6664766",
+            "5553655")
+    junction = ("9999995",
+                "9777764",
+                "9766664",
+                "9766664",
+                "9766664",
+                "9666654",
+                "5444443")
+    collar = ("9765",) + ("a876", "9765") + ("8654",) * 4 + ("6543",)
+    end = ("99999995",) + ("97777764",) + ("97666664",) * 4 + ("96666654",) + ("54444443",)
+    return painted((0, 0, tube), (0, 6, junction), (8, 0, collar), (8, 8, end))
+
+
+def intake_bell():
+    """The air intake's trumpet, seen on columns 2 to 14 and rows 4 to 14: two rolled lips, then the neck with a strap
+    round it. The light falls from the left of centre, as on Create's tanks."""
+    lit = (-1, -1, -1, 0, 0, 0, 1, 1, 0, 0, 0, 0, -1, -1, -1, -1)
+    levels = {4: 9, 5: 6, 6: 8, 7: 5, 8: 5, 9: 7, 10: 9, 11: 5, 12: 7, 13: 6}
+    return [[pick(COPPER, levels.get(y, 6) + lit[x]) for x in range(SIZE)] for y in range(SIZE)]
+
+
 def steel():
     return rimmed(STEEL, strokes(8.0, 3.2, 7), inner=(-1, -3, -5, -6))
 
@@ -169,6 +235,21 @@ def cast_iron():
 def black_oxide():
     """Blackened steel: a dark panel with one soft reflection across it, a thin lit rim."""
     return rimmed(OXIDE, diagonal(3.6, 1.0, 5.2, period=14.0), outer=(2, 1, 0), inner=(-1, -2, -3, -4))
+
+
+def coil_can():
+    """A wound coil's can. The models show a three-pixel patch of it: rows 0 to 2 are the side, lit lid, blue winding and
+    shaded foot, and rows 3 to 5 the plain end."""
+    winding = (5, 4, 3)
+
+    def pixel(x, y):
+        if y == 1:
+            return pick(BLUE, winding[x % 3])
+        if y < 3:
+            return pick(OXIDE, (7 if y == 0 else 2) - 0.8 * (x % 3 == 2))
+        return pick(OXIDE, 6 - (x % 3) - (y % 3))
+
+    return [[pixel(x, y) for x in range(SIZE)] for y in range(SIZE)]
 
 
 def rivet_plate():
@@ -283,15 +364,11 @@ def column_glow():
 
 
 def heat_wrap():
-    """Fibreglass exhaust wrap: broad overlapping turns running across the tile, each dark along one edge."""
-    rows = []
-    for y in range(SIZE):
-        row = []
-        for x in range(SIZE):
-            turn = (y + x // 5) % 4
-            row.append(pick(WRAP, 5.5 + (1.2 if turn == 0 else -2.0 if turn == 3 else 0.0) + (hashed(x // 2, y, 9) - 0.5)))
-        rows.append(row)
-    return rows
+    """Fibreglass exhaust wrap: broad turns running across the tile, each lit along the top and dark where the next one
+    laps over it."""
+    turn = (7.0, 6.0, 5.0, 5.0, 2.5)
+    return [[pick(WRAP, turn[(y + x // 8) % 5] + (0.4 if (x // 4 + y // 5) % 3 == 0 else 0.0)) for x in range(SIZE)]
+            for y in range(SIZE)]
 
 
 def grille():
@@ -302,6 +379,34 @@ def grille():
             for x in range(2, 14):
                 rows[y][x] = (0, 0, 0, 0)
     return rows
+
+
+def pleats():
+    """A paper filter element: upright folds of slightly different widths and shades, as pressed paper sits, in shadow
+    under the end plates (it is seen on columns 3 to 12 and rows 2 to 13)."""
+    folds = (5.5, 6.5, 3.0, 5.0, 6.0, 4.5, 1.5, 6.0, 7.0, 5.0, 2.5, 5.5, 6.5, 3.5, 5.0, 4.0)
+
+    def pixel(x, y):
+        shade = -2.0 if y <= 2 else -1.0 if y == 3 else -1.0 if y >= 13 else 0.0
+        return folds[x] + shade + (0.5 if (y + 3 * x) % 11 < 3 else 0.0)
+
+    return [[pick(CERAMIC, pixel(x, y)) for x in range(SIZE)] for y in range(SIZE)]
+
+
+def finned_core():
+    """A radiator core: level fins held between two side rails, each fin catching the light towards the left and the
+    gaps darkest under the top tank (it is seen on columns 3 to 12 and rows 3 to 12)."""
+
+    def pixel(x, y):
+        if x in (3, 12):
+            return 8.0 if x == 3 else 4.0
+        if y % 3 == 0:
+            return 10.5 - max(0, x - 6) * 0.45 + (0.6 if (x + y) % 7 < 2 else 0.0)
+        if y % 3 == 1:
+            return 6.0 - max(0, x - 8) * 0.4
+        return 0.0 if y < 6 else 1.5
+
+    return [[pick(STEEL, pixel(x, y)) for x in range(SIZE)] for y in range(SIZE)]
 
 
 def periodic_noise(x, y, period_x, period_y, seed):
@@ -439,6 +544,36 @@ def glow(seed):
                 row.append((255, 255, 255, min(255, 56 + 50 * steps)))
         rows.append(row)
     return rows
+
+
+FLAMES = 4
+
+
+def flame(age):
+    """One frame of a tongue of flame, 8 wide and 16 tall, leading end at the top: a round bright head and a ragged tail,
+    which later frames break into rags. The heart is white, so it takes the game's tint as it is; the body and rim are
+    warmer and darker, so one tint gives a flame a bright heart and a red edge."""
+    rows = []
+    for j in range(16):
+        # Half width of the tongue at this row: round at the head, tapering down the tail
+        half = 3.8 * math.sqrt(max(0.0, 1 - ((5 - j) / 5.0) ** 2)) if j < 5 else 3.8 * (1 - (j - 5) / 12.0)
+        sway = 0.9 * math.sin(j * 0.8 + age * 2.1) * (j / 15.0)
+        row = []
+        for i in range(8):
+            depth = half - abs(i - 3.5 - sway)
+            torn = hashed(i, (j + 3 * age) // 2, 83 + age) < 0.14 * age + 0.25 * max(0, j - 8) / 7.0
+            if depth <= 0 or torn:
+                row.append((0, 0, 0, 0))
+                continue
+            heart = depth > 1.7 and j < 11
+            row.append((255, 255, 255, 255) if heart else (255, 190, 130, 255) if depth > 0.8 else (225, 105, 60, 255))
+        rows.append(row)
+    return rows
+
+
+def spark_streak():
+    """A spark's streak, 4 wide and 8 tall: solid at the leading end, fading down its tail."""
+    return [[(255, 255, 255, (255, 255, 255, 235, 200, 160, 115, 70)[j])] * 4 for j in range(8)]
 
 
 def casing_plate(x, y):
@@ -582,10 +717,11 @@ def main():
     for index in range(GLOWS):
         write_png("particle/glow_%d" % index, glow(17 + 11 * index))
     for name, painter in (("brass", brass), ("copper", copper), ("copper_panel", copper_panel), ("steel", steel),
+                          ("intake_flange", intake_flange), ("intake_pipe", intake_pipe), ("intake_bell", intake_bell),
                           ("cast_iron", cast_iron), ("black_oxide", black_oxide), ("rivet_plate", rivet_plate),
-                          ("enamel_red", enamel_red), ("enamel_blue", enamel_blue),("flywheel_steel", flywheel_steel), ("flywheel_oxide", flywheel_oxide), ("flywheel_coil", flywheel_coil),
+                          ("enamel_red", enamel_red), ("enamel_blue", enamel_blue), ("flywheel_steel", flywheel_steel), ("flywheel_oxide", flywheel_oxide), ("flywheel_coil", flywheel_coil),
                           ("flywheel_enamel", flywheel_enamel), ("ceramic", ceramic), ("screen", screen), ("column_glow", column_glow), ("heat_wrap", heat_wrap),
-                          ("grille", grille)):
+                          ("grille", grille), ("pleats", pleats), ("finned_core", finned_core), ("coil_can", coil_can)):
         write_png("block/" + name, painter())
     fluid("thin_still", thin_still, 16, 32, 2, THIN_LEVELS)
     fluid("thin_flow", thin_flow, 32, 32, 2, THIN_LEVELS)
@@ -600,8 +736,11 @@ def main():
     engine_casing("engine_window_casing", "window")
     for index in range(PUFFS):
         write_png("particle/puff_%d" % index, puff(61 + 7 * index))
-    # A spark is one solid square, sized and coloured by the particle that draws it
-    write_png("particle/spark", [[(255, 255, 255, 255)] * 4 for _ in range(4)])
+    for index in range(FLAMES):
+        write_png("particle/flame_%d" % index, flame(index))
+    # A spark is a streak, sized, coloured and stretched by the particle that draws it
+    write_png("particle/spark", spark_streak())
 
 
-main()
+if __name__ == "__main__":
+    main()

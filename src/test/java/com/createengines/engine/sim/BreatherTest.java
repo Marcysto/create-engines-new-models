@@ -30,6 +30,7 @@ class BreatherTest {
 		double exhaustPressure = -1;
 		double heat;
 		int averageCalls;
+		double averageTemperature = -1;
 
 		@Override
 		public double inertia() {
@@ -96,6 +97,7 @@ class BreatherTest {
 		@Override
 		public void setIntake(double pressure, double temperature) {
 			averageCalls++;
+			averageTemperature = temperature;
 		}
 
 		@Override
@@ -160,6 +162,23 @@ class BreatherTest {
 		assertTrue(lung.intakeTemperature > 1, "compressing heats the air");
 		assertEquals(1, lung.exhaustPressure, 0);
 		assertEquals(0, lung.averageCalls, "it is not also given the engine's average");
+	}
+
+	/** The air of a biome reaches a source with no compressor of its own, on a port and off one. */
+	@Test
+	void everySourceBreathesTheBiomesAir() {
+		for (double degrees : new double[] { -10, 40 }) {
+			EngineSimulation sim = bare();
+			Lung attached = new Lung();
+			Lung loose = new Lung();
+			sim.addAttachedSource(attached);
+			sim.addSource(loose);
+			sim.setAirTemperature(BiomeAir.chargeTemperature(degrees));
+			run(sim, 5);
+			double expected = sim.thermal().chargeFactor() * BiomeAir.chargeTemperature(degrees);
+			assertEquals(expected, attached.intakeTemperature, 1e-12, "on a port, at " + degrees);
+			assertEquals(expected, loose.averageTemperature, 1e-12, "off a port, at " + degrees);
+		}
 	}
 
 	@Test

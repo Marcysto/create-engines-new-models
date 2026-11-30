@@ -1,0 +1,6 @@
+# Only in the Power Grid GameTest row, added to log-allowlist.txt there and nowhere else (approved by the author, 2026-11-30).
+# Power Grid 0.6.2 looks for a native library for its faster circuit solver, finds none (seen on Windows, with no such library in
+# the jar) and logs this at ERROR, then carries on without it. It is Power Grid's own message and nothing of this mod is
+# involved: the row's checks move energy both ways with it logged. Delete this file when the row moves to a release without it.
+# Matches that one message from that one logger, so any other error, Power Grid's included, still fails the row.
+\[org\.patryk3211\.powergrid\.PowerGrid/\]: Native backend failed to load\. Accelerated solver will not be available!$

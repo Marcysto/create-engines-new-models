@@ -3,7 +3,7 @@ package com.createengines.engine.sim;
 /**
  * How a spill of fuel lying in the world catches and burns, by the fuel's {@link FuelSpec#flammability()}. Pure arithmetic with no
  * game types, so it is unit tested. Only fuel that has escaped (placed in the world as a fluid) is ever asked: a running or intact
- * engine's tanks do not go through here, and the {@code compat.fuelFire} and {@code compat.fuelFireByVolatility} settings turn it
+ * engine's tanks do not go through here, and the {@code fuel.fuelFire} and {@code fuel.fuelFireByVolatility} settings turn it
  * off. Flammability 1 is exactly how every fuel burned before the figure existed.
  */
 public final class SpillFire {

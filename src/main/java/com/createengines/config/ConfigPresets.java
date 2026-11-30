@@ -14,8 +14,8 @@ import net.neoforged.neoforge.common.ModConfigSpec;
 
 /**
  * The balance presets that ship in the jar ({@code config_presets/<name>.toml}), applied to the running server's config.
- * A preset only sets keys that already exist under {@code [balance]} and {@code [features]}; applying one is the same as
- * copying those two tables into the config file by hand, which the files' own comments describe, and a value outside a
+ * A preset only sets keys that already exist, never one under {@code [limits]}; applying one is the same as copying its
+ * lines into the same sections of the config file by hand, which the files' own comments describe, and a value outside a
  * setting's range is refused rather than clamped.
  */
 public final class ConfigPresets {
@@ -39,22 +39,26 @@ public final class ConfigPresets {
 		return NAMES.contains(name);
 	}
 
+	/** Every value a preset in the jar names, by dotted path. */
+	public static Map<String, Object> settings(String name) {
+		if (!exists(name))
+			throw new IllegalArgumentException("no preset called " + name + "; the presets are " + NAMES);
+		try (InputStream in = CreateEngines.class.getResourceAsStream("/config_presets/" + name + ".toml")) {
+			if (in == null)
+				throw new IllegalStateException("the jar has no preset " + name);
+			return ConfigFiles.read(new InputStreamReader(in, StandardCharsets.UTF_8));
+		} catch (IOException e) {
+			throw new IllegalStateException("could not read preset " + name, e);
+		}
+	}
+
 	/**
 	 * Sets every setting the preset names, saves the config file and tells the simulation. Returns what moved.
 	 *
 	 * @throws IllegalArgumentException when there is no such preset
 	 */
 	public static Result apply(String name) {
-		if (!exists(name))
-			throw new IllegalArgumentException("no preset called " + name + "; the presets are " + NAMES);
-		Map<String, Object> wanted;
-		try (InputStream in = CreateEngines.class.getResourceAsStream("/config_presets/" + name + ".toml")) {
-			if (in == null)
-				throw new IllegalStateException("the jar has no preset " + name);
-			wanted = ConfigFiles.read(new InputStreamReader(in, StandardCharsets.UTF_8));
-		} catch (IOException e) {
-			throw new IllegalStateException("could not read preset " + name, e);
-		}
+		Map<String, Object> wanted = settings(name);
 		List<String> changed = new ArrayList<>();
 		List<String> problems = new ArrayList<>();
 		int same = 0;
@@ -63,7 +67,7 @@ public final class ConfigPresets {
 			String path = entry.getKey();
 			ModConfigSpec.ConfigValue<?> value = CEConfig.values().get(path);
 			Object raw = entry.getValue();
-			if (!(path.startsWith("balance.") || path.startsWith("features.")) || value == null) {
+			if (path.startsWith("limits.") || value == null) {
 				problems.add(path + " is not a setting a preset may set");
 				continue;
 			}

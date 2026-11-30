@@ -32,6 +32,8 @@ public final class EngineSimulation {
 	private static final double DILUTION_PER_CYCLE = 0.06;
 	/** Oil strength regained per rotor cycle spent burning what it is given. */
 	private static final double BOIL_OFF_PER_CYCLE = 0.04;
+	/** Crank degrees {@link #carryThrough} holds the speed for: two cycles, time for every cylinder to breathe in and fire. */
+	private static final double CARRY_DEGREES = 2 * SimMath.CYCLE;
 
 	private final List<CylinderModel> cylinders;
 	/** Everything that puts work on the crank: the cylinders first, then any {@link #addSource added} ones. */
@@ -94,6 +96,9 @@ public final class EngineSimulation {
 	private double cycleTime;
 	private double crankingWork;
 	private double crankingAngle;
+	/** The speed a restored crank is held at, and the degrees it is still held for; see {@link #carryThrough}. */
+	private double carryOmega;
+	private double carryDegrees;
 
 	// Results of the last complete rotor cycle
 	private double indicatedTorque;
@@ -172,12 +177,13 @@ public final class EngineSimulation {
 		// Every stall test is a comparison, which NaN fails: a corrupt speed would otherwise never stop
 		if (!Double.isFinite(omega))
 			omega = 0;
-		measureFriction();
 		if (floorOmega > STALL_OMEGA) {
 			if (omega <= STALL_OMEGA)
 				setDirection(floorDirection);
 			omega = Math.max(omega, floorOmega);
 		}
+		measureFriction();
+		double turning = turningInertia(inertia);
 		double remaining = TICK;
 		while (remaining > 1e-9 && omega > STALL_OMEGA) {
 			double delta = Math.min(stepLimit(omega, minStepDegrees, maxStepDegrees, stepsPerTick), Math.toDegrees(omega * remaining));
@@ -185,10 +191,15 @@ public final class EngineSimulation {
 			double dt = radians / omega;
 			double gasWork = advance(delta, dt);
 			double friction = stepFrictionTorque() * radians;
-			double energy = 0.5 * inertia * omega * omega + gasWork - friction - loadTorque * radians;
+			double energy = 0.5 * turning * omega * omega + gasWork - friction - loadTorque * radians;
 			cycleFrictionWork += friction;
 			tickFrictionWork += friction;
-			double floorEnergy = 0.5 * inertia * floorOmega * floorOmega;
+			// Not cranking work: nothing outside is turning the engine, it only keeps the speed it already had
+			if (carryDegrees > 0) {
+				carryDegrees -= delta;
+				energy = Math.max(energy, 0.5 * turning * carryOmega * carryOmega);
+			}
+			double floorEnergy = 0.5 * turning * floorOmega * floorOmega;
 			if (floorOmega > STALL_OMEGA && energy < floorEnergy) {
 				crankingWork += floorEnergy - energy;
 				energy = floorEnergy;
@@ -199,10 +210,18 @@ public final class EngineSimulation {
 				stall();
 				return;
 			}
-			omega = Math.min(Math.sqrt(2 * energy / inertia), maxOmega);
+			omega = Math.min(Math.sqrt(2 * energy / turning), maxOmega);
 		}
 		if (omega <= STALL_OMEGA)
 			stall();
+	}
+
+	/**
+	 * The inertia a mass on this crank behaves with: its own divided by {@code crankshaft.revResponse}. The mass itself, as
+	 * {@link #inertia()} reports it, is unchanged.
+	 */
+	private static double turningInertia(double mass) {
+		return mass / Tuning.revResponse;
 	}
 
 	/** The most crank degrees one step may cover at {@code omega}; see {@link #MIN_STEP_DEGREES}. */
@@ -314,6 +333,16 @@ public final class EngineSimulation {
 		return induction.density;
 	}
 
+	/** How warm the air at the intakes is, as a share of ambient: 1 in temperate air (see {@link BiomeAir}). */
+	public void setAirTemperature(double chargeTemperature) {
+		induction.airTemperature = BiomeAir.clamp(chargeTemperature);
+	}
+
+	/** How warm the air at the intakes is, see {@link #setAirTemperature}. */
+	public double airTemperature() {
+		return induction.airTemperature;
+	}
+
 	/** Whether unburned fuel thins the oil as it runs. A dynamometer measures the oil as it is and leaves it alone. */
 	public void setWashesOil(boolean washesOil) {
 		this.washesOil = washesOil;
@@ -415,7 +444,7 @@ public final class EngineSimulation {
 			return;
 		}
 		if (mean > Mixture.RICH_UNBURNED)
-			lubrication.dilute((mean - Mixture.RICH_UNBURNED) * DILUTION_PER_CYCLE);
+			lubrication.dilute((mean - Mixture.RICH_UNBURNED) * DILUTION_PER_CYCLE * Balance.oilDilutionRate);
 		else
 			lubrication.boilOff(BOIL_OFF_PER_CYCLE);
 	}
@@ -434,6 +463,7 @@ public final class EngineSimulation {
 		cycleFrictionWork = 0;
 		cycleFuel = 0;
 		cycleTime = 0;
+		carryDegrees = 0;
 	}
 
 	public double frictionTorque() {
@@ -460,6 +490,9 @@ public final class EngineSimulation {
 			TorqueSource source = sources.get(i);
 			fixed += source.frictionStatic() * staticFactor;
 			perOmega += source.frictionViscous() * viscousFactor;
+			// Fades with speed, which barely moves within a tick, so it is taken at the speed the tick began with
+			if (source instanceof CylinderModel cylinder)
+				fixed += cylinder.crankDragAt(omega) * drag;
 		}
 		stepFriction = fixed;
 		stepViscousFriction = perOmega;
@@ -555,6 +588,22 @@ public final class EngineSimulation {
 		for (Camshaft camshaft : camshafts)
 			camshaft.angle = this.angle / 2;
 		meanSpeed.update(rpm(), 0, 0, TICK);
+		carryDegrees = 0;
+	}
+
+	/**
+	 * Keeps the crank at no less than the speed it has now for the next two cycles. For a crank restored without its
+	 * cylinders' gas: they hold stale air and no fuel until each has breathed in again, and a throttled idle has too little
+	 * speed to turn over until then. Call it after {@link #restore}; a stopped crank stays stopped.
+	 */
+	public void carryThrough() {
+		carryOmega = omega;
+		carryDegrees = omega > STALL_OMEGA ? CARRY_DEGREES : 0;
+	}
+
+	/** Whether the crank is still being carried, see {@link #carryThrough}: the cylinders have not caught up yet. */
+	public boolean isCarrying() {
+		return carryDegrees > 0;
 	}
 
 	/**
@@ -575,6 +624,11 @@ public final class EngineSimulation {
 	public void addAttachedSource(Breather source) {
 		addSource(source);
 		induction.attached.add(source);
+	}
+
+	/** Whether {@code source} was added with {@link #addAttachedSource}. */
+	boolean isAttached(Breather source) {
+		return induction.attached.contains(source);
 	}
 
 	/** Every source on the crank: the cylinders, then any added ones. */
@@ -702,7 +756,7 @@ public final class EngineSimulation {
 			return 0;
 		// With no secondary mass this is the crank's own inertia exactly (a zero share of nothing is added)
 		double seen = DualMass.effectiveInertia(inertia, isolatedInertia, omegaToRpm(omega), isolationResonanceRpm);
-		return swing.result() / (seen * omega * omega);
+		return swing.result() / (turningInertia(seen) * omega * omega);
 	}
 
 	/** Fuel injected per second over the last cycle, mB/s. */

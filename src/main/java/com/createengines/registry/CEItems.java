@@ -46,6 +46,23 @@ public final class CEItems {
 		.model((c, p) -> p.withExistingParent(c.getName(), p.modLoc("block/cylinder/forged_piston")))
 		.register();
 
+	/** A forged piston with its crown built up: more from the fuel without boost, less room for boost on a spark fuel. */
+	public static final ItemEntry<Item> HIGH_COMPRESSION_PISTON = REGISTRATE.item("high_compression_piston",
+			p -> (Item) new com.createengines.content.WornPartItem(p))
+		.model((c, p) -> p.withExistingParent(c.getName(), p.modLoc("block/cylinder/high_compression_piston")))
+		.register();
+
+	/** A forged piston with its crown dished out: less without boost, and gasoline takes far more boost. */
+	public static final ItemEntry<Item> LOW_COMPRESSION_PISTON = REGISTRATE.item("low_compression_piston",
+			p -> (Item) new com.createengines.content.WornPartItem(p))
+		.model((c, p) -> p.withExistingParent(c.getName(), p.modLoc("block/cylinder/low_compression_piston")))
+		.register();
+
+	/** Goes onto a fitted piston, up to three, each sealing a little better. Nothing wears. */
+	public static final ItemEntry<Item> PISTON_RING = REGISTRATE.item("piston_ring", Item::new)
+		.model((c, p) -> p.generated(c, p.modLoc("item/piston_ring")))
+		.register();
+
 	/** A common-rail injector that atomises the fuel finely: a precision part for a head. */
 	public static final ItemEntry<Item> PRECISION_INJECTOR = REGISTRATE.item("precision_injector", Item::new)
 		.model((c, p) -> p.withExistingParent(c.getName(), p.modLoc("block/cylinder_head/precision_injector_item")))
@@ -102,6 +119,14 @@ public final class CEItems {
 		.model((c, p) -> p.generated(c, p.modLoc("item/service_kit")))
 		.register();
 
+	/** The Service Kit for creative mode: no recipe, never wears out, and mends any wear or failure back to new. */
+	public static final ItemEntry<Item> CREATIVE_SERVICE_KIT = REGISTRATE
+		.item("creative_service_kit", p -> (Item) new com.createengines.content.CreativeServiceKitItem(p))
+		.properties(p -> p.stacksTo(1)
+			.rarity(net.minecraft.world.item.Rarity.EPIC))
+		.model((c, p) -> p.generated(c, p.modLoc("item/creative_service_kit")))
+		.register();
+
 	/**
 	 * Wear mode: a fresh set of apex seals for a rotor housing, fitted by right-clicking it. It replaces the set there, worn or failed. With the
 	 * mode off a fitted set does nothing and a housing needs none: the stock set is not an item.
@@ -114,6 +139,26 @@ public final class CEItems {
 	public static final ItemEntry<Item> ROTOR = REGISTRATE.item("rotor", Item::new)
 		.lang("Engine Rotor")
 		.model((c, p) -> p.withExistingParent(c.getName(), p.modLoc("block/rotor_housing/rotor_item")))
+		.register();
+
+	/** A rotor with shallow pockets in its flanks, which squeezes the charge harder: the rotary's high compression piston. */
+	public static final ItemEntry<Item> HIGH_COMPRESSION_ROTOR = REGISTRATE.item("high_compression_rotor", Item::new)
+		.model((c, p) -> p.withExistingParent(c.getName(), p.modLoc("block/rotor_housing/high_compression_rotor_item")))
+		.register();
+
+	/** A rotor with deep pockets cut in its flanks: the rotary's low compression piston. */
+	public static final ItemEntry<Item> LOW_COMPRESSION_ROTOR = REGISTRATE.item("low_compression_rotor", Item::new)
+		.model((c, p) -> p.withExistingParent(c.getName(), p.modLoc("block/rotor_housing/low_compression_rotor_item")))
+		.register();
+
+	/** A rotor with its flanks lightened: less for the shaft to swing, so it picks up speed sooner. */
+	public static final ItemEntry<Item> LIGHTWEIGHT_ROTOR = REGISTRATE.item("lightweight_rotor", Item::new)
+		.model((c, p) -> p.withExistingParent(c.getName(), p.modLoc("block/rotor_housing/lightweight_rotor_item")))
+		.register();
+
+	/** A machined rotor with ground seals: light, and with less drag. The rotary's forged piston. */
+	public static final ItemEntry<Item> PRECISION_ROTOR = REGISTRATE.item("precision_rotor", Item::new)
+		.model((c, p) -> p.withExistingParent(c.getName(), p.modLoc("block/rotor_housing/precision_rotor_item")))
 		.register();
 
 	/** Fitted in an oil pan: the oil ages more slowly and fuel is cleaned out of it faster. Nothing wears out. */

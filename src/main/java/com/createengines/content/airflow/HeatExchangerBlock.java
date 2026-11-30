@@ -4,6 +4,10 @@ import com.createengines.content.PartShapes;
 import com.createengines.registry.CEBlockEntities;
 import com.simibubi.create.content.processing.burner.BlazeBurnerBlock;
 
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.world.level.BlockGetter;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
@@ -17,6 +21,8 @@ import net.minecraft.world.level.block.state.StateDefinition;
  * <p>
  * Create's basin reads the heat of whatever is under it from the block's {@link BlazeBurnerBlock#HEAT_LEVEL} property,
  * so nothing has to hook into Create: the block just carries the property and keeps it up to date.
+ * <p>
+ * Its heat also comes out as a redstone signal on every side, and to a comparator.
  */
 public class HeatExchangerBlock extends SensorBlock<HeatExchangerBlockEntity> {
 
@@ -29,6 +35,28 @@ public class HeatExchangerBlock extends SensorBlock<HeatExchangerBlockEntity> {
 	protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
 		super.createBlockStateDefinition(builder);
 		builder.add(BlazeBurnerBlock.HEAT_LEVEL);
+	}
+
+	@Override
+	protected boolean isSignalSource(BlockState state) {
+		return true;
+	}
+
+	@Override
+	protected int getSignal(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
+		return getBlockEntityOptional(level, pos).map(SensorBlockEntity::signal)
+			.orElse(0);
+	}
+
+	@Override
+	protected boolean hasAnalogOutputSignal(BlockState state) {
+		return true;
+	}
+
+	@Override
+	protected int getAnalogOutputSignal(BlockState state, Level level, BlockPos pos) {
+		return getBlockEntityOptional(level, pos).map(SensorBlockEntity::signal)
+			.orElse(0);
 	}
 
 	/** Light given off at each heat level: a glowing hot plate lights up what is around it. */

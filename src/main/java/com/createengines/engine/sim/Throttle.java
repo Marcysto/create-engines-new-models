@@ -15,6 +15,9 @@ public final class Throttle {
 	 */
 	public static final double MAX_WIDE_OPEN = 1.5;
 
+	/** How far over the leanest shot a plug can light a throttled one is raised, so rounding never leaves it short. */
+	private static final double LIGHTING_MARGIN = 1.01;
+
 	private Throttle() {
 	}
 
@@ -23,11 +26,30 @@ public final class Throttle {
 	 * opening, not the air the cylinder actually breathes, which also falls with engine speed: closing the throttle
 	 * no longer floods the engine, but the mixture still drifts with speed, so metering stays the player's to tune.
 	 * Past full opening it gives no more: the shot stays the injector's, and a bigger bore only lets a fast engine, which
-	 * runs rich because it cannot fill, breathe enough to burn it.
+	 * runs rich because it cannot fill, breathe enough to burn it. A plug-lit cylinder is given more where this share
+	 * would leave it too lean to light; see {@link #keptLightable}.
 	 */
 	public static double fuelTrim(double opening) {
 		double clamped = Math.max(0, Math.min(1, opening));
 		return (1 - Math.exp(-AIR_CURVE * clamped)) / (1 - Math.exp(-AIR_CURVE));
+	}
+
+	/**
+	 * The shot a plug-lit cylinder behind a part-closed throttle takes. A slow cylinder fills nearly full through the valve
+	 * while the linkage has cut its fuel all the same, which left it too lean to light, slower still, and then stopped. So
+	 * a shot the trim alone made too lean is raised just far enough to light. One that lights as it is, or that would be
+	 * too lean with no throttle too, is left exactly as it was.
+	 *
+	 * @param shot     the shot with the linkage's trim applied
+	 * @param fuelTrim the share the linkage let through, from {@link #fuelTrim}
+	 * @param leanest  the smallest shot the plug can light in the air the cylinder holds
+	 */
+	static double keptLightable(double shot, double fuelTrim, double leanest) {
+		double raised = leanest * LIGHTING_MARGIN;
+		// With no trim the shot divided by it is the shot, which is under the leanest here and so under what it would be raised to
+		if (!(fuelTrim > 0) || shot >= leanest || shot / fuelTrim < raised)
+			return shot;
+		return raised;
 	}
 
 	/**

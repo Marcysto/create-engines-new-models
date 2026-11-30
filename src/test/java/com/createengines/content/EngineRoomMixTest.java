@@ -135,7 +135,9 @@ class EngineRoomMixTest {
 		for (int i = 0; i < 300; i++)
 			mix.render(out, 0, out.length);
 		double best = Double.MAX_VALUE;
-		for (int round = 0; round < 9; round++) {
+		// Enough rounds to last some seconds: other test JVMs share the machine, and nine rounds (a third of a second) could
+		// all land in one busy stretch, as they did on CI at 3054 ns where an earlier run took 1076
+		for (int round = 0; round < 120; round++) {
 			long start = System.nanoTime();
 			for (int block = 0; block < 20; block++)
 				mix.render(out, 0, out.length);

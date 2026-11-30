@@ -2,6 +2,7 @@ package com.createengines.content.crankshaft;
 
 import com.createengines.content.Encasing;
 import com.createengines.content.PartShapes;
+import com.createengines.engine.sim.CrankType;
 import com.simibubi.create.AllShapes;
 
 import net.minecraft.core.BlockPos;
@@ -29,8 +30,20 @@ public class CrankThrowBlock extends CrankshaftBlock {
 		return shapes;
 	}
 
+	private final CrankType type;
+
 	public CrankThrowBlock(Properties properties) {
+		this(properties, CrankType.STANDARD);
+	}
+
+	public CrankThrowBlock(Properties properties, CrankType type) {
 		super(properties);
+		this.type = type;
+	}
+
+	@Override
+	public CrankType crankType() {
+		return type;
 	}
 
 	@Override

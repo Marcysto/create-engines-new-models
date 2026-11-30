@@ -17,6 +17,7 @@ import com.createengines.content.GoggleLines;
 import com.createengines.registry.CELang;
 import com.simibubi.create.api.equipment.goggles.IHaveGoggleInformation;
 import com.simibubi.create.content.processing.burner.BlazeBurnerBlock;
+import com.simibubi.create.content.redstone.thresholdSwitch.ThresholdSwitchObservable;
 import com.simibubi.create.foundation.blockEntity.SmartBlockEntity;
 import com.simibubi.create.foundation.blockEntity.behaviour.BlockEntityBehaviour;
 
@@ -28,6 +29,7 @@ import net.minecraft.core.QuartPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.NbtUtils;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
@@ -41,7 +43,8 @@ import net.minecraft.world.level.block.state.BlockState;
  * deliver all it holds ({@link BatteryChemistry}); the charge is still there, and warming it gives it back. What the goggles
  * and the lamp strip show is the charge held; what an engine can draw is the deliverable part of it.
  */
-public class BatteryBlockEntity extends SmartBlockEntity implements IHaveGoggleInformation, EngineMember {
+public class BatteryBlockEntity extends SmartBlockEntity implements IHaveGoggleInformation, EngineMember,
+	ThresholdSwitchObservable {
 
 	public static final float CAPACITY = BatteryChemistry.CAPACITY;
 	private static final int SYNC_INTERVAL = 10;
@@ -55,6 +58,8 @@ public class BatteryBlockEntity extends SmartBlockEntity implements IHaveGoggleI
 	private float charge;
 	/** Wear mode: how worn the battery is, 0 new to 1 spent. Saved only once there is some, so a battery that never wore saves what it always did. */
 	private double wear;
+	/** All the wear drawing on it has added since it loaded, for the engine's wear rate. Not saved. */
+	private double drawnWear;
 	/** Held back for the starter and the spark plugs: other mods' wires and electric parts cannot draw on it ({@link com.createengines.engine.sim.ChargePriority}). */
 	private boolean reserve;
 	private @Nullable BlockPos primaryPos;
@@ -69,6 +74,10 @@ public class BatteryBlockEntity extends SmartBlockEntity implements IHaveGoggleI
 	private float rate;
 	private float lastCharge = -1;
 	private int lastSignal = -1;
+	/** The game time up to which a turning alternator counts as feeding this battery. Not saved: the alternator says it again at once. */
+	private long alternatorUntil = Long.MIN_VALUE;
+	/** Ticks that count lasts after the alternator's last tick: enough that a shaft flickering overstressed does not let a wire in. */
+	private static final int ALTERNATOR_HOLD = 40;
 
 	/** The last walk of this battery's bank, shared with the rest of the bank (see {@link BatteryBank#look}). */
 	@Nullable BatteryBank.Look look;
@@ -118,11 +127,18 @@ public class BatteryBlockEntity extends SmartBlockEntity implements IHaveGoggleI
 		return wear;
 	}
 
+	/** All the wear drawing on this battery has added since it loaded: it only ever climbs, repairs and all. */
+	public double drawnWear() {
+		return drawnWear;
+	}
+
 	private void wearBy(double amount) {
 		if (!(amount > 0))
 			return;
 		int before = BatteryWear.shownStep(wear);
+		double was = wear;
 		wear = Wear.clamp(wear + amount);
+		drawnWear += wear - was;
 		// What it held above its new, smaller capacity is gone
 		charge = Math.min(charge, capacity());
 		// Clients are told, and the save marked, when the wear the goggles show moves: a draw happens many times a second
@@ -138,6 +154,16 @@ public class BatteryBlockEntity extends SmartBlockEntity implements IHaveGoggleI
 		if (!BatteryWear.repairable(wear))
 			return false;
 		wear = BatteryWear.repaired(wear);
+		setChanged();
+		sendData();
+		return true;
+	}
+
+	/** The creative Service Kit: the battery holds what a new one does. Returns whether anything changed. */
+	public boolean restore() {
+		if (wear == 0)
+			return false;
+		wear = 0;
 		setChanged();
 		sendData();
 		return true;
@@ -172,12 +198,23 @@ public class BatteryBlockEntity extends SmartBlockEntity implements IHaveGoggleI
 		return (float) BatteryChemistry.deliverable(charge, capacity(), cold, Tuning.batteryCold, tier().coldLoss());
 	}
 
+	/** Called by a turning alternator every tick for each battery it charges: see {@link #energyOutput}. */
+	public void feedByAlternator() {
+		if (level != null)
+			alternatorUntil = level.getGameTime() + ALTERNATOR_HOLD;
+	}
+
+	/** Whether a turning alternator is feeding this battery, or was within the last two seconds. */
+	public boolean fedByAlternator() {
+		return level != null && level.getGameTime() <= alternatorUntil;
+	}
+
 	/** Takes up to {@code sparks} of charge and returns how much was actually there to give. */
 	public float draw(float sparks) {
 		float drawn = Math.max(0, Math.min(deliverable(), sparks));
 		// Wear mode: a deep discharge, and drawing on a cold battery, wear it (how full it was when the draw began is what counts)
 		if (drawn > 0 && Tuning.wearMode)
-			wearBy(BatteryWear.drawWear(tier(), drawn, chargeFraction(), Tuning.batteryCold ? cold : 0));
+			wearBy(BatteryWear.drawWear(tier(), drawn, chargeFraction(), Tuning.batteryCold ? cold : 0) * Tuning.wearRate);
 		charge -= drawn;
 		return drawn;
 	}
@@ -190,8 +227,10 @@ public class BatteryBlockEntity extends SmartBlockEntity implements IHaveGoggleI
 	}
 
 	/**
-	 * The Forge Energy this battery offers on every face, for other mods' wires: the whole bank's deliverable charge, take only.
-	 * Nothing can be put in, so no other mod's generator can charge a battery, and a cold bank offers only what it can deliver.
+	 * The Forge Energy this battery offers on every face, for other mods' wires: the whole bank's deliverable charge can be taken
+	 * out (a cold bank offers only what it can deliver), and the whole bank's room can be filled by another mod's generator.
+	 * A bank that a turning alternator feeds takes nothing from a wire: the wire could be carrying that alternator's own energy,
+	 * which would charge the bank twice for the same stress.
 	 */
 	public net.neoforged.neoforge.energy.IEnergyStorage energyOutput() {
 		return output;
@@ -200,7 +239,15 @@ public class BatteryBlockEntity extends SmartBlockEntity implements IHaveGoggleI
 	private final net.neoforged.neoforge.energy.IEnergyStorage output = new net.neoforged.neoforge.energy.IEnergyStorage() {
 		@Override
 		public int receiveEnergy(int toReceive, boolean simulate) {
-			return 0;
+			if (toReceive <= 0 || level == null || level.isClientSide)
+				return 0;
+			List<BatteryBlockEntity> bank = bank();
+			if (BatteryBank.fedByAlternator(bank))
+				return 0;
+			int in = Math.min(toReceive, BatteryEnergy.toEnergyNeeded(BatteryBank.room(bank)));
+			if (in > 0 && !simulate)
+				BatteryBank.fill(bank, (float) BatteryEnergy.toSparks(in));
+			return in;
 		}
 
 		@Override
@@ -232,7 +279,7 @@ public class BatteryBlockEntity extends SmartBlockEntity implements IHaveGoggleI
 
 		@Override
 		public boolean canReceive() {
-			return false;
+			return true;
 		}
 	};
 
@@ -255,6 +302,29 @@ public class BatteryBlockEntity extends SmartBlockEntity implements IHaveGoggleI
 		List<BatteryBlockEntity> bank = bank();
 		float capacity = BatteryBank.capacity(bank);
 		return BatteryChemistry.signal(capacity <= 0 ? 0 : BatteryBank.charge(bank) / capacity);
+	}
+
+	/** A Threshold Switch reads the charge of the whole bank, in percent, as the goggles show it. */
+	@Override
+	public int getCurrentValue() {
+		List<BatteryBlockEntity> bank = bank();
+		float capacity = BatteryBank.capacity(bank);
+		return capacity <= 0 ? 0 : Math.round(BatteryBank.charge(bank) / capacity * 100);
+	}
+
+	@Override
+	public int getMinValue() {
+		return 0;
+	}
+
+	@Override
+	public int getMaxValue() {
+		return 100;
+	}
+
+	@Override
+	public MutableComponent format(int value) {
+		return Component.literal(value + "%");
 	}
 
 	public void attachToEngine(BlockPos primary) {
@@ -429,7 +499,7 @@ public class BatteryBlockEntity extends SmartBlockEntity implements IHaveGoggleI
 		int percent = Math.round(capacity <= 0 ? 0 : held / capacity * 100);
 		GoggleLines.add(CELang.translate("goggles.battery.charge", percent)
 			.style(percent == 0 ? ChatFormatting.RED : percent < 20 ? ChatFormatting.GOLD : ChatFormatting.GREEN), tooltip, 1);
-		GoggleLines.add(CELang.translate("goggles.battery.size", Math.round(capacity()))
+		GoggleLines.add(CELang.translate("goggles.battery.size", BatteryEnergy.shown(capacity()))
 			.style(ChatFormatting.GRAY), tooltip, 1);
 		// Shown from new on, so that a player can see it has started to move
 		if (Tuning.wearMode) {
@@ -441,7 +511,7 @@ public class BatteryBlockEntity extends SmartBlockEntity implements IHaveGoggleI
 					.style(ChatFormatting.DARK_GRAY), tooltip, 2);
 		}
 		if (bank.size() > 1)
-			GoggleLines.add(CELang.translate("goggles.battery.bank", bank.size(), Math.round(held), Math.round(capacity))
+			GoggleLines.add(CELang.translate("goggles.battery.bank", bank.size(), BatteryEnergy.shown(held), BatteryEnergy.shown(capacity))
 				.style(ChatFormatting.GRAY), tooltip, 1);
 		// Every battery says whether it is a reserve, so a player can tell a plain one from one that is set aside
 		int reserves = BatteryBank.reserveCount(bank);
@@ -454,7 +524,7 @@ public class BatteryBlockEntity extends SmartBlockEntity implements IHaveGoggleI
 				case "goggles.battery.reserve_split" -> {
 					// What is held back, and what is left for the draws that may not touch it
 					float kept = BatteryBank.reserveCharge(bank);
-					GoggleLines.add(CELang.translate(key, reserves, bank.size(), Math.round(kept), Math.round(held - kept))
+					GoggleLines.add(CELang.translate(key, reserves, bank.size(), BatteryEnergy.shown(kept), BatteryEnergy.shown(held - kept))
 						.style(ChatFormatting.LIGHT_PURPLE), tooltip, 2);
 				}
 				default -> GoggleLines.add(CELang.translate(key)
@@ -466,11 +536,11 @@ public class BatteryBlockEntity extends SmartBlockEntity implements IHaveGoggleI
 				.style(ChatFormatting.GRAY), tooltip, 1);
 		float perTick = BatteryBank.rate(bank);
 		if (perTick <= -0.005f)
-			GoggleLines.add(CELang.translate("goggles.battery.draining", perSecond(-perTick),
+			GoggleLines.add(CELang.translate("goggles.battery.draining", BatteryEnergy.shown(-perTick),
 					duration(BatteryChemistry.ticksLeft(held, -perTick)))
 				.style(ChatFormatting.GOLD), tooltip, 1);
 		else if (perTick >= 0.005f && held < capacity)
-			GoggleLines.add(CELang.translate("goggles.battery.charging", perSecond(perTick),
+			GoggleLines.add(CELang.translate("goggles.battery.charging", BatteryEnergy.shown(perTick),
 					duration(BatteryChemistry.ticksLeft(capacity - held, perTick)))
 				.style(ChatFormatting.GREEN), tooltip, 1);
 		if (Tuning.batteryCold && cold >= 0.05f && tier().coldLoss() > 0) {
@@ -485,10 +555,6 @@ public class BatteryBlockEntity extends SmartBlockEntity implements IHaveGoggleI
 			GoggleLines.add(CELang.translate("goggles.battery.no_engine")
 				.style(ChatFormatting.GOLD), tooltip, 1);
 		return true;
-	}
-
-	private static String perSecond(float perTick) {
-		return String.format(java.util.Locale.ROOT, "%.1f", perTick * 20);
 	}
 
 	/** Ticks as a short span of time: "40 s", "3 min". */

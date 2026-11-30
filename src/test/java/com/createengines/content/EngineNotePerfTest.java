@@ -2,6 +2,9 @@ package com.createengines.content;
 
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import java.util.ArrayList;
+import java.util.List;
+
 import org.junit.jupiter.api.Test;
 
 import com.createengines.content.EngineNoteSynth.Params;
@@ -25,6 +28,9 @@ class EngineNotePerfTest {
 	}
 
 	private static final int BLOCK = 2205;
+	/** Blocks in one timed round, and how many rounds each case gets. */
+	private static final int BLOCKS = 20;
+	private static final int ROUNDS = 60;
 
 	/**
 	 * Renders every scenario before any is timed, so the compiler has finished with the synth and every path through it. Without
@@ -42,26 +48,46 @@ class EngineNotePerfTest {
 			}
 	}
 
-	private static double bestNanosPerSample(Params params, long[] checksum) {
-		EngineNoteSynth synth = new EngineNoteSynth(7);
-		synth.set(params);
-		short[] out = new short[BLOCK];
-		for (int i = 0; i < 40; i++)
-			synth.render(out, 0, BLOCK);
+	/** One case being timed: its own voice, the cheapest round so far, and the checksum of its first round's samples. */
+	private static final class Timed {
+		final String name;
+		final EngineNoteSynth synth = new EngineNoteSynth(7);
+		final short[] out = new short[BLOCK];
 		double best = Double.MAX_VALUE;
-		long sum = 0;
-		for (int round = 0; round < 9; round++) {
-			long start = System.nanoTime();
-			for (int block = 0; block < 20; block++) {
+		long checksum;
+
+		Timed(String name, Params params) {
+			this.name = name;
+			synth.set(params);
+			for (int i = 0; i < 40; i++)
 				synth.render(out, 0, BLOCK);
-				if (round == 0)
-					for (short s : out)
-						sum = sum * 31 + s;
-			}
-			best = Math.min(best, (System.nanoTime() - start) / (20.0 * BLOCK));
 		}
-		checksum[0] = sum;
-		return best;
+
+		void round(boolean first) {
+			long start = System.nanoTime();
+			for (int block = 0; block < BLOCKS; block++) {
+				synth.render(out, 0, BLOCK);
+				if (first)
+					for (short s : out)
+						checksum = checksum * 31 + s;
+			}
+			best = Math.min(best, (System.nanoTime() - start) / ((double) BLOCKS * BLOCK));
+		}
+	}
+
+	/**
+	 * Times every case in turn, round after round, and keeps each one's cheapest. Other test JVMs share the machine, and a
+	 * busy stretch is longer than one case's rounds back to back: timed that way, every round of a case could land in it,
+	 * and on CI one did, at 874 ns where a quiet run took 346. Taking turns spreads each case's rounds over the whole test.
+	 */
+	private static List<Timed> time(Object[][] scenarios) {
+		List<Timed> timed = new ArrayList<>();
+		for (Object[] scenario : scenarios)
+			timed.add(new Timed((String) scenario[0], (Params) scenario[1]));
+		for (int round = 0; round < ROUNDS; round++)
+			for (Timed one : timed)
+				one.round(round == 0);
+		return timed;
 	}
 
 	@Test
@@ -78,12 +104,11 @@ class EngineNotePerfTest {
 					EngineNoteSynth.Ignition.COMPRESSION, 0)) },
 		};
 		warmUp(scenarios);
-		for (Object[] scenario : scenarios) {
-			long[] checksum = new long[1];
-			double ns = bestNanosPerSample((Params) scenario[1], checksum);
-			System.out.printf("PERF note %s: %.1f ns/sample (budget %.0f) checksum %x%n", scenario[0], ns, MAX_NS_PER_SAMPLE,
-				checksum[0]);
-			assertTrue(ns < MAX_NS_PER_SAMPLE, scenario[0] + " takes " + ns + " ns a sample");
-		}
+		List<Timed> timed = time(scenarios);
+		for (Timed one : timed)
+			System.out.printf("PERF note %s: %.1f ns/sample (budget %.0f) checksum %x%n", one.name, one.best, MAX_NS_PER_SAMPLE,
+				one.checksum);
+		for (Timed one : timed)
+			assertTrue(one.best < MAX_NS_PER_SAMPLE, one.name + " takes " + one.best + " ns a sample");
 	}
 }

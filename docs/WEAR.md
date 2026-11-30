@@ -9,6 +9,11 @@ test with `WEAR_TABLE_REGEN=1`, and the diff of this file is the review.
 Hours of running from new to spent (wear 1), one engine on good oil, no boost. Wear grows with the square of speed up to four times the
 reference speed of 128 RPM, with a floor of 2% when it is barely turning. Heat adds 2.5 per unit over normal and 10 more per unit past hot (1.0), no oil up to five times. A rod's figures are at half load.
 
+Speeds are for an engine limited to 256 RPM, Create's default. Where `maxRotationSpeed` and `power.rpmScale` give the engine another limit,
+wear goes by the share of that limit: with a limit of 512 RPM an engine at 256 RPM wears as the 128 RPM column. The server setting `wear.wearRate`
+divides every time here (2 halves them, 0 stops wear); it also scales spark plug, turbocharger, apex seal and battery wear. Neither changes the failure chances,
+heat damage or running dry below.
+
 | Part | 32 RPM | 64 RPM | 128 RPM | 192 RPM | 256 RPM |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | Piston, warm | 80.0 | 20.0 | 5.0 | 2.2 | 1.3 |
@@ -106,7 +111,7 @@ from 7%. Hours for knock alone to take a standard piston from new to spent; a fo
 
 ## Repair
 
-A Service Kit has 24 uses. It sets wear above 0.10 and up to 0.35 back to 0.10; heavier wear needs a new part. A crafting recipe that builds on a part that wears, a blueprint, a Schematicannon and the Bank Builder take only new ones.
+A Service Kit has 24 uses. It sets wear above 0.10 and up to 0.35 back to 0.10; heavier wear needs a new part. The Creative Service Kit has no recipe and no limit on uses: it sets any wear back to new and undoes every failure. A crafting recipe that builds on a part that wears, a blueprint, a Schematicannon and the Bank Builder take only new ones.
 
 ## Running dry
 

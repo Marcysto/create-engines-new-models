@@ -66,8 +66,8 @@ public class PackToolsGameTests {
 			int values = 0;
 			for (String table : config.valueMap()
 				.keySet()) {
-				if (!table.equals("balance") && !table.equals("features")) {
-					problems.add(name + " has a [" + table + "] table; presets only set [balance] and [features]");
+				if (table.equals("limits") || table.equals("meta")) {
+					problems.add(name + " has a [" + table + "] table; a preset leaves the limits and the bookkeeping alone");
 					continue;
 				}
 				CommentedConfig inner = config.get(table);
@@ -95,7 +95,8 @@ public class PackToolsGameTests {
 	public static void theStandardPresetIsExactlyTheShippedDefaults(GameTestHelper helper) throws Exception {
 		CommentedConfig config = preset("standard");
 		List<String> problems = new ArrayList<>();
-		for (String table : List.of("balance", "features")) {
+		for (String table : config.valueMap()
+			.keySet()) {
 			CommentedConfig inner = config.get(table);
 			for (var entry : inner.valueMap()
 				.entrySet()) {
@@ -194,7 +195,7 @@ public class PackToolsGameTests {
 		helper.runAtTickTime(2900, () -> helper.fail("the engine never announced a stall: " + changes.stream()
 			.map(c -> c.from() + ">" + c.to())
 			.toList()));
-		helper.onEachTick(() -> {
+		EveryTick.run(helper, () -> {
 			boolean started = changes.stream()
 				.anyMatch(EngineStateChangeEvent::started);
 			if (started && !starved[0]) {
@@ -246,6 +247,8 @@ public class PackToolsGameTests {
 				var state = ((net.minecraft.world.item.BlockItem) block.getItem()).getBlock()
 					.defaultBlockState();
 				// A part that sits on another (an assist on an injector, a coil on a plug) is offered to a head that has what it sits on
+				if (part.part().is(com.createengines.registry.CEItems.PISTON_RING.get()))
+					state = state.setValue(com.createengines.content.cylinder.CylinderBlock.HAS_PISTON, true);
 				if (part.part().is(com.createengines.registry.CEItems.INJECTOR_ASSIST.get()))
 					state = state.setValue(com.createengines.content.head.CylinderHeadBlock.HAS_INJECTOR, true);
 				if (part.part().is(com.createengines.registry.CEItems.IGNITION_COIL.get()))
@@ -276,7 +279,11 @@ public class PackToolsGameTests {
 			com.createengines.registry.CEItems.CONNECTING_ROD, com.createengines.registry.CEItems.FUEL_INJECTOR,
 			com.createengines.registry.CEItems.PRECISION_INJECTOR, com.createengines.registry.CEItems.SPARK_PLUG,
 			com.createengines.registry.CEItems.INJECTOR_ASSIST, com.createengines.registry.CEItems.IGNITION_COIL,
-			com.createengines.registry.CEItems.ROTOR, com.createengines.registry.CEItems.OIL_FILTER))
+			com.createengines.registry.CEItems.ROTOR, com.createengines.registry.CEItems.OIL_FILTER,
+			com.createengines.registry.CEItems.HIGH_COMPRESSION_PISTON, com.createengines.registry.CEItems.LOW_COMPRESSION_PISTON,
+			com.createengines.registry.CEItems.PISTON_RING, com.createengines.registry.CEItems.HIGH_COMPRESSION_ROTOR,
+			com.createengines.registry.CEItems.LOW_COMPRESSION_ROTOR, com.createengines.registry.CEItems.LIGHTWEIGHT_ROTOR,
+			com.createengines.registry.CEItems.PRECISION_ROTOR))
 			if (com.createengines.client.compat.ViewerEntries.parts()
 				.stream()
 				.noneMatch(part -> part.part()
@@ -314,7 +321,7 @@ public class PackToolsGameTests {
 		EngineSourceProvider provider = providerFor(primary, made);
 		EngineExtensions.register(provider);
 		TestEngine.build(helper.getLevel(), helper.absolutePos(BlockPos.ZERO), true);
-		helper.onEachTick(() -> {
+		EveryTick.run(helper, () -> {
 			if (sourceCount(helper) < 0 || made.isEmpty() || made.get(made.size() - 1).steps < 10)
 				return;
 			EngineExtensions.unregister(provider);
@@ -464,7 +471,7 @@ public class PackToolsGameTests {
 			EngineExtensions.unregister(nulls);
 			EngineProviders.reportFailuresTo(null);
 		};
-		helper.onEachTick(() -> {
+		EveryTick.run(helper, () -> {
 			if (sourceCount(helper) < 0)
 				return;
 			clean.run();
@@ -486,7 +493,7 @@ public class PackToolsGameTests {
 		EngineSourceProvider provider = providerFor(primary, made);
 		EngineExtensions.register(provider);
 		TestEngine.build(helper.getLevel(), helper.absolutePos(BlockPos.ZERO), true);
-		helper.onEachTick(() -> {
+		EveryTick.run(helper, () -> {
 			if (!(helper.getLevel()
 				.getBlockEntity(primary) instanceof CrankshaftBlockEntity crank) || crank.summary() == null
 				|| made.isEmpty() || made.get(made.size() - 1).pressure < 0 || crank.summary()
@@ -536,7 +543,7 @@ public class PackToolsGameTests {
 		BlockPos far = near.offset(40, 0, 0);
 		int[] asked = {0};
 		boolean[] placed = {false};
-		helper.onEachTick(() -> {
+		EveryTick.run(helper, () -> {
 			int count = sourceCount(helper);
 			if (count < 0 || made.isEmpty())
 				return;
@@ -572,7 +579,7 @@ public class PackToolsGameTests {
 		EngineSourceProvider provider = providerFor(primary, made);
 		TestEngine.build(helper.getLevel(), helper.absolutePos(BlockPos.ZERO), true);
 		boolean[] registered = {false};
-		helper.onEachTick(() -> {
+		EveryTick.run(helper, () -> {
 			int count = sourceCount(helper);
 			if (count < 0)
 				return;

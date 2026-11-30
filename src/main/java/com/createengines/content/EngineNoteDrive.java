@@ -1,7 +1,10 @@
 package com.createengines.content;
 
+import com.createengines.config.CEConfig;
 import com.createengines.content.crankshaft.CrankshaftBlockEntity;
 import com.createengines.engine.EngineSummary;
+import com.createengines.engine.sim.OutputGearing;
+import com.simibubi.create.infrastructure.config.AllConfigs;
 
 /**
  * Hands one {@link EngineNoteSynth} what its engine is doing each tick, aimed ahead by the time the audio waits to be
@@ -34,6 +37,8 @@ final class EngineNoteDrive {
 	void drive(EngineNoteSynth synth, CrankshaftBlockEntity crank, EngineSummary summary, double phase, long seenAt) {
 		EngineNoteSynth.Params wanted = EngineNoteSound.params(summary);
 		float drawn = crank.getTheoreticalSpeed();
+		synth.setTopRpm((float) OutputGearing.shaftLimit(CEConfig.RPM_SCALE.get(),
+			AllConfigs.server().kinetics.maxRotationSpeed.get()));
 		synth.set(ahead(wanted.atRpm(EngineChorus.noteRpm(summary.rpm(), drawn)), System.nanoTime()));
 		synth.setMuffling(summary.muffling());
 		if (!Double.isNaN(phase) && EngineChorus.followsDrawing(summary.rpm(), drawn))

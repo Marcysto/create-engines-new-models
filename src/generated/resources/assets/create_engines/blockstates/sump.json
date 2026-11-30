@@ -1,7 +1,19 @@
 {
   "variants": {
-    "": {
+    "facing=east": {
+      "model": "create_engines:block/sump/block",
+      "y": 270
+    },
+    "facing=north": {
+      "model": "create_engines:block/sump/block",
+      "y": 180
+    },
+    "facing=south": {
       "model": "create_engines:block/sump/block"
+    },
+    "facing=west": {
+      "model": "create_engines:block/sump/block",
+      "y": 90
     }
   }
 }

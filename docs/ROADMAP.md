@@ -735,6 +735,14 @@ then `CylinderModel.step` and `TurbochargerRenderer.renderSafe` (8 each) and `Cr
 (13 MB, at model bake). **No change was made: nothing in the mod's own code is a cost worth the risk.** The remaining items (animation level of
 detail, voice caps, sync deltas) have no profile behind them, so they are not built; if the author wants one anyway it is a taste decision.
 
+**Profiled again, 2026-11-29** (after 2.5's sound work raised the sound thread's budget), with Java Flight Recorder on the
+client audit and on the sound bench's soak, sixteen single-cylinder engines. Built: the sound savings in
+[DESIGN.md](DESIGN.md), "Cheaper to run". Seen and left: the sound thread's cost is spread over many small filters, so more
+needs a restructure or a change that is heard; the cylinder's gas drawing (`ChamberVolume`, about 6% of the render
+thread's samples in the soak) is already allocation-free and would need to be drawn differently to cost much less; the
+mod's share of the server thread is small and mostly the physics, which the baselines pin; the mod's allocations (about a
+sixth of those sampled) are short-lived and a few megabytes a second.
+
 Queued 2026-11-16. Make the mod cheaper to run on both sides, so large engine banks and busy servers cost less.
 Behaviour does not change: the same engine produces the same torque, fuel use, heat and readouts before and after.
 

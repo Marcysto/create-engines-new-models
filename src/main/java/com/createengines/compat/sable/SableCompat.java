@@ -5,6 +5,7 @@ import org.slf4j.Logger;
 import com.mojang.logging.LogUtils;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.fml.ModList;
@@ -71,25 +72,82 @@ public final class SableCompat {
 	/**
 	 * Whether the block at {@code pos}, which is on a moving structure, has a fluid of the real world against any face. A plot has
 	 * no sea, so an engine's own checks for water (which read the blocks beside it) would never see the one the structure is in.
-	 * False off a structure, and without Sable, so the ordinary check is all that applies there.
+	 * A block standing in a space that is kept dry (a sealed hull) is not wet; see {@link #sheltered}. False off a structure, and
+	 * without Sable, so the ordinary check is all that applies there.
 	 */
 	public static boolean wetInWorld(Level level, BlockPos pos) {
 		if (!onStructure(level, pos))
 			return false;
-		for (net.minecraft.core.Direction side : net.minecraft.core.Direction.values())
+		for (Direction side : Direction.values())
 			if (fluidInWorldAt(level, pos.relative(side)))
-				return true;
+				return !sheltered(level, pos);
 		return false;
 	}
 
-	/** Whether the cell that {@code pos} (on a moving structure) is in, in the world, holds a fluid. False off a structure. */
+	/**
+	 * Whether the cell that {@code pos} (on a moving structure) is in, in the world, holds a fluid that reaches it: not one that
+	 * a dry space keeps out. False off a structure.
+	 */
 	public static boolean fluidInWorldAt(Level level, BlockPos pos) {
 		if (!onStructure(level, pos))
 			return false;
 		BlockPos cell = worldBlockPos(level, pos);
 		return level.isLoaded(cell) && !level.getFluidState(cell)
+			.isEmpty() && !keptDry(level, pos);
+	}
+
+	/**
+	 * Whether the block at {@code pos} stands in a dry space. A mod that keeps a hull dry (Create: Atmospherics does) marks only
+	 * the hull's air as dry, never the blocks in it, so the world cells of a floor or of the next cylinder along still read as
+	 * sea. So a block with an open face is dry when that face looks into a dry space and no open face of it is in water, and a
+	 * block closed in on all six sides is dry when there is dry space one block further. With no dry space nearby this is false,
+	 * and the world's water counts as it always has.
+	 */
+	private static boolean sheltered(Level level, BlockPos pos) {
+		boolean open = false;
+		boolean dry = false;
+		for (Direction side : Direction.values()) {
+			BlockPos beside = pos.relative(side);
+			if (!open(level, beside))
+				continue;
+			open = true;
+			if (fluidInWorldAt(level, beside))
+				return false;
+			dry |= keptDry(level, beside);
+		}
+		if (open)
+			return dry;
+		for (Direction side : Direction.values())
+			for (Direction further : Direction.values()) {
+				BlockPos near = pos.relative(side)
+					.relative(further);
+				if (open(level, near) && keptDry(level, near))
+					return true;
+			}
+		return false;
+	}
+
+	/** Whether water could stand in the plot's cell at {@code pos}: nothing there with a shape to keep it out. */
+	private static boolean open(Level level, BlockPos pos) {
+		return level.getBlockState(pos)
+			.getCollisionShape(level, pos)
 			.isEmpty();
 	}
+
+	/** Whether the world point that {@code pos} is at lies in a dry space registered with Sable. A failure turns this off. */
+	private static boolean keptDry(Level level, BlockPos pos) {
+		if (occlusionBroken || !installed())
+			return false;
+		try {
+			return SableBridge.occluded(level, worldPosition(level, pos));
+		} catch (LinkageError | RuntimeException e) {
+			occlusionBroken = true;
+			LOGGER.warn("Sable did not answer whether a space is kept dry; water in the world will count inside hulls this session", e);
+			return false;
+		}
+	}
+
+	private static boolean occlusionBroken;
 
 	/** Whether {@code pos} is in a moving structure's plot. */
 	public static boolean onStructure(Level level, BlockPos pos) {

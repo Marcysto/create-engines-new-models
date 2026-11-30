@@ -218,11 +218,11 @@ public class PackCommandGameTests {
 		try {
 			value.set(1.0);
 			List<String> plain = run(helper, "ce config", 2);
-			if (mentions(plain, "* balance.fuelConsumption"))
+			if (mentions(plain, "* fuel.fuelConsumption"))
 				helper.fail("a setting at its default should not be marked: " + plain);
 			value.set(2.5);
 			List<String> changed = run(helper, "ce config", 2);
-			if (!mentions(changed, "* balance.fuelConsumption = 2.5   (default 1.0)"))
+			if (!mentions(changed, "* fuel.fuelConsumption = 2.5   (default 1.0)"))
 				helper.fail("a changed setting should be marked with its default: " + changed);
 		} finally {
 			value.set(before);
@@ -256,9 +256,10 @@ public class PackCommandGameTests {
 			if (CEConfig.FUEL_CONSUMPTION.get() != 1.5 || Tuning.fuelConsumption != 1.5)
 				helper.fail("expert asks for 1.5 fuel consumption, in the config and in the simulation: " + CEConfig.FUEL_CONSUMPTION.get()
 					+ ", " + Tuning.fuelConsumption);
+			var named = ConfigPresets.settings("expert");
 			for (String path : CEConfig.values()
 				.keySet())
-				if (!path.startsWith("balance.") && !path.startsWith("features.") && !CEConfig.values()
+				if (!named.containsKey(path) && !CEConfig.values()
 					.get(path)
 					.get()
 					.equals(before.get(path)))
@@ -296,7 +297,7 @@ public class PackCommandGameTests {
 				helper.fail("the command should report the preset it applied: " + lines);
 			if (!mentions(lines, "Saved to the world's server config"))
 				helper.fail("the command should say where the settings went: " + lines);
-			if (!mentions(lines, "balance.fuelConsumption"))
+			if (!mentions(lines, "fuel.fuelConsumption"))
 				helper.fail("the command should list each setting it changed: " + lines);
 			if (CEConfig.FUEL_CONSUMPTION.get() != 1.5 || Tuning.fuelConsumption != 1.5)
 				helper.fail("expert asks for 1.5 fuel consumption, in the config and in the simulation: " + CEConfig.FUEL_CONSUMPTION.get()

@@ -1,0 +1,92 @@
+name: Compatibility
+
+# Runs every row of src/smoke/compat-rows.json (a mod at a version) and publishes the share of checks that passed as the
+# badges the README and the mod page show (docs/COMPAT.md, "Compatibility scores"). The client audits run under a
+# virtual display with software rendering and no sound device. Badges are published from master only; a manual run on
+# another branch shows its scores in the artifacts without publishing them.
+on:
+  push:
+    branches: [master]
+  schedule:
+    - cron: '17 4 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: compat-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  rows:
+    runs-on: ubuntu-latest
+    outputs:
+      ids: ${{ steps.list.outputs.ids }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: list
+        run: echo "ids=$(jq -c '[.rows[].id]' src/smoke/compat-rows.json)" >> "$GITHUB_OUTPUT"
+
+  row:
+    name: ${{ matrix.id }}
+    needs: rows
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        id: ${{ fromJSON(needs.rows.outputs.ids) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Install a virtual display
+        run: |
+          sudo apt-get update
+          # libflite1: the game's narrator logs an error without it, which would fail every client audit's log check
+          sudo apt-get install -y xvfb libgl1-mesa-dri libflite1
+      - name: Run the row and score it
+        env:
+          ALSOFT_DRIVERS: 'null'
+        run: bash scripts/compat-row.sh "${{ matrix.id }}"
+      - name: Keep the badge
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: badge-${{ matrix.id }}
+          path: |
+            build/compat-badges/${{ matrix.id }}.json
+            build/compat-badges/${{ matrix.id }}.md
+          if-no-files-found: ignore
+      - name: Keep the logs and reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: logs-${{ matrix.id }}
+          path: |
+            run/*/logs/latest.log
+            run/*/smoke/**/report.txt
+            run/*/crash-reports/**
+          if-no-files-found: ignore
+
+  badges:
+    needs: row
+    if: ${{ !cancelled() && github.ref == 'refs/heads/master' }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: badge-*
+          merge-multiple: true
+          path: ${{ runner.temp }}/badges
+      - name: Publish the badges
+        run: |
+          mkdir -p "$RUNNER_TEMP/badges"
+          bash scripts/publish-compat-badges.sh "$RUNNER_TEMP/badges"

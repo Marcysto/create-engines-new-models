@@ -7,6 +7,7 @@ import org.jetbrains.annotations.Nullable;
 import com.createengines.client.RainCaps;
 import com.createengines.config.CEClientConfig;
 import com.createengines.content.EngineNoteSound;
+import com.createengines.content.NoteCue;
 import com.createengines.content.raincap.RainCapBlock;
 import com.createengines.content.airflow.PortOpeningBlock;
 import com.createengines.content.crankshaft.CrankshaftBlockEntity;
@@ -17,7 +18,6 @@ import com.createengines.engine.sim.Muffling;
 import com.createengines.engine.sim.CycleResult;
 import com.createengines.engine.sim.Thermal;
 import com.createengines.engine.topology.CylinderFault;
-import com.createengines.registry.CEParticles;
 import com.createengines.registry.CESounds;
 
 import net.minecraft.core.BlockPos;
@@ -48,7 +48,28 @@ public final class EngineEffects {
 	/** Create's usual speed limit, against which an engine's speed is reckoned for effects. */
 	private static final float TOP_RPM = 256;
 
+	/** Flashes waiting for their bang to be heard from an engine's note. */
+	private static final HeldFlashes HELD = new HeldFlashes();
+
 	private EngineEffects() {
+	}
+
+	/** Shows the flashes whose bangs are heard by now; once a client tick. */
+	public static void tickFlashes() {
+		HELD.tick(System.nanoTime());
+	}
+
+	/** Forgets the flashes still waiting, for when the player leaves a world. */
+	public static void clearFlashes() {
+		HELD.clear();
+	}
+
+	/** Shows {@code flash} when {@code cue}'s bang is heard, or at once for a bang that is not a note's. */
+	private static void withBang(@Nullable NoteCue cue, Runnable flash) {
+		if (cue == null)
+			flash.run();
+		else
+			HELD.add(cue, System.nanoTime(), flash);
 	}
 
 	/**
@@ -106,23 +127,26 @@ public final class EngineEffects {
 		BlockPos primary = crank == null ? null : crank.primaryPos();
 		// Boost lit the charge early: a spit of burning gas from the pipe and orange flashes
 		if (random.nextFloat() < ExhaustLook.preignitionRattle(status.preignition())) {
-			flames(level, outlet.at, outlet.normal, 2, 0.18);
 			float volume = CEClientConfig.mechanicalVolume();
+			NoteCue cue = null;
 			// A note playing this engine has the spit itself, out of its own pipe
 			if (volume > 0) {
 				float pitch = Pitches.near(1, random.nextFloat());
-				if (!EngineNoteSound.spit(primary, 0.3f * volume, pitch))
+				cue = EngineNoteSound.spit(primary, 0.3f * volume, pitch);
+				if (cue == null)
 					level.playLocalSound(outlet.at.x, outlet.at.y, outlet.at.z, CESounds.EXHAUST_SPIT.get(),
 						SoundSource.BLOCKS, 0.3f * volume, pitch, false);
 			}
+			Opening from = outlet;
+			withBang(cue, () -> ExhaustFire.flames(level, from.at, from.normal, 3, 0.2));
 		}
 
 		float roll = random.nextFloat();
 		if (roll < look.pop())
 			afterfire(level, primary, outlet.at, outlet.normal,
-				0.7f * Muffling.volume(engine == null ? 0 : engine.muffling()), 1);
+				ExhaustLook.BACKFIRE_LOUDNESS * Muffling.volume(engine == null ? 0 : engine.muffling()), 1);
 		else if (roll < look.pop() + look.flame())
-			flames(level, outlet.at, outlet.normal, look.flame() > 0.4f ? 3 : 2, 0.14);
+			ExhaustFire.flames(level, outlet.at, outlet.normal, look.flame() > 0.4f ? 4 : 2, 0.13 + 0.1 * look.flame());
 	}
 
 	/** A slow single's firing, as a ring of puffs that travels out of the pipe and widens as it goes. */
@@ -154,18 +178,39 @@ public final class EngineEffects {
 	 */
 	public static void afterfire(Level level, @Nullable BlockPos primary, Vec3 at, Vec3 normal, float loudness,
 		float pitch) {
+		afterfire(level, primary, at, normal, loudness, pitch, () -> {
+		});
+	}
+
+	/** As above, with {@code alsoShown} run along with the flash, for fire the same bang shows somewhere else. */
+	public static void afterfire(Level level, @Nullable BlockPos primary, Vec3 at, Vec3 normal, float loudness,
+		float pitch, Runnable alsoShown) {
 		RandomSource random = level.random;
 		float volume = CEClientConfig.bangVolume();
+		NoteCue cue = null;
 		if (volume > 0) {
 			float varied = Pitches.near(pitch, random.nextFloat());
-			if (!EngineNoteSound.pop(primary, loudness * volume, varied))
+			cue = EngineNoteSound.pop(primary, loudness * volume, varied);
+			if (cue == null)
 				level.playLocalSound(at.x, at.y, at.z, CESounds.EXHAUST_POP.get(), SoundSource.BLOCKS, loudness * volume,
 					varied, false);
 		}
 		if (!CEClientConfig.particles())
 			return;
-		flames(level, at, normal, 4, 0.24);
-		sparks(level, at, normal.scale(0.22), 3, 0.1);
+		withBang(cue, () -> {
+			ExhaustFire.backfire(level, at, normal);
+			alsoShown.run();
+		});
+	}
+
+	/**
+	 * A tongue of fire out of one of {@code openings} at random, for fuel burned further up the pipe. Nothing comes out of
+	 * one that is covered or underwater. No more sparks than any lick of flame has.
+	 */
+	public static void flamesFromOutlet(Level level, List<BlockPos> openings, int count, double speed) {
+		Opening outlet = pick(level, openings);
+		if (outlet != null && outlet.open && !outlet.flooded)
+			ExhaustFire.flames(level, outlet.at, outlet.normal, count, speed);
 	}
 
 	/** An engine drowning: a burst of white steam from the block at {@code at} and a hard clunk as it seizes up on water. */
@@ -196,30 +241,6 @@ public final class EngineEffects {
 		level.addParticle(new GasParticleOptions(0.35f, 0.36f, 0.4f, 0.8f, 0.5f, 0.3f, 30), from.x, from.y, from.z, 0, 0.04, 0);
 	}
 
-	/** Tongues of flame out along {@code normal}. */
-	public static void flames(Level level, Vec3 at, Vec3 normal, int count, double speed) {
-		if (CEClientConfig.photosensitive())
-			return;
-		RandomSource random = level.random;
-		for (int i = 0; i < count; i++) {
-			Vec3 velocity = normal.scale(speed * (0.7 + random.nextDouble() * 0.6))
-				.add(jitter(random, 0.05));
-			Vec3 from = at.add(jitter(random, 0.1));
-			level.addParticle(CEParticles.EXHAUST_FLAME.get(), from.x, from.y, from.z, velocity.x, velocity.y, velocity.z);
-		}
-	}
-
-	/** Sparks thrown from {@code at}, {@code push} their common velocity and {@code scatter} how far each strays from it. */
-	public static void sparks(Level level, Vec3 at, Vec3 push, int count, double scatter) {
-		if (CEClientConfig.photosensitive())
-			return;
-		RandomSource random = level.random;
-		for (int i = 0; i < count; i++) {
-			Vec3 velocity = push.add(jitter(random, scatter * 2));
-			level.addParticle(CEParticles.SPARK.get(), at.x, at.y, at.z, velocity.x, velocity.y + scatter * 0.5, velocity.z);
-		}
-	}
-
 	/**
 	 * One cylinder's intake stroke, at one of the intakes its air comes through: a wisp of the air in front of the mouth
 	 * drawn into it, faster as the engine turns faster. An intake underwater bubbles instead, and a covered one is still.
@@ -243,8 +264,8 @@ public final class EngineEffects {
 		float spit = ExhaustLook.intakeSpit(status.result(), engine != null && engine.firing() > 0,
 			engine == null ? 0 : engine.temperature());
 		if (spit > 0 && random.nextFloat() < spit) {
-			flames(level, inlet.at, inlet.normal, 2, 0.1);
-			sparks(level, inlet.at, inlet.normal.scale(0.12), 2, 0.08);
+			ExhaustFire.flames(level, inlet.at, inlet.normal, 2, 0.1);
+			ExhaustFire.sparks(level, inlet.at, inlet.normal.scale(0.12), 1, 0.08);
 		}
 		// Burned gas with nowhere to go comes back out the way the air went in
 		if (ExhaustLook.chuffsBack(CylinderFault.exhaustShut(status.faults()), false) && random.nextFloat() < 0.7f) {
@@ -344,7 +365,7 @@ public final class EngineEffects {
 	 * called a few times a second; a smooth engine sheds none.
 	 */
 	public static void rockDust(Level level, BlockPos block, @Nullable EngineSummary engine) {
-		if (engine == null || !CEClientConfig.particles() || !(engine.state() == EngineState.RUNNING
+		if (engine == null || !CEClientConfig.particles() || !CEClientConfig.engineShake() || !(engine.state() == EngineState.RUNNING
 			|| engine.state() == EngineState.OVERLOADED) || !nearViewer(level, block)
 			|| level.random.nextFloat() >= EngineRock.dustChance(engine.roughness()))
 			return;
@@ -373,7 +394,7 @@ public final class EngineEffects {
 	 * hot, and a running engine with no coolant to keep it down shimmers. Meant to be called a few times a second.
 	 */
 	public static void heat(Level level, BlockPos block, @Nullable EngineSummary engine) {
-		if (engine == null || engine.temperature() < STEAMING || !CEClientConfig.particles() || !nearViewer(level, block))
+		if (engine == null || engine.temperature() < STEAMING || !CEClientConfig.particles() || !CEClientConfig.heatSteam() || !nearViewer(level, block))
 			return;
 		BlockPos above = block.above();
 		if (!level.getBlockState(above)

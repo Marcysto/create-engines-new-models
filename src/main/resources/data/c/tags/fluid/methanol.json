@@ -4,6 +4,14 @@
     {
       "id": "create_engines:flowing_methanol",
       "required": false
+    },
+    {
+      "id": "gtceu:methanol",
+      "required": false
+    },
+    {
+      "id": "gtceu:flowing_methanol",
+      "required": false
     }
   ]
 }

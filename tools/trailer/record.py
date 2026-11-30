@@ -14,16 +14,15 @@
    speakers play, so a notification would be in the trailer. (Needs `pip install soundcard`; without it the trailer has
    only the music.)
 3. Hands both recordings to post.py with the offsets between their starts and the first shot, for the full trailer, the
-   teaser and the vertical cut for Shorts (its edit in vertical.txt), and the thumbnails.
+   teaser and, when there is a vertical.txt, the vertical cut for Shorts, and the thumbnails.
 
-The cuts land in run/trailer of this project (trailer.mp4, trailer_teaser.mp4, trailer_vertical.mp4, each with a .srt, and
-thumbnail.png and thumbnail_vertical.png, and the descriptions), with the raw recordings next to them. --post-only cuts the last recordings again (after a change to
+The cuts land in run/trailer of this project (trailer.mp4 and trailer_teaser.mp4, each with a .srt, thumbnail.png and the
+description; a vertical cut adds its own of each), with the raw recordings next to them. --post-only cuts the last recordings again (after a change to
 captions.txt or the music) without playing the game.
 """
 import argparse
 import collections
 import json
-import os
 import re
 import shutil
 import subprocess
@@ -33,20 +32,16 @@ import time
 import wave
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[2]
+from media import HERE, RATE as SAMPLE_RATE, ROOT, find_ffmpeg, write_wav
+
 PRIVATE = ROOT.parent / (ROOT.name + "-trailer")
 OUT = ROOT / "run" / "trailer"
-SAMPLE_RATE = 48000
-
-
-def find_ffmpeg():
-    found = shutil.which("ffmpeg")
-    if found:
-        return found
-    packages = Path(os.environ.get("LOCALAPPDATA", "")) / "Microsoft" / "WinGet" / "Packages"
-    for candidate in sorted(packages.glob("Gyan.FFmpeg*/**/bin/ffmpeg.exe")):
-        return str(candidate)
-    sys.exit("ffmpeg not found: winget install Gyan.FFmpeg")
+# Each cut's video and its thumbnail, in OUT
+CUTS = {
+    "full": ("trailer.mp4", "thumbnail.png"),
+    "teaser": ("trailer_teaser.mp4", None),
+    "vertical": ("trailer_vertical.mp4", "thumbnail_vertical.png"),
+}
 
 
 def encoder_args(ffmpeg):
@@ -125,12 +120,7 @@ class SoundRecorder:
         audio = np.concatenate(self.chunks)
         peak = float(np.abs(audio).max())
         print(f"game sound: {len(audio) / SAMPLE_RATE:.1f} s recorded, peak {peak:.3f}" + ("  (SILENT: are the speakers on?)" if peak < 1e-3 else ""))
-        data = (np.clip(audio, -1, 1) * 32767).astype("<i2")
-        with wave.open(str(path), "wb") as handle:
-            handle.setnchannels(2)
-            handle.setsampwidth(2)
-            handle.setframerate(SAMPLE_RATE)
-            handle.writeframes(data.tobytes())
+        write_wav(path, audio, SAMPLE_RATE)
         return self.started
 
 # The engines turn slowly in the showcase (40 to 70 rpm) and a light crank's speed ripples by several percent each cycle, which
@@ -157,7 +147,7 @@ def trailer_config(run_dir):
     path = PRIVATE / run_dir / "config" / "create_engines-v2-server.toml"
     path.parent.mkdir(parents=True, exist_ok=True)
     text = path.read_text(encoding="utf-8") if path.is_file() else ""
-    for section, values in (("calibration", TRAILER_CONFIG), ("features", TRAILER_FEATURES)):
+    for section, values in (("crankshaft", TRAILER_CONFIG), ("wear", TRAILER_FEATURES)):
         header = f"[{section}]"
         if header not in text:
             text += header + chr(10)
@@ -236,7 +226,6 @@ def measured_offsets(ffmpeg, raw, sound_path, sync_file, first_shot, video_start
     return picture, sound
 
 
-
 def sync():
     PRIVATE.mkdir(exist_ok=True)
     # robocopy returns 0-7 for success; /XD also protects the private copy's own run, build and .gradle from /MIR
@@ -246,17 +235,20 @@ def sync():
         sys.exit(f"robocopy failed ({result.returncode})")
 
 
-def record(ffmpeg, raw, sound_path, task, run_dir, extra=()):
-    """Plays the game and records it; returns how many seconds into the picture and into the sound the first shot began."""
+def record(ffmpeg, raw, sound_path, task, run_dir, extra=(), name="trailer", config=None):
+    """Plays the game and records it; returns how many seconds into the picture and into the sound the first shot began.
+
+    name is the showcase set to run, which names the lines the game logs and the shot list it writes (tools/tutorial uses
+    this too); config writes the game folder's config for it (the trailer's by default)."""
     if task != "runShowcaseShaders":
         # The game without shaders keeps its own options; give it the trailer's (sound on, music off, a short render distance)
         options = PRIVATE / run_dir / "options.txt"
         options.parent.mkdir(parents=True, exist_ok=True)
-        shutil.copy(ROOT / "tools" / "trailer" / "options.txt", options)
+        shutil.copy(HERE / "options.txt", options)
     (PRIVATE / run_dir / "trailer_sync.json").unlink(missing_ok=True)
-    trailer_config(run_dir)
+    (config or trailer_config)(run_dir)
     encoder = encoder_args(ffmpeg)  # probed now: doing it after the game's ready line would make the picture start late
-    game = subprocess.Popen([str(PRIVATE / "gradlew.bat"), task, "-PshowcaseSet=trailer", *extra, "--offline", "--console=plain"],
+    game = subprocess.Popen([str(PRIVATE / "gradlew.bat"), task, f"-PshowcaseSet={name}", *extra, "--offline", "--console=plain"],
                             cwd=PRIVATE, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, encoding="utf-8",
                             errors="replace")
     video = None
@@ -266,7 +258,7 @@ def record(ffmpeg, raw, sound_path, task, run_dir, extra=()):
     tail = collections.deque(maxlen=40)
     for line in game.stdout:
         tail.append(line.rstrip())
-        if "Showcase trailer ready" in line and video is None:
+        if f"Showcase {name} ready" in line and video is None:
             raw.parent.mkdir(parents=True, exist_ok=True)
             video = subprocess.Popen(
                 [ffmpeg, "-y", "-hide_banner", "-f", "gdigrab", "-framerate", "60", "-draw_mouse", "0", "-i", "desktop",
@@ -280,17 +272,17 @@ def record(ffmpeg, raw, sound_path, task, run_dir, extra=()):
                         video_started[0] = time.time()
             threading.Thread(target=watch, daemon=True).start()
             print("recording started")
-        if "after the trailer" in line and video is not None and not ended:
+        if f"after the {name}" in line and video is not None and not ended:
             ended = True
             time.sleep(1.5)
             video.stdin.write("q")
             video.stdin.flush()
-        if "Showcase trailer" in line or "Showcase screenshot" in line:
+        if f"Showcase {name}" in line or "Showcase screenshot" in line:
             print(line.rstrip())
     game.wait()
     if video is None:
         print(chr(10).join(tail))
-        sys.exit("the game never reached the trailer; the end of Gradle's output is above, the game's own log is in "
+        sys.exit(f"the game never reached the {name}; the end of Gradle's output is above, the game's own log is in "
                  + str(PRIVATE / run_dir / "logs"))
     if not ended:
         video.stdin.write("q")
@@ -300,8 +292,8 @@ def record(ffmpeg, raw, sound_path, task, run_dir, extra=()):
     if not ended:
         sys.exit("the game closed before the tour ended (closed by hand, or it crashed): nothing was cut from the partial take. "
                  "The game's log is in " + str(PRIVATE / run_dir / "logs"))
-    shots =json.loads((PRIVATE / run_dir / "trailer_shots.json").read_text(encoding="utf-8"))
-    shutil.copy(PRIVATE / run_dir / "trailer_shots.json", raw.parent / "trailer_shots.json")
+    shots = json.loads((PRIVATE / run_dir / f"{name}_shots.json").read_text(encoding="utf-8"))
+    shutil.copy(PRIVATE / run_dir / f"{name}_shots.json", raw.parent / f"{name}_shots.json")
     first_shot = shots["startEpochMs"] / 1000.0
     picture = first_shot - (video_started[0] or time.time())
     measured_picture, measured_sound = measured_offsets(ffmpeg, raw, sound_path, PRIVATE / run_dir / "trailer_sync.json",
@@ -316,23 +308,48 @@ def record(ffmpeg, raw, sound_path, task, run_dir, extra=()):
     return picture, (first_shot - sound_started) if sound_started else None
 
 
+def record_take(ffmpeg, take, task, run_dir, extra):
+    """Records a take (the main one in OUT, or a pickup's folder). It is made in a folder of its own and moved into `take`
+    only when the recording has worked, so a failed run leaves the last good take, and its pickups, as they were."""
+    staging = OUT / "recording"
+    shutil.rmtree(staging, ignore_errors=True)  # what a failed run left
+    staging.mkdir(parents=True)
+    offset, audio_offset = record(ffmpeg, staging / "raw.mp4", staging / "game.wav", task, run_dir, extra)
+    (staging / "meta.json").write_text(json.dumps({"offset": offset, "audio_offset": audio_offset}), encoding="utf-8")
+    keep_take(staging, take)
+    print(f"first shot begins {offset:.2f} s into the picture"
+          + (f" and {audio_offset:.2f} s into the sound" if audio_offset is not None else ""))
+
+
+def keep_take(staging, take):
+    """Puts the files of a finished recording in `take`, in place of what was there."""
+    take.mkdir(parents=True, exist_ok=True)
+    # The picture goes first: it is the file likeliest to be held open (by a player), and if it cannot be replaced nothing has changed
+    (staging / "raw.mp4").replace(take / "raw.mp4")
+    for old in ("meta.json", "game.wav"):  # a run that recorded no sound must not keep the last run's
+        (take / old).unlink(missing_ok=True)
+    if take == OUT:
+        shutil.rmtree(OUT / "pickups", ignore_errors=True)  # a whole new recording makes every pickup stale
+    for new in staging.iterdir():
+        new.replace(take / new.name)
+    staging.rmdir()
+
+
 def main():
-    parser = argparse.ArgumentParser()
+    parser = argparse.ArgumentParser(description="Records the trailer and cuts it.")
     parser.add_argument("--no-shaders", action="store_true", help="run the game without Iris and the shader pack")
     parser.add_argument("--no-aeronautics", action="store_true", help="run the game without Create Aeronautics and Sable (no wheeled-car shots)")
     parser.add_argument("--no-copy", action="store_true", help="run in the private copy as it is")
-    parser.add_argument("--no-music", action="store_true")
-    parser.add_argument("--music")
-    parser.add_argument("--post-only", action="store_true")
+    parser.add_argument("--no-music", action="store_true", help="the game's sound and the hits only")
+    parser.add_argument("--music", help="a music file to use")
+    parser.add_argument("--post-only", action="store_true", help="cut the last recordings again without playing the game")
     parser.add_argument("--pickup", metavar="SHOTS",
                         help="record only these shots (comma-separated) again, into run/trailer/pickups, and cut them in over "
                              "the main recording")
-    parser.add_argument("--only", choices=("full", "teaser", "vertical"), help="cut only this one")
+    parser.add_argument("--only", choices=tuple(CUTS), help="cut only this one")
     args = parser.parse_args()
 
     ffmpeg = find_ffmpeg()
-    raw = OUT / "raw.mp4"
-    sound = OUT / "game.wav"
     meta = OUT / "meta.json"
     if not args.post_only:
         if not args.no_copy:
@@ -342,37 +359,35 @@ def main():
         else:
             task, run_dir = "runShowcaseShaders", "run/showcase-shaders"
         extra = ["-PwithAeronautics"] if task == "runShowcaseShaders" and not args.no_aeronautics else []
+        take = OUT
         if args.pickup:
             take = OUT / "pickups" / args.pickup.replace(",", "+")
-            take.mkdir(parents=True, exist_ok=True)
             extra.append(f"-PtrailerShots={args.pickup}")
-        else:
-            take = OUT
-            shutil.rmtree(OUT / "pickups", ignore_errors=True)  # a whole new recording makes every pickup stale
-        (take / "game.wav").unlink(missing_ok=True)
-        (take / "meta.json").unlink(missing_ok=True)
-        offset, audio_offset = record(ffmpeg, take / "raw.mp4", take / "game.wav", task, run_dir, extra)
-        (take / "meta.json").write_text(json.dumps({"offset": offset, "audio_offset": audio_offset}), encoding="utf-8")
-        print(f"first shot begins {offset:.2f} s into the picture"
-              + (f" and {audio_offset:.2f} s into the sound" if audio_offset is not None else ""))
+        record_take(ffmpeg, take, task, run_dir, extra)
+    if not meta.is_file():
+        sys.exit(f"{meta} is not there: record the trailer first (run without --post-only)")
     saved = json.loads(meta.read_text(encoding="utf-8"))
+    for cut in CUTS:
+        # A version has a vertical cut only when it has an edit for one
+        if args.only == cut or (not args.only and (cut != "vertical" or (HERE / "vertical.txt").exists())):
+            subprocess.run(post_command(cut, saved, args), check=True)
 
-    for cut, name in (("full", "trailer.mp4"), ("teaser", "trailer_teaser.mp4"), ("vertical", "trailer_vertical.mp4")):
-        if args.only and args.only != cut:
-            continue
-        command = [sys.executable, str(Path(__file__).with_name("post.py")), "--raw", str(raw), "--shots",
-                   str(OUT / "trailer_shots.json"), "--offset", f"{saved['offset']:.3f}", "--out", str(OUT / name), "--cut", cut]
-        if sound.is_file() and saved.get("audio_offset") is not None:
-            command += ["--audio", str(sound), "--audio-offset", f"{saved['audio_offset']:.3f}"]
-        if cut == "full":
-            command += ["--thumbnail", str(OUT / "thumbnail.png")]
-        if cut == "vertical":
-            command += ["--thumbnail", str(OUT / "thumbnail_vertical.png")]
-        if args.no_music:
-            command.append("--no-music")
-        if args.music:
-            command += ["--music", args.music]
-        subprocess.run(command, check=True)
+
+def post_command(cut, saved, args):
+    """The post.py run that makes one cut from the main recording; `saved` is its meta.json."""
+    name, thumbnail = CUTS[cut]
+    sound = OUT / "game.wav"
+    command = [sys.executable, str(HERE / "post.py"), "--raw", str(OUT / "raw.mp4"), "--shots",
+               str(OUT / "trailer_shots.json"), "--offset", f"{saved['offset']:.3f}", "--out", str(OUT / name), "--cut", cut]
+    if sound.is_file() and saved.get("audio_offset") is not None:
+        command += ["--audio", str(sound), "--audio-offset", f"{saved['audio_offset']:.3f}"]
+    if thumbnail:
+        command += ["--thumbnail", str(OUT / thumbnail)]
+    if args.no_music:
+        command.append("--no-music")
+    if args.music:
+        command += ["--music", args.music]
+    return command
 
 
 if __name__ == "__main__":

@@ -1,6 +1,6 @@
 <#
 .SYNOPSIS
-  Proves the smoke harness can fail: breaks a PRIVATE COPY of the mod in sixteen known ways and checks each break is caught.
+  Proves the smoke harness can fail: breaks a PRIVATE COPY of the mod in nineteen known ways and checks each break is caught.
 
 .DESCRIPTION
   A harness that has only ever passed has proved nothing. This breaks things on purpose (a deleted loot table, a missing
@@ -14,15 +14,16 @@
     robocopy <checkout> <copy> /MIR /XD run build .gradle .git
 
   Then, from anywhere:
-    ./scripts/smoke-mutations.ps1 -Copy <copy> -Set server    # GameTests: loot, hostile NBT, recipe, slow tick (about 6 min)
+    ./scripts/smoke-mutations.ps1 -Copy <copy> -Set server    # GameTests: loot, hostile NBT, recipe, slow tick, server budgets (about 6 min)
     ./scripts/smoke-mutations.ps1 -Copy <copy> -Set client    # client audit: lang, model, Ponder, sound, memory leak (about 3 min)
     ./scripts/smoke-mutations.ps1 -Copy <copy> -Set threads   # client audit: a voice that never comes back after a sound reload
     ./scripts/smoke-mutations.ps1 -Copy <copy> -Set jar       # jarServer: a class the server needs is missing from the jar
     ./scripts/smoke-mutations.ps1 -Copy <copy> -Set crash     # a missing particle sprite crashes the game; the cause must survive
   Read the output of each: every line starting EXPECT must appear among the failures. Re-run robocopy to undo.
 
-  Last verified 2026-11-27: all caught. The slow-tick break of the server set can hold the run past the task's 20-minute limit; copy
-  EngineController.java back and run the set again to see the others. If one stops being caught, a check has been weakened; fix the check, not this list.
+  Last verified 2026-11-29: every set at the 2.5.0 gate, and the server set again in one run once its slow tick was limited
+  to the first 20,000 engine ticks (all nine EXPECT lines, 13.5 minutes from a fresh copy; unlimited, it passed the task's
+  20-minute limit). If one stops being caught, a check has been weakened; fix the check, not this list.
 #>
 param(
     [Parameter(Mandatory = $true)][string]$Copy,
@@ -53,12 +54,22 @@ switch ($Set) {
         $expect += 'EXPECT [lifecycle] battery [] - IllegalStateException: mutation: hostile data'
         Edit-File "$d\src\main\resources\data\create_engines\recipe\mixing\biodiesel.json" '"item": "minecraft:bone_meal"' '"tag": "create_engines:nothing_here"'
         $expect += 'EXPECT [data] recipe mixing/biodiesel has no empty ingredient'
-        Edit-File "$d\src\main\java\com\createengines\engine\EngineController.java" "public void tick() {`n`t`tLevel level = primary.getLevel();" "public void tick() {`n`t`tlong mutationEnd = System.nanoTime() + 700_000L; while (System.nanoTime() < mutationEnd) { }`n`t`tLevel level = primary.getLevel();"
+        # Only the first 20,000 engine ticks are slow (about 14 s in all). The 16-engine budget runs in the first test batch and
+        # needs 14,400; slowing every engine of every later test held the run past the task's 20-minute limit.
+        Edit-File "$d\src\main\java\com\createengines\engine\EngineController.java" "public void tick() {`n`t`tLevel level = primary.getLevel();" "private static int mutationSlowed;`n`tpublic void tick() {`n`t`tif (mutationSlowed < 20_000) { mutationSlowed++; long mutationEnd = System.nanoTime() + 700_000L; while (System.nanoTime() < mutationEnd) { } }`n`t`tLevel level = primary.getLevel();"
         $expect += 'EXPECT [perf] 16 engines cost under 2 ms a tick'
         Edit-File "$d\src\main\java\com\createengines\content\battery\BatteryBlockEntity.java" 'float read = tag.getFloat("Charge");' 'if (Float.isNaN(tag.getFloat("Charge"))) throw new IllegalStateException("mutation: bad number"); float read = tag.getFloat("Charge");'
         $expect += 'EXPECT [hostile] battery state 0 NOT_A_NUMBER - IllegalStateException: mutation: bad number'
         Edit-File "$d\src\main\java\com\createengines\engine\sim\Tuning.java" 'public static volatile boolean wearMode = false;' "public static volatile boolean wearMode = false;`n`tpublic static volatile boolean mutationUnswept = false;"
         $expect += 'EXPECT [tuning] every Tuning setting is swept'
+        # The server budgets: a speed republished for any change at all, a block marked that is not on the network, and a head
+        # sent every few ticks
+        Edit-File "$d\src\main\java\com\createengines\engine\EngineController.java" 'Math.abs(current) * 0.04f);' 'Math.abs(current) * 0.0f);'
+        $expect += 'EXPECT anenginepublishesnomoreoftenthanmeasured (speeds published, at most)'
+        Edit-File "$d\src\main\java\com\createengines\content\crankshaft\CrankshaftBlockEntity.java" "publishedSpeed = speed;`n`t`tupdateGeneratedRotation();" "publishedSpeed = speed;`n`t`tupdateGeneratedRotation();`n`t`tif (level instanceof net.minecraft.server.level.ServerLevel mutationLevel) mutationLevel.getChunkSource().blockChanged(worldPosition.above(6));"
+        $expect += 'EXPECT apublishedspeedsendseveryblockofthenetworkandnomore (and nothing outside it)'
+        Edit-File "$d\src\main\java\com\createengines\content\head\CylinderHeadBlockEntity.java" "super.tick();`n`t`tif (level == null || !level.isClientSide || !(showsBlown()" "super.tick();`n`t`tif (level != null && !level.isClientSide && level.getGameTime() % 5 == 0) sendData();`n`t`tif (level == null || !level.isClientSide || !(showsBlown()"
+        $expect += 'EXPECT awatchedonecylinderenginesendsnomorethanmeasured and the twelve-cylinder one (cylinder heads)'
         $task = 'runGameTestServer'
     }
     'client' {
@@ -66,9 +77,9 @@ switch ($Set) {
         [System.IO.File]::WriteAllLines($lang, ([System.IO.File]::ReadAllLines($lang) | Where-Object { $_ -notmatch '"block.create_engines.sump":' }))
         $expect += 'EXPECT [lang] block sump has a translation'
         Edit-File "$d\src\main\resources\assets\create_engines\models\block\sump\block.json" '"pan": "create_engines:block/black_oxide"' '"pan": "create_engines:block/does_not_exist"'
-        $expect += 'EXPECT [models] block sump - state Block{create_engines:sump} has a face with the missing texture (unculled)'
+        $expect += 'EXPECT [models] block sump - state Block{create_engines:sump}[facing=north] has a face with the missing texture (unculled)'
         $expect += 'EXPECT [render] gallery_0 has no missing-texture pink'
-        Edit-File "$d\src\main\java\com\createengines\ponder\EngineScenes.java" "CreateSceneBuilder scene = new CreateSceneBuilder(builder);`n`t`tscene.title(`"sump`", `"An Oil Sump`");" "CreateSceneBuilder scene = new CreateSceneBuilder(builder);`n`t`tif (builder != null) throw new IllegalStateException(`"mutation: broken storyboard`");`n`t`tscene.title(`"sump`", `"An Oil Sump`");"
+        Edit-File "$d\src\main\java\com\createengines\ponder\StartingOilScenes.java" "CreateSceneBuilder scene = new CreateSceneBuilder(builder);`n`t`tscene.title(`"sump`", `"An Oil Sump`");" "CreateSceneBuilder scene = new CreateSceneBuilder(builder);`n`t`tif (builder != null) throw new IllegalStateException(`"mutation: broken storyboard`");`n`t`tscene.title(`"sump`", `"An Oil Sump`");"
         $expect += 'EXPECT [ponder] sump (sump) plays'
         Edit-File "$d\src\main\resources\assets\create_engines\sounds.json" '"exhaust_pop": {' '"exhaust_pop_renamed": {'
         $expect += 'EXPECT [sound] event exhaust_pop is in sounds.json'

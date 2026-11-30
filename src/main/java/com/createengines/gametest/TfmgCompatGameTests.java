@@ -59,6 +59,7 @@ public class TfmgCompatGameTests {
 			helper.assertTrue(fluid != null, "TFMG is loaded but has no fluid " + id);
 			helper.assertTrue(CEDataMaps.fuel(fluid) == null, id + " is not an engine fuel but burns as " + CEDataMaps.fuel(fluid));
 		}
+		CompatChecks.passed("tfmg.fuels");
 		helper.succeed();
 	}
 }

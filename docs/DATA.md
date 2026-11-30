@@ -12,7 +12,7 @@ Names, keys, defaults and ranges of the `fuel`, `part_stats` and `part_effect` d
 |---|---|---|
 | [`fuel`](#fuels-the-fuel-data-map) data map | `data/create_engines/data_maps/fluid/fuel.json` | which fluids an engine burns, and how |
 | [fuel tags](#fuel-tags) | `data/c/tags/fluid/<name>.json` | the shortcut: a fluid in a fuel tag is a fuel with that fuel's numbers |
-| [`part_effects`](#part-effects-the-four-precision-parts) | `data/create_engines/part_effects/<part>.json` | what each precision part does to a cylinder |
+| [`part_effects`](#part-effects-the-four-precision-parts) | `data/create_engines/part_effects/<part>.json` | what each precision part, and each compression part, does to a cylinder |
 | [`part_effect`](#a-part-of-your-own-the-part-effect-data-map) data map | `data/create_engines/data_maps/block/part_effect.json` | names the effect file an addon's own cylinder or head block adds |
 | [`flywheel`](#a-flywheel-of-your-own-the-flywheel-data-map) data map | `data/create_engines/data_maps/block/flywheel.json` | gives an addon's own flywheel block its masses (added in 2.1, API 1.2) |
 | [`cam_profiles`](#cam-profiles-when-the-valves-open) | `data/create_engines/cam_profiles/<kind>.json` | when the valves of a piston cylinder, and the ports of a rotor, open and shut |
@@ -70,7 +70,7 @@ sweeps a volume of 1. The game shows a charge temperature `T` from these files i
 | `soot_factor` | no | `1.0` | How much of a rich burn's unburned fuel ends up as soot on a spark plug and in the exhaust. 0 burns clean however rich it runs (ethanol) |
 | `preignition_temperature` | no | `0.0` | Charge temperature past which a **boosted spark engine** lights the charge early and loses power (it costs power only; nothing is damaged). `0` (or leaving it out) uses the autoignition temperature. Ethanol sets 5.0, so it survives boost that gasoline does not |
 | `flammability` | no | `1.0` | How readily a **spill of the fuel lying in the world** catches and how fast a pool burns off once lit, with the server's `fuelFireByVolatility` on: 1 is how every fuel burned before 2.1, above 1 lights surely and burns off in a quick wave (gasoline and methanol 2.0, ethanol 1.5), below 1 is slow to catch and slow to spread (diesel, kerosene and plant oil 0.5). It never touches an engine's tank or a running engine. Must be above 0 |
-| `heat_factor` | no | `1.0` | How much heat burning the fuel puts into the engine's block, against the usual for the energy it releases: above 1 runs an engine hotter, below 1 cooler. Every built-in fuel is 1. From 2.4; held between 0 and 10, and anything that is not a number reads as 1 |
+| `heat_factor` | no | `1.0` | How much heat burning the fuel puts into the engine's block, against the usual for the energy it releases: above 1 runs an engine hotter, below 1 cooler. Every built-in fuel is 1. The server setting `heat.heatPerFuel` ([CONFIG.md](CONFIG.md)) scales every fuel's heat on top of this. From 2.4; held between 0 and 10, and anything that is not a number reads as 1 |
 | `sulfur` | no | the soot factor | How sulfurous the exhaust is, for the **Pollution of the Realms** compat only; nothing in the simulation reads it. 1 is usual, 0 is none |
 
 **The shipped fuels** (these are the entries in the jar; a pack that gives the same key replaces them):
@@ -132,6 +132,15 @@ key this version does not know is refused, so a typo is found instead of ignored
 | `inertia` | the rotating and reciprocating inertia the cylinder adds to the crank |
 | `injector_flow` | how much more than the usual most the injector can deliver (matters under boost) |
 
+Two more files, `high_compression` and `low_compression`, are what a high or a low compression piston or rotor multiplies in
+(a compression piston is a Forged Piston reshaped, so `piston` applies to it too). They read the same keys, but a rotor takes
+only `compression_ratio` from them. The high compression piston's extra drag at low speed, and what the two compression
+**rotors** gain and lose under boost, are not in these files.
+
+`lightweight_rotor` and `precision_rotor` are what those two rotors multiply in. A rotor reads `compression_ratio`,
+`friction_static`, `friction_viscous` and `inertia` from them, and a piston cylinder never reads them. The extra exhaust energy
+every rotor but the stock one gives a turbo or heat exchanger is not in a file.
+
 **The built-in values** (what the shipped files hold):
 
 | Part | Keys it sets |
@@ -140,6 +149,8 @@ key this version does not know is refused, so a typo is found instead of ignored
 | `head` | `breathing` 1.5, `ignition_delay` 0.8 |
 | `piston` | `inertia` 0.7, `friction_static` 0.8, `friction_viscous` 0.7 |
 | `injector` | `ignition_delay` 0.8, `burn_duration` 0.7, `injector_flow` 1.3 |
+| `high_compression` | `compression_ratio` 1.2, `friction_viscous` 0.65 |
+| `low_compression` | `compression_ratio` 0.8 |
 
 **The blend rule.** The server's `precisionBonus` setting (default 1) decides how far each effect applies:
 `applied = 1 + (scale - 1) * precisionBonus`. At 0 the parts do nothing; at 2 each does twice what its file says. A file's own
@@ -288,6 +299,8 @@ Replace a route like any recipe, by providing a file at the same path; remove on
 
 | File | What it is |
 |---|---|
+| `data/create_engines/tags/fluid/lubricants.json` | other mods' fluids an engine's oil pan accepts as **full-strength oil**: they lubricate as engine oil does, but an oil exchange burns them off and makes no used oil. The shipped tag holds Create: Petrochem's lubricant, Create: The Factory Must Grow's lubrication oil and GregTech CEu Modern's lubricant (all optional); add a fluid to make it one |
+| `data/create_engines/tags/fluid/coolants.json` | other mods' fluids an oil pan or a Radiator accepts as **proper coolant**, as good as Engine Coolant. The shipped tag holds Create: The Factory Must Grow's cooling fluid (optional); add a fluid to make it one |
 | `data/create_engines/tags/fluid/poor_lubricants.json` | fluids an engine's oil pan accepts as **oil enough in a pinch** (poorly: they lubricate, but badly). The shipped tag holds plant oil and the common plant-oil fluid tags from other mods; add a fluid to make it a poor lubricant |
 | `data/create_engines/tags/item/ferments_mash.json` | items that ferment sugar mash into ethanol in the mod's Create mixing recipes (the shipped tag holds apples and mushrooms) |
 | `data/neoforge/data_maps/item/furnace_fuels.json` | the burn time of soot as a furnace fuel (200 ticks); a vanilla data map |

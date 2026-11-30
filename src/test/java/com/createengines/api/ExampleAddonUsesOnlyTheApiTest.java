@@ -24,9 +24,13 @@ class ExampleAddonUsesOnlyTheApiTest {
 	private static final Pattern IMPORT = Pattern.compile("(?m)^\\s*import\\s+(?:static\\s+)?(com\\.createengines\\.[\\w.]+);");
 
 	@Test
-	void theExampleAddonImportsOnlyThePublicApi() throws IOException {
-		Path root = Path.of("examples/racing-addon/src");
-		assertTrue(Files.isDirectory(root), "the example addon is missing");
+	void theExampleAddonsImportOnlyThePublicApi() throws IOException {
+		for (String addon : List.of("racing-addon", "opposed-piston-addon"))
+			assertImportsOnlyTheApi(Path.of("examples", addon, "src"));
+	}
+
+	private static void assertImportsOnlyTheApi(Path root) throws IOException {
+		assertTrue(Files.isDirectory(root), "an example addon is missing: " + root);
 		Set<String> outside = new TreeSet<>();
 		int files = 0;
 		try (Stream<Path> paths = Files.walk(root)) {

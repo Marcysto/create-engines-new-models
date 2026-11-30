@@ -1,0 +1,12 @@
+{
+  "values": [
+    {
+      "id": "tfmg:cooling_fluid",
+      "required": false
+    },
+    {
+      "id": "tfmg:flowing_cooling_fluid",
+      "required": false
+    }
+  ]
+}

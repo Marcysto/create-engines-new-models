@@ -108,6 +108,13 @@ def texture(name, create_root):
 def load_model(path):
     with open(os.path.join(BLOCK_MODELS, path + ".json")) as fh:
         data = json.load(fh)
+    if "children" in data:
+        # A composite model: its children's elements, each remembering its child's turn about the block's centre
+        elements = []
+        for child in data["children"].values():
+            turn = child.get("transform", {}).get("rotation", {}).get("y", 0)
+            elements += [{**element, "turn": turn} for element in child["elements"]]
+        return {**data, "elements": elements}
     if "elements" not in data and "parent" in data:
         return load_model(data["parent"].split("block/", 1)[1])
     return data
@@ -175,6 +182,10 @@ def render(models, size, yaw_deg, create_root, pitch_deg=30.0, background=(66, 7
 
     def turned(p, element):
         """A point moved by the element's rotation, if it has one (one axis, about an origin)."""
+        if element.get("turn"):
+            a = math.radians(element["turn"])
+            x, z = p[0] - 8, p[2] - 8
+            p = (x * math.cos(a) + z * math.sin(a) + 8, p[1], -x * math.sin(a) + z * math.cos(a) + 8)
         spec = element.get("rotation")
         if not spec:
             return p
@@ -235,8 +246,10 @@ def render(models, size, yaw_deg, create_root, pitch_deg=30.0, background=(66, 7
                         z = pts[0][2] + da * s + db * q
                         if z <= zrow[px]:
                             continue
-                        tx = (u0 + (u1 - u0) * s) * sw / 16
-                        ty = (v0 + (v1 - v0) * q) * sh / 16
+                        # A face's rotation turns its patch clockwise, in quarters
+                        us, vs = ((s, q), (q, 1 - s), (1 - s, 1 - q), (1 - q, s))[spec.get("rotation", 0) // 90]
+                        tx = (u0 + (u1 - u0) * us) * sw / 16
+                        ty = (v0 + (v1 - v0) * vs) * sh / 16
                         pixel = sprite[min(sh - 1, max(0, int(ty)))][min(sw - 1, max(0, int(tx)))]
                         if pixel[3] < 128:
                             continue

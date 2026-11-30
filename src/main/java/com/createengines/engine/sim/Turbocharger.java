@@ -155,7 +155,12 @@ public final class Turbocharger {
 
 	/** Wheel speed as a fraction of design speed. */
 	public double spool() {
-		return Math.sqrt(2 * energy / (INERTIA * flow * flow));
+		return Math.sqrt(2 * energy / (inertia() * flow * flow));
+	}
+
+	/** The wheel's inertia as {@code induction.turboResponse} leaves it. */
+	private static double inertia() {
+		return INERTIA / Balance.turboResponse;
 	}
 
 	/** Gauge pressure the compressor is making, atmospheres. */
@@ -173,7 +178,7 @@ public final class Turbocharger {
 	public double backPressure() {
 		double restriction = variableGeometry
 			? VANES_OPEN_RESTRICTION + (VANES_CLOSED_RESTRICTION - VANES_OPEN_RESTRICTION) * vanes : 1;
-		return 1 + BACK_PRESSURE * boost() * (1 - bypass) * restriction;
+		return 1 + BACK_PRESSURE * boost() * (1 - bypass) * restriction * Balance.turboBackPressure;
 	}
 
 	/** How far the variable vanes are closed, 0 (open) to 1; always 0 on a fixed turbo. */
@@ -217,7 +222,7 @@ public final class Turbocharger {
 		power *= 1 + VANE_POWER_GAIN * vanes;
 		antiLagging = false;
 		if (antiLag > 0 && offThrottle) {
-			double wanted = ANTI_LAG_FUEL * antiLag * dt;
+			double wanted = ANTI_LAG_FUEL * antiLag * dt * Balance.antiLagFuel;
 			double burned = antiLagFuel.draw(wanted);
 			if (burned > 0) {
 				antiLagging = true;
@@ -238,6 +243,6 @@ public final class Turbocharger {
 
 	/** Wheel energy at which the compressor makes the given boost. */
 	private double energyAt(double boost) {
-		return boost / FULL_BOOST * INERTIA * flow * flow / 2;
+		return boost / FULL_BOOST * inertia() * flow * flow / 2;
 	}
 }

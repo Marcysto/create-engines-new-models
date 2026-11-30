@@ -12,6 +12,22 @@
     {
       "id": "createdieselgenerators:flowing_gasoline",
       "required": false
+    },
+    {
+      "id": "gtceu:gasoline",
+      "required": false
+    },
+    {
+      "id": "gtceu:flowing_gasoline",
+      "required": false
+    },
+    {
+      "id": "gtceu:high_octane_gasoline",
+      "required": false
+    },
+    {
+      "id": "gtceu:flowing_high_octane_gasoline",
+      "required": false
     }
   ]
 }

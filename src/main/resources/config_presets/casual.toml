@@ -1,28 +1,38 @@
 # Create: Engine Engineer, preset "Casual": thriftier engines and nothing to look after. Plugs never foul, oil never thins or
 # goes off, a long crank loses no rating, and a cooled engine and an exhaust heat exchanger do a little more.
 #
-# How to use a preset: stop the game, open the world's serverconfig/create_engines-v2-server.toml, and copy the [balance] and
-# [features] tables from here over the ones there (leave [calibration] and [limits] alone). A modpack can ship the same
-# tables in its defaultconfigs folder. Every key here is an existing setting: a preset adds no dial of its own.
+# How to use a preset: run /ce preset casual in the world, or stop the game and copy each line below into the same section of
+# config/create_engines-v2-server.toml (or the world's own copy in serverconfig/, if it has one). A modpack can ship the same
+# lines in its defaultconfigs folder. Every key here is an existing setting: a preset adds no dial of its own.
 
-[balance]
-	fuelConsumption = 0.6
+[power]
 	precisionBonus = 1.0
-	boostStrength = 1.0
+	rotaryEngines = true
 	rotaryPower = 1.0
-	heatRecoveryOutput = 1.5
-	coolingBonus = 1.5
-	torsionalFlex = 0.0
-	alternatorEnergy = 2.0
 
-[features]
+[crankshaft]
+	torsionalFlex = 0.0
+
+[fuel]
+	fuelConsumption = 0.6
+	pilotInjection = true
+
+[induction]
 	forcedInduction = true
-	sparkFouling = false
-	oilDilution = false
-	oilAgeing = false
+	boostStrength = 1.0
+
+[heat]
 	engineTemperature = true
+	coolingBonus = 1.5
+	heatRecovery = true
+	heatRecoveryOutput = 1.5
+
+[oil]
+	oilAgeing = false
+	oilDilution = false
+
+[electrical]
+	sparkFouling = false
 	batteryCold = false
 	crankingDraw = false
-	pilotInjection = true
-	rotaryEngines = true
-	heatRecovery = true
+	alternatorEnergy = 2.0

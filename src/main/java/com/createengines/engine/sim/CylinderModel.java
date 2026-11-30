@@ -22,6 +22,8 @@ import org.jetbrains.annotations.Nullable;
 public final class CylinderModel implements Breather {
 
 	static final double GAMMA = 1.3;
+	/** The power of the volume ratio a squeezed charge heats by. */
+	public static final double HEATING_EXPONENT = GAMMA - 1;
 	static final double FUEL_EPSILON = 1e-6;
 	/** Most an injector can deliver as a multiple of {@link CylinderSpec#maxFuelPerShot()}: Fuel Metering's top setting. */
 	public static final double INJECTOR_CAPACITY = 2;
@@ -100,10 +102,29 @@ public final class CylinderModel implements Breather {
 	public double intakePressure = 1;
 	/** Temperature of that air: compressing it heats it, which costs some of the density the pressure bought. */
 	public double intakeTemperature = 1;
+	/**
+	 * How much colder than temperate the air at the intakes is, as a share of ambient: 1 unless a cold biome's air is read (see
+	 * {@link BiomeAir}). Cold air packs a cylinder fuller but does not stop it lighting: ignition is judged as in temperate air.
+	 */
+	public double airChill = 1;
 	/** How cold the block around the cylinder is, 0 (warm) to 1 (stone cold): cold walls quench some of the flame. */
 	public double coldness = 0;
 	/** Pressure the exhaust valve blows down into, ambient (1) unless a turbine is in the way. */
 	public double exhaustPressure = 1;
+	/** The share of a burn's heat the piston rings keep: 1 with none, and a little more for each. */
+	public double ringSeal = 1;
+	/** A scale on the charge temperature that a cylinder with no plug judges lighting by; 1 except for a low compression piston. */
+	public double lightingHeat = 1;
+	/** A high compression rotor's loss to pre-ignition per atmosphere of boost; 0 for every other cylinder. */
+	public double rotorEarlyLoss = 0;
+	/** A low compression rotor's gain per atmosphere of boost; 0 for every other cylinder. */
+	public double rotorBoostGain = 0;
+	/** A scale on the heat a turbo or heat exchanger gets from this exhaust; above 1 only for the rotors that are a choice. */
+	public double exhaustEnergy = 1;
+	/** A high compression piston's extra drag torque at a standstill (see {@link #crankDragAt}); 0 for every other cylinder. */
+	public double crankDrag = 0;
+	/** What the kind of crank throw this cylinder sits on adds to its friction torque ({@link CrankType#friction}). */
+	public double throwFriction = 0;
 	public FuelSupply fuelSupply = FuelSupply.NONE;
 	/**
 	 * A second, easily ignited fuel (diesel, say) a cylinder with no spark plug can inject a little of to light a main
@@ -121,7 +142,7 @@ public final class CylinderModel implements Breather {
 	/** Soot on the plug and in the exhaust; see {@link Soiling}. */
 	private final Soiling soiling = new Soiling();
 	/** Injection, ignition and burning of the fuel; see {@link Combustion}. */
-	private final Combustion combustion = new Combustion(this, charge, current, soiling);
+	private final Combustion combustion = new Combustion(new CylinderInputs(this), charge, current, soiling);
 	private double travelSinceCycle;
 
 	public CylinderModel(CylinderSpec spec, CamProfile profile, double tdcCrankAngle, @Nullable Camshaft camshaft,
@@ -287,6 +308,13 @@ public final class CylinderModel implements Breather {
 		copy.assist = assist;
 		copy.coil = coil;
 		copy.wear = wear;
+		copy.ringSeal = ringSeal;
+		copy.lightingHeat = lightingHeat;
+		copy.rotorEarlyLoss = rotorEarlyLoss;
+		copy.rotorBoostGain = rotorBoostGain;
+		copy.exhaustEnergy = exhaustEnergy;
+		copy.crankDrag = crankDrag;
+		copy.throwFriction = throwFriction;
 		copy.intakeFactor = intakeFactor;
 		copy.fuelTrim = fuelTrim;
 		copy.pilotSupply = pilotSupply;
@@ -294,6 +322,7 @@ public final class CylinderModel implements Breather {
 		copy.exhaustFactor = exhaustFactor;
 		copy.intakePressure = intakePressure;
 		copy.intakeTemperature = intakeTemperature;
+		copy.airChill = airChill;
 		copy.coldness = coldness;
 		copy.hotness = hotness;
 		copy.exhaustPressure = exhaustPressure;
@@ -361,7 +390,7 @@ public final class CylinderModel implements Breather {
 	/** Heat this cylinder put into its exhaust during the last whole tick. */
 	@Override
 	public double exhaustHeatLastTick() {
-		return ports.exhaustHeatLastTick();
+		return ports.exhaustHeatLastTick() * exhaustEnergy;
 	}
 
 	// --- TorqueSource: what the crank asks of a cylinder ---
@@ -376,7 +405,7 @@ public final class CylinderModel implements Breather {
 
 	@Override
 	public double frictionStatic() {
-		return wear == Wear.NONE ? spec.frictionStatic() : spec.frictionStatic() * wear.drag();
+		return (wear == Wear.NONE ? spec.frictionStatic() : spec.frictionStatic() * wear.drag()) + throwFriction;
 	}
 
 	@Override
@@ -386,12 +415,23 @@ public final class CylinderModel implements Breather {
 
 	@Override
 	public double frictionAt(double omega, double film) {
+		double added = crankDragAt(omega) + throwFriction * Lubrication.staticFactor(film);
 		if (wear == Wear.NONE)
-			return spec.frictionAt(omega, film);
+			return spec.frictionAt(omega, film) + added;
 		// Only the share of the friction that grows with speed is the rod's to change
 		double rod = (wear.viscous() - 1) * spec.frictionViscous() * omega * Lubrication.viscousFactor(film);
-		return (spec.frictionAt(omega, film) + rod) * wear.drag();
+		return (spec.frictionAt(omega, film) + rod) * wear.drag() + added;
 	}
+
+	/**
+	 * Drag from squeezing a charge the crank is turning too slowly to carry through: {@link #crankDrag} at a standstill,
+	 * none from {@link CylinderSpec#CRANK_DRAG_FADE_RPM} up. It is gas and not a bearing, so oil makes no difference to it.
+	 */
+	public double crankDragAt(double omega) {
+		return crankDrag == 0 ? 0 : crankDrag * Math.max(0, 1 - omega / CRANK_DRAG_FADE_OMEGA);
+	}
+
+	private static final double CRANK_DRAG_FADE_OMEGA = EngineSimulation.rpmToOmega(CylinderSpec.CRANK_DRAG_FADE_RPM);
 
 	@Override
 	public double advance(double angle, double rotaryAngle, int direction, double delta, double dt) {

@@ -4,8 +4,8 @@ import java.util.List;
 
 import org.jetbrains.annotations.Nullable;
 
+import com.createengines.engine.sim.Balance;
 import com.createengines.config.CEClientConfig;
-import com.createengines.content.effects.EngineEffects;
 import com.createengines.engine.Signals;
 import com.createengines.engine.topology.EngineMember;
 import com.createengines.content.GoggleLines;
@@ -71,7 +71,7 @@ public class StarterBlockEntity extends KineticBlockEntity implements EngineMemb
 	public double crankRpm() {
 		if (getSpeed() != 0)
 			return Math.abs(getSpeed());
-		return electricReady ? ELECTRIC_RPM : 0;
+		return electricReady ? ELECTRIC_RPM * Balance.electricStarterSpeed : 0;
 	}
 
 	/** Whether the batteries, not a shaft, are what is turning it: nothing on its input and a charged bank on a spark engine. */
@@ -121,7 +121,8 @@ public class StarterBlockEntity extends KineticBlockEntity implements EngineMemb
 		// Smooth over a cycle so the input network isn't jerked about every compression stroke. The smoothed figure
 		// moves every tick; the stress the network sees only follows it in steps, so it has to be tracked separately,
 		// or a decay of a twentieth a tick never clears the step and the last stress is left on the shaft for good.
-		smoothedDrag += (crankingStress - smoothedDrag) * (active ? 0.05f : 0.3f);
+		// The setting scales only what the input feels: whether it is pushing on the crank is judged on the effort itself
+		smoothedDrag += (crankingStress * Balance.starterStress - smoothedDrag) * (active ? 0.05f : 0.3f);
 		if (!active && crankingStress == 0 && smoothedDrag < 0.05f)
 			smoothedDrag = 0;
 		if (Math.abs(smoothedDrag - drag) > Math.max(0.1f, drag * 0.05f) || smoothedDrag == 0 && drag != 0) {
@@ -182,7 +183,7 @@ public class StarterBlockEntity extends KineticBlockEntity implements EngineMemb
 			.add(towards.scale(0.5))
 			.add((level.random.nextDouble() - 0.5) * 0.5, (level.random.nextDouble() - 0.5) * 0.5,
 				(level.random.nextDouble() - 0.5) * 0.5);
-		EngineEffects.sparks(level, at, towards.scale(-0.05), 1, 0.08);
+		com.createengines.content.effects.ExhaustFire.sparks(level, at, towards.scale(-0.05), 1, 0.08);
 	}
 
 	@Override

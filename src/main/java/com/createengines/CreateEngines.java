@@ -50,6 +50,7 @@ public class CreateEngines {
 		CETriggers.register(modEventBus);
 		CEDisplaySources.register();
 		CEBlocks.register();
+		com.createengines.registry.CECrankBlocks.register();
 		CEItems.register();
 		CEFluids.register();
 		CEBlockEntities.register();

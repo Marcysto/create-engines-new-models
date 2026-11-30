@@ -1,0 +1,68 @@
+// The compatibility GameTest runs added for the compatibility scores (docs/COMPAT.md): the same GameTests as the main run,
+// with one other mod loaded, so that mod's checks (src/smoke/compat-checks.txt) have something to check. They are not part of
+// compatMatrix or the release gate. Kept here so build.gradle stays readable.
+
+// Every run is told where the list of checks is
+neoForge.runs.configureEach {
+    systemProperty 'create_engines.compatChecks', file('src/smoke/compat-checks.txt').absolutePath
+}
+
+configurations.create('dieselGeneratorsRuntime')
+configurations.create('factoryRuntime')
+dependencies {
+    // Modrinth version ids: Create: Diesel Generators 1.21.1-1.3.16 and Create Ultimate Factory 2.2.4
+    dieselGeneratorsRuntime('maven.modrinth:create-diesel-generators:yzsE99E2') { transitive = false }
+    factoryRuntime('maven.modrinth:create-ultimate-factory:AEMRNsNS') { transitive = false }
+}
+
+def verifyOutput = sourceSets.main.output
+def allowlist = file('src/smoke/log-allowlist.txt')
+def kubeScripts = fileTree('src/smoke/kubejs')
+def kubeScriptsDir = file('src/smoke/kubejs')
+
+[[name: 'Cc', folder: 'run/gametest-cc', mods: 'ccRuntime'],
+ [name: 'Kubejs', folder: 'run/gametest-kubejs', mods: 'kubejsRuntime'],
+ [name: 'Curios', folder: 'run/gametest-curios', mods: 'curiosRuntime'],
+ [name: 'Jade', folder: 'run/gametest-jade', mods: 'jadeRuntime'],
+ [name: 'DieselGenerators', folder: 'run/gametest-diesel-generators', mods: 'dieselGeneratorsRuntime'],
+ [name: 'Factory', folder: 'run/gametest-factory', mods: 'factoryRuntime']].each { row ->
+    def rowDir = file(row.folder)
+    def rowMods = configurations.getByName(row.mods).incoming.files
+    def scripts = row.name == 'Kubejs'
+    neoForge.runs.create("gameTestServer${row.name}") {
+        type = 'gameTestServer'
+        gameDirectory = rowDir
+        systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
+    }
+    def verifyName = "verifyGameTests${row.name}"
+    tasks.register(verifyName, JavaExec) {
+        group = 'verification'
+        description = "Fails unless the last runGameTestServer${row.name} passed every test and logged no errors."
+        classpath = verifyOutput
+        mainClass = 'com.createengines.smoke.SmokeVerify'
+        args '--run', 'gametest', '--gametest', '--log', new File(rowDir, 'logs/latest.log').path, '--allow', allowlist.path
+        dependsOn 'classes'
+    }
+    tasks.matching { it.name == "runGameTestServer${row.name}" }.configureEach {
+        timeout = java.time.Duration.ofMinutes(20)
+        finalizedBy verifyName
+        doFirst {
+            new File(rowDir, 'smoke').deleteDir()
+            new File(rowDir, 'crash-reports').deleteDir()
+            new File(rowDir, 'logs/latest.log').delete()
+            def modsDir = new File(rowDir, 'mods')
+            modsDir.deleteDir()
+            modsDir.mkdirs()
+            rowMods.files.each { jar -> new File(modsDir, jar.name).bytes = jar.bytes }
+            if (scripts) {
+                def target = new File(rowDir, 'kubejs')
+                target.deleteDir()
+                kubeScripts.files.each { script ->
+                    def copy = new File(target, kubeScriptsDir.toPath().relativize(script.toPath()).toString())
+                    copy.parentFile.mkdirs()
+                    copy.bytes = script.bytes
+                }
+            }
+        }
+    }
+}

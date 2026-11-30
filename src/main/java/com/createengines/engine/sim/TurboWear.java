@@ -31,7 +31,7 @@ public final class TurboWear {
 			return 0;
 		double load = Double.isFinite(boost) ? Math.clamp(boost, 0, MAX_BOOST) / REFERENCE_BOOST : 0;
 		double factor = Math.max(IDLE_FLOOR, load * load) * Wear.heatFactor(temperature) * Wear.dryFactor(film);
-		return Math.min(1, Math.max(0, dt) / LIFE * factor);
+		return Math.min(1, Math.max(0, dt) / LIFE * factor * Balance.turboWear);
 	}
 
 	/** The share of its boost a turbo this worn still makes: 1 for one that has not worn. */
@@ -48,6 +48,6 @@ public final class TurboWear {
 		double b = Double.isFinite(boost) ? Math.clamp(boost, 0, MAX_BOOST) : 0;
 		double over = Math.pow(2, Math.min(20, Math.max(0, b - OVERSPEED)));
 		double load = Math.max(1, b / REFERENCE_BOOST);
-		return Math.min(1, FAILURE_RATE * past * past * past * load * over * Math.max(0, dt));
+		return Math.min(1, FAILURE_RATE * past * past * past * load * over * Math.max(0, dt) * Balance.failureChance);
 	}
 }

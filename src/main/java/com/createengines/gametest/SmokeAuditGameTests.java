@@ -140,7 +140,7 @@ public class SmokeAuditGameTests {
 		int variants = kinds.length * poisons.length;
 		boolean[] done = {false};
 		GameTestConfig.wearMode(true);
-		helper.onEachTick(() -> {
+		EveryTick.run(helper, () -> {
 			long t = helper.getTick();
 			int index = (int) (t / perVariant);
 			int within = (int) (t % perVariant);
@@ -469,7 +469,7 @@ public class SmokeAuditGameTests {
 			stage[0] = 1;
 			stageStart[0] = helper.getTick();
 		});
-		helper.onEachTick(() -> {
+		EveryTick.run(helper, () -> {
 			long elapsed = helper.getTick() - stageStart[0];
 			switch (stage[0]) {
 				case 1 -> {
@@ -537,7 +537,8 @@ public class SmokeAuditGameTests {
 	 * under each. Nothing may throw, go NaN or run away: settings are edited by players in a text file, where a value
 	 * that was never tried is the first one somebody types. In a batch of its own, because the settings are global.
 	 */
-	@GameTest(template = "empty", batch = "smoke-tuning", timeoutTicks = 32000)
+	// 500 ticks for each variant: two for every setting and four combined ones, 66 in all
+	@GameTest(template = "empty", batch = "smoke-tuning", timeoutTicks = 33100)
 	public static void everyTuningSettingAtItsExtremesLeavesAnEngineSane(GameTestHelper helper) {
 		SmokeReport report = new SmokeReport("tuning");
 		ServerLevel level = helper.getLevel();
@@ -546,8 +547,11 @@ public class SmokeAuditGameTests {
 			new Knob("rotaryPower", v -> Tuning.rotaryPower = v, 0.25, 2),
 			new Knob("fuelConsumption", v -> Tuning.fuelConsumption = v, 0.05, 20),
 			new Knob("torsionalFlex", v -> Tuning.torsionalFlex = v, 0, 2),
+			new Knob("wearRate", v -> Tuning.wearRate = v, 0, 10),
+			new Knob("revResponse", v -> Tuning.revResponse = v, 0.5, 4),
 			new Knob("coolingBonus", v -> Tuning.coolingBonus = v, 0, 3),
 			new Knob("overheatPenalty", v -> Tuning.overheatPenalty = v, 0, 1),
+			new Knob("heatPerFuel", v -> Tuning.heatPerFuel = v, 0, 10),
 			new Knob("heatRecovery", v -> Tuning.heatRecovery = v, 0.1, 10),
 			new Knob("altitudeStart", v -> Tuning.altitudeStart = v, -64, 100000),
 			new Knob("altitudeScale", v -> Tuning.altitudeScale = v, 1, 100000),
@@ -564,6 +568,7 @@ public class SmokeAuditGameTests {
 			new Knob("heatRecoveryEnabled", v -> Tuning.heatRecoveryEnabled = v > 0, 0, 1),
 			new Knob("altitudeThinning", v -> Tuning.altitudeThinning = v > 0, 0, 1),
 			new Knob("sableAirPressure", v -> Tuning.sableAirPressure = v > 0, 0, 1),
+			new Knob("biomeIntakeAir", v -> Tuning.biomeIntakeAir = v > 0, 0, 1),
 			new Knob("fuelFire", v -> Tuning.fuelFire = v > 0, 0, 1),
 			new Knob("fuelFireByVolatility", v -> Tuning.fuelFireByVolatility = v > 0, 0, 1),
 			new Knob("meterAllHeads", v -> Tuning.meterAllHeads = v > 0, 0, 1),
@@ -610,7 +615,7 @@ public class SmokeAuditGameTests {
 		BlockPos at = helper.absolutePos(new BlockPos(0, 1, 0));
 		int perVariant = 500;
 		int[] variant = {-1};
-		helper.onEachTick(() -> {
+		EveryTick.run(helper, () -> {
 			long t = helper.getTick();
 			int index = (int) (t / perVariant);
 			int within = (int) (t % perVariant);
@@ -696,6 +701,7 @@ public class SmokeAuditGameTests {
 			new ConfigKnob("throttleWideMax", com.createengines.config.CEConfig.THROTTLE_WIDE_MAX, 100, 150, false),
 			new ConfigKnob("alternatorEnergy", com.createengines.config.CEConfig.ALTERNATOR_ENERGY, 0, 100, false),
 			new ConfigKnob("rpmScale", com.createengines.config.CEConfig.RPM_SCALE, 0.25, 8, false),
+			new ConfigKnob("wearRate", com.createengines.config.CEConfig.WEAR_RATE, 0, 10, false),
 			new ConfigKnob("pollutionRate", com.createengines.config.CEConfig.POLLUTION_RATE, 0, 10, false),
 			new ConfigKnob("carbonRate", com.createengines.config.CEConfig.CARBON_RATE, 0, 10, false),
 			new ConfigKnob("sulfurRate", com.createengines.config.CEConfig.SULFUR_RATE, 0, 10, false),
@@ -732,10 +738,22 @@ public class SmokeAuditGameTests {
 					});
 			});
 		}
+		// A switch rather than a number, swept on: engines breathing the dirtiest air there is, from a stand-in for the pollution mod
+		names.add("pollutedIntake on in the dirtiest air");
+		mayLose.add(false);
+		variants.add(() -> {
+			restore(originals);
+			com.createengines.config.CEConfig.POLLUTED_INTAKE.set(true);
+			com.createengines.compat.pollution.PollutionCompat.standInForTests(opening -> Long.MAX_VALUE);
+		});
+		Runnable cleanAir = () -> {
+			com.createengines.config.CEConfig.POLLUTED_INTAKE.set(false);
+			com.createengines.compat.pollution.PollutionCompat.standInForTests(null);
+		};
 		BlockPos at = helper.absolutePos(new BlockPos(0, 1, 0));
 		int perVariant = 500;
 		boolean[] done = {false};
-		helper.onEachTick(() -> {
+		EveryTick.run(helper, () -> {
 			long t = helper.getTick();
 			int index = (int) (t / perVariant);
 			int within = (int) (t % perVariant);
@@ -743,11 +761,13 @@ public class SmokeAuditGameTests {
 				if (!done[0]) {
 					done[0] = true;
 					restore(originals);
+					cleanAir.run();
 					conclude(helper, report);
 				}
 				return;
 			}
 			if (within == 0) {
+				cleanAir.run();
 				variants.get(index).run();
 				for (int x = 0; x <= 7; x++)
 					for (int y = 0; y <= 6; y++)
@@ -792,8 +812,14 @@ public class SmokeAuditGameTests {
 		java.util.Set<Object> covered = java.util.Collections.newSetFromMap(new java.util.IdentityHashMap<>());
 		for (ConfigKnob knob : knobs)
 			covered.add(knob.value());
+		// Not a number, so no knob: the sweep gives it a variant of its own
+		covered.add(com.createengines.config.CEConfig.POLLUTED_INTAKE);
 		TreeSet<String> tuningNames = new TreeSet<>();
 		for (var field : Tuning.class.getDeclaredFields())
+			tuningNames.add(field.getName()
+				.toLowerCase(java.util.Locale.ROOT));
+		// The finer settings have a sweep of their own, BalanceSweepGameTests, over every Balance field
+		for (var field : com.createengines.engine.sim.Balance.class.getDeclaredFields())
 			tuningNames.add(field.getName()
 				.toLowerCase(java.util.Locale.ROOT));
 		TreeSet<String> missed = new TreeSet<>();
@@ -803,9 +829,9 @@ public class SmokeAuditGameTests {
 			String key = path.substring(path.lastIndexOf('.') + 1)
 				.toLowerCase(java.util.Locale.ROOT);
 			// Two keys are not spelled like their field: the output scale and the switch of heat recovery
-			boolean tuned = tuningNames.contains(key) || path.equals("balance.heatRecoveryOutput");
+			boolean tuned = tuningNames.contains(key) || path.equals("heat.heatRecoveryOutput");
 			// The pollution switch only gates another mod's gas, which the rates swept here at 0 cover
-			if (!covered.contains(entry.getValue()) && !tuned && !path.equals("compat.pollution"))
+			if (!covered.contains(entry.getValue()) && !tuned && !path.equals("exhaust.pollution"))
 				missed.add(path);
 		}
 		report.check("config", "every setting of " + config.getSimpleName() + " is swept", missed.isEmpty(), "not swept: " + missed);

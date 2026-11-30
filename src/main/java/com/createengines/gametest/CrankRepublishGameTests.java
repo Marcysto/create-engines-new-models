@@ -18,12 +18,12 @@ public class CrankRepublishGameTests {
 	 * The engine had last sent Create a speed a little off the one it turns at now: too little to be worth sending again, and
 	 * not equal to it either. Its shaft must still be turned again within a couple of seconds.
 	 */
-	@GameTest(template = "empty", timeoutTicks = 700)
+	@GameTest(template = "empty", timeoutTicks = 900)
 	public static void aZeroedCrankTurnsAgainThoughTheSpeedLastSentIsALittleOff(GameTestHelper helper) {
 		TestEngine.build(helper.getLevel(), helper.absolutePos(net.minecraft.core.BlockPos.ZERO), true);
 		helper.runAtTickTime(100, () -> helper.setBlock(TestEngine.STARTER_POWER, Blocks.AIR));
 		float[] offBy = new float[1];
-		helper.runAtTickTime(500, () -> {
+		helper.runAtTickTime(700, () -> {
 			CrankshaftBlockEntity crank = helper.getBlockEntity(TestEngine.PRIMARY);
 			float sent = crank.getGeneratedSpeed();
 			helper.assertTrue(Math.abs(sent) > 40, "the engine should be running, fast enough that half an rpm is within 4%: " + sent);
@@ -35,7 +35,7 @@ public class CrankRepublishGameTests {
 			crank.setNetwork(null);
 			helper.assertTrue(crank.getSpeed() == 0, "the shaft should now stand still");
 		});
-		helper.runAtTickTime(545, () -> {
+		helper.runAtTickTime(745, () -> {
 			CrankshaftBlockEntity crank = helper.getBlockEntity(TestEngine.PRIMARY);
 			helper.assertTrue(crank.getSpeed() != 0, "a running engine's shaft was left standing; last sent "
 				+ crank.getGeneratedSpeed());

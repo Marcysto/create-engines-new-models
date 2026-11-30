@@ -4,21 +4,18 @@
     riser(seconds)     noise and a tone that climb into the next hit
     sting()            the end card's hit: a boom and a ringing low chord that dies away
 
-Each returns a float array of (samples, 2) at RATE, peaking near 1 before post.py sets its level.
+Each returns a float array of (samples, 2) at RATE, peaking near 1 before soundtrack.py sets its level.
 """
 import numpy as np
 
-RATE = 48000
+from media import RATE, convolve
 
 
 def _room(x, seconds=1.4, wet=0.3, seed=3):
     rng = np.random.default_rng(seed)
     n = int(seconds * RATE)
     ir = rng.standard_normal(n) * np.exp(-np.arange(n) / (0.3 * RATE))
-    size = 1
-    while size < len(x) + n:
-        size *= 2
-    tail = np.fft.irfft(np.fft.rfft(x, size) * np.fft.rfft(ir, size), size)[: len(x) + n]
+    tail = convolve(x, ir)[: len(x) + n]
     tail /= max(1e-9, np.abs(tail).max())
     out = np.zeros(len(x) + n)
     out[: len(x)] = x * (1 - wet)

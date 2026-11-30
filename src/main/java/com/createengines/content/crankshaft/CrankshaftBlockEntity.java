@@ -137,8 +137,12 @@ public class CrankshaftBlockEntity extends GeneratingKineticBlockEntity implemen
 	private void tickClient() {
 		if (throwAngle != null)
 			dryBearingSparks();
+		// Every crankshaft says how near the player is, so a long engine is felt along all of it
+		if (primaryPos != null)
+			com.createengines.content.effects.RumbleReports.member.near(primaryPos, worldPosition, level);
 		if (summary == null || !worldPosition.equals(primaryPos))
 			return;
+		com.createengines.content.effects.RumbleReports.engine.running(worldPosition, summary);
 		if (ambience == null)
 			ambience = new EngineAmbience(this);
 		// The note first, so that a catch the ambience hears has a note to play it, not a recording under one starting
@@ -161,7 +165,7 @@ public class CrankshaftBlockEntity extends GeneratingKineticBlockEntity implemen
 		Vec3 at = Vec3.atCenterOf(worldPosition)
 			.add((level.random.nextDouble() - 0.5) * 0.5, (level.random.nextDouble() - 0.5) * 0.5,
 				(level.random.nextDouble() - 0.5) * 0.5);
-		EngineEffects.sparks(level, at, Vec3.ZERO, 2 + level.random.nextInt(2), 0.16);
+		com.createengines.content.effects.ExhaustFire.sparks(level, at, Vec3.ZERO, 1 + level.random.nextInt(2), 0.16);
 		if (level.random.nextFloat() < MechanicalNoise.crankcaseSmoke(engine.rpm(), engine.lubrication()))
 			EngineEffects.crankcaseSmoke(level, at);
 	}
@@ -457,6 +461,17 @@ public class CrankshaftBlockEntity extends GeneratingKineticBlockEntity implemen
 				GoggleLines.add(CELang.translate("goggles.oil_filtered")
 					.style(ChatFormatting.GRAY), tooltip, 2);
 			addTemperature(tooltip, engine, isPlayerSneaking);
+			if (engine.intakeCelsius() != EngineSummary.NO_AIR_READING)
+				GoggleLines.add(CELang.translate("goggles.intake_temperature", Math.round(engine.intakeCelsius()))
+					.style(ChatFormatting.GRAY), tooltip, 1);
+			int dirty = Math.round(engine.intakeDirt() * 100);
+			if (dirty >= 1) {
+				GoggleLines.add(CELang.translate("goggles.intake_air", dirty)
+					.style(ChatFormatting.GOLD), tooltip, 1);
+				if (isPlayerSneaking)
+					GoggleLines.add(CELang.translate("goggles.intake_air.hint")
+						.style(ChatFormatting.DARK_GRAY), tooltip, 2);
+			}
 			if (engine.muffling() > 0)
 				GoggleLines.add(CELang.translate("goggles.muffled", Math.round(engine.muffling() * 100))
 					.style(ChatFormatting.GRAY), tooltip, 2);

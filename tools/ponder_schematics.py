@@ -359,7 +359,7 @@ for x in range(2, 4):
 write_schematic("compact_v", (6, 6, 6), compact_v)
 
 
-# A MAF sensor in the intake run, with a lamp beside it to show its redstone output
+# A MAF sensor in the intake run
 write_schematic("maf_sensor", (6, 6, 6), [
     (1, 1, 3, ce("crankshaft"), axis("x")),
     (2, 1, 3, ce("crank_throw"), axis("x")),
@@ -372,7 +372,6 @@ write_schematic("maf_sensor", (6, 6, 6), [
     (2, 4, 3, ce("cam_lobe"), axis("x")),
     (1, 4, 3, ce("camshaft"), axis("x")),
     (3, 4, 3, ce("camshaft"), axis("x")),
-    (3, 3, 2, "minecraft:redstone_lamp", {"lit": "false"}),
 ])
 
 # A governor against the crankshaft, with a comparator reading it and a lamp beyond

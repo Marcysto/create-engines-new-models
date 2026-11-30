@@ -9,7 +9,7 @@ import java.util.List;
 
 import org.junit.jupiter.api.Test;
 
-/** The MAF sensor's fuel metering, in both directions, and the signals the sensors put out. */
+/** The MAF sensor's fuel metering, in both directions, and the air charge it reads. */
 class EngineManagementTest {
 
 	/** The smallest shot Fuel Metering allows, a tenth of the usual. */
@@ -136,15 +136,6 @@ class EngineManagementTest {
 		for (int i = 0; i < 20 * 10; i++)
 			engine.tickDriven(EngineSimulation.rpmToOmega(64), 1);
 		assertEquals(CycleResult.NO_FUEL, cylinder.lastCycle().result);
-	}
-
-	@Test
-	void signalsScaleAndClamp() {
-		assertEquals(0, Sensors.mafSignal(0));
-		assertEquals(10, Sensors.mafSignal(1));
-		assertEquals(15, Sensors.mafSignal(1.5));
-		assertEquals(15, Sensors.mafSignal(4));
-		assertEquals(0, Sensors.mafSignal(-1));
 	}
 
 	@Test

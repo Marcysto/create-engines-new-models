@@ -9,11 +9,17 @@ import com.createengines.engine.BatteryIgnition;
 import com.createengines.engine.sim.BatteryEnergy;
 import com.createengines.engine.sim.ChargePriority;
 import com.createengines.registry.CEBlocks;
+import com.simibubi.create.AllBlocks;
+import com.simibubi.create.content.kinetics.motor.CreativeMotorBlock;
+import com.simibubi.create.content.kinetics.motor.CreativeMotorBlockEntity;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.neoforged.neoforge.energy.IEnergyStorage;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
@@ -129,6 +135,71 @@ public class BatteryPriorityGameTests {
 		helper.assertTrue(near(b.charge(), 200) && near(a.charge(), 50) && near(c.charge(), 50),
 			"and when it is full the charge goes to the rest: " + a.charge() + ", " + b.charge() + ", " + c.charge());
 		helper.succeed();
+	}
+
+	@GameTest(template = "empty", batch = BATCH)
+	public static void anotherModsWireChargesTheWholeBank(GameTestHelper helper) {
+		BatteryBlockEntity a = place(helper, A, 0);
+		BatteryBlockEntity b = place(helper, B, 0);
+		IEnergyStorage wire = a.energyOutput();
+		helper.assertTrue(wire.canReceive(), "A battery takes energy");
+		int offered = wire.receiveEnergy(BatteryEnergy.toEnergy(100), true);
+		helper.assertTrue(offered == BatteryEnergy.toEnergy(100) && near(a.charge() + b.charge(), 0),
+			"Asking puts nothing in: " + offered + ", " + (a.charge() + b.charge()));
+		int in = wire.receiveEnergy(BatteryEnergy.toEnergy(100), false);
+		helper.assertTrue(in == BatteryEnergy.toEnergy(100) && near(a.charge(), 50) && near(b.charge(), 50),
+			"100 sparks' worth is shared by the bank: " + in + ", " + a.charge() + ", " + b.charge());
+		float room = a.room() + b.room();
+		in = wire.receiveEnergy(Integer.MAX_VALUE, false);
+		helper.assertTrue(in == BatteryEnergy.toEnergyNeeded(room) && a.isFull() && b.isFull(),
+			"It takes only what there is room for: " + in + " for " + room);
+		helper.assertTrue(wire.receiveEnergy(1000, false) == 0, "and a full bank takes none");
+		helper.assertTrue(wire.receiveEnergy(-1000, false) == 0, "nor does a negative amount do anything");
+		helper.succeed();
+	}
+
+	@GameTest(template = "empty", batch = BATCH)
+	public static void aWireCanFillAReserveWhichFillsFirst(GameTestHelper helper) {
+		BatteryBlockEntity a = place(helper, A, 0);
+		BatteryBlockEntity b = place(helper, B, 0);
+		b.setReserve(true);
+		a.energyOutput()
+			.receiveEnergy(BatteryEnergy.toEnergy(50), false);
+		helper.assertTrue(near(b.charge(), 50) && near(a.charge(), 0), "The reserve fills first: " + a.charge() + ", " + b.charge());
+		helper.succeed();
+	}
+
+	@GameTest(template = "empty", batch = BATCH, timeoutTicks = 200)
+	public static void aBankATurningAlternatorFeedsTakesNothingFromAWire(GameTestHelper helper) {
+		BlockPos motor = new BlockPos(1, 1, 1);
+		BlockPos alternator = new BlockPos(2, 1, 1);
+		// Two batteries in a row: only the first touches the alternator
+		BlockPos near = new BlockPos(2, 1, 2);
+		BlockPos far = new BlockPos(2, 1, 3);
+		helper.setBlock(motor, AllBlocks.CREATIVE_MOTOR.getDefaultState()
+			.setValue(CreativeMotorBlock.FACING, Direction.EAST));
+		CreativeMotorBlockEntity drive = helper.getBlockEntity(motor);
+		drive.generatedSpeed.setValue(64);
+		helper.setBlock(alternator, CEBlocks.ALTERNATOR.getDefaultState()
+			.setValue(BlockStateProperties.AXIS, Direction.Axis.X));
+		place(helper, near, 0);
+		place(helper, far, 0);
+		helper.runAtTickTime(40, () -> {
+			BatteryBlockEntity other = helper.getBlockEntity(far);
+			IEnergyStorage wire = other.energyOutput();
+			helper.assertTrue(other.charge() > 0, "The alternator charges the whole bank: " + other.charge());
+			helper.assertTrue(wire.receiveEnergy(1000, true) == 0 && wire.receiveEnergy(1000, false) == 0,
+				"A wire puts nothing into a bank an alternator feeds");
+			helper.assertTrue(wire.extractEnergy(200, true) > 0, "but can still draw from it");
+			helper.setBlock(motor, Blocks.AIR);
+		});
+		helper.runAtTickTime(120, () -> {
+			BatteryBlockEntity other = helper.getBlockEntity(far);
+			int in = other.energyOutput()
+				.receiveEnergy(1000, false);
+			helper.assertTrue(in == 1000, "With the alternator stopped a wire charges the bank again: " + in);
+			helper.succeed();
+		});
 	}
 
 	@GameTest(template = "empty", batch = BATCH)

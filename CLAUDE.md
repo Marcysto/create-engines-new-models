@@ -63,6 +63,11 @@ version adds.
 Both forms, long and short, need a tight opening and a concise outro, tuned to each ([docs/SMOKE.md](docs/SMOKE.md),
 "The trailer").
 
+## A model change moves its hitbox
+
+When a block's model changes shape, its selection outline and collision change with it in the same commit (`PartBoxes`,
+held to the model by `HitboxFitTest`, or the block's own shape), and the changelog says the outline moved.
+
 ## When a test, snapshot or ratchet goes red
 
 A red guard is a question: *did I change something I did not mean to?* Default answer: the code is wrong, so fix the code.

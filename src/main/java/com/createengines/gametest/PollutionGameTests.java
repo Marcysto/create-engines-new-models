@@ -99,6 +99,7 @@ public class PollutionGameTests {
 			helper.assertTrue(watch.sulfur > 0, "and sulfur, which diesel carries, most seen " + watch.sulfur);
 			helper.assertTrue(watch.carbon > watch.sulfur,
 				"burning makes more carbon than sulfur (" + watch.carbon + " against " + watch.sulfur + ")");
+			CompatChecks.passed("adpother.exhaust");
 			helper.succeed();
 		});
 	}
@@ -115,6 +116,7 @@ public class PollutionGameTests {
 			helper.assertTrue(watch.lastState != EngineState.RUNNING, "a dry engine should not run, it is " + watch.lastState);
 			helper.assertTrue(watch.carbon == 0, "a cranked engine burns nothing but put out carbon: " + watch.carbon);
 			helper.assertTrue(watch.sulfur == 0, "and sulfur: " + watch.sulfur);
+			CompatChecks.passed("adpother.cranking");
 			helper.succeed();
 		});
 	}
@@ -138,6 +140,7 @@ public class PollutionGameTests {
 				helper.assertTrue(watch.lastState == EngineState.RUNNING, "the engine should be running, it is " + watch.lastState);
 				helper.assertTrue(watch.carbon == 0 && watch.sulfur == 0,
 					"with pollution off nothing should be released: " + watch.carbon + " carbon, " + watch.sulfur + " sulfur");
+				CompatChecks.passed("adpother.switched-off");
 				helper.succeed();
 			});
 		} catch (RuntimeException e) {
@@ -173,6 +176,7 @@ public class PollutionGameTests {
 			helper.assertTrue(watch.lastState == EngineState.RUNNING, "the engine should be running, it is " + watch.lastState);
 			helper.assertTrue(watch.carbon > 0, "ethanol still burns to carbon, most seen " + watch.carbon);
 			helper.assertTrue(watch.sulfur == 0, "but has no sulfur, most seen " + watch.sulfur);
+			CompatChecks.passed("adpother.ethanol");
 			helper.succeed();
 		});
 	}
@@ -222,6 +226,7 @@ public class PollutionGameTests {
 			com.createengines.config.CEConfig.POLLUTION_AREA_CAP.set(100000);
 			PollutionCompat.release(helper.getLevel(), mouth, 5, 5);
 			helper.assertTrue(PollutionProbe.carbonReleased(mouth) > 0, "air far under a high cap should not stop the outlet");
+			CompatChecks.passed("adpother.area-cap");
 			helper.succeed();
 		} finally {
 			PollutionProbe.stopCounting();
@@ -325,7 +330,8 @@ public class PollutionGameTests {
 	 * Two identical rich engines, one with a Soot Trap in its exhaust. What the trap catches is not released as the extra carbon of
 	 * a rich run, so the trapped engine puts out the carbon of burning fuel alone and the open one the carbon of its soot as well.
 	 */
-	@GameTest(template = "empty", timeoutTicks = 1800)
+	// The second engine stands well past the small template, where a neighbouring test can be placed over it
+	@GameTest(template = "empty_large", timeoutTicks = 1800)
 	public static void aSootTrapCutsTheCarbonOfARichEngine(GameTestHelper helper) {
 		if (!PollutionCompat.active()) {
 			helper.succeed();
@@ -359,6 +365,7 @@ public class PollutionGameTests {
 				/ com.createengines.engine.sim.Emissions.SULFUR_PER_MB);
 			helper.assertTrue(trappedCarbon <= base + 2, "a trap that catches the soot leaves only the carbon of burning" + seen);
 			helper.assertTrue(openCarbon > 2 * trappedCarbon, "the open rich engine adds the carbon of its soot" + seen);
+			CompatChecks.passed("adpother.soot-trap");
 			helper.succeed();
 		});
 	}
@@ -392,6 +399,7 @@ public class PollutionGameTests {
 					helper.assertTrue(stateAt(helper, SECOND) != EngineState.RUNNING, "water over the outlet should stall the engine");
 					helper.assertTrue(gas[0] == 0, "no gas should come out of an outlet shut by blocks, saw " + gas[0]);
 					helper.assertTrue(gas[1] == 0, "none should go through water either, saw " + gas[1]);
+					CompatChecks.passed("adpother.shut-outlet");
 					helper.succeed();
 				}
 			});

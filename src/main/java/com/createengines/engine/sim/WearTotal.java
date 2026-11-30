@@ -23,12 +23,17 @@ public final class WearTotal {
 
 	/** As {@link #mean}, of the first {@code count} of these only, for a caller that fills an array sized for the most parts it could have. */
 	public static float meanOfFirst(double[] wears, int count) {
+		return (float) exactMean(wears, count);
+	}
+
+	/** As {@link #meanOfFirst}, unrounded, for telling apart two totals a second's wear from each other. */
+	public static double exactMean(double[] wears, int count) {
 		if (count <= 0)
 			return NONE;
 		double sum = 0;
 		for (int i = 0; i < count; i++)
 			sum += Wear.clamp(wears[i]);
-		return (float) (sum / count);
+		return sum / count;
 	}
 
 	/**

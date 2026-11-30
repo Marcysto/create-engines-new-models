@@ -2,6 +2,7 @@ package com.createengines;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assumptions.assumeTrue;
 
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
@@ -76,7 +77,7 @@ class TrailerCoverageTest {
 		Map<String, Double> seconds = shotSeconds();
 		assertEquals(shots(), seconds.keySet(), "The length of every shot must be readable from the shot list");
 		List<String> over = new ArrayList<>();
-		for (Path edit : List.of(EDIT, VERTICAL))
+		for (Path edit : Files.exists(VERTICAL) ? List.of(EDIT, VERTICAL) : List.of(EDIT))
 			for (String line : Files.readAllLines(edit, StandardCharsets.UTF_8)) {
 				String text = line.split("#", 2)[0].split("\\|", 2)[0].trim();
 				if (text.isEmpty())
@@ -201,13 +202,39 @@ class TrailerCoverageTest {
 		assertTrue(offBeat.isEmpty(), "Pieces of edit.txt that are not a whole number of half bars (1.5 s): " + offBeat);
 	}
 
+	/** The captions.txt lines that are one `key: value` each. */
+	private static Map<String, String> words() throws IOException {
+		Map<String, String> out = new TreeMap<>();
+		for (String line : Files.readAllLines(CAPTIONS, StandardCharsets.UTF_8)) {
+			int colon = line.indexOf(':');
+			if (!line.startsWith("#") && colon > 0)
+				out.put(line.substring(0, colon).trim(), line.substring(colon + 1).trim());
+		}
+		return out;
+	}
+
+	/** Every trailer says it was made with AI, and where to read how: the notice, and the address of docs/AI.md, which exists. */
+	@Test
+	void theTrailerCarriesTheAiNotice() throws IOException {
+		Map<String, String> words = words();
+		for (String key : List.of("outro_notice", "ai_docs", "ai_docs_url"))
+			assertTrue(!words.getOrDefault(key, "").isEmpty(), "tools/trailer/captions.txt has no " + key + ": line");
+		assertTrue(words.get("outro_notice").contains("AI") && words.get("ai_docs").contains("docs/AI.md"),
+			"The end piece's notice must say AI, and its docs line must point to docs/AI.md");
+		assertTrue(words.get("ai_docs_url").endsWith("/docs/AI.md"), "ai_docs_url must be the address of docs/AI.md");
+		assertTrue(Files.isRegularFile(ROOT.resolve("docs/AI.md")), "docs/AI.md, which the trailer points to, is gone");
+	}
+
 	/**
-	 * The vertical cut (Shorts) has its own edit, tools/trailer/vertical.txt. Every piece names a real shot and is a whole number
-	 * of half bars, at least 3 s long, and together they run at most 90 s; every piece but the last has its few big words, as many viewers watch a feed without sound; the last, and only
-	 * the last, is the end piece. And the AI notice is in it, on the end piece only (author, 2026-11-27: no tag in the corner): the full notice with the line saying where to read how AI is used, and the address of that page, which must be docs/AI.md and exist.
+	 * A version may have a vertical cut (Shorts), with its own edit, tools/trailer/vertical.txt; 2.5 has none (author,
+	 * 2026-11-29). When there is one, every piece names a real shot and is a whole number of half bars, at least 3 s long,
+	 * and together they run at most 90 s; every piece but the last has its few big words, as many viewers watch a feed
+	 * without sound; the last, and only the last, is the end piece, the one place of the AI notice (author, 2026-11-27: no
+	 * tag in the corner).
 	 */
 	@Test
-	void theVerticalCutNamesRealShotsKeepsTheBeatAndCarriesTheAiNotice() throws IOException {
+	void theVerticalCutNamesRealShotsAndKeepsTheBeat() throws IOException {
+		assumeTrue(Files.exists(VERTICAL), "this version has no vertical cut");
 		Set<String> shots = shots();
 		List<String> pieces = new ArrayList<>();
 		for (String line : Files.readAllLines(VERTICAL, StandardCharsets.UTF_8)) {
@@ -236,18 +263,6 @@ class TrailerCoverageTest {
 			assertTrue(end || words, "A piece of vertical.txt has no words: " + piece);
 		}
 		assertTrue(total <= 90, "The vertical cut runs " + total + " s, past the 90 s it must stay within");
-		Map<String, String> captions = new TreeMap<>();
-		for (String line : Files.readAllLines(CAPTIONS, StandardCharsets.UTF_8)) {
-			int colon = line.indexOf(':');
-			if (!line.startsWith("#") && colon > 0)
-				captions.put(line.substring(0, colon).trim(), line.substring(colon + 1).trim());
-		}
-		for (String key : List.of("outro_notice", "ai_docs", "ai_docs_url"))
-			assertTrue(!captions.getOrDefault(key, "").isEmpty(), "tools/trailer/captions.txt has no " + key + ": line");
-		assertTrue(captions.get("outro_notice").contains("AI") && captions.get("ai_docs").contains("docs/AI.md"),
-				"The end piece's notice must say AI, and its docs line must point to docs/AI.md");
-		assertTrue(captions.get("ai_docs_url").endsWith("/docs/AI.md"), "ai_docs_url must be the address of docs/AI.md");
-		assertTrue(Files.isRegularFile(ROOT.resolve("docs/AI.md")), "docs/AI.md, which the trailer points to, is gone");
 	}
 
 	@Test
@@ -276,7 +291,8 @@ class TrailerCoverageTest {
 		assertTrue(shots.containsAll(teaser), "short_shots names a shot that does not exist: " + teaser + " of " + shots);
 		assertEquals(teaser, teaserWords, "Every short shot needs a short_caption, and no short_caption may be left over");
 		assertTrue(thumbnail != null && shots.contains(thumbnail), "thumbnail: must name a shot: " + thumbnail);
-		assertTrue(verticalThumbnail != null && shots.contains(verticalThumbnail),
+		if (Files.exists(VERTICAL))
+			assertTrue(verticalThumbnail != null && shots.contains(verticalThumbnail),
 				"vertical_thumbnail: must name a shot: " + verticalThumbnail);
 	}
 }

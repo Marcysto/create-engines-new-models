@@ -1,0 +1,28 @@
+{
+  "values": [
+    {
+      "id": "petrochem:lubricant",
+      "required": false
+    },
+    {
+      "id": "petrochem:flowing_lubricant",
+      "required": false
+    },
+    {
+      "id": "tfmg:lubrication_oil",
+      "required": false
+    },
+    {
+      "id": "tfmg:flowing_lubrication_oil",
+      "required": false
+    },
+    {
+      "id": "gtceu:lubricant",
+      "required": false
+    },
+    {
+      "id": "gtceu:flowing_lubricant",
+      "required": false
+    }
+  ]
+}

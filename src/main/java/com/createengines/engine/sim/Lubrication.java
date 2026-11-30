@@ -15,6 +15,8 @@ public final class Lubrication {
 	public static final double OIL_PER_PART_REV = 0.01;
 	/** Film gained per second while the supply keeps up. */
 	private static final double RISE_PER_SECOND = 0.25;
+	/** Condition won back per second while an oil that burns off keeps arriving. */
+	private static final double RENEW_PER_SECOND = 0.25;
 	/** Film lost per revolution with no oil to replace it. */
 	private static final double DECAY_PER_REV = 1 / 500d;
 	/** Extra speed-independent friction, as a multiple of normal, for a completely dry part. */
@@ -111,7 +113,7 @@ public final class Lubrication {
 		// A dry engine has no oil to wear out
 		if (film <= DRY_FILM)
 			return;
-		setCondition(condition - revolutions * AGE_PER_REV * stress);
+		setCondition(condition - revolutions * AGE_PER_REV * stress * Balance.oilAgeRate);
 	}
 
 	/** How hard the oil is being worked at this temperature (0 ambient, 1 normal running): hot oil and thinned oil age faster. */
@@ -145,12 +147,12 @@ public final class Lubrication {
 
 	/** Multiplier on speed-independent friction at this film. */
 	public static double staticFactor(double film) {
-		return 1 + DRY_STATIC * (1 - film);
+		return 1 + DRY_STATIC * (1 - film) * Balance.dryFriction;
 	}
 
 	/** Multiplier on speed-dependent friction at this film. */
 	public static double viscousFactor(double film) {
-		return 1 + DRY_VISCOUS * (1 - film);
+		return 1 + DRY_VISCOUS * (1 - film) * Balance.dryFriction;
 	}
 
 	/**
@@ -161,7 +163,7 @@ public final class Lubrication {
 	 * @param parts       how many moving parts need oil
 	 */
 	public void update(double revolutions, double seconds, double parts, OilSupply supply) {
-		double demand = parts * OIL_PER_PART_REV * revolutions;
+		double demand = parts * OIL_PER_PART_REV * revolutions * Balance.oilUse;
 		if (demand <= 0)
 			return;
 		double satisfied = Math.min(1, supply.draw(demand) / demand);
@@ -174,6 +176,9 @@ public final class Lubrication {
 			condition = 1;
 			dilution = 0;
 		}
+		// An oil that burns away as it is used is replaced as fast as it goes, so what is in the engine freshens to new
+		if (satisfied > 0 && supply.burnsOff())
+			condition = Math.min(1, condition + RENEW_PER_SECOND * seconds);
 		if (film < satisfied)
 			film = Math.min(satisfied, film + RISE_PER_SECOND * seconds);
 		else

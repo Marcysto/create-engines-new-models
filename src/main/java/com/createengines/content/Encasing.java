@@ -108,9 +108,9 @@ public final class Encasing {
 		return InteractionResult.sidedSuccess(level.isClientSide);
 	}
 
-	/** A cased part that is broken gives its casing back. */
-	public static void dropOnRemove(BlockState state, Level level, BlockPos pos, BlockState newState) {
-		if (!level.isClientSide && state.getValue(ENCASED) && !state.is(newState.getBlock()))
+	/** A cased part that is broken gives its casing back. A moved one keeps it on. */
+	public static void dropOnRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean moved) {
+		if (!level.isClientSide && !moved && state.getValue(ENCASED) && !state.is(newState.getBlock()))
 			Block.popResource(level, pos, casingStack(state));
 	}
 

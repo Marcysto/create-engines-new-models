@@ -46,6 +46,11 @@ public class TransmissionBlockEntity extends SplitShaftBlockEntity {
 	private static final int AUTO_INTERVAL = 10;
 	/** The farthest it follows the drive back along the network to find the engine. */
 	private static final int MAX_WALK = 64;
+	/**
+	 * The flicker score beside the box above which a shift waits. Create adds 5 each time a block stops or starts, takes
+	 * 1 off a tick and breaks the block past 128. A shift is 10, and so is each new speed from a revving engine.
+	 */
+	private static final int BUSY_FLICKER = 90;
 
 	private static final BehaviourType<ScrollValueBehaviour> PROFILE_TYPE = new BehaviourType<>("transmission_shift_profile");
 	/** Where the profile's value box sits on a face, below the gear's (voxels up from the face's bottom). */
@@ -185,6 +190,12 @@ public class TransmissionBlockEntity extends SplitShaftBlockEntity {
 				sendData();
 			return;
 		}
+		// Too soon after the last changes: the lazy tick asks again
+		if (lineTooBusy()) {
+			if (signalChanged)
+				sendData();
+			return;
+		}
 		RotationPropagator.handleRemoved(level, worldPosition, this);
 		gear = wanted;
 		lastShift = level.getGameTime();
@@ -203,6 +214,18 @@ public class TransmissionBlockEntity extends SplitShaftBlockEntity {
 			if ((gearsUsed & EVERY_GEAR) == EVERY_GEAR)
 				Achievements.award(level, self, Milestone.EVERY_GEAR);
 		}
+	}
+
+	/** Whether a shift now would risk Create breaking a block next to the box, and so the line behind it. */
+	private boolean lineTooBusy() {
+		Direction.Axis axis = getBlockState().getValue(BlockStateProperties.AXIS);
+		for (Direction.AxisDirection end : Direction.AxisDirection.values()) {
+			BlockPos beside = worldPosition.relative(Direction.fromAxisAndDirection(axis, end));
+			if (level.isLoaded(beside) && level.getBlockEntity(beside) instanceof KineticBlockEntity next
+				&& next.getFlickerScore() > BUSY_FLICKER)
+				return true;
+		}
+		return false;
 	}
 
 	@Override
@@ -238,7 +261,8 @@ public class TransmissionBlockEntity extends SplitShaftBlockEntity {
 
 	/** Looks at the engine and moves auto's choice a gear if it should. */
 	private void autoShift() {
-		if (!wasAuto) {
+		// A gear chosen and still waiting is put in before the engine is judged again, which is by the gear in use
+		if (!wasAuto || gear != autoGear) {
 			updateGear();
 			return;
 		}

@@ -170,8 +170,9 @@ how cold the block is (`setColdness`), which way the crank turns (`setDirection`
 port, the air it breathes (`setIntake(pressure, temperature)`).
 
 **Scale.** The units are the simulation's own: ambient pressure and temperature are 1, and one crude cylinder makes a mean
-torque of roughly **0.4** at moderate speed. The server's `stressPerTorque` setting turns torque into Create stress (about
-78.7 SU per RPM for each unit by default), so the example's 0.15 per motor is about 12 SU per RPM per motor. How the simulation is
+torque of roughly **0.4** at moderate speed. The server's `stressPerTorque` setting turns rated torque into Create stress (about
+78.7 SU per RPM for each unit by default); the example's 0.15 per motor turns the crank but, offering no rating copy ("Stress
+capacity", below), adds no capacity. How the simulation is
 calibrated is in [DESIGN.md](DESIGN.md); the quickest way to find the number you want is to run your source in a dev client and
 read the engine's torque in the goggles.
 
@@ -189,9 +190,26 @@ read the engine's torque in the goggles.
 | `endTick()` | close the tick's accounting |
 | `setColdness`, `setDirection`, `setIntake` | what the engine tells you (all optional to use; `AbstractTorqueSource` keeps them for you) |
 | `status()` | goggle lines (below), read on the server about once a second |
+| `ratingCopy()`, `ratingState()` | what the source adds to the engine's stress capacity (API 1.4, "Stress capacity" below); nothing unless you override them |
 
 A source is stepped from **one thread** (the server thread, from the engine's tick) so it needs no locking. If you display
 something to the client, put it in `status()`, not a field the client reads.
+
+### Stress capacity
+
+What an engine offers its Create network is not what its crank is doing now but what a **dynamometer** measures: a copy of the
+engine, held at one speed after another with all the fuel it can take. The cylinders are copied by the mod. A source of yours is in
+that copy only if it offers one (API 1.4):
+
+- `ratingCopy()` returns a **new** source that behaves as yours would with a full tank and wide open, or null (the default) to
+  stay out of the rating. Return null too when yours cannot work at all. It is asked once for every speed measured, and each copy
+  is stepped from crank angle 0, so it must share nothing that stepping changes with the live source: in particular, not its tank.
+  A copy that is a `Breather` of a source attached to a port is boosted as the source is.
+- `ratingState()` is what the rating depends on, as a value that stays equal while nothing changes, such as "is there fuel". The
+  engine looks about once a second and measures again when it changes. Keep it coarse.
+
+A source with no rating copy still turns the crank, rubs and heats, but a load on the network gets nothing from it. Separately,
+`fired()` returning true is what makes an engine with no firing cylinder show as **Running**.
 
 ## Providers
 
@@ -277,6 +295,13 @@ NeoForge.EVENT_BUS.addListener((EngineMilestoneEvent e) -> {
 A listener that throws is logged and ignored; it never stops an engine's tick. Milestone names are lower-case with underscores,
 new ones may be added (ignore a name you do not know), and one may be posted again for the same milestone after a rebuild or a
 reload.
+
+## An engine type of your own
+
+[examples/opposed-piston-addon](../examples/opposed-piston-addon) is a separate mod built on everything above: an opposed-piston
+two-stroke diesel between two geared crankshafts, with its own physics, its own block and fuel tank, a rating copy so it adds
+stress capacity, and GameTests that run it. It needs API 1.4, and the same test holds it to the public API as holds the racing
+addon to it. Copy it to start an addon that is more than a retuned part.
 
 ## A cylinder of your own
 

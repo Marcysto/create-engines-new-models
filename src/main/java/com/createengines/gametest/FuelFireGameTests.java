@@ -144,7 +144,7 @@ public class FuelFireGameTests {
 		helper.succeedWhen(() -> helper.assertTrue(fuelLeft(helper, ROW_DIESEL, diesel) == 0, "diesel burns out in the end"));
 	}
 
-	/** With {@code compat.fuelFireByVolatility} off every fuel burns alike, as in 2.0.1. Its own batch: it flips a global. */
+	/** With {@code fuel.fuelFireByVolatility} off every fuel burns alike, as in 2.0.1. Its own batch: it flips a global. */
 	@GameTest(template = "empty_large", timeoutTicks = 100, batch = "fuel-fire-alike")
 	public static void withVolatilityOffGasolineAndDieselBurnAlike(GameTestHelper helper) {
 		Tuning.fuelFireByVolatility = false;
@@ -185,7 +185,7 @@ public class FuelFireGameTests {
 		});
 	}
 
-	/** With {@code compat.fuelFire} off, fuel beside lava lies there as it did before. Its own batch: it flips a global. */
+	/** With {@code fuel.fuelFire} off, fuel beside lava lies there as it did before. Its own batch: it flips a global. */
 	@GameTest(template = "empty", timeoutTicks = 100, batch = "fuel-fire-off")
 	public static void fuelBesideLavaStaysWhenFuelFireIsOff(GameTestHelper helper) {
 		floor(helper);

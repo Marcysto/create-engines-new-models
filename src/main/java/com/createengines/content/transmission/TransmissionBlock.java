@@ -36,10 +36,20 @@ public class TransmissionBlock extends AbstractEncasedShaftBlock implements IBE<
 		withBlockEntityDo(level, pos, TransmissionBlockEntity::updateGear);
 	}
 
-	/** The scheduled tick after a shift: put the transmission back on the network now that its gear has changed. */
+	/**
+	 * The scheduled tick after a shift: put the transmission back on the network now that its gear has changed.
+	 * <p>
+	 * A source that sent a new speed since the shift has already put it back, output side and all, so it is taken off
+	 * again first. Attaching a box whose output is turning destroys it at some speeds: Create works the input speed back
+	 * from the output's, a gear's ratio there and back does not always come to the same float, and a hair over reads as
+	 * the output driving the box. Create's own split shafts only double or reverse, which are exact.
+	 */
 	@Override
 	public void tick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
-		withBlockEntityDo(level, pos, be -> RotationPropagator.handleAdded(level, pos, be));
+		withBlockEntityDo(level, pos, be -> {
+			RotationPropagator.handleRemoved(level, pos, be);
+			RotationPropagator.handleAdded(level, pos, be);
+		});
 	}
 
 	@Override

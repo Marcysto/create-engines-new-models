@@ -46,6 +46,8 @@ public final class MachineLoopSound extends AbstractTickableSoundInstance {
 	private float currentPitch;
 	/** How far the loop has crossed over to its engine's note, which is carrying it, 0 to 1. */
 	private float handover;
+	/** The loop's Doppler shift, from how fast the machine and the listener close or part. */
+	private final NoteDoppler doppler = new NoteDoppler();
 
 	private MachineLoopSound(Object owner, BlockPos at, SoundEvent sound, float loudest, LoopSource source, long startedAt) {
 		super(sound, SoundSource.BLOCKS, SoundInstance.createUnseededRandom());
@@ -74,7 +76,7 @@ public final class MachineLoopSound extends AbstractTickableSoundInstance {
 		if (minecraft.level == null || !near(at))
 			return;
 		SoundManager sounds = minecraft.getSoundManager();
-		long now = minecraft.level.getGameTime();
+		long now = VoiceClock.now();
 		if (now < lastPrune || now - lastPrune >= PRUNE_TICKS) {
 			lastPrune = now;
 			// Loops the sound engine dropped without ticking would otherwise keep their sources alive until the world is left
@@ -170,15 +172,14 @@ public final class MachineLoopSound extends AbstractTickableSoundInstance {
 			return;
 		}
 		volume = loudest * source.loopVolume() * level * fade * NoteHandover.roomGain(handover);
-		pitch = Mth.clamp(currentPitch, 0.5f, 2f);
+		Minecraft minecraft = Minecraft.getInstance();
+		pitch = Mth.clamp(currentPitch * doppler.step(EngineNoteSound.heardFrom(minecraft.level, new Vec3(x, y, z))), 0.5f, 2f);
 		SoundProbe.level(getLocation().getPath(), this, volume, pitch);
 	}
 
 	private void finish() {
 		if (PLAYING.remove(owner, this)) {
-			Minecraft minecraft = Minecraft.getInstance();
-			if (minecraft.level != null)
-				BUDGET.finished(owner, minecraft.level.getGameTime());
+			BUDGET.finished(owner, VoiceClock.now());
 		}
 		stop();
 	}

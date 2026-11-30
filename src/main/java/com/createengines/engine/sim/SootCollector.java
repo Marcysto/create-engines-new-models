@@ -82,7 +82,7 @@ public final class SootCollector {
 	public int add(double mb) {
 		if (!(mb > 0) || !Double.isFinite(mb) || full())
 			return 0;
-		progress += mb;
+		progress += mb * Balance.sootYield;
 		int made = (int) Math.min(CAPACITY - stored, Math.floor(progress / MB_PER_SOOT));
 		stored += made;
 		progress -= made * MB_PER_SOOT;

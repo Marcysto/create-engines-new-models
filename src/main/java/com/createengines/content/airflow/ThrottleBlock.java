@@ -13,7 +13,8 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
  * <p>
  * Its opening is a pedal: the idle stop it is set to with a value box when it has no signal, and wide open at full
  * redstone strength. A linkage trims every injector's shot along with the air (see {@code Throttle.fuelTrim}), so
- * closing it does not flood the engine; the mixture still drifts with engine speed, so Fuel Metering stays to tune.
+ * closing it does not flood the engine; the mixture still drifts with engine speed, so Fuel Metering stays to tune. In a
+ * spark engine with no MAF sensor the linkage never leaves a shot too lean to light (see {@code Throttle.keptLightable}).
  */
 public class ThrottleBlock extends ManifoldBlock implements IBE<ThrottleBlockEntity> {
 

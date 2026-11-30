@@ -11,8 +11,6 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
  * the sensor is set to. It only ever cuts what an injector was set to deliver, so Fuel Metering is still the most a
  * cylinder gets, and a sensor does what a hand-tuned shot cannot: follow the air as breathing changes with speed,
  * boost and the throttle.
- * <p>
- * Its redstone output is the size of the breath, 0 for none to 15 for a boosted one half as large again as the bore.
  */
 public class MafSensorBlock extends SensorBlock<MafSensorBlockEntity> {
 

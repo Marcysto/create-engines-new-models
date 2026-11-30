@@ -7,12 +7,13 @@ goes on. It is meant as a placeholder that sounds like a trailer; a track the au
 (post.py uses the first file there) or is passed to post.py with --music.
 """
 import sys
-import wave
 
 import numpy as np
 
+from media import convolve, write_wav
+
 SR = 44100
-BPM = 80  # a bar is three seconds: post.py cuts the trailer on whole bars (its BAR)
+BPM = 80  # a bar is three seconds: the cuts fall on whole half bars (plan.py's BAR)
 BEAT = 60.0 / BPM
 # Am, F, C, G, as MIDI notes: a root for the bass and a triad for the pad
 CHORDS = [(33, (57, 60, 64)), (29, (53, 57, 60)), (36, (55, 60, 64)), (31, (55, 59, 62))]
@@ -38,10 +39,7 @@ def reverb(x, rng, seconds=2.2, wet=0.28):
     """Convolves with decaying noise, which is a cheap and decent room."""
     n = int(seconds * SR)
     ir = rng.standard_normal(n) * np.exp(-np.arange(n) / (0.45 * SR))
-    size = 1
-    while size < len(x) + n:
-        size *= 2
-    wetted = np.fft.irfft(np.fft.rfft(x, size) * np.fft.rfft(ir, size), size)[: len(x)]
+    wetted = convolve(x, ir)[: len(x)]
     wetted /= max(1e-9, np.abs(wetted).max())
     return x * (1 - wet) + wetted * wet * np.abs(x).max()
 
@@ -116,16 +114,7 @@ def render(seconds, seed=7):
     return stereo * (fade_in * fade_out)[:, None]
 
 
-def write(path, audio):
-    data = (np.clip(audio, -1, 1) * 32767).astype("<i2")
-    with wave.open(path, "wb") as f:
-        f.setnchannels(2)
-        f.setsampwidth(2)
-        f.setframerate(SR)
-        f.writeframes(data.tobytes())
-
-
 if __name__ == "__main__":
     if len(sys.argv) < 3:
         sys.exit(__doc__)
-    write(sys.argv[1], render(float(sys.argv[2]), int(sys.argv[3]) if len(sys.argv) > 3 else 7))
+    write_wav(sys.argv[1], render(float(sys.argv[2]), int(sys.argv[3]) if len(sys.argv) > 3 else 7), SR)

@@ -14,6 +14,7 @@ import com.tterrag.registrate.util.entry.FluidEntry;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.sounds.SoundEvents;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.BucketItem;
 import net.minecraft.world.item.Item;
@@ -24,6 +25,7 @@ import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.level.material.MapColor;
 import net.neoforged.neoforge.client.extensions.common.IClientFluidTypeExtensions;
 import net.neoforged.neoforge.client.model.generators.loaders.DynamicFluidContainerModelBuilder;
+import net.neoforged.neoforge.common.SoundActions;
 import net.neoforged.neoforge.fluids.BaseFlowingFluid;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.FluidType;
@@ -276,7 +278,7 @@ public final class CEFluids {
 	/** How well plant oil lubricates next to engine oil: a poor man's oil that thins and breaks down quickly. */
 	public static final double PLANT_OIL_LUBRICITY = 0.6;
 
-	/** Anything an engine's oil tank will take: proper engine oil, or plant oil in a pinch. */
+	/** Anything an engine's oil tank will take: engine oil, another mod's full-strength lubricant, or plant oil in a pinch. */
 	public static boolean isLubricant(FluidStack stack) {
 		return lubricity(stack) > 0;
 	}
@@ -289,9 +291,19 @@ public final class CEFluids {
 			.isSame(ENGINE_OIL.get()))
 			return 1;
 		Fluid fluid = stack.getFluid();
+		if (fluid.builtInRegistryHolder()
+			.is(LUBRICANTS))
+			return 1;
 		return fluid.isSame(PLANT_OIL.get()) || fluid.builtInRegistryHolder()
 			.is(POOR_LUBRICANTS) ? PLANT_OIL_LUBRICITY : 0;
 	}
+
+	/**
+	 * Other mods' lubricating oils, as good as engine oil in a running engine. They are not engine oil: an oil exchange burns them
+	 * off and makes no used oil, so one can never be recycled into this mod's engine oil.
+	 */
+	public static final TagKey<Fluid> LUBRICANTS =
+		TagKey.create(Registries.FLUID, ResourceLocation.fromNamespaceAndPath(CreateEngines.MOD_ID, "lubricants"));
 
 	/** Plant oils from any mod ({@code c:plantoil}, {@code c:vegetable_oil}, {@code c:seed_oil}...): oil enough for an engine in a pinch. */
 	public static final TagKey<Fluid> POOR_LUBRICANTS =
@@ -311,12 +323,16 @@ public final class CEFluids {
 	public static double coolingQuality(FluidStack stack) {
 		if (stack.isEmpty())
 			return 0;
-		if (stack.getFluid()
-			.isSame(COOLANT.get()))
+		Fluid fluid = stack.getFluid();
+		if (fluid.isSame(COOLANT.get()) || fluid.builtInRegistryHolder()
+			.is(COOLANTS))
 			return 1;
-		return stack.getFluid()
-			.isSame(Fluids.WATER) ? WATER_COOLING : 0;
+		return fluid.isSame(Fluids.WATER) ? WATER_COOLING : 0;
 	}
+
+	/** Other mods' coolants, as good as this mod's Engine Coolant in an oil pan or a Radiator. */
+	public static final TagKey<Fluid> COOLANTS =
+		TagKey.create(Registries.FLUID, ResourceLocation.fromNamespaceAndPath(CreateEngines.MOD_ID, "coolants"));
 
 	/** A standard bucket with the fluid drawn inside, so buckets need no textures of their own. */
 	private static void bucketModel(DataGenContext<Item, BucketItem> context, RegistrateItemModelProvider provider) {
@@ -327,7 +343,10 @@ public final class CEFluids {
 
 	/** The mod's greyscale fluid textures, tinted to a fixed colour. */
 	private static FluidBuilder.FluidTypeFactory tinted(int argb) {
-		return (properties, still, flow) -> new FluidType(properties) {
+		// A fluid type has no sounds of its own, and a bucket poured into a tank or scooped from one is silent without them
+		return (properties, still, flow) -> new FluidType(properties
+			.sound(SoundActions.BUCKET_FILL, SoundEvents.BUCKET_FILL)
+			.sound(SoundActions.BUCKET_EMPTY, SoundEvents.BUCKET_EMPTY)) {
 			@Override
 			public void initializeClient(Consumer<IClientFluidTypeExtensions> consumer) {
 				consumer.accept(new IClientFluidTypeExtensions() {

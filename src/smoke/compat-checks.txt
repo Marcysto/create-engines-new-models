@@ -1,0 +1,150 @@
+# The compatibility checks behind the README's scores (docs/COMPAT.md, "Compatibility scores"). One check to a line:
+#   mod.name | what a player gets [| gap: why it fails | known: why it fails, with no test | untested: why unknown]
+# A gap's test is expected to fail and still counts against the score. When it starts working the test fails until the
+# 'gap' is taken off. Adding a gap to quiet a failing check is the author's call, never a way to make a run green.
+# docs/COMPAT-CHECKS.md is generated from this file: run CompatChecksDocsTest with COMPAT_DOCS_REGEN=1.
+
+[create] Create
+create.pipes | Create's pipes and pumps connect to a head and a sump on every face
+create.display-link | A Display Link reads a crankshaft, a sump, a battery and a transmission
+create.goggles | Engineer's Goggles read the engine's blocks
+create.threshold-sump | A Threshold Switch reads how full an oil sump is
+create.threshold-battery | A Threshold Switch reads how full a battery is
+create.deployer | A Deployer fits a piston into a cylinder
+create.schematic-parts | A Schematicannon asks for the parts fitted in a block
+create.schematic-settings | A Schematicannon keeps a part's dial settings
+create.clipboard | A clipboard copies a dial setting from one part to another
+create.wrench | The Wrench picks up every block of this mod
+create.contraption-intact | An engine moved by a contraption keeps its parts and fuel and drops nothing
+
+[createdieselgenerators] Create: Diesel Generators
+createdieselgenerators.fuels | Its diesel, biodiesel, gasoline, ethanol and plant oil burn here as those fuels
+createdieselgenerators.takes-ours | This mod's diesel, gasoline, ethanol and plant oil are in the fuel tags its engines burn
+createdieselgenerators.runs-diesel | An engine runs on its diesel
+createdieselgenerators.runs-gasoline | A spark engine runs on its gasoline
+createdieselgenerators.runs-biodiesel | An engine runs on its biodiesel
+createdieselgenerators.runs-ethanol | A spark engine runs on its ethanol
+createdieselgenerators.runs-plant-oil | An engine runs on its plant oil
+createdieselgenerators.crude | Its crude oil does not burn here
+createdieselgenerators.engine-diesel | Its Diesel Engine runs on this mod's diesel
+createdieselgenerators.engine-gasoline | Its Diesel Engine runs on this mod's gasoline
+createdieselgenerators.engine-ethanol | Its Diesel Engine runs on this mod's ethanol
+createdieselgenerators.engine-plant-oil | Its Diesel Engine runs on this mod's plant oil
+createdieselgenerators.recipes | None of its recipes takes what one of this mod's takes
+createdieselgenerators.our-recipes | All of this mod's recipes load beside it
+
+[tfmg] Create: The Factory Must Grow
+tfmg.fuels | Its diesel, gasoline, kerosene and naphtha burn here, and its other oils do not
+tfmg.runs-diesel | An engine runs on its diesel
+tfmg.runs-gasoline | A spark engine runs on its gasoline
+tfmg.runs-kerosene | A spark engine runs on its kerosene
+tfmg.runs-naphtha | A spark engine runs on its naphtha
+tfmg.takes-ours | This mod's diesel, gasoline and kerosene are in the fuel tags its engines burn
+tfmg.lubricant | Its lubrication oil oils an engine
+tfmg.coolant | Its cooling fluid cools an engine
+tfmg.power | Its accumulator takes the Forge Energy an Alternator makes
+tfmg.recipes | None of its recipes takes what one of this mod's takes
+
+[petrochem] Create: Petrochem
+petrochem.fuels | Its diesel, gasoline and kerosene burn here, and its other oils do not
+petrochem.runs-diesel | An engine runs on its diesel
+petrochem.runs-gasoline | A spark engine runs on its gasoline
+petrochem.runs-kerosene | A spark engine runs on its kerosene
+petrochem.engine-diesel | Its medium engine runs on this mod's diesel
+petrochem.engine-gasoline | Its small engine runs on this mod's gasoline
+petrochem.engine-kerosene | Its small engine runs on this mod's kerosene
+petrochem.takes-ours | Its engines take this mod's diesel, gasoline and kerosene
+petrochem.lubricant | Its lubricant oils an engine
+petrochem.acid | Its sulfuric acid, which counts as lava, does not set spilt fuel alight
+petrochem.recipes | None of its recipes takes what one of this mod's takes
+
+[createaddition] Create Crafts & Additions
+createaddition.alternator | This mod's Alternator charges its accumulators and motors
+createaddition.charges-battery | Its alternator charges this mod's battery
+createaddition.battery-supplies | Its wires can draw from this mod's battery
+createaddition.seed-oil | Its seed oil burns as plant oil
+createaddition.runs-seed-oil | An engine runs on its seed oil
+createaddition.seed-oil-lubricates | Its seed oil oils an engine in a pinch
+createaddition.bioethanol | Its bioethanol burns as ethanol
+createaddition.takes-ours | This mod's diesel, gasoline, ethanol and plant oil are in the fuel tags its liquid burner takes
+createaddition.recipes | None of its recipes takes what one of this mod's takes
+
+[create_ultimate_factory] Create Ultimate Factory
+create_ultimate_factory.recipes | None of its recipes takes what one of this mod's takes
+create_ultimate_factory.our-recipes | All of this mod's recipes load beside it
+create_ultimate_factory.its-recipes | All of its recipes load beside this mod
+create_ultimate_factory.makes-ours | None of its recipes makes an item or fluid of this mod's
+create_ultimate_factory.fuel-tags | It puts nothing of its own among the fuels, oils and coolants this mod's engines take
+create_ultimate_factory.runs | An engine runs on this mod's fuel beside it
+
+[computercraft] CC: Tweaked
+computercraft.engine | A computer's program reads a running engine
+computercraft.battery | A computer reads a battery's charge
+computercraft.sump | A computer reads an oil sump's tanks
+computercraft.transmission | A computer reads a transmission's gear | gap: a transmission offers a computer no method
+
+[kubejs] KubeJS
+kubejs.events | A server script is told when an engine starts running
+kubejs.engine-at | A server script can ask about a running engine
+kubejs.recipe-custom | A script can add a refining recipe as JSON
+kubejs.recipe-named | A script can add a refining recipe by its name, given as one object
+
+[curios] Curios
+curios.slot | A player has a Curios head slot for the headphones
+curios.worn | Headphones in a Curios head slot count as worn
+curios.goggles-too | Headphones in Curios work with goggles on the head
+
+[jade] Jade
+jade.engine-blocks | The overlay shows an engine over a crankshaft, cylinder, head and rotor housing
+jade.speed | The overlay shows an engine's speed
+jade.temperature | The overlay shows an engine's temperature | gap: the overlay has no temperature line
+jade.load | The overlay shows an engine's load | gap: the overlay has no load line
+jade.oil | The overlay shows the condition of an engine's oil | gap: the oil's condition is sent to the overlay and never shown
+jade.battery | The overlay can show a battery's charge
+jade.sump | The overlay can show an oil sump's fluids
+jade.transmission | The overlay shows a transmission's gear | gap: this mod gives Jade nothing for a transmission
+
+[adpother] Pollution of the Realms
+adpother.exhaust | A running engine puts carbon and sulfur into the air
+adpother.cranking | An engine that is only cranked puts out nothing
+adpother.switched-off | The setting turns an engine's pollution off
+adpother.ethanol | Ethanol gives carbon and no sulfur
+adpother.area-cap | An outlet stops releasing into air at the cap
+adpother.soot-trap | A Soot Trap cuts the carbon of a rich engine
+adpother.shut-outlet | A blocked or flooded outlet releases nothing
+adpother.intake | An air intake reads the pollution beside it
+adpother.flare-stack | A burning Flare Stack puts pollution into the air | known: the Flare Stack is scenery, and nothing releases gas from it
+
+[aeronautics] Create Aeronautics, with Sable
+aeronautics.intact | An engine taken onto a moving structure keeps its parts and fuel and drops nothing
+aeronautics.runs | An engine runs on a moving structure
+
+[pocket] Create: Pocket Sized
+pocket.keeps-state | A pocketed engine keeps everything it saved
+pocket.bank-at-rest | A coupled engine pocketed at rest starts where it is put
+pocket.spark-at-rest | A spark engine pocketed at rest starts where it is put
+pocket.end | An engine carried to the End starts there
+pocket.bank-running | A running coupled engine put back on its own plot keeps running
+pocket.spark-running | A running spark engine put back on its own plot keeps running
+pocket.sizes | An engine runs at the smallest and largest sizes
+pocket.running-moved | An engine pocketed while running and set down on another plot keeps its drive train | known: Pocket Sized keeps Create's rotation links to the old plot, so a turning drive train comes apart (plain Create shafts do too)
+pocket.tiny-stays | An engine shrunk to the smallest size and left to gravity stays on the ground | known: it fell below the world in 6 of 6 tries (rows of plain shafts in 3 of 6)
+pocket.restart | A pocketed engine survives a server restart | untested: not tried
+
+[powergrid] Create: Power Grid
+powergrid.alternator | Its FE Inverter takes the Forge Energy an Alternator makes
+powergrid.charges-battery | Its Device Connector charges this mod's battery
+powergrid.no-gain | Energy taken round its circuit never comes out larger than it went in
+powergrid.no-loop | A battery its Alternator is charging takes nothing back from the circuit
+powergrid.our-recipes | All of this mod's recipes load beside it
+powergrid.its-recipes | All of its recipes load beside this mod
+powergrid.makes-ours | None of its recipes makes this mod's things
+
+[iris] Iris
+iris.shaders | Engines draw correctly under a shader pack | untested: no run loads a shader pack
+
+[sound_physics_remastered] Sound Physics Remastered
+sound_physics_remastered.engine-note | Its reverb and occlusion act on an engine's note | untested: no run listens, and the note is made as it plays
+
+[ambientsounds] AmbientSounds
+ambientsounds.mix | Engines sit well beside its ambience | untested: nobody has listened to the two together

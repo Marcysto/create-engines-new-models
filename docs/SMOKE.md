@@ -9,7 +9,7 @@ that can fail the build, and the harness itself is tested by breaking the mod on
 ```
 
 The smoke run is Part 2 of the release checklist in [STABILITY.md](STABILITY.md), which also covers what a person must
-check by hand.
+check by hand, and which other checks a release's diff calls for (2.0).
 
 Run it in a private copy of the checkout (see "Running it"): other Gradle runs and a development client share `run/` and
 `build/` and corrupt each other's results.
@@ -78,14 +78,18 @@ GameTests, the smoke audit, the showcase and visual smoke classes) out: it is te
 the unit floor fall every time a GameTest was added (0.1459 against 0.15 at 2.0, with the mod's own code at 0.2133, so the
 floor was set to 0.21). The first run needs the network once, to fetch the JaCoCo agent.
 `.github/workflows/verify.yml` runs these on every push and pull request, plus a job that fails if `runData` changes
-anything under `src/generated`.
+anything under `src/generated`. `.github/workflows/compat.yml` runs the compatibility rows, GameTests and client audits
+with another mod loaded, for the README's scores ([COMPAT.md](COMPAT.md#compatibility-scores); every check is
+in [COMPAT-CHECKS.md](COMPAT-CHECKS.md)).
 
 ## Proof it can fail
 
 A harness that has only ever passed has proved nothing. `scripts/smoke-mutations.ps1` breaks a *copy* of the mod in
 known ways and lists what must turn red. The first ten rows below were verified 2026-11-16, the next two on 2026-11-18 (the
 client set, in a private copy: every EXPECT line appeared among the failures), and the last two (the `threads` and `jar`
-sets) on 2026-11-25, each caught by the check named:
+sets) on 2026-11-25, each caught by the check named. The last five rows were verified 2026-11-29 with the `server` set.
+That set's slow tick now stops after the first 20,000 engine ticks, which covers the 16-engine budget in the first test
+batch; the whole set was caught in one run the same day:
 
 | Break | Caught by |
 |---|---|
@@ -103,15 +107,20 @@ sets) on 2026-11-25, each caught by the check named:
 | a model face whose texture coordinates run past the edge of its sprite (the 1.4.0 purple rockers and pushrods) | `[models] partial model ROCKER keeps its texture coordinates inside its sprites` (the baked quads), and `ModelUvAssetsTest` for the model files |
 | an engine note the sound engine dropped is never replaced | `[threads] an engine note comes back after the sound engine reloaded` |
 | a package the server needs left out of the jar | `[server] the run stopped` (`jarServer`) |
+| a loader that throws on a NaN | `[hostile] battery state 0 NOT_A_NUMBER` |
+| a `Tuning` field left out of the sweep | `[tuning] every Tuning setting is swept` |
+| an engine's speed republished for any change at all | `anEnginePublishesNoMoreOftenThanMeasured` (30 speeds starting, at most 15) |
+| a published speed marking a block that is not on the network | `aPublishedSpeedSendsEveryBlockOfTheNetworkAndNoMore` |
+| every cylinder head sent every five ticks | `aWatchedOneCylinderEngineSendsNoMoreThanMeasured` and the twelve-cylinder one (heads: 104 packets, at most 26) |
 
 Building this found real holes in the harness itself, all fixed: an empty tag does not look empty (vanilla swaps in a
 barrier named "Empty Tag", so a naive check passes it), a crash lost every finding made before it, and a run that died
 at launch was judged by the previous run's stale report. If a mutation stops being caught, a check has been weakened:
 fix the check, not the list. Re-run it after changing any audit.
 
-The script also makes four breaks that **have not been verified** yet, for the checks added 2026-11-25: a loader that throws on
-a NaN, a `Tuning` field left out of the sweep, an untranslated line in an item tooltip, and a goggle readout that claims
-lines it did not write. Run the `server` and `client` sets, then add them to the table.
+The script also makes two breaks that **have not been verified** yet, for the checks added 2026-11-25: an untranslated line
+in an item tooltip, and a goggle readout that claims lines it did not write. Run the `client` set, then add them to the
+table.
 
 ## Found and fixed: the engine that stayed dead
 
@@ -138,7 +147,7 @@ client audit is the guard.
   black in one pack and fine in another (1.4.0: pushrods, rockers and head plugs, found by a player, not by the audit, which
   passed with it on screen). So the audit also measures every quad's coordinates against its own sprite (`UvBounds`), for
   blocks, items and the Flywheel partial models, and `ModelUvAssetsTest` does the same for the model files with no game.
-  The allowance is half a pixel; fix a failure in `tools/generate_models.py` (`WRAP_UV`, `WRAP_MIN_OVERRUN`) or give the
+  The allowance is half a pixel; fix a failure in `tools/models/core.py` (`WRAP_UV`, `WRAP_MIN_OVERRUN`) or give the
   face a `uv`, never by widening it. The pixel check missed this one too: a shaded missing texture is dark purple, not magenta.
 * **Trends over snapshots.** The 1.2.0 sound crash was a slow leak of direct memory. No screenshot shows that; a series of
   `BufferPoolMXBean` readings with a climbing fit does (`PerfSampler.climbing`). Heap is sampled after a GC so garbage is
@@ -163,6 +172,9 @@ client audit is the guard.
 
 ## Running it
 
+A client audit that finds NeoForge's loading warnings screen in front of the title screen fails at once and names the
+warnings: no one is there to click past it.
+
 ```
 # in a private copy, so nothing else shares its run/ and build/ folders
 robocopy <checkout> <copy> /MIR /XD run build .gradle .git
@@ -176,7 +188,7 @@ now use their own folders (`run/gametest`, `run/smoke-client`), so they start fr
 a log or config with a development client. The client audit opens a real window for about two minutes.
 
 **A copy that is reused must have its test world cleared.** `robocopy /MIR /XD run ...` leaves `run/` alone, and the GameTest world in
-`run/gametest/world` keeps its entities between runs. The stress tests (`StressGameTests`) drop hundreds of thousands of items in the
+`run/gametest/world` keeps its entities between runs. The stress tests (`StressWorldGameTests` and its siblings) drop hundreds of thousands of items in the
 chunks they use (a casing for every state of every clad block, a piston and rod for every state of a cylinder), so a second run in the same
 copy loads the first run's pile, and a third the two before it: the heap climbs to the JVM's limit mid-run, the log gets an
 `OutOfMemoryError` from `entity-deserializer` and "Saving oversized chunk" warnings, `verifyGameTests` fails on it, and the server then hangs
@@ -210,7 +222,7 @@ off in that copy.
 
 * **Scenes** (`client/ShowcaseRunSoundBench`; `--scenes` takes these names): `single` (diesel), `i4`, `v8_cross`, `v8_flat`,
   `flat4`, `vtwin`, `i6_diesel`, `v12`, `rotary`, `turbo_i4`, `reference` (silence, a furnace, a minecart, a Mechanical
-  Press), `walls` and `indoors` (below) and, last, `room` (one single, then fifteen more round it, heard from the same spot,
+  Press) and, last, `room` (one single, then fifteen more round it, heard from the same spot,
   then all of them removed).
   Engines have open exhausts and are heard from 6 blocks. Each runs one script: start, idle, throttle sweep, blip, a load
   step (a clutch engages Mechanical Presses, fewer for the small engines), stall (its air is taken away), restart, then the
@@ -223,24 +235,22 @@ off in that copy.
   sample (correlation over 0.97, a loop). It reports the loudness against the loudest of the three reference sounds but
   sets no limit on it. It does not play a warning: warnings are separate sounds that none of the many-engine rules
   touch, and the capture could not tell one from the engines well enough to judge its level.
-* **Where it is heard** (`client/ShowcaseRunSoundBenchPlaces`): one idling inline four each. `walls` listens from 12 blocks
-  with nothing in the way, then through one, two and three blocks of stone, then in the open again. `indoors` listens from
-  6 blocks out of doors, shut in a stone room with the engine, and out of doors again. `moving` is only run by `--moving`
-  (gradle `runSoundBenchAeronautics`, with Create Aeronautics and Sable): the engine is lifted into a moving structure,
+* **Where it is heard** (`client/ShowcaseRunSoundBenchPlaces`): `moving` is only run by `--moving` (gradle
+  `runSoundBenchAeronautics`, with Create Aeronautics and Sable): an idling inline four is lifted into a moving structure,
   held beside the listener, then carried 24 blocks to each side at 8 blocks a second. It has no reference sounds, so its
   timing is not checked against the Mechanical Press.
 * **The log** (`events.jsonl`) has each phase, each firing as it is drawn, cam sightings, the volume and pitch each tickable
   engine sound is set to, each read of a note stream, and the engine's speed and load each tick. The mod reports them
   through `content/SoundProbe`, which does nothing unless the bench is listening. It also has how long each stretch of a
-  stream took to make, and each look round the world for walls or a room.
+  stream took to make.
 * **The audit** (`report.md`, `report.json`, and `wav/<scene>.wav`) reports stream underruns and the least audio a stream
   had queued; silent gaps while an engine runs; short bursts above 6 kHz that no firing explains; volume or pitch jumping from
   one tick to the next (from the log) and 50 ms level stairs (from the recording); how long after each firing drawn it is
   heard; loudness against the three reference sounds; the room of sixteen against its one engine (limit 6 dB); and how
   alike one firing is to the next. It also reports **how late a change is heard** (how long audio waits in a stream's queue:
   worked out from the log, not heard, and without the synthesizer's follow, the sound card or the look-ahead), **what the
-  sound costs** (the sound thread's share of one core against the roadmap's 2%, by the clock, and the game thread's looks
-  round the world), and for `walls`, `indoors` and `moving` each phase's loudness and brightness (the middle of its
+  sound costs** (the sound thread's share of one core against the roadmap's 4%, by the clock),
+  and for `moving` each phase's loudness and brightness (the middle of its
   spectrum) against the scene's first. Under **Faults found** it names the room still sounding after its engines are gone
   (a bug since fixed), and any scene of one
   engine that played two of its notes at once for over a second (how stacked copies on a moving structure would show).
@@ -278,11 +288,12 @@ Every composition keeps viewers through its first and last seconds, each form in
 - **The opening (first 3 to 5 seconds).** The short form must start in the middle of fast, high-speed machinery: no title card,
   intro beat or slow build before it. The long form may start with a short intro card; keep it brief and get to intense
   motion, fast machinery or a dramatic feature reveal inside those seconds.
-- **The outro.** In both forms, keep the calls to action (download links, release date, what to watch next) concise and work
+- **The outro.** In every form, keep the calls to action (download links, release date, what to watch next) concise and work
   them in just before the visuals end, so they are seen before viewers drop off at the end screen. In the short form they lie
   over moving footage. The long form leads into them smoothly, with no long, separate tail. The AI notice stays.
 
-The composition now in the harness is 2.4.0's, which follows both rules. It has been recorded and cut, and is not posted.
+The composition now in the harness is 2.5.0's (Open Garage), which follows both rules. It is short, and has no vertical
+cut (author, 2026-11-29). Its shots have not been checked in game, and it has not been recorded.
 
 ```
 python tools/trailer/record.py              # plays the game, records screen and sound, cuts the videos
@@ -290,81 +301,77 @@ python tools/trailer/record.py --post-only  # cuts the last recordings again (ne
 ```
 
 - **What it records.** `ShowcaseRun` with `-PshowcaseSet=trailer` builds walled pads (the five plain engines; a
-  pad with the battery sizes, an ignition coil and an injector assist on every head; a blown inline six; the test-bed diesel with its
-  instruments; a diesel driving a row of Create machines, two presses stamping iron and a fan smoking beef over a campfire; a refining column with its flare
-  stack; and the later pads below), runs them, goes fullscreen and flies a camera past them for about 327 seconds of footage
-  (12 fewer without the car), smoothly, every frame. The shots are the `Shot` records of `client/ShowcaseRunShots`, in the order of
-  the cut, and every length is a whole number of bars of the music (three seconds) so the cuts land on the beat.
-  The run leaves one still from the middle of each shot in `run/showcase-shaders/screenshots`, to check the framing without watching
-  it, and `-PtrailerShots=a,b` keeps only the named shots, so a new pad can be looked at in a short run. A shot left out takes its
-  cues with it. A few shots also leave `check_*` stills from moments their middle one misses. Some shots set up what a later one films (the V8 is opened up during `cold_start` for `exhaust_mouth`), so
-  name the shot before too.
+  pad with the battery sizes, an ignition coil and an injector assist on every head; a blown inline six; the test-bed diesel
+  with its instruments; a diesel driving a row of Create machines; a refining column with its flare stack; and the later
+  pads below), runs them, goes fullscreen and flies a camera past them for about four minutes of footage, smoothly, every
+  frame. The shots are the `Shot` records of `client/ShowcaseRunShots`, in the order of the cut, and every length is a whole
+  number of bars of the music (three seconds) so the cuts land on the beat. The story: the title over an anti-lag V8 after
+  dark, its openings spitting flame, and a rev heard as pitch; by daylight the redrawn parts one family at a time; the new
+  pistons, rotors and rings; FE read through goggles and an open V8 with one opening a bank; a flat six, a crossplane V8, a
+  rotary and a gasket letting go, heard; a montage of what earlier versions added; and a pull-back at dusk.
+  The run leaves one still from the middle of each shot in `run/showcase-shaders/screenshots`, to check the framing without
+  watching it, and `-PtrailerShots=a,b` keeps only the named shots, so a new pad can be looked at in a short run. A shot left
+  out takes its cues with it. A few shots also leave `check_*` stills from moments their middle one misses. Some shots set up
+  what a later one films (the V8 is timed during `title_sequence` for `voice_v8`), so name the shot before too.
 - **Framing.** No camera distance is typed in. Each `Shot` gives a box round its subject, in blocks from the pad's corner, with
   the angles it is seen from and how much of the frame it should take up at the start and at the end (more at the end is a push
   in, less is a pull back). A shot may also move from its box to a second one (`MOVES`: the fast pull-back from an exhaust mouth).
-  The one exception to the sums is a shot read through Create's goggles (`REACH`: `heat_critical`), which only reach so far, so it
-  stands a set distance off with the block under the crosshair (the trailer's options set the GUI scale to 3, so the whole
+  The one exception to the sums is a shot read through Create's goggles (`REACH`: `fe_goggles`), which only reach so far, so
+  it stands a set distance off with the block under the crosshair (the trailer's options set the GUI scale to 3, so the whole
   goggle readout fits). `client/ShowcaseRunFraming` works out where the camera stands so the whole box lies inside the safe
-  area: clear of the letterbox and the caption, a little above the middle (`TrailerFramingTest`). The run films with one 60 degree
-  lens, whatever the game's setting is. A shot whose camera a courtyard wall pulls more than 0.75 of a block off its framing
-  logs a warning (`held inside the walls`): look at its still. The shot list is in the order of the cut, so the light only moves
-  on from day to dusk. The open V8's pad (and the car's) has no walls, so the camera can pull far away from it.
+  area: clear of the letterbox and the caption, a little above the middle (`TrailerFramingTest`). The run films with one 60
+  degree lens, whatever the game's setting is. A shot whose camera a courtyard wall pulls more than 0.75 of a block off its
+  framing logs a warning (`held inside the walls`): look at its still. A shot may set the time of day it cuts to. The open
+  V8's pad (and the car's) has no walls.
 - **The wheeled car.** With Create Aeronautics (its Offroad wheels) and Sable in the run, pad 11 has a turbocharged precision diesel
   inline eight with one driven Offroad wheel (the crank line runs out of the east end through a gearbox, a shaft down and a second
   gearbox into a wheel mount), three more wheels that roll free on a casing frame, and no walls. The pad's blocks are lifted into a
   moving structure by `ShowcaseRunAero` when `rover_departs` begins; the car drives off east (about 14 blocks in twelve seconds) and
   the camera follows its world position, eased between server ticks so it does not step. Loose items from the Bank Builder are swept
-  up. The shots `rover_departs` and `rover_wheels` are in the tour only for a run that has Sable, so a trailer cut from the plain run
+  up. The shot `rover_departs` is in the tour only for a run that has Sable, so a trailer cut from the plain run
   has none. `record.py` loads Aeronautics by default (`runShowcaseShaders -PwithAeronautics`, or `runShowcaseAeronautics` with
-  `--no-shaders`); `--no-aeronautics` leaves it, and the shots, out. Lessons for changing the car: a wheel mount costs 16 stress per
+  `--no-shaders`); `--no-aeronautics` leaves it, and the shot, out. Lessons for changing the car: a wheel mount costs 16 stress per
   rpm and takes drive from the block behind it; a large cogwheel meshes a small one diagonally; blocks that touch nothing are split off
   into structures of their own when it is lifted.
-- **Gameplay clips.** `grow_engine` and `bank_wx` are seen through the player's own eyes, standing still (creative mode, the Bank
-  Builder in hand), on the same bare pad. In `bank_wx` the Bank Builder lays a W of twelve cylinders, then an X of sixteen. In
-  `grow_engine` one engine grows in six steps, two seconds apart: one cylinder, an inline four, a V8, a V16, the V16 in precision
-  parts, and the V16 boosted. Each step is the Bank Builder's work on a fresh crank line, driven by `Cue`s (seconds into a shot);
-  the other shots are a spectator's camera. The engine is rebuilt, not swapped, so no part items are dropped on the floor (any that
-  are get discarded). `heat_critical`, `headphones_on`, `casing_dye` and `service_sump` are first person too; `heat_critical` wears
-  Create's goggles.
-- **The later pads and what is real in them.** Bays 15 to 17 (past the car's drive) hold the casing styles (four styles of cased
-  shaft and cogs between casing pillars, a Maker's Plate, the player dyeing the pillars), a precision twin-turbo V16 that stands cold
-  until a cue gives its heavy starter power, and a service bay. (`headphones_on` is by the turbocharged six.) The service bay and
-  the refinery are built from Create's own machines and only the heat exchangers' heat, and the stock a tank or barrel starts with, is the
-  harness's: used oil goes from the pan by a pump to a basin under a mixer (driven from the engine's crank, through a shaft, a gearbox and a
-  cogwheel the mixer meshes with), charcoal and clay come from a barrel through a pair of funnels (an extracting funnel above an inserting
-  one: a wall funnel only drops its item into its own cell), and a second pump returns the clean oil to the pan; a pump fills a spout from a
-  tank, jerry cans ride a belt to an item drain, a pump takes the fuel into the engine's tank and another into a rail of pipes over the
-  heads, which are not refilled by the harness. The refinery has a pump from a plant-oil tank, a barrel of coal through the same funnel
-  pair, and two pumps to product tanks on its top. Pumps (and the mixer, and the belt) are turned by Create motors with a cogwheel beside
-  them, as every starter here has a motor; `logPlumbing` writes the pumps' speeds and every tank to the log at the end of a run. The
-  used-oil pump's motor is switched on at tick 600, after the charcoal and clay have arrived: with only 250 mB of used oil and no
-  charcoal or clay the basin cokes it, which is the mod's own recipe. The toasts and chat the first-person clips earn are cleared
-  every frame, and this mod's advancement sting and the game's toast sounds are dropped from the run's sound.
-- **The pads of `client/ShowcaseRunFeatures`** (bays 19 to 23): a boosted gasoline six with no coolant, which `running_hot` shows
-  steaming and `running_cooled` cools by fitting two full radiators (the harness holds its block at 190 degrees until then, by
-  reflection, as a free-running engine does not get that hot in a few seconds; the steam and the cooling are the mod's); a diesel
-  four with a variable-geometry turbo and a MAF sensor; a gasoline four whose exhaust is rebuilt at the start of `muffler_off`,
-  `muffler_on`, `exhaust_stub` and `exhaust_long`, so the same engine is heard four ways; a belt where two Deployers and two
-  Presses make Copper Gaskets from Rubber ones; a cold inline four the starter cranks over (`cold_start`); and a twin-turbo gasoline V8 with anti-lag, which in `night_pull`
-  idles, has its throttles opened by their idle stops and revs, then is lifted off twice with redstone on its camshaft. As that
-  shot begins the harness warms the V8 once and, by reflection, gives it the mod's own crank inertia back in place of the
-  recorder's five times (see "A steady crank" below), or it would be too sluggish to be seen revving.
-- **The 2.4 pads** (bays 25 to 29, in a row north of the first; `client/ShowcaseRunSounds` and `client/ShowcaseRunWear`): an
-  open-air V8 with a bare exhaust on each bank and no flywheel, which revs for `exhaust_mouth` and `far_boom`, idles re-timed
-  crossplane and then flat-plane, and has one bank muffled in `muffler_bank`; a diesel four that knocks at idle (`diesel_knock`);
-  a turbocharged gasoline four for `heat_critical`,
-  `wear_gasket_blown` and `wear_turbo`; a twin with no flywheel whose light rods are changed for heavy ones half-way through
-  `rods_light_heavy`; the wear parts on depots; and a face-up Mechanical Saw that belts are dropped onto. `wear_apex` uses the
-  rotary's pad, which gets new seals before `rotary_orbit`, and `radiator_fan_basin` adds a fan, a third radiator, a basin and a
-  Mixer to the hot engine's pad.
+- **Gameplay clips.** `grow_engine` is seen through the player's own eyes, standing still (creative mode, the Bank
+  Builder in hand), on a bare pad: one engine grows in six steps, two seconds apart: one cylinder, an inline four, a V8, a
+  V16, the V16 in precision parts, and the V16 boosted. Each step is the Bank Builder's work on a fresh crank line, driven by
+  `Cue`s (seconds into a shot); the other shots are a spectator's camera. The engine is rebuilt, not swapped, so no part items
+  are dropped on the floor (any that are get discarded). `fe_goggles`, `headphones_on` and `service_sump` are first person
+  too; `fe_goggles` wears Create's goggles.
+- **The later pads and what is real in them.** Bays 15 to 17 (past the car's drive) hold the casing styles (four styles of
+  cased shaft and cogs between casing pillars, and a Maker's Plate), a precision twin-turbo V16 that stands cold until a cue
+  gives its heavy starter power, and a service bay. (`headphones_on` is by the turbocharged six.) The service bay and the
+  refinery are built from Create's own machines and only the heat exchangers' heat, and the stock a tank or barrel starts
+  with, is the harness's: used oil goes from the pan by a pump to a basin under a mixer (driven from the engine's crank,
+  through a shaft, a gearbox and a cogwheel the mixer meshes with), charcoal and clay come from a barrel through a pair of
+  funnels (an extracting funnel above an inserting one: a wall funnel only drops its item into its own cell), and a second
+  pump returns the clean oil to the pan; a pump fills a spout from a tank, jerry cans ride a belt to an item drain, a pump
+  takes the fuel into the engine's tank and another into a rail of pipes over the heads, which are not refilled by the
+  harness. The refinery has a pump from a plant-oil tank, a barrel of coal through the same funnel pair, and two pumps to
+  product tanks on its top. Pumps (and the mixer, and the belt) are turned by Create motors with a cogwheel beside them, as
+  every starter here has a motor; `logPlumbing` writes the pumps' speeds and every tank to the log at the end of a run. The
+  used-oil pump's motor is switched on at tick 600, after the charcoal and clay have arrived: with only 250 mB of used oil
+  and no charcoal or clay the basin cokes it, which is the mod's own recipe. The toasts and chat the first-person clips earn
+  are cleared every frame, and this mod's advancement sting and the game's toast sounds are dropped from the run's sound.
+- **The pads of `client/ShowcaseRunFeatures`** (bays 19, 20, 22 to 24 and 26): a boosted gasoline six that `radiator_fan_basin`
+  fits with radiators, a fan, a basin and a Mixer; a diesel four with a variable-geometry turbo and a MAF sensor; a belt
+  where two Deployers and two Presses make Copper Gaskets from Rubber ones; a twin-turbo gasoline V8 with anti-lag, for the
+  three shots after dark, where its throttles are opened by their idle stops and it is lifted off with redstone on its
+  camshaft; the new pistons, rotors, Piston Ring and Creative Service Kit on depots; and, on bay 26, a bare crank line
+  turned by a motor with a pair of each crank throw. As the first shot begins the harness
+  warms the V8 once and, by reflection, gives it the mod's own crank inertia back in place of the recorder's five times (see
+  "A steady crank" below), or it would be too sluggish to be seen revving.
+- **The other pads** (bays 25 and 27 to 29; `client/ShowcaseRunWear` and `client/ShowcaseRunSounds`): a turbocharged
+  gasoline four that loses a gasket in `wear_gasket_blown`; a twin with no flywheel whose light rods are changed for heavy
+  ones half-way through `rods_light_heavy`; the wear parts on depots and a face-up Mechanical Saw that belts are dropped onto;
+  and an open-air V8 with a bare exhaust on each bank and no flywheel, timed crossplane, for `breathing` and `voice_v8`.
 - **What is staged for wear and heat.** `record.py` turns the wear mode on in the trailer's private game folder
   (`TRAILER_FEATURES`; a run started without it logs a warning and shows no damage). No part fails by chance during the run
-  (`WearKeeper.roller`, the GameTests' hook). A cue puts each failed part in the mod's own failed state, with its own sound and
-  smoke (and the apex seals' sparks), because a real failure cannot be waited for. The first shot's engine is held at 190 degrees
-  and the one heating the basin just short of critical. The V8 gets the mod's own crank inertia while it revs, as does the rod
-  twin, whose surge the recorder's heavy crank would hide. An engine just re-timed or re-piped misfires for about five
-  seconds, which is why the pieces of those shots start late. The rotary is started again with its starter after its seals
-  are replaced.
+  (`WearKeeper.roller`, the GameTests' hook). A cue puts the gasket in the mod's own failed state, with its own sound and
+  smoke, because a real failure cannot be waited for. The radiator engine's block is held hot, short of critical. The V8s
+  and the rod twin get the mod's own crank inertia while they rev, as the recorder's heavy crank would hide it. An engine
+  just re-timed misfires for about five seconds, which is why the V8 is timed in the first shot, long before it is heard.
 - **Sound and walls.** Only the courtyard the camera is in is heard (sounds from other pads are cancelled as they start and stopped when
   the camera moves on). Engines are also kept to the courtyard by where their crankshaft is, because the shared "engine room"
   voice has no place of its own to filter by; during the car's shots only the engine on no courtyard is heard. The camera is held
@@ -375,7 +382,8 @@ python tools/trailer/record.py --post-only  # cuts the last recordings again (ne
   committed; `--no-shaders` runs the game without them). At the same moment it records what the speakers play (WASAPI loopback, the
   `soundcard` package), which is the game's engine sound: keep the speakers on and nothing else playing, and leave the machine alone
   and other windows off the game while it runs. ffmpeg comes from `winget install Gyan.FFmpeg`; the graphics card's encoder is used
-  when it has one.
+  when it has one. A take is made in `run/trailer/recording` and moved into place only when it has worked, so a failed run
+  leaves the last good recording and its pickups to cut from (and the disk needs room for both for the length of a run).
 - **Keeping sound and picture together.** The two recorders do not start at the same instant and the speakers lag the screen, so the
   game makes a sync mark in the lead-in: the screen goes white and an anvil clap plays, at one wall-clock moment it writes to
   `trailer_sync.json`. `record.py` finds the flash in the picture and the clap in the sound and measures how far each is from the first
@@ -384,7 +392,11 @@ python tools/trailer/record.py --post-only  # cuts the last recordings again (ne
   network shows it as shafts and presses that surge and jump. `record.py` gives the trailer's private game folder five times the
   inertia on the crank blocks and flywheels (`TRAILER_CONFIG`; a ripple goes as one over the inertia). It touches nothing in the mod.
   The shots named above that need a lively crank take it off their own engine.
-- **How it is cut.** `post.py` takes the order and the length of every piece of the full cut from `tools/trailer/edit.txt`
+- **The post-production code.** `post.py` is the command; each stage has a file beside it: `plan.py` (the words, the edits, the
+  shots and their pickups, and from them the pieces of a cut), `cards.py` (everything drawn), `render.py` (one piece to a video
+  file), `soundtrack.py` (the mix) and `export.py` (`.srt`, descriptions, thumbnails). `media.py` holds what these share with
+  `record.py` and the sound scripts.
+- **How it is cut.** `plan.py` takes the order and the length of every piece of the full cut from `tools/trailer/edit.txt`
   (`<shot> <seconds> [at=] [speed=] [lift=] [engine] [quiet] [cold] [end]`; every piece a whole number of half bars, 1.5 s at the music's 80
   beats a minute, so the cuts fall on the beat). It renders each piece on its own: its stretch of the recording (sped up when the
   line says so; `lift=` first brightens the shadows of a dim shot), a light grade (a slight S-curve, a hint of warm highlights and cool shadows, a faint vignette), a 2.2:1 letterbox, and a caption at
@@ -398,20 +410,22 @@ python tools/trailer/record.py --post-only  # cuts the last recordings again (ne
   Earlier versions' features are a montage of a beat and a half each, under one caption. The 16:9 thumbnail uses the same title;
   `tools/listing_art.py` makes the golden listing tile `docs/images/listing_gold.png`.
   All the text is drawn in Minecraft's own font by `mcfont.py`, from the game's font bitmap.
-- **The sound.** Mixed in numpy: the game's sound of each piece (sped pieces keep their pitch), brought to one level; the music
+- **The sound.** Mixed in numpy (`soundtrack.py`): the game's sound of each piece (sped pieces keep their pitch), brought to one level; the music
   from the title on, which drops to 40% under an `engine` piece while the engines come up; and the hits (`tools/trailer/sfx.py`,
   synthesised: an impact, a riser, a sting). The mix is brought to -14 LUFS, a true peak of -2 dB, by a two-pass loudnorm. The
   music is the first file in `tools/trailer/music/` if there is one, otherwise a backing track that `tools/trailer/music.py`
   synthesises (original, so nothing to license; a placeholder for a real track; 80 beats a minute, a bar of three seconds).
 - **The cuts.** The full trailer, a teaser (a title card, four three-second shots named by `short_shots` in `captions.txt` with a
-  few big words each, and the end card) and a vertical cut for Shorts, each with a `.srt` of its captions, a thumbnail
-  from the shot `thumbnail:` names, and a 9:16 thumbnail for Shorts from the shot `vertical_thumbnail:` names
+  few big words each, and the end card) and, for a version with a `tools/trailer/vertical.txt` (2.5 has none), a vertical cut
+  for Shorts, each with a `.srt` of its captions, a thumbnail from the shot `thumbnail:` names, and for the vertical cut a 9:16
+  thumbnail from the shot `vertical_thumbnail:` names
   (`vertical_thumbnail_at:` seconds in, with `vertical_title:` and `vertical_sub:` for its words;
   `vertical_thumbnail_zoom:`, `_x:` and `_y:` size and place its 9:16 window). Each version's trailer gets a Shorts thumbnail
   of its own. It has to stop someone who is only browsing YouTube, and show the update at a glance: the framing does that
-  (2.4: the exhaust flame, for Running Hot), so the title need not. The title is a few words that hook, with "for Create" under it,
+  (2.4's was the exhaust flame, for Running Hot), so the title need not. The title is a few words that hook, with "for Create" under it,
   and `vertical_badge:` names the update on a plate of its own, so no version number reads as Create's.
-- **The vertical cut.** Its own edit, `tools/trailer/vertical.txt` (the file says what each option does), cut for a feed where a
+- **A vertical cut,** when a version has one: its own edit, `tools/trailer/vertical.txt` (2.4's, in git, says what each option
+  does), cut for a feed where a
   viewer decides in the first second: no title card and no 16:9 band at the start, but a full-frame pull-back from a barking
   exhaust mouth to the whole engine revving, with big words on the first frame, every piece
   at least three seconds and the whole cut at most ninety, the words clear of the bottom fifth and the right edge where the app draws its own buttons. A `fit` piece
@@ -423,9 +437,10 @@ python tools/trailer/record.py --post-only  # cuts the last recordings again (ne
   `TrailerCoverageTest` checks the edit names real shots on the beat, has words on every piece and ends on the end piece, and
   that the AI lines are there and AI.md exists.
 - **The gameplay clips.** The first-person shots keep the player's hand and the item in it; the recorder hides the hotbar, the
-  crosshair and the picked item's name (`ShowcaseRun.onRenderGuiLayer`).
-- **The video description.** Every full cut also writes `run/trailer/description.txt` (`post.py`, so `--post-only` too): the pitch, the links, chapters from the `chapter <shot>` lines (a chapter under ten seconds long is dropped, as YouTube would ignore it), the version line and the AI notice with the address of [AI.md](AI.md). The words, links and chapters are in `captions.txt`; the Modrinth and CurseForge addresses are not there yet (post.py does not guess them).
-- **Output.** `run/trailer/trailer.mp4`, `trailer_teaser.mp4`, `trailer_vertical.mp4`, `thumbnail.png`, `thumbnail_vertical.png`, `description.txt` and `description_vertical.txt`, with the raw recordings and the shot timings beside them.
+  crosshair and the picked item's name (`ShowcaseRunHooks.onRenderGuiLayer`).
+- **The video description.** Every full cut also writes `run/trailer/description.txt` (`export.py`, so `--post-only` too): the pitch, the links, chapters from the `chapter <shot>` lines (a chapter under ten seconds long is dropped, as YouTube would ignore it), the version line and the AI notice with the address of [AI.md](AI.md). The words, links and chapters are in `captions.txt`; the Modrinth and CurseForge addresses are not there yet (`export.py` does not guess them).
+- **The pinned comment.** Pin the FAQ in [FAQ.md](FAQ.md) under each trailer once it is posted, after checking it against that release's changelog.
+- **Output.** `run/trailer/trailer.mp4`, `trailer_teaser.mp4`, `thumbnail.png` and `description.txt` (and a vertical cut's `trailer_vertical.mp4`, `thumbnail_vertical.png` and `description_vertical.txt`), with the raw recordings and the shot timings beside them.
 - **Keeping it current.** `src/smoke/trailer-parts.txt` has a line for every block and item saying which shot shows it, or why none
   does. `TrailerCoverageTest` fails when a new part has no line, when a line names a shot that does not exist, when a shot has no
   caption, when a shot is missing from `edit.txt`, is there twice, or has a piece that is not a whole number of half bars, when a
@@ -436,6 +451,47 @@ python tools/trailer/record.py --post-only  # cuts the last recordings again (ne
   shots rather than let it grow.
 - **What it cannot see.** The test cannot tell that a part is really on screen in its shot, and nobody has heard the synthesised music
   played through speakers. A person watches the cut before it is posted.
+
+## The tutorial video
+
+A second harness records a tutorial: how to get a basic engine running, then two upgrades. It is a development aid like the
+trailer, kept out of the jar and the coverage count.
+
+```
+python tools/tutorial/record.py              # plays the game, records screen and sound, cuts the video
+python tools/tutorial/record.py --post-only  # cuts the last recordings again (new captions)
+```
+
+- **What it shows.** One pad. Through the player's own eyes, with the hotbar and crosshair on, a one-cylinder diesel is built
+  block by block (crank, a flywheel on its line, cylinder and its parts, camshaft beside the block, air intake, exhaust
+  outlet, oil sump,
+  starter on a hand crank, a pump on the head and a tank filled to the top), timed with the Timing Tool and cranked into
+  life. It is then stopped, given a turbocharger (with its pipe run) and started again, and last a MAF sensor. Create's
+  goggles are worn for the looks at the running engine, put on once the camera has arrived.
+- **A still camera.** The run sets vanilla's Distortion Effects slider to 0, so the mod's camera shake beside a running
+  engine is not in the video, and gives the moves to a look or a crank longer than the moves to a block.
+- **The steps.** `gametest/TutorialSteps` lists them (what is held, what is clicked, where the player stands); `gametest/TutorialScript`
+  plays them with the game's own right click, on the server's ticks. In the video each click is made from the player's own
+  game (`client/ShowcaseRunTutorialHands`), so blocks sound, swing and break as they do for a player; the GameTest clicks on
+  the server. `client/ShowcaseRunTutorial` moves the eyes between steps, going round the engine, and writes when each step
+  began.
+- **Keeping it true.** The GameTest `TutorialGameTests` plays every step with a player and checks the world after each, that the
+  crosshair can see what the step clicks from a player's reach, that a look through goggles is at something with a readout, and
+  that the engine runs, boosts and reads on the MAF sensor.
+  A change to the mod that breaks the lesson fails there. `TutorialCaptionsTest` keeps one caption line per step, in order, and each caption up long
+  enough to read. A block takes a second and a half, one caption covers a section of them (`-` lines), and a step whose
+  section needs longer is held longer (`Step.lasting`). It also keeps every chapter at least ten seconds long, or a
+  video site drops the description's chapter list.
+- **Recording.** `record.py` shares the trailer's recorder (screen, speakers, the sync flash). It runs in a private copy,
+  `create-engines-tutorial-video`, with the trailer's shader pack (`--no-shaders` without) and the mod's default settings
+  (the camera shake aside, above): the trailer's heavy crank is not used. Run it with a Python that has `soundcard`, `numpy`
+  and `Pillow`; it refuses to start without them. It takes the screen for about three minutes. A step that goes wrong in the
+  game is listed at the end of the run.
+- **The cut.** `tools/tutorial/post.py` keeps the whole run, adds the title, each step's words at the top (`captions.txt`, in
+  Minecraft's font) with the chapter and step number, and the outro; the game's sound only, no music. The result is
+  `run/tutorial/tutorial.mp4` with `tutorial.srt` and `description.txt` (chapters).
+- **What it cannot see.** Nothing checks that the camera frames a step well or that the words read in time: a person watches
+  the video before it is posted.
 
 ## The gallery pictures
 
@@ -456,7 +512,7 @@ reason no longer holds.
 
 * New block, item, fluid, recipe, sound or particle: nothing to do. The audits walk the registries, so new content is
   covered the moment it registers; a gap (no loot table, no translation, no item model) fails on its own. A block that is
-  *meant* to have no item or no Ponder page goes in `ServerAudit.NO_ITEM` / `PonderAudit.NO_PAGE_NEEDED` with a reason.
+  *meant* to have no item or no Ponder page (or an item meant to have no page) goes in `ServerAudit.NO_ITEM` / `PonderAudit.NO_PAGE_NEEDED` with a reason.
 * New setting: add it to the tuning or config sweep in `SmokeAuditGameTests`; the sweep fails and names it until you do.
 * New goggle readout or item tooltip: nothing to do. A readout that only appears in a state the fleet and gallery never
   reach (a failed part, say) is not read; put that state in the fleet or give it its own GameTest.
@@ -466,10 +522,11 @@ reason no longer holds.
   about scale, time or lifecycle rather than one rule.
 * New sound event: the fleet must make it play, or it shows as "never started"; add its trigger to the fleet in
   `SmokeAudit.fleet`.
-  One documented exception: sounds that fire by chance by design (`CHANCE_SOUNDS` in `SmokeAudit`: the cooling tick, the
-  pre-ignition knock and spit, the flare whoosh, and the wear mode's failures and warnings) are started by hand at the end
-  of the run if the fleet did not, and a check fails
-  if the sound engine never hears them. A sound that is not random must still be started by the fleet. The whistle
+  Two documented exceptions are started by hand at the end of the run if the fleet did not, and a check fails if the sound
+  engine never hears them: sounds that fire by chance by design (`CHANCE_SOUNDS` in `SmokeAudit`: the cooling tick, the
+  pre-ignition knock and spit, the flare whoosh, and the wear mode's failures and warnings), and recordings the fleet has
+  no reason to play (`FALLBACK_SOUNDS`: the catches and stalls an engine's note normally synthesises, and the retired
+  clatter loop). Any other sound must still be started by the fleet. The whistle
   needs the camera within 48 blocks of the turbo, so the run stands there while the wheel is up to speed.
 * A new class of failure you were bitten by: write the check that would have caught it first, in a layer that can fail
   the build, add a unit test that the check fires (and a line to the mutation script), then fix the bug.

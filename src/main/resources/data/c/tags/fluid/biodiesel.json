@@ -1,0 +1,12 @@
+{
+  "values": [
+    {
+      "id": "gtceu:bio_diesel",
+      "required": false
+    },
+    {
+      "id": "gtceu:flowing_bio_diesel",
+      "required": false
+    }
+  ]
+}

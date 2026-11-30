@@ -9,9 +9,7 @@ import dev.engine_room.flywheel.api.visualization.VisualizationContext;
 public class CrankshaftVisual extends RotatingPartVisual<CrankshaftBlockEntity> {
 
 	public CrankshaftVisual(VisualizationContext context, CrankshaftBlockEntity blockEntity, float partialTick) {
-		super(context, blockEntity, partialTick,
-			blockEntity.getBlockState()
-				.getBlock() instanceof CrankThrowBlock ? CEPartialModels.CRANK_THROW : CEPartialModels.CRANKSHAFT);
+		super(context, blockEntity, partialTick, CEPartialModels.crank(blockEntity.getBlockState()));
 	}
 
 	@Override
