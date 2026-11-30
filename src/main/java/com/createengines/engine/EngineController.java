@@ -350,6 +350,10 @@ public final class EngineController {
 			ratings.rippleCurve = motion.source().ratings.rippleCurve;
 			ratings.rated = motion.source().ratings.rated;
 		}
+		// A cylinder's gas is not saved, so an engine loaded from disk, or rejoined to the part of itself in an unloaded
+		// chunk, has to keep its speed while its cylinders fill again
+		if (motion != null && (motion.source() == null || motion.source().layout.incomplete() || motion.source().sim.isCarrying()))
+			sim.carryThrough();
 	}
 
 	/** How many compressors, turbo or blower, sit side by side on intake network {@code port} and share its air. */

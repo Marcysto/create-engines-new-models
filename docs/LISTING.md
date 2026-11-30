@@ -247,6 +247,9 @@ that changes how an existing engine behaves says so in its changelog. More on
 
 ## Changelog for 2.5.1
 
+- Fix, **a throttled engine no longer stops when you rejoin its world**: an engine loaded back, or rejoined to a part of
+  itself that was in an unloaded chunk, now keeps its speed for its first two cycles (four turns) while its cylinders
+  fill again. Before, they started with stale air and no fuel, and a slow idle could stop before it fired.
 - Visual, **the Cast Flywheel's rim has six sides** where it had eight: two flats and a corner each way, with a brass bolt in
   the middle of each side. Its four spokes, hub, mass, place on the crank line and outline are unchanged.
 - New, **Create: The Factory Must Grow's lubrication oil and cooling fluid work**: an engine's oil tanks take its

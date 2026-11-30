@@ -32,6 +32,8 @@ public final class EngineSimulation {
 	private static final double DILUTION_PER_CYCLE = 0.06;
 	/** Oil strength regained per rotor cycle spent burning what it is given. */
 	private static final double BOIL_OFF_PER_CYCLE = 0.04;
+	/** Crank degrees {@link #carryThrough} holds the speed for: two cycles, time for every cylinder to breathe in and fire. */
+	private static final double CARRY_DEGREES = 2 * SimMath.CYCLE;
 
 	private final List<CylinderModel> cylinders;
 	/** Everything that puts work on the crank: the cylinders first, then any {@link #addSource added} ones. */
@@ -94,6 +96,9 @@ public final class EngineSimulation {
 	private double cycleTime;
 	private double crankingWork;
 	private double crankingAngle;
+	/** The speed a restored crank is held at, and the degrees it is still held for; see {@link #carryThrough}. */
+	private double carryOmega;
+	private double carryDegrees;
 
 	// Results of the last complete rotor cycle
 	private double indicatedTorque;
@@ -189,6 +194,11 @@ public final class EngineSimulation {
 			double energy = 0.5 * turning * omega * omega + gasWork - friction - loadTorque * radians;
 			cycleFrictionWork += friction;
 			tickFrictionWork += friction;
+			// Not cranking work: nothing outside is turning the engine, it only keeps the speed it already had
+			if (carryDegrees > 0) {
+				carryDegrees -= delta;
+				energy = Math.max(energy, 0.5 * turning * carryOmega * carryOmega);
+			}
 			double floorEnergy = 0.5 * turning * floorOmega * floorOmega;
 			if (floorOmega > STALL_OMEGA && energy < floorEnergy) {
 				crankingWork += floorEnergy - energy;
@@ -453,6 +463,7 @@ public final class EngineSimulation {
 		cycleFrictionWork = 0;
 		cycleFuel = 0;
 		cycleTime = 0;
+		carryDegrees = 0;
 	}
 
 	public double frictionTorque() {
@@ -577,6 +588,22 @@ public final class EngineSimulation {
 		for (Camshaft camshaft : camshafts)
 			camshaft.angle = this.angle / 2;
 		meanSpeed.update(rpm(), 0, 0, TICK);
+		carryDegrees = 0;
+	}
+
+	/**
+	 * Keeps the crank at no less than the speed it has now for the next two cycles. For a crank restored without its
+	 * cylinders' gas: they hold stale air and no fuel until each has breathed in again, and a throttled idle has too little
+	 * speed to turn over until then. Call it after {@link #restore}; a stopped crank stays stopped.
+	 */
+	public void carryThrough() {
+		carryOmega = omega;
+		carryDegrees = omega > STALL_OMEGA ? CARRY_DEGREES : 0;
+	}
+
+	/** Whether the crank is still being carried, see {@link #carryThrough}: the cylinders have not caught up yet. */
+	public boolean isCarrying() {
+		return carryDegrees > 0;
 	}
 
 	/**

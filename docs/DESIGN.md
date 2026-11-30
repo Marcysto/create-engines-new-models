@@ -1840,6 +1840,9 @@ topology plus a flow coefficient, not fluid transfer.
 - **State survives rebuilds.** Θ, ω and per-cylinder gas state are carried over, keyed by cylinder position, so adding
   a manifold to a running engine doesn't reset it. Topology is never saved; it is rebuilt on chunk load. The primary
   BE's NBT stores only sim state (Θ, ω, run state, accumulators).
+- **A loaded engine is carried until it fires again.** Gas is not saved, so an engine built from NBT, or from an
+  incomplete one, holds at least its restored speed for two cycles (`EngineSimulation.carryThrough`); a throttled idle
+  would otherwise stop first. A rebuild during those cycles starts them again.
 - **Two crank lines geared one to one** are one engine with one rotor (see *Coupled crankshafts* in the feature table).
   Geared at any other ratio they are two engines feeding one Create network, and Create already sums capacities.
 
