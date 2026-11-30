@@ -1,109 +1,48 @@
 {
-  "parent": "block/block",
-  "textures": {
-    "pipe": "create_engines:block/copper_panel",
-    "bead": "create_engines:block/copper",
-    "flange": "create_engines:block/copper",
-    "gasket": "create_engines:block/black_oxide",
-    "bolt": "create_engines:block/brass",
-    "particle": "create_engines:block/copper_panel"
-  },
-  "elements": [
-    {
-      "from": [
-        4.5,
-        5,
-        5
-      ],
-      "to": [
-        11.5,
-        11,
-        11
-      ],
-      "faces": {
-        "north": {
-          "texture": "#pipe"
-        },
-        "south": {
-          "texture": "#pipe"
-        },
-        "east": {
-          "texture": "#pipe"
-        },
-        "west": {
-          "texture": "#pipe"
-        },
-        "up": {
-          "texture": "#pipe"
-        },
-        "down": {
-          "texture": "#pipe"
-        }
-      }
-    },
-    {
-      "from": [
-        4.25,
-        4.25,
-        4.25
-      ],
-      "to": [
-        11.75,
-        11.75,
-        11.75
-      ],
-      "faces": {
-        "north": {
-          "texture": "#bead"
-        },
-        "south": {
-          "texture": "#bead"
-        },
-        "east": {
-          "texture": "#bead"
-        },
-        "west": {
-          "texture": "#bead"
-        },
-        "up": {
-          "texture": "#bead"
-        },
-        "down": {
-          "texture": "#bead"
-        }
-      }
-    },
-    {
-      "from": [
-        6.5,
-        4,
-        4
-      ],
-      "to": [
-        9.5,
-        12,
-        12
-      ],
-      "faces": {
-        "north": {
-          "texture": "#flange"
-        },
-        "south": {
-          "texture": "#flange"
-        },
-        "east": {
-          "texture": "#flange"
-        },
-        "west": {
-          "texture": "#flange"
-        },
-        "up": {
-          "texture": "#flange"
-        },
-        "down": {
-          "texture": "#flange"
-        }
-      }
-    }
-  ]
+	"format_version": "26.3",
+	"credit": "Made with Blockbench",
+	"parent": "block/block",
+	"textures": {
+		"particle": "create_engines:block/copper_panel",
+		"pipe": "create_engines:block/copper_panel",
+		"bead": "create_engines:block/copper"
+	},
+	"elements": [
+		{
+			"from": [4.5, 5, 5],
+			"to": [11.5, 11, 11],
+			"faces": {
+				"north": {"uv": [4.5, 5, 11.5, 11], "texture": "#pipe"},
+				"east": {"uv": [5, 5, 11, 11], "texture": "#pipe"},
+				"south": {"uv": [4.5, 5, 11.5, 11], "texture": "#pipe"},
+				"west": {"uv": [5, 5, 11, 11], "texture": "#pipe"},
+				"up": {"uv": [4.5, 5, 11.5, 11], "texture": "#pipe"},
+				"down": {"uv": [4.5, 5, 11.5, 11], "texture": "#pipe"}
+			}
+		},
+		{
+			"from": [4.25, 4.25, 4.25],
+			"to": [11.75, 11.75, 11.75],
+			"faces": {
+				"north": {"uv": [4.25, 4.25, 11.75, 11.75], "texture": "#bead"},
+				"east": {"uv": [4.25, 4.25, 11.75, 11.75], "texture": "#bead"},
+				"south": {"uv": [4.25, 4.25, 11.75, 11.75], "texture": "#bead"},
+				"west": {"uv": [4.25, 4.25, 11.75, 11.75], "texture": "#bead"},
+				"up": {"uv": [4.25, 4.25, 11.75, 11.75], "texture": "#bead"},
+				"down": {"uv": [4.25, 4.25, 11.75, 11.75], "texture": "#bead"}
+			}
+		},
+		{
+			"from": [6.5, 4, 4],
+			"to": [9.5, 12, 12],
+			"faces": {
+				"north": {"uv": [6.5, 4, 9.5, 12], "texture": "#bead"},
+				"east": {"uv": [4, 4, 12, 12], "texture": "#bead"},
+				"south": {"uv": [6.5, 4, 9.5, 12], "texture": "#bead"},
+				"west": {"uv": [4, 4, 12, 12], "texture": "#bead"},
+				"up": {"uv": [6.5, 4, 9.5, 12], "texture": "#bead"},
+				"down": {"uv": [6.5, 4, 9.5, 12], "texture": "#bead"}
+			}
+		}
+	]
 }
