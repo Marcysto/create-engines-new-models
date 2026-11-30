@@ -262,6 +262,14 @@ that changes how an existing engine behaves says so in its changelog. More on
 - Fix, **an engine in the dry hull of a Sable structure runs under water**: where another mod registers a space inside a
   moving structure with Sable as dry, the sea outside the hull no longer submerges the engine in it or floods an intake or
   exhaust that opens into it. An opening outside the hull, and a space that has flooded, count as before.
+- New, **intake air from the biome**, a server setting, `altitude.biomeIntakeAir`, **off by default**. On, the air at an
+  engine's intakes is as warm as its biome: temperate biomes change nothing, a snowy plain is -10°C, a desert or the Nether
+  40°C. With a MAF Sensor, which fuels the air an engine gets, a naturally aspirated gasoline four makes about 13% more peak
+  torque in the snow and 7% less in a desert (nearly all of which an intercooler takes back on a turbocharged one), and the
+  cold pays a boosted engine only if its injector has fuel to spare. On a fixed fuel shot the mixture moves instead: an
+  engine tuned lean in a temperate biome gets leaner in the cold and loses power. Cold air never stops a diesel lighting.
+  Goggles show the intake air while it is on.
+
 ## Changelog for 2.5.0
 
 - Changed behaviour, **the MAF Sensor puts out no redstone**: no signal on any side and nothing to a comparator. A sensor

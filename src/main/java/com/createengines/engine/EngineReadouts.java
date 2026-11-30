@@ -126,7 +126,7 @@ final class EngineReadouts {
 				.coolantRate(),
 			pilotLit(), engine.inputs.filtered, (float) Torsion.scaled(engine.flexLoss), engine.longestLine, report.health(), report.cause(), engine.exhaust.muffling(),
 				inductionBoost(), sourceLines(), engine.sim.isStopped() ? 0 : (float) engine.oilRate, engine.wearTotal.total(), engine.wearFailures, sound,
-				(float) engine.ambient.intakeLoss);
+				(float) engine.ambient.intakeLoss, engine.ambient.intakeCelsius);
 	}
 
 	/**

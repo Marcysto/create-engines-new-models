@@ -59,6 +59,7 @@ class ConfigMatrixTest {
 		new Switch("heatRecoveryEnabled", v -> Tuning.heatRecoveryEnabled = v),
 		new Switch("altitudeThinning", v -> Tuning.altitudeThinning = v),
 		new Switch("sableAirPressure", v -> Tuning.sableAirPressure = v),
+		new Switch("biomeIntakeAir", v -> Tuning.biomeIntakeAir = v),
 		new Switch("fuelFire", v -> Tuning.fuelFire = v),
 		new Switch("fuelFireByVolatility", v -> Tuning.fuelFireByVolatility = v),
 		new Switch("meterAllHeads", v -> Tuning.meterAllHeads = v),

@@ -38,7 +38,7 @@ just stop doing that job.
 | [`[oil]`](#oil) | Engine oil: how fast it is used, ages and thins, and what running short of it costs. | `oilUse`, `dryFriction`, `oilAgeing`, `oilAgeRate`, `oilDilution`, `oilDilutionRate` |
 | [`[electrical]`](#electrical) | Spark plugs, batteries, starting and alternators. | `sparkFouling`, `sparkFoulingRate`, `sparkCost`, `batteryCold`, `batteryColdLoss`, `crankingDraw`, `crankingDrawRate`, `electricStarterSpeed`, `starterStress`, `alternatorCharge`, `alternatorStress`, `alternatorEnergy` |
 | [`[exhaust]`](#exhaust) | What leaves the exhaust: soot, and air pollution with Pollution of the Realms installed. | `sootYield`, `pollution`, `pollutionRate`, `carbonRate`, `sulfurRate`, `pollutionAreaCap`, `pollutionEngineCeiling`, `pollutedIntake` |
-| [`[altitude]`](#altitude) | The thinner air high up. | `altitudeThinning`, `sableAirPressure`, `altitudeStart`, `altitudeScale`, `altitudeFloor` |
+| [`[altitude]`](#altitude) | The thinner air high up. | `altitudeThinning`, `sableAirPressure`, `altitudeStart`, `altitudeScale`, `altitudeFloor`, `biomeIntakeAir` |
 | [`[wear]`](#wear) | The opt-in wear and tear mode (wearMode). Nothing else in this section does anything while the mode is off. | `wearMode`, `wearRate`, `pistonWear`, `rodWear`, `gasketWear`, `sealWear`, `turboWear`, `plugWear`, `knockWear`, `batteryWear`, `failureChance`, `seizeRate` |
 | [`[limits]`](#limits) | How far the engine scanner looks, and what a Throttle Body's dials offer. Bigger builds need bigger limits and cost more to scan. | `maxCrankSegments`, `maxManifoldBlocks`, `maxCoupledLines`, `maxCouplingWalk`, `maxBankBatteries`, `throttleIdleMin`, `throttleIdleMax`, `throttleWideMin`, `throttleWideMax` |
 <!-- /generated:server-index -->
@@ -175,6 +175,7 @@ The thinner air high up.
 | `altitudeStart` | `128.0` | -64.0 to 100000.0 | The height in blocks up to which the air is as thick as at sea level. Used when Sable's pressure is not. |
 | `altitudeScale` | `1200.0` | 1.0 to 100000.0 | Blocks of climb over which the air thins by a factor of e. Smaller is steeper. Used when Sable's pressure is not. |
 | `altitudeFloor` | `0.25` | 0.01 to 1.0 | The thinnest air an engine is given, as a share of sea level, whichever source says it. Raise it to keep engines running high up, lower it to starve them; the default 0.25 is about the ceiling of a World War II piston engine. |
+| `biomeIntakeAir` | `false` | on or off | The air at an engine's intakes is as warm as the biome there. Temperate biomes change nothing. Cold air packs more air into each cylinder (about 11 percent more on a snowy plain); hot air in a desert or the Nether packs less (about 6 percent less) and brings a boosted spark engine nearer to pre-ignition, which an intercooler mostly takes back. An engine with a MAF Sensor fuels the air it gets, so it gains in the cold and loses in the heat; on a fixed fuel shot, cold makes the mixture leaner and heat richer. It multiplies with the thinner air high up. Off, the default, the air is temperate everywhere. |
 
 ### `[wear]`
 

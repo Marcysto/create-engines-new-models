@@ -461,6 +461,9 @@ public class CrankshaftBlockEntity extends GeneratingKineticBlockEntity implemen
 				GoggleLines.add(CELang.translate("goggles.oil_filtered")
 					.style(ChatFormatting.GRAY), tooltip, 2);
 			addTemperature(tooltip, engine, isPlayerSneaking);
+			if (engine.intakeCelsius() != EngineSummary.NO_AIR_READING)
+				GoggleLines.add(CELang.translate("goggles.intake_temperature", Math.round(engine.intakeCelsius()))
+					.style(ChatFormatting.GRAY), tooltip, 1);
 			int dirty = Math.round(engine.intakeDirt() * 100);
 			if (dirty >= 1) {
 				GoggleLines.add(CELang.translate("goggles.intake_air", dirty)

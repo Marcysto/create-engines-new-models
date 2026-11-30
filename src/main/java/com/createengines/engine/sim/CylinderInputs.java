@@ -70,7 +70,7 @@ record CylinderInputs(CylinderModel model) implements CombustionInputs {
 
 	@Override
 	public double lightingHeat() {
-		return model.lightingHeat;
+		return model.lightingHeat / model.airChill;
 	}
 
 	@Override

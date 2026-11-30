@@ -38,7 +38,7 @@ question, not an obstacle ([CLAUDE.md](../CLAUDE.md)).
 | 2.3 | Wear and Tear | **The opt-in wear mode and nothing else** (author, 2026-11-24): pistons, rods, gaskets (stock and three tiers), rotary apex seals and batteries wear, precision parts wear slower, a rod can be thrown (a flag, a misfire, a broken head, with spectacle) and a gasket can blow, light wear is repaired by an automatable, durable Service Kit and the rest by replacing the part, worn parts keep their wear as items, and the Black Box and Display Link report each part and a total; off by default, nothing runs with it off, and gaskets and seals are not required with it off | Medium to large |
 | 2.4 | Running Hot | **Temperature in degrees, overheating you can reach** (a soft power loss in both modes, an exception the author approved on 2026-11-25), heat that follows work, **the Radiator** (closed loop, sheds more with a fan or on a moving contraption), and **the wear overhaul, part 2** (heat drives wear and failures, rod wear from load, plug and turbo wear wired, gasket recipes) (author, 2026-11-25), **a full sound rework** (each engine's note built from its banks, exhausts, cylinder size, cam and fuel instead of one shared firing sound; client-side only, and bearable with many engines running in a build) (author, 2026-11-25), and **splitting the giant source files**, with no behaviour change (author, 2026-11-26) | Large |
 | 2.5 | Open Garage (was 2.4 until 2026-11-25) | Reach: a new API minor (**fuel supply, a shared combustion model and animation for addon engines**, author, 2026-11-26), energy and probe mods, the next Create, a second example addon; **Create: Petrochem and Create: Pocket Sized support** (author, 2026-11-27; planned); **piston rings**, **polluted intake air**, **high- and low-compression piston variants**, **rotor variants (a precision rotor among them) with an exhaust niche**, (author, 2026-11-23), a **W layout for the Bank Builder** (author, 2026-11-24), **light, standard and heavy-duty crank types** (author, 2026-11-27; proposed), then **look, sound and performance** only where the 2.0.x pass found something (all of it was 2.3 until the author moved it, 2026-11-24; its sound went to 2.4's sound rework, 2026-11-25); **displacement noise in the engine note** (author, 2026-11-27; a first version is in); **a texture rework, with some new models, so the mod looks like part of Create** (author, 2026-11-25, from player complaints; moved from 2.4 on 2026-11-26); **Doppler on moving engines** and **a very subtle close-range rumble** (author, 2026-11-29; built, not heard or seen in game) | Medium to large |
-| 2.6 | Nitrous | **Nitrous oxide**: a liquid, a vaporiser and a gas in the intake manifolds (author, 2026-11-23; moved from 2.5 on 2026-11-28); a **compression brake** that lets an engine hold a network back, and **intake air from the biome** as an option, off by default (author, 2026-11-29); a **Create: Power Grid test row** (author, 2026-11-29); **engines in the dry hulls of Create: Atmospherics** (author, 2026-11-29); **the baseline translations** (author, 2026-11-29); nothing built | Medium to large |
+| 2.6 | Nitrous | **Nitrous oxide**: a liquid, a vaporiser and a gas in the intake manifolds (author, 2026-11-23; moved from 2.5 on 2026-11-28); a **compression brake** that lets an engine hold a network back, and **intake air from the biome** as an option, off by default (author, 2026-11-29); a **Create: Power Grid test row** (author, 2026-11-29); **engines in the dry hulls of Create: Atmospherics** (author, 2026-11-29) (biome air and the dry hulls moved to 2.5.1 and built, author, 2026-11-30); **the baseline translations** (author, 2026-11-29); nothing else built | Medium to large |
 | 2.7 | Many Tongues (working title) | **A translation harness** that translates all new and changed text by machine (author, 2026-11-29; placed here rather than in 3.0 by choice, as the author left it open); nothing built | Small to medium |
 | 3.0 | Clean Slate | The second breaking cleanup: drop 1.x migrations, regenerate baselines, API 2.0 | Large |
 
@@ -2060,6 +2060,16 @@ brake adds load; the fuel on means no braking; a Rotor Housing ignores it; save 
 
 ### Intake air from the biome and dimension (author, 2026-11-29; proposed; an option, off by default in 2.x)
 
+**Moved to 2.5.1 and built (the author, 2026-11-30)** as `altitude.biomeIntakeAir`, off by default. Measured peak torque
+against temperate air, a four on gasoline unless said, **its fuel following the air (MAF Sensor)**. On a fixed shot the mixture
+moves instead (a diesel at 100% metering: snow -6.1%, desert +4.5%; at 200%: +35.1%, -17.9%; gasoline at 150%: -11.3%, +3.5%).
+With the fuel following: a snowy plain or colder (-10°C) +12.7%, a taiga (5°C) +6.0%, a desert or
+the Nether (40°C) -7.1%; turbocharged to 0.6 bar on the stock injector -4.9% in the snow (the injector is already full) and
++14.1% with a precision injector; turbocharged and intercooled -0.6% in a desert against -7.4% without the intercooler; diesel
++13.0% in the snow. The coldest air is held at -10°C, and a cylinder with no plug judges lighting as in temperate air, because
+plant oil would not light at low speed in colder air. The block's temperature is untouched, as proposed. The figures are not
+yet approved. Goggles show the intake air; nothing was looked at in a client.
+
 **Picked by the author on 2026-11-29 from a list of new ideas. Nothing is built; this is a first design.**
 
 - **What it is.** The air an engine breathes takes its temperature from the biome at its intake. The temperature is vanilla's
@@ -2269,7 +2279,7 @@ reviewed change with the author's decision on each line. **Candidates, collected
 - **The Create floor.** Move to whatever Create is current (rule 7) and drop the older range if the two cannot coexist.
 - **Fuel retunes held back from 2.1.** Any change to an existing fuel's cold, soot, pollution or tolerance numbers that 2.1 could
   not make additively (plant oil and biodiesel above all), listed under Exceptions with the dyno table.
-- **Intake air from the biome on by default** (2.6 ships it as an option, off by default), with the dyno table of what it moves.
+- **Intake air from the biome on by default** (2.5.1 ships it as an option, off by default), with the dyno table of what it moves.
 - **Revisit what stayed on hold:** variable valve timing (only if a dyno sweep shows it pays), the throttle body decision, the basin
   recipes against the refinery numbers, and the dual-mass flywheel's numbers after a year of players.
 

@@ -139,6 +139,9 @@ Minecraft 1.21.1 · NeoForge 21.1.219 or newer · Create 6.0.10 (build 257 or ne
   for engines on Create Aeronautics aircraft, where the air is Sable's own air pressure at the engine's height. Without Sable,
   engines at or below y 128 are unaffected. The thinnest air an engine is given is a quarter of sea level. `altitude.altitudeThinning`
   turns it off, and `sableAirPressure`, `altitudeStart`, `altitudeScale` and `altitudeFloor` tune it
+- **Warm and cold air** (a server setting, `altitude.biomeIntakeAir`, off by default): the biome at the intakes sets how
+  warm the air is. An engine with a MAF Sensor gains in the snow and loses in a desert or the Nether, where an intercooler
+  earns its place; one on a fixed fuel shot runs leaner in the cold and richer in the heat
 - Flywheels that matter: a rough engine is rated for less, and rotating mass smooths it out
 - A 13-gear transmission with an Auto mode that shifts to suit the engine, and a **Dynamometer** that draws an engine's torque and power curves
 - A **Black Box** flight recorder that keeps ten minutes of an engine's speed, load and temperature and says why it stalled

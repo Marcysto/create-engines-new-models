@@ -323,6 +323,16 @@ public final class EngineSimulation {
 		return induction.density;
 	}
 
+	/** How warm the air at the intakes is, as a share of ambient: 1 in temperate air (see {@link BiomeAir}). */
+	public void setAirTemperature(double chargeTemperature) {
+		induction.airTemperature = BiomeAir.clamp(chargeTemperature);
+	}
+
+	/** How warm the air at the intakes is, see {@link #setAirTemperature}. */
+	public double airTemperature() {
+		return induction.airTemperature;
+	}
+
 	/** Whether unburned fuel thins the oil as it runs. A dynamometer measures the oil as it is and leaves it alone. */
 	public void setWashesOil(boolean washesOil) {
 		this.washesOil = washesOil;

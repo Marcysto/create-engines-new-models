@@ -565,6 +565,7 @@ tuning:altitudeScale	1200.0
 tuning:altitudeStart	128.0
 tuning:altitudeThinning	true
 tuning:batteryCold	true
+tuning:biomeIntakeAir	false
 tuning:boostStrength	1.0
 tuning:coolingBonus	1.0
 tuning:crankingDraw	true

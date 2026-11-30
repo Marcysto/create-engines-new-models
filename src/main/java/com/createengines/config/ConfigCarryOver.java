@@ -5,6 +5,7 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import java.util.Set;
 import java.util.function.Function;
 
 /**
@@ -27,6 +28,12 @@ public final class ConfigCarryOver {
 
 	/** A server key as 2.0 to 2.4 spelt it, to its key now. Every key is listed, moved or not. */
 	public static final Map<String, String> REGROUP = new LinkedHashMap<>();
+
+	/**
+	 * Settings added after that regrouping. No older file has them, so they have nowhere to be carried from and take their
+	 * default. A new setting goes here, never in {@link #REGROUP}.
+	 */
+	public static final Set<String> ADDED_SINCE_REGROUP = Set.of("altitude.biomeIntakeAir");
 
 	/** A 1.x server key to its key now. */
 	public static final Map<String, String> SERVER = new LinkedHashMap<>();

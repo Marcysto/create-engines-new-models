@@ -489,6 +489,7 @@
   "create_engines.goggles.inertia": "Rotating inertia: %1$s",
   "create_engines.goggles.intake_air": "Polluted intake air: %1$s%% less air",
   "create_engines.goggles.intake_air.hint": "An Air Filter in every intake line takes most of it back, or move the intakes to cleaner air",
+  "create_engines.goggles.intake_temperature": "Intake air: %1$s°C",
   "create_engines.goggles.load": "Load:",
   "create_engines.goggles.lobe_cylinders": "Actuates %1$s cylinder(s)",
   "create_engines.goggles.lobe_shared": "Times the first at its angle; the others follow their own crank angles",

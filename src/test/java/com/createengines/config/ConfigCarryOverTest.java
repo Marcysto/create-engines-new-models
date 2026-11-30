@@ -51,7 +51,10 @@ class ConfigCarryOverTest {
 			.results()
 			.map(found -> found.group(1))
 			.collect(Collectors.toSet());
-		assertEquals(defined, Set.copyOf(ConfigCarryOver.REGROUP.values()));
+		Set<String> accounted = new HashSet<>(ConfigCarryOver.REGROUP.values());
+		for (String added : ConfigCarryOver.ADDED_SINCE_REGROUP)
+			assertTrue(accounted.add(added), added + " had an older key, so it is not a new setting");
+		assertEquals(defined, accounted);
 		ConfigCarryOver.REGROUP.forEach((from, to) -> assertEquals(from.substring(from.indexOf('.')),
 			to.substring(to.indexOf('.')), "a setting moves section, it is not renamed"));
 	}

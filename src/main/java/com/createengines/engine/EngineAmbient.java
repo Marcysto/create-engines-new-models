@@ -72,6 +72,65 @@ final class EngineAmbient {
 			.getY() : com.createengines.compat.sable.SableCompat.worldY(level, engine.primary.getBlockPos()));
 	}
 
+	/** The air at the intakes in degrees Celsius, or {@link EngineSummary#NO_AIR_READING} while the biome's air is not read. */
+	float intakeCelsius = EngineSummary.NO_AIR_READING;
+
+	/**
+	 * Reads how warm the air is from the biomes at the intake openings (the engine's own block when it has none) and returns it
+	 * as the charge temperature the simulation takes: 1 with the setting off. Read when the engine is built; see
+	 * {@link #followBiomeAir}.
+	 */
+	double readBiomeAir() {
+		Level level = engine.primary.getLevel();
+		if (level == null || !com.createengines.engine.sim.Tuning.biomeIntakeAir) {
+			intakeCelsius = EngineSummary.NO_AIR_READING;
+			return 1;
+		}
+		double sum = 0;
+		int read = 0;
+		for (EngineLayout.PortNetwork network : engine.layout.ports()) {
+			if (network.kind() != com.createengines.content.airflow.PortKind.INTAKE)
+				continue;
+			for (BlockPos opening : network.outlets()) {
+				double degrees = celsiusAt(level, opening);
+				if (!Double.isNaN(degrees)) {
+					sum += degrees;
+					read++;
+				}
+			}
+		}
+		double degrees = read == 0 ? celsiusAt(level, engine.primary.getBlockPos()) : sum / read;
+		if (Double.isNaN(degrees))
+			degrees = com.createengines.engine.sim.BiomeAir.REFERENCE_CELSIUS;
+		intakeCelsius = (float) degrees;
+		return com.createengines.engine.sim.BiomeAir.chargeTemperature(degrees);
+	}
+
+	/**
+	 * Reads the air again only when it can have changed without the engine being rebuilt: the setting was switched, or the engine
+	 * is on a moving structure (Sable), which carries it from one biome to another.
+	 */
+	void followBiomeAir(Level level) {
+		boolean read = intakeCelsius != EngineSummary.NO_AIR_READING;
+		if (read != com.createengines.engine.sim.Tuning.biomeIntakeAir
+			|| read && com.createengines.compat.sable.SableCompat.onStructure(level, engine.primary.getBlockPos()))
+			engine.sim.setAirTemperature(readBiomeAir());
+	}
+
+	/**
+	 * The air's temperature in the biome of the cell {@code pos} is in, or NaN when that chunk is not loaded. The biome of the one
+	 * cell, from a loaded chunk: {@code level.getBiome} blends with the cells round it, which at a chunk's edge loads the next.
+	 */
+	private static double celsiusAt(Level level, BlockPos pos) {
+		BlockPos where = com.createengines.compat.sable.SableCompat.worldBlockPos(level, pos);
+		if (!level.isLoaded(where))
+			return Double.NaN;
+		return com.createengines.engine.sim.BiomeAir.celsius(level.getNoiseBiome(net.minecraft.core.QuartPos.fromBlock(where.getX()),
+				net.minecraft.core.QuartPos.fromBlock(where.getY()), net.minecraft.core.QuartPos.fromBlock(where.getZ()))
+			.value()
+			.getBaseTemperature());
+	}
+
 	/** What {@link #worldWater} read last, and whether it has read at all; see {@link #watchWorldWater}. */
 	int lastWorldWater;
 	boolean worldWaterKnown;

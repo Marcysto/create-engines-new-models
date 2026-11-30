@@ -331,6 +331,7 @@ public final class EngineController {
 			.isEmpty() ? com.createengines.engine.sim.Radiator.NONE : new RadiatorBank(level, layout.radiators()));
 		sim.setThermalLive(true);
 		sim.setAmbientDensity(ambient.airDensity());
+		sim.setAirTemperature(ambient.readBiomeAir());
 		if (motion != null) {
 			sim.restore(motion.angle(), motion.omega(), motion.direction());
 			heldOmega = motion.omega();
@@ -459,6 +460,8 @@ public final class EngineController {
 			ambient.watchWorldWater(level);
 		} else if (ticks % AIR_INTERVAL == 0 && (ambient.intakeLoss > 0 || com.createengines.compat.pollution.PollutionCompat.pollutedIntake()))
 			sim.setAmbientDensity(ambient.airDensity());
+		if (ticks % AIR_INTERVAL == 0)
+			ambient.followBiomeAir(level);
 		// SU per RPM of the shaft for each unit of torque: a faster shaft carries the same SU in less per RPM
 		double torqueScale = CEConfig.STRESS_PER_TORQUE.get() / speedScale();
 

@@ -708,6 +708,7 @@ public final class CELang {
 			"Coolant, or water, piped into an oil pan would cool it, and a cool engine earns a power bonus. A hot engine is never harmed");
 		raw("goggles.coolant_use", "Coolant spent: %1$s mB a second");
 		raw("goggles.pilot_lit", "A pilot shot is lighting the charge");
+		raw("goggles.intake_temperature", "Intake air: %1$s°C");
 		raw("goggles.flex", "Torsional flex: -%1$s%% of rating (%2$s throws)");
 		raw("goggles.flex.hint",
 			"A long crank twists under load. Past %1$s throws on one unbroken crankshaft it costs rating. A vee or a flat puts two cylinders on a throw, and cranks geared together one to one are separate lines. A lightweight throw counts as one and a half, a heavy-duty one as half");

@@ -65,6 +65,7 @@ public final class CEConfig {
 
 	public static final ModConfigSpec.BooleanValue ALTITUDE_THINNING;
 	public static final ModConfigSpec.BooleanValue SABLE_AIR_PRESSURE;
+	public static final ModConfigSpec.BooleanValue BIOME_INTAKE_AIR;
 	public static final ModConfigSpec.BooleanValue FUEL_FIRE;
 	public static final ModConfigSpec.BooleanValue FUEL_FIRE_BY_VOLATILITY;
 	public static final ModConfigSpec.BooleanValue METER_ALL_HEADS;
@@ -397,6 +398,14 @@ public final class CEConfig {
 				"The thinnest air an engine is given, as a share of sea level, whichever source says it. Raise it to keep",
 				"engines running high up, lower it to starve them; the default 0.25 is about the ceiling of a World War II piston engine.")
 			.defineInRange("altitudeFloor", 0.25, 0.01, 1.0));
+		BIOME_INTAKE_AIR = value("altitude.biomeIntakeAir", builder.comment(
+				"The air at an engine's intakes is as warm as the biome there. Temperate biomes change nothing. Cold air packs",
+				"more air into each cylinder (about 11 percent more on a snowy plain); hot air in a desert or the Nether packs",
+				"less (about 6 percent less) and brings a boosted spark engine nearer to pre-ignition, which an intercooler mostly",
+				"takes back. An engine with a MAF Sensor fuels the air it gets, so it gains in the cold and loses in the heat; on a",
+				"fixed fuel shot, cold makes the mixture leaner and heat richer. It multiplies with the thinner air high up. Off,",
+				"the default, the air is temperate everywhere.")
+			.define("biomeIntakeAir", false));
 		builder.pop();
 
 		builder.comment("The opt-in wear and tear mode (wearMode). Nothing else in this section does anything while the mode", "is off.")
@@ -545,6 +554,7 @@ public final class CEConfig {
 		Tuning.heatRecoveryEnabled = HEAT_RECOVERY_ENABLED.get();
 		Tuning.altitudeThinning = ALTITUDE_THINNING.get();
 		Tuning.sableAirPressure = SABLE_AIR_PRESSURE.get();
+		Tuning.biomeIntakeAir = BIOME_INTAKE_AIR.get();
 		Tuning.fuelFire = FUEL_FIRE.get();
 		Tuning.fuelFireByVolatility = FUEL_FIRE_BY_VOLATILITY.get();
 		Tuning.meterAllHeads = METER_ALL_HEADS.get();

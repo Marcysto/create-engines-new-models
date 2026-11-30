@@ -102,6 +102,11 @@ public final class CylinderModel implements Breather {
 	public double intakePressure = 1;
 	/** Temperature of that air: compressing it heats it, which costs some of the density the pressure bought. */
 	public double intakeTemperature = 1;
+	/**
+	 * How much colder than temperate the air at the intakes is, as a share of ambient: 1 unless a cold biome's air is read (see
+	 * {@link BiomeAir}). Cold air packs a cylinder fuller but does not stop it lighting: ignition is judged as in temperate air.
+	 */
+	public double airChill = 1;
 	/** How cold the block around the cylinder is, 0 (warm) to 1 (stone cold): cold walls quench some of the flame. */
 	public double coldness = 0;
 	/** Pressure the exhaust valve blows down into, ambient (1) unless a turbine is in the way. */
@@ -317,6 +322,7 @@ public final class CylinderModel implements Breather {
 		copy.exhaustFactor = exhaustFactor;
 		copy.intakePressure = intakePressure;
 		copy.intakeTemperature = intakeTemperature;
+		copy.airChill = airChill;
 		copy.coldness = coldness;
 		copy.hotness = hotness;
 		copy.exhaustPressure = exhaustPressure;

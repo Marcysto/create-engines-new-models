@@ -48,6 +48,8 @@ public final class Tuning {
 	public static volatile boolean altitudeThinning = true;
 	/** Whether, with Sable installed, the air's thickness is Sable's own air pressure where the engine is, see {@link Altitude}. */
 	public static volatile boolean sableAirPressure = true;
+	/** Whether the air at an engine's intakes is as warm as the biome there, see {@link BiomeAir}. Off, it is temperate everywhere. */
+	public static volatile boolean biomeIntakeAir = false;
 	/** Whether liquid fuel lying in the world burns when lit, see {@code FuelLiquidBlock}. */
 	public static volatile boolean fuelFire = true;
 	/** Whether a spill's fire follows the fuel: gasoline and methanol catch and burn off fast, diesel-class fuels slowly, see {@link SpillFire}. */
@@ -97,6 +99,7 @@ public final class Tuning {
 		heatRecoveryEnabled = true;
 		altitudeThinning = true;
 		sableAirPressure = true;
+		biomeIntakeAir = false;
 		fuelFire = true;
 		fuelFireByVolatility = true;
 		meterAllHeads = false;

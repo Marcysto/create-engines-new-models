@@ -537,7 +537,8 @@ public class SmokeAuditGameTests {
 	 * under each. Nothing may throw, go NaN or run away: settings are edited by players in a text file, where a value
 	 * that was never tried is the first one somebody types. In a batch of its own, because the settings are global.
 	 */
-	@GameTest(template = "empty", batch = "smoke-tuning", timeoutTicks = 32000)
+	// 500 ticks for each variant: two for every setting and four combined ones, 66 in all
+	@GameTest(template = "empty", batch = "smoke-tuning", timeoutTicks = 33100)
 	public static void everyTuningSettingAtItsExtremesLeavesAnEngineSane(GameTestHelper helper) {
 		SmokeReport report = new SmokeReport("tuning");
 		ServerLevel level = helper.getLevel();
@@ -567,6 +568,7 @@ public class SmokeAuditGameTests {
 			new Knob("heatRecoveryEnabled", v -> Tuning.heatRecoveryEnabled = v > 0, 0, 1),
 			new Knob("altitudeThinning", v -> Tuning.altitudeThinning = v > 0, 0, 1),
 			new Knob("sableAirPressure", v -> Tuning.sableAirPressure = v > 0, 0, 1),
+			new Knob("biomeIntakeAir", v -> Tuning.biomeIntakeAir = v > 0, 0, 1),
 			new Knob("fuelFire", v -> Tuning.fuelFire = v > 0, 0, 1),
 			new Knob("fuelFireByVolatility", v -> Tuning.fuelFireByVolatility = v > 0, 0, 1),
 			new Knob("meterAllHeads", v -> Tuning.meterAllHeads = v > 0, 0, 1),

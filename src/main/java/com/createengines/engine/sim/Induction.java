@@ -25,6 +25,8 @@ final class Induction {
 	private final Parallel exhaust = new Parallel();
 	/** Ambient air density, 1 at sea level: what every cylinder's intake pressure starts from. */
 	double density = 1;
+	/** The temperature of the air at the intakes as a share of ambient, 1 in temperate air (see {@link BiomeAir}). */
+	double airTemperature = 1;
 	/** The density the cylinders were last given with no compressor to set their pressure, so an unchanged one is left alone. */
 	private double givenDensity = 1;
 
@@ -59,30 +61,36 @@ final class Induction {
 			// No compressors, but a cool engine still draws a denser charge
 			for (int cylinderI = 0, cylinderN = cylinders.size(); cylinderI < cylinderN; cylinderI++) {
 				CylinderModel cylinder = cylinders.get(cylinderI);
-				cylinder.intakeTemperature = cool;
+				cylinder.intakeTemperature = cool * airTemperature;
+				cylinder.airChill = Math.min(1, airTemperature);
 				if (density != givenDensity)
 					cylinder.intakePressure = density;
 			}
 			for (int attachedI = 0, attachedN = attached.size(); attachedI < attachedN; attachedI++) {
 				Breather source = attached.get(attachedI);
 				// Always written: a source's own starting values are its business, and there are few of these
-				source.setIntakeTemperature(cool);
+				source.setIntakeTemperature(cool * airTemperature);
 				source.setIntakePressure(density);
 			}
 			givenDensity = density;
 			return;
 		}
+		// Heat the air arrived with goes in ahead of the intercoolers, which take their share of it back. Cold air is applied
+		// after them, as a cool engine is: an intercooler never warms the air
+		double warm = Math.max(1, airTemperature);
+		double chill = cool * Math.min(1, airTemperature);
 		for (int cylinderI = 0, cylinderN = cylinders.size(); cylinderI < cylinderN; cylinderI++) {
 			CylinderModel cylinder = cylinders.get(cylinderI);
 			cylinder.intakePressure = density;
 			givenDensity = density;
-			cylinder.intakeTemperature = 1;
+			cylinder.intakeTemperature = warm;
+			cylinder.airChill = Math.min(1, airTemperature);
 			cylinder.exhaustPressure = 1;
 		}
 		for (int attachedI = 0, attachedN = attached.size(); attachedI < attachedN; attachedI++) {
 			Breather source = attached.get(attachedI);
 			source.setIntakePressure(density);
-			source.setIntakeTemperature(1);
+			source.setIntakeTemperature(warm);
 			source.setExhaustPressure(1);
 		}
 		// Stages in series multiply (or add) straight onto the cylinder; stages in parallel each handle a share of the
@@ -137,15 +145,15 @@ final class Induction {
 			Intercooler cooler = intercoolers.get(coolerI);
 			cooler.cool();
 		}
-		if (cool != 1)
+		if (chill != 1)
 			for (int cylinderI = 0, cylinderN = cylinders.size(); cylinderI < cylinderN; cylinderI++) {
 				CylinderModel cylinder = cylinders.get(cylinderI);
-				cylinder.intakeTemperature *= cool;
+				cylinder.intakeTemperature *= chill;
 			}
-		if (cool != 1)
+		if (chill != 1)
 			for (int attachedI = 0, attachedN = attached.size(); attachedI < attachedN; attachedI++) {
 				Breather source = attached.get(attachedI);
-				source.setIntakeTemperature(source.intakeTemperature() * cool);
+				source.setIntakeTemperature(source.intakeTemperature() * chill);
 			}
 	}
 
@@ -181,7 +189,7 @@ final class Induction {
 			temperature *= Tuning.blend(blower.chargeTemperature(), strength);
 		}
 		sourcePressure = pressure;
-		sourceTemperature = temperature * cool;
+		sourceTemperature = temperature * cool * airTemperature;
 	}
 
 	/**
