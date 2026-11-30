@@ -421,7 +421,9 @@ dependencies {
     compileOnly("mezz.jei:jei-${minecraft_version}-common-api:${jei_version}") { transitive = false }
     compileOnly("mezz.jei:jei-${minecraft_version}-neoforge-api:${jei_version}") { transitive = false }
     compileOnly("dev.emi:emi-neoforge:${emi_version}:api") { transitive = false }
-    jeiRuntime("mezz.jei:jei-${minecraft_version}-neoforge:${jei_version}")
+    // The jar alone, as for EMI: its libraries are not mods, and NeoForge stops on a warnings screen for them in the row's
+    // mods folder. It carries what it needs inside
+    jeiRuntime("mezz.jei:jei-${minecraft_version}-neoforge:${jei_version}") { transitive = false }
     emiRuntime("dev.emi:emi-neoforge:${emi_version}") { transitive = false }
 
     // The script and computer integrations likewise compile against the APIs and ship none of them
@@ -625,9 +627,9 @@ tasks.matching { it.name == 'runVisualSmokeTest' }.configureEach { finalizedBy '
 
 tasks.register('compatMatrix') {
     group = 'verification'
-    description = 'Runs the client audit in every compatibility-matrix row (Flywheel off, Sodium, EMI, KubeJS, CC: Tweaked, Curios); each is verified. JEI is run by hand, see docs/COMPAT.md.'
-    // The JEI row (runSmokeAuditJei) is not in this list: JEI 19.70 asks for NeoForge 21.1.238 and this build runs 21.1.219, so it
-    // cannot start here (docs/COMPAT.md). Run it by hand on a NeoForge it accepts.
+    description = 'Runs the client audit in every compatibility-matrix row (Flywheel off, Sodium, EMI, KubeJS, CC: Tweaked, Curios); each is verified. JEI needs a newer NeoForge, see docs/COMPAT.md.'
+    // The JEI row (runSmokeAuditJei) is not in this list: JEI 19.70 asks for a newer NeoForge than this build uses, so it
+    // runs on its own with -Pneo_version, as CI does (docs/COMPAT.md).
     dependsOn 'runSmokeAuditFlywheelOff', 'runSmokeAuditSodium', 'runSmokeAuditEmi', 'runSmokeAuditKubejs', 'runSmokeAuditCc',
         'runSmokeAuditCurios', 'runSmokeAuditJade', 'runSmokeAuditIris', 'runSmokeAuditSoundPhysics', 'runSmokeAuditAmbientSounds',
         'runGameTestServerEnergy', 'runGameTestServerTfmg'
@@ -987,19 +989,43 @@ tasks.register('pitest', JavaExec) {
     mainClass = 'org.pitest.mutationtest.commandline.MutationCoverageReport'
     def testClasspath = sourceSets.test.runtimeClasspath
     def sourceDirs = sourceSets.main.allJava.srcDirs
-    doFirst {
-        args '--reportDir', pitestReports.get().asFile.path,
-                '--targetClasses', 'com.createengines.engine.sim.*',
+    // The settings that decide what a mutant's result means. They are also part of the history file's name.
+    def settings = ['--targetClasses', 'com.createengines.engine.sim.*',
                 '--targetTests', 'com.createengines.engine.sim.*',
                 '--excludedClasses', 'com.createengines.engine.sim.*Test,com.createengines.engine.sim.*Test$*',
                 '--excludedTestClasses', 'com.createengines.engine.sim.SimStressTest,com.createengines.engine.sim.PerfBudgetTest,com.createengines.engine.sim.ConfigMatrixTest,com.createengines.engine.sim.SimPropertyTest',
+                '--threads', '4',
+                '--timeoutConst', '10000',
+                '--failWhenNoMutations=false']
+    // Incremental history (docs/STABILITY.md 2.1): PIT keeps a mutant's earlier result while its class and covering tests
+    // are unchanged. Kept under the Gradle home so every private copy shares it. The name holds a hash of the settings and of
+    // every tool jar, so changing either starts a fresh history. -PpitFresh ignores it and writes a new one.
+    def toolJars = configurations.pitest
+    def historyDir = new File(gradle.gradleUserHomeDir, 'create-engines-pit')
+    def historyOut = layout.buildDirectory.file('pit-history.bin')
+    def fresh = providers.gradleProperty('pitFresh').isPresent()
+    def sharedHistory = { ->
+        def key = (settings + toolJars.files.collect { it.name }.sort()).join('|')
+        def hash = java.security.MessageDigest.getInstance('SHA-256').digest(key.getBytes('UTF-8')).encodeHex().toString()
+        new File(historyDir, "history-${hash.take(16)}.bin")
+    }
+    doFirst {
+        def shared = sharedHistory()
+        def out = historyOut.get().asFile
+        out.delete()
+        args(['--reportDir', pitestReports.get().asFile.path] + settings + [
                 '--sourceDirs', sourceDirs.collect { it.path }.join(','),
                 '--classPath', testClasspath.files.collect { it.path }.join(','),
                 '--outputFormats', 'XML,HTML',
-                '--threads', '4',
-                '--timeoutConst', '10000',
                 '--timestampedReports=false',
-                '--failWhenNoMutations=false'
+                '--historyOutputLocation', out.path])
+        if (!fresh && shared.exists()) {
+            args '--historyInputLocation', shared.path
+            println "PIT: history read from ${shared}"
+        } else {
+            println 'PIT: fresh run, no history read'
+        }
+        new File(pitestReports.get().asFile, 'mutations.xml').delete()
     }
     doLast {
         def xml = pitestReports.get().file('mutations.xml').asFile
@@ -1013,5 +1039,11 @@ tasks.register('pitest', JavaExec) {
         println "PIT: killed ${killed}, survived ${survived}, no test reaches ${noCoverage} (limit ${limit})"
         if (survived + noCoverage > limit)
             throw new GradleException("PIT: ${survived + noCoverage} mutants live, more than the ${limit} allowed by ${survivorLimitFile.name}")
+        // Only a run that passed is remembered
+        def out = historyOut.get().asFile
+        if (out.exists()) {
+            historyDir.mkdirs()
+            sharedHistory().bytes = out.bytes
+        }
     }
 }

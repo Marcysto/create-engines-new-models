@@ -9,7 +9,7 @@ that can fail the build, and the harness itself is tested by breaking the mod on
 ```
 
 The smoke run is Part 2 of the release checklist in [STABILITY.md](STABILITY.md), which also covers what a person must
-check by hand.
+check by hand, and which other checks a release's diff calls for (2.0).
 
 Run it in a private copy of the checkout (see "Running it"): other Gradle runs and a development client share `run/` and
 `build/` and corrupt each other's results.
@@ -170,6 +170,9 @@ client audit is the guard.
   pipeline end to end.
 
 ## Running it
+
+A client audit that finds NeoForge's loading warnings screen in front of the title screen fails at once and names the
+warnings: no one is there to click past it.
 
 ```
 # in a private copy, so nothing else shares its run/ and build/ folders

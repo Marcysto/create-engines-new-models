@@ -213,7 +213,7 @@ All optional; none is needed to play.
   blocks should take it too; see [docs/INTEGRATIONS.md](docs/INTEGRATIONS.md) for which were tried.
 - **Create Ultimate Factory** is recommended for building the factory around your engines. Nothing in this mod depends on it. The author has played the two together and reports it works well; an automated run checks that their recipes do not clash.
 - **Create: The Factory Must Grow** (Community Edition 1.3.3a): its diesel, gasoline, kerosene and naphtha burn in these engines, and its crude oil, heavy oil, lubrication oil and LPG do not. GameTests check that fuel path with the mod loaded and run an engine on its diesel and its gasoline. Its own engines and generators have not been run against ours.
-- **JEI** and **EMI** list every fuel, every refining route and every engine part. EMI is tested in an automated game; JEI by hand, alongside Create Ultimate Factory. Sodium (also with Iris), Sound Physics
+- **JEI** and **EMI** list every fuel, every refining route and every engine part. Both are tested in an automated game (JEI 19.70 needs NeoForge 21.1.238 or newer), and JEI also by hand, alongside Create Ultimate Factory. Sodium (also with Iris), Sound Physics
   Remastered, AmbientSounds and Flywheel on or off are tested to start and run together; no shader pack was tried.
 
 ### Compatibility scores

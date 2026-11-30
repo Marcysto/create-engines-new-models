@@ -201,7 +201,7 @@ All optional; none is needed to play.
 - **[Create: Diesel Generators](https://modrinth.com/mod/create-diesel-generators):** its diesel, biodiesel, gasoline, ethanol and plant oil burn in these engines
 - **KubeJS** and **CC: Tweaked:** read-only access to an engine's state, for scripts and computers
 - **[Create Ultimate Factory](https://modrinth.com/mod/create-ultimate-factory):** recommended for building the factory around your engines. Nothing here depends on it, and I have played the two together and it works well
-- **JEI** and **EMI:** every fuel, refining route and engine part (EMI is tested in an automated game, JEI by hand)
+- **JEI** and **EMI:** every fuel, refining route and engine part (both are tested in an automated game)
 
 ### Compatibility scores
 
