@@ -46,7 +46,7 @@ and valves yourself, pipe in air and fuel, and the engine you built fires in ord
 - **Grow:** inline sixes, V8s, flat sixes and Wankels, laid out in a click with the Bank Builder
 - **Go big:** turbos, superchargers, a 13-gear transmission and coupled-crank V12s
 - **Plays well with others:** burns the fuels of Create: The Factory Must Grow and Create: Diesel Generators, and
-  gives Create Aeronautics aircraft something to climb with (see [Works with](#-works-with))
+  gives Create Aeronautics aircraft something to climb with (see [compatibility scores](#-compatibility-scores))
 
 ---
 
@@ -59,7 +59,6 @@ and valves yourself, pipe in air and fuel, and the engine you built fires in ord
 | **Power** | Turbos, superchargers, intercoolers, flywheels and a 13-gear transmission |
 | **Tools** | Bank Builder, Timing Tool, Blueprints, Dynamometer, Black Box recorder, Engineer's Goggles |
 | **Learning** | A Ponder scene for every part, and advancement tracks |
-| **Works with** | Create Aeronautics (thin air), Create: Diesel Generators and Create: The Factory Must Grow (fuels), Create Ultimate Factory, Pollution of the Realms, JEI, EMI, KubeJS, CC: Tweaked |
 | **For packs and addons** | Config presets, data-driven parts and fuels, a `/ce` command, and a frozen public API |
 | **Needs** | Minecraft 1.21.1, NeoForge, Create 6.0.10 (required on client and server) |
 
@@ -187,50 +186,38 @@ opposed-piston two-stroke engine. See
 [ADDONS.md](https://github.com/R-unic/create-engines/blob/master/docs/ADDONS.md) and
 [API.md](https://github.com/R-unic/create-engines/blob/master/docs/API.md).
 
-## 🤝 Works with
+## 🤝 Compatibility scores
 
-All optional; none is needed to play.
+Every other mod here is optional; none is needed to play. Each badge is how many of that mod's compatibility checks pass
+at that version, updated by CI. **Click a badge to see what failed** in its latest run.
+**[Every check and every known gap](https://github.com/R-unic/create-engines/blob/master/docs/COMPAT-CHECKS.md)**.
 
-- **[Create Aeronautics](https://modrinth.com/mod/create-aeronautics):** the thin-air rule is for it, using Sable's own air pressure where Sable is installed. The mod's tests run alongside Aeronautics 1.3.2 and Sable 2.0.6, and
-  I have run one engine on one wheeled contraption by hand, and another player has tried it on Aeronautics contraptions of their own. Contraptions beyond those are untried, so treat it as early
-- **[Pollution of the Realms](https://modrinth.com/mod/pollution-of-the-realms):** engines put carbon and sulfur into the air through an open exhaust outlet, more when they run
-  rich and less with a Soot Trap fitted. A setting turns it off, and another, off by default, makes engines breathe dirty air at their intakes, which an Air Filter cleans. Another player has used it and reports it works
-- **[Create: The Factory Must Grow](https://modrinth.com/mod/create-tfmg):** its diesel, gasoline, kerosene and naphtha burn in these
-  engines, so its refinery can feed them. Its crude oil, heavy oil, lubrication oil and LPG do not burn here. A GameTest checks the fuel path with
-  the mod loaded; its own engines and generators have not been tried beside ours
-- **[Create: Diesel Generators](https://modrinth.com/mod/create-diesel-generators):** its diesel, biodiesel, gasoline, ethanol and plant oil burn in these engines
-- **KubeJS** and **CC: Tweaked:** read-only access to an engine's state, for scripts and computers
-- **[Create Ultimate Factory](https://modrinth.com/mod/create-ultimate-factory):** recommended for building the factory around your engines. Nothing here depends on it, and I have played the two together and it works well
-- **JEI** and **EMI:** every fuel, refining route and engine part (both are tested in an automated game)
-
-### Compatibility scores
-
-How many of each mod's compatibility checks pass, at each version tested, updated by CI. Not everything works with every
-mod: **[every check and every known gap](https://github.com/R-unic/create-engines/blob/master/docs/COMPAT-CHECKS.md)**.
-A score covers only the checks listed there, not every way of playing the two together.
+**A score is not a verdict on your game.** Below 100% does not mean you will see a problem: what failed may be
+something you never use, or something only the test machine runs into. And 100% does not mean you will see none: a score
+covers only what its checks try, not every way of playing the two together.
 
 | Mod | Score at each tested version |
 |---|---|
-| Create | ![Create 6.0.10-257](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FR-unic%2Fcreate-engines%2Fbadges%2Fcompat%2Fcreate-6.0.10-257.json) ![Create 6.0.10-281](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FR-unic%2Fcreate-engines%2Fbadges%2Fcompat%2Fcreate-6.0.10-281.json) ![Create 6.0.11-346](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FR-unic%2Fcreate-engines%2Fbadges%2Fcompat%2Fcreate-6.0.11-346.json) |
-| Create Aeronautics, with Sable | ![Aeronautics 1.3.2](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FR-unic%2Fcreate-engines%2Fbadges%2Fcompat%2Faeronautics-1.3.2.json) ![Aeronautics 1.3.3](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FR-unic%2Fcreate-engines%2Fbadges%2Fcompat%2Faeronautics-1.3.3.json) |
-| Pollution of the Realms | ![Pollution of the Realms 9.1.14.0](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FR-unic%2Fcreate-engines%2Fbadges%2Fcompat%2Fpollution-9.1.14.0.json) |
-| Create: The Factory Must Grow | ![TFMG 1.3.3a](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FR-unic%2Fcreate-engines%2Fbadges%2Fcompat%2Ftfmg-1.3.3a.json) |
-| Create: Petrochem | ![Petrochem 1.3.3](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FR-unic%2Fcreate-engines%2Fbadges%2Fcompat%2Fpetrochem-1.3.3.json) |
-| Create: Pocket Sized | ![Pocket Sized 0.32.0](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FR-unic%2Fcreate-engines%2Fbadges%2Fcompat%2Fpocket-0.32.0.json) |
-| Create Crafts & Additions | ![Crafts & Additions 1.6.0](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FR-unic%2Fcreate-engines%2Fbadges%2Fcompat%2Fcreateaddition-1.6.0.json) |
-| Create: Diesel Generators | ![Diesel Generators 1.3.16](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FR-unic%2Fcreate-engines%2Fbadges%2Fcompat%2Fcreatedieselgenerators-1.3.16.json) |
-| Create Ultimate Factory | ![Ultimate Factory 2.2.4](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FR-unic%2Fcreate-engines%2Fbadges%2Fcompat%2Ffactory-2.2.4.json) |
-| KubeJS | ![KubeJS 2101.7.2](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FR-unic%2Fcreate-engines%2Fbadges%2Fcompat%2Fkubejs-2101.7.2.json) |
-| CC: Tweaked | ![CC: Tweaked 1.120.2](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FR-unic%2Fcreate-engines%2Fbadges%2Fcompat%2Fcc-tweaked-1.120.2.json) |
-| JEI | ![JEI 19.70.0.469](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FR-unic%2Fcreate-engines%2Fbadges%2Fcompat%2Fjei-19.70.0.469.json) |
-| EMI | ![EMI 1.1.24](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FR-unic%2Fcreate-engines%2Fbadges%2Fcompat%2Femi-1.1.24.json) |
-| Jade | ![Jade 15.10.6](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FR-unic%2Fcreate-engines%2Fbadges%2Fcompat%2Fjade-15.10.6.json) |
-| Curios | ![Curios 9.5.1](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FR-unic%2Fcreate-engines%2Fbadges%2Fcompat%2Fcurios-9.5.1.json) |
-| Sodium | ![Sodium 0.8.13](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FR-unic%2Fcreate-engines%2Fbadges%2Fcompat%2Fsodium-0.8.13.json) |
-| Iris, with Sodium | ![Iris 1.8.14-beta.1](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FR-unic%2Fcreate-engines%2Fbadges%2Fcompat%2Firis-1.8.14-beta.1.json) |
-| Flywheel switched off | ![Flywheel 1.0.6 off](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FR-unic%2Fcreate-engines%2Fbadges%2Fcompat%2Fflywheel-off-1.0.6.json) |
-| Sound Physics Remastered | ![Sound Physics Remastered 1.5.2](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FR-unic%2Fcreate-engines%2Fbadges%2Fcompat%2Fsound-physics-1.5.2.json) |
-| AmbientSounds | ![AmbientSounds 6.3.11](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FR-unic%2Fcreate-engines%2Fbadges%2Fcompat%2Fambientsounds-6.3.11.json) |
+| Create | [![Create 6.0.10-257](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FR-unic%2Fcreate-engines%2Fbadges%2Fcompat%2Fcreate-6.0.10-257.json)](https://github.com/R-unic/create-engines/blob/badges/compat/create-6.0.10-257.md) [![Create 6.0.10-281](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FR-unic%2Fcreate-engines%2Fbadges%2Fcompat%2Fcreate-6.0.10-281.json)](https://github.com/R-unic/create-engines/blob/badges/compat/create-6.0.10-281.md) [![Create 6.0.11-346](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FR-unic%2Fcreate-engines%2Fbadges%2Fcompat%2Fcreate-6.0.11-346.json)](https://github.com/R-unic/create-engines/blob/badges/compat/create-6.0.11-346.md) |
+| Create Aeronautics, with Sable | [![Aeronautics 1.3.2](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FR-unic%2Fcreate-engines%2Fbadges%2Fcompat%2Faeronautics-1.3.2.json)](https://github.com/R-unic/create-engines/blob/badges/compat/aeronautics-1.3.2.md) [![Aeronautics 1.3.3](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FR-unic%2Fcreate-engines%2Fbadges%2Fcompat%2Faeronautics-1.3.3.json)](https://github.com/R-unic/create-engines/blob/badges/compat/aeronautics-1.3.3.md) |
+| Pollution of the Realms | [![Pollution of the Realms 9.1.14.0](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FR-unic%2Fcreate-engines%2Fbadges%2Fcompat%2Fpollution-9.1.14.0.json)](https://github.com/R-unic/create-engines/blob/badges/compat/pollution-9.1.14.0.md) |
+| Create: The Factory Must Grow | [![TFMG 1.3.3a](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FR-unic%2Fcreate-engines%2Fbadges%2Fcompat%2Ftfmg-1.3.3a.json)](https://github.com/R-unic/create-engines/blob/badges/compat/tfmg-1.3.3a.md) |
+| Create: Petrochem | [![Petrochem 1.3.3](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FR-unic%2Fcreate-engines%2Fbadges%2Fcompat%2Fpetrochem-1.3.3.json)](https://github.com/R-unic/create-engines/blob/badges/compat/petrochem-1.3.3.md) |
+| Create: Pocket Sized | [![Pocket Sized 0.32.0](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FR-unic%2Fcreate-engines%2Fbadges%2Fcompat%2Fpocket-0.32.0.json)](https://github.com/R-unic/create-engines/blob/badges/compat/pocket-0.32.0.md) |
+| Create Crafts & Additions | [![Crafts & Additions 1.6.0](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FR-unic%2Fcreate-engines%2Fbadges%2Fcompat%2Fcreateaddition-1.6.0.json)](https://github.com/R-unic/create-engines/blob/badges/compat/createaddition-1.6.0.md) |
+| Create: Diesel Generators | [![Diesel Generators 1.3.16](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FR-unic%2Fcreate-engines%2Fbadges%2Fcompat%2Fcreatedieselgenerators-1.3.16.json)](https://github.com/R-unic/create-engines/blob/badges/compat/createdieselgenerators-1.3.16.md) |
+| Create Ultimate Factory | [![Ultimate Factory 2.2.4](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FR-unic%2Fcreate-engines%2Fbadges%2Fcompat%2Ffactory-2.2.4.json)](https://github.com/R-unic/create-engines/blob/badges/compat/factory-2.2.4.md) |
+| KubeJS | [![KubeJS 2101.7.2](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FR-unic%2Fcreate-engines%2Fbadges%2Fcompat%2Fkubejs-2101.7.2.json)](https://github.com/R-unic/create-engines/blob/badges/compat/kubejs-2101.7.2.md) |
+| CC: Tweaked | [![CC: Tweaked 1.120.2](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FR-unic%2Fcreate-engines%2Fbadges%2Fcompat%2Fcc-tweaked-1.120.2.json)](https://github.com/R-unic/create-engines/blob/badges/compat/cc-tweaked-1.120.2.md) |
+| JEI | [![JEI 19.70.0.469](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FR-unic%2Fcreate-engines%2Fbadges%2Fcompat%2Fjei-19.70.0.469.json)](https://github.com/R-unic/create-engines/blob/badges/compat/jei-19.70.0.469.md) |
+| EMI | [![EMI 1.1.24](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FR-unic%2Fcreate-engines%2Fbadges%2Fcompat%2Femi-1.1.24.json)](https://github.com/R-unic/create-engines/blob/badges/compat/emi-1.1.24.md) |
+| Jade | [![Jade 15.10.6](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FR-unic%2Fcreate-engines%2Fbadges%2Fcompat%2Fjade-15.10.6.json)](https://github.com/R-unic/create-engines/blob/badges/compat/jade-15.10.6.md) |
+| Curios | [![Curios 9.5.1](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FR-unic%2Fcreate-engines%2Fbadges%2Fcompat%2Fcurios-9.5.1.json)](https://github.com/R-unic/create-engines/blob/badges/compat/curios-9.5.1.md) |
+| Sodium | [![Sodium 0.8.13](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FR-unic%2Fcreate-engines%2Fbadges%2Fcompat%2Fsodium-0.8.13.json)](https://github.com/R-unic/create-engines/blob/badges/compat/sodium-0.8.13.md) |
+| Iris, with Sodium | [![Iris 1.8.14-beta.1](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FR-unic%2Fcreate-engines%2Fbadges%2Fcompat%2Firis-1.8.14-beta.1.json)](https://github.com/R-unic/create-engines/blob/badges/compat/iris-1.8.14-beta.1.md) |
+| Flywheel switched off | [![Flywheel 1.0.6 off](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FR-unic%2Fcreate-engines%2Fbadges%2Fcompat%2Fflywheel-off-1.0.6.json)](https://github.com/R-unic/create-engines/blob/badges/compat/flywheel-off-1.0.6.md) |
+| Sound Physics Remastered | [![Sound Physics Remastered 1.5.2](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FR-unic%2Fcreate-engines%2Fbadges%2Fcompat%2Fsound-physics-1.5.2.json)](https://github.com/R-unic/create-engines/blob/badges/compat/sound-physics-1.5.2.md) |
+| AmbientSounds | [![AmbientSounds 6.3.11](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FR-unic%2Fcreate-engines%2Fbadges%2Fcompat%2Fambientsounds-6.3.11.json)](https://github.com/R-unic/create-engines/blob/badges/compat/ambientsounds-6.3.11.md) |
 
 ## ✅ Requirements
 

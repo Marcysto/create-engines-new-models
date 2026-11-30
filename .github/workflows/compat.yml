@@ -58,7 +58,9 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: badge-${{ matrix.id }}
-          path: build/compat-badges/${{ matrix.id }}.json
+          path: |
+            build/compat-badges/${{ matrix.id }}.json
+            build/compat-badges/${{ matrix.id }}.md
           if-no-files-found: ignore
       - name: Keep the logs and reports
         if: always()

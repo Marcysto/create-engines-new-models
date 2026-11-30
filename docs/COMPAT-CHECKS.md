@@ -2,7 +2,11 @@
 
 Generated from [compat-checks.txt](../src/smoke/compat-checks.txt): do not edit this page. What the scores count is in
 [COMPAT.md](COMPAT.md#compatibility-scores). This page lists what is expected to work and what is known not to; the
-badges show what the latest CI run found.
+badges show what the latest CI run found, and each links to a page saying what failed.
+
+**A score is not a verdict on your game.** Below 100% does not mean you will see a problem: what failed may be
+something you never use, or something only the test machine runs into. And 100% does not mean you will see none: a score
+covers only what its checks try, not every way of playing the two together.
 
 | Mark | Meaning |
 |---|---|

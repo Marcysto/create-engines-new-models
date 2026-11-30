@@ -102,7 +102,8 @@ So the comment can be checked against the code when something changes:
 - Fuel shared along the crankshaft, starting, compression and spark: [DESIGN.md](DESIGN.md) (the fuel gallery, "Starting",
   and the fuel tooltips).
 - Stopping with redstone on a camshaft line: the Camshaft Ponder page and `FuelCutGameTests`.
-- Fuels and the mods they come from: "Feed it" and "Works with" in [LISTING.md](LISTING.md).
+- Fuels and the mods they come from: "Feed it" in [LISTING.md](LISTING.md), and each mod's checks in
+  [COMPAT-CHECKS.md](COMPAT-CHECKS.md).
 - Create's speed limit: "Recommended: raise Create's RPM limit" in [LISTING.md](LISTING.md), and
   [CONFIG.md](CONFIG.md).
 - Forge Energy on batteries and the Alternator, and Power Grid untested: [COMPAT.md](COMPAT.md), with the Power Grid row

@@ -20,6 +20,7 @@ import java.util.regex.Pattern;
 import org.junit.jupiter.api.Test;
 
 import com.createengines.smoke.CompatCatalog;
+import com.createengines.smoke.CompatPage;
 
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
@@ -198,6 +199,39 @@ class CompatBadgeDocsTest {
 			.matcher(read("docs/LISTING.md"));
 		assertTrue(description.find(), "docs/LISTING.md has no description");
 		showsEveryBadgeOnce("The description in docs/LISTING.md", description.group(1));
+	}
+
+	@Test
+	void everyBadgeLinksToItsOwnPage() throws IOException {
+		for (String file : List.of("README.md", "docs/LISTING.md")) {
+			String text = read(file);
+			for (JsonObject row : rows()) {
+				String id = row.get("id")
+					.getAsString();
+				String link = "(" + BADGE + id + ".json)](https://github.com/R-unic/create-engines/blob/badges/compat/" + id
+					+ ".md)";
+				assertTrue(text.contains(link), file + " should link the badge of " + id + " to its page");
+			}
+		}
+	}
+
+	@Test
+	void thePagesAreMadeKeptAndPublished() throws IOException {
+		assertTrue(read(".github/workflows/compat.yml").contains("build/compat-badges/${{ matrix.id }}.md"));
+		assertTrue(read("scripts/compat-row.sh").contains("page=\"${out%.json}.md\""));
+		assertTrue(read("scripts/publish-compat-badges.sh").contains("cp \"$from/$id.md\" \"$tree/compat/$id.md\""));
+	}
+
+	@Test
+	void everyPlaceThatShowsScoresSaysWhatTheyAreNot() throws IOException {
+		String note = words(CompatPage.NOTE);
+		for (String file : List.of("README.md", "docs/LISTING.md", "docs/COMPAT.md", "docs/COMPAT-CHECKS.md"))
+			assertTrue(words(read(file)).contains(note), file + " should say: " + note);
+	}
+
+	private static String words(String text) {
+		return text.replaceAll("\\s+", " ")
+			.strip();
 	}
 
 	@Test

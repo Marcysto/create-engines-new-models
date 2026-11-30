@@ -15,7 +15,8 @@ import java.util.regex.Pattern;
 /**
  * Turns what a compatibility row's runs left behind (src/smoke/compat-rows.json, docs/COMPAT.md) into the badge the README
  * and the mod page show: the share of that row's checks that passed with the other mod loaded. It writes the JSON a
- * shields.io endpoint badge reads. CI runs it after each row (scripts/compat-row.sh).
+ * shields.io endpoint badge reads, and beside it the page the badge links to, saying what failed ({@link CompatPage}). CI
+ * runs it after each row (scripts/compat-row.sh).
  *
  * <p>The checks are the row's mods' own, from {@link CompatCatalog}, plus each run's: that its log has no error, and for a
  * GameTest server that every GameTest passes, or for a client audit one check for each area its report counts (models,
@@ -25,8 +26,8 @@ import java.util.regex.Pattern;
  * loaded: otherwise the badge says what went wrong. It is rounded down, so a single failure never reads as 100%.
  *
  * <p>Arguments: {@code --label TEXT --out FILE (--audit DIR | --gametest DIR)... [--allow FILE]...
- * [--load MODID=VERSION]... [--jar NAME] [--forbid TEXT] [--catalog FILE --checks MOD...]}. Pure Java with no Minecraft
- * imports.
+ * [--load MODID=VERSION]... [--jar NAME] [--forbid TEXT] [--catalog FILE --checks MOD...] [--run URL]}. The page is
+ * written to the badge's file name with {@code .md}. Pure Java with no Minecraft imports.
  */
 public final class CompatScore {
 
@@ -87,6 +88,7 @@ public final class CompatScore {
 	/** Where a run's game folder holds its compatibility check results (the GameTests' CompatChecks writes them). */
 	static final String RESULTS = "smoke/compat-checks.tsv";
 
+	private static final String TEST_REPORTER = ".LogTestReporter/]: ";
 	private static final Pattern TESTS_COMPLETE = Pattern.compile("=+ (\\d+) GAME TESTS COMPLETE");
 	private static final Pattern ALL_PASSED = Pattern.compile("All \\d+ required tests passed");
 	private static final Pattern TESTS_FAILED = Pattern.compile("(\\d+) (required|optional) tests failed");
@@ -100,9 +102,11 @@ public final class CompatScore {
 	public static void main(String[] args) throws IOException {
 		Row row = new Row();
 		Path out = null;
+		String url = null;
 		for (int i = 0; i < args.length; i++) {
 			switch (args[i]) {
 				case "--label" -> row.label = args[++i];
+				case "--run" -> url = args[++i];
 				case "--out" -> out = Path.of(args[++i]);
 				case "--audit" -> row.runs.add(new Run(Path.of(args[++i]), true));
 				case "--gametest" -> row.runs.add(new Run(Path.of(args[++i]), false));
@@ -124,13 +128,22 @@ public final class CompatScore {
 			throw new IllegalArgumentException("--label, --out and at least one --audit or --gametest are required");
 		if (!row.checks.isEmpty() && row.catalog == null)
 			throw new IllegalArgumentException("--checks needs --catalog");
-		Score score = score(row);
+		CompatPage page = new CompatPage();
+		Score score = score(row, page);
 		if (out.getParent() != null)
 			Files.createDirectories(out.getParent());
 		Files.writeString(out, badge(row.label, score), StandardCharsets.UTF_8);
+		Files.writeString(pageFile(out), page.render(row.label, score, url), StandardCharsets.UTF_8);
 		System.out.println(row.label + ": " + score.message());
 		if (score.problem() != null)
 			System.exit(1);
+	}
+
+	/** The page beside a badge: its file name with {@code .md} in place of {@code .json}. */
+	static Path pageFile(Path badge) {
+		return badge.resolveSibling(badge.getFileName()
+			.toString()
+			.replaceFirst("\\.json$", "") + ".md");
 	}
 
 	/** The shields.io endpoint format (https://shields.io/badges/endpoint-badge). */
@@ -145,6 +158,14 @@ public final class CompatScore {
 	}
 
 	public static Score score(Row row) throws IOException {
+		return score(row, new CompatPage());
+	}
+
+	/** As {@link #score(Row)}, also noting on {@code page} what failed. */
+	static Score score(Row row, CompatPage page) throws IOException {
+		// First, so a run that gives no number still says what it left behind
+		for (Run run : row.runs)
+			note(row, run, page);
 		int passed = 0;
 		int total = 0;
 		// Check id to whether every run that reported it passed it
@@ -188,9 +209,49 @@ public final class CompatScore {
 				total++;
 				if (check.tested() && results.getOrDefault(check.id(), false))
 					passed++;
+				else
+					page.checks.add(check.does() + ": " + (!check.why()
+						.isEmpty() ? check.why() : results.containsKey(check.id()) ? "failed" : "did not report"));
 			}
 		}
 		return new Score(passed, total, untested, null);
+	}
+
+	private static void note(Row row, Run run, CompatPage page) throws IOException {
+		Path report = run.dir()
+			.resolve("smoke/client/report.txt");
+		if (run.audit() && Files.exists(report)) {
+			boolean failures = false;
+			for (String line : read(report)) {
+				if (failures && line.startsWith("  "))
+					page.audit.add(line);
+				else
+					failures = line.equals("FAIL:");
+			}
+		}
+		Path log = run.dir()
+			.resolve("logs/latest.log");
+		if (!Files.exists(log))
+			return;
+		List<String> lines = read(log);
+		if (!run.audit()) {
+			for (String line : lines) {
+				int test = line.indexOf(TEST_REPORTER);
+				if (test >= 0 && line.contains("/ERROR]"))
+					page.tests.add(line.substring(test + TEST_REPORTER.length()));
+			}
+			lines = withoutTests(lines);
+		}
+		for (LogScanner.Finding finding : scanner(row).scan(lines))
+			if (finding.severity() == LogScanner.Severity.FAIL)
+				page.log.add(finding.message() + (finding.count() > 1 ? " (x" + finding.count() + ")" : ""));
+	}
+
+	/** The game logs each failed test as an error. Those are counted as tests, so the log check leaves them out. */
+	private static List<String> withoutTests(List<String> lines) {
+		return lines.stream()
+			.filter(line -> !line.contains(TEST_REPORTER))
+			.toList();
 	}
 
 	private static List<String> read(Path file) throws IOException {
@@ -280,11 +341,7 @@ public final class CompatScore {
 		}
 		if (tests <= 0 || !decided || failed > tests)
 			return Score.failed(DID_NOT_FINISH);
-		// The game logs each failed test as an error. Those are already counted above, so the log check leaves them out
-		List<String> others = lines.stream()
-			.filter(line -> !line.contains(".LogTestReporter/]"))
-			.toList();
-		return withLog(failed == 0 ? 1 : 0, 1, clean(row, others));
+		return withLog(failed == 0 ? 1 : 0, 1, clean(row, withoutTests(lines)));
 	}
 
 	/** Why this run does not prove what the badge's label says, or null when it does. */

@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Put the badges of one CI run on the "badges" branch, which holds nothing else, so no run ever commits to a source
-# branch. Argument: the folder with the rows' <id>.json files. A row of src/smoke/compat-rows.json with no file there is
-# published as "did not run", and a badge whose row is gone is removed.
+# branch. Argument: the folder with the rows' <id>.json badges and <id>.md pages. A row of src/smoke/compat-rows.json with
+# no badge there is published as "did not run", with a page saying so, and a badge whose row is gone is removed.
 set -euo pipefail
 
 from="$(cd "${1:?usage: publish-compat-badges.sh DIR}" && pwd)"
@@ -28,6 +28,11 @@ while IFS=$'\t' read -r id label; do
   else
     jq -n --arg label "$label" '{schemaVersion: 1, label: $label, message: "did not run", color: "red"}' \
       >"$tree/compat/$id.json"
+  fi
+  if [ -f "$from/$id.md" ]; then
+    cp "$from/$id.md" "$tree/compat/$id.md"
+  else
+    printf '# %s: did not run\n\nThe row gave no result. See the logs of the Compatibility run.\n' "$label" >"$tree/compat/$id.md"
   fi
 done < <(jq -r '.rows[] | [.id, .label] | @tsv' "$rows" | tr -d '\r')
 

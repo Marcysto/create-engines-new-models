@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Run one row of src/smoke/compat-rows.json and write its badge to build/compat-badges/<id>.json (docs/COMPAT.md,
+# Run one row of src/smoke/compat-rows.json and write its badge to build/compat-badges/<id>.json, with <id>.md beside it saying what failed (docs/COMPAT.md,
 # "Compatibility scores"). Meant for a fresh Linux checkout, as CI's is: it needs jq, and xvfb-run for the client audits,
 # and a row with "dropSlim" edits build.gradle. Exits non-zero only when the row gave no score.
 set -uo pipefail
@@ -35,13 +35,19 @@ mapfile -t more < <(field '
   (if .forbid then "--forbid", .forbid else empty end),
   (.checks // [] | .[] | "--checks", .)')
 
-rm -f "$out"
+page="${out%.json}.md"
+if [ -n "${GITHUB_RUN_ID:-}" ]; then
+  args+=(--run "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID")
+fi
+
+rm -f "$out" "$page"
 java -cp build/classes/java/main com.createengines.smoke.CompatScore "${args[@]}" "${more[@]}"
 status=$?
 # The scorer itself could not run (the mod did not compile, say): say so rather than leave the last run's number up
 if [ ! -f "$out" ]; then
   mkdir -p "$(dirname "$out")"
   jq -n --arg label "$label" '{schemaVersion: 1, label: $label, message: "did not run", color: "red"}' >"$out"
+  printf '# %s: did not run\n\nThe row gave no result. See the logs of the Compatibility run.\n' "$label" >"$page"
   status=1
 fi
 exit "$status"

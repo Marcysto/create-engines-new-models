@@ -54,8 +54,14 @@ The README and the mod page show one badge for each mod at each version tested: 
 checks passed in CI. [COMPAT-CHECKS.md](COMPAT-CHECKS.md) lists every check, with each known gap and why. The badges are
 updated by [the Compatibility workflow](../.github/workflows/compat.yml) on every push to `master`, once a week, and on
 demand. It runs each row of [compat-rows.json](../src/smoke/compat-rows.json) on its own machine (`scripts/compat-row.sh`)
-and publishes the badge files to the `badges` branch, which holds nothing else. A run started by hand on another branch
+and publishes the badge files to the `badges` branch, which holds nothing else. Beside each badge it publishes the page
+the badge links to (`CompatPage`): the checks that counted against the score, the failures in the audit's report, the
+failed GameTests and the errors in the log, each list cut off after 30 lines, with a link to the run. A run started by hand on another branch
 leaves its scores in the run's artifacts and publishes nothing.
+
+**A score is not a verdict on your game.** Below 100% does not mean you will see a problem: what failed may be
+something you never use, or something only the test machine runs into. And 100% does not mean you will see none: a score
+covers only what its checks try, not every way of playing the two together.
 
 A score does not replace the table above, which is where a mod is called supported or not, and where each row says what
 was never tried.
