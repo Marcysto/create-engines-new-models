@@ -473,7 +473,8 @@ that changes how an existing engine behaves says so in its changelog. More on
   neighbour for its energy storage anew every tick, and an engine's fuel and oil galleries look each head up once. They work
   as before.
 - No ID or saved data key was removed or renamed, but **existing builds do not all behave as before**: see the lines above on
-  breathing, batteries and the Alternator, plant oil, wear and RPM limits, `power.rpmScale`, the server config's new sections,
+  the MAF Sensor, breathing, batteries and the Alternator, plant oil, wear and RPM limits, `power.rpmScale`, the server
+  config's new sections,
   and how engines sound and look.
 
 ## Changelog for 2.4.0

@@ -21,7 +21,7 @@
     ./scripts/smoke-mutations.ps1 -Copy <copy> -Set crash     # a missing particle sprite crashes the game; the cause must survive
   Read the output of each: every line starting EXPECT must appear among the failures. Re-run robocopy to undo.
 
-  Last verified 2026-11-27: all caught (the server set again 2026-11-29, without its slow-tick break). The slow-tick break of the server set can hold the run past the task's 20-minute limit; copy
+  Last verified 2026-11-29 (the 2.5.0 gate): all caught, the server set's other breaks in a run without its slow tick. The slow-tick break of the server set can hold the run past the task's 20-minute limit; copy
   EngineController.java back and run the set again to see the others. If one stops being caught, a check has been weakened; fix the check, not this list.
 #>
 param(
@@ -74,9 +74,9 @@ switch ($Set) {
         [System.IO.File]::WriteAllLines($lang, ([System.IO.File]::ReadAllLines($lang) | Where-Object { $_ -notmatch '"block.create_engines.sump":' }))
         $expect += 'EXPECT [lang] block sump has a translation'
         Edit-File "$d\src\main\resources\assets\create_engines\models\block\sump\block.json" '"pan": "create_engines:block/black_oxide"' '"pan": "create_engines:block/does_not_exist"'
-        $expect += 'EXPECT [models] block sump - state Block{create_engines:sump} has a face with the missing texture (unculled)'
+        $expect += 'EXPECT [models] block sump - state Block{create_engines:sump}[facing=north] has a face with the missing texture (unculled)'
         $expect += 'EXPECT [render] gallery_0 has no missing-texture pink'
-        Edit-File "$d\src\main\java\com\createengines\ponder\EngineScenes.java" "CreateSceneBuilder scene = new CreateSceneBuilder(builder);`n`t`tscene.title(`"sump`", `"An Oil Sump`");" "CreateSceneBuilder scene = new CreateSceneBuilder(builder);`n`t`tif (builder != null) throw new IllegalStateException(`"mutation: broken storyboard`");`n`t`tscene.title(`"sump`", `"An Oil Sump`");"
+        Edit-File "$d\src\main\java\com\createengines\ponder\StartingOilScenes.java" "CreateSceneBuilder scene = new CreateSceneBuilder(builder);`n`t`tscene.title(`"sump`", `"An Oil Sump`");" "CreateSceneBuilder scene = new CreateSceneBuilder(builder);`n`t`tif (builder != null) throw new IllegalStateException(`"mutation: broken storyboard`");`n`t`tscene.title(`"sump`", `"An Oil Sump`");"
         $expect += 'EXPECT [ponder] sump (sump) plays'
         Edit-File "$d\src\main\resources\assets\create_engines\sounds.json" '"exhaust_pop": {' '"exhaust_pop_renamed": {'
         $expect += 'EXPECT [sound] event exhaust_pop is in sounds.json'
