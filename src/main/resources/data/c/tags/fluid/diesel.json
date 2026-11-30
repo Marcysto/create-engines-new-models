@@ -20,6 +20,22 @@
     {
       "id": "createdieselgenerators:flowing_biodiesel",
       "required": false
+    },
+    {
+      "id": "gtceu:diesel",
+      "required": false
+    },
+    {
+      "id": "gtceu:flowing_diesel",
+      "required": false
+    },
+    {
+      "id": "gtceu:cetane_boosted_diesel",
+      "required": false
+    },
+    {
+      "id": "gtceu:flowing_cetane_boosted_diesel",
+      "required": false
     }
   ]
 }

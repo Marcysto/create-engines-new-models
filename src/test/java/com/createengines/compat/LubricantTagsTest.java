@@ -20,9 +20,9 @@ import com.google.gson.JsonParser;
 class LubricantTagsTest {
 
 	@Test
-	void theLubricantsArePetrochemsAndTfmgsAndNothingIsRequired() throws IOException {
+	void theLubricantsArePetrochemsTfmgsAndGregTechsAndNothingIsRequired() throws IOException {
 		assertEquals(List.of("petrochem:lubricant", "petrochem:flowing_lubricant", "tfmg:lubrication_oil",
-			"tfmg:flowing_lubrication_oil"), optionalEntries("lubricants"));
+			"tfmg:flowing_lubrication_oil", "gtceu:lubricant", "gtceu:flowing_lubricant"), optionalEntries("lubricants"));
 	}
 
 	@Test

@@ -1,0 +1,12 @@
+{
+  "values": [
+    {
+      "id": "gtceu:naphtha",
+      "required": false
+    },
+    {
+      "id": "gtceu:flowing_naphtha",
+      "required": false
+    }
+  ]
+}

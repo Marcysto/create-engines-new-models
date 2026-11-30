@@ -1,10 +1,12 @@
 # Names and data a saved world or a built factory depends on. See CompatManifestTest.
 # Append only. Removing or editing a line breaks old worlds: major releases only.
+data:data/c/tags/fluid/biodiesel.json
 data:data/c/tags/fluid/diesel.json
 data:data/c/tags/fluid/ethanol.json
 data:data/c/tags/fluid/gasoline.json
 data:data/c/tags/fluid/kerosene.json
 data:data/c/tags/fluid/methanol.json
+data:data/c/tags/fluid/naphtha.json
 data:data/c/tags/fluid/plantoil.json
 data:data/create_engines/data_maps/fluid/fuel.json	2d4f347e54780cf391946fcd99e5b2e3fced2d2a
 data:data/create_engines/loot_table/advancement/chief_engineer.json	28b298041108ca73ffe6fa38b375092b40c92113

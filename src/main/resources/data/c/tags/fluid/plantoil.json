@@ -12,6 +12,14 @@
     {
       "id": "createdieselgenerators:flowing_plant_oil",
       "required": false
+    },
+    {
+      "id": "gtceu:seed_oil",
+      "required": false
+    },
+    {
+      "id": "gtceu:flowing_seed_oil",
+      "required": false
     }
   ]
 }

@@ -244,7 +244,7 @@ that changes how an existing engine behaves says so in its changelog. More on
 - [Design notes](https://github.com/R-unic/create-engines/blob/master/docs/DESIGN.md), how the simulation works
 ```
 
-## Changelog for 2.6.0
+## Changelog for 2.5.1
 
 - Visual, **the Cast Flywheel's rim has six sides** where it had eight: two flats and a corner each way, with a brass bolt in
   the middle of each side. Its four spokes, hub, mass, place on the crank line and outline are unchanged.
@@ -252,6 +252,10 @@ that changes how an existing engine behaves says so in its changelog. More on
   lubrication oil, which oils as well as engine oil (an oil exchange burns it off and makes no used oil), and an Oil Sump
   or a Radiator takes its cooling fluid, which cools as well as Engine Coolant. Before, both were refused. Packs can add
   other fluids to the new `create_engines:coolants` fluid tag.
+- New, **GregTech CEu Modern's fuels and lubricant are tagged**: its bio diesel as biodiesel, its seed oil as plant oil,
+  its cetane boosted diesel as diesel and its high octane gasoline as gasoline (all with the numbers of those fuels, no
+  bonus for the boosted ones), and its lubricant as full-strength oil. Its diesel, gasoline, ethanol, methanol and naphtha
+  are listed too. Crude and unrefined oils are not. Not yet tried with GregTech loaded.
 
 ## Changelog for 2.5.0
 

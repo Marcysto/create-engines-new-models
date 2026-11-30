@@ -539,11 +539,13 @@ public final class CELang {
 		raw("recipe.refining.catalyst", "1 per %1$s mB of feed");
 		raw("recipe.refining.catalyst.tooltip", "Catalyst: one is used up for every %1$s mB of feed");
 		// Names for the tags this mod defines, which recipe viewers show where a recipe accepts "any of these"
+		REGISTRATE.addRawLang("tag.fluid.c.biodiesel", "Biodiesel");
 		REGISTRATE.addRawLang("tag.fluid.c.diesel", "Diesel");
 		REGISTRATE.addRawLang("tag.fluid.c.ethanol", "Ethanol");
 		REGISTRATE.addRawLang("tag.fluid.c.gasoline", "Gasoline");
 		REGISTRATE.addRawLang("tag.fluid.c.kerosene", "Kerosene");
 		REGISTRATE.addRawLang("tag.fluid.c.methanol", "Methanol");
+		REGISTRATE.addRawLang("tag.fluid.c.naphtha", "Naphtha");
 		REGISTRATE.addRawLang("tag.fluid.c.plantoil", "Plant Oil");
 		REGISTRATE.addRawLang("tag.fluid.create_engines.coolants", "Coolants");
 		REGISTRATE.addRawLang("tag.fluid.create_engines.lubricants", "Lubricants");
