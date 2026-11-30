@@ -66,13 +66,17 @@ What is counted (`CompatScore`):
   expected to do together. It passes only if a run reported it passing and none reported it failing. A known gap counts
   as failed, and so does one seen only by hand. A check nobody can answer yet is `untested`: the badge says how many
   there are, and they count neither way.
-- Two checks for each run, whatever its size: that everything the run itself checks passes with the mod loaded (every
-  GameTest of the suite, or the whole client audit), and that its log has no error.
+- For each client audit, one check for every area its report counts (models, Ponder, sound, performance and so on): the
+  area passes when nothing in it failed, and one that only skipped is not counted.
+- For each GameTest server, one check that every GameTest of the suite passes with the mod loaded.
+- For each run of either kind, one check that its log has no error.
 - A row with several runs adds them up. The percentage is rounded down, so one failure never shows as 100%.
 - No percentage is shown when a run did not finish, or when the log does not show the mod at the version on the badge (or
-  Flywheel refused the setting that turns it off). The badge says which.
+  Flywheel refused the setting that turns it off, or an audit's report is missing or does not add up to what the run
+  counted). The badge says which.
 
-A score is only as wide as its list: a row with few checks (the badge shows how many) says little. A known gap's test
+A score is only as wide as its checks, and one over a handful swings wildly, so a row without a client audit counts at
+least eight (`CompatBadgeDocsTest`). A known gap's test
 passes while the gap is open, so the release gate stays green; when the gap closes the test fails until the list says so.
 Listing a new gap is the author's decision, never a way to quiet a failing check.
 
@@ -80,7 +84,8 @@ The mods' GameTest rows run by name (`./gradlew runGameTestServerCc`, and `Kubej
 `DieselGenerators`, `Factory`, made in [compat-rows.gradle](../gradle/compat-rows.gradle)). They are not part of
 `compatMatrix` or the release gate.
 
-CI runs on Linux with a virtual display, software rendering and no sound device. A check that fails only for that reason
+CI runs on Linux with a virtual display, software rendering and no sound device. It installs `libflite1`, without which
+the game's narrator logs an error in every client audit. A check that fails only because of how CI runs
 still counts against the score: the score is what that run measured, and the run's logs and report are kept with it. Rows
 that need a newer NeoForge than the build's are given it by their `gradle` entry.
 

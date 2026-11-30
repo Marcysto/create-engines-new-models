@@ -12,7 +12,7 @@ badges show what the latest CI run found.
 
 ## Create
 
-1 known gap.
+No known gap.
 
 | | Check | Why not |
 |---|---|---|
@@ -20,7 +20,7 @@ badges show what the latest CI run found.
 | ✅ | A Display Link reads a crankshaft, a sump, a battery and a transmission |  |
 | ✅ | Engineer's Goggles read the engine's blocks |  |
 | ✅ | A Threshold Switch reads how full an oil sump is |  |
-| ❌ | A Threshold Switch reads how full a battery is | the switch reads nothing from a battery, which only offers energy |
+| ✅ | A Threshold Switch reads how full a battery is |  |
 | ✅ | A Deployer fits a piston into a cylinder |  |
 | ✅ | A Schematicannon asks for the parts fitted in a block |  |
 | ✅ | A Schematicannon keeps a part's dial settings |  |
@@ -39,6 +39,7 @@ No known gap.
 | ✅ | An engine runs on its diesel |  |
 | ✅ | A spark engine runs on its gasoline |  |
 | ✅ | None of its recipes takes what one of this mod's takes |  |
+| ✅ | All of this mod's recipes load beside it |  |
 
 ## Create: The Factory Must Grow
 
@@ -91,6 +92,11 @@ No known gap.
 | | Check | Why not |
 |---|---|---|
 | ✅ | None of its recipes takes what one of this mod's takes |  |
+| ✅ | All of this mod's recipes load beside it |  |
+| ✅ | All of its recipes load beside this mod |  |
+| ✅ | None of its recipes makes an item or fluid of this mod's |  |
+| ✅ | It puts nothing of its own among the fuels, oils and coolants this mod's engines take |  |
+| ✅ | An engine runs on this mod's fuel beside it |  |
 
 ## CC: Tweaked
 

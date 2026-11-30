@@ -66,23 +66,24 @@ class CompatScoreTest {
 		return dir;
 	}
 
-	private Path audit(String folder, int passes, int failures, boolean completed, String... extra) throws IOException {
+	/** An audit that wrote its report as the game does: {@code passes} and {@code failures} spread over {@code areas}. */
+	private Path audit(String folder, int areas, int failures, boolean completed, String... extra) throws IOException {
+		SmokeReport report = new SmokeReport("client");
+		for (int i = 0; i < areas; i++)
+			for (int check = 0; check < 20; check++)
+				report.pass("area" + i, "check " + check);
+		for (int i = 0; i < failures; i++)
+			report.fail("area0", "thing " + i, "broken");
+		if (completed)
+			report.markCompleted();
+		return write(folder, report, extra);
+	}
+
+	private Path write(String folder, SmokeReport report, String... extra) throws IOException {
 		List<String> lines = start("Other Mod 1.2.3 (other)");
 		lines.addAll(List.of(extra));
 		Path dir = write(folder, lines);
-		Path report = dir.resolve("smoke/client");
-		Files.createDirectories(report);
-		Files.writeString(report.resolve("result.properties"), "run=client\ncompleted=" + completed + "\nfailures="
-			+ failures + "\nwarnings=0\npasses=" + passes + "\n");
-		StringBuilder text = new StringBuilder("SMOKE REPORT client\n\n");
-		if (failures > 0) {
-			text.append("FAIL:\n");
-			for (int i = 0; i < failures; i++)
-				text.append("  [model] thing ")
-					.append(i)
-					.append(" - broken\n");
-		}
-		Files.writeString(report.resolve("report.txt"), text.toString());
+		report.write(dir.resolve("smoke/client"));
 		return dir;
 	}
 
@@ -155,23 +156,58 @@ class CompatScoreTest {
 	}
 
 	@Test
-	void aCleanAuditIsTwoChecks() throws IOException {
-		assertEquals("100% (2/2)", CompatScore.score(row(client(audit("audit", 20, 0, true))))
+	void aCleanAuditCountsEachAreaAndTheLog() throws IOException {
+		assertEquals("100% (15/15)", CompatScore.score(row(client(audit("audit", 14, 0, true))))
 			.message());
 	}
 
 	@Test
-	void auditFailuresAndLogErrorsEachFailTheirCheck() throws IOException {
-		assertEquals("50.0% (1/2)", CompatScore.score(row(client(audit("failing", 17, 2, true))))
+	void auditFailuresCostTheirAreaAloneAndALogErrorItsOwnCheck() throws IOException {
+		// Two failures in one area are one failed check
+		assertEquals("93.3% (14/15)", CompatScore.score(row(client(audit("failing", 14, 2, true))))
 			.message());
-		assertEquals("0.0% (0/2)", CompatScore.score(row(client(audit("both", 17, 2, true, modError()))))
+		assertEquals("86.6% (13/15)", CompatScore.score(row(client(audit("both", 14, 2, true, modError()))))
 			.message());
+		assertEquals("93.3% (14/15)", CompatScore.score(row(client(audit("log", 14, 0, true, modError()))))
+			.message());
+	}
+
+	@Test
+	void anAreaThatOnlyWarnedPassedAndOneThatOnlySkippedIsNotCounted() throws IOException {
+		SmokeReport report = new SmokeReport("client");
+		report.pass("models", "a model");
+		report.skip("models", "a battery", "none near");
+		report.warn("perf", "frame time", "slow");
+		report.skip("sound", "a voice", "no device");
+		report.markCompleted();
+		assertEquals("100% (3/3)", CompatScore.score(row(client(write("mixed", report))))
+			.message());
+	}
+
+	@Test
+	void aReportThatIsMissingOrDoesNotAddUpGivesNoNumber() throws IOException {
+		Path missing = audit("no-report", 3, 0, true);
+		Files.delete(missing.resolve("smoke/client/report.txt"));
+		Path cut = audit("cut-table", 3, 0, true);
+		Path report = cut.resolve("smoke/client/report.txt");
+		Files.write(report, Files.readAllLines(report)
+			.stream()
+			.filter(line -> !line.startsWith("area2 "))
+			.toList());
+		SmokeReport nothing = new SmokeReport("client");
+		nothing.markCompleted();
+		Path empty = write("no-areas", nothing);
+		for (Path dir : List.of(missing, cut, empty)) {
+			var score = CompatScore.score(row(client(dir)));
+			assertEquals(CompatScore.UNREADABLE, score.message(), dir.toString());
+			assertEquals("red", score.color());
+		}
 	}
 
 	@Test
 	void severalRunsAddUp() throws IOException {
 		var score = CompatScore.score(row(server(gameTests("a", 9, 0)), client(audit("b", 8, 0, true))));
-		assertEquals("100% (4/4)", score.message());
+		assertEquals("100% (11/11)", score.message());
 	}
 
 	private static final List<String> LIST = List.of("[other] The Other Mod", "other.works | it works",
@@ -311,7 +347,7 @@ class CompatScoreTest {
 		CompatScore.main(new String[] {"--label", "Other \"1.2.3\"", "--out", out.toString(), "--gametest",
 			dir.toString(), "--audit", audit.toString(), "--allow", allow.toString(), "--load", "other=1.2.3",
 			"--forbid", "never printed", "--catalog", list.toString(), "--checks", "other"});
-		assertEquals("{\"schemaVersion\":1,\"label\":\"Other \\\"1.2.3\\\"\",\"message\":\"100% (5/5)\","
+		assertEquals("{\"schemaVersion\":1,\"label\":\"Other \\\"1.2.3\\\"\",\"message\":\"100% (7/7)\","
 			+ "\"color\":\"brightgreen\"}\n", Files.readString(out));
 	}
 

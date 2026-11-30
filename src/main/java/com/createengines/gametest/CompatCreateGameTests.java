@@ -131,6 +131,21 @@ public class CompatCreateGameTests {
 		threshold(helper, "create.threshold-battery");
 	}
 
+	@GameTest(template = "empty")
+	public static void aThresholdSwitchReadsTheWholeBankInPercent(GameTestHelper helper) {
+		helper.setBlock(AT, CEBlocks.BATTERY.getDefaultState());
+		helper.setBlock(AT.above(), CEBlocks.BATTERY.getDefaultState());
+		com.createengines.content.battery.BatteryBlockEntity battery = helper.getBlockEntity(AT);
+		helper.assertTrue(battery.getCurrentValue() == 0, "a flat bank reads " + battery.getCurrentValue());
+		battery.charge(battery.capacity() / 2);
+		helper.assertTrue(battery.getCurrentValue() == 25, "one half full of two reads " + battery.getCurrentValue());
+		helper.assertTrue(battery.getMinValue() == 0 && battery.getMaxValue() == 100, "the range is 0 to 100");
+		helper.assertTrue(battery.format(25)
+			.getString()
+			.equals("25%"), "the switch shows percent");
+		helper.succeed();
+	}
+
 	/** Sets a Threshold Switch against the block at {@link #AT} and asks whether it reads how full it is. */
 	private static void threshold(GameTestHelper helper, String id) {
 		BlockPos at = AT.east();
