@@ -106,6 +106,8 @@ configurations.create('tfmgRuntime')
 configurations.create('petrochemRuntime')
 // And the GameTest run with Create: Pocket Sized and what it requires loaded.
 configurations.create('pocketRuntime')
+// And the GameTest run with Create: Power Grid and the library it needs.
+configurations.create('powerGridRuntime')
 // And the GameTest run with Create Aeronautics and Sable loaded (engines on a moving structure).
 def sableJar = configurations.getByName('aeronauticsRuntime')
 tasks.register('extractSableCompanion', Copy) {
@@ -376,6 +378,14 @@ neoForge {
             systemProperty 'create_engines.requirePocket', 'true'
         }
 
+        // The GameTests with Create: Power Grid loaded, for PowerGridCompatGameTests (docs/COMPAT.md)
+        gameTestServerPowerGrid {
+            type = 'gameTestServer'
+            gameDirectory = file('run/gametest-powergrid')
+            systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
+            systemProperty 'create_engines.requirePowerGrid', 'true'
+        }
+
         // The GameTests with Create Aeronautics and Sable loaded, for the tests that need a moving structure
         gameTestServerSable {
             type = 'gameTestServer'
@@ -451,6 +461,8 @@ dependencies {
     pocketRuntime("maven.modrinth:pehkui:${pehkui_version}") { transitive = false }
     pocketRuntime("maven.modrinth:create-aeronautics:${pocket_aeronautics_version}") { transitive = false }
     pocketRuntime("maven.modrinth:sable:${sable_version}") { transitive = false }
+    powerGridRuntime("maven.modrinth:power-grid:${powergrid_version}") { transitive = false }
+    powerGridRuntime("maven.modrinth:architectury-api:${architectury_version}") { transitive = false }
     aeronauticsRuntime("maven.modrinth:create-aeronautics:${aeronautics_version}") { transitive = false }
     aeronauticsRuntime("maven.modrinth:sable:${sable_version}") { transitive = false }
     // Pollution of the Realms has no API: its classes are compiled against (never shipped) and only one bridge class names them
@@ -822,6 +834,38 @@ tasks.matching { it.name == 'runGameTestServerPocket' }.configureEach {
         modsDir.deleteDir()
         modsDir.mkdirs()
         pocketMods.files.each { jar -> new File(modsDir, jar.name).bytes = jar.bytes }
+    }
+}
+
+// The Power Grid GameTest row: same method again. Not part of compatMatrix or the gate (docs/COMPAT.md)
+def powerGridMods = configurations.getByName('powerGridRuntime').incoming.files
+def powerGridDir = file('run/gametest-powergrid')
+// This row alone also ignores Power Grid's note that it found no native solver: the shared list and its own, joined
+def powerGridAllowParts = [smokeAllowlist, file('src/smoke/log-allowlist-powergrid.txt')]
+def powerGridAllowlist = layout.buildDirectory.file('powergrid-log-allowlist.txt').get().asFile
+tasks.register('verifyGameTestsPowerGrid', JavaExec) {
+    group = 'verification'
+    description = 'Fails unless the last runGameTestServerPowerGrid passed every test and logged no errors.'
+    classpath = verifyOutput
+    mainClass = 'com.createengines.smoke.SmokeVerify'
+    args '--run', 'gametest', '--gametest', '--log', new File(powerGridDir, 'logs/latest.log').path, '--allow', powerGridAllowlist.path
+    dependsOn 'classes'
+    doFirst {
+        powerGridAllowlist.parentFile.mkdirs()
+        powerGridAllowlist.text = powerGridAllowParts.collect { it.getText('UTF-8') }.join(System.lineSeparator())
+    }
+}
+tasks.matching { it.name == 'runGameTestServerPowerGrid' }.configureEach {
+    timeout = java.time.Duration.ofMinutes(20)
+    finalizedBy 'verifyGameTestsPowerGrid'
+    doFirst {
+        new File(powerGridDir, 'smoke').deleteDir()
+        new File(powerGridDir, 'crash-reports').deleteDir()
+        new File(powerGridDir, 'logs/latest.log').delete()
+        def modsDir = new File(powerGridDir, 'mods')
+        modsDir.deleteDir()
+        modsDir.mkdirs()
+        powerGridMods.files.each { jar -> new File(modsDir, jar.name).bytes = jar.bytes }
     }
 }
 

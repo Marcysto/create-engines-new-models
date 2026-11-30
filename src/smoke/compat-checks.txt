@@ -131,6 +131,15 @@ pocket.running-moved | An engine pocketed while running and set down on another 
 pocket.tiny-stays | An engine shrunk to the smallest size and left to gravity stays on the ground | known: it fell below the world in 6 of 6 tries (rows of plain shafts in 3 of 6)
 pocket.restart | A pocketed engine survives a server restart | untested: not tried
 
+[powergrid] Create: Power Grid
+powergrid.alternator | Its FE Inverter takes the Forge Energy an Alternator makes
+powergrid.charges-battery | Its Device Connector charges this mod's battery
+powergrid.no-gain | Energy taken round its circuit never comes out larger than it went in
+powergrid.no-loop | A battery its Alternator is charging takes nothing back from the circuit
+powergrid.our-recipes | All of this mod's recipes load beside it
+powergrid.its-recipes | All of its recipes load beside this mod
+powergrid.makes-ours | None of its recipes makes this mod's things
+
 [iris] Iris
 iris.shaders | Engines draw correctly under a shader pack | untested: no run loads a shader pack
 

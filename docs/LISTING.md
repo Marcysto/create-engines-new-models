@@ -205,6 +205,7 @@ covers only what its checks try, not every way of playing the two together.
 | Create: The Factory Must Grow | [![TFMG 1.3.3a](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FR-unic%2Fcreate-engines%2Fbadges%2Fcompat%2Ftfmg-1.3.3a.json)](https://github.com/R-unic/create-engines/blob/badges/compat/tfmg-1.3.3a.md) |
 | Create: Petrochem | [![Petrochem 1.3.3](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FR-unic%2Fcreate-engines%2Fbadges%2Fcompat%2Fpetrochem-1.3.3.json)](https://github.com/R-unic/create-engines/blob/badges/compat/petrochem-1.3.3.md) |
 | Create: Pocket Sized | [![Pocket Sized 0.32.0](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FR-unic%2Fcreate-engines%2Fbadges%2Fcompat%2Fpocket-0.32.0.json)](https://github.com/R-unic/create-engines/blob/badges/compat/pocket-0.32.0.md) |
+| Create: Power Grid | [![Power Grid 0.6.2](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FR-unic%2Fcreate-engines%2Fbadges%2Fcompat%2Fpowergrid-0.6.2.json)](https://github.com/R-unic/create-engines/blob/badges/compat/powergrid-0.6.2.md) |
 | Create Crafts & Additions | [![Crafts & Additions 1.6.0](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FR-unic%2Fcreate-engines%2Fbadges%2Fcompat%2Fcreateaddition-1.6.0.json)](https://github.com/R-unic/create-engines/blob/badges/compat/createaddition-1.6.0.md) |
 | Create: Diesel Generators | [![Diesel Generators 1.3.16](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FR-unic%2Fcreate-engines%2Fbadges%2Fcompat%2Fcreatedieselgenerators-1.3.16.json)](https://github.com/R-unic/create-engines/blob/badges/compat/createdieselgenerators-1.3.16.md) |
 | Create Ultimate Factory | [![Ultimate Factory 2.2.4](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FR-unic%2Fcreate-engines%2Fbadges%2Fcompat%2Ffactory-2.2.4.json)](https://github.com/R-unic/create-engines/blob/badges/compat/factory-2.2.4.md) |
@@ -258,7 +259,6 @@ that changes how an existing engine behaves says so in its changelog. More on
   are listed too. Crude and unrefined oils are not. Not yet tried with GregTech loaded.
 - New, **Create Crafts & Additions' bioethanol burns as ethanol**, with ethanol's numbers. Before, it was refused. The
   mod's other fuel tag, `c:biofuel`, is still not read.
-
 - Fix, **an engine in the dry hull of a Sable structure runs under water**: where another mod registers a space inside a
   moving structure with Sable as dry, the sea outside the hull no longer submerges the engine in it or floods an intake or
   exhaust that opens into it. An opening outside the hull, and a space that has flooded, count as before.
@@ -269,6 +269,8 @@ that changes how an existing engine behaves says so in its changelog. More on
   cold pays a boosted engine only if its injector has fuel to spare. On a fixed fuel shot the mixture moves instead: an
   engine tuned lean in a temperate biome gets leaner in the cold and loses power. Cold air never stops a diesel lighting.
   Goggles show the intake air while it is on.
+- Tested, **Create: Power Grid 0.6.2** (with Architectury API 13.0.8): the Alternator feeds its FE Inverter, its Device
+  Connector charges a Battery, and no energy is gained going round. Not tried in a world.
 
 ## Changelog for 2.5.0
 

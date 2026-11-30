@@ -89,6 +89,14 @@
       "runs": [{"task": "runGameTestServerPocket", "dir": "run/gametest-pocket"}]
     },
     {
+      "id": "powergrid-0.6.2",
+      "label": "Power Grid 0.6.2",
+      "checks": ["powergrid"],
+      "loads": {"powergrid": "0.6.2"},
+      "allow": ["src/smoke/log-allowlist-powergrid.txt"],
+      "runs": [{"task": "runGameTestServerPowerGrid", "dir": "run/gametest-powergrid"}]
+    },
+    {
       "id": "createaddition-1.6.0",
       "label": "Crafts & Additions 1.6.0",
       "checks": ["createaddition"],

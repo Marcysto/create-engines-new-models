@@ -38,7 +38,7 @@ FAQ:
 
 *Aeronautics?* Yes, with thin air up high. Still early.
 
-*Power Grid / FE?* Batteries and the Alternator use Forge Energy. Power Grid itself is untested.
+*Power Grid / FE?* Batteries and the Alternator use Forge Energy. Tested with Create: Power Grid 0.6.2: the Alternator feeds its FE Inverter, and its Device Connector charges a Battery (see [COMPAT.md](COMPAT.md)).
 
 *1.20.1 / Bedrock?* NeoForge 1.21.1 and Java only, for now.
 
@@ -78,7 +78,7 @@ FAQ:
 
 **Aeronautics?** Yes, with thin air up high. Still early.
 
-**Power Grid / FE?** Batteries and the Alternator use Forge Energy. Power Grid itself is untested.
+**Power Grid / FE?** Batteries and the Alternator use Forge Energy. Tested with Create: Power Grid 0.6.2: the Alternator feeds its FE Inverter, and its Device Connector charges a Battery (see [COMPAT.md](COMPAT.md)).
 
 **1.20.1 / Bedrock?** NeoForge 1.21.1 and Java only, for now.
 
@@ -106,7 +106,6 @@ So the comment can be checked against the code when something changes:
   [COMPAT-CHECKS.md](COMPAT-CHECKS.md).
 - Create's speed limit: "Recommended: raise Create's RPM limit" in [LISTING.md](LISTING.md), and
   [CONFIG.md](CONFIG.md).
-- Forge Energy on batteries and the Alternator, and Power Grid untested: [COMPAT.md](COMPAT.md), with the Power Grid row
-  planned in [ROADMAP-3.0.md](ROADMAP-3.0.md) under 2.6.
+- Forge Energy on batteries and the Alternator, and what has been run with Power Grid: its row in [COMPAT.md](COMPAT.md).
 - The wear mode being off by default: `wearMode` in [CONFIG.md](CONFIG.md).
 - How AI is used: [AI.md](AI.md), the page the trailer descriptions already link to.

@@ -148,6 +148,17 @@ public final class CompatInterferenceGameTests {
 	}
 
 	@GameTest(template = "empty")
+	public static void compatCheckPowerGridRecipes(GameTestHelper helper) {
+		if (CompatChecks.absent(helper, "powergrid"))
+			return;
+		var results = new java.util.LinkedHashMap<String, String>();
+		results.put("powergrid.our-recipes", unloaded(helper, CreateEngines.MOD_ID));
+		results.put("powergrid.its-recipes", unloaded(helper, "powergrid"));
+		results.put("powergrid.makes-ours", makesOurs(helper.getLevel(), "powergrid"));
+		CompatChecks.settleAll(helper, results);
+	}
+
+	@GameTest(template = "empty")
 	public static void compatCheckDieselGeneratorsOurRecipes(GameTestHelper helper) {
 		if (!CompatChecks.absent(helper, "createdieselgenerators"))
 			CompatChecks.check(helper, "createdieselgenerators.our-recipes",
