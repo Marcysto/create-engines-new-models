@@ -47,7 +47,8 @@ jobs:
       - name: Install a virtual display
         run: |
           sudo apt-get update
-          sudo apt-get install -y xvfb libgl1-mesa-dri
+          # libflite1: the game's narrator logs an error without it, which would fail every client audit's log check
+          sudo apt-get install -y xvfb libgl1-mesa-dri libflite1
       - name: Run the row and score it
         env:
           ALSOFT_DRIVERS: 'null'

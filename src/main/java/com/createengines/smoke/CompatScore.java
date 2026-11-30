@@ -17,8 +17,9 @@ import java.util.regex.Pattern;
  * and the mod page show: the share of that row's checks that passed with the other mod loaded. It writes the JSON a
  * shields.io endpoint badge reads. CI runs it after each row (scripts/compat-row.sh).
  *
- * <p>The checks are the row's mods' own, from {@link CompatCatalog}, plus two for each run: that everything the run itself
- * checks passes with the mod loaded (every GameTest, or the whole client audit), and that its log has no error. A listed
+ * <p>The checks are the row's mods' own, from {@link CompatCatalog}, plus each run's: that its log has no error, and for a
+ * GameTest server that every GameTest passes, or for a client audit one check for each area its report counts (models,
+ * Ponder, sound and so on), so one failure in an audit costs that area alone. A listed
  * check with no result counts as failed, and so does a gap known only by hand; an untested one is counted apart. A
  * percentage is only given when every run finished and the log shows the named mods, at the named versions, were really
  * loaded: otherwise the badge says what went wrong. It is rounded down, so a single failure never reads as 100%.
@@ -82,12 +83,15 @@ public final class CompatScore {
 	}
 
 	static final String DID_NOT_FINISH = "did not finish";
+	static final String UNREADABLE = "report unreadable";
 	/** Where a run's game folder holds its compatibility check results (the GameTests' CompatChecks writes them). */
 	static final String RESULTS = "smoke/compat-checks.tsv";
 
 	private static final Pattern TESTS_COMPLETE = Pattern.compile("=+ (\\d+) GAME TESTS COMPLETE");
 	private static final Pattern ALL_PASSED = Pattern.compile("All \\d+ required tests passed");
 	private static final Pattern TESTS_FAILED = Pattern.compile("(\\d+) (required|optional) tests failed");
+	/** One line of a report's table: area, then how many checks passed, warned, failed and were skipped. */
+	private static final Pattern AREA = Pattern.compile("^(\\S+)\\s+(\\d+)\\s+(\\d+)\\s+(\\d+)\\s+(\\d+)\\s*$");
 	private static final Pattern MOD_ENTRY = Pattern.compile("^\\s+\\S.*\\s(\\S+) \\(([a-z0-9_.-]+)\\)\\s*$");
 
 	private CompatScore() {
@@ -212,13 +216,43 @@ public final class CompatScore {
 		}
 		if (!Boolean.parseBoolean(properties.getProperty("completed", "false")))
 			return Score.failed(DID_NOT_FINISH);
-		SmokeReport report = SmokeVerify.verify("compat", dir, null, null, false);
-		return both(report.count(SmokeReport.Status.FAIL) == 0, clean(row, lines));
+		Path report = dir.resolve("report.txt");
+		if (!Files.exists(report))
+			return Score.failed(UNREADABLE);
+		int areas = 0;
+		int passedAreas = 0;
+		long passes = 0;
+		long failures = 0;
+		for (String line : read(report)) {
+			Matcher area = AREA.matcher(line);
+			if (!area.matches() || area.group(1)
+				.equals("TOTAL"))
+				continue;
+			long passed = Long.parseLong(area.group(2));
+			long warned = Long.parseLong(area.group(3));
+			long failed = Long.parseLong(area.group(4));
+			passes += passed;
+			failures += failed;
+			// An area that only skipped proves nothing either way
+			if (passed + warned + failed == 0)
+				continue;
+			areas++;
+			if (failed == 0)
+				passedAreas++;
+		}
+		// A table that does not add up to what the run counted has been cut short or garbled
+		if (areas == 0 || passes != count(properties, "passes") || failures != count(properties, "failures"))
+			return Score.failed(UNREADABLE);
+		return withLog(passedAreas, areas, clean(row, lines));
 	}
 
-	/** A run's two checks: that all it checks itself passed, and that its log has no error. */
-	private static Score both(boolean allPassed, boolean cleanLog) {
-		return new Score((allPassed ? 1 : 0) + (cleanLog ? 1 : 0), 2);
+	private static long count(Properties properties, String name) {
+		return Long.parseLong(properties.getProperty(name, "-1"));
+	}
+
+	/** A run's own checks, and the one every run has: that its log has no error. */
+	private static Score withLog(int passed, int total, boolean cleanLog) {
+		return new Score(passed + (cleanLog ? 1 : 0), total + 1);
 	}
 
 	private static boolean clean(Row row, List<String> lines) throws IOException {
@@ -250,7 +284,7 @@ public final class CompatScore {
 		List<String> others = lines.stream()
 			.filter(line -> !line.contains(".LogTestReporter/]"))
 			.toList();
-		return both(failed == 0, clean(row, others));
+		return withLog(failed == 0 ? 1 : 0, 1, clean(row, others));
 	}
 
 	/** Why this run does not prove what the badge's label says, or null when it does. */

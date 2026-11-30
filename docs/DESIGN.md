@@ -1267,6 +1267,8 @@ The author's roadmap item "Battery depth": five additions to the battery, all fo
   alternator makes in the ticks its shaft is not overstressed, and the engine would never start. `electrical.crankingDraw` turns it off.
 - **Comparator.** `getAnalogOutputSignal` on every battery reads its whole bank, 0 only when empty and 15 only when full. The battery
   tells its comparators when the reading changes (checked every half second). Output only: no redstone input.
+- **Threshold Switch.** Create's switch reads the same bank, 0 to 100 percent (`ThresholdSwitchObservable`). Its untouched
+  settings (on at 128) are above that range, so a switch already beside a battery stays off until it is set.
 - **Gauge.** The goggles show the bank's charge and size, the rate it is gaining or losing and the time that gives, and the cold.
   On the block, four lamps on each face of the lid light by the battery's own charge (`BatteryBlock.CHARGE`, 0 to 4, set by the block
   entity with a small hysteresis so a boundary does not flicker; the block is the same block, so nothing about its ID or saved data

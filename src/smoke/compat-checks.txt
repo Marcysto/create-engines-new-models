@@ -9,7 +9,7 @@ create.pipes | Create's pipes and pumps connect to a head and a sump on every fa
 create.display-link | A Display Link reads a crankshaft, a sump, a battery and a transmission
 create.goggles | Engineer's Goggles read the engine's blocks
 create.threshold-sump | A Threshold Switch reads how full an oil sump is
-create.threshold-battery | A Threshold Switch reads how full a battery is | gap: the switch reads nothing from a battery, which only offers energy
+create.threshold-battery | A Threshold Switch reads how full a battery is
 create.deployer | A Deployer fits a piston into a cylinder
 create.schematic-parts | A Schematicannon asks for the parts fitted in a block
 create.schematic-settings | A Schematicannon keeps a part's dial settings
@@ -23,6 +23,7 @@ createdieselgenerators.takes-ours | This mod's diesel, gasoline, ethanol and pla
 createdieselgenerators.runs-diesel | An engine runs on its diesel
 createdieselgenerators.runs-gasoline | A spark engine runs on its gasoline
 createdieselgenerators.recipes | None of its recipes takes what one of this mod's takes
+createdieselgenerators.our-recipes | All of this mod's recipes load beside it
 
 [tfmg] Create: The Factory Must Grow
 tfmg.fuels | Its diesel, gasoline, kerosene and naphtha burn here, and its other oils do not
@@ -55,6 +56,11 @@ createaddition.recipes | None of its recipes takes what one of this mod's takes
 
 [create_ultimate_factory] Create Ultimate Factory
 create_ultimate_factory.recipes | None of its recipes takes what one of this mod's takes
+create_ultimate_factory.our-recipes | All of this mod's recipes load beside it
+create_ultimate_factory.its-recipes | All of its recipes load beside this mod
+create_ultimate_factory.makes-ours | None of its recipes makes an item or fluid of this mod's
+create_ultimate_factory.fuel-tags | It puts nothing of its own among the fuels, oils and coolants this mod's engines take
+create_ultimate_factory.runs | An engine runs on this mod's fuel beside it
 
 [computercraft] CC: Tweaked
 computercraft.engine | A computer's program reads a running engine

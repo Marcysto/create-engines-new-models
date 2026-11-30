@@ -34,6 +34,9 @@ class CompatBadgeDocsTest {
 	private static final String BADGE = "https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com"
 		+ "%2FR-unic%2Fcreate-engines%2Fbadges%2Fcompat%2F";
 
+	/** The fewest checks a row without a client audit may count. */
+	private static final int FEWEST_CHECKS = 8;
+
 	private static String read(String file) throws IOException {
 		return Files.readString(Path.of(file), StandardCharsets.UTF_8)
 			.replace("\r\n", "\n");
@@ -130,6 +133,39 @@ class CompatBadgeDocsTest {
 			.filter(mod -> !counted.contains(mod))
 			.toList();
 		assertEquals(List.of(), unused, "listed checks that count in no row's score");
+	}
+
+	/**
+	 * A score over a handful of checks swings wildly: one failure in two reads as half broken. A client audit brings a check
+	 * for every area it reports, so only a row without one needs its checks counted here.
+	 */
+	@Test
+	void everyRowCountsEnoughChecksForAFairScore() throws IOException {
+		CompatCatalog catalog = CompatCatalog.read(Path.of("src/smoke/compat-checks.txt"));
+		List<String> thin = new ArrayList<>();
+		for (JsonObject row : rows()) {
+			long checks = 0;
+			boolean audit = false;
+			for (JsonElement run : row.getAsJsonArray("runs")) {
+				boolean client = run.getAsJsonObject()
+					.get("task")
+					.getAsString()
+					.startsWith("runSmokeAudit");
+				audit |= client;
+				// A GameTest server counts its suite and its log
+				checks += client ? 0 : 2;
+			}
+			if (row.has("checks"))
+				for (JsonElement mod : row.getAsJsonArray("checks"))
+					checks += catalog.of(mod.getAsString())
+						.stream()
+						.filter(check -> check.kind() != CompatCatalog.Kind.UNTESTED)
+						.count();
+			if (!audit && checks < FEWEST_CHECKS)
+				thin.add(row.get("id")
+					.getAsString() + " counts " + checks);
+		}
+		assertEquals(List.of(), thin, "rows with fewer than " + FEWEST_CHECKS + " checks");
 	}
 
 	private static void showsEveryBadgeOnce(String where, String text) throws IOException {

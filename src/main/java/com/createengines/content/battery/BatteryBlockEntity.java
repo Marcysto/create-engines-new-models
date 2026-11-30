@@ -17,6 +17,7 @@ import com.createengines.content.GoggleLines;
 import com.createengines.registry.CELang;
 import com.simibubi.create.api.equipment.goggles.IHaveGoggleInformation;
 import com.simibubi.create.content.processing.burner.BlazeBurnerBlock;
+import com.simibubi.create.content.redstone.thresholdSwitch.ThresholdSwitchObservable;
 import com.simibubi.create.foundation.blockEntity.SmartBlockEntity;
 import com.simibubi.create.foundation.blockEntity.behaviour.BlockEntityBehaviour;
 
@@ -28,6 +29,7 @@ import net.minecraft.core.QuartPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.NbtUtils;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
@@ -41,7 +43,8 @@ import net.minecraft.world.level.block.state.BlockState;
  * deliver all it holds ({@link BatteryChemistry}); the charge is still there, and warming it gives it back. What the goggles
  * and the lamp strip show is the charge held; what an engine can draw is the deliverable part of it.
  */
-public class BatteryBlockEntity extends SmartBlockEntity implements IHaveGoggleInformation, EngineMember {
+public class BatteryBlockEntity extends SmartBlockEntity implements IHaveGoggleInformation, EngineMember,
+	ThresholdSwitchObservable {
 
 	public static final float CAPACITY = BatteryChemistry.CAPACITY;
 	private static final int SYNC_INTERVAL = 10;
@@ -299,6 +302,29 @@ public class BatteryBlockEntity extends SmartBlockEntity implements IHaveGoggleI
 		List<BatteryBlockEntity> bank = bank();
 		float capacity = BatteryBank.capacity(bank);
 		return BatteryChemistry.signal(capacity <= 0 ? 0 : BatteryBank.charge(bank) / capacity);
+	}
+
+	/** A Threshold Switch reads the charge of the whole bank, in percent, as the goggles show it. */
+	@Override
+	public int getCurrentValue() {
+		List<BatteryBlockEntity> bank = bank();
+		float capacity = BatteryBank.capacity(bank);
+		return capacity <= 0 ? 0 : Math.round(BatteryBank.charge(bank) / capacity * 100);
+	}
+
+	@Override
+	public int getMinValue() {
+		return 0;
+	}
+
+	@Override
+	public int getMaxValue() {
+		return 100;
+	}
+
+	@Override
+	public MutableComponent format(int value) {
+		return Component.literal(value + "%");
 	}
 
 	public void attachToEngine(BlockPos primary) {

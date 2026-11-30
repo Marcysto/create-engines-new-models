@@ -21,8 +21,9 @@
     ./scripts/smoke-mutations.ps1 -Copy <copy> -Set crash     # a missing particle sprite crashes the game; the cause must survive
   Read the output of each: every line starting EXPECT must appear among the failures. Re-run robocopy to undo.
 
-  Last verified 2026-11-29 (the 2.5.0 gate): all caught, the server set's other breaks in a run without its slow tick. The slow-tick break of the server set can hold the run past the task's 20-minute limit; copy
-  EngineController.java back and run the set again to see the others. If one stops being caught, a check has been weakened; fix the check, not this list.
+  Last verified 2026-11-29: every set at the 2.5.0 gate, and the server set again in one run once its slow tick was limited
+  to the first 20,000 engine ticks (all nine EXPECT lines, 13.5 minutes from a fresh copy; unlimited, it passed the task's
+  20-minute limit). If one stops being caught, a check has been weakened; fix the check, not this list.
 #>
 param(
     [Parameter(Mandatory = $true)][string]$Copy,
@@ -53,7 +54,9 @@ switch ($Set) {
         $expect += 'EXPECT [lifecycle] battery [] - IllegalStateException: mutation: hostile data'
         Edit-File "$d\src\main\resources\data\create_engines\recipe\mixing\biodiesel.json" '"item": "minecraft:bone_meal"' '"tag": "create_engines:nothing_here"'
         $expect += 'EXPECT [data] recipe mixing/biodiesel has no empty ingredient'
-        Edit-File "$d\src\main\java\com\createengines\engine\EngineController.java" "public void tick() {`n`t`tLevel level = primary.getLevel();" "public void tick() {`n`t`tlong mutationEnd = System.nanoTime() + 700_000L; while (System.nanoTime() < mutationEnd) { }`n`t`tLevel level = primary.getLevel();"
+        # Only the first 20,000 engine ticks are slow (about 14 s in all). The 16-engine budget runs in the first test batch and
+        # needs 14,400; slowing every engine of every later test held the run past the task's 20-minute limit.
+        Edit-File "$d\src\main\java\com\createengines\engine\EngineController.java" "public void tick() {`n`t`tLevel level = primary.getLevel();" "private static int mutationSlowed;`n`tpublic void tick() {`n`t`tif (mutationSlowed < 20_000) { mutationSlowed++; long mutationEnd = System.nanoTime() + 700_000L; while (System.nanoTime() < mutationEnd) { } }`n`t`tLevel level = primary.getLevel();"
         $expect += 'EXPECT [perf] 16 engines cost under 2 ms a tick'
         Edit-File "$d\src\main\java\com\createengines\content\battery\BatteryBlockEntity.java" 'float read = tag.getFloat("Charge");' 'if (Float.isNaN(tag.getFloat("Charge"))) throw new IllegalStateException("mutation: bad number"); float read = tag.getFloat("Charge");'
         $expect += 'EXPECT [hostile] battery state 0 NOT_A_NUMBER - IllegalStateException: mutation: bad number'
