@@ -38,7 +38,7 @@ question, not an obstacle ([CLAUDE.md](../CLAUDE.md)).
 | 2.3 | Wear and Tear | **The opt-in wear mode and nothing else** (author, 2026-11-24): pistons, rods, gaskets (stock and three tiers), rotary apex seals and batteries wear, precision parts wear slower, a rod can be thrown (a flag, a misfire, a broken head, with spectacle) and a gasket can blow, light wear is repaired by an automatable, durable Service Kit and the rest by replacing the part, worn parts keep their wear as items, and the Black Box and Display Link report each part and a total; off by default, nothing runs with it off, and gaskets and seals are not required with it off | Medium to large |
 | 2.4 | Running Hot | **Temperature in degrees, overheating you can reach** (a soft power loss in both modes, an exception the author approved on 2026-11-25), heat that follows work, **the Radiator** (closed loop, sheds more with a fan or on a moving contraption), and **the wear overhaul, part 2** (heat drives wear and failures, rod wear from load, plug and turbo wear wired, gasket recipes) (author, 2026-11-25), **a full sound rework** (each engine's note built from its banks, exhausts, cylinder size, cam and fuel instead of one shared firing sound; client-side only, and bearable with many engines running in a build) (author, 2026-11-25), and **splitting the giant source files**, with no behaviour change (author, 2026-11-26) | Large |
 | 2.5 | Open Garage (was 2.4 until 2026-11-25) | Reach: a new API minor (**fuel supply, a shared combustion model and animation for addon engines**, author, 2026-11-26), energy and probe mods, the next Create, a second example addon; **Create: Petrochem and Create: Pocket Sized support** (author, 2026-11-27; planned); **piston rings**, **polluted intake air**, **high- and low-compression piston variants**, **rotor variants (a precision rotor among them) with an exhaust niche**, (author, 2026-11-23), a **W layout for the Bank Builder** (author, 2026-11-24), **light, standard and heavy-duty crank types** (author, 2026-11-27; proposed), then **look, sound and performance** only where the 2.0.x pass found something (all of it was 2.3 until the author moved it, 2026-11-24; its sound went to 2.4's sound rework, 2026-11-25); **displacement noise in the engine note** (author, 2026-11-27; a first version is in); **a texture rework, with some new models, so the mod looks like part of Create** (author, 2026-11-25, from player complaints; moved from 2.4 on 2026-11-26); **Doppler on moving engines** and **a very subtle close-range rumble** (author, 2026-11-29; built, not heard or seen in game) | Medium to large |
-| 2.6 | Nitrous | **Nitrous oxide**: a liquid, a vaporiser and a gas in the intake manifolds (author, 2026-11-23; moved from 2.5 on 2026-11-28); a **compression brake** that lets an engine hold a network back, and **intake air from the biome** as an option, off by default (author, 2026-11-29); a **Create: Power Grid test row** (author, 2026-11-29); **engines in the dry hulls of Create: Atmospherics** (author, 2026-11-29) (biome air, Power Grid and the dry hulls moved to 2.5.1 and built, author, 2026-11-30); **the baseline translations** (author, 2026-11-29); a **Variable Governor** that redstone moves between a low and a high idle (author, 2026-11-30); nothing else built | Medium to large |
+| 2.6 | Nitrous | **Nitrous oxide**: a liquid, a vaporiser and a gas in the intake manifolds (author, 2026-11-23; moved from 2.5 on 2026-11-28); a **compression brake** that lets an engine hold a network back, and **intake air from the biome** as an option, off by default (author, 2026-11-29); a **Create: Power Grid test row** (author, 2026-11-29); **engines in the dry hulls of Create: Atmospherics** (author, 2026-11-29) (biome air, Power Grid and the dry hulls moved to 2.5.1 and built, author, 2026-11-30); **the baseline translations** (author, 2026-11-29); a **Variable Governor** that redstone moves between a low and a high idle (author, 2026-11-30); **a throttle that takes hold sooner** (author, 2026-11-30); nothing else built | Medium to large |
 | 2.7 | Many Tongues (working title) | **A translation harness** that translates all new and changed text by machine (author, 2026-11-29; placed here rather than in 3.0 by choice, as the author left it open); nothing built | Small to medium |
 | 3.0 | Clean Slate | The second breaking cleanup: drop 1.x migrations, regenerate baselines, API 2.0 | Large |
 
@@ -2089,6 +2089,41 @@ governor moves the rack (a spark engine's throttle) to hold it under load. Nothi
 **For the author to decide** (suggestions, none approved): the name (Variable Governor); the recipe (Governor and a precision
 mechanism); the default range (60 to 160 RPM, not measured); droop, the sag under load of a real tractor governor (leave it
 out and hold speed as the Governor does).
+
+### Throttle response: how soon it kicks in (author, 2026-11-30; planned)
+
+The author's report: turning rev response up changes how fast the engine climbs, not how soon the throttle takes hold. The
+same must hold for the Variable Governor once fixed. `crankshaft.revResponse` only divides the inertia, so it cannot touch the
+delays around it. Read from the code on 2026-11-30, **not yet measured**:
+
+| Step | Delay now |
+| --- | --- |
+| Throttle Body and governor signal read | Every tick |
+| Cam line signal (the fuel rack) read | Every 10 ticks: up to 0.5 s |
+| The next intake stroke and injection | Up to about one cycle (120 / engine RPM seconds). The engine itself |
+| Reported speed (`MeanSpeed`) | The mean updates when a cycle ends, then ramps over another cycle: up to about 2 cycles |
+| Publishing to the shaft | A change of 4% or more, at most every 10 ticks |
+
+A cycle is 1 s at 120 engine RPM, so at low speed the reported speed is likely the largest part. Shaft machines, the drawn
+crank and the engine note follow the published speed.
+
+1. **Measure first.** Ticks from a signal change to the first published change and to 90% of the new speed: diesel rack, spark
+   Throttle Body, Governor, at low and high engine RPM, at rev response 1 and 3. Fix only what the figures show.
+2. **Read the cam line every tick**, as the throttle and governor are, without adding garbage on the tick path.
+3. **Report a sliding one-cycle mean**, updated every tick, instead of waiting for the cycle to end and then ramping. It stays
+   a whole cycle, so ripple still cancels, and it lags about half a cycle.
+4. **Leave alone** the combustion delay, and the 10-tick publish floor (Create breaks a source that changes faster). The
+   open "Speed publishing" idea of a wider deadband on large networks would slow response, so settle the two together.
+5. **The Governor and Variable Governor** need nothing of their own: both gain from steps 3 and 4. Their smoothing is on the
+   measured speed, not on the speed asked. A ramp against stalls (see the Variable Governor) applies to falling speed only.
+
+**Compatibility, for the author to decide.** Steps 2 and 3 change when existing builds react. Suggested: apply them only where
+`revResponse` is above 1, so there is no new dial and the default runs exactly as now; worlds that already raised it would
+change, which is a release exception. The alternative is to apply them to everyone, as a named exception.
+
+**Tests:** a unit test that the sliding mean is steady on a rippling crank and lags no more than a cycle; GameTests holding the
+measured tick counts for the rack, throttle and both governors; at rev response 1 the behaviour guards and the current timing
+stay as they are; the server budget test still passes; `pitest` re-run.
 
 ### Intake air from the biome and dimension (author, 2026-11-29; proposed; an option, off by default in 2.x)
 
