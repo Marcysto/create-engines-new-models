@@ -2109,22 +2109,28 @@ A cycle is 1 s at 120 engine RPM, so at low speed the reported speed is likely t
 crank and the engine note follow the published speed.
 
 1. **Measure first.** Ticks from a signal change to the first published change and to 90% of the new speed: diesel rack, spark
-   Throttle Body, Governor, at low and high engine RPM, at rev response 1 and 3. Fix only what the figures show.
+   Throttle Body, Governor, at low and high engine RPM, at rev response 1 and 3. Fix what the figures show, and report what delay is left.
 2. **Read the cam line every tick**, as the throttle and governor are, without adding garbage on the tick path.
 3. **Report a sliding one-cycle mean**, updated every tick, instead of waiting for the cycle to end and then ramping. It stays
    a whole cycle, so ripple still cancels, and it lags about half a cycle.
-4. **Leave alone** the combustion delay, and the 10-tick publish floor (Create breaks a source that changes faster). The
-   open "Speed publishing" idea of a wider deadband on large networks would slow response, so settle the two together.
-5. **The Governor and Variable Governor** need nothing of their own: both gain from steps 3 and 4. Their smoothing is on the
-   measured speed, not on the speed asked. A ramp against stalls (see the Variable Governor) applies to falling speed only.
+4. **Quicker steps on the shaft after a throttle change.** The 10-tick publish floor makes machines, the drawn crank and the
+   note climb in half-second steps. Check in Create's code how often a source may change speed before it breaks, and whether
+   a short burst of faster publishes after a throttle change stays safely inside that. If it does not, the floor stays. Each
+   publish costs a full propagation (see "Speed publishing"), so the server budget test decides how many.
+5. **Heard at once.** The summary the sound reads is synced every 10 ticks. Send a throttle change to listening clients on the
+   tick it happens, rate limited, so the intake and the note's load answer before the crank has sped up.
+6. **Leave alone** the combustion delay, which is the engine itself. The open "Speed publishing" idea of a wider deadband on
+   large networks would slow response, so settle the two together.
+7. **The Governor and Variable Governor** gain from steps 3 to 5. Their smoothing is on the measured speed, not on the speed
+   asked. A ramp against stalls (see the Variable Governor) applies to falling speed only.
 
-**Compatibility, for the author to decide.** Steps 2 and 3 change when existing builds react. Suggested: apply them only where
-`revResponse` is above 1, so there is no new dial and the default runs exactly as now; worlds that already raised it would
-change, which is a release exception. The alternative is to apply them to everyone, as a named exception.
+**For everyone (the author, 2026-11-30):** the aim is a throttle that takes hold at once, "like an F1 car", not faster
+climbing. It applies to every engine, existing builds included, with no setting and nothing tied to `revResponse`. It changes
+when existing builds react, so it is an exception for the 2.6.0 record, approved by the author on 2026-11-30. Torque,
+capacity and steady speed do not change, and that approval covers no moved figure in the behaviour guards.
 
 **Tests:** a unit test that the sliding mean is steady on a rippling crank and lags no more than a cycle; GameTests holding the
-measured tick counts for the rack, throttle and both governors; at rev response 1 the behaviour guards and the current timing
-stay as they are; the server budget test still passes; `pitest` re-run.
+measured tick counts for the rack, throttle and both governors; the behaviour guards stay as they are; the server budget test still passes; `pitest` re-run.
 
 ### Intake air from the biome and dimension (author, 2026-11-29; proposed; an option, off by default in 2.x)
 
