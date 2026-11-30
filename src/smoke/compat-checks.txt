@@ -22,6 +22,14 @@ createdieselgenerators.fuels | Its diesel, biodiesel, gasoline, ethanol and plan
 createdieselgenerators.takes-ours | This mod's diesel, gasoline, ethanol and plant oil are in the fuel tags its engines burn
 createdieselgenerators.runs-diesel | An engine runs on its diesel
 createdieselgenerators.runs-gasoline | A spark engine runs on its gasoline
+createdieselgenerators.runs-biodiesel | An engine runs on its biodiesel
+createdieselgenerators.runs-ethanol | A spark engine runs on its ethanol
+createdieselgenerators.runs-plant-oil | An engine runs on its plant oil
+createdieselgenerators.crude | Its crude oil does not burn here
+createdieselgenerators.engine-diesel | Its Diesel Engine runs on this mod's diesel
+createdieselgenerators.engine-gasoline | Its Diesel Engine runs on this mod's gasoline
+createdieselgenerators.engine-ethanol | Its Diesel Engine runs on this mod's ethanol
+createdieselgenerators.engine-plant-oil | Its Diesel Engine runs on this mod's plant oil
 createdieselgenerators.recipes | None of its recipes takes what one of this mod's takes
 createdieselgenerators.our-recipes | All of this mod's recipes load beside it
 
@@ -29,6 +37,8 @@ createdieselgenerators.our-recipes | All of this mod's recipes load beside it
 tfmg.fuels | Its diesel, gasoline, kerosene and naphtha burn here, and its other oils do not
 tfmg.runs-diesel | An engine runs on its diesel
 tfmg.runs-gasoline | A spark engine runs on its gasoline
+tfmg.runs-kerosene | A spark engine runs on its kerosene
+tfmg.runs-naphtha | A spark engine runs on its naphtha
 tfmg.takes-ours | This mod's diesel, gasoline and kerosene are in the fuel tags its engines burn
 tfmg.lubricant | Its lubrication oil oils an engine
 tfmg.coolant | Its cooling fluid cools an engine
@@ -39,6 +49,10 @@ tfmg.recipes | None of its recipes takes what one of this mod's takes
 petrochem.fuels | Its diesel, gasoline and kerosene burn here, and its other oils do not
 petrochem.runs-diesel | An engine runs on its diesel
 petrochem.runs-gasoline | A spark engine runs on its gasoline
+petrochem.runs-kerosene | A spark engine runs on its kerosene
+petrochem.engine-diesel | Its medium engine runs on this mod's diesel
+petrochem.engine-gasoline | Its small engine runs on this mod's gasoline
+petrochem.engine-kerosene | Its small engine runs on this mod's kerosene
 petrochem.takes-ours | Its engines take this mod's diesel, gasoline and kerosene
 petrochem.lubricant | Its lubricant oils an engine
 petrochem.acid | Its sulfuric acid, which counts as lava, does not set spilt fuel alight
@@ -49,6 +63,7 @@ createaddition.alternator | This mod's Alternator charges its accumulators and m
 createaddition.charges-battery | Its alternator charges this mod's battery
 createaddition.battery-supplies | Its wires can draw from this mod's battery
 createaddition.seed-oil | Its seed oil burns as plant oil
+createaddition.runs-seed-oil | An engine runs on its seed oil
 createaddition.seed-oil-lubricates | Its seed oil oils an engine in a pinch
 createaddition.bioethanol | Its bioethanol burns as ethanol | gap: it is tagged c:biofuel only, which this mod does not read as a fuel
 createaddition.takes-ours | This mod's diesel, gasoline, ethanol and plant oil are in the fuel tags its liquid burner takes

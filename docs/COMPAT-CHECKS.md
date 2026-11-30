@@ -42,6 +42,14 @@ No known gap.
 | ✅ | This mod's diesel, gasoline, ethanol and plant oil are in the fuel tags its engines burn |  |
 | ✅ | An engine runs on its diesel |  |
 | ✅ | A spark engine runs on its gasoline |  |
+| ✅ | An engine runs on its biodiesel |  |
+| ✅ | A spark engine runs on its ethanol |  |
+| ✅ | An engine runs on its plant oil |  |
+| ✅ | Its crude oil does not burn here |  |
+| ✅ | Its Diesel Engine runs on this mod's diesel |  |
+| ✅ | Its Diesel Engine runs on this mod's gasoline |  |
+| ✅ | Its Diesel Engine runs on this mod's ethanol |  |
+| ✅ | Its Diesel Engine runs on this mod's plant oil |  |
 | ✅ | None of its recipes takes what one of this mod's takes |  |
 | ✅ | All of this mod's recipes load beside it |  |
 
@@ -54,6 +62,8 @@ No known gap.
 | ✅ | Its diesel, gasoline, kerosene and naphtha burn here, and its other oils do not |  |
 | ✅ | An engine runs on its diesel |  |
 | ✅ | A spark engine runs on its gasoline |  |
+| ✅ | A spark engine runs on its kerosene |  |
+| ✅ | A spark engine runs on its naphtha |  |
 | ✅ | This mod's diesel, gasoline and kerosene are in the fuel tags its engines burn |  |
 | ✅ | Its lubrication oil oils an engine |  |
 | ✅ | Its cooling fluid cools an engine |  |
@@ -69,6 +79,10 @@ No known gap.
 | ✅ | Its diesel, gasoline and kerosene burn here, and its other oils do not |  |
 | ✅ | An engine runs on its diesel |  |
 | ✅ | A spark engine runs on its gasoline |  |
+| ✅ | A spark engine runs on its kerosene |  |
+| ✅ | Its medium engine runs on this mod's diesel |  |
+| ✅ | Its small engine runs on this mod's gasoline |  |
+| ✅ | Its small engine runs on this mod's kerosene |  |
 | ✅ | Its engines take this mod's diesel, gasoline and kerosene |  |
 | ✅ | Its lubricant oils an engine |  |
 | ✅ | Its sulfuric acid, which counts as lava, does not set spilt fuel alight |  |
@@ -84,6 +98,7 @@ No known gap.
 | ✅ | Its alternator charges this mod's battery |  |
 | ✅ | Its wires can draw from this mod's battery |  |
 | ✅ | Its seed oil burns as plant oil |  |
+| ✅ | An engine runs on its seed oil |  |
 | ✅ | Its seed oil oils an engine in a pinch |  |
 | ❌ | Its bioethanol burns as ethanol | it is tagged c:biofuel only, which this mod does not read as a fuel |
 | ✅ | This mod's diesel, gasoline, ethanol and plant oil are in the fuel tags its liquid burner takes |  |

@@ -815,7 +815,6 @@ public final class SmokeAudit {
 		}
 		if (stopGame)
 			Minecraft.getInstance()
-				.execute(() -> Minecraft.getInstance()
-					.stop());
+				.execute(OrderlyStop::stop);
 	}
 }
