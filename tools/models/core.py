@@ -76,6 +76,19 @@ def write(path, textures, elements, **extra):
     data.update(extra)
     data["textures"] = textures
     data["elements"] = elements
+    _save(path, data)
+
+
+def write_composite(path, textures, children, **extra):
+    """A model of named child models drawn together (NeoForge's composite loader), each with its own elements."""
+    data = {"parent": "block/block", "loader": "neoforge:composite"}
+    data.update(extra)
+    data["textures"] = textures
+    data["children"] = children
+    _save(path, data)
+
+
+def _save(path, data):
     full = os.path.join(OUT, path + ".json")
     os.makedirs(os.path.dirname(full), exist_ok=True)
     with open(full, "w", newline="\n") as fh:

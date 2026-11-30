@@ -99,7 +99,8 @@ and valves yourself, pipe in air and fuel, and the engine you built fires in ord
   basin
 - **Air, fuel and exhaust plumbing:** pipes, throttle bodies and fuel metering, with spark ignition where the fuel
   needs it
-- **Oil sump:** one block against the engine takes its oil, coolant and pilot fuel from any face
+- **Oil sump:** one block against the engine takes its oil, coolant and pilot fuel from any face. The Factory Must
+  Grow's lubrication oil and cooling fluid, and Petrochem's lubricant, work too
 - **Oil that goes off:** a running engine can change its own oil, pushing out Used Oil. An Oil Filter slows the ageing.
   Plant oil burns off as it is used, so an engine fed it stays on fresh oil
 - **Dual-fuel pilot injection:** a compression engine with no spark plug lights gasoline or ethanol with a small pilot
@@ -242,6 +243,15 @@ that changes how an existing engine behaves says so in its changelog. More on
 - [Source and issue tracker](https://github.com/R-unic/create-engines)
 - [Design notes](https://github.com/R-unic/create-engines/blob/master/docs/DESIGN.md), how the simulation works
 ```
+
+## Changelog for 2.6.0
+
+- Visual, **the Cast Flywheel's rim has six sides** where it had eight: two flats and a corner each way, with a brass bolt in
+  the middle of each side. Its four spokes, hub, mass, place on the crank line and outline are unchanged.
+- New, **Create: The Factory Must Grow's lubrication oil and cooling fluid work**: an engine's oil tanks take its
+  lubrication oil, which oils as well as engine oil (an oil exchange burns it off and makes no used oil), and an Oil Sump
+  or a Radiator takes its cooling fluid, which cools as well as Engine Coolant. Before, both were refused. Packs can add
+  other fluids to the new `create_engines:coolants` fluid tag.
 
 ## Changelog for 2.5.0
 

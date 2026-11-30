@@ -45,8 +45,14 @@ class ModelUvAssetsTest {
 	/** Every {@code file: element face (overrun)} for faces outside the tolerance, and how many faces were looked at. */
 	private static int scan(Path file, JsonObject model, List<String> problems) {
 		int faces = 0;
+		// A composite model holds its elements in its children
+		if (model.has("children"))
+			for (Map.Entry<String, JsonElement> child : model.getAsJsonObject("children")
+				.entrySet())
+				faces += scan(file, child.getValue()
+					.getAsJsonObject(), problems);
 		if (!model.has("elements"))
-			return 0;
+			return faces;
 		for (JsonElement element : model.getAsJsonArray("elements")) {
 			JsonObject box = element.getAsJsonObject();
 			double[] from = numbers(box.getAsJsonArray("from"));

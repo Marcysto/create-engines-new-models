@@ -2,32 +2,54 @@
 
 import math
 
-from models.core import AXIS, AXIS_TOP, BRASS, CASING, DARK, IRON, IRON_BLOCK, box, shaft, write
+from models.core import AXIS, AXIS_TOP, BRASS, CASING, DARK, IRON, IRON_BLOCK, box, shaft, write, write_composite
 
 
-def _round_rim(inner, outer, y0, y1, tex):
-    """An eight-sided rim about the shaft (centre 8, 8): four straight bars, and each again turned 45 degrees. The turned ones
-    are a little smaller all round, so where two neighbours overlap their faces never share a plane."""
+# The cast flywheel's rim: a hexagon, its flats toward +z and -z and a corner toward +x and -x. The apothems keep the
+# corners (apothem / cos 30, 7.97) inside the block
+RIM_INNER, RIM_OUTER = 4.9, 6.9
+# The rim's three pairs of facing bars by their turn about the shaft, and how much each pair is trimmed all round, so
+# where two neighbours overlap at a corner their faces never share a plane
+RIM_PAIRS = ((0, 0), (60, 0.06), (120, 0.12))
+
+
+def _rim_pair(trim, tex):
+    """Two facing sides of the rim, drawn across z; the model turns each pair to its place about the shaft."""
+    inset = trim / 6
+    half = round(RIM_OUTER * math.tan(math.pi / 6), 2) - inset
+    near, far = 8 - RIM_OUTER + inset, 8 - RIM_INNER - inset
     out = []
-    for angle, trim in ((0, 0), (45, 0.06)):
-        inset = trim / 6
-        half = round(outer * math.tan(math.pi / 8), 2) - inset
-        near, far = 8 - outer + inset, 8 - inner - inset
-        for (x1, z1), (x2, z2) in (((8 - half, near), (8 + half, far)), ((8 - half, 16 - far), (8 + half, 16 - near)),
-                                   ((near, 8 - half), (far, 8 + half)), ((16 - far, 8 - half), (16 - near, 8 + half))):
-            part = _tbox((x1, y0 + trim, z1), (x2, y1 - trim, z2), tex)
-            # Cut from inside the texture: from its corner every bar would show the dark border, and the rim reads as banded
-            for face in part["faces"].values():
-                face["uv"] = [round(v + 4, 3) for v in face["uv"]]
-            if angle:
-                part["rotation"] = {"origin": [8, 8, 8], "axis": "y", "angle": angle}
-            out.append(part)
+    for z1, z2 in ((near, far), (16 - far, 16 - near)):
+        part = _tbox((8 - half, 6 + trim, z1), (8 + half, 10 - trim, z2), tex)
+        # Cut from inside the texture: from its corner every bar would show the dark border, and the rim reads as banded
+        for face in part["faces"].values():
+            face["uv"] = [round(v + 4, 3) for v in face["uv"]]
+        out.append(part)
     return out
+
+
+def _turned(point, angle):
+    """An (x, z) offset from the shaft turned about it as the game turns a model about +y."""
+    c, s = math.cos(math.radians(angle)), math.sin(math.radians(angle))
+    x, z = point
+    return x * c + z * s, z * c - x * s
+
+
+def _wheel(path, textures, elements, turned, **extra):
+    """A model in parts: the elements as they stand, and each turned set under its own angle about the shaft. An element
+    may only turn by steps of 22.5 degrees, so a six-sided rim needs NeoForge's composite loader and a transform."""
+    def child(parts, **more):
+        return {"parent": "block/block", "textures": textures, **more, "elements": parts}
+
+    children = {"core": child(elements)}
+    for angle, parts in turned:
+        children[f"rim_{angle}"] = child(parts, transform={"rotation": {"y": angle}, "origin": "center"})
+    write_composite(path, textures, children, **extra)
 
 
 def cast_flywheel():
     """A spoked iron flywheel on the shaft, along the Y axis (the block state turns it). The block model is only the
-    bearing collars either side; the wheel is a separate model so it can spin with the shaft. An eight-sided steel rim,
+    bearing collars either side; the wheel is a separate model so it can spin with the shaft. A six-sided steel rim,
     four thin cast-iron spokes with open gaps between them, and a dark hub bolted in brass. Everything stays
     inside 4 to 12 along the axis, which is what the block's collision shape covers. The inventory item is turned so the
     face of the wheel, not its shaft cap, is what shows."""
@@ -41,27 +63,33 @@ def cast_flywheel():
     # planes (y 0 and 16), where the two fight for the pixels: the shaft has no cap faces
     axle = shaft((6, 0, 6), (10, 16, 10))
     del axle["faces"]["up"], axle["faces"]["down"]
+    straight, *turned = [(angle, _rim_pair(trim, "rim")) for angle, trim in RIM_PAIRS]
     disc = [
         axle,
-        *_round_rim(5.5, 7.5, 6, 10, "rim"),
-        # Four slim spokes into the rim, the one pair in two halves so no two top faces share a plane
+        *straight[1],
+        # Four slim spokes into the rim (to two flats and two corners), the one pair in two halves so no two top faces
+        # share a plane
         box((1.8, 7, 7.25), (14.2, 9, 8.75), "spoke"),
-        box((7.25, 7, 1.8), (8.75, 9, 7.25), "spoke"),
-        box((7.25, 7, 8.75), (8.75, 9, 14.2), "spoke"),
+        box((7.25, 7, 2.5), (8.75, 9, 7.25), "spoke"),
+        box((7.25, 7, 8.75), (8.75, 9, 13.5), "spoke"),
         # The hub, a boss that stands proud of the thin wheel either side
         box((5.5, 4.5, 5.5), (10.5, 11.5, 10.5), "hub"),
     ]
-    # Bolts: round the hub, and one on each diagonal of the rim
+    # Bolts: round the hub, and one in the middle of each side of the rim
     for x, z in ((5.9, 5.9), (9.1, 5.9), (5.9, 9.1), (9.1, 9.1)):
         disc.append(box((x, 11.5, z), (x + 1, 11.9, z + 1), "bolt"))
         disc.append(box((x, 4.1, z), (x + 1, 4.5, z + 1), "bolt"))
-    for x, z in ((2.9, 2.9), (12.1, 2.9), (2.9, 12.1), (12.1, 12.1)):
-        disc.append(box((x, 9.94, z), (x + 1, 10.34, z + 1), "bolt"))
-        disc.append(box((x, 5.66, z), (x + 1, 6.06, z + 1), "bolt"))
-    write("cast_flywheel/disc", disc_textures, disc)
+    middle = (RIM_INNER + RIM_OUTER) / 2
+    for angle, trim in RIM_PAIRS:
+        for side in (1, -1):
+            dx, dz = _turned((0, side * middle), angle)
+            x, z = 7.5 + dx, 7.5 + dz
+            disc.append(box((x, 9.94 - trim, z), (x + 1, 10.34 - trim, z + 1), "bolt"))
+            disc.append(box((x, 5.66 + trim, z), (x + 1, 6.06 + trim, z + 1), "bolt"))
+    _wheel("cast_flywheel/disc", disc_textures, disc, turned)
     # Turned a quarter about Z in the inventory so the wheel faces the viewer; the other displays keep the block's
-    write("cast_flywheel/item", {**textures, **disc_textures}, collars + disc,
-          display={"gui": {"rotation": [30, 225, 90], "translation": [0, 0, 0], "scale": [0.625, 0.625, 0.625]}})
+    _wheel("cast_flywheel/item", {**textures, **disc_textures}, collars + disc, turned,
+           display={"gui": {"rotation": [30, 225, 90], "translation": [0, 0, 0], "scale": [0.625, 0.625, 0.625]}})
 
 
 def _tbox(a, b, tex, **overrides):
