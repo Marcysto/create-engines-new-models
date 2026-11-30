@@ -218,8 +218,7 @@ final class ShowcaseRunTutorial {
 			stepTick = 0;
 			ShowcaseRunTutorialHands.sneak(next.kind() == TutorialScript.Kind.SNEAK_USE
 				|| next.kind() == TutorialScript.Kind.CRANK_BACK);
-			ShowcaseRunTutorialHands.showInterface(!next.name()
-				.equals(TutorialSteps.CATCH));
+			ShowcaseRunTutorialHands.showInterface(!TutorialSteps.quiet(next.name()));
 			player.setItemSlot(EquipmentSlot.HEAD, ItemStack.EMPTY);
 			player.getAbilities().flying = true;
 			player.onUpdateAbilities();

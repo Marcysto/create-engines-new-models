@@ -62,6 +62,7 @@ step pipe: -
 step pipe_2: -
 step release: Take the redstone away and sneak-crank it again.
 step restart: -
+step spool: (none)
 step boost: Goggles show boost. Extra air only helps with fuel to match.
 
 chapter remove_pipe: Adding a MAF sensor

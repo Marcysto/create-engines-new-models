@@ -468,10 +468,10 @@ python tools/tutorial/record.py --post-only  # cuts the last recordings again (n
   starter on a hand crank, a pump on the head and a tank filled to the top), timed with the Timing Tool and cranked into
   life. It is then stopped, given a turbocharger (with its pipe run) and started again, and last a MAF sensor. Create's
   goggles are worn for the looks at the running engine, put on once the camera has arrived. The hotbar holds the parts in
-  the order they are needed (`gametest/TutorialHotbar`) and each step switches to its slot. Once the engine first catches,
-  the camera pulls back with no words and no interface. After the last step it goes round the finished engine, and the game
-  lists what to gather (`gametest/TutorialParts` counts it from the steps); the cut puts both first, the turn under the
-  title.
+  the order they are needed (`gametest/TutorialHotbar`) and each step switches to its slot. After each start the camera
+  pulls back with no words and no interface, the second time by the turbo to hear it spool, and the boost readout is then
+  held while it builds. After the last step the camera goes round the finished engine, and the game lists what to gather
+  (`gametest/TutorialParts` counts it from the steps); the cut puts both first, the turn under the title.
 - **A steady camera.** The moves to a look or a crank are slower than the moves to a block. The player flies with no
   flying speed, so sneaking cannot sink them to the floor, where flight ends and the camera drops into a crouch; the run
   reports a step in which that happens.
