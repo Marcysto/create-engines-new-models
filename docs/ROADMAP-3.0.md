@@ -38,7 +38,7 @@ question, not an obstacle ([CLAUDE.md](../CLAUDE.md)).
 | 2.3 | Wear and Tear | **The opt-in wear mode and nothing else** (author, 2026-11-24): pistons, rods, gaskets (stock and three tiers), rotary apex seals and batteries wear, precision parts wear slower, a rod can be thrown (a flag, a misfire, a broken head, with spectacle) and a gasket can blow, light wear is repaired by an automatable, durable Service Kit and the rest by replacing the part, worn parts keep their wear as items, and the Black Box and Display Link report each part and a total; off by default, nothing runs with it off, and gaskets and seals are not required with it off | Medium to large |
 | 2.4 | Running Hot | **Temperature in degrees, overheating you can reach** (a soft power loss in both modes, an exception the author approved on 2026-11-25), heat that follows work, **the Radiator** (closed loop, sheds more with a fan or on a moving contraption), and **the wear overhaul, part 2** (heat drives wear and failures, rod wear from load, plug and turbo wear wired, gasket recipes) (author, 2026-11-25), **a full sound rework** (each engine's note built from its banks, exhausts, cylinder size, cam and fuel instead of one shared firing sound; client-side only, and bearable with many engines running in a build) (author, 2026-11-25), and **splitting the giant source files**, with no behaviour change (author, 2026-11-26) | Large |
 | 2.5 | Open Garage (was 2.4 until 2026-11-25) | Reach: a new API minor (**fuel supply, a shared combustion model and animation for addon engines**, author, 2026-11-26), energy and probe mods, the next Create, a second example addon; **Create: Petrochem and Create: Pocket Sized support** (author, 2026-11-27; planned); **piston rings**, **polluted intake air**, **high- and low-compression piston variants**, **rotor variants (a precision rotor among them) with an exhaust niche**, (author, 2026-11-23), a **W layout for the Bank Builder** (author, 2026-11-24), **light, standard and heavy-duty crank types** (author, 2026-11-27; proposed), then **look, sound and performance** only where the 2.0.x pass found something (all of it was 2.3 until the author moved it, 2026-11-24; its sound went to 2.4's sound rework, 2026-11-25); **displacement noise in the engine note** (author, 2026-11-27; a first version is in); **a texture rework, with some new models, so the mod looks like part of Create** (author, 2026-11-25, from player complaints; moved from 2.4 on 2026-11-26); **Doppler on moving engines** and **a very subtle close-range rumble** (author, 2026-11-29; built, not heard or seen in game) | Medium to large |
-| 2.6 | Nitrous | **Nitrous oxide**: a liquid, a vaporiser and a gas in the intake manifolds (author, 2026-11-23; moved from 2.5 on 2026-11-28); a **compression brake** that lets an engine hold a network back, and **intake air from the biome** as an option, off by default (author, 2026-11-29); a **Create: Power Grid test row** (author, 2026-11-29); **engines in the dry hulls of Create: Atmospherics** (author, 2026-11-29) (biome air, Power Grid and the dry hulls moved to 2.5.1 and built, author, 2026-11-30); **the baseline translations** (author, 2026-11-29); a **Variable Governor** that redstone moves between a low and a high idle (author, 2026-11-30); **a throttle that takes hold sooner** (author, 2026-11-30); a **Create: Electro Energetics test row** (author, 2026-11-30); nothing else built | Medium to large |
+| 2.6 | Nitrous | **Nitrous oxide**: a liquid, a vaporiser and a gas in the intake manifolds (author, 2026-11-23; moved from 2.5 on 2026-11-28); a **compression brake** that lets an engine hold a network back, and **intake air from the biome** as an option, off by default (author, 2026-11-29); a **Create: Power Grid test row** (author, 2026-11-29); **engines in the dry hulls of Create: Atmospherics** (author, 2026-11-29) (biome air, Power Grid and the dry hulls moved to 2.5.1 and built, author, 2026-11-30); **the baseline translations** (author, 2026-11-29); a **Variable Governor** that redstone moves between a low and a high idle (author, 2026-11-30); **a throttle that takes hold sooner** (author, 2026-11-30); a **Create: Electro Energetics test row** and a **Create: Atmospherics test row** (author, 2026-11-30); nothing else built | Medium to large |
 | 2.7 | Many Tongues (working title) | **A translation harness** that translates all new and changed text by machine (author, 2026-11-29; placed here rather than in 3.0 by choice, as the author left it open); nothing built | Small to medium |
 | 3.0 | Clean Slate | The second breaking cleanup: drop 1.x migrations, regenerate baselines, API 2.0 | Large |
 
@@ -1963,7 +1963,7 @@ The author moved nitrous oxide here from 2.5 on 2026-11-28. On 2026-11-29 the au
 ones, and they are placed here: the **compression brake** and **intake air from the biome**. Two others from the same list are
 written down without a place (see "Written down, not placed" after this release). The same day the author also placed a
 **Create: Power Grid test row** here, and a compatibility report about **Create: Atmospherics**. On 2026-11-30 the author added
-a **Create: Electro Energetics test row**.
+a **Create: Electro Energetics test row**, and the same day a **Create: Atmospherics test row**.
 
 ### Nitrous oxide: a liquid, a vaporiser and a gas in the intake (author, 2026-11-23; proposed)
 
@@ -2248,6 +2248,68 @@ according to its Modrinth version entry. The separate "ATMOSPHERICS" fog mod is 
   it runs; with the region removed it chokes again; an intake outside the region stays flooded), then one pass in a world
   with Atmospherics loaded (a hull below the waterline, the Ballast Valve flooding and draining the engine room).
 - **Claim:** the listing, README and COMPAT.md say nothing about Atmospherics until that pass is done.
+
+### A Create: Atmospherics test row (author, 2026-11-30; planned)
+
+**Placed here by the author on 2026-11-30.** The fix above was tested only with dry spaces the tests register themselves. This
+row runs it against the mod's own hull drying. What follows was read that day from Modrinth and from the 2.1.0 jar's metadata
+and bytecode. Nothing was loaded or run with it.
+
+**[Create: Atmospherics](https://modrinth.com/mod/aeronautics-winds-and-weather)** (`aeronauticswinds`, 2.1.0 of 2026-11-23,
+Modrinth version `Nj0cQOVx`). Modrinth lists it as All Rights Reserved while its mod file says its source is MIT, so the jar is
+only downloaded to run, never shipped or compiled against.
+
+- **What its mod file requires:** NeoForge `[21.1,)`, Create `[6.0.10,6.1)` and Sable `[2.0,2.1)`, so it should load on this
+  build with the Sable already used. Aeronautics is optional in the mod file but required by the Modrinth entry; the row loads
+  it, as a player's pack would.
+- **Its hull drying works with no player in the world** (read from the bytecode), so a GameTest server should be able to run
+  it: it needs a structure near water, looks every 5 ticks and waits several looks before a space changes between wet and dry.
+  It has a config switch, which the test must find on.
+
+**Checks** (IDs in `compat-checks.txt`):
+
+| ID | Passes when |
+| --- | --- |
+| `atmospherics.dry-hull` | An engine sealed in a hull below the water keeps running, dried by the mod itself |
+| `atmospherics.flooded` | Its Ballast Valve floods the space and the engine reports it is underwater |
+| `atmospherics.drained` | With the space emptied again the engine runs |
+| `atmospherics.outside-wet` | An intake or exhaust that opens outside the hull stays flooded |
+| `atmospherics.our-recipes` | All of this mod's recipes load beside it |
+| `atmospherics.its-recipes` | All of its recipes load beside this mod |
+| `atmospherics.makes-ours` | None of its recipes makes this mod's things |
+
+**Work:**
+
+1. An `atmosphericsRuntime` configuration pinned to the version above, and `runGameTestServerAtmospherics`, which loads it
+   with the Aeronautics jars the Sable run uses, with its verify task.
+2. A GameTest class of its own, which does nothing without the mod and fails unless it loaded when the run names it. It
+   builds a real hollow hull round an engine and never registers a dry space itself. It first checks that the mod found a
+   dry space (`HullDry.describe`, by reflection), so a hull it never recognised cannot pass or fail for the wrong reason.
+   One recipe method in `CompatInterferenceGameTests`.
+3. The row `atmospherics-2.1.0` in `compat-rows.json`, its checks in `compat-checks.txt`, and `COMPAT-CHECKS.md`
+   regenerated.
+4. Three runs in a private copy.
+5. The pass in a world described above, which also covers what a server run cannot: the sea not drawn inside the hull, and
+   the engine's sound, smoke and water particles there. A player's hull with pipes through its wall is part of it.
+
+**To settle first:**
+
+- **Whether the mod counts an engine's blocks as hull, room or leak.** A cylinder, pipe or exhaust in the wall may leave the
+  hull unsealed, and then nothing is dried. Try this before writing the checks; if it is the mod's rule, record it as a
+  known gap and report it to its author, with no workaround here unless the author asks for one.
+- **How the Ballast Valve empties a space** (it is a kinetic block, so probably by being driven). Read it before writing
+  `atmospherics.drained`.
+
+**Risks:**
+
+- **Its seas, weather and seasons** run in the same world and may move structures or change the air the other Sable tests
+  assume. A test that fails only with the mod loaded is a finding to record, not one to loosen.
+- **Startup and log.** It has not been started on a dedicated server by us. A crash or a logged error is recorded, and
+  nothing joins an allow-list without the author's say-so.
+
+**Claim:** as above, nothing is said about Atmospherics until the row is green and the pass in a world is done.
+
+**Open for the author:** whether the row joins `compatMatrix`. The proposal: outside it, as the Aeronautics rows are.
 
 ### A Create: Electro Energetics test row (author, 2026-11-30; planned)
 
