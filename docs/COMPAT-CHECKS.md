@@ -90,7 +90,7 @@ No known gap.
 
 ## Create Crafts & Additions
 
-1 known gap.
+No known gap.
 
 | | Check | Why not |
 |---|---|---|
@@ -100,7 +100,7 @@ No known gap.
 | ✅ | Its seed oil burns as plant oil |  |
 | ✅ | An engine runs on its seed oil |  |
 | ✅ | Its seed oil oils an engine in a pinch |  |
-| ❌ | Its bioethanol burns as ethanol | it is tagged c:biofuel only, which this mod does not read as a fuel |
+| ✅ | Its bioethanol burns as ethanol |  |
 | ✅ | This mod's diesel, gasoline, ethanol and plant oil are in the fuel tags its liquid burner takes |  |
 | ✅ | None of its recipes takes what one of this mod's takes |  |
 

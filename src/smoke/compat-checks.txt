@@ -65,7 +65,7 @@ createaddition.battery-supplies | Its wires can draw from this mod's battery
 createaddition.seed-oil | Its seed oil burns as plant oil
 createaddition.runs-seed-oil | An engine runs on its seed oil
 createaddition.seed-oil-lubricates | Its seed oil oils an engine in a pinch
-createaddition.bioethanol | Its bioethanol burns as ethanol | gap: it is tagged c:biofuel only, which this mod does not read as a fuel
+createaddition.bioethanol | Its bioethanol burns as ethanol
 createaddition.takes-ours | This mod's diesel, gasoline, ethanol and plant oil are in the fuel tags its liquid burner takes
 createaddition.recipes | None of its recipes takes what one of this mod's takes
 

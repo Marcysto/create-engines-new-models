@@ -14,6 +14,14 @@
       "required": false
     },
     {
+      "id": "createaddition:bioethanol",
+      "required": false
+    },
+    {
+      "id": "createaddition:flowing_bioethanol",
+      "required": false
+    },
+    {
       "id": "gtceu:ethanol",
       "required": false
     },

@@ -24,7 +24,7 @@ FAQ:
 
 *Will it get abandoned?* I play it myself and update it often, and it's open source (MIT).
 
-*How do I fuel it?* Pump fuel into any one cylinder head. The mod makes its own fuels, and Diesel Generators and TFMG fuels work too, as do TFMG's lubrication oil and cooling fluid. GregTech CEu Modern's refined fuels and lubricant are listed too, not yet tried with GregTech loaded. Only Create is required.
+*How do I fuel it?* Pump fuel into any one cylinder head. The mod makes its own fuels, and Diesel Generators and TFMG fuels work too, as do Crafts & Additions' bioethanol and seed oil, and TFMG's lubrication oil and cooling fluid. GregTech CEu Modern's refined fuels and lubricant are listed too, not yet tried with GregTech loaded. Only Create is required.
 
 *How do I start and stop it?* A Starter or Hand Crank on the crankshaft starts it (gasoline and ethanol also need a spark plug and a battery). Redstone on each camshaft, or cutting the fuel, stops it.
 
@@ -64,7 +64,7 @@ FAQ:
 
 **Will it get abandoned?** I play it myself and update it often, and it's open source (MIT).
 
-**How do I fuel it?** Pump fuel into any one cylinder head. The mod makes its own fuels, and Diesel Generators and TFMG fuels work too, as do TFMG's lubrication oil and cooling fluid. GregTech CEu Modern's refined fuels and lubricant are listed too, not yet tried with GregTech loaded. Only Create is required.
+**How do I fuel it?** Pump fuel into any one cylinder head. The mod makes its own fuels, and Diesel Generators and TFMG fuels work too, as do Crafts & Additions' bioethanol and seed oil, and TFMG's lubrication oil and cooling fluid. GregTech CEu Modern's refined fuels and lubricant are listed too, not yet tried with GregTech loaded. Only Create is required.
 
 **How do I start and stop it?** A Starter or Hand Crank on the crankshaft starts it (gasoline and ethanol also need a spark plug and a battery). Redstone on each camshaft, or cutting the fuel, stops it.
 

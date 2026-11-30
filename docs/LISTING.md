@@ -256,6 +256,8 @@ that changes how an existing engine behaves says so in its changelog. More on
   its cetane boosted diesel as diesel and its high octane gasoline as gasoline (all with the numbers of those fuels, no
   bonus for the boosted ones), and its lubricant as full-strength oil. Its diesel, gasoline, ethanol, methanol and naphtha
   are listed too. Crude and unrefined oils are not. Not yet tried with GregTech loaded.
+- New, **Create Crafts & Additions' bioethanol burns as ethanol**, with ethanol's numbers. Before, it was refused. The
+  mod's other fuel tag, `c:biofuel`, is still not read.
 
 ## Changelog for 2.5.0
 
