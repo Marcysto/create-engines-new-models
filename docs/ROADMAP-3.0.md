@@ -2143,6 +2143,10 @@ according to its Modrinth version entry. The separate "ATMOSPHERICS" fog mod is 
   `removeRegion`), so the sea is neither drawn nor felt inside. Its Ballast Valve floods such a space on a redstone signal.
   Confirm the reading with the reporter if they can be reached.
 - **Why the engine would choke.** On a moving structure `SableCompat.wetInWorld` and `fluidInWorldAt` read the fluid of the
+**Moved to 2.5.1 and built (the author, 2026-11-30).** The 2.1.0 jar marks only a hull's air cells as dry, never the
+blocks in it, so a block is also read as dry by the open cells round it (DESIGN.md, "Water"). Tested with dry spaces the
+tests register themselves; not run with Atmospherics loaded, so nothing is claimed about it.
+
   world cell a block is in, and never ask Sable whether that point is occluded. Below the waterline the world cell is water,
   so a cylinder in a dry engine room reports `SUBMERGED` and stalls, and an intake or exhaust opening there counts as flooded.
 - **Likely fix.** Both reads treat a point inside a region of `WaterOcclusionContainer.isOccluded` (a world position) as dry.

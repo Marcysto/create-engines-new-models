@@ -259,6 +259,9 @@ that changes how an existing engine behaves says so in its changelog. More on
 - New, **Create Crafts & Additions' bioethanol burns as ethanol**, with ethanol's numbers. Before, it was refused. The
   mod's other fuel tag, `c:biofuel`, is still not read.
 
+- Fix, **an engine in the dry hull of a Sable structure runs under water**: where another mod registers a space inside a
+  moving structure with Sable as dry, the sea outside the hull no longer submerges the engine in it or floods an intake or
+  exhaust that opens into it. An opening outside the hull, and a space that has flooded, count as before.
 ## Changelog for 2.5.0
 
 - Changed behaviour, **the MAF Sensor puts out no redstone**: no signal on any side and nothing to a comparator. A sensor

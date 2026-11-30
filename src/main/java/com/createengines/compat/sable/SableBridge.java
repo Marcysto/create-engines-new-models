@@ -1,6 +1,7 @@
 package com.createengines.compat.sable;
 
 import dev.ryanhcode.sable.companion.SableCompanion;
+import dev.ryanhcode.sable.sublevel.water_occlusion.WaterOcclusionContainer;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.Level;
@@ -19,5 +20,11 @@ final class SableBridge {
 	/** Whether {@code pos} lies in the plot grid, where moving structures are kept, and so is not where it is drawn. */
 	static boolean inPlot(Level level, BlockPos pos) {
 		return SableCompanion.INSTANCE.isInPlotGrid(level, pos);
+	}
+
+	/** Whether the world point {@code at} is in a space some mod keeps dry inside a moving structure (a sealed hull). */
+	static boolean occluded(Level level, Vec3 at) {
+		WaterOcclusionContainer<?> container = WaterOcclusionContainer.getContainer(level);
+		return container != null && container.isOccluded(at);
 	}
 }

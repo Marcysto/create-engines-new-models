@@ -939,7 +939,11 @@ spec instead was rejected: config screens look for a `ModConfigSpec`. The table 
   faults, so goggles say which it is. Cylinders, heads and housings rescan when a fluid arrives at or leaves a
   neighbour (`EngineTopology.fluidMoved`). An engine in a dry pocket walled off from the water
   runs, intake and exhaust mouths included, because nothing is against it. That is the 1.0 ruling (the user's, 2026-11-13):
-  an engine works wherever its own faces are dry (`anEngineInADryPocketKeepsRunning`).
+  an engine works wherever its own faces are dry (`anEngineInADryPocketKeepsRunning`). On a moving structure (Sable) the
+  water is in the world, not the plot, and a mod can register a hull's air with Sable as dry (its water occlusion), never
+  the blocks in it. `SableCompat` reads no water at a point in such a space, and takes a block as dry when an open face of it
+  looks into one and none is in water, or, closed in on all six sides, when there is dry space one block further
+  (`SableDryHullGameTests`).
 - **Blocks are wash-proof.** Every block is registered through `CEBlockstates.part`, which adds `forceSolidOn()`:
   crankshafts, cams and pipes have shapes too slight to count as solid, and flowing water used to break them and
   drop them as items. Found when the submerged GameTest's water took the crank journal out.

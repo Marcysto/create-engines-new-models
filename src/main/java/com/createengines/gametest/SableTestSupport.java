@@ -25,6 +25,21 @@ final class SableTestSupport {
 	private SableTestSupport() {
 	}
 
+	/**
+	 * Registers the open cells of a plot box as dry, as a mod that seals a hull does (only the air, never the blocks in it), and
+	 * returns what takes that dry space away again.
+	 */
+	static Runnable keepDry(ServerLevel level, BlockPos min, BlockPos max) {
+		var volume = new dev.ryanhcode.sable.util.BoundedBitVolume3i(min.getX(), min.getY(), min.getZ(), max.getX(), max.getY(), max.getZ());
+		for (BlockPos pos : BlockPos.betweenClosed(min, max))
+			volume.setOccupied(pos.getX(), pos.getY(), pos.getZ(), level.getBlockState(pos)
+				.getCollisionShape(level, pos)
+				.isEmpty());
+		var container = dev.ryanhcode.sable.sublevel.water_occlusion.WaterOcclusionContainer.getContainer(level);
+		var region = container.addRegion(volume);
+		return () -> container.removeRegion(region);
+	}
+
 	/** The mass Sable gives a block, as it would use it for the structure's weight. */
 	static double mass(ServerLevel level, BlockPos pos, net.minecraft.world.level.block.state.BlockState state) {
 		return dev.ryanhcode.sable.physics.config.block_properties.PhysicsBlockPropertyHelper.getMass(level, pos, state);
