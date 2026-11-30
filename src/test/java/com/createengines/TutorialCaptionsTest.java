@@ -28,6 +28,8 @@ class TutorialCaptionsTest {
 	private static final double TITLE_SECONDS = 3;
 	/** TutorialSteps' QUICK: how long a step with no time of its own is held. */
 	private static final double QUICK_SECONDS = 1.5;
+	/** The shortest chapter a video site accepts: one shorter and it drops the whole list in the description. */
+	private static final double CHAPTER_SECONDS = 10;
 	/** A step in the source: one of the makers, with the step's name as its first argument. */
 	private static final Pattern STEP = Pattern.compile("steps\\.add\\((?:place|sneakPlace|use|remove|crank|crankBack|look)\\(\"([a-z0-9_]+)\"");
 
@@ -124,5 +126,24 @@ class TutorialCaptionsTest {
 			"The first chapter starts at the first step");
 		for (String[] chapter : chapters)
 			assertTrue(steps.contains(chapter[0]), "A chapter starts at a step that is not there: " + chapter[0]);
+	}
+
+	@Test
+	void everyChapterIsLongEnoughToBeListed() throws IOException {
+		List<String> steps = steps();
+		List<Double> held = seconds();
+		List<String[]> chapters = lines("chapter");
+		List<String> brief = new ArrayList<>();
+		for (int i = 0; i < chapters.size(); i++) {
+			int from = steps.indexOf(chapters.get(i)[0]);
+			int to = i + 1 < chapters.size() ? steps.indexOf(chapters.get(i + 1)[0]) : steps.size();
+			double lasts = held.subList(from, to)
+				.stream()
+				.mapToDouble(Double::doubleValue)
+				.sum();
+			if (lasts < CHAPTER_SECONDS)
+				brief.add(String.format("%s lasts %.1f s", chapters.get(i)[1], lasts));
+		}
+		assertTrue(brief.isEmpty(), "Chapters under " + CHAPTER_SECONDS + " s: " + brief);
 	}
 }

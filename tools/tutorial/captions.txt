@@ -9,7 +9,7 @@ subtitle: Create: Engine Engineer tutorial
 outro: And that's your first engine.
 outro_sub: Create: Engine Engineer
 
-chapter intro: Bottom end
+chapter intro: Bottom end, cylinder and camshaft
 step intro: Let's build a diesel, start it, then add a turbo and a MAF sensor.
 step crankshaft: Crankshaft, Crank Throw, Crankshaft. The piston pushes on the throw.
 step crank_throw: -
@@ -17,14 +17,12 @@ step crank_end: -
 step flywheel: A Cast Flywheel against the crank, then a Cogwheel. Past the cog it wouldn't count.
 step cogwheel: -
 
-chapter cylinder: Cylinder
 step cylinder: A Cylinder on the throw, a Connecting Rod and Piston in it, then a Head and Fuel Injector.
 step rod: -
 step piston: -
 step head: -
 step injector: -
 
-chapter cam_lobe: Camshaft
 step cam_lobe: Cam Lobe, Camshafts and a Large Cogwheel: the camshaft turns at half the crank's speed.
 step camshaft: -
 step camshaft_2: -

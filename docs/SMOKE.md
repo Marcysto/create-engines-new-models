@@ -474,7 +474,8 @@ python tools/tutorial/record.py --post-only  # cuts the last recordings again (n
   that the engine runs, boosts and reads on the MAF sensor.
   A change to the mod that breaks the lesson fails there. `TutorialCaptionsTest` keeps one caption line per step, in order, and each caption up long
   enough to read. A block takes a second and a half, one caption covers a section of them (`-` lines), and a step whose
-  section needs longer is held longer (`Step.lasting`).
+  section needs longer is held longer (`Step.lasting`). It also keeps every chapter at least ten seconds long, or a
+  video site drops the description's chapter list.
 - **Recording.** `record.py` shares the trailer's recorder (screen, speakers, the sync flash). It runs in a private copy,
   `create-engines-tutorial-video`, with the trailer's shader pack (`--no-shaders` without) and the mod's default settings:
   the trailer's heavy crank is not used. Run it with a Python that has `soundcard`, `numpy` and `Pillow`; it refuses to start
