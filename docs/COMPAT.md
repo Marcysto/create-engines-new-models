@@ -123,3 +123,7 @@ Generators, Factory, TFMG, Petrochem and Energy runs on the same code just befor
 check (its own loot table, see its row). No client audit was run, Aeronautics 1.3.3 was run only inside the Pocket Sized
 row, the Create version rows were not re-run, and the CI workflow has still never run.
 
+2026-11-30, TFMG lubrication oil and cooling fluid, in a private copy of the working tree: `runGameTestServerTfmg` passed
+all 837 tests, `tfmg.lubricant` and `tfmg.coolant` among them. They try the sump and the Radiator directly; no pipe or
+pump fed either, and nobody has tried it in a world.
+

@@ -1274,6 +1274,7 @@
   "tag.fluid.c.kerosene": "Kerosene",
   "tag.fluid.c.methanol": "Methanol",
   "tag.fluid.c.plantoil": "Plant Oil",
+  "tag.fluid.create_engines.coolants": "Coolants",
   "tag.fluid.create_engines.lubricants": "Lubricants",
   "tag.fluid.create_engines.poor_lubricants": "Poor Lubricants",
   "tag.item.create_engines.ferments_mash": "Mash Ingredients",

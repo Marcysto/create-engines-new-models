@@ -30,8 +30,8 @@ tfmg.fuels | Its diesel, gasoline, kerosene and naphtha burn here, and its other
 tfmg.runs-diesel | An engine runs on its diesel
 tfmg.runs-gasoline | A spark engine runs on its gasoline
 tfmg.takes-ours | This mod's diesel, gasoline and kerosene are in the fuel tags its engines burn
-tfmg.lubricant | Its lubrication oil oils an engine | gap: tfmg:lubrication_oil is not in this mod's lubricant tag
-tfmg.coolant | Its cooling fluid cools an engine | gap: only water and this mod's coolant cool an engine
+tfmg.lubricant | Its lubrication oil oils an engine
+tfmg.coolant | Its cooling fluid cools an engine
 tfmg.power | Its accumulator takes the Forge Energy an Alternator makes
 tfmg.recipes | None of its recipes takes what one of this mod's takes
 

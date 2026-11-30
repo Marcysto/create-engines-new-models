@@ -16,13 +16,23 @@ import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 
-/** The shipped full-strength lubricant tag: another mod's fluids only, each optional, so the tag loads without that mod. */
+/** The shipped lubricant and coolant tags: other mods' fluids only, each optional, so a tag loads without that mod. */
 class LubricantTagsTest {
 
 	@Test
-	void itNamesPetrochemsLubricantAndNothingIsRequired() throws IOException {
+	void theLubricantsArePetrochemsAndTfmgsAndNothingIsRequired() throws IOException {
+		assertEquals(List.of("petrochem:lubricant", "petrochem:flowing_lubricant", "tfmg:lubrication_oil",
+			"tfmg:flowing_lubrication_oil"), optionalEntries("lubricants"));
+	}
+
+	@Test
+	void theCoolantIsTfmgsAndNothingIsRequired() throws IOException {
+		assertEquals(List.of("tfmg:cooling_fluid", "tfmg:flowing_cooling_fluid"), optionalEntries("coolants"));
+	}
+
+	private static List<String> optionalEntries(String name) throws IOException {
 		JsonObject tag = JsonParser
-			.parseString(Files.readString(Path.of("src/main/resources/data/create_engines/tags/fluid/lubricants.json"),
+			.parseString(Files.readString(Path.of("src/main/resources/data/create_engines/tags/fluid/" + name + ".json"),
 				StandardCharsets.UTF_8))
 			.getAsJsonObject();
 		assertFalse(tag.has("replace"), "a pack's own entries must be kept");
@@ -34,6 +44,6 @@ class LubricantTagsTest {
 			ids.add(entry.get("id")
 				.getAsString());
 		}
-		assertEquals(List.of("petrochem:lubricant", "petrochem:flowing_lubricant"), ids);
+		return ids;
 	}
 }

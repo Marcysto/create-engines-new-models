@@ -47,7 +47,7 @@ No known gap.
 
 ## Create: The Factory Must Grow
 
-2 known gaps.
+No known gap.
 
 | | Check | Why not |
 |---|---|---|
@@ -55,8 +55,8 @@ No known gap.
 | ✅ | An engine runs on its diesel |  |
 | ✅ | A spark engine runs on its gasoline |  |
 | ✅ | This mod's diesel, gasoline and kerosene are in the fuel tags its engines burn |  |
-| ❌ | Its lubrication oil oils an engine | tfmg:lubrication_oil is not in this mod's lubricant tag |
-| ❌ | Its cooling fluid cools an engine | only water and this mod's coolant cool an engine |
+| ✅ | Its lubrication oil oils an engine |  |
+| ✅ | Its cooling fluid cools an engine |  |
 | ✅ | Its accumulator takes the Forge Energy an Alternator makes |  |
 | ✅ | None of its recipes takes what one of this mod's takes |  |
 

@@ -80,7 +80,8 @@ Minecraft 1.21.1 · NeoForge 21.1.219 or newer · Create 6.0.10 (build 257 or ne
   spark, and a starter cranking a spark engine draws charge (both can be switched off). A starter on a hand crank needs no redstone
 - Forge Energy out of an alternator, in and out of batteries, and other mods' fuels (anything tagged `c:diesel`, `c:gasoline`, `c:ethanol`, `c:kerosene`, `c:methanol`, `c:naphtha` or `c:plantoil`, or given an entry in the fuel data map) in the engines
 - An **oil sump that is the engine's service port**: one block against the engine takes its oil, its coolant and its
-  pilot fuel from any face, so the cylinder heads keep their faces for air and fuel
+  pilot fuel from any face, so the cylinder heads keep their faces for air and fuel. Create: The Factory Must Grow's
+  lubrication oil and cooling fluid, and Create: Petrochem's lubricant, work as oil and coolant
 - **Oil that goes off**: a spent charge drags a little more (never stops or damages anything). Set the sump's Oil
   Exchange dial and a running engine changes its own oil, pushing out **Used Oil** that you burn, refine, coke into
   charcoal or let go. An Oil Filter slows the ageing and cleans fuel out of the oil

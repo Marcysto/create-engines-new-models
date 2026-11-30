@@ -156,16 +156,14 @@ public class CompatFuelModGameTests {
 	public static void compatCheckTfmgLubricant(GameTestHelper helper) {
 		if (CompatChecks.absent(helper, TFMG))
 			return;
-		CompatChecks.check(helper, "tfmg.lubricant", () -> lubricates(helper, "tfmg:lubrication_oil"));
+		CompatChecks.check(helper, "tfmg.lubricant", () -> TfmgFluidRigs.oils(helper));
 	}
 
 	@GameTest(template = "empty")
 	public static void compatCheckTfmgCoolant(GameTestHelper helper) {
 		if (CompatChecks.absent(helper, TFMG))
 			return;
-		CompatChecks.check(helper, "tfmg.coolant",
-			() -> CEFluids.isCoolant(new FluidStack(CompatRigs.fluid(helper, "tfmg:cooling_fluid"), 1000)) ? null
-				: "tfmg:cooling_fluid does not cool an engine");
+		CompatChecks.check(helper, "tfmg.coolant", () -> TfmgFluidRigs.cools(helper));
 	}
 
 	@GameTest(template = "empty")

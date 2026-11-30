@@ -323,12 +323,16 @@ public final class CEFluids {
 	public static double coolingQuality(FluidStack stack) {
 		if (stack.isEmpty())
 			return 0;
-		if (stack.getFluid()
-			.isSame(COOLANT.get()))
+		Fluid fluid = stack.getFluid();
+		if (fluid.isSame(COOLANT.get()) || fluid.builtInRegistryHolder()
+			.is(COOLANTS))
 			return 1;
-		return stack.getFluid()
-			.isSame(Fluids.WATER) ? WATER_COOLING : 0;
+		return fluid.isSame(Fluids.WATER) ? WATER_COOLING : 0;
 	}
+
+	/** Other mods' coolants, as good as this mod's Engine Coolant in an oil pan or a Radiator. */
+	public static final TagKey<Fluid> COOLANTS =
+		TagKey.create(Registries.FLUID, ResourceLocation.fromNamespaceAndPath(CreateEngines.MOD_ID, "coolants"));
 
 	/** A standard bucket with the fluid drawn inside, so buckets need no textures of their own. */
 	private static void bucketModel(DataGenContext<Item, BucketItem> context, RegistrateItemModelProvider provider) {
