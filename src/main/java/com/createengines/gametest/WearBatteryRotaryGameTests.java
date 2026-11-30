@@ -197,14 +197,14 @@ public class WearBatteryRotaryGameTests {
 		helper.succeed();
 	}
 
-	@GameTest(template = "empty", batch = ON)
+	@GameTest(template = "empty", timeoutTicks = 400, batch = ON)
 	public static void aDryCellIsNotWornByTheColdButAPlainBatteryIs(GameTestHelper helper) {
 		GameTestConfig.wearMode(true);
 		Tuning.batteryCold = true;
 		BatteryBlockEntity.biomeTemperatureOverride = 0f;
 		BatteryBlockEntity plain = battery(helper, A, CEBlocks.BATTERY.getDefaultState(), 100);
 		BatteryBlockEntity dry = battery(helper, B, CEBlocks.DRY_CELL.getDefaultState(), 50);
-		helper.runAtTickTime(60, () -> {
+		WhenTicking.at(helper, A, B).thenExecuteAfter(60, () -> {
 			helper.assertTrue(plain.coldness() > 0.9 && dry.coldness() > 0.9, "Both are in the cold: " + plain.coldness());
 			float plainBefore = (float) plain.wear();
 			plain.draw(10);

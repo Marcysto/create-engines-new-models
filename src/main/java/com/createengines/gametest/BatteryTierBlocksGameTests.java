@@ -136,12 +136,12 @@ public class BatteryTierBlocksGameTests {
 		});
 	}
 
-	@GameTest(template = "empty", batch = COLD)
+	@GameTest(template = "empty", timeoutTicks = 400, batch = COLD)
 	public static void theColdKeepsNothingFromADryCellAndMostOfALargeBatteryBack(GameTestHelper helper) {
 		BatteryBlockEntity.biomeTemperatureOverride = 0f;
 		BatteryBlockEntity dry = place(helper, A, CEBlocks.DRY_CELL, 100);
 		BatteryBlockEntity large = place(helper, A.east(2), CEBlocks.LARGE_BATTERY, 800);
-		helper.runAtTickTime(45, () -> {
+		WhenTicking.at(helper, A, A.east(2)).thenExecuteAfter(45, () -> {
 			helper.assertTrue(dry.coldness() > 0.99f, "The air is as cold as it gets: " + dry.coldness());
 			helper.assertTrue(Math.abs(dry.deliverable() - 100) < 1e-3, "A dry cell still gives all of its 100: " + dry.deliverable());
 			helper.assertTrue(Math.abs(large.deliverable() - 200) < 1e-3, "A large battery gives a quarter of its 800: " + large.deliverable());

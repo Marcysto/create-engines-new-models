@@ -231,11 +231,11 @@ public class BatteryTierGameTests {
 		});
 	}
 
-	@GameTest(template = "empty", batch = COLD)
+	@GameTest(template = "empty", timeoutTicks = 400, batch = COLD)
 	public static void theColdKeepsBackHalfOfAPlainBattery(GameTestHelper helper) {
 		BatteryBlockEntity.biomeTemperatureOverride = 0f;
 		BatteryBlockEntity plain = place(helper, A, CEBlocks.BATTERY, 200);
-		helper.runAtTickTime(45, () -> {
+		WhenTicking.at(helper, A).thenExecuteAfter(45, () -> {
 			helper.assertTrue(plain.coldness() > 0.99f, "The air is as cold as it gets: " + plain.coldness());
 			helper.assertTrue(Math.abs(plain.deliverable() - 100) < 1e-3, "The plain battery gives half, as ever: " + plain.deliverable());
 			BatteryBlockEntity.biomeTemperatureOverride = null;
