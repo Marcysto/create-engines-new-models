@@ -1,6 +1,7 @@
 # The words of the tutorial video, read by tools/tutorial/post.py and set in Minecraft's own font. One `step <name>:` line
 # for every step of gametest/TutorialSteps, in the order of the video (TutorialCaptionsTest keeps the two in step). A step
-# whose words are `-` shows the words of the step before, which stay up over it. `chapter <step>:` names the part of the
+# whose words are `-` shows the words of the step before, which stay up over it; one whose words are `(none)` shows
+# nothing at all. `chapter <step>:` names the part of the
 # video that starts at that step; its name stands above the words until the next chapter, and the video description lists it.
 # Say only what the mod does.
 
@@ -47,6 +48,7 @@ step pump_fuel: -
 chapter timing: Starting it
 step timing: Time the cam with the Timing Tool.
 step start: Sneak and hold right-click on the starter's crank until it catches.
+step catch: (none)
 step running: Engineer's Goggles show the engine. One cylinder runs rough: more cylinders smooth it out.
 
 chapter stop: Adding a turbo

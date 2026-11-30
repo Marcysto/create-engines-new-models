@@ -104,7 +104,7 @@ class TutorialCaptionsTest {
 		assertEquals(words.size(), held.size());
 		List<String> hurried = new ArrayList<>();
 		for (int i = 0; i < words.size(); i++) {
-			if (words.get(i)[1].equals("-"))
+			if (words.get(i)[1].equals("-") || words.get(i)[1].equals("(none)"))
 				continue;
 			double shown = held.get(i);
 			for (int next = i + 1; next < words.size() && words.get(next)[1].equals("-"); next++)

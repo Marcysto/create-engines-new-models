@@ -36,8 +36,9 @@ import net.neoforged.neoforge.event.tick.ServerTickEvent;
  * an engine through their own eyes, with the crosshair on each block as it is placed. The steps are
  * {@link TutorialSteps}, played by {@link TutorialScript} on the server's ticks and clicked from the player's own game
  * ({@link ShowcaseRunTutorialHands}); this moves the eyes between them, keeps the interface and writes down when each step
- * began. After the last step it goes once round the finished engine without the interface, which the cut puts first as the
- * video's opening. Part of {@link ShowcaseRun}, and like it kept out of the jar.
+ * began. After the last step it goes once round the finished engine without the interface and then lists the parts
+ * ({@link ShowcaseRunTutorialParts}); the cut puts both first, as the video's opening. Part of {@link ShowcaseRun}, and
+ * like it kept out of the jar.
  */
 final class ShowcaseRunTutorial {
 
@@ -60,6 +61,8 @@ final class ShowcaseRunTutorial {
 	private static final double OPENING_FROM = Math.toRadians(215);
 	private static final double OPENING_TO = Math.toRadians(140);
 	private static final Vec3 OPENING_AIM = new Vec3(2.6, 4.6, CENTRE_Z);
+	/** How long the list of parts is left up to be recorded. */
+	private static final double PARTS_SECONDS = 8;
 
 	private static final List<Step> ALL = TutorialSteps.all();
 	private static final List<Double> BEGAN = new ArrayList<>();
@@ -76,6 +79,7 @@ final class ShowcaseRunTutorial {
 	private static boolean syncPending;
 	private static int overTicks;
 	private static long openingNanos;
+	private static long partsNanos;
 	private static int landedStep = -1;
 
 	/** Whether this run is the tutorial's, in which case it registers itself and the rest of the showcase stays out. */
@@ -119,8 +123,11 @@ final class ShowcaseRunTutorial {
 		if (++overTicks == 30) {
 			openingNanos = System.nanoTime();
 			minecraft.options.hideGui = true;
-		} else if (overTicks > 30 && (System.nanoTime() - openingNanos) / 1e9 >= OPENING_SECONDS) {
-			writeShotList((openingNanos - startNanos) / 1e9);
+		} else if (overTicks > 30 && partsNanos == 0 && (System.nanoTime() - openingNanos) / 1e9 >= OPENING_SECONDS) {
+			partsNanos = System.nanoTime();
+			minecraft.setScreen(new ShowcaseRunTutorialParts());
+		} else if (partsNanos != 0 && (System.nanoTime() - partsNanos) / 1e9 >= PARTS_SECONDS) {
+			writeShotList((openingNanos - startNanos) / 1e9, (partsNanos - startNanos) / 1e9);
 			CreateEngines.LOGGER.info("Showcase after the tutorial");
 			// Stopped before it is no longer over, so that the server does not take the steps up again
 			running = false;
@@ -211,6 +218,8 @@ final class ShowcaseRunTutorial {
 			stepTick = 0;
 			ShowcaseRunTutorialHands.sneak(next.kind() == TutorialScript.Kind.SNEAK_USE
 				|| next.kind() == TutorialScript.Kind.CRANK_BACK);
+			ShowcaseRunTutorialHands.showInterface(!next.name()
+				.equals(TutorialSteps.CATCH));
 			player.setItemSlot(EquipmentSlot.HEAD, ItemStack.EMPTY);
 			player.getAbilities().flying = true;
 			player.onUpdateAbilities();
@@ -302,13 +311,14 @@ final class ShowcaseRunTutorial {
 	}
 
 	/** When each step began, in the trailer's shot-list form, which tools/trailer/record.py and tools/tutorial/post.py read. */
-	private static void writeShotList(double total) {
+	private static void writeShotList(double total, double parts) {
 		StringBuilder json = new StringBuilder(String.format(Locale.ROOT, "{\"startEpochMs\": %d, \"shots\": [%n", startMillis));
 		for (int i = 0; i < BEGAN.size(); i++)
 			json.append(String.format(Locale.ROOT, "  {\"name\": \"%s\", \"start\": %.2f, \"end\": %.2f}%s%n", ALL.get(i)
 				.name(), BEGAN.get(i), i + 1 < BEGAN.size() ? BEGAN.get(i + 1) : total, i + 1 < BEGAN.size() ? "," : ""));
-		json.append(String.format(Locale.ROOT, "], \"total\": %.2f, \"opening\": {\"start\": %.2f, \"end\": %.2f}}%n", total,
-			total, total + OPENING_SECONDS));
+		json.append(String.format(Locale.ROOT,
+			"], \"total\": %.2f, \"opening\": {\"start\": %.2f, \"end\": %.2f}, \"parts\": {\"start\": %.2f, \"end\": %.2f}}%n",
+			total, total, total + OPENING_SECONDS, parts, parts + PARTS_SECONDS));
 		try {
 			Files.writeString(Minecraft.getInstance().gameDirectory.toPath()
 				.resolve("tutorial_shots.json"), json.toString());

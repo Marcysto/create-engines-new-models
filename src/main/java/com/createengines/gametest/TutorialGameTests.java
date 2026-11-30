@@ -6,6 +6,10 @@ import java.util.UUID;
 
 import com.createengines.CreateEngines;
 import com.createengines.gametest.TutorialScript.Step;
+import com.createengines.registry.CEBlocks;
+import com.createengines.registry.CEFluids;
+import com.simibubi.create.AllBlocks;
+import com.simibubi.create.AllItems;
 import com.mojang.authlib.GameProfile;
 import com.simibubi.create.api.equipment.goggles.IHaveGoggleInformation;
 
@@ -14,6 +18,7 @@ import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.server.level.ClientInformation;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.phys.BlockHitResult;
@@ -44,6 +49,35 @@ public class TutorialGameTests {
 		player.connection = FakePlayerFactory.get(level, profile).connection;
 		player.gameMode.changeGameModeForPlayer(GameType.CREATIVE);
 		return player;
+	}
+
+	/** The list the video shows of what to gather: blocks that are taken down and put back are not asked for twice. */
+	@GameTest(template = "empty", batch = "tutorial")
+	public static void theTutorialsPartsListCountsWhatAPlayerNeeds(GameTestHelper helper) {
+		TutorialParts.Lists lists = TutorialParts.count();
+		expect(helper, lists.engine(), CEBlocks.CRANKSHAFT.asStack(), 2);
+		expect(helper, lists.engine(), CEBlocks.CAMSHAFT.asStack(), 2);
+		expect(helper, lists.engine(), AllBlocks.COGWHEEL.asStack(), 2);
+		expect(helper, lists.engine(), AllBlocks.HAND_CRANK.asStack(), 2);
+		expect(helper, lists.engine(), CEBlocks.EXHAUST_OUTLET.asStack(), 1);
+		expect(helper, lists.engine(), AllItems.GOGGLES.asStack(), 1);
+		expect(helper, lists.engine(), new ItemStack(CEFluids.DIESEL.getBucket()
+			.orElseThrow()), TutorialScript.TANK_BUCKETS);
+		// The exhaust comes off the head before the turbo's goes on, but the old intake is still there when the new one does
+		expect(helper, lists.upgrades(), CEBlocks.EXHAUST_OUTLET.asStack(), 0);
+		expect(helper, lists.upgrades(), CEBlocks.AIR_INTAKE.asStack(), 1);
+		expect(helper, lists.upgrades(), CEBlocks.INTAKE_MANIFOLD.asStack(), 2);
+		expect(helper, lists.upgrades(), CEBlocks.TURBOCHARGER.asStack(), 1);
+		expect(helper, lists.upgrades(), CEBlocks.MAF_SENSOR.asStack(), 1);
+		helper.succeed();
+	}
+
+	private static void expect(GameTestHelper helper, List<TutorialParts.Part> parts, ItemStack item, int count) {
+		int listed = parts.stream()
+			.filter(part -> part.item() == item.getItem())
+			.mapToInt(TutorialParts.Part::count)
+			.sum();
+		helper.assertTrue(listed == count, "the parts list asks for " + listed + " of " + item.getItem() + ", not " + count);
 	}
 
 	@GameTest(template = "empty_large", timeoutTicks = 6000, batch = "tutorial")

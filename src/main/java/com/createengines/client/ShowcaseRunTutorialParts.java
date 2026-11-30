@@ -1,0 +1,70 @@
+package com.createengines.client;
+
+import java.util.List;
+
+import com.createengines.gametest.TutorialParts;
+import com.createengines.gametest.TutorialParts.Part;
+
+import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.item.ItemStack;
+
+/**
+ * The tutorial video's list of what to gather, drawn by the game over the finished engine so that each part has its real
+ * icon and name. Recorded after the steps; the cut puts it before the first of them. Kept out of the jar like the rest of
+ * the showcase.
+ */
+final class ShowcaseRunTutorialParts extends Screen {
+
+	private static final int COLUMNS = 4;
+	private static final int ROW = 20;
+	private static final int MARGIN = 20;
+	private static final int GOLD = 0xFFFFAA00;
+	private static final int WHITE = 0xFFFFFFFF;
+
+	private final TutorialParts.Lists lists = TutorialParts.count();
+
+	ShowcaseRunTutorialParts() {
+		super(Component.literal("What you need"));
+	}
+
+	@Override
+	public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
+		graphics.fill(0, 0, width, height, 0xD00C0C0F);
+		int y = MARGIN + section(graphics, "To build and start it", lists.engine(), MARGIN + 36);
+		section(graphics, "For the upgrades", lists.upgrades(), y);
+		graphics.pose()
+			.pushPose();
+		graphics.pose()
+			.translate(width / 2f, MARGIN, 0);
+		graphics.pose()
+			.scale(2, 2, 1);
+		graphics.drawCenteredString(font, title, 0, 0, GOLD);
+		graphics.pose()
+			.popPose();
+	}
+
+	/** One heading and its parts in columns, from {@code y}; returns where the next may begin, less the margin. */
+	private int section(GuiGraphics graphics, String heading, List<Part> parts, int y) {
+		graphics.drawString(font, heading, MARGIN, y, GOLD);
+		int cell = (width - 2 * MARGIN) / COLUMNS;
+		for (int i = 0; i < parts.size(); i++) {
+			int x = MARGIN + i % COLUMNS * cell;
+			int row = y + 14 + i / COLUMNS * ROW;
+			ItemStack stack = new ItemStack(parts.get(i)
+				.item());
+			graphics.renderItem(stack, x, row);
+			graphics.drawString(font, parts.get(i)
+				.count() + "x " + stack.getHoverName()
+					.getString(),
+				x + 20, row + 4, WHITE);
+		}
+		return y + (parts.size() + COLUMNS - 1) / COLUMNS * ROW + 10;
+	}
+
+	@Override
+	public boolean isPauseScreen() {
+		return false;
+	}
+}

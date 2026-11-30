@@ -65,6 +65,8 @@ public final class TutorialSteps {
 	public static final BlockPos HAND_CRANK = new BlockPos(1, 1, 2);
 	public static final BlockPos PUMP_CRANK = new BlockPos(3, 7, 2);
 	public static final BlockPos STOP = new BlockPos(3, 4, 4);
+	/** The pull back from the first start: nothing is said and no interface is shown, so the engine is heard and seen. */
+	public static final String CATCH = "catch";
 	/**
 	 * The starter's crank seen from close by. The aim is right of its middle, so the crank stands left of the crosshair, out
 	 * from behind the arm that turns it.
@@ -145,7 +147,8 @@ public final class TutorialSteps {
 
 		// Timing, starting, and a look through goggles
 		steps.add(use("timing", () -> CEItems.TIMING_TOOL.asStack(), THROW, NORTH, v(2.12, 3.32, 2.25), v(0.0, 4.8, -0.6), null).lasting(4));
-		steps.add(crankBack("start", 7, HAND_CRANK, STARTER_CRANK_AIM, STARTER_CRANK_EYE, running()));
+		steps.add(crankBack("start", 6, HAND_CRANK, STARTER_CRANK_AIM, STARTER_CRANK_EYE, running()));
+		steps.add(look("catch", 5, v(-1.6, 4.6, 7.4), v(2.6, 4.0, 2.5), false, running()));
 		// On the first Crankshaft, whose goggle readout is the whole engine's
 		steps.add(look("running", 8, v(-2.0, 5.2, 4.8), v(1.5, 3.5, 2.5), true, running()));
 	}

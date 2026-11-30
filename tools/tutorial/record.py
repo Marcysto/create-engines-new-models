@@ -4,16 +4,17 @@
 
 The same machinery as the trailer's (tools/trailer/record.py): the project is copied to a private folder beside it
 (create-engines-tutorial-video), the game runs there with `-PshowcaseSet=tutorial`, and ffmpeg and a recording of the speakers
-start when the game logs `Showcase tutorial ready` and stop after the turn round the engine that follows the last step.
-The game goes fullscreen at 1920x1080 for about three minutes: leave the machine alone, keep other windows off the game, the speakers on and nothing else playing.
+start when the game logs `Showcase tutorial ready` and stop after the turn round the engine and the parts list that follow
+the last step. The game goes fullscreen at 1920x1080 for about three and a half minutes: leave the machine alone, keep other
+windows off the game, the speakers on and nothing else playing.
 
 The game runs with Iris and the trailer's shader pack, as the trailer does; --no-shaders runs it without them. The
 trailer's heavier crank is not used: the engine behaves as it does for a player. The sound is half the lesson, so the run
 stops before it starts if this Python cannot record the speakers (pip install soundcard numpy Pillow).
 
-The result is run/tutorial/tutorial.mp4, with a .srt of its words and a video description, and the raw recordings beside
-them. --post-only cuts the last recordings again (after a change to captions.txt) without playing the game. A step that
-went wrong in the game is listed at the end: look into it before the video is used.
+The result is run/tutorial/tutorial.mp4, with a .srt of its words, a video description and a thumbnail, and the raw
+recordings beside them. --post-only cuts the last recordings again (after a change to captions.txt) without playing the
+game. A step that went wrong in the game is listed at the end: look into it before the video is used.
 """
 import argparse
 import importlib.util

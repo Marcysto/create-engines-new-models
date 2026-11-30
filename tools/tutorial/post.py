@@ -1,6 +1,6 @@
-"""Cuts the tutorial video from the recordings: an opening turn round the finished engine with the title, then the run from
-its first step to its last, with each step's words over it, the part of the video and the step's number above them, and
-the outro's words over the end.
+"""Cuts the tutorial video from the recordings: an opening turn round the finished engine with the title, the list of parts,
+then the run from its first step to its last, with each step's words over it, the part of the video and the step's number
+above them, and the outro's words over the end. A thumbnail is made from the opening's picture.
 
     python tools/tutorial/post.py --raw RAW.mp4 --shots tutorial_shots.json --offset SECONDS --out tutorial.mp4
         [--audio GAME.wav --audio-offset SECONDS]
@@ -9,7 +9,7 @@ the outro's words over the end.
 captions.txt, drawn in Minecraft's own font (tools/trailer/mcfont.py). The words stand at the top of the picture, clear
 of the hotbar and of the goggle readout. Nothing is sped up and the only thing cut out is the still look at the empty pad
 before the first block: the video is the build as it happens.
-A .srt of the words and a description with the chapters are written beside it.
+A .srt of the words, a description with the chapters and thumbnail.jpg are written beside it.
 
 Needs ffmpeg (winget install Gyan.FFmpeg) and Pillow.
 """
@@ -32,8 +32,13 @@ GOLD = (255, 170, 0)
 BOX = (12, 12, 15, 185)
 TITLE_SECONDS = 3.0  # seconds of the first step's still look that are cut, to make way for the opening
 OPENING_SECONDS = 4.5
-OPENING_SKIP = 0.5   # into the recorded turn, past the camera's jump to it
-JOIN = 0.3           # the dip between the opening and the first step
+PARTS_SECONDS = 6.5
+OPENING_SKIP = 0.5   # into each recorded piece, past the jump to it
+JOIN = 0.3           # the dip between one piece and the next
+THUMBNAIL = (1280, 720)
+THUMBNAIL_AT = 0.55  # how far through the recorded turn the thumbnail's picture is taken
+THUMBNAIL_CROP = 0.75  # the middle share of that picture kept, so the engine fills more of the thumbnail
+THUMBNAIL_SCALE = 11   # screen pixels to a font pixel in the thumbnail's title
 OUTRO_AFTER = 2.0    # seconds into the last step before the outro's words come in
 FADE = 0.6
 
@@ -74,6 +79,8 @@ def cards(shots, words):
         text = words["steps"].get(name)
         if text is None:
             sys.exit(f"captions.txt has no `step {name}:` line")
+        if text == "(none)":
+            continue
         if text == "-" and out:
             start, _, was, first, said = out[-1]
             out[-1] = (start, shot["end"], was, first, said)
@@ -99,18 +106,36 @@ def caption_image(chapter, number, total, text):
     return image
 
 
-def big_image(title, subtitle):
+def big_image(title, subtitle, scale=10):
     from PIL import Image
 
     import mcfont
-    top = mcfont.render(title, 10, GOLD)
-    under = mcfont.render(subtitle, 5)
+    top = mcfont.render(title, scale, GOLD)
+    under = mcfont.render(subtitle, scale // 2)
     pad, gap = 40, 26
     width = max(top.width, under.width) + 2 * pad
     image = Image.new("RGBA", (width, top.height + under.height + gap + 2 * pad), BOX)
     image.alpha_composite(top, ((width - top.width) // 2, pad))
     image.alpha_composite(under, ((width - under.width) // 2, pad + top.height + gap))
     return image
+
+
+def thumbnail(ffmpeg, raw, at, words, out):
+    """The picture {at} seconds into the recording, closer in on its middle, with the title large across the bottom."""
+    from PIL import Image
+
+    with tempfile.TemporaryDirectory() as folder:
+        still = Path(folder) / "still.png"
+        subprocess.run([ffmpeg, "-y", "-hide_banner", "-loglevel", "error", "-ss", f"{at:.3f}", "-i", raw,
+                        "-frames:v", "1", str(still)], check=True)
+        image = Image.open(still).convert("RGBA")
+    width, height = (round(side * THUMBNAIL_CROP) for side in image.size)
+    left, top = (image.width - width) // 2, (image.height - height) // 2
+    image = image.crop((left, top, left + width, top + height)).resize(THUMBNAIL, Image.LANCZOS)
+    words_image = big_image(words["title"], words["outro_sub"], THUMBNAIL_SCALE)
+    image.alpha_composite(words_image, ((image.width - words_image.width) // 2, image.height - words_image.height - 24))
+    # JPEG: a video site's thumbnail has to be under 2 MB
+    image.convert("RGB").save(out, quality=90)
 
 
 def stamp(seconds):
@@ -149,11 +174,14 @@ def main():
     words = read_captions()
     taken = json.loads(Path(args.shots).read_text(encoding="utf-8"))
     shots, total = taken["shots"], taken["total"]
-    if "opening" not in taken:
-        sys.exit(f"{args.shots} is from a recording with no opening turn: record again")
-    opening = taken["opening"]["start"] + OPENING_SKIP
+    if "opening" not in taken or "parts" not in taken:
+        sys.exit(f"{args.shots} is from a recording with no opening turn or parts list: record again")
+    # The pieces recorded after the run that the video begins with, as (where in the recording, how long)
+    pieces = [(taken["opening"]["start"] + OPENING_SKIP, OPENING_SECONDS),
+              (taken["parts"]["start"] + OPENING_SKIP, PARTS_SECONDS)]
+    ahead = sum(seconds for _, seconds in pieces)
     # How much later everything in the run comes out than it was recorded, and how long the video is
-    shift = OPENING_SECONDS - TITLE_SECONDS
+    shift = ahead - TITLE_SECONDS
     length = total + shift
     captions = cards(shots, words)
     ffmpeg = media.find_ffmpeg()
@@ -172,34 +200,39 @@ def main():
                 layers.append((caption_image(chapter, number, len(captions), text), begin, end, str(TOP)))
         layers.append((big_image(words["outro"], words["outro_sub"]), outro_from, total, "H-h-190"))
 
-        # Input 0 is the run, 1 the opening from the same recording, 2 the title, 3 onwards the other words
+        # Input 0 is the run, 1 and 2 the pieces ahead of it from the same recording, 3 the title, 4 onwards the other words
         command = [ffmpeg, "-y", "-hide_banner", "-loglevel", "error",
-                   "-ss", f"{args.offset:.3f}", "-t", f"{total:.3f}", "-i", args.raw,
-                   "-ss", f"{args.offset + opening:.3f}", "-t", f"{OPENING_SECONDS:.3f}", "-i", args.raw]
+                   "-ss", f"{args.offset:.3f}", "-t", f"{total:.3f}", "-i", args.raw]
+        for at, seconds in pieces:
+            command += ["-ss", f"{args.offset + at:.3f}", "-t", f"{seconds:.3f}", "-i", args.raw]
         title = folder / "title.png"
         big_image(words["title"], words["subtitle"]).save(title)
         command += ["-i", str(title)]
         shape = f"fps=60,scale={WIDTH}:1080,setsar=1"
-        filters = [f"[1:v]{shape}[o0]", "[o0][2:v]overlay=(W-w)/2:H-h-110[o1]",
+        filters = [f"[1:v]{shape}[o0]", "[o0][3:v]overlay=(W-w)/2:H-h-110[o1]",
                    f"[o1]fade=t=in:d={FADE},fade=t=out:st={OPENING_SECONDS - JOIN:.3f}:d={JOIN}[opening]",
+                   f"[2:v]{shape},fade=t=in:d={JOIN},fade=t=out:st={PARTS_SECONDS - JOIN:.3f}:d={JOIN}[parts]",
                    f"[0:v]{shape}[v0]"]
         for index, (image, start, end, y) in enumerate(layers, 1):
             path = folder / f"{index}.png"
             image.save(path)
             command += ["-i", str(path)]
-            filters.append(f"[v{index - 1}][{index + 2}:v]overlay=(W-w)/2:{y}:"
+            filters.append(f"[v{index - 1}][{index + 3}:v]overlay=(W-w)/2:{y}:"
                            f"enable='between(t,{start:.3f},{end - 0.001:.3f})'[v{index}]")
         filters.append(f"[v{len(layers)}]trim=start={TITLE_SECONDS},setpts=PTS-STARTPTS,fade=t=in:d={JOIN}[run]")
-        filters.append(f"[opening][run]concat=n=2:v=1:a=0,fade=t=out:st={length - FADE:.3f}:d={FADE},format=yuv420p[video]")
+        filters.append("[opening][parts][run]concat=n=3:v=1:a=0,"
+                       f"fade=t=out:st={length - FADE:.3f}:d={FADE},format=yuv420p[video]")
         maps = ["-map", "[video]"]
         if args.audio and args.audio_offset is not None:
-            first = len(layers) + 3
-            command += ["-ss", f"{args.audio_offset:.3f}", "-t", f"{total:.3f}", "-i", args.audio,
-                        "-ss", f"{args.audio_offset + opening:.3f}", "-t", f"{OPENING_SECONDS:.3f}", "-i", args.audio]
+            first = len(layers) + 4
+            command += ["-ss", f"{args.audio_offset:.3f}", "-t", f"{total:.3f}", "-i", args.audio]
+            for at, seconds in pieces:
+                command += ["-ss", f"{args.audio_offset + at:.3f}", "-t", f"{seconds:.3f}", "-i", args.audio]
             filters.append(f"[{first + 1}:a]afade=t=out:st={OPENING_SECONDS - JOIN:.3f}:d={JOIN}[sound_opening]")
+            filters.append(f"[{first + 2}:a]afade=t=in:d={JOIN},afade=t=out:st={PARTS_SECONDS - JOIN:.3f}:d={JOIN}[sound_parts]")
             filters.append(f"[{first}:a]atrim=start={TITLE_SECONDS},asetpts=PTS-STARTPTS,afade=t=in:d={JOIN}[sound_run]")
-            filters.append("[sound_opening][sound_run]concat=n=2:v=0:a=1,loudnorm=I=-16:TP=-2:LRA=11,aresample=48000,"
-                           f"afade=t=out:st={length - FADE:.3f}:d={FADE}[audio]")
+            filters.append("[sound_opening][sound_parts][sound_run]concat=n=3:v=0:a=1,loudnorm=I=-16:TP=-2:LRA=11,"
+                           f"aresample=48000,afade=t=out:st={length - FADE:.3f}:d={FADE}[audio]")
             maps += ["-map", "[audio]", "-c:a", "aac", "-b:a", "192k"]
         script = folder / "filters.txt"
         script.write_text(";\n".join(filters), encoding="utf-8")
@@ -209,6 +242,9 @@ def main():
 
     timed = [(max(start, TITLE_SECONDS) + shift, end + shift, chapter, number, text)
              for start, end, chapter, number, text in captions]
+    turn = taken["opening"]
+    thumbnail(ffmpeg, args.raw, args.offset + turn["start"] + THUMBNAIL_AT * (turn["end"] - turn["start"]), words,
+              out.parent / "thumbnail.jpg")
     out.with_suffix(".srt").write_text(srt(timed), encoding="utf-8")
     (out.parent / "description.txt").write_text(description(shots, words, shift), encoding="utf-8")
     print(f"cut {length:.1f} s of {len(shots)} steps to {out}")
