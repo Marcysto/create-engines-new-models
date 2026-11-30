@@ -83,6 +83,28 @@ class ResumeTest {
 		assertTrue(sim.isStopped(), "with no fuel nothing keeps it turning: " + sim.rpm());
 	}
 
+	/** At the speed that counts as stopped there is nothing to carry. */
+	@Test
+	void aCrankAtTheStallSpeedIsNotCarried() {
+		EngineSimulation sim = v8(0.1);
+		restore(sim, 0, EngineSimulation.rpmToOmega(2));
+		sim.carryThrough();
+		assertFalse(sim.isCarrying());
+	}
+
+	@Test
+	void restoringAgainDropsTheCarry() {
+		EngineSimulation sim = v8(0.1);
+		for (CylinderModel model : sim.cylinders())
+			model.fuelSupply = FuelSupply.NONE;
+		restore(sim, 0, EngineSimulation.rpmToOmega(80));
+		sim.carryThrough();
+		restore(sim, 0, EngineSimulation.rpmToOmega(40));
+		assertFalse(sim.isCarrying());
+		sim.tickFree(0, MAX_OMEGA);
+		assertTrue(sim.rpm() < 45, "still held at the speed it was carried at before: " + sim.rpm());
+	}
+
 	@Test
 	void aStoppedCrankIsNotCarried() {
 		EngineSimulation sim = v8(0.1);
