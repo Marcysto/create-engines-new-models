@@ -54,8 +54,17 @@ public class AirFilterGameTests {
 		restore();
 	}
 
+	/**
+	 * Saved as well as set: a config file saved by an earlier test is read back a moment later, in whatever test is running
+	 * by then, and would put an unsaved setting back.
+	 */
+	private static void setting(boolean on) {
+		CEConfig.POLLUTED_INTAKE.set(on);
+		CEConfig.POLLUTED_INTAKE.save();
+	}
+
 	private static void restore() {
-		CEConfig.POLLUTED_INTAKE.set(false);
+		setting(false);
 		PollutionCompat.standInForTests(null);
 	}
 
@@ -94,7 +103,7 @@ public class AirFilterGameTests {
 	public static void dirtyAirCostsAnEngineAndItClearsWhenTheAirDoes(GameTestHelper helper) {
 		long[] held = {Long.MAX_VALUE};
 		PollutionCompat.standInForTests(opening -> held[0]);
-		CEConfig.POLLUTED_INTAKE.set(true);
+		setting(true);
 		TestEngine.build(helper.getLevel(), helper.absolutePos(BlockPos.ZERO), true);
 		helper.runAtTickTime(300, () -> helper.setBlock(TestEngine.STARTER_POWER, Blocks.AIR));
 		helper.runAtTickTime(700, () -> {
@@ -112,7 +121,7 @@ public class AirFilterGameTests {
 	@GameTest(template = "empty", timeoutTicks = 1700, batch = FILTERED)
 	public static void anAirFilterJoinsTheIntakeAndTakesMostOfTheLossBack(GameTestHelper helper) {
 		PollutionCompat.standInForTests(opening -> Long.MAX_VALUE);
-		CEConfig.POLLUTED_INTAKE.set(true);
+		setting(true);
 		buildWithCore(helper, CEBlocks.AIR_FILTER.getDefaultState()
 			.setValue(AirFilterBlock.AXIS, Axis.X));
 		helper.runAtTickTime(300, () -> helper.setBlock(TestEngine.STARTER_POWER, Blocks.AIR));
