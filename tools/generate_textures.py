@@ -22,6 +22,8 @@ import os
 import struct
 import zlib
 
+from handmade import may_write
+
 ROOT = "src/main/resources/assets/create_engines/textures"
 SIZE = 16
 
@@ -34,6 +36,8 @@ def write_png(path, rows):
         return struct.pack(">I", len(data)) + kind + data + struct.pack(">I", zlib.crc32(kind + data) & 0xFFFFFFFF)
 
     full = os.path.join(ROOT, path + ".png")
+    if not may_write(full):
+        return
     os.makedirs(os.path.dirname(full), exist_ok=True)
     with open(full, "wb") as fh:
         fh.write(b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", struct.pack(">IIBBBBB", len(rows[0]), len(rows), 8, 6, 0, 0, 0)) +
@@ -47,7 +51,11 @@ def write_strip(path, frames, frametime, interpolate=False):
     meta = {"animation": {"frametime": frametime}}
     if interpolate:
         meta["animation"]["interpolate"] = True
-    with open(os.path.join(ROOT, path + ".png.mcmeta"), "w", newline="\n") as fh:
+    animation = os.path.join(ROOT, path + ".png.mcmeta")
+    # The animation of a hand-made strip is hand-made too
+    if not may_write(os.path.join(ROOT, path + ".png")) or not may_write(animation):
+        return
+    with open(animation, "w", newline="\n") as fh:
         json.dump(meta, fh, indent=2)
         fh.write("\n")
 

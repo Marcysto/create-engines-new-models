@@ -11,6 +11,8 @@ import struct
 import sys
 import zlib
 
+from handmade import may_write
+
 OUT = "src/main/resources/assets/create_engines/textures/block"
 STEEL = [tuple(int(code[i:i + 2], 16) for i in (0, 2, 4)) for code in
          ("353b39", "404543", "494c4a", "505351", "585b58", "60635f", "686c68", "707570", "797e7b", "828784", "8f9691",
@@ -63,6 +65,8 @@ def read_png(path):
 
 
 def write_png(path, rows):
+    if not may_write(path):
+        return
     raw = b"".join(b"\x00" + b"".join(bytes(p) for p in row) for row in rows)
 
     def chunk(kind, body):

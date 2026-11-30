@@ -3,6 +3,8 @@
 import json
 import os
 
+from handmade import may_write
+
 
 OUT = "src/main/resources/assets/create_engines/models/block"
 FACES = ("north", "south", "east", "west", "up", "down")
@@ -90,6 +92,8 @@ def write_composite(path, textures, children, **extra):
 
 def _save(path, data):
     full = os.path.join(OUT, path + ".json")
+    if not may_write(full):
+        return
     os.makedirs(os.path.dirname(full), exist_ok=True)
     with open(full, "w", newline="\n") as fh:
         json.dump(data, fh, indent=2)
@@ -99,6 +103,8 @@ def _save(path, data):
 
 def write_item(path, parent):
     full = os.path.join(OUT, path + ".json")
+    if not may_write(full):
+        return
     os.makedirs(os.path.dirname(full), exist_ok=True)
     with open(full, "w", newline="\n") as fh:
         json.dump({"parent": "create_engines:block/" + parent}, fh, indent=2)
@@ -135,6 +141,8 @@ COIL_CAN = "create_engines:block/coil_can"
 def write_child(path, parent, textures):
     """A model that is Create's, with its textures swapped."""
     full = os.path.join(OUT, path + ".json")
+    if not may_write(full):
+        return
     os.makedirs(os.path.dirname(full), exist_ok=True)
     with open(full, "w", newline="\n") as fh:
         json.dump({"parent": parent, "textures": textures}, fh, indent=2)

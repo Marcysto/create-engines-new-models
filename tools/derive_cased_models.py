@@ -11,6 +11,8 @@ import os
 import sys
 import zipfile
 
+from handmade import may_write
+
 OUT = "src/main/resources/assets/create_engines/models/block"
 CASING = "create_engines:block/engine_casing"
 DARK = "create_engines:block/black_oxide"
@@ -27,6 +29,8 @@ def derive(archive, create_name, out_name, textures):
             if face["texture"] in TINTED:
                 face["tintindex"] = 0
     path = os.path.join(OUT, out_name + ".json")
+    if not may_write(path):
+        return
     os.makedirs(os.path.dirname(path), exist_ok=True)
     with open(path, "w", newline="\n") as fh:
         json.dump(result, fh, indent=2)

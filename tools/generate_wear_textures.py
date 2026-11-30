@@ -10,6 +10,8 @@ import os
 import struct
 import zlib
 
+from handmade import may_write
+
 ROOT = "src/main/resources/assets/create_engines/textures/item"
 
 
@@ -39,6 +41,8 @@ def write_png(name, rows):
         return struct.pack(">I", len(data)) + kind + data + struct.pack(">I", zlib.crc32(kind + data) & 0xFFFFFFFF)
 
     path = os.path.join(ROOT, name + ".png")
+    if not may_write(path):
+        return
     os.makedirs(os.path.dirname(path), exist_ok=True)
     with open(path, "wb") as fh:
         fh.write(b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", struct.pack(">IIBBBBB", 16, 16, 8, 6, 0, 0, 0)) +

@@ -37,6 +37,8 @@ Never search `~/.gradle` with `find` (it takes minutes) and never unzip jars by 
 
 ## Generators (they overwrite hand edits: change the generator, then rerun it)
 
+Except files listed in `tools/handmade.txt` (made by a person; do not redraw them): see `docs/HANDMADE-MODELS.md`.
+
 | Script | Notes |
 |---|---|
 | `tools/generate_models.py` | block models, drawn by the modules in `tools/models/` (one per subject); run from the repo root; safe to rerun |

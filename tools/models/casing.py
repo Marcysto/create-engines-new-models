@@ -3,6 +3,8 @@
 import json
 import os
 
+from handmade import may_write
+
 from models.core import DARK, FACES, IRON_BLOCK, OUT, write, write_child, write_item
 
 
@@ -81,6 +83,10 @@ def engine_casing():
                 if kind == "window":
                     model["render_type"] = "minecraft:translucent"
                 target = os.path.join(OUT, "engine_%s_cased_%s/block%s.json" % (kind, part, suffix))
+                if not may_write(target):
+                    continue
+                # A hand-made source carries Blockbench's signature; this copy is the generator's
+                model.pop("credit", None)
                 os.makedirs(os.path.dirname(target), exist_ok=True)
                 with open(target, "w", newline="\n") as fh:
                     json.dump(model, fh, indent=2)

@@ -34,7 +34,8 @@ so the history shows it.
 - Ship anything on its own. Every release is merged, played and signed by me.
 
 **Generated assets:** models, textures and sounds are produced by scripts in `tools/` (for example `tools/generate_models.py`)
-that the AI writes and I review in game. Textures are built from Create's own so the mod looks like Create.
+that the AI writes and I review in game. A model or texture can instead be made by a person
+([HANDMADE-MODELS.md](HANDMADE-MODELS.md)). Textures are built from Create's own so the mod looks like Create.
 
 ## What is guaranteed
 

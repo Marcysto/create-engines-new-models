@@ -1,0 +1,6 @@
+# Assets made by hand. The generators never write over a file listed here. See docs/HANDMADE-MODELS.md.
+#
+# One path per line, from src/main/resources/assets/create_engines/. * stands for any run of characters. For example:
+#   models/block/cylinder/piston.json
+#   models/block/turbocharger/*
+#   textures/block/piston_steel.png
