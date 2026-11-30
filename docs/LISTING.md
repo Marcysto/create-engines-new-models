@@ -256,7 +256,10 @@ that changes how an existing engine behaves says so in its changelog. More on
 - New, **GregTech CEu Modern's fuels and lubricant are tagged**: its bio diesel as biodiesel, its seed oil as plant oil,
   its cetane boosted diesel as diesel and its high octane gasoline as gasoline (all with the numbers of those fuels, no
   bonus for the boosted ones), and its lubricant as full-strength oil. Its diesel, gasoline, ethanol, methanol and naphtha
-  are listed too. Crude and unrefined oils are not. Not yet tried with GregTech loaded.
+  are listed too, and the `c:biodiesel` and `c:naphtha` fluid tag files are new. Crude and unrefined oils are not. Not yet
+  tried with GregTech loaded.
+- New, **a Create Threshold Switch reads a battery bank**: the whole bank's charge, 0 to 100 percent. Before, it read nothing
+  from a battery.
 - New, **Create Crafts & Additions' bioethanol burns as ethanol**, with ethanol's numbers. Before, it was refused. The
   mod's other fuel tag, `c:biofuel`, is still not read.
 - Fix, **an engine in the dry hull of a Sable structure runs under water**: where another mod registers a space inside a
