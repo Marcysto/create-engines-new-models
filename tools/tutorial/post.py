@@ -37,8 +37,8 @@ OPENING_SKIP = 0.5   # into each recorded piece, past the jump to it
 JOIN = 0.3           # the dip between one piece and the next
 THUMBNAIL = (1280, 720)
 THUMBNAIL_AT = 0.55  # how far through the recorded turn the thumbnail's picture is taken
-THUMBNAIL_CROP = 0.75  # the middle share of that picture kept, so the engine fills more of the thumbnail
-THUMBNAIL_SCALE = 11   # screen pixels to a font pixel in the thumbnail's title
+THUMBNAIL_CROP = 0.8  # the middle share of that picture kept, so the engine fills more of the thumbnail
+THUMBNAIL_SCALE = 9   # screen pixels to a font pixel in the thumbnail's title
 OUTRO_AFTER = 2.0    # seconds into the last step before the outro's words come in
 FADE = 0.6
 

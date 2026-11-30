@@ -56,11 +56,12 @@ final class ShowcaseRunTutorial {
 	private static final double CENTRE_Z = 2.5;
 	/** The opening's turn round the finished engine: how long, how far out and high, and from which side to which. */
 	private static final double OPENING_SECONDS = 6;
-	private static final double OPENING_RADIUS = 6.5;
-	private static final double OPENING_HEIGHT = 6.0;
-	private static final double OPENING_FROM = Math.toRadians(215);
-	private static final double OPENING_TO = Math.toRadians(140);
-	private static final Vec3 OPENING_AIM = new Vec3(2.6, 4.6, CENTRE_Z);
+	private static final double OPENING_RADIUS = 7.5;
+	private static final double OPENING_HEIGHT = 6.8;
+	// Across the crank, which runs east and west: seen from near either end the engine is a narrow column
+	private static final double OPENING_FROM = Math.toRadians(160);
+	private static final double OPENING_TO = Math.toRadians(105);
+	private static final Vec3 OPENING_AIM = new Vec3(CENTRE_X, 4.2, CENTRE_Z);
 	/** How long the list of parts is left up to be recorded. */
 	private static final double PARTS_SECONDS = 8;
 
