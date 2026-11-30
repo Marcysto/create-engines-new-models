@@ -114,6 +114,11 @@ final class Combustion {
 		double air = charge.fresh * charge.moles;
 		double shot = (fuel == null ? 0 : inputs.usualShot(fuel)) * inputs.rack() * inputs.metering() * inputs.fuelTrim()
 			* inputs.governedFuel();
+		// A slow cylinder fills nearly full through a part-closed throttle, whose linkage has cut the shot all the same.
+		// A MAF sensor sets the shot below, and a compression engine lights a lean charge, so neither needs this
+		if (fuel != null && inputs.ignition().installed() && inputs.airMatch() <= 0)
+			shot = Throttle.keptLightable(shot, inputs.fuelTrim(), air / fuel.airPerMb()
+				* leanLimit(inputs.coil().powered()));
 		// An assist spends its charge on a shot there is fuel for; one the bank cannot spare it for leaves the shot as it would have been
 		assisted = false;
 		if (fuel != null && inputs.assist().installed()) {
@@ -179,7 +184,7 @@ final class Combustion {
 			: fuelPending * burningFuel.airPerMb() / air;
 		if (inputs.wear() != Wear.NONE && inputs.missesSpark(inputs.wear().misfire()))
 			return;
-		if (equivalence < IgnitionCoil.leanLimit(LEAN_LIMIT, coiled) * (inputs.wear() == Wear.NONE ? 1 : inputs.wear().lean()))
+		if (equivalence < leanLimit(coiled))
 			current.flameOut = -1;
 		else if (equivalence > CylinderModel.RICH_LIMIT)
 			current.flameOut = 1;
@@ -189,6 +194,11 @@ final class Combustion {
 			coiledBurn = coiled;
 			startBurning();
 		}
+	}
+
+	/** The leanest equivalence ratio the plug can light now: lower with a coiled spark, higher with a worn plug. */
+	private double leanLimit(boolean coiled) {
+		return IgnitionCoil.leanLimit(LEAN_LIMIT, coiled) * (inputs.wear() == Wear.NONE ? 1 : inputs.wear().lean());
 	}
 
 	/**

@@ -119,6 +119,9 @@ before relying on it.
   64 RPM. That is a fixed curve, not the air the cylinder really breathed (which also falls with speed), so this is not
   the automatic mixture matching removed above: a throttled engine is no longer flooded by closing the valve, but a
   mixture tuned for one speed still drifts rich above it. The rack (redstone on the camshaft) still cuts fuel alone.
+  The one exception to the fixed curve: a plug-lit cylinder with no MAF sensor whose trimmed shot would be too lean to
+  light, but whose whole shot would not, is given just enough to light (`Throttle.keptLightable`). A slow cylinder fills
+  nearly full through the valve, so without this a throttled spark engine missed, slowed further and stopped.
   Parallel throttles on one network are not modelled: the network takes the minimum.
 - **Rotors are planned, with limits.** The Timing Tool sets a multi-rotor engine's eccentric angles (`RotorPlanner`), and rotary firing intervals are only listed in goggles, not checked for evenness by any milestone. A rotor's chamber is a sine of the shaft angle and a real Wankel's is not (its apex seals, side seals and port shapes are not modelled), and there is no apex-seal wear. Rotors cannot be mixed with piston cylinders on one housing, but a crankshaft line can hold both kinds of block.
 - **Cam direction is ignored**: only the speed ratio's magnitude is checked, because Create gearing flips direction

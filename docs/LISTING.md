@@ -250,6 +250,12 @@ that changes how an existing engine behaves says so in its changelog. More on
 - Fix, **a throttled engine no longer stops when you rejoin its world**: an engine loaded back, or rejoined to a part of
   itself that was in an unloaded chunk, now keeps its speed for its first two cycles (four turns) while its cylinders
   fill again. Before, they started with stale air and no fuel, and a slow idle could stop before it fired.
+- Fix, **a throttled spark engine no longer stalls from running too lean when slow**: a slow cylinder fills nearly full
+  through a part-closed Throttle Body while its linkage still cuts the fuel, so a gasoline or ethanol engine could miss,
+  slow further and stop, for instance after a slow start at the default 20% idle stop. Where the linkage's cut alone would
+  leave a shot too lean to light, the shot is now raised just enough to light, never above what it would be with no
+  throttle. Such an engine uses a little more fuel there and runs and rates better at low speed. Engines with a MAF Sensor,
+  compression engines and shots that already lit are unchanged.
 - Visual, **the Cast Flywheel's rim has six sides** where it had eight: two flats and a corner each way, with a brass bolt in
   the middle of each side. Its four spokes, hub, mass, place on the crank line and outline are unchanged.
 - New, **Create: The Factory Must Grow's lubrication oil and cooling fluid work**: an engine's oil tanks take its
