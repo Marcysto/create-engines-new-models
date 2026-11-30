@@ -87,8 +87,9 @@ in [COMPAT-CHECKS.md](COMPAT-CHECKS.md)).
 A harness that has only ever passed has proved nothing. `scripts/smoke-mutations.ps1` breaks a *copy* of the mod in
 known ways and lists what must turn red. The first ten rows below were verified 2026-11-16, the next two on 2026-11-18 (the
 client set, in a private copy: every EXPECT line appeared among the failures), and the last two (the `threads` and `jar`
-sets) on 2026-11-25, each caught by the check named. The last five rows were verified 2026-11-29 with the `server` set,
-its slow-tick break taken back out so the run stayed inside its time limit:
+sets) on 2026-11-25, each caught by the check named. The last five rows were verified 2026-11-29 with the `server` set.
+That set's slow tick now stops after the first 20,000 engine ticks, which covers the 16-engine budget in the first test
+batch; the whole set was caught in one run the same day:
 
 | Break | Caught by |
 |---|---|
