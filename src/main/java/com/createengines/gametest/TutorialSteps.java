@@ -28,6 +28,7 @@ import com.createengines.registry.CEBlocks;
 import com.createengines.registry.CEFluids;
 import com.createengines.registry.CEItems;
 import com.simibubi.create.AllBlocks;
+import com.simibubi.create.content.fluids.tank.FluidTankBlockEntity;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -121,13 +122,15 @@ public final class TutorialSteps {
 		// Fuel: a tank on a pump on the head, the pump cranked by hand
 		steps.add(sneakPlace("pump", AllBlocks.MECHANICAL_PUMP::get, HEAD, UP, v(2.15, 5.98, 2.2), v(1.7, 9.0, 1.3)).lasting(2.3));
 		steps.add(place("tank", AllBlocks.FLUID_TANK::get, new BlockPos(2, 6, 2), UP, v(2.5, 6.98, 2.5), v(0.6, 8.8, 0.4)).lasting(2.3));
-		steps.add(use("diesel", () -> CEFluids.DIESEL.getBucket()
+		// Filled to the top, as anyone in creative would
+		steps.add(pour("diesel", () -> CEFluids.DIESEL.getBucket()
 			.map(ItemStack::new)
-			.orElse(ItemStack.EMPTY), new BlockPos(2, 7, 2), NORTH, v(2.5, 7.5, 2.05), v(1.0, 8.5, -0.8), null).lasting(2.3));
+			.orElse(ItemStack.EMPTY), new BlockPos(2, 7, 2), NORTH, v(2.5, 7.5, 2.05), v(1.0, 8.5, -0.8),
+			fullTank(new BlockPos(2, 7, 2))).lasting(3.6));
 		steps.add(place("pump_cog", AllBlocks.COGWHEEL::get, new BlockPos(2, 6, 2), EAST, v(2.85, 6.5, 2.5), v(5.0, 8.2, 0.6)));
 		steps.add(place("pump_crank", AllBlocks.HAND_CRANK::get, new BlockPos(3, 6, 2), UP, v(3.5, 6.62, 2.5),
 			v(5.4, 8.6, 0.4)));
-		steps.add(crank("pump_fuel", 4, PUMP_CRANK, v(5.4, 9.0, 0.2), (level, at) -> {
+		steps.add(crank("pump_fuel", 4.5, PUMP_CRANK, v(5.4, 9.0, 0.2), (level, at) -> {
 			if (level.getBlockEntity(at.offset(HEAD)) instanceof CylinderHeadBlockEntity head && head.tank()
 				.getFluidAmount() > 0)
 				return null;
@@ -221,6 +224,21 @@ public final class TutorialSteps {
 
 	private static Step use(String name, Supplier<ItemStack> item, BlockPos pos, Direction face, Vec3 aim, Vec3 eye, Check check) {
 		return new Step(name, Kind.USE, item, pos, face, aim, eye, QUICK, false, check);
+	}
+
+	private static Step pour(String name, Supplier<ItemStack> item, BlockPos pos, Direction face, Vec3 aim, Vec3 eye, Check check) {
+		return new Step(name, Kind.POUR, item, pos, face, aim, eye, QUICK, false, check);
+	}
+
+	/** A Fluid Tank at {@code pos} with no room left. */
+	private static Check fullTank(BlockPos pos) {
+		return (level, at) -> {
+			if (!(level.getBlockEntity(at.offset(pos)) instanceof FluidTankBlockEntity tank))
+				return "no Fluid Tank at " + pos.toShortString();
+			var held = tank.getTankInventory();
+			return held.getFluidAmount() == held.getCapacity() ? null
+				: "the tank holds " + held.getFluidAmount() + " of " + held.getCapacity() + " mB";
+		};
 	}
 
 	private static Step remove(String name, BlockPos pos, Direction face, Vec3 aim, Vec3 eye) {

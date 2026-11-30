@@ -14,7 +14,7 @@ step intro: Let's build a diesel, start it, then add a turbo and a MAF sensor.
 step crankshaft: Crankshaft, Crank Throw, Crankshaft. The piston pushes on the throw.
 step crank_throw: -
 step crank_end: -
-step flywheel: A Cast Flywheel against the crank, then a Cogwheel. Past the cog it wouldn't count.
+step flywheel: A Cast Flywheel on the end of the crank, then a Cogwheel.
 step cogwheel: -
 
 step cylinder: A Cylinder on the throw, a Connecting Rod and Piston in it, then a Head and Fuel Injector.
@@ -29,7 +29,7 @@ step camshaft_2: -
 step large_cogwheel: -
 
 chapter air_intake: Air, oil and starter
-step air_intake: Air Intake on one side, Exhaust Outlet on the end, clear of the rockers.
+step air_intake: An Air Intake on one side of the head, an Exhaust Outlet on its end.
 step exhaust_outlet: -
 step sump: An Oil Sump on the crank, filled with Engine Oil.
 step oil: -
@@ -37,7 +37,7 @@ step starter: A Starter under the crank, with a Hand Crank on it.
 step hand_crank: -
 
 chapter pump: Fuel
-step pump: Sneak-place a Mechanical Pump into the head, then a Fluid Tank of Diesel on it.
+step pump: Sneak-place a Mechanical Pump into the head, add a Fluid Tank and fill it with Diesel.
 step tank: -
 step diesel: -
 step pump_cog: A Cogwheel and Hand Crank drive the pump. Crank until fuel reaches the head.

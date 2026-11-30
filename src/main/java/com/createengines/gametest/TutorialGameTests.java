@@ -62,6 +62,8 @@ public class TutorialGameTests {
 				return;
 			Step step = steps.get(at[0]);
 			TutorialScript.tick(player, origin, step, at[1], hands);
+			if (at[1] == 0 && TutorialScript.moveTicks(step) > TutorialScript.firstActionTick(step))
+				wrong.add(step.name() + ": the video's eyes are still moving when the step first does something");
 			// What the crosshair is on when the step is first seen: the viewer must be able to see the thing pointed at
 			if (at[1] == 0 && (step.kind() != TutorialScript.Kind.LOOK || step.goggles())) {
 				if (step.goggles() && !(level.getBlockEntity(origin.offset(step.pos())) instanceof IHaveGoggleInformation))

@@ -30,10 +30,18 @@ public final class TutorialScript {
 	/** Ticks into a step at which its click or break happens: long enough to see what is about to be done. */
 	public static final int ACT_AT = 20;
 	/** Ticks at the start and end of a cranking step in which the crank is left alone. */
-	public static final int CRANK_LEAD = 20;
+	public static final int CRANK_LEAD = 30;
 	public static final int CRANK_TAIL = 20;
-	/** Ticks between the clicks of a held hand crank: the game's own rate for a held right click. */
+	/** Ticks between the clicks of a held right click, on a hand crank or with a bucket: the game's own rate. */
 	public static final int CRANK_EVERY = 4;
+	/** Buckets that fill the tutorial's one Fluid Tank. */
+	public static final int TANK_BUCKETS = 8;
+	/**
+	 * Ticks the video takes to move the eyes to a step. A step in which nothing is done at once (a look or a crank, often a
+	 * long way off) gets a slower move than a placed block; either is over before the step's first click.
+	 */
+	public static final int QUICK_MOVE = 16;
+	public static final int SLOW_MOVE = 28;
 
 	/** How a step's clicks reach the world. */
 	public interface Hands {
@@ -78,6 +86,8 @@ public final class TutorialScript {
 		CRANK,
 		/** The same with sneak held, which turns the crank the other way. */
 		CRANK_BACK,
+		/** Right click held with a bucket, until the {@link #TANK_BUCKETS} it takes to fill a tank have gone in. */
+		POUR,
 		/** Nothing is touched: the player looks. */
 		LOOK
 	}
@@ -99,6 +109,23 @@ public final class TutorialScript {
 		public int ticks() {
 			return (int) Math.round(seconds * 20);
 		}
+	}
+
+	/** How long the video's eyes take to get to {@code step}, in ticks. */
+	public static int moveTicks(Step step) {
+		return switch (step.kind()) {
+			case LOOK, CRANK, CRANK_BACK -> SLOW_MOVE;
+			default -> QUICK_MOVE;
+		};
+	}
+
+	/** The tick of {@code step} at which something is first done, or its length if nothing is. */
+	public static int firstActionTick(Step step) {
+		return switch (step.kind()) {
+			case LOOK -> step.ticks();
+			case CRANK, CRANK_BACK -> CRANK_LEAD;
+			default -> ACT_AT;
+		};
 	}
 
 	/** What stands on the pad before the first step: the leg the crankshaft is started on. */
@@ -139,6 +166,10 @@ public final class TutorialScript {
 			case USE:
 			case SNEAK_USE:
 				if (tick == ACT_AT)
+					hands.use(step, at, hit);
+				return;
+			case POUR:
+				if (tick >= ACT_AT && tick < ACT_AT + TANK_BUCKETS * CRANK_EVERY && (tick - ACT_AT) % CRANK_EVERY == 0)
 					hands.use(step, at, hit);
 				return;
 			case BREAK:

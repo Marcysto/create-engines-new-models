@@ -465,9 +465,11 @@ python tools/tutorial/record.py --post-only  # cuts the last recordings again (n
 - **What it shows.** One pad. Through the player's own eyes, with the hotbar and crosshair on, a one-cylinder diesel is built
   block by block (crank, a flywheel on its line, cylinder and its parts, camshaft beside the block, air intake, exhaust
   outlet, oil sump,
-  starter on a hand crank, a tank and pump on the head), timed with the Timing Tool and cranked into life. It is then stopped,
-  given a turbocharger (with its pipe run) and started again, and last a MAF sensor. Create's goggles are worn for the looks at
-  the running engine.
+  starter on a hand crank, a pump on the head and a tank filled to the top), timed with the Timing Tool and cranked into
+  life. It is then stopped, given a turbocharger (with its pipe run) and started again, and last a MAF sensor. Create's
+  goggles are worn for the looks at the running engine, put on once the camera has arrived.
+- **A still camera.** The run sets vanilla's Distortion Effects slider to 0, so the mod's camera shake beside a running
+  engine is not in the video, and gives the moves to a look or a crank longer than the moves to a block.
 - **The steps.** `gametest/TutorialSteps` lists them (what is held, what is clicked, where the player stands); `gametest/TutorialScript`
   plays them with the game's own right click, on the server's ticks. In the video each click is made from the player's own
   game (`client/ShowcaseRunTutorialHands`), so blocks sound, swing and break as they do for a player; the GameTest clicks on
@@ -481,10 +483,10 @@ python tools/tutorial/record.py --post-only  # cuts the last recordings again (n
   section needs longer is held longer (`Step.lasting`). It also keeps every chapter at least ten seconds long, or a
   video site drops the description's chapter list.
 - **Recording.** `record.py` shares the trailer's recorder (screen, speakers, the sync flash). It runs in a private copy,
-  `create-engines-tutorial-video`, with the trailer's shader pack (`--no-shaders` without) and the mod's default settings:
-  the trailer's heavy crank is not used. Run it with a Python that has `soundcard`, `numpy` and `Pillow`; it refuses to start
-  without them. It takes the screen for about three minutes. A step that goes wrong in the game is listed at the end of the
-  run.
+  `create-engines-tutorial-video`, with the trailer's shader pack (`--no-shaders` without) and the mod's default settings
+  (the camera shake aside, above): the trailer's heavy crank is not used. Run it with a Python that has `soundcard`, `numpy`
+  and `Pillow`; it refuses to start without them. It takes the screen for about three minutes. A step that goes wrong in the
+  game is listed at the end of the run.
 - **The cut.** `tools/tutorial/post.py` keeps the whole run, adds the title, each step's words at the top (`captions.txt`, in
   Minecraft's font) with the chapter and step number, and the outro; the game's sound only, no music. The result is
   `run/tutorial/tutorial.mp4` with `tutorial.srt` and `description.txt` (chapters).

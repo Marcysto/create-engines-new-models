@@ -31,7 +31,8 @@ class TutorialCaptionsTest {
 	/** The shortest chapter a video site accepts: one shorter and it drops the whole list in the description. */
 	private static final double CHAPTER_SECONDS = 10;
 	/** A step in the source: one of the makers, with the step's name as its first argument. */
-	private static final Pattern STEP = Pattern.compile("steps\\.add\\((?:place|sneakPlace|use|remove|crank|crankBack|look)\\(\"([a-z0-9_]+)\"");
+	private static final Pattern STEP = Pattern
+		.compile("steps\\.add\\((?:place|sneakPlace|use|pour|remove|crank|crankBack|look)\\(\"([a-z0-9_]+)\"");
 
 	private static List<String> steps() throws IOException {
 		List<String> names = new ArrayList<>();

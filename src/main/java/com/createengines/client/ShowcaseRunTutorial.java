@@ -47,8 +47,6 @@ final class ShowcaseRunTutorial {
 	private static final int READY_AT = 220;
 	private static final int FLASH_AFTER = 80;
 	private static final int LEAD_IN = 160;
-	/** Seconds the eyes take to move from one step's place to the next. */
-	private static final double MOVE = 0.8;
 	private static final float FOV = 70;
 	/** The middle of the engine, which the eyes go round, not through, from one step to the next. */
 	private static final double CENTRE_X = 2.8;
@@ -113,6 +111,9 @@ final class ShowcaseRunTutorial {
 	private static void build(Minecraft minecraft) {
 		// The tutorial teaches with the game's own interface: the hotbar, the crosshair and Create's goggle readout
 		minecraft.options.hideGui = false;
+		// A still camera to learn from: vanilla's Distortion Effects slider at 0 stops the shake beside a running engine
+		minecraft.options.screenEffectScale()
+			.set(0.0);
 		if (!minecraft.getWindow()
 			.isFullscreen())
 			minecraft.getWindow()
@@ -176,13 +177,16 @@ final class ShowcaseRunTutorial {
 			stepTick = 0;
 			ShowcaseRunTutorialHands.sneak(next.kind() == TutorialScript.Kind.SNEAK_USE
 				|| next.kind() == TutorialScript.Kind.CRANK_BACK);
-			player.setItemSlot(EquipmentSlot.HEAD,
-				next.goggles() ? new ItemStack(com.simibubi.create.AllItems.GOGGLES.get()) : ItemStack.EMPTY);
+			player.setItemSlot(EquipmentSlot.HEAD, ItemStack.EMPTY);
 			player.getAbilities().flying = true;
 			player.onUpdateAbilities();
 			CreateEngines.LOGGER.info("Showcase tutorial step {} {}", current + 1, next.name());
 		}
-		TutorialScript.tick(player, origin, ALL.get(current), stepTick++, ShowcaseRunTutorialHands.INSTANCE);
+		// Goggles go on once the eyes have arrived, so the readouts of everything passed on the way do not flicker by
+		Step step = ALL.get(current);
+		if (step.goggles() && stepTick == TutorialScript.moveTicks(step))
+			player.setItemSlot(EquipmentSlot.HEAD, new ItemStack(com.simibubi.create.AllItems.GOGGLES.get()));
+		TutorialScript.tick(player, origin, step, stepTick++, ShowcaseRunTutorialHands.INSTANCE);
 	}
 
 	private static void report(ServerLevel level, Step step) {
@@ -218,7 +222,8 @@ final class ShowcaseRunTutorial {
 		int index = Math.max(current, 0);
 		Step to = ALL.get(index);
 		Step from = ALL.get(Math.max(index - 1, 0));
-		double t = current < 0 ? 1 : Math.min(1, (System.nanoTime() - currentNanos) / 1e9 / MOVE);
+		double t = current < 0 ? 1
+			: Math.min(1, (System.nanoTime() - currentNanos) / 1e9 / (TutorialScript.moveTicks(to) / 20.0));
 		double e = t * t * (3 - 2 * t);
 		Vec3 eye = round(from.eye(), to.eye(), e);
 		Vec3 aim = from.aim()
