@@ -4,9 +4,13 @@
     python tools/ce_run.py gametest --copy NAME
     python tools/ce_run.py unit gametest data --copy NAME
     python tools/ce_run.py gate --copy gate240
+    python tools/ce_run.py gate --copy gate240 --since COMMIT --failed Sable    (rerun after a fix)
     python tools/ce_run.py parse gametest            (re-read the last run's results, run nothing)
 
 Words: compile, unit, gametest, data, pitest, smoke, check, build, gate. Any other word is passed to Gradle as a task name.
+
+gate runs only the checks the diff since the last release can break (tools/gate_scope.py prints the same plan without
+running it). --since, --failed, --base and --full go to it.
 
 --copy NAME   mirror this checkout into ../create-engines-NAME and run there (no shared build/ or run/ with other sessions).
               The copy's GameTest world and config are deleted first, so tests see shipped defaults and a clean world.
@@ -29,6 +33,8 @@ import tempfile
 import time
 import xml.etree.ElementTree as ET
 
+import gate_scope
+
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MARKER = '.ce-copy'
 ALIASES = {
@@ -41,9 +47,6 @@ ALIASES = {
     'check': ['check'],
     'build': ['build'],
 }
-# docs/STABILITY.md 2.1 and 2.3, plus the compatibility GameTest rows. runData runs last, on an emptied src/generated.
-GATE = ['smoke', 'check', 'runGameTestServerPollution', 'runGameTestServerSable', 'runGameTestServerTfmg',
-        'runGameTestServerEnergy', 'build', 'jarServer', 'pitest', 'data']
 RERUN = re.compile(r'^(test|pitest|runSmokeAudit\w*|runGameTestServer\w*)$')
 GAMETEST_DIRS = {'runGameTestServer': 'run/gametest', 'smoke': 'run/gametest',
                  'runGameTestServerPollution': 'run/gametest-pollution', 'runGameTestServerSable': 'run/gametest-sable',
@@ -193,7 +196,7 @@ def report(root, task, lines, since, limit):
         ok, text = gametest_results(root, task, since, limit)
         bad |= not ok
         out += text
-    out += ['  ' + clip(l) for l in lines if l.startswith('PIT: ')]
+    out += ['  ' + clip(l) for l in lines if l.startswith('PIT: ') or 'Incremental analysis reduced' in l]
     # Lines from the verify steps and the audit
     out += ['  ' + clip(l) for l in lines
             if re.match(r'\s*(FAIL|WARN)\b(?!:\s*$)', l) and 'StatusConsoleListener' not in l][:limit]
@@ -236,6 +239,17 @@ def generated_diff(root, limit):
     if len(changed) > limit:
         shown.append(f'  ... {len(changed)} in total')
     return changed, shown
+
+
+def gate_steps(plan):
+    """The words to run, in order, for a plan of gate_scope.py. runData runs last, on an emptied src/generated."""
+    gametests = [gate_scope.row_task(r) for r in gate_scope.GAMETEST_ROWS if plan[r]]
+    clients = [gate_scope.row_task(r) for r in gate_scope.CLIENT_ROWS if plan[r]]
+    if clients:
+        ALIASES['clientrows'] = clients + ['--continue']
+    core = [step for step in ('smoke', 'check') if plan[step]]
+    last = [step for step in ('build', 'jarServer', 'pitest', 'data') if plan[step]]
+    return core + gametests + (['clientrows'] if clients else []) + last
 
 
 def run_step(root, word, args, log_dir):
@@ -285,6 +299,10 @@ def main():
     parser.add_argument('--copy')
     parser.add_argument('--tests')
     parser.add_argument('--max', type=int, default=12)
+    parser.add_argument('--since')
+    parser.add_argument('--base')
+    parser.add_argument('--failed', action='append', default=[])
+    parser.add_argument('--full', action='store_true')
     parser.add_argument('--logs', help='folder for logs (default: a new folder under the temp directory)')
     args = parser.parse_args()
     sys.stdout.reconfigure(errors='replace')
@@ -300,11 +318,22 @@ def main():
             ok &= not bad
         sys.exit(0 if ok else 1)
 
+    gate = 'gate' in args.words
+    if gate and not args.copy:
+        sys.exit('the gate runs in a private copy: add --copy NAME')
+    if not gate and (args.since or args.base or args.failed or args.full):
+        sys.exit('--since, --base, --failed and --full only go with gate')
     words = []
     for word in args.words:
-        words += GATE if word == 'gate' else [word]
-    if 'gate' in args.words and not args.copy:
-        sys.exit('the gate runs in a private copy: add --copy NAME')
+        if word != 'gate':
+            words.append(word)
+            continue
+        try:
+            header, plan = gate_scope.scope(REPO, args.since, args.base, args.failed, args.full)
+        except (RuntimeError, ValueError) as e:
+            sys.exit(str(e))
+        print(gate_scope.render(header, plan))
+        words += gate_steps(plan)
 
     root = sync_copy(args.copy) if args.copy else REPO
     busy = other_java(root)

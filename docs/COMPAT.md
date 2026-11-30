@@ -8,6 +8,9 @@ once its row is green. A row is green when the client audit passes under it with
 ./gradlew compatMatrix --offline     # every row that has a run configuration, each verified
 ```
 
+A release does not always need every row: [STABILITY.md](STABILITY.md) 2.0 says which, and
+`python tools/ce_run.py gate` runs them. A new row needs a rule in `tools/gate_scope.py`.
+
 Run it in a private copy of the checkout (see docs/SMOKE.md "Running it"). Each row has its own game folder
 (`run/smoke-client-<row>`), so settings and logs never leak between rows.
 

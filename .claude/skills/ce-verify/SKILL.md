@@ -15,7 +15,7 @@ and failures. Do not run `gradlew` by hand and then grep the log.
 | All unit tests | `python tools/ce_run.py unit` |
 | GameTests (shipped config, clean world) | `python tools/ce_run.py gametest --copy NAME` |
 | Generated files | `python tools/ce_run.py data` |
-| Mutation gate, after changing `engine/sim` | `python tools/ce_run.py pitest --copy NAME`, then `python tools/pit_survivors.py ../create-engines-NAME/build/reports/pitest/mutations.xml --lines` |
+| Mutation gate, after changing `engine/sim` | `python tools/ce_run.py pitest --copy NAME`, then `python tools/pit_survivors.py ../create-engines-NAME/build/reports/pitest/mutations.xml --lines`. Reuses earlier results (docs/STABILITY.md 2.1) |
 | Dedicated server from the built jar | `python tools/ce_run.py jarServer --copy NAME` |
 | Everything unattended | `python tools/ce_run.py smoke --copy NAME` |
 | Re-read the last results | `python tools/ce_run.py parse gametest --copy NAME` |

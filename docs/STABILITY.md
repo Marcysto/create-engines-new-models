@@ -83,7 +83,32 @@ cd <copy>
 ./gradlew smoke --offline --continue > smoke.log 2>&1
 ```
 
-### 2.1 Machine checks (all must be green, no unexplained WARN)
+### 2.0 Which checks run
+
+Every release runs `smoke`, `check`, `build`, `jarServer`, `pitest`, `runData`, the old-world fixtures and the review
+checks. The checks below run only when the diff since the last release can break them. Approved by the author on
+2026-11-29, so that a small release does not wait hours.
+
+| Check | Runs when |
+|---|---|
+| Compatibility rows (`compatMatrix`, and the Pollution and Sable GameTests) | every row on a major or minor release; on a patch release, a row only if the diff touches that integration (the sound mods: sound code; Flywheel off, Sodium, Iris: client rendering). A change to the build, Create, NeoForge, the log allow-list or the log checking runs every row |
+| Oldest and newest Create (2.2) | the diff changes the Create, NeoForge or Create library versions, a mixin, or code that calls into Create |
+| Mutation script (2.1) | only the sets whose checkers changed |
+
+`python tools/gate_scope.py` decides this from the diff and prints one line for each check, RUN with its reason or skip.
+The rules are in that file, and its tests are in `tools/test_gate_scope.py`. Where it cannot tell (an unreadable or
+unraised version, a changed build file) it runs the check. `python tools/ce_run.py gate --copy NAME` runs the planned
+Gradle steps; the Create range and the mutation script are run by hand when the plan says so. Paste the plan into the
+release record: a check it skips is marked `n/a` with that line as the reason. `--full` runs everything, and the author
+may ask for it for any release. Changing a rule is a change to this contract and the author's decision.
+
+**After a failure** the whole gate is not run again. `python tools/ce_run.py gate --copy NAME --since COMMIT --failed
+CHECK`, with the commit the earlier run was on, runs the failed check and what the fix can affect: a docs-only fix runs
+`check`; a test-only fix runs `check` (and `pitest` for the simulation's tests); a code fix runs the core checks, `pitest`
+only if the simulation changed, and the rows, Create range and mutation sets by the table's patch rules. The record names
+the commit each result ran on.
+
+### 2.1 Machine checks (all that run must be green, no unexplained WARN)
 
 - [ ] `./gradlew test --offline`: all unit tests, including `CompatManifestTest` and `BehaviourBaselineTest`.
 - [ ] `./gradlew runGameTestServer --offline`: "All N required tests passed", including `LegacyWorldGameTests`, the
@@ -99,8 +124,11 @@ cd <copy>
       `partEffectsSwappedFromAnotherThreadNeverBreaksAnEngine` is left out of pitest, because it kills a few mutants
       only by luck and made the count swing by about 3. It still runs as a unit test. Both rules approved by the author
       on 2026-11-25.
-- [ ] `./scripts/smoke-mutations.ps1` re-run if any audit or checker changed since the last release. Every `EXPECT` line
-      must still turn red.
+      The build keeps that history itself, under the Gradle home (`create-engines-pit/`), written only by a passing run.
+      Its name holds a hash of the settings and tool jars, so a change to either starts afresh without anyone deleting
+      anything. `-PpitFresh` forces a fresh run.
+- [ ] `./scripts/smoke-mutations.ps1`, the sets whose audits or checkers changed since the last release (2.0). Every
+      `EXPECT` line of a set that runs must still turn red.
 - [ ] Every WARN in the reports is read. Each is fixed, or is already a documented exception. (The supercharged spark
       engine after a 3000-block walk was fixed 2026-11-16 and is a hard check in the fleet.)
 - [ ] **Metrics compared.** The `METRICS` block (frame time p50 and p99, heap after GC, direct memory, particles, cost of
@@ -116,8 +144,9 @@ cd <copy>
       is explained in the changelog or reverted.
 - [ ] Config: a config file written by the previous version loads with no error and no changed behaviour. A file with
       every value at its minimum, and at its maximum, loads and runs (no crash, no hang, no NaN).
-- [ ] Supported Create range: built and tested against the newest Create for Minecraft 1.21.1 and the oldest the
-      version range claims. The range in the jar metadata matches what was tested.
+- [ ] Supported Create range, when 2.0 calls for it: built and tested against the newest Create for Minecraft 1.21.1 and
+      the oldest the version range claims. The range in the jar metadata matches what was tested.
+- [ ] Compatibility rows ([COMPAT.md](COMPAT.md)), those 2.0 calls for.
 
 ### 2.3 Build and packaging checks
 
@@ -247,9 +276,9 @@ too big or a check is missing, and Claude says so.
 
 ### 4.3 Patch releases
 
-A patch release (`X.Y.Z` with Z above 0) follows the whole contract. The only permitted shortcut is in Part 3: only the items its
-diff could affect need a hands-on run, plus 3.3 (old world) and any item a reported bug touches. Parts 1 and 2 are
-never shortened, and a hotfix cannot skip the old-world check.
+A patch release (`X.Y.Z` with Z above 0) follows the whole contract. The shortcuts are the ones written here: in Part 2,
+the checks 2.0 scopes by the diff; in Part 3, only the items its diff could affect need a hands-on run, plus 3.3 (old
+world) and any item a reported bug touches. Part 1 is never shortened, and a hotfix cannot skip the old-world check.
 
 ---
 

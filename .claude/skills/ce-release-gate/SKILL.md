@@ -10,15 +10,17 @@ description: Run the Create Engines release gate and fill in the sign-off record
 1. Copy `docs/releases/TEMPLATE.md` to `docs/releases/vX.Y.Z.md`, or continue the one that exists: fill only open boxes and
    check whether code changed since the recorded results (if so, they are stale).
 2. In the background: `python tools/ce_run.py gate --copy gateXYZ --logs <scratchpad>/gate`
-   It runs smoke, check, the Pollution, Sable, TFMG and energy GameTests, build, jarServer (needs the server install, docs/SMOKE.md), pitest, then runData from an emptied
-   `src/generated` and compares the result with the checkout. A failed step does not stop the later ones. Read the printed
-   verdicts; open a log only for a failed step. Rerun single failed steps by name, not the whole gate.
+   It prints the plan (`tools/gate_scope.py`, STABILITY.md 2.0; paste it into the record) and runs its steps: smoke,
+   check, the compatibility rows the diff calls for, build, jarServer (needs the server install, docs/SMOKE.md), pitest,
+   then runData from an emptied `src/generated`, compared with the checkout. Bump `mod_version` first, or every row runs.
+   A failed step does not stop the later ones. Read the printed verdicts; open a log only for a failed step. After a fix:
+   `gate --copy gateXYZ --since <commit the run was on> --failed <check>`, not the whole gate.
    Do not edit the checkout while the gate runs, and note the commit or dirty state it ran on.
 3. Not covered by the script. Do each, or record why not:
-   - `scripts/smoke-mutations.ps1`, if any audit or checker changed
+   - `scripts/smoke-mutations.ps1`, the sets the plan names
    - every WARN read; METRICS compared with the last release's record (`report.txt`, see `docs/SMOKE.md`)
    - 2.2: previous version's fixture added, manifest and behaviour baseline diffs additions only, old and extreme configs,
-     Create version range, `compatMatrix` rows as `docs/COMPAT.md` asks
+     Create version range if the plan names it
    - 2.3: version, jar name, changelog heading and tag agree; jar contents
    - 2.5: changelog from `git diff <last tag>..HEAD`, review for tick/render allocations and client classes in common
      code, no TODO or debug left, docs numbers updated
