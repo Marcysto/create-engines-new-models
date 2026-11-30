@@ -17,7 +17,8 @@ description: Run the Create Engines release gate and fill in the sign-off record
    `gate --copy gateXYZ --since <commit the run was on> --failed <check>`, not the whole gate.
    Do not edit the checkout while the gate runs, and note the commit or dirty state it ran on.
 3. Not covered by the script. Do each, or record why not:
-   - `scripts/smoke-mutations.ps1`, the sets the plan names
+   - `scripts/smoke-mutations.ps1`, the sets the plan names (it only breaks the copy: then run that
+     set's task there, which its header lists, and match every EXPECT line; exit 0 from the script proves nothing)
    - every WARN read; METRICS compared with the last release's record (`report.txt`, see `docs/SMOKE.md`)
    - 2.2: previous version's fixture added, manifest and behaviour baseline diffs additions only, old and extreme configs,
      Create version range if the plan names it
