@@ -41,7 +41,7 @@ public class MeteringFollowGameTests {
 	public static void withTheSettingOnOneHeadsMeteringSetsTheRest(GameTestHelper helper) {
 		buildFlatFour(helper);
 		helper.runAtTickTime(20, () -> {
-			Tuning.meterAllHeads = true;
+			GameTestConfig.meterAllHeads(true);
 			try {
 				((CylinderHeadBlockEntity) helper.getBlockEntity(HEADS[0])).metering.setValue(15);
 				for (BlockPos head : HEADS)
@@ -51,7 +51,7 @@ public class MeteringFollowGameTests {
 				for (BlockPos head : HEADS)
 					helper.assertTrue(metering(helper, head) == 5, "Setting another head sets them all again: " + head);
 			} finally {
-				Tuning.meterAllHeads = false;
+				GameTestConfig.meterAllHeads(false);
 			}
 			helper.succeed();
 		});
@@ -75,7 +75,7 @@ public class MeteringFollowGameTests {
 	public static void aHeadOfAnotherEngineIsNotTouched(GameTestHelper helper) {
 		buildFlatFour(helper);
 		helper.runAtTickTime(20, () -> {
-			Tuning.meterAllHeads = true;
+			GameTestConfig.meterAllHeads(true);
 			try {
 				// A head that does not belong to the engine is not touched by a change on one that does
 				helper.setBlock(new BlockPos(8, 2, 3), CEBlocks.CYLINDER_HEAD.getDefaultState());
@@ -83,7 +83,7 @@ public class MeteringFollowGameTests {
 				helper.assertTrue(metering(helper, new BlockPos(8, 2, 3)) == CylinderHeadBlockEntity.DEFAULT_METERING,
 					"A head of another engine keeps its own figure");
 			} finally {
-				Tuning.meterAllHeads = false;
+				GameTestConfig.meterAllHeads(false);
 			}
 			helper.succeed();
 		});

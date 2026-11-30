@@ -28,6 +28,11 @@ final class GameTestConfig {
 		Tuning.wearRate = rate;
 	}
 
+	static void meterAllHeads(boolean on) {
+		save(CEConfig.METER_ALL_HEADS, on);
+		Tuning.meterAllHeads = on;
+	}
+
 	static void batteryCold(boolean on) {
 		save(CEConfig.BATTERY_COLD, on);
 		Tuning.batteryCold = on;
