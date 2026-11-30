@@ -171,6 +171,9 @@ client audit is the guard.
 
 ## Running it
 
+A client audit that finds NeoForge's loading warnings screen in front of the title screen fails at once and names the
+warnings: no one is there to click past it.
+
 ```
 # in a private copy, so nothing else shares its run/ and build/ folders
 robocopy <checkout> <copy> /MIR /XD run build .gradle .git

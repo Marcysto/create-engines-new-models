@@ -421,7 +421,9 @@ dependencies {
     compileOnly("mezz.jei:jei-${minecraft_version}-common-api:${jei_version}") { transitive = false }
     compileOnly("mezz.jei:jei-${minecraft_version}-neoforge-api:${jei_version}") { transitive = false }
     compileOnly("dev.emi:emi-neoforge:${emi_version}:api") { transitive = false }
-    jeiRuntime("mezz.jei:jei-${minecraft_version}-neoforge:${jei_version}")
+    // The jar alone, as for EMI: its libraries are not mods, and NeoForge stops on a warnings screen for them in the row's
+    // mods folder. It carries what it needs inside
+    jeiRuntime("mezz.jei:jei-${minecraft_version}-neoforge:${jei_version}") { transitive = false }
     emiRuntime("dev.emi:emi-neoforge:${emi_version}") { transitive = false }
 
     // The script and computer integrations likewise compile against the APIs and ship none of them
@@ -625,9 +627,9 @@ tasks.matching { it.name == 'runVisualSmokeTest' }.configureEach { finalizedBy '
 
 tasks.register('compatMatrix') {
     group = 'verification'
-    description = 'Runs the client audit in every compatibility-matrix row (Flywheel off, Sodium, EMI, KubeJS, CC: Tweaked, Curios); each is verified. JEI is run by hand, see docs/COMPAT.md.'
-    // The JEI row (runSmokeAuditJei) is not in this list: JEI 19.70 asks for NeoForge 21.1.238 and this build runs 21.1.219, so it
-    // cannot start here (docs/COMPAT.md). Run it by hand on a NeoForge it accepts.
+    description = 'Runs the client audit in every compatibility-matrix row (Flywheel off, Sodium, EMI, KubeJS, CC: Tweaked, Curios); each is verified. JEI needs a newer NeoForge, see docs/COMPAT.md.'
+    // The JEI row (runSmokeAuditJei) is not in this list: JEI 19.70 asks for a newer NeoForge than this build uses, so it
+    // runs on its own with -Pneo_version, as CI does (docs/COMPAT.md).
     dependsOn 'runSmokeAuditFlywheelOff', 'runSmokeAuditSodium', 'runSmokeAuditEmi', 'runSmokeAuditKubejs', 'runSmokeAuditCc',
         'runSmokeAuditCurios', 'runSmokeAuditJade', 'runSmokeAuditIris', 'runSmokeAuditSoundPhysics', 'runSmokeAuditAmbientSounds',
         'runGameTestServerEnergy', 'runGameTestServerTfmg'

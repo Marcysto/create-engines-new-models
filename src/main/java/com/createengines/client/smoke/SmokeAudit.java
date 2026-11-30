@@ -150,6 +150,10 @@ public final class SmokeAudit {
 	private static void onClientTick(ClientTickEvent.Post event) {
 		Minecraft minecraft = Minecraft.getInstance();
 		if (!worldRequested) {
+			if (!finished && LoadWarningCheck.failed(minecraft.screen, REPORT)) {
+				finish(false);
+				minecraft.stop();
+			}
 			if (minecraft.screen instanceof TitleScreen || minecraft.screen instanceof AccessibilityOnboardingScreen) {
 				worldRequested = true;
 				minecraft.options.pauseOnLostFocus = false;
@@ -676,40 +680,7 @@ public final class SmokeAudit {
 		}
 		REPORT.expect("sound", "every sound event starts somewhere in the run", never.isEmpty(),
 			"never started: " + never + " (they exist but nothing in the fleet triggered them)");
-		recipeViewers();
-	}
-
-	/**
-	 * In a compatibility row that loads JEI or EMI, the viewer must have found this mod's plugin and been given every
-	 * refining route. Without the viewer there is nothing to check, and the plugin classes are never touched.
-	 */
-	private static void recipeViewers() {
-		var level = Minecraft.getInstance().level;
-		if (level == null)
-			return;
-		int routes = level.getRecipeManager().getAllRecipesFor(com.createengines.registry.CERecipes.REFINING.get()).size();
-		// A compatibility row names the viewer it is meant to load, so a row that silently loaded nothing fails
-		String required = System.getProperty("create_engines.smokeAudit.requireViewer");
-		if (required != null)
-			REPORT.check("compat", required + " is loaded in the row that is meant to test it",
-				net.neoforged.fml.ModList.get().isLoaded(required), "the row names " + required + " but the game has no such mod");
-		for (String viewer : List.of("jei", "emi")) {
-			if (!net.neoforged.fml.ModList.get().isLoaded(viewer))
-				continue;
-			int given = com.createengines.client.compat.CompatStatus.refiningRoutes(viewer);
-			REPORT.metric(viewer + " refining routes shown", given, "");
-			int fuels = com.createengines.client.compat.ViewerEntries.fuels().size();
-			int parts = com.createengines.client.compat.ViewerEntries.parts().size();
-			REPORT.check("compat", viewer + " was given every fuel and every part page",
-				fuels >= 4 && parts > 0 && com.createengines.client.compat.CompatStatus.fuelPages(viewer) == fuels
-					&& com.createengines.client.compat.CompatStatus.partPages(viewer) == parts,
-				viewer + " should show " + fuels + " fuels and " + parts + " parts, but its plugin registered "
-					+ com.createengines.client.compat.CompatStatus.fuelPages(viewer) + " and "
-					+ com.createengines.client.compat.CompatStatus.partPages(viewer) + " (-1 means the plugin never ran)");
-			REPORT.check("compat", viewer + " was given every refining route", routes > 0 && given == routes,
-				viewer + " is installed and the game has " + routes + " refining routes, but its plugin registered " + given
-					+ " (-1 means the plugin never ran)");
-		}
+		RecipeViewerAudit.run(REPORT);
 	}
 
 	private static boolean gallery(int t) {
