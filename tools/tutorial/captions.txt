@@ -47,7 +47,7 @@ step pump_fuel: -
 chapter timing: Starting it
 step timing: Time the cam with the Timing Tool.
 step start: Sneak and hold right-click on the starter's crank until it catches.
-step running: Engineer's Goggles show what the engine is doing.
+step running: Engineer's Goggles show the engine. One cylinder runs rough: more cylinders smooth it out.
 
 chapter stop: Adding a turbo
 step stop: Redstone on the camshaft shuts it off.

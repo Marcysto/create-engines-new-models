@@ -1,12 +1,14 @@
-"""Cuts the tutorial video from the recordings: the whole run from its first step to its last, with each step's words over
-it, the part of the video and the step's number above them, the title over the opening and the outro's words over the end.
+"""Cuts the tutorial video from the recordings: an opening turn round the finished engine with the title, then the run from
+its first step to its last, with each step's words over it, the part of the video and the step's number above them, and
+the outro's words over the end.
 
     python tools/tutorial/post.py --raw RAW.mp4 --shots tutorial_shots.json --offset SECONDS --out tutorial.mp4
         [--audio GAME.wav --audio-offset SECONDS]
 
 --offset is how many seconds into the recording the first step began (record.py measures it). The words are in
 captions.txt, drawn in Minecraft's own font (tools/trailer/mcfont.py). The words stand at the top of the picture, clear
-of the hotbar and of the goggle readout. Nothing is cut out and nothing is sped up: the video is the build as it happens.
+of the hotbar and of the goggle readout. Nothing is sped up and the only thing cut out is the still look at the empty pad
+before the first block: the video is the build as it happens.
 A .srt of the words and a description with the chapters are written beside it.
 
 Needs ffmpeg (winget install Gyan.FFmpeg) and Pillow.
@@ -28,7 +30,10 @@ LINE = 58            # the most characters on a line before the words wrap
 TOP = 36             # where the words' box begins, from the top of the picture
 GOLD = (255, 170, 0)
 BOX = (12, 12, 15, 185)
-TITLE_SECONDS = 3.0
+TITLE_SECONDS = 3.0  # seconds of the first step's still look that are cut, to make way for the opening
+OPENING_SECONDS = 4.5
+OPENING_SKIP = 0.5   # into the recorded turn, past the camera's jump to it
+JOIN = 0.3           # the dip between the opening and the first step
 OUTRO_AFTER = 2.0    # seconds into the last step before the outro's words come in
 FADE = 0.6
 
@@ -118,11 +123,12 @@ def srt(captions):
                    for i, (start, end, _, _, text) in enumerate(captions, 1))
 
 
-def description(shots, words):
+def description(shots, words, shift):
     lines = [f"{words['title']} - {words['subtitle']}", "", "Chapters:"]
     for shot in shots:
         if shot["name"] in words["chapters"]:
-            at = int(shot["start"])
+            # The first chapter takes in the opening: a video site wants the list to start at 0:00
+            at = int(shot["start"] + shift) if shot["start"] > TITLE_SECONDS else 0
             lines.append(f"{at // 60}:{at % 60:02} {words['chapters'][shot['name']]}")
     return "\n".join(lines) + "\n"
 
@@ -143,6 +149,12 @@ def main():
     words = read_captions()
     taken = json.loads(Path(args.shots).read_text(encoding="utf-8"))
     shots, total = taken["shots"], taken["total"]
+    if "opening" not in taken:
+        sys.exit(f"{args.shots} is from a recording with no opening turn: record again")
+    opening = taken["opening"]["start"] + OPENING_SKIP
+    # How much later everything in the run comes out than it was recorded, and how long the video is
+    shift = OPENING_SECONDS - TITLE_SECONDS
+    length = total + shift
     captions = cards(shots, words)
     ffmpeg = media.find_ffmpeg()
     out = Path(args.out)
@@ -150,7 +162,7 @@ def main():
 
     with tempfile.TemporaryDirectory() as folder:
         folder = Path(folder)
-        # (image, from, to, y): the title over the opening, then each step's words, then the outro's over the end
+        # (image, from, to, y), in the run's own time: each step's words, then the outro's over the end
         layers = []
         last = shots[-1]
         outro_from = min(last["start"] + OUTRO_AFTER, total)
@@ -158,35 +170,48 @@ def main():
             begin = max(start, TITLE_SECONDS)
             if end > begin:
                 layers.append((caption_image(chapter, number, len(captions), text), begin, end, str(TOP)))
-        layers.append((big_image(words["title"], words["subtitle"]), 0, TITLE_SECONDS, "(H-h)/3"))
         layers.append((big_image(words["outro"], words["outro_sub"]), outro_from, total, "H-h-190"))
 
-        command = [ffmpeg, "-y", "-hide_banner", "-loglevel", "error", "-ss", f"{args.offset:.3f}", "-t", f"{total:.3f}",
-                   "-i", args.raw]
-        filters = [f"[0:v]fps=60,scale={WIDTH}:1080[v0]"]
+        # Input 0 is the run, 1 the opening from the same recording, 2 the title, 3 onwards the other words
+        command = [ffmpeg, "-y", "-hide_banner", "-loglevel", "error",
+                   "-ss", f"{args.offset:.3f}", "-t", f"{total:.3f}", "-i", args.raw,
+                   "-ss", f"{args.offset + opening:.3f}", "-t", f"{OPENING_SECONDS:.3f}", "-i", args.raw]
+        title = folder / "title.png"
+        big_image(words["title"], words["subtitle"]).save(title)
+        command += ["-i", str(title)]
+        shape = f"fps=60,scale={WIDTH}:1080,setsar=1"
+        filters = [f"[1:v]{shape}[o0]", "[o0][2:v]overlay=(W-w)/2:H-h-110[o1]",
+                   f"[o1]fade=t=in:d={FADE},fade=t=out:st={OPENING_SECONDS - JOIN:.3f}:d={JOIN}[opening]",
+                   f"[0:v]{shape}[v0]"]
         for index, (image, start, end, y) in enumerate(layers, 1):
             path = folder / f"{index}.png"
             image.save(path)
             command += ["-i", str(path)]
-            filters.append(f"[v{index - 1}][{index}:v]overlay=(W-w)/2:{y}:enable='between(t,{start:.3f},{end - 0.001:.3f})'"
-                           f"[v{index}]")
-        filters.append(f"[v{len(layers)}]fade=t=in:d={FADE},fade=t=out:st={total - FADE:.3f}:d={FADE},format=yuv420p[video]")
+            filters.append(f"[v{index - 1}][{index + 2}:v]overlay=(W-w)/2:{y}:"
+                           f"enable='between(t,{start:.3f},{end - 0.001:.3f})'[v{index}]")
+        filters.append(f"[v{len(layers)}]trim=start={TITLE_SECONDS},setpts=PTS-STARTPTS,fade=t=in:d={JOIN}[run]")
+        filters.append(f"[opening][run]concat=n=2:v=1:a=0,fade=t=out:st={length - FADE:.3f}:d={FADE},format=yuv420p[video]")
         maps = ["-map", "[video]"]
         if args.audio and args.audio_offset is not None:
-            audio_input = len(layers) + 1
-            command += ["-ss", f"{args.audio_offset:.3f}", "-t", f"{total:.3f}", "-i", args.audio]
-            filters.append(f"[{audio_input}:a]loudnorm=I=-16:TP=-2:LRA=11,aresample=48000,"
-                           f"afade=t=out:st={total - FADE:.3f}:d={FADE}[audio]")
+            first = len(layers) + 3
+            command += ["-ss", f"{args.audio_offset:.3f}", "-t", f"{total:.3f}", "-i", args.audio,
+                        "-ss", f"{args.audio_offset + opening:.3f}", "-t", f"{OPENING_SECONDS:.3f}", "-i", args.audio]
+            filters.append(f"[{first + 1}:a]afade=t=out:st={OPENING_SECONDS - JOIN:.3f}:d={JOIN}[sound_opening]")
+            filters.append(f"[{first}:a]atrim=start={TITLE_SECONDS},asetpts=PTS-STARTPTS,afade=t=in:d={JOIN}[sound_run]")
+            filters.append("[sound_opening][sound_run]concat=n=2:v=0:a=1,loudnorm=I=-16:TP=-2:LRA=11,aresample=48000,"
+                           f"afade=t=out:st={length - FADE:.3f}:d={FADE}[audio]")
             maps += ["-map", "[audio]", "-c:a", "aac", "-b:a", "192k"]
         script = folder / "filters.txt"
         script.write_text(";\n".join(filters), encoding="utf-8")
         command += ["-/filter_complex", str(script), *maps, *trailer_record.encoder_args(ffmpeg), "-movflags", "+faststart",
-                    "-t", f"{total:.3f}", str(out)]
+                    "-t", f"{length:.3f}", str(out)]
         subprocess.run(command, check=True)
 
-    out.with_suffix(".srt").write_text(srt(captions), encoding="utf-8")
-    (out.parent / "description.txt").write_text(description(shots, words), encoding="utf-8")
-    print(f"cut {total:.1f} s of {len(shots)} steps to {out}")
+    timed = [(max(start, TITLE_SECONDS) + shift, end + shift, chapter, number, text)
+             for start, end, chapter, number, text in captions]
+    out.with_suffix(".srt").write_text(srt(timed), encoding="utf-8")
+    (out.parent / "description.txt").write_text(description(shots, words, shift), encoding="utf-8")
+    print(f"cut {length:.1f} s of {len(shots)} steps to {out}")
 
 
 if __name__ == "__main__":

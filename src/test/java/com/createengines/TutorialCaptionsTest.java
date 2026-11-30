@@ -109,7 +109,7 @@ class TutorialCaptionsTest {
 			double shown = held.get(i);
 			for (int next = i + 1; next < words.size() && words.get(next)[1].equals("-"); next++)
 				shown += held.get(next);
-			// The title covers the first words' opening seconds (TITLE_SECONDS in tools/tutorial/post.py)
+			// The cut drops the first step's opening seconds (TITLE_SECONDS in tools/tutorial/post.py)
 			if (i == 0)
 				shown -= TITLE_SECONDS;
 			double needed = SETTLE_SECONDS + words.get(i)[1].length() / CHARACTERS_A_SECOND;

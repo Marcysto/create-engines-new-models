@@ -143,7 +143,7 @@ public final class TutorialScript {
 		return new float[] { yaw, pitch };
 	}
 
-	/** Stands the player where the step looks from, with its item in their main hand. */
+	/** Stands the player where the step looks from, switched to the hotbar slot with its item. */
 	public static void ready(ServerPlayer player, BlockPos origin, Step step) {
 		Vec3 eye = step.eye()
 			.add(Vec3.atLowerCornerOf(origin));
@@ -151,8 +151,7 @@ public final class TutorialScript {
 		player.setShiftKeyDown(step.kind() == Kind.SNEAK_USE || step.kind() == Kind.CRANK_BACK);
 		player.moveTo(eye.x, eye.y - player.getEyeHeight(), eye.z, look[0], look[1]);
 		player.setYHeadRot(look[0]);
-		player.setItemInHand(InteractionHand.MAIN_HAND, step.item()
-			.get());
+		TutorialHotbar.hold(player, step);
 	}
 
 	/** Plays tick {@code tick} (0 to {@code step.ticks() - 1}) of a step: its click or break, if it falls on this tick. */

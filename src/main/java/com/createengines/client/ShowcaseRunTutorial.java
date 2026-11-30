@@ -19,6 +19,7 @@ import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.Pose;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.levelgen.Heightmap;
@@ -35,7 +36,8 @@ import net.neoforged.neoforge.event.tick.ServerTickEvent;
  * an engine through their own eyes, with the crosshair on each block as it is placed. The steps are
  * {@link TutorialSteps}, played by {@link TutorialScript} on the server's ticks and clicked from the player's own game
  * ({@link ShowcaseRunTutorialHands}); this moves the eyes between them, keeps the interface and writes down when each step
- * began. Part of {@link ShowcaseRun}, and like it kept out of the jar.
+ * began. After the last step it goes once round the finished engine without the interface, which the cut puts first as the
+ * video's opening. Part of {@link ShowcaseRun}, and like it kept out of the jar.
  */
 final class ShowcaseRunTutorial {
 
@@ -51,6 +53,13 @@ final class ShowcaseRunTutorial {
 	/** The middle of the engine, which the eyes go round, not through, from one step to the next. */
 	private static final double CENTRE_X = 2.8;
 	private static final double CENTRE_Z = 2.5;
+	/** The opening's turn round the finished engine: how long, how far out and high, and from which side to which. */
+	private static final double OPENING_SECONDS = 6;
+	private static final double OPENING_RADIUS = 6.5;
+	private static final double OPENING_HEIGHT = 6.0;
+	private static final double OPENING_FROM = Math.toRadians(215);
+	private static final double OPENING_TO = Math.toRadians(140);
+	private static final Vec3 OPENING_AIM = new Vec3(2.6, 4.6, CENTRE_Z);
 
 	private static final List<Step> ALL = TutorialSteps.all();
 	private static final List<Double> BEGAN = new ArrayList<>();
@@ -66,6 +75,8 @@ final class ShowcaseRunTutorial {
 	private static long startMillis;
 	private static boolean syncPending;
 	private static int overTicks;
+	private static long openingNanos;
+	private static int landedStep = -1;
 
 	/** Whether this run is the tutorial's, in which case it registers itself and the rest of the showcase stays out. */
 	static boolean takesOver() {
@@ -101,19 +112,39 @@ final class ShowcaseRunTutorial {
 			startMillis = System.currentTimeMillis();
 			running = true;
 		}
-		if (over && ++overTicks == 30) {
-			writeShotList((System.nanoTime() - startNanos) / 1e9);
+		if (running && !over)
+			checkStillFlying(minecraft.player);
+		if (!over)
+			return;
+		if (++overTicks == 30) {
+			openingNanos = System.nanoTime();
+			minecraft.options.hideGui = true;
+		} else if (overTicks > 30 && (System.nanoTime() - openingNanos) / 1e9 >= OPENING_SECONDS) {
+			writeShotList((openingNanos - startNanos) / 1e9);
 			CreateEngines.LOGGER.info("Showcase after the tutorial");
+			// Stopped before it is no longer over, so that the server does not take the steps up again
+			running = false;
+			over = false;
 			minecraft.stop();
 		}
+	}
+
+	/**
+	 * A flier who touches the floor stops flying, and one who is sneaking then crouches: the camera drops until the next
+	 * frame puts them back, which shows as a jolt. A take in which that happens is not to be used.
+	 */
+	private static void checkStillFlying(LocalPlayer player) {
+		if (current < 0 || current == landedStep || player.getAbilities().flying && player.getPose() != Pose.CROUCHING)
+			return;
+		landedStep = current;
+		CreateEngines.LOGGER.error("Showcase tutorial step {} went wrong: the player landed, which jolts the camera",
+			ALL.get(current)
+				.name());
 	}
 
 	private static void build(Minecraft minecraft) {
 		// The tutorial teaches with the game's own interface: the hotbar, the crosshair and Create's goggle readout
 		minecraft.options.hideGui = false;
-		// A still camera to learn from: vanilla's Distortion Effects slider at 0 stops the shake beside a running engine
-		minecraft.options.screenEffectScale()
-			.set(0.0);
 		if (!minecraft.getWindow()
 			.isFullscreen())
 			minecraft.getWindow()
@@ -140,6 +171,9 @@ final class ShowcaseRunTutorial {
 			player.getInventory()
 				.clearContent();
 			player.getAbilities().flying = true;
+			// No sinking while sneaking: the eyes are placed every frame, and a sinking flier can reach the floor between two
+			player.getAbilities()
+				.setFlyingSpeed(0);
 			player.onUpdateAbilities();
 			TutorialScript.ready(player, origin, ALL.get(0));
 			Vec3 eye = ALL.get(0)
@@ -228,6 +262,13 @@ final class ShowcaseRunTutorial {
 		Vec3 eye = round(from.eye(), to.eye(), e);
 		Vec3 aim = from.aim()
 			.lerp(to.aim(), e);
+		if (openingNanos != 0) {
+			double turn = Math.min(1, (System.nanoTime() - openingNanos) / 1e9 / OPENING_SECONDS);
+			double angle = OPENING_FROM + (OPENING_TO - OPENING_FROM) * turn;
+			eye = new Vec3(CENTRE_X + Math.cos(angle) * OPENING_RADIUS, OPENING_HEIGHT,
+				CENTRE_Z + Math.sin(angle) * OPENING_RADIUS);
+			aim = OPENING_AIM;
+		}
 		float[] look = TutorialScript.look(eye, aim);
 		double x = origin.getX() + eye.x;
 		double y = origin.getY() + eye.y - player.getEyeHeight();
@@ -266,7 +307,8 @@ final class ShowcaseRunTutorial {
 		for (int i = 0; i < BEGAN.size(); i++)
 			json.append(String.format(Locale.ROOT, "  {\"name\": \"%s\", \"start\": %.2f, \"end\": %.2f}%s%n", ALL.get(i)
 				.name(), BEGAN.get(i), i + 1 < BEGAN.size() ? BEGAN.get(i + 1) : total, i + 1 < BEGAN.size() ? "," : ""));
-		json.append(String.format(Locale.ROOT, "], \"total\": %.2f}%n", total));
+		json.append(String.format(Locale.ROOT, "], \"total\": %.2f, \"opening\": {\"start\": %.2f, \"end\": %.2f}}%n", total,
+			total, total + OPENING_SECONDS));
 		try {
 			Files.writeString(Minecraft.getInstance().gameDirectory.toPath()
 				.resolve("tutorial_shots.json"), json.toString());
