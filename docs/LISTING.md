@@ -247,6 +247,13 @@ that changes how an existing engine behaves says so in its changelog. More on
 
 ## Changelog for 2.5.1
 
+- Fix, **a Transmission no longer breaks when it shifts while the speed behind it changes**: an engine sends a new shaft
+  speed as it revs, and one sent just as the box shifted could destroy it, most often on Auto. It happened in some gears at
+  some speeds, so a hand-picked gear could seem unaffected.
+- Fix, **a Transmission no longer breaks the shafts behind it by shifting too often**: Create breaks a block that stops
+  and starts too many times in a few seconds, which shifts and a revving engine's new speeds could add up to. A shift,
+  by Auto, the panel or redstone, now waits while the line beside the box is close to that, usually only a moment and at
+  most a few seconds longer than the engine goes on changing speed quickly.
 - Fix, **a throttled engine no longer stops when you rejoin its world**: an engine loaded back, or rejoined to a part of
   itself that was in an unloaded chunk, now keeps its speed for its first two cycles (four turns) while its cylinders
   fill again. Before, they started with stale air and no fuel, and a slow idle could stop before it fired.
