@@ -251,6 +251,8 @@ that changes how an existing engine behaves says so in its changelog. More on
 
 2.6 "Nitrous". In progress.
 
+- Fixed, with some other mods installed the Alternator made a little garbage every tick looking for the batteries beside it.
+  It now keeps the ones it has found. How it charges is unchanged.
 - Tested, **Create: Electro Energetics 1.1.4**: its Converter takes Forge Energy from the Alternator and from a Battery into
   its circuit, and charges a Battery out of it; a bank its Alternator is charging takes nothing back. Tried on a test server,
   not yet in a world.

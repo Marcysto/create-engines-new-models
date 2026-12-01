@@ -166,7 +166,8 @@ class Wiring(unittest.TestCase):
 class GateSteps(unittest.TestCase):
     def test_the_steps_follow_the_plan(self):
         result = g.plan(diff({g.JAVA + 'compat/jade/A.java': ['+x'], g.JAVA + 'compat/sable/B.java': ['+x']}), 'patch')
-        self.assertEqual(['smoke', 'check', 'runGameTestServerSable', 'clientrows', 'build', 'jarServer', 'pitest', 'data'],
+        self.assertEqual(['smoke', 'check', 'runGameTestServerSable', 'runGameTestServerAtmospherics', 'clientrows', 'build', 'jarServer',
+                          'pitest', 'data'],
                          ce_run.gate_steps(result))
         self.assertEqual(['runSmokeAuditJade', '--continue'], ce_run.ALIASES['clientrows'])
 

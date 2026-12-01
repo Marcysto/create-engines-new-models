@@ -666,7 +666,7 @@ tasks.register('compatMatrix') {
     // runs on its own with -Pneo_version, as CI does (docs/COMPAT.md).
     dependsOn 'runSmokeAuditFlywheelOff', 'runSmokeAuditSodium', 'runSmokeAuditEmi', 'runSmokeAuditKubejs', 'runSmokeAuditCc',
         'runSmokeAuditCurios', 'runSmokeAuditJade', 'runSmokeAuditIris', 'runSmokeAuditSoundPhysics', 'runSmokeAuditAmbientSounds',
-        'runGameTestServerEnergy', 'runGameTestServerTfmg'
+        'runGameTestServerEnergy', 'runGameTestServerTfmg', 'runGameTestServerElectroEnergetics', 'runGameTestServerAtmospherics'
     // runSmokeAuditAeronautics is not in this list while its row is red (docs/COMPAT.md): it fails the log check on an error
     // Simulated logs about its own model, and the showcase shows wrong textures on this mod's small parts with it loaded
 }
@@ -749,6 +749,8 @@ tasks.matching { it.name == 'runSmokeAuditSoundPhysics' }.configureEach { mustRu
 tasks.matching { it.name == 'runSmokeAuditAmbientSounds' }.configureEach { mustRunAfter 'runSmokeAuditSoundPhysics' }
 tasks.matching { it.name == 'runGameTestServerEnergy' }.configureEach { mustRunAfter 'runSmokeAuditAmbientSounds' }
 tasks.matching { it.name == 'runGameTestServerTfmg' }.configureEach { mustRunAfter 'runGameTestServerEnergy' }
+tasks.matching { it.name == 'runGameTestServerElectroEnergetics' }.configureEach { mustRunAfter 'runGameTestServerTfmg' }
+tasks.matching { it.name == 'runGameTestServerAtmospherics' }.configureEach { mustRunAfter 'runGameTestServerElectroEnergetics' }
 
 // The energy GameTest row: other mods' jars in the game folder's mods folder, and its log and result judged like the main GameTests
 def energyMods = configurations.getByName('energyRuntime').incoming.files
@@ -891,7 +893,7 @@ tasks.matching { it.name == 'runGameTestServerPowerGrid' }.configureEach {
     }
 }
 
-// The Electro Energetics GameTest row: same method again. Not part of compatMatrix or the gate (docs/COMPAT.md)
+// The Electro Energetics GameTest row: same method again. Part of compatMatrix from 2.6 (docs/COMPAT.md)
 def electroEnergeticsMods = configurations.getByName('electroEnergeticsRuntime').incoming.files
 def electroEnergeticsDir = file('run/gametest-electroenergetics')
 tasks.register('verifyGameTestsElectroEnergetics', JavaExec) {
@@ -916,7 +918,7 @@ tasks.matching { it.name == 'runGameTestServerElectroEnergetics' }.configureEach
     }
 }
 
-// The Atmospherics GameTest row: same method again, with the jars the Sable run uses. Not part of compatMatrix or the gate
+// The Atmospherics GameTest row: same method again, with the jars the Sable run uses. Part of compatMatrix from 2.6
 def atmosphericsMods = configurations.getByName('atmosphericsRuntime').incoming.files
 def atmosphericsDir = file('run/gametest-atmospherics')
 tasks.register('verifyGameTestsAtmospherics', JavaExec) {
