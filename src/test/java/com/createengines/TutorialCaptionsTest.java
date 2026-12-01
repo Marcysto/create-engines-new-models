@@ -104,12 +104,12 @@ class TutorialCaptionsTest {
 		assertEquals(words.size(), held.size());
 		List<String> hurried = new ArrayList<>();
 		for (int i = 0; i < words.size(); i++) {
-			if (words.get(i)[1].equals("-"))
+			if (words.get(i)[1].equals("-") || words.get(i)[1].equals("(none)"))
 				continue;
 			double shown = held.get(i);
 			for (int next = i + 1; next < words.size() && words.get(next)[1].equals("-"); next++)
 				shown += held.get(next);
-			// The title covers the first words' opening seconds (TITLE_SECONDS in tools/tutorial/post.py)
+			// The cut drops the first step's opening seconds (TITLE_SECONDS in tools/tutorial/post.py)
 			if (i == 0)
 				shown -= TITLE_SECONDS;
 			double needed = SETTLE_SECONDS + words.get(i)[1].length() / CHARACTERS_A_SECOND;
@@ -117,6 +117,27 @@ class TutorialCaptionsTest {
 				hurried.add(String.format("%s is shown for %.1f s and needs %.1f", words.get(i)[0], shown, needed));
 		}
 		assertTrue(hurried.isEmpty(), "Captions too quick to read: " + hurried);
+	}
+
+	/** The last caption is read, then nothing stands over the engine for a moment, then the outro's words stay a while. */
+	@Test
+	void theOutroWaitsForTheLastCaption() throws IOException {
+		String cut = Files.readString(Path.of("tools/tutorial/post.py"), StandardCharsets.UTF_8);
+		double captionEnds = constant(cut, "LAST_WORDS");
+		double outro = constant(cut, "OUTRO_AFTER");
+		List<String[]> words = lines("step");
+		String last = words.get(words.size() - 1)[1];
+		List<Double> held = seconds();
+		assertTrue(captionEnds >= SETTLE_SECONDS + last.length() / CHARACTERS_A_SECOND, "The last caption goes too soon");
+		assertTrue(outro - captionEnds >= 1.5, "The outro's words come straight after the last caption");
+		assertTrue(held.get(held.size() - 1) - outro >= 5, "The outro's words are up too briefly");
+	}
+
+	private static double constant(String source, String name) {
+		Matcher found = Pattern.compile("(?m)^" + name + " = ([0-9.]+)")
+			.matcher(source);
+		assertTrue(found.find(), "No " + name + " in tools/tutorial/post.py");
+		return Double.parseDouble(found.group(1));
 	}
 
 	@Test

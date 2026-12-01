@@ -228,11 +228,6 @@ public class CrankLineGameTests {
 	}
 
 	/**
-	 * A second crank line, three blocks from the first and geared to it by a row of three small cogwheels at the west end
-	 * (which turns it the same way), is part of the same engine. It carries a cylinder of its own, worked by a lobe on the
-	 * first line's camshaft, and the engine times both cylinders half a cycle apart and runs on them.
-	 */
-	/**
 	 * Two engines on one kinetic network (here two crank lines the coupling is told to leave apart) each see the other's
 	 * output as something driving them. They must not hold each other up: with no fuel and no outside drive, once the
 	 * starter lets go both must run down and stop, and a restart must not bring the pair back to a steady speed.
@@ -350,6 +345,11 @@ public class CrankLineGameTests {
 		});
 	}
 
+	/**
+	 * A second crank line, three blocks from the first and geared to it by a row of three small cogwheels at the west end
+	 * (which turns it the same way), is part of the same engine. It carries a cylinder of its own, worked by a lobe on the
+	 * first line's camshaft, and the engine times both cylinders half a cycle apart and runs on them.
+	 */
 	@GameTest(template = "empty", timeoutTicks = 1200)
 	public static void crankshaftsGearedTogetherAreOneEngine(GameTestHelper helper) {
 		buildSingleCylinder(helper, true);

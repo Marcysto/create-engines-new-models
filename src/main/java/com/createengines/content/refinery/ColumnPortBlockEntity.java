@@ -231,15 +231,24 @@ public class ColumnPortBlockEntity extends SmartBlockEntity implements IHaveGogg
 		shape = next;
 		if (wasController && !isController())
 			column.reset();
-		if (isController()) {
-			int cap = TANK_PER_BLOCK * shape.width() * shape.width();
-			feedTank().setCapacity(cap);
-			productTank().setCapacity(cap);
+		sizeTanks();
+		if (isController())
 			sinceHeat = HEAT_INTERVAL;
-		}
 		dirty = true;
 		setChanged();
 		passCatalystOn();
+	}
+
+	/**
+	 * Gives the controller's tanks the size its column's base earns them. A tank's size is not saved or sent, only the shape
+	 * is, so this runs wherever the shape is learnt: from a scan, a save or the server.
+	 */
+	private void sizeTanks() {
+		if (!isController())
+			return;
+		int capacity = TANK_PER_BLOCK * shape.width() * shape.width();
+		feedTank().setCapacity(capacity);
+		productTank().setCapacity(capacity);
 	}
 
 	/**
@@ -448,6 +457,7 @@ public class ColumnPortBlockEntity extends SmartBlockEntity implements IHaveGogg
 		shape = new ColumnShape.Result(faults[Math.clamp(tag.getInt("Fault"), 0, faults.length - 1)], tag.getInt("BaseX"),
 			tag.getInt("BaseY"), tag.getInt("BaseZ"), width, height, lean, tag.getInt("BlockedX"), tag.getInt("BlockedY"),
 			tag.getInt("BlockedZ"));
+		sizeTanks();
 		heat = Heat.values()[Math.clamp(tag.getInt("Heat"), 0, Heat.values().length - 1)];
 		limit = Limit.values()[Math.clamp(tag.getInt("Limit"), 0, Limit.values().length - 1)];
 		rate = com.createengines.content.SavedNumbers.read(tag, "Rate", 0);

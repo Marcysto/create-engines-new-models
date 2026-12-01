@@ -276,6 +276,40 @@ public class RefiningColumnGameTests {
 		});
 	}
 
+	/** The size of a tank is not saved, only the column's shape: a column that has been loaded again holds what it held before. */
+	@GameTest(template = "empty", timeoutTicks = 200)
+	public static void aWideColumnThatIsLoadedAgainHoldsWhatItHeld(GameTestHelper helper) {
+		build(helper, 2, BlazeBurnerBlock.HeatLevel.NONE);
+		BlockPos controllerPos = new BlockPos(1, BASE_Y, 1);
+		helper.runAfterDelay(15, () -> {
+			ColumnPortBlockEntity controller = port(helper, controllerPos);
+			helper.assertTrue(controller.isController(), "the corner Reboiler should run the column");
+			controller.feedTank()
+				.fill(of(CEFluids.PLANT_OIL.getSource(), 3000), IFluidHandler.FluidAction.EXECUTE);
+			var registries = helper.getLevel()
+				.registryAccess();
+			ColumnPortBlockEntity loaded = (ColumnPortBlockEntity) net.minecraft.world.level.block.entity.BlockEntity.loadStatic(
+				controller.getBlockPos(), controller.getBlockState(), controller.saveWithFullMetadata(registries), registries);
+			helper.assertTrue(loaded.feedTank()
+				.getFluidAmount() == 3000, "the feed is loaded: " + loaded.feedTank()
+					.getFluidAmount());
+			helper.assertTrue(loaded.feedTank()
+				.getCapacity() == 4000 && loaded.productTank()
+					.getCapacity() == 4000,
+				"a loaded column 2 wide holds 4000 mB of each: " + loaded.feedTank()
+					.getCapacity() + ", " + loaded.productTank()
+						.getCapacity());
+			// What a client is sent is read the same way, and its goggles name the size
+			ColumnPortBlockEntity shown = (ColumnPortBlockEntity) CEBlocks.REBOILER.get()
+				.newBlockEntity(controller.getBlockPos(), controller.getBlockState());
+			shown.handleUpdateTag(controller.getUpdateTag(registries), registries);
+			helper.assertTrue(shown.feedTank()
+				.getCapacity() == 4000, "a client is told of the whole tank: " + shown.feedTank()
+					.getCapacity());
+			helper.succeed();
+		});
+	}
+
 	@GameTest(template = "empty", timeoutTicks = 200)
 	public static void theCondenserGivesProductAndTheReboilerOnlyTakesFeed(GameTestHelper helper) {
 		build(helper, 1, BlazeBurnerBlock.HeatLevel.KINDLED);

@@ -210,7 +210,7 @@ public class CylinderBlock extends DirectionalBlock
 					body.setRodKind(rod);
 				if (!player.isCreative())
 					stack.shrink(1);
-				level.playSound(null, pos, net.minecraft.sounds.SoundEvents.NETHERITE_BLOCK_PLACE, net.minecraft.sounds.SoundSource.BLOCKS, 0.6f, 1.4f);
+				level.playSound(null, pos, SoundEvents.NETHERITE_BLOCK_PLACE, SoundSource.BLOCKS, 0.6f, 1.4f);
 			}
 			return ItemInteractionResult.sidedSuccess(level.isClientSide);
 		}

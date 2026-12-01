@@ -51,6 +51,17 @@ final class EngineMilestoneReporter {
 	boolean warmStart;
 	boolean hardStart;
 
+	/**
+	 * Takes over what {@code old}, the reporter of the engine this one is rebuilt from, had seen: a running engine that is
+	 * rebuilt around a new part has not started again, and its events must not say so.
+	 */
+	void carryFrom(EngineMilestoneReporter old) {
+		previousState = old.previousState;
+		wasRunning = old.wasRunning;
+		warmStart = old.warmStart;
+		hardStart = old.hardStart;
+	}
+
 	/** Credits the engine's operator with anything notable it is doing, no more than once every ten seconds. */
 	void reportMilestones(Level level, EngineState state) {
 		boolean sparkFiring = false;
@@ -187,7 +198,7 @@ final class EngineMilestoneReporter {
 			for (Direction side : EngineController.SIDES) {
 				BlockPos beside = placed.pos()
 					.relative(side);
-				if (level.getBlockState(beside)
+				if (level.isLoaded(beside) && level.getBlockState(beside)
 					.getBlock() instanceof com.createengines.content.EngineCasingBlock)
 					tally.add(beside.asLong());
 				if (tally.full())

@@ -103,7 +103,7 @@ batch; the whole set was caught in one run the same day:
 | a sound event missing from `sounds.json` | `[sound] event exhaust_pop is in sounds.json` |
 | a direct buffer allocated and kept on every sound read (the 1.2.0 bug, made worse) | `[perf] direct memory does not climb` |
 | a particle description missing (crashes the game) | `[particles] gas has a particle description` + `the run did not complete` |
-| the multipart models no longer shared (1.4.0: every pipe state holds its own copy again, about 440 MB) | `[models] every multipart state of the mod shares its block's one baked model` |
+| the multipart models no longer shared (1.4.0: every pipe state holds its own copy again, about 440 MB) | `[models] every multipart state of the mod shares its block's one baked model for its casing` |
 | a model face whose texture coordinates run past the edge of its sprite (the 1.4.0 purple rockers and pushrods) | `[models] partial model ROCKER keeps its texture coordinates inside its sprites` (the baked quads), and `ModelUvAssetsTest` for the model files |
 | an engine note the sound engine dropped is never replaced | `[threads] an engine note comes back after the sound engine reloaded` |
 | a package the server needs left out of the jar | `[server] the run stopped` (`jarServer`) |
@@ -186,6 +186,12 @@ cd <copy>
 `./gradlew runGameTestServer`, `./gradlew runSmokeAudit` (each verified automatically). The GameTest server and the audit
 now use their own folders (`run/gametest`, `run/smoke-client`), so they start from shipped default settings and never share
 a log or config with a development client. The client audit opens a real window for about two minutes.
+
+**Two things hold every GameTest server still** (`HarnessGameTests` checks both). It does not watch its config files: NeoForge
+reads a saved file back about half a second later, by then inside another test, whose settings it undid
+(`gradle/compat-rows.gradle` writes `disableConfigWatcher` into each run's `config/fml.toml`). And a test begins only once
+its chunks tick block entities (`GameTestStartMixin`): the game starts it as soon as they count as entity ticking, while
+their entity data may still be loading, and a server ticking flat out can then finish a test before its engine has ticked.
 
 **A copy that is reused must have its test world cleared.** `robocopy /MIR /XD run ...` leaves `run/` alone, and the GameTest world in
 `run/gametest/world` keeps its entities between runs. The stress tests (`StressWorldGameTests` and its siblings) drop hundreds of thousands of items in the
@@ -458,7 +464,7 @@ A second harness records a tutorial: how to get a basic engine running, then two
 trailer, kept out of the jar and the coverage count.
 
 ```
-python tools/tutorial/record.py              # plays the game, records screen and sound, cuts the video
+python tools/tutorial/record.py              # plays the game, records screen and sound, cuts both videos
 python tools/tutorial/record.py --post-only  # cuts the last recordings again (new captions)
 ```
 
@@ -467,9 +473,14 @@ python tools/tutorial/record.py --post-only  # cuts the last recordings again (n
   outlet, oil sump,
   starter on a hand crank, a pump on the head and a tank filled to the top), timed with the Timing Tool and cranked into
   life. It is then stopped, given a turbocharger (with its pipe run) and started again, and last a MAF sensor. Create's
-  goggles are worn for the looks at the running engine, put on once the camera has arrived.
-- **A still camera.** The run sets vanilla's Distortion Effects slider to 0, so the mod's camera shake beside a running
-  engine is not in the video, and gives the moves to a look or a crank longer than the moves to a block.
+  goggles are worn for the looks at the running engine, put on once the camera has arrived. The hotbar holds the parts in
+  the order they are needed (`gametest/TutorialHotbar`) and each step switches to its slot. After each start the camera
+  pulls back with no words and no interface, the second time by the turbo to hear it spool, and the boost readout is then
+  held while it builds. After the last step the camera goes round the finished engine, and the game lists what to gather
+  (`gametest/TutorialParts` counts it from the steps); the cut puts both first, the turn under the title.
+- **A steady camera.** The moves to a look or a crank are slower than the moves to a block. The player flies with no
+  flying speed, so sneaking cannot sink them to the floor, where flight ends and the camera drops into a crouch; the run
+  reports a step in which that happens.
 - **The steps.** `gametest/TutorialSteps` lists them (what is held, what is clicked, where the player stands); `gametest/TutorialScript`
   plays them with the game's own right click, on the server's ticks. In the video each click is made from the player's own
   game (`client/ShowcaseRunTutorialHands`), so blocks sound, swing and break as they do for a player; the GameTest clicks on
@@ -483,13 +494,22 @@ python tools/tutorial/record.py --post-only  # cuts the last recordings again (n
   section needs longer is held longer (`Step.lasting`). It also keeps every chapter at least ten seconds long, or a
   video site drops the description's chapter list.
 - **Recording.** `record.py` shares the trailer's recorder (screen, speakers, the sync flash). It runs in a private copy,
-  `create-engines-tutorial-video`, with the trailer's shader pack (`--no-shaders` without) and the mod's default settings
-  (the camera shake aside, above): the trailer's heavy crank is not used. Run it with a Python that has `soundcard`, `numpy`
-  and `Pillow`; it refuses to start without them. It takes the screen for about three minutes. A step that goes wrong in the
-  game is listed at the end of the run.
-- **The cut.** `tools/tutorial/post.py` keeps the whole run, adds the title, each step's words at the top (`captions.txt`, in
-  Minecraft's font) with the chapter and step number, and the outro; the game's sound only, no music. The result is
-  `run/tutorial/tutorial.mp4` with `tutorial.srt` and `description.txt` (chapters).
+  `create-engines-tutorial-video`, with the trailer's shader pack (`--no-shaders` without) and the mod's default settings:
+  the trailer's heavy crank is not used. Run it with a Python that has `soundcard`, `numpy`
+  and `Pillow`; it refuses to start without them. Windows HDR must be off, or the picture comes out far too bright.
+  It takes the screen for about eight to ten minutes: the last of them save the opening turn. A step that
+  goes wrong in the game is listed at the end of the run.
+- **The cut.** `tools/tutorial/post.py` puts the turn round the finished engine first with the title, then the parts list,
+  drops the title's seconds of the empty pad, keeps the rest of the run, adds each step's words at the top (`captions.txt`,
+  in Minecraft's font) with the chapter and step number, and the outro, which comes a moment after the last caption has
+  gone; the game's sound only, no music. The result is `run/tutorial/tutorial.mp4` and, the same length,
+  `tutorial_vertical.mp4` (9:16: a square of the picture's middle over a blurred copy, the words above it, the square
+  moved right while a goggle readout is up, and a two-column parts list the game draws for it), with `tutorial.srt`, `description.txt` (chapters) and `thumbnail.jpg` (a picture from the
+  turn, with the title).
+- **The turn.** A screen recording picks the game's frames up unevenly, so the turn judders in it. Once the recording has
+  stopped, the game runs at a twentieth of its speed and saves the turn again as one picture for each frame of the video
+  (`client/ShowcaseRunTutorialFrames`, into `run/tutorial/tutorial_frames`); the cut takes the picture from those and the
+  sound from the turn in the recording. The rest of the video is the screen recording.
 - **What it cannot see.** Nothing checks that the camera frames a step well or that the words read in time: a person watches
   the video before it is posted.
 
@@ -507,6 +527,9 @@ Pictures from other runs (Ponder, goggles, management, coupled, new parts) are n
 explain is a bug. A line starting `warn:` is a *known intermittent* message: still reported, as a warning, so it stays
 visible without making the build flaky (there is no such entry today). Review the list whenever Create, NeoForge or Minecraft is updated and delete entries whose
 reason no longer holds.
+
+A list of its own, named by a compatibility row, holds what only another mod's jar causes: it applies to that row alone, and
+a test holds it to the lines it names. Adding one is the author's decision.
 
 ## Adding to it
 

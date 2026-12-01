@@ -7,6 +7,7 @@ import com.createengines.compat.sable.SableCompat;
 import com.createengines.content.GoggleLines;
 import com.createengines.content.SavedNumbers;
 import com.createengines.engine.LoadedBlocks;
+import com.createengines.engine.Signals;
 import com.createengines.engine.topology.EngineMember;
 import com.createengines.engine.sim.HeatRecovery;
 import com.createengines.engine.sim.Radiator;
@@ -72,6 +73,7 @@ public class RadiatorBlockEntity extends SmartBlockEntity implements IHaveGoggle
 	/** Boiled coolant not yet a whole millibucket. */
 	private double boilCredit;
 	private int heatLevel;
+	private boolean blockChecked;
 	private int syncedHeat = -1;
 
 	public RadiatorBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state) {
@@ -157,6 +159,12 @@ public class RadiatorBlockEntity extends SmartBlockEntity implements IHaveGoggle
 		super.tick();
 		if (level == null || level.isClientSide)
 			return;
+		// Its block is saved as hot as it was, but what it is on is not: loaded without its engine, it would stay hot for good
+		if (!blockChecked && Signals.neighboursLoaded(level, worldPosition)) {
+			blockChecked = true;
+			if (!onEngine())
+				showLevel(HeatRecovery.NONE);
+		}
 		if (++sinceAir >= AIR_INTERVAL) {
 			int ticks = sinceAir;
 			sinceAir = 0;

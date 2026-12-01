@@ -55,6 +55,12 @@ final class ShowcaseRunTutorialHands implements TutorialScript.Hands {
 		minecraft.execute(() -> minecraft.options.keyShift.setDown(held));
 	}
 
+	/** Shows the hotbar, crosshair and hand, or hides them for a clean look. */
+	static void showInterface(boolean shown) {
+		Minecraft minecraft = Minecraft.getInstance();
+		minecraft.execute(() -> minecraft.options.hideGui = !shown);
+	}
+
 	/** A click of the real mouse during a take would place or break something the lesson does not: it does nothing. */
 	static void onRealClick(InputEvent.InteractionKeyMappingTriggered event) {
 		event.setSwingHand(false);

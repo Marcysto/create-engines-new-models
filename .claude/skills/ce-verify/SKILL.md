@@ -44,7 +44,7 @@ evidence, and never rerun until it passes.
 | `OutOfMemoryError`, hang after "All N required tests passed" | stale `run/gametest/world` (`--copy` deletes it) |
 | Many unrelated config tests red | a broken config sweep left extreme values in `run/gametest/config` (`--copy` deletes it) |
 | All tests pass, then "Could not save data", "Failed to save level" | another run used the same `--copy` name and deleted the test world mid-run: make the name yours alone, or use a detached worktree of the commit |
-| A mid-test config value reverts | the config file watcher: save the value and restore it on disk too |
+| A mid-test config value reverts | a save elsewhere copies the config to `Tuning` again: set the value through `GameTestConfig`. The GameTest runs turn the file watcher off (`gradle/compat-rows.gradle`) |
 | Client `NoSuchMethodError` | it was running during a rebuild: restart it |
 
 Do not kill another session's Java process. A leftover `runServer` JVM (ports 25565/25599) shares `run/config` with a
@@ -60,6 +60,9 @@ GameTest server and rewrites the server toml in a loop, flipping `Tuning` toggle
 - Run something every tick with `EveryTick.run(helper, task)`, never `helper.onEachTick`: the vanilla method costs the square
   of the timeout (`GameTestTickingTest` fails it).
 - The unit test classpath has no Minecraft: keep sim, recorder and synth classes free of `net.minecraft` imports.
+- A forced chunk far from the test area ticks only once the chunks round it are generated and its entities read, both on
+  other threads: in a full batch that took 319 ticks once. Start a far test's clock when its chunk ticks
+  (`LoadedEdgeGameTests.ticking`), never at a fixed tick.
 
 ## In-game looks and sound
 

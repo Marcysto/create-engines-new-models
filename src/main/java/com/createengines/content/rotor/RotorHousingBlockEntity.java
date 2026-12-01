@@ -5,10 +5,12 @@ import java.util.List;
 import org.jetbrains.annotations.Nullable;
 
 import com.createengines.config.CEClientConfig;
+import com.createengines.content.ChargeReadout;
 import com.createengines.content.EffectRate;
 import com.createengines.content.EngineNoteSound;
 import com.createengines.content.SoundProbe;
 import com.createengines.content.GoggleLines;
+import com.createengines.content.WearReadout;
 import com.createengines.content.crankshaft.CrankshaftBlockEntity;
 import com.createengines.content.effects.EngineEffects;
 import com.createengines.content.head.CylinderHeadBlockEntity;
@@ -19,7 +21,6 @@ import com.createengines.engine.sim.Muffling;
 import com.createengines.engine.sim.CamProfile;
 import com.createengines.engine.sim.CycleResult;
 import com.createengines.engine.sim.CylinderModel;
-import com.createengines.engine.sim.Mixture;
 import com.createengines.engine.sim.Wear;
 import com.createengines.engine.topology.CylinderFault;
 import com.createengines.engine.topology.EngineTopology;
@@ -65,9 +66,6 @@ public class RotorHousingBlockEntity extends CrankshaftBlockEntity implements Ga
 	private static final double FIRING_CYCLE_ANGLE = 360;
 	/** Where in a chamber's cycle air is seen going in at the intake: a little way into its intake stroke. */
 	private static final double DRAUGHT_CYCLE_ANGLE = 30;
-	/** Mixtures within these equivalence ratios read as balanced. */
-	private static final float LEAN_MIXTURE = (float) Mixture.LEAN_BAND;
-	private static final float RICH_MIXTURE = (float) Mixture.RICH_BAND;
 
 	protected SmartFluidTankBehaviour tank;
 	protected SmartFluidTankBehaviour oil;
@@ -195,10 +193,10 @@ public class RotorHousingBlockEntity extends CrankshaftBlockEntity implements Ga
 
 	/** Adds wear to the plug. Clients are told when it moves to a new 5% step. */
 	public void addPlugWear(double amount) {
-		int before = (int) Math.round(plugWear * 20);
+		double before = plugWear;
 		plugWear = Wear.clamp(plugWear + amount);
 		setChanged();
-		if (before != (int) Math.round(plugWear * 20))
+		if (WearReadout.moved(before, plugWear))
 			sendData();
 	}
 
@@ -231,10 +229,10 @@ public class RotorHousingBlockEntity extends CrankshaftBlockEntity implements Ga
 	 * send a packet a second.
 	 */
 	public boolean addApexWear(double wear) {
-		int before = (int) Math.round(apexWear * 20);
+		double before = apexWear;
 		apexWear = Wear.clamp(apexWear + wear);
 		setChanged();
-		boolean visible = before != (int) Math.round(apexWear * 20);
+		boolean visible = WearReadout.moved(before, apexWear);
 		if (visible)
 			sendData();
 		return visible;
@@ -327,6 +325,11 @@ public class RotorHousingBlockEntity extends CrankshaftBlockEntity implements Ga
 	@Override
 	public void detachFromEngine() {
 		super.detachFromEngine();
+		clearChambers();
+	}
+
+	/** Forgets what the engine last said of the chambers, while the housing stays part of its crank. */
+	public void clearChambers() {
 		boolean any = false;
 		for (int i = 0; i < chambers.length; i++) {
 			any |= chambers[i] != null;
@@ -522,39 +525,14 @@ public class RotorHousingBlockEntity extends CrankshaftBlockEntity implements Ga
 						addChamber(tooltip, CELang.translate("goggles.rotor.chamber", i + 1, resultText(status.result())), status.result());
 				}
 			if (first != null) {
-				if (first.rich())
-					GoggleLines.add(CELang.translate("goggles.cycle.rich")
-						.style(ChatFormatting.GOLD), tooltip, 1);
-				if (first.lean())
-					GoggleLines.add(CELang.translate("goggles.cycle.lean")
-						.style(ChatFormatting.GOLD), tooltip, 1);
-				if (!Float.isNaN(first.mixture()))
-					GoggleLines.add(CELang.translate("goggles.mixture", mixture(first.mixture()))
-						.style(first.mixture() < LEAN_MIXTURE || first.mixture() > RICH_MIXTURE ? ChatFormatting.GOLD
-							: ChatFormatting.GRAY), tooltip, 1);
-				if (!Float.isNaN(first.mixture()) && (first.mixture() < LEAN_MIXTURE || first.mixture() > RICH_MIXTURE))
-					GoggleLines.add(CELang.translate("goggles.mixture.suggest",
-							GalleryMember.balancedMetering(meteringFraction(), first.mixture()))
-						.style(ChatFormatting.AQUA), tooltip, 2);
+				ChargeReadout.addMixture(tooltip, first, this);
 				float worstEarly = 0;
 				for (CylinderStatus chamber : chambers)
 					if (chamber != null)
 						worstEarly = Math.max(worstEarly, chamber.preignition());
-				int early = Math.round(worstEarly * 100);
-				if (first.sparkPlug() && early >= 2) {
-					GoggleLines.add(CELang.translate("goggles.preignition", early)
-						.style(early >= 15 ? ChatFormatting.RED : ChatFormatting.GOLD), tooltip, 1);
-					if (isPlayerSneaking)
-						GoggleLines.add(CELang.translate("goggles.preignition.hint")
-							.style(ChatFormatting.DARK_GRAY), tooltip, 2);
-				}
-				int soot = Math.round(first.fouling() * 100);
-				if (first.sparkPlug() && soot >= 5) {
-					GoggleLines.add(CELang.translate("goggles.fouling", soot)
-						.style(soot >= 50 ? ChatFormatting.RED : ChatFormatting.GOLD), tooltip, 1);
-					if (isPlayerSneaking)
-						GoggleLines.add(CELang.translate("goggles.fouling.hint")
-							.style(ChatFormatting.DARK_GRAY), tooltip, 2);
+				if (first.sparkPlug()) {
+					ChargeReadout.addPreignition(tooltip, worstEarly, isPlayerSneaking);
+					ChargeReadout.addFouling(tooltip, first.fouling(), isPlayerSneaking);
 				}
 			}
 		}
@@ -596,7 +574,7 @@ public class RotorHousingBlockEntity extends CrankshaftBlockEntity implements Ga
 		int worn = (int) Math.round(apexWear * 100);
 		if (com.createengines.engine.sim.Tuning.wearMode && !apexFailed && worn >= 5) {
 			GoggleLines.add(CELang.translate("goggles.wear.apex", worn)
-				.style(apexWear >= Wear.FAILURE_FROM ? ChatFormatting.RED : apexWear >= Wear.REPAIRABLE ? ChatFormatting.GOLD : ChatFormatting.GRAY), tooltip, 1);
+				.style(WearReadout.colour(apexWear)), tooltip, 1);
 			if (isPlayerSneaking)
 				GoggleLines.add(CELang.translate(Wear.repairable(apexWear) ? "goggles.wear.light" : "goggles.wear.heavy_seals")
 					.style(ChatFormatting.DARK_GRAY), tooltip, 2);
@@ -616,17 +594,5 @@ public class RotorHousingBlockEntity extends CrankshaftBlockEntity implements Ga
 		GoggleLines.add(line.style(result.fired() ? ChatFormatting.GREEN
 			: result == CycleResult.NONE ? ChatFormatting.GRAY
 				: ChatFormatting.RED), tooltip, 1);
-	}
-
-	/** The mixture as a plain reading: balanced, or how many times richer or leaner than balanced it is. */
-	private static Component mixture(float equivalence) {
-		if (equivalence < LEAN_MIXTURE)
-			return CELang.translate("goggles.mixture.lean", String.format(java.util.Locale.ROOT, "%.1f", 1 / equivalence))
-				.component();
-		if (equivalence > RICH_MIXTURE)
-			return CELang.translate("goggles.mixture.rich", String.format(java.util.Locale.ROOT, "%.1f", equivalence))
-				.component();
-		return CELang.translate("goggles.mixture.balanced")
-			.component();
 	}
 }

@@ -9,6 +9,7 @@ import com.createengines.advancement.Milestone;
 import com.createengines.advancement.Operators;
 import com.createengines.content.GoggleLines;
 import com.createengines.content.crankshaft.CrankshaftBlockEntity;
+import com.createengines.engine.LoadedBlocks;
 import com.createengines.engine.Signals;
 import com.createengines.registry.CELang;
 import com.simibubi.create.content.kinetics.RotationPropagator;
@@ -287,13 +288,13 @@ public class TransmissionBlockEntity extends SplitShaftBlockEntity {
 		for (int steps = 0; steps < MAX_WALK && at != null; steps++) {
 			if (at instanceof CrankshaftBlockEntity crank) {
 				BlockPos primary = crank.primaryPos();
-				if (primary != null && level.getBlockEntity(primary) instanceof CrankshaftBlockEntity main)
+				if (primary != null && LoadedBlocks.blockEntity(level, primary) instanceof CrankshaftBlockEntity main)
 					return main;
 				return crank;
 			}
-			if (at.source == null || !level.isLoaded(at.source))
+			if (at.source == null)
 				return null;
-			at = level.getBlockEntity(at.source) instanceof KineticBlockEntity next ? next : null;
+			at = LoadedBlocks.blockEntity(level, at.source) instanceof KineticBlockEntity next ? next : null;
 		}
 		return null;
 	}

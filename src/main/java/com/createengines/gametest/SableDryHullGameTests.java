@@ -7,7 +7,6 @@ import com.createengines.engine.topology.CylinderFault;
 import com.createengines.registry.CEBlocks;
 
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.server.level.ServerLevel;

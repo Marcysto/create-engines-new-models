@@ -13,7 +13,6 @@ import com.createengines.content.crankshaft.CrankshaftBlockEntity;
 import com.createengines.content.governor.GovernorBlockEntity;
 import com.createengines.content.head.CylinderHeadBlockEntity;
 import com.createengines.engine.EngineState;
-import com.createengines.engine.EngineSummary;
 import com.createengines.registry.CEBlocks;
 import com.createengines.registry.CEFluids;
 import com.simibubi.create.AllBlocks;

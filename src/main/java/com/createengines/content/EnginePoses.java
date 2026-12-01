@@ -252,7 +252,10 @@ public final class EnginePoses {
 		return new CylinderPose(piston, rod, state.getValue(CylinderBlock.HAS_PISTON), connected);
 	}
 
-	/** Valve stems on the face touching a cam lobe, pushed in by the same cam profile the simulation uses. */
+	/**
+	 * Valve stems pushed in by the same cam profile the simulation uses: on the face touching a cam lobe, or, when the
+	 * cylinder under the head has its cam beside the block, on the face its rockers work.
+	 */
 	public static @Nullable ValvePose valves(CylinderHeadBlockEntity head, float renderTime) {
 		Level level = head.getLevel();
 		if (level == null)
@@ -284,7 +287,26 @@ public final class EnginePoses {
 			return new ValvePose(stem(normal, camAxis, STEM_SPACING, (float) CamProfile.BASIC.intakeLift(cycle)),
 				stem(normal, camAxis, -STEM_SPACING, (float) CamProfile.BASIC.exhaustLift(cycle)));
 		}
-		return null;
+		return level.getBlockEntity(head.getBlockPos()
+			.relative(cylinderSide)) instanceof CylinderBlockEntity cylinder && cylinder.getBlockState()
+				.getValue(CylinderBlock.FACING) == cylinderSide.getOpposite() ? rockerValves(cylinder, renderTime) : null;
+	}
+
+	/** The stems the rockers press into the head, in the head's block; null when the cylinder has no pushrods. */
+	private static @Nullable ValvePose rockerValves(CylinderBlockEntity cylinder, float renderTime) {
+		SideCam cam = sideCam(cylinder, renderTime);
+		if (cam == null)
+			return null;
+		return new ValvePose(rockerStem(cam, PushrodGeometry.INTAKE_AT, cam.intake()),
+			rockerStem(cam, PushrodGeometry.EXHAUST_AT, cam.exhaust()));
+	}
+
+	/** A stem lying towards the cam (the frame's +Z), over the rocker at {@code lobeAt}. */
+	private static Matrix4f rockerStem(SideCam cam, double lobeAt, double lift) {
+		return new Matrix4f(cam.frame()).translate(PushrodGeometry.across(lobeAt, cam.alignment()) + 0.5f,
+			(float) (PushrodGeometry.STEM_AT_Y / 16), (float) (PushrodGeometry.STEM_BASE_Z / 16) - PushrodGeometry.stemTravel(lift))
+			.rotateX((float) (Math.PI / 2))
+			.translate(-0.5f, 0, -0.5f);
 	}
 
 	/** The pushrods and rockers of a cylinder whose cam works its valves from beside its block, each pair posed for the lift. */
@@ -298,6 +320,20 @@ public final class EnginePoses {
 	 * along the bore, or when something stands in the space beside the head that the rods and rockers need.
 	 */
 	public static @Nullable PushrodPose pushrods(CylinderBlockEntity cylinder, float renderTime) {
+		SideCam cam = sideCam(cylinder, renderTime);
+		if (cam == null)
+			return null;
+		return new PushrodPose(rod(cam.frame(), PushrodGeometry.INTAKE_AT, cam.alignment(), cam.intake()),
+			rocker(cam.frame(), PushrodGeometry.INTAKE_AT, cam.alignment(), cam.intake()),
+			rod(cam.frame(), PushrodGeometry.EXHAUST_AT, cam.alignment(), cam.exhaust()),
+			rocker(cam.frame(), PushrodGeometry.EXHAUST_AT, cam.alignment(), cam.exhaust()));
+	}
+
+	/** A cam beside a cylinder's block: the frame its valve gear is drawn in (+Y bore, +Z cam) and each valve's lift now. */
+	private record SideCam(Matrix4f frame, int alignment, double intake, double exhaust) {
+	}
+
+	private static @Nullable SideCam sideCam(CylinderBlockEntity cylinder, float renderTime) {
 		Level level = cylinder.getLevel();
 		var status = cylinder.status();
 		if (level == null || status == null || status.lobe() == null)
@@ -330,12 +366,7 @@ public final class EnginePoses {
 		Matrix4f frame = new Matrix4f().translate(0.5f, 0.5f, 0.5f)
 			.mul(new Matrix4f().set(new Matrix3f(x, y, z)))
 			.translate(-0.5f, -0.5f, -0.5f);
-		double intake = CamProfile.BASIC.intakeLift(cycle);
-		double exhaust = CamProfile.BASIC.exhaustLift(cycle);
-		return new PushrodPose(rod(frame, PushrodGeometry.INTAKE_AT, alignment, intake),
-			rocker(frame, PushrodGeometry.INTAKE_AT, alignment, intake),
-			rod(frame, PushrodGeometry.EXHAUST_AT, alignment, exhaust),
-			rocker(frame, PushrodGeometry.EXHAUST_AT, alignment, exhaust));
+		return new SideCam(frame, alignment, CamProfile.BASIC.intakeLift(cycle), CamProfile.BASIC.exhaustLift(cycle));
 	}
 
 	private static Matrix4f rod(Matrix4f frame, double lobeAt, int alignment, double lift) {

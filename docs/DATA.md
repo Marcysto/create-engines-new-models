@@ -151,6 +151,8 @@ every rotor but the stock one gives a turbo or heat exchanger is not in a file.
 | `injector` | `ignition_delay` 0.8, `burn_duration` 0.7, `injector_flow` 1.3 |
 | `high_compression` | `compression_ratio` 1.2, `friction_viscous` 0.65 |
 | `low_compression` | `compression_ratio` 0.8 |
+| `lightweight_rotor` | `inertia` 0.7 |
+| `precision_rotor` | `inertia` 0.7, `friction_static` 0.8, `friction_viscous` 0.7 |
 
 **The blend rule.** The server's `precisionBonus` setting (default 1) decides how far each effect applies:
 `applied = 1 + (scale - 1) * precisionBonus`. At 0 the parts do nothing; at 2 each does twice what its file says. A file's own
@@ -192,7 +194,7 @@ at `data/create_engines/data_maps/block/flywheel.json`.
 
 | Key | Default | Range | What it does |
 |---|---|---|---|
-| `primary_inertia` | required | 0 to 100 | joins the crank's inertia like any flywheel: it sets rev response, spool and starter load (the Cast Flywheel's is 1.0) |
+| `primary_inertia` | required | 0 to 100 | joins the crank's inertia like any flywheel: it sets rev response, spool and starter load (the Cast Flywheel's is `castFlywheelInertia` in [CONFIG.md](CONFIG.md)) |
 | `secondary_inertia` | 0 | 0 to 100 | sits behind a spring pack and only smooths the ripple the network sees, above the resonance, as the Dual-Mass Flywheel's secondary mass does |
 
 With no `secondary_inertia` it is a plain flywheel of its primary mass. The resonance of the spring pack is the server's

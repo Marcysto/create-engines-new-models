@@ -7,6 +7,7 @@ import java.util.Map;
 
 import org.jetbrains.annotations.Nullable;
 
+import com.createengines.content.BuildPermission;
 import com.createengines.content.WearService;
 import com.createengines.engine.blueprint.Blueprint;
 import com.createengines.engine.blueprint.BlueprintCodec;
@@ -31,9 +32,6 @@ import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.Property;
-import net.neoforged.neoforge.common.NeoForge;
-import net.neoforged.neoforge.event.level.BlockEvent;
-import net.neoforged.neoforge.common.util.BlockSnapshot;
 
 /**
  * Lays an engine out from a recorded blueprint, as the player: every block in the blueprint, turned by the way the player
@@ -167,7 +165,7 @@ public final class BlueprintBuilder {
 			return new Result(Status.BLOCKED, 0, lines);
 
 		for (Placement placement : placements)
-			if (!player.mayInteract(level, placement.pos) || vetoed(player, level, placement)) {
+			if (!BuildPermission.mayBuild(player, level, placement.pos)) {
 				if (lines.size() < MAX_LINES)
 					lines.add(at(placement.pos));
 			}
@@ -298,15 +296,6 @@ public final class BlueprintBuilder {
 			held.shrink(used);
 			left -= used;
 		}
-	}
-
-	/** Whether another mod (a claim, a protection) cancels the place event for this block. */
-	private static boolean vetoed(Player player, Level level, Placement placement) {
-		BlockSnapshot snapshot = BlockSnapshot.create(level.dimension(), level, placement.pos);
-		BlockEvent.EntityPlaceEvent event = new BlockEvent.EntityPlaceEvent(snapshot, level.getBlockState(placement.pos.below()),
-			player);
-		NeoForge.EVENT_BUS.post(event);
-		return event.isCanceled();
 	}
 
 	private static void setDials(Level level, Placement placement) {

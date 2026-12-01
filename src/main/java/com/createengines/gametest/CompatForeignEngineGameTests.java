@@ -1,5 +1,7 @@
 package com.createengines.gametest;
 
+import java.util.function.Supplier;
+
 import com.createengines.CreateEngines;
 import com.createengines.registry.CEFluids;
 import com.simibubi.create.AllBlocks;
@@ -45,7 +47,7 @@ public final class CompatForeignEngineGameTests {
 	}
 
 	/** Pours {@code fluid} into the block at {@code pos} by whichever face takes it, and says how much went in. */
-	private static int pour(GameTestHelper helper, BlockPos pos, Fluid fluid) {
+	static int pour(GameTestHelper helper, BlockPos pos, Fluid fluid) {
 		BlockPos at = helper.absolutePos(pos);
 		for (Direction face : new Direction[] {null, Direction.DOWN, Direction.UP, Direction.NORTH, Direction.SOUTH,
 			Direction.WEST, Direction.EAST}) {
@@ -67,35 +69,61 @@ public final class CompatForeignEngineGameTests {
 		return Math.abs(engine.getGeneratedSpeed());
 	}
 
-	/**
-	 * Places an engine at {@code pos} and says where its rotation shows: in the engine itself, or for one built like
-	 * Create's steam engine ({@code onShaft}), in a shaft two blocks above it.
-	 */
-	private static BlockPos place(GameTestHelper helper, BlockPos pos, Block engine, boolean onShaft) {
-		if (!onShaft) {
-			helper.setBlock(pos, engine);
-			return pos;
+	/** How one mod's engine is put in the world. */
+	@FunctionalInterface
+	interface Rig {
+
+		/** Places {@code engine} at {@code pos} and says where its rotation shows: in the engine itself, or on its shaft. */
+		BlockPos place(GameTestHelper helper, BlockPos pos, Block engine);
+
+		/** Whatever the engine needs besides fuel, once it has ticked. */
+		default void prepare(GameTestHelper helper, BlockPos pos) {
 		}
-		BlockState state = engine.defaultBlockState()
-			.setValue(BlockStateProperties.ATTACH_FACE, AttachFace.FLOOR);
-		Direction facing = state.getValue(BlockStateProperties.HORIZONTAL_FACING);
-		helper.setBlock(pos.below(), Blocks.STONE);
-		helper.setBlock(pos, state);
-		helper.setBlock(pos.above(2), AllBlocks.POWERED_SHAFT.getDefaultState()
-			.setValue(BlockStateProperties.AXIS, facing.getClockWise()
-				.getAxis()));
-		return pos.above(2);
+	}
+
+	/** An engine that is one block and turns by itself. */
+	private static final Rig ALONE = (helper, pos, engine) -> {
+		helper.setBlock(pos, engine);
+		return pos;
+	};
+
+	/** An engine built like Create's steam engine: on the floor, turning {@code shaft} two blocks above it. */
+	private static Rig standing(Supplier<BlockState> shaft) {
+		return (helper, pos, engine) -> {
+			BlockState state = engine.defaultBlockState()
+				.setValue(BlockStateProperties.ATTACH_FACE, AttachFace.FLOOR);
+			Direction facing = state.getValue(BlockStateProperties.HORIZONTAL_FACING);
+			helper.setBlock(pos.below(), Blocks.STONE);
+			helper.setBlock(pos, state);
+			helper.setBlock(pos.above(2), shaft.get()
+				.setValue(BlockStateProperties.AXIS, facing.getClockWise()
+					.getAxis()));
+			return pos.above(2);
+		};
+	}
+
+	/** An engine that faces its shaft, two blocks away: here it stands on a floor facing up, {@code shaft} above it. */
+	static Rig upright(Supplier<BlockState> shaft) {
+		return (helper, pos, engine) -> {
+			helper.setBlock(pos.below(), Blocks.STONE);
+			helper.setBlock(pos, engine.defaultBlockState()
+				.setValue(BlockStateProperties.FACING, Direction.UP));
+			helper.setBlock(pos.above(2), shaft.get()
+				.setValue(BlockStateProperties.AXIS, Direction.Axis.X));
+			return pos.above(2);
+		};
 	}
 
 	/** Judges {@code check}: whether the engine {@code engineId} turns on {@code ours}, as it does on {@code theirs}. */
-	private static void turns(GameTestHelper helper, String check, String engineId, boolean onShaft, Fluid theirs,
-		Fluid ours) {
-		Block engine = BuiltInRegistries.BLOCK.getOptional(ResourceLocation.parse(engineId))
-			.orElse(null);
-		helper.assertTrue(engine != null, "there is no block " + engineId);
-		BlockPos control = place(helper, CONTROL, engine, onShaft);
-		BlockPos tested = place(helper, OURS, engine, onShaft);
+	static void turns(GameTestHelper helper, String check, String engineId, Rig rig, Fluid theirs, Fluid ours) {
+		Block engine = block(helper, engineId);
+		BlockPos control = rig.place(helper, CONTROL, engine);
+		BlockPos tested = rig.place(helper, OURS, engine);
 		int[] poured = new int[2];
+		helper.runAtTickTime(3, () -> {
+			rig.prepare(helper, CONTROL);
+			rig.prepare(helper, OURS);
+		});
 		helper.runAtTickTime(5, () -> {
 			poured[0] = pour(helper, CONTROL, theirs);
 			poured[1] = pour(helper, OURS, ours);
@@ -111,9 +139,33 @@ public final class CompatForeignEngineGameTests {
 		});
 	}
 
+	/** The block another mod registers under {@code id}: its absence is a broken check, not a gap. */
+	static Block block(GameTestHelper helper, String id) {
+		Block block = BuiltInRegistries.BLOCK.getOptional(ResourceLocation.parse(id))
+			.orElse(null);
+		helper.assertTrue(block != null, "there is no block " + id);
+		return block;
+	}
+
 	private static void dieselGenerator(GameTestHelper helper, String check, String theirs, Fluid ours) {
+		dieselGenerators(helper, check, "diesel_engine", () -> ALONE, theirs, ours);
+	}
+
+	/** Its modular engine turns a shaft of its own. */
+	private static void modularEngine(GameTestHelper helper, String check, String theirs, Fluid ours) {
+		dieselGenerators(helper, check, "large_diesel_engine", () -> ALONE, theirs, ours);
+	}
+
+	/** Its huge engine turns a shaft of its own kind. */
+	private static void hugeEngine(GameTestHelper helper, String check, String theirs, Fluid ours) {
+		dieselGenerators(helper, check, "huge_diesel_engine",
+			() -> upright(() -> block(helper, CDG + ":powered_engine_shaft").defaultBlockState()), theirs, ours);
+	}
+
+	private static void dieselGenerators(GameTestHelper helper, String check, String engine, Supplier<Rig> rig, String theirs,
+		Fluid ours) {
 		if (!CompatChecks.absent(helper, CDG))
-			turns(helper, check, CDG + ":diesel_engine", false, CompatRigs.fluid(helper, CDG + ":" + theirs), ours);
+			turns(helper, check, CDG + ":" + engine, rig.get(), CompatRigs.fluid(helper, CDG + ":" + theirs), ours);
 	}
 
 	/** Petrochem's small engine burns its gasoline and kerosene; its medium engine, built on a shaft, its diesel. */
@@ -121,8 +173,9 @@ public final class CompatForeignEngineGameTests {
 		if (CompatChecks.absent(helper, PETROCHEM))
 			return;
 		boolean diesel = theirs.equals("diesel");
-		turns(helper, check, PETROCHEM + (diesel ? ":medium_engine" : ":small_engine"), diesel,
-			CompatRigs.fluid(helper, PETROCHEM + ":" + theirs), ours);
+		turns(helper, check, PETROCHEM + (diesel ? ":medium_engine" : ":small_engine"),
+			diesel ? standing(AllBlocks.POWERED_SHAFT::getDefaultState) : ALONE, CompatRigs.fluid(helper, PETROCHEM + ":" + theirs),
+			ours);
 	}
 
 	@GameTest(template = "empty", timeoutTicks = 200)
@@ -146,6 +199,54 @@ public final class CompatForeignEngineGameTests {
 	@GameTest(template = "empty", timeoutTicks = 200)
 	public static void compatCheckDieselGeneratorsEngineOnOurPlantOil(GameTestHelper helper) {
 		dieselGenerator(helper, "createdieselgenerators.engine-plant-oil", "plant_oil", CEFluids.PLANT_OIL.get()
+			.getSource());
+	}
+
+	@GameTest(template = "empty", timeoutTicks = 200)
+	public static void compatCheckDieselGeneratorsModularEngineOnOurDiesel(GameTestHelper helper) {
+		modularEngine(helper, "createdieselgenerators.modular-diesel", "diesel", CEFluids.DIESEL.get()
+			.getSource());
+	}
+
+	@GameTest(template = "empty", timeoutTicks = 200)
+	public static void compatCheckDieselGeneratorsModularEngineOnOurGasoline(GameTestHelper helper) {
+		modularEngine(helper, "createdieselgenerators.modular-gasoline", "gasoline", CEFluids.GASOLINE.get()
+			.getSource());
+	}
+
+	@GameTest(template = "empty", timeoutTicks = 200)
+	public static void compatCheckDieselGeneratorsModularEngineOnOurEthanol(GameTestHelper helper) {
+		modularEngine(helper, "createdieselgenerators.modular-ethanol", "ethanol", CEFluids.ETHANOL.get()
+			.getSource());
+	}
+
+	@GameTest(template = "empty", timeoutTicks = 200)
+	public static void compatCheckDieselGeneratorsModularEngineOnOurPlantOil(GameTestHelper helper) {
+		modularEngine(helper, "createdieselgenerators.modular-plant-oil", "plant_oil", CEFluids.PLANT_OIL.get()
+			.getSource());
+	}
+
+	@GameTest(template = "empty", timeoutTicks = 200)
+	public static void compatCheckDieselGeneratorsHugeEngineOnOurDiesel(GameTestHelper helper) {
+		hugeEngine(helper, "createdieselgenerators.huge-diesel", "diesel", CEFluids.DIESEL.get()
+			.getSource());
+	}
+
+	@GameTest(template = "empty", timeoutTicks = 200)
+	public static void compatCheckDieselGeneratorsHugeEngineOnOurGasoline(GameTestHelper helper) {
+		hugeEngine(helper, "createdieselgenerators.huge-gasoline", "gasoline", CEFluids.GASOLINE.get()
+			.getSource());
+	}
+
+	@GameTest(template = "empty", timeoutTicks = 200)
+	public static void compatCheckDieselGeneratorsHugeEngineOnOurEthanol(GameTestHelper helper) {
+		hugeEngine(helper, "createdieselgenerators.huge-ethanol", "ethanol", CEFluids.ETHANOL.get()
+			.getSource());
+	}
+
+	@GameTest(template = "empty", timeoutTicks = 200)
+	public static void compatCheckDieselGeneratorsHugeEngineOnOurPlantOil(GameTestHelper helper) {
+		hugeEngine(helper, "createdieselgenerators.huge-plant-oil", "plant_oil", CEFluids.PLANT_OIL.get()
 			.getSource());
 	}
 

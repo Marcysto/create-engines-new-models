@@ -1,6 +1,7 @@
 package com.createengines.content.battery;
 
 import java.util.concurrent.atomic.AtomicInteger;
+import java.util.function.UnaryOperator;
 
 import com.createengines.engine.sim.BatteryChemistry;
 import com.createengines.engine.sim.BatteryTier;
@@ -21,6 +22,8 @@ import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Mirror;
+import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
@@ -145,6 +148,24 @@ public class BatteryBlock extends Block implements IWrenchable, IBE<BatteryBlock
 		if (join == null)
 			return super.updateShape(state, direction, neighbourState, level, pos, neighbourPos);
 		return state.setValue(join, neighbourState.getBlock() instanceof BatteryBlock);
+	}
+
+	@Override
+	protected BlockState rotate(BlockState state, Rotation rotation) {
+		return turned(state, rotation::rotate);
+	}
+
+	@Override
+	protected BlockState mirror(BlockState state, Mirror mirror) {
+		return turned(state, mirror::mirror);
+	}
+
+	/** {@code state} with the join of each side moved to the side {@code turn} takes it to. */
+	private static BlockState turned(BlockState state, UnaryOperator<Direction> turn) {
+		BlockState next = state;
+		for (Direction side : Direction.Plane.HORIZONTAL)
+			next = next.setValue(joinFor(turn.apply(side)), state.getValue(joinFor(side)));
+		return next;
 	}
 
 	/**

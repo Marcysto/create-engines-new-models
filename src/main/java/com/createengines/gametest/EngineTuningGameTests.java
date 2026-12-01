@@ -258,8 +258,8 @@ public class EngineTuningGameTests {
 		BlockPos exchanger = new BlockPos(3, 4, 2);
 		BlockPos cam = new BlockPos(3, 4, 3);
 		helper.setBlock(exchanger, CEBlocks.HEAT_EXCHANGER.getDefaultState());
-		// On no engine's pipes, so it is handed its heat here and holds the signal from then on
-		helper.runAtTickTime(2, () -> helper.<HeatExchangerBlockEntity>getBlockEntity(exchanger)
+		// On no engine's pipes, so it is handed its heat here, every tick as an engine would
+		EveryTick.run(helper, () -> helper.<HeatExchangerBlockEntity>getBlockEntity(exchanger)
 			.reading(1000));
 		helper.runAtTickTime(300, () -> helper.setBlock(STARTER_POWER, Blocks.AIR));
 		helper.runAtTickTime(700, () -> {

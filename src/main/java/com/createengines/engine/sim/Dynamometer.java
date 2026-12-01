@@ -72,10 +72,7 @@ public final class Dynamometer {
 
 		public Measurement(EngineSimulation engine, double maxRpm) {
 			this.engine = engine;
-			int count = 1;
-			while (count < ALL_SPEEDS.length && ALL_SPEEDS[count] <= maxRpm)
-				count++;
-			points = count;
+			points = pointCount(maxRpm);
 			// Up to the usual limit the curve is the one with a point every 16 RPM, however far it is asked to go
 			curve = new double[Math.max(points, SPEEDS.length)];
 			ripples = new double[curve.length];

@@ -91,11 +91,6 @@ final class VisualSmokeTestEffects {
 	static final List<BlockPos> EFFECT_ENGINES =
 		List.of(BlockPos.ZERO, RICH_OFFSET, FLOODED_OFFSET, DRY_OFFSET, TURBO_OFFSET, BLOWER_OFFSET);
 
-	/**
-	 * What engines throw out: the first engine catching from cold and settling, one beside it with its injector wide
-	 * open, one with its air intake underwater and one with no oil. Then the first is choked so it dies, it rains, and
-	 * each engine's figures are logged so the pictures can be read against them.
-	 */
 	/** Where the five wear engines stand: a thrown rod and its broken head, a blown gasket, a seized piston, a sound one to compare and a rotor with failed seals. */
 	static final BlockPos WRECK_OFFSET = BlockPos.ZERO;
 	static final BlockPos BLOWN_OFFSET = new BlockPos(14, 0, 0);
@@ -163,6 +158,11 @@ final class VisualSmokeTestEffects {
 			STEPS.add(new Step(tick + 15 + after, () -> shot(name + "_" + after)));
 	}
 
+	/**
+	 * What engines throw out: the first engine catching from cold and settling, one beside it with its injector wide
+	 * open, one with its air intake underwater and one with no oil. Then the first is choked so it dies, it rains, and
+	 * each engine's figures are logged so the pictures can be read against them.
+	 */
 	static void effects(int start) {
 		STEPS.add(new Step(start - 10, VisualSmokeTestEffects::soundCheck));
 		STEPS.add(new Step(start, () -> server(server -> {

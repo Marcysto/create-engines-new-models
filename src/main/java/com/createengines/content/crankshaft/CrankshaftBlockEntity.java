@@ -146,8 +146,8 @@ public class CrankshaftBlockEntity extends GeneratingKineticBlockEntity implemen
 		if (ambience == null)
 			ambience = new EngineAmbience(this);
 		// The note first, so that a catch the ambience hears has a note to play it, not a recording under one starting
-		if (summary.state() != EngineState.STALLED && summary.state() != EngineState.INCOMPLETE
-			&& summary.state() != EngineState.BROKEN)
+		if (summary.state()
+			.turning())
 			EngineNoteSound.ensurePlaying(this);
 		ambience.tick(summary);
 	}
@@ -439,9 +439,8 @@ public class CrankshaftBlockEntity extends GeneratingKineticBlockEntity implemen
 		if (engine.lines() > 1)
 			GoggleLines.add(CELang.translate("goggles.coupled", engine.lines())
 				.style(ChatFormatting.GRAY), tooltip, 1);
-		if (engine.state() != EngineState.INCOMPLETE)
-			addHealth(tooltip, engine);
 		if (engine.state() != EngineState.INCOMPLETE) {
+			addHealth(tooltip, engine);
 			int oil = Math.round(engine.lubrication() * 100);
 			GoggleLines.add(CELang.translate("goggles.lubrication", oil)
 				.style(oil < 30 ? ChatFormatting.RED : oil < 70 ? ChatFormatting.GOLD : ChatFormatting.GREEN), tooltip, 1);

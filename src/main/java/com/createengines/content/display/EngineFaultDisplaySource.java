@@ -1,7 +1,6 @@
 package com.createengines.content.display;
 
 import com.createengines.engine.Diagnosis;
-import com.createengines.engine.EngineState;
 import com.createengines.engine.EngineSummary;
 import com.createengines.registry.CELang;
 import com.simibubi.create.content.redstone.displayLink.DisplayLinkContext;

@@ -65,6 +65,21 @@ public final class TutorialSteps {
 	public static final BlockPos HAND_CRANK = new BlockPos(1, 1, 2);
 	public static final BlockPos PUMP_CRANK = new BlockPos(3, 7, 2);
 	public static final BlockPos STOP = new BlockPos(3, 4, 4);
+	/** The pull back from the first start: nothing is said and no interface is shown, so the engine is heard and seen. */
+	public static final String CATCH = "catch";
+	/** The same after the restart, from the turbo's side, so that it is heard spooling. */
+	public static final String SPOOL = "spool";
+	/**
+	 * The starter's crank seen from close by. The aim is right of its middle, so the crank stands left of the crosshair, out
+	 * from behind the arm that turns it.
+	 */
+	private static final Vec3 STARTER_CRANK_AIM = new Vec3(1.7, 1.6, 2.72);
+	private static final Vec3 STARTER_CRANK_EYE = new Vec3(-0.5, 1.9, 4.45);
+
+	/** Whether a step is one only to be watched and heard. */
+	public static boolean quiet(String name) {
+		return name.equals(CATCH) || name.equals(SPOOL);
+	}
 
 	public static List<Step> all() {
 		List<Step> steps = new ArrayList<>();
@@ -139,9 +154,10 @@ public final class TutorialSteps {
 
 		// Timing, starting, and a look through goggles
 		steps.add(use("timing", () -> CEItems.TIMING_TOOL.asStack(), THROW, NORTH, v(2.12, 3.32, 2.25), v(0.0, 4.8, -0.6), null).lasting(4));
-		steps.add(crankBack("start", 7, HAND_CRANK, v(-1.4, 1.9, 5.0), running()));
+		steps.add(crankBack("start", 6, HAND_CRANK, STARTER_CRANK_AIM, STARTER_CRANK_EYE, running()));
+		steps.add(look("catch", 5, v(-1.6, 4.6, 7.4), v(2.6, 4.0, 2.5), false, running()));
 		// On the first Crankshaft, whose goggle readout is the whole engine's
-		steps.add(look("running", 6, v(-2.0, 5.2, 4.8), v(1.5, 3.5, 2.5), true, running()));
+		steps.add(look("running", 8, v(-2.0, 5.2, 4.8), v(1.5, 3.5, 2.5), true, running()));
 	}
 
 	private static void turbo(List<Step> steps) {
@@ -156,8 +172,10 @@ public final class TutorialSteps {
 		steps.add(place("pipe", pipe, TURBO, NORTH, v(1.8, 5.28, 2.05), v(-0.8, 6.9, -1.0)).lasting(2.3));
 		steps.add(place("pipe_2", pipe, new BlockPos(1, 5, 1), EAST, v(1.67, 5.5, 1.5), v(3.0, 7.2, -1.2)).lasting(2.3));
 		steps.add(remove("release", STOP, SOUTH, v(3.5, 4.5, 4.95), v(5.6, 5.6, 6.8)));
-		steps.add(crankBack("restart", 7, HAND_CRANK, v(-1.4, 1.9, 5.0), running()));
-		steps.add(look("boost", 7, v(-1.2, 6.4, 0.0), v(1.5, 5.5, 2.5), true, (level, at) -> {
+		steps.add(crankBack("restart", 6, HAND_CRANK, STARTER_CRANK_AIM, STARTER_CRANK_EYE, running()));
+		steps.add(look("spool", 5, v(-2.8, 6.6, -1.4), v(1.8, 5.0, 2.2), false, running()));
+		// Held long enough to see the boost build
+		steps.add(look("boost", 11, v(-1.2, 6.4, 0.0), v(1.5, 5.5, 2.5), true, (level, at) -> {
 			EngineSummary summary = summary(level, at);
 			return summary != null && summary.boost() > 0 ? null : "the turbo made no boost";
 		}));
@@ -171,7 +189,7 @@ public final class TutorialSteps {
 				return "the MAF sensor is not on the engine";
 			return running().check(level, at);
 		}));
-		steps.add(look("outro", 6.5, v(-2.8, 8.4, 8.2), v(2.5, 4.6, 2.5), false, running()));
+		steps.add(look("outro", 13, v(-2.8, 8.4, 8.2), v(2.5, 4.6, 2.5), false, running()));
 	}
 
 	// -----------------------------------------------------------------------------------------------------------------
@@ -258,8 +276,8 @@ public final class TutorialSteps {
 	}
 
 	/** As {@link #crank}, with sneak held: the way round that suits the cam as the Timing Tool leaves it here. */
-	private static Step crankBack(String name, double seconds, BlockPos pos, Vec3 eye, Check check) {
-		return new Step(name, Kind.CRANK_BACK, () -> ItemStack.EMPTY, pos, UP, Vec3.atCenterOf(pos), eye, seconds, false, check);
+	private static Step crankBack(String name, double seconds, BlockPos pos, Vec3 aim, Vec3 eye, Check check) {
+		return new Step(name, Kind.CRANK_BACK, () -> ItemStack.EMPTY, pos, UP, aim, eye, seconds, false, check);
 	}
 
 	private static Step look(String name, double seconds, Vec3 eye, Vec3 aim, boolean goggles, Check check) {

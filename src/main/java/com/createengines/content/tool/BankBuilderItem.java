@@ -8,6 +8,7 @@ import java.util.function.Predicate;
 import org.jetbrains.annotations.Nullable;
 
 import com.createengines.advancement.CETriggers;
+import com.createengines.content.BuildPermission;
 import com.createengines.content.blueprint.BlueprintItem;
 import com.createengines.content.blueprint.RecordedBlueprint;
 import com.createengines.advancement.Milestone;
@@ -62,7 +63,7 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties;
  * standard and precision parts. Precision builds use precision cylinders, heads, forged pistons and precision injectors,
  * and also swap those in for the standard parts already on the throws, handing the old ones back. Parts come out of the
  * player's inventory (a creative player needs none); a spot that is already built is only filled in, and a spot that is
- * blocked is left alone.
+ * blocked, or that a claim keeps the player out of, is left alone.
  * <p>
  * Two extras are laid only for a builder who is carrying them, creative or not, so a diesel stays as it should be:
  * <b>spark plugs</b> go into the heads, and <b>camshafts and cam lobes</b> make a cam line beside the bank, parallel to
@@ -180,7 +181,7 @@ public class BankBuilderItem extends Item {
 	 * @param cylinders   cylinder blocks placed
 	 * @param heads       head blocks placed
 	 * @param fitted      pistons, rods and injectors fitted
-	 * @param blocked     places something else was in the way of
+	 * @param blocked     places something else was in the way of, or the player may not build in
 	 * @param missing     blocks that were needed and the builder did not have
 	 * @param upgraded    standard parts swapped for precision ones
 	 * @param camBlocks   camshaft and cam lobe blocks laid beside the bank
@@ -345,6 +346,9 @@ public class BankBuilderItem extends Item {
 						.setValue(CylinderBlock.FACING, bore);
 					level.setBlockAndUpdate(cylinderPos, cylinder);
 					cylinders++;
+				} else if (!BuildPermission.mayBuild(player, level, cylinderPos)) {
+					blocked++;
+					continue;
 				}
 				// A wreck is not the builder's to clear: no part goes in and no block is swapped until a Service Kit has cleared it
 				boolean wrecked = level.getBlockEntity(cylinderPos) instanceof com.createengines.content.cylinder.CylinderBlockEntity body
@@ -380,6 +384,9 @@ public class BankBuilderItem extends Item {
 						.setValue(CylinderHeadBlock.FACING, bore);
 					level.setBlockAndUpdate(headPos, head);
 					heads++;
+				} else if (!BuildPermission.mayBuild(player, level, headPos)) {
+					blocked++;
+					continue;
 				}
 				boolean ruined = level.getBlockEntity(headPos) instanceof com.createengines.content.head.CylinderHeadBlockEntity top
 					&& (top.showsBroken() || top.showsWarped());
@@ -542,7 +549,7 @@ public class BankBuilderItem extends Item {
 
 	private static boolean canBuildOn(Level level, BlockPos pos, Player player) {
 		return level.isInWorldBounds(pos) && level.getBlockState(pos)
-			.canBeReplaced() && level.mayInteract(player, pos);
+			.canBeReplaced() && BuildPermission.mayBuild(player, level, pos);
 	}
 
 	private static void tell(Player player, Component message, ChatFormatting colour) {

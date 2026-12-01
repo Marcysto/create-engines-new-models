@@ -13,6 +13,8 @@ def pushrod():
 
 def rocker():
     """A rocker arm, in the frame of the head it sits on: +Y is the bore, +Z the side its cam is on. It pivots about a pin
-    inside the head (at y 4, z 14) and the arm comes out of the head's face, so the pushrod under its end tips it."""
+    inside the head (at y 4, z 14) and the arm comes out of the head's face, so the pushrod under its end tips it. The
+    finger standing on the end presses the valve stem above the arm into the head as it tips."""
     write("cylinder_head/rocker", {"arm": BRASS, "cap": IRON_BLOCK, "particle": BRASS},
-          [box((6.75, 3.25, 14), (9.25, 4.75, 20.5), "arm"), box((6.25, 3, 18.5), (9.75, 5, 20.5), "cap")])
+          [box((6.75, 3.25, 14), (9.25, 4.75, 20.5), "arm"), box((6.25, 3, 18.5), (9.75, 5, 20.5), "cap"),
+           box((7, 5, 19.25), (9, 9, 20.5), "arm")])

@@ -7,26 +7,26 @@ questions. YouTube makes bold with single asterisks (`*question*`; underscores m
 (`**question**`; single ones make italic there). Before posting either under a new release, check every answer against that
 release's changelog in [LISTING.md](LISTING.md), reword anything that has changed, and change both copies alike. Keep each
 to 2000 characters or fewer: that is Discord's limit for a message, and a long pinned comment is folded after a few lines,
-so the most-asked answers go first.
+so the most-asked answers go first. `FaqDocsTest` holds the length, the plain text and the two copies to each other.
 
 ## Pinned comment (YouTube)
 
 ```text
 FAQ:
 
-*Is it made with AI?* Yes. Claude wrote nearly all the code, models, textures and sounds at my direction. I design, play and test it, and people are making handmade models to replace the current ones.
+*Is it made with AI?* Yes. Claude wrote nearly all the code, models, textures and sounds at my direction. I design, play and test it, and people are making handmade models for it.
 
-*Won't it be buggy?* Every release must pass thousands of automated tests, in-game ones included, then a hands-on pass I sign myself. A reported bug gets a test that reproduces it before it's fixed.
+*Won't it be buggy?* Every release must pass thousands of automated tests, then a hands-on pass I sign myself. A reported bug gets a test that reproduces it before it's fixed.
 
 *Will it break my world?* Nothing is renamed or removed within 2.x, and every release is tested against older saves.
 
-*Is it laggy?* Sixteen engines at once must stay inside a tick budget, the sound has a CPU budget, and anything slower than the last release is fixed or explained before it ships. The client config can thin out sound and particles.
+*Is it laggy?* Sixteen engines at once must stay inside a tick budget, and the sound has a CPU budget. The client config can thin out sound and particles.
 
-*Will it get abandoned?* I play it myself and update it often, and it's open source (MIT).
+*Will it get abandoned?* I play it, update it often, and it's open source (MIT).
 
-*How do I fuel it?* Pump fuel into any one cylinder head. The mod makes its own fuels, and Diesel Generators and TFMG fuels work too, as do Crafts & Additions' bioethanol and seed oil, and TFMG's lubrication oil and cooling fluid. GregTech CEu Modern's refined fuels and lubricant are listed too, not yet tried with GregTech loaded. Only Create is required.
+*How do I fuel it?* Pump fuel into any one cylinder head. The mod makes its own fuels, and Diesel Generators, TFMG and Crafts & Additions fuels work too, as do TFMG's oil and coolant. GregTech CEu Modern's are listed, not yet tried. Only Create is required.
 
-*How do I start and stop it?* A Starter or Hand Crank on the crankshaft starts it (gasoline and ethanol also need a spark plug and a battery). Redstone on each camshaft, or cutting the fuel, stops it.
+*How do I start and stop it?* A Starter or Hand Crank on the crankshaft starts it (spark fuels also need a spark plug and a battery). Redstone on each camshaft, or cutting the fuel, stops it.
 
 *I'm stuck.* Every part has a Ponder page (hold W over it), and the Discord can help.
 
@@ -38,7 +38,7 @@ FAQ:
 
 *Aeronautics?* Yes, with thin air up high. Still early.
 
-*Power Grid / FE?* Batteries and the Alternator use Forge Energy. Tested with Create: Power Grid 0.6.2: the Alternator feeds its FE Inverter, and its Device Connector charges a Battery (see [COMPAT.md](COMPAT.md)).
+*Power Grid / FE?* Batteries and the Alternator use Forge Energy. Tested with Create: Power Grid 0.6.2, both ways.
 
 *1.20.1 / Bedrock?* NeoForge 1.21.1 and Java only, for now.
 
@@ -54,19 +54,19 @@ The same answers, with Discord's bold, and the help and bug lines pointing at th
 ```text
 FAQ:
 
-**Is it made with AI?** Yes. Claude wrote nearly all the code, models, textures and sounds at my direction. I design, play and test it, and people are making handmade models to replace the current ones.
+**Is it made with AI?** Yes. Claude wrote nearly all the code, models, textures and sounds at my direction. I design, play and test it, and people are making handmade models for it.
 
-**Won't it be buggy?** Every release must pass thousands of automated tests, in-game ones included, then a hands-on pass I sign myself. A reported bug gets a test that reproduces it before it's fixed.
+**Won't it be buggy?** Every release must pass thousands of automated tests, then a hands-on pass I sign myself. A reported bug gets a test that reproduces it before it's fixed.
 
 **Will it break my world?** Nothing is renamed or removed within 2.x, and every release is tested against older saves.
 
-**Is it laggy?** Sixteen engines at once must stay inside a tick budget, the sound has a CPU budget, and anything slower than the last release is fixed or explained before it ships. The client config can thin out sound and particles.
+**Is it laggy?** Sixteen engines at once must stay inside a tick budget, and the sound has a CPU budget. The client config can thin out sound and particles.
 
-**Will it get abandoned?** I play it myself and update it often, and it's open source (MIT).
+**Will it get abandoned?** I play it, update it often, and it's open source (MIT).
 
-**How do I fuel it?** Pump fuel into any one cylinder head. The mod makes its own fuels, and Diesel Generators and TFMG fuels work too, as do Crafts & Additions' bioethanol and seed oil, and TFMG's lubrication oil and cooling fluid. GregTech CEu Modern's refined fuels and lubricant are listed too, not yet tried with GregTech loaded. Only Create is required.
+**How do I fuel it?** Pump fuel into any one cylinder head. The mod makes its own fuels, and Diesel Generators, TFMG and Crafts & Additions fuels work too, as do TFMG's oil and coolant. GregTech CEu Modern's are listed, not yet tried. Only Create is required.
 
-**How do I start and stop it?** A Starter or Hand Crank on the crankshaft starts it (gasoline and ethanol also need a spark plug and a battery). Redstone on each camshaft, or cutting the fuel, stops it.
+**How do I start and stop it?** A Starter or Hand Crank on the crankshaft starts it (spark fuels also need a spark plug and a battery). Redstone on each camshaft, or cutting the fuel, stops it.
 
 **I'm stuck.** Every part has a Ponder page (hold W over it), or ask here.
 
@@ -78,7 +78,7 @@ FAQ:
 
 **Aeronautics?** Yes, with thin air up high. Still early.
 
-**Power Grid / FE?** Batteries and the Alternator use Forge Energy. Tested with Create: Power Grid 0.6.2: the Alternator feeds its FE Inverter, and its Device Connector charges a Battery (see [COMPAT.md](COMPAT.md)).
+**Power Grid / FE?** Batteries and the Alternator use Forge Energy. Tested with Create: Power Grid 0.6.2, both ways.
 
 **1.20.1 / Bedrock?** NeoForge 1.21.1 and Java only, for now.
 
@@ -96,7 +96,7 @@ So the comment can be checked against the code when something changes:
 - Nothing renamed or removed within a major version, and old saves tested: [COMPATIBILITY.md](COMPATIBILITY.md) and Part 2.2
   of [STABILITY.md](STABILITY.md).
 - Sixteen engines under a tick budget: the GameTests row in [SMOKE.md](SMOKE.md). The sound budget: [SOUND-FIT.md](SOUND-FIT.md)
-  and Part 2.6 of [STABILITY.md](STABILITY.md) (the sound bench). Metrics compared each release: Part 2.1 of [STABILITY.md](STABILITY.md).
+  and Part 2.6 of [STABILITY.md](STABILITY.md) (the sound bench).
   Thinning sound and particles: "For modpack makers" in [LISTING.md](LISTING.md).
 - Open source under MIT: `mod_license` in `gradle.properties` and the `LICENSE` file.
 - Fuel shared along the crankshaft, starting, compression and spark: [DESIGN.md](DESIGN.md) (the fuel gallery, "Starting",

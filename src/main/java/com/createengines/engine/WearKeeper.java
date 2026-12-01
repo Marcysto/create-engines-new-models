@@ -44,8 +44,8 @@ import net.minecraft.world.level.block.state.BlockState;
  * into its model, wears them as the engine runs, and throws a rod or blows a gasket when the chance comes up. The wear itself is saved
  * in the cylinder and head block entities, so it belongs to the parts and survives the engine being rebuilt around them.
  * <p>
- * Only an engine whose controller has {@code Tuning.wearMode} on ever makes one of these. A rotor housing has no piston, rod or head
- * gasket: what wears there is its set of apex seals. With the mode off nothing here runs.
+ * A rotor housing has no piston, rod or head gasket: what wears there is its set of apex seals. With the mode off nothing here wears
+ * or fails; an engine still reads its fitted gaskets and its kinds of rod through it as it is built ({@link #applyFitted}).
  */
 public final class WearKeeper {
 
@@ -271,7 +271,7 @@ public final class WearKeeper {
 				model.wear = housing == null ? Wear.NONE : rotorState(housing);
 				continue;
 			}
-			if (model == null || cylinder.rotary())
+			if (model == null)
 				continue;
 			CylinderBlockEntity body = body(level, cylinder);
 			CylinderHeadBlockEntity head = head(level, cylinder);
@@ -346,7 +346,7 @@ public final class WearKeeper {
 					return true;
 				continue;
 			}
-			if (model == null || cylinder.rotary())
+			if (model == null)
 				continue;
 			CylinderBlockEntity body = body(level, cylinder);
 			CylinderHeadBlockEntity head = head(level, cylinder);

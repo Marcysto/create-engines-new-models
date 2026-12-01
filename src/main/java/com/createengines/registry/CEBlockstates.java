@@ -278,14 +278,6 @@ final class CEBlockstates {
 																 RegistrateBlockstateProvider provider) {
 		String name = context.getName();
 		var builder = provider.getMultipartBuilder(context.get());
-		for (CasingStyle style : new CasingStyle[] {CasingStyle.PLAIN, CasingStyle.RIVETED, CasingStyle.LOUVRED})
-			builder.part()
-				.modelFile(provider.models()
-					.getExistingFile(provider.modLoc("block/" + casingModelFolder(style) + "/block")))
-				.addModel()
-				.condition(Encasing.ENCASED, true)
-				.condition(Encasing.STYLE, style)
-				.end();
 		if (name.endsWith("_manifold"))
 			// The pipes have a fitting of their own for a straight run, a bend and a tee, picked by which sides are open
 			for (int mask = 0; mask < 1 << Direction.values().length; mask++) {
@@ -310,13 +302,18 @@ final class CEBlockstates {
 				.condition(ManifoldBlock.CONNECTIONS.get(direction), true)
 				.condition(Encasing.ENCASED, false)
 				.end();
+		// Last, so the pipe is first: a multipart breaks in its first part's particles (SharedCasingModels gives a cased state
+		// the casing's)
+		for (CasingStyle style : new CasingStyle[] {CasingStyle.PLAIN, CasingStyle.RIVETED, CasingStyle.LOUVRED})
+			builder.part()
+				.modelFile(provider.models()
+					.getExistingFile(provider.modLoc("block/" + casingModelFolder(style) + "/block")))
+				.addModel()
+				.condition(Encasing.ENCASED, true)
+				.condition(Encasing.STYLE, style)
+				.end();
 	}
 
-	/**
-	 * The battery: the model for the way its neighbours join it (one of 32, {@code block_jNESWU} with a 1 for each joined side),
-	 * and over it the lamp strip on each side's lid, dark and lit to the blockstate's charge. A side that is joined to another
-	 * battery has no lid face, so it has no lamps.
-	 */
 	/** A block that drops itself, its item keeping what the wear mode has done to it (see {@code CEComponents.WEAR} and {@code FAILED}). */
 	static <B extends Block> void keepsWear(com.tterrag.registrate.providers.loot.RegistrateBlockLootTables tables, B block) {
 		tables.add(block, net.minecraft.world.level.storage.loot.LootTable.lootTable()
@@ -330,6 +327,11 @@ final class CEBlockstates {
 						.include(CEComponents.FAILED.get())))));
 	}
 
+	/**
+	 * The battery: the model for the way its neighbours join it (one of 32, {@code block_jNESWU} with a 1 for each joined side),
+	 * and over it the lamp strip on each side's lid, dark and lit to the blockstate's charge. A side that is joined to another
+	 * battery has no lid face, so it has no lamps.
+	 */
 	static void batteryBlockstate(DataGenContext<Block, BatteryBlock> context, RegistrateBlockstateProvider provider) {
 		var builder = provider.getMultipartBuilder(context.get());
 		BooleanProperty[] joins = { BatteryBlock.NORTH, BatteryBlock.EAST, BatteryBlock.SOUTH, BatteryBlock.WEST, BatteryBlock.UP };
