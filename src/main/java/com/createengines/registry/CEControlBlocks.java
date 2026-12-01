@@ -37,7 +37,7 @@ public final class CEControlBlocks {
 
 	/** What a Compression Brake is made from: the little rocker that lifts the exhaust valve off its seat. */
 	public static final ItemEntry<Item> BRAKE_ROCKER = REGISTRATE.item("brake_rocker", Item::new)
-		.model((c, p) -> p.withExistingParent(c.getName(), p.modLoc("block/compression_brake/rocker_item")))
+		.model((c, p) -> p.generated(c, p.modLoc("item/brake_rocker")))
 		.register();
 
 	public static final BlockEntry<CompressionBrakeBlock> COMPRESSION_BRAKE =
@@ -54,7 +54,7 @@ public final class CEControlBlocks {
 
 	/** What an Exhaust Brake is made from: a plate on a spindle that shuts across a pipe. */
 	public static final ItemEntry<Item> BUTTERFLY_VALVE = REGISTRATE.item("butterfly_valve", Item::new)
-		.model((c, p) -> p.withExistingParent(c.getName(), p.modLoc("block/exhaust_brake/butterfly_item")))
+		.model((c, p) -> p.generated(c, p.modLoc("item/butterfly_valve")))
 		.register();
 
 	public static final BlockEntry<ExhaustBrakeBlock> EXHAUST_BRAKE =

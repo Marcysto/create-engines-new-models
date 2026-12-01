@@ -53,28 +53,8 @@ def compression_brake():
     write("compression_brake/block", BRAKE_TEXTURES, body)
     textures = dict(BRAKE_TEXTURES, axis=AXIS, end=AXIS_TOP)
     write("compression_brake/item", textures, body + [shaft((6.5, 0, 6.5), (9.5, 16, 9.5))])
-    # The part it is made from: one rocker on its pin, with the foot that presses the valve
-    write("compression_brake/rocker_item", BRAKE_TEXTURES, [
-        box((2, 6, 6.5), (13, 9, 9.5), "iron"),
-        box((6, 5, 5), (9, 10, 11), "brass"),
-        box((7, 6.5, 4), (8, 8.5, 12), "pin"),
-        box((2, 3, 7), (4, 6, 9), "pin"),
-        box((11, 9, 7), (13, 11, 9), "cap"),
-    ])
-
-
-def exhaust_brake_items():
-    """The butterfly: a round plate, as chunky boxes, on a spindle with its lever."""
-    write("exhaust_brake/butterfly_item", BRAKE_TEXTURES, [
-        box((5, 3, 7.5), (11, 13, 8.5), "iron"),
-        box((3, 5, 7.5), (5, 11, 8.5), "iron"),
-        box((11, 5, 7.5), (13, 11, 8.5), "iron"),
-        box((7, 1, 7), (9, 15, 9), "pin"),
-        box((9, 13.5, 7.25), (14, 15, 8.75), "brass"),
-    ])
 
 
 def controls():
     variable_governor()
     compression_brake()
-    exhaust_brake_items()

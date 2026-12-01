@@ -1,3 +1,6 @@
 {
-  "parent": "create_engines:block/compression_brake/rocker_item"
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "create_engines:item/brake_rocker"
+  }
 }
