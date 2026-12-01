@@ -8,10 +8,10 @@ import net.neoforged.neoforge.common.ModConfigSpec;
 /**
  * Settings that GameTests flip on the running server.
  * <p>
- * The config file is read again about half a second after anything saves it (a preset test, the pollution test), and that read
- * puts every setting back to what the file says. A setting changed only in memory, in a test that runs over many ticks, is lost
- * the moment an earlier test's save is read. So a setting a test relies on is set in the file as well, and every test that
- * changes it puts it back in the file too: whichever save is read, it says the same.
+ * Saving any setting, from any test, copies every setting to {@link Tuning} again, so a change made only there is lost at the
+ * next save. A setting a test relies on is therefore set in the config as well, and put back there afterwards. The GameTest
+ * servers do not watch the file ({@code HarnessGameTests}): a game run any other way reads a save back about half a
+ * second later.
  */
 final class GameTestConfig {
 

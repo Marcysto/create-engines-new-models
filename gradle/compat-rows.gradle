@@ -7,6 +7,22 @@ neoForge.runs.configureEach {
     systemProperty 'create_engines.compatChecks', file('src/smoke/compat-checks.txt').absolutePath
 }
 
+// No GameTest server watches its config files. NeoForge reads a saved file back about half a second later, inside whichever
+// test is running by then, which undid settings other tests had made and failed them at random (HarnessGameTests).
+// A save from inside the game still reaches the mod at once.
+// Each folder is read here, while Gradle is still configuring: the task keeps only the file (the configuration cache)
+def gameRuns = neoForge.runs
+tasks.matching { it.name.startsWith('runGameTestServer') }.configureEach {
+    def suffix = it.name.substring('run'.length())
+    def runName = suffix.substring(0, 1).toLowerCase() + suffix.substring(1)
+    def fml = new File(gameRuns.getByName(runName).gameDirectory.get().asFile, 'config/fml.toml')
+    doFirst {
+        fml.parentFile.mkdirs()
+        // FML fills in every other setting with its default
+        fml.text = 'disableConfigWatcher = true' + System.lineSeparator()
+    }
+}
+
 configurations.create('dieselGeneratorsRuntime')
 configurations.create('factoryRuntime')
 dependencies {
@@ -24,7 +40,9 @@ def kubeScriptsDir = file('src/smoke/kubejs')
  [name: 'Kubejs', folder: 'run/gametest-kubejs', mods: 'kubejsRuntime'],
  [name: 'Curios', folder: 'run/gametest-curios', mods: 'curiosRuntime'],
  [name: 'Jade', folder: 'run/gametest-jade', mods: 'jadeRuntime'],
- [name: 'DieselGenerators', folder: 'run/gametest-diesel-generators', mods: 'dieselGeneratorsRuntime'],
+ [name: 'DieselGenerators', folder: 'run/gametest-diesel-generators', mods: 'dieselGeneratorsRuntime',
+  // This row alone also ignores the loot table Diesel Generators' jar cannot load without another mod
+  ownAllow: 'src/smoke/log-allowlist-diesel-generators.txt'],
  [name: 'Factory', folder: 'run/gametest-factory', mods: 'factoryRuntime']].each { row ->
     def rowDir = file(row.folder)
     def rowMods = configurations.getByName(row.mods).incoming.files
@@ -35,13 +53,22 @@ def kubeScriptsDir = file('src/smoke/kubejs')
         systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
     }
     def verifyName = "verifyGameTests${row.name}"
+    // The shared list, joined with the row's own when it has one
+    def allowParts = [allowlist] + (row.ownAllow ? [file(row.ownAllow)] : [])
+    def rowAllow = row.ownAllow ? layout.buildDirectory.file("${row.name}-log-allowlist.txt").get().asFile : allowlist
     tasks.register(verifyName, JavaExec) {
         group = 'verification'
         description = "Fails unless the last runGameTestServer${row.name} passed every test and logged no errors."
         classpath = verifyOutput
         mainClass = 'com.createengines.smoke.SmokeVerify'
-        args '--run', 'gametest', '--gametest', '--log', new File(rowDir, 'logs/latest.log').path, '--allow', allowlist.path
+        args '--run', 'gametest', '--gametest', '--log', new File(rowDir, 'logs/latest.log').path, '--allow', rowAllow.path
         dependsOn 'classes'
+        if (rowAllow != allowlist) {
+            doFirst {
+                rowAllow.parentFile.mkdirs()
+                rowAllow.text = allowParts.collect { it.getText('UTF-8') }.join(System.lineSeparator())
+            }
+        }
     }
     tasks.matching { it.name == "runGameTestServer${row.name}" }.configureEach {
         timeout = java.time.Duration.ofMinutes(20)

@@ -1,0 +1,7 @@
+# Only in the Diesel Generators GameTest row, added to log-allowlist.txt there and nowhere else (approved by the author,
+# 2026-12-01). Create: Diesel Generators 1.3.16 ships a loot table for a girder strut it registers only with another mod
+# installed, so without that mod the game cannot load the table. Nothing of this mod is involved. Delete this file when the
+# row moves to a Diesel Generators release without the error.
+
+# That one loot table's ERROR line, so any other loot table that fails to load still fails the row.
+Couldn't parse element ResourceKey\[minecraft:root / minecraft:loot_table\]:createdieselgenerators:blocks/andesite_girder_strut - Unknown registry key in ResourceKey\[minecraft:root / minecraft:item\]: createdieselgenerators:andesite_girder_strut$
