@@ -83,10 +83,17 @@ public final class EngineNoteSynth {
 	 * @param muffle     for each outlet, how much of its gas goes through a muffler, 0 to 1. Empty: every outlet is muffled as
 	 *                   much as {@link #setMuffling} says
 	 * @param rotary     rotor housings rather than cylinders: it buzzes
-	 * @param brake      how hard a compression brake is on, 0 to 1: each firing's place barks as hard
+	 * @param brake      how hard a compression brake is on, 0 to 1: each firing's place lets its charge go as hard
+	 * @param choke      for each outlet, how far shut an exhaust brake holds it, 0 to 1. Empty: none is
 	 */
 	public record Voice(int[] outlet, float[] pipeLength, Ignition ignition, float precision, float enclosure,
-						float[] muffle, boolean rotary, float brake) {
+						float[] muffle, boolean rotary, float brake, float[] choke) {
+
+		/** A voice with no exhaust brake shut. */
+		public Voice(int[] outlet, float[] pipeLength, Ignition ignition, float precision, float enclosure,
+					 float[] muffle, boolean rotary, float brake) {
+			this(outlet, pipeLength, ignition, precision, enclosure, muffle, rotary, brake, new float[0]);
+		}
 
 		/** A voice with no brake on. */
 		public Voice(int[] outlet, float[] pipeLength, Ignition ignition, float precision, float enclosure,
@@ -113,7 +120,7 @@ public final class EngineNoteSynth {
 			if (sound == null || sound == EngineSound.NONE)
 				return PLAIN;
 			return new Voice(sound.outlets(), sound.pipes(), sound.compression() ? Ignition.COMPRESSION : Ignition.SPARK,
-				sound.precision(), sound.enclosure(), sound.muffles(), sound.rotary(), sound.brake());
+				sound.precision(), sound.enclosure(), sound.muffles(), sound.rotary(), sound.brake(), sound.chokes());
 		}
 
 		/** A voice for an engine with no casing round it. */
@@ -151,6 +158,8 @@ public final class EngineNoteSynth {
 	private static final float CRACK_WEIGHT = 100f;
 	private static final float CRACK_FLOOR = 0.2f;
 	private static final float KNOCK_WEIGHT = 120f;
+	/** The weight of a compression release's body in its pipe, under what {@link NoteBrakes} makes of it. */
+	private static final float RELEASE_BODY = 70f;
 	/** Firings a second at which the crack has faded to half: on each of a hundred a second it would only buzz. */
 	private static final float CRACK_FADE_AT = 20;
 	/** Firings a second at which one thump has not quite died before the next starts. */
@@ -158,8 +167,7 @@ public final class EngineNoteSynth {
 	private static final float TONE_FROM = 40;
 	/** Per-sample share of the way to the asked-for speed and loudness: about a tenth of a second. */
 	private static final float FOLLOW = (float) (1 / (0.0907 * SAMPLE_RATE));
-	/** Where a middling outlet's boom sits, how loud it is beside the pipes, and the firing rate that thins it. */
-	private static final double BOOM_HZ = 55;
+	/** How loud a middling outlet's boom is beside the pipes, and the firing rate that thins it. */
 	private static final float BOOM_WEIGHT = 10f;
 	private static final float BOOMS_BEFORE_PILE_UP = 28f;
 	/** How much of a deep engine's crack is taken away. */
@@ -181,6 +189,7 @@ public final class EngineNoteSynth {
 	/** Each outlet's low boom, which a big engine has. */
 	private final NoteBoom[] booms = new NoteBoom[MOST_OUTLETS];
 	private final NoteRaps raps = new NoteRaps();
+	private final NoteBrakes brakes = new NoteBrakes();
 	/** The take last struck of each kind, so the next is another. */
 	private final int[] blowTake = new int[MOST_OUTLETS];
 	private int crackTake;
@@ -236,34 +245,14 @@ public final class EngineNoteSynth {
 		tune(0.5f, Voice.PLAIN);
 	}
 
-	/**
-	 * How much lower or higher a pipe rings than the middling one: a bigger cylinder and a longer run ring lower. 1 for a
-	 * cylinder of middling size on a run of middling length, the pitch the note had before the build shaped it.
-	 */
-	static double pitch(float size, float pipe) {
-		return (1.3 - 0.6 * size) * pipeTone(pipe);
-	}
-
-	/**
-	 * Octaves a stub rings above a middling run, and a long run below it. Far less room downward than upward: taken much
-	 * lower than this, a long run's boom drops under what is heard and leaves only the grit above it.
-	 */
-	private static final double STUB_OCTAVES = 1;
-	private static final double LONG_OCTAVES = 0.4;
-
-	/** How much higher (above 1) or lower a run rings than a middling one. */
-	private static double pipeTone(double pipe) {
-		return Math.pow(2, 2 * (0.5 - pipe) * (pipe < 0.5 ? STUB_OCTAVES : LONG_OCTAVES));
-	}
-
 	/** Tunes each outlet's pipe for the cylinders' size and the outlet's run; only when either changes. */
 	private void tune(float size, Voice voice) {
 		tunedSize = size;
 		tunedVoice = voice;
 		flow.sized(size);
 		for (int o = 0; o < MOST_OUTLETS; o++) {
-			pipes[o].tune(PIPE_HZ * pitch(size, voice.pipe(o)) * OUTLET_DETUNE[o]);
-			booms[o].tune(boomNote(voice.pipe(o)) * OUTLET_DETUNE[o] * revved);
+			pipes[o].tune(PIPE_HZ * NotePitch.pitch(size, voice.pipe(o)) * OUTLET_DETUNE[o]);
+			booms[o].tune(NotePitch.boomNote(voice.pipe(o)) * OUTLET_DETUNE[o] * revved);
 		}
 	}
 
@@ -290,17 +279,12 @@ public final class EngineNoteSynth {
 		revved = times;
 		for (int o = 0; o < MOST_OUTLETS; o++) {
 			pipes[o].bend(times);
-			booms[o].tune(boomNote(tunedVoice.pipe(o)) * OUTLET_DETUNE[o] * revved);
+			booms[o].tune(NotePitch.boomNote(tunedVoice.pipe(o)) * OUTLET_DETUNE[o] * revved);
 		}
 		openBody.bend(times);
 		shutBody.bend(times);
 		openSystem.bend(times);
 		shutSystem.bend(times);
-	}
-
-	/** Where an outlet's boom sits, in hertz: a longer run takes it a little lower, but never out of hearing. */
-	static double boomNote(float pipe) {
-		return BOOM_HZ * Math.pow(pipeTone(pipe), 0.35);
 	}
 
 	/**
@@ -536,7 +520,7 @@ public final class EngineNoteSynth {
 		for (int o = 0; o < MOST_OUTLETS; o++)
 			if (!blows[o].idle() || o < outlets && !(pipes[o].isSilent() && booms[o].isSilent()))
 				return false;
-		return prepared.params().combustion <= 0 && combustion < 0.001f && raps.idle()
+		return prepared.params().combustion <= 0 && combustion < 0.001f && raps.idle() && brakes.idle()
 			&& openSystem.isSilent() && shutSystem.isSilent()
 			&& under.isSilent() && flow.isStill() && bed.isSilent() && bangs.idle();
 	}
@@ -617,12 +601,17 @@ public final class EngineNoteSynth {
 			flow.advance();
 		// Uneven banks keep their rush: it is much of what keeps a revving crossplane V8 from being mostly bass
 		float breath = timbre.flow() * flowShare * (timbre.burbles() ? 1 : dense.flow());
+		boolean braking = !brakes.idle();
+		if (braking)
+			brakes.advance();
 		// Each outlet's grains and rush of gas go through its own pipe
 		for (int o = 0; o < outlets; o++) {
 			float boom = booms[o].isStill() ? 0 : booms[o].next();
 			float into = blows[o].take();
 			if (breathing)
 				into += flow.next(o) * breath;
+			if (braking)
+				into += brakes.into(o);
 			float mouth = pipes[o].next(into) * OUTLET_WEIGHT[o];
 			double under55 = boom * BOOM_WEIGHT * boomShare * OUTLET_WEIGHT[o];
 			piped += mouth * (1 - listening.muffled[o]);
@@ -646,8 +635,14 @@ public final class EngineNoteSynth {
 		// What every cylinder shares is muffled as the outlet of the latest firing is, so a muffled bank is heard as muffled
 		// firings between open ones
 		firingMuffle += MUFFLE_SWITCH * (listening.muffled[firingOutlet] - firingMuffle);
-		float open = (float) (body + shared * (1 - firingMuffle) + raps.open() * sharp) * scale * 2;
-		float shut = (float) (behind + shared * firingMuffle + raps.shut() * sharp) * scale * 2;
+		float rapped = raps.open();
+		float rappedShut = raps.shut();
+		if (braking) {
+			rapped += brakes.open();
+			rappedShut += brakes.shut();
+		}
+		float open = (float) (body + shared * (1 - firingMuffle) + rapped * sharp) * scale * 2;
+		float shut = (float) (behind + shared * firingMuffle + rappedShut * sharp) * scale * 2;
 		// Only a fast engine is levelled, so the lope of a slow one is left alone, a stopping engine is not turned up, and a
 		// note of a pipe the firing rate happens to hit is turned down
 		// Before the levelling, which brings the whole back up where much of it was one tone
@@ -727,7 +722,8 @@ public final class EngineNoteSynth {
 		jitterDegrees = Math.min(Math.min(0.3f * closestFirings, mostLate),
 			scatter + 1.5f * idle + 8 * p.roughness() + 2 * crude);
 		strengthSpread = Math.min(0.6f, 0.2f + 0.15f * idle + 0.35f * p.roughness() + 0.1f * crude) * dense.steady();
-		listening.follow(p.voice().muffle(), outlets);
+		listening.follow(p.voice().muffle(), p.voice().choke(), outlets);
+		brakes.follow(p.voice().choke(), listening.lined, outlets, p.combustion() > 0 && p.rpm() > 1);
 		exit.barks(NoteStraight.bark(listening.asked, outlets, p.voice()), dense.share());
 		for (int o = 0; o < MOST_OUTLETS; o++)
 			pipes[o].muffle(listening.muffled[o]);
@@ -765,6 +761,7 @@ public final class EngineNoteSynth {
 			booms[o].clear();
 		}
 		raps.clear();
+		brakes.clear();
 		nextJitter = 0;
 		exit.clear();
 		dense.clear();
@@ -815,8 +812,13 @@ public final class EngineNoteSynth {
 			strength *= lope[index];
 		strength *= dense.strength(index);
 		float depth = taken.depth();
-		if (p.voice().brake() > 0)
-			bark(p, strength * p.voice().brake());
+		float brake = p.voice().brake();
+		if (brake > 0) {
+			// The squeezed charge leaves at the top of its stroke, whatever is burning
+			strikeBlow(firingOutlet, true, p.size, 1, strength * brake * RELEASE_BODY);
+			brakes.release(firingOutlet, strength * brake, p.size, listening.muffled[firingOutlet], firingsASecond);
+		}
+		brakes.pushed(firingOutlet, strength);
 		boolean lit = (noise() + 1) * 0.5f < p.firingShare;
 		EngineNoteGesture playing = gesture;
 		if (playing != null) {
@@ -838,7 +840,8 @@ public final class EngineNoteSynth {
 			booms[firingOutlet].strike(strength * burn);
 		if (lit && compression) {
 			// A diesel knocks hardest at idle and light load, where the charge lights all at once
-			float knock = strength * burn * (0.6f + 0.6f * (1 - Math.min(1f, p.load())));
+			// A braked cylinder has no fuel to knock
+			float knock = strength * burn * (0.6f + 0.6f * (1 - Math.min(1f, p.load()))) * (1 - brake);
 			knockTake = NoteFirings.nextTake(knockTake, unitNoise());
 			raps.strike(grains.knock(knockTake), knock * knockShare * KNOCK_WEIGHT, listening.muffled[firingOutlet]);
 		}
@@ -846,7 +849,7 @@ public final class EngineNoteSynth {
 			slam.strike(strength * burn);
 			// A bigger cylinder thumps lower, and each has its own pitch within that
 			// A long run takes it lower, a stub higher
-			float run = (float) Math.sqrt(pipeTone(p.voice().pipe(firingOutlet)));
+			float run = (float) Math.sqrt(NotePitch.pipeTone(p.voice().pipe(firingOutlet)));
 			under.thump((0.92f + 0.16f * (NoteFirings.cylinderGain(index) - 0.88f) / 0.24f) * (1.22f - 0.44f * p.size) * run
 				* revved);
 			// A small, hot cylinder cracks harder than a big, cool one, and the grains by size crack higher
@@ -855,14 +858,6 @@ public final class EngineNoteSynth {
 			raps.strike(grains.crack(NoteFirings.sizeSet(p.size), crackTake), crack * crackShare * CRACK_WEIGHT * (1 - DEEP_SOFTER * depth),
 				listening.muffled[firingOutlet]);
 		}
-	}
-
-	/** A compression brake lets a squeezed charge out at the top of its stroke: a hard bark, whatever is burning. */
-	private void bark(Params p, float strength) {
-		strikeBlow(firingOutlet, true, p.size, 1, strength * BODY_WEIGHT);
-		crackTake = NoteFirings.nextTake(crackTake, unitNoise());
-		raps.strike(grains.crack(NoteFirings.sizeSet(p.size), crackTake), strength * CRACK_WEIGHT,
-			listening.muffled[firingOutlet]);
 	}
 
 	/** The body of a firing into its outlet's pipe: the same take of the two loads either side, so load moves it smoothly. */

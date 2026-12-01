@@ -44,7 +44,7 @@ final class NoteInput {
 				: 0.5f;
 		return new Voice(outlet, pipes, voice.ignition() == null ? Ignition.SPARK : voice.ignition(),
 			finite(voice.precision(), 0, 1), finite(voice.enclosure(), 0, 1), muffles(voice.muffle()), voice.rotary(),
-			finite(voice.brake(), 0, 1));
+			finite(voice.brake(), 0, 1), muffles(voice.choke()));
 	}
 
 	private static float[] muffles(float[] wanted) {

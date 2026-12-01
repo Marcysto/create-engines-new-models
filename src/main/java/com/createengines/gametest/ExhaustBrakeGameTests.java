@@ -2,8 +2,11 @@ package com.createengines.gametest;
 
 import static com.createengines.gametest.BrakeRigs.*;
 
+import java.util.Arrays;
+
 import com.createengines.CreateEngines;
 import com.createengines.engine.EngineState;
+import com.createengines.engine.EngineSummary;
 import com.createengines.registry.CEControlBlocks;
 
 import net.minecraft.core.BlockPos;
@@ -67,6 +70,37 @@ public class ExhaustBrakeGameTests {
 		});
 	}
 
+	/** What the note is told: nothing with the blade open, the signal's share once it shuts, and the sync carries it. */
+	@GameTest(template = "empty", timeoutTicks = 800)
+	public static void theNoteIsToldHowFarTheBladeIsShut(GameTestHelper helper) {
+		rotary(helper, HERE);
+		drive(helper, HERE, 64);
+		helper.setBlock(TestEngine.STARTER_POWER, Blocks.AIR);
+		helper.runAtTickTime(100, () -> {
+			helper.assertTrue(crank(helper, HERE).summary()
+				.sound()
+				.chokes().length == 0, "With no signal no outlet is choked");
+			signal(helper, VALVE_SIGNAL, 15);
+		});
+		helper.runAtTickTime(140, () -> {
+			EngineSummary summary = crank(helper, HERE).summary();
+			float[] chokes = summary.sound()
+				.chokes();
+			helper.assertTrue(chokes.length == 1 && chokes[0] == 1, "A full signal shuts its outlet: " + Arrays.toString(chokes));
+			float[] synced = EngineSummary.read(summary.write())
+				.sound()
+				.chokes();
+			helper.assertTrue(Arrays.equals(chokes, synced), "The sync should carry it: " + Arrays.toString(synced));
+			signal(helper, VALVE_SIGNAL, 0);
+		});
+		helper.runAtTickTime(180, () -> {
+			helper.assertTrue(crank(helper, HERE).summary()
+				.sound()
+				.chokes().length == 0, "Let go, nothing is choked");
+			helper.succeed();
+		});
+	}
+
 	private static void loads(GameTestHelper helper, int rpm) {
 		BlockPos[] corners = {new BlockPos(2, 1, 2), new BlockPos(2, 1, 12), new BlockPos(2, 1, 22), new BlockPos(2, 1, 32)};
 		int[] signals = {0, 5, 10, 15};
@@ -121,6 +155,9 @@ public class ExhaustBrakeGameTests {
 			com.createengines.content.exhaust.ExhaustBrakeBlockEntity valve = helper.getBlockEntity(at);
 			helper.assertTrue(valve.rotors() == 0 && load(helper, HERE) == 0,
 				"It serves no rotor and takes nothing: " + valve.rotors() + ", " + load(helper, HERE));
+			helper.assertTrue(crank(helper, HERE).summary()
+				.sound()
+				.chokes().length == 0, "Nor is it heard on pistons");
 			helper.succeed();
 		});
 	}

@@ -150,9 +150,9 @@ class EngineNoteDepthTest {
 
 	@Test
 	void theBoomStaysDeepOnAnyRunAndALongerRunTakesItLower() {
-		assertTrue(EngineNoteSynth.boomNote(1) < EngineNoteSynth.boomNote(0));
+		assertTrue(NotePitch.boomNote(1) < NotePitch.boomNote(0));
 		for (float run : new float[] {0, 0.5f, 1}) {
-			double hz = EngineNoteSynth.boomNote(run);
+			double hz = NotePitch.boomNote(run);
 			assertTrue(hz > 40 && hz < 80, "at run " + run + ": " + hz);
 		}
 	}

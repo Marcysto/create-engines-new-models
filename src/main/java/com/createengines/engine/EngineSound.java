@@ -15,10 +15,17 @@ import java.util.Arrays;
  * @param enclosure   share of the cylinders' sides clad in Engine Casing, 0 to 1: a clad engine is heard dulled
  * @param muffles     for each outlet, how much of its gas goes through a muffler, 0 to 1
  * @param rotary      the engine is rotor housings rather than cylinders
- * @param brake       how hard a compression brake is on across the pistons, 0 to 1, which is heard as its bark
+ * @param brake       how hard a compression brake is on across the pistons, 0 to 1, which is heard as its releases
+ * @param chokes      for each outlet, how far shut an exhaust brake holds it, 0 to 1; empty where none is shut
  */
 public record EngineSound(int[] outlets, float[] pipes, boolean compression, float precision, float enclosure,
-	float[] muffles, boolean rotary, float brake) {
+	float[] muffles, boolean rotary, float brake, float[] chokes) {
+
+	/** A shape with no exhaust brake shut. */
+	public EngineSound(int[] outlets, float[] pipes, boolean compression, float precision, float enclosure,
+		float[] muffles, boolean rotary, float brake) {
+		this(outlets, pipes, compression, precision, enclosure, muffles, rotary, brake, new float[0]);
+	}
 
 	/** A shape with no brake on. */
 	public EngineSound(int[] outlets, float[] pipes, boolean compression, float precision, float enclosure,
@@ -35,14 +42,28 @@ public record EngineSound(int[] outlets, float[] pipes, boolean compression, flo
 	/** The same shape, of rotor housings or not. */
 	public EngineSound asRotary(boolean rotors) {
 		return rotors == rotary ? this
-			: new EngineSound(outlets, pipes, compression, precision, enclosure, muffles, rotors, brake);
+			: new EngineSound(outlets, pipes, compression, precision, enclosure, muffles, rotors, brake, chokes);
 	}
 
 	/** The same shape, braking this hard. */
 	public EngineSound braking(float strength) {
 		float held = finite(strength);
 		return held == brake ? this
-			: new EngineSound(outlets, pipes, compression, precision, enclosure, muffles, rotary, held);
+			: new EngineSound(outlets, pipes, compression, precision, enclosure, muffles, rotary, held, chokes);
+	}
+
+	/** The same shape, its outlets' exhaust brakes this far shut. */
+	public EngineSound choked(float[] blades) {
+		float[] held = new float[Math.min(blades.length, MOST_OUTLETS)];
+		boolean any = false;
+		for (int i = 0; i < held.length; i++) {
+			held[i] = finite(blades[i]);
+			any |= held[i] > 0;
+		}
+		if (!any)
+			held = new float[0];
+		return Arrays.equals(held, chokes) ? this
+			: new EngineSound(outlets, pipes, compression, precision, enclosure, muffles, rotary, brake, held);
 	}
 
 	/** A shape whose outlets say nothing about mufflers: the engine's share of them is heard on all alike. */
@@ -129,7 +150,8 @@ public record EngineSound(int[] outlets, float[] pipes, boolean compression, flo
 		return other != null && compression == other.compression && rotary == other.rotary
 			&& Math.abs(precision - other.precision) < 0.05f && Math.abs(enclosure - other.enclosure) < 0.05f
 			&& Math.abs(brake - other.brake) < 0.05f && brake == 0 == (other.brake == 0)
-			&& Arrays.equals(outlets, other.outlets) && samePipes(pipes, other.pipes) && samePipes(muffles, other.muffles);
+			&& Arrays.equals(outlets, other.outlets) && samePipes(pipes, other.pipes) && samePipes(muffles, other.muffles)
+			&& samePipes(chokes, other.chokes);
 	}
 
 	private static boolean samePipes(float[] a, float[] b) {
@@ -143,7 +165,8 @@ public record EngineSound(int[] outlets, float[] pipes, boolean compression, flo
 
 	/** Whether there is anything to sync: a plain engine writes nothing new, so its summary is as it was. */
 	public boolean plain() {
-		return this == NONE || outlets.length == 0 && !compression && !rotary && enclosure == 0 && brake == 0;
+		return this == NONE || outlets.length == 0 && !compression && !rotary && enclosure == 0 && brake == 0
+			&& chokes.length == 0;
 	}
 
 	/** As the other {@code held}, with each outlet's muffling too. */
@@ -196,6 +219,22 @@ public record EngineSound(int[] outlets, float[] pipes, boolean compression, flo
 			pipes[i] = Math.clamp(pipeHundredths[i] / 100f, 0f, 1f);
 		return new EngineSound(kept, pipes, compression, finite(precision),
 			finite(enclosure));
+	}
+
+	/** Each outlet's exhaust brake in hundredths, as it is synced. */
+	public int[] chokeHundredths() {
+		int[] hundredths = new int[chokes.length];
+		for (int i = 0; i < chokes.length; i++)
+			hundredths[i] = Math.round(chokes[i] * 100);
+		return hundredths;
+	}
+
+	/** The same shape with its brakes as a sync wrote them. */
+	public EngineSound chokedHundredths(int[] hundredths) {
+		float[] blades = new float[hundredths.length];
+		for (int i = 0; i < blades.length; i++)
+			blades[i] = hundredths[i] / 100f;
+		return choked(blades);
 	}
 
 	/** Each outlet's run length in hundredths, as it is synced. */

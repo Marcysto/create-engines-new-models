@@ -114,8 +114,8 @@ class NoteBangsTest {
 
 	@Test
 	void aBackfireFromALongRunSoundsLikeThatRun() {
-		float[] longRun = backfireDown(EngineNoteSynth.pitch(0.5f, 1) * 86);
-		float[] stub = backfireDown(EngineNoteSynth.pitch(0.5f, 0) * 86);
+		float[] longRun = backfireDown(NotePitch.pitch(0.5f, 1) * 86);
+		float[] stub = backfireDown(NotePitch.pitch(0.5f, 0) * 86);
 		assertTrue(lowShare(longRun) > lowShare(stub) * 1.15, lowShare(longRun) + " against " + lowShare(stub));
 	}
 

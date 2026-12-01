@@ -34,6 +34,7 @@ final class EngineBrakes {
 	private static final int LOAD_INTERVAL = 5;
 	/** The least rise worth sending, as a share of the load last sent. */
 	private static final float LOAD_DEADBAND = 0.03f;
+	private static final float[] NO_CHOKES = new float[0];
 
 	private final EngineController engine;
 	/** The redstone at the compression brakes of each cam line, read with the fuel racks. */
@@ -153,6 +154,25 @@ final class EngineBrakes {
 			}
 		}
 		return pistons == 0 ? 0 : sum / pistons;
+	}
+
+	/**
+	 * How far shut the exhaust brakes hold each exhaust outlet, 0 to 1, for its sound: empty for an engine with none.
+	 *
+	 * @param outletOf for each cylinder, its outlet
+	 */
+	float[] chokes(int[] outletOf, int outlets) {
+		if (!exhaustBrakes)
+			return NO_CHOKES;
+		float[] chokes = new float[engine.layout.cylinders()
+			.size()];
+		for (int i = 0; i < chokes.length; i++) {
+			CylinderModel model = i < engine.models.size() ? engine.models.get(i) : null;
+			chokes[i] = model == null || engine.layout.cylinders()
+				.get(i)
+				.exhaust() < 0 ? Float.NaN : (float) model.choke;
+		}
+		return EngineSound.perOutlet(outletOf, chokes, outlets);
 	}
 
 	/** Whether something else is turning the braking engine this tick. */

@@ -270,14 +270,15 @@ that changes how an existing engine behaves says so in its changelog. More on
   The Governor works as before.
 - **New block, the Compression Brake:** a length of camshaft. With the camshaft's fuel cut (a signal of 15 on the rest of
   the line), redstone on the brake opens the exhaust valves as each piston reaches the top of compression, 1 to 15 for how
-  hard. The engine stops sooner, with a bark from its exhaust that a Muffler quiets. While something else turns the crank
-  it takes stress from that network, rising with speed and never more than the network has to spare; an engine turning
-  only itself is never charged. Bigger, higher-compression and boosted engines brake harder. Rotors ignore it. Made from
-  a Brake Rocker (new item) and an andesite casing; it has a Ponder page.
+  hard. The engine stops sooner, its exhaust rattling with a hard, raspy bark at each release, which a Muffler quiets.
+  While something else turns the crank it takes stress from that network, rising with speed and never more than the
+  network has to spare; an engine turning only itself is never charged. Bigger, higher-compression and boosted engines
+  brake harder. Rotors ignore it. Made from a Brake Rocker (new item) and an andesite casing; it has a Ponder page.
 - **New block, the Exhaust Brake:** a butterfly valve piped into an exhaust, for rotaries. Any redstone signal cuts the
   fuel of the rotors on that exhaust, and a higher one brakes them harder; it loads a driven network the same way.
-  Pistons on the same exhaust are left alone. Made from a Butterfly Valve (new item) and an andesite casing; it has a
-  Ponder page.
+  Pistons on the same exhaust are left alone. Its valve claps shut, the exhaust chokes down behind it and rushes past with
+  each pulse, and letting go releases the pressure in one breath; a Muffler quiets it. Made from a Butterfly Valve (new
+  item) and an andesite casing; it has a Ponder page.
 - **Slow engines bang harder:** where firings are heard one by one, as on a single, each hits with a harder bark and a
   smaller thump under it. Muffled and fast-firing engines sound as they did.
 - Fixed, with some other mods installed the Alternator made a little garbage every tick looking for the batteries beside it.

@@ -143,7 +143,7 @@ class EngineGrainTest {
 		double before = Double.MAX_VALUE;
 		double stub = 0;
 		for (int blocks : new int[] {1, 2, 4, 13}) {
-			double heard = rings(86 * EngineNoteSynth.pitch(0.5f, EngineSound.pipeLength(blocks)));
+			double heard = rings(86 * NotePitch.pitch(0.5f, EngineSound.pipeLength(blocks)));
 			assertTrue(heard < before, blocks + " blocks ring at " + heard + ", the shorter at " + before);
 			if (blocks == 1)
 				stub = heard;
