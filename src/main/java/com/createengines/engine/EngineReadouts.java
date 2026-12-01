@@ -111,7 +111,7 @@ final class EngineReadouts {
 			base.precision(), engine.exhaust.enclosure, base.muffles(), base.rotary());
 		float roughness = (float) (engine.sim.isStopped() ? 0 : Dynamometer.roughnessLoss(engine.ratings.torqueCurve, engine.ratings.rippleCurve, engine.sim.meanRpm()));
 		Diagnosis.Report report = diagnose(state, firing, roughness);
-		return new EngineSummary(state, (float) (engine.sim.meanRpm() * EngineController.speedScale()), engine.primary.publishedCapacity(),
+		return new EngineSummary(state, (float) (engine.shaft.shownRpm() * EngineController.speedScale()), engine.primary.publishedCapacity(),
 			(float) (engine.smoothedLoad * torqueScale), (float) (engine.sim.fuelRate() * 60), (float) engine.sim.ripple(), firing,
 			working, (float) engine.sim.inertia(), (float) engine.sim.lubrication()
 				.effective(),

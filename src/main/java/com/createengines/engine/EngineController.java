@@ -70,7 +70,6 @@ public final class EngineController {
 						 double temperature, @Nullable EngineController source) {
 	}
 
-	private static final int PUBLISH_INTERVAL = 10;
 	static final int SYNC_INTERVAL = 10;
 	/** How long a heavy starter goes on choking an engine after it lets go, ticks, and the last stretch over which that fades. */
 	private static final int COLD_ASSIST_HOLD = 160;
@@ -125,7 +124,7 @@ public final class EngineController {
 	int ticks;
 	/** The crank speed an engine had when part of it left the loaded world, kept so it can carry on when that part returns. */
 	private double heldOmega;
-	private int ticksSincePublish = PUBLISH_INTERVAL;
+	final ShaftPublisher shaft;
 	double smoothedLoad;
 	boolean cranking;
 	/** Ticks left that a heavy starter is still choking the engine; full strength until {@link #COLD_ASSIST_FADE} remain. */
@@ -247,6 +246,7 @@ public final class EngineController {
 		double friction = idleStatic + layout.segments()
 			.size() * CEConfig.BEARING_FRICTION.get();
 		sim = new EngineSimulation(working, inertia, friction, idleViscous);
+		shaft = new ShaftPublisher(primary, sim);
 		sim.setIsolatedMass(layout.isolatedInertia(), CEConfig.DUAL_MASS_RESONANCE.get() * layout.isolatedResonanceFactor());
 		// What packs and addons drive the crank with besides cylinders, and the networks any of it breathes from
 		List<EngineProviders.Provided> provided = EngineProviders.sourcesFor(level, layout);
@@ -487,7 +487,7 @@ public final class EngineController {
 					starter.updateCranking(layout.primary(), 0, false);
 					starter.setElectricReady(false);
 				}
-			publishSpeed();
+			shaft.publish(ticks);
 			ratings.publishCapacity(torqueScale);
 			if (ticks % SYNC_INTERVAL == 0)
 			{
@@ -510,6 +510,10 @@ public final class EngineController {
 		inputs.readGovernors(level);
 		if (ticks % RACK_INTERVAL == 1)
 			inputs.readFuelRacks(level);
+		else
+			inputs.readRackSignals(level);
+		// The first tick finds everything where it was left, which is not a change anyone made
+		shaft.throttle(inputs.takeThrottleMoved() && ticks > 1);
 		if (ticks % RATING_INTERVAL == 1)
 			ratings.updateRating();
 		ratings.continueRating();
@@ -568,10 +572,13 @@ public final class EngineController {
 		double share = crankingStress / Math.max(1, starters.strength());
 		starters.report(layout.primary(), share, drawsBattery, cranking, ignitionSupply);
 
-		publishSpeed();
+		boolean sent = shaft.publish(ticks);
 		ratings.publishCapacity(torqueScale);
 		if (ticks % SYNC_INTERVAL == 0)
 			readouts.syncDiagnostics(level, torqueScale);
+		else if (sent && shaft.eager())
+			// The sound follows the summary: after a throttle change it is told with the shaft
+			primary.updateSummary(readouts.summary(readouts.state(), torqueScale));
 	}
 
 	/**
@@ -676,34 +683,6 @@ public final class EngineController {
 
 	static float engineLimit() {
 		return (float) OutputGearing.engineLimit(speedScale(), AllConfigs.server().kinetics.maxRotationSpeed.get());
-	}
-
-	private void publishSpeed() {
-		float maxSpeed = AllConfigs.server().kinetics.maxRotationSpeed.get();
-		float target = 0;
-		if (!sim.isStopped())
-			target = sim.direction() * Math.min(maxSpeed, Math.max(1, Math.round(sim.meanRpm() * speedScale())));
-		float current = primary.getGeneratedSpeed();
-		ticksSincePublish++;
-		// Create zeroes a crank when a rotation conflict breaks a source beside it (a hand crank turned against the engine)
-		// or when it moves it into a moving structure, and never asks it again: the engine would run on, firing, with a crank
-		// that does not turn. Whatever it turns at now: a speed a little off the last one sent is not sent again by itself.
-		if (target != 0 && current != 0 && primary.getSpeed() == 0 && !primary.hasSource() && ticks % 20 == 0)
-			primary.updateGeneratedRotation();
-		if (target == current)
-			return;
-		boolean startOrStop = target == 0 || current == 0 || Math.signum(target) != Math.signum(current);
-		boolean significant = Math.abs(target - current) >= Math.max(1, Math.abs(current) * 0.04f);
-		if (startOrStop || significant && ticksSincePublish >= PUBLISH_INTERVAL) {
-			// Create destroys a source whose speed it finds against, or faster than, the network it already belongs to: a
-			// hand crank or another engine turning this crank at a speed this engine would then overrun. Held until that stops.
-			float driven = primary.getTheoreticalSpeed();
-			if (primary.hasSource() && driven != 0 && target != 0
-				&& (Math.signum(target) != Math.signum(driven) || Math.abs(target) > Math.abs(driven)))
-				return;
-			primary.publishSpeed(target);
-			ticksSincePublish = 0;
-		}
 	}
 
 	/**

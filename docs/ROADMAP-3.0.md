@@ -2132,6 +2132,14 @@ capacity and steady speed do not change, and that approval covers no moved figur
 **Tests:** a unit test that the sliding mean is steady on a rippling crank and lags no more than a cycle; GameTests holding the
 measured tick counts for the rack, throttle and both governors; the behaviour guards stay as they are; the server budget test still passes; `pitest` re-run.
 
+**Built (2026-11-30), not seen or heard in game.** Steps 1 to 3 and 5; figures and how it works are in [DESIGN.md](DESIGN.md)
+2.3. Two things turned out differently from the plan above. **Step 4:** the 10-tick floor stays, because Create broke a
+block when it was shortened; only the smaller 1% change was added. **Step 3:** the sliding mean is used only for 3 seconds
+after a throttle change, since used always it sent more speeds from a governed engine and moved the speed of a lugged one
+(`ServerBudgetGameTests`, `SteadySpeedGameTests`). Step 5 sends the summary with each speed in that window; nothing new
+about the throttle itself is sent, so the note's load answers no sooner than before. The Variable Governor is not built, so
+its test is still owed.
+
 ### Intake air from the biome and dimension (author, 2026-11-29; proposed; an option, off by default in 2.x)
 
 **Moved to 2.5.1 and built (the author, 2026-11-30)** as `altitude.biomeIntakeAir`, off by default. Measured peak torque

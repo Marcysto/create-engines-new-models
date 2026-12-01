@@ -21,7 +21,7 @@ class MeanSpeedEngineTest {
 
 	/**
 	 * How often the engine would send its network a new speed over {@code speeds}, one a tick: by the rule in
-	 * {@code EngineController.publishSpeed}, a whole number at least 4% off the last one, and not within ten ticks of it.
+	 * {@code ShaftPublisher}, a whole number at least 4% off the last one, and not within ten ticks of it.
 	 */
 	private static int sends(double[] speeds) {
 		long sent = Math.round(speeds[0]);

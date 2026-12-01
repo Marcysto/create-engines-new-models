@@ -245,6 +245,16 @@ that changes how an existing engine behaves says so in its changelog. More on
 - [Design notes](https://github.com/R-unic/create-engines/blob/master/docs/DESIGN.md), how the simulation works
 ```
 
+## Changelog for 2.6.0
+
+2.6 "Nitrous". In progress.
+
+- **Changed, throttle response (existing builds are affected):** an engine's shaft now answers a throttle, fuel rack or governor
+  signal sooner. Redstone on a camshaft is read every tick (before, every half second), and for 3 seconds after any of these
+  signals changes, the shaft, goggles and sound follow smaller changes of speed with less lag. On a one-cylinder test engine
+  the shaft started to climb after about 1 to 2 seconds where it took 2.5 to 3.5. Engines do not climb faster, and their torque,
+  stress capacity and steady speed are unchanged. At all other times speeds are sent as before.
+
 ## Changelog for 2.5.1
 
 - Fix, **a Transmission no longer breaks when it shifts while the speed behind it changes**: an engine sends a new shaft

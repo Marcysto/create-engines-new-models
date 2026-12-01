@@ -538,7 +538,8 @@ and regular rattles are what made the first takes sound like a cartoon (`Failure
   say, which is the intent.
 
 
-**Rev response.** The Throttle already follows its signal every tick, so a slow answer is the mass on the crank. The
+**Rev response.** The Throttle already follows its signal every tick, so a slow climb is the mass on the crank (how soon the
+shaft starts to answer is another matter, see 2.3). The
 author asked for faster revving as an option, leaving existing builds alone. `crankshaft.revResponse` divides the inertia
 the crank is stepped with (`EngineSimulation`, and the ripple it predicts); the inertia goggles show is unchanged. Gas
 work and friction are untouched, so the extra ripple, and the rating roughness takes for it, follow from the physics.
@@ -1566,9 +1567,22 @@ changes.
 `GeneratingKineticBlockEntity.applyNewSpeed` does `detachKinetics(); setSpeed(speed); attachKinetics();` on every speed
 change, which re-propagates the whole network. The internal ω is continuous, but the published Create speed:
 
-- changes at most once every N ticks (config, default 10),
+- changes at most once every 10 ticks (starting and stopping at once),
 - only when it differs from the published value by at least `max(1 RPM, 4%)` (hysteresis),
 - is an integer RPM.
+
+**The 10 ticks must not be shortened, even in a short burst.** Each speed increase detaches and reattaches the network, which
+adds to Create's flicker count on every block; the count drains one a tick and a block past 128 is broken. Tried at 3 ticks
+(2026-11-30), a quick climb broke a crank throw within three seconds (`ThrottleResponseGameTests`).
+
+**Taking hold after a throttle change (2.6).** The author asked for every engine's throttle to take hold at once, not climb
+faster. The cam line's signal is read every tick, as a Throttle Body's and a Governor's are. For 60 ticks after any of the
+three is asked to move, the shaft and the goggles' and sound's figures are given the mean of the last cycle as it stands each
+tick (`SlidingSpeed`, in place of `MeanSpeed`, which lags up to two cycles), and the shaft is told of changes of 1%. The rest
+of the time everything is as before: the steadier mean also smooths a governor's hunting and a slow settling, which the
+quicker one would send to the network. Measured on the one-cylinder test engine, ticks until the shaft was 5% faster:
+fuel rack at 84 RPM 49 before and 21 now, governor 56 and 21, throttle body (spark, 141 RPM) 67 and 41. What is left is the
+engine's own inertia (`crankshaft.revResponse`), up to half a cycle of lag in the mean, and the 10 ticks.
 
 Capacity updates (`notifyStressCapacityChange` → `KineticNetwork.updateCapacityFor`) are cheap (a sum plus a sync), but
 we still rate-limit them to every ~5 ticks and only on meaningful change. Create's steam engine does something similar:
