@@ -88,8 +88,9 @@ A harness that has only ever passed has proved nothing. `scripts/smoke-mutations
 known ways and lists what must turn red. The first ten rows below were verified 2026-11-16, the next two on 2026-11-18 (the
 client set, in a private copy: every EXPECT line appeared among the failures), and the last two (the `threads` and `jar`
 sets) on 2026-11-25, each caught by the check named. The last five rows were verified 2026-11-29 with the `server` set.
-That set's slow tick now stops after the first 20,000 engine ticks, which covers the 16-engine budget in the first test
-batch; the whole set was caught in one run the same day:
+That set's slow tick starts with the 16-engine test and stops after 20,000 engine ticks, which covers that test (it used to
+count from the start of the run, and the test moved later as tests were added); the whole set was caught in one run the
+same day, and again on 2026-12-01 at the 2.6.0 gate with the slow tick moved and two anchors re-pointed to the code's new places:
 
 | Break | Caught by |
 |---|---|

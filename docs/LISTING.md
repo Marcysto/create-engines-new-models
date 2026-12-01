@@ -261,7 +261,7 @@ that changes how an existing engine behaves says so in its changelog. More on
 
 ## Changelog for 2.6.0
 
-2.6 "Stop and Go". In progress.
+2.6 "Stop and Go".
 
 - **New block, the Variable Governor:** a Governor that redstone works as a hand throttle. It has two value panels, Low
   Idle and High Idle (60 and 160 RPM as placed, any speed the Governor's panel takes). With no signal it holds the low
