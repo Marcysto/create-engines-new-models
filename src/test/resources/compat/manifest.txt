@@ -383,6 +383,7 @@ nbt:EngineSummary:Flex
 nbt:EngineSummary:Fuel
 nbt:EngineSummary:Health
 nbt:EngineSummary:Inertia
+nbt:EngineSummary:IntakeCelsius
 nbt:EngineSummary:IntakeDirt
 nbt:EngineSummary:Key
 nbt:EngineSummary:Lines
@@ -395,6 +396,8 @@ nbt:EngineSummary:Pilot
 nbt:EngineSummary:Ripple
 nbt:EngineSummary:Roughness
 nbt:EngineSummary:Rpm
+nbt:EngineSummary:SoundBrake
+nbt:EngineSummary:SoundChoke
 nbt:EngineSummary:SoundCompression
 nbt:EngineSummary:SoundEnclosure
 nbt:EngineSummary:SoundMuffles
@@ -522,6 +525,7 @@ nbt:SumpBlockEntity:Primary
 nbt:SuperchargerBlockEntity:Boost
 nbt:SuperchargerBlockEntity:Bypass
 nbt:SuperchargerBlockEntity:Drag
+nbt:SuperchargerBlockEntity:Gearing
 nbt:SuperchargerBlockEntity:Primary
 nbt:SuperchargerBlockEntity:Served
 nbt:TransmissionBlockEntity:AutoGear
@@ -573,6 +577,7 @@ prop:ColumnSectionBlock:tint
 prop:CylinderBlock:compression
 prop:CylinderBlock:connecting_rod
 prop:CylinderBlock:forged_piston
+prop:CylinderBlock:offset
 prop:CylinderBlock:piston
 prop:CylinderBlock:rings
 prop:CylinderHeadBlock:assist

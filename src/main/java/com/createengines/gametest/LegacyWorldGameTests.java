@@ -255,6 +255,38 @@ public class LegacyWorldGameTests {
 		loadAndCheck(helper, "engine_v2_5_0_rotary.snbt", "2.5.0");
 	}
 
+	// Recorded from 2.5.1's and 2.6.0's own source, for the releases after them.
+
+	@GameTest(template = "empty_large", timeoutTicks = 400)
+	public static void aDieselEngineSavedBy251Loads(GameTestHelper helper) {
+		loadAndCheck(helper, "engine_v2_5_1_diesel.snbt", "2.5.1");
+	}
+
+	@GameTest(template = "empty_large", timeoutTicks = 400)
+	public static void aSparkEngineSavedBy251Loads(GameTestHelper helper) {
+		loadAndCheck(helper, "engine_v2_5_1_spark.snbt", "2.5.1");
+	}
+
+	@GameTest(template = "empty_large", timeoutTicks = 400)
+	public static void aRotaryEngineSavedBy251Loads(GameTestHelper helper) {
+		loadAndCheck(helper, "engine_v2_5_1_rotary.snbt", "2.5.1");
+	}
+
+	@GameTest(template = "empty_large", timeoutTicks = 400)
+	public static void aDieselEngineSavedBy260Loads(GameTestHelper helper) {
+		loadAndCheck(helper, "engine_v2_6_0_diesel.snbt", "2.6.0");
+	}
+
+	@GameTest(template = "empty_large", timeoutTicks = 400)
+	public static void aSparkEngineSavedBy260Loads(GameTestHelper helper) {
+		loadAndCheck(helper, "engine_v2_6_0_spark.snbt", "2.6.0");
+	}
+
+	@GameTest(template = "empty_large", timeoutTicks = 400)
+	public static void aRotaryEngineSavedBy260Loads(GameTestHelper helper) {
+		loadAndCheck(helper, "engine_v2_6_0_rotary.snbt", "2.6.0");
+	}
+
 	private static void loadAndCheck(GameTestHelper helper, String fixture, String saver) {
 		Path file = fixtureDir().resolve(fixture);
 		if (!Files.exists(file)) {
