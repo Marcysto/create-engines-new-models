@@ -204,6 +204,7 @@ public final class EngineNoteSynth {
 	private final NoteBody openBody = new NoteBody();
 	private final NoteBody shutBody = new NoteBody();
 	private final NoteFlow flow = new NoteFlow();
+	private final NoteSlam slam = new NoteSlam();
 	private final NoteSystem openSystem = new NoteSystem(0x6C8E9CF5);
 	private final NoteSystem shutSystem = new NoteSystem(0x3AD7B15B);
 	private float flowShare = 1;
@@ -637,7 +638,7 @@ public final class EngineNoteSynth {
 
 		if ((slowTick++ & (SLOW_EVERY - 1)) == 0)
 			refreshSlow();
-		float shared = under.next(noise(), phase, rpm, combustion, pileUp * heardAs.thump(),
+		float shared = under.next(noise(), phase, rpm, combustion, pileUp * heardAs.thump() * slam.thump(1 - firingMuffle),
 			toneShare * (1 - heardAs.thin()));
 
 		// Far off or behind casing, the sharp parts go first
@@ -651,6 +652,7 @@ public final class EngineNoteSynth {
 		// note of a pipe the firing rate happens to hit is turned down
 		// Before the levelling, which brings the whole back up where much of it was one tone
 		open = dense.tame(open, phase * angles.length / CYCLE);
+		open = slam.next(open, 1 - firingMuffle);
 		float out = exit.next(open, shut, toneShare * Math.min(1f, combustion * 2), listening.most > 0.001f, dense.lift());
 		if (!Float.isFinite(out)) {
 			reset();
@@ -695,6 +697,7 @@ public final class EngineNoteSynth {
 		crackShare = 1 / (1 + fade * fade);
 		heardAs = opening.at(timbre, eventsPerSecond);
 		dense.follow(eventsPerSecond, load);
+		slam.pace(eventsPerSecond);
 		openBody.flatten(dense.share());
 		shutBody.flatten(dense.share());
 		openSystem.hush(dense.hush());
@@ -765,6 +768,7 @@ public final class EngineNoteSynth {
 		nextJitter = 0;
 		exit.clear();
 		dense.clear();
+		slam.clear();
 		firingMuffle = 0;
 		firingOutlet = 0;
 		phase = 0;
@@ -835,10 +839,11 @@ public final class EngineNoteSynth {
 		if (lit && compression) {
 			// A diesel knocks hardest at idle and light load, where the charge lights all at once
 			float knock = strength * burn * (0.6f + 0.6f * (1 - Math.min(1f, p.load())));
-			knockTake = nextTake(knockTake, unitNoise());
+			knockTake = NoteFirings.nextTake(knockTake, unitNoise());
 			raps.strike(grains.knock(knockTake), knock * knockShare * KNOCK_WEIGHT, listening.muffled[firingOutlet]);
 		}
 		if (lit) {
+			slam.strike(strength * burn);
 			// A bigger cylinder thumps lower, and each has its own pitch within that
 			// A long run takes it lower, a stub higher
 			float run = (float) Math.sqrt(pipeTone(p.voice().pipe(firingOutlet)));
@@ -846,7 +851,7 @@ public final class EngineNoteSynth {
 				* revved);
 			// A small, hot cylinder cracks harder than a big, cool one, and the grains by size crack higher
 			float crack = strength * (CRACK_FLOOR + (1 - CRACK_FLOOR) * p.sharpness) * (0.7f + 0.3f * Math.min(1f, p.load)) * burn;
-			crackTake = nextTake(crackTake, unitNoise());
+			crackTake = NoteFirings.nextTake(crackTake, unitNoise());
 			raps.strike(grains.crack(NoteFirings.sizeSet(p.size), crackTake), crack * crackShare * CRACK_WEIGHT * (1 - DEEP_SOFTER * depth),
 				listening.muffled[firingOutlet]);
 		}
@@ -855,14 +860,14 @@ public final class EngineNoteSynth {
 	/** A compression brake lets a squeezed charge out at the top of its stroke: a hard bark, whatever is burning. */
 	private void bark(Params p, float strength) {
 		strikeBlow(firingOutlet, true, p.size, 1, strength * BODY_WEIGHT);
-		crackTake = nextTake(crackTake, unitNoise());
+		crackTake = NoteFirings.nextTake(crackTake, unitNoise());
 		raps.strike(grains.crack(NoteFirings.sizeSet(p.size), crackTake), strength * CRACK_WEIGHT,
 			listening.muffled[firingOutlet]);
 	}
 
 	/** The body of a firing into its outlet's pipe: the same take of the two loads either side, so load moves it smoothly. */
 	private void strikeBlow(int outlet, boolean compression, float size, float load, float gain) {
-		int take = blowTake[outlet] = nextTake(blowTake[outlet], unitNoise());
+		int take = blowTake[outlet] = NoteFirings.nextTake(blowTake[outlet], unitNoise());
 		if (dense.oneTake())
 			take = 0;
 		float place = Math.min(1f, load) * (EngineGrains.LOADS - 1);
@@ -870,12 +875,6 @@ public final class EngineNoteSynth {
 		float over = place - under;
 		blows[outlet].strike(grains.body(compression, NoteFirings.sizeSet(size), under, take), gain * (1 - over));
 		blows[outlet].strike(grains.body(compression, NoteFirings.sizeSet(size), under + 1, take), gain * over);
-	}
-
-	/** A take other than {@code previous}, each of the others as likely, for {@code pick} from 0 to 1. */
-	static int nextTake(int previous, float pick) {
-		int step = Math.min(EngineGrains.TAKES - 2, (int) (pick * (EngineGrains.TAKES - 1)));
-		return (previous + 1 + Math.max(0, step)) % EngineGrains.TAKES;
 	}
 
 	private float unitNoise() {

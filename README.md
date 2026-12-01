@@ -157,6 +157,7 @@ Minecraft 1.21.1 · NeoForge 21.1.219 or newer · Create 6.0.10 (build 257 or ne
   hums and a dead cylinder limps; each exhaust run rings its own pipe (a crossplane V8 burbles where a flat-plane does not), a diesel knocks,
   casing dulls it, distance muffles it, a passing engine rises and then drops in pitch (Doppler), and a build full of engines blends
   into one sound instead of a wall of bangs. Standing beside a big, slow engine under load, the view shakes very slightly.
+- Where firings are heard one by one, as on a slow single, each one hits with a bark over a smaller thump.
 - An open exhaust barks: louder and raspier than a muffled one, a straight pipe most of all, and it stays loud when held
   steady.
 - A **Muffler** that quiets the note, the bangs and the pops (and dulls the note) without costing the engine any power, and **Engine Casing**

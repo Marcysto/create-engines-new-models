@@ -145,6 +145,7 @@ and valves yourself, pipe in air and fuel, and the engine you built fires in ord
 - A turbo whistle that climbs with the wheel, a blow-off flutter when redstone dumps the boost or the throttle lifts,
   anti-lag crackle, and a supercharger whine that rises with its shaft
 - A squeal when an engine runs dry. Nothing runs underwater
+- **Slow engines bang:** where each firing is heard by itself, as on a single, it hits with a harder bark and less boom
 - **Straight pipes bark:** an open exhaust is louder and raspier, a piped one most of all, and it never settles quieter
 - **Muffler:** quiets the note, the bangs and the pops, and dulls the note, without costing any power
 - **Engine Casing:** joins into one plate and clads cylinders, pipes, cams, and Create's own shafts and cogwheels to
@@ -277,6 +278,8 @@ that changes how an existing engine behaves says so in its changelog. More on
   fuel of the rotors on that exhaust, and a higher one brakes them harder; it loads a driven network the same way.
   Pistons on the same exhaust are left alone. Made from a Butterfly Valve (new item) and an andesite casing; it has a
   Ponder page.
+- **Slow engines bang harder:** where firings are heard one by one, as on a single, each hits with a harder bark and a
+  smaller thump under it. Muffled and fast-firing engines sound as they did.
 - Fixed, with some other mods installed the Alternator made a little garbage every tick looking for the batteries beside it.
   It now keeps the ones it has found. How it charges is unchanged.
 - Tested, **Create: Electro Energetics 1.1.4**: its Converter takes Forge Energy from the Alternator and from a Battery into

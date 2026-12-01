@@ -25,4 +25,10 @@ final class NoteFirings {
 			index++;
 		return index;
 	}
+
+	/** A take other than {@code previous}, each of the others as likely, for {@code pick} from 0 to 1. */
+	static int nextTake(int previous, float pick) {
+		int step = Math.min(EngineGrains.TAKES - 2, (int) (pick * (EngineGrains.TAKES - 1)));
+		return (previous + 1 + Math.max(0, step)) % EngineGrains.TAKES;
+	}
 }

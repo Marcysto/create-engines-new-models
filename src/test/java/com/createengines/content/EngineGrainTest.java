@@ -70,7 +70,7 @@ class EngineGrainTest {
 		for (int previous = 0; previous < EngineGrains.TAKES; previous++) {
 			Set<Integer> next = new HashSet<>();
 			for (int i = 0; i <= 1000; i++) {
-				int take = EngineNoteSynth.nextTake(previous, i / 1000f);
+				int take = NoteFirings.nextTake(previous, i / 1000f);
 				assertNotEquals(previous, take);
 				assertTrue(take >= 0 && take < EngineGrains.TAKES);
 				next.add(take);

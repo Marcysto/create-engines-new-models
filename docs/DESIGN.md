@@ -661,6 +661,16 @@ spec instead was rejected: config screens look for a `ModConfigSpec`. The table 
   overall and 1 to 4 dB above 1.5 kHz; a stub about half that.
   More drive broke three existing checks (dense distortion, a muffled single heard beside an open one, the crack of a slow
   firing), so most of the change is rasp. Tests: `NoteStraightTest`.
+- **The slam of a firing heard by itself (2026-12-01).** The author asked for more aggressive bangs, above all on a single,
+  and said the engines sounded bubbly. On offline renders of a slow single, over 80% of the first 20 ms of a firing lay
+  under 200 Hz: a soft boom with a falling thump in it. `NoteSlam` sits before `NoteExit`, on the open outlets: for each
+  lit firing (falling to a third in 32 ms) the band from about 180 to 450 Hz is added again up to six times, what is under
+  it is cut by up to 0.8, the whole is trimmed by up to half so it fits under the soft clip, and half the thump is taken
+  out. All of it applies up to 5 firings a second and none from 10, so an engine firing faster than that is unchanged.
+  A muffled outlet has none. Measured on a spark single at 32 to 256 RPM: the first 20 ms 0.5 to 0.7 dB louder and about
+  3 dB more above 200 Hz, 30% of their power above 200 Hz where they had 15 to 17% (a diesel single: 32% where it had
+  22%). The level over whole firings is about 1.2 dB lower, as the thump is smaller. Lifting higher up, or driving harder, broke existing checks (a
+  sharp engine cracking harder than a dull one, no two firings alike), so the lift stays low. Tests: `NoteSlamTest`.
 - **One-shots in the note (sound plan step 3, 2026-11-26).**
   - *Backfire and spit.* An engine with a note plays them in its own stream (`NoteBangs`). A backfire is a big blow-down
     that opens over 6 ms, a soft crack, dull burning gas (130 to 1100 Hz, down the pipe and straight from the mouth) and a
