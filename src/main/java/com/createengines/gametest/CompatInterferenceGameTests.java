@@ -181,6 +181,17 @@ public final class CompatInterferenceGameTests {
 	}
 
 	@GameTest(template = "empty")
+	public static void compatCheckLowHeatedRecipes(GameTestHelper helper) {
+		if (LowHeatedCompatGameTests.absent(helper))
+			return;
+		var results = new java.util.LinkedHashMap<String, String>();
+		results.put("lowheated.our-recipes", unloaded(helper, CreateEngines.MOD_ID));
+		results.put("lowheated.its-recipes", unloaded(helper, LowHeatedCompatGameTests.MOD));
+		results.put("lowheated.makes-ours", makesOurs(helper.getLevel(), LowHeatedCompatGameTests.MOD));
+		CompatChecks.settleAll(helper, results);
+	}
+
+	@GameTest(template = "empty")
 	public static void compatCheckDieselGeneratorsOurRecipes(GameTestHelper helper) {
 		if (!CompatChecks.absent(helper, "createdieselgenerators"))
 			CompatChecks.check(helper, "createdieselgenerators.our-recipes",

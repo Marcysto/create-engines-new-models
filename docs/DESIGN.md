@@ -2145,10 +2145,15 @@ dependent, and clearly not ethanol. No existing fuel, recipe or number changed.
 - **Cam drive.** The valley lobe is straight out from the throw, where a small and a large cogwheel cannot mesh. A small
   cogwheel on the crank turns one beside it, and a second on that shaft, a block further along, meshes a large cogwheel on
   the camshaft.
-- **The L.** Straight cylinders on two faces of a throw still run. The showcase and the sound bench still stage their vees
-  that way (`BankBuilderItem.buildCornerVee`).
+- **The L.** Straight cylinders on two faces of a throw still run.
+- **Staging.** The showcase and the sound bench stage the Bank Builder's vee (`client/ShowcaseRunBuild`). The two banks
+  take their air from one intake pipe between the heads, with a throttle and opening at each end of it (or each bank's
+  turbo feeding it from the far end), exhaust outwards, and drive the cam with the idlers above on the side of positive z.
+  An intercooled vee also has a MAF sensor where the turbos' air joins that pipe: without one the default shot is too lean
+  to light much of it. A staged vee takes no blower and no test-bed instruments.
 - **Tests.** `OffsetVeeGameTests`.
-- **Not seen** in game: the stretched rod, the pushrods, the Ponder page.
+- **Seen** in game: the author looked at the new shape on 2026-12-01 and kept it. Not confirmed by them: the stretched rod,
+  the pushrods, the Ponder page.
 
 ---
 

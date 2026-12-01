@@ -313,8 +313,9 @@ python tools/trailer/record.py --post-only  # cuts the last recordings again (ne
   frame. The shots are the `Shot` records of `client/ShowcaseRunShots`, in the order of the cut, and every length is a whole
   number of bars of the music (three seconds) so the cuts land on the beat. The story: the title over an anti-lag V8 after
   dark, its openings spitting flame, and a rev heard as pitch; by daylight the redrawn parts one family at a time; the new
-  pistons, rotors and rings; FE read through goggles and an open V8 with one opening a bank; a flat six, a crossplane V8, a
-  rotary and a gasket letting go, heard; a montage of what earlier versions added; and a pull-back at dusk.
+  pistons, rotors and rings; FE read through goggles and an open V8 with one intake and one exhaust opening a bank; a
+  flat six, a crossplane V8, a rotary and a gasket letting go, heard; a montage of what earlier versions added; and a
+  pull-back at dusk.
   The run leaves one still from the middle of each shot in `run/showcase-shaders/screenshots`, to check the framing without
   watching it, and `-PtrailerShots=a,b` keeps only the named shots, so a new pad can be looked at in a short run. A shot left
   out takes its cues with it. A few shots also leave `check_*` stills from moments their middle one misses. Some shots set up
@@ -346,8 +347,9 @@ python tools/trailer/record.py --post-only  # cuts the last recordings again (ne
   are dropped on the floor (any that are get discarded). `fe_goggles`, `headphones_on` and `service_sump` are first person
   too; `fe_goggles` wears Create's goggles.
 - **The later pads and what is real in them.** Bays 15 to 17 (past the car's drive) hold the casing styles (four styles of
-  cased shaft and cogs between casing pillars, and a Maker's Plate), a precision twin-turbo V16 that stands cold until a cue
-  gives its heavy starter power, and a service bay. (`headphones_on` is by the turbocharged six.) The service bay and the
+  cased shaft and cogs between casing pillars, and a Maker's Plate), a precision twin-turbo V16 with a MAF sensor that
+  stands cold until a cue gives its heavy starter power, and a service bay. (`headphones_on` is by the turbocharged six.)
+  The service bay and the
   refinery are built from Create's own machines and only the heat exchangers' heat, and the stock a tank or barrel starts
   with, is the harness's: used oil goes from the pan by a pump to a basin under a mixer (driven from the engine's crank,
   through a shaft, a gearbox and a cogwheel the mixer meshes with), charcoal and clay come from a barrel through a pair of

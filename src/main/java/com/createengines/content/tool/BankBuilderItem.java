@@ -327,26 +327,7 @@ public class BankBuilderItem extends Item {
 							   Player player, boolean free) {
 		Axis axis = level.getBlockState(clicked)
 			.getValue(BlockStateProperties.AXIS);
-		return lay(level, clicked, seats(layout, axis, side), camOffsets(layout, axis, side), precision, player, free);
-	}
-
-	/**
-	 * The L-shaped vee this tool built before its vee went diagonal: straight banks on the face {@code side} and the one a
-	 * quarter turn round the crank, with the cam line between them. No item builds it now; the showcase and the sound
-	 * bench still stage their engines this way, and it is the same engine to the simulation.
-	 */
-	public static Result buildCornerVee(Level level, BlockPos clicked, Direction side, boolean precision, Player player,
-										boolean free) {
-		Axis axis = level.getBlockState(clicked)
-			.getValue(BlockStateProperties.AXIS);
-		return lay(level, clicked, List.of(new Seat(side, null), new Seat(side.getClockWise(axis), null)),
-			camOffsets(Layout.INLINE, axis, side), precision, player, free);
-	}
-
-	private static Result lay(Level level, BlockPos clicked, List<Seat> seats, List<BlockPos> camLines, boolean precision,
-							  Player player, boolean free) {
-		Axis axis = level.getBlockState(clicked)
-			.getValue(BlockStateProperties.AXIS);
+		List<Seat> seats = seats(layout, axis, side);
 		List<BlockPos> throwPositions = new ArrayList<>();
 		int limit = CEConfig.MAX_CRANK_SEGMENTS.get();
 		BlockPos start = clicked;
@@ -485,7 +466,7 @@ public class BankBuilderItem extends Item {
 				}
 			}
 		}
-		int[] cams = layCams(level, throwPositions, axis, camLines, supplies, player);
+		int[] cams = layCams(level, throwPositions, axis, camOffsets(layout, axis, side), supplies, player);
 		return new Result(throwPositions.size(), cylinders, heads, fitted + counts[0], blocked + cams[1],
 			missing + cams[2], counts[1], cams[0]);
 	}
