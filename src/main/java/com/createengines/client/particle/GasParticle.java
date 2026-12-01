@@ -58,7 +58,7 @@ public class GasParticle extends TextureSheetParticle {
 
 	@Override
 	public ParticleRenderType getRenderType() {
-		return ParticleRenderType.PARTICLE_SHEET_TRANSLUCENT;
+		return ParticleLayer.GAS;
 	}
 
 	@Override

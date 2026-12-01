@@ -80,7 +80,7 @@ public final class RefiningRecipe implements Recipe<RefiningRecipe.NoInput> {
 	private static final Codec<Heat> HEAT_CODEC = Codec.STRING.comapFlatMap(
 		name -> {
 			Heat heat = Heat.fromName(name);
-			return heat == null ? DataResult.error(() -> "Unknown heat '" + name + "', expected none, heated or superheated")
+			return heat == null || heat == Heat.LOW ? DataResult.error(() -> "Unknown heat '" + name + "', expected none, heated or superheated")
 				: DataResult.success(heat);
 		}, Heat::serializedName);
 	private static final StreamCodec<RegistryFriendlyByteBuf, Heat> HEAT_STREAM_CODEC =

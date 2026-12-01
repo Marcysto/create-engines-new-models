@@ -145,6 +145,7 @@ and valves yourself, pipe in air and fuel, and the engine you built fires in ord
 - A turbo whistle that climbs with the wheel, a blow-off flutter when redstone dumps the boost or the throttle lifts,
   anti-lag crackle, and a supercharger whine that rises with its shaft
 - A squeal when an engine runs dry. Nothing runs underwater
+- **Straight pipes bark:** an open exhaust is louder and raspier, a piped one most of all, and it never settles quieter
 - **Muffler:** quiets the note, the bangs and the pops, and dulls the note, without costing any power
 - **Engine Casing:** joins into one plate and clads cylinders, pipes, cams, and Create's own shafts and cogwheels to
   hide the sprawl, in plain, riveted, louvred and window styles, and any dye
@@ -285,6 +286,13 @@ that changes how an existing engine behaves says so in its changelog. More on
   signals changes, the shaft, goggles and sound follow smaller changes of speed with less lag. On a one-cylinder test engine
   the shaft started to climb after about 1 to 2 seconds where it took 2.5 to 3.5. Engines do not climb faster, and their torque,
   stress capacity and steady speed are unchanged. At all other times speeds are sent as before.
+- New (existing builds are affected), **Create: Low-Heated under a Refining Column**: its Basic Burner, and anything else it
+  counts as low heat, now runs a column's heated routes at half speed. Superheated routes still need a seething Blaze
+  Burner or a hot enough heat exchanger. Goggles say "Low heat base". Before, a column over one stayed cold.
+- Fix (existing builds are affected), **no perpetual motion through a starter**: an engine with its output geared back into
+  its own Starter or Heavy Starter turned for ever with no fuel and carried whatever was on its network. Two dry engines
+  driving each other's starters could do the same. A starter now cranks only from a drive outside its own engine: another
+  source, or another engine that is running. Its goggles say when its input doesn't count.
 - Changed, **the V layout**: the Bank Builder's Vee now stands two upright banks diagonal to the crank, one block out and one
   to each side, with the cam lobes straight out from the throw between them. It was an L: one bank on the clicked face and one
   a quarter turn round. L-shaped engines already built run as before.
@@ -294,9 +302,15 @@ that changes how an existing engine behaves says so in its changelog. More on
   particles instead of the pipe's (copper for the intake). A pipe under casing throws its casing's, riveted and louvred
   included.
 - Sound (existing builds are affected), **a quieter intake roar**: about 4 dB lower at every speed and load.
+- Sound (existing builds are affected), **a harder open exhaust**: an engine with no Muffler is a little louder and clearly
+  raspier, a straight pipe of three blocks or more most of all. In the world it is also played louder: about 4 dB at a
+  steady speed, where it used to settle quieter, and about 1 dB while its speed or load changes. Muffled engines sound as
+  before.
 - Look (existing builds are affected), **rockers work visible valves**: a cylinder head whose cam is beside the block or in a
   valley now shows its two valve stems over the rockers, each pushed in by a short finger on its rocker's end. Before, only a
   head with a cam lobe against it showed valves.
+- Look (existing builds are affected), **exhaust flame over smoke**: a flame now shows over the mod's smoke, steam and air
+  puffs, even ones nearer to you. Before, a puff could cover it or cut it off.
 - Look, **the Piston Rings item redrawn**: one thick ring lying at an angle and split at the front, in
   the steel of Create's own parts. Rings fitted to a piston look as before. Resource packs that retexture the item will
   show differences.

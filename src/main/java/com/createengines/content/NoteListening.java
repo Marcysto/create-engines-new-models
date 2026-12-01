@@ -17,15 +17,18 @@ final class NoteListening {
 	float far;
 	/** How muffled each outlet is. */
 	final float[] muffled = new float[EngineNoteSynth.MOST_OUTLETS];
+	/** How muffled each outlet is asked to be, where {@link #muffled} is gliding to. */
+	final float[] asked = new float[EngineNoteSynth.MOST_OUTLETS];
 	/** The most muffled of the outlets that ring. */
 	float most;
 
 	/** One slow step, every {@link EngineNoteSynth#SLOW_EVERY} samples. */
-	void follow(float[] asked, int outlets) {
+	void follow(float[] voice, int outlets) {
 		far += (wantedFar - far) * FAR_GLIDE;
 		float highest = 0;
 		for (int o = 0; o < muffled.length; o++) {
-			muffled[o] += ((asked.length > o ? asked[o] : wantedMuffling) - muffled[o]) * MUFFLE_GLIDE;
+			asked[o] = voice.length > o ? voice[o] : wantedMuffling;
+			muffled[o] += (asked[o] - muffled[o]) * MUFFLE_GLIDE;
 			if (o < outlets)
 				highest = Math.max(highest, muffled[o]);
 		}

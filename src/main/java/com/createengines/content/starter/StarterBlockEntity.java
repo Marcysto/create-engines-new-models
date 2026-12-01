@@ -47,6 +47,8 @@ public class StarterBlockEntity extends KineticBlockEntity implements EngineMemb
 	private boolean drawingCharge;
 	/** A spark engine with charge in its batteries: the starter can turn with nothing on its input. */
 	private boolean electricReady;
+	/** Its input is turned only by the engine it cranks, or by engines not running themselves: see {@link #setUnfed}. */
+	private boolean unfed;
 	private int idleTicks;
 
 	public StarterBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state) {
@@ -61,22 +63,40 @@ public class StarterBlockEntity extends KineticBlockEntity implements EngineMemb
 	public boolean wantsToCrank() {
 		if (level == null)
 			return false;
-		if (getSpeed() != 0)
+		if (isShaftDriven())
 			return Signals.hasNeighbour(level, worldPosition) || isHandCranked();
-		// No rotation on its input: a spark engine's batteries can turn it over, but only on a redstone signal
+		// No drive on its input: a spark engine's batteries can turn it over, but only on a redstone signal
 		return electricReady && Signals.hasNeighbour(level, worldPosition);
 	}
 
 	/** The speed it turns the crank at: that of its input shaft, or {@link #ELECTRIC_RPM} when the batteries are turning it with no input. */
 	public double crankRpm() {
-		if (getSpeed() != 0)
+		if (isShaftDriven())
 			return Math.abs(getSpeed());
 		return electricReady ? ELECTRIC_RPM * Balance.electricStarterSpeed : 0;
 	}
 
-	/** Whether the batteries, not a shaft, are what is turning it: nothing on its input and a charged bank on a spark engine. */
+	/** Whether the batteries, not a shaft, are what is turning it: no drive on its input and a charged bank on a spark engine. */
 	public boolean isElectric() {
-		return getSpeed() == 0 && electricReady;
+		return !isShaftDriven() && electricReady;
+	}
+
+	/** Whether its input turns with a drive it can crank from. */
+	private boolean isShaftDriven() {
+		return getSpeed() != 0 && !unfed;
+	}
+
+	/** Whether the rotation on its input is no drive: it comes only from the engine it cranks, or from engines not running. */
+	public boolean isUnfed() {
+		return unfed;
+	}
+
+	/** Said by the engine each tick, so that a starter can never keep an engine turning on that engine's own output. */
+	public void setUnfed(boolean unfed) {
+		if (unfed == this.unfed)
+			return;
+		this.unfed = unfed;
+		sendData();
 	}
 
 	/** Said by the engine each tick: whether this is a spark engine with a charged battery bank, which can crank it with no input rotation. */
@@ -104,7 +124,7 @@ public class StarterBlockEntity extends KineticBlockEntity implements EngineMemb
 
 	/** Which way it turns the crank. A starter turned the other way cranks the engine the other way. */
 	public int crankDirection() {
-		return getSpeed() >= 0 ? 1 : -1;
+		return isShaftDriven() && getSpeed() < 0 ? -1 : 1;
 	}
 
 	/** Called by the engine each tick with how hard turning it over currently is (SU per RPM). */
@@ -199,6 +219,7 @@ public class StarterBlockEntity extends KineticBlockEntity implements EngineMemb
 		turning = false;
 		drawingCharge = false;
 		electricReady = false;
+		unfed = false;
 		drag = 0;
 		smoothedDrag = 0;
 		if (hasNetwork())
@@ -215,6 +236,7 @@ public class StarterBlockEntity extends KineticBlockEntity implements EngineMemb
 		tag.putBoolean("BatteryWeak", batteryWeak);
 		tag.putBoolean("DrawingCharge", drawingCharge);
 		tag.putBoolean("ElectricReady", electricReady);
+		tag.putBoolean("Unfed", unfed);
 		if (primaryPos != null)
 			tag.put("Primary", NbtUtils.writeBlockPos(primaryPos));
 	}
@@ -229,6 +251,7 @@ public class StarterBlockEntity extends KineticBlockEntity implements EngineMemb
 		batteryWeak = tag.getBoolean("BatteryWeak");
 		drawingCharge = tag.getBoolean("DrawingCharge");
 		electricReady = tag.getBoolean("ElectricReady");
+		unfed = tag.getBoolean("Unfed");
 		primaryPos = NbtUtils.readBlockPos(tag, "Primary")
 			.orElse(null);
 	}
@@ -251,6 +274,9 @@ public class StarterBlockEntity extends KineticBlockEntity implements EngineMemb
 		} else if (cranking && isElectric()) {
 				key = "goggles.starter.electric";
 				colour = ChatFormatting.AQUA;
+			} else if (unfed && !cranking) {
+				key = "goggles.starter.unfed";
+				colour = ChatFormatting.RED;
 			} else if (cranking && warmsColdEngines()) {
 			key = "goggles.starter.warming";
 			colour = ChatFormatting.GOLD;

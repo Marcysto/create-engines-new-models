@@ -12,6 +12,7 @@ import org.jetbrains.annotations.Nullable;
 import com.createengines.CreateEngines;
 import com.createengines.content.CasingStyle;
 import com.createengines.content.Encasing;
+import com.createengines.content.airflow.ManifoldBlock;
 
 import net.minecraft.client.renderer.block.BlockModelShaper;
 import net.minecraft.client.renderer.block.model.BakedQuad;
@@ -36,7 +37,8 @@ import net.neoforged.neoforge.client.model.data.ModelData;
  * {@code docs/releases/v1.3.0.md}). After baking, every state of one of this mod's multipart blocks is pointed at one baked
  * model for the block, and the copies are left to be collected. Looks do not change: nothing in a multipart model depends on
  * which state it was baked for. The one thing that does is the break particle, so a state under casing sees the block's
- * model through a wrapper for its casing's. Client only.
+ * model through a wrapper for its casing's. A pipe with connected textures is not shared here, as Create has already put
+ * each of its states in a model of its own by then; {@link #caseParticles} gives those their casing's particle. Client only.
  * <p>
  * When the smoke audit is running (system property {@code create_engines.smokeAudit}), a sample of the states is drawn into
  * {@link #BEFORE} first, so the audit can check afterwards that each one still draws exactly the same quads.
@@ -53,6 +55,28 @@ public final class SharedCasingModels {
 
 	public static void onModifyBakingResult(ModelEvent.ModifyBakingResult event) {
 		share(event.getModels());
+	}
+
+	/**
+	 * Gives every pipe under casing its casing's break particle, whatever its model has been wrapped in. Listens last, after
+	 * Create has put the connected-texture parts' states in models of their own.
+	 */
+	public static void caseParticles(ModelEvent.ModifyBakingResult event) {
+		Map<ModelResourceLocation, BakedModel> models = event.getModels();
+		for (Block block : BuiltInRegistries.BLOCK) {
+			if (!(block instanceof ManifoldBlock) || !CreateEngines.MOD_ID.equals(BuiltInRegistries.BLOCK.getKey(block)
+				.getNamespace()))
+				continue;
+			for (BlockState state : block.getStateDefinition()
+				.getPossibleStates()) {
+				if (!state.getValue(Encasing.ENCASED))
+					continue;
+				ModelResourceLocation key = BlockModelShaper.stateToModelLocation(state);
+				BakedModel own = models.get(key);
+				if (own != null)
+					models.put(key, casingParticles(own, state));
+			}
+		}
 	}
 
 	/** Points every state of each of this mod's multipart blocks at one model. Returns how many were pointed elsewhere. */
@@ -92,7 +116,7 @@ public final class SharedCasingModels {
 	}
 
 	/**
-	 * The block's one model as a state under casing sees it: it breaks in the casing's particles. A multipart has a single
+	 * A model as a state under casing sees it: it breaks in the casing's particles. A multipart has a single
 	 * particle sprite for all its states, its first part's, which for a pipe is the pipe's own.
 	 */
 	private static BakedModel casingParticles(BakedModel model, BlockState state) {
@@ -101,6 +125,9 @@ public final class SharedCasingModels {
 			return model;
 		TextureAtlasSprite casing = quads.get(0)
 			.getSprite();
+		// Already so for a state that was shared: wrapping it again would give it a model of its own
+		if (model.getParticleIcon(ModelData.EMPTY) == casing)
+			return model;
 		return new BakedModelWrapper<>(model) {
 			@Override
 			public TextureAtlasSprite getParticleIcon(ModelData data) {

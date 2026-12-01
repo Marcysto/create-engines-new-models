@@ -129,4 +129,31 @@ class RefiningColumnExactTest {
 		// Fresh: with 2 mB of feed, no remainder and no banked rate
 		assertEquals(new Step(2, 1, 1, Limit.NO_FEED), tick(column, catalysed, Heat.HEATED, 2, 1000, 5));
 	}
+
+	@Test
+	void lowHeatRunsHeatedRoutesAtHalfSpeedAndNothingHotter() {
+		assertEquals(new Step(4, 4, 0, Limit.NONE), tick(new RefiningColumn(), TEN_FOR_TEN, Heat.LOW, 1000, 1000, 0));
+		RefiningRoute cold = new RefiningRoute(10, 10, Heat.NONE, 0, 1);
+		assertEquals(new Step(9, 9, 0, Limit.NONE), tick(new RefiningColumn(), cold, Heat.LOW, 1000, 1000, 0));
+		RefiningRoute superheated = new RefiningRoute(10, 10, Heat.SUPERHEATED, 0, 1);
+		assertEquals(new Step(0, 0, 0, Limit.COLD), tick(new RefiningColumn(), superheated, Heat.LOW, 1000, 1000, 0));
+		assertEquals(0.5, Heat.LOW.speedFor(Heat.HEATED));
+		for (Heat base : new Heat[] {Heat.NONE, Heat.HEATED, Heat.SUPERHEATED})
+			for (Heat needed : Heat.values())
+				assertEquals(1, base.speedFor(needed));
+		assertEquals(1, Heat.LOW.speedFor(Heat.NONE));
+		assertEquals(1, Heat.LOW.speedFor(Heat.SUPERHEATED));
+	}
+
+	@Test
+	void lowHeatSitsBetweenNoneAndHeated() {
+		Heat[] rising = {Heat.NONE, Heat.LOW, Heat.HEATED, Heat.SUPERHEATED};
+		for (int a = 0; a < rising.length; a++)
+			for (int b = 0; b < rising.length; b++)
+				assertEquals(rising[Math.max(a, b)], rising[a].hotter(rising[b]));
+		// The saved ordinals of the older three stay
+		assertEquals(0, Heat.NONE.ordinal());
+		assertEquals(1, Heat.HEATED.ordinal());
+		assertEquals(2, Heat.SUPERHEATED.ordinal());
+	}
 }

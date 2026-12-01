@@ -543,6 +543,7 @@ public final class EngineController {
 		boolean electricStart = drawsBattery && ignitionSupply.deliverableShare() > 0;
 		starters.resolve(level);
 		starters.setElectricReady(electricStart);
+		starters.judgeFeeds(primary);
 		activeStarter = starters.choose(floor, floorDirection);
 		floor = starters.floor;
 		floorDirection = starters.floorDirection;
@@ -629,6 +630,11 @@ public final class EngineController {
 	/** A cylinder's faults as the scanner found them, plus the wear mode's (a blown gasket, a broken head, a thrown rod), which are not the scanner's to know. */
 	int faultsOf(Cylinder cylinder) {
 		return wearFaults.isEmpty() ? cylinder.faults() : cylinder.faults() | wearFaults.getOrDefault(cylinder.pos(), 0);
+	}
+
+	/** Whether combustion alone is keeping this engine turning. */
+	boolean isSustaining() {
+		return sim.isSustaining();
 	}
 
 	double ownRpm() {

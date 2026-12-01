@@ -74,7 +74,7 @@ Minecraft 1.21.1 · NeoForge 21.1.219 or newer · Create 6.0.10 (build 257 or ne
   water to methanol over a superheated base, and biodiesel with glycerin on the
   side, all in Create basins. The loop closes: glycerin goes into engine oil and coolant, and used oil is burned as fuel or recycled into oil or charcoal
 - A **Refining Column**, a multiblock that makes the same fuels better than a basin: a square of Reboilers (1 to 3
-  wide) on a Blaze Burner or heat exchanger, layers of Column Sections (which may lean a block to the side, and glow with
+  wide) on a Blaze Burner or heat exchanger (or, slower, a Create: Low-Heated Basic Burner), layers of Column Sections (which may lean a block to the side, and glow with
   the fluid inside), and Condensers on top. Plant oil to diesel, diesel to gasoline or kerosene, sugar mash to ethanol and
   water to methanol, using a little catalyst (coal, blaze powder or glowstone dust, nether wart, a log) a funnel can feed in. Routes are the data recipe type
   `create_engines:refining`, so a pack can add its own, and JEI and EMI list them. A **Flare Stack** on a working
@@ -84,7 +84,7 @@ Minecraft 1.21.1 · NeoForge 21.1.219 or newer · Create 6.0.10 (build 257 or ne
   into boiler heat, so the exhaust can make steam for Create steam engines on top of the engine's own power
 - Oil film and lubrication, starters, batteries and alternators. **Batteries join into banks** like tanks (capacity adds up,
   a comparator or a Create Threshold Switch reads the charge, lamps on the lid show it), a cold battery gives less and a cold engine costs more charge per
-  spark, and a starter cranking a spark engine draws charge (both can be switched off). A starter on a hand crank needs no redstone
+  spark, and a starter cranking a spark engine draws charge (both can be switched off). A starter on a hand crank needs no redstone, and none cranks from its own engine's output
 - Forge Energy out of an alternator, in and out of batteries, and other mods' fuels (anything tagged `c:diesel`, `c:gasoline`, `c:ethanol`, `c:kerosene`, `c:methanol`, `c:naphtha` or `c:plantoil`, or given an entry in the fuel data map) in the engines. GregTech CEu
   Modern's refined fuels are in those tags, and its lubricant in the lubricant tag (not yet tried with GregTech loaded)
 - An **oil sump that is the engine's service port**: one block against the engine takes its oil, its coolant and its
@@ -157,6 +157,8 @@ Minecraft 1.21.1 · NeoForge 21.1.219 or newer · Create 6.0.10 (build 257 or ne
   hums and a dead cylinder limps; each exhaust run rings its own pipe (a crossplane V8 burbles where a flat-plane does not), a diesel knocks,
   casing dulls it, distance muffles it, a passing engine rises and then drops in pitch (Doppler), and a build full of engines blends
   into one sound instead of a wall of bangs. Standing beside a big, slow engine under load, the view shakes very slightly.
+- An open exhaust barks: louder and raspier than a muffled one, a straight pipe most of all, and it stays loud when held
+  steady.
 - A **Muffler** that quiets the note, the bangs and the pops (and dulls the note) without costing the engine any power, and **Engine Casing**
   that joins into one plate and clads cylinders, pipes, cams, and Create's own shafts and cogwheels to hide the sprawl, in
   plain, riveted, louvred and window styles and any of Create's dye colours. A **Rain Cap** flaps on an exhaust outlet, and

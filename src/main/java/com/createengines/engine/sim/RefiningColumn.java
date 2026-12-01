@@ -98,7 +98,7 @@ public final class RefiningColumn {
 			}
 		}
 
-		double rate = carry + ratePerTick(width, height) * route.speed();
+		double rate = carry + ratePerTick(width, height) * route.speed() * heat.speedFor(route.heat());
 		long wanted = (long) Math.floor(rate);
 		long feed = wanted;
 		Limit limit = Limit.NONE;

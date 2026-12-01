@@ -86,6 +86,11 @@ before relying on it.
   after it lets go and fading over the next 3 s, so an engine can catch and settle. The "Cold Start" advancement is
   awarded when an engine below `Thermal.COLD_BELOW` catches with that assist on. Both live in `EngineController`'s
   starter block; the heavy starter shares the starter's block entity, renderer and visual.
+- **An engine can't keep itself turning through its own starter** (2026-12-01, a player report). A starter's input is no
+  drive when it is on its own engine's kinetic network, or when the only things turning that network are engines none of
+  which is running under its own power (so two dry engines can't hold each other up either). Such a starter acts as with
+  nothing on its input, so a charged spark engine can still be turned from its batteries, and its goggles say why. A
+  running engine can still crank another. Judged each tick in `EngineStarters.judgeFeeds`.
 - **A cylinder that can't burn fuel makes no power.** A new cylinder holds stale gas, not fresh air, so one with no
   intake can't fire on the air it was built with; and the exhaust port only gives back hot gas if the cylinder has
   burned fuel recently, so pumping air can't be turned into heat. A starter holding the crank above its own speed
@@ -648,6 +653,14 @@ spec instead was rejected: config screens look for a `ModConfigSpec`. The table 
   - *Level and cost.* On the 30 reference renders the note is within 1.3 dB of step 1's at every one, about 0.6 dB quieter
     on average. `EngineNotePerfTest` measured 136 to 246 ns a sample against its 600, at 32,000 samples a second.
   - Tests: `EngineGrainTest`, and every earlier note test unchanged.
+- **The bark of an open exhaust (2026-12-01).** The author asked for unmuffled exhaust, straight pipes above all, louder
+  and more aggressive. `NoteStraight` sits before `NoteExit`'s soft clip, on the open outlets only: what is above 2.2 kHz
+  goes in 2.5 times as strong (rasp), and the whole is driven 1 dB harder. A dense engine fades to a quarter as much rasp
+  and no extra drive. A bare opening has 0.65 of it, rising to all of it for a run of about three blocks. A muffler takes
+  its share away, and a fully muffled engine is unchanged. On offline renders a straight-piped engine gained 0.5 to 1 dB
+  overall and 1 to 4 dB above 1.5 kHz; a stub about half that.
+  More drive broke three existing checks (dense distortion, a muffled single heard beside an open one, the crack of a slow
+  firing), so most of the change is rasp. Tests: `NoteStraightTest`.
 - **One-shots in the note (sound plan step 3, 2026-11-26).**
   - *Backfire and spit.* An engine with a note plays them in its own stream (`NoteBangs`). A backfire is a big blow-down
     that opens over 6 ms, a soft crack, dull burning gas (130 to 1100 Hz, down the pipe and straight from the mouth) and a
@@ -902,7 +915,10 @@ spec instead was rejected: config screens look for a `ModConfigSpec`. The table 
   (`EngineChorus.fill`, as their powers would add, at most twice). `EngineChorus.ceiling` scales every engine so all of them
   together are at most 1.6 times (about 4 dB) the loudest alone. `EngineChorus.Settle` drifts an engine held within 3% of its
   speed and 0.06 of its load about 3 dB down over half a minute and back within a quarter of a second of a change; warnings
-  are separate sounds and never lowered. A slot's engine is faded over three ticks before the slot is given to another. An
+  are separate sounds and never lowered. Since 2026-12-01 only the muffled share of an exhaust settles (`OpenExhaust`, the
+  author: an open exhaust could be louder in game): an open engine stays at its full level, and its note's source plays at
+  1.0 where a muffled one plays at 0.9 (the shared voice lifts it by the same). That is about 4 dB for a steady open engine
+  and 0.9 dB for a changing one, with the note itself untouched; the ceiling still holds over the scene. A slot's engine is faded over three ticks before the slot is given to another. An
   engine in the shared voice is aimed at its cam's position as one with its own note is. The
   shared voice is the room's own stream, so it costs one more voice and up to three synthesizers on the sound thread. `EngineNoteVoiceTest.rendersTheReferenceSet` writes the roadmap's reference engines to
   `build/engine-notes/reference` (idle, mid, high); nobody has listened to them yet. A voice with every layer on costs about 150 ns
@@ -1222,7 +1238,8 @@ list of IDs are in each release's record (`docs/releases/`) and changelog (`docs
   `content.refinery`: `ColumnPortBlock` and `ColumnPortBlockEntity` (one block entity type, `column_port`, for the
   Reboiler and the Condenser; the Reboiler at the lowest corner is the controller and holds the feed tank, the product
   tank, the catalyst slot and the `RefiningColumn`, and the other ports delegate to it through the fluid and item
-  capabilities), `RefiningColumns` (heat from the block under the base, through Create's `BlazeBurnerBlock.getHeatLevelOf`),
+  capabilities), `RefiningColumns` (heat from the block under the base, through Create's `BasinBlockEntity.getHeatLevelOf`, which
+  Create: Low-Heated extends; its low heat runs heated routes at half speed, author 2026-12-01),
   `ColumnSectionBlock` (sight windows, and the lean arms), `FlareStackBlock`, `RefiningRecipe` (the data recipe type
   `create_engines:refining`; the hottest route the base satisfies wins) and `BasinHints` with the one mixin
   (`mixin.BasinGoggleMixin`, which fails soft if Create changes the method). The controller rescans the shape every ten

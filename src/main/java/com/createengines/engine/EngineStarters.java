@@ -4,10 +4,12 @@ import java.util.List;
 
 import org.jetbrains.annotations.Nullable;
 
+import com.createengines.content.crankshaft.CrankshaftBlockEntity;
 import com.createengines.content.starter.StarterBlockEntity;
 import com.createengines.engine.sim.BatteryChemistry;
 import com.createengines.engine.sim.EngineSimulation;
 import com.createengines.engine.topology.EngineLayout;
+import com.simibubi.create.content.kinetics.base.KineticBlockEntity;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.Level;
@@ -54,6 +56,37 @@ final class EngineStarters {
 	void resolve(Level level) {
 		for (int i = 0; i < found.length; i++)
 			found[i] = LoadedBlocks.blockEntity(level, positions.get(i)) instanceof StarterBlockEntity starter ? starter : null;
+	}
+
+	/** Tells each starter whether what turns its input is a drive at all; before {@link #choose}. */
+	void judgeFeeds(CrankshaftBlockEntity primary) {
+		for (StarterBlockEntity starter : found)
+			if (starter != null)
+				starter.setUnfed(isUnfed(starter, primary));
+	}
+
+	/**
+	 * Whether a starter's input turns on nothing but engine output it must not crank from: its own engine's, which would
+	 * keep that engine turning with no fuel for ever, or that of engines none of which is running under its own power,
+	 * which would let two dry engines do the same for each other. Any other source on the network makes it a drive.
+	 */
+	private static boolean isUnfed(StarterBlockEntity starter, CrankshaftBlockEntity primary) {
+		if (starter.getSpeed() == 0 || !starter.hasNetwork())
+			return false;
+		if (starter.network.equals(primary.network))
+			return true;
+		boolean idleEngine = false;
+		for (KineticBlockEntity source : starter.getOrCreateNetwork().sources.keySet()) {
+			if (source.getGeneratedSpeed() == 0)
+				continue;
+			if (!(source instanceof CrankshaftBlockEntity crank))
+				return false;
+			EngineController engine = crank.controller();
+			if (engine != null && engine.isSustaining())
+				return false;
+			idleEngine = true;
+		}
+		return idleEngine;
 	}
 
 	void setElectricReady(boolean ready) {

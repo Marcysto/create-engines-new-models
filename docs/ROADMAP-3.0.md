@@ -38,7 +38,7 @@ question, not an obstacle ([CLAUDE.md](../CLAUDE.md)).
 | 2.3 | Wear and Tear | **The opt-in wear mode and nothing else** (author, 2026-11-24): pistons, rods, gaskets (stock and three tiers), rotary apex seals and batteries wear, precision parts wear slower, a rod can be thrown (a flag, a misfire, a broken head, with spectacle) and a gasket can blow, light wear is repaired by an automatable, durable Service Kit and the rest by replacing the part, worn parts keep their wear as items, and the Black Box and Display Link report each part and a total; off by default, nothing runs with it off, and gaskets and seals are not required with it off | Medium to large |
 | 2.4 | Running Hot | **Temperature in degrees, overheating you can reach** (a soft power loss in both modes, an exception the author approved on 2026-11-25), heat that follows work, **the Radiator** (closed loop, sheds more with a fan or on a moving contraption), and **the wear overhaul, part 2** (heat drives wear and failures, rod wear from load, plug and turbo wear wired, gasket recipes) (author, 2026-11-25), **a full sound rework** (each engine's note built from its banks, exhausts, cylinder size, cam and fuel instead of one shared firing sound; client-side only, and bearable with many engines running in a build) (author, 2026-11-25), and **splitting the giant source files**, with no behaviour change (author, 2026-11-26) | Large |
 | 2.5 | Open Garage (was 2.4 until 2026-11-25) | Reach: a new API minor (**fuel supply, a shared combustion model and animation for addon engines**, author, 2026-11-26), energy and probe mods, the next Create, a second example addon; **Create: Petrochem and Create: Pocket Sized support** (author, 2026-11-27; planned); **piston rings**, **polluted intake air**, **high- and low-compression piston variants**, **rotor variants (a precision rotor among them) with an exhaust niche**, (author, 2026-11-23), a **W layout for the Bank Builder** (author, 2026-11-24), **light, standard and heavy-duty crank types** (author, 2026-11-27; proposed), then **look, sound and performance** only where the 2.0.x pass found something (all of it was 2.3 until the author moved it, 2026-11-24; its sound went to 2.4's sound rework, 2026-11-25); **displacement noise in the engine note** (author, 2026-11-27; a first version is in); **a texture rework, with some new models, so the mod looks like part of Create** (author, 2026-11-25, from player complaints; moved from 2.4 on 2026-11-26); **Doppler on moving engines** and **a very subtle close-range rumble** (author, 2026-11-29; built, not heard or seen in game) | Medium to large |
-| 2.6 | Stop and Go (working title) | A **compression brake** that lets an engine hold a network back, and **intake air from the biome** as an option, off by default (author, 2026-11-29); a **Create: Power Grid test row** (author, 2026-11-29); **engines in the dry hulls of Create: Atmospherics** (author, 2026-11-29) (biome air, Power Grid and the dry hulls moved to 2.5.1 and built, author, 2026-11-30); **the baseline translations** (author, 2026-11-29); a **Variable Governor** that redstone moves between a low and a high idle (author, 2026-11-30); **a throttle that takes hold sooner** (author, 2026-11-30); an **Exhaust Brake** that stops and brakes rotaries (author, 2026-11-30); a **Create: Electro Energetics test row** and a **Create: Atmospherics test row** (author, 2026-11-30); nothing else built | Medium to large |
+| 2.6 | Stop and Go (working title) | A **compression brake** that lets an engine hold a network back, and **intake air from the biome** as an option, off by default (author, 2026-11-29); a **Create: Power Grid test row** (author, 2026-11-29); **engines in the dry hulls of Create: Atmospherics** (author, 2026-11-29) (biome air, Power Grid and the dry hulls moved to 2.5.1 and built, author, 2026-11-30); **the baseline translations** (author, 2026-11-29); a **Variable Governor** that redstone moves between a low and a high idle (author, 2026-11-30); **a throttle that takes hold sooner** (author, 2026-11-30); an **Exhaust Brake** that stops and brakes rotaries (author, 2026-11-30); a **Create: Electro Energetics test row** and a **Create: Atmospherics test row** (author, 2026-11-30); a **Create: Low-Heated test row** (author, 2026-12-01; the reboiler support itself is built); nothing else built | Medium to large |
 | 2.7 | Many Tongues (working title) | **A translation harness** that translates all new and changed text by machine (author, 2026-11-29; placed here rather than in 3.0 by choice, as the author left it open); **nitrous oxide**: a liquid, a vaporiser and a gas in the intake manifolds (author, 2026-11-23; moved from 2.6 on 2026-12-01); nothing built | Medium to large |
 | 3.0 | Clean Slate | The second breaking cleanup: drop 1.x migrations, regenerate baselines, API 2.0 | Large |
 
@@ -1969,7 +1969,8 @@ The author moved nitrous oxide here from 2.5 on 2026-11-28, and on to 2.7 on 202
 ones, and they are placed here: the **compression brake** and **intake air from the biome**. Two others from the same list are
 written down without a place (see "Written down, not placed" after this release). The same day the author also placed a
 **Create: Power Grid test row** here, and a compatibility report about **Create: Atmospherics**. On 2026-11-30 the author added
-a **Create: Electro Energetics test row**, and the same day a **Create: Atmospherics test row**.
+a **Create: Electro Energetics test row**, and the same day a **Create: Atmospherics test row**. On 2026-12-01 the author
+added a **Create: Low-Heated test row**.
 
 ### Open questions the author answered on 2026-11-30
 
@@ -2422,11 +2423,51 @@ Grid, until it has proved stable over several runs. It would still get a score b
 **Built (2026-11-30):** the row `electroenergetics-1.1.4`, green in three runs ([COMPAT.md](COMPAT.md)). A converter placed
 by a GameTest does register. Not done: the pass in a world (step 5), and whether it joins `compatMatrix` is still the author's.
 
+### Create: Low-Heated test row (author, 2026-12-01; planned)
+
+**Asked for by the author on 2026-12-01** as a matrix row. The support is built: a column over a low heat base runs heated
+routes at half speed (`641bcb2`). It has been run with the mod once by hand ([COMPAT.md](COMPAT.md)). No task or CI job
+loads the mod. The version run was 1.21.1-6.0.10-4 (Modrinth version `JiqRu1dV`).
+
+**Checks** (IDs in `compat-checks.txt`; a row with no client audit counts at least eight):
+
+| ID | Passes when |
+| --- | --- |
+| `lowheated.burner-runs` | A column over a lit Basic Burner reads low heat and makes diesel |
+| `lowheated.half-speed` | That column passes half the feed of the same column over a kindled Blaze Burner |
+| `lowheated.no-superheat` | A superheated route stays held back over low heat |
+| `lowheated.burner-out` | The column goes cold when the Basic Burner runs out of fuel, and picks up when fed |
+| `lowheated.blaze` | A kindled and a seething Blaze Burner still read heated and superheated |
+| `lowheated.exchanger` | A heat exchanger and a Radiator under a column and a basin read as they do without the mod |
+| `lowheated.our-recipes` | All of this mod's recipes load beside it |
+| `lowheated.its-recipes` | All of its recipes load beside this mod |
+| `lowheated.makes-ours` | None of its recipes makes this mod's things |
+
+**Work:**
+
+1. A `lowHeatedRuntime` configuration pinned to the version above, with `runGameTestServerLowHeated` and its verify task,
+   made in `compat-rows.gradle`. It sets `create_engines.requireLowHeated`, so a missing mod fails the run.
+2. The checks above in `LowHeatedCompatGameTests`, the mod still reached by block ID and property name, never compiled
+   against. One recipe method in `CompatInterferenceGameTests`.
+3. The row in `compat-rows.json`, its checks in `compat-checks.txt`, and `COMPAT-CHECKS.md` regenerated.
+4. `runGameTestServerLowHeated` joins `compatMatrix`, once it is green.
+5. Three runs in a private copy, then the listing, README and COMPAT.md say "tested with" and the version.
+6. One pass in a world: a Basic Burner under a Reboiler, the goggle line, and JEI or EMI with both mods loaded.
+
+**Risks:**
+
+- **The mod changes Create's heat levels with mixins**, so a new Create or Low-Heated version can break the row. No check is
+  loosened to make a run pass.
+- **Passive heat.** The mod changes what passive heaters give a basin and a boiler. Not yet tried here: this mod's Radiator
+  and heat exchanger on a boiler beside it.
+
+**Open for the author:** whether half speed is the figure.
+
 ### Translations: the baseline (author, 2026-11-29; planned)
 
-Spanish, Russian, Portuguese, Mandarin, Hindi, Arabic and French. Measured on 2026-11-29: 1,279 strings, about 16,900 words,
-of which Ponder is 353 strings and about 10,200 words. **There are no reviewers but the mod's casual players** (the author,
-2026-11-29), so every language is machine translated, says so on the listing, and is corrected from player reports.
+Spanish, Russian, Portuguese, Mandarin, Hindi, Arabic, French and Turkish (added by the author, 2026-12-01). Measured on
+2026-11-29: 1,279 strings, about 16,900 words, of which Ponder is 353 strings and about 10,200 words. **There are no
+reviewers but the mod's casual players** (the author, 2026-11-29), so every language is machine translated, says so on the listing, and is corrected from player reports.
 
 | Order | Language | Files | Note |
 | --- | --- | --- | --- |
@@ -2435,14 +2476,19 @@ of which Ponder is 353 strings and about 10,200 words. **There are no reviewers 
 | 3 | Portuguese (Brazil) | `pt_br` | long lines |
 | 4 | Spanish | `es_es`, copied to `es_mx` and `es_ar` | long lines |
 | 5 | French | `fr_fr` | long lines |
-| 6 | Arabic | `ar_sa` | right to left; Ponder ships no Arabic, so its own buttons stay English |
-| 7 | Hindi | `hi_in` | **dropped if it renders badly** (author) |
+| 6 | Turkish | `tr_tr` | long lines; suffixes on arguments (below) |
+| 7 | Arabic | `ar_sa` | right to left; Ponder ships no Arabic, so its own buttons stay English |
+| 8 | Hindi | `hi_in` | **dropped if it renders badly** (author) |
 
 - **Hindi rendering test, first.** Mojang's tracker has reports of Devanagari vowel signs and combining characters drawing
   wrongly. About 20 strings are shown in game and compared with the same strings drawn by a browser. If vowel signs are
   misplaced or letters come apart, Hindi is dropped; no font renderer is written for it.
 - **Arabic in game:** Minecraft shapes and reorders the text but does not mirror layouts. Goggle wrapping, the blueprint
   screen and lines that mix numbers and units are looked at.
+- **Turkish wording:** a case suffix follows the vowels of the word before it, so it cannot be written onto an argument
+  (`%1$s`). Strings are worded so that no argument takes a suffix. Dotted and dotless i are checked where translated text
+  is shown in capitals. Turkish puts the percent sign first (%50); percentages in a translated string follow that, those
+  built in code stay as they are (below).
 - **Text built in code becomes translatable:** the gasket tier name in `WearService`, the missing-parts list in
   `BlueprintBuilder` (item names resolved on the server), the blueprint mismatch lines (block IDs and a detail string) and the
   "Chief Engineer" item name. Sentences assembled from fragments are checked, since gender and case will not agree. Operator
@@ -2476,8 +2522,17 @@ The author asked for a harness that translates all new and changed text automati
   committed files; the translations are committed and reviewed as a diff like other changes.
 - **Finding work:** by the hash of the English. A string that only moved to another key (a Ponder line inserted above it) keeps
   its translation without a new request. Removed keys are pruned.
+- **Regenerate incredibly sparingly** (the author, 2026-12-01), above all once every planned language is supported: one
+  full regeneration of all eight is about 722,000 characters, over a third of the monthly allowance below, so three in
+  one month would not fit.
+  - The command translates only what is missing or stale. The release gate runs nothing wider.
+  - A full regeneration is never a default or a routine step. It needs its own option, shows the character count first
+    and waits for the author's yes.
+  - A fault in a few strings or one language is fixed by regenerating only those.
+  - Trials use the fake translator or a small sample, and finished translations are kept, so an interrupted run does not
+    pay for them again.
 - **Translator: a free translation API** (the author, 2026-11-29). The first choice is **Azure Translator's free tier (F0)**,
-  listed on 2026-11-29 as 2 million characters a month. The English is 90,250 characters, about 632,000 for seven languages.
+  listed on 2026-11-29 as 2 million characters a month. The English is 90,250 characters, about 722,000 for eight languages.
   - Not DeepL: its monthly free API plan is no longer sold, and third-party pages describe the replacement as 1 million
     characters once, with no reset. Google Cloud Translation's free 500,000 a month needs a billing account and is under
     one full run.
@@ -2491,9 +2546,19 @@ The author asked for a harness that translates all new and changed text automati
   left in English and listed; it is never written anyway.
 - **Player corrections** go in an override file per language that the harness never overwrites. When the English under an
   override changes, the override is set aside and reported. Reports arrive through Discord and the issue tracker.
+- **Contributing a translation is easy** (the author, 2026-12-01), from one fixed string to a whole language:
+  - A contributor edits one plain JSON file of keys and text for their language. No API key, no translator run and no
+    Java or Gradle setup is needed, and nothing is regenerated for it.
+  - The English is easy to find beside each key, and hashes and other bookkeeping are the harness's job, never typed by
+    hand.
+  - A pull request is checked by CI, which says in plain words which key is wrong and why. Someone who does not use Git
+    can send the same strings through Discord or the issue tracker.
+  - A human translation always takes precedence over the machine's, including in a language added by a contributor.
+  - Contributors are credited.
 - **Tests:** the harness runs against a fake translator (new, changed, moved and removed strings, overrides, broken arguments,
   a spent allowance, an interrupted run, a second run that changes nothing).
-- **Docs:** a page on adding a language and fixing a string, and the rule in the release template.
+- **Docs:** a short page for contributors on adding a language and fixing a string, linked from the README, and the rule in
+  the release template.
 
 **To settle first:** a sample of about 100 strings (goggle lines and Ponder) in Mandarin and Russian, from Azure and from an
 AI model. The free API is not assumed to be the better one: it gets no free-text description of what a string means. Also
@@ -2594,6 +2659,25 @@ and a lean cylinder gains less than a rich one), a property test that no input p
 in, vaporiser on, a cylinder downstream gains; a cylinder on another network does not; the redstone switch; the liquid runs out and the engine falls back to normal; save and
 reload with the gas on; chunk unload), a `LegacyWorldGameTests` case showing a 2.0 world with intake manifolds runs the same, a soak test of the draw on the tick path, and `pitest`
 re-run, since `engine/sim` changes. The fluid joins `compat/manifest.txt` when it ships.
+
+## Known bug, not placed: a dry engine lends capacity while driven (found 2026-12-01)
+
+**Not fixed, and not planned for any release.** Found while fixing the starter self-loop (`a1f1008`); the author asked for it
+to be written down for later.
+
+- **What happens.** A turning engine with no torque of its own (dry or stalled) publishes stress capacity equal to whatever
+  its network asks for (`EngineRating.publishCapacity`). It does so even while another source is what turns it, so it adds
+  capacity with no fuel behind it.
+- **Seen.** A throwaway GameTest: an unfuelled single cylinder, its crank line turned by a creative motor at 32 RPM, with two
+  Mechanical Presses. The crank published 512 SU of capacity against 512 SU of network stress.
+- **Suspected, not run.** One weak source, such as a single water wheel, plus a dry engine could carry almost any load. By
+  reading, the same borrowed capacity would cover an engine cranked by a Starter, from its batteries too. Start with a
+  GameTest on a weak source whose network should be overstressed.
+- **Why the carry exists.** Offering no capacity while publishing a speed overstresses a coasting engine's line and stops it
+  each time a drive lets go, so removing it outright brings that back.
+- **A possible fix.** Lend the capacity only while the engine coasts with nothing turning it, neither another source nor a
+  starter.
+- **Needs the author's say-so:** it changes how existing builds run ([COMPATIBILITY.md](COMPATIBILITY.md)).
 
 ## Written down, not placed (author, 2026-11-29)
 

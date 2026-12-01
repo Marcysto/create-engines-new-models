@@ -86,10 +86,36 @@ A face then says `"texture": "#pipe"`.
 * **Keep the full path.** Blockbench may write a bare file name such as `intake_pipe`, which shows as the purple and black
   "missing texture". In Blockbench, set the texture's namespace to `create_engines` and its folder to `block`, or fix the
   line in a text editor.
-* **Keep `particle`.** It is what flies off when the block is broken.
+* **Keep `particle`**, or [set it](#particle-texture) again.
 * **Compare the other top-level lines** with the original after exporting, such as `parent`, `render_type` and `loader`,
   and put back any that went missing. Without `render_type`, see-through parts such as the air intake's grille can turn
   solid.
+
+### Particle texture
+
+The `particle` line picks the texture of the bits that fly off when a block is hit or broken, or run across.
+
+In Blockbench, right-click the texture in the **Textures** panel and choose **Use for Particles**. Or add the line to the
+exported file by hand, inside `textures`, with the [full path](#texture-names):
+
+```json
+"particle": "create_engines:block/copper"
+```
+
+It is a texture's path, not a `#` name from a face, and no face has to use that texture. Keep the PNG under
+`textures/block/`.
+
+**If it does not show**, check that the line is in the file the game reads it from. Setting it in a moving piece
+(such as `cylinder/piston.json`), an `arm_*.json` file or `item.json` does nothing for the placed block.
+
+| Block | Set `particle` in |
+|---|---|
+| Most blocks | `block.json` |
+| Blocks with several placed models, such as the cylinder heads, rotor housing, cased cogwheels and flare stack (`lit.json`) | Each placed model: it is read for its own states |
+| Pipe parts | `core.json`, even when a different core or an arm is on screen |
+| Batteries | `block_j00000.json`, for every joined shape |
+
+A part under casing breaks into the casing's texture instead.
 
 ### Limits of the game
 
@@ -123,7 +149,7 @@ Redraw every file that shows the thing you changed, or the old look comes back i
 |---|---|
 | Pipe parts (`intake_manifold`, `exhaust_manifold`, `throttle`, `maf_sensor`, `heat_exchanger`) | `core*.json` is the middle. Six `arm_*.json` files are the pipe stubs, one for each direction. |
 | Cylinder heads | Separate `block*.json` files for each combination of fitted extras (injector, plug, coil and so on). |
-| Composite models (`"loader": "neoforge:composite"`, such as the dual-mass flywheel) | Made of named child models. Blockbench cannot export these: make each child there, then paste its cubes into the file in a text editor. |
+| Composite models (`"loader": "neoforge:composite"`, such as the cast flywheel's `disc.json`) | Made of named child models. Blockbench cannot export these: make each child there, then paste its cubes into the file in a text editor. |
 | Cased shafts and cogwheels | The riveted, louvred and window versions are copied from the plain `engine_cased_shaft`, `engine_cased_cogwheel` and `engine_cased_large_cogwheel`, with the `casing` texture swapped. Your plain one is passed on to them at the next script run unless they are listed too. |
 
 ## Extra rules for some parts

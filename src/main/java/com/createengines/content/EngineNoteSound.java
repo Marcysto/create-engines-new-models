@@ -61,7 +61,6 @@ public final class EngineNoteSound extends AbstractTickableSoundInstance {
 	private static final double HEARING_RANGE = EngineChorus.REACH + 4;
 	/** Ticks a faded note plays on for, so what is already queued has been heard before the source is cut. */
 	private static final int DRAIN_TICKS = (int) Math.ceil(EngineNoteSynth.OUTPUT_LATENCY * 20) + 1;
-	private static final float LOUDEST = 0.9f;
 	/** What a backfire's and a spit's recordings play at with the volume settings at 1: a bang in the note at full strength. */
 	private static final float POP_LOUDNESS = 0.7f;
 	private static final float SPIT_LOUDNESS = 0.3f;
@@ -83,6 +82,7 @@ public final class EngineNoteSound extends AbstractTickableSoundInstance {
 	private final long startedAt;
 	private float fade;
 	private float gain;
+	private float exhaustVolume;
 	private int drained;
 	private int ticks;
 	/** Whether the room voice is playing this engine too while the note comes in or goes out, the two crossfading. */
@@ -107,7 +107,8 @@ public final class EngineNoteSound extends AbstractTickableSoundInstance {
 		looping = true;
 		delay = 0;
 		// The fade is in the stream, which starts from nothing, so the source's volume does not move
-		volume = LOUDEST * CEClientConfig.engineNoteVolume();
+		exhaustVolume = sourceVolume(crank.summary());
+		volume = exhaustVolume * CEClientConfig.engineNoteVolume();
 		Vec3 from = moveToExhaust();
 		// Set before the stream is first read, so a note starting far off starts dull
 		mix.setAir(NoteAir.cutoff(distance(from)));
@@ -435,7 +436,10 @@ public final class EngineNoteSound extends AbstractTickableSoundInstance {
 			drive.drive(synth, crank, summary, reportedPhase, reportedAt);
 			reportedPhase = Double.NaN;
 		}
-		volume = LOUDEST * CEClientConfig.engineNoteVolume();
+		// A broken-up engine's last sound keeps the volume it had
+		if (summary != null)
+			exhaustVolume = sourceVolume(summary);
+		volume = exhaustVolume * CEClientConfig.engineNoteVolume();
 		boolean near = near(crank);
 		boolean ending = synth.dying() || synth.resting();
 		boolean audible = !yielding && (ending || wanted.combustion() > 0 && wanted.rpm() > 1) && near;
@@ -476,6 +480,16 @@ public final class EngineNoteSound extends AbstractTickableSoundInstance {
 	/** How loud the engine's build lets it be: its mufflers, and casing round it. What the chorus weighs it by. */
 	static float buildVolume(EngineSummary summary) {
 		return summary == null ? 0 : Muffling.volume(summary.muffling()) * casingVolume(summary);
+	}
+
+	/** How open an engine's exhaust is, 0 to 1 ({@link OpenExhaust}). */
+	static float openness(EngineSummary summary) {
+		return summary == null ? 0 : OpenExhaust.share(summary.muffling());
+	}
+
+	/** The source volume of an engine's own note, before the volume setting. */
+	static float sourceVolume(EngineSummary summary) {
+		return OpenExhaust.volume(openness(summary));
 	}
 
 	/** What casing alone takes off a note's volume. The mufflers are in the note itself, as they work on its exhaust alone. */
