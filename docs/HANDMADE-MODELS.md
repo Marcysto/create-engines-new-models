@@ -155,6 +155,7 @@ Change the model, not the test. If your design cannot meet a rule, ask the autho
 | Failing test or symptom | Likely cause | Fix |
 |---|---|---|
 | `theIntakePipesWearTheirOwnTextures` | Texture names changed to `0` or `1`, a bare or different texture path, or JSON saved without the space after `:` (this check compares the exact text) | Restore the [`textures` lines](#texture-names) as `"pipe": "create_engines:block/intake_pipe"` and point the faces at `#pipe` and `#flange` |
+| `theIntakeIsCutoutAndUsesTheGrille` | In `air_intake/block.json`, the `render_type` line was lost in export, or the texture named `grille` was renamed or pointed elsewhere. A missing line shows as a `NullPointerException` | Put back `"render_type": "minecraft:cutout",` below `parent`, and `"grille": "create_engines:block/grille"` under `textures`, with the grille faces on `#grille` |
 | `HandmadeAssetsTest`, `everyBlockbenchExportIsListed` | An exported model is not in the list | Add it to `tools/handmade.txt` |
 | `everyListedLineNamesAFile` | A typo in the list, or a file that was moved | Correct the path |
 | `everyTextureAHandMadeModelNamesExists` | A texture is missing or misspelt | Add the PNG or fix the name |
