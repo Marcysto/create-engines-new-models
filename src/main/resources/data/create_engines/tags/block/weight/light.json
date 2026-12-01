@@ -3,6 +3,7 @@
 	"values": [
 		"create_engines:intake_manifold",
 		"create_engines:exhaust_manifold",
+		"create_engines:exhaust_brake",
 		"create_engines:exhaust_outlet",
 		"create_engines:air_intake",
 		"create_engines:throttle",

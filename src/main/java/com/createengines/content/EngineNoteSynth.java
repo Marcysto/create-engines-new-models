@@ -84,9 +84,16 @@ public final class EngineNoteSynth {
 	 * @param muffle     for each outlet, how much of its gas goes through a muffler, 0 to 1. Empty: every outlet is muffled as
 	 *                   much as {@link #setMuffling} says
 	 * @param rotary     rotor housings rather than cylinders: it buzzes
+	 * @param brake      how hard a compression brake is on, 0 to 1: each firing's place barks as hard
 	 */
 	public record Voice(int[] outlet, float[] pipeLength, Ignition ignition, float precision, float enclosure,
-						float[] muffle, boolean rotary) {
+						float[] muffle, boolean rotary, float brake) {
+
+		/** A voice with no brake on. */
+		public Voice(int[] outlet, float[] pipeLength, Ignition ignition, float precision, float enclosure,
+					 float[] muffle, boolean rotary) {
+			this(outlet, pipeLength, ignition, precision, enclosure, muffle, rotary, 0);
+		}
 
 		/** A piston engine's voice. */
 		public Voice(int[] outlet, float[] pipeLength, Ignition ignition, float precision, float enclosure,
@@ -107,7 +114,7 @@ public final class EngineNoteSynth {
 			if (sound == null || sound == EngineSound.NONE)
 				return PLAIN;
 			return new Voice(sound.outlets(), sound.pipes(), sound.compression() ? Ignition.COMPRESSION : Ignition.SPARK,
-				sound.precision(), sound.enclosure(), sound.muffles(), sound.rotary());
+				sound.precision(), sound.enclosure(), sound.muffles(), sound.rotary(), sound.brake());
 		}
 
 		/** A voice for an engine with no casing round it. */
@@ -423,7 +430,7 @@ public final class EngineNoteSynth {
 		locked = true;
 		phase = target;
 		correction = 0;
-		nextEvent = firstAfter(angles, phase);
+		nextEvent = NoteFirings.firstAfter(angles, phase);
 		nextJitter = drawJitter(nextEvent);
 	}
 
@@ -580,7 +587,7 @@ public final class EngineNoteSynth {
 			// Each sync brings a new array, mostly with the same firings in it: finding the place again would skip one still waiting
 			if (!java.util.Arrays.equals(p.firingAngles, angles)) {
 				angles = p.firingAngles;
-				nextEvent = firstAfter(angles, phase);
+				nextEvent = NoteFirings.firstAfter(angles, phase);
 				nextJitter = drawJitter(nextEvent);
 			}
 			if (p.size != tunedSize || !p.voice.tunedLike(tunedVoice))
@@ -798,12 +805,14 @@ public final class EngineNoteSynth {
 		firingOutlet = index < outletOf.length ? outletOf[index] : 0;
 		bangs.fired(pipes[firingOutlet].note(), listening.muffled[firingOutlet]);
 		// Up to strengthSpread weaker than the cylinder's best, a fifth on a smooth engine at load
-		float strength = cylinderGain(index) * (1 + 0.15f - strengthSpread * 0.5f * (noise() + 1));
+		float strength = NoteFirings.cylinderGain(index) * (1 + 0.15f - strengthSpread * 0.5f * (noise() + 1));
 		float[] lope = taken.lope();
 		if (index < lope.length)
 			strength *= lope[index];
 		strength *= dense.strength(index);
 		float depth = taken.depth();
+		if (p.voice().brake() > 0)
+			bark(p, strength * p.voice().brake());
 		boolean lit = (noise() + 1) * 0.5f < p.firingShare;
 		EngineNoteGesture playing = gesture;
 		if (playing != null) {
@@ -833,19 +842,22 @@ public final class EngineNoteSynth {
 			// A bigger cylinder thumps lower, and each has its own pitch within that
 			// A long run takes it lower, a stub higher
 			float run = (float) Math.sqrt(pipeTone(p.voice().pipe(firingOutlet)));
-			under.thump((0.92f + 0.16f * (cylinderGain(index) - 0.88f) / 0.24f) * (1.22f - 0.44f * p.size) * run
+			under.thump((0.92f + 0.16f * (NoteFirings.cylinderGain(index) - 0.88f) / 0.24f) * (1.22f - 0.44f * p.size) * run
 				* revved);
 			// A small, hot cylinder cracks harder than a big, cool one, and the grains by size crack higher
 			float crack = strength * (CRACK_FLOOR + (1 - CRACK_FLOOR) * p.sharpness) * (0.7f + 0.3f * Math.min(1f, p.load)) * burn;
 			crackTake = nextTake(crackTake, unitNoise());
-			raps.strike(grains.crack(sizeSet(p.size), crackTake), crack * crackShare * CRACK_WEIGHT * (1 - DEEP_SOFTER * depth),
+			raps.strike(grains.crack(NoteFirings.sizeSet(p.size), crackTake), crack * crackShare * CRACK_WEIGHT * (1 - DEEP_SOFTER * depth),
 				listening.muffled[firingOutlet]);
 		}
 	}
 
-	/** Which of the grains' cylinder sizes is nearest. */
-	private static int sizeSet(float size) {
-		return Math.round(size * (EngineGrains.SIZES - 1));
+	/** A compression brake lets a squeezed charge out at the top of its stroke: a hard bark, whatever is burning. */
+	private void bark(Params p, float strength) {
+		strikeBlow(firingOutlet, true, p.size, 1, strength * BODY_WEIGHT);
+		crackTake = nextTake(crackTake, unitNoise());
+		raps.strike(grains.crack(NoteFirings.sizeSet(p.size), crackTake), strength * CRACK_WEIGHT,
+			listening.muffled[firingOutlet]);
 	}
 
 	/** The body of a firing into its outlet's pipe: the same take of the two loads either side, so load moves it smoothly. */
@@ -856,8 +868,8 @@ public final class EngineNoteSynth {
 		float place = Math.min(1f, load) * (EngineGrains.LOADS - 1);
 		int under = Math.min((int) place, EngineGrains.LOADS - 2);
 		float over = place - under;
-		blows[outlet].strike(grains.body(compression, sizeSet(size), under, take), gain * (1 - over));
-		blows[outlet].strike(grains.body(compression, sizeSet(size), under + 1, take), gain * over);
+		blows[outlet].strike(grains.body(compression, NoteFirings.sizeSet(size), under, take), gain * (1 - over));
+		blows[outlet].strike(grains.body(compression, NoteFirings.sizeSet(size), under + 1, take), gain * over);
 	}
 
 	/** A take other than {@code previous}, each of the others as likely, for {@code pick} from 0 to 1. */
@@ -868,20 +880,6 @@ public final class EngineNoteSynth {
 
 	private float unitNoise() {
 		return Math.clamp((noise() + 1) * 0.5f, 0f, 1f);
-	}
-
-	/** A little difference between cylinders, the same each time for the same one. */
-	private static float cylinderGain(int index) {
-		int hash = index * 0x9E3779B1;
-		hash ^= hash >>> 15;
-		return 0.88f + 0.24f * ((hash & 0xFFFF) / 65535f);
-	}
-
-	private static int firstAfter(float[] angles, double phase) {
-		int index = 0;
-		while (index < angles.length && angles[index] <= phase)
-			index++;
-		return index;
 	}
 
 	/** White noise, -1 to 1. */

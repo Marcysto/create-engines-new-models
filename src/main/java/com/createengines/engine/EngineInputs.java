@@ -8,6 +8,7 @@ import com.createengines.content.airflow.HeatExchangerBlockEntity;
 import com.createengines.content.airflow.MafSensorBlockEntity;
 import com.createengines.content.airflow.PortKind;
 import com.createengines.content.airflow.ThrottleBlockEntity;
+import com.createengines.content.camshaft.CompressionBrakeBlock;
 import com.createengines.content.head.CylinderHeadBlockEntity;
 import com.createengines.content.governor.GovernorBlockEntity;
 import com.createengines.content.head.GalleryMember;
@@ -72,6 +73,11 @@ final class EngineInputs {
 	/** Whether a throttle, a fuel rack or a governed speed was asked to move since {@link #takeThrottleMoved} last asked. */
 	private boolean throttleMoved;
 	private double governedTarget = Double.MAX_VALUE;
+
+	/** Counts a signal that has moved towards the shaft being told of its speed sooner. */
+	void moved(boolean changed) {
+		throttleMoved |= changed;
+	}
 
 	boolean takeThrottleMoved() {
 		boolean moved = throttleMoved;
@@ -174,22 +180,43 @@ final class EngineInputs {
 	static final java.util.function.Predicate<net.minecraft.world.level.block.state.BlockState> SENSOR_OUTPUT =
 		state -> state.getBlock() instanceof com.createengines.content.airflow.SensorBlock<?>;
 
-	/** Whether redstone has shut the fuel rack of this cylinder's camshaft line all the way. A rotor housing has no cam. */
+	/**
+	 * Whether redstone has shut the fuel rack of this cylinder's camshaft line all the way. A rotor housing has no cam: its
+	 * fuel is cut by an exhaust brake in its line.
+	 */
 	boolean fuelCut(Cylinder cylinder) {
+		if (engine.brakes.cuts(cylinder))
+			return true;
 		int line = cylinder.camLine();
 		return line >= 0 && line < engine.racks.length && engine.racks[line] <= 0;
 	}
 
-	/** The redstone on each camshaft line, onto its cylinders' racks. Read every tick, and so by index: no iterators to make. */
+	/**
+	 * The redstone on each camshaft line, onto its cylinders' racks. Read every tick, and so by index: no iterators to make.
+	 * A signal at a compression brake is the brake's own, and moves no rack.
+	 */
 	void readRackSignals(Level level) {
 		for (int i = 0; i < engine.racks.length; i++) {
 			int signal = 0;
+			int brake = 0;
+			boolean braked = false;
 			List<BlockPos> segments = engine.layout.camLines()
 				.get(i)
 				.segments();
-			for (int s = 0; s < segments.size(); s++)
+			for (int s = 0; s < segments.size(); s++) {
+				BlockPos segment = segments.get(s);
 				// A sensor's own reading is not a command: a MAF sensor beside the cam would otherwise close the rack it is trimming
-				signal = Math.max(signal, Signals.bestNeighbourIgnoring(level, segments.get(s), SENSOR_OUTPUT));
+				int read = Signals.bestNeighbourIgnoring(level, segment, SENSOR_OUTPUT);
+				if (level.getBlockState(segment)
+					.getBlock() instanceof CompressionBrakeBlock) {
+					braked = true;
+					brake = Math.max(brake, read);
+				} else
+					signal = Math.max(signal, read);
+			}
+			throttleMoved |= brake != engine.brakes.lineSignal[i];
+			engine.brakes.lineSignal[i] = brake;
+			engine.brakes.lineBraked[i] = braked;
 			double rack = 1 - signal / 15d;
 			throttleMoved |= rack != engine.racks[i];
 			engine.racks[i] = rack;

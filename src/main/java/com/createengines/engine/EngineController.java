@@ -84,6 +84,7 @@ public final class EngineController {
 	final EngineExhaust exhaust = new EngineExhaust(this);
 	final EngineReadouts readouts = new EngineReadouts(this);
 	final EngineMilestoneReporter reporter = new EngineMilestoneReporter(this);
+	final EngineBrakes brakes;
 
 	final CrankshaftBlockEntity primary;
 	final EngineLayout layout;
@@ -146,6 +147,7 @@ public final class EngineController {
 	public EngineController(CrankshaftBlockEntity primary, EngineLayout layout, @Nullable Motion motion) {
 		this.primary = primary;
 		this.layout = layout;
+		brakes = new EngineBrakes(this);
 		starters = new EngineStarters(layout);
 		Level level = primary.getLevel();
 
@@ -488,6 +490,7 @@ public final class EngineController {
 					starter.setElectricReady(false);
 				}
 			shaft.publish(ticks);
+			brakes.release(level);
 			ratings.publishCapacity(torqueScale);
 			if (ticks % SYNC_INTERVAL == 0)
 			{
@@ -512,6 +515,7 @@ public final class EngineController {
 			inputs.readFuelRacks(level);
 		else
 			inputs.readRackSignals(level);
+		brakes.read(level);
 		// The first tick finds everything where it was left, which is not a change anyone made
 		shaft.throttle(inputs.takeThrottleMoved() && ticks > 1);
 		if (ticks % RATING_INTERVAL == 1)
@@ -521,7 +525,8 @@ public final class EngineController {
 		// Anything turning the crank harder than the engine itself: another kinetic source, or a starter
 		double floor = 0;
 		int floorDirection = sim.direction();
-		if (primary.hasSource() && crankSpeed != 0 && drivenFromOutside()) {
+		brakes.checkDrive(crankSpeed);
+		if (primary.hasSource() && crankSpeed != 0 && (drivenFromOutside() || brakes.driven())) {
 			floor = EngineSimulation.rpmToOmega(Math.abs(crankSpeed) / speedScale());
 			floorDirection = (int) Math.signum(crankSpeed);
 		}
@@ -546,9 +551,10 @@ public final class EngineController {
 		sim.thermal()
 			.setCrankAssist(Math.min(1, coldAssistTicks / (double) COLD_ASSIST_FADE));
 
-		// An overstressed network has stopped everything on it, so nothing is drawing on the engine
+		// An overstressed network has stopped everything on it, so nothing is drawing on the engine. A brake's own load is
+		// not a draw: it is what the engine puts on the others
 		double load = crankSpeed == 0 || primary.isOverStressed() ? 0
-			: primary.networkStress() / Math.abs(crankSpeed) / torqueScale;
+			: Math.max(0, primary.networkStress() - brakes.stress()) / Math.abs(crankSpeed) / torqueScale;
 		smoothedLoad += (load - smoothedLoad) * 0.1;
 		double maxOmega = EngineSimulation.rpmToOmega(engineLimit());
 		sim.tickCranked(load, maxOmega, floor, floorDirection);
@@ -559,7 +565,8 @@ public final class EngineController {
 		inputs.serviceOil(level);
 		if (wearTick(level))
 			return;
-		cranking = floor > 0 && !sim.isSustaining();
+		// A braked engine that something else turns is not being cranked to start it
+		cranking = floor > 0 && !sim.isSustaining() && (activeStarter != null || !brakes.driven());
 		if (drawsBattery && cranking && activeStarter != null)
 			ignitionSupply.drawCranking();
 		inputs.readSensors(level);
@@ -574,6 +581,8 @@ public final class EngineController {
 
 		boolean sent = shaft.publish(ticks);
 		ratings.publishCapacity(torqueScale);
+		// After the capacity: what the network has to spare for a brake is what is left without this engine's
+		brakes.apply(level, torqueScale);
 		if (ticks % SYNC_INTERVAL == 0)
 			readouts.syncDiagnostics(level, torqueScale);
 		else if (sent && shaft.eager())

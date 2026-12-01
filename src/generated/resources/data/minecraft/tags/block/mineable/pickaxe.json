@@ -63,6 +63,8 @@
     "create_engines:transmission",
     "create_engines:light_crank_throw",
     "create_engines:heavy_crank_throw",
-    "create_engines:variable_governor"
+    "create_engines:variable_governor",
+    "create_engines:compression_brake",
+    "create_engines:exhaust_brake"
   ]
 }

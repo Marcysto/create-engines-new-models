@@ -19,6 +19,7 @@ data:data/create_engines/loot_table/blocks/cam_lobe.json	a0eca0540c90bd7c82c9b97
 data:data/create_engines/loot_table/blocks/camshaft.json	0a79f51aa0546d69eff349a3032bdd735119d717
 data:data/create_engines/loot_table/blocks/cast_flywheel.json	ccce2b517b9fb7756614fdd89c501bb95d8b8e55
 data:data/create_engines/loot_table/blocks/column_section.json	c739b559bfe6f3d98102dca1a31cd5ab9f35e9a3
+data:data/create_engines/loot_table/blocks/compression_brake.json	84f6bac8200239579c561e07ebc20d2a04cb306a
 data:data/create_engines/loot_table/blocks/condenser.json	27e7d6fb0a7eb139a7871a075d564752d3eef40a
 data:data/create_engines/loot_table/blocks/crank_throw.json	afbb397028cc69ded3b7e2aa067b455a83a5525b
 data:data/create_engines/loot_table/blocks/crankshaft.json	7113e84eaceec514032b21086eb941bf38ecdea0
@@ -43,6 +44,7 @@ data:data/create_engines/loot_table/blocks/engine_window_cased_cogwheel.json	d78
 data:data/create_engines/loot_table/blocks/engine_window_cased_large_cogwheel.json	5d1222d908dd07b28a812de01b051efa22354e5b
 data:data/create_engines/loot_table/blocks/engine_window_cased_shaft.json	46fbcf03e5c58f432e7d4b7fe09ee979655d0e1b
 data:data/create_engines/loot_table/blocks/engine_window_casing.json	bf745d0a101f8dd609036468b681808e924a73db
+data:data/create_engines/loot_table/blocks/exhaust_brake.json	ab31ed00e863c6d9a0635904c91e003524734f22
 data:data/create_engines/loot_table/blocks/exhaust_manifold.json	d18d2f821c6c674637f6dcfa793c3c846d84d3ef
 data:data/create_engines/loot_table/blocks/exhaust_outlet.json	c97cf6eafc27d6912fe43a51cc13751fc1e4a78c
 data:data/create_engines/loot_table/blocks/flare_stack.json	51ef82edad0f2b6fdbd0daa450a9d104eef04a63
@@ -83,6 +85,8 @@ data:data/create_engines/recipe/battery.json	ab6c5fa8ada875e62424f2d3e2fa1a19ecb
 data:data/create_engines/recipe/black_box.json	6717900f2417a4598709110a4198fd06a3b7dada
 data:data/create_engines/recipe/black_dye_from_soot.json	4ba80ea31d6b360979f7909261119b451f826fc9
 data:data/create_engines/recipe/blueprint.json	7a5d217ebe6610280931d52b074f411a8b18cfaf
+data:data/create_engines/recipe/brake_rocker.json	272497aa62316364cb133933ce52dd06d6fc3d8a
+data:data/create_engines/recipe/butterfly_valve.json	1b05eab470ef680309bf98d34ae3b9f01cdcc3b7
 data:data/create_engines/recipe/cam_lobe.json	e72c7abebe2e0936ba530ad40b407d4132b99919
 data:data/create_engines/recipe/camshaft.json	4940d592647424d85913bb57af49f7b22b29869d
 data:data/create_engines/recipe/cardboard_gasket.json	b4e48124b35db694684342fa3c1a49195bc020bf
@@ -97,6 +101,7 @@ data:data/create_engines/recipe/compacting/plant_oil_sunflowers.json	93e772ef030
 data:data/create_engines/recipe/compacting/sugar_mash_beetroot.json	1a6d8ad8f1f67c642c5a8e37b5fd9354ec812433
 data:data/create_engines/recipe/compacting/sugar_mash_cane.json	562e80900c6051d18cfb964749bccd7b30bda6ee
 data:data/create_engines/recipe/compacting/sugar_mash_potato.json	7c2a4b50347b50b16371f10b658ef06ce9aa2c09
+data:data/create_engines/recipe/compression_brake.json	ad08d8c6446c4aa4ec80421e16d3d12443392b66
 data:data/create_engines/recipe/condenser.json	04fa6f737060eb8dfd32290aa0404b615f62af91
 data:data/create_engines/recipe/connecting_rod.json	70877361c899d8110f3a79337af5a0c244e37954
 data:data/create_engines/recipe/copper_gasket.json	8012ae17221a43f7364f26375ada4cb7cb166954
@@ -111,6 +116,7 @@ data:data/create_engines/recipe/engine_casing.json	4bf77b6431038e430a96dd23a5730
 data:data/create_engines/recipe/engine_louvred_casing.json	710a9a6f844cfd5535814c61edb0ed3f822a125c
 data:data/create_engines/recipe/engine_riveted_casing.json	8cd5796595d8555c3b9d12b9fa46ebb6f51b0b47
 data:data/create_engines/recipe/engine_window_casing.json	3c4b463f314f845ca241159c30b73d0bd69132d2
+data:data/create_engines/recipe/exhaust_brake.json	0b95ebef916c27167a9efab1aa2d057f6d39fee9
 data:data/create_engines/recipe/exhaust_manifold.json	31cf412c551515f9485a094a8f2ad235933524af
 data:data/create_engines/recipe/exhaust_outlet.json	7a40e5a0d017e12aef4307f4a353336f835d757f
 data:data/create_engines/recipe/flare_stack.json	5894db84be718d0487925cca15e1eee21abc223f
@@ -280,6 +286,9 @@ nbt:BlueprintSchematic:palette
 nbt:BlueprintSchematic:pos
 nbt:BlueprintSchematic:size
 nbt:BlueprintSchematic:state
+nbt:BrakeReport:BrakeSignal
+nbt:BrakeReport:BrakeStrength
+nbt:BrakeReport:BrakeStress
 nbt:CamshaftBlockEntity:Actuated
 nbt:CamshaftBlockEntity:Locked
 nbt:CamshaftBlockEntity:Primary
@@ -303,6 +312,7 @@ nbt:ColumnPortBlockEntity:Rate
 nbt:ColumnPortBlockEntity:Size
 nbt:ColumnPortBlockEntity:Width
 nbt:ColumnPortBlockEntity:WrongCatalyst
+nbt:CompressionBrakeBlockEntity:BrakeCut
 nbt:CrankshaftBlockEntity:Angle
 nbt:CrankshaftBlockEntity:Condition
 nbt:CrankshaftBlockEntity:Dilution
@@ -407,6 +417,8 @@ nbt:EngineTooltip:Health
 nbt:EngineTooltip:Oil
 nbt:EngineTooltip:Rpm
 nbt:EngineTooltip:Status
+nbt:ExhaustBrakeBlockEntity:BrakeOnEngine
+nbt:ExhaustBrakeBlockEntity:BrakeRotors
 nbt:FramedBlueprintBlockEntity:Plan
 nbt:FramedBlueprintBlockEntity:Turn
 nbt:GovernorBlockEntity:Held
@@ -633,6 +645,7 @@ reg:block:cam_lobe
 reg:block:camshaft
 reg:block:cast_flywheel
 reg:block:column_section
+reg:block:compression_brake
 reg:block:condenser
 reg:block:crank_throw
 reg:block:crankshaft
@@ -648,6 +661,7 @@ reg:block:engine_casing
 reg:block:engine_louvred_casing
 reg:block:engine_riveted_casing
 reg:block:engine_window_casing
+reg:block:exhaust_brake
 reg:block:exhaust_manifold
 reg:block:exhaust_outlet
 reg:block:flare_stack
@@ -685,6 +699,7 @@ reg:blockEntity:black_box
 reg:blockEntity:camshaft
 reg:blockEntity:cast_flywheel
 reg:blockEntity:column_port
+reg:blockEntity:compression_brake
 reg:blockEntity:crankshaft
 reg:blockEntity:cylinder
 reg:blockEntity:cylinder_head
@@ -694,6 +709,7 @@ reg:blockEntity:dyno
 reg:blockEntity:engine_cased_cogwheel
 reg:blockEntity:engine_cased_large_cogwheel
 reg:blockEntity:engine_cased_shaft
+reg:blockEntity:exhaust_brake
 reg:blockEntity:framed_blueprint
 reg:blockEntity:governor
 reg:blockEntity:heat_exchanger
@@ -739,6 +755,8 @@ reg:fluid:used_oil
 reg:item:apex_seals
 reg:item:bank_builder
 reg:item:blueprint
+reg:item:brake_rocker
+reg:item:butterfly_valve
 reg:item:cardboard_gasket
 reg:item:connecting_rod
 reg:item:copper_gasket

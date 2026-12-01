@@ -1,6 +1,6 @@
 """The blocks that command an engine from outside: the Variable Governor and the brakes."""
 
-from models.core import BRASS, BRASS_CASING, IRON, IRON_BLOCK, RED, box, write, write_item
+from models.core import AXIS, AXIS_TOP, BRASS, BRASS_CASING, CASING, DARK, IRON, IRON_BLOCK, RED, box, shaft, write, write_item
 
 
 def variable_governor():
@@ -33,5 +33,48 @@ def variable_governor():
     write_item("variable_governor/item", "variable_governor/block")
 
 
+BRAKE_TEXTURES = {"iron": IRON, "dark": DARK, "brass": BRASS, "pin": IRON_BLOCK, "cap": RED, "bearing": CASING,
+                  "particle": IRON}
+
+
+def compression_brake():
+    """A camshaft's bearing frames with a rocker housing between them down one side, two rocker fingers reaching in to
+    the shaft, and the solenoid that works them standing out of the side with its red cap. Drawn along Y like the cam
+    lobe; the shaft itself is the renderer's, and is only part of the item."""
+    body = [
+        box((4.5, 1.5, 4.5), (11.5, 3.5, 11.5), "bearing"),
+        box((4.5, 12.5, 4.5), (11.5, 14.5, 11.5), "bearing"),
+        box((10, 3.5, 4.5), (13, 12.5, 11.5), "iron"),
+        box((8, 5, 6), (10, 6.5, 10), "pin"),
+        box((8, 9.5, 6), (10, 11, 10), "pin"),
+        box((13, 4.5, 5.5), (15, 11.5, 10.5), "brass"),
+        box((15, 6, 6.5), (15.5, 10, 9.5), "cap"),
+    ]
+    write("compression_brake/block", BRAKE_TEXTURES, body)
+    textures = dict(BRAKE_TEXTURES, axis=AXIS, end=AXIS_TOP)
+    write("compression_brake/item", textures, body + [shaft((6.5, 0, 6.5), (9.5, 16, 9.5))])
+    # The part it is made from: one rocker on its pin, with the foot that presses the valve
+    write("compression_brake/rocker_item", BRAKE_TEXTURES, [
+        box((2, 6, 6.5), (13, 9, 9.5), "iron"),
+        box((6, 5, 5), (9, 10, 11), "brass"),
+        box((7, 6.5, 4), (8, 8.5, 12), "pin"),
+        box((2, 3, 7), (4, 6, 9), "pin"),
+        box((11, 9, 7), (13, 11, 9), "cap"),
+    ])
+
+
+def exhaust_brake_items():
+    """The butterfly: a round plate, as chunky boxes, on a spindle with its lever."""
+    write("exhaust_brake/butterfly_item", BRAKE_TEXTURES, [
+        box((5, 3, 7.5), (11, 13, 8.5), "iron"),
+        box((3, 5, 7.5), (5, 11, 8.5), "iron"),
+        box((11, 5, 7.5), (13, 11, 8.5), "iron"),
+        box((7, 1, 7), (9, 15, 9), "pin"),
+        box((9, 13.5, 7.25), (14, 15, 8.75), "brass"),
+    ])
+
+
 def controls():
     variable_governor()
+    compression_brake()
+    exhaust_brake_items()

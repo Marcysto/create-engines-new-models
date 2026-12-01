@@ -2117,6 +2117,12 @@ for any input), GameTests (a braked engine stops sooner than an unbraked one; wi
 brake adds load; the fuel on means no braking; a Rotor Housing ignores it; save and reload; chunk unload), a
 `LegacyWorldGameTests` case showing a 2.0 world with a cam line runs the same, and `pitest`, since `engine/sim` changes.
 
+**Built 2026-12-01** on `2.6-stop-and-go` (how it works and the measured strengths: `docs/DESIGN.md`, Compression Brake
+and "How hard the brakes are"). It is the design above with these settled while building: the rest of the camshaft takes
+the fuel cut and the brake takes its own signal; recipes are two iron sheets and andesite alloy for the Brake Rocker, then
+the rocker over an andesite casing. **The strengths wait for the author.** Not seen or heard in game; its trailer shot is
+owed.
+
 ### Exhaust Brake: stopping and braking rotaries (author, 2026-11-30; planned)
 
 The author asked for a way to stop rotaries as well as brake them. Today the fuel cut works only through a camshaft line,
@@ -2133,6 +2139,11 @@ Nothing is built.
 - **Built like the rest of 2.x:** lang, goggle line, Ponder page, recipe, model with its outline, blueprint round trip and a
   place in the trailer. **Tests:** a signal stops a rotary and no signal reproduces today's run; braking rises with the signal;
   pistons are unaffected; save and reload; chunk unload; `pitest`.
+
+**Built 2026-12-01** on `2.6-stop-and-go` (`docs/DESIGN.md`, Exhaust Brake). Its recipe was settled while building: iron
+sheet, shaft, iron sheet for the Butterfly Valve, then the valve over an andesite casing; it cannot be encased, like a
+Throttle Body, and has no sound of its own. **The strength waits for the author.** Not seen in game; its trailer shot is
+owed.
 
 ### How Create can take a brake's load (read 2026-11-30; nothing run)
 

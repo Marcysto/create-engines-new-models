@@ -126,6 +126,8 @@ and valves yourself, pipe in air and fuel, and the engine you built fires in ord
 - **Dynamometer:** draws an engine's torque and power curves, and compares a new run with the last
 - **Governors and MAF sensors** for the late game, and a **Variable Governor** that takes redstone as a hand throttle
   between a low and a high idle you set
+- **Brakes:** a **Compression Brake** for pistons and an **Exhaust Brake** for rotaries, graded by redstone. They stop an
+  engine sooner and hold back a network that something else is turning
 - **Black Box:** a flight recorder that keeps ten minutes of speed, load and temperature and says why an engine stalled
 - **Engine temperature:** a cold engine drags until it warms through, and a cooled one breathes better. Water or coolant
   goes into the same sump
@@ -257,6 +259,16 @@ that changes how an existing engine behaves says so in its changelog. More on
   idle, at 15 the high idle, and between them in a straight line; under load it settles back on the speed asked. Beside
   other governors the lowest speed asked governs. Crafted from a lever, a Governor and a brass sheet; it has a Ponder page.
   The Governor works as before.
+- **New block, the Compression Brake:** a length of camshaft. With the camshaft's fuel cut (a signal of 15 on the rest of
+  the line), redstone on the brake opens the exhaust valves as each piston reaches the top of compression, 1 to 15 for how
+  hard. The engine stops sooner, with a bark from its exhaust that a Muffler quiets. While something else turns the crank
+  it takes stress from that network, rising with speed and never more than the network has to spare; an engine turning
+  only itself is never charged. Bigger, higher-compression and boosted engines brake harder. Rotors ignore it. Made from
+  a Brake Rocker (new item) and an andesite casing; it has a Ponder page.
+- **New block, the Exhaust Brake:** a butterfly valve piped into an exhaust, for rotaries. Any redstone signal cuts the
+  fuel of the rotors on that exhaust, and a higher one brakes them harder; it loads a driven network the same way.
+  Pistons on the same exhaust are left alone. Made from a Butterfly Valve (new item) and an andesite casing; it has a
+  Ponder page.
 - Fixed, with some other mods installed the Alternator made a little garbage every tick looking for the batteries beside it.
   It now keeps the ones it has found. How it charges is unchanged.
 - Tested, **Create: Electro Energetics 1.1.4**: its Converter takes Forge Energy from the Alternator and from a Battery into

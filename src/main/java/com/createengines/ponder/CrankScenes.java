@@ -362,7 +362,7 @@ public final class CrankScenes {
 			.showText(90)
 			.attachKeyFrame()
 			.colored(PonderPalette.RED)
-			.text("Shutting the engine down: put a redstone signal, such as a lever, on any block of the camshaft line.")
+			.text("Shutting the engine down: put a redstone signal, such as a lever, on any block of the camshaft line but a Compression Brake, whose signal is its own.")
 			.pointAt(util.vector()
 				.centerOf(lever))
 			.placeNearTarget();

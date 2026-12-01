@@ -14,13 +14,17 @@ bank_builder: grow_engine
 battery: electric_battery
 black_box: instruments_governor
 blueprint: later - a shot of a framed blueprint rebuilding an engine
+brake_rocker: skip - an ingredient of the Compression Brake
+butterfly_valve: skip - an ingredient of the Exhaust Brake
 cam_lobe: inline6_pass
 camshaft: inline6_pass
 cast_flywheel: first_rises
+compression_brake: later - a shot in the 2.6 trailer, which is composed afresh: a braked engine barking to a stop
 coolant: skip - fluid
 column_section: refinery_column
 condenser: refinery_column
 connecting_rod: skip - inside the cylinder
+exhaust_brake: later - a shot in the 2.6 trailer, which is composed afresh: a rotor stopped by its exhaust valve
 light_connecting_rod: rods_light_heavy
 heavy_connecting_rod: rods_light_heavy
 crank_throw: inline6_pass

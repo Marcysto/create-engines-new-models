@@ -47,6 +47,8 @@ public final class PartShapes {
 	public static final VoxelShape BLACK_BOX = union(PartBoxes.BLACK_BOX);
 	public static final VoxelShape GOVERNOR = union(PartBoxes.GOVERNOR);
 	public static final VoxelShape VARIABLE_GOVERNOR = union(PartBoxes.VARIABLE_GOVERNOR);
+	public static final VoxelShape[] COMPRESSION_BRAKE = axial(PartBoxes.COMPRESSION_BRAKE);
+	public static final VoxelShape EXHAUST_BRAKE_BODY = union(PartBoxes.EXHAUST_BRAKE);
 	public static final VoxelShape FLARE_STACK = union(PartBoxes.FLARE_STACK);
 	public static final VoxelShape[] STARTER = directional(PartBoxes.STARTER);
 	public static final VoxelShape[] AIR_INTAKE = directional(PartBoxes.AIR_INTAKE);

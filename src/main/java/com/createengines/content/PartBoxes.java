@@ -34,6 +34,17 @@ public final class PartBoxes {
 		{1, 0, 1, 15, 14, 15},
 		{5.8, 14, 6.8, 8.2, 16, 9.2}};
 
+	/** Compression Brake, drawn along Y: the two bearing frames and the housing between them, and the solenoid on its side. */
+	public static final double[][] COMPRESSION_BRAKE = {
+		{4.5, 1.5, 4.5, 13, 14.5, 11.5},
+		{13, 4.5, 5.5, 15.5, 11.5, 10.5}};
+
+	/** The Exhaust Brake's body on its pipe: the valve housing, the actuator on top and the spindle's end underneath. */
+	public static final double[][] EXHAUST_BRAKE = {
+		{4, 4, 4, 12, 12, 12},
+		{5.05, 12, 5.05, 10.95, 15.95, 10.95},
+		{7, 2.5, 7, 9, 4, 9}};
+
 	/** Flare stack: the base plate and the stack, which is much narrower. */
 	public static final double[][] FLARE_STACK = {
 		{3, 0, 3, 13, 2, 13},

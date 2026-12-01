@@ -15,9 +15,16 @@ import java.util.Arrays;
  * @param enclosure   share of the cylinders' sides clad in Engine Casing, 0 to 1: a clad engine is heard dulled
  * @param muffles     for each outlet, how much of its gas goes through a muffler, 0 to 1
  * @param rotary      the engine is rotor housings rather than cylinders
+ * @param brake       how hard a compression brake is on across the pistons, 0 to 1, which is heard as its bark
  */
 public record EngineSound(int[] outlets, float[] pipes, boolean compression, float precision, float enclosure,
-	float[] muffles, boolean rotary) {
+	float[] muffles, boolean rotary, float brake) {
+
+	/** A shape with no brake on. */
+	public EngineSound(int[] outlets, float[] pipes, boolean compression, float precision, float enclosure,
+		float[] muffles, boolean rotary) {
+		this(outlets, pipes, compression, precision, enclosure, muffles, rotary, 0);
+	}
 
 	/** A piston engine's shape. */
 	public EngineSound(int[] outlets, float[] pipes, boolean compression, float precision, float enclosure,
@@ -28,7 +35,14 @@ public record EngineSound(int[] outlets, float[] pipes, boolean compression, flo
 	/** The same shape, of rotor housings or not. */
 	public EngineSound asRotary(boolean rotors) {
 		return rotors == rotary ? this
-			: new EngineSound(outlets, pipes, compression, precision, enclosure, muffles, rotors);
+			: new EngineSound(outlets, pipes, compression, precision, enclosure, muffles, rotors, brake);
+	}
+
+	/** The same shape, braking this hard. */
+	public EngineSound braking(float strength) {
+		float held = finite(strength);
+		return held == brake ? this
+			: new EngineSound(outlets, pipes, compression, precision, enclosure, muffles, rotary, held);
 	}
 
 	/** A shape whose outlets say nothing about mufflers: the engine's share of them is heard on all alike. */
@@ -114,6 +128,7 @@ public record EngineSound(int[] outlets, float[] pipes, boolean compression, flo
 	public boolean sameAs(EngineSound other) {
 		return other != null && compression == other.compression && rotary == other.rotary
 			&& Math.abs(precision - other.precision) < 0.05f && Math.abs(enclosure - other.enclosure) < 0.05f
+			&& Math.abs(brake - other.brake) < 0.05f && brake == 0 == (other.brake == 0)
 			&& Arrays.equals(outlets, other.outlets) && samePipes(pipes, other.pipes) && samePipes(muffles, other.muffles);
 	}
 
@@ -128,7 +143,7 @@ public record EngineSound(int[] outlets, float[] pipes, boolean compression, flo
 
 	/** Whether there is anything to sync: a plain engine writes nothing new, so its summary is as it was. */
 	public boolean plain() {
-		return this == NONE || outlets.length == 0 && !compression && !rotary && enclosure == 0;
+		return this == NONE || outlets.length == 0 && !compression && !rotary && enclosure == 0 && brake == 0;
 	}
 
 	/** As the other {@code held}, with each outlet's muffling too. */

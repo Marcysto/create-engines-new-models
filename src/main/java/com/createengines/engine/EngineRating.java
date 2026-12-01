@@ -149,12 +149,17 @@ final class EngineRating {
 			: Dynamometer.ratedTorque(torqueCurve, rippleCurve, engine.sim.meanRpm()) * RATING_MARGIN * Torsion.stiffness(engine.flexLoss);
 	}
 
+	/** Whether the capacity was last held at nothing for a brake that something else was driving. */
+	private boolean wasBraking;
+
 	void publishCapacity(double torqueScale) {
-		double target = ratedTorque() * torqueScale;
+		boolean braking = engine.brakes.driven();
+		// A braking engine that something else turns gives the network nothing: it is a load on it
+		double target = braking ? 0 : ratedTorque() * torqueScale;
 		// A turning engine with no torque of its own (dry, stalled) still carries what its network asks of it, as a flywheel
 		// does: offering none while publishing a speed overstresses the line and stops it each time a drive lets go
-		if (target == 0 && !engine.sim.isStopped())
-			target = engine.primary.networkStress();
+		if (target == 0 && !braking && !engine.sim.isStopped())
+			target = engine.primary.networkStress() - engine.brakes.stress();
 		float current = engine.primary.publishedCapacity();
 		ticksSinceCapacity++;
 		boolean dropped = target == 0 && current != 0;
@@ -162,7 +167,10 @@ final class EngineRating {
 		// A change too small to be worth a network update is still published once things have been steady a while, so what
 		// the network offers never sits a few percent off what the dynamometer rates the engine at
 		boolean drifted = Math.abs(target - current) > 0.5 && ticksSinceCapacity >= SETTLE_INTERVAL;
-		if (dropped || significant && ticksSinceCapacity >= CAPACITY_INTERVAL || drifted) {
+		// The drive that took a brake's capacity to nothing has let go: the line must not wait to be carried again
+		boolean released = !braking && wasBraking && target > current;
+		wasBraking = braking;
+		if (dropped || released || significant && ticksSinceCapacity >= CAPACITY_INTERVAL || drifted) {
 			engine.primary.publishCapacity((float) target);
 			ticksSinceCapacity = 0;
 		}

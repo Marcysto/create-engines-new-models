@@ -53,6 +53,14 @@ public class CEPonderPlugin implements PonderPlugin {
 			.addStoryBoard("governor", DrivelineScenes::governor);
 		scenes.forComponents(com.createengines.registry.CEControlBlocks.VARIABLE_GOVERNOR)
 			.addStoryBoard("governor", ControlScenes::variableGovernor);
+		scenes.forComponents(com.createengines.registry.CEControlBlocks.COMPRESSION_BRAKE)
+			.addStoryBoard("governor", ControlScenes::compressionBrake);
+		helper.forComponents(com.createengines.CreateEngines.asResource("brake_rocker"))
+			.addStoryBoard("governor", ControlScenes::compressionBrake);
+		scenes.forComponents(com.createengines.registry.CEControlBlocks.EXHAUST_BRAKE)
+			.addStoryBoard("rotor", ControlScenes::exhaustBrake);
+		helper.forComponents(com.createengines.CreateEngines.asResource("butterfly_valve"))
+			.addStoryBoard("rotor", ControlScenes::exhaustBrake);
 		scenes.forComponents(CEItems.TIMING_TOOL)
 			.addStoryBoard("timing_tool", ToolScenes::timingTool);
 		scenes.forComponents(CEBlocks.PRECISION_CYLINDER, CEBlocks.PRECISION_CYLINDER_HEAD, CEItems.FORGED_PISTON,
