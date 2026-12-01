@@ -2004,7 +2004,8 @@ itself; it carries oxygen), so the Declined entry "new fuels" is not what it tou
 boils at about -89°C, so no basin makes it. Nothing is built; names are placeholders.
 - **The chain:** soot, bone meal and rotten flesh make a compost cake; fan washing leaches **nitre** from it; nitre and water
   make a nitre solution in a basin; the Refinery drives gas off the solution under heat; a new stage on its outlet condenses
-  the gas into the liquid. The gas is never a stored fluid. The stage needs its own name: the column already has a Condenser.
+  the gas into the liquid. The gas is never a stored fluid. The stage is called a condenser or a variation of it (the author, 2026-11-30); the column already has a Condenser, so the
+  new block is the **Nitrous Condenser**.
 - **Condensing is by compression** (rotation, costing stress), not ice, which the author finds too hard to renew.
 - **Pollution of the Realms:** a refinery may leak nitrous oxide **only when a pack defines that pollutant**; this mod adds
   none. Its built-in pollutants are carbon, sulfur and dust. It appears to take custom ones from config (untried).
