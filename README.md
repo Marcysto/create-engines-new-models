@@ -111,7 +111,7 @@ Minecraft 1.21.1 · NeoForge 21.1.219 or newer · Create 6.0.10 (build 257 or ne
   same build, and shows as a drafting sheet (the plan, the parts, the Maker's Plate figures). A Bank Builder with one in the
   other hand lays the engine out from the parts you carry, it exports as a Create schematic, it copies out as text and pastes
   in again (the server checks every block and dial), and a Framed Blueprint hangs it on a wall
-- Governors and MAF sensors for the late game
+- Governors and MAF sensors for the late game, and a Variable Governor that takes redstone as a hand throttle
 - **Wear and tear, opt-in** (`wear.wearMode`, off by default): pistons, connecting rods, head gaskets, spark plugs,
   turbochargers, apex seals and batteries wear with speed, heat, load, boost and lack of oil. A badly worn rod can be
   thrown, a gasket blown or a turbo failed, a dry piston seized, and a spark engine that knocks wears faster. A very hot

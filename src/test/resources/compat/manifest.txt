@@ -71,6 +71,7 @@ data:data/create_engines/loot_table/blocks/supercharger.json	6630755f1d9d68e4fcd
 data:data/create_engines/loot_table/blocks/throttle.json	e7a2fb093ffc311a228010c43c7ecc703014db3f
 data:data/create_engines/loot_table/blocks/transmission.json	ed74f9d95ae4903430c1c2bc17e6f9d20911655e
 data:data/create_engines/loot_table/blocks/turbocharger.json	3d764cd42c104547a72bad757bfa69de991b0802
+data:data/create_engines/loot_table/blocks/variable_governor.json	04b91e251dd1e46ecd5dd737fc1462cabe7b2d2c
 data:data/create_engines/loot_table/blocks/variable_supercharger.json	de4319833874cad7a1903bd2d06b524ab9909d5d
 data:data/create_engines/loot_table/blocks/variable_turbocharger.json	ba7ff302e818bf9744a82ae1b7ec829b09187bcb
 data:data/create_engines/recipe/air_filter.json	369e9d9dd3e101fbe789db2d0ecd145197e4d979
@@ -185,6 +186,7 @@ data:data/create_engines/recipe/throttle.json	3e7d878b761ce2f7db1f8f2df47ce9642a
 data:data/create_engines/recipe/timing_tool.json	9a38a6f273181e624966d20eb045c469d39efec6
 data:data/create_engines/recipe/transmission.json	70740f27dc53ed3dfb41e02b9aa224b494408515
 data:data/create_engines/recipe/turbocharger.json	a3afd0032c177ee755e99fc91d07ec6f06e6faca
+data:data/create_engines/recipe/variable_governor.json	915d8cbcff302239b5ff0100a8e4c812f80197c9
 data:data/create_engines/recipe/variable_supercharger.json	c6cb4cef88276cb23e7ad2d328b15891aaa97f8c
 data:data/create_engines/recipe/variable_turbocharger.json	f0c5c0e0e569cbdd3066f679f655fdbd4cf3e11a
 data:data/create_engines/tags/block/weight/flywheel.json
@@ -533,6 +535,7 @@ nbt:TurbochargerBlockEntity:ScrollValue
 nbt:TurbochargerBlockEntity:Status
 nbt:TurbochargerBlockEntity:Wear
 nbt:TurbochargerBlockEntity:WearFailed
+nbt:VariableGovernorBlockEntity:Command
 nbt:WearBatteryRotaryGameTests:ApexFailed
 nbt:WearBatteryRotaryGameTests:ApexWear
 nbt:WearBatteryRotaryGameTests:Charge
@@ -673,6 +676,7 @@ reg:block:supercharger
 reg:block:throttle
 reg:block:transmission
 reg:block:turbocharger
+reg:block:variable_governor
 reg:block:variable_supercharger
 reg:block:variable_turbocharger
 reg:blockEntity:alternator
@@ -706,6 +710,7 @@ reg:blockEntity:supercharger
 reg:blockEntity:throttle
 reg:blockEntity:transmission
 reg:blockEntity:turbocharger
+reg:blockEntity:variable_governor
 reg:displaySource:battery_charge
 reg:displaySource:engine_boost
 reg:displaySource:engine_fault

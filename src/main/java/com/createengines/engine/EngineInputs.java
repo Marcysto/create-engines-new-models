@@ -331,7 +331,7 @@ final class EngineInputs {
 		for (BlockPos pos : engine.layout.governors())
 			if (LoadedBlocks.blockEntity(level, pos) instanceof GovernorBlockEntity be) {
 				target = Math.min(target, be.governedSpeed());
-				setting = Math.min(setting, be.target());
+				setting = Math.min(setting, be.speedWithoutRedstone());
 				saved = Math.max(saved, be.savedPosition());
 			}
 		boolean fitted = target < Double.MAX_VALUE;

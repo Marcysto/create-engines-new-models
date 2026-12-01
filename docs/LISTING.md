@@ -124,7 +124,8 @@ and valves yourself, pipe in air and fuel, and the engine you built fires in ord
 - **Flywheels that matter:** a rough engine is rated for less, and rotating mass smooths it out
 - **A 13-gear transmission** with an Auto mode that shifts to suit the engine
 - **Dynamometer:** draws an engine's torque and power curves, and compares a new run with the last
-- **Governors and MAF sensors** for the late game
+- **Governors and MAF sensors** for the late game, and a **Variable Governor** that takes redstone as a hand throttle
+  between a low and a high idle you set
 - **Black Box:** a flight recorder that keeps ten minutes of speed, load and temperature and says why an engine stalled
 - **Engine temperature:** a cold engine drags until it warms through, and a cooled one breathes better. Water or coolant
   goes into the same sump
@@ -251,6 +252,11 @@ that changes how an existing engine behaves says so in its changelog. More on
 
 2.6 "Stop and Go". In progress.
 
+- **New block, the Variable Governor:** a Governor that redstone works as a hand throttle. It has two value panels, Low
+  Idle and High Idle (60 and 160 RPM as placed, any speed the Governor's panel takes). With no signal it holds the low
+  idle, at 15 the high idle, and between them in a straight line; under load it settles back on the speed asked. Beside
+  other governors the lowest speed asked governs. Crafted from a lever, a Governor and a brass sheet; it has a Ponder page.
+  The Governor works as before.
 - Fixed, with some other mods installed the Alternator made a little garbage every tick looking for the batteries beside it.
   It now keeps the ones it has found. How it charges is unchanged.
 - Tested, **Create: Electro Energetics 1.1.4**: its Converter takes Forge Energy from the Alternator and from a Battery into

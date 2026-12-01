@@ -2190,6 +2190,11 @@ out and hold speed as the Governor does).
 **The author, 2026-11-30:** the block is wanted, and its dials **must scale with Create's maximum RPM and the RPM scaling as
 the Governor's does**. The name, recipe, default range and droop are still open.
 
+**Built 2026-12-01** on `2.6-stop-and-go`, with the name, recipe and defaults the author chose on 2026-11-30 (how it
+works and what was measured: `docs/DESIGN.md`, Variable Governor). **The ramp against stalls was measured and not added:** it
+changed nothing, since the stalls at 40 and 20 RPM come from engines that cannot hold those speeds under load at all. Not seen
+in game; its trailer shot is owed.
+
 ### Throttle response: how soon it kicks in (author, 2026-11-30; planned)
 
 The author's report: turning rev response up changes how fast the engine climbs, not how soon the throttle takes hold. The

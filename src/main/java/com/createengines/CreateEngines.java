@@ -51,6 +51,7 @@ public class CreateEngines {
 		CEDisplaySources.register();
 		CEBlocks.register();
 		com.createengines.registry.CECrankBlocks.register();
+		com.createengines.registry.CEControlBlocks.register();
 		CEItems.register();
 		CEFluids.register();
 		CEBlockEntities.register();

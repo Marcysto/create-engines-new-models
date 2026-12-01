@@ -8,6 +8,7 @@
 		"create_engines:throttle",
 		"create_engines:maf_sensor",
 		"create_engines:governor",
+		"create_engines:variable_governor",
 		"create_engines:rain_cap"
 	]
 }

@@ -114,6 +114,7 @@ class HitboxFitTest {
 	void flatShapesFitTheirModels() throws IOException {
 		fit("black_box", PartBoxes.BLACK_BOX, "black_box/block");
 		fit("governor", PartBoxes.GOVERNOR, "governor/block");
+		fit("variable governor", PartBoxes.VARIABLE_GOVERNOR, "variable_governor/block");
 		fit("flare_stack", PartBoxes.FLARE_STACK, "flare_stack/block", "flare_stack/lit");
 		fit("alternator", PartBoxes.ALTERNATOR, List.of(SHAFT), "alternator/block");
 	}
@@ -195,7 +196,7 @@ class HitboxFitTest {
 
 	@Test
 	void everyShapeStaysInsideItsBlock() {
-		double[][][] all = {PartBoxes.ALTERNATOR, PartBoxes.BLACK_BOX, PartBoxes.GOVERNOR, PartBoxes.FLARE_STACK,
+		double[][][] all = {PartBoxes.ALTERNATOR, PartBoxes.BLACK_BOX, PartBoxes.GOVERNOR, PartBoxes.VARIABLE_GOVERNOR, PartBoxes.FLARE_STACK,
 			PartBoxes.STARTER, PartBoxes.AIR_INTAKE, PartBoxes.EXHAUST_OUTLET, PartBoxes.TURBOCHARGER,
 			PartBoxes.CAM_LOBE, PartBoxes.CRANK_THROW, PartBoxes.THROTTLE_BODY, PartBoxes.MAF_BODY,
 			PartBoxes.EXCHANGER_BODY, PartBoxes.VARIABLE_TURBOCHARGER, PartBoxes.SUPERCHARGER,

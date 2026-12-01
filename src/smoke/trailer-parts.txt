@@ -95,6 +95,7 @@ timing_tool: skip - a tool; every engine in the trailer is timed with it
 transmission: factory_gearbox
 turbocharger: inline6_turbo
 used_oil: skip - fluid
+variable_governor: later - a shot in the 2.6 trailer, which is composed afresh: the speed following a lever
 variable_supercharger: blown_i6_blower
 variable_turbocharger: tuning_vgt
 cardboard_gasket: wear_parts
