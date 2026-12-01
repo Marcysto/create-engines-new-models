@@ -1322,6 +1322,7 @@ were settled (in git history, with every measurement). Times below are from the 
   flickers faster). It changes when machines follow the engine. Recommended: a server option, off in 2.x and on in 3.0, that
   widens the 4% deadband to about 10% on networks of more than about 100 members (`KineticNetwork.getSize`), with start, stop
   and reverse still immediate. Estimated, not measured: about 6 publishes while starting instead of 15, 2 warming instead of 4.
+  **Dropped by the author on 2026-11-30:** it would slow the throttle.
 - **Engine glow on a starved engine, the author's call.** It flips up to 9 times in 20 s. The server pays little (3 to 5 µs a
   flip) and the clients' rebuilds are unmeasured. Keeping a head lit a few syncs after it last fired changes when an observer
   on it pulses.
@@ -1970,9 +1971,12 @@ a **Create: Electro Energetics test row**, and the same day a **Create: Atmosphe
 These settle points the sections below still list as open.
 
 - **Variable Governor:** that is its name; the default range is 60 to 160 RPM (not measured); no droop, it holds the set
-  speed. **The recipe is still open:** not a Governor and a precision mechanism, since not everything needs one.
-- **Compression brake recipe:** a **Brake Rocker** is made first, then the block with a casing. **How it is upgraded is still
-  open** (proposed and not accepted: parts fitted in place, base brake, stronger release valves, turbo-assist kit).
+  speed. **Recipe:** a Governor, a lever and a brass sheet (not a precision mechanism, since not everything needs one).
+- **Compression brake recipe:** a **Brake Rocker** is made first, then the block with a casing. **No upgrade items for the
+  brakes**, in place of the tiers or fitted parts mentioned below: one brake, which starts fairly strong. The compression
+  brake gets stronger with the engine (size, compression, boost).
+- **Speed publishing:** the server option that would publish large networks less often is **dropped**, since it would slow
+  the throttle.
 - **Exhaust Brake:** a **butterfly valve** (iron sheets and a shaft) is made first, then the block with a casing. On an
   exhaust that serves rotors and pistons it acts only on the rotors.
 - **Nitrous:** one Vaporiser, liquid input only, switched by redstone; a goggle line and a Ponder page explain the fluid,
