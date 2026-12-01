@@ -30,6 +30,14 @@ createdieselgenerators.engine-diesel | Its Diesel Engine runs on this mod's dies
 createdieselgenerators.engine-gasoline | Its Diesel Engine runs on this mod's gasoline
 createdieselgenerators.engine-ethanol | Its Diesel Engine runs on this mod's ethanol
 createdieselgenerators.engine-plant-oil | Its Diesel Engine runs on this mod's plant oil
+createdieselgenerators.modular-diesel | Its Modular Diesel Engine runs on this mod's diesel
+createdieselgenerators.modular-gasoline | Its Modular Diesel Engine runs on this mod's gasoline
+createdieselgenerators.modular-ethanol | Its Modular Diesel Engine runs on this mod's ethanol
+createdieselgenerators.modular-plant-oil | Its Modular Diesel Engine runs on this mod's plant oil
+createdieselgenerators.huge-diesel | Its Huge Diesel Engine runs on this mod's diesel
+createdieselgenerators.huge-gasoline | Its Huge Diesel Engine runs on this mod's gasoline
+createdieselgenerators.huge-ethanol | Its Huge Diesel Engine runs on this mod's ethanol
+createdieselgenerators.huge-plant-oil | Its Huge Diesel Engine runs on this mod's plant oil
 createdieselgenerators.recipes | None of its recipes takes what one of this mod's takes
 createdieselgenerators.our-recipes | All of this mod's recipes load beside it
 
@@ -40,6 +48,17 @@ tfmg.runs-gasoline | A spark engine runs on its gasoline
 tfmg.runs-kerosene | A spark engine runs on its kerosene
 tfmg.runs-naphtha | A spark engine runs on its naphtha
 tfmg.takes-ours | This mod's diesel, gasoline and kerosene are in the fuel tags its engines burn
+tfmg.large-diesel | Its large engine runs on this mod's diesel
+tfmg.large-kerosene | Its large engine runs on this mod's kerosene
+tfmg.simple-large-diesel | Its simple large engine runs on this mod's diesel
+tfmg.simple-large-kerosene | Its simple large engine runs on this mod's kerosene
+tfmg.regular-gasoline | Its engine of cylinders runs on this mod's gasoline
+tfmg.regular-diesel | Its engine of cylinders runs on this mod's diesel
+tfmg.regular-kerosene | Its engine of cylinders runs on this mod's kerosene
+tfmg.radial-gasoline | Its radial engine runs on this mod's gasoline
+tfmg.radial-diesel | Its radial engine runs on this mod's diesel
+tfmg.radial-kerosene | Its radial engine runs on this mod's kerosene
+tfmg.turbine-kerosene | Its turbine engine runs on this mod's kerosene
 tfmg.lubricant | Its lubrication oil oils an engine
 tfmg.coolant | Its cooling fluid cools an engine
 tfmg.power | Its accumulator takes the Forge Energy an Alternator makes

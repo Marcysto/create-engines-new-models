@@ -50,6 +50,14 @@ No known gap.
 | ✅ | Its Diesel Engine runs on this mod's gasoline |  |
 | ✅ | Its Diesel Engine runs on this mod's ethanol |  |
 | ✅ | Its Diesel Engine runs on this mod's plant oil |  |
+| ✅ | Its Modular Diesel Engine runs on this mod's diesel |  |
+| ✅ | Its Modular Diesel Engine runs on this mod's gasoline |  |
+| ✅ | Its Modular Diesel Engine runs on this mod's ethanol |  |
+| ✅ | Its Modular Diesel Engine runs on this mod's plant oil |  |
+| ✅ | Its Huge Diesel Engine runs on this mod's diesel |  |
+| ✅ | Its Huge Diesel Engine runs on this mod's gasoline |  |
+| ✅ | Its Huge Diesel Engine runs on this mod's ethanol |  |
+| ✅ | Its Huge Diesel Engine runs on this mod's plant oil |  |
 | ✅ | None of its recipes takes what one of this mod's takes |  |
 | ✅ | All of this mod's recipes load beside it |  |
 
@@ -65,6 +73,17 @@ No known gap.
 | ✅ | A spark engine runs on its kerosene |  |
 | ✅ | A spark engine runs on its naphtha |  |
 | ✅ | This mod's diesel, gasoline and kerosene are in the fuel tags its engines burn |  |
+| ✅ | Its large engine runs on this mod's diesel |  |
+| ✅ | Its large engine runs on this mod's kerosene |  |
+| ✅ | Its simple large engine runs on this mod's diesel |  |
+| ✅ | Its simple large engine runs on this mod's kerosene |  |
+| ✅ | Its engine of cylinders runs on this mod's gasoline |  |
+| ✅ | Its engine of cylinders runs on this mod's diesel |  |
+| ✅ | Its engine of cylinders runs on this mod's kerosene |  |
+| ✅ | Its radial engine runs on this mod's gasoline |  |
+| ✅ | Its radial engine runs on this mod's diesel |  |
+| ✅ | Its radial engine runs on this mod's kerosene |  |
+| ✅ | Its turbine engine runs on this mod's kerosene |  |
 | ✅ | Its lubrication oil oils an engine |  |
 | ✅ | Its cooling fluid cools an engine |  |
 | ✅ | Its accumulator takes the Forge Energy an Alternator makes |  |
