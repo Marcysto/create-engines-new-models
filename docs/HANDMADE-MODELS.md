@@ -177,6 +177,58 @@ them arrives without the others. In its description, say:
 
 The author reviews it there and decides on the exceptions. Merging it is the approval.
 
+## When the repository moves on and your files conflict
+
+The mod keeps changing while you draw, so Git may report a conflict in a file you replaced. Models and pictures cannot
+usefully be merged line by line: **keep your whole file, then redo by hand anything important from the new one.**
+
+Commit your own work first. The commands below work in PowerShell and in a macOS or Linux terminal, on your branch.
+
+1. Fetch the latest version. The first line is needed only once (if it says `upstream` already exists, carry on):
+
+   ```
+   git remote add upstream https://github.com/R-unic/create-engines.git
+   git fetch upstream
+   ```
+
+2. Start the merge without finishing it:
+
+   ```
+   git merge --no-commit --no-ff upstream/master
+   ```
+
+3. See what changed upstream in each file you replaced, whether or not Git reported a conflict in it. Git can quietly mix
+   two versions of a model into a broken one.
+
+   ```
+   git diff HEAD...upstream/master -- src/main/resources/assets/create_engines/models/block/cylinder/piston.json
+   ```
+
+   No output means upstream did not touch it. For a picture, Git only says that it differs.
+
+4. Keep your version of each such file (this also marks its conflict as solved):
+
+   ```
+   git checkout HEAD -- src/main/resources/assets/create_engines/models/block/cylinder/piston.json
+   ```
+
+5. If `tools/handmade.txt` conflicts, open it, keep the lines from **both** sides, delete the lines starting with
+   `<<<<<<<`, `=======` and `>>>>>>>`, then run `git add tools/handmade.txt`.
+6. If step 3 showed changes, such as a new texture name, piece or size, make the same change to your model. To open the
+   new version for reference, find the file on GitHub.
+7. Run `git status`. If files you did not draw are still listed as conflicting, take the repository's version with
+   `git checkout upstream/master -- <path>`, unless you changed them on purpose.
+8. [Run the tests and look in the game](#replacing-a-model-step-by-step), then finish and send it:
+
+   ```
+   git add src/main/resources/assets/create_engines tools/handmade.txt
+   git commit --no-edit
+   git push
+   ```
+
+If it goes wrong before the commit, `git merge --abort` puts everything back as it was after your last commit. If a file
+you replaced was moved or deleted upstream, say so in your pull request.
+
 ## For script writers
 
 A new script that writes a model or texture calls `may_write(path)` from `tools/handmade.py` before it does, and is added
