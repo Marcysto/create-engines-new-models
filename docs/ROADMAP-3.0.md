@@ -38,8 +38,8 @@ question, not an obstacle ([CLAUDE.md](../CLAUDE.md)).
 | 2.3 | Wear and Tear | **The opt-in wear mode and nothing else** (author, 2026-11-24): pistons, rods, gaskets (stock and three tiers), rotary apex seals and batteries wear, precision parts wear slower, a rod can be thrown (a flag, a misfire, a broken head, with spectacle) and a gasket can blow, light wear is repaired by an automatable, durable Service Kit and the rest by replacing the part, worn parts keep their wear as items, and the Black Box and Display Link report each part and a total; off by default, nothing runs with it off, and gaskets and seals are not required with it off | Medium to large |
 | 2.4 | Running Hot | **Temperature in degrees, overheating you can reach** (a soft power loss in both modes, an exception the author approved on 2026-11-25), heat that follows work, **the Radiator** (closed loop, sheds more with a fan or on a moving contraption), and **the wear overhaul, part 2** (heat drives wear and failures, rod wear from load, plug and turbo wear wired, gasket recipes) (author, 2026-11-25), **a full sound rework** (each engine's note built from its banks, exhausts, cylinder size, cam and fuel instead of one shared firing sound; client-side only, and bearable with many engines running in a build) (author, 2026-11-25), and **splitting the giant source files**, with no behaviour change (author, 2026-11-26) | Large |
 | 2.5 | Open Garage (was 2.4 until 2026-11-25) | Reach: a new API minor (**fuel supply, a shared combustion model and animation for addon engines**, author, 2026-11-26), energy and probe mods, the next Create, a second example addon; **Create: Petrochem and Create: Pocket Sized support** (author, 2026-11-27; planned); **piston rings**, **polluted intake air**, **high- and low-compression piston variants**, **rotor variants (a precision rotor among them) with an exhaust niche**, (author, 2026-11-23), a **W layout for the Bank Builder** (author, 2026-11-24), **light, standard and heavy-duty crank types** (author, 2026-11-27; proposed), then **look, sound and performance** only where the 2.0.x pass found something (all of it was 2.3 until the author moved it, 2026-11-24; its sound went to 2.4's sound rework, 2026-11-25); **displacement noise in the engine note** (author, 2026-11-27; a first version is in); **a texture rework, with some new models, so the mod looks like part of Create** (author, 2026-11-25, from player complaints; moved from 2.4 on 2026-11-26); **Doppler on moving engines** and **a very subtle close-range rumble** (author, 2026-11-29; built, not heard or seen in game) | Medium to large |
-| 2.6 | Stop and Go (working title) | **Nitrous oxide**: a liquid, a vaporiser and a gas in the intake manifolds (author, 2026-11-23; moved from 2.5 on 2026-11-28); a **compression brake** that lets an engine hold a network back, and **intake air from the biome** as an option, off by default (author, 2026-11-29); a **Create: Power Grid test row** (author, 2026-11-29); **engines in the dry hulls of Create: Atmospherics** (author, 2026-11-29) (biome air, Power Grid and the dry hulls moved to 2.5.1 and built, author, 2026-11-30); **the baseline translations** (author, 2026-11-29); a **Variable Governor** that redstone moves between a low and a high idle (author, 2026-11-30); **a throttle that takes hold sooner** (author, 2026-11-30); an **Exhaust Brake** that stops and brakes rotaries (author, 2026-11-30); a **Create: Electro Energetics test row** and a **Create: Atmospherics test row** (author, 2026-11-30); nothing else built | Medium to large |
-| 2.7 | Many Tongues (working title) | **A translation harness** that translates all new and changed text by machine (author, 2026-11-29; placed here rather than in 3.0 by choice, as the author left it open); nothing built | Small to medium |
+| 2.6 | Stop and Go (working title) | A **compression brake** that lets an engine hold a network back, and **intake air from the biome** as an option, off by default (author, 2026-11-29); a **Create: Power Grid test row** (author, 2026-11-29); **engines in the dry hulls of Create: Atmospherics** (author, 2026-11-29) (biome air, Power Grid and the dry hulls moved to 2.5.1 and built, author, 2026-11-30); **the baseline translations** (author, 2026-11-29); a **Variable Governor** that redstone moves between a low and a high idle (author, 2026-11-30); **a throttle that takes hold sooner** (author, 2026-11-30); an **Exhaust Brake** that stops and brakes rotaries (author, 2026-11-30); a **Create: Electro Energetics test row** and a **Create: Atmospherics test row** (author, 2026-11-30); nothing else built | Medium to large |
+| 2.7 | Many Tongues (working title) | **A translation harness** that translates all new and changed text by machine (author, 2026-11-29; placed here rather than in 3.0 by choice, as the author left it open); **nitrous oxide**: a liquid, a vaporiser and a gas in the intake manifolds (author, 2026-11-23; moved from 2.6 on 2026-12-01); nothing built | Medium to large |
 | 3.0 | Clean Slate | The second breaking cleanup: drop 1.x migrations, regenerate baselines, API 2.0 | Large |
 
 **Shipped so far (tags):** 2.0.0 (2026-11-21), 2.0.1 and 2.0.2 (2026-11-22), 2.1.0 (2026-11-23), 2.2.0 (2026-11-24), 2.3.0 (2026-11-25) and 2.4.0 (2026-11-27). 2.5 is in progress and
@@ -261,7 +261,7 @@ running engine on the rain cap schematic, so no new schematic); the client audit
 **Proposed 2026-11-22, in 2.1 because it is the release with player-facing features; the items are the author's pick from a longer list, the details are not yet decided.** This is not new
 fuels: the Declined list stands, and so does the author's 2026-11-21 answer (no more fuels beyond methanol, no gases, nitrous,
 heavy fuel oil, turbine or two-stroke), **except that the author reversed "no gases, nitrous" on 2026-11-23**: nitrous oxide is
-now proposed in 2.6 (see "Nitrous oxide" there). It gives the seven fuels that exist (plant oil, diesel, gasoline, ethanol, biodiesel,
+now proposed in 2.7 (see "Nitrous oxide" there). It gives the seven fuels that exist (plant oil, diesel, gasoline, ethanol, biodiesel,
 kerosene, methanol) a clearer reason to be picked, the way 1.x gave ethanol its boost niche. The ethanol distillery, which was
 also on the list, is not included here.
 
@@ -1391,7 +1391,7 @@ the plan below. Much of it has not been seen or heard in game: the notes in each
   [COMPAT.md](COMPAT.md)).
 - Balanced crank types.
 
-**Not part of 2.5 any more:** the W layout (and the X) shipped in v2.4.0; nitrous is 2.6.
+**Not part of 2.5 any more:** the W layout (and the X) shipped in v2.4.0; nitrous went to 2.6, then to 2.7 (2026-12-01).
 
 **Open before a release:** the v2.5.0 record is not started and the version is still the last release's. The author has not
 approved the first-pass figures named in the sections below, and the Exceptions they note are owed to that record.
@@ -1960,7 +1960,7 @@ output stud, and its outline loses the lugs with them.
 
 ## 2.6 Stop and Go (working title, author, 2026-11-30; first placed as "Nitrous", 2026-11-28)
 
-The author moved nitrous oxide here from 2.5 on 2026-11-28. On 2026-11-29 the author picked two more ideas from a list of new
+The author moved nitrous oxide here from 2.5 on 2026-11-28, and on to 2.7 on 2026-12-01. On 2026-11-29 the author picked two more ideas from a list of new
 ones, and they are placed here: the **compression brake** and **intake air from the biome**. Two others from the same list are
 written down without a place (see "Written down, not placed" after this release). The same day the author also placed a
 **Create: Power Grid test row** here, and a compatibility report about **Create: Atmospherics**. On 2026-11-30 the author added
@@ -1979,102 +1979,8 @@ These settle points the sections below still list as open.
   the throttle.
 - **Exhaust Brake:** a **butterfly valve** (iron sheets and a shaft) is made first, then the block with a casing. On an
   exhaust that serves rotors and pistons it acts only on the rotors.
-- **Nitrous:** one Vaporiser, liquid input only, switched by redstone; a goggle line and a Ponder page explain the fluid,
-  with no tank readout of its own.
 - **Test rows:** Electro Energetics and Atmospherics **join `compatMatrix` for 2.6** and are supported in that release. The
   Atmospherics row has to be green first; no check is loosened to get there.
-
-### Nitrous oxide: a liquid, a vaporiser and a gas in the intake (author, 2026-11-23; proposed)
-
-**Requested by the author on 2026-11-23 and placed in 2.3 with the piston variants, which it depends on for its trade-off (the variants are built in 2.5). Nothing is built; this is a first design.**
-It **reverses the 2026-11-21 answer** quoted under "Fuel character" ("no gases, nitrous"), by the author's own say-so. It is not a fuel (nothing in it burns by
-itself; it carries oxygen), so the Declined entry "new fuels" is not what it touches. It is the first fluid the mod invents that is not a fuel, and the first gas
-(see the open questions). It is the end-game power item the "high and low compression" list was missing: a short, strong, supplied burst of power instead of a longer chain.
-
-- **Liquid nitrous oxide** is a Create fluid with a bucket, stored in any tank or fluid pipe as the fuels are. Where it comes from is still to settle (see below). It
-  does nothing alone: spilled or stored, it is inert and never burns, so it adds no fire and no new way to lose a build.
-- **Frost on the tank** (author, 2026-11-23; proposed). A tank holding liquid nitrous oxide grows a layer of frost, and the Vaporiser frosts over while it is
-  boiling liquid off, so cold reads at a glance. It is **cosmetic only**: no rating, no gameplay effect, and nothing saved (the look is derived from what the tank holds,
-  so a world without the mod loses nothing). **How it is built is the open part,** because the tank is Create's block, not ours: the likeliest route is a client-side
-  overlay drawn over a Create fluid tank whose fluid is nitrous (a render hook that reads the tank, with no mixin into Create and no change to its data), and a plain
-  frost texture state on our own Vaporiser. **Decided by the author on 2026-11-23:** frost **builds up over a few seconds** (and melts back the same way when the tank is
-  emptied), with **frost particles** and a **very subtle crackle**. It **must work with Flywheel and Sodium at the bare minimum** (the plain and contraption paths
-  are wanted too, and a path that cannot draw it falls back to nothing and is listed, never left broken). Still to settle: the exact build-up time, the particle
-  look, how quiet the crackle is (heard by the author and tuned by ear, on the sound-thread rules that fixed the 1.2.0 out-of-memory bug: capped voices, nothing
-  out of earshot), and that none of it costs frames on a large tank bank (a cap, with a client profile before any claim). Tests: the overlay appears only for nitrous,
-  never for another fluid, and a tank without the mod's fluid draws exactly as before; the build-up is a pure function of time and contents (unit tested, bounded,
-  never non-finite); the client audit and the compatibility matrix rows for Flywheel and Sodium stay green with frost on screen; a soak test of the crackle.
-- **The Nitrous Vaporiser** is a new block that takes liquid nitrous oxide on a fluid face and turns it into a gas that flows through the **intake manifolds**
-  it is attached to. It sits on an intake network the way the intercooler does: a new inline part, found by `EngineScanner` beside `network.intercoolers()`, which
-  gives an `EngineLayout.Inline` and a pure `engine/sim` class (`Nitrous`) for the numbers. The gas is a flow and not a stored quantity: while the vaporiser is
-  enabled and has liquid, every cylinder downstream of it on that network breathes nitrous, and a manifold holds nothing (it still never ticks). A redstone signal
-  switches it (the one control, as the governor's setpoint is), and it draws liquid only while a cylinder downstream is firing.
-- **What the gas does** (a first reading, to be measured): more oxygen per intake stroke lets a cylinder burn more fuel per cycle, so power rises by a factor
-  while the injector feeds enough fuel to use it (a lean engine gains little, which keeps it a fuel-system decision). The liquid boiling off also cools the charge,
-  the way ethanol's charge cooling and the intercooler already do. Nitrous therefore stacks with boost, and must read the same pre-ignition model the piston variants use:
-  **high compression plus nitrous is the aggressive build; low compression is where it is safest.** This is the link to the piston variants.
-- **No new punishment (rule 4).** Nitrous only helps. The cost is the liquid it uses up, and the pre-ignition margin it takes from the engine, which is the model
-  that already exists (`Combustion` loses a share of the burn, never the engine). Nothing here can break a part; if the opt-in wear mode is on, extra cylinder
-  pressure wears the gaskets faster, and with it off nothing wears.
-- **Existing builds are untouched (rule 1).** A cylinder with no vaporiser upstream breathes as it does today. `compat/behaviour.txt` and `compat/trajectories.txt`
-  are not touched; new entries are appended for the vaporiser only.
-
-**Decided by the author on 2026-11-30: distillation, in place of the basin recipe in point 1 below.** Liquid nitrous oxide
-boils at about -89°C, so no basin makes it. Nothing is built; names are placeholders.
-- **The chain:** soot, bone meal and rotten flesh make a compost cake; fan washing leaches **nitre** from it; nitre and water
-  make a nitre solution in a basin; the Refinery drives gas off the solution under heat; a new stage on its outlet condenses
-  the gas into the liquid. The gas is never a stored fluid. The stage is called a condenser or a variation of it (the author, 2026-11-30); the column already has a Condenser, so the
-  new block is the **Compression Condenser**, without "Nitrous" in its name, since it may condense other things later.
-- **The liquid's look:** nitrous must not look like just another fluid; it is to be designed (the author, 2026-11-30). The author
-  chose **boiling cold**: a clear, pale liquid with a restless surface, small rising bubbles and white vapour that spills over
-  and sinks. How it can be shown is below.
-- **Condensing is by compression** (rotation, costing stress), not ice, which the author finds too hard to renew.
-- **Pollution of the Realms:** a refinery may leak nitrous oxide **only when a pack defines that pollutant**; this mod adds
-  none. Its built-in pollutants are carbon, sulfur and dust. It appears to take custom ones from config (untried).
-- **Flare stacks emit nothing** (proposed and dropped the same day: a stack is optional, so emissions would only count against
-  fitting one).
-- **To check:** that a refining recipe can have an output that exists only once condensed. Inputs, yields, stress and cost
-  are not settled.
-
-**How boiling cold can be shown** (read on 2026-11-30 from Create 6.0.10's classes and `CEFluids`; nothing was run or drawn).
-- **In the liquid itself, with no hooks.** Create's tank, basin, spout and pipe renderers draw a fluid from its still or
-  flowing sprite and its tint, and so does the glass pipe's Flywheel visual. Nitrous gets animated sprites of its own (the
-  mod's other fluids share two greyscale ones, tinted) and a pale tint: the restless surface and rising bubbles are painted
-  into the frames. The bucket takes the same fluid.
-- **Limits of that.** The surface stays a flat face, so its motion is only in the picture. One still sprite covers the tank's
-  top and sides, so bubbles must read on both. A tank shows its contents only through its windows, and a pipe only if it is
-  glass. How see-through a pale tint looks in each place is unchecked.
-- **Vapour is not part of drawing a fluid.** It is our own client particles, white and falling: over an open basin, at an
-  open pipe end (Create already splashes fluid particles there; ours would be added beside them) and over a spilled source.
-- **A closed tank has no edge to spill over.** Vapour and frost there are drawn on the outside, and the tank is Create's
-  block, so we need our own client pass that finds tanks holding nitrous (as the frost bullet above says). No mixin. It must
-  be capped, with a client profile on a large tank bank.
-- **Our own blocks** (the Compression Condenser and the Vaporiser) can draw the whole effect directly.
-- **Order:** the sprites and tint first, looked at in tank, glass pipe, basin and bucket, with Flywheel and Sodium; then the
-  open-vessel vapour; the closed-tank effect last, with the frost. Moving contraptions are unchecked.
-
-**Decisions needed from the author before any design:**
-1. **Where liquid nitrous oxide comes from. Decided by the author on 2026-11-23: a basin recipe**, made by the player in the way the refinery makes fuels, and not
-   found or looted. Still to settle: the inputs (the first idea is ammonium or nitrate items plus heat, using only items and fluids that already exist, so no new
-   ingredient chain is added), the yield, and the cost, which is checked against the refinery numbers so a bucket is not cheaper than the power it gives.
-2. **How strong, and for how long.** The power factor, the oxygen it adds, and the draw per second. Measured by dyno and shown to the author as a table first
-   (`BoostParityTest` style); none of it is guessed. It must not make boosted engines of the lower classes obsolete (the progression rule in the vision: the end-game
-   is reached by a chain, and nitrous is a burst, not a replacement).
-3. **One vaporiser or tiers,** and whether the vaporiser also takes **gaseous input from a pipe** for packs with other gas mods. The proposal: one block, liquid only, no
-   second dial, and the redstone switch as its only control.
-4. **The first non-fuel fluid.** Whether a Ponder page and the goggle line are enough to explain that a fluid exists that no engine burns, or whether it needs
-   its own tank readout (the fuel tooltip comparison does not apply).
-
-**Built like the rest of 2.x:** the fluid, the bucket and the vaporiser each get lang entries, a goggle line (what the vaporiser feeds, whether it has liquid, the
-power it adds and the pre-ignition margin it uses), recipes, weights, a model from the generator scripts, a Ponder page that sits next to "Choosing a Fuel" and the
-piston variants page, config through `Tuning` for anything with a default (and no new dial unless it replaces one), the data-map or API route if parts are data, a
-blueprint round-trip (a blueprint with a vaporiser keeps it; a 2.0 blueprint loads unchanged), and casing for the vaporiser if the other intake parts have it.
-
-**Tests (new, unasked as always):** `Nitrous` unit tests (no vaporiser or no liquid reproduces today's numbers exactly for every fuel and class; power rises and the margin falls with gas,
-and a lean cylinder gains less than a rich one), a property test that no input produces a non-finite or negative result, a `ConfigMatrixTest` row, GameTests (liquid
-in, vaporiser on, a cylinder downstream gains; a cylinder on another network does not; the redstone switch; the liquid runs out and the engine falls back to normal; save and
-reload with the gas on; chunk unload), a `LegacyWorldGameTests` case showing a 2.0 world with intake manifolds runs the same, a soak test of the draw on the tick path, and `pitest`
-re-run, since `engine/sim` changes. The fluid joins `compat/manifest.txt` when it ships.
 
 ### Compression brake: an engine that holds a network back (author, 2026-11-29; proposed)
 
@@ -2519,6 +2425,9 @@ of which Ponder is 353 strings and about 10,200 words. **There are no reviewers 
 
 ## 2.7 Many Tongues (working title; author, 2026-11-29)
 
+The translation harness, and nitrous oxide, which the author moved here from 2.6 on 2026-12-01. The working title was
+chosen for the harness alone.
+
 ### The translation harness (planned)
 
 The author asked for a harness that translates all new and changed text automatically once the baseline exists. It goes in
@@ -2554,6 +2463,101 @@ AI model. The free API is not assumed to be the better one: it gets no free-text
 to check: whether signing up needs a payment card, and Azure's current limits (its pricing page counts a month, its
 service-limits page an hour).
 
+### Nitrous oxide: a liquid, a vaporiser and a gas in the intake (author, 2026-11-23; proposed)
+
+**Answered by the author on 2026-11-30**, settling points the design below still lists as open: one Vaporiser, liquid
+input only, switched by redstone; a goggle line and a Ponder page explain the fluid, with no tank readout of its own.
+
+**Requested by the author on 2026-11-23 and placed in 2.3 with the piston variants, which it depends on for its trade-off (the variants are built in 2.5). Nothing is built; this is a first design.**
+It **reverses the 2026-11-21 answer** quoted under "Fuel character" ("no gases, nitrous"), by the author's own say-so. It is not a fuel (nothing in it burns by
+itself; it carries oxygen), so the Declined entry "new fuels" is not what it touches. It is the first fluid the mod invents that is not a fuel, and the first gas
+(see the open questions). It is the end-game power item the "high and low compression" list was missing: a short, strong, supplied burst of power instead of a longer chain.
+
+- **Liquid nitrous oxide** is a Create fluid with a bucket, stored in any tank or fluid pipe as the fuels are. Where it comes from is still to settle (see below). It
+  does nothing alone: spilled or stored, it is inert and never burns, so it adds no fire and no new way to lose a build.
+- **Frost on the tank** (author, 2026-11-23; proposed). A tank holding liquid nitrous oxide grows a layer of frost, and the Vaporiser frosts over while it is
+  boiling liquid off, so cold reads at a glance. It is **cosmetic only**: no rating, no gameplay effect, and nothing saved (the look is derived from what the tank holds,
+  so a world without the mod loses nothing). **How it is built is the open part,** because the tank is Create's block, not ours: the likeliest route is a client-side
+  overlay drawn over a Create fluid tank whose fluid is nitrous (a render hook that reads the tank, with no mixin into Create and no change to its data), and a plain
+  frost texture state on our own Vaporiser. **Decided by the author on 2026-11-23:** frost **builds up over a few seconds** (and melts back the same way when the tank is
+  emptied), with **frost particles** and a **very subtle crackle**. It **must work with Flywheel and Sodium at the bare minimum** (the plain and contraption paths
+  are wanted too, and a path that cannot draw it falls back to nothing and is listed, never left broken). Still to settle: the exact build-up time, the particle
+  look, how quiet the crackle is (heard by the author and tuned by ear, on the sound-thread rules that fixed the 1.2.0 out-of-memory bug: capped voices, nothing
+  out of earshot), and that none of it costs frames on a large tank bank (a cap, with a client profile before any claim). Tests: the overlay appears only for nitrous,
+  never for another fluid, and a tank without the mod's fluid draws exactly as before; the build-up is a pure function of time and contents (unit tested, bounded,
+  never non-finite); the client audit and the compatibility matrix rows for Flywheel and Sodium stay green with frost on screen; a soak test of the crackle.
+- **The Nitrous Vaporiser** is a new block that takes liquid nitrous oxide on a fluid face and turns it into a gas that flows through the **intake manifolds**
+  it is attached to. It sits on an intake network the way the intercooler does: a new inline part, found by `EngineScanner` beside `network.intercoolers()`, which
+  gives an `EngineLayout.Inline` and a pure `engine/sim` class (`Nitrous`) for the numbers. The gas is a flow and not a stored quantity: while the vaporiser is
+  enabled and has liquid, every cylinder downstream of it on that network breathes nitrous, and a manifold holds nothing (it still never ticks). A redstone signal
+  switches it (the one control, as the governor's setpoint is), and it draws liquid only while a cylinder downstream is firing.
+- **What the gas does** (a first reading, to be measured): more oxygen per intake stroke lets a cylinder burn more fuel per cycle, so power rises by a factor
+  while the injector feeds enough fuel to use it (a lean engine gains little, which keeps it a fuel-system decision). The liquid boiling off also cools the charge,
+  the way ethanol's charge cooling and the intercooler already do. Nitrous therefore stacks with boost, and must read the same pre-ignition model the piston variants use:
+  **high compression plus nitrous is the aggressive build; low compression is where it is safest.** This is the link to the piston variants.
+- **No new punishment (rule 4).** Nitrous only helps. The cost is the liquid it uses up, and the pre-ignition margin it takes from the engine, which is the model
+  that already exists (`Combustion` loses a share of the burn, never the engine). Nothing here can break a part; if the opt-in wear mode is on, extra cylinder
+  pressure wears the gaskets faster, and with it off nothing wears.
+- **Existing builds are untouched (rule 1).** A cylinder with no vaporiser upstream breathes as it does today. `compat/behaviour.txt` and `compat/trajectories.txt`
+  are not touched; new entries are appended for the vaporiser only.
+
+**Decided by the author on 2026-11-30: distillation, in place of the basin recipe in point 1 below.** Liquid nitrous oxide
+boils at about -89°C, so no basin makes it. Nothing is built; names are placeholders.
+- **The chain:** soot, bone meal and rotten flesh make a compost cake; fan washing leaches **nitre** from it; nitre and water
+  make a nitre solution in a basin; the Refinery drives gas off the solution under heat; a new stage on its outlet condenses
+  the gas into the liquid. The gas is never a stored fluid. The stage is called a condenser or a variation of it (the author, 2026-11-30); the column already has a Condenser, so the
+  new block is the **Compression Condenser**, without "Nitrous" in its name, since it may condense other things later.
+- **The liquid's look:** nitrous must not look like just another fluid; it is to be designed (the author, 2026-11-30). The author
+  chose **boiling cold**: a clear, pale liquid with a restless surface, small rising bubbles and white vapour that spills over
+  and sinks. How it can be shown is below.
+- **Condensing is by compression** (rotation, costing stress), not ice, which the author finds too hard to renew.
+- **Pollution of the Realms:** a refinery may leak nitrous oxide **only when a pack defines that pollutant**; this mod adds
+  none. Its built-in pollutants are carbon, sulfur and dust. It appears to take custom ones from config (untried).
+- **Flare stacks emit nothing** (proposed and dropped the same day: a stack is optional, so emissions would only count against
+  fitting one).
+- **To check:** that a refining recipe can have an output that exists only once condensed. Inputs, yields, stress and cost
+  are not settled.
+
+**How boiling cold can be shown** (read on 2026-11-30 from Create 6.0.10's classes and `CEFluids`; nothing was run or drawn).
+- **In the liquid itself, with no hooks.** Create's tank, basin, spout and pipe renderers draw a fluid from its still or
+  flowing sprite and its tint, and so does the glass pipe's Flywheel visual. Nitrous gets animated sprites of its own (the
+  mod's other fluids share two greyscale ones, tinted) and a pale tint: the restless surface and rising bubbles are painted
+  into the frames. The bucket takes the same fluid.
+- **Limits of that.** The surface stays a flat face, so its motion is only in the picture. One still sprite covers the tank's
+  top and sides, so bubbles must read on both. A tank shows its contents only through its windows, and a pipe only if it is
+  glass. How see-through a pale tint looks in each place is unchecked.
+- **Vapour is not part of drawing a fluid.** It is our own client particles, white and falling: over an open basin, at an
+  open pipe end (Create already splashes fluid particles there; ours would be added beside them) and over a spilled source.
+- **A closed tank has no edge to spill over.** Vapour and frost there are drawn on the outside, and the tank is Create's
+  block, so we need our own client pass that finds tanks holding nitrous (as the frost bullet above says). No mixin. It must
+  be capped, with a client profile on a large tank bank.
+- **Our own blocks** (the Compression Condenser and the Vaporiser) can draw the whole effect directly.
+- **Order:** the sprites and tint first, looked at in tank, glass pipe, basin and bucket, with Flywheel and Sodium; then the
+  open-vessel vapour; the closed-tank effect last, with the frost. Moving contraptions are unchecked.
+
+**Decisions needed from the author before any design:**
+1. **Where liquid nitrous oxide comes from. Decided by the author on 2026-11-23: a basin recipe**, made by the player in the way the refinery makes fuels, and not
+   found or looted. Still to settle: the inputs (the first idea is ammonium or nitrate items plus heat, using only items and fluids that already exist, so no new
+   ingredient chain is added), the yield, and the cost, which is checked against the refinery numbers so a bucket is not cheaper than the power it gives.
+2. **How strong, and for how long.** The power factor, the oxygen it adds, and the draw per second. Measured by dyno and shown to the author as a table first
+   (`BoostParityTest` style); none of it is guessed. It must not make boosted engines of the lower classes obsolete (the progression rule in the vision: the end-game
+   is reached by a chain, and nitrous is a burst, not a replacement).
+3. **One vaporiser or tiers,** and whether the vaporiser also takes **gaseous input from a pipe** for packs with other gas mods. The proposal: one block, liquid only, no
+   second dial, and the redstone switch as its only control.
+4. **The first non-fuel fluid.** Whether a Ponder page and the goggle line are enough to explain that a fluid exists that no engine burns, or whether it needs
+   its own tank readout (the fuel tooltip comparison does not apply).
+
+**Built like the rest of 2.x:** the fluid, the bucket and the vaporiser each get lang entries, a goggle line (what the vaporiser feeds, whether it has liquid, the
+power it adds and the pre-ignition margin it uses), recipes, weights, a model from the generator scripts, a Ponder page that sits next to "Choosing a Fuel" and the
+piston variants page, config through `Tuning` for anything with a default (and no new dial unless it replaces one), the data-map or API route if parts are data, a
+blueprint round-trip (a blueprint with a vaporiser keeps it; a 2.0 blueprint loads unchanged), and casing for the vaporiser if the other intake parts have it.
+
+**Tests (new, unasked as always):** `Nitrous` unit tests (no vaporiser or no liquid reproduces today's numbers exactly for every fuel and class; power rises and the margin falls with gas,
+and a lean cylinder gains less than a rich one), a property test that no input produces a non-finite or negative result, a `ConfigMatrixTest` row, GameTests (liquid
+in, vaporiser on, a cylinder downstream gains; a cylinder on another network does not; the redstone switch; the liquid runs out and the engine falls back to normal; save and
+reload with the gas on; chunk unload), a `LegacyWorldGameTests` case showing a 2.0 world with intake manifolds runs the same, a soak test of the draw on the tick path, and `pitest`
+re-run, since `engine/sim` changes. The fluid joins `compat/manifest.txt` when it ships.
+
 ## Written down, not placed (author, 2026-11-29)
 
 **Neither is planned for any release.** The author said each "could have a place" but is unsure, and asked for them to be
@@ -2567,7 +2571,7 @@ written down so they are not lost. They are placed only when the author says so.
   misfire.
 - **Water-methanol injection.** Spraying water, or water with methanol, into the intake cools the charge and holds off
   pre-ignition under boost, so the player spends water to run more boost (the way some WWII aero engines did). Water is not a
-  fuel and methanol already is, so the Declined entry "new fuels" is not touched. If it ever comes, it comes with or after 2.6's
+  fuel and methanol already is, so the Declined entry "new fuels" is not touched. If it ever comes, it comes with or after 2.7's
   nitrous, because it would use the same route: an inline part on the intake network. Open: whether it overlaps nitrous's
   charge cooling and the intercooler too much to earn a block.
 
