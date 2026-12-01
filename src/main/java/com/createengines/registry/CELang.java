@@ -396,6 +396,7 @@ public final class CELang {
 		raw("goggles.starter.overrun", "Engaged, engine outrunning it");
 		raw("goggles.starter.warming", "Cranking and choking a cold engine");
 		raw("goggles.starter.no_engine", "Not touching a crankshaft");
+		raw("goggles.starter.unfed", "Input driven only by its own engine, or by engines not running: it needs another drive");
 		raw("goggles.starter.drawing", "Spending battery charge to turn the engine over");
 		raw("goggles.starter.weak", "Batteries nearly flat: charge them, or an alternator on the crank line will as it turns");
 

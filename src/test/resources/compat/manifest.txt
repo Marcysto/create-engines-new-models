@@ -501,6 +501,7 @@ nbt:StarterBlockEntity:DrawingCharge
 nbt:StarterBlockEntity:ElectricReady
 nbt:StarterBlockEntity:Primary
 nbt:StarterBlockEntity:Turning
+nbt:StarterBlockEntity:Unfed
 nbt:StressGameTests:Force
 nbt:SumpBlockEntity:Filtered
 nbt:SumpBlockEntity:Primary

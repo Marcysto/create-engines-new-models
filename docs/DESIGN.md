@@ -82,6 +82,11 @@ before relying on it.
   after it lets go and fading over the next 3 s, so an engine can catch and settle. The "Cold Start" advancement is
   awarded when an engine below `Thermal.COLD_BELOW` catches with that assist on. Both live in `EngineController`'s
   starter block; the heavy starter shares the starter's block entity, renderer and visual.
+- **An engine can't keep itself turning through its own starter** (2026-12-01, a player report). A starter's input is no
+  drive when it is on its own engine's kinetic network, or when the only things turning that network are engines none of
+  which is running under its own power (so two dry engines can't hold each other up either). Such a starter acts as with
+  nothing on its input, so a charged spark engine can still be turned from its batteries, and its goggles say why. A
+  running engine can still crank another. Judged each tick in `EngineStarters.judgeFeeds`.
 - **A cylinder that can't burn fuel makes no power.** A new cylinder holds stale gas, not fresh air, so one with no
   intake can't fire on the air it was built with; and the exhaust port only gives back hot gas if the cylinder has
   burned fuel recently, so pumping air can't be turned into heat. A starter holding the crank above its own speed

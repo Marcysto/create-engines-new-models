@@ -257,6 +257,10 @@ that changes how an existing engine behaves says so in its changelog. More on
 - New (existing builds are affected), **Create: Low-Heated under a Refining Column**: its Basic Burner, and anything else it
   counts as low heat, now runs a column's heated routes at half speed. Superheated routes still need a seething Blaze
   Burner or a hot enough heat exchanger. Goggles say "Low heat base". Before, a column over one stayed cold.
+- Fix (existing builds are affected), **no perpetual motion through a starter**: an engine with its output geared back into
+  its own Starter or Heavy Starter turned for ever with no fuel and carried whatever was on its network. Two dry engines
+  driving each other's starters could do the same. A starter now cranks only from a drive outside its own engine: another
+  source, or another engine that is running. Its goggles say when its input doesn't count.
 - Changed, **the V layout**: the Bank Builder's Vee now stands two upright banks diagonal to the crank, one block out and one
   to each side, with the cam lobes straight out from the throw between them. It was an L: one bank on the clicked face and one
   a quarter turn round. L-shaped engines already built run as before.

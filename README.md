@@ -81,7 +81,7 @@ Minecraft 1.21.1 · NeoForge 21.1.219 or newer · Create 6.0.10 (build 257 or ne
   into boiler heat, so the exhaust can make steam for Create steam engines on top of the engine's own power
 - Oil film and lubrication, starters, batteries and alternators. **Batteries join into banks** like tanks (capacity adds up,
   a comparator or a Create Threshold Switch reads the charge, lamps on the lid show it), a cold battery gives less and a cold engine costs more charge per
-  spark, and a starter cranking a spark engine draws charge (both can be switched off). A starter on a hand crank needs no redstone
+  spark, and a starter cranking a spark engine draws charge (both can be switched off). A starter on a hand crank needs no redstone, and none cranks from its own engine's output
 - Forge Energy out of an alternator, in and out of batteries, and other mods' fuels (anything tagged `c:diesel`, `c:gasoline`, `c:ethanol`, `c:kerosene`, `c:methanol`, `c:naphtha` or `c:plantoil`, or given an entry in the fuel data map) in the engines. GregTech CEu
   Modern's refined fuels are in those tags, and its lubricant in the lubricant tag (not yet tried with GregTech loaded)
 - An **oil sump that is the engine's service port**: one block against the engine takes its oil, its coolant and its
