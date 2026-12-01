@@ -1965,6 +1965,21 @@ written down without a place (see "Written down, not placed" after this release)
 **Create: Power Grid test row** here, and a compatibility report about **Create: Atmospherics**. On 2026-11-30 the author added
 a **Create: Electro Energetics test row**, and the same day a **Create: Atmospherics test row**.
 
+### Open questions the author answered on 2026-11-30
+
+These settle points the sections below still list as open.
+
+- **Variable Governor:** that is its name; the default range is 60 to 160 RPM (not measured); no droop, it holds the set
+  speed. **The recipe is still open:** not a Governor and a precision mechanism, since not everything needs one.
+- **Compression brake recipe:** a **Brake Rocker** is made first, then the block with a casing. **How it is upgraded is still
+  open** (proposed and not accepted: parts fitted in place, base brake, stronger release valves, turbo-assist kit).
+- **Exhaust Brake:** a **butterfly valve** (iron sheets and a shaft) is made first, then the block with a casing. On an
+  exhaust that serves rotors and pistons it acts only on the rotors.
+- **Nitrous:** one Vaporiser, liquid input only, switched by redstone; a goggle line and a Ponder page explain the fluid,
+  with no tank readout of its own.
+- **Test rows:** Electro Energetics and Atmospherics **join `compatMatrix` for 2.6** and are supported in that release. The
+  Atmospherics row has to be green first; no check is loosened to get there.
+
 ### Nitrous oxide: a liquid, a vaporiser and a gas in the intake (author, 2026-11-23; proposed)
 
 **Requested by the author on 2026-11-23 and placed in 2.3 with the piston variants, which it depends on for its trade-off (the variants are built in 2.5). Nothing is built; this is a first design.**
