@@ -2000,6 +2000,19 @@ itself; it carries oxygen), so the Declined entry "new fuels" is not what it tou
 - **Existing builds are untouched (rule 1).** A cylinder with no vaporiser upstream breathes as it does today. `compat/behaviour.txt` and `compat/trajectories.txt`
   are not touched; new entries are appended for the vaporiser only.
 
+**Decided by the author on 2026-11-30: distillation, in place of the basin recipe in point 1 below.** Liquid nitrous oxide
+boils at about -89°C, so no basin makes it. Nothing is built; names are placeholders.
+- **The chain:** soot, bone meal and rotten flesh make a compost cake; fan washing leaches **nitre** from it; nitre and water
+  make a nitre solution in a basin; the Refinery drives gas off the solution under heat; a new stage on its outlet condenses
+  the gas into the liquid. The gas is never a stored fluid. The stage needs its own name: the column already has a Condenser.
+- **Condensing is by compression** (rotation, costing stress), not ice, which the author finds too hard to renew.
+- **Pollution of the Realms:** a refinery may leak nitrous oxide **only when a pack defines that pollutant**; this mod adds
+  none. Its built-in pollutants are carbon, sulfur and dust. It appears to take custom ones from config (untried).
+- **Flare stacks emit nothing** (proposed and dropped the same day: a stack is optional, so emissions would only count against
+  fitting one).
+- **To check:** that a refining recipe can have an output that exists only once condensed. Inputs, yields, stress and cost
+  are not settled.
+
 **Decisions needed from the author before any design:**
 1. **Where liquid nitrous oxide comes from. Decided by the author on 2026-11-23: a basin recipe**, made by the player in the way the refinery makes fuels, and not
    found or looted. Still to settle: the inputs (the first idea is ammonium or nitrate items plus heat, using only items and fluids that already exist, so no new
@@ -2050,6 +2063,11 @@ re-run, since `engine/sim` changes. The fluid joins `compat/manifest.txt` when i
 **Decisions needed from the author:** how strong it is (measured as coast-down time and stress taken at a few speeds, and shown
 as a table before anything is fixed), on/off or graded redstone, and its recipe.
 
+**Decided by the author on 2026-11-30.** It stays a compression brake (a disc brake with calipers and pads was considered and
+not taken). **Redstone is graded:** 0 is no brake, 15 is full. It can be made stronger by tiers or by parts fitted to it in
+place, as a gasket is to a head (which of the two is open), and **the lowest tier is already fairly strong**. The recipe
+follows the Encased Fan's pattern: an intermediate part is made first, then the block (which part is open).
+
 **Built like the rest of 2.x:** lang, a goggle line (Braking, and the stress it takes), a Ponder page beside the fuel cut, a
 recipe, a model from the generator scripts with its outline in `PartBoxes`, casing if the cam line has it, a blueprint round
 trip, and a place in the 2.6 trailer.
@@ -2091,6 +2109,9 @@ governor moves the rack (a spark engine's throttle) to hold it under load. Nothi
 mechanism); the default range (60 to 160 RPM, not measured); droop, the sag under load of a real tractor governor (leave it
 out and hold speed as the Governor does).
 
+**The author, 2026-11-30:** the block is wanted, and its dials **must scale with Create's maximum RPM and the RPM scaling as
+the Governor's does**. The name, recipe, default range and droop are still open.
+
 ### Throttle response: how soon it kicks in (author, 2026-11-30; planned)
 
 The author's report: turning rev response up changes how fast the engine climbs, not how soon the throttle takes hold. The
@@ -2127,7 +2148,9 @@ crank and the engine note follow the published speed.
 **For everyone (the author, 2026-11-30):** the aim is a throttle that takes hold at once, "like an F1 car", not faster
 climbing. It applies to every engine, existing builds included, with no setting and nothing tied to `revResponse`. It changes
 when existing builds react, so it is an exception for the 2.6.0 record, approved by the author on 2026-11-30. Torque,
-capacity and steady speed do not change, and that approval covers no moved figure in the behaviour guards.
+capacity and steady speed do not change, and that approval covers no moved figure in the behaviour guards. Asked again that
+day, the author wants no setting, only less lag, and suggested letting the engine publish speeds faster while the throttle
+opening changes.
 
 **Tests:** a unit test that the sliding mean is steady on a rippling crank and lags no more than a cycle; GameTests holding the
 measured tick counts for the rack, throttle and both governors; the behaviour guards stay as they are; the server budget test still passes; `pitest` re-run.
