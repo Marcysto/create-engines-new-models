@@ -19,6 +19,7 @@ import com.createengines.engine.TurboStatus;
 import com.createengines.engine.sim.Turbocharger;
 import com.createengines.engine.topology.EngineMember;
 import com.createengines.content.GoggleLines;
+import com.createengines.content.WearReadout;
 import com.createengines.registry.CELang;
 import com.createengines.registry.CESounds;
 import com.simibubi.create.api.equipment.goggles.IHaveGoggleInformation;
@@ -398,10 +399,10 @@ public class TurbochargerBlockEntity extends SmartBlockEntity
 
 	/** Adds wear. Clients are told when it moves to a new 5% step. */
 	public void addWear(double amount) {
-		int before = (int) Math.round(wear * 20);
+		double before = wear;
 		wear = Wear.clamp(wear + amount);
 		setChanged();
-		if (before != (int) Math.round(wear * 20))
+		if (WearReadout.moved(before, wear))
 			sendData();
 	}
 
@@ -549,7 +550,7 @@ public class TurbochargerBlockEntity extends SmartBlockEntity
 				.style(ChatFormatting.RED), tooltip, 1);
 		else if (com.createengines.engine.sim.Tuning.wearMode && wear > 0) {
 			GoggleLines.add(CELang.translate("goggles.wear.turbo", Math.round(wear * 100))
-				.style(wear >= Wear.FAILURE_FROM ? ChatFormatting.RED : wear >= Wear.REPAIRABLE ? ChatFormatting.GOLD : ChatFormatting.GRAY), tooltip, 1);
+				.style(WearReadout.colour(wear)), tooltip, 1);
 			if (isPlayerSneaking && (Wear.repairable(wear) || wear > Wear.REPAIRABLE))
 				GoggleLines.add(CELang.translate(Wear.repairable(wear) ? "goggles.wear.light" : "goggles.wear.heavy_turbo")
 					.style(ChatFormatting.DARK_GRAY), tooltip, 2);

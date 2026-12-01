@@ -65,7 +65,7 @@ other mod's block is still refused. Placing it needs the addon installed, as wit
 ## Parts as data
 
 A cylinder is the crude one with the effects of the parts it was built with multiplied in. `data/create_engines/part_effects/`
-holds one file per part (`bore`, `head`, `piston`, `injector`, `high_compression`, `low_compression`), each a JSON object of optional scales (1 changes nothing, range
+holds one file per part (`bore`, `head`, `piston`, `injector`, `high_compression`, `low_compression`, `lightweight_rotor`, `precision_rotor`), each a JSON object of optional scales (1 changes nothing, range
 0.1 to 10): `compression_ratio`, `breathing` (intake and exhaust valve flow), `ignition_delay`, `burn_duration`,
 `friction_static`, `friction_viscous`, `inertia`, `injector_flow`. The mod ships the built-in values as these files
 (`PartEffectsTest` pins them to the constants), so a pack changes a part by providing the same path. The server's precision bonus
@@ -76,4 +76,5 @@ Ponder pages and the JEI and EMI pages still show the built-in figures.
 The rotary chamber is retuned through `part_stats` too: give `create_engines:rotor_housing` an entry (the same eleven scales, applied to
 the built-in chamber after its injector and the server's rotary power setting).
 
-Not yet data: the cam profiles (their timing is fixed in code), and a way to name a third tier from a block of a pack's own.
+The valve timing is data as well (`cam_profiles/basic.json` and `rotary.json`), and a third tier of cylinder or head is an addon's own
+block that names an effect file through the `part_effect` data map. Both are in [DATA.md](DATA.md).

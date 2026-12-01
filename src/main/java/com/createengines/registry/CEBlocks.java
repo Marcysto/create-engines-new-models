@@ -124,7 +124,7 @@ public final class CEBlocks {
 		.transform(TagGen.pickaxeOnly())
 		.blockstate((c, p) -> directionalIgnoringPaint(c, p,
 			s -> cylinderModel(c, p, s)))
-		.item()
+		.item(com.createengines.content.cylinder.CylinderItem::new)
 		.transform(ModelGen.customItemModel())
 		.register();
 
@@ -151,7 +151,7 @@ public final class CEBlocks {
 			.transform(TagGen.pickaxeOnly())
 			.blockstate((c, p) -> directionalIgnoringPaint(c, p,
 				s -> cylinderModel(c, p, s)))
-			.item()
+			.item(com.createengines.content.cylinder.CylinderItem::new)
 			.transform(ModelGen.customItemModel())
 			.register();
 

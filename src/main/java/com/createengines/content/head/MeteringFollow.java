@@ -4,7 +4,6 @@ import java.util.Set;
 
 import com.createengines.content.crankshaft.CrankshaftBlockEntity;
 import com.createengines.content.rotor.RotorHousingBlockEntity;
-import com.createengines.engine.EngineController;
 import com.createengines.engine.sim.Tuning;
 import com.createengines.engine.topology.EngineLayout;
 import com.createengines.engine.topology.EngineScanner;

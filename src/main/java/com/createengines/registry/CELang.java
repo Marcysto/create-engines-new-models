@@ -76,7 +76,7 @@ public final class CELang {
 		raw("tool.bank_builder.grade.precision", "precision parts");
 		raw("tool.bank_builder.upgraded", "Swapped %1$s standard part(s) for precision ones; the old parts are back in your inventory");
 		raw("tool.bank_builder.layout.inline", "Inline (the face you click)");
-		raw("tool.bank_builder.layout.vee", "Vee (that face and the next, a quarter turn round)");
+		raw("tool.bank_builder.layout.vee", "Vee (two banks, diagonal either side of that face)");
 		raw("tool.bank_builder.layout.flat", "Flat (that face and the one opposite)");
 		raw("tool.bank_builder.layout.w", "W (that face and the two either side)");
 		raw("tool.bank_builder.layout.x", "X (all four faces)");

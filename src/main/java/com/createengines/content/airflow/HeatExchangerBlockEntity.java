@@ -50,6 +50,9 @@ public class HeatExchangerBlockEntity extends SensorBlockEntity {
 	private boolean onEngine;
 	/** Exhaust heat per second this exchanger is getting, after the server's recovery setting. */
 	private float heat;
+	/** The heat the goggles were last sent, and how far from it the heat has to move to be sent again. */
+	private float sentHeat;
+	private static final float SENT_STEP = 0.25f;
 	/** One of {@link HeatRecovery#NONE} to {@link HeatRecovery#SEETHE}. */
 	private int heatLevel;
 
@@ -78,6 +81,11 @@ public class HeatExchangerBlockEntity extends SensorBlockEntity {
 
 	public float heat() {
 		return heat;
+	}
+
+	/** The heat the goggles were last sent, for the tests. */
+	public float sentHeatForTests() {
+		return sentHeat;
 	}
 
 	/**
@@ -118,11 +126,13 @@ public class HeatExchangerBlockEntity extends SensorBlockEntity {
 
 	/** What the engine fed this exchanger this tick: its share of the exhaust heat per second on the network. */
 	public void reading(float fed) {
+		heard();
 		double target = Tuning.heatRecoveryEnabled ? fed * Tuning.heatRecovery : 0;
 		// Switching recovery off cools it at once; otherwise it warms and cools gradually
 		double usable = !Tuning.heatRecoveryEnabled || !onEngine ? target : heat + (target - heat) * SMOOTHING;
 		int next = HeatRecovery.level(usable, heatLevel);
-		boolean changed = !onEngine || next != heatLevel || Math.abs(usable - heat) > 0.5;
+		// Against what was last sent, and not the last tick's: a heat that moves by a few hundredths a tick moves all the same
+		boolean changed = !onEngine || next != heatLevel || Math.abs(usable - sentHeat) >= SENT_STEP;
 		onEngine = true;
 		heat = (float) usable;
 		setSignal(HeatRecovery.signal(usable));
@@ -130,8 +140,10 @@ public class HeatExchangerBlockEntity extends SensorBlockEntity {
 			heatLevel = next;
 			showLevel();
 		}
-		if (changed)
+		if (changed) {
+			sentHeat = heat;
 			displayChanged();
+		}
 	}
 
 	@Override

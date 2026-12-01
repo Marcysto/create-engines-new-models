@@ -2,13 +2,17 @@
 
 # Create: Engine Engineer
 
+[![Verify](https://github.com/R-unic/create-engines/actions/workflows/verify.yml/badge.svg?branch=master)](https://github.com/R-unic/create-engines/actions/workflows/verify.yml?query=branch%3Amaster)
+[![Latest release](https://img.shields.io/github/v/release/R-unic/create-engines)](https://github.com/R-unic/create-engines/releases/latest)
+[![CurseForge downloads](https://img.shields.io/curseforge/dt/1780905?logo=curseforge&label=CurseForge)](https://www.curseforge.com/minecraft/mc-mods/create-engine-engineer)
+[![License](https://img.shields.io/github/license/R-unic/create-engines)](LICENSE)
+[![Discord](https://img.shields.io/badge/Discord-join-5865F2?logo=discord&logoColor=white)](https://discord.gg/QYVpy2dqGE)
+
 An addon for [Create](https://github.com/Creators-of-Create/Create) that lets you build working internal combustion
 engines out of individual parts and turn them into Create rotational force. Start with a crude single cylinder, finish
 with a boosted, precision-built V12.
 
 Minecraft 1.21.1 · NeoForge 21.1.219 or newer · Create 6.0.10 (build 257 or newer, not 6.1)
-
-[Discord](https://discord.gg/QYVpy2dqGE)
 
 > [!NOTE]
 > **Built with AI.** Nearly all of the code, models, textures, sounds, Ponder scenes and docs were written by an AI
@@ -35,7 +39,7 @@ Minecraft 1.21.1 · NeoForge 21.1.219 or newer · Create 6.0.10 (build 257 or ne
 **Build an engine**
 - Crankshafts, throws, cylinders, heads, pistons, rods, camshafts and valves, assembled block by block; cylinders fire
   in order and the crank animates with them
-- Inline, V, flat and rotary (Wankel) layouts, with coupled crankshafts for bigger engines
+- Inline, V, flat, W, X and rotary (Wankel) layouts, with coupled crankshafts for bigger engines
 - **Torsional flex**: a crank twists under load, so past eight throws on one unbroken crankshaft an engine's rating
   falls by 2.5 percent a throw, to at most 35 percent. A straight twelve loses about a tenth; a V12 or flat twelve (six throws) loses nothing,
   and cranks geared together one to one count as separate lines. It takes from the rating only, never harms anything
@@ -150,9 +154,9 @@ Minecraft 1.21.1 · NeoForge 21.1.219 or newer · Create 6.0.10 (build 257 or ne
 - A **Black Box** flight recorder that keeps ten minutes of an engine's speed, load and temperature and says why it stalled
   (and, in the wear mode, how fast the build is wearing on average)
 - An exhaust note made up from the engine's speed, firing order and build, rising in pitch as it revs and growling with many cylinders at speed, so a V-twin lopes, a six
-  hums and a dead cylinder limps; each exhaust run rings its own pipe (a crossplane V8 burbles where a flat-plane does not), a diesel knocks, the cams
+  hums and a dead cylinder limps; each exhaust run rings its own pipe (a crossplane V8 burbles where a flat-plane does not), a diesel knocks,
   casing dulls it, distance muffles it, a passing engine rises and then drops in pitch (Doppler), and a build full of engines blends
-  into one sound instead of a wall of bangs. Standing beside a big, slow engine under load, the view shakes very slightly
+  into one sound instead of a wall of bangs. Standing beside a big, slow engine under load, the view shakes very slightly.
 - A **Muffler** that quiets the note, the bangs and the pops (and dulls the note) without costing the engine any power, and **Engine Casing**
   that joins into one plate and clads cylinders, pipes, cams, and Create's own shafts and cogwheels to hide the sprawl, in
   plain, riveted, louvred and window styles and any of Create's dye colours. A **Rain Cap** flaps on an exhaust outlet, and
@@ -194,7 +198,7 @@ Fuel properties are a datapack data map (`data_maps/fluid/fuel.json`), so other 
 
 For pack makers, three config presets ship in the jar (`config_presets/casual.toml`, `standard.toml`, `expert.toml`): apply
 one with `/ce preset <name>`, or copy its lines into the same sections of the config. **Frozen at 2.0 and only added to since (the API's own version is in docs/API.md):**
-parts as data (`part_effects/<part>.json` for the four precision parts and the two compression factors, and a part stats data map,
+parts as data (`part_effects/<part>.json` for the four precision parts, the two compression factors and the lightweight and precision rotors, and a part stats data map,
 `data_maps/block/part_stats.json`, with optional scales on a cylinder's stats, keyed by `create_engines:cylinder`,
 `create_engines:precision_cylinder` or `create_engines:rotor_housing`), and a public API (`com.createengines.api`:
 `EngineApi.viewAt`, two events, `EngineStateChangeEvent` and `EngineMilestoneEvent`, on `NeoForge.EVENT_BUS`, and an
@@ -280,7 +284,7 @@ page's pictures, each kept under 2 MB. Both are in [docs/SMOKE.md](docs/SMOKE.md
 them while doing something else on the machine.
 
 Design notes and how the simulation works are in [docs/DESIGN.md](docs/DESIGN.md). Where the project is going is in
-[docs/ROADMAP.md](docs/ROADMAP.md). How a release is checked is in [docs/STABILITY.md](docs/STABILITY.md), with the test
+[docs/ROADMAP-3.0.md](docs/ROADMAP-3.0.md). How a release is checked is in [docs/STABILITY.md](docs/STABILITY.md), with the test
 layers in [docs/SMOKE.md](docs/SMOKE.md) and the rules that keep old worlds loading in
 [docs/COMPATIBILITY.md](docs/COMPATIBILITY.md). Each release's signed record is in [docs/releases](docs/releases).
 

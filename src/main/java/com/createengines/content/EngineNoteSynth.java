@@ -1,7 +1,6 @@
 package com.createengines.content;
 
 import com.createengines.engine.EngineSound;
-import com.createengines.engine.sim.Muffling;
 
 /**
  * An engine's exhaust note, made up as it is heard instead of played from a loop. Every firing the engine's firing order

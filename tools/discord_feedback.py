@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Pull suggestions and bug reports from Discord into feedback/inbox.json (read-only).
 
-Standard library only. The bot token comes from the DISCORD_BOT_TOKEN environment
-variable BOT_TOKEN (or DISCORD_BOT_TOKEN) and is never written to disk. The bot needs View Channel and Read Message
-History, and the Message Content intent enabled in the developer portal.
+Standard library only. The bot token comes from the environment variable BOT_TOKEN (or DISCORD_BOT_TOKEN) and is never
+written to disk. The bot needs View Channel and Read Message History, and the Message Content intent enabled in the
+developer portal.
 
   python tools/discord_feedback.py --list-channels      show guilds/channels and their ids
   python tools/discord_feedback.py                      fetch new messages from feedback/config.json channels
@@ -20,6 +20,7 @@ import os
 import sys
 import time
 import urllib.error
+import urllib.parse
 import urllib.request
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -34,7 +35,8 @@ SNOWFLAKE_EPOCH = 1420070400000
 
 
 def call(token, path, params=None):
-    url = API + path + ("?" + "&".join(f"{k}={v}" for k, v in params.items()) if params else "")
+    # Encoded: a thread's archive time, which pages the archived threads, has a "+" in it
+    url = API + path + ("?" + urllib.parse.urlencode(params) if params else "")
     req = urllib.request.Request(url, headers={
         "Authorization": f"Bot {token}", "User-Agent": "DiscordBot (feedback-reader, 1.0)"})
     for _ in range(5):

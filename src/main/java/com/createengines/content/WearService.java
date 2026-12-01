@@ -128,7 +128,7 @@ public final class WearService {
 				player.displayClientMessage(Component.translatable("create_engines.message.wear.head_broken"), true);
 				return ItemInteractionResult.sidedSuccess(false);
 			}
-				if (tier != null) {
+			if (tier != null) {
 				double carried = wearOf(stack);
 				// A gasket that is no better than the one in is not worth swapping for it
 				if (tier == head.gasket() && !head.showsBlown() && head.gasketWear() <= carried)
@@ -218,10 +218,6 @@ public final class WearService {
 		return ItemInteractionResult.sidedSuccess(level.isClientSide);
 	}
 
-	/**
-	 * An item used on a rotor housing: a set of apex seals goes in (and replaces whatever set was there, a failed one too, which is scrap),
-	 * and a Service Kit sets right light wear. Anything else is the housing's ordinary parts, which are not this class's.
-	 */
 	/** A Service Kit used on a turbocharger: it sets right light wear. */
 	public static ItemInteractionResult onTurbo(ItemStack stack, Level level, BlockPos pos, Player player, InteractionHand hand) {
 		if (CreativeService.isKit(stack))
@@ -233,7 +229,10 @@ public final class WearService {
 		return ItemInteractionResult.sidedSuccess(level.isClientSide);
 	}
 
-	/** An item used on a rotor housing: seals or a Service Kit. */
+	/**
+	 * An item used on a rotor housing: a set of apex seals goes in (and replaces whatever set was there, a failed one too, which is scrap),
+	 * and a Service Kit sets right light wear. Anything else is the housing's ordinary parts, which are not this class's.
+	 */
 	public static ItemInteractionResult onRotor(ItemStack stack, Level level, BlockPos pos, Player player, InteractionHand hand) {
 		if (CreativeService.isKit(stack))
 			return CreativeService.onBlock(level, pos, player, hand);

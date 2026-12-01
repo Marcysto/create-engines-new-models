@@ -2,6 +2,7 @@ package com.createengines.config;
 
 import java.util.LinkedHashMap;
 import java.util.Map;
+import java.util.concurrent.atomic.AtomicInteger;
 
 import com.createengines.engine.sim.Tuning;
 
@@ -566,5 +567,14 @@ public final class CEConfig {
 		CEBalanceConfig.apply();
 		// The throttle dial ranges come from the config, so the blueprint table is rebuilt on the next read
 		com.createengines.content.blueprint.EngineDials.invalidate();
+		REVISION.incrementAndGet();
+	}
+
+	/** Counts the times the settings were applied, so what was worked out under the old ones can be told from the new. */
+	private static final AtomicInteger REVISION = new AtomicInteger();
+
+	/** See {@link #REVISION}: an engine's rating is measured again when this moves. */
+	public static int revision() {
+		return REVISION.get();
 	}
 }

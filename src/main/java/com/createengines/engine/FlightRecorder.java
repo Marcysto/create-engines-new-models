@@ -467,7 +467,8 @@ public final class FlightRecorder {
 				values[Math.clamp(saved.changes[i + 2], 0, values.length - 1)],
 				causes[Math.clamp(saved.changes[i + 3], 0, causes.length - 1)]));
 		}
+		// A tape holds no fuel figure, and none is not zero: the change a reload brings would be blamed on an empty tank
 		if (size > 0)
-			last = new Sample(values[states[size - 1]], rpm[size - 1], 0, 0, warmth[size - 1], 0, 1);
+			last = new Sample(values[states[size - 1]], rpm[size - 1], 0, 0, warmth[size - 1], Float.NaN, 1);
 	}
 }

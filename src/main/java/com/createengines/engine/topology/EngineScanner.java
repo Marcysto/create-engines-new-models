@@ -27,6 +27,7 @@ import com.createengines.content.flywheel.CastFlywheelBlock;
 import com.createengines.content.flywheel.DataFlywheelBlock;
 import com.createengines.content.flywheel.DualMassFlywheelBlock;
 import com.createengines.content.cylinder.CylinderBlock;
+import com.createengines.content.cylinder.CylinderSeat;
 import com.createengines.content.head.CylinderHeadBlock;
 import com.createengines.content.governor.GovernorBlock;
 import com.createengines.content.rotor.RotorHousingBlock;
@@ -252,7 +253,7 @@ public final class EngineScanner {
 						.relative(side);
 					BlockState state = state(neighbour);
 					// A rotor housing is its own cylinder: nothing is bored into it
-					if (!rotor && state.getBlock() instanceof CylinderBlock && state.getValue(CylinderBlock.FACING) == side)
+					if (!rotor && CylinderSeat.straight(state, side))
 						drafts.add(scanCylinder(line.axis, segment, side, neighbour, state));
 					else if (state.getBlock() instanceof StarterBlock
 						&& state.getValue(StarterBlock.FACING) == side.getOpposite()) {
@@ -260,6 +261,9 @@ public final class EngineScanner {
 						members.add(neighbour);
 					}
 				}
+				if (!rotor)
+					CylinderSeat.forEachOffset(this::state, segment.pos(), line.axis,
+						(bore, pos) -> drafts.add(scanCylinder(line.axis, segment, bore, pos, state(pos))));
 			}
 		}
 
@@ -568,7 +572,7 @@ public final class EngineScanner {
 		draft.bore = bore;
 		draft.sense = segment.sense();
 		// In the engine's own frame: a line geared to turn the other way reaches top dead centre at the mirror angle
-		draft.tdcAngle = segment.sense() * CrankGeometry.topDeadCentreAngle(axis, segment.throwAngle(), bore);
+		draft.tdcAngle = segment.sense() * CylinderSeat.topDeadCentre(axis, segment.throwAngle(), segment.pos(), pos, state);
 		if (!segment.isThrow())
 			draft.faults |= CylinderFault.NOT_ON_THROW.bit();
 		if (!state.getValue(CylinderBlock.HAS_PISTON))
@@ -624,7 +628,7 @@ public final class EngineScanner {
 
 		// A cam beside the cylinder block works the valves through pushrods, which leaves the head's faces for pipes
 		if (draft.lobe == null)
-			draft.lobe = lobeBesideBlock(pos, bore);
+			draft.lobe = LobeBesideBlock.find(this::state, pos, bore);
 		if (draft.lobe == null)
 			draft.faults |= CylinderFault.NO_CAM.bit();
 		else {
@@ -674,20 +678,6 @@ public final class EngineScanner {
 			faults |= (ports.get(draft.exhaust)
 				.flooded() > 0 ? CylinderFault.EXHAUST_FLOODED : CylinderFault.EXHAUST_BLOCKED).bit();
 		return faults;
-	}
-
-	/** A cam lobe on one of the sides of the cylinder block at {@code pos}, which is bored towards {@code bore}. */
-	private @Nullable BlockPos lobeBesideBlock(BlockPos pos, Direction bore) {
-		for (Direction face : Direction.values()) {
-			if (face.getAxis() == bore.getAxis())
-				continue;
-			BlockState neighbour = state(pos.relative(face));
-			if (neighbour.getBlock() instanceof CamLobeBlock
-				&& neighbour.getValue(BlockStateProperties.AXIS) != face.getAxis())
-				return pos.relative(face)
-					.immutable();
-		}
-		return null;
 	}
 
 	private int camLine(BlockPos lobe) {

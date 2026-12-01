@@ -11,56 +11,49 @@ import com.createengines.registry.CEDataMaps;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.material.Fluid;
 import net.neoforged.neoforge.fluids.FluidStack;
-import net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction;
+import net.neoforged.neoforge.fluids.capability.templates.FluidTank;
 
 /**
- * The pilot fuel in the oil pans touching an engine, for cylinders that light a main fuel with a pilot shot. A pilot
- * shot is a few hundredths of a millibucket, so the pans give whole millibuckets and the change is kept, as the other
- * supplies do.
+ * The pilot fuel in the oil pans touching an engine, for cylinders that light a main fuel with a pilot shot (a few hundredths
+ * of a millibucket).
  */
-public final class SumpPilotSupply implements FuelSupply {
+public final class SumpPilotSupply extends TankSupply implements FuelSupply {
 
 	private final Level level;
-	private final List<BlockPos> sumps;
-	private double credit;
-	private @Nullable Fluid creditFluid;
+	private @Nullable Fluid drawing;
 	/** The pans are looked at once a tick: a tick is many simulation steps, and a cylinder asks on every one. */
 	private long scannedTick = Long.MIN_VALUE;
 	private @Nullable Fluid scanned;
 
 	public SumpPilotSupply(Level level, List<BlockPos> sumps) {
+		super(level, sumps);
 		this.level = level;
-		this.sumps = sumps;
 	}
 
-	private @Nullable SumpBlockEntity sump(BlockPos pos) {
-		return level.isLoaded(pos) && level.getBlockEntity(pos) instanceof SumpBlockEntity sump ? sump : null;
+	@Override
+	@Nullable FluidTank tankOf(@Nullable BlockEntity part) {
+		return part instanceof SumpBlockEntity sump ? sump.pilotTank() : null;
+	}
+
+	@Override
+	boolean gives(FluidStack held) {
+		return held.getFluid() == drawing;
 	}
 
 	/** The fluid the pilot would burn next, if any. */
 	public @Nullable Fluid fluid() {
-		if (credit > 0 && creditFluid != null)
-			return creditFluid;
+		if (hasChange() && drawing != null)
+			return drawing;
 		long now = level.getGameTime();
 		if (now != scannedTick) {
 			scannedTick = now;
-			scanned = scan();
+			FluidStack found = first(CEDataMaps::isPilotFuel);
+			scanned = found.isEmpty() ? null : found.getFluid();
 		}
 		return scanned;
-	}
-
-	private @Nullable Fluid scan() {
-		for (BlockPos pos : sumps) {
-			SumpBlockEntity sump = sump(pos);
-			if (sump != null && CEDataMaps.isPilotFuel(sump.pilotTank()
-				.getFluid()))
-				return sump.pilotTank()
-					.getFluid()
-					.getFluid();
-		}
-		return null;
 	}
 
 	@Override
@@ -74,26 +67,10 @@ public final class SumpPilotSupply implements FuelSupply {
 		Fluid fluid = fluid();
 		if (fluid == null)
 			return 0;
-		if (creditFluid != fluid) {
-			credit = 0;
-			creditFluid = fluid;
+		if (drawing != fluid) {
+			dropChange();
+			drawing = fluid;
 		}
-		int needed = (int) Math.ceil(mb - credit);
-		for (BlockPos pos : sumps) {
-			if (needed <= 0)
-				break;
-			SumpBlockEntity sump = sump(pos);
-			if (sump == null || sump.pilotTank()
-				.getFluid()
-				.getFluid() != fluid)
-				continue;
-			FluidStack drained = sump.pilotTank()
-				.drain(needed, FluidAction.EXECUTE);
-			credit += drained.getAmount();
-			needed -= drained.getAmount();
-		}
-		double delivered = Math.min(mb, credit);
-		credit -= delivered;
-		return delivered;
+		return take(mb);
 	}
 }

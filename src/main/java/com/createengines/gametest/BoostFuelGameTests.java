@@ -4,7 +4,6 @@ import com.createengines.CreateEngines;
 import com.createengines.content.cylinder.CylinderBlockEntity;
 import com.createengines.engine.sim.Knock;
 import com.createengines.content.airflow.PortOpeningBlock;
-import com.createengines.content.cylinder.CylinderBlockEntity;
 import com.createengines.content.head.CylinderHeadBlock;
 import com.createengines.content.head.CylinderHeadBlockEntity;
 import com.createengines.content.crankshaft.CrankshaftBlockEntity;

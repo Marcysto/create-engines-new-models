@@ -5,7 +5,6 @@ import java.util.List;
 import com.createengines.content.GoggleLines;
 
 import com.createengines.registry.CELang;
-import com.simibubi.create.foundation.blockEntity.SmartBlockEntity;
 import com.simibubi.create.foundation.blockEntity.behaviour.BehaviourType;
 import com.simibubi.create.foundation.blockEntity.behaviour.BlockEntityBehaviour;
 import com.simibubi.create.foundation.blockEntity.behaviour.scrollValue.ScrollValueBehaviour;
@@ -77,6 +76,7 @@ public class MafSensorBlockEntity extends SensorBlockEntity {
 	 * @param added  the average share of the shot added to match it
 	 */
 	public void reading(float charge, float cut, float added) {
+		heard();
 		boolean changed = !onEngine || Math.abs(charge - this.charge) > 0.005f || Math.abs(cut - this.cut) > 0.005f
 			|| Math.abs(added - this.added) > 0.005f;
 		onEngine = true;

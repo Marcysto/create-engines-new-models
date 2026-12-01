@@ -11,7 +11,6 @@ import com.createengines.config.CEConfig;
 import com.createengines.content.airflow.PortKind;
 import com.createengines.content.camshaft.CamshaftBlockEntity;
 import com.createengines.content.crankshaft.CrankshaftBlockEntity;
-import com.createengines.content.cylinder.CylinderBlockEntity;
 import com.createengines.content.starter.StarterBlockEntity;
 import com.createengines.content.supercharger.SuperchargerBlock;
 import com.createengines.content.turbo.TurbochargerBlock;
@@ -19,7 +18,6 @@ import com.createengines.engine.sim.CamProfiles;
 import com.createengines.engine.sim.Camshaft;
 import com.createengines.engine.sim.CoolantSupply;
 
-import com.createengines.engine.sim.BatteryChemistry;
 import com.createengines.engine.sim.Breather;
 import com.createengines.engine.sim.CylinderModel;
 import com.createengines.engine.sim.CylinderSpec;
@@ -125,6 +123,11 @@ public final class EngineController {
 	int ticks;
 	/** The crank speed an engine had when part of it left the loaded world, kept so it can carry on when that part returns. */
 	private double heldOmega;
+	/**
+	 * Built from nothing on a crank whose other end is not loaded, which may be where the real primary is, with the engine's oil,
+	 * heat and speed saved in it. Handed on, what this one has (no oil, a cold block, no speed) would replace them.
+	 */
+	private final boolean standIn;
 	final ShaftPublisher shaft;
 	double smoothedLoad;
 	boolean cranking;
@@ -132,10 +135,10 @@ public final class EngineController {
 	int coldAssistTicks;
 	@Nullable BlockPos activeStarter;
 	private final EngineStarters starters;
-	/** What the spark plugs draw from, told how cold the engine is each tick and drawn on by a starter; null before the first build. */
-	private @Nullable BatteryIgnition ignitionSupply;
+	/** What the spark plugs draw from, told how cold the engine is each tick and drawn on by a starter. */
+	private final BatteryIgnition ignitionSupply;
 	/** Whether a working cylinder has a spark plug: only a spark engine's starter draws on the batteries. */
-	private boolean sparkEngine;
+	private final boolean sparkEngine;
 	/** The fuel gallery shared by every head, for telling which fuel the engine burns. */
 	final GalleryFuelSupply fuels;
 
@@ -148,6 +151,7 @@ public final class EngineController {
 		this.primary = primary;
 		this.layout = layout;
 		brakes = new EngineBrakes(this);
+		standIn = motion == null && layout.incomplete();
 		starters = new EngineStarters(layout);
 		Level level = primary.getLevel();
 
@@ -345,6 +349,7 @@ public final class EngineController {
 			model.resetGas(model.pistonAngle(sim.angle(), sim.rotaryAngle(), sim.direction()));
 		if (motion != null && motion.source() != null) {
 			carryCylinders(motion.source());
+			reporter.carryFrom(motion.source().reporter);
 			sim.carryMeanSpeed(motion.source().sim);
 			// A rebuilt engine is re-rated from scratch, but until that is done it is still the engine it was: dropping
 			// its rating to nothing for the moment that takes would overstress everything it was driving
@@ -435,7 +440,10 @@ public final class EngineController {
 		return layout;
 	}
 
-	public Motion motion() {
+	/** What carries over when this engine is rebuilt, or null for one with nothing of its own to carry (see {@link #standIn}). */
+	public @Nullable Motion motion() {
+		if (standIn)
+			return null;
 		return new Motion(sim.angle(), layout.incomplete() ? heldOmega : sim.omega(), sim.direction(), sim.lubrication()
 			.film(), sim.lubrication()
 				.dilution(),
@@ -496,11 +504,7 @@ public final class EngineController {
 			{
 				primary.updateSummary(readouts.summary(layout.incomplete() ? EngineState.INCOMPLETE : EngineState.BROKEN, torqueScale));
 				readouts.glow(level, false);
-				// Nothing is simulated, so the cylinders' last results are stale: left in place they keep firing on the
-				// client for as long as anything turns a cam
-				for (Cylinder cylinder : layout.cylinders())
-					if (!cylinder.rotary() && LoadedBlocks.blockEntity(level, cylinder.pos()) instanceof CylinderBlockEntity be)
-						be.detachFromEngine();
+				readouts.detachParts(level);
 			}
 			return;
 		}
@@ -532,12 +536,9 @@ public final class EngineController {
 		}
 		activeStarter = null;
 		// A cold engine makes each spark cost more of the battery. A starter turning a spark engine over draws on the same batteries
-		boolean drawsBattery = false;
-		if (ignitionSupply != null) {
-			ignitionSupply.setEngineCold(sim.thermal()
-				.felt());
-			drawsBattery = com.createengines.engine.sim.Tuning.crankingDraw && sparkEngine && ignitionSupply.hasBatteries();
-		}
+		ignitionSupply.setEngineCold(sim.thermal()
+			.felt());
+		boolean drawsBattery = com.createengines.engine.sim.Tuning.crankingDraw && sparkEngine && ignitionSupply.hasBatteries();
 		// A spark engine with charge in its batteries can be cranked by a starter with nothing on its input; a compression engine cannot
 		boolean electricStart = drawsBattery && ignitionSupply.deliverableShare() > 0;
 		starters.resolve(level);
@@ -710,6 +711,11 @@ public final class EngineController {
 	/** What a dynamometer block shows; asking for it counts as a dynamometer reading this engine. */
 	public Curve curve() {
 		return ratings.curve();
+	}
+
+	/** Tells the engine how thick its air is, as {@code EngineAmbient} does on a moving structure. */
+	public void setAmbientDensityForTests(double density) {
+		sim.setAmbientDensity(density);
 	}
 
 	/** Called when this engine is being replaced or dismantled: stop driving the network. */

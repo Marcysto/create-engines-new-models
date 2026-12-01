@@ -96,9 +96,9 @@ final class NoteBangs {
 	/** The cue of a bang that has just gone off, until the synthesizer has said when it is heard. */
 	private NoteCue started;
 
-	/** How hard the burning gas is being driven, and how loud it is as it follows. */
 	/** How far open the latest blow-down is, 0 to 1. */
 	private float opened;
+	/** How hard the burning gas is being driven, and how loud it is as it follows. */
 	private float flameDrive;
 	private float flame;
 	private float flameLow;

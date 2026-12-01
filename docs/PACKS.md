@@ -13,13 +13,14 @@ data file. If you are writing a mod that adds to engines, read [ADDONS.md](ADDON
 | Make another mod's fluid an engine fuel | a fuel tag or the `fuel` data map | [DATA.md](DATA.md#fuels-the-fuel-data-map) |
 | Change what a precision part does | `part_effects` | [DATA.md](DATA.md#part-effects-the-four-precision-parts) |
 | Retune a whole kind of cylinder, or the rotary chamber | the `part_stats` data map | [DATA.md](DATA.md#part-stats-retuning-a-whole-kind-of-cylinder) |
+| Change when the valves open and shut | `cam_profiles` | [DATA.md](DATA.md#cam-profiles-when-the-valves-open) |
 | Change how fuels are refined | `create_engines:refining` recipes | [DATA.md](DATA.md#refining-recipes) |
 | Change recipes of the mod's blocks | ordinary recipe overrides | [DATA.md](DATA.md#other-tags-and-recipes) |
 | React to an engine starting, stalling or reaching a milestone | KubeJS events | [INTEGRATIONS.md](INTEGRATIONS.md) |
 | Read an engine from a computer | the CC: Tweaked peripheral | [INTEGRATIONS.md](INTEGRATIONS.md) |
 
-What you cannot change from data (so far): a cam's timing profile, and the tier of a cylinder block made by another mod. A mod
-can add those; see [ADDONS.md](ADDONS.md).
+What you cannot do from data: make a block. A third tier of cylinder or a flywheel of your own needs an addon's block, which your
+data can then tune; see [ADDONS.md](ADDONS.md).
 
 ## Where the files go
 

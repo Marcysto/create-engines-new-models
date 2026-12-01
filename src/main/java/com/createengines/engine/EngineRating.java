@@ -6,15 +6,10 @@ import java.util.List;
 import org.jetbrains.annotations.Nullable;
 
 import com.createengines.config.CEConfig;
-import com.createengines.engine.sim.Camshaft;
-
-import com.createengines.engine.sim.CylinderModel;
 import com.createengines.engine.sim.Dynamometer;
 import com.createengines.engine.sim.Roughness;
 import com.createengines.engine.sim.Torsion;
-import com.createengines.engine.sim.Supercharger;
 import com.createengines.engine.sim.TorqueSource;
-import com.createengines.engine.sim.Turbocharger;
 
 /** The engine's torque curve, what it is rated at and the stress capacity it publishes. Part of {@link EngineController}. */
 final class EngineRating {
@@ -43,37 +38,12 @@ final class EngineRating {
 	Dynamometer.@Nullable Measurement rating;
 	boolean rated;
 
-	/**
-	 * Re-measures the torque curve when something it depends on has changed: which cylinders have fuel and of what
-	 * kind and metering, which have a spark to burn it by, which cams are geared 1:2, and how well oiled the
-	 * engine is.
-	 */
+	/** Re-measures the torque curve when something it depends on (see {@link RatingKey}) has changed. */
 	void updateRating() {
 		// Two lists swap places each time the key changes, so a steady engine builds its key in the same one every second
 		List<Object> key = ratingSpare != null ? ratingSpare : new ArrayList<>();
 		key.clear();
-		key.add((int) Math.round(engine.sim.lubrication()
-			.effective() * 5));
-		// Spent oil and a cold or cool block change what the engine can deliver, in steps coarse enough not to re-rate it constantly
-		key.add((int) Math.round(engine.sim.lubrication()
-			.condition() * 8));
-		key.add((int) Math.round(engine.sim.thermal()
-			.cold() * 4));
-		key.add((int) Math.round(engine.sim.thermal()
-			.cool() * 4));
-		for (CylinderModel model : engine.sim.cylinders()) {
-			key.add(model.fuelSupply.fuel());
-			key.add(model.pilotSupply.fuel());
-			key.add((int) Math.round(model.metering * 20));
-			key.add((int) Math.round(model.intakeFactor * 20));
-			key.add((int) Math.round(model.fuelTrim * 20));
-			key.add((int) Math.round(model.airMatch * 20));
-			key.add(model.ignition.installed() && model.ignition.powered());
-			key.add(model.assist.installed() && model.assist.powered());
-			key.add(model.coil.installed() && model.coil.powered());
-			Camshaft camshaft = model.camshaft();
-			key.add(camshaft != null && camshaft.isPhaseLocked());
-		}
+		RatingKey.add(key, engine.sim);
 		// What packs and addons drive the crank with, as far as each says its rating depends on anything
 		List<TorqueSource> sources = engine.sim.sources();
 		for (int i = engine.sim.cylinders().size(); i < sources.size(); i++) {
@@ -83,19 +53,11 @@ final class EngineRating {
 				EngineProviders.reportSourceFailure(engine.layout.primary(), e);
 			}
 		}
-		for (Turbocharger turbo : engine.sim.turbos())
-			key.add((int) Math.round(turbo.limit * 20));
-		for (Supercharger blower : engine.sim.superchargers()) {
-			key.add((int) Math.round(blower.limit * 20));
-			key.add((int) Math.round(blower.driveRatio * 4));
-			key.add(blower.variableDrive ? 1 : 0);
-		}
-		key.add(engine.sim.intercoolers()
-			.size());
-		key.add(engine.sim.direction());
 		// The curve runs as fast as the engine is allowed to turn, so a raised limit has to be measured for
 		float maxRpm = EngineController.engineLimit();
 		key.add(maxRpm);
+		// And the server's settings scale what is measured
+		key.add(CEConfig.revision());
 		if (key.equals(ratingKey)) {
 			ratingSpare = key;
 			return;

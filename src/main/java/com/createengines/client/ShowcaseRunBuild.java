@@ -197,11 +197,14 @@ final class ShowcaseRunBuild {
 
 		if ((stages & STAGE_BANK) != 0) {
 		// The cylinders, heads, plugs and cam lobes, as the Bank Builder lays them
-		var result = BankBuilderItem.build(level, at.offset(2, CY, CZ), Direction.UP, layout, precision, player, true);
+		// A vee is staged in its corner shape, which the pipes and the cameras are laid out for
+		var result = layout == BankBuilderItem.Layout.VEE
+			? BankBuilderItem.buildCornerVee(level, at.offset(2, CY, CZ), Direction.UP, precision, player, true)
+			: BankBuilderItem.build(level, at.offset(2, CY, CZ), Direction.UP, layout, precision, player, true);
 		CreateEngines.LOGGER.info("Showcase bank {} at {}: {}", layout, at, result);
 
 		// The cam line is carried on from its last lobe to a large cog meshing with the small one on the crank
-		for (BlockPos beside : BankBuilderItem.camOffsets(layout, Axis.X, Direction.UP)) {
+		for (BlockPos beside : camOffsets(layout)) {
 			int y = CY + beside.getY();
 			int z = CZ + beside.getZ();
 			for (int x = lastThrow + 1; x <= lastThrow + 2; x++)
@@ -214,7 +217,7 @@ final class ShowcaseRunBuild {
 			return;
 		// Pipes and fittings on each bank
 		int bankIndex = 0;
-		for (Direction bore : BankBuilderItem.faces(layout, Axis.X, Direction.UP)) {
+		for (Direction bore : faces(layout)) {
 			boolean turbo = kit.turbos() == 2 || (kit.turbos() == 1 && bankIndex == 0);
 			boolean blower = kit.blowers() == 2 || (kit.blowers() == 1 && bankIndex == 0);
 			bankIndex++;
@@ -311,6 +314,18 @@ final class ShowcaseRunBuild {
 					.fill(new FluidStack(CEFluids.ENGINE_OIL.get()
 						.getSource(), 500), IFluidHandler.FluidAction.EXECUTE);
 		}
+	}
+
+	/** The faces of the throws this stages a layout's banks on, a vee in its corner shape. */
+	static List<Direction> faces(BankBuilderItem.Layout layout) {
+		return layout == BankBuilderItem.Layout.VEE ? List.of(Direction.UP, Direction.UP.getClockWise(Axis.X))
+			: BankBuilderItem.faces(layout, Axis.X, Direction.UP);
+	}
+
+	/** Where this stages a layout's cam lines, a vee's in the corner between its banks. */
+	static List<BlockPos> camOffsets(BankBuilderItem.Layout layout) {
+		return BankBuilderItem.camOffsets(layout == BankBuilderItem.Layout.VEE ? BankBuilderItem.Layout.INLINE : layout, Axis.X,
+			Direction.UP);
 	}
 
 	/** The side of a bank's heads that takes the intake pipe: the other is exhaust. */

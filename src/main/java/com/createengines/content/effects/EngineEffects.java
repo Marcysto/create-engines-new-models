@@ -431,16 +431,16 @@ public final class EngineEffects {
 	}
 
 	/**
-	 * Whether anyone could see a particle at {@code at}. Ordinary particles more than 32 blocks from the camera are
-	 * dropped by the game on spawn, so a cylinder farther than that from every player (40, to cover a third-person
-	 * camera) skips building them. It only ever lets more work through, never less than the game would show.
-	 */
-	/**
 	 * Every player counts as a viewer, a spectator included: {@code getNearestPlayer(.., false)} skips spectators, so someone
 	 * flying about in spectator mode (or a camera such as the trailer's) saw no exhaust, steam or sparks at all.
 	 */
 	public static final java.util.function.Predicate<net.minecraft.world.entity.Entity> SPECTATORS_TOO = e -> true;
 
+	/**
+	 * Whether anyone could see a particle at {@code at}. Ordinary particles more than 32 blocks from the camera are
+	 * dropped by the game on spawn, so a cylinder farther than that from every player (40, to cover a third-person
+	 * camera) skips building them. It only ever lets more work through, never less than the game would show.
+	 */
 	private static boolean nearViewer(Level level, BlockPos at) {
 		return nearViewer(level, at.getX() + 0.5, at.getY() + 0.5, at.getZ() + 0.5, 40);
 	}

@@ -3,6 +3,7 @@ package com.createengines.gametest;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
+import java.util.function.Consumer;
 
 import com.createengines.CreateEngines;
 import com.createengines.content.blueprint.BlueprintBuilder;
@@ -20,6 +21,7 @@ import com.createengines.engine.topology.CylinderFault;
 import com.createengines.engine.topology.EngineLayout;
 import com.createengines.engine.topology.EngineScanner;
 import com.createengines.registry.CEBlocks;
+import com.createengines.registry.CEItems;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -30,6 +32,8 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.level.BlockEvent;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
@@ -61,8 +65,9 @@ public class BankLayoutGameTests {
 		// The old layouts are as they were
 		helper.assertTrue(BankBuilderItem.faces(Layout.INLINE, Axis.X, Direction.UP)
 			.equals(List.of(Direction.UP)), "Inline");
-		helper.assertTrue(BankBuilderItem.faces(Layout.VEE, Axis.X, Direction.UP)
-			.equals(List.of(Direction.UP, Direction.UP.getClockWise(Axis.X))), "Vee");
+		helper.assertTrue(BankBuilderItem.seats(Layout.VEE, Axis.X, Direction.UP)
+			.equals(List.of(new BankBuilderItem.Seat(Direction.UP, Direction.UP.getClockWise(Axis.X)),
+				new BankBuilderItem.Seat(Direction.UP, Direction.UP.getCounterClockWise(Axis.X)))), "Vee");
 		helper.assertTrue(BankBuilderItem.faces(Layout.FLAT, Axis.X, Direction.UP)
 			.equals(List.of(Direction.UP, Direction.DOWN)), "Flat");
 		helper.succeed();
@@ -95,11 +100,10 @@ public class BankLayoutGameTests {
 				}
 			}
 		}
-		// The vee and flat lines have not moved
+		// A vee's line is between its banks; the flat lines have not moved
 		Direction beside = Direction.UP.getClockWise(Axis.X);
 		helper.assertTrue(BankBuilderItem.camOffsets(Layout.VEE, Axis.X, Direction.UP)
-			.equals(List.of(BlockPos.ZERO.above()
-				.relative(beside))), "Vee line");
+			.equals(List.of(BlockPos.ZERO.above())), "Vee line");
 		helper.assertTrue(BankBuilderItem.camOffsets(Layout.FLAT, Axis.X, Direction.UP)
 			.equals(List.of(BlockPos.ZERO.above()
 				.relative(beside), BlockPos.ZERO.below()
@@ -175,6 +179,43 @@ public class BankLayoutGameTests {
 				helper.assertTrue((cylinder.faults() & (CylinderFault.NO_CAM.bit() | CylinderFault.BROKEN_CAM.bit())) == 0,
 					layout + ": the cylinder at " + cylinder.pos() + " has no cam");
 		}
+		helper.succeed();
+	}
+
+	/** A claim keeps the builder out of its blocks, empty or built, and the rest of the bank goes on. */
+	@GameTest(template = "empty")
+	public static void aClaimKeepsTheBankBuilderOutOfItsBlocks(GameTestHelper helper) {
+		crank(helper);
+		clearAroundCrank(helper);
+		var player = helper.makeMockPlayer(GameType.SURVIVAL);
+		player.getInventory()
+			.add(new ItemStack(CEBlocks.CYLINDER.get(), 2));
+		player.getInventory()
+			.add(new ItemStack(CEBlocks.CYLINDER_HEAD.get(), 2));
+		player.getInventory()
+			.add(CEItems.PISTON.asStack(2));
+		BlockPos claimed = helper.absolutePos(new BlockPos(4, 4, 3));
+		Consumer<BlockEvent.EntityPlaceEvent> claim = event -> event.setCanceled(event.isCanceled() || event.getPos()
+			.equals(claimed));
+		NeoForge.EVENT_BUS.addListener(claim);
+		try {
+			var first = BankBuilderItem.build(helper.getLevel(), helper.absolutePos(new BlockPos(2, 3, 3)), Direction.UP, Layout.INLINE,
+				player, false);
+			helper.assertTrue(first.cylinders() == 1 && first.heads() == 1 && first.blocked() == 1, "the first build: " + first);
+			helper.assertBlockState(new BlockPos(4, 4, 3), s -> s.isAir(), () -> "nothing is built in the claim");
+			// A cylinder that stands in the claim already is not the builder's to fit a piston in
+			helper.setBlock(new BlockPos(4, 4, 3), CEBlocks.CYLINDER.getDefaultState()
+				.setValue(CylinderBlock.FACING, Direction.UP));
+			var second = BankBuilderItem.build(helper.getLevel(), helper.absolutePos(new BlockPos(2, 3, 3)), Direction.UP, Layout.INLINE,
+				player, false);
+			helper.assertTrue(second.blocked() == 1 && second.fitted() == 0, "the second build: " + second);
+			helper.assertBlockState(new BlockPos(4, 4, 3), s -> !s.getValue(CylinderBlock.HAS_PISTON),
+				() -> "no part goes into the claim's cylinder");
+		} finally {
+			NeoForge.EVENT_BUS.unregister(claim);
+		}
+		helper.assertTrue(player.getInventory()
+			.countItem(CEItems.PISTON.get()) == 1, "and the piston it would have taken is kept");
 		helper.succeed();
 	}
 

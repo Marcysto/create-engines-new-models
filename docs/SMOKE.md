@@ -187,6 +187,12 @@ cd <copy>
 now use their own folders (`run/gametest`, `run/smoke-client`), so they start from shipped default settings and never share
 a log or config with a development client. The client audit opens a real window for about two minutes.
 
+**Two things hold every GameTest server still** (`HarnessGameTests` checks both). It does not watch its config files: NeoForge
+reads a saved file back about half a second later, by then inside another test, whose settings it undid
+(`gradle/compat-rows.gradle` writes `disableConfigWatcher` into each run's `config/fml.toml`). And a test begins only once
+its chunks tick block entities (`GameTestStartMixin`): the game starts it as soon as they count as entity ticking, while
+their entity data may still be loading, and a server ticking flat out can then finish a test before its engine has ticked.
+
 **A copy that is reused must have its test world cleared.** `robocopy /MIR /XD run ...` leaves `run/` alone, and the GameTest world in
 `run/gametest/world` keeps its entities between runs. The stress tests (`StressWorldGameTests` and its siblings) drop hundreds of thousands of items in the
 chunks they use (a casing for every state of every clad block, a piston and rod for every state of a cylinder), so a second run in the same
@@ -521,6 +527,9 @@ Pictures from other runs (Ponder, goggles, management, coupled, new parts) are n
 explain is a bug. A line starting `warn:` is a *known intermittent* message: still reported, as a warning, so it stays
 visible without making the build flaky (there is no such entry today). Review the list whenever Create, NeoForge or Minecraft is updated and delete entries whose
 reason no longer holds.
+
+A list of its own, named by a compatibility row, holds what only another mod's jar causes: it applies to that row alone, and
+a test holds it to the lines it names. Adding one is the author's decision.
 
 ## Adding to it
 

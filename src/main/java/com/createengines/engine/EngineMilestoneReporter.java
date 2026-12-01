@@ -51,6 +51,17 @@ final class EngineMilestoneReporter {
 	boolean warmStart;
 	boolean hardStart;
 
+	/**
+	 * Takes over what {@code old}, the reporter of the engine this one is rebuilt from, had seen: a running engine that is
+	 * rebuilt around a new part has not started again, and its events must not say so.
+	 */
+	void carryFrom(EngineMilestoneReporter old) {
+		previousState = old.previousState;
+		wasRunning = old.wasRunning;
+		warmStart = old.warmStart;
+		hardStart = old.hardStart;
+	}
+
 	/** Credits the engine's operator with anything notable it is doing, no more than once every ten seconds. */
 	void reportMilestones(Level level, EngineState state) {
 		boolean sparkFiring = false;
@@ -187,7 +198,7 @@ final class EngineMilestoneReporter {
 			for (Direction side : EngineController.SIDES) {
 				BlockPos beside = placed.pos()
 					.relative(side);
-				if (level.getBlockState(beside)
+				if (level.isLoaded(beside) && level.getBlockState(beside)
 					.getBlock() instanceof com.createengines.content.EngineCasingBlock)
 					tally.add(beside.asLong());
 				if (tally.full())
@@ -227,11 +238,13 @@ final class EngineMilestoneReporter {
 				if (other.rotary() || !firedLast(j) || !other.throwPos()
 					.equals(placed.throwPos()))
 					continue;
-				flat |= other.bore() == placed.bore()
-					.getOpposite();
-				vee |= other.bore()
-					.getAxis() != placed.bore()
-						.getAxis();
+				// Which way each stands from the throw: along its bore, or diagonally for an offset one
+				var one = placed.pos()
+					.subtract(placed.throwPos());
+				var two = other.pos()
+					.subtract(other.throwPos());
+				flat |= two.equals(one.multiply(-1));
+				vee |= one.getX() * two.getX() + one.getY() * two.getY() + one.getZ() * two.getZ() == 0;
 			}
 		}
 		award(level, EngineMilestones.reachedMechanics(new EngineMilestones.Mechanics(state == EngineState.RUNNING,

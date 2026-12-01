@@ -11,7 +11,7 @@ import org.junit.jupiter.api.Test;
 /**
  * The dual-mass flywheel: a primary mass that is plain crank inertia and a secondary mass that smooths only the ripple the
  * network sees, by a share that grows with speed above the spring pack's resonance. Shipped numbers are the config
- * defaults: primary 0.45, secondary 1.4, resonance 48 RPM, against a Cast Flywheel of 1.0.
+ * defaults: primary 0.45, secondary 1.4, resonance 48 RPM, against a Cast Flywheel of 1.6.
  */
 class DualMassTest {
 
@@ -203,7 +203,7 @@ class DualMassTest {
 	/** The niche: slow and heavy is the Cast Flywheel's, fast and quick-revving is the dual-mass part's. */
 	@Test
 	void aCastFlywheelWinsSlowAndTheDualMassPartWinsFastAtTheSameCost() {
-		double cast = 1.0;
+		double cast = 1.6;
 		double lowDual = rippleAt(build(1, PRIMARY, SECONDARY), 32);
 		double lowCast = rippleAt(build(1, cast, 0), 32);
 		assertTrue(lowCast < lowDual, "slow: cast " + lowCast + " dual " + lowDual);

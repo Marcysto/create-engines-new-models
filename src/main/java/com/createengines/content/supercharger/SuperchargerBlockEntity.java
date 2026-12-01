@@ -142,10 +142,18 @@ public class SuperchargerBlockEntity extends KineticBlockEntity implements Engin
 
 	/** How much faster this shaft turns than the engine sees it: other than 1 only on the engine's own scaled shaft. */
 	public void setGearing(double gearing) {
+		if (this.gearing == gearing)
+			return;
 		this.gearing = gearing;
+		sendData();
 	}
 
 	private double gearing = 1;
+
+	/** The shaft's speed as the engine sees it, RPM: what the boost and the overdrive are worked out from. */
+	private double gearedRpm() {
+		return shaftRpm() / gearing;
+	}
 
 	/** The boost the engine last reported, atmospheres. */
 	public float boost() {
@@ -195,6 +203,7 @@ public class SuperchargerBlockEntity extends KineticBlockEntity implements Engin
 		boost = 0;
 		bypass = 0;
 		drag = 0;
+		gearing = 1;
 		if (hasNetwork())
 			getOrCreateNetwork().updateStressFor(this, 0);
 		sendData();
@@ -207,6 +216,8 @@ public class SuperchargerBlockEntity extends KineticBlockEntity implements Engin
 		tag.putFloat("Boost", boost);
 		tag.putFloat("Bypass", bypass);
 		tag.putFloat("Drag", drag);
+		if (gearing != 1)
+			tag.putDouble("Gearing", gearing);
 		if (primaryPos != null)
 			tag.put("Primary", NbtUtils.writeBlockPos(primaryPos));
 	}
@@ -218,6 +229,9 @@ public class SuperchargerBlockEntity extends KineticBlockEntity implements Engin
 		boost = com.createengines.content.SavedNumbers.read(tag, "Boost", 0);
 		bypass = com.createengines.content.SavedNumbers.read(tag, "Bypass", 0);
 		drag = com.createengines.content.SavedNumbers.read(tag, "Drag", 0);
+		// No key, or a damaged one, reads as ungeared
+		double saved = tag.getDouble("Gearing");
+		gearing = saved > 0 && Double.isFinite(saved) ? Math.clamp(saved, 0.25, 8) : 1;
 		primaryPos = NbtUtils.readBlockPos(tag, "Primary")
 			.orElse(null);
 	}
@@ -246,8 +260,8 @@ public class SuperchargerBlockEntity extends KineticBlockEntity implements Engin
 			if (isPlayerSneaking)
 				GoggleLines.add(CELang.translate("goggles.supercharger.fed", served)
 					.style(ChatFormatting.DARK_GRAY), tooltip, 1);
-			if (variableDrive() && shaftRpm() < Supercharger.DESIGN_RPM) {
-				int overdrive = (int) Math.round(Supercharger.OVERDRIVE * 100 * (1 - shaftRpm() / Supercharger.DESIGN_RPM));
+			if (variableDrive() && gearedRpm() < Supercharger.DESIGN_RPM) {
+				int overdrive = (int) Math.round(Supercharger.OVERDRIVE * 100 * (1 - gearedRpm() / Supercharger.DESIGN_RPM));
 				if (overdrive > 0)
 					GoggleLines.add(CELang.translate("goggles.supercharger.overdrive", overdrive)
 						.style(ChatFormatting.GOLD), tooltip, 1);

@@ -211,10 +211,19 @@ public final class ToolScenes {
 			.fromTo(2, 1, 3, 2, 2, 3)
 			.add(util.select()
 				.fromTo(4, 1, 3, 4, 2, 3));
-		Selection vee = util.select()
+		Selection north = util.select()
 			.fromTo(2, 3, 1, 2, 3, 2)
 			.add(util.select()
 				.fromTo(4, 3, 1, 4, 3, 2));
+		// The two upright banks of a vee, diagonal to the throws
+		Selection vee = util.select()
+			.fromTo(2, 4, 2, 2, 5, 2)
+			.add(util.select()
+				.fromTo(4, 4, 2, 4, 5, 2))
+			.add(util.select()
+				.fromTo(2, 4, 4, 2, 5, 4))
+			.add(util.select()
+				.fromTo(4, 4, 4, 4, 5, 4));
 		BlockPos throwPos = util.grid()
 			.at(2, 3, 3);
 
@@ -260,17 +269,32 @@ public final class ToolScenes {
 			.showSection(down, Direction.UP);
 		scene.idle(90);
 
+		scene.world()
+			.hideSection(up, Direction.UP);
+		scene.world()
+			.hideSection(down, Direction.DOWN);
+		scene.idle(20);
 		scene.overlay()
 			.showText(110)
 			.colored(PonderPalette.GREEN)
-			.text("Vee builds the face a quarter turn round instead, for a 90 degree V. Carry a Camshaft and Cam Lobes and it lays the cam line too: beside each cylinder block, or in the valley of a vee, where one lobe times both banks. Gear it to half the crank's speed, add pipes and fuel, and let the Timing Tool set the firing order.")
+			.text("Vee builds two upright banks diagonal to the throw, one to each side, for a 90 degree V. Carry a Camshaft and Cam Lobes and it lays the cam line too: beside each cylinder block, or between the banks of a vee, where one lobe times both. Gear it to half the crank's speed, add pipes and fuel, and let the Timing Tool set the firing order.")
 			.pointAt(util.vector()
-				.blockSurface(throwPos, Direction.NORTH))
+				.topOf(throwPos))
 			.placeNearTarget();
 		scene.idle(20);
 		scene.world()
-			.showSection(vee, Direction.SOUTH);
+			.showSection(vee, Direction.DOWN);
 		scene.idle(120);
+		scene.world()
+			.hideSection(vee, Direction.UP);
+		scene.idle(20);
+		scene.world()
+			.showSection(up, Direction.DOWN);
+		scene.world()
+			.showSection(down, Direction.UP);
+		scene.world()
+			.showSection(north, Direction.SOUTH);
+		scene.idle(15);
 
 		scene.overlay()
 			.showText(120)

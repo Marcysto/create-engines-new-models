@@ -11,6 +11,7 @@ import com.createengines.engine.topology.EngineTopology;
 import com.createengines.registry.CEDataMaps;
 import com.createengines.registry.CEFluids;
 import com.createengines.content.GoggleLines;
+import com.createengines.content.WearReadout;
 import com.createengines.registry.CELang;
 import com.simibubi.create.api.equipment.goggles.IHaveGoggleInformation;
 import com.simibubi.create.foundation.blockEntity.SmartBlockEntity;
@@ -85,10 +86,10 @@ public class CylinderHeadBlockEntity extends SmartBlockEntity implements IHaveGo
 	 * Adds wear to the gasket. Returns whether it moved to a new 5% step, which is when clients are told.
 	 */
 	public boolean addGasketWear(double amount) {
-		int before = (int) Math.round(gasketWear * 20);
+		double before = gasketWear;
 		gasketWear = Wear.clamp(gasketWear + amount);
 		setChanged();
-		boolean visible = before != (int) Math.round(gasketWear * 20);
+		boolean visible = WearReadout.moved(before, gasketWear);
 		if (visible)
 			sendData();
 		return visible;
@@ -107,10 +108,10 @@ public class CylinderHeadBlockEntity extends SmartBlockEntity implements IHaveGo
 
 	/** Adds wear to the plug. Clients are told when it moves to a new 5% step. */
 	public void addPlugWear(double amount) {
-		int before = (int) Math.round(plugWear * 20);
+		double before = plugWear;
 		plugWear = Wear.clamp(plugWear + amount);
 		setChanged();
-		if (before != (int) Math.round(plugWear * 20))
+		if (WearReadout.moved(before, plugWear))
 			sendData();
 	}
 
@@ -439,7 +440,7 @@ public class CylinderHeadBlockEntity extends SmartBlockEntity implements IHaveGo
 				.style(ChatFormatting.DARK_GRAY), tooltip, 1);
 		if (Tuning.wearMode && plugWear > 0 && state.getValue(CylinderHeadBlock.HAS_SPARK_PLUG)) {
 			GoggleLines.add(CELang.translate("goggles.wear.plug", Math.round(plugWear * 100))
-				.style(plugWear >= Wear.FAILURE_FROM ? ChatFormatting.RED : plugWear >= Wear.REPAIRABLE ? ChatFormatting.GOLD : ChatFormatting.GRAY), tooltip, 1);
+				.style(WearReadout.colour(plugWear)), tooltip, 1);
 			if (isPlayerSneaking && plugWear > Wear.REPAIRED_TO)
 				GoggleLines.add(CELang.translate(Wear.repairable(plugWear) ? "goggles.wear.light" : "goggles.wear.heavy_plug")
 					.style(ChatFormatting.DARK_GRAY), tooltip, 2);
@@ -463,7 +464,7 @@ public class CylinderHeadBlockEntity extends SmartBlockEntity implements IHaveGo
 			int percent = (int) Math.round(gasketWear * 100);
 			GoggleLines.add(CELang.translate("goggles.wear.gasket", CELang.translate("goggles.wear.gasket." + gasket.name().toLowerCase(java.util.Locale.ROOT))
 					.string(), percent)
-				.style(gasketWear >= Wear.FAILURE_FROM ? ChatFormatting.RED : gasketWear >= Wear.REPAIRABLE ? ChatFormatting.GOLD : ChatFormatting.GRAY),
+				.style(WearReadout.colour(gasketWear)),
 				tooltip, 1);
 			if (isPlayerSneaking && percent >= 5)
 				GoggleLines.add(CELang.translate(Wear.repairable(gasketWear) ? "goggles.wear.light" : "goggles.wear.heavy")
