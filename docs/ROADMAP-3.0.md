@@ -2149,8 +2149,8 @@ This answers the open part of both brakes. Read from Create 6.0.10's `KineticNet
   dead. The stress applies only while something else turns the crank.
 - **Another engine counts as something else, but is not seen as that today:** `drivenFromOutside` leaves out every
   crankshaft source, so the brake needs its own test.
-- **A strong brake can overstress the network that drives it,** stopping every machine on it. The alternative is to cap the
-  brake's stress at the capacity to spare, so it loads the network without ever stopping it. **The author decides.**
+- **A brake's stress is capped at the capacity to spare** (the author, 2026-11-30), for both brakes: it loads the network
+  that drives it and never overstresses it, so braking stops no machine.
 - **Unchecked:** what capacity a fuel-cut engine still offers while coasting, behaviour with stress disabled (the engine's
   own braking still works; the load does nothing), and whether anything on an Aeronautics craft drives a network from the
   air, which the compression brake's description assumes.
