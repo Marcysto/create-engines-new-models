@@ -905,7 +905,10 @@ spec instead was rejected: config screens look for a `ModConfigSpec`. The table 
   (`EngineChorus.fill`, as their powers would add, at most twice). `EngineChorus.ceiling` scales every engine so all of them
   together are at most 1.6 times (about 4 dB) the loudest alone. `EngineChorus.Settle` drifts an engine held within 3% of its
   speed and 0.06 of its load about 3 dB down over half a minute and back within a quarter of a second of a change; warnings
-  are separate sounds and never lowered. A slot's engine is faded over three ticks before the slot is given to another. An
+  are separate sounds and never lowered. Since 2026-12-01 only the muffled share of an exhaust settles (`OpenExhaust`, the
+  author: an open exhaust could be louder in game): an open engine stays at its full level, and its note's source plays at
+  1.0 where a muffled one plays at 0.9 (the shared voice lifts it by the same). That is about 4 dB for a steady open engine
+  and 0.9 dB for a changing one, with the note itself untouched; the ceiling still holds over the scene. A slot's engine is faded over three ticks before the slot is given to another. An
   engine in the shared voice is aimed at its cam's position as one with its own note is. The
   shared voice is the room's own stream, so it costs one more voice and up to three synthesizers on the sound thread. `EngineNoteVoiceTest.rendersTheReferenceSet` writes the roadmap's reference engines to
   `build/engine-notes/reference` (idle, mid, high); nobody has listened to them yet. A voice with every layer on costs about 150 ns
