@@ -129,3 +129,7 @@ row, the Create version rows were not re-run, and the CI workflow has still neve
 all 837 tests, `tfmg.lubricant` and `tfmg.coolant` among them. They try the sump and the Radiator directly; no pipe or
 pump fed either, and nobody has tried it in a world.
 
+2026-12-01, Create: Low-Heated 1.21.1-6.0.10-4 (Modrinth version `JiqRu1dV`), in a private worktree of 641bcb2:
+`runGameTestServer` with the jar copied into `run/gametest/mods` passed all 912 tests and its log check.
+`LowHeatedCompatGameTests` ran a column on a Basic Burner at low heat there. It is a one-off run, not a listed row: no
+build task or CI job loads the mod, and no client run has.
