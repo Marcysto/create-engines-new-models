@@ -1204,7 +1204,9 @@ list of IDs are in each release's record (`docs/releases/`) and changelog (`docs
   finished dyno curve. It does not keep the curve, so 1.4's blueprint reads the curve from the engine or a Dynamometer.
   **Cost found in 1.3:** `casing_style` on the five pipe blocks triples their block states, each with the 64-way connection
   multipart, which added about 440 MB to settled heap at model load (`docs/releases/v1.3.0.md`, Exceptions). Cheaper pipe
-  models are on the 1.4 list.
+  models are on the 1.4 list. The states of a block share one baked model (`client.SharedCasingModels`), one more for each
+  casing over a pipe: a multipart has a single break-particle sprite, its first part's, so a pipe lists its own parts first
+  and the cased states are wrapped to break in their casing.
 - **1.3, the Refinery.** The numbers live in `engine.sim` as plain Java and are tested without Minecraft:
   `ColumnShape` finds the column from any part (a square of Reboilers 1 to 3 wide, layers of Column Sections, a layer of
   Condensers, at most 32 section layers, a `Fault` for why it did not form), `RefiningColumn` does one column's work a tick

@@ -278,14 +278,6 @@ final class CEBlockstates {
 																 RegistrateBlockstateProvider provider) {
 		String name = context.getName();
 		var builder = provider.getMultipartBuilder(context.get());
-		for (CasingStyle style : new CasingStyle[] {CasingStyle.PLAIN, CasingStyle.RIVETED, CasingStyle.LOUVRED})
-			builder.part()
-				.modelFile(provider.models()
-					.getExistingFile(provider.modLoc("block/" + casingModelFolder(style) + "/block")))
-				.addModel()
-				.condition(Encasing.ENCASED, true)
-				.condition(Encasing.STYLE, style)
-				.end();
 		if (name.endsWith("_manifold"))
 			// The pipes have a fitting of their own for a straight run, a bend and a tee, picked by which sides are open
 			for (int mask = 0; mask < 1 << Direction.values().length; mask++) {
@@ -309,6 +301,16 @@ final class CEBlockstates {
 				.addModel()
 				.condition(ManifoldBlock.CONNECTIONS.get(direction), true)
 				.condition(Encasing.ENCASED, false)
+				.end();
+		// Last, so the pipe is first: a multipart breaks in its first part's particles (SharedCasingModels gives a cased state
+		// the casing's)
+		for (CasingStyle style : new CasingStyle[] {CasingStyle.PLAIN, CasingStyle.RIVETED, CasingStyle.LOUVRED})
+			builder.part()
+				.modelFile(provider.models()
+					.getExistingFile(provider.modLoc("block/" + casingModelFolder(style) + "/block")))
+				.addModel()
+				.condition(Encasing.ENCASED, true)
+				.condition(Encasing.STYLE, style)
 				.end();
 	}
 

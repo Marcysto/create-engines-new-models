@@ -57,7 +57,8 @@ class SoundRecorder:
     """Records what the default speakers play (WASAPI loopback) into a WAV, on two threads.
 
     Loopback delivers nothing while nothing is playing, which would stall the recording and shift everything after the
-    silence, so a second thread plays an inaudible hiss through the same speakers to keep the stream alive.
+    silence, so a second thread plays an inaudible hiss through the same speakers to keep the stream alive. The hiss is
+    under the least a 16-bit WAV holds: a cut that raises the game's quiet sound would raise it with it.
     """
 
     def __init__(self, blocksize=None):
@@ -99,7 +100,7 @@ class SoundRecorder:
         try:
             import numpy as np
             import soundcard as sc
-            hiss = (np.random.default_rng(1).standard_normal((SAMPLE_RATE // 10, 2)) * 1e-4).astype("float32")
+            hiss = (np.random.default_rng(1).standard_normal((SAMPLE_RATE // 10, 2)) * 1e-6).astype("float32")
             with sc.default_speaker().player(samplerate=SAMPLE_RATE, channels=2, blocksize=self.blocksize) as player:
                 while not self.stop.is_set():
                     player.play(hiss)

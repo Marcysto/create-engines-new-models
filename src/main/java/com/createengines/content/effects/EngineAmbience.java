@@ -38,7 +38,7 @@ public final class EngineAmbience {
 	private static final double TICKING_RANGE = 16;
 	private static final float START_LEVEL = 0.05f;
 	private static final float SQUEAL_LOUDEST = 0.12f;
-	private static final float ROAR_LOUDEST = 0.2f;
+	private static final float ROAR_LOUDEST = 0.12f;
 	/** Ticks after a cylinder last reported an open intake mouth before the roar is taken to have lost it. */
 	private static final int MOUTH_TICKS = 40;
 

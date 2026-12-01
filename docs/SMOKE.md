@@ -103,7 +103,7 @@ batch; the whole set was caught in one run the same day:
 | a sound event missing from `sounds.json` | `[sound] event exhaust_pop is in sounds.json` |
 | a direct buffer allocated and kept on every sound read (the 1.2.0 bug, made worse) | `[perf] direct memory does not climb` |
 | a particle description missing (crashes the game) | `[particles] gas has a particle description` + `the run did not complete` |
-| the multipart models no longer shared (1.4.0: every pipe state holds its own copy again, about 440 MB) | `[models] every multipart state of the mod shares its block's one baked model` |
+| the multipart models no longer shared (1.4.0: every pipe state holds its own copy again, about 440 MB) | `[models] every multipart state of the mod shares its block's one baked model for its casing` |
 | a model face whose texture coordinates run past the edge of its sprite (the 1.4.0 purple rockers and pushrods) | `[models] partial model ROCKER keeps its texture coordinates inside its sprites` (the baked quads), and `ModelUvAssetsTest` for the model files |
 | an engine note the sound engine dropped is never replaced | `[threads] an engine note comes back after the sound engine reloaded` |
 | a package the server needs left out of the jar | `[server] the run stopped` (`jarServer`) |
@@ -458,7 +458,7 @@ A second harness records a tutorial: how to get a basic engine running, then two
 trailer, kept out of the jar and the coverage count.
 
 ```
-python tools/tutorial/record.py              # plays the game, records screen and sound, cuts the video
+python tools/tutorial/record.py              # plays the game, records screen and sound, cuts both videos
 python tools/tutorial/record.py --post-only  # cuts the last recordings again (new captions)
 ```
 
@@ -494,8 +494,10 @@ python tools/tutorial/record.py --post-only  # cuts the last recordings again (n
   goes wrong in the game is listed at the end of the run.
 - **The cut.** `tools/tutorial/post.py` puts the turn round the finished engine first with the title, then the parts list,
   drops the title's seconds of the empty pad, keeps the rest of the run, adds each step's words at the top (`captions.txt`,
-  in Minecraft's font) with the chapter and step number, and the outro; the game's sound only, no music. The result is
-  `run/tutorial/tutorial.mp4` with `tutorial.srt`, `description.txt` (chapters) and `thumbnail.jpg` (a picture from the
+  in Minecraft's font) with the chapter and step number, and the outro, which comes a moment after the last caption has
+  gone; the game's sound only, no music. The result is `run/tutorial/tutorial.mp4` and, the same length,
+  `tutorial_vertical.mp4` (9:16: a square of the picture's middle over a blurred copy, the words above it, the square
+  moved right while a goggle readout is up, and a two-column parts list the game draws for it), with `tutorial.srt`, `description.txt` (chapters) and `thumbnail.jpg` (a picture from the
   turn, with the title).
 - **What it cannot see.** Nothing checks that the camera frames a step well or that the words read in time: a person watches
   the video before it is posted.

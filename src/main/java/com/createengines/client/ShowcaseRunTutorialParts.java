@@ -13,20 +13,27 @@ import net.minecraft.world.item.ItemStack;
 /**
  * The tutorial video's list of what to gather, drawn by the game over the finished engine so that each part has its real
  * icon and name. Recorded after the steps; the cut puts it before the first of them. Kept out of the jar like the rest of
- * the showcase.
+ * the showcase. It is drawn twice: across the whole screen, and narrow for the vertical cut, which keeps only a square of
+ * the picture's middle.
  */
 final class ShowcaseRunTutorialParts extends Screen {
 
-	private static final int COLUMNS = 4;
-	private static final int ROW = 20;
 	private static final int MARGIN = 20;
 	private static final int GOLD = 0xFFFFAA00;
 	private static final int WHITE = 0xFFFFFFFF;
 
 	private final TutorialParts.Lists lists = TutorialParts.count();
 
-	ShowcaseRunTutorialParts() {
+	private final int columns;
+	private final int rowHeight;
+	/** Whether the list keeps to the square in the middle of the screen. */
+	private final boolean narrow;
+
+	ShowcaseRunTutorialParts(boolean narrow) {
 		super(Component.literal("What you need"));
+		this.narrow = narrow;
+		columns = narrow ? 2 : 4;
+		rowHeight = narrow ? 18 : 20;
 	}
 
 	@Override
@@ -47,11 +54,13 @@ final class ShowcaseRunTutorialParts extends Screen {
 
 	/** One heading and its parts in columns, from {@code y}; returns where the next may begin, less the margin. */
 	private int section(GuiGraphics graphics, String heading, List<Part> parts, int y) {
-		graphics.drawString(font, heading, MARGIN, y, GOLD);
-		int cell = (width - 2 * MARGIN) / COLUMNS;
+		int across = narrow ? Math.min(width, height) : width;
+		int left = (width - across) / 2 + MARGIN;
+		graphics.drawString(font, heading, left, y, GOLD);
+		int cell = (across - 2 * MARGIN) / columns;
 		for (int i = 0; i < parts.size(); i++) {
-			int x = MARGIN + i % COLUMNS * cell;
-			int row = y + 14 + i / COLUMNS * ROW;
+			int x = left + i % columns * cell;
+			int row = y + 14 + i / columns * rowHeight;
 			ItemStack stack = new ItemStack(parts.get(i)
 				.item());
 			graphics.renderItem(stack, x, row);
@@ -60,7 +69,7 @@ final class ShowcaseRunTutorialParts extends Screen {
 					.getString(),
 				x + 20, row + 4, WHITE);
 		}
-		return y + (parts.size() + COLUMNS - 1) / COLUMNS * ROW + 10;
+		return y + (parts.size() + columns - 1) / columns * rowHeight + 10;
 	}
 
 	@Override

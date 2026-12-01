@@ -81,6 +81,7 @@ final class ShowcaseRunTutorial {
 	private static int overTicks;
 	private static long openingNanos;
 	private static long partsNanos;
+	private static long narrowNanos;
 	private static int landedStep = -1;
 
 	/** Whether this run is the tutorial's, in which case it registers itself and the rest of the showcase stays out. */
@@ -126,9 +127,13 @@ final class ShowcaseRunTutorial {
 			minecraft.options.hideGui = true;
 		} else if (overTicks > 30 && partsNanos == 0 && (System.nanoTime() - openingNanos) / 1e9 >= OPENING_SECONDS) {
 			partsNanos = System.nanoTime();
-			minecraft.setScreen(new ShowcaseRunTutorialParts());
-		} else if (partsNanos != 0 && (System.nanoTime() - partsNanos) / 1e9 >= PARTS_SECONDS) {
-			writeShotList((openingNanos - startNanos) / 1e9, (partsNanos - startNanos) / 1e9);
+			minecraft.setScreen(new ShowcaseRunTutorialParts(false));
+		} else if (partsNanos != 0 && narrowNanos == 0 && (System.nanoTime() - partsNanos) / 1e9 >= PARTS_SECONDS) {
+			narrowNanos = System.nanoTime();
+			minecraft.setScreen(new ShowcaseRunTutorialParts(true));
+		} else if (narrowNanos != 0 && (System.nanoTime() - narrowNanos) / 1e9 >= PARTS_SECONDS) {
+			writeShotList((openingNanos - startNanos) / 1e9, (partsNanos - startNanos) / 1e9,
+				(narrowNanos - startNanos) / 1e9);
 			CreateEngines.LOGGER.info("Showcase after the tutorial");
 			// Stopped before it is no longer over, so that the server does not take the steps up again
 			running = false;
@@ -311,14 +316,15 @@ final class ShowcaseRunTutorial {
 	}
 
 	/** When each step began, in the trailer's shot-list form, which tools/trailer/record.py and tools/tutorial/post.py read. */
-	private static void writeShotList(double total, double parts) {
+	private static void writeShotList(double total, double parts, double narrow) {
 		StringBuilder json = new StringBuilder(String.format(Locale.ROOT, "{\"startEpochMs\": %d, \"shots\": [%n", startMillis));
 		for (int i = 0; i < BEGAN.size(); i++)
 			json.append(String.format(Locale.ROOT, "  {\"name\": \"%s\", \"start\": %.2f, \"end\": %.2f}%s%n", ALL.get(i)
 				.name(), BEGAN.get(i), i + 1 < BEGAN.size() ? BEGAN.get(i + 1) : total, i + 1 < BEGAN.size() ? "," : ""));
 		json.append(String.format(Locale.ROOT,
-			"], \"total\": %.2f, \"opening\": {\"start\": %.2f, \"end\": %.2f}, \"parts\": {\"start\": %.2f, \"end\": %.2f}}%n",
-			total, total, total + OPENING_SECONDS, parts, parts + PARTS_SECONDS));
+			"], \"total\": %.2f, \"opening\": {\"start\": %.2f, \"end\": %.2f}, \"parts\": {\"start\": %.2f, \"end\": %.2f}"
+				+ ", \"parts_narrow\": {\"start\": %.2f, \"end\": %.2f}}%n",
+			total, total, total + OPENING_SECONDS, parts, parts + PARTS_SECONDS, narrow, narrow + PARTS_SECONDS));
 		try {
 			Files.writeString(Minecraft.getInstance().gameDirectory.toPath()
 				.resolve("tutorial_shots.json"), json.toString());
