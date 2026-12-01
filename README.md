@@ -2,13 +2,17 @@
 
 # Create: Engine Engineer
 
+[![Verify](https://github.com/R-unic/create-engines/actions/workflows/verify.yml/badge.svg?branch=master)](https://github.com/R-unic/create-engines/actions/workflows/verify.yml?query=branch%3Amaster)
+[![Latest release](https://img.shields.io/github/v/release/R-unic/create-engines)](https://github.com/R-unic/create-engines/releases/latest)
+[![CurseForge downloads](https://img.shields.io/curseforge/dt/1780905?logo=curseforge&label=CurseForge)](https://www.curseforge.com/minecraft/mc-mods/create-engine-engineer)
+[![License](https://img.shields.io/github/license/R-unic/create-engines)](LICENSE)
+[![Discord](https://img.shields.io/badge/Discord-join-5865F2?logo=discord&logoColor=white)](https://discord.gg/QYVpy2dqGE)
+
 An addon for [Create](https://github.com/Creators-of-Create/Create) that lets you build working internal combustion
 engines out of individual parts and turn them into Create rotational force. Start with a crude single cylinder, finish
 with a boosted, precision-built V12.
 
 Minecraft 1.21.1 · NeoForge 21.1.219 or newer · Create 6.0.10 (build 257 or newer, not 6.1)
-
-[Discord](https://discord.gg/QYVpy2dqGE)
 
 > [!NOTE]
 > **Built with AI.** Nearly all of the code, models, textures, sounds, Ponder scenes and docs were written by an AI
