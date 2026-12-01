@@ -41,14 +41,37 @@ final class IntegrationAudit {
 	}
 
 	/**
-	 * The headphones in a Curios head slot, in four steps a few ticks apart so the client has time to see each change: 0 puts
-	 * them in the slot, 1 checks that they count as worn and muffle, 2 takes them out, 3 checks that they no longer do. Does
+	 * The headphones in a Curios head slot, in four steps a few ticks apart: 0 puts them in the slot, 1 checks that they count
+	 * as worn and muffle, 2 takes them out, 3 checks that they no longer do. A check waits for {@link #curiosSent}. Does
 	 * nothing without Curios.
 	 */
-	static void curios(SmokeReport report, int step) {
-		if (ModList.get()
+	static void curios(SmokeReport report, int step, long frame) {
+		if (!ModList.get()
 			.isLoaded("curios"))
-			Curios.step(report, step);
+			return;
+		Curios.step(report, step);
+		if (step == 0 || step == 2) {
+			changedTick = Minecraft.getInstance()
+				.getSingleplayerServer()
+				.getTickCount();
+			changedFrame = frame;
+		}
+	}
+
+	/** How many server ticks, and how many frames, a change to the Curios slot is given to reach the client. */
+	private static final int SYNC = 8;
+	private static int changedTick = -1;
+	private static long changedFrame;
+
+	/**
+	 * Whether the last change to the Curios slot has had its time to reach the client. The server sends it from the player's
+	 * tick and the client reads it between frames, so those are what is counted: a slow machine runs several client ticks in
+	 * one frame, and a server that is behind may not have ticked at all in the meantime.
+	 */
+	static boolean curiosSent(long frame) {
+		var server = Minecraft.getInstance()
+			.getSingleplayerServer();
+		return changedTick < 0 || server == null || server.getTickCount() - changedTick >= SYNC && frame - changedFrame >= SYNC;
 	}
 
 	/** Runs on the integrated server thread and waits for it, which is safe from the render thread. */

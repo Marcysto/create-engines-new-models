@@ -46,6 +46,7 @@ public class CreateEnginesClient {
 		modEventBus.addListener(CreateEnginesClient::registerCasingColours);
 		modEventBus.addListener(CreateEnginesClient::registerColumnColours);
 		modEventBus.addListener(com.createengines.client.SharedCasingModels::onModifyBakingResult);
+		modEventBus.addListener(net.neoforged.bus.api.EventPriority.LOWEST, com.createengines.client.SharedCasingModels::caseParticles);
 		NeoForge.EVENT_BUS.addListener(FuelTooltips::onTooltip);
 		NeoForge.EVENT_BUS.addListener(com.createengines.client.PartTooltips::onTooltip);
 		NeoForge.EVENT_BUS.addListener(com.createengines.client.BuildPreview::onRender);

@@ -359,6 +359,11 @@ public final class SmokeAudit {
 
 	private static boolean fleet(int t) {
 		phaseName = "fleet";
+		// A Curios check holds the timeline until the change it judges has had time to arrive
+		if ((t == 810 || t == 818) && !IntegrationAudit.curiosSent(FRAMES.count())) {
+			phaseStart++;
+			return false;
+		}
 		var minecraft = Minecraft.getInstance();
 		auditTick = t;
 		if (t > 0)
@@ -491,7 +496,7 @@ public final class SmokeAudit {
 			HeadphonesAudit.checkRemoved(REPORT);
 		// Curios row only: the headphones in a Curios head slot, in steps a few ticks apart so the client sees each change
 		if (t == 801)
-			IntegrationAudit.curios(REPORT, 0);
+			IntegrationAudit.curios(REPORT, 0, FRAMES.count());
 		if (net.neoforged.fml.ModList.get()
 			.isLoaded("curios")) {
 			if (t == 802)
@@ -500,13 +505,13 @@ public final class SmokeAudit {
 				HeadphonesAudit.shoot("headphones_curios");
 		}
 		if (t == 810)
-			IntegrationAudit.curios(REPORT, 1);
+			IntegrationAudit.curios(REPORT, 1, FRAMES.count());
 		if (t == 812) {
-			IntegrationAudit.curios(REPORT, 2);
+			IntegrationAudit.curios(REPORT, 2, FRAMES.count());
 			HeadphonesAudit.frontView(false);
 		}
 		if (t == 818)
-			IntegrationAudit.curios(REPORT, 3);
+			IntegrationAudit.curios(REPORT, 3, FRAMES.count());
 		if (t == 800) {
 			checkEngines("before walking away");
 			// KubeJS and CC: Tweaked rows only: the other mod found this mod's plugin or peripheral and they work together
