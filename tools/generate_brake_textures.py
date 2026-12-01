@@ -14,58 +14,58 @@ from handmade import may_write
 ROOT = "src/main/resources/assets/create_engines/textures/item"
 
 
-def ramp(*codes):
-    return [tuple(int(code[i:i + 2], 16) for i in (0, 2, 4)) for code in codes]
+def rgb(code):
+    return tuple(int(code[i:i + 2], 16) for i in (0, 2, 4)) + (255,)
 
 
-# Dark to light: Create's iron, and its brass
-IRON = ramp("1a1f22", "2a3136", "3c4c52", "4f5f66", "63777e", "7a8f96", "93a7ad", "b0c0c4")
-BRASS = ramp("592424", "724731", "9e6947", "af794f", "bf8e55", "c79758", "cea05a", "d7aa5e", "e4b763", "eec168")
+# The colours of Create's own parts, dark to light: the steel of its propeller and whisk (a to h, and w for the glint)
+# and the brass of its precision mechanism (A to H)
+COLOURS = {".": (0, 0, 0, 0)}
+COLOURS.update(zip("abcdefghw", map(rgb, ("2c323a", "353535", "484a4a", "5c6060", "6a6c6c", "878787", "b0b0b0",
+                                          "d7d7d7", "ffffff"))))
+COLOURS.update(zip("ABCDEFGH", map(rgb, ("602f24", "76462d", "995a3d", "b57849", "d3a155", "fbcc68", "ffeb94",
+                                         "fff9c7"))))
 
-# Iron: k outline, h lit, m mid, s shade. Brass: K outline, H lit, M mid, S shade
-COLOURS = {".": (0, 0, 0, 0),
-           "k": IRON[1] + (255,), "h": IRON[7] + (255,), "m": IRON[5] + (255,), "s": IRON[3] + (255,),
-           "K": BRASS[1] + (255,), "H": BRASS[9] + (255,), "M": BRASS[6] + (255,), "S": BRASS[3] + (255,)}
-
-# Hand-placed: a rocker arm lying corner to corner on its brass pivot, the pad for the valve at the top right and the
-# foot that is pushed at the bottom left
+# Hand-placed: a rocker arm from the side. The adjusting screw stands through its left end under a brass head, it turns
+# on the brass pivot in the middle, and its right end curves down to the foot that presses the valve
 ROCKER = (
     "................",
     "................",
-    "..........kkkk..",
-    ".........khhhhk.",
-    "........khhmmmk.",
-    "......KKKhmmssk.",
-    ".....KHHHKmsskk.",
-    "....KHHHHHKkk...",
-    "....KHHkkMMK....",
-    "....KHkhmkMK....",
-    "...kKMkmskSK....",
-    "..khmKMkkSK.....",
-    ".khmmsKKKK......",
-    ".khmsk..........",
-    ".kmssk..........",
-    "..kkk...........",
+    ".AAAAA..........",
+    ".AGFDA..........",
+    ".AAAAA..........",
+    "...hc..dddd.....",
+    ".dddddddwwwdd...",
+    ".dwwwwwAAAwwwdd.",
+    ".dhhhhAGHEAhhhwd",
+    ".bgggfAHbDAggghd",
+    "..bbbbAEDBAbfggb",
+    "...hc.bAAAb.beeb",
+    "...hc..bbb..bffb",
+    "...bb........bb.",
+    "................",
+    "................",
 )
 
-# Hand-placed: the round plate seen face on, its spindle running corner to corner through it, and a brass lever on top
+# Hand-placed: a butterfly valve seen down its pipe. A steel ring, the brass plate turned part open inside it, and the
+# spindle through both with its lever across the top
 BUTTERFLY = (
     "................",
-    "............KK..",
-    "...........KHHK.",
-    ".....kkkkkkkKHMK",
-    "...kkhhmmmkhmKSK",
-    "...khhmmmkhmk.K.",
-    "..khhmmmkhmksk..",
-    "..khmmmkhmkssk..",
-    "..kmmmkhmksssk..",
-    "..kmmkhmkssssk..",
-    "..kmkhmksssssk..",
-    "...khmksssssk...",
-    "..khmkssssskk...",
-    ".khmkkkkkkk.....",
-    ".kmk............",
-    "..k.............",
+    "......bbbbbbbb..",
+    "......bwhhggffb.",
+    "....ddbbbbbbbb..",
+    "...dhhhheggfc...",
+    "..dhhaDheBaffc..",
+    "..dhaDGheCBafc..",
+    ".dhhaDGheCBaeeb.",
+    ".dhaaDFheCBaaeb.",
+    ".dgaaDFheCBaadb.",
+    ".dggaDFheCBaddb.",
+    "..dgaDFheCBadb..",
+    "..dffaDheBaddb..",
+    "...cffehedddb...",
+    "....ccehedbb....",
+    "......bgeb......",
 )
 
 
