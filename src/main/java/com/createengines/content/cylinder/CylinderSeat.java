@@ -22,8 +22,10 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties;
  * offset one, as in a V, stands one block along its bore and one block to a side across the crank, diagonal to the
  * throw, and stays upright: its bore points the same way as a straight one's would.
  * <p>
- * Which throw an offset cylinder belongs to is read from the world, not stored, so a turned or mirrored build needs
- * nothing worked out again. It has to be the one crank beside that place: with a crank on both sides it takes neither.
+ * Whether a cylinder is offset, and which throw it belongs to, is read from the world and not stored (a block state for it
+ * would double the states of both cylinder blocks, and each state costs the game about 4 KB). A cylinder with a crank right
+ * behind it is straight. One with none behind it, and exactly one crank diagonal to it, is offset: with a crank on both
+ * sides it takes neither. A turned or mirrored build needs nothing worked out again.
  */
 public final class CylinderSeat {
 
@@ -31,17 +33,19 @@ public final class CylinderSeat {
 	}
 
 	/**
-	 * The crankshaft block the cylinder at {@code pos} sits on, throw or plain journal; null when it is offset and not
-	 * diagonal to exactly one. A straight cylinder answers with the place behind it, whatever is there.
+	 * The crankshaft block the cylinder at {@code pos} sits on, throw or plain journal: the one behind it, else the one
+	 * diagonal to it when there is exactly one. A cylinder on neither answers with the place behind it, whatever is there.
 	 *
 	 * @param world the block state at a position, air for one that may not be looked at
 	 */
 	public static @Nullable BlockPos crankPos(Function<BlockPos, BlockState> world, BlockPos pos, BlockState state) {
 		Direction bore = state.getValue(CylinderBlock.FACING);
 		BlockPos behind = pos.relative(bore.getOpposite());
-		if (!state.getValue(CylinderBlock.OFFSET))
+		if (world.apply(behind)
+			.getBlock() instanceof CrankshaftBlock)
 			return behind;
-		return offsetCrank(world, pos, bore);
+		BlockPos diagonal = offsetCrank(world, pos, bore);
+		return diagonal != null ? diagonal : behind;
 	}
 
 	/** As above in a world: a place in a chunk that is not loaded counts as empty, and looking never loads it. */
@@ -49,10 +53,12 @@ public final class CylinderSeat {
 		return crankPos(at -> level.isLoaded(at) ? level.getBlockState(at) : Blocks.AIR.defaultBlockState(), pos, state);
 	}
 
-	/** Whether {@code state} is a cylinder that sits straight on the face {@code side} of the crank beside it. */
+	/**
+	 * Whether {@code state} is a cylinder that sits straight on the face {@code side} of the crank beside it: bored away
+	 * from it, with that crank right behind it.
+	 */
 	public static boolean straight(BlockState state, Direction side) {
-		return state.getBlock() instanceof CylinderBlock && state.getValue(CylinderBlock.FACING) == side
-			&& !state.getValue(CylinderBlock.OFFSET);
+		return state.getBlock() instanceof CylinderBlock && state.getValue(CylinderBlock.FACING) == side;
 	}
 
 	/**
@@ -70,8 +76,10 @@ public final class CylinderSeat {
 				BlockPos pos = crank.relative(bore)
 					.relative(side);
 				BlockState state = world.apply(pos);
-				if (state.getBlock() instanceof CylinderBlock && state.getValue(CylinderBlock.OFFSET)
-					&& state.getValue(CylinderBlock.FACING) == bore && crank.equals(offsetCrank(world, pos, bore)))
+				if (state.getBlock() instanceof CylinderBlock && state.getValue(CylinderBlock.FACING) == bore
+					&& !(world.apply(crank.relative(side))
+						.getBlock() instanceof CrankshaftBlock)
+					&& crank.equals(offsetCrank(world, pos, bore)))
 					found.accept(bore, pos);
 			}
 		}
@@ -79,8 +87,15 @@ public final class CylinderSeat {
 
 	/** The crank angle at which the piston is at top dead centre, for a cylinder on the throw at {@code crank}. */
 	public static double topDeadCentre(Axis axis, double throwAngle, BlockPos crank, BlockPos pos, BlockState state) {
-		return state.getValue(CylinderBlock.OFFSET) ? CrankGeometry.topDeadCentreAngle(axis, throwAngle, bank(crank, pos))
-			: CrankGeometry.topDeadCentreAngle(axis, throwAngle, state.getValue(CylinderBlock.FACING));
+		Direction bore = state.getValue(CylinderBlock.FACING);
+		return offset(crank, pos, bore) ? CrankGeometry.topDeadCentreAngle(axis, throwAngle, bank(crank, pos))
+			: CrankGeometry.topDeadCentreAngle(axis, throwAngle, bore);
+	}
+
+	/** Whether the cylinder at {@code pos}, bored along {@code bore}, stands diagonal to the crank at {@code crank}, not behind it. */
+	public static boolean offset(BlockPos crank, BlockPos pos, Direction bore) {
+		return !pos.relative(bore.getOpposite())
+			.equals(crank);
 	}
 
 	/** The one crankshaft that an upright cylinder at {@code pos}, bored along {@code bore}, would stand diagonal to. */

@@ -577,7 +577,6 @@ prop:ColumnSectionBlock:tint
 prop:CylinderBlock:compression
 prop:CylinderBlock:connecting_rod
 prop:CylinderBlock:forged_piston
-prop:CylinderBlock:offset
 prop:CylinderBlock:piston
 prop:CylinderBlock:rings
 prop:CylinderHeadBlock:assist

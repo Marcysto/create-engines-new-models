@@ -12,6 +12,7 @@ import com.createengines.content.crankshaft.CrankThrowBlock;
 import com.createengines.content.crankshaft.CrankshaftBlockEntity;
 import com.createengines.content.cylinder.CylinderBlock;
 import com.createengines.content.cylinder.CylinderBlockEntity;
+import com.createengines.content.cylinder.CylinderSeat;
 import com.createengines.content.head.CylinderHeadBlock;
 import com.createengines.content.head.CylinderHeadBlockEntity;
 import com.createengines.content.rotor.RotorHousingBlockEntity;
@@ -217,7 +218,7 @@ public final class EnginePoses {
 
 		// From the crank's block to this one, in blocks: the bore for a straight cylinder, diagonal for an offset one
 		Vector3f reach = new Vector3f(bore);
-		boolean offset = state.getValue(CylinderBlock.OFFSET) && crank != null;
+		boolean offset = crank != null && CylinderSeat.offset(crank.getBlockPos(), cylinder.getBlockPos(), state.getValue(CylinderBlock.FACING));
 		if (offset) {
 			BlockPos away = cylinder.getBlockPos()
 				.subtract(crank.getBlockPos());

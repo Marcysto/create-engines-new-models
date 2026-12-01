@@ -2166,9 +2166,13 @@ dependent, and clearly not ethanol. No existing fuel, recipe or number changed.
 - **The V's shape.** The author asked for a V whose cylinders are diagonal to the crank, not an L, and chose upright
   cylinders moved diagonally over bores tilted 45 degrees. Each stands one block along its bore and one to a side across
   the crank, and its head is the next block along the bore. The space straight out from the throw is the valley.
-- **State.** `CylinderBlock.OFFSET` (`offset`, default false, so every cylinder already in a world is as it was). The
-  throw is not stored: `CylinderSeat` reads it from the one crankshaft diagonal to the block, so turning and mirroring
-  need nothing. With a crankshaft diagonal on both sides the cylinder takes neither.
+- **No state of its own.** Whether a cylinder is offset is not stored. `CylinderSeat` reads it from the world: a cylinder with
+  a crankshaft right behind it is straight, one with none behind it and exactly one crankshaft diagonal to it is offset, so
+  turning and mirroring need nothing. With a crankshaft diagonal on both sides the cylinder takes neither. A block state
+  (`offset`) was tried first (`084d374`) and dropped: it doubled the states of both cylinder blocks (about 6,900), and each
+  state costs the client about 4 KB (vanilla's table of neighbouring states), 23 MB of heap in all. One change to old
+  worlds comes with that: a cylinder with nothing behind it, diagonal to exactly one crankshaft, used to join nothing and
+  now joins that crank's engine.
 - **Simulation.** Top dead centre is when the pin points from the crank to the cylinder, 45 degrees from the bore, so the
   two banks of a V are 90 degrees apart as before. The piston moves in the bore as a straight cylinder's does, and the rod
   model is stretched to reach it.

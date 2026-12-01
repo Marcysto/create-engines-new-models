@@ -300,7 +300,8 @@ that changes how an existing engine behaves says so in its changelog. More on
   source, or another engine that is running. Its goggles say when its input doesn't count.
 - Changed, **the V layout**: the Bank Builder's Vee now stands two upright banks diagonal to the crank, one block out and one
   to each side, with the cam lobes straight out from the throw between them. It was an L: one bank on the clicked face and one
-  a quarter turn round. L-shaped engines already built run as before.
+  a quarter turn round. L-shaped engines already built run as before. A cylinder with nothing behind it that stands diagonal to
+  exactly one crankshaft now joins that crank's engine, where it used to join nothing.
 - New, **diagonal cylinders**: sneak and click near the side edge of a Crank Throw's face to place a cylinder diagonally by hand. A
   camshaft between the banks is geared from a small cogwheel beside the crank to a large one on the camshaft.
 - Fix, **pipes break in their own colour**: breaking a bare Intake Manifold or any other pipe part threw Engine Casing
