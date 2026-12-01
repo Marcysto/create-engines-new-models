@@ -643,6 +643,14 @@ spec instead was rejected: config screens look for a `ModConfigSpec`. The table 
   - *Level and cost.* On the 30 reference renders the note is within 1.3 dB of step 1's at every one, about 0.6 dB quieter
     on average. `EngineNotePerfTest` measured 136 to 246 ns a sample against its 600, at 32,000 samples a second.
   - Tests: `EngineGrainTest`, and every earlier note test unchanged.
+- **The bark of an open exhaust (2026-12-01).** The author asked for unmuffled exhaust, straight pipes above all, louder
+  and more aggressive. `NoteStraight` sits before `NoteExit`'s soft clip, on the open outlets only: what is above 2.2 kHz
+  goes in 2.5 times as strong (rasp), and the whole is driven 1 dB harder. A dense engine fades to a quarter as much rasp
+  and no extra drive. A bare opening has 0.65 of it, rising to all of it for a run of about three blocks. A muffler takes
+  its share away, and a fully muffled engine is unchanged. On offline renders a straight-piped engine gained 0.5 to 1 dB
+  overall and 1 to 4 dB above 1.5 kHz; a stub about half that.
+  More drive broke three existing checks (dense distortion, a muffled single heard beside an open one, the crack of a slow
+  firing), so most of the change is rasp. Tests: `NoteStraightTest`.
 - **One-shots in the note (sound plan step 3, 2026-11-26).**
   - *Backfire and spit.* An engine with a note plays them in its own stream (`NoteBangs`). A backfire is a big blow-down
     that opens over 6 ms, a soft crack, dull burning gas (130 to 1100 Hz, down the pipe and straight from the mouth) and a

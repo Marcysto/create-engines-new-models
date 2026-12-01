@@ -718,6 +718,7 @@ public final class EngineNoteSynth {
 			scatter + 1.5f * idle + 8 * p.roughness() + 2 * crude);
 		strengthSpread = Math.min(0.6f, 0.2f + 0.15f * idle + 0.35f * p.roughness() + 0.1f * crude) * dense.steady();
 		listening.follow(p.voice().muffle(), outlets);
+		exit.barks(NoteStraight.bark(listening.asked, outlets, p.voice()), dense.share());
 		for (int o = 0; o < MOST_OUTLETS; o++)
 			pipes[o].muffle(listening.muffled[o]);
 		float clad = p.voice().enclosure();
