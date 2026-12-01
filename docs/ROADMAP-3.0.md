@@ -2134,6 +2134,27 @@ Nothing is built.
   place in the trailer. **Tests:** a signal stops a rotary and no signal reproduces today's run; braking rises with the signal;
   pistons are unaffected; save and reload; chunk unload; `pitest`.
 
+### How Create can take a brake's load (read 2026-11-30; nothing run)
+
+This answers the open part of both brakes. Read from Create 6.0.10's `KineticNetwork` and `KineticBlockEntity`, and from
+`CrankshaftBlockEntity` and `EngineController`.
+
+- **A network has no momentum and nothing slows it.** It adds up each member's stress (an impact per RPM times its speed) and
+  the sources' capacity. When stress is the greater, and stress is enabled, every block on it stops at once.
+- **A brake can therefore be two things, with no mixin:** (1) braking torque in our own simulation, which shortens the braked
+  engine's coast-down and is entirely ours; (2) a stress impact on the crank, which today applies none
+  (`calculateStressApplied` returns 0), updated with the signal as the Alternator updates its own. Stress then rises with
+  speed by itself.
+- **Never charge the stress to a network only this engine is turning.** A coasting engine would overstress itself and stop
+  dead. The stress applies only while something else turns the crank.
+- **Another engine counts as something else, but is not seen as that today:** `drivenFromOutside` leaves out every
+  crankshaft source, so the brake needs its own test.
+- **A strong brake can overstress the network that drives it,** stopping every machine on it. The alternative is to cap the
+  brake's stress at the capacity to spare, so it loads the network without ever stopping it. **The author decides.**
+- **Unchecked:** what capacity a fuel-cut engine still offers while coasting, behaviour with stress disabled (the engine's
+  own braking still works; the load does nothing), and whether anything on an Aeronautics craft drives a network from the
+  air, which the compression brake's description assumes.
+
 ### Variable Governor: redstone as a hand throttle (author, 2026-11-30; planned)
 
 Asked for by the author: an upgraded governor that takes a redstone signal and moves the engine between two speeds the player
