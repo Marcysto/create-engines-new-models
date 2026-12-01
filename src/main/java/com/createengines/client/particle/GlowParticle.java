@@ -1,11 +1,6 @@
 package com.createengines.client.particle;
 
 import com.createengines.content.effects.GlowParticleOptions;
-import com.mojang.blaze3d.systems.RenderSystem;
-import com.mojang.blaze3d.vertex.BufferBuilder;
-import com.mojang.blaze3d.vertex.DefaultVertexFormat;
-import com.mojang.blaze3d.vertex.Tesselator;
-import com.mojang.blaze3d.vertex.VertexFormat;
 
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.particle.Particle;
@@ -13,10 +8,7 @@ import net.minecraft.client.particle.ParticleProvider;
 import net.minecraft.client.particle.ParticleRenderType;
 import net.minecraft.client.particle.SpriteSet;
 import net.minecraft.client.particle.TextureSheetParticle;
-import net.minecraft.client.renderer.GameRenderer;
 import net.minecraft.client.renderer.LightTexture;
-import net.minecraft.client.renderer.texture.TextureAtlas;
-import net.minecraft.client.renderer.texture.TextureManager;
 import net.minecraft.util.Mth;
 
 /**
@@ -25,20 +17,6 @@ import net.minecraft.util.Mth;
  * as brightly as fire whatever the light. The other kind is plain haze.
  */
 public class GlowParticle extends TextureSheetParticle {
-
-	/** Blobs added to what is behind them, so crowds of them brighten instead of covering each other. */
-	private static final ParticleRenderType ADDITIVE = new ParticleRenderType() {
-		@Override
-		public BufferBuilder begin(Tesselator tesselator, TextureManager textures) {
-			RenderSystem.depthMask(false);
-			RenderSystem.setShader(GameRenderer::getParticleShader);
-			RenderSystem.setShaderTexture(0, TextureAtlas.LOCATION_PARTICLES);
-			RenderSystem.enableBlend();
-			RenderSystem.blendFunc(com.mojang.blaze3d.platform.GlStateManager.SourceFactor.SRC_ALPHA,
-				com.mojang.blaze3d.platform.GlStateManager.DestFactor.ONE);
-			return tesselator.begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.PARTICLE);
-		}
-	};
 
 	private final GlowParticleOptions options;
 
@@ -67,7 +45,7 @@ public class GlowParticle extends TextureSheetParticle {
 
 	@Override
 	public ParticleRenderType getRenderType() {
-		return options.additive() ? ADDITIVE : ParticleRenderType.PARTICLE_SHEET_TRANSLUCENT;
+		return options.additive() ? ParticleLayer.GLOW : ParticleRenderType.PARTICLE_SHEET_TRANSLUCENT;
 	}
 
 	@Override

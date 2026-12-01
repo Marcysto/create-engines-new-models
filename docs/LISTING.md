@@ -265,6 +265,8 @@ that changes how an existing engine behaves says so in its changelog. More on
 - Look (existing builds are affected), **rockers work visible valves**: a cylinder head whose cam is beside the block or in a
   valley now shows its two valve stems over the rockers, each pushed in by a short finger on its rocker's end. Before, only a
   head with a cam lobe against it showed valves.
+- Look (existing builds are affected), **exhaust flame over smoke**: a flame now shows over the mod's smoke, steam and air
+  puffs, even ones nearer to you. Before, a puff could cover it or cut it off.
 - Look, **the Piston Rings item redrawn**: one thick ring lying at an angle and split at the front, in
   the steel of Create's own parts. Rings fitted to a piston look as before. Resource packs that retexture the item will
   show differences.
