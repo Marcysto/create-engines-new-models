@@ -274,9 +274,10 @@ final class ShowcaseRunFeatures {
 
 	/** Redstone on the camshaft line shuts its rack; taking it away gives the fuel back. */
 	private static void lift(ServerLevel level, boolean off) {
-		BlockPos beside = ShowcaseRunBuild.camOffsets(BankBuilderItem.Layout.VEE)
+		// Beside the camshaft block past the last lobe's neighbour, clear of the vee's throttles
+		BlockPos beside = BankBuilderItem.camOffsets(BankBuilderItem.Layout.VEE, Axis.X, Direction.UP)
 			.get(0);
-		BlockPos pos = pad(NIGHT_BAY).offset(NIGHT_THROWS + 2, CY + beside.getY() - 1, CZ + beside.getZ());
+		BlockPos pos = pad(NIGHT_BAY).offset(NIGHT_THROWS + 3, CY + beside.getY(), CZ + beside.getZ() - 1);
 		level.setBlock(pos, off ? Blocks.REDSTONE_BLOCK.defaultBlockState() : Blocks.AIR.defaultBlockState(), Block.UPDATE_ALL);
 		if (level.getBlockEntity(pad(NIGHT_BAY).offset(1, CY, CZ)) instanceof CrankshaftBlockEntity crank)
 			CreateEngines.LOGGER.info("Showcase night engine, {}: {}", off ? "lifting off" : "back on", crank.summary());

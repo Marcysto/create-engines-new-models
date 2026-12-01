@@ -313,8 +313,9 @@ python tools/trailer/record.py --post-only  # cuts the last recordings again (ne
   frame. The shots are the `Shot` records of `client/ShowcaseRunShots`, in the order of the cut, and every length is a whole
   number of bars of the music (three seconds) so the cuts land on the beat. The story: the title over an anti-lag V8 after
   dark, its openings spitting flame, and a rev heard as pitch; by daylight the redrawn parts one family at a time; the new
-  pistons, rotors and rings; FE read through goggles and an open V8 with one opening a bank; a flat six, a crossplane V8, a
-  rotary and a gasket letting go, heard; a montage of what earlier versions added; and a pull-back at dusk.
+  pistons, rotors and rings; FE read through goggles and an open V8 with one intake and one exhaust opening a bank; a
+  flat six, a crossplane V8, a rotary and a gasket letting go, heard; a montage of what earlier versions added; and a
+  pull-back at dusk.
   The run leaves one still from the middle of each shot in `run/showcase-shaders/screenshots`, to check the framing without
   watching it, and `-PtrailerShots=a,b` keeps only the named shots, so a new pad can be looked at in a short run. A shot left
   out takes its cues with it. A few shots also leave `check_*` stills from moments their middle one misses. Some shots set up
