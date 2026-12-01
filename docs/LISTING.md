@@ -245,7 +245,7 @@ that changes how an existing engine behaves says so in its changelog. More on
 - [Design notes](https://github.com/R-unic/create-engines/blob/master/docs/DESIGN.md), how the simulation works
 ```
 
-## Changelog for 2.5.2
+## Changelog for 2.6.0
 
 - Fix, **pipes break in their own colour**: breaking a bare Intake Manifold or any other pipe part threw Engine Casing
   particles instead of the pipe's (copper for the intake). A pipe under casing throws its casing's, riveted and louvred
