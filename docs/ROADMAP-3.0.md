@@ -2008,7 +2008,7 @@ boils at about -89°C, so no basin makes it. Nothing is built; names are placeho
   new block is the **Compression Condenser**, without "Nitrous" in its name, since it may condense other things later.
 - **The liquid's look:** nitrous must not look like just another fluid; it is to be designed (the author, 2026-11-30). The author
   chose **boiling cold**: a clear, pale liquid with a restless surface, small rising bubbles and white vapour that spills over
-  and sinks. How much of that Create's tanks and pipes can draw is unchecked.
+  and sinks. How it can be shown is below.
 - **Condensing is by compression** (rotation, costing stress), not ice, which the author finds too hard to renew.
 - **Pollution of the Realms:** a refinery may leak nitrous oxide **only when a pack defines that pollutant**; this mod adds
   none. Its built-in pollutants are carbon, sulfur and dust. It appears to take custom ones from config (untried).
@@ -2016,6 +2016,23 @@ boils at about -89°C, so no basin makes it. Nothing is built; names are placeho
   fitting one).
 - **To check:** that a refining recipe can have an output that exists only once condensed. Inputs, yields, stress and cost
   are not settled.
+
+**How boiling cold can be shown** (read on 2026-11-30 from Create 6.0.10's classes and `CEFluids`; nothing was run or drawn).
+- **In the liquid itself, with no hooks.** Create's tank, basin, spout and pipe renderers draw a fluid from its still or
+  flowing sprite and its tint, and so does the glass pipe's Flywheel visual. Nitrous gets animated sprites of its own (the
+  mod's other fluids share two greyscale ones, tinted) and a pale tint: the restless surface and rising bubbles are painted
+  into the frames. The bucket takes the same fluid.
+- **Limits of that.** The surface stays a flat face, so its motion is only in the picture. One still sprite covers the tank's
+  top and sides, so bubbles must read on both. A tank shows its contents only through its windows, and a pipe only if it is
+  glass. How see-through a pale tint looks in each place is unchecked.
+- **Vapour is not part of drawing a fluid.** It is our own client particles, white and falling: over an open basin, at an
+  open pipe end (Create already splashes fluid particles there; ours would be added beside them) and over a spilled source.
+- **A closed tank has no edge to spill over.** Vapour and frost there are drawn on the outside, and the tank is Create's
+  block, so we need our own client pass that finds tanks holding nitrous (as the frost bullet above says). No mixin. It must
+  be capped, with a client profile on a large tank bank.
+- **Our own blocks** (the Compression Condenser and the Vaporiser) can draw the whole effect directly.
+- **Order:** the sprites and tint first, looked at in tank, glass pipe, basin and bucket, with Flywheel and Sodium; then the
+  open-vessel vapour; the closed-tank effect last, with the frost. Moving contraptions are unchecked.
 
 **Decisions needed from the author before any design:**
 1. **Where liquid nitrous oxide comes from. Decided by the author on 2026-11-23: a basin recipe**, made by the player in the way the refinery makes fuels, and not
