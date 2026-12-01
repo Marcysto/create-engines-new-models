@@ -16,8 +16,8 @@ You need:
 * Blockbench, and an image editor if you are painting textures;
 * a Java 21 development kit (JDK), to run the tests and the game.
 
-Drawing a model another way is a visible change. For a part that already exists, ask the author to approve it first. It
-also goes in the changelog.
+You send your work as a [pull request](#sending-your-work), which is how the author approves it. You do not need to ask
+first.
 
 ## Replacing a model, step by step
 
@@ -112,7 +112,7 @@ A face then says `"texture": "#pipe"`.
 * **Moving parts** (piston, rod, valve, crank, cam, rotor, flywheel wheel) are moved by code. Draw them about the same
   axis and inside the same space as the original.
 * **Hitboxes.** The outline you see when you aim at a block, and what you bump into, are set in code. If your shape
-  differs, they have to change in the same change. Say so if you cannot edit Java. The test (`HitboxFitTest`) reads each
+  differs, they have to change in the same change. If you cannot edit Java, note that in your pull request. The test (`HitboxFitTest`) reads each
   cube's corners and ignores its rotation.
 
 ### Parts made of several files
@@ -150,7 +150,8 @@ The output names the test, such as `IntakeExhaustModelsTest > theIntakePipesWear
 message, open `build/reports/tests/test/index.html` in a browser. It usually names the file or part; the line number
 points to the check in the test file.
 
-Change the model, not the test. If your design cannot meet a rule, ask the author.
+Change the model, not the test. If your design cannot meet a rule, leave the test as it is, open your pull request anyway
+and [note the exception](#sending-your-work).
 
 | Failing test or symptom | Likely cause | Fix |
 |---|---|---|
@@ -167,8 +168,14 @@ Change the model, not the test. If your design cannot meet a rule, ask the autho
 
 ## Sending your work
 
-Send the model and texture files together with your `tools/handmade.txt` change, so none of them arrives without the
-others.
+Open a pull request on GitHub with the model and texture files and your `tools/handmade.txt` change together, so none of
+them arrives without the others. In its description, say:
+
+* which parts you redrew and how they look different (a screenshot from the game helps);
+* any exceptions: a test that still fails or a rule your design breaks, and why;
+* anything left to do, such as a hitbox that needs changing in code.
+
+The author reviews it there and decides on the exceptions. Merging it is the approval.
 
 ## For script writers
 
