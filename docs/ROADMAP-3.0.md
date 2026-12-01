@@ -2449,6 +2449,15 @@ The author asked for a harness that translates all new and changed text automati
   committed files; the translations are committed and reviewed as a diff like other changes.
 - **Finding work:** by the hash of the English. A string that only moved to another key (a Ponder line inserted above it) keeps
   its translation without a new request. Removed keys are pruned.
+- **Regenerate incredibly sparingly** (the author, 2026-12-01), above all once every planned language is supported: one
+  full regeneration of all eight is about 722,000 characters, over a third of the monthly allowance below, so three in
+  one month would not fit.
+  - The command translates only what is missing or stale. The release gate runs nothing wider.
+  - A full regeneration is never a default or a routine step. It needs its own option, shows the character count first
+    and waits for the author's yes.
+  - A fault in a few strings or one language is fixed by regenerating only those.
+  - Trials use the fake translator or a small sample, and finished translations are kept, so an interrupted run does not
+    pay for them again.
 - **Translator: a free translation API** (the author, 2026-11-29). The first choice is **Azure Translator's free tier (F0)**,
   listed on 2026-11-29 as 2 million characters a month. The English is 90,250 characters, about 722,000 for eight languages.
   - Not DeepL: its monthly free API plan is no longer sold, and third-party pages describe the replacement as 1 million
