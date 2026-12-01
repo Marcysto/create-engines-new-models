@@ -21,7 +21,7 @@ import net.minecraft.world.level.block.state.properties.BooleanProperty;
  */
 final class BlockSwap {
 
-	/** Every block state flag that drops something when its block goes. */
+	/** Every block state flag that drops something when its block goes; a cylinder's rings, which are a count, do too. */
 	private static final List<BooleanProperty> HELD = List.of(CylinderBlock.HAS_PISTON, CylinderBlock.HAS_ROD,
 		CylinderHeadBlock.HAS_INJECTOR, CylinderHeadBlock.HAS_SPARK_PLUG, CylinderHeadBlock.HAS_ASSIST, CylinderHeadBlock.HAS_COIL,
 		Encasing.ENCASED);
@@ -37,6 +37,8 @@ final class BlockSwap {
 		for (BooleanProperty held : HELD)
 			if (empty.hasProperty(held))
 				empty = empty.setValue(held, false);
+		if (empty.hasProperty(CylinderBlock.RINGS))
+			empty = empty.setValue(CylinderBlock.RINGS, 0);
 		// Emptied first, without telling the neighbours, so that taking the old block away has nothing to drop. The parts and casing are
 		// block state; the gasket is read from the block entity, which therefore goes before the block does
 		level.setBlock(pos, empty, Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE);

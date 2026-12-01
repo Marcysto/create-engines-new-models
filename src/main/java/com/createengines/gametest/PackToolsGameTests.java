@@ -222,6 +222,35 @@ public class PackToolsGameTests {
 		});
 	}
 
+	/** A part placed beside a running engine rebuilds it. It has not started again, and no script may be told that it has. */
+	@GameTest(template = "empty", timeoutTicks = 900)
+	public static void rebuildingARunningEngineAnnouncesNoStart(GameTestHelper helper) {
+		BlockPos primary = helper.absolutePos(TestEngine.PRIMARY);
+		List<EngineStateChangeEvent> changes = new ArrayList<>();
+		Consumer<EngineStateChangeEvent> onChange = event -> {
+			if (event.primary()
+				.equals(primary))
+				changes.add(event);
+		};
+		NeoForge.EVENT_BUS.addListener(onChange);
+		TestEngine.build(helper.getLevel(), helper.absolutePos(BlockPos.ZERO), true);
+		helper.runAtTickTime(300, () -> helper.setBlock(TestEngine.STARTER_POWER, Blocks.AIR));
+		helper.runAtTickTime(600, () -> {
+			helper.assertTrue(!changes.isEmpty() && changes.get(changes.size() - 1)
+				.to() == EngineStatus.RUNNING, "the engine should be running by now");
+			changes.clear();
+			com.createengines.engine.topology.EngineTopology.rebuild(helper.getLevel(), primary);
+		});
+		helper.runAtTickTime(680, () -> {
+			NeoForge.EVENT_BUS.unregister(onChange);
+			helper.assertTrue(changes.stream()
+				.noneMatch(EngineStateChangeEvent::started), "a rebuilt engine has not started again: " + changes.stream()
+					.map(c -> c.from() + ">" + c.to())
+					.toList());
+			helper.succeed();
+		});
+	}
+
 	@GameTest(template = "empty")
 	public static void theViewOfAnythingThatIsNotAnEngineIsEmpty(GameTestHelper helper) {
 		helper.setBlock(new BlockPos(2, 2, 2), Blocks.STONE);

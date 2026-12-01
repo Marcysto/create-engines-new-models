@@ -38,6 +38,7 @@ import com.createengines.engine.topology.EngineLayout.Turbo;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.entity.BlockEntity;
 
 /** What the engine tells goggles and the client: the summary, status lines, diagnosis and the sync to its blocks. Part of {@link EngineController}. */
 final class EngineReadouts {
@@ -83,7 +84,7 @@ final class EngineReadouts {
 				continue;
 			working++;
 			// A stopped engine's cylinders keep the result of the last cycle they ran, which is not firing now
-			if (state != EngineState.STALLED && model.lastCycle().result.fired())
+			if (state.turning() && model.lastCycle().result.fired())
 				firing++;
 			Camshaft camshaft = model.camshaft();
 			if (camshaft != null && camshaft.isPhaseLocked()) {
@@ -227,16 +228,14 @@ final class EngineReadouts {
 		Map<Diagnosis.Cause, Integer> causes = new java.util.EnumMap<>(Diagnosis.Cause.class);
 		for (int i = 0; i < engine.models.size(); i++) {
 			CylinderModel model = engine.models.get(i);
-			int faults = engine.layout.cylinders()
-				.get(i)
-				.faults();
+			// The wear mode's failures too: a cylinder out with a thrown rod is as short as one built without it
+			int faults = engine.faultsOf(engine.layout.cylinders()
+				.get(i));
 			Diagnosis.Cause cause = model == null ? (faults == 0 ? Diagnosis.Cause.NONE : Diagnosis.Cause.BUILD)
 				: Diagnosis.ofCylinder(faults, model.lastCycle().result);
 			if (cause != Diagnosis.Cause.NONE)
 				causes.merge(cause, 1, Integer::sum);
 		}
-		boolean running = state == EngineState.RUNNING || state == EngineState.OVERLOADED || state == EngineState.CRANKING
-			|| state == EngineState.COASTING;
 		int working = engine.models.size();
 		// An engine with no cylinders at all, driven by a pack's or addon's own sources, is not an unbuilt one while one fires
 		if (working == 0) {
@@ -245,7 +244,7 @@ final class EngineReadouts {
 					firing++;
 			working = firing;
 		}
-		return Diagnosis.assess(running, working, firing, causes, roughness, engine.sim.lubrication()
+		return Diagnosis.assess(state.turning(), working, firing, causes, roughness, engine.sim.lubrication()
 			.effective(), engine.sim.thermal()
 				.cold());
 	}
@@ -260,6 +259,9 @@ final class EngineReadouts {
 
 	void syncDiagnostics(Level level, double torqueScale) {
 		EngineState state = state();
+		// The engine's speed, oil and heat are saved with the primary, and nothing else says that they have moved
+		if (state.turning())
+			level.blockEntityChanged(engine.primary.getBlockPos());
 		engine.exhaust.refreshEnclosure(level);
 		engine.primary.updateSummary(summary(state, torqueScale));
 		glow(level, state == EngineState.RUNNING || state == EngineState.OVERLOADED);
@@ -338,6 +340,27 @@ final class EngineReadouts {
 					(float) engine.racks[line], actuated, timing);
 			}
 		}
+	}
+
+	/**
+	 * Takes back what the parts of an engine that is not being simulated (it is split or broken) were last told: left in place,
+	 * cylinders and rotors go on firing on the client for as long as anything turns them, a turbo goes on whistling and a blower
+	 * goes on loading its shaft. A sensor that hears nothing more takes itself off.
+	 */
+	void detachParts(Level level) {
+		for (Cylinder cylinder : engine.layout.cylinders()) {
+			BlockEntity be = LoadedBlocks.blockEntity(level, cylinder.pos());
+			if (be instanceof RotorHousingBlockEntity housing)
+				housing.clearChambers();
+			else if (be instanceof CylinderBlockEntity body)
+				body.detachFromEngine();
+		}
+		for (Turbo turbo : engine.layout.turbos())
+			if (LoadedBlocks.blockEntity(level, turbo.pos()) instanceof TurbochargerBlockEntity be)
+				be.detachFromEngine();
+		for (EngineLayout.Inline blower : engine.layout.superchargers())
+			if (LoadedBlocks.blockEntity(level, blower.pos()) instanceof SuperchargerBlockEntity be)
+				be.detachFromEngine();
 	}
 
 	/** Gives the heads and rotor housings of a burning engine their faint glow, and takes it away when the burning stops. */

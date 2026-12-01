@@ -175,6 +175,8 @@ public class WearNoFreeRepairGameTests {
 	public static void thePrecisionSwapDropsNoPartAndKeepsItsWear(GameTestHelper helper) {
 		GameTestConfig.wearMode(true);
 		TestEngine.build(helper.getLevel(), helper.absolutePos(BlockPos.ZERO), false);
+		helper.setBlock(TestEngine.CYLINDER, helper.getBlockState(TestEngine.CYLINDER)
+			.setValue(CylinderBlock.RINGS, 2));
 		CylinderBlockEntity body = helper.getBlockEntity(TestEngine.CYLINDER);
 		body.fitPiston(0.6);
 		body.fitRod(0.4);
@@ -188,6 +190,8 @@ public class WearNoFreeRepairGameTests {
 		helper.assertTrue(CEBlocks.PRECISION_CYLINDER.has(helper.getBlockState(TestEngine.CYLINDER))
 			&& CEBlocks.PRECISION_CYLINDER_HEAD.has(helper.getBlockState(TestEngine.HEAD)), "both blocks are swapped");
 		helper.assertTrue(dropped(helper) == lying, "nothing drops out of a swapped block");
+		helper.assertTrue(helper.getBlockState(TestEngine.CYLINDER)
+			.getValue(CylinderBlock.RINGS) == 2, "the rings stay on the piston");
 		CylinderBlockEntity swapped = helper.getBlockEntity(TestEngine.CYLINDER);
 		helper.assertTrue(swapped.pistonWear() == 0.6 && swapped.rodWear() == 0.4,
 			"the parts are as worn as they were: " + swapped.pistonWear() + " " + swapped.rodWear());

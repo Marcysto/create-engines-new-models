@@ -325,6 +325,11 @@ public class RotorHousingBlockEntity extends CrankshaftBlockEntity implements Ga
 	@Override
 	public void detachFromEngine() {
 		super.detachFromEngine();
+		clearChambers();
+	}
+
+	/** Forgets what the engine last said of the chambers, while the housing stays part of its crank. */
+	public void clearChambers() {
 		boolean any = false;
 		for (int i = 0; i < chambers.length; i++) {
 			any |= chambers[i] != null;

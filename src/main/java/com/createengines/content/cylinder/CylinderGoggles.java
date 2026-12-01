@@ -101,10 +101,11 @@ final class CylinderGoggles {
 			if (fault.in(faults))
 				GoggleLines.add(CELang.translate(fault.langKey())
 					.style(fault.disablesCylinder ? ChatFormatting.RED : ChatFormatting.GOLD), tooltip, 1);
-		if (cylinder.showsThrown())
+		// On an engine the fault above says it already
+		if (cylinder.showsThrown() && !CylinderFault.THROWN_ROD.in(faults))
 			GoggleLines.add(CELang.translate("goggles.wear.thrown")
 				.style(ChatFormatting.RED), tooltip, 1);
-		if (cylinder.showsSeized())
+		if (cylinder.showsSeized() && !CylinderFault.SEIZED.in(faults))
 			GoggleLines.add(CELang.translate("goggles.wear.seized")
 				.style(ChatFormatting.RED), tooltip, 1);
 	}

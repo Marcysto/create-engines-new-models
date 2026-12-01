@@ -20,9 +20,12 @@ import net.minecraft.world.level.block.state.BlockState;
 public abstract class SensorBlockEntity extends SmartBlockEntity implements IHaveGoggleInformation, EngineMember {
 
 	private static final int SYNC_INTERVAL = 10;
+	/** Ticks without a reading after which a sensor counts itself off its engine: one that is split, broken or gone says nothing. */
+	private static final int READING_TIMEOUT = 40;
 
 	private int signal;
 	private int sinceSync = SYNC_INTERVAL;
+	private int sinceReading;
 	private boolean unsent;
 
 	protected SensorBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state) {
@@ -52,6 +55,11 @@ public abstract class SensorBlockEntity extends SmartBlockEntity implements IHav
 			level.updateNeighborsAt(worldPosition, getBlockState().getBlock());
 	}
 
+	/** The engine has given its reading for this tick. */
+	protected void heard() {
+		sinceReading = 0;
+	}
+
 	/** Something goggles show has changed: send it to clients soon. */
 	protected void displayChanged() {
 		unsent = true;
@@ -62,6 +70,8 @@ public abstract class SensorBlockEntity extends SmartBlockEntity implements IHav
 		super.tick();
 		if (level == null || level.isClientSide)
 			return;
+		if (onEngine() && ++sinceReading > READING_TIMEOUT)
+			detachFromEngine();
 		if (sinceSync < SYNC_INTERVAL)
 			sinceSync++;
 		if (unsent && sinceSync >= SYNC_INTERVAL) {

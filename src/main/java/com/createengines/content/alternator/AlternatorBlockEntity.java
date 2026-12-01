@@ -35,7 +35,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.nbt.NbtUtils;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.block.entity.BlockEntityType;
@@ -357,12 +356,22 @@ public class AlternatorBlockEntity extends KineticBlockEntity implements EngineM
 
 	private float syncedRate;
 
+	/** Forge Energy made each tick at the speed the shaft is turning, whole: what the goggles show. */
+	public long energyPerTick() {
+		return Math.round(gearedSpeed() * energyPerRpm());
+	}
+
+	/** Forge Energy made each tick for every RPM of the shaft, as the server's setting and the dial allow. */
+	private double energyPerRpm() {
+		return CEConfig.ALTERNATOR_ENERGY.get() * outputShare();
+	}
+
 	/**
 	 * Tops the buffer up from the shaft and pushes it into neighbours that take energy. Returns whether energy has been
 	 * leaving it lately, which is when the shaft is made to work for it.
 	 */
 	private boolean supplyEnergy(boolean turning) {
-		double perRpm = CEConfig.ALTERNATOR_ENERGY.get() * outputShare();
+		double perRpm = energyPerRpm();
 		if (turning && perRpm > 0) {
 			double made = gearedSpeed() * perRpm + energyCarry;
 			int whole = (int) made;
@@ -378,7 +387,8 @@ public class AlternatorBlockEntity extends KineticBlockEntity implements EngineM
 			IEnergyStorage neighbour = takerAt(side);
 			if (neighbour == null || !neighbour.canReceive())
 				continue;
-			int moved = neighbour.receiveEnergy(output.energy, false);
+			// Another mod's answer: it can have taken no less than nothing and no more than there was
+			int moved = Math.clamp(neighbour.receiveEnergy(output.energy, false), 0, output.energy);
 			output.energy -= moved;
 			output.drawn += moved;
 		}
@@ -475,7 +485,7 @@ public class AlternatorBlockEntity extends KineticBlockEntity implements EngineM
 				.style(ChatFormatting.GOLD), tooltip, 1);
 		if (supplying)
 			GoggleLines.add(CELang.translate("goggles.alternator.energy",
-					Math.round(gearedSpeed() * CEConfig.ALTERNATOR_ENERGY.get()))
+					energyPerTick())
 				.style(ChatFormatting.DARK_GREEN), tooltip, 1);
 		super.addToGoggleTooltip(tooltip, isPlayerSneaking);
 		return true;

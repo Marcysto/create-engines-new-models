@@ -54,7 +54,7 @@ and valves yourself, pipe in air and fuel, and the engine you built fires in ord
 
 | | |
 |---|---|
-| **Layouts** | Inline, V, flat and Wankel, with coupled crankshafts up to a V12 |
+| **Layouts** | Inline, V, flat, W, X and Wankel, with coupled crankshafts up to a V12 |
 | **Fuels** | Diesel, plant oil, gasoline, kerosene, ethanol, methanol and biodiesel, plus other mods' fuels |
 | **Power** | Turbos, superchargers, intercoolers, flywheels and a 13-gear transmission |
 | **Tools** | Bank Builder, Timing Tool, Blueprints, Dynamometer, Black Box recorder, Engineer's Goggles |
@@ -254,6 +254,41 @@ that changes how an existing engine behaves says so in its changelog. More on
 - Look (existing builds are affected), **rockers work visible valves**: a cylinder head whose cam is beside the block or in a
   valley now shows its two valve stems over the rockers, each pushed in by a short finger on its rocker's end. Before, only a
   head with a cam lobe against it showed valves.
+- Fix, **a wide Refining Column keeps its tanks**: a column two or three blocks wide held only 1,000 mB of feed and of product
+  after its world was loaded again (it should hold 4,000 and 9,000), so one with more in it took no feed and could stop until it
+  was drained. Goggles named the smaller size too.
+- Fix, **no free piston rings**: a precision Bank Builder swapping a standard cylinder with rings for a precision one dropped the
+  rings and kept them on the new piston as well.
+- Fix, **the Bank Builder keeps out of claims**: it asked a claim or protection mod about the crankshaft you clicked and not about
+  the blocks it built or fitted along it. A place it may not build in is now left alone and counted as blocked, as a Blueprint's
+  places always were.
+- Fix, **a Rain Cap, Maker's Plate and Framed Blueprint turn with what they are on**: in a schematic, a structure or a contraption
+  that turned and stopped they went on facing the old way. A battery's joins now turn in a schematic too.
+- Fix, **a battery's charge is always saved**: charge that moved by less than a lamp of the strip could be lost when its chunk
+  unloaded.
+- Fix, **an engine across chunks keeps its oil, heat and speed**: when its chunks had unloaded and something looked at the rest of
+  it before the chunk with its primary crankshaft was back, the engine came back stopped, cold and dry. It took a quick trip away
+  and back, or a change beside the engine at the wrong moment, so it was rare.
+- Fix (existing builds are affected), **an engine's rating follows its air, heat and wear**: what an engine offers its network
+  was measured again for its fuel, oil and a cold block, but not when it overheated, when it climbed into thin air on a moving
+  structure, when the biome's or dirty air changed at its intakes, when its parts or turbos wore, or when the server's settings
+  changed. It could go on offering stress it no longer had, or not offer what it had gained.
+- Fix (existing builds are affected), **an Exhaust Heat Exchanger goes cold without its engine**: on an engine that broke (a
+  shaft in its crankshaft) or lost part of itself to an unloaded chunk it kept the last heat it had for as long as that lasted. It now cools within
+  two seconds. A MAF Sensor's reading clears the same way, and a Radiator loaded without its engine is cold.
+- Fix, **a broken engine falls silent**: its turbochargers went on whistling, its superchargers went on loading their shaft and
+  its rotors could still show flashes.
+- Fix, **the health line counts failed parts**: an engine with a thrown rod, a blown gasket, a seized piston or failed seals
+  could read Healthy. It is now Running rough or Failing, and says to look at the cylinder. An incomplete engine no longer
+  lists cylinders as firing.
+- Fix, for scripts and addons: rebuilding a running engine (a part placed beside it, a part failing) no longer announces that it
+  has started (`EngineStateChangeEvent`, `CreateEnginesEvents.stateChanged`).
+- Fix, **the Black Box no longer blames an empty tank for a reload**: the change of state as a world loads was recorded as no fuel.
+- Fix, goggles: an Alternator turned down by its dial showed the Forge Energy of full output; an Exhaust Heat Exchanger's heat
+  stopped updating once its level had settled; a Variable Supercharger showed the wrong overdrive with `power.rpmScale` above 1;
+  a thrown rod or seized piston was listed twice.
+- Fix, performance: redstone beside a part at the edge of the loaded world, an Auto Transmission looking for its engine and the
+  casing advancement could load the next chunk again and again.
 
 ## Changelog for 2.5.1
 

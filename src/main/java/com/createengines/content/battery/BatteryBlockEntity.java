@@ -14,6 +14,7 @@ import com.createengines.engine.sim.HeatRecovery;
 import com.createengines.engine.sim.Tuning;
 import com.createengines.engine.topology.EngineMember;
 import com.createengines.content.GoggleLines;
+import com.createengines.content.WearReadout;
 import com.createengines.registry.CELang;
 import com.simibubi.create.api.equipment.goggles.IHaveGoggleInformation;
 import com.simibubi.create.content.processing.burner.BlazeBurnerBlock;
@@ -63,6 +64,8 @@ public class BatteryBlockEntity extends SmartBlockEntity implements IHaveGoggleI
 	/** Held back for the starter and the spark plugs: other mods' wires and electric parts cannot draw on it ({@link com.createengines.engine.sim.ChargePriority}). */
 	private boolean reserve;
 	private @Nullable BlockPos primaryPos;
+	/** The charge its chunk was last told has to be saved. */
+	private float savedCharge = -1;
 	private float syncedCharge = -1;
 	private float syncedRate;
 	private float syncedCold;
@@ -360,6 +363,11 @@ public class BatteryBlockEntity extends SmartBlockEntity implements IHaveGoggleI
 			cold = (float) BatteryChemistry.coldness(biomeTemperature(), heatBeside());
 		if (++ticks % SYNC_INTERVAL != 0)
 			return;
+		// Drawing and charging happen many times a tick and mark nothing, so the chunk is told here that there is charge to save
+		if (charge != savedCharge) {
+			savedCharge = charge;
+			level.blockEntityChanged(worldPosition);
+		}
 		showGauge();
 		int signal = bankSignal();
 		if (signal != lastSignal) {
@@ -504,7 +512,7 @@ public class BatteryBlockEntity extends SmartBlockEntity implements IHaveGoggleI
 		// Shown from new on, so that a player can see it has started to move
 		if (Tuning.wearMode) {
 			GoggleLines.add(CELang.translate("goggles.wear.battery", BatteryWear.percentText(wear), Math.round(BatteryWear.capacityShare(wear) * 100))
-				.style(wear >= Wear.FAILURE_FROM ? ChatFormatting.RED : wear >= Wear.REPAIRABLE ? ChatFormatting.GOLD : ChatFormatting.GRAY), tooltip, 1);
+				.style(WearReadout.colour(wear)), tooltip, 1);
 			// A battery too little worn for a kit to change has neither hint
 			if (isPlayerSneaking && (BatteryWear.repairable(wear) || BatteryWear.heavy(wear)))
 				GoggleLines.add(CELang.translate(BatteryWear.heavy(wear) ? "goggles.wear.heavy_battery" : "goggles.wear.light")
