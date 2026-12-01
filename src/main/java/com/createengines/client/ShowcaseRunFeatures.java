@@ -274,7 +274,7 @@ final class ShowcaseRunFeatures {
 
 	/** Redstone on the camshaft line shuts its rack; taking it away gives the fuel back. */
 	private static void lift(ServerLevel level, boolean off) {
-		BlockPos beside = BankBuilderItem.camOffsets(BankBuilderItem.Layout.VEE, Axis.X, Direction.UP)
+		BlockPos beside = ShowcaseRunBuild.camOffsets(BankBuilderItem.Layout.VEE)
 			.get(0);
 		BlockPos pos = pad(NIGHT_BAY).offset(NIGHT_THROWS + 2, CY + beside.getY() - 1, CZ + beside.getZ());
 		level.setBlock(pos, off ? Blocks.REDSTONE_BLOCK.defaultBlockState() : Blocks.AIR.defaultBlockState(), Block.UPDATE_ALL);

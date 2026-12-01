@@ -197,8 +197,8 @@ mix, not a better piston engine.
   without extra sparks; the turbo is sent the openings' positions for it. The wastegate was already a boost limit
   dial plus a redstone dump.
 - **Bank Builder** (`BankBuilderItem`): use on a crank throw to place a cylinder and head, and fit pistons, rods and
-  injectors from the player's inventory, on the clicked face of every throw: inline (that face), vee (and the face a
-  quarter turn round the crank), flat (and the opposite face), W (and both faces a quarter turn either side: three banks)
+  injectors from the player's inventory, on the clicked face of every throw: inline (that face), vee (two banks diagonal
+  either side of that face, see "Offset cylinders"), flat (that face and the opposite one), W (that face and both faces a quarter turn either side: three banks)
   or X (all four faces). The layout is saved on the item by its place in `Layout`, so new layouts are only appended. Pipes and fuel stay the builder's; spark plugs and the cam line are laid only if the builder carries them (see "Boiler heat, readouts, builder extras, muffler and casing").
   Sneak-use cycles the layouts and then between standard and precision parts: a precision build places precision cylinders, heads, forged pistons and precision injectors, and swaps them in for standard parts already on the throws, handing the old ones back (a worn piston with its wear). Blocked places and missing blocks are reported. Every place it builds or fits in is asked for as the player's own hand would be (`BuildPermission`, which the blueprint builder uses too), so a claim along the crank keeps it out.
 - **Dynamometer block** (`DynoBlock`): set against any block of an engine, goggles draw its torque and power curves as
@@ -1131,10 +1131,10 @@ Variable-Drive Supercharger = Variable-Geometry Turbocharger.**
 - **Bank Builder extras.** A builder that is carrying spark plugs fits one in each head it works on, and one carrying a
   Cam Lobe lays a cam line parallel to the crank: a lobe at each throw's offset and Camshaft blocks in the gaps so the
   line is unbroken (`BankBuilderItem.camOffsets`). The offset is the cell beside each cylinder block, on the side a quarter
-  turn round the crank from the bore: a flat gets a line by each bank, and a vee, whose second bank is on that very side,
-  gets one lobe in the valley that touches the block of both banks, which the shared-lobe timing already handles. A W
+  turn round the crank from the bore: a flat gets a line by each bank, and a vee gets one lobe between its banks, straight
+  out from the throw, that touches the block of both, which the shared-lobe timing already handles. A W
   gets a line in each of its two valleys, either side of the middle bank, and an X one in each of its four; a block
-  touching two lobes takes the first the scanner finds (`EngineScanner.lobeBesideBlock`). The
+  touching two lobes takes the first the scanner finds (`LobeBesideBlock.find`). The
   extras use the player's real inventory even when creative (a creative builder otherwise has everything and would
   put plugs in every diesel), and a creative player's stack is not used up. The line still has to be geared to half the
   crank's speed, and the Timing Tool times the lobes. Advancement: Cam Included (`CAMS_LAID`). (The Timing Tool already
@@ -1651,7 +1651,7 @@ none of them has a fixed position relative to a "controller".
 |---|---|---|---|
 | 1 | **Crankshaft** | block, axis pillar | Main journal and bearing. Carries rotation like a shaft. Shafts and gears may connect at the ends of the crank line. |
 | 2 | **Crank Throw** | block, axis pillar + **throw angle** | Offset crank pin. Throw angle is set in 15° steps with Create's in-world value box (scroll with wrench), visible as the pin's rotation. It can only be changed while the crank is stopped. Any of the 4 faces perpendicular to the axis may carry a cylinder, so several cylinders can share one throw (V and boxer layouts). |
-| 3 | **Cylinder** | block, directional (faces the throw) | Bore. It needs an installed **Piston** and **Connecting Rod** (items, right-click to install, wrench to remove, both rendered). It must sit directly on a throw face, with its axis perpendicular to the crank axis. |
+| 3 | **Cylinder** | block, directional (faces the throw) | Bore. It needs an installed **Piston** and **Connecting Rod** (items, right-click to install, wrench to remove, both rendered). It sits on a throw face, or stands diagonal to a throw ("Offset cylinders"), with its axis perpendicular to the crank axis. |
 | 4 | **Cylinder Head** | block, on the cylinder's outer face | Seals the bore. Two side faces are the **intake port** and **exhaust port** (wrench rotates them). In M1 it contains a fixed-profile valve gear and a 2-position **timing mark** (see §5.3). |
 | 5 | **Fuel Injector** | block, on the head's outer face | Small fluid tank fed by Create pipes. It injects at a fixed angle before TDC (M1). **Redstone sets the fuel rack**: unpowered = idle rack, 15 = full. |
 | 6 | **Intake Manifold** / **Exhaust Manifold** | blocks, pipe-like connectivity | Duct networks. One manifold may serve many cylinders. Two block types so you can't cross-connect them by accident and can read them at a glance. |
@@ -1679,7 +1679,8 @@ A minimal single-cylinder engine (crank axis along X):
 ```
 
 An inline-4 is four throws in a row with cylinders on top, a shared intake manifold along one side of the heads, and a
-shared exhaust manifold along the other. A 90° V-twin is one throw with cylinders on its top and side faces. A boxer is
+shared exhaust manifold along the other. A 90° V-twin is one throw with two upright cylinders diagonal to it (see "Offset
+cylinders"), or with cylinders on its top and side faces. A boxer is
 throws with cylinders on top and bottom. None of these are named or detected; they are just what you built.
 
 ---
@@ -2056,6 +2057,28 @@ dependent, and clearly not ethanol. No existing fuel, recipe or number changed.
   `methanolComesFromWaterAndLogsSuperheatedInAColumnOrABasin`, `aColumnOfWaterWithLogsMakesMethanolOverASuperheatedBase`,
   `aColumnOfWaterWithNoLogMakesNothingAndKeepsItsWater`, and methanol added to the tag, report, route, basin-hint and client-audit lists.
 - **Not seen:** the bucket and the fluid in a world, the sight windows, the Ponder text (the last line of the Fuels page), how a boosted build feels.
+
+### Offset cylinders (2026-12-01)
+
+- **The V's shape.** The author asked for a V whose cylinders are diagonal to the crank, not an L, and chose upright
+  cylinders moved diagonally over bores tilted 45 degrees. Each stands one block along its bore and one to a side across
+  the crank, and its head is the next block along the bore. The space straight out from the throw is the valley.
+- **State.** `CylinderBlock.OFFSET` (`offset`, default false, so every cylinder already in a world is as it was). The
+  throw is not stored: `CylinderSeat` reads it from the one crankshaft diagonal to the block, so turning and mirroring
+  need nothing. With a crankshaft diagonal on both sides the cylinder takes neither.
+- **Simulation.** Top dead centre is when the pin points from the crank to the cylinder, 45 degrees from the bore, so the
+  two banks of a V are 90 degrees apart as before. The piston moves in the bore as a straight cylinder's does, and the rod
+  model is stretched to reach it.
+- **Placing.** The Bank Builder's Vee lays it. By hand, a cylinder used while sneaking near a side edge of a throw's face
+  goes diagonal (`CylinderItem`; without sneaking it goes straight on, as before); one placed against any other block next
+  to a diagonal place connects too.
+- **Cam drive.** The valley lobe is straight out from the throw, where a small and a large cogwheel cannot mesh. A small
+  cogwheel on the crank turns one beside it, and a second on that shaft, a block further along, meshes a large cogwheel on
+  the camshaft.
+- **The L.** Straight cylinders on two faces of a throw still run. The showcase and the sound bench still stage their vees
+  that way (`BankBuilderItem.buildCornerVee`).
+- **Tests.** `OffsetVeeGameTests`.
+- **Not seen** in game: the stretched rod, the pushrods, the Ponder page.
 
 ---
 

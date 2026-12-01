@@ -467,6 +467,14 @@ write_schematic("bank_builder", (7, 7, 7), [
     (2, 3, 1, ce("cylinder_head"), head("north")),
     (4, 3, 2, ce("cylinder"), cylinder("north")),
     (4, 3, 1, ce("cylinder_head"), head("north")),
+    (2, 4, 2, ce("cylinder"), {**cylinder("up"), "offset": "true"}),
+    (2, 5, 2, ce("cylinder_head"), head("up")),
+    (4, 4, 2, ce("cylinder"), {**cylinder("up"), "offset": "true"}),
+    (4, 5, 2, ce("cylinder_head"), head("up")),
+    (2, 4, 4, ce("cylinder"), {**cylinder("up"), "offset": "true"}),
+    (2, 5, 4, ce("cylinder_head"), head("up")),
+    (4, 4, 4, ce("cylinder"), {**cylinder("up"), "offset": "true"}),
+    (4, 5, 4, ce("cylinder_head"), head("up")),
 ])
 
 write_schematic("dyno", (6, 6, 6), [

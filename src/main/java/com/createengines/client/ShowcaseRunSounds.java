@@ -54,7 +54,7 @@ final class ShowcaseRunSounds {
 	/** Ends every bank's exhaust in a bare pipe and its opening, in place of the Muffler the Bank Builder's engine has. */
 	private static void bare(ServerLevel level) {
 		BlockPos at = pad(V8_BAY);
-		for (Direction bore : BankBuilderItem.faces(BankBuilderItem.Layout.VEE, Axis.X, Direction.UP)) {
+		for (Direction bore : ShowcaseRunBuild.faces(BankBuilderItem.Layout.VEE)) {
 			Direction exhaust = ShowcaseRunBuild.intakeSide(bore)
 				.getOpposite();
 			List<BlockPos> row = new ArrayList<>();

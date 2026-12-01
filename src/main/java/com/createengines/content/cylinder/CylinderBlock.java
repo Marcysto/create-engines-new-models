@@ -14,6 +14,7 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import com.createengines.content.WearService;
+import com.createengines.content.crankshaft.CrankshaftBlock;
 import com.createengines.engine.sim.Wear;
 import com.createengines.content.PartInstallation.Slot;
 import com.createengines.engine.topology.EngineTopology;
@@ -62,6 +63,8 @@ public class CylinderBlock extends DirectionalBlock
 	public static final EnumProperty<PartCompression> COMPRESSION = EnumProperty.create("compression", PartCompression.class);
 	/** The rings on the piston, none to {@link CylinderSpec#MAX_RINGS}. */
 	public static final IntegerProperty RINGS = IntegerProperty.create("rings", 0, CylinderSpec.MAX_RINGS);
+	/** Standing diagonal to its crank, as in a V, and not straight on a face of it: see {@link CylinderSeat}. */
+	public static final BooleanProperty OFFSET = BooleanProperty.create("offset");
 
 	private static final Slot PISTON_SLOT = new Slot(HAS_PISTON, CEItems.PISTON, FORGED_PISTON, CEItems.FORGED_PISTON)
 		.withCompressions(COMPRESSION, CEItems.HIGH_COMPRESSION_PISTON, CEItems.LOW_COMPRESSION_PISTON);
@@ -100,6 +103,7 @@ public class CylinderBlock extends DirectionalBlock
 			.setValue(HAS_ROD, false)
 			.setValue(COMPRESSION, PartCompression.STANDARD)
 			.setValue(RINGS, 0)
+			.setValue(OFFSET, false)
 			.setValue(Encasing.ENCASED, false)
 			.setValue(Encasing.STYLE, CasingStyle.PLAIN));
 	}
@@ -116,12 +120,21 @@ public class CylinderBlock extends DirectionalBlock
 
 	@Override
 	protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-		builder.add(FACING, HAS_PISTON, FORGED_PISTON, HAS_ROD, COMPRESSION, RINGS, Encasing.ENCASED, Encasing.STYLE);
+		builder.add(FACING, HAS_PISTON, FORGED_PISTON, HAS_ROD, COMPRESSION, RINGS, OFFSET, Encasing.ENCASED,
+			Encasing.STYLE);
 	}
 
 	@Override
 	public @Nullable BlockState getStateForPlacement(BlockPlaceContext context) {
-		return defaultBlockState().setValue(FACING, context.getClickedFace());
+		Direction bore = context.getClickedFace();
+		Level level = context.getLevel();
+		BlockPos pos = context.getClickedPos();
+		// Straight on a crank wherever there is one behind it; offset where the only crank is diagonal
+		boolean offset = !(level.getBlockState(pos.relative(bore.getOpposite()))
+			.getBlock() instanceof CrankshaftBlock)
+			&& CylinderSeat.offsetCrank(level::getBlockState, pos, bore) != null;
+		return defaultBlockState().setValue(FACING, bore)
+			.setValue(OFFSET, offset);
 	}
 
 	@Override

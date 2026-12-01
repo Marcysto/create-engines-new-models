@@ -238,11 +238,13 @@ final class EngineMilestoneReporter {
 				if (other.rotary() || !firedLast(j) || !other.throwPos()
 					.equals(placed.throwPos()))
 					continue;
-				flat |= other.bore() == placed.bore()
-					.getOpposite();
-				vee |= other.bore()
-					.getAxis() != placed.bore()
-						.getAxis();
+				// Which way each stands from the throw: along its bore, or diagonally for an offset one
+				var one = placed.pos()
+					.subtract(placed.throwPos());
+				var two = other.pos()
+					.subtract(other.throwPos());
+				flat |= two.equals(one.multiply(-1));
+				vee |= one.getX() * two.getX() + one.getY() * two.getY() + one.getZ() * two.getZ() == 0;
 			}
 		}
 		award(level, EngineMilestones.reachedMechanics(new EngineMilestones.Mechanics(state == EngineState.RUNNING,

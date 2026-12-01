@@ -15,6 +15,7 @@ import com.createengines.content.battery.BatteryBlock;
 import com.createengines.content.camshaft.CamshaftBlock;
 import com.createengines.content.crankshaft.CrankshaftBlock;
 import com.createengines.content.cylinder.CylinderBlock;
+import com.createengines.content.cylinder.CylinderSeat;
 import com.createengines.content.head.CylinderHeadBlock;
 import com.createengines.content.governor.GovernorBlock;
 import com.createengines.content.rotor.RotorHousingBlock;
@@ -54,8 +55,7 @@ final class CrankSeeds {
 		if (block instanceof CrankshaftBlock)
 			seeds.add(pos);
 		else if (block instanceof CylinderBlock)
-			addIfCrank(level, pos.relative(state.getValue(CylinderBlock.FACING)
-				.getOpposite()), seeds);
+			addCylinderSeed(level, pos, state, seeds);
 		else if (block instanceof CylinderHeadBlock)
 			addHeadSeed(level, pos, state, seeds);
 		else if (block instanceof StarterBlock)
@@ -167,13 +167,15 @@ final class CrankSeeds {
 			return;
 		BlockState cylinderState = level.getBlockState(cylinder);
 		if (cylinderState.getBlock() instanceof CylinderBlock && cylinderState.getValue(CylinderBlock.FACING) == outward)
-			addIfCrank(level, cylinder.relative(outward.getOpposite()), seeds);
+			addCylinderSeed(level, cylinder, cylinderState, seeds);
 	}
 
 	static void addCylinderSeed(Level level, BlockPos pos, BlockState state, Set<BlockPos> seeds) {
-		if (state.getBlock() instanceof CylinderBlock)
-			addIfCrank(level, pos.relative(state.getValue(CylinderBlock.FACING)
-				.getOpposite()), seeds);
+		if (!(state.getBlock() instanceof CylinderBlock))
+			return;
+		BlockPos crank = CylinderSeat.crankPos(at -> loadedState(level, at), pos, state);
+		if (crank != null)
+			addIfCrank(level, crank, seeds);
 	}
 
 	static void addIfCrank(Level level, BlockPos pos, Set<BlockPos> seeds) {

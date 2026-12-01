@@ -96,7 +96,7 @@ public final class CrankScenes {
 		scene.overlay()
 			.showText(90)
 			.attachKeyFrame()
-			.text("Cylinders on different faces of one throw share its pin. This makes a V layout: you never pick an engine type, you build it.")
+			.text("Cylinders on different faces of one throw share its pin. This makes a V layout: you never pick an engine type, you build it. A cylinder can also stand diagonal to the throw, upright: sneak and click near the edge of the throw's face.")
 			.pointAt(util.vector()
 				.topOf(4, 1, 2))
 			.placeNearTarget();

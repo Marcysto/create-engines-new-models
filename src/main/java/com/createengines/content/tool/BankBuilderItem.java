@@ -53,7 +53,8 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties;
  * other throw of the crankshaft. The layout decides which faces:
  * <ul>
  *     <li><b>Inline</b>: the clicked face only.</li>
- *     <li><b>Vee</b>: the clicked face and the one a quarter turn round the crank from it, as in a 90 degree V.</li>
+ *     <li><b>Vee</b>: two upright banks diagonal to the crank, one block out through the clicked face and one to each
+ *     side of it, as in a 90 degree V.</li>
  *     <li><b>Flat</b>: the clicked face and the one opposite it, as in a boxer.</li>
  *     <li><b>W</b>: the clicked face and the two a quarter turn either side of it, three banks on one crank.</li>
  *     <li><b>X</b>: all four faces, four banks on one crank.</li>
@@ -67,7 +68,7 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties;
  * <p>
  * Two extras are laid only for a builder who is carrying them, creative or not, so a diesel stays as it should be:
  * <b>spark plugs</b> go into the heads, and <b>camshafts and cam lobes</b> make a cam line beside the bank, parallel to
- * the crank, with a lobe in reach of every cylinder: beside each block for an inline or a flat, in the valley for a vee,
+ * the crank, with a lobe in reach of every cylinder: beside each block for an inline or a flat, between the banks of a vee,
  * where one lobe times both banks, and in each valley of a W or an X. The line still has to be geared to half the crank's speed and its lobes timed (the
  * Timing Tool does that). Pipes and fuel are still the builder's.
  */
@@ -193,8 +194,8 @@ public class BankBuilderItem extends Item {
 	/**
 	 * Where the cam line or lines go, as offsets from a throw, for a layout built on the face {@code side}: beside the
 	 * cylinder block on the side a quarter turn round the crank from the bore (the next face a vee builds on), so
-	 * the lobe's axis is the crank's and does not point into the block. A vee has the one line in its valley, touching
-	 * the block of both banks; a flat has a line by each block. A W has a line in each of its two valleys, either side of
+	 * the lobe's axis is the crank's and does not point into the block. A vee has the one line between its banks, straight
+	 * out from the throw and touching the block of both; a flat has a line by each block. A W has a line in each of its two valleys, either side of
 	 * the middle bank, and an X one in each of its four.
 	 */
 	public static List<BlockPos> camOffsets(Layout layout, Axis axis, Direction side) {
@@ -202,7 +203,8 @@ public class BankBuilderItem extends Item {
 		Direction other = side.getCounterClockWise(axis);
 		Direction opposite = side.getOpposite();
 		return switch (layout) {
-			case INLINE, VEE -> List.of(valley(side, beside));
+			case INLINE -> List.of(valley(side, beside));
+			case VEE -> List.of(BlockPos.ZERO.relative(side));
 			case FLAT -> List.of(valley(side, beside), valley(opposite, beside));
 			case W -> List.of(valley(side, beside), valley(side, other));
 			case X -> List.of(valley(side, beside), valley(beside, opposite), valley(opposite, other), valley(other, side));
@@ -214,14 +216,34 @@ public class BankBuilderItem extends Item {
 			.relative(two);
 	}
 
-	/** The faces of a throw that a layout builds on, given the face that was clicked. */
+	/**
+	 * Where one bank's cylinder goes: bored along {@code bore}, one block that way from the throw, and one more to
+	 * {@code lean} if it stands diagonal to the throw; its head is the next block along the bore.
+	 */
+	public record Seat(Direction bore, @Nullable Direction lean) {
+		public BlockPos cylinder(BlockPos crankThrow) {
+			BlockPos straight = crankThrow.relative(bore);
+			return lean == null ? straight : straight.relative(lean);
+		}
+	}
+
+	/** The cylinders a layout builds on each throw, given the face that was clicked. */
+	public static List<Seat> seats(Layout layout, Axis axis, Direction clicked) {
+		if (layout == Layout.VEE)
+			return List.of(new Seat(clicked, clicked.getClockWise(axis)), new Seat(clicked, clicked.getCounterClockWise(axis)));
+		return faces(layout, axis, clicked).stream()
+			.map(face -> new Seat(face, null))
+			.toList();
+	}
+
+	/** The faces of a throw that the cylinders of a layout are bored away from, given the face that was clicked. */
 	public static List<Direction> faces(Layout layout, Axis axis, Direction clicked) {
 		List<Direction> faces = new ArrayList<>();
 		faces.add(clicked);
 		switch (layout) {
-			case INLINE -> {
+			// A vee's two banks are both bored the clicked way
+			case INLINE, VEE -> {
 			}
-			case VEE -> faces.add(clicked.getClockWise(axis));
 			case FLAT -> faces.add(clicked.getOpposite());
 			case W -> {
 				faces.add(clicked.getClockWise(axis));
@@ -303,8 +325,28 @@ public class BankBuilderItem extends Item {
 	 */
 	public static Result build(Level level, BlockPos clicked, Direction side, Layout layout, boolean precision,
 							   Player player, boolean free) {
-		BlockState state = level.getBlockState(clicked);
-		Axis axis = state.getValue(BlockStateProperties.AXIS);
+		Axis axis = level.getBlockState(clicked)
+			.getValue(BlockStateProperties.AXIS);
+		return lay(level, clicked, seats(layout, axis, side), camOffsets(layout, axis, side), precision, player, free);
+	}
+
+	/**
+	 * The L-shaped vee this tool built before its vee went diagonal: straight banks on the face {@code side} and the one a
+	 * quarter turn round the crank, with the cam line between them. No item builds it now; the showcase and the sound
+	 * bench still stage their engines this way, and it is the same engine to the simulation.
+	 */
+	public static Result buildCornerVee(Level level, BlockPos clicked, Direction side, boolean precision, Player player,
+										boolean free) {
+		Axis axis = level.getBlockState(clicked)
+			.getValue(BlockStateProperties.AXIS);
+		return lay(level, clicked, List.of(new Seat(side, null), new Seat(side.getClockWise(axis), null)),
+			camOffsets(Layout.INLINE, axis, side), precision, player, free);
+	}
+
+	private static Result lay(Level level, BlockPos clicked, List<Seat> seats, List<BlockPos> camLines, boolean precision,
+							  Player player, boolean free) {
+		Axis axis = level.getBlockState(clicked)
+			.getValue(BlockStateProperties.AXIS);
 		List<BlockPos> throwPositions = new ArrayList<>();
 		int limit = CEConfig.MAX_CRANK_SEGMENTS.get();
 		BlockPos start = clicked;
@@ -326,12 +368,15 @@ public class BankBuilderItem extends Item {
 		int missing = 0;
 		int[] counts = new int[2];
 		for (BlockPos throwPos : throwPositions) {
-			for (Direction bore : faces(layout, axis, side)) {
-				BlockPos cylinderPos = throwPos.relative(bore);
+			for (Seat seat : seats) {
+				Direction bore = seat.bore();
+				boolean offset = seat.lean() != null;
+				BlockPos cylinderPos = seat.cylinder(throwPos);
 				BlockPos headPos = cylinderPos.relative(bore);
 
 				BlockState cylinder = level.getBlockState(cylinderPos);
-				if (!(cylinder.getBlock() instanceof CylinderBlock) || cylinder.getValue(CylinderBlock.FACING) != bore) {
+				if (!(cylinder.getBlock() instanceof CylinderBlock) || cylinder.getValue(CylinderBlock.FACING) != bore
+					|| cylinder.getValue(CylinderBlock.OFFSET) != offset) {
 					if (!canBuildOn(level, cylinderPos, player)) {
 						blocked++;
 						continue;
@@ -343,7 +388,8 @@ public class BankBuilderItem extends Item {
 						continue;
 					}
 					cylinder = block.defaultBlockState()
-						.setValue(CylinderBlock.FACING, bore);
+						.setValue(CylinderBlock.FACING, bore)
+						.setValue(CylinderBlock.OFFSET, offset);
 					level.setBlockAndUpdate(cylinderPos, cylinder);
 					cylinders++;
 				} else if (!BuildPermission.mayBuild(player, level, cylinderPos)) {
@@ -439,7 +485,7 @@ public class BankBuilderItem extends Item {
 				}
 			}
 		}
-		int[] cams = layCams(level, throwPositions, axis, layout, side, supplies, player);
+		int[] cams = layCams(level, throwPositions, axis, camLines, supplies, player);
 		return new Result(throwPositions.size(), cylinders, heads, fitted + counts[0], blocked + cams[1],
 			missing + cams[2], counts[1], cams[0]);
 	}
@@ -451,13 +497,13 @@ public class BankBuilderItem extends Item {
 	 *
 	 * @return the blocks laid at 0, the places blocked at 1 and the blocks the builder lacked at 2
 	 */
-	private static int[] layCams(Level level, List<BlockPos> throwPositions, Axis axis, Layout layout, Direction side,
+	private static int[] layCams(Level level, List<BlockPos> throwPositions, Axis axis, List<BlockPos> camLines,
 								 Supplies supplies, Player player) {
 		int[] laid = new int[3];
 		if (throwPositions.isEmpty() || !supplies.hasExtra(CEBlocks.CAM_LOBE.get()
 			.asItem()))
 			return laid;
-		for (BlockPos offset : camOffsets(layout, axis, side)) {
+		for (BlockPos offset : camLines) {
 			BlockPos first = throwPositions.get(0)
 				.offset(offset);
 			BlockPos last = throwPositions.get(throwPositions.size() - 1)

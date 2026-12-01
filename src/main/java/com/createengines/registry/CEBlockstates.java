@@ -138,12 +138,12 @@ final class CEBlockstates {
 
 	/**
 	 * The properties no block model depends on, so the blockstate file need not list them: the dye, when a block carries it as
-	 * state (the plain casings do), and which piston, rotor and rings are fitted, which only the renderer draws.
+	 * state (the plain casings do), and which piston, rotor and rings are fitted, which only the renderer draws, and whether a cylinder stands offset.
 	 */
 	static net.minecraft.world.level.block.state.properties.Property<?>[] paintIgnored(Block block) {
 		BlockState state = block.defaultBlockState();
 		return java.util.stream.Stream.<net.minecraft.world.level.block.state.properties.Property<?>>of(Encasing.PAINT,
-				CylinderBlock.COMPRESSION, CylinderBlock.RINGS, RotorHousingBlock.COMPRESSION)
+				CylinderBlock.COMPRESSION, CylinderBlock.RINGS, CylinderBlock.OFFSET, RotorHousingBlock.COMPRESSION)
 			.filter(state::hasProperty)
 			.toArray(net.minecraft.world.level.block.state.properties.Property<?>[]::new);
 	}
