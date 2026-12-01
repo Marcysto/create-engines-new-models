@@ -38,7 +38,7 @@ question, not an obstacle ([CLAUDE.md](../CLAUDE.md)).
 | 2.3 | Wear and Tear | **The opt-in wear mode and nothing else** (author, 2026-11-24): pistons, rods, gaskets (stock and three tiers), rotary apex seals and batteries wear, precision parts wear slower, a rod can be thrown (a flag, a misfire, a broken head, with spectacle) and a gasket can blow, light wear is repaired by an automatable, durable Service Kit and the rest by replacing the part, worn parts keep their wear as items, and the Black Box and Display Link report each part and a total; off by default, nothing runs with it off, and gaskets and seals are not required with it off | Medium to large |
 | 2.4 | Running Hot | **Temperature in degrees, overheating you can reach** (a soft power loss in both modes, an exception the author approved on 2026-11-25), heat that follows work, **the Radiator** (closed loop, sheds more with a fan or on a moving contraption), and **the wear overhaul, part 2** (heat drives wear and failures, rod wear from load, plug and turbo wear wired, gasket recipes) (author, 2026-11-25), **a full sound rework** (each engine's note built from its banks, exhausts, cylinder size, cam and fuel instead of one shared firing sound; client-side only, and bearable with many engines running in a build) (author, 2026-11-25), and **splitting the giant source files**, with no behaviour change (author, 2026-11-26) | Large |
 | 2.5 | Open Garage (was 2.4 until 2026-11-25) | Reach: a new API minor (**fuel supply, a shared combustion model and animation for addon engines**, author, 2026-11-26), energy and probe mods, the next Create, a second example addon; **Create: Petrochem and Create: Pocket Sized support** (author, 2026-11-27; planned); **piston rings**, **polluted intake air**, **high- and low-compression piston variants**, **rotor variants (a precision rotor among them) with an exhaust niche**, (author, 2026-11-23), a **W layout for the Bank Builder** (author, 2026-11-24), **light, standard and heavy-duty crank types** (author, 2026-11-27; proposed), then **look, sound and performance** only where the 2.0.x pass found something (all of it was 2.3 until the author moved it, 2026-11-24; its sound went to 2.4's sound rework, 2026-11-25); **displacement noise in the engine note** (author, 2026-11-27; a first version is in); **a texture rework, with some new models, so the mod looks like part of Create** (author, 2026-11-25, from player complaints; moved from 2.4 on 2026-11-26); **Doppler on moving engines** and **a very subtle close-range rumble** (author, 2026-11-29; built, not heard or seen in game) | Medium to large |
-| 2.6 | Nitrous | **Nitrous oxide**: a liquid, a vaporiser and a gas in the intake manifolds (author, 2026-11-23; moved from 2.5 on 2026-11-28); a **compression brake** that lets an engine hold a network back, and **intake air from the biome** as an option, off by default (author, 2026-11-29); a **Create: Power Grid test row** (author, 2026-11-29); **engines in the dry hulls of Create: Atmospherics** (author, 2026-11-29) (biome air, Power Grid and the dry hulls moved to 2.5.1 and built, author, 2026-11-30); **the baseline translations** (author, 2026-11-29); a **Variable Governor** that redstone moves between a low and a high idle (author, 2026-11-30); **a throttle that takes hold sooner** (author, 2026-11-30); a **Create: Electro Energetics test row** and a **Create: Atmospherics test row** (author, 2026-11-30); nothing else built | Medium to large |
+| 2.6 | Stop and Go (working title) | **Nitrous oxide**: a liquid, a vaporiser and a gas in the intake manifolds (author, 2026-11-23; moved from 2.5 on 2026-11-28); a **compression brake** that lets an engine hold a network back, and **intake air from the biome** as an option, off by default (author, 2026-11-29); a **Create: Power Grid test row** (author, 2026-11-29); **engines in the dry hulls of Create: Atmospherics** (author, 2026-11-29) (biome air, Power Grid and the dry hulls moved to 2.5.1 and built, author, 2026-11-30); **the baseline translations** (author, 2026-11-29); a **Variable Governor** that redstone moves between a low and a high idle (author, 2026-11-30); **a throttle that takes hold sooner** (author, 2026-11-30); an **Exhaust Brake** that stops and brakes rotaries (author, 2026-11-30); a **Create: Electro Energetics test row** and a **Create: Atmospherics test row** (author, 2026-11-30); nothing else built | Medium to large |
 | 2.7 | Many Tongues (working title) | **A translation harness** that translates all new and changed text by machine (author, 2026-11-29; placed here rather than in 3.0 by choice, as the author left it open); nothing built | Small to medium |
 | 3.0 | Clean Slate | The second breaking cleanup: drop 1.x migrations, regenerate baselines, API 2.0 | Large |
 
@@ -1322,6 +1322,7 @@ were settled (in git history, with every measurement). Times below are from the 
   flickers faster). It changes when machines follow the engine. Recommended: a server option, off in 2.x and on in 3.0, that
   widens the 4% deadband to about 10% on networks of more than about 100 members (`KineticNetwork.getSize`), with start, stop
   and reverse still immediate. Estimated, not measured: about 6 publishes while starting instead of 15, 2 warming instead of 4.
+  **Dropped by the author on 2026-11-30:** it would slow the throttle.
 - **Engine glow on a starved engine, the author's call.** It flips up to 9 times in 20 s. The server pays little (3 to 5 µs a
   flip) and the clients' rebuilds are unmeasured. Keeping a head lit a few syncs after it last fired changes when an observer
   on it pulses.
@@ -1957,13 +1958,31 @@ and the stepped terminals: one body, the lid ring with its charge lamps, the top
 terminals. The Dry Cell's positive terminal is brass. The Alternator loses its cooling slots, corner studs, mounting lugs and
 output stud, and its outline loses the lugs with them.
 
-## 2.6 Nitrous (author, 2026-11-28)
+## 2.6 Stop and Go (working title, author, 2026-11-30; first placed as "Nitrous", 2026-11-28)
 
 The author moved nitrous oxide here from 2.5 on 2026-11-28. On 2026-11-29 the author picked two more ideas from a list of new
 ones, and they are placed here: the **compression brake** and **intake air from the biome**. Two others from the same list are
 written down without a place (see "Written down, not placed" after this release). The same day the author also placed a
 **Create: Power Grid test row** here, and a compatibility report about **Create: Atmospherics**. On 2026-11-30 the author added
 a **Create: Electro Energetics test row**, and the same day a **Create: Atmospherics test row**.
+
+### Open questions the author answered on 2026-11-30
+
+These settle points the sections below still list as open.
+
+- **Variable Governor:** that is its name; the default range is 60 to 160 RPM (not measured); no droop, it holds the set
+  speed. **Recipe:** a Governor, a lever and a brass sheet (not a precision mechanism, since not everything needs one).
+- **Compression brake recipe:** a **Brake Rocker** is made first, then the block with a casing. **No upgrade items for the
+  brakes**, in place of the tiers or fitted parts mentioned below: one brake, which starts fairly strong. The compression
+  brake gets stronger with the engine (size, compression, boost).
+- **Speed publishing:** the server option that would publish large networks less often is **dropped**, since it would slow
+  the throttle.
+- **Exhaust Brake:** a **butterfly valve** (iron sheets and a shaft) is made first, then the block with a casing. On an
+  exhaust that serves rotors and pistons it acts only on the rotors.
+- **Nitrous:** one Vaporiser, liquid input only, switched by redstone; a goggle line and a Ponder page explain the fluid,
+  with no tank readout of its own.
+- **Test rows:** Electro Energetics and Atmospherics **join `compatMatrix` for 2.6** and are supported in that release. The
+  Atmospherics row has to be green first; no check is loosened to get there.
 
 ### Nitrous oxide: a liquid, a vaporiser and a gas in the intake (author, 2026-11-23; proposed)
 
@@ -1999,6 +2018,40 @@ itself; it carries oxygen), so the Declined entry "new fuels" is not what it tou
   pressure wears the gaskets faster, and with it off nothing wears.
 - **Existing builds are untouched (rule 1).** A cylinder with no vaporiser upstream breathes as it does today. `compat/behaviour.txt` and `compat/trajectories.txt`
   are not touched; new entries are appended for the vaporiser only.
+
+**Decided by the author on 2026-11-30: distillation, in place of the basin recipe in point 1 below.** Liquid nitrous oxide
+boils at about -89°C, so no basin makes it. Nothing is built; names are placeholders.
+- **The chain:** soot, bone meal and rotten flesh make a compost cake; fan washing leaches **nitre** from it; nitre and water
+  make a nitre solution in a basin; the Refinery drives gas off the solution under heat; a new stage on its outlet condenses
+  the gas into the liquid. The gas is never a stored fluid. The stage is called a condenser or a variation of it (the author, 2026-11-30); the column already has a Condenser, so the
+  new block is the **Compression Condenser**, without "Nitrous" in its name, since it may condense other things later.
+- **The liquid's look:** nitrous must not look like just another fluid; it is to be designed (the author, 2026-11-30). The author
+  chose **boiling cold**: a clear, pale liquid with a restless surface, small rising bubbles and white vapour that spills over
+  and sinks. How it can be shown is below.
+- **Condensing is by compression** (rotation, costing stress), not ice, which the author finds too hard to renew.
+- **Pollution of the Realms:** a refinery may leak nitrous oxide **only when a pack defines that pollutant**; this mod adds
+  none. Its built-in pollutants are carbon, sulfur and dust. It appears to take custom ones from config (untried).
+- **Flare stacks emit nothing** (proposed and dropped the same day: a stack is optional, so emissions would only count against
+  fitting one).
+- **To check:** that a refining recipe can have an output that exists only once condensed. Inputs, yields, stress and cost
+  are not settled.
+
+**How boiling cold can be shown** (read on 2026-11-30 from Create 6.0.10's classes and `CEFluids`; nothing was run or drawn).
+- **In the liquid itself, with no hooks.** Create's tank, basin, spout and pipe renderers draw a fluid from its still or
+  flowing sprite and its tint, and so does the glass pipe's Flywheel visual. Nitrous gets animated sprites of its own (the
+  mod's other fluids share two greyscale ones, tinted) and a pale tint: the restless surface and rising bubbles are painted
+  into the frames. The bucket takes the same fluid.
+- **Limits of that.** The surface stays a flat face, so its motion is only in the picture. One still sprite covers the tank's
+  top and sides, so bubbles must read on both. A tank shows its contents only through its windows, and a pipe only if it is
+  glass. How see-through a pale tint looks in each place is unchecked.
+- **Vapour is not part of drawing a fluid.** It is our own client particles, white and falling: over an open basin, at an
+  open pipe end (Create already splashes fluid particles there; ours would be added beside them) and over a spilled source.
+- **A closed tank has no edge to spill over.** Vapour and frost there are drawn on the outside, and the tank is Create's
+  block, so we need our own client pass that finds tanks holding nitrous (as the frost bullet above says). No mixin. It must
+  be capped, with a client profile on a large tank bank.
+- **Our own blocks** (the Compression Condenser and the Vaporiser) can draw the whole effect directly.
+- **Order:** the sprites and tint first, looked at in tank, glass pipe, basin and bucket, with Flywheel and Sodium; then the
+  open-vessel vapour; the closed-tank effect last, with the frost. Moving contraptions are unchecked.
 
 **Decisions needed from the author before any design:**
 1. **Where liquid nitrous oxide comes from. Decided by the author on 2026-11-23: a basin recipe**, made by the player in the way the refinery makes fuels, and not
@@ -2050,6 +2103,11 @@ re-run, since `engine/sim` changes. The fluid joins `compat/manifest.txt` when i
 **Decisions needed from the author:** how strong it is (measured as coast-down time and stress taken at a few speeds, and shown
 as a table before anything is fixed), on/off or graded redstone, and its recipe.
 
+**Decided by the author on 2026-11-30.** It stays a compression brake (a disc brake with calipers and pads was considered and
+not taken). **Redstone is graded:** 0 is no brake, 15 is full. It can be made stronger by tiers or by parts fitted to it in
+place, as a gasket is to a head (which of the two is open), and **the lowest tier is already fairly strong**. The recipe
+follows the Encased Fan's pattern: an intermediate part is made first, then the block (which part is open).
+
 **Built like the rest of 2.x:** lang, a goggle line (Braking, and the stress it takes), a Ponder page beside the fuel cut, a
 recipe, a model from the generator scripts with its outline in `PartBoxes`, casing if the cam line has it, a blueprint round
 trip, and a place in the 2.6 trailer.
@@ -2058,6 +2116,44 @@ trip, and a place in the 2.6 trailer.
 for any input), GameTests (a braked engine stops sooner than an unbraked one; with another source driving the network the
 brake adds load; the fuel on means no braking; a Rotor Housing ignores it; save and reload; chunk unload), a
 `LegacyWorldGameTests` case showing a 2.0 world with a cam line runs the same, and `pitest`, since `engine/sim` changes.
+
+### Exhaust Brake: stopping and braking rotaries (author, 2026-11-30; planned)
+
+The author asked for a way to stop rotaries as well as brake them. Today the fuel cut works only through a camshaft line,
+which a Rotor Housing lacks, a Throttle Body's lowest idle stop is still 5% open, and the compression brake needs valves.
+Nothing is built.
+
+- **A new block**, an **Exhaust Brake**: a valve in the exhaust line that closes to choke the engine. It is for rotaries; piston
+  engines keep the compression brake.
+- **Graded redstone:** 0 does nothing; any signal cuts the fuel of the rotors it serves and brakes, harder as the signal rises,
+  fully at 15.
+- **Existing builds are untouched.** Redstone on a Rotor Housing itself still does nothing, so no wired build stalls.
+- **Open:** the same question as the compression brake, how Create lets a block be a load; how strong it is (a table first);
+  its recipe; and what a signal does on an exhaust that serves rotors and pistons together.
+- **Built like the rest of 2.x:** lang, goggle line, Ponder page, recipe, model with its outline, blueprint round trip and a
+  place in the trailer. **Tests:** a signal stops a rotary and no signal reproduces today's run; braking rises with the signal;
+  pistons are unaffected; save and reload; chunk unload; `pitest`.
+
+### How Create can take a brake's load (read 2026-11-30; nothing run)
+
+This answers the open part of both brakes. Read from Create 6.0.10's `KineticNetwork` and `KineticBlockEntity`, and from
+`CrankshaftBlockEntity` and `EngineController`.
+
+- **A network has no momentum and nothing slows it.** It adds up each member's stress (an impact per RPM times its speed) and
+  the sources' capacity. When stress is the greater, and stress is enabled, every block on it stops at once.
+- **A brake can therefore be two things, with no mixin:** (1) braking torque in our own simulation, which shortens the braked
+  engine's coast-down and is entirely ours; (2) a stress impact on the crank, which today applies none
+  (`calculateStressApplied` returns 0), updated with the signal as the Alternator updates its own. Stress then rises with
+  speed by itself.
+- **Never charge the stress to a network only this engine is turning.** A coasting engine would overstress itself and stop
+  dead. The stress applies only while something else turns the crank.
+- **Another engine counts as something else, but is not seen as that today:** `drivenFromOutside` leaves out every
+  crankshaft source, so the brake needs its own test.
+- **A brake's stress is capped at the capacity to spare** (the author, 2026-11-30), for both brakes: it loads the network
+  that drives it and never overstresses it, so braking stops no machine.
+- **Unchecked:** what capacity a fuel-cut engine still offers while coasting, behaviour with stress disabled (the engine's
+  own braking still works; the load does nothing), and whether anything on an Aeronautics craft drives a network from the
+  air, which the compression brake's description assumes.
 
 ### Variable Governor: redstone as a hand throttle (author, 2026-11-30; planned)
 
@@ -2090,6 +2186,9 @@ governor moves the rack (a spark engine's throttle) to hold it under load. Nothi
 **For the author to decide** (suggestions, none approved): the name (Variable Governor); the recipe (Governor and a precision
 mechanism); the default range (60 to 160 RPM, not measured); droop, the sag under load of a real tractor governor (leave it
 out and hold speed as the Governor does).
+
+**The author, 2026-11-30:** the block is wanted, and its dials **must scale with Create's maximum RPM and the RPM scaling as
+the Governor's does**. The name, recipe, default range and droop are still open.
 
 ### Throttle response: how soon it kicks in (author, 2026-11-30; planned)
 
@@ -2127,7 +2226,9 @@ crank and the engine note follow the published speed.
 **For everyone (the author, 2026-11-30):** the aim is a throttle that takes hold at once, "like an F1 car", not faster
 climbing. It applies to every engine, existing builds included, with no setting and nothing tied to `revResponse`. It changes
 when existing builds react, so it is an exception for the 2.6.0 record, approved by the author on 2026-11-30. Torque,
-capacity and steady speed do not change, and that approval covers no moved figure in the behaviour guards.
+capacity and steady speed do not change, and that approval covers no moved figure in the behaviour guards. Asked again that
+day, the author wants no setting, only less lag, and suggested letting the engine publish speeds faster while the throttle
+opening changes.
 
 **Tests:** a unit test that the sliding mean is steady on a rippling crank and lags no more than a cycle; GameTests holding the
 measured tick counts for the rack, throttle and both governors; the behaviour guards stay as they are; the server budget test still passes; `pitest` re-run.

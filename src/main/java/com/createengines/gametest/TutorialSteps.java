@@ -189,7 +189,7 @@ public final class TutorialSteps {
 				return "the MAF sensor is not on the engine";
 			return running().check(level, at);
 		}));
-		steps.add(look("outro", 6.5, v(-2.8, 8.4, 8.2), v(2.5, 4.6, 2.5), false, running()));
+		steps.add(look("outro", 13, v(-2.8, 8.4, 8.2), v(2.5, 4.6, 2.5), false, running()));
 	}
 
 	// -----------------------------------------------------------------------------------------------------------------

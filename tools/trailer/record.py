@@ -36,6 +36,10 @@ from media import HERE, RATE as SAMPLE_RATE, ROOT, find_ffmpeg, write_wav
 
 PRIVATE = ROOT.parent / (ROOT.name + "-trailer")
 OUT = ROOT / "run" / "trailer"
+# The whole first screen at 60 frames a second, through Desktop Duplication: gdigrab managed under 50 and the picture
+# stuttered. With Windows HDR on this grabber's picture comes out far too bright, so HDR must be off while recording.
+SCREEN = ("ddagrab=framerate=60:draw_mouse=0,hwdownload,format=bgra,scale=out_color_matrix=bt709:out_range=tv,"
+          "format=yuv420p")
 # Each cut's video and its thumbnail, in OUT
 CUTS = {
     "full": ("trailer.mp4", "thumbnail.png"),
@@ -57,7 +61,8 @@ class SoundRecorder:
     """Records what the default speakers play (WASAPI loopback) into a WAV, on two threads.
 
     Loopback delivers nothing while nothing is playing, which would stall the recording and shift everything after the
-    silence, so a second thread plays an inaudible hiss through the same speakers to keep the stream alive.
+    silence, so a second thread plays an inaudible hiss through the same speakers to keep the stream alive. The hiss is
+    under the least a 16-bit WAV holds: a cut that raises the game's quiet sound would raise it with it.
     """
 
     def __init__(self, blocksize=None):
@@ -99,7 +104,7 @@ class SoundRecorder:
         try:
             import numpy as np
             import soundcard as sc
-            hiss = (np.random.default_rng(1).standard_normal((SAMPLE_RATE // 10, 2)) * 1e-4).astype("float32")
+            hiss = (np.random.default_rng(1).standard_normal((SAMPLE_RATE // 10, 2)) * 1e-6).astype("float32")
             with sc.default_speaker().player(samplerate=SAMPLE_RATE, channels=2, blocksize=self.blocksize) as player:
                 while not self.stop.is_set():
                     player.play(hiss)
@@ -261,8 +266,8 @@ def record(ffmpeg, raw, sound_path, task, run_dir, extra=(), name="trailer", con
         if f"Showcase {name} ready" in line and video is None:
             raw.parent.mkdir(parents=True, exist_ok=True)
             video = subprocess.Popen(
-                [ffmpeg, "-y", "-hide_banner", "-f", "gdigrab", "-framerate", "60", "-draw_mouse", "0", "-i", "desktop",
-                 *encoder, str(raw)],
+                [ffmpeg, "-y", "-hide_banner", "-f", "lavfi", "-i", SCREEN, *encoder, "-colorspace", "bt709",
+                 "-color_range", "tv", str(raw)],
                 stdin=subprocess.PIPE, stderr=subprocess.PIPE, text=True, encoding="utf-8", errors="replace")
             sound.start()
 

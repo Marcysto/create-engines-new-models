@@ -2,6 +2,7 @@ package com.createengines.client;
 
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.EnumMap;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -9,9 +10,12 @@ import java.util.Map;
 import org.jetbrains.annotations.Nullable;
 
 import com.createengines.CreateEngines;
+import com.createengines.content.CasingStyle;
+import com.createengines.content.Encasing;
 
 import net.minecraft.client.renderer.block.BlockModelShaper;
 import net.minecraft.client.renderer.block.model.BakedQuad;
+import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.client.resources.model.BakedModel;
 import net.minecraft.client.resources.model.ModelResourceLocation;
 import net.minecraft.client.resources.model.MultiPartBakedModel;
@@ -21,6 +25,7 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.client.event.ModelEvent;
+import net.neoforged.neoforge.client.model.BakedModelWrapper;
 import net.neoforged.neoforge.client.model.data.ModelData;
 
 /**
@@ -30,7 +35,8 @@ import net.neoforged.neoforge.client.model.data.ModelData;
  * by encased by three casing styles by 17 dyes), which cost about 440 MB of settled heap in 1.3 (see
  * {@code docs/releases/v1.3.0.md}). After baking, every state of one of this mod's multipart blocks is pointed at one baked
  * model for the block, and the copies are left to be collected. Looks do not change: nothing in a multipart model depends on
- * which state it was baked for. Client only.
+ * which state it was baked for. The one thing that does is the break particle, so a state under casing sees the block's
+ * model through a wrapper for its casing's. Client only.
  * <p>
  * When the smoke audit is running (system property {@code create_engines.smokeAudit}), a sample of the states is drawn into
  * {@link #BEFORE} first, so the audit can check afterwards that each one still draws exactly the same quads.
@@ -64,6 +70,7 @@ public final class SharedCasingModels {
 			if (!(canonical instanceof MultiPartBakedModel))
 				continue;
 			int step = Math.max(1, states.size() / SAMPLE);
+			Map<CasingStyle, BakedModel> cased = new EnumMap<>(CasingStyle.class);
 			for (int i = 0; i < states.size(); i++) {
 				BlockState state = states.get(i);
 				ModelResourceLocation key = BlockModelShaper.stateToModelLocation(state);
@@ -72,13 +79,46 @@ public final class SharedCasingModels {
 					continue;
 				if (audit && i % step == 0)
 					BEFORE.put(state, digest(own, state));
-				if (own != canonical) {
-					models.put(key, canonical);
+				BakedModel wanted = state.hasProperty(Encasing.ENCASED) && state.getValue(Encasing.ENCASED)
+					? cased.computeIfAbsent(state.getValue(Encasing.STYLE), style -> casingParticles(canonical, state))
+					: canonical;
+				if (own != wanted) {
+					models.put(key, wanted);
 					shared++;
 				}
 			}
 		}
 		return shared;
+	}
+
+	/**
+	 * The block's one model as a state under casing sees it: it breaks in the casing's particles. A multipart has a single
+	 * particle sprite for all its states, its first part's, which for a pipe is the pipe's own.
+	 */
+	private static BakedModel casingParticles(BakedModel model, BlockState state) {
+		List<BakedQuad> quads = model.getQuads(state, Direction.NORTH, RandomSource.create(7), ModelData.EMPTY, null);
+		if (quads.isEmpty())
+			return model;
+		TextureAtlasSprite casing = quads.get(0)
+			.getSprite();
+		return new BakedModelWrapper<>(model) {
+			@Override
+			public TextureAtlasSprite getParticleIcon(ModelData data) {
+				return casing;
+			}
+		};
+	}
+
+	/**
+	 * The state whose model {@code state} is to be the same as: its block's default one, under the same casing or none.
+	 */
+	public static BlockState sharedWith(BlockState state) {
+		BlockState standard = state.getBlock()
+			.defaultBlockState();
+		if (!state.hasProperty(Encasing.ENCASED) || !state.getValue(Encasing.ENCASED))
+			return standard;
+		return standard.setValue(Encasing.ENCASED, true)
+			.setValue(Encasing.STYLE, state.getValue(Encasing.STYLE));
 	}
 
 	/** One number for each face and one for the quads with no face, covering how many quads there are and what is in them. */

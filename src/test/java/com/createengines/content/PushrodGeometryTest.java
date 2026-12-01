@@ -29,6 +29,16 @@ class PushrodGeometryTest {
 	}
 
 	@Test
+	void theRockerPushesItsValveStemInFartherTheMoreItTipsAndNeverBuriesTheCap() {
+		assertEquals(0, PushrodGeometry.stemTravel(0), 1e-9);
+		assertTrue(PushrodGeometry.stemTravel(0.5) > 0 && PushrodGeometry.stemTravel(1) > PushrodGeometry.stemTravel(0.5));
+		// The cap begins a pixel and a half out from the stem's origin: at full lift it is still outside the head's face
+		assertTrue(PushrodGeometry.STEM_BASE_Z + 1.5 - 16 * PushrodGeometry.stemTravel(1) > 16);
+		// And at rest its outer face, 2.25 pixels out, meets the finger
+		assertEquals(PushrodGeometry.FINGER_Z, PushrodGeometry.STEM_BASE_Z + 2.25, 1e-9);
+	}
+
+	@Test
 	void eachPushrodSitsOverItsOwnLobeWhicheverWayTheFrameFaces() {
 		assertEquals(0, PushrodGeometry.across(PushrodGeometry.EXHAUST_AT, 1) + PushrodGeometry.across(PushrodGeometry.EXHAUST_AT, -1));
 		assertEquals(-PushrodGeometry.across(PushrodGeometry.INTAKE_AT, 1), PushrodGeometry.across(PushrodGeometry.INTAKE_AT, -1));

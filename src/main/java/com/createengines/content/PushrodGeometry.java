@@ -14,6 +14,16 @@ public final class PushrodGeometry {
 	/** Where the intake and the exhaust lobes lie along the cam's axis, in pixels from the block's corner (see the cam model). */
 	public static final double INTAKE_AT = 5;
 	public static final double EXHAUST_AT = 8;
+	/**
+	 * The valve stem a rocker works lies towards the cam: its height above the head's lower face, and where its model's
+	 * origin rests along the frame's Z, so that its cap ends at the upright finger on the rocker's end.
+	 */
+	public static final double STEM_AT_Y = 7.5;
+	public static final double STEM_BASE_Z = 17;
+	/** The finger's inner face, and the rocker's pivot, as the rocker model has them. */
+	public static final double FINGER_Z = 19.25;
+	public static final double PIVOT_Y = 4;
+	public static final double PIVOT_Z = 14;
 	/** Where a block's middle is, in pixels, which the models are centred on. */
 	private static final double MIDDLE = 8;
 
@@ -31,6 +41,15 @@ public final class PushrodGeometry {
 	 */
 	public static float rockerAngle(double lift) {
 		return (float) -Math.toDegrees(Math.asin(clamp(lift) * LIFT_PX / CONTACT_PX));
+	}
+
+	/**
+	 * How far, in blocks, the finger has pushed the valve stem in at {@code lift}, 0 to 1: how far the point of the finger
+	 * level with the stem has swung towards the head as the rocker tips.
+	 */
+	public static float stemTravel(double lift) {
+		double tip = Math.toRadians(-rockerAngle(lift));
+		return (float) (((STEM_AT_Y - PIVOT_Y) * Math.sin(tip) + (FINGER_Z - PIVOT_Z) * (1 - Math.cos(tip))) / 16);
 	}
 
 	/**

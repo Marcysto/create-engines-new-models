@@ -53,6 +53,7 @@ public final class ClientAudit {
 	public static void run(SmokeReport report) {
 		ServerAudit.guard(report, "models", "blocks", () -> blockModels(report));
 		ServerAudit.guard(report, "models", "multipart states share their model", () -> paintedModels(report));
+		ServerAudit.guard(report, "models", "pipe break particles", () -> pipeParticles(report));
 		ServerAudit.guard(report, "models", "items", () -> itemModels(report));
 		ServerAudit.guard(report, "models", "partial models", () -> partialModels(report));
 		ServerAudit.guard(report, "lang", "names", () -> names(report));
@@ -332,8 +333,7 @@ public final class ClientAudit {
 		for (var entry : com.createengines.client.SharedCasingModels.BEFORE.entrySet()) {
 			BlockState state = entry.getKey();
 			BakedModel now = dispatcher.getBlockModel(state);
-			BakedModel standard = dispatcher.getBlockModel(state.getBlock()
-				.defaultBlockState());
+			BakedModel standard = dispatcher.getBlockModel(com.createengines.client.SharedCasingModels.sharedWith(state));
 			if (now != standard) {
 				sampledNotShared++;
 				sampledExample = state.toString();
@@ -347,8 +347,28 @@ public final class ClientAudit {
 		report.check("models", "a sampled multipart state still draws exactly what it drew before sharing",
 			!com.createengines.client.SharedCasingModels.BEFORE.isEmpty() && sampledDiffer == 0,
 			sampledDiffer + " of " + com.createengines.client.SharedCasingModels.BEFORE.size() + " differ, e.g. " + sampledExample);
-		report.check("models", "every multipart state of the mod shares its block's one baked model", sampledNotShared == 0,
+		report.check("models", "every multipart state of the mod shares its block's one baked model for its casing",
+			sampledNotShared == 0,
 			sampledNotShared + " sampled states hold their own copy, e.g. " + sampledExample);
+	}
+
+	/** A bare intake pipe breaks in copper and a cased one in its casing. */
+	private static void pipeParticles(SmokeReport report) {
+		BlockState bare = com.createengines.registry.CEBlocks.INTAKE_MANIFOLD.getDefaultState();
+		particle(report, bare, "block/copper");
+		particle(report, bare.setValue(com.createengines.content.Encasing.ENCASED, true), "block/engine_casing");
+	}
+
+	private static void particle(SmokeReport report, BlockState state, String sprite) {
+		String found = Minecraft.getInstance()
+			.getBlockRenderer()
+			.getBlockModel(state)
+			.getParticleIcon(ModelData.EMPTY)
+			.contents()
+			.name()
+			.getPath();
+		report.check("models", "an intake manifold breaks in " + sprite, found.startsWith(sprite),
+			"state " + state + " breaks in " + found);
 	}
 
 	private static boolean hasRenderer(net.minecraft.world.level.block.entity.BlockEntity entity) {

@@ -30,6 +30,7 @@ sys.path.insert(0, str(ROOT / "tools" / "trailer"))
 import record as trailer  # noqa: E402  (tools/trailer/record.py)
 
 OUT = ROOT / "run" / "tutorial"
+FRAMES = "tutorial_frames"
 
 
 def problems(run_dir):
@@ -62,6 +63,7 @@ def main():
             trailer.sync()
         task, run_dir = ("runShowcase", "run/showcase") if args.no_shaders else ("runShowcaseShaders", "run/showcase-shaders")
         # Recorded in a folder of its own and moved over the last take only when it has worked
+        shutil.rmtree(trailer.PRIVATE / run_dir / FRAMES, ignore_errors=True)  # no frames of an earlier run
         new = OUT / "new"
         shutil.rmtree(new, ignore_errors=True)
         new.mkdir(parents=True)
@@ -69,6 +71,9 @@ def main():
                                               name="tutorial", config=lambda run: None)
         (new / meta.name).write_text(json.dumps({"offset": offset, "audio_offset": audio_offset}), encoding="utf-8")
         sound.unlink(missing_ok=True)  # a take with no sound must not be cut with the last take's
+        # The opening turn as the game saved it, frame by frame, after the screen recording had stopped
+        shutil.copytree(trailer.PRIVATE / run_dir / FRAMES, new / FRAMES)
+        shutil.rmtree(OUT / FRAMES, ignore_errors=True)
         for made in new.iterdir():
             made.replace(OUT / made.name)
         new.rmdir()
@@ -76,7 +81,8 @@ def main():
     saved = json.loads(meta.read_text(encoding="utf-8"))
 
     command = [sys.executable, str(HERE / "post.py"), "--raw", str(raw), "--shots", str(OUT / "tutorial_shots.json"),
-               "--offset", f"{saved['offset']:.3f}", "--out", str(OUT / "tutorial.mp4")]
+               "--offset", f"{saved['offset']:.3f}", "--opening-frames", str(OUT / FRAMES),
+               "--out", str(OUT / "tutorial.mp4")]
     if sound.is_file() and saved.get("audio_offset") is not None:
         command += ["--audio", str(sound), "--audio-offset", f"{saved['audio_offset']:.3f}"]
     subprocess.run(command, check=True)

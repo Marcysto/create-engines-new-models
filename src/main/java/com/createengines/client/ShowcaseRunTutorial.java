@@ -81,6 +81,7 @@ final class ShowcaseRunTutorial {
 	private static int overTicks;
 	private static long openingNanos;
 	private static long partsNanos;
+	private static long narrowNanos;
 	private static int landedStep = -1;
 
 	/** Whether this run is the tutorial's, in which case it registers itself and the rest of the showcase stays out. */
@@ -91,6 +92,7 @@ final class ShowcaseRunTutorial {
 		NeoForge.EVENT_BUS.addListener(ShowcaseRunTutorial::onClientTick);
 		NeoForge.EVENT_BUS.addListener(ShowcaseRunTutorial::onServerTick);
 		NeoForge.EVENT_BUS.addListener(ShowcaseRunTutorial::onRenderFrame);
+		NeoForge.EVENT_BUS.addListener((RenderFrameEvent.Post drawn) -> ShowcaseRunTutorialFrames.drawn());
 		NeoForge.EVENT_BUS.addListener(ShowcaseRunTutorial::onFov);
 		NeoForge.EVENT_BUS.addListener(ShowcaseRunHooks::onPlaySound);
 		NeoForge.EVENT_BUS.addListener(ShowcaseRunTutorialHands::onRealClick);
@@ -108,6 +110,9 @@ final class ShowcaseRunTutorial {
 		ticksInWorld++;
 		if (ticksInWorld == BUILD_AT)
 			build(minecraft);
+		// Seen once: most of the pad's walls never drawn. Every chunk is meshed again once the pad is up, before recording
+		if (ticksInWorld == (BUILD_AT + READY_AT) / 2)
+			minecraft.levelRenderer.allChanged();
 		if (ticksInWorld == READY_AT)
 			CreateEngines.LOGGER.info("Showcase tutorial ready");
 		if (ticksInWorld == READY_AT + FLASH_AFTER)
@@ -121,19 +126,25 @@ final class ShowcaseRunTutorial {
 			checkStillFlying(minecraft.player);
 		if (!over)
 			return;
+		if (ShowcaseRunTutorialFrames.active()) {
+			ShowcaseRunTutorialFrames.tick();
+			return;
+		}
 		if (++overTicks == 30) {
 			openingNanos = System.nanoTime();
 			minecraft.options.hideGui = true;
 		} else if (overTicks > 30 && partsNanos == 0 && (System.nanoTime() - openingNanos) / 1e9 >= OPENING_SECONDS) {
 			partsNanos = System.nanoTime();
-			minecraft.setScreen(new ShowcaseRunTutorialParts());
-		} else if (partsNanos != 0 && (System.nanoTime() - partsNanos) / 1e9 >= PARTS_SECONDS) {
-			writeShotList((openingNanos - startNanos) / 1e9, (partsNanos - startNanos) / 1e9);
+			minecraft.setScreen(new ShowcaseRunTutorialParts(false));
+		} else if (partsNanos != 0 && narrowNanos == 0 && (System.nanoTime() - partsNanos) / 1e9 >= PARTS_SECONDS) {
+			narrowNanos = System.nanoTime();
+			minecraft.setScreen(new ShowcaseRunTutorialParts(true));
+		} else if (narrowNanos != 0 && (System.nanoTime() - narrowNanos) / 1e9 >= PARTS_SECONDS) {
+			writeShotList((openingNanos - startNanos) / 1e9, (partsNanos - startNanos) / 1e9,
+				(narrowNanos - startNanos) / 1e9);
 			CreateEngines.LOGGER.info("Showcase after the tutorial");
-			// Stopped before it is no longer over, so that the server does not take the steps up again
-			running = false;
-			over = false;
-			minecraft.stop();
+			// The screen recording stops on that line; the turn is then taken again, frame by frame, and the game closes
+			ShowcaseRunTutorialFrames.begin(OPENING_SECONDS);
 		}
 	}
 
@@ -272,7 +283,8 @@ final class ShowcaseRunTutorial {
 		Vec3 aim = from.aim()
 			.lerp(to.aim(), e);
 		if (openingNanos != 0) {
-			double turn = Math.min(1, (System.nanoTime() - openingNanos) / 1e9 / OPENING_SECONDS);
+			double turn = ShowcaseRunTutorialFrames.active() ? ShowcaseRunTutorialFrames.turn()
+				: Math.min(1, (System.nanoTime() - openingNanos) / 1e9 / OPENING_SECONDS);
 			double angle = OPENING_FROM + (OPENING_TO - OPENING_FROM) * turn;
 			eye = new Vec3(CENTRE_X + Math.cos(angle) * OPENING_RADIUS, OPENING_HEIGHT,
 				CENTRE_Z + Math.sin(angle) * OPENING_RADIUS);
@@ -311,14 +323,15 @@ final class ShowcaseRunTutorial {
 	}
 
 	/** When each step began, in the trailer's shot-list form, which tools/trailer/record.py and tools/tutorial/post.py read. */
-	private static void writeShotList(double total, double parts) {
+	private static void writeShotList(double total, double parts, double narrow) {
 		StringBuilder json = new StringBuilder(String.format(Locale.ROOT, "{\"startEpochMs\": %d, \"shots\": [%n", startMillis));
 		for (int i = 0; i < BEGAN.size(); i++)
 			json.append(String.format(Locale.ROOT, "  {\"name\": \"%s\", \"start\": %.2f, \"end\": %.2f}%s%n", ALL.get(i)
 				.name(), BEGAN.get(i), i + 1 < BEGAN.size() ? BEGAN.get(i + 1) : total, i + 1 < BEGAN.size() ? "," : ""));
 		json.append(String.format(Locale.ROOT,
-			"], \"total\": %.2f, \"opening\": {\"start\": %.2f, \"end\": %.2f}, \"parts\": {\"start\": %.2f, \"end\": %.2f}}%n",
-			total, total, total + OPENING_SECONDS, parts, parts + PARTS_SECONDS));
+			"], \"total\": %.2f, \"opening\": {\"start\": %.2f, \"end\": %.2f}, \"parts\": {\"start\": %.2f, \"end\": %.2f}"
+				+ ", \"parts_narrow\": {\"start\": %.2f, \"end\": %.2f}}%n",
+			total, total, total + OPENING_SECONDS, parts, parts + PARTS_SECONDS, narrow, narrow + PARTS_SECONDS));
 		try {
 			Files.writeString(Minecraft.getInstance().gameDirectory.toPath()
 				.resolve("tutorial_shots.json"), json.toString());

@@ -1192,7 +1192,8 @@ list of IDs are in each release's record (`docs/releases/`) and changelog (`docs
 
 - **1.1, light and noise.** Everything is client-side and reads the same synced `EngineSummary` the goggles read, so the
   simulation's numbers did not move. Engine rock is `content.effects.EngineRock` (from the roughness rating), pushrods are
-  `content.PushrodGeometry` (one from each lobe to a rocker on the head, valley cams drive both banks), and the
+  `content.PushrodGeometry` (one from each lobe to a rocker on the head, valley cams drive both banks; since 2.6.0 the rocker's
+  finger presses a valve stem into the head), and the
   consequence effects (stack flame, fouled puff, lean spit, crankcase smoke, flood gulp, blocked-exhaust chuff, last
   belch) are particle and sound cues keyed off causes `Diagnosis.Cause` already names. `content.EffectRate` thins all of
   it by distance and by `effectDensity`. The advancement declutter hides rows by removing their display only: IDs and
@@ -1205,7 +1206,9 @@ list of IDs are in each release's record (`docs/releases/`) and changelog (`docs
   finished dyno curve. It does not keep the curve, so 1.4's blueprint reads the curve from the engine or a Dynamometer.
   **Cost found in 1.3:** `casing_style` on the five pipe blocks triples their block states, each with the 64-way connection
   multipart, which added about 440 MB to settled heap at model load (`docs/releases/v1.3.0.md`, Exceptions). Cheaper pipe
-  models are on the 1.4 list.
+  models are on the 1.4 list. The states of a block share one baked model (`client.SharedCasingModels`), one more for each
+  casing over a pipe: a multipart has a single break-particle sprite, its first part's, so a pipe lists its own parts first
+  and the cased states are wrapped to break in their casing.
 - **1.3, the Refinery.** The numbers live in `engine.sim` as plain Java and are tested without Minecraft:
   `ColumnShape` finds the column from any part (a square of Reboilers 1 to 3 wide, layers of Column Sections, a layer of
   Condensers, at most 32 section layers, a `Fault` for why it did not form), `RefiningColumn` does one column's work a tick
