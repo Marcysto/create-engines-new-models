@@ -38,7 +38,7 @@ question, not an obstacle ([CLAUDE.md](../CLAUDE.md)).
 | 2.3 | Wear and Tear | **The opt-in wear mode and nothing else** (author, 2026-11-24): pistons, rods, gaskets (stock and three tiers), rotary apex seals and batteries wear, precision parts wear slower, a rod can be thrown (a flag, a misfire, a broken head, with spectacle) and a gasket can blow, light wear is repaired by an automatable, durable Service Kit and the rest by replacing the part, worn parts keep their wear as items, and the Black Box and Display Link report each part and a total; off by default, nothing runs with it off, and gaskets and seals are not required with it off | Medium to large |
 | 2.4 | Running Hot | **Temperature in degrees, overheating you can reach** (a soft power loss in both modes, an exception the author approved on 2026-11-25), heat that follows work, **the Radiator** (closed loop, sheds more with a fan or on a moving contraption), and **the wear overhaul, part 2** (heat drives wear and failures, rod wear from load, plug and turbo wear wired, gasket recipes) (author, 2026-11-25), **a full sound rework** (each engine's note built from its banks, exhausts, cylinder size, cam and fuel instead of one shared firing sound; client-side only, and bearable with many engines running in a build) (author, 2026-11-25), and **splitting the giant source files**, with no behaviour change (author, 2026-11-26) | Large |
 | 2.5 | Open Garage (was 2.4 until 2026-11-25) | Reach: a new API minor (**fuel supply, a shared combustion model and animation for addon engines**, author, 2026-11-26), energy and probe mods, the next Create, a second example addon; **Create: Petrochem and Create: Pocket Sized support** (author, 2026-11-27; planned); **piston rings**, **polluted intake air**, **high- and low-compression piston variants**, **rotor variants (a precision rotor among them) with an exhaust niche**, (author, 2026-11-23), a **W layout for the Bank Builder** (author, 2026-11-24), **light, standard and heavy-duty crank types** (author, 2026-11-27; proposed), then **look, sound and performance** only where the 2.0.x pass found something (all of it was 2.3 until the author moved it, 2026-11-24; its sound went to 2.4's sound rework, 2026-11-25); **displacement noise in the engine note** (author, 2026-11-27; a first version is in); **a texture rework, with some new models, so the mod looks like part of Create** (author, 2026-11-25, from player complaints; moved from 2.4 on 2026-11-26); **Doppler on moving engines** and **a very subtle close-range rumble** (author, 2026-11-29; built, not heard or seen in game) | Medium to large |
-| 2.6 | Stop and Go (working title) | A **compression brake** that lets an engine hold a network back, and **intake air from the biome** as an option, off by default (author, 2026-11-29); a **Create: Power Grid test row** (author, 2026-11-29); **engines in the dry hulls of Create: Atmospherics** (author, 2026-11-29) (biome air, Power Grid and the dry hulls moved to 2.5.1 and built, author, 2026-11-30); **the baseline translations** (author, 2026-11-29); a **Variable Governor** that redstone moves between a low and a high idle (author, 2026-11-30); **a throttle that takes hold sooner** (author, 2026-11-30); an **Exhaust Brake** that stops and brakes rotaries (author, 2026-11-30); a **Create: Electro Energetics test row** and a **Create: Atmospherics test row** (author, 2026-11-30); nothing else built | Medium to large |
+| 2.6 | Stop and Go (working title) | A **compression brake** that lets an engine hold a network back, and **intake air from the biome** as an option, off by default (author, 2026-11-29); a **Create: Power Grid test row** (author, 2026-11-29); **engines in the dry hulls of Create: Atmospherics** (author, 2026-11-29) (biome air, Power Grid and the dry hulls moved to 2.5.1 and built, author, 2026-11-30); **the baseline translations** (author, 2026-11-29); a **Variable Governor** that redstone moves between a low and a high idle (author, 2026-11-30); **a throttle that takes hold sooner** (author, 2026-11-30); an **Exhaust Brake** that stops and brakes rotaries (author, 2026-11-30); a **Create: Electro Energetics test row** and a **Create: Atmospherics test row** (author, 2026-11-30); a **Create: Low-Heated test row** (author, 2026-12-01; the reboiler support itself is built); nothing else built | Medium to large |
 | 2.7 | Many Tongues (working title) | **A translation harness** that translates all new and changed text by machine (author, 2026-11-29; placed here rather than in 3.0 by choice, as the author left it open); **nitrous oxide**: a liquid, a vaporiser and a gas in the intake manifolds (author, 2026-11-23; moved from 2.6 on 2026-12-01); nothing built | Medium to large |
 | 3.0 | Clean Slate | The second breaking cleanup: drop 1.x migrations, regenerate baselines, API 2.0 | Large |
 
@@ -1969,7 +1969,8 @@ The author moved nitrous oxide here from 2.5 on 2026-11-28, and on to 2.7 on 202
 ones, and they are placed here: the **compression brake** and **intake air from the biome**. Two others from the same list are
 written down without a place (see "Written down, not placed" after this release). The same day the author also placed a
 **Create: Power Grid test row** here, and a compatibility report about **Create: Atmospherics**. On 2026-11-30 the author added
-a **Create: Electro Energetics test row**, and the same day a **Create: Atmospherics test row**.
+a **Create: Electro Energetics test row**, and the same day a **Create: Atmospherics test row**. On 2026-12-01 the author
+added a **Create: Low-Heated test row**.
 
 ### Open questions the author answered on 2026-11-30
 
@@ -2389,6 +2390,46 @@ Modrinth version `ZMfRgLy5`, NeoForge 1.21.1, MIT, [source](https://github.com/g
 
 **Open for the author:** whether the row joins `compatMatrix` (and so the release gate). The proposal: outside it, like Power
 Grid, until it has proved stable over several runs. It would still get a score badge from CI.
+
+### Create: Low-Heated test row (author, 2026-12-01; planned)
+
+**Asked for by the author on 2026-12-01** as a matrix row. The support is built: a column over a low heat base runs heated
+routes at half speed (`641bcb2`). It has been run with the mod once by hand ([COMPAT.md](COMPAT.md)). No task or CI job
+loads the mod. The version run was 1.21.1-6.0.10-4 (Modrinth version `JiqRu1dV`).
+
+**Checks** (IDs in `compat-checks.txt`; a row with no client audit counts at least eight):
+
+| ID | Passes when |
+| --- | --- |
+| `lowheated.burner-runs` | A column over a lit Basic Burner reads low heat and makes diesel |
+| `lowheated.half-speed` | That column passes half the feed of the same column over a kindled Blaze Burner |
+| `lowheated.no-superheat` | A superheated route stays held back over low heat |
+| `lowheated.burner-out` | The column goes cold when the Basic Burner runs out of fuel, and picks up when fed |
+| `lowheated.blaze` | A kindled and a seething Blaze Burner still read heated and superheated |
+| `lowheated.exchanger` | A heat exchanger and a Radiator under a column and a basin read as they do without the mod |
+| `lowheated.our-recipes` | All of this mod's recipes load beside it |
+| `lowheated.its-recipes` | All of its recipes load beside this mod |
+| `lowheated.makes-ours` | None of its recipes makes this mod's things |
+
+**Work:**
+
+1. A `lowHeatedRuntime` configuration pinned to the version above, with `runGameTestServerLowHeated` and its verify task,
+   made in `compat-rows.gradle`. It sets `create_engines.requireLowHeated`, so a missing mod fails the run.
+2. The checks above in `LowHeatedCompatGameTests`, the mod still reached by block ID and property name, never compiled
+   against. One recipe method in `CompatInterferenceGameTests`.
+3. The row in `compat-rows.json`, its checks in `compat-checks.txt`, and `COMPAT-CHECKS.md` regenerated.
+4. `runGameTestServerLowHeated` joins `compatMatrix`, once it is green.
+5. Three runs in a private copy, then the listing, README and COMPAT.md say "tested with" and the version.
+6. One pass in a world: a Basic Burner under a Reboiler, the goggle line, and JEI or EMI with both mods loaded.
+
+**Risks:**
+
+- **The mod changes Create's heat levels with mixins**, so a new Create or Low-Heated version can break the row. No check is
+  loosened to make a run pass.
+- **Passive heat.** The mod changes what passive heaters give a basin and a boiler. Not yet tried here: this mod's Radiator
+  and heat exchanger on a boiler beside it.
+
+**Open for the author:** whether half speed is the figure.
 
 ### Translations: the baseline (author, 2026-11-29; planned)
 
