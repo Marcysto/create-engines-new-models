@@ -2386,6 +2386,9 @@ Modrinth version `ZMfRgLy5`, NeoForge 1.21.1, MIT, [source](https://github.com/g
 **Open for the author:** whether the row joins `compatMatrix` (and so the release gate). The proposal: outside it, like Power
 Grid, until it has proved stable over several runs. It would still get a score badge from CI.
 
+**Built (2026-11-30):** the row `electroenergetics-1.1.4`, green in three runs ([COMPAT.md](COMPAT.md)). A converter placed
+by a GameTest does register. Not done: the pass in a world (step 5), and whether it joins `compatMatrix` is still the author's.
+
 ### Translations: the baseline (author, 2026-11-29; planned)
 
 Spanish, Russian, Portuguese, Mandarin, Hindi, Arabic and French. Measured on 2026-11-29: 1,279 strings, about 16,900 words,

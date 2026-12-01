@@ -108,6 +108,7 @@ configurations.create('petrochemRuntime')
 configurations.create('pocketRuntime')
 // And the GameTest run with Create: Power Grid and the library it needs.
 configurations.create('powerGridRuntime')
+configurations.create('electroEnergeticsRuntime')
 // And the GameTest run with Create Aeronautics and Sable loaded (engines on a moving structure).
 def sableJar = configurations.getByName('aeronauticsRuntime')
 tasks.register('extractSableCompanion', Copy) {
@@ -386,6 +387,14 @@ neoForge {
             systemProperty 'create_engines.requirePowerGrid', 'true'
         }
 
+        // The GameTests with Create: Electro Energetics loaded, for ElectroEnergeticsCompatGameTests (docs/COMPAT.md)
+        gameTestServerElectroEnergetics {
+            type = 'gameTestServer'
+            gameDirectory = file('run/gametest-electroenergetics')
+            systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
+            systemProperty 'create_engines.requireElectroEnergetics', 'true'
+        }
+
         // The GameTests with Create Aeronautics and Sable loaded, for the tests that need a moving structure
         gameTestServerSable {
             type = 'gameTestServer'
@@ -463,6 +472,7 @@ dependencies {
     pocketRuntime("maven.modrinth:sable:${sable_version}") { transitive = false }
     powerGridRuntime("maven.modrinth:power-grid:${powergrid_version}") { transitive = false }
     powerGridRuntime("maven.modrinth:architectury-api:${architectury_version}") { transitive = false }
+    electroEnergeticsRuntime("maven.modrinth:create-electro-energetics:${electro_energetics_version}") { transitive = false }
     aeronauticsRuntime("maven.modrinth:create-aeronautics:${aeronautics_version}") { transitive = false }
     aeronauticsRuntime("maven.modrinth:sable:${sable_version}") { transitive = false }
     // Pollution of the Realms has no API: its classes are compiled against (never shipped) and only one bridge class names them
@@ -866,6 +876,31 @@ tasks.matching { it.name == 'runGameTestServerPowerGrid' }.configureEach {
         modsDir.deleteDir()
         modsDir.mkdirs()
         powerGridMods.files.each { jar -> new File(modsDir, jar.name).bytes = jar.bytes }
+    }
+}
+
+// The Electro Energetics GameTest row: same method again. Not part of compatMatrix or the gate (docs/COMPAT.md)
+def electroEnergeticsMods = configurations.getByName('electroEnergeticsRuntime').incoming.files
+def electroEnergeticsDir = file('run/gametest-electroenergetics')
+tasks.register('verifyGameTestsElectroEnergetics', JavaExec) {
+    group = 'verification'
+    description = 'Fails unless the last runGameTestServerElectroEnergetics passed every test and logged no errors.'
+    classpath = verifyOutput
+    mainClass = 'com.createengines.smoke.SmokeVerify'
+    args '--run', 'gametest', '--gametest', '--log', new File(electroEnergeticsDir, 'logs/latest.log').path, '--allow', smokeAllowlist.path
+    dependsOn 'classes'
+}
+tasks.matching { it.name == 'runGameTestServerElectroEnergetics' }.configureEach {
+    timeout = java.time.Duration.ofMinutes(20)
+    finalizedBy 'verifyGameTestsElectroEnergetics'
+    doFirst {
+        new File(electroEnergeticsDir, 'smoke').deleteDir()
+        new File(electroEnergeticsDir, 'crash-reports').deleteDir()
+        new File(electroEnergeticsDir, 'logs/latest.log').delete()
+        def modsDir = new File(electroEnergeticsDir, 'mods')
+        modsDir.deleteDir()
+        modsDir.mkdirs()
+        electroEnergeticsMods.files.each { jar -> new File(modsDir, jar.name).bytes = jar.bytes }
     }
 }
 

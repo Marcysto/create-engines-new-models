@@ -131,6 +131,16 @@ pocket.running-moved | An engine pocketed while running and set down on another 
 pocket.tiny-stays | An engine shrunk to the smallest size and left to gravity stays on the ground | known: it fell below the world in 6 of 6 tries (rows of plain shafts in 3 of 6)
 pocket.restart | A pocketed engine survives a server restart | untested: not tried
 
+[electroenergetics] Create: Electro Energetics
+electroenergetics.alternator | Its source Converter takes Forge Energy from a running Alternator
+electroenergetics.battery-feeds | Its source Converter takes Forge Energy from a charged Battery
+electroenergetics.charges-battery | Its sink Converter charges a Battery over two of its wires
+electroenergetics.no-gain | The second Battery gains no more than the first lost
+electroenergetics.no-loop | A battery its Alternator is charging takes nothing back from the circuit
+electroenergetics.our-recipes | All of this mod's recipes load beside it
+electroenergetics.its-recipes | All of its recipes load beside this mod
+electroenergetics.makes-ours | None of its recipes makes this mod's things
+
 [powergrid] Create: Power Grid
 powergrid.alternator | Its FE Inverter takes the Forge Energy an Alternator makes
 powergrid.charges-battery | Its Device Connector charges this mod's battery

@@ -89,6 +89,13 @@
       "runs": [{"task": "runGameTestServerPocket", "dir": "run/gametest-pocket"}]
     },
     {
+      "id": "electroenergetics-1.1.4",
+      "label": "Electro Energetics 1.1.4",
+      "checks": ["electroenergetics"],
+      "loads": {"electroenergetics": "1.1.4"},
+      "runs": [{"task": "runGameTestServerElectroEnergetics", "dir": "run/gametest-electroenergetics"}]
+    },
+    {
       "id": "powergrid-0.6.2",
       "label": "Power Grid 0.6.2",
       "checks": ["powergrid"],

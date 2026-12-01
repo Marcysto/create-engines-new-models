@@ -206,6 +206,21 @@ No known gap.
 | ❌ | An engine shrunk to the smallest size and left to gravity stays on the ground | it fell below the world in 6 of 6 tries (rows of plain shafts in 3 of 6) (no automated test) |
 | ❔ | A pocketed engine survives a server restart | not tried |
 
+## Create: Electro Energetics
+
+No known gap.
+
+| | Check | Why not |
+|---|---|---|
+| ✅ | Its source Converter takes Forge Energy from a running Alternator |  |
+| ✅ | Its source Converter takes Forge Energy from a charged Battery |  |
+| ✅ | Its sink Converter charges a Battery over two of its wires |  |
+| ✅ | The second Battery gains no more than the first lost |  |
+| ✅ | A battery its Alternator is charging takes nothing back from the circuit |  |
+| ✅ | All of this mod's recipes load beside it |  |
+| ✅ | All of its recipes load beside this mod |  |
+| ✅ | None of its recipes makes this mod's things |  |
+
 ## Create: Power Grid
 
 No known gap.
