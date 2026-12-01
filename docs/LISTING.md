@@ -257,6 +257,8 @@ that changes how an existing engine behaves says so in its changelog. More on
 - Look, **the Piston Rings item redrawn**: one thick ring lying at an angle and split at the front, in
   the steel of Create's own parts. Rings fitted to a piston look as before. Resource packs that retexture the item will
   show differences.
+- Look, **the Apex Seals item redrawn**: three thick seals in a triangle with a brass corner piece at each tip, in place of
+  the thin outline, in the colours of Create's own parts. Resource packs that retexture the item will show differences.
 - Fix, **a wide Refining Column keeps its tanks**: a column two or three blocks wide held only 1,000 mB of feed and of product
   after its world was loaded again (it should hold 4,000 and 9,000), so one with more in it took no feed and could stop until it
   was drained. Goggles named the smaller size too.

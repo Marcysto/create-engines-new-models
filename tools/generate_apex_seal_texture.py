@@ -15,19 +15,34 @@ ROOT = "src/main/resources/assets/create_engines/textures/item"
 
 
 def ramp(*codes):
-    return [tuple(int(code[i:i + 2], 16) for i in (0, 2, 4)) for code in codes]
+    return [tuple(int(code[i:i + 2], 16) for i in (0, 2, 4)) + (255,) for code in codes]
 
 
-# Dark to light: Create's iron, and its brass for the tips
-IRON = ramp("1a1f22", "2a3136", "3c4c52", "4f5f66", "63777e", "7a8f96", "93a7ad", "b0c0c4")
-BRASS = ramp("592424", "724731", "9e6947", "af794f", "bf8e55", "c79758", "cea05a", "d7aa5e", "e4b763", "eec168")
-CLEAR = (0, 0, 0, 0)
+# The colours of Create's own parts, dark to light: the steel of its propeller and whisk (b to h, and w for the glint)
+# and the brass of its precision mechanism (B to G)
+COLOURS = {".": (0, 0, 0, 0)}
+COLOURS.update(zip("bfghw", ramp("353535", "878787", "b0b0b0", "d7d7d7", "ffffff")))
+COLOURS.update(zip("BDEFG", ramp("76462d", "b57849", "d3a155", "fbcc68", "ffeb94")))
 
-
-def hashed(x, y, seed):
-    n = (x * 374761393 + y * 668265263 + seed * 2147483647) & 0xFFFFFFFF
-    n = ((n ^ (n >> 13)) * 1274126177) & 0xFFFFFFFF
-    return ((n ^ (n >> 16)) & 0xFFFF) / 65535.0
+# Hand-placed: the three seals bowed round a triangle, as a rotor holds them, with a brass corner piece at each tip
+APEX_SEALS = (
+    "................",
+    "......BBBB......",
+    "......BGFB......",
+    "......BEDB......",
+    ".....bbBBbb.....",
+    "....bwhbbhgb....",
+    "....bwhb.bgfb...",
+    "...bwhb..bgfb...",
+    "...bwhb...bgfb..",
+    "..bwhb....bgfb..",
+    ".BBbbb....bbbBB.",
+    "BGFBbbbbbbbbBGFB",
+    "BEDBwwhhhhggBEDB",
+    "BBBBhggggfffBBBB",
+    "....bbbbbbbb....",
+    "................",
+)
 
 
 def write_png(name, rows):
@@ -46,41 +61,8 @@ def write_png(name, rows):
     print("wrote", name)
 
 
-def line(points, a, b):
-    """Pixels of a thin straight line from a to b."""
-    (x0, y0), (x1, y1) = a, b
-    steps = max(abs(x1 - x0), abs(y1 - y0))
-    for i in range(steps + 1):
-        t = i / steps if steps else 0
-        points.add((round(x0 + (x1 - x0) * t), round(y0 + (y1 - y0) * t)))
-
-
 def seals():
-    """Three curved-bar seals meeting at a triangle's corners, each corner a brass tip."""
-    corners = [(8, 2), (2, 13), (13, 13)]
-    bars = set()
-    for a, b in ((corners[0], corners[1]), (corners[1], corners[2]), (corners[2], corners[0])):
-        line(bars, a, b)
-    tips = set()
-    for cx, cy in corners:
-        for dx in (-1, 0, 1):
-            for dy in (-1, 0, 1):
-                if abs(dx) + abs(dy) <= 1:
-                    tips.add((cx + dx, cy + dy))
-    rows = []
-    for y in range(16):
-        row = []
-        for x in range(16):
-            if (x, y) in tips:
-                lit = 6.5 - (x + y) * 0.08 + (hashed(x, y, 21) - 0.5) * 1.4
-                row.append(BRASS[max(0, min(len(BRASS) - 1, round(lit)))] + (255,))
-            elif (x, y) in bars:
-                lit = 4.0 - (x + y - 16) * 0.12 + (hashed(x, y, 22) - 0.5) * 1.4
-                row.append(IRON[max(0, min(len(IRON) - 1, round(lit)))] + (255,))
-            else:
-                row.append(CLEAR)
-        rows.append(row)
-    return rows
+    return [[COLOURS[c] for c in row] for row in APEX_SEALS]
 
 
 write_png("apex_seals", seals())
