@@ -347,8 +347,9 @@ python tools/trailer/record.py --post-only  # cuts the last recordings again (ne
   are dropped on the floor (any that are get discarded). `fe_goggles`, `headphones_on` and `service_sump` are first person
   too; `fe_goggles` wears Create's goggles.
 - **The later pads and what is real in them.** Bays 15 to 17 (past the car's drive) hold the casing styles (four styles of
-  cased shaft and cogs between casing pillars, and a Maker's Plate), a precision twin-turbo V16 that stands cold until a cue
-  gives its heavy starter power, and a service bay. (`headphones_on` is by the turbocharged six.) The service bay and the
+  cased shaft and cogs between casing pillars, and a Maker's Plate), a precision twin-turbo V16 with a MAF sensor that
+  stands cold until a cue gives its heavy starter power, and a service bay. (`headphones_on` is by the turbocharged six.)
+  The service bay and the
   refinery are built from Create's own machines and only the heat exchangers' heat, and the stock a tank or barrel starts
   with, is the harness's: used oil goes from the pan by a pump to a basin under a mixer (driven from the engine's crank,
   through a shaft, a gearbox and a cogwheel the mixer meshes with), charcoal and clay come from a barrel through a pair of
