@@ -1213,6 +1213,11 @@ behaviour change, `compat/` untouched, no API name removed, one subject per comm
 with `media.py` for what they share); every ffmpeg command and every delivered file of all three cuts was compared before and
 after, and matched. `sound_audit.py` is still to split.
 
+On 2026-11-30 `CylinderBlockEntity` gave its goggle lines to `CylinderGoggles` (872 to 728 lines; the wear colour and the charge line
+went to `WearReadout` and `ChargeReadout`, which the rotor housing, battery and turbo share) and `SmokeAuditGameTests` its chunk
+audits to `SmokeChunkGameTests` (855 to 633). Both are capped in `FileSizeRatchetTest`. Still over 800: `EngineNoteSynth` (893),
+`client/smoke/SmokeAudit` (820) and `sound_audit.py` (1004).
+
 Close behind (600 to 800 lines, to watch, not to split yet): `WearGameTests` 794, `CELang` 739, `EngineSimulation` 720,
 `ShowcaseRunSoundBench` 708, `BankBuilderItem` 631, `RotorHousingBlockEntity` 628, `EngineNoteSound` 619, `CylinderModel` 614,
 `CrankshaftBlockEntity` 613, `ColumnPortBlockEntity` 603, `PackToolsGameTests` 601.

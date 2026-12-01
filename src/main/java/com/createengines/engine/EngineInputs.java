@@ -155,10 +155,7 @@ final class EngineInputs {
 		}
 	}
 
-	/**
-	 * A redstone signal anywhere on a camshaft closes its fuel rack, as on an inline injection pump. The metering
-	 * each injector is set to is read here too.
-	 */
+	/** A sensor, whose own reading is not a command to the fuel rack of a cam it is beside. */
 	static final java.util.function.Predicate<net.minecraft.world.level.block.state.BlockState> SENSOR_OUTPUT =
 		state -> state.getBlock() instanceof com.createengines.content.airflow.SensorBlock<?>;
 
@@ -326,7 +323,6 @@ final class EngineInputs {
 			.isEmpty()) {
 			// Its block is not loaded for a moment: keep the rack where it was, an unloaded governor must not race the engine
 			position = governor.position();
-			fitted = false;
 		} else {
 			governor.reset();
 			governorSeeded = false;

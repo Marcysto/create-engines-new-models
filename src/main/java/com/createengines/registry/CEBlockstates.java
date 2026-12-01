@@ -314,11 +314,6 @@ final class CEBlockstates {
 				.end();
 	}
 
-	/**
-	 * The battery: the model for the way its neighbours join it (one of 32, {@code block_jNESWU} with a 1 for each joined side),
-	 * and over it the lamp strip on each side's lid, dark and lit to the blockstate's charge. A side that is joined to another
-	 * battery has no lid face, so it has no lamps.
-	 */
 	/** A block that drops itself, its item keeping what the wear mode has done to it (see {@code CEComponents.WEAR} and {@code FAILED}). */
 	static <B extends Block> void keepsWear(com.tterrag.registrate.providers.loot.RegistrateBlockLootTables tables, B block) {
 		tables.add(block, net.minecraft.world.level.storage.loot.LootTable.lootTable()
@@ -332,6 +327,11 @@ final class CEBlockstates {
 						.include(CEComponents.FAILED.get())))));
 	}
 
+	/**
+	 * The battery: the model for the way its neighbours join it (one of 32, {@code block_jNESWU} with a 1 for each joined side),
+	 * and over it the lamp strip on each side's lid, dark and lit to the blockstate's charge. A side that is joined to another
+	 * battery has no lid face, so it has no lamps.
+	 */
 	static void batteryBlockstate(DataGenContext<Block, BatteryBlock> context, RegistrateBlockstateProvider provider) {
 		var builder = provider.getMultipartBuilder(context.get());
 		BooleanProperty[] joins = { BatteryBlock.NORTH, BatteryBlock.EAST, BatteryBlock.SOUTH, BatteryBlock.WEST, BatteryBlock.UP };

@@ -73,9 +73,22 @@ public final class BatteryIgnition implements IgnitionSource {
 		return BatteryBank.drawAll(supply(), sparkCost());
 	}
 
+	/** Whether the batteries can spare {@code cost} for an optional use, which a battery set to reserve is kept from ({@link ChargePriority}). */
+	private boolean spares(double cost) {
+		return BatteryBank.deliverable(supply(), ChargePriority.Use.OPTIONAL) >= cost - 1e-4f;
+	}
+
+	/** Draws {@code cost} for an optional use if the batteries can spare all of it, and returns whether they did. */
+	private boolean drawSpare(double cost) {
+		if (!spares(cost))
+			return false;
+		BatteryBank.drawUpTo(supply(), (float) cost, ChargePriority.Use.OPTIONAL);
+		return true;
+	}
+
 	/**
-	 * The injector assists' draw on the same batteries. It is an optional use of charge: a battery set to reserve is kept for the
-	 * plugs and the starter, so an assist cannot take from it ({@link ChargePriority}).
+	 * The injector assists' draw on the same batteries, an optional use of charge: it cannot take from a reserve, which is kept for
+	 * the plugs and the starter.
 	 */
 	private final InjectorAssist assist = new InjectorAssist() {
 		@Override
@@ -85,15 +98,12 @@ public final class BatteryIgnition implements IgnitionSource {
 
 		@Override
 		public boolean powered() {
-			return BatteryBank.deliverable(supply(), ChargePriority.Use.OPTIONAL) >= COST - 1e-4f;
+			return spares(COST);
 		}
 
 		@Override
 		public boolean fire() {
-			if (BatteryBank.deliverable(supply(), ChargePriority.Use.OPTIONAL) < COST - 1e-4f)
-				return false;
-			BatteryBank.drawUpTo(supply(), (float) COST, ChargePriority.Use.OPTIONAL);
-			return true;
+			return drawSpare(COST);
 		}
 	};
 
@@ -114,15 +124,12 @@ public final class BatteryIgnition implements IgnitionSource {
 
 		@Override
 		public boolean powered() {
-			return BatteryBank.deliverable(supply(), ChargePriority.Use.OPTIONAL) >= COST - 1e-4f;
+			return spares(COST);
 		}
 
 		@Override
 		public boolean fire() {
-			if (BatteryBank.deliverable(supply(), ChargePriority.Use.OPTIONAL) < COST - 1e-4f)
-				return false;
-			BatteryBank.drawUpTo(supply(), (float) COST, ChargePriority.Use.OPTIONAL);
-			return true;
+			return drawSpare(COST);
 		}
 	};
 

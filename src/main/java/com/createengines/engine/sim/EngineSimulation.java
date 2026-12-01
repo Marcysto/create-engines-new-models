@@ -513,11 +513,12 @@ public final class EngineSimulation {
 		return thermal;
 	}
 
-	/** Where the coolant comes from; none by default, in which case the engine only loses heat to the air. */
+	/** The radiators joined to the engine; none by default. */
 	public void setRadiators(Radiator.Supply radiators) {
 		thermal.setRadiators(radiators);
 	}
 
+	/** Where the coolant comes from; none by default, in which case the engine only loses heat to the air. */
 	public void setCoolant(CoolantSupply coolant) {
 		this.coolant = coolant;
 	}

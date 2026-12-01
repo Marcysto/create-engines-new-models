@@ -1,10 +1,12 @@
 package com.createengines.engine;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.EnumMap;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.stream.Collectors;
 
 import com.createengines.CreateEngines;
 import com.createengines.engine.sim.PartEffects;
@@ -20,7 +22,7 @@ import net.neoforged.neoforge.event.AddReloadListenerEvent;
 
 /**
  * Reads {@code data/create_engines/part_effects/<part>.json} on every data reload and hands the result to
- * {@link PartEffects}. The mod ships all four files with the built-in values, so a pack overrides one by providing the same
+ * {@link PartEffects}. The mod ships every part's file with the built-in values, so a pack overrides one by providing the same
  * path. A file that is broken is logged and that part keeps the built-in values; nothing here can stop a world loading.
  * Engines already built keep what they were built with until they next rebuild.
  */
@@ -35,6 +37,11 @@ public final class PartEffectLoader extends SimpleJsonResourceReloadListener {
 	public static void onAddListeners(AddReloadListenerEvent event) {
 		event.addListener(new PartEffectLoader());
 	}
+
+	/** The parts this version knows, for saying so when a file is for none of them. */
+	private static final String KNOWN = Arrays.stream(PartEffects.Part.values())
+		.map(PartEffects.Part::fileName)
+		.collect(Collectors.joining(", "));
 
 	private static volatile List<String> report = List.of();
 
@@ -64,9 +71,8 @@ public final class PartEffectLoader extends SimpleJsonResourceReloadListener {
 			}
 			PartEffects.Part part = partNamed(id.getPath());
 			if (part == null) {
-				CreateEngines.LOGGER.warn("part_effects/{}.json is not a part this version knows (bore, head, piston, injector)",
-					id.getPath());
-				lines.add("part_effects/" + id.getPath() + ".json: ignored, not a part this version knows (bore, head, piston, injector)");
+				CreateEngines.LOGGER.warn("part_effects/{}.json is not a part this version knows ({})", id.getPath(), KNOWN);
+				lines.add("part_effects/" + id.getPath() + ".json: ignored, not a part this version knows (" + KNOWN + ")");
 				continue;
 			}
 			try {
@@ -95,7 +101,11 @@ public final class PartEffectLoader extends SimpleJsonResourceReloadListener {
 	public static PartEffects.Effect parse(JsonElement json) {
 		if (!json.isJsonObject())
 			throw new IllegalArgumentException("a part effect file is a JSON object");
-		JsonObject object = json.getAsJsonObject();
+		return PartEffects.parse(numbers(json.getAsJsonObject()));
+	}
+
+	/** Every key of a file whose values are all numbers; throws {@link IllegalArgumentException} where one is not. */
+	static Map<String, Double> numbers(JsonObject object) {
 		Map<String, Double> values = new HashMap<>();
 		for (Map.Entry<String, JsonElement> entry : object.entrySet()) {
 			JsonElement value = entry.getValue();
@@ -104,6 +114,6 @@ public final class PartEffectLoader extends SimpleJsonResourceReloadListener {
 				throw new IllegalArgumentException("\"" + entry.getKey() + "\" must be a number");
 			values.put(entry.getKey(), value.getAsDouble());
 		}
-		return PartEffects.parse(values);
+		return values;
 	}
 }

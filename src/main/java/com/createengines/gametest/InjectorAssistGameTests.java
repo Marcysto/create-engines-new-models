@@ -1,6 +1,5 @@
 package com.createengines.gametest;
 
-import java.util.ArrayList;
 import java.util.List;
 
 import com.createengines.CreateEngines;
@@ -16,7 +15,6 @@ import com.createengines.registry.CEItems;
 import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
-import net.minecraft.network.chat.Component;
 import com.createengines.content.battery.BatteryBank;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.player.Player;

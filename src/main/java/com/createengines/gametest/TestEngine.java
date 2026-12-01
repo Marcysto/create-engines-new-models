@@ -123,7 +123,7 @@ public final class TestEngine {
 
 	/**
 	 * The same engine as a spark engine: a spark plug in the head, gasoline in the tank (which compression alone can't
-	 * light) and, if asked, a flat battery on the crankshaft and an alternator on its end.
+	 * light), an alternator on the end of the crankshaft and, if asked, a flat battery on it.
 	 */
 	public static void buildSpark(Level level, BlockPos origin, boolean battery) {
 		build(level, origin, false);
@@ -137,7 +137,7 @@ public final class TestEngine {
 				.getSource(), 250), FluidAction.EXECUTE);
 		if (battery)
 			level.setBlock(origin.offset(BATTERY), CEBlocks.BATTERY.getDefaultState(), Block.UPDATE_ALL);
-			level.setBlock(origin.offset(ALTERNATOR), axisX(CEBlocks.ALTERNATOR.getDefaultState()), Block.UPDATE_ALL);
+		level.setBlock(origin.offset(ALTERNATOR), axisX(CEBlocks.ALTERNATOR.getDefaultState()), Block.UPDATE_ALL);
 	}
 
 	/**

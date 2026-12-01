@@ -11,9 +11,9 @@ import org.joml.Vector3f;
 import com.createengines.engine.LoadedBlocks;
 import com.createengines.config.CEClientConfig;
 import com.createengines.content.EffectRate;
-import com.createengines.content.effects.ExhaustLook;
 import com.createengines.content.EngineNoteSound;
 import com.createengines.content.SoundProbe;
+import com.createengines.content.WearReadout;
 import com.createengines.content.EnginePoses;
 import com.createengines.content.camshaft.CamshaftBlockEntity;
 import com.createengines.content.crankshaft.CrankshaftBlock;
@@ -21,31 +21,23 @@ import com.createengines.content.crankshaft.CrankshaftBlockEntity;
 import com.createengines.content.effects.EngineEffects;
 import com.createengines.content.effects.ExhaustLook;
 import com.createengines.content.effects.GlowParticleOptions;
-import com.createengines.content.head.GalleryMember;
 import com.createengines.engine.CylinderStatus;
 import com.createengines.engine.EngineSummary;
 import com.createengines.engine.sim.Muffling;
-import com.createengines.engine.Diagnosis;
 import com.createengines.engine.sim.CamProfile;
 import com.createengines.engine.sim.CycleResult;
 import com.createengines.engine.sim.CylinderModel;
-import com.createengines.engine.sim.Knock;
-import com.createengines.engine.sim.Mixture;
-import com.createengines.engine.sim.Thermal;
 import com.createengines.engine.sim.Tuning;
 import com.createengines.engine.sim.Wear;
 import com.createengines.engine.topology.CylinderFault;
 import com.createengines.engine.topology.EngineTopology;
 import com.createengines.engine.topology.EngineMember;
-import com.createengines.content.GoggleLines;
-import com.createengines.registry.CELang;
 import com.createengines.registry.CESounds;
 import com.simibubi.create.api.equipment.goggles.IHaveGoggleInformation;
 import com.simibubi.create.foundation.blockEntity.SmartBlockEntity;
 import com.simibubi.create.foundation.blockEntity.behaviour.BlockEntityBehaviour;
 
 import net.createmod.catnip.animation.AnimationTickHolder;
-import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
@@ -192,18 +184,15 @@ public class CylinderBlockEntity extends SmartBlockEntity implements IHaveGoggle
 	 * slowly wearing engine does not send a packet a second.
 	 */
 	public boolean addWear(double piston, double rod) {
-		int before = step(pistonWear) * 100 + step(rodWear);
+		double pistonBefore = pistonWear;
+		double rodBefore = rodWear;
 		pistonWear = Wear.clamp(pistonWear + piston);
 		rodWear = Wear.clamp(rodWear + rod);
 		setChanged();
-		boolean visible = before != step(pistonWear) * 100 + step(rodWear);
+		boolean visible = WearReadout.moved(pistonBefore, pistonWear) || WearReadout.moved(rodBefore, rodWear);
 		if (visible)
 			sendData();
 		return visible;
-	}
-
-	private static int step(double wear) {
-		return (int) Math.round(wear * 20);
 	}
 
 	/** The piston changed: the old one's wear and how long it had run dry go with it. */
@@ -281,10 +270,6 @@ public class CylinderBlockEntity extends SmartBlockEntity implements IHaveGoggle
 	/** Half the width of the piston (10 of 16 pixels), which the gas volume fills out to. */
 	private static final double CHAMBER_RADIUS = 5.2 / 16f;
 
-	/** Mixtures within these equivalence ratios read as balanced. */
-	private static final float LEAN_MIXTURE = (float) Mixture.LEAN_BAND;
-	private static final float RICH_MIXTURE = (float) Mixture.RICH_BAND;
-
 	private @Nullable CylinderStatus status;
 	private double lastCamCycle = Double.NaN;
 	private final EffectRate bangs = new EffectRate(EffectRate.BANG_INTERVAL);
@@ -335,11 +320,6 @@ public class CylinderBlockEntity extends SmartBlockEntity implements IHaveGoggle
 			tickClient();
 	}
 
-	/**
-	 * Everything you see and hear from a running cylinder, driven by the visible cam rather than by packets so it stays
-	 * in step with the moving parts: the bang at firing TDC, the gas in the bore, the draught at the intake as the piston
-	 * starts down, and what the exhaust throws out when its valve opens. The heat off the head needs no cam.
-	 */
 	/** A piston that has seized keeps smoking from the hot metal, and a thrown rod's wreck leaks a little oil smoke. Only ever the wear mode's. */
 	private void wearEffects() {
 		if (!(showsSeized() || showsThrown()) || level.random.nextInt(showsSeized() ? 6 : 14) != 0)
@@ -347,9 +327,14 @@ public class CylinderBlockEntity extends SmartBlockEntity implements IHaveGoggle
 		double x = worldPosition.getX() + 0.3 + level.random.nextDouble() * 0.4;
 		double y = worldPosition.getY() + 0.7 + level.random.nextDouble() * 0.3;
 		double z = worldPosition.getZ() + 0.3 + level.random.nextDouble() * 0.4;
-		level.addParticle(showsSeized() ? net.minecraft.core.particles.ParticleTypes.LARGE_SMOKE : net.minecraft.core.particles.ParticleTypes.SMOKE, x, y, z, 0, 0.03, 0);
+		level.addParticle(showsSeized() ? ParticleTypes.LARGE_SMOKE : ParticleTypes.SMOKE, x, y, z, 0, 0.03, 0);
 	}
 
+	/**
+	 * Everything you see and hear from a running cylinder, driven by the visible cam rather than by packets so it stays
+	 * in step with the moving parts: the bang at firing TDC, the gas in the bore, the draught at the intake as the piston
+	 * starts down, and what the exhaust throws out when its valve opens. The heat off the head needs no cam.
+	 */
 	private void tickClient() {
 		wearEffects();
 		CylinderStatus current = status;
@@ -464,7 +449,6 @@ public class CylinderBlockEntity extends SmartBlockEntity implements IHaveGoggle
 		SoundProbe.firing(crank == null ? null : crank.primaryPos());
 	}
 
-	/** The bang, and a flash of flame and sparks at the roof of the chamber. */
 	/** The wear mode's knock, heard from the piston it is wearing: a high, hard ping on some of the firings that light early. */
 	private void knockPing(int cylinders) {
 		CylinderStatus current = status;
@@ -476,6 +460,7 @@ public class CylinderBlockEntity extends SmartBlockEntity implements IHaveGoggle
 				com.createengines.content.effects.Pitches.near(1.55f, level.random.nextFloat()), false);
 	}
 
+	/** The bang, and a flash of flame and sparks at the roof of the chamber. */
 	private void ignite() {
 		if (!bangs.allow(level))
 			return;
@@ -665,13 +650,13 @@ public class CylinderBlockEntity extends SmartBlockEntity implements IHaveGoggle
 			velocity.y, velocity.z);
 	}
 
-	/** Whether a cam-cycle angle advancing from {@code from} by {@code travelled} passes {@code mark}. */
 	/** The cycle angle half a game tick before {@code mark}, for a cam turning at {@code camRpm}, at most half a stroke. */
 	private static double ahead(double mark, float camRpm) {
 		// A cam turns camRpm * 0.3 degrees a tick, and the cycle twice that
 		return (mark - Math.min(90, Math.abs(camRpm) * 0.3) + 720) % 720;
 	}
 
+	/** Whether a cam-cycle angle advancing from {@code from} by {@code travelled} passes {@code mark}. */
 	private static boolean crosses(double from, double travelled, double mark) {
 		double ahead = (mark - from + 720) % 720;
 		return ahead > 0 && ahead <= travelled;
@@ -737,136 +722,7 @@ public class CylinderBlockEntity extends SmartBlockEntity implements IHaveGoggle
 
 	@Override
 	public boolean addToGoggleTooltip(List<Component> tooltip, boolean isPlayerSneaking) {
-		CELang.translate("goggles.cylinder")
-			.forGoggles(tooltip);
-		BlockState state = getBlockState();
-		CylinderStatus current = status;
-		int faults = current == null ? 0 : current.faults();
-		if (!state.getValue(CylinderBlock.HAS_PISTON))
-			faults |= CylinderFault.NO_PISTON.bit();
-		if (!state.getValue(CylinderBlock.HAS_ROD))
-			faults |= CylinderFault.NO_ROD.bit();
-		if (current == null && crankThrow() == null)
-			faults |= CylinderFault.NOT_ON_THROW.bit();
-
-		if (current != null && !CylinderFault.disables(faults)) {
-			CycleResult result = current.result();
-			ChatFormatting colour = result.fired() ? ChatFormatting.GREEN
-				: result == CycleResult.NONE ? ChatFormatting.GRAY
-					: ChatFormatting.RED;
-			GoggleLines.add(CELang.translate("goggles.cycle." + result.name()
-					.toLowerCase(java.util.Locale.ROOT))
-				.style(colour), tooltip, 1);
-			// Why it did not fire, in words a player can act on (what a fault is stopping is listed with the faults below)
-			Diagnosis.Cause cause = Diagnosis.ofCylinder(0, result);
-			if (cause != Diagnosis.Cause.NONE)
-				GoggleLines.add(CELang.translate("goggles.cylinder.cause", CELang.translate(cause.langKey())
-						.string())
-					.style(ChatFormatting.GRAY), tooltip, 2);
-			if (current.rich())
-				GoggleLines.add(CELang.translate("goggles.cycle.rich")
-					.style(ChatFormatting.GOLD), tooltip, 1);
-			if (current.lean())
-				GoggleLines.add(CELang.translate("goggles.cycle.lean")
-					.style(ChatFormatting.GOLD), tooltip, 1);
-			if (!Float.isNaN(current.mixture()))
-				GoggleLines.add(CELang.translate("goggles.mixture", mixture(current.mixture()))
-					.style(current.mixture() < LEAN_MIXTURE || current.mixture() > RICH_MIXTURE ? ChatFormatting.GOLD
-						: ChatFormatting.GRAY), tooltip, 1);
-			if (!Float.isNaN(current.mixture()) && (current.mixture() < LEAN_MIXTURE || current.mixture() > RICH_MIXTURE)
-				&& LoadedBlocks.blockEntity(level, worldPosition.relative(state.getValue(CylinderBlock.FACING))) instanceof GalleryMember head)
-				GoggleLines.add(CELang.translate("goggles.mixture.suggest",
-						GalleryMember.balancedMetering(head.meteringFraction(), current.mixture()))
-					.style(ChatFormatting.AQUA), tooltip, 2);
-			if (current.sparkPlug() && Math.round(current.preignition() * 100) >= 2) {
-					int early = Math.round(current.preignition() * 100);
-					GoggleLines.add(CELang.translate("goggles.preignition", early)
-						.style(early >= 15 ? ChatFormatting.RED : ChatFormatting.GOLD), tooltip, 1);
-					if (isPlayerSneaking)
-						GoggleLines.add(CELang.translate("goggles.preignition.hint")
-							.style(ChatFormatting.DARK_GRAY), tooltip, 2);
-				}
-				if (Tuning.wearMode && current.sparkPlug() && Knock.intensity(current.preignition()) > 0)
-					GoggleLines.add(CELang.translate("goggles.wear.knock")
-						.style(ChatFormatting.GOLD), tooltip, 1);
-				if (current.sparkPlug()) {
-				GoggleLines.add(CELang.translate("goggles.ignition.spark")
-					.style(ChatFormatting.GRAY), tooltip, 1);
-				int soot = Math.round(current.fouling() * 100);
-				if (soot >= 5) {
-					GoggleLines.add(CELang.translate("goggles.fouling", soot)
-						.style(soot >= 50 ? ChatFormatting.RED : ChatFormatting.GOLD), tooltip, 1);
-					if (isPlayerSneaking)
-						GoggleLines.add(CELang.translate("goggles.fouling.hint")
-							.style(ChatFormatting.DARK_GRAY), tooltip, 2);
-				}
-			} else if (!Float.isNaN(current.chargeTemp()) && !Float.isNaN(current.ignitionTemp()))
-				GoggleLines.add(CELang.translate("goggles.compression", Thermal.chargeDegrees(current.chargeTemp()),
-						Thermal.chargeDegrees(current.ignitionTemp()))
-					.style(current.chargeTemp() >= current.ignitionTemp() ? ChatFormatting.GRAY : ChatFormatting.GOLD), tooltip, 1);
-			if (!Float.isNaN(current.timingError()))
-				GoggleLines.add(CELang.translate("goggles.timing", CamshaftBlockEntity.timingText(current.timingError()))
-					.style(Math.abs(current.timingError()) < 7.5f ? ChatFormatting.GRAY : ChatFormatting.GOLD), tooltip, 1);
-			else if (current.lobe() != null)
-				GoggleLines.add(CELang.translate("goggles.timing", CELang.translate("goggles.timing.unlocked")
-						.component())
-					.style(ChatFormatting.RED), tooltip, 1);
-			GoggleLines.add(CELang.translate("goggles.phase", Math.round(((current.tdcAngle() % 360) + 360) % 360))
-				.style(ChatFormatting.DARK_GRAY), tooltip, 1);
-		}
-
-		if (current != null && current.fuelCut())
-			GoggleLines.add(CELang.translate("goggles.fuel_cut")
-				.style(ChatFormatting.GOLD), tooltip, 1);
-		for (CylinderFault fault : CylinderFault.values())
-			if (fault.in(faults))
-				GoggleLines.add(CELang.translate(fault.langKey())
-					.style(fault.disablesCylinder ? ChatFormatting.RED : ChatFormatting.GOLD), tooltip, 1);
-		if (showsThrown())
-			GoggleLines.add(CELang.translate("goggles.wear.thrown")
-				.style(ChatFormatting.RED), tooltip, 1);
-		if (showsSeized())
-			GoggleLines.add(CELang.translate("goggles.wear.seized")
-				.style(ChatFormatting.RED), tooltip, 1);
-		wearLine(tooltip, "goggles.wear.piston",state.getValue(CylinderBlock.HAS_PISTON), pistonWear, isPlayerSneaking);
-		wearLine(tooltip, "goggles.wear.rod", state.getValue(CylinderBlock.HAS_ROD), rodWear, isPlayerSneaking);
-		if (state.getValue(CylinderBlock.COMPRESSION) != com.createengines.content.PartCompression.STANDARD)
-			GoggleLines.add(CELang.translate("goggles.piston." + state.getValue(CylinderBlock.COMPRESSION)
-					.getSerializedName())
-				.style(ChatFormatting.AQUA), tooltip, 1);
-		if (state.getValue(CylinderBlock.RINGS) > 0)
-			GoggleLines.add(CELang.translate("goggles.piston.rings", state.getValue(CylinderBlock.RINGS),
-					com.createengines.engine.sim.CylinderSpec.MAX_RINGS)
-				.style(ChatFormatting.AQUA), tooltip, 1);
-		// Which rod is in matters with the wear mode on or off, as it drags and weighs its own way either way
-		if (state.getValue(CylinderBlock.HAS_ROD) && rodKind != Wear.Rod.STANDARD)
-			GoggleLines.add(CELang.translate("goggles.wear.rod." + rodKind.name().toLowerCase(java.util.Locale.ROOT))
-				.style(ChatFormatting.AQUA), tooltip, 1);
+		CylinderGoggles.add(this, tooltip, isPlayerSneaking);
 		return true;
 	}
-
-	/** How worn a part is, only with the wear mode on and once it has any (a cylinder that never wore says nothing). */
-	static void wearLine(List<Component> tooltip, String key, boolean fitted, double wear, boolean sneaking) {
-		int percent = (int) Math.round(wear * 100);
-		if (!Tuning.wearMode || !fitted || percent < 5)
-			return;
-		GoggleLines.add(CELang.translate(key, percent)
-			.style(wear >= Wear.FAILURE_FROM ? ChatFormatting.RED : wear >= Wear.REPAIRABLE ? ChatFormatting.GOLD : ChatFormatting.GRAY), tooltip, 1);
-		if (sneaking)
-			GoggleLines.add(CELang.translate(Wear.repairable(wear) ? "goggles.wear.light" : "goggles.wear.heavy")
-				.style(ChatFormatting.DARK_GRAY), tooltip, 2);
-	}
-
-	/** The mixture as a plain reading: balanced, or how many times richer or leaner than balanced it is. */
-	private static Component mixture(float equivalence) {
-		if (equivalence < LEAN_MIXTURE)
-			return CELang.translate("goggles.mixture.lean", String.format(java.util.Locale.ROOT, "%.1f", 1 / equivalence))
-				.component();
-		if (equivalence > RICH_MIXTURE)
-			return CELang.translate("goggles.mixture.rich", String.format(java.util.Locale.ROOT, "%.1f", equivalence))
-				.component();
-		return CELang.translate("goggles.mixture.balanced")
-			.component();
-	}
-
 }

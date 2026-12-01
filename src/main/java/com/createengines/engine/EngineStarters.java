@@ -115,7 +115,7 @@ final class EngineStarters {
 	}
 
 	/** Tells every starter what it did this tick: its share of the effort, and what the batteries behind it are doing. */
-	void report(BlockPos primary, double share, boolean drawsBattery, boolean cranking, @Nullable BatteryIgnition supply) {
+	void report(BlockPos primary, double share, boolean drawsBattery, boolean cranking, BatteryIgnition supply) {
 		for (int i = 0; i < found.length; i++) {
 			StarterBlockEntity starter = found[i];
 			if (starter == null)

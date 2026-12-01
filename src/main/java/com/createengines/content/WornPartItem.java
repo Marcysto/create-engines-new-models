@@ -64,7 +64,6 @@ public class WornPartItem extends Item {
 			tooltip.add(CELang.translate("tooltip.wear", Math.round(wear * 100))
 				.component()
 				.copy()
-				.withStyle(wear >= com.createengines.engine.sim.Wear.FAILURE_FROM ? ChatFormatting.RED
-					: wear >= com.createengines.engine.sim.Wear.REPAIRABLE ? ChatFormatting.GOLD : ChatFormatting.GRAY));
+				.withStyle(WearReadout.colour(wear)));
 	}
 }

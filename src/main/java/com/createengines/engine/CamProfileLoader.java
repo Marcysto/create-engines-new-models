@@ -2,7 +2,6 @@ package com.createengines.engine;
 
 import java.util.ArrayList;
 import java.util.EnumMap;
-import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
@@ -11,7 +10,6 @@ import com.createengines.engine.sim.CamProfile;
 import com.createengines.engine.sim.CamProfiles;
 import com.google.gson.Gson;
 import com.google.gson.JsonElement;
-import com.google.gson.JsonObject;
 
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.packs.resources.ResourceManager;
@@ -86,15 +84,6 @@ public final class CamProfileLoader extends SimpleJsonResourceReloadListener {
 	public static CamProfile parse(CamProfiles.Kind kind, JsonElement json) {
 		if (!json.isJsonObject())
 			throw new IllegalArgumentException("a cam profile file is a JSON object");
-		JsonObject object = json.getAsJsonObject();
-		Map<String, Double> values = new HashMap<>();
-		for (Map.Entry<String, JsonElement> entry : object.entrySet()) {
-			JsonElement value = entry.getValue();
-			if (!value.isJsonPrimitive() || !value.getAsJsonPrimitive()
-				.isNumber())
-				throw new IllegalArgumentException("\"" + entry.getKey() + "\" must be a number");
-			values.put(entry.getKey(), value.getAsDouble());
-		}
-		return CamProfiles.parse(kind, values);
+		return CamProfiles.parse(kind, PartEffectLoader.numbers(json.getAsJsonObject()));
 	}
 }

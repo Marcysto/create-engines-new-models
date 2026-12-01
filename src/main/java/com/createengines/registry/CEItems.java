@@ -87,10 +87,10 @@ public final class CEItems {
 		.register();
 
 	/**
-	 * Wear mode: a head gasket in three tiers (see {@code Wear.Gasket}), fitted by right-clicking a head. A better gasket lasts longer and takes
-	 * more boost. With the mode off a fitted one does nothing, and every head has the stock gasket, which is not an item.
+	 * Head gaskets in four tiers (see {@code Wear.Gasket}), fitted by right-clicking a head. A fitted one seals the head better whether or not
+	 * the wear mode is on; with it on, a better tier also lasts longer and takes more boost. This is the plainest, the one a head is read as
+	 * holding when none is fitted; fitting one explicitly puts a new one in.
 	 */
-	/** The plainest gasket, the one a head is read as holding when none is fitted; fitting one explicitly puts a new one in. */
 	public static final ItemEntry<Item> STOCK_GASKET = REGISTRATE.item("stock_gasket", p -> (Item) new com.createengines.content.WornPartItem(p))
 		.model((c, p) -> p.generated(c, p.modLoc("item/stock_gasket")))
 		.register();

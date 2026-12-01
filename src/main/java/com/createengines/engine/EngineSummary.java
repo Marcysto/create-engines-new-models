@@ -141,9 +141,7 @@ public record EngineSummary(EngineState state, float rpm, float availableTorque,
 
 	/** Whether the block is still giving up its heat with the crank stopped. */
 	public boolean cooling() {
-		boolean turning = state == EngineState.RUNNING || state == EngineState.OVERLOADED || state == EngineState.CRANKING
-			|| state == EngineState.COASTING;
-		return com.createengines.engine.sim.Thermal.isCooling(temperature, turning);
+		return com.createengines.engine.sim.Thermal.isCooling(temperature, state.turning());
 	}
 
 	public CompoundTag write() {
