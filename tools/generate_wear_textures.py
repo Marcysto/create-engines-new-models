@@ -105,30 +105,32 @@ PURPLE = ramp("1f0d33", "2e1650", "42206e", "57308c", "6c40a6", "8253bd", "9868d
 PINK = ramp("3d0d2b", "5c1642", "80215c", "a32f76", "c0428e", "d65ba5", "e87abb")
 
 
-# Hand-placed: two rings lying one on the other seen from above and in front, the upper one split. k outline, h lit, m mid, s shade
+# The steel of Create's propeller and whisk, dark to light (a to h, and w for the glint)
+STEEL = dict(zip("abcdefghw", ramp("2c323a", "353535", "484a4a", "5c6060", "6a6c6c", "878787", "b0b0b0", "d7d7d7", "ffffff")))
+
+# Hand-placed: two broad rings, the front one lapping over the back one, each split at its side
 PISTON_RINGS = (
-    "................",
-    ".....kkkkk......",
-    "...kkhhhhhk.k...",
-    "..khhkkkkkk.kk..",
-    ".khkk.......khk.",
-    ".khk.........mk.",
-    ".khmkk.....kkmk.",
-    ".kkhmmkkkkkmmkk.",
-    ".khkhmmmmmmmkmk.",
-    ".kmkkkkkkkkkksk.",
-    ".khmk......kmsk.",
-    ".khmmkkkkkkmmsk.",
-    "..kkmmmmmmmsskk.",
-    "....kksssssk....",
-    "......kkkkk.....",
-    "................",
+    "....bbbbbb......",
+    "..bbhhhhggbb....",
+    ".bhhggggfffeb...",
+    ".bhgbbbbbbfeeb..",
+    "bhgb......bbbbb.",
+    "bhgb...bbbwwhhbb",
+    "bgfb..bwwwhhhggb",
+    "bgfb.bwwhbbbbgfb",
+    ".bfebbwhb....bbb",
+    ".beebwhb........",
+    "..bbbwhb.....bbb",
+    "....bhgbb...bgfb",
+    "....bggfgbbbgfeb",
+    ".....bffffeeeeb.",
+    "......bbeedddbb.",
+    "........bbbbb...",
 )
 
 
 def piston_rings():
-    colours = {".": CLEAR, "k": STOCK[0] + (255,), "h": STOCK[7] + (255,), "m": STOCK[5] + (255,), "s": STOCK[3] + (255,)}
-    return [[colours[c] for c in row] for row in PISTON_RINGS]
+    return [[CLEAR if c == "." else STEEL[c] + (255,) for c in row] for row in PISTON_RINGS]
 
 
 write_png("piston_ring", piston_rings())

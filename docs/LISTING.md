@@ -254,6 +254,8 @@ that changes how an existing engine behaves says so in its changelog. More on
 - Look (existing builds are affected), **rockers work visible valves**: a cylinder head whose cam is beside the block or in a
   valley now shows its two valve stems over the rockers, each pushed in by a short finger on its rocker's end. Before, only a
   head with a cam lobe against it showed valves.
+- Look, **the Piston Rings item redrawn**: two broad split rings, one over the other, in the steel of Create's own parts.
+  Rings fitted to a piston look as before. Resource packs that retexture the item will show differences.
 - Fix, **a wide Refining Column keeps its tanks**: a column two or three blocks wide held only 1,000 mB of feed and of product
   after its world was loaded again (it should hold 4,000 and 9,000), so one with more in it took no feed and could stop until it
   was drained. Goggles named the smaller size too.
