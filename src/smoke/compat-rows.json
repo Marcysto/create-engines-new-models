@@ -119,6 +119,13 @@
       "runs": [{"task": "runGameTestServerFactory", "dir": "run/gametest-factory"}]
     },
     {
+      "id": "lowheated-6.0.10-4",
+      "label": "Low-Heated 6.0.10-4",
+      "checks": ["lowheated"],
+      "loads": {"createlowheated": "1.21.1-6.0.10-4"},
+      "runs": [{"task": "runGameTestServerLowHeated", "dir": "run/gametest-low-heated"}]
+    },
+    {
       "id": "kubejs-2101.7.2",
       "label": "KubeJS 2101.7.2",
       "checks": ["kubejs"],

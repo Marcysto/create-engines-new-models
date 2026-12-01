@@ -136,6 +136,22 @@ No known gap.
 | ✅ | It puts nothing of its own among the fuels, oils and coolants this mod's engines take |  |
 | ✅ | An engine runs on this mod's fuel beside it |  |
 
+## Create: Low-Heated
+
+No known gap.
+
+| | Check | Why not |
+|---|---|---|
+| ✅ | A refining column over a lit Basic Burner makes diesel on low heat |  |
+| ✅ | That column passes half the feed of one over a kindled Blaze Burner |  |
+| ✅ | A route that needs superheat stays held back over a Basic Burner |  |
+| ✅ | A column goes cold when its Basic Burner burns out, and picks up when it is lit again |  |
+| ✅ | A column over a kindled or seething Blaze Burner reads heated or superheated |  |
+| ✅ | A basin and a column read the heat exchanger and Radiator as they do without it |  |
+| ✅ | All of this mod's recipes load beside it |  |
+| ✅ | All of its recipes load beside this mod |  |
+| ✅ | None of its recipes makes an item or fluid of this mod's |  |
+
 ## CC: Tweaked
 
 1 known gap.
