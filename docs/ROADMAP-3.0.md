@@ -2392,9 +2392,9 @@ Grid, until it has proved stable over several runs. It would still get a score b
 
 ### Translations: the baseline (author, 2026-11-29; planned)
 
-Spanish, Russian, Portuguese, Mandarin, Hindi, Arabic and French. Measured on 2026-11-29: 1,279 strings, about 16,900 words,
-of which Ponder is 353 strings and about 10,200 words. **There are no reviewers but the mod's casual players** (the author,
-2026-11-29), so every language is machine translated, says so on the listing, and is corrected from player reports.
+Spanish, Russian, Portuguese, Mandarin, Hindi, Arabic, French and Turkish (added by the author, 2026-12-01). Measured on
+2026-11-29: 1,279 strings, about 16,900 words, of which Ponder is 353 strings and about 10,200 words. **There are no
+reviewers but the mod's casual players** (the author, 2026-11-29), so every language is machine translated, says so on the listing, and is corrected from player reports.
 
 | Order | Language | Files | Note |
 | --- | --- | --- | --- |
@@ -2403,14 +2403,19 @@ of which Ponder is 353 strings and about 10,200 words. **There are no reviewers 
 | 3 | Portuguese (Brazil) | `pt_br` | long lines |
 | 4 | Spanish | `es_es`, copied to `es_mx` and `es_ar` | long lines |
 | 5 | French | `fr_fr` | long lines |
-| 6 | Arabic | `ar_sa` | right to left; Ponder ships no Arabic, so its own buttons stay English |
-| 7 | Hindi | `hi_in` | **dropped if it renders badly** (author) |
+| 6 | Turkish | `tr_tr` | long lines; suffixes on arguments (below) |
+| 7 | Arabic | `ar_sa` | right to left; Ponder ships no Arabic, so its own buttons stay English |
+| 8 | Hindi | `hi_in` | **dropped if it renders badly** (author) |
 
 - **Hindi rendering test, first.** Mojang's tracker has reports of Devanagari vowel signs and combining characters drawing
   wrongly. About 20 strings are shown in game and compared with the same strings drawn by a browser. If vowel signs are
   misplaced or letters come apart, Hindi is dropped; no font renderer is written for it.
 - **Arabic in game:** Minecraft shapes and reorders the text but does not mirror layouts. Goggle wrapping, the blueprint
   screen and lines that mix numbers and units are looked at.
+- **Turkish wording:** a case suffix follows the vowels of the word before it, so it cannot be written onto an argument
+  (`%1$s`). Strings are worded so that no argument takes a suffix. Dotted and dotless i are checked where translated text
+  is shown in capitals. Turkish puts the percent sign first (%50); percentages in a translated string follow that, those
+  built in code stay as they are (below).
 - **Text built in code becomes translatable:** the gasket tier name in `WearService`, the missing-parts list in
   `BlueprintBuilder` (item names resolved on the server), the blueprint mismatch lines (block IDs and a detail string) and the
   "Chief Engineer" item name. Sentences assembled from fragments are checked, since gender and case will not agree. Operator
@@ -2445,7 +2450,7 @@ The author asked for a harness that translates all new and changed text automati
 - **Finding work:** by the hash of the English. A string that only moved to another key (a Ponder line inserted above it) keeps
   its translation without a new request. Removed keys are pruned.
 - **Translator: a free translation API** (the author, 2026-11-29). The first choice is **Azure Translator's free tier (F0)**,
-  listed on 2026-11-29 as 2 million characters a month. The English is 90,250 characters, about 632,000 for seven languages.
+  listed on 2026-11-29 as 2 million characters a month. The English is 90,250 characters, about 722,000 for eight languages.
   - Not DeepL: its monthly free API plan is no longer sold, and third-party pages describe the replacement as 1 million
     characters once, with no reset. Google Cloud Translation's free 500,000 a month needs a billing account and is under
     one full run.
