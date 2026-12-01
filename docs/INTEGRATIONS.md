@@ -80,20 +80,21 @@ the `alternatorEnergy` setting (FE per RPM per tick). The Alternator pushes noth
 
 A **Battery** offers the same capability both ways, at 200 FE to the spark: other mods' wires can draw its bank's charge that
 is not set to reserve, and their generators can charge it, as fast as they send, until the bank is full. Nothing else goes the
-other way: no mod can feed energy into an engine or the Alternator. Charging a battery from another mod has been tested only
-through the capability itself, not with a particular mod's cable. See "Checked how" for which mods were actually tried.
+other way: no mod can feed energy into an engine or the Alternator. The mods this was actually tried with are under "Sound and
+shader mods" below and in [COMPAT.md](COMPAT.md).
 
 A bank that a turning Alternator charges (one touching it, or one of its engine's) takes nothing from a wire, so that a cable
 cannot feed it the same Alternator's energy and charge it twice for one load. It takes energy again two seconds after the
 Alternator stops. Wires can still draw from it.
 
-## Sound and shader mods
+## Sound, shader and energy mods
 
 Iris and Sodium, Sound Physics Remastered and AmbientSounds need no integration code. They are rows in the compatibility matrix
 (COMPAT.md) so that the engine models, particles and sounds are known to start and draw with each loaded.
 
 Of the energy mods, **Create Crafts & Additions 1.6.0** is tested (its Modular Accumulator and Electric Motor are charged by an
-alternator in a GameTest). Mekanism's energy cube and Create: New Age were tried and are not claimed: see COMPAT.md. Flux Networks
+alternator in a GameTest), and so is **Create: Power Grid 0.6.2** (an alternator feeds its FE Inverter, and its Device Connector
+charges a battery). Mekanism's energy cube and Create: New Age were tried and are not claimed: see COMPAT.md. Flux Networks
 could not be tried. Other mods that offer Forge Energy should work the same way but are untested.
 
 ## Checked how

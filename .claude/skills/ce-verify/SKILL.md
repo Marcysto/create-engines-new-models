@@ -60,6 +60,9 @@ GameTest server and rewrites the server toml in a loop, flipping `Tuning` toggle
 - Run something every tick with `EveryTick.run(helper, task)`, never `helper.onEachTick`: the vanilla method costs the square
   of the timeout (`GameTestTickingTest` fails it).
 - The unit test classpath has no Minecraft: keep sim, recorder and synth classes free of `net.minecraft` imports.
+- A forced chunk far from the test area ticks only once the chunks round it are generated and its entities read, both on
+  other threads: in a full batch that took 319 ticks once. Start a far test's clock when its chunk ticks
+  (`LoadedEdgeGameTests.ticking`), never at a fixed tick.
 
 ## In-game looks and sound
 
