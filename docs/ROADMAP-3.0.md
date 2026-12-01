@@ -2006,8 +2006,9 @@ boils at about -89°C, so no basin makes it. Nothing is built; names are placeho
   make a nitre solution in a basin; the Refinery drives gas off the solution under heat; a new stage on its outlet condenses
   the gas into the liquid. The gas is never a stored fluid. The stage is called a condenser or a variation of it (the author, 2026-11-30); the column already has a Condenser, so the
   new block is the **Compression Condenser**, without "Nitrous" in its name, since it may condense other things later.
-- **The liquid's look:** nitrous must not look like just another fluid; it is to be designed (the author, 2026-11-30). How is
-  open.
+- **The liquid's look:** nitrous must not look like just another fluid; it is to be designed (the author, 2026-11-30). The author
+  chose **boiling cold**: a clear, pale liquid with a restless surface, small rising bubbles and white vapour that spills over
+  and sinks. How much of that Create's tanks and pipes can draw is unchecked.
 - **Condensing is by compression** (rotation, costing stress), not ice, which the author finds too hard to renew.
 - **Pollution of the Realms:** a refinery may leak nitrous oxide **only when a pack defines that pollutant**; this mod adds
   none. Its built-in pollutants are carbon, sulfur and dust. It appears to take custom ones from config (untried).
