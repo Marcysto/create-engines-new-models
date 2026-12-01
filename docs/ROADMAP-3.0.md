@@ -2473,9 +2473,19 @@ The author asked for a harness that translates all new and changed text automati
   left in English and listed; it is never written anyway.
 - **Player corrections** go in an override file per language that the harness never overwrites. When the English under an
   override changes, the override is set aside and reported. Reports arrive through Discord and the issue tracker.
+- **Contributing a translation is easy** (the author, 2026-12-01), from one fixed string to a whole language:
+  - A contributor edits one plain JSON file of keys and text for their language. No API key, no translator run and no
+    Java or Gradle setup is needed, and nothing is regenerated for it.
+  - The English is easy to find beside each key, and hashes and other bookkeeping are the harness's job, never typed by
+    hand.
+  - A pull request is checked by CI, which says in plain words which key is wrong and why. Someone who does not use Git
+    can send the same strings through Discord or the issue tracker.
+  - A human translation always takes precedence over the machine's, including in a language added by a contributor.
+  - Contributors are credited.
 - **Tests:** the harness runs against a fake translator (new, changed, moved and removed strings, overrides, broken arguments,
   a spent allowance, an interrupted run, a second run that changes nothing).
-- **Docs:** a page on adding a language and fixing a string, and the rule in the release template.
+- **Docs:** a short page for contributors on adding a language and fixing a string, linked from the README, and the rule in
+  the release template.
 
 **To settle first:** a sample of about 100 strings (goggle lines and Ponder) in Mandarin and Russian, from Azure and from an
 AI model. The free API is not assumed to be the better one: it gets no free-text description of what a string means. Also
