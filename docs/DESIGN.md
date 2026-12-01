@@ -1228,7 +1228,8 @@ list of IDs are in each release's record (`docs/releases/`) and changelog (`docs
   `content.refinery`: `ColumnPortBlock` and `ColumnPortBlockEntity` (one block entity type, `column_port`, for the
   Reboiler and the Condenser; the Reboiler at the lowest corner is the controller and holds the feed tank, the product
   tank, the catalyst slot and the `RefiningColumn`, and the other ports delegate to it through the fluid and item
-  capabilities), `RefiningColumns` (heat from the block under the base, through Create's `BlazeBurnerBlock.getHeatLevelOf`),
+  capabilities), `RefiningColumns` (heat from the block under the base, through Create's `BasinBlockEntity.getHeatLevelOf`, which
+  Create: Low-Heated extends; its low heat runs heated routes at half speed, author 2026-12-01),
   `ColumnSectionBlock` (sight windows, and the lean arms), `FlareStackBlock`, `RefiningRecipe` (the data recipe type
   `create_engines:refining`; the hottest route the base satisfies wins) and `BasinHints` with the one mixin
   (`mixin.BasinGoggleMixin`, which fails soft if Create changes the method). The controller rescans the shape every ten

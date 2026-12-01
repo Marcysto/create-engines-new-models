@@ -5,6 +5,7 @@ import com.createengines.engine.sim.ColumnShape.Part;
 import com.createengines.engine.sim.Heat;
 import com.createengines.engine.sim.WindowTint;
 import com.createengines.registry.CEBlocks;
+import com.simibubi.create.content.processing.basin.BasinBlockEntity;
 import com.simibubi.create.content.processing.burner.BlazeBurnerBlock;
 
 import net.minecraft.core.BlockPos;
@@ -49,7 +50,10 @@ public final class RefiningColumns {
 		return ColumnShape.scan(world, pos.getX(), pos.getY(), pos.getZ());
 	}
 
-	/** The hottest source under the base's footprint. Blaze Burners and Exhaust Heat Exchangers both read as heat levels. */
+	/**
+	 * The hottest source under the base's footprint. Blaze Burners and Exhaust Heat Exchangers both read as heat levels,
+	 * asked the way a Basin asks, so an add-on that teaches the Basin a burner of its own (Create: Low-Heated) counts here.
+	 */
 	public static Heat heatUnder(Level level, ColumnShape.Result shape) {
 		Heat best = Heat.NONE;
 		for (int x = shape.x(); x < shape.x() + shape.width(); x++)
@@ -57,9 +61,7 @@ public final class RefiningColumns {
 				BlockPos below = new BlockPos(x, shape.y() - 1, z);
 				if (!level.isLoaded(below))
 					continue;
-				Heat here = heatOf(BlazeBurnerBlock.getHeatLevelOf(level.getBlockState(below)));
-				if (here.ordinal() > best.ordinal())
-					best = here;
+				best = best.hotter(heatOf(BasinBlockEntity.getHeatLevelOf(level.getBlockState(below))));
 			}
 		return best;
 	}
@@ -104,7 +106,8 @@ public final class RefiningColumns {
 		return switch (level) {
 			case SEETHING -> Heat.SUPERHEATED;
 			case KINDLED, FADING -> Heat.HEATED;
-			default -> Heat.NONE;
+			// Create: Low-Heated adds a LOW level to Create's enum, which this mod does not compile against
+			default -> "LOW".equals(level.name()) ? Heat.LOW : Heat.NONE;
 		};
 	}
 }

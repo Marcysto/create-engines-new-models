@@ -286,7 +286,7 @@ A **refining column** runs *routes*: a feed fluid goes in, a product comes out, 
 |---|---|---|---|
 | `feed` | yes | | `{ "fluid": id, "amount": mB }`, or `{ "tag": "namespace:fluid_tag", "amount": mB }` to take any fluid in a tag. With `product` it gives the **ratio** (here 1000 mB makes 1100 mB), however fast the column runs |
 | `product` | yes | | `{ "id": fluid, "amount": mB }` |
-| `heat` | no | `heated` | `none`, `heated` or `superheated`: the heat of the base the column needs, named as Create's heat conditions are (a kindled Blaze Burner is `heated`, a seething one `superheated`). A hotter base can always run a cooler route |
+| `heat` | no | `heated` | `none`, `heated` or `superheated`: the heat of the base the column needs, named as Create's heat conditions are (a kindled Blaze Burner is `heated`, a seething one `superheated`). A hotter base can always run a cooler route. With Create: Low-Heated, a low heat base (its Basic Burner) also runs `heated` routes, at half their speed; a recipe cannot ask for low heat |
 | `speed` | no | `1.0` | How fast this route runs against the column's top rate, 0.01 to 100 |
 | `catalyst` | no | none | `{ "ingredient": <item ingredient>, "feed_per_item": n }`: one item is used up for every `feed_per_item` mB of feed (a whole number above 0) |
 

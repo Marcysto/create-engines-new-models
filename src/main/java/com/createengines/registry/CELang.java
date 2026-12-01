@@ -522,6 +522,7 @@ public final class CELang {
 		raw("goggles.column.heat.none", "Cold base");
 		raw("goggles.column.heat.heated", "Heated base");
 		raw("goggles.column.heat.superheated", "Superheated base");
+		raw("goggles.column.heat.low", "Low heat base: heated routes run slower");
 		// Recipe viewer pages (JEI and EMI) for the column's routes. EMI names a category by its own key.
 		raw("recipe.fuels.title", "Engine Fuels");
 		raw("recipe.parts.title", "Engine Parts");

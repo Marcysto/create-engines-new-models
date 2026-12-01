@@ -366,6 +366,7 @@
   "create_engines.goggles.column.fault.ragged": "A layer is missing a block, or has the wrong part in it",
   "create_engines.goggles.column.fault.too_tall": "Too tall: 32 sections is the most",
   "create_engines.goggles.column.heat.heated": "Heated base",
+  "create_engines.goggles.column.heat.low": "Low heat base: heated routes run slower",
   "create_engines.goggles.column.heat.none": "Cold base",
   "create_engines.goggles.column.heat.superheated": "Superheated base",
   "create_engines.goggles.column.hint": "A column is a square of Reboilers (1 to 3 blocks wide), Column Sections of the same square on them, and Condensers of that square on top",

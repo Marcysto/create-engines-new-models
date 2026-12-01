@@ -254,6 +254,9 @@ that changes how an existing engine behaves says so in its changelog. More on
 
 ## Changelog for 2.6.0
 
+- New (existing builds are affected), **Create: Low-Heated under a Refining Column**: its Basic Burner, and anything else it
+  counts as low heat, now runs a column's heated routes at half speed. Superheated routes still need a seething Blaze
+  Burner or a hot enough heat exchanger. Goggles say "Low heat base". Before, a column over one stayed cold.
 - Changed, **the V layout**: the Bank Builder's Vee now stands two upright banks diagonal to the crank, one block out and one
   to each side, with the cam lobes straight out from the throw between them. It was an L: one bank on the clicked face and one
   a quarter turn round. L-shaped engines already built run as before.
