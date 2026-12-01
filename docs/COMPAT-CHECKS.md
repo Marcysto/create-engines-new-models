@@ -221,6 +221,20 @@ No known gap.
 | ✅ | All of its recipes load beside this mod |  |
 | ✅ | None of its recipes makes this mod's things |  |
 
+## Create: Atmospherics
+
+No known gap.
+
+| | Check | Why not |
+|---|---|---|
+| ✅ | An engine sealed in a hull below the water keeps running, dried by the mod itself |  |
+| ✅ | Its Ballast Valve floods the space and the engine reports it is underwater |  |
+| ✅ | With the space emptied again the engine runs |  |
+| ✅ | An exhaust that opens outside the hull stays flooded |  |
+| ✅ | All of this mod's recipes load beside it |  |
+| ✅ | All of its recipes load beside this mod |  |
+| ✅ | None of its recipes makes this mod's things |  |
+
 ## Create: Power Grid
 
 No known gap.

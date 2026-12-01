@@ -170,6 +170,17 @@ public final class CompatInterferenceGameTests {
 	}
 
 	@GameTest(template = "empty")
+	public static void compatCheckAtmosphericsRecipes(GameTestHelper helper) {
+		if (CompatChecks.absent(helper, "aeronauticswinds"))
+			return;
+		var results = new java.util.LinkedHashMap<String, String>();
+		results.put("atmospherics.our-recipes", unloaded(helper, CreateEngines.MOD_ID));
+		results.put("atmospherics.its-recipes", unloaded(helper, "aeronauticswinds"));
+		results.put("atmospherics.makes-ours", makesOurs(helper.getLevel(), "aeronauticswinds"));
+		CompatChecks.settleAll(helper, results);
+	}
+
+	@GameTest(template = "empty")
 	public static void compatCheckDieselGeneratorsOurRecipes(GameTestHelper helper) {
 		if (!CompatChecks.absent(helper, "createdieselgenerators"))
 			CompatChecks.check(helper, "createdieselgenerators.our-recipes",

@@ -141,6 +141,15 @@ electroenergetics.our-recipes | All of this mod's recipes load beside it
 electroenergetics.its-recipes | All of its recipes load beside this mod
 electroenergetics.makes-ours | None of its recipes makes this mod's things
 
+[atmospherics] Create: Atmospherics
+atmospherics.dry-hull | An engine sealed in a hull below the water keeps running, dried by the mod itself
+atmospherics.flooded | Its Ballast Valve floods the space and the engine reports it is underwater
+atmospherics.drained | With the space emptied again the engine runs
+atmospherics.outside-wet | An exhaust that opens outside the hull stays flooded
+atmospherics.our-recipes | All of this mod's recipes load beside it
+atmospherics.its-recipes | All of its recipes load beside this mod
+atmospherics.makes-ours | None of its recipes makes this mod's things
+
 [powergrid] Create: Power Grid
 powergrid.alternator | Its FE Inverter takes the Forge Energy an Alternator makes
 powergrid.charges-battery | Its Device Connector charges this mod's battery

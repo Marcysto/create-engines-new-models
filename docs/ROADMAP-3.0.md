@@ -2319,6 +2319,11 @@ only downloaded to run, never shipped or compiled against.
 
 **Open for the author:** whether the row joins `compatMatrix`. The proposal: outside it, as the Aeronautics rows are.
 
+**Built (2026-11-30):** the row `atmospherics-2.1.0`. Its 7 checks pass, but the row is **not green**: an allocation test of
+our own fails beside it ([COMPAT.md](COMPAT.md)), so nothing is claimed. Settled: an exhaust led through the wall on manifolds
+does not unseal the hull, and the Ballast Valve floods on a redstone signal and dries when it is taken away. The
+`outside-wet` check tries an exhaust only. Not done: the pass in a world (step 5).
+
 ### A Create: Electro Energetics test row (author, 2026-11-30; planned)
 
 **Placed here by the author on 2026-11-30.** What follows was read that day from Modrinth, the metadata in the 1.1.4 jar and the

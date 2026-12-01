@@ -65,6 +65,17 @@ final class SableTestSupport {
 		return new Held(new BlockPos(plot.minX(), plot.minY(), plot.minZ()), new BlockPos(plot.maxX(), plot.maxY(), plot.maxZ()), worldY);
 	}
 
+	/** The structure whose plot holds {@code held}, as Sable's own object, or null once it is gone. */
+	static Object structure(ServerLevel level, Held held) {
+		return dev.ryanhcode.sable.Sable.HELPER.getContaining(level, held.inPlot());
+	}
+
+	/** The id of {@link #structure}, or null once it is gone. */
+	static java.util.UUID structureOf(ServerLevel level, Held held) {
+		var structure = dev.ryanhcode.sable.Sable.HELPER.getContaining(level, held.inPlot());
+		return structure == null ? null : structure.getUniqueId();
+	}
+
 	/** The first block of {@code block} in the structure's plot, or null: where an assembled engine's parts ended up. */
 	static BlockPos find(ServerLevel level, Held held, net.minecraft.world.level.block.Block block) {
 		for (BlockPos pos : BlockPos.betweenClosed(held.inPlot(), held.plotMax()))

@@ -96,6 +96,13 @@
       "runs": [{"task": "runGameTestServerElectroEnergetics", "dir": "run/gametest-electroenergetics"}]
     },
     {
+      "id": "atmospherics-2.1.0",
+      "label": "Atmospherics 2.1.0",
+      "checks": ["atmospherics"],
+      "loads": {"aeronauticswinds": "2.1.0"},
+      "runs": [{"task": "runGameTestServerAtmospherics", "dir": "run/gametest-atmospherics"}]
+    },
+    {
       "id": "powergrid-0.6.2",
       "label": "Power Grid 0.6.2",
       "checks": ["powergrid"],
