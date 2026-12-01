@@ -654,7 +654,7 @@ public final class EngineNoteSynth {
 			return 0;
 		}
 		out += bed.next(out, state.strokes(), phase, rpm, combustion, firingsASecond,
-			Math.max(listening.most, 1 - highShare), pipes[0].note());
+			Math.max(listening.most, 1 - highShare), pipes[0].note()) * slam.between(1 - listening.most);
 		if (bangs.idle())
 			return EngineRoomMix.limit(out);
 		out = EngineRoomMix.limit(out + bangs.next());
@@ -693,6 +693,7 @@ public final class EngineNoteSynth {
 		heardAs = opening.at(timbre, eventsPerSecond);
 		dense.follow(eventsPerSecond, load);
 		slam.pace(eventsPerSecond);
+		under.hold(slam.held(1 - listening.most));
 		openBody.flatten(dense.share());
 		shutBody.flatten(dense.share());
 		openSystem.hush(dense.hush());

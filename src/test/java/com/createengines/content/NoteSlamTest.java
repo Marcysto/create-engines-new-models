@@ -8,33 +8,56 @@ import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-/** A firing heard by itself slams: its bark is far louder than its low end alone would make it; crowded ones are as before. */
+/** A firing heard by itself slams, growling and weighty without clipping; where firings make a tone they are as before. */
 class NoteSlamTest {
 
 	private static final int RATE = EngineNoteSynth.SAMPLE_RATE;
 
 	@Test
-	void firingsFarApartSlamAndCrowdedOnesAreAsTheyWere() {
+	void anEngineFiringFastIsAsItWas() {
 		NoteSlam slam = new NoteSlam();
-		for (float rate : new float[] {NoteSlam.GONE_FROM, 40, 500}) {
+		for (float rate : new float[] {NoteSlam.GONE_FROM, 100, 500}) {
 			slam.pace(rate);
 			slam.strike(1);
 			assertEquals(1, slam.thump(1), "thump at " + rate);
+			assertEquals(0, slam.held(1), "held thump at " + rate);
+			assertEquals(1, slam.between(1), "between firings at " + rate);
 			for (int i = 0; i < 500; i++) {
 				float in = (float) Math.sin(i * 0.07);
 				assertEquals(in, slam.next(in, 1), "at " + rate + " firings a second");
 			}
 		}
-		slam.pace(NoteSlam.WHOLE_TO);
-		assertEquals(1 - NoteSlam.THUMP_LOST, slam.thump(1), 1e-6);
 	}
 
 	@Test
-	void theBarkIsLiftedAndTheLowEndUnderItIsNot() {
-		assertTrue(gain(320) > 1.5 * gain(60), "the bark at 320 Hz: " + gain(320) + " against " + gain(60));
-		assertTrue(gain(60) < 1.1, "the low end at 60 Hz: " + gain(60));
-		// Cracks higher up are not driven further into the clip
-		assertTrue(gain(4000) < 1, "a crack at 4 kHz: " + gain(4000));
+	void theThumpHoldsItsPitchUntilFiringsMakeATone() {
+		NoteSlam slam = new NoteSlam();
+		slam.pace(2);
+		assertEquals(1, slam.held(1));
+		assertEquals(1, slam.thump(1), "all of it, while heard one by one");
+		assertTrue(slam.between(1) < 1 && slam.between(1) > 0.8, "a little less between firings: " + slam.between(1));
+		slam.pace(NoteSlam.TONE_AT);
+		assertEquals(0, slam.held(1));
+		assertTrue(slam.thump(1) < 1, "thinned where the drive carries into the tone: " + slam.thump(1));
+	}
+
+	@Test
+	void aHitHasMoreLowEndWhileHeardByItself() {
+		double apart = gain(2, 60, 0.2f);
+		double tone = gain(NoteSlam.TONE_AT, 60, 0.2f);
+		assertTrue(apart > 1.15 * tone, "at 60 Hz, " + apart + " against " + tone);
+	}
+
+	@Test
+	void aLoudHitIsBentRoundNotLetThrough() {
+		double quiet = gain(2, 700, 0.2f);
+		double loud = gain(2, 700, 3);
+		assertTrue(loud < 0.7 * quiet, "a loud one gains less: " + loud + " against " + quiet);
+	}
+
+	@Test
+	void theHitIsShorterWhereFiringsCloseUp() {
+		assertTrue(left(20) < 0.5 * left(1), "left after 30 ms at 20 firings a second: " + left(20) + " against " + left(1));
 	}
 
 	@Test
@@ -43,6 +66,8 @@ class NoteSlamTest {
 		slam.pace(1);
 		slam.strike(1);
 		assertEquals(1, slam.thump(0));
+		assertEquals(0, slam.held(0));
+		assertEquals(1, slam.between(0));
 		for (int i = 0; i < 500; i++) {
 			float in = (float) Math.sin(i * 0.07);
 			assertEquals(in, slam.next(in, 0));
@@ -62,61 +87,52 @@ class NoteSlamTest {
 		assertEquals(0.1f, slam.next(0.1f, 1));
 	}
 
+	/** The author heard a harder drive as limited: a single stays out of the soft clip's squashed range at any speed. */
 	@Test
-	void aSlowSingleFiresWithMostOfABarkAboveItsBoom() {
+	void aSingleHardlyReachesTheClip() {
 		for (Ignition ignition : Ignition.values()) {
-			EngineNoteSynth synth = new EngineNoteSynth(7);
-			synth.set(new Params(96, new float[] {0}, 1, 0.5f, 1, 0.5f, 0.5f, 0,
-				new Voice(new int[1], new float[] {0.6f}, ignition, 1)));
-			float[] out = new float[6 * RATE];
-			for (int i = 0; i < out.length; i++) {
-				out[i] = synth.next();
-				assertTrue(Math.abs(out[i]) <= 1);
+			for (float rpm : new float[] {96, 256, 1024, 2048}) {
+				EngineNoteSynth synth = new EngineNoteSynth(7);
+				synth.setTopRpm(2048);
+				synth.set(new Params(rpm, new float[] {0}, 1, 0.75f, 1, 0.5f, 0.5f, 0.1f,
+					new Voice(new int[1], new float[] {0.6f}, ignition, 1)));
+				for (int i = 0; i < RATE; i++)
+					synth.next();
+				int squashed = 0;
+				for (int i = 0; i < 4 * RATE; i++)
+					if (Math.abs(synth.next()) > 0.76f)
+						squashed++;
+				double share = squashed / (4.0 * RATE);
+				assertTrue(share < 0.005, ignition + " at " + rpm + " RPM, share squashed: " + share);
 			}
-			double share = barkShare(out);
-			assertTrue(share > 0.3, ignition + ": the share above 200 Hz as each firing lands: " + share);
 		}
 	}
 
-	/** The share of the power above about 200 Hz in the 20 ms from where each firing first gets loud. */
-	private static double barkShare(float[] out) {
-		float peak = 0;
-		for (float sample : out)
-			peak = Math.max(peak, Math.abs(sample));
-		double pole = 1 - Math.exp(-2 * Math.PI * 200 / RATE);
-		double low = 0;
-		double all = 0;
-		double above = 0;
-		int left = 0;
-		int quiet = 0;
-		for (float sample : out) {
-			low += pole * (sample - low);
-			if (left == 0 && quiet == 0 && Math.abs(sample) > 0.35f * peak) {
-				left = RATE / 50;
-				quiet = RATE / 5;
-			}
-			if (left > 0) {
-				left--;
-				all += sample * sample;
-				above += (sample - low) * (sample - low);
-			}
-			if (quiet > 0)
-				quiet--;
-		}
-		return above / all;
-	}
-
-	private static double gain(double hz) {
+	/** How much of what a hit does to a steady input is left 30 ms after it, beside the most it did. */
+	private static double left(float firingsASecond) {
 		NoteSlam slam = new NoteSlam();
-		slam.pace(1);
+		slam.pace(firingsASecond);
+		slam.strike(1);
+		double most = 0;
+		double now = 0;
+		for (int i = 0; i < RATE * 3 / 100; i++) {
+			now = Math.abs(slam.next(0.5f, 1) - 0.5f);
+			most = Math.max(most, now);
+		}
+		return now / most;
+	}
+
+	private static double gain(float firingsASecond, double hz, float amplitude) {
+		NoteSlam slam = new NoteSlam();
+		slam.pace(firingsASecond);
 		double in = 0;
 		double out = 0;
-		for (int i = 0; i < RATE / 100; i++) {
-			// Struck again every sample, so the slam is held open while it is measured
+		for (int i = 0; i < RATE / 10; i++) {
+			// Struck again every sample, so the hit is held open while it is measured
 			slam.strike(1);
-			float sample = (float) (0.1 * Math.sin(2 * Math.PI * hz * i / RATE));
+			float sample = (float) (amplitude * Math.sin(2 * Math.PI * hz * i / RATE));
 			float got = slam.next(sample, 1);
-			if (i > RATE / 400) {
+			if (i > RATE / 20) {
 				in += sample * sample;
 				out += got * got;
 			}

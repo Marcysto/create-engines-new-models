@@ -662,15 +662,16 @@ spec instead was rejected: config screens look for a `ModConfigSpec`. The table 
   More drive broke three existing checks (dense distortion, a muffled single heard beside an open one, the crack of a slow
   firing), so most of the change is rasp. Tests: `NoteStraightTest`.
 - **The slam of a firing heard by itself (2026-12-01).** The author asked for more aggressive bangs, above all on a single,
-  and said the engines sounded bubbly. On offline renders of a slow single, over 80% of the first 20 ms of a firing lay
-  under 200 Hz: a soft boom with a falling thump in it. `NoteSlam` sits before `NoteExit`, on the open outlets: for each
-  lit firing (falling to a third in 32 ms) the band from about 180 to 450 Hz is added again up to six times, what is under
-  it is cut by up to 0.8, the whole is trimmed by up to half so it fits under the soft clip, and half the thump is taken
-  out. All of it applies up to 5 firings a second and none from 10, so an engine firing faster than that is unchanged.
-  A muffled outlet has none. Measured on a spark single at 32 to 256 RPM: the first 20 ms 0.5 to 0.7 dB louder and about
-  3 dB more above 200 Hz, 30% of their power above 200 Hz where they had 15 to 17% (a diesel single: 32% where it had
-  22%). The level over whole firings is about 1.2 dB lower, as the thump is smaller. Lifting higher up, or driving harder, broke existing checks (a
-  sharp engine cracking harder than a dull one, no two firings alike), so the lift stays low. Tests: `NoteSlamTest`.
+  and said the engines sounded bubbly. `NoteSlam` sits before `NoteExit`, on the open outlets: for each lit firing the
+  note is driven up to 1.7 times as hard into a round knee (1.7 above, three quarters of that below), then trimmed by up to
+  0.35 so it stays under the soft clip. The hit falls to a third in 55 ms, or in a quarter of the firing gap where that is
+  shorter. The drive is whole up to 14 firings a second and gone from 48. Up to 12 a second, fading out by 40, where
+  firings make a tone, low end under 150 Hz is laid in beside the knee, the thump holds one pitch instead of falling (the
+  fall was heard as bubbling), and the sounds between firings are a tenth quieter; above that the thump is thinned by up to
+  0.4 and the low end eased. A muffled outlet has none of it. Chosen by the author's ear over several offline renders: a
+  lifted band (the first version) was only a change of tone, and harder drives clipped. Measured on a spark single at 96
+  to 2048 RPM: no samples past 0.76 of full scale, and 0.3 to 1.0 dB quieter overall than before the change. A dense
+  engine (an eight at 1024 RPM) is unchanged. Tests: `NoteSlamTest`.
 - **The brakes' sound (2026-12-01).** The author said the brakes work well and asked for proper sounds: the compression
   brake had the body and crack of a diesel firing, and the exhaust brake had nothing but the coasting engine. `NoteBrakes`
   makes both from shaped noise and the note's grains, with a noise of its own, so with no brake on the note is sample for
