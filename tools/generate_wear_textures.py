@@ -108,24 +108,24 @@ PINK = ramp("3d0d2b", "5c1642", "80215c", "a32f76", "c0428e", "d65ba5", "e87abb"
 # The steel of Create's propeller and whisk, dark to light (a to h, and w for the glint)
 STEEL = dict(zip("abcdefghw", ramp("2c323a", "353535", "484a4a", "5c6060", "6a6c6c", "878787", "b0b0b0", "d7d7d7", "ffffff")))
 
-# Hand-placed: two broad rings, the front one lapping over the back one, each split at its side
+# Hand-placed: one ring lying at an angle, showing its thickness, split at the front
 PISTON_RINGS = (
-    "....bbbbbb......",
-    "..bbhhhhggbb....",
-    ".bhhggggfffeb...",
-    ".bhgbbbbbbfeeb..",
-    "bhgb......bbbbb.",
-    "bhgb...bbbwwhhbb",
-    "bgfb..bwwwhhhggb",
-    "bgfb.bwwhbbbbgfb",
-    ".bfebbwhb....bbb",
-    ".beebwhb........",
-    "..bbbwhb.....bbb",
-    "....bhgbb...bgfb",
-    "....bggfgbbbgfeb",
-    ".....bffffeeeeb.",
-    "......bbeedddbb.",
-    "........bbbbb...",
+    "................",
+    "................",
+    ".....bbbbbb.....",
+    "..bbbwwwwhhbbb..",
+    ".bwwwhhhhhhhggb.",
+    "bwwhbbbbbbbbhggb",
+    "bwhb........bhgb",
+    "bhhb........bggb",
+    "bhhhbbbbbbbbgggb",
+    "bdhhhhhg.bgggfdb",
+    "bddgggfeb.bffddb",
+    ".bbdddddb.bddbb.",
+    "...bbbbbb.bbb...",
+    "................",
+    "................",
+    "................",
 )
 
 
