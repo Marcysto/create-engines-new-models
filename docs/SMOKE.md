@@ -490,7 +490,8 @@ python tools/tutorial/record.py --post-only  # cuts the last recordings again (n
 - **Recording.** `record.py` shares the trailer's recorder (screen, speakers, the sync flash). It runs in a private copy,
   `create-engines-tutorial-video`, with the trailer's shader pack (`--no-shaders` without) and the mod's default settings:
   the trailer's heavy crank is not used. Run it with a Python that has `soundcard`, `numpy`
-  and `Pillow`; it refuses to start without them. It takes the screen for about three and a half minutes. A step that
+  and `Pillow`; it refuses to start without them. Windows HDR must be off, or the picture comes out far too bright.
+  It takes the screen for about eight to ten minutes: the last of them save the opening turn. A step that
   goes wrong in the game is listed at the end of the run.
 - **The cut.** `tools/tutorial/post.py` puts the turn round the finished engine first with the title, then the parts list,
   drops the title's seconds of the empty pad, keeps the rest of the run, adds each step's words at the top (`captions.txt`,
@@ -499,6 +500,10 @@ python tools/tutorial/record.py --post-only  # cuts the last recordings again (n
   `tutorial_vertical.mp4` (9:16: a square of the picture's middle over a blurred copy, the words above it, the square
   moved right while a goggle readout is up, and a two-column parts list the game draws for it), with `tutorial.srt`, `description.txt` (chapters) and `thumbnail.jpg` (a picture from the
   turn, with the title).
+- **The turn.** A screen recording picks the game's frames up unevenly, so the turn judders in it. Once the recording has
+  stopped, the game runs at a twentieth of its speed and saves the turn again as one picture for each frame of the video
+  (`client/ShowcaseRunTutorialFrames`, into `run/tutorial/tutorial_frames`); the cut takes the picture from those and the
+  sound from the turn in the recording. The rest of the video is the screen recording.
 - **What it cannot see.** Nothing checks that the camera frames a step well or that the words read in time: a person watches
   the video before it is posted.
 

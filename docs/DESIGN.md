@@ -1191,7 +1191,8 @@ list of IDs are in each release's record (`docs/releases/`) and changelog (`docs
 
 - **1.1, light and noise.** Everything is client-side and reads the same synced `EngineSummary` the goggles read, so the
   simulation's numbers did not move. Engine rock is `content.effects.EngineRock` (from the roughness rating), pushrods are
-  `content.PushrodGeometry` (one from each lobe to a rocker on the head, valley cams drive both banks), and the
+  `content.PushrodGeometry` (one from each lobe to a rocker on the head, valley cams drive both banks; since 2.5.2 the rocker's
+  finger presses a valve stem into the head), and the
   consequence effects (stack flame, fouled puff, lean spit, crankcase smoke, flood gulp, blocked-exhaust chuff, last
   belch) are particle and sound cues keyed off causes `Diagnosis.Cause` already names. `content.EffectRate` thins all of
   it by distance and by `effectDensity`. The advancement declutter hides rows by removing their display only: IDs and

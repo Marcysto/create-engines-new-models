@@ -19,13 +19,17 @@ import net.minecraft.world.item.ItemStack;
 final class ShowcaseRunTutorialParts extends Screen {
 
 	private static final int MARGIN = 20;
+	/** Heights, in GUI pixels, of the title's strip, a section's heading and the space between the sections. */
+	private static final int TITLE = 26;
+	private static final int HEADING = 14;
+	private static final int GAP = 8;
 	private static final int GOLD = 0xFFFFAA00;
 	private static final int WHITE = 0xFFFFFFFF;
 
 	private final TutorialParts.Lists lists = TutorialParts.count();
 
 	private final int columns;
-	private final int rowHeight;
+	private int rowHeight;
 	/** Whether the list keeps to the square in the middle of the screen. */
 	private final boolean narrow;
 
@@ -33,18 +37,21 @@ final class ShowcaseRunTutorialParts extends Screen {
 		super(Component.literal("What you need"));
 		this.narrow = narrow;
 		columns = narrow ? 2 : 4;
-		rowHeight = narrow ? 18 : 20;
 	}
 
 	@Override
 	public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
 		graphics.fill(0, 0, width, height, 0xD00C0C0F);
-		int y = MARGIN + section(graphics, "To build and start it", lists.engine(), MARGIN + 36);
+		// The title, two headings and the gaps take the rest of the height; the rows share what is left, so none falls off
+		int top = narrow ? MARGIN / 2 : MARGIN;
+		int rows = rows(lists.engine()) + rows(lists.upgrades());
+		rowHeight = Math.min(narrow ? 18 : 20, (height - 2 * top - TITLE - 2 * HEADING - GAP) / rows);
+		int y = GAP + section(graphics, "To build and start it", lists.engine(), top + TITLE);
 		section(graphics, "For the upgrades", lists.upgrades(), y);
 		graphics.pose()
 			.pushPose();
 		graphics.pose()
-			.translate(width / 2f, MARGIN, 0);
+			.translate(width / 2f, top, 0);
 		graphics.pose()
 			.scale(2, 2, 1);
 		graphics.drawCenteredString(font, title, 0, 0, GOLD);
@@ -60,7 +67,7 @@ final class ShowcaseRunTutorialParts extends Screen {
 		int cell = (across - 2 * MARGIN) / columns;
 		for (int i = 0; i < parts.size(); i++) {
 			int x = left + i % columns * cell;
-			int row = y + 14 + i / columns * rowHeight;
+			int row = y + HEADING + i / columns * rowHeight;
 			ItemStack stack = new ItemStack(parts.get(i)
 				.item());
 			graphics.renderItem(stack, x, row);
@@ -69,7 +76,11 @@ final class ShowcaseRunTutorialParts extends Screen {
 					.getString(),
 				x + 20, row + 4, WHITE);
 		}
-		return y + (parts.size() + columns - 1) / columns * rowHeight + 10;
+		return y + HEADING + rows(parts) * rowHeight;
+	}
+
+	private int rows(List<Part> parts) {
+		return (parts.size() + columns - 1) / columns;
 	}
 
 	@Override

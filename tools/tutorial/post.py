@@ -5,6 +5,7 @@ same length: the wide one, and a vertical one (9:16) that keeps a square of the 
 with the words above, and moves the square right while a goggle readout is up.
 
     python tools/tutorial/post.py --raw RAW.mp4 --shots tutorial_shots.json --offset SECONDS --out tutorial.mp4
+        --opening-frames FOLDER
         [--audio GAME.wav --audio-offset SECONDS]
 
 The vertical cut is written beside --out, as NAME_vertical.mp4.
@@ -235,13 +236,17 @@ def cut(ffmpeg, args, words, taken, out, tall):
         # Input 0 is the run, 1 and 2 the pieces ahead of it from the same recording, 3 the title, 4 onwards the other words
         command = [ffmpeg, "-y", "-hide_banner", "-loglevel", "error",
                    "-ss", f"{args.offset:.3f}", "-t", f"{total:.3f}", "-i", args.raw]
-        for at, seconds in pieces:
-            command += ["-ss", f"{args.offset + at:.3f}", "-t", f"{seconds:.3f}", "-i", args.raw]
+        # The opening's picture is the frames the game saved, which move evenly
+        command += ["-framerate", "60", "-start_number", str(round(OPENING_SKIP * 60)), "-t", f"{OPENING_SECONDS:.3f}",
+                    "-i", str(Path(args.opening_frames) / "%04d.png")]
+        at, seconds = pieces[1]
+        command += ["-ss", f"{args.offset + at:.3f}", "-t", f"{seconds:.3f}", "-i", args.raw]
         title = folder / "title.png"
         big_image(words["title"], words["subtitle"], 8 if tall else 10).save(title)
         command += ["-i", str(title)]
         title_y = f"{bottom - 60}-h" if tall else "H-h-110"
-        filters = picture("1:v", "o0", tall) + [
+        turn = "[1:v]scale=out_color_matrix=bt709:out_range=tv,format=yuv420p[turn]"
+        filters = [turn] + picture("turn", "o0", tall) + [
             f"[o0][3:v]overlay=(W-w)/2:{title_y}[o1]",
             f"[o1]fade=t=in:d={FADE},fade=t=out:st={OPENING_SECONDS - JOIN:.3f}:d={JOIN}[opening]"]
         filters += picture("2:v", "p0", tall)
@@ -282,6 +287,7 @@ def main():
     parser.add_argument("--shots", required=True)
     parser.add_argument("--offset", type=float, required=True)
     parser.add_argument("--out", required=True)
+    parser.add_argument("--opening-frames", required=True)
     parser.add_argument("--audio")
     parser.add_argument("--audio-offset", type=float)
     args = parser.parse_args()
@@ -293,6 +299,8 @@ def main():
     shots = taken["shots"]
     if any(piece not in taken for piece in ("opening", "parts", "parts_narrow")):
         sys.exit(f"{args.shots} is from a recording with no opening turn or parts lists: record again")
+    if not (Path(args.opening_frames) / f"{round((OPENING_SKIP + OPENING_SECONDS) * 60) - 1:04d}.png").is_file():
+        sys.exit(f"{args.opening_frames} does not hold the opening's frames: record again")
     ffmpeg = media.find_ffmpeg()
     out = Path(args.out)
     out.parent.mkdir(parents=True, exist_ok=True)

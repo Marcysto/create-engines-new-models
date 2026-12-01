@@ -92,6 +92,7 @@ final class ShowcaseRunTutorial {
 		NeoForge.EVENT_BUS.addListener(ShowcaseRunTutorial::onClientTick);
 		NeoForge.EVENT_BUS.addListener(ShowcaseRunTutorial::onServerTick);
 		NeoForge.EVENT_BUS.addListener(ShowcaseRunTutorial::onRenderFrame);
+		NeoForge.EVENT_BUS.addListener((RenderFrameEvent.Post drawn) -> ShowcaseRunTutorialFrames.drawn());
 		NeoForge.EVENT_BUS.addListener(ShowcaseRunTutorial::onFov);
 		NeoForge.EVENT_BUS.addListener(ShowcaseRunHooks::onPlaySound);
 		NeoForge.EVENT_BUS.addListener(ShowcaseRunTutorialHands::onRealClick);
@@ -109,6 +110,9 @@ final class ShowcaseRunTutorial {
 		ticksInWorld++;
 		if (ticksInWorld == BUILD_AT)
 			build(minecraft);
+		// Seen once: most of the pad's walls never drawn. Every chunk is meshed again once the pad is up, before recording
+		if (ticksInWorld == (BUILD_AT + READY_AT) / 2)
+			minecraft.levelRenderer.allChanged();
 		if (ticksInWorld == READY_AT)
 			CreateEngines.LOGGER.info("Showcase tutorial ready");
 		if (ticksInWorld == READY_AT + FLASH_AFTER)
@@ -122,6 +126,10 @@ final class ShowcaseRunTutorial {
 			checkStillFlying(minecraft.player);
 		if (!over)
 			return;
+		if (ShowcaseRunTutorialFrames.active()) {
+			ShowcaseRunTutorialFrames.tick();
+			return;
+		}
 		if (++overTicks == 30) {
 			openingNanos = System.nanoTime();
 			minecraft.options.hideGui = true;
@@ -135,10 +143,8 @@ final class ShowcaseRunTutorial {
 			writeShotList((openingNanos - startNanos) / 1e9, (partsNanos - startNanos) / 1e9,
 				(narrowNanos - startNanos) / 1e9);
 			CreateEngines.LOGGER.info("Showcase after the tutorial");
-			// Stopped before it is no longer over, so that the server does not take the steps up again
-			running = false;
-			over = false;
-			minecraft.stop();
+			// The screen recording stops on that line; the turn is then taken again, frame by frame, and the game closes
+			ShowcaseRunTutorialFrames.begin(OPENING_SECONDS);
 		}
 	}
 
@@ -277,7 +283,8 @@ final class ShowcaseRunTutorial {
 		Vec3 aim = from.aim()
 			.lerp(to.aim(), e);
 		if (openingNanos != 0) {
-			double turn = Math.min(1, (System.nanoTime() - openingNanos) / 1e9 / OPENING_SECONDS);
+			double turn = ShowcaseRunTutorialFrames.active() ? ShowcaseRunTutorialFrames.turn()
+				: Math.min(1, (System.nanoTime() - openingNanos) / 1e9 / OPENING_SECONDS);
 			double angle = OPENING_FROM + (OPENING_TO - OPENING_FROM) * turn;
 			eye = new Vec3(CENTRE_X + Math.cos(angle) * OPENING_RADIUS, OPENING_HEIGHT,
 				CENTRE_Z + Math.sin(angle) * OPENING_RADIUS);

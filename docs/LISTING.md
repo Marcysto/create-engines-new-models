@@ -251,6 +251,9 @@ that changes how an existing engine behaves says so in its changelog. More on
   particles instead of the pipe's (copper for the intake). A pipe under casing throws its casing's, riveted and louvred
   included.
 - Sound (existing builds are affected), **a quieter intake roar**: about 4 dB lower at every speed and load.
+- Look (existing builds are affected), **rockers work visible valves**: a cylinder head whose cam is beside the block or in a
+  valley now shows its two valve stems over the rockers, each pushed in by a short finger on its rocker's end. Before, only a
+  head with a cam lobe against it showed valves.
 
 ## Changelog for 2.5.1
 
