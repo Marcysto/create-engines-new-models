@@ -2628,6 +2628,25 @@ in, vaporiser on, a cylinder downstream gains; a cylinder on another network doe
 reload with the gas on; chunk unload), a `LegacyWorldGameTests` case showing a 2.0 world with intake manifolds runs the same, a soak test of the draw on the tick path, and `pitest`
 re-run, since `engine/sim` changes. The fluid joins `compat/manifest.txt` when it ships.
 
+## Known bug, not placed: a dry engine lends capacity while driven (found 2026-12-01)
+
+**Not fixed, and not planned for any release.** Found while fixing the starter self-loop (`a1f1008`); the author asked for it
+to be written down for later.
+
+- **What happens.** A turning engine with no torque of its own (dry or stalled) publishes stress capacity equal to whatever
+  its network asks for (`EngineRating.publishCapacity`). It does so even while another source is what turns it, so it adds
+  capacity with no fuel behind it.
+- **Seen.** A throwaway GameTest: an unfuelled single cylinder, its crank line turned by a creative motor at 32 RPM, with two
+  Mechanical Presses. The crank published 512 SU of capacity against 512 SU of network stress.
+- **Suspected, not run.** One weak source, such as a single water wheel, plus a dry engine could carry almost any load. By
+  reading, the same borrowed capacity would cover an engine cranked by a Starter, from its batteries too. Start with a
+  GameTest on a weak source whose network should be overstressed.
+- **Why the carry exists.** Offering no capacity while publishing a speed overstresses a coasting engine's line and stops it
+  each time a drive lets go, so removing it outright brings that back.
+- **A possible fix.** Lend the capacity only while the engine coasts with nothing turning it, neither another source nor a
+  starter.
+- **Needs the author's say-so:** it changes how existing builds run ([COMPATIBILITY.md](COMPATIBILITY.md)).
+
 ## Written down, not placed (author, 2026-11-29)
 
 **Neither is planned for any release.** The author said each "could have a place" but is unsure, and asked for them to be
