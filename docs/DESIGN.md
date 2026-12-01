@@ -1574,6 +1574,9 @@ change, which re-propagates the whole network. The internal ω is continuous, bu
 **The 10 ticks must not be shortened, even in a short burst.** Each speed increase detaches and reattaches the network, which
 adds to Create's flicker count on every block; the count drains one a tick and a block past 128 is broken. Tried at 3 ticks
 (2026-11-30), a quick climb broke a crank throw within three seconds (`ThrottleResponseGameTests`).
+Also tried: letting one speed go early after a throttle change and making the next wait as much longer, so the average
+stayed one in 10 ticks. It was taken out: on the test engines the falling speed arrived no sooner (at some timings 2 ticks
+later), and the governed engine answered in 31 ticks where it had taken 21.
 
 **Taking hold after a throttle change (2.6).** The author asked for every engine's throttle to take hold at once, not climb
 faster. The cam line's signal is read every tick, as a Throttle Body's and a Governor's are. For 60 ticks after any of the
