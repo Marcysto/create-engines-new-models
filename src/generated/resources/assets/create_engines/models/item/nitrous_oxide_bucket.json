@@ -1,0 +1,5 @@
+{
+  "parent": "neoforge:item/bucket",
+  "fluid": "create_engines:nitrous_oxide",
+  "loader": "neoforge:fluid_container"
+}

@@ -36,6 +36,8 @@ public final class CEFluids {
 	private static final ResourceLocation THIN_FLOW = CreateEngines.asResource("block/fluid/thin_flow");
 	private static final ResourceLocation THICK_STILL = CreateEngines.asResource("block/fluid/thick_still");
 	private static final ResourceLocation THICK_FLOW = CreateEngines.asResource("block/fluid/thick_flow");
+	private static final ResourceLocation NITROUS_STILL = CreateEngines.asResource("block/fluid/nitrous_still");
+	private static final ResourceLocation NITROUS_FLOW = CreateEngines.asResource("block/fluid/nitrous_flow");
 
 	private static final int PLANT_OIL_COLOUR = 0xFF6E4A1A;
 	private static final int DIESEL_COLOUR = 0xFFC7A93B;
@@ -48,6 +50,7 @@ public final class CEFluids {
 	private static final int GLYCERIN_COLOUR = 0xFFE3D9A0;
 	private static final int USED_OIL_COLOUR = 0xFF7F7A74;
 	private static final int COOLANT_COLOUR = 0xFF6CE02E;
+	private static final int NITROUS_COLOUR = 0xFFDDF2FA;
 
 	public static final FluidEntry<BaseFlowingFluid.Flowing> PLANT_OIL =
 		REGISTRATE.fluid("plant_oil", THICK_STILL, THICK_FLOW, tinted(PLANT_OIL_COLOUR))
@@ -257,6 +260,32 @@ public final class CEFluids {
 			.build()
 			.bucket()
 			.lang("Engine Coolant Bucket")
+			.model(CEFluids::bucketModel)
+			.build()
+			.register();
+
+	/**
+	 * Nitrous oxide condensed to a liquid; it boils at about -89 C, so it is drawn as a clear, pale liquid that boils: a restless
+	 * surface with small bubbles rising. It carries oxygen and nothing in it burns, so it is no fuel, lubricant or coolant and
+	 * its block is inert (no {@link FuelLiquidBlock}): spilled or stored it adds no fire.
+	 */
+	public static final FluidEntry<BaseFlowingFluid.Flowing> NITROUS_OXIDE =
+		REGISTRATE.fluid("nitrous_oxide", NITROUS_STILL, NITROUS_FLOW, tinted(NITROUS_COLOUR))
+			.lang("Liquid Nitrous Oxide")
+			.properties(b -> b.viscosity(400)
+				.density(1220)
+				.temperature(184))
+			.fluidProperties(p -> p.levelDecreasePerBlock(2)
+				.tickRate(8)
+				.slopeFindDistance(4)
+				.explosionResistance(100f))
+			.source(BaseFlowingFluid.Source::new)
+			.block()
+			.properties(p -> p.mapColor(MapColor.ICE))
+			.lang("Liquid Nitrous Oxide")
+			.build()
+			.bucket()
+			.lang("Liquid Nitrous Oxide Bucket")
 			.model(CEFluids::bucketModel)
 			.build()
 			.register();

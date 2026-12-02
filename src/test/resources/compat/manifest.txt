@@ -757,6 +757,7 @@ reg:fluid:gasoline
 reg:fluid:glycerin
 reg:fluid:kerosene
 reg:fluid:methanol
+reg:fluid:nitrous_oxide
 reg:fluid:plant_oil
 reg:fluid:sugar_mash
 reg:fluid:used_oil
