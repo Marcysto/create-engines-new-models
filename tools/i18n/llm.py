@@ -1,0 +1,118 @@
+"""A translator that asks any OpenAI-compatible chat server, which makes it free: Ollama or LM Studio on this machine (no
+account, no cap), or a hosted free tier that needs no card. Unlike Azure it is told what each line is and which words the
+glossary wants, so a goggle readout and a Ponder paragraph are not translated alike.
+
+Set CE_LLM_MODEL (required). CE_LLM_URL defaults to Ollama's http://localhost:11434/v1; CE_LLM_KEY is sent as a bearer token
+when the server wants one. The checks still decide what is written: a model that drops an argument gets the line rejected."""
+import json
+import os
+import re
+import time
+import urllib.error
+import urllib.request
+
+from .translators import Translator, TranslatorError
+
+DEFAULT_URL = 'http://localhost:11434/v1'
+
+
+class BadAnswer(Exception):
+    """The model answered, but not with one string per line asked."""
+
+
+class LlmTranslator(Translator):
+    name = 'llm'
+    counts = False          # a local model has no allowance; a hosted free tier says so with HTTP 429, which stops the run
+    max_items = 15          # small batches: a 7 to 9 billion parameter model loses count of a long list
+    max_chars = 1800
+
+    def __init__(self, model=None, url=None, key=None, opener=urllib.request.urlopen, pause=time.sleep, timeout=900):
+        self.model = model or os.environ.get('CE_LLM_MODEL', '')
+        self.url = (url or os.environ.get('CE_LLM_URL') or DEFAULT_URL).rstrip('/')
+        self.key = key or os.environ.get('CE_LLM_KEY', '')
+        self.opener, self.pause, self.timeout = opener, pause, timeout
+        if not self.model:
+            raise TranslatorError('CE_LLM_MODEL is not set: name a model the server has (for Ollama, one from `ollama list`).')
+
+    def translate(self, texts, language, glossary, contexts=None):
+        contexts = list(contexts) if contexts else [''] * len(texts)
+        return self._go(list(texts), contexts, language, glossary)
+
+    def _go(self, texts, contexts, language, glossary):
+        try:
+            return parse_answer(self._ask(texts, contexts, language, glossary), len(texts))
+        except BadAnswer:
+            if len(texts) == 1:
+                return ['']            # the checks reject an empty line and it is listed, not written
+            half = len(texts) // 2
+            return (self._go(texts[:half], contexts[:half], language, glossary)
+                    + self._go(texts[half:], contexts[half:], language, glossary))
+
+    def _ask(self, texts, contexts, language, glossary):
+        body = {'model': self.model, 'temperature': 0, 'stream': False,
+                'messages': [{'role': 'system', 'content': system_prompt(language, glossary)},
+                             {'role': 'user', 'content': json.dumps([{'where': c, 'text': t} for t, c in zip(texts, contexts)],
+                                                                    ensure_ascii=False)}]}
+        headers = {'Content-Type': 'application/json'}
+        if self.key:
+            headers['Authorization'] = 'Bearer ' + self.key
+        reply = self._post(self.url + '/chat/completions', headers, json.dumps(body).encode('utf-8'))
+        try:
+            return reply['choices'][0]['message']['content'] or ''
+        except (KeyError, IndexError, TypeError):
+            raise TranslatorError('the model server answered in an unexpected shape: %.200r' % (reply,))
+
+    def _post(self, url, headers, data):
+        for attempt in range(3):
+            try:
+                request = urllib.request.Request(url, data=data, headers=headers, method='POST')
+                with self.opener(request, timeout=self.timeout) as r:
+                    return json.loads(r.read().decode('utf-8'))
+            except urllib.error.HTTPError as e:
+                if e.code in (401, 403):
+                    raise TranslatorError('the model server refused the key (HTTP %d)' % e.code)
+                if e.code == 404:
+                    raise TranslatorError('the model server has no such model or address (HTTP 404): check CE_LLM_MODEL and CE_LLM_URL')
+                if e.code == 429:
+                    raise TranslatorError('the model server says the free allowance is used up (HTTP 429); run again later')
+                if e.code >= 500 and attempt < 2:
+                    self.pause(2 ** attempt * 2)
+                    continue
+                raise TranslatorError('the model server answered HTTP %d' % e.code)
+            except (urllib.error.URLError, TimeoutError, ConnectionError) as e:
+                raise TranslatorError('could not reach the model server at %s (is Ollama running?): %s' % (self.url, e))
+        raise TranslatorError('the model server did not answer')
+
+
+def system_prompt(language, glossary):
+    lines = [
+        'You translate text for a Minecraft mod about engines, an addon to the Create mod, from English into %s.'
+        % (language.name or language.code),
+        'The input is a JSON array of {"where": what the text is, "text": the English}. Answer with only a JSON array of '
+        'strings: the translation of each "text", in the same order and the same count, nothing before or after it.',
+        'Arguments such as %1$s, %2$s, %s and %% are filled in by the game: copy each one exactly, as many times as the '
+        'English has it. You may move them to suit the grammar. Never add a % that is not in the English.',
+        'Keep the numbers, units (SU, RPM, mB, kPa), item names in quotes and any text in code ticks as they are. '
+        'Use the established Minecraft and Create wording of the language. Do not explain or add anything.',
+    ]
+    if glossary.keep:
+        lines.append('Never translate: ' + '; '.join(glossary.keep) + '.')
+    terms = glossary.for_language(language.code)
+    if terms:
+        lines.append('Always translate these terms as shown: ' + '; '.join('%s = %s' % (k, v) for k, v in terms.items()) + '.')
+    return '\n'.join(lines)
+
+
+def parse_answer(content, count):
+    """The strings in a model's answer, or BadAnswer. Models wrap answers in thoughts and code fences; both are dropped."""
+    content = re.sub(r'<think>.*?</think>', '', content, flags=re.DOTALL)
+    start, end = content.find('['), content.rfind(']')
+    if start < 0 or end < start:
+        raise BadAnswer('no list')
+    try:
+        items = json.loads(content[start:end + 1])
+    except ValueError:
+        raise BadAnswer('not JSON')
+    if not isinstance(items, list) or len(items) != count or not all(isinstance(i, str) for i in items):
+        raise BadAnswer('wrong shape or count')
+    return items

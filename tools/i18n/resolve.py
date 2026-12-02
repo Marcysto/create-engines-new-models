@@ -104,6 +104,17 @@ def resolve(english, human, state, language, glossary, force=(), retry=False):
     return r
 
 
+def restrict(r, patterns):
+    """Keep only the lines matching the patterns in the work still to do (--keys: redo these and nothing else)."""
+    keep = set(forced([k for keys in r.todo_keys.values() for k in keys], patterns))
+    for h in list(r.todo_keys):
+        r.todo_keys[h] = [k for k in r.todo_keys[h] if k in keep]
+        if not r.todo_keys[h]:
+            del r.todo_keys[h]
+            del r.todo[h]
+    return r
+
+
 def _todo(r, h, text, key):
     r.todo[h] = text
     r.todo_keys.setdefault(h, []).append(key)

@@ -25,9 +25,12 @@ class TranslatorError(Exception):
 class Translator:
     name = 'translator'
     counts = True      # whether its characters come out of the monthly allowance
+    max_items = None   # batch limits; None means the module's BATCH_ITEMS and BATCH_CHARS
+    max_chars = None
 
-    def translate(self, texts, language, glossary):
-        """One translation per English text, in order. Raises TranslatorError."""
+    def translate(self, texts, language, glossary, contexts=None):
+        """One translation per English text, in order. contexts: what each text is, in words, for engines that take a hint.
+        Raises TranslatorError."""
         raise NotImplementedError
 
 
@@ -40,7 +43,7 @@ class FakeTranslator(Translator):
         self.transform = transform or (lambda text, language: '[%s] %s' % (language.code, text))
         self.calls = []
 
-    def translate(self, texts, language, glossary):
+    def translate(self, texts, language, glossary, contexts=None):
         self.calls.append(list(texts))
         return [self.transform(t, language) for t in texts]
 
@@ -59,7 +62,7 @@ class AzureTranslator(Translator):
             raise TranslatorError('AZURE_TRANSLATOR_KEY is not set (and AZURE_TRANSLATOR_REGION, for a regional resource). '
                                   'Use --fake for a trial that costs nothing.')
 
-    def translate(self, texts, language, glossary):
+    def translate(self, texts, language, glossary, contexts=None):
         if not language.azure:
             raise TranslatorError('%s has no translator code in translations/languages.json' % language.code)
         terms = glossary.for_language(language.code)
@@ -148,12 +151,13 @@ class Ledger:
         write_json(self.path, self.data)
 
 
-def batches(items):
+def batches(items, max_items=None, max_chars=None):
     """Split [(hash, text)] into requests no bigger than the limits."""
+    max_items, max_chars = max_items or BATCH_ITEMS, max_chars or BATCH_CHARS
     batch, size = [], 0
     for item in items:
         n = len(item[1])
-        if batch and (len(batch) >= BATCH_ITEMS or size + n > BATCH_CHARS):
+        if batch and (len(batch) >= max_items or size + n > max_chars):
             yield batch
             batch, size = [], 0
         batch.append(item)

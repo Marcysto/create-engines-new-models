@@ -15,6 +15,7 @@ SCRIPTS = {
 @dataclass(frozen=True)
 class Language:
     code: str                 # the file name Minecraft reads: zh_cn
+    name: str = ''            # the language in English, for a translator that is told in words
     azure: str = ''           # the code the translator is asked for
     script: str = 'latin'
     copies: tuple = ()        # more codes that get the same file (es_es to es_mx)
@@ -35,16 +36,21 @@ class Glossary:
 
 
 def load_languages(layout):
-    """Every language in the table, plus any folder under translations/ a contributor made (people only)."""
+    """Every language in the table, plus any a contributor started (a folder under translations/, or a lang file; people only)."""
     table = read_json(layout.languages_file, {})
     langs = {}
     for code, row in table.items():
-        langs[code] = Language(code, row.get('azure', ''), row.get('script', 'latin'),
+        langs[code] = Language(code, row.get('name', ''), row.get('azure', ''), row.get('script', 'latin'),
                                tuple(row.get('copies', ())), bool(row.get('machine', False)))
     if layout.translations.exists():
         for folder in sorted(layout.translations.iterdir()):
             if folder.is_dir() and folder.name not in langs and (folder / 'human.json').exists():
                 langs[folder.name] = Language(folder.name)
+    if layout.out_dir.exists():     # a lang file typed straight into the mod, with no folder yet: also a language
+        copies = {c for lang in langs.values() for c in lang.copies}
+        for file in sorted(layout.out_dir.glob('*.json')):
+            if file.stem not in langs and file.stem not in copies and not file.stem.startswith('en_'):
+                langs[file.stem] = Language(file.stem)
     return langs
 
 

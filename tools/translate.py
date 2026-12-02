@@ -8,7 +8,8 @@
     python tools/translate.py --check [--strict]      the offline check the release gate and CI run
     python tools/translate.py --export zh_cn          a sheet of key, English and translation to fix in a spreadsheet
 
-Never part of the Gradle build. The key is read from AZURE_TRANSLATOR_KEY (and AZURE_TRANSLATOR_REGION)."""
+Never part of the Gradle build. The default engine asks a model server you run (Ollama): set CE_LLM_MODEL, and optionally
+CE_LLM_URL and CE_LLM_KEY. --engine azure reads AZURE_TRANSLATOR_KEY and AZURE_TRANSLATOR_REGION."""
 import argparse
 import sys
 
@@ -19,7 +20,9 @@ def parse(argv):
     p = argparse.ArgumentParser(description=__doc__.split('\n')[0])
     p.add_argument('--lang', help='comma separated codes (default: every language the table marks as machine translated)')
     p.add_argument('--dry-run', action='store_true', help='count what would be sent; send and write nothing')
-    p.add_argument('--fake', action='store_true', help='use the offline fake translator')
+    p.add_argument('--engine', choices=('llm', 'azure', 'fake'),
+                   help='llm (default; Ollama or any OpenAI-compatible server, free), azure, or fake; or set CE_TRANSLATOR')
+    p.add_argument('--fake', action='store_true', help='same as --engine fake: nothing sent, nothing paid')
     p.add_argument('--keys', help='comma separated key patterns to translate again, e.g. create_engines.goggles.dyno.*')
     p.add_argument('--retry', action='store_true', help='translate lines again that failed the checks')
     p.add_argument('--full', action='store_true', help='translate everything again (needs --confirm-chars)')
@@ -27,6 +30,8 @@ def parse(argv):
     p.add_argument('--build', action='store_true', help='rebuild the shipped files from the sources only')
     p.add_argument('--check', action='store_true', help='check the committed files; send nothing')
     p.add_argument('--strict', action='store_true', help='with --check: anything not up to date is a problem (the release gate)')
+    p.add_argument('--adopt', action='store_true',
+                   help='keep lines typed straight into a shipped lang file as your own (in human.json), then rebuild it')
     p.add_argument('--export', metavar='LANG', help='print a tab separated sheet for one language')
     return p.parse_args(argv)
 

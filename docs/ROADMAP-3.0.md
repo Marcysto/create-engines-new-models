@@ -2520,7 +2520,11 @@ chosen for the harness alone.
 the hash of the English (moved lines keep their translation, removed keys pruned), a person's file that always wins and is
 set aside when its English changes, the checks (arguments, `%`, script, glossary, length by place), a per-month character
 ledger that stops before the allowance, a `--full` that only prints its count until `--confirm-chars` repeats it, a fake
-translator, and an Azure adapter. Tests: `tools/test_i18n.py` (58 cases against the fake translator), `TranslationFilesTest`,
+translator, an Azure adapter, and **a free engine that needs no account (the default)**: any OpenAI-compatible chat server,
+such as a local Ollama, told what each line is (Azure signed the author up for nothing, 2026-12-02, so "always free" had to
+come from somewhere else; one live trial of 12 Russian lines passed the checks but a thinking model took ten hours a
+language, so a faster model is to be chosen). Lang files typed straight into the mod are kept, not overwritten (`--adopt`).
+Tests: `tools/test_i18n*.py` (118 cases against fake servers and translators), `TranslationFilesTest`,
 and `LangTemplateTest` extended to the shipped folder; CI runs `translate.py --check`, and the release template and gate carry
 the `--strict` line. **Not built or not run:** the Azure adapter has never met the live service (no key yet), the 100-string
 Azure-against-AI sample below is still to do, the glossary's terms are empty, `languages.json` marks only `zh_cn` and `ru_ru`

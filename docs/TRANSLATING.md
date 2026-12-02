@@ -4,6 +4,9 @@ Every language here is **machine translated first and corrected by players**. Th
 you fix is worth more than one the machine got right. This page says how to fix a line or add a language (no API key, no
 Java), and how the harness that makes the machine's part works.
 
+**You never need the harness to build the mod or to send a translation.** `./gradlew build` does not run Python and needs no
+key or account; the harness is a separate tool (Python 3, nothing to install) that only the maintainers need.
+
 Anything a person wrote **always wins** over the machine's version of the same line, and the harness never overwrites it.
 
 ## Fix one line, or write a whole language
@@ -38,8 +41,14 @@ in game, so it is held back until fixed.
 Whoever merges runs `python tools/translate.py --build` to rebuild the file that ships (no translator, no key, nothing
 sent). You may run it too, if you have Python 3, and include the result.
 
+**Prefer to edit a normal Minecraft lang file?** That works too. Copy `en_us.json` to
+`src/main/resources/assets/create_engines/lang/<code>.json`, translate the lines you want and send it. The harness never
+overwrites a line it did not make: `python tools/translate.py --check` will say the lines were typed straight into the file,
+and `python tools/translate.py --adopt --lang <code>` (or the maintainer running it) moves them into `human.json` and rebuilds
+the file with them in. The build itself checks the file (`TranslationFilesTest`) and names any line with a wrong argument.
+
 **A new language** is a new folder `translations/<code>/` with a `human.json` in it. Nothing else is needed: the language is
-found by its folder, the harness only checks it and never machine translates it. A language that is only partly done is
+found by its folder (or by a plain lang file, above), the harness only checks it and never machine translates it. A language that is only partly done is
 fine: Minecraft shows English for what is missing.
 
 **When the English changes** under a line you wrote, your line is set aside (not deleted, not shipped) and reported until
@@ -81,12 +90,13 @@ python tools/translate.py --check --strict
 - No option: translate what is **missing or stale** in every machine language, check it, write the files. This is all the release
   gate runs.
 - `--fake` uses a translator that sends nothing and costs nothing (it marks each line with its language), for trying
-  everything out.
-- `--keys PATTERN` (comma separated, `*` allowed) with `--lang` translates only the matching lines again, to fix a fault in a
-  few lines without paying for the rest.
+  everything out. `--engine llm` (the default) and `--engine azure` are described under "The translator".
+- `--keys PATTERN` (comma separated, `*` allowed) with `--lang` translates only the matching lines (again, if they were
+  translated), to fix a fault in a few lines or to try a few without doing the rest.
 - `--retry` translates again the lines that failed the checks (they are never retried by themselves, so a line the machine
   cannot get right is not paid for every run).
-- `--build` rebuilds the shipped files from what is on disk. It never contacts the translator.
+- `--build` rebuilds the shipped files from what is on disk. It never contacts the translator, and it stops (exit 4) rather
+  than overwrite a line someone typed straight into a shipped file; `--adopt` keeps those lines as the person's own first.
 - `--check` reads the committed files and reports problems: a person's line with the wrong arguments, a machine line that fails
   the checks, a shipped key the English has not got. A stale line, a line set aside or rejected, a key left over, and a file
   that does not match its sources are warnings. With `--strict`, the release gate's form, those are problems too, and so is a
@@ -98,8 +108,26 @@ python tools/translate.py --check --strict
 
 ### The translator
 
-The translator is behind a small interface (`tools/i18n/translators.py`). The first is **Azure Translator's free tier (F0)**,
-read from the environment, never from a file:
+The translator is behind a small interface (`tools/i18n/translators.py`), chosen with `--engine` or `CE_TRANSLATOR`.
+
+**`llm`, the default, is free with no account.** It asks any OpenAI-compatible chat server: [Ollama](https://ollama.com) or LM
+Studio on your own machine (no cap, nothing leaves it), or a hosted free tier that needs no card. Unlike Azure it is told what
+each line is (an item name, a goggle line, a Ponder caption) and which terms the glossary wants. A small model asked for a
+list can lose count, so a batch it gets wrong is split until it gets it right, and a line it still cannot do is left in English
+and listed. Set it in PowerShell:
+
+```powershell
+$env:CE_LLM_MODEL = "qwen2.5:7b"          # a model the server has (`ollama list`)
+$env:CE_LLM_URL = "http://localhost:11434/v1"   # optional; this is the default
+$env:CE_LLM_KEY = "..."                   # optional; only a hosted server wants one
+```
+
+A model that thinks before answering is slow (about ten hours for one language on a mid-range graphics card in the first
+trial), so prefer one that answers directly. A hosted server that says its free allowance is used up (HTTP 429) stops the run
+and keeps what was finished.
+
+**`azure`** is Azure Translator's free tier (F0). It needs an Azure account, which asks for a card and sometimes refuses to
+sign up at all, so it is optional. Its key is read from the environment, never from a file:
 
 ```powershell
 $env:AZURE_TRANSLATOR_KEY = "..."
@@ -136,5 +164,7 @@ exist, nothing empty, arguments match) and `LangTemplateTest` (every `%` is vali
 - Credits for contributors, and a way to take a sheet back in (`--export` goes out only; for now someone pastes the lines into
   `human.json`).
 - Text built in code (the gasket tier name, the blueprint's messages, the "Chief Engineer" name) is not translatable yet.
-- Azure has not been run against the live service from this checkout: the request and the answer are tested against a
-  recorded shape only. The first real run is to be a small one (`--lang zh_cn --keys "block.*"`).
+- The Azure adapter has not been run against the live service: its request and answer are tested against a recorded shape only.
+- The `llm` adapter has had one small live run (12 Russian lines on a local Ollama model, all passed the checks). Quality across
+  all lines and languages, and which model to use, are not settled; the glossary has no terms yet, so "Forge Energy" was
+  translated literally.

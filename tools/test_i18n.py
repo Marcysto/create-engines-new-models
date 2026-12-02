@@ -17,9 +17,9 @@ from i18n.placeholders import bare_percent, tokens
 from i18n.resolve import State, resolve
 from i18n.translators import AzureTranslator, FakeTranslator, Ledger, TranslatorError, batches, mark_up, strip_markup
 
-ZH = Language('zh_cn', 'zh-Hans', 'han', machine=True)
-RU = Language('ru_ru', 'ru', 'cyrillic', machine=True)
-ES = Language('es_es', 'es', 'latin', ('es_mx',), machine=True)
+ZH = Language('zh_cn', 'Simplified Chinese', 'zh-Hans', 'han', machine=True)
+RU = Language('ru_ru', 'Russian', 'ru', 'cyrillic', machine=True)
+ES = Language('es_es', 'Spanish', 'es', 'latin', ('es_mx',), machine=True)
 NONE = Glossary()
 
 ENGLISH = {
@@ -33,7 +33,7 @@ TORQUE = 'create_engines.goggles.torque'
 
 
 def args(**kw):
-    base = dict(lang=None, dry_run=False, fake=True, keys=None, retry=False, full=False, confirm_chars=-1, build=False,
+    base = dict(lang=None, dry_run=False, fake=True, engine=None, adopt=False, keys=None, retry=False, full=False, confirm_chars=-1, build=False,
                 check=False, strict=False, export=None)
     base.update(kw)
     return argparse.Namespace(**base)
@@ -281,10 +281,10 @@ class WholeRuns(Folder):
         self.small_batches()
 
         class Dies(FakeTranslator):
-            def translate(self, texts, language, glossary):
+            def translate(self, texts, language, glossary, contexts=None):
                 if len(self.calls) == 2:
                     raise TranslatorError('connection lost')
-                return super().translate(texts, language, glossary)
+                return super().translate(texts, language, glossary, contexts)
         self.assertEqual(self.go(Dies(russian), lang='ru_ru'), 1)
         self.assertEqual(len(self.shipped()), 2)
         later = FakeTranslator(russian)
@@ -314,6 +314,12 @@ class WholeRuns(Folder):
         again = FakeTranslator(russian)
         self.go(again, lang='ru_ru', keys='block.*')
         self.assertEqual(sum(again.calls, []), ['Sump'])
+
+    def test_keys_on_a_fresh_language_translates_only_the_matching_lines(self):
+        translator = FakeTranslator(russian)
+        self.go(translator, lang='ru_ru', keys='block.*')
+        self.assertEqual(sum(translator.calls, []), ['Sump'])
+        self.assertEqual(list(self.shipped()), [SUMP])
 
     def test_a_language_made_by_people_is_never_translated_but_is_built(self):
         write_json(self.layout.human('es_es'), {SUMP: 'Sumidero'})
@@ -454,6 +460,9 @@ class Batching(unittest.TestCase):
         got = list(batches([(str(i), 'x' * 1000) for i in range(12)]))
         self.assertTrue(all(sum(len(t) for _, t in b) <= 5000 for b in got))
         self.assertEqual(sum(len(b) for b in got), 12)
+
+    def test_a_translator_can_ask_for_smaller_batches(self):
+        self.assertEqual([len(b) for b in batches([(str(i), 'x') for i in range(7)], 3, 100)], [3, 3, 1])
 
     def test_one_huge_text_still_goes_alone(self):
         self.assertEqual([len(b) for b in batches([('a', 'x' * 9000), ('b', 'y')])], [1, 1])

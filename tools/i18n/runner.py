@@ -1,10 +1,13 @@
 """The harness itself: find what each language lacks, translate it, check it, write the files. Nothing here is in the Gradle build."""
+import os
 import sys
 
 from . import checks
 from .languages import load_glossary, load_languages
+from .handmade import adopt, advice, unclaimed
 from .layout import Layout, read_english, read_json, write_json
-from .resolve import State, resolve
+from .places import describe
+from .resolve import State, resolve, restrict
 from .translators import Ledger, TranslatorError, batches
 
 
@@ -22,7 +25,8 @@ def load_state(layout, code):
 
 def plan(layout, language, english, glossary, force=(), retry=False):
     human = read_json(layout.human(language.code), {})
-    return resolve(english, human, load_state(layout, language.code), language, glossary, force, retry)
+    r = resolve(english, human, load_state(layout, language.code), language, glossary, force, retry)
+    return restrict(r, force) if force and '*' not in force else r
 
 
 def save_state(layout, language, resolved):
@@ -42,13 +46,14 @@ def write_outputs(layout, language, resolved):
 def translate_language(layout, language, english, glossary, translator, resolved, ledger):
     """Send what is missing, a batch at a time. The state is saved after every batch, so an interrupted run keeps its work."""
     done = Outcome()
-    for batch in batches(list(resolved.todo.items())):
+    for batch in batches(list(resolved.todo.items()), translator.max_items, translator.max_chars):
         chars = sum(len(text) for _, text in batch)
         if translator.counts and chars > ledger.left:
             done.stopped = 'the month\'s allowance (%d of %d characters) would run out' % (ledger.used, ledger.limit)
             break
         try:
-            results = translator.translate([text for _, text in batch], language, glossary)
+            results = translator.translate([text for _, text in batch], language, glossary,
+                                           [describe(resolved.todo_keys[h][0]) for h, _ in batch])
         except TranslatorError as e:
             done.stopped = str(e)
             break
@@ -83,11 +88,18 @@ def check_all(layout, strict=False):
             why = checks.check(key, english[key], entry['t'], language, glossary)
             if why:
                 problems.append('%s: the machine text for %s: %s' % (code, key, '; '.join(why)))
+        typed = unclaimed(layout, language, english)
+        for key, text in sorted(typed.items()):
+            why = checks.check(key, english[key], text, language, glossary)
+            if why:
+                problems.append('%s: %s.json, %s: %s' % (code, code, key, '; '.join(why)))
+        if typed:
+            (problems if strict else warnings).append(advice(code, len(typed)))
         for shipped in language.codes:
             have = read_json(layout.out(shipped), {})
             for key in sorted(k for k in have if k not in english):
                 problems.append('%s: %s.json has %s, which the English does not' % (code, shipped, key))
-            if have != (r.out if r.out else {}):
+            if have != (r.out if r.out else {}) and not typed:
                 (problems if strict else warnings).append(
                     '%s: %s.json is out of date with its sources: run python tools/translate.py --build' % (code, shipped))
         gate = problems if strict else warnings
@@ -123,6 +135,15 @@ def export_sheet(layout, code):
     return '\n'.join(rows) + '\n'
 
 
+def make_translator(engine):
+    from .llm import LlmTranslator
+    from .translators import AzureTranslator, FakeTranslator
+    makers = {'llm': LlmTranslator, 'azure': AzureTranslator, 'fake': FakeTranslator}
+    if engine not in makers:
+        raise TranslatorError('unknown translator %r: use one of %s' % (engine, ', '.join(makers)))
+    return makers[engine]()
+
+
 def run(args, layout=None, translator=None, out=sys.stdout):
     """args: the parsed command line (see tools/translate.py). Returns the exit code."""
     layout = layout or Layout()
@@ -151,7 +172,21 @@ def run(args, layout=None, translator=None, out=sys.stdout):
     if unknown:
         print('Unknown language(s): %s. Known: %s' % (', '.join(unknown), ', '.join(languages)), file=out)
         return 2
+    if args.adopt:
+        args.build = True       # adopting rebuilds the files with the lines in, and never asks a translator for anything
+        for c in wanted:
+            added, conflicts = adopt(layout, languages[c], english)
+            if added:
+                print('%s: kept %d line(s) from %s.json as your own in translations/%s/human.json' % (c, len(added), c, c), file=out)
+            if conflicts:
+                print('%s: %d line(s) differ from human.json, which was kept: %s' % (c, len(conflicts), _few(conflicts)), file=out)
     selected = [languages[c] for c in wanted if args.build or languages[c].machine]
+    held = [(l, unclaimed(layout, l, english)) for l in selected]
+    held = [(l, lines) for l, lines in held if lines]
+    if held and not args.adopt:
+        for language, lines in held:
+            print(advice(language.code, len(lines)), file=out)
+        return 4
     for c in wanted:
         if args.lang and not args.build and not languages[c].machine:
             print('%s is made by people only: nothing to translate (use --build to rebuild its file).' % c, file=out)
@@ -178,9 +213,8 @@ def run(args, layout=None, translator=None, out=sys.stdout):
     exit_code = 0
     if not args.build and any(p.todo for p in plans.values()):
         if translator is None:
-            from .translators import AzureTranslator, FakeTranslator
             try:
-                translator = FakeTranslator() if args.fake else AzureTranslator()
+                translator = make_translator('fake' if args.fake else (args.engine or os.environ.get('CE_TRANSLATOR') or 'llm'))
             except TranslatorError as e:
                 print(str(e), file=out)
                 return 2

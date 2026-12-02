@@ -1,0 +1,135 @@
+"""Tests for the free translator (tools/i18n/llm.py), against a fake chat server:
+python -m unittest discover -s tools -p "test_*.py" """
+import io
+import json
+import os
+import unittest
+import urllib.error
+
+from i18n import runner
+from i18n.languages import Glossary, Language
+from i18n.layout import read_json
+from i18n.llm import BadAnswer, LlmTranslator, parse_answer, system_prompt
+from i18n.places import describe
+from i18n.translators import TranslatorError
+
+import test_i18n as base
+
+RU = Language('ru_ru', 'Russian', 'ru', 'cyrillic', machine=True)
+NONE = Glossary()
+
+
+def server(answer, seen=None):
+    """An opener standing in for urllib that answers like an OpenAI-compatible chat server."""
+    def opener(request, timeout):
+        body = json.loads(request.data)
+        if seen is not None:
+            seen.append((request.full_url, dict(request.header_items()), body))
+        text = answer(body) if callable(answer) else answer
+
+        class Reply:
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *exc):
+                return False
+
+            def read(self):
+                return json.dumps({'choices': [{'message': {'content': text}}]}).encode('utf-8')
+        return Reply()
+    return opener
+
+
+class Llm(unittest.TestCase):
+    def test_a_model_name_is_required(self):
+        old = os.environ.pop('CE_LLM_MODEL', None)
+        self.addCleanup(lambda: old is None or os.environ.__setitem__('CE_LLM_MODEL', old))
+        with self.assertRaisesRegex(TranslatorError, 'CE_LLM_MODEL'):
+            LlmTranslator(model='')
+
+    def test_the_request_goes_to_ollama_with_the_context_and_the_glossary(self):
+        seen = []
+        glossary = Glossary(keep=('Create: Engine Engineer',), terms={'flywheel': {'ru_ru': 'маховик'}})
+        t = LlmTranslator(model='m', opener=server('["Маховик"]', seen))
+        self.assertEqual(t.translate(['Flywheel'], RU, glossary, ['the name of a block']), ['Маховик'])
+        url, headers, body = seen[0]
+        self.assertEqual(url, 'http://localhost:11434/v1/chat/completions')
+        self.assertNotIn('Authorization', headers)
+        self.assertEqual(body['model'], 'm')
+        self.assertEqual(body['temperature'], 0)
+        system = body['messages'][0]['content']
+        self.assertIn('Russian', system)
+        self.assertIn('flywheel = маховик', system)
+        self.assertIn('Create: Engine Engineer', system)
+        self.assertEqual(json.loads(body['messages'][1]['content']), [{'where': 'the name of a block', 'text': 'Flywheel'}])
+
+    def test_a_key_is_sent_as_a_bearer_token_only_when_given(self):
+        seen = []
+        LlmTranslator(model='m', key='k', opener=server('["a"]', seen)).translate(['x'], RU, NONE)
+        self.assertEqual(seen[0][1]['Authorization'], 'Bearer k')
+
+    def test_thoughts_and_code_fences_around_the_answer_are_dropped(self):
+        self.assertEqual(parse_answer('<think>hmm [1]</think>\n```json\n["а", "б"]\n```', 2), ['а', 'б'])
+
+    def test_a_wrong_count_or_shape_is_a_bad_answer(self):
+        for bad in ('no list here', '["а"]', '[1, 2]', '{"a": 1}', '[unclosed'):
+            with self.assertRaises(BadAnswer, msg=bad):
+                parse_answer(bad, 2)
+
+    def test_a_batch_the_model_gets_wrong_is_split_until_it_gets_it_right(self):
+        def answer(body):
+            asked = json.loads(body['messages'][1]['content'])
+            return json.dumps(['т:' + a['text'] for a in asked] if len(asked) <= 2 else ['too few'], ensure_ascii=False)
+        t = LlmTranslator(model='m', opener=server(answer))
+        self.assertEqual(t.translate(['a', 'b', 'c', 'd', 'e'], RU, NONE), ['т:a', 'т:b', 'т:c', 'т:d', 'т:e'])
+
+    def test_a_line_it_cannot_do_alone_comes_back_empty_so_the_checks_list_it(self):
+        t = LlmTranslator(model='m', opener=server('garbage'))
+        self.assertEqual(t.translate(['a', 'b'], RU, NONE), ['', ''])
+
+    def test_a_server_that_is_not_running_says_so(self):
+        def opener(request, timeout):
+            raise urllib.error.URLError('refused')
+        with self.assertRaisesRegex(TranslatorError, 'Ollama running'):
+            LlmTranslator(model='m', opener=opener).translate(['a'], RU, NONE)
+
+    def test_a_used_up_free_tier_stops_the_run(self):
+        def opener(request, timeout):
+            raise urllib.error.HTTPError(request.full_url, 429, 'limit', {}, io.BytesIO())
+        with self.assertRaisesRegex(TranslatorError, 'allowance'):
+            LlmTranslator(model='m', opener=opener).translate(['a'], RU, NONE)
+
+    def test_the_prompt_tells_the_model_to_keep_arguments(self):
+        self.assertIn('%1$s', system_prompt(RU, NONE))
+
+    def test_every_kind_of_line_has_a_description(self):
+        self.assertIn('Ponder', describe('create_engines.ponder.x.text_1'))
+        self.assertIn('advancement', describe('advancement.create_engines.x.desc'))
+        self.assertIn('Goggles', describe('create_engines.goggles.dyno'))
+        self.assertEqual(describe('weird.key'), 'text in the game')
+
+    def test_the_engine_is_chosen_by_name(self):
+        with self.assertRaisesRegex(TranslatorError, 'unknown translator'):
+            runner.make_translator('nope')
+        self.assertEqual(runner.make_translator('fake').name, 'fake')
+
+
+class WholeRun(base.Folder):
+    def test_a_whole_run_through_the_harness_with_a_fake_server(self):
+        def answer(body):
+            return json.dumps(['Перевод: ' + a['text'] for a in json.loads(body['messages'][1]['content'])], ensure_ascii=False)
+        self.assertEqual(self.go(LlmTranslator(model='m', opener=server(answer)), lang='ru_ru'), 0, self.out.getvalue())
+        self.assertEqual(read_json(self.layout.out('ru_ru'))[base.SUMP], 'Перевод: Sump')
+        self.assertEqual(len(read_json(self.layout.out('ru_ru'))), len(base.ENGLISH))
+
+    def test_a_model_that_drops_an_argument_gets_that_line_rejected_and_listed(self):
+        def answer(body):
+            return json.dumps(['Момент' if '%' in a['text'] else 'Перевод: ' + a['text']
+                               for a in json.loads(body['messages'][1]['content'])], ensure_ascii=False)
+        self.go(LlmTranslator(model='m', opener=server(answer)), lang='ru_ru')
+        self.assertNotIn(base.TORQUE, read_json(self.layout.out('ru_ru')))
+        self.assertIn('arguments differ', self.out.getvalue())
+
+
+if __name__ == '__main__':
+    unittest.main()

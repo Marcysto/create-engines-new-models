@@ -1,10 +1,10 @@
 {
-  "ar_sa": {"azure": "ar", "script": "arabic", "machine": false},
-  "es_es": {"azure": "es", "script": "latin", "copies": ["es_mx", "es_ar"], "machine": false},
-  "fr_fr": {"azure": "fr", "script": "latin", "machine": false},
-  "hi_in": {"azure": "hi", "script": "devanagari", "machine": false},
-  "pt_br": {"azure": "pt", "script": "latin", "machine": false},
-  "ru_ru": {"azure": "ru", "script": "cyrillic", "machine": true},
-  "tr_tr": {"azure": "tr", "script": "latin", "machine": false},
-  "zh_cn": {"azure": "zh-Hans", "script": "han", "machine": true}
+  "ar_sa": {"name": "Arabic", "azure": "ar", "script": "arabic", "machine": false},
+  "es_es": {"name": "Spanish (Spain)", "azure": "es", "script": "latin", "copies": ["es_mx", "es_ar"], "machine": false},
+  "fr_fr": {"name": "French", "azure": "fr", "script": "latin", "machine": false},
+  "hi_in": {"name": "Hindi", "azure": "hi", "script": "devanagari", "machine": false},
+  "pt_br": {"name": "Brazilian Portuguese", "azure": "pt", "script": "latin", "machine": false},
+  "ru_ru": {"name": "Russian", "azure": "ru", "script": "cyrillic", "machine": true},
+  "tr_tr": {"name": "Turkish", "azure": "tr", "script": "latin", "machine": false},
+  "zh_cn": {"name": "Simplified Chinese", "azure": "zh-Hans", "script": "han", "machine": true}
 }
