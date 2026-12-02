@@ -261,6 +261,11 @@ that changes how an existing engine behaves says so in its changelog. More on
 
 ## Changelog for 2.7.0
 
+- Change (existing builds are affected, looks only), **each fuel has a fluid sprite of its own**: gasoline, diesel, kerosene, methanol, ethanol and plant oil
+  no longer share two greyscale sprites tinted in different colours. Gasoline ripples fast with flaring glints, diesel runs in slow bands with a
+  sheen across it, kerosene in long smooth waves, methanol in rising wisps, ethanol in a slow web of light, and plant oil is thick with
+  impurities drifting in it. Tanks, buckets and flowing fluid show them; colours, IDs and every number are unchanged. Engine oil, glycerin,
+  used oil, sugar mash, coolant and nitre solution keep the shared sprites.
 - Change (existing builds are affected, creative tab only), **the creative tab is grouped by use**: engine blocks (crank, cylinders,
   heads, cams, flywheels), parts fitted into them (pistons, rods, rotors, gaskets, plugs, injectors), casings, intake and forced
   induction, exhaust and engine brakes, cooling and oil, control and instruments, batteries, fuel (containers, refinery, buckets),
@@ -323,8 +328,12 @@ that changes how an existing engine behaves says so in its changelog. More on
   Nitrous Vaporiser set in an intake run and switch it on with redstone: every cylinder on that intake draws a denser, colder
   charge (about 30% more power on the dyno), a high compression engine may pre-ignite sooner, and the liquid is used 2 mB for
   each firing, so a V8 at 128 RPM uses about 17 mB a second and a full vaporiser (1000 mB) lasts about a minute. It opens with a
-  hiss of cold gas and shuts with a click. The liquid frosts the tanks and pipes that hold it. The Vaporiser and the Condenser have
-  crafting recipes. Nothing else changes: an engine with no vaporiser runs as before. The chain's figures were approved by the
+  hiss of cold gas, keeps hissing while the engine draws on it, and shuts with a click; its cold vapour sinks and spreads
+  like dry ice. The liquid frosts the tanks and pipes that hold it. Poured out in the open (a bucket or a
+  dispenser) it boils off at once, as water does in the Nether but in a bigger cloud of white vapour, so keep it in tanks and pipes.
+  The Vaporiser and the Condenser have
+  crafting recipes, and two Ponder pages (Nitrous Vaporiser, Making Nitrous Oxide) explain it. Nothing else changes: an engine with
+  no vaporiser runs as before. The chain's figures were approved by the
   author on 2026-12-02; the gas's own (12% more charge, 5% colder, 2 mB a firing) are proposals not yet approved, and none of it
   has been tuned in play.
 
