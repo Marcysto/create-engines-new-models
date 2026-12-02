@@ -52,6 +52,8 @@ public final class ColdFrost {
 	/** How far from the player, in chunks, tanks and pipes are looked for. */
 	private static final int SCAN_CHUNKS = 5;
 	private static final int SCAN_EVERY = 20;
+	/** How opaque the main frost layer is at full build-up; the twinkle layer sits on top of it. */
+	private static final float BASE_OPACITY = 0.6f;
 	private static final ResourceLocation TEXTURE = CreateEngines.asResource("textures/block/frost.png");
 
 	/** A cold block found by a scan. A tank carries its size and fill ({@code width} above 0) so the fill can ease between scans. */
@@ -200,7 +202,7 @@ public final class ColdFrost {
 			float glint = FrostLevel.glint(now, phase);
 			for (FrostShape.Box box : boxes)
 				if (box.y1() - box.y0() > 2 * FrostShape.LIFT + 0.01) {
-					draw(pose.last(), out, box, ox, oy, oz, rime.level, span, 1f, 1f, 0f, 0f, light);
+					draw(pose.last(), out, box, ox, oy, oz, rime.level, span, BASE_OPACITY, 1f, 0f, 0f, light);
 					// A second, finer layer drifts slowly over the first and twinkles, so the rime looks alive
 					draw(pose.last(), out, box, ox, oy, oz, rime.level, span, 0.3f * glint, 0.5f, now * 0.0035f + phase,
 						now * -0.002f, light);
