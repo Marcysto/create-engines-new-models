@@ -1,0 +1,206 @@
+"""The harness itself: find what each language lacks, translate it, check it, write the files. Nothing here is in the Gradle build."""
+import sys
+
+from . import checks
+from .languages import load_glossary, load_languages
+from .layout import Layout, read_english, read_json, write_json
+from .resolve import State, resolve
+from .translators import Ledger, TranslatorError, batches
+
+
+class Outcome:
+    def __init__(self):
+        self.translated = 0
+        self.failed = {}          # key -> problems
+        self.chars = 0
+        self.stopped = ''         # why a run ended early, or ''
+
+
+def load_state(layout, code):
+    return State.load(read_json(layout.state(code), {}))
+
+
+def plan(layout, language, english, glossary, force=(), retry=False):
+    human = read_json(layout.human(language.code), {})
+    return resolve(english, human, load_state(layout, language.code), language, glossary, force, retry)
+
+
+def save_state(layout, language, resolved):
+    write_json(layout.state(language.code), resolved.state.dump())
+
+
+def write_outputs(layout, language, resolved):
+    """The shipped files: one per code, nothing at all when there is nothing to say."""
+    for code in language.codes:
+        path = layout.out(code)
+        if resolved.out:
+            write_json(path, resolved.out)
+        elif path.exists():
+            path.unlink()
+
+
+def translate_language(layout, language, english, glossary, translator, resolved, ledger):
+    """Send what is missing, a batch at a time. The state is saved after every batch, so an interrupted run keeps its work."""
+    done = Outcome()
+    for batch in batches(list(resolved.todo.items())):
+        chars = sum(len(text) for _, text in batch)
+        if translator.counts and chars > ledger.left:
+            done.stopped = 'the month\'s allowance (%d of %d characters) would run out' % (ledger.used, ledger.limit)
+            break
+        try:
+            results = translator.translate([text for _, text in batch], language, glossary)
+        except TranslatorError as e:
+            done.stopped = str(e)
+            break
+        if translator.counts:
+            ledger.add(chars)
+        done.chars += chars
+        for (h, text), result in zip(batch, results):
+            for key in resolved.todo_keys[h]:
+                problems = checks.check(key, text, result, language, glossary)
+                if problems:
+                    done.failed[key] = problems
+                    resolved.state.rejected[key] = {'h': h, 't': result, 'why': problems}
+                else:
+                    resolved.state.entries[key] = {'h': h, 't': result}
+                    resolved.state.rejected.pop(key, None)
+                    resolved.out[key] = result
+                    done.translated += 1
+        save_state(layout, language, resolved)
+    return done
+
+
+def check_all(layout, strict=False):
+    """(problems, warnings) for every language, from the committed files alone. Offline, so the build and CI can run it."""
+    english = read_english(layout)
+    glossary = load_glossary(layout)
+    problems, warnings = [], []
+    for code, language in load_languages(layout).items():
+        r = plan(layout, language, english, glossary)
+        for key, why in sorted(r.bad_human.items()):
+            problems.append('%s: translations/%s/human.json, %s: %s' % (code, code, key, '; '.join(why)))
+        for key, entry in sorted(r.state.entries.items()):
+            why = checks.check(key, english[key], entry['t'], language, glossary)
+            if why:
+                problems.append('%s: the machine text for %s: %s' % (code, key, '; '.join(why)))
+        for shipped in language.codes:
+            have = read_json(layout.out(shipped), {})
+            for key in sorted(k for k in have if k not in english):
+                problems.append('%s: %s.json has %s, which the English does not' % (code, shipped, key))
+            if have != (r.out if r.out else {}):
+                (problems if strict else warnings).append(
+                    '%s: %s.json is out of date with its sources: run python tools/translate.py --build' % (code, shipped))
+        gate = problems if strict else warnings
+        if r.set_aside:
+            gate.append('%s: %d person-made lines are set aside because the English under them changed: %s'
+                        % (code, len(r.set_aside), _few(r.set_aside)))
+        if r.orphans:
+            gate.append('%s: human.json has keys the English no longer has: %s' % (code, _few(r.orphans)))
+        if r.rejected:
+            gate.append('%s: %d lines failed the checks and show English: %s' % (code, len(r.rejected), _few(r.rejected)))
+        if r.stale:
+            gate.append('%s: %d lines have a translation made from older English: %s' % (code, len(r.stale), _few(r.stale)))
+        if r.missing and language.machine:
+            gate.append('%s: %d lines are not translated yet: %s' % (code, len(r.missing), _few(r.missing)))
+    return problems, warnings
+
+
+def _few(items, n=5):
+    items = list(items)
+    return ', '.join(items[:n]) + (' and %d more' % (len(items) - n) if len(items) > n else '')
+
+
+def export_sheet(layout, code):
+    """Tab separated: key, English, what ships now, and who made it. For translating or fixing in a spreadsheet."""
+    english = read_english(layout)
+    human = read_json(layout.human(code), {})
+    state = load_state(layout, code)
+    shipped = read_json(layout.out(code), {})
+    rows = ['key\tEnglish\ttranslation\tmade by']
+    for key, text in english.items():
+        who = 'person' if human.get(key) == shipped.get(key) and key in human else ('machine' if key in shipped else '')
+        rows.append('\t'.join([key, text.replace('\t', ' '), shipped.get(key, '').replace('\t', ' '), who]))
+    return '\n'.join(rows) + '\n'
+
+
+def run(args, layout=None, translator=None, out=sys.stdout):
+    """args: the parsed command line (see tools/translate.py). Returns the exit code."""
+    layout = layout or Layout()
+    english = read_english(layout)
+    if not english:
+        print('No English found at %s: run ./gradlew runData first.' % layout.english, file=out)
+        return 2
+    languages = load_languages(layout)
+    glossary = load_glossary(layout)
+
+    if args.check:
+        problems, warnings = check_all(layout, args.strict)
+        for w in warnings:
+            print('warning: ' + w, file=out)
+        for p in problems:
+            print('PROBLEM: ' + p, file=out)
+        print('translations: %d problem(s), %d warning(s)' % (len(problems), len(warnings)), file=out)
+        return 1 if problems else 0
+
+    if args.export:
+        out.write(export_sheet(layout, args.export))
+        return 0
+
+    wanted = [c for c in (args.lang.split(',') if args.lang else languages) if c]
+    unknown = [c for c in wanted if c not in languages]
+    if unknown:
+        print('Unknown language(s): %s. Known: %s' % (', '.join(unknown), ', '.join(languages)), file=out)
+        return 2
+    selected = [languages[c] for c in wanted if args.build or languages[c].machine]
+    for c in wanted:
+        if args.lang and not args.build and not languages[c].machine:
+            print('%s is made by people only: nothing to translate (use --build to rebuild its file).' % c, file=out)
+    force = ['*'] if args.full else [p for p in (args.keys or '').split(',') if p]
+
+    plans = {l.code: plan(layout, l, english, glossary, force, args.retry) for l in selected}
+    total = sum(p.chars for p in plans.values() if not args.build)
+    for code, p in plans.items():
+        print('%s: %d to translate (%d characters), %d stale, %d rejected, %d set aside, %d kept'
+              % (code, len(p.todo), 0 if args.build else p.chars, len(p.stale), len(p.rejected), len(p.set_aside), len(p.out)),
+              file=out)
+        for key, why in sorted(p.bad_human.items()):
+            print('  human.json %s: %s' % (key, '; '.join(why)), file=out)
+    if args.dry_run:
+        print('Dry run: nothing sent, nothing written. %d characters would be sent.' % total, file=out)
+        return 0
+
+    if args.full and args.confirm_chars != total:
+        print('A full regeneration sends %d characters (a month allows about %d). It is never a routine step and waits for the '
+              "author's yes. To go ahead run again with --confirm-chars %d." % (total, Ledger(layout.usage_file).limit, total),
+              file=out)
+        return 3
+
+    exit_code = 0
+    if not args.build and any(p.todo for p in plans.values()):
+        if translator is None:
+            from .translators import AzureTranslator, FakeTranslator
+            try:
+                translator = FakeTranslator() if args.fake else AzureTranslator()
+            except TranslatorError as e:
+                print(str(e), file=out)
+                return 2
+        ledger = Ledger(layout.usage_file)
+        for language in selected:
+            p = plans[language.code]
+            if not p.todo:
+                continue
+            done = translate_language(layout, language, english, glossary, translator, p, ledger)
+            print('%s: translated %d, %d failed the checks, %d characters sent'
+                  % (language.code, done.translated, len(done.failed), done.chars), file=out)
+            for key, why in sorted(done.failed.items()):
+                print('  %s: %s' % (key, '; '.join(why)), file=out)
+            if done.stopped:
+                print('Stopped: %s. What was finished is kept; run again to continue.' % done.stopped, file=out)
+                exit_code = 1
+                write_outputs(layout, language, p)
+                break
+    for language in selected:
+        p = plans[language.code]
+        save_state(layout, language, p)
+        write_outputs(layout, language, p)
+    return exit_code

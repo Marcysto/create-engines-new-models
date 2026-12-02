@@ -1,0 +1,53 @@
+"""The language table (translations/languages.json) and the glossary (translations/glossary.json)."""
+from dataclasses import dataclass, field
+from .layout import read_json
+
+# What a translated line of each script must contain some of.
+SCRIPTS = {
+    'latin': None,
+    'han': '\u3400-\u4dbf\u4e00-\u9fff',
+    'cyrillic': '\u0400-\u04ff',
+    'arabic': '\u0600-\u06ff\u0750-\u077f\ufb50-\ufdff\ufe70-\ufeff',
+    'devanagari': '\u0900-\u097f',
+}
+
+
+@dataclass(frozen=True)
+class Language:
+    code: str                 # the file name Minecraft reads: zh_cn
+    azure: str = ''           # the code the translator is asked for
+    script: str = 'latin'
+    copies: tuple = ()        # more codes that get the same file (es_es to es_mx)
+    machine: bool = False     # false: people only; the harness checks the file and never translates
+
+    @property
+    def codes(self):
+        return (self.code,) + tuple(self.copies)
+
+
+@dataclass(frozen=True)
+class Glossary:
+    keep: tuple = ()          # phrases that are never translated (the mod's name)
+    terms: dict = field(default_factory=dict)   # English term -> {code: wanted translation}
+
+    def for_language(self, code):
+        return {term: by[code] for term, by in self.terms.items() if code in by}
+
+
+def load_languages(layout):
+    """Every language in the table, plus any folder under translations/ a contributor made (people only)."""
+    table = read_json(layout.languages_file, {})
+    langs = {}
+    for code, row in table.items():
+        langs[code] = Language(code, row.get('azure', ''), row.get('script', 'latin'),
+                               tuple(row.get('copies', ())), bool(row.get('machine', False)))
+    if layout.translations.exists():
+        for folder in sorted(layout.translations.iterdir()):
+            if folder.is_dir() and folder.name not in langs and (folder / 'human.json').exists():
+                langs[folder.name] = Language(folder.name)
+    return langs
+
+
+def load_glossary(layout):
+    raw = read_json(layout.glossary_file, {})
+    return Glossary(tuple(raw.get('keep', ())), dict(raw.get('terms', {})))

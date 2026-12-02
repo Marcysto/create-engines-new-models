@@ -2514,7 +2514,18 @@ reviewers but the mod's casual players** (the author, 2026-11-29), so every lang
 The translation harness, and nitrous oxide, which the author moved here from 2.6 on 2026-12-01. The working title was
 chosen for the harness alone.
 
-### The translation harness (planned)
+### The translation harness (planned; the tool is built, 2026-12-02)
+
+**Built (2026-12-02):** `tools/translate.py` and `tools/i18n/`, described in [TRANSLATING.md](TRANSLATING.md): finding work by
+the hash of the English (moved lines keep their translation, removed keys pruned), a person's file that always wins and is
+set aside when its English changes, the checks (arguments, `%`, script, glossary, length by place), a per-month character
+ledger that stops before the allowance, a `--full` that only prints its count until `--confirm-chars` repeats it, a fake
+translator, and an Azure adapter. Tests: `tools/test_i18n.py` (58 cases against the fake translator), `TranslationFilesTest`,
+and `LangTemplateTest` extended to the shipped folder; CI runs `translate.py --check`, and the release template and gate carry
+the `--strict` line. **Not built or not run:** the Azure adapter has never met the live service (no key yet), the 100-string
+Azure-against-AI sample below is still to do, the glossary's terms are empty, `languages.json` marks only `zh_cn` and `ru_ru`
+as machine translated (the two pilots; the rest wait for their turn in the baseline order), credits and taking a sheet back
+in are not built, and there are no translations yet.
 
 The author asked for a harness that translates all new and changed text automatically once the baseline exists. It goes in
 2.7, not 3.0: it only adds a tool, and until it exists every English change leaves players reading English in that spot.
