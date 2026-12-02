@@ -277,11 +277,39 @@ public final class ExhaustCasingScenes {
 			.showText(120)
 			.attachKeyFrame()
 			.colored(PonderPalette.GREEN)
-			.text("Engine Casing is plain riveted plate for building a cowl round an engine. It does nothing to how the engine runs, and it can be used on shafts, cogwheels, cylinders and pipes too. Casing beside casing joins into one plate, so clad it however you like.")
+			.text("Engine Casing is plate for building a cowl round an engine. It changes nothing about how the engine runs. Casing beside casing joins into one plate, so clad it however you like.")
 			.pointAt(util.vector()
 				.topOf(1, 2, 3))
 			.placeNearTarget();
 		scene.idle(130);
+
+		scene.overlay()
+			.showText(110)
+			.colored(PonderPalette.GREEN)
+			.text("Use it on a crankshaft, camshaft, cylinder or pipe, or on one of Create's shafts and cogwheels, to clad that part where it stands. A Wrench takes it off again.")
+			.pointAt(util.vector()
+				.topOf(2, 4, 3))
+			.placeNearTarget();
+		scene.idle(120);
+
+		scene.overlay()
+			.showText(120)
+			.attachKeyFrame()
+			.colored(PonderPalette.BLUE)
+			.text("Craft it with an iron nugget for Riveted plate, iron bars for Louvred, or a glass pane for Window. A crank or camshaft clad in Window casing shows the part turning inside.")
+			.pointAt(util.vector()
+				.topOf(1, 2, 3))
+			.placeNearTarget();
+		scene.idle(130);
+
+		scene.overlay()
+			.showText(90)
+			.colored(PonderPalette.BLUE)
+			.text("Any dye tints casing or a clad part, and a Water Bucket washes it back to bare steel.")
+			.pointAt(util.vector()
+				.topOf(1, 2, 3))
+			.placeNearTarget();
+		scene.idle(100);
 
 		scene.overlay()
 			.showText(130)

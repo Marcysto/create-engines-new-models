@@ -55,8 +55,9 @@ class PonderCoverageTest {
 	void everyPartPageSaysWhatIsNewInTwoPointZero() throws IOException {
 		Map<String, String> lang = lang();
 		List<String> missing = new ArrayList<>();
-		// Battery depth: banks, the lamps, the comparator, cold, and the starter's draw
-		says(lang, "spark", missing, "one bank", "lamps", "Comparator", "Cold costs charge", "draws on the batteries");
+		// Battery depth: banks, the lamps and the comparator (on the battery's own page since 2.7), cold, and the starter's draw
+		says(lang, "battery_sizes", missing, "one bank", "lamps", "Comparator");
+		says(lang, "spark", missing, "Cold costs charge", "draws on the batteries");
 		// Alternator readout and several on one engine
 		says(lang, "spark", missing, "what share of the engine's rating", "fit several");
 		// The starter: a hand crank on its own shaft engages it with no signal
@@ -71,6 +72,70 @@ class PonderCoverageTest {
 		says(lang, "black_box", missing, "Replay dial");
 		says(lang, "engine_readouts", missing, "Engine Fault", "Transmission Gear", "Battery Charge");
 		assertTrue(missing.isEmpty(), "Ponder pages that no longer say what is new: " + missing);
+	}
+
+	/**
+	 * Each page covers what its item does. These were missing from the pages until 2.7, though the items did them: the alternator's
+	 * rate panel, a battery bank's FE and Threshold Switch, the Timing Tool's tune mode, the Bank Builder's blueprint build, the
+	 * Dynamometer's comparison with the last run, the readouts it left out, casing styles and dye, soot's uses, pouring a Jerry Can,
+	 * the throw, rod and rotor choices, the Creative Service Kit and a cold engine's preheat.
+	 */
+	@Test
+	void everyPageCoversWhatItsItemDoes() throws IOException {
+		Map<String, String> lang = lang();
+		List<String> missing = new ArrayList<>();
+		says(lang, "spark", missing, "25, 50, 75 or 100%");
+		says(lang, "battery_sizes", missing, "FE to other mods", "Threshold Switch");
+		says(lang, "timing_tool", missing, "Set to tune");
+		says(lang, "bank_builder", missing, "recorded Blueprint");
+		says(lang, "dyno", missing, "against the last one");
+		says(lang, "engine_readouts", missing, "Engine Horsepower", "Smoothness", "Wear", "Against a battery");
+		says(lang, "engine_casing", missing, "Riveted", "Louvred", "Window", "dye", "Wrench");
+		says(lang, "soot_trap", missing, "black dye", "coal", "gunpowder");
+		says(lang, "jerry_can", missing, "pour");
+		says(lang, "crankshaft", missing, "Light Crank Throw", "Heavy Crank Throw");
+		says(lang, "cylinder", missing, "Light Connecting Rod");
+		says(lang, "compression", missing, "Lightweight Rotor", "Precision Rotor", "Forged Piston");
+		says(lang, "wear_and_tear", missing, "Creative Service Kit");
+		says(lang, "heat_exchanger", missing, "warms a cold engine");
+		says(lang, "radiator", missing, "140°C", "°C");
+		assertTrue(missing.isEmpty(), "Ponder pages that no longer cover what their item does: " + missing);
+	}
+
+	/** The amount a recipe in the shipped data makes, in mB. */
+	private static int makes(String recipe) throws IOException {
+		var json = com.google.gson.JsonParser.parseString(Files.readString(
+			Path.of("src/main/resources/data/create_engines/recipe/" + recipe + ".json"), StandardCharsets.UTF_8))
+			.getAsJsonObject();
+		return json.getAsJsonArray("results")
+			.get(0)
+			.getAsJsonObject()
+			.get("amount")
+			.getAsInt();
+	}
+
+	/**
+	 * The basin page quotes recipe yields, and they once drifted: it said superheated ethanol took a sugar and gave 100 mB, after
+	 * the sugar had moved to the heated recipe and the yields changed, and it had the used-oil recycling backwards. The figures
+	 * it gives are read here from the recipe files themselves.
+	 */
+	@Test
+	void theBasinPageQuotesTheRecipes() throws IOException {
+		Map<String, String> lang = lang();
+		List<String> missing = new ArrayList<>();
+		says(lang, "fuels", missing, makes("compacting/plant_oil") + " mB of Plant Oil", makes("compacting/sugar_mash_cane") + " mB of Sugar Mash",
+			makes("mixing/ethanol") + " mB of Ethanol", "gives " + makes("mixing/ethanol_superheated") + " mB",
+			makes("mixing/methanol") + " mB to the log", makes("mixing/engine_oil_recycled") + " mB of Engine Oil",
+			"charcoal alone " + makes("mixing/engine_oil_recycled_superheated") + " mB", "Leave the sugar out");
+		assertTrue(missing.isEmpty(), "The basin page no longer quotes the recipes as they are: " + missing);
+	}
+
+	/** Biodiesel is not made in this mod (the basin's biodiesel recipe makes diesel); it comes from other mods. */
+	@Test
+	void theFuelPageSaysWhereBiodieselComesFrom() throws IOException {
+		List<String> missing = new ArrayList<>();
+		says(lang(), "choosing_a_fuel", missing, "Biodiesel (33), from other mods");
+		assertTrue(missing.isEmpty(), "Choosing a Fuel no longer says biodiesel comes from other mods");
 	}
 
 	/** The Heavy Starter has its own page, and it carries the strength share, the cold choke and the shared-crank rule. */

@@ -173,18 +173,35 @@ public final class InductionScenes {
 			.modifyBlockEntityNBT(turbo, TurbochargerBlockEntity.class,
 				nbt -> nbt.put("Status", new TurboStatus(0.1f, 0.02f, 1f, 1.01f, true, true).write()));
 		scene.overlay()
+			.showText(90)
+			.text("A redstone signal on the turbocharger opens the wastegate fully and dumps the boost, like a blow-off valve. Lifting off the throttle with boost in the pipe does the same.")
+			.pointAt(util.vector()
+				.blockSurface(turboPos, Direction.DOWN))
+			.placeNearTarget();
+		scene.idle(100);
+
+		scene.overlay()
 			.showText(150)
-			.text("A redstone signal on the turbocharger opens the wastegate fully and dumps the boost, like a blow-off valve. Lifting off the throttle with boost in the pipe does the same. The vented air leaves in a burst and then a thinning jet, longer the more boost there was, and the wastegate gives a small grey puff off the turbine end.")
+			.text("The vented air leaves in a burst and then a thinning jet, longer the more boost there was, and the wastegate gives a small grey puff off the turbine end.")
 			.pointAt(util.vector()
 				.blockSurface(turboPos, Direction.DOWN))
 			.placeNearTarget();
 		scene.idle(160);
 
 		scene.overlay()
-			.showText(150)
+			.showText(110)
 			.attachKeyFrame()
 			.colored(PonderPalette.GREEN)
-			.text("Pick a Turbocharger for an engine that runs hard and steady. Its boost is free: nothing loads a shaft, it grows with the engine's own exhaust, and it is strongest in the middle of the rev range. It pays in lag, in back-pressure, and in the fuel it needs to keep spinning.")
+			.text("Pick a Turbocharger for an engine that runs hard and steady. Its boost is free: nothing loads a shaft, it grows with the engine's own exhaust, and it is strongest in the middle of the rev range.")
+			.pointAt(util.vector()
+				.blockSurface(turboPos, Direction.NORTH))
+			.placeNearTarget();
+		scene.idle(120);
+
+		scene.overlay()
+			.showText(150)
+			.colored(PonderPalette.GREEN)
+			.text("It pays in lag, in back-pressure, and in the fuel it needs to keep spinning.")
 			.pointAt(util.vector()
 				.blockSurface(turboPos, Direction.NORTH))
 			.placeNearTarget();
@@ -333,29 +350,65 @@ public final class InductionScenes {
 		scene.idle(130);
 
 		scene.overlay()
-			.showText(130)
+			.showText(90)
 			.attachKeyFrame()
 			.colored(PonderPalette.BLUE)
-			.text("Stages in series compound. When all the air has to pass through two compressors in turn, their pressures multiply, and each turbine in the exhaust adds its back-pressure. Stages side by side, with a branch the air can take round either, share the flow: the cylinders get their average pressure, and the smaller wheels spool sooner.")
+			.text("Stages in series compound. When all the air has to pass through two compressors in turn, their pressures multiply, and each turbine in the exhaust adds its back-pressure.")
+			.pointAt(util.vector()
+				.topOf(blowerPos))
+			.placeNearTarget();
+		scene.idle(100);
+
+		scene.overlay()
+			.showText(130)
+			.colored(PonderPalette.BLUE)
+			.text("Stages side by side, with a branch the air can take round either, share the flow: the cylinders get their average pressure, and the smaller wheels spool sooner.")
 			.pointAt(util.vector()
 				.topOf(blowerPos))
 			.placeNearTarget();
 		scene.idle(140);
 
 		scene.overlay()
-			.showText(160)
+			.showText(100)
 			.attachKeyFrame()
 			.colored(PonderPalette.GREEN)
-			.text("Pick a Supercharger when the engine cannot wait for exhaust: a cold start, an engine that stalls under load, one held at low speed by a governor or throttle, or a load that swings. Its boost needs no fuel and adds no back-pressure, and it keeps its power at high revs and high boost, where a turbine chokes the exhaust.")
+			.text("Pick a Supercharger when the engine cannot wait for exhaust: a cold start, an engine that stalls under load, one held at low speed by a governor or throttle, or a load that swings.")
+			.pointAt(util.vector()
+				.blockSurface(blowerPos, Direction.EAST))
+			.placeNearTarget();
+		scene.idle(110);
+
+		scene.overlay()
+			.showText(160)
+			.colored(PonderPalette.GREEN)
+			.text("Its boost needs no fuel and adds no back-pressure, and it keeps its power at high revs and high boost, where a turbine chokes the exhaust.")
 			.pointAt(util.vector()
 				.blockSurface(blowerPos, Direction.EAST))
 			.placeNearTarget();
 		scene.idle(170);
 
 		scene.overlay()
+			.showText(80)
+			.colored(PonderPalette.RED)
+			.text("It pays in stress on the shaft that turns it, and it makes only as much boost as that shaft's speed allows, so gear the shaft up for a bigger engine.")
+			.pointAt(util.vector()
+				.blockSurface(blowerPos, Direction.EAST))
+			.placeNearTarget();
+		scene.idle(90);
+
+		scene.overlay()
+			.showText(70)
+			.colored(PonderPalette.RED)
+			.text("Its goggles show how hard it is working as a share of its boost limit, the same way a Turbocharger's do.")
+			.pointAt(util.vector()
+				.blockSurface(blowerPos, Direction.EAST))
+			.placeNearTarget();
+		scene.idle(80);
+
+		scene.overlay()
 			.showText(190)
 			.colored(PonderPalette.RED)
-			.text("It pays in stress on the shaft that turns it, and it makes only as much boost as that shaft's speed allows, so gear the shaft up for a bigger engine. Its goggles show how hard it is working as a share of its boost limit, the same way a Turbocharger's do. Net of that stress it makes about what a Turbocharger does at the same limit, and a Variable-Drive Supercharger about what a Variable-Geometry Turbocharger does: choose by how the engine is used, not by which is better.")
+			.text("Net of that stress it makes about what a Turbocharger does at the same limit, and a Variable-Drive Supercharger about what a Variable-Geometry Turbocharger does: choose by how the engine is used, not by which is better.")
 			.pointAt(util.vector()
 				.blockSurface(blowerPos, Direction.EAST))
 			.placeNearTarget();
@@ -365,7 +418,7 @@ public final class InductionScenes {
 
 	public static void radiator(SceneBuilder builder, SceneBuildingUtil util) {
 		CreateSceneBuilder scene = new CreateSceneBuilder(builder);
-		scene.title("radiator", "A Radiator");
+		scene.title("radiator", "Engine Temperature and the Radiator");
 		scene.configureBasePlate(0, 0, 6);
 		scene.world()
 			.showSection(util.select()
@@ -390,6 +443,33 @@ public final class InductionScenes {
 		scene.world()
 			.setKineticSpeed(crank, 128);
 		scene.idle(15);
+		scene.overlay()
+			.showText(110)
+			.attachKeyFrame()
+			.text("An engine warms as it runs, and goggles read its block in °C. A cold one drags and burns weakly until it warms through, and the white cloud it makes then is only steam.")
+			.pointAt(util.vector()
+				.topOf(2, 3, 3))
+			.placeNearTarget();
+		scene.idle(120);
+
+		scene.overlay()
+			.showText(120)
+			.colored(PonderPalette.RED)
+			.text("Too hot and it overheats: from 140°C each burn loses part of its heat, up to a quarter of the power at 165°C. It comes back as the engine cools. With the wear mode off, nothing breaks.")
+			.pointAt(util.vector()
+				.topOf(2, 3, 3))
+			.placeNearTarget();
+		scene.idle(130);
+
+		scene.overlay()
+			.showText(110)
+			.colored(PonderPalette.BLUE)
+			.text("A cooler engine breathes better. Water or Engine Coolant in an Oil Sump carries heat away and is spent doing it; a Radiator keeps its coolant.")
+			.pointAt(util.vector()
+				.topOf(2, 3, 3))
+			.placeNearTarget();
+		scene.idle(120);
+
 		scene.world()
 			.showSection(util.select()
 				.position(radiatorPos), Direction.SOUTH);
@@ -447,6 +527,15 @@ public final class InductionScenes {
 					.at(3, 2, 2), Direction.NORTH))
 			.placeNearTarget();
 		scene.idle(130);
+
+		scene.overlay()
+			.showText(100)
+			.colored(PonderPalette.GREEN)
+			.text("To start an engine warm, set a Blaze Burner beside an Exhaust Heat Exchanger in its exhaust: it warms the block before the engine fires.")
+			.pointAt(util.vector()
+				.topOf(2, 3, 3))
+			.placeNearTarget();
+		scene.idle(110);
 		scene.markAsFinished();
 	}
 
@@ -537,7 +626,7 @@ public final class InductionScenes {
 
 		scene.overlay()
 			.showText(100)
-			.text("It costs fuel in proportion to its level, and does nothing on the throttle. Set it from the value box beside the boost limit.")
+			.text("It costs fuel in proportion to its level, and does nothing on the throttle. Set it on the value panel beside the boost limit.")
 			.pointAt(util.vector()
 				.blockSurface(turboPos, Direction.NORTH))
 			.placeNearTarget();
@@ -546,7 +635,7 @@ public final class InductionScenes {
 		scene.overlay()
 			.showText(130)
 			.colored(PonderPalette.BLUE)
-			.text("The Variable-Drive Supercharger is the blower's version of this upgrade, from a Precision Mechanism too: it overspeeds its rotors while the shaft is slow, so it boosts sooner, takes less power to turn and runs cooler.")
+			.text("A Variable-Geometry Turbocharger is made from a Turbocharger and a Precision Mechanism. The blower's version of this upgrade is the Variable-Drive Supercharger: see Superchargers, Intercoolers and Stacked Boost.")
 			.pointAt(util.vector()
 				.blockSurface(turboPos, Direction.NORTH))
 			.placeNearTarget();
@@ -633,7 +722,7 @@ public final class InductionScenes {
 			.showText(120)
 			.attachKeyFrame()
 			.colored(PonderPalette.GREEN)
-			.text("From about two cylinders running at speed it counts as heated: enough for the diesel, ethanol and biodiesel recipes.")
+			.text("From about two cylinders running at speed it counts as heated: enough for every heated recipe on Making Fuel in a Basin.")
 			.pointAt(util.vector()
 				.topOf(exchanger))
 			.placeNearTarget();
@@ -646,7 +735,7 @@ public final class InductionScenes {
 			.showText(120)
 			.attachKeyFrame()
 			.colored(PonderPalette.RED)
-			.text("From about seven it counts as superheated, like a blaze burner fed blaze cake: enough to distil Ethanol twice as far and to recycle Used Oil into more Engine Oil.")
+			.text("From about seven it counts as superheated, like a blaze burner fed blaze cake: enough for twice the Ethanol, for Methanol, and to recycle Used Oil into more Engine Oil.")
 			.pointAt(util.vector()
 				.topOf(exchanger))
 			.placeNearTarget();
@@ -655,7 +744,7 @@ public final class InductionScenes {
 		scene.overlay()
 			.showText(140)
 			.colored(PonderPalette.BLUE)
-			.text("It warms and cools over about a second and costs the engine nothing. Its heat also comes out as a redstone signal, and goggles read it in HU, heat units, per second. The server config can switch heat recovery off.")
+			.text("It warms and cools over about a second and costs the engine nothing. Its heat also comes out as a redstone signal, and goggles read it in HU, heat units, per second.")
 			.pointAt(util.vector()
 				.topOf(exchanger))
 			.placeNearTarget();
@@ -694,6 +783,15 @@ public final class InductionScenes {
 				.topOf(2, 4, 4))
 			.placeNearTarget();
 		scene.idle(160);
+
+		scene.overlay()
+			.showText(110)
+			.colored(PonderPalette.BLUE)
+			.text("Heat works the other way too: a Blaze Burner set beside an exchanger warms a cold engine's block before it is started, so it catches easily.")
+			.pointAt(util.vector()
+				.topOf(exchanger))
+			.placeNearTarget();
+		scene.idle(120);
 		scene.markAsFinished();
 	}
 }

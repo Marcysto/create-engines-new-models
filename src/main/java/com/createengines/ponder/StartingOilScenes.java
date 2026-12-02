@@ -113,12 +113,12 @@ public final class StartingOilScenes {
 		scene.idle(100);
 
 		scene.overlay()
-			.showText(90)
-			.text("Engine Oil is made by heating Plant Oil with a Slime Ball in a Mechanical Mixer over a Blaze Burner.")
+			.showText(110)
+			.text("Engine Oil is Plant Oil mixed in a heated Basin with a Slime Ball, Magma Cream, two Clay Balls, or Glycerin for the most. The Factory Must Grow's lubrication oil and Petrochem's lubricant work too.")
 			.pointAt(util.vector()
 				.blockSurface(tank, Direction.EAST))
 			.placeNearTarget();
-		scene.idle(100);
+		scene.idle(120);
 		scene.markAsFinished();
 	}
 
@@ -171,7 +171,7 @@ public final class StartingOilScenes {
 		scene.overlay()
 			.showText(110)
 			.attachKeyFrame()
-			.text("An Oil Sump set against any crankshaft block or cylinder head is the engine's oil pan. It holds a litre of oil, and the engine draws on it as it turns.")
+			.text("An Oil Sump set against any crankshaft block or cylinder head is the engine's oil pan. It holds 1,000 mB of oil, and the engine draws on it as it turns.")
 			.pointAt(util.vector()
 				.blockSurface(sumpPos, Direction.NORTH))
 			.placeNearTarget();
@@ -220,49 +220,58 @@ public final class StartingOilScenes {
 			.showText(140)
 			.attachKeyFrame()
 			.colored(PonderPalette.GREEN)
-			.text("Oil goes off with use, and a spent charge drags a little more. Scroll the dial on the sump to set an Oil Exchange: spent oil is pushed out as Used Oil while fresh oil piped in takes its place.")
+			.text("Oil goes off with use, and a spent charge drags a little more. Set an Oil Exchange on the sump's value panel: spent oil is pushed out as Used Oil while fresh oil piped in takes its place.")
 			.pointAt(util.vector()
 				.blockSurface(sumpPos, Direction.NORTH))
 			.placeNearTarget();
 		scene.idle(150);
 
 		scene.overlay()
-			.showText(140)
+			.showText(120)
 			.colored(PonderPalette.RED)
-			.text("Used Oil has to be piped away or the exchange stops. Burn it as a poor fuel, refine it back into oil, coke it into charcoal, or let it go. An Oil Filter, fitted by right-click, slows the ageing and cleans fuel out of the oil.")
+			.text("Used Oil has to be piped away or the exchange stops. Burn it as a poor fuel, cook it back into oil, coke it into charcoal, or let it go: see Making Fuel in a Basin.")
 			.pointAt(util.vector()
 				.blockSurface(sumpPos, Direction.EAST))
 			.placeNearTarget();
-		scene.idle(150);
+		scene.idle(130);
 
 		scene.overlay()
-			.showText(150)
+			.showText(100)
+			.colored(PonderPalette.GREEN)
+			.text("An Oil Filter, right-clicked onto the sump, slows the ageing and cleans fuel out of the oil.")
+			.pointAt(util.vector()
+				.blockSurface(sumpPos, Direction.EAST))
+			.placeNearTarget();
+		scene.idle(110);
+
+		scene.overlay()
+			.showText(120)
 			.attachKeyFrame()
 			.colored(PonderPalette.BLUE)
-			.text("The same sump takes coolant, from any face. Water works; Engine Coolant, made from water and glycerin, works better. It is spent carrying heat away; a Radiator is a loop that keeps its coolant instead. A cool engine breathes better. A cold one drags until it warms up. One with too little cooling overheats and loses power from 140 degrees until it cools. With wear off, nothing breaks.")
+			.text("The same sump takes coolant from any face: water, or Engine Coolant, which works better. It is spent carrying heat away. What heat does to an engine is on Engine Temperature and the Radiator.")
 			.pointAt(util.vector()
 				.blockSurface(sumpPos, Direction.UP))
 			.placeNearTarget();
-		scene.idle(160);
+		scene.idle(130);
 
 		scene.overlay()
-			.showText(150)
+			.showText(120)
 			.colored(PonderPalette.WHITE)
-			.text("It also takes a pilot fuel: pipe diesel into it and a compression engine with no spark plug injects a small pilot shot that lights gasoline or ethanol, a dual-fuel engine.")
+			.text("It also takes a pilot fuel: pipe diesel into it and a compression engine with no spark plug injects a small pilot shot that lights a spark fuel, such as gasoline or ethanol. That is a dual-fuel engine.")
 			.pointAt(util.vector()
 				.blockSurface(sumpPos, Direction.WEST))
 			.placeNearTarget();
-		scene.idle(160);
+		scene.idle(130);
 
 		scene.overlay()
-			.showText(150)
+			.showText(130)
 			.attachKeyFrame()
 			.colored(PonderPalette.GREEN)
-			.text("A comparator against the sump reads one tank: 0 when it is empty, 15 when it is full. Scroll the upper dial to pick Engine Oil, Used Oil, Coolant or Pilot Fuel. Use it to switch a pump or sound an alarm when the oil runs low.")
+			.text("A comparator against the sump reads one tank: 0 when it is empty, 15 when it is full. The upper value panel picks Engine Oil, Used Oil, Coolant or Pilot Fuel. Use it to switch a pump or sound an alarm.")
 			.pointAt(util.vector()
 				.blockSurface(sumpPos, Direction.NORTH))
 			.placeNearTarget();
-		scene.idle(160);
+		scene.idle(140);
 
 		scene.overlay()
 			.showText(110)
@@ -317,12 +326,12 @@ public final class StartingOilScenes {
 				.position(starter), 64);
 		scene.idle(10);
 		scene.overlay()
-			.showText(80)
+			.showText(90)
 			.text("Feed it rotation through its back from any source. It cranks the engine at the speed it is turned. A compression engine, like a diesel, can only be started this way.")
 			.pointAt(util.vector()
 				.topOf(1, 2, 1))
 			.placeNearTarget();
-		scene.idle(90);
+		scene.idle(100);
 
 		scene.world()
 			.showSection(power, Direction.DOWN);
@@ -342,14 +351,23 @@ public final class StartingOilScenes {
 		scene.idle(110);
 
 		scene.overlay()
-			.showText(170)
+			.showText(120)
 			.attachKeyFrame()
 			.colored(PonderPalette.BLUE)
-			.text("A spark engine with a charged Battery touching it needs no input rotation at all: with the starter's shaft still, a redstone signal makes it spend charge to turn the engine over, slowly. A flat bank stops that. A compression engine has no plugs and takes no charge, so it always needs rotation.")
+			.text("A spark engine with a charged Battery touching it needs no input rotation at all: with the starter's shaft still, a redstone signal makes it spend charge to turn the engine over, slowly.")
 			.pointAt(util.vector()
 				.blockSurface(starter, Direction.WEST))
 			.placeNearTarget();
-		scene.idle(180);
+		scene.idle(130);
+
+		scene.overlay()
+			.showText(100)
+			.colored(PonderPalette.BLUE)
+			.text("A flat bank stops that. A compression engine has no plugs and takes no charge, so it always needs rotation.")
+			.pointAt(util.vector()
+				.blockSurface(starter, Direction.WEST))
+			.placeNearTarget();
+		scene.idle(110);
 
 		scene.world()
 			.setKineticSpeed(util.select()
@@ -366,7 +384,7 @@ public final class StartingOilScenes {
 
 		scene.overlay()
 			.showText(130)
-			.text("A Hand Crank on the crankshaft also works for small engines. So does one turning the Starter's own shaft, which engages it with no redstone signal at all, so a flat battery is never a dead end. Bigger engines need stronger starters.")
+			.text("A Hand Crank on the crankshaft also works for small engines. So does one turning the Starter's own shaft, which engages it with no redstone signal at all, so a flat battery is never a dead end. Big engines want a Heavy Starter.")
 			.pointAt(util.vector()
 				.topOf(1, 2, 3))
 			.placeNearTarget();
@@ -458,8 +476,16 @@ public final class StartingOilScenes {
 		scene.idle(130);
 
 		scene.overlay()
+			.showText(70)
+			.text("Like a plain Starter, a one-way clutch lets go once the engine outruns it, and a Hand Crank on its shaft engages it with no signal.")
+			.pointAt(util.vector()
+				.topOf(1, 2, 1))
+			.placeNearTarget();
+		scene.idle(80);
+
+		scene.overlay()
 			.showText(90)
-			.text("Like a plain Starter, a one-way clutch lets go once the engine outruns it, and a Hand Crank on its shaft engages it with no signal. It too can turn a spark engine from its Battery with nothing on its input, but a compression engine always needs rotation.")
+			.text("It too can turn a spark engine from its Battery with nothing on its input, but a compression engine always needs rotation.")
 			.pointAt(util.vector()
 				.topOf(1, 2, 1))
 			.placeNearTarget();

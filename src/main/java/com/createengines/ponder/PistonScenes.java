@@ -32,6 +32,15 @@ public final class PistonScenes {
 		scene.idle(15);
 
 		scene.overlay()
+			.showText(110)
+			.attachKeyFrame()
+			.text("The Engine Piston is the plain one. A Forged Piston, made with a Precision Mechanism, is lighter and drags less, and in the wear mode it lasts far longer. The two below are made from it.")
+			.pointAt(util.vector()
+				.centerOf(2, 2, 2))
+			.placeNearTarget();
+		scene.idle(120);
+
+		scene.overlay()
 			.showControls(util.vector()
 				.topOf(2, 2, 2), Pointing.DOWN, 90)
 			.rightClick()
@@ -64,11 +73,20 @@ public final class PistonScenes {
 		scene.overlay()
 			.showText(100)
 			.attachKeyFrame()
-			.text("Both are made from a Forged Piston and keep its light weight. Rotor Housings take High-Compression and Low-Compression Rotors the same way.")
+			.text("Both keep the Forged Piston's light weight: deploy an iron sheet onto one for high compression, or cut one with a Mechanical Saw for low. Rotors are made the same two ways.")
 			.pointAt(util.vector()
 				.centerOf(2, 2, 2))
 			.placeNearTarget();
 		scene.idle(115);
+
+		scene.overlay()
+			.showText(120)
+			.colored(PonderPalette.BLUE)
+			.text("A Rotor Housing takes High- and Low-Compression Rotors, a Lightweight Rotor that picks up speed sooner, or a Precision Rotor that is lighter with less drag. Each sends more heat to a turbo or Heat Exchanger.")
+			.pointAt(util.vector()
+				.centerOf(2, 2, 2))
+			.placeNearTarget();
+		scene.idle(130);
 
 		scene.overlay()
 			.showControls(util.vector()

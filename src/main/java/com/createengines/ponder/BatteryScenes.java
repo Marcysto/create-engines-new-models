@@ -100,10 +100,28 @@ public final class BatteryScenes {
 		scene.idle(140);
 
 		scene.overlay()
-			.showText(140)
+			.showText(110)
+			.colored(PonderPalette.GREEN)
+			.text("A bank speaks FE to other mods: their generators can charge it and their machines draw on it. A Threshold Switch reads the bank's charge from 0 to 100%%.")
+			.pointAt(util.vector()
+				.topOf(1, 2, 3))
+			.placeNearTarget();
+		scene.idle(120);
+
+		scene.overlay()
+			.showText(70)
 			.attachKeyFrame()
 			.colored(PonderPalette.RED)
-			.text("Use a Wrench on a battery to make it a reserve (sneak with it still picks the battery up). A reserve is kept for the starter and the spark plugs: injector assists, ignition coils and other mods' wires cannot draw on it, and an Alternator tops it up first.")
+			.text("Use a Wrench on a battery to make it a reserve (sneak with it still picks the battery up).")
+			.pointAt(util.vector()
+				.topOf(1, 2, 3))
+			.placeNearTarget();
+		scene.idle(80);
+
+		scene.overlay()
+			.showText(140)
+			.colored(PonderPalette.RED)
+			.text("A reserve is kept for the starter and the spark plugs: injector assists, ignition coils and other mods' machines cannot draw on it, and an Alternator tops it up first.")
 			.pointAt(util.vector()
 				.topOf(1, 2, 3))
 			.placeNearTarget();
@@ -117,6 +135,14 @@ public final class BatteryScenes {
 				.topOf(1, 2, 3))
 			.placeNearTarget();
 		scene.idle(140);
+
+		scene.overlay()
+			.showText(100)
+			.text("With the wear mode on, a battery slowly holds less the more it is drawn on, never below half: see Wear and Tear.")
+			.pointAt(util.vector()
+				.topOf(1, 2, 3))
+			.placeNearTarget();
+		scene.idle(110);
 		scene.markAsFinished();
 	}
 
@@ -183,10 +209,19 @@ public final class BatteryScenes {
 			.modifyBlock(head, s -> s.setValue(CylinderHeadBlock.HAS_COIL, true), false);
 		scene.idle(10);
 		scene.overlay()
-			.showText(150)
+			.showText(70)
 			.attachKeyFrame()
 			.colored(PonderPalette.BLUE)
-			.text("An Ignition Coil sits on the Spark Plug of a head or a Rotor Housing and spends 100 FE more on each spark that has fuel to light. The hotter spark lights a leaner mixture, burns the charge a little faster and burns through soot that would foul a plain plug.")
+			.text("An Ignition Coil sits on the Spark Plug of a head or a Rotor Housing and spends 100 FE more on each spark that has fuel to light.")
+			.pointAt(util.vector()
+				.topOf(head))
+			.placeNearTarget();
+		scene.idle(80);
+
+		scene.overlay()
+			.showText(150)
+			.colored(PonderPalette.BLUE)
+			.text("The hotter spark lights a leaner mixture, burns the charge a little faster and burns through soot that would foul a plain plug.")
 			.pointAt(util.vector()
 				.topOf(head))
 			.placeNearTarget();

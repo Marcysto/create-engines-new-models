@@ -261,6 +261,21 @@ that changes how an existing engine behaves says so in its changelog. More on
 
 ## Changelog for 2.7.0
 
+- Change (Ponder text only), **the Ponder pages are reworked to cover everything their items do, in shorter steps**: every text
+  box now fits in 250 characters and stays up long enough to read (the longest said 474 characters in under ten seconds), and a page
+  that sends you elsewhere names the page ("see Choosing a Fuel"). Added where the page left them out: the alternator's 25 to 100%
+  rate panel; a battery bank's FE for other mods, its Threshold Switch reading and its wear; the Timing Tool's tune mode; the Bank
+  Builder building from a Blueprint, and its layout cycle explained; the Dynamometer comparing a run with the last; the Engine
+  Horsepower, Smoothness and Wear readouts; Light and Heavy Crank Throws; Light and Heavy Connecting Rods; the plain and Forged
+  Piston and every rotor; casing styles, cladding, dye and washing; soot's uses (dyes, coal, gunpowder); pouring a Jerry Can; every
+  refining catalyst; plant oil from sunflowers, cocoa and kelp; Engine Oil from magma cream, clay and other mods' lubricants; the
+  Creative Service Kit; a Blaze Burner preheating a cold engine through a Heat Exchanger; and stopping a rotary with the Exhaust
+  Brake. Fixed where a page was wrong: the basin page's ethanol and used-oil recipes (the sugar and the clay go in the heated
+  recipes, and over superheat they must be left out), biodiesel (it comes from other mods), soot (it is crafted into dye, not
+  ground), the readouts page (Battery Charge reads a battery, not the crankshaft) and the thin-air step (with Sable it follows
+  Sable's air pressure). The Spark page is now about spark plugs, batteries and the alternator, with Fuel Metering left to its
+  own page; the Radiator page is now Engine Temperature and the Radiator, and the Sump and coolant bucket open it too.
+
 - Change (existing builds are affected, display only), **horsepower readouts are recalibrated**: one horsepower is now 350 SU
   where it was 1,140, so every engine reads about 3.3 times the hp it did (goggles, Display Link, Dynamometer, Maker Plate and
   Blueprint). It is scaled to real engines at half a litre a cylinder: a precision twin-turbo diesel V6 (3.0 L) reads about 350 hp
