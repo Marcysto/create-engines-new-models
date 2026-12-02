@@ -24,31 +24,43 @@ def _unit(x):
     return x / np.max(np.abs(x))
 
 
+def _seamless_phase(freq):
+    """The phase of a tone whose frequency varies over the second, scaled so it ends a whole number of cycles on."""
+    phase = 2 * np.pi * np.cumsum(freq) / SR
+    cycles = max(1, round(phase[-1] / (2 * np.pi)))
+    return phase * (2 * np.pi * cycles / phase[-1])
+
+
 def starter_loop():
-    """One second of starter motor that repeats seamlessly: every component is a whole number of cycles long."""
-    rng = np.random.default_rng(31)
+    """One second of a car's starter turning an engine over, that repeats seamlessly. What makes it a car and not a
+    machine is the labour: the motor slows against each compression stroke and speeds up between, eight times a
+    second, so the whine sags in pitch and loudness in a steady 'rrr-rrr-rrr' over a gruff, low growl."""
+    rng = np.random.default_rng(53)
     n = SR
     t = np.arange(n) / SR
 
-    # Armature whine: a few soft harmonics, the upper ones fading fast so it hums more than it buzzes
-    f0 = 148
-    whine = sum(np.sin(2 * np.pi * k * f0 * t + rng.uniform(0, 2 * np.pi)) / k ** 1.6 for k in range(1, 7))
-    # Commutator: twelve segments' worth of fine hum above it, wavering slowly as the brushes ride
-    wander = 1 + 0.12 * np.sin(2 * np.pi * 3 * t)
-    hum = np.sin(2 * np.pi * 12 * f0 * t) * wander
+    # Compression strokes: a sharp load, then a longer free run. 0 = free, 1 = hardest against compression
+    strokes = 8
+    load = (0.5 + 0.5 * np.cos(2 * np.pi * strokes * t)) ** 1.6
+    load = load * (1 + 0.15 * np.sin(2 * np.pi * 3 * t + 0.7))
 
-    # The reduction gears: a low growl at the mesh rate, wider and rounder than the old tooth buzz
-    mesh = 0.55 + 0.45 * np.cos(2 * np.pi * 14 * t)
-    growl = _periodic_noise(rng, n, lambda f: np.where((f > 40) & (f < 420), 1 / np.sqrt(np.maximum(f, 1)), 0))
-    growl = _unit(growl) * mesh
+    # Armature and gear whine, dragged down in pitch under load
+    freq = 230 * (1 - 0.22 * load)
+    phase = _seamless_phase(freq)
+    whine = sum(np.sin(k * phase + rng.uniform(0, 2 * np.pi)) / k ** 1.3 for k in range(1, 6))
+    gear = np.sin(_seamless_phase(freq * 2.75) + 1.3)
+    tone = _unit(whine) + 0.25 * gear
 
-    # The pinion on the ring gear: sparse, uneven rattles, not a steady buzz
-    rattle = _periodic_noise(rng, n, lambda f: np.where((f > 900) & (f < 4200), 1 / np.maximum(f, 1), 0))
-    gate = np.clip(np.sin(2 * np.pi * 7 * t) * np.sin(2 * np.pi * 11 * t + 0.8), 0, None)
-    rattle = _unit(rattle) * gate
+    # The growl of the motor straining: low noise that swells with each stroke, and a heavy 55 Hz body
+    growl = _periodic_noise(rng, n, lambda f: np.where((f > 50) & (f < 600), 1 / np.sqrt(np.maximum(f, 1)), 0))
+    body = np.sin(2 * np.pi * 55 * t) + 0.5 * np.sin(2 * np.pi * 110 * t + 0.6)
 
-    mix = 0.5 * _unit(whine) + 0.08 * hum + 0.42 * growl + 0.2 * rattle
-    return finish(np.tanh(1.2 * mix), 0.8)
+    # Brush and pinion grit, only really there as it labours
+    grit = _periodic_noise(rng, n, lambda f: np.where((f > 1200) & (f < 4500), 1 / np.maximum(f, 1), 0))
+
+    swell = 0.55 + 0.45 * load
+    mix = 0.55 * tone * (1 - 0.35 * load) + 0.5 * _unit(growl) * swell + 0.25 * body * swell + 0.12 * _unit(grit) * load
+    return finish(np.tanh(1.25 * mix), 0.8)
 
 
 def starter_engage(seed=41):
