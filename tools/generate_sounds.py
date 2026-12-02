@@ -24,6 +24,8 @@ Sounds:
   turbo_whistle      a seamless loop of a spooling turbo: a breathy whistle over a little rushing air (boost_sounds.py)
   turbo_blowoff, turbo_blowoff2..3  the blow-off valve dumping boost: a hiss of air that starts to flutter as the
                      compressor surges; three takes, fluttering at their own rates (boost_sounds.py)
+  nitrous_spray, nitrous_cutoff  the Nitrous Vaporiser opening (a solenoid tick and a hard rush of cold gas out of the
+                     tank and down the tube) and shutting (a click and the rush dying away) (nitrous_sounds.py)
   supercharger_whine a seamless loop of a roots blower: the singing tone of its lobes, the growl of its gears and the air
                      it gulps (boost_sounds.py)
   engine_catch, engine_catch2..3  an engine catching on the starter: a cough or two, a stumble, then firings crowding
@@ -59,6 +61,7 @@ import numpy as np
 from scipy import signal
 
 import boost_sounds
+import nitrous_sounds
 import exhaust_pop_sounds
 import failure_sounds
 import sound_levels
@@ -122,6 +125,7 @@ HIGH_QUALITY.update({"exhaust_spit%d" % i: 0.8 for i in range(1, 4)})
 HIGH_QUALITY.update({name: 0.8 for name in start_stall_sounds.SOUNDS})
 HIGH_QUALITY.update({name: 0.8 for name in failure_sounds.SOUNDS})
 HIGH_QUALITY.update({name: 0.8 for name in boost_sounds.SOUNDS if name.startswith("turbo_blowoff")})
+HIGH_QUALITY.update({name: 0.8 for name in nitrous_sounds.SOUNDS})
 
 
 def write_ogg(lib, name, samples):
@@ -345,6 +349,7 @@ SOUNDS = {
     "cylinder_fire3": lambda: bang(37, 1.1, 1.3),
     **starter_sounds.SOUNDS,
     **boost_sounds.SOUNDS,
+    **nitrous_sounds.SOUNDS,
     **start_stall_sounds.SOUNDS,
     **exhaust_pop_sounds.SOUNDS,
     "metal_tick1": lambda: metal_tick(67, 3000),

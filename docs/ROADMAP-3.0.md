@@ -2613,17 +2613,19 @@ signal (`NitrousVaporiserGameTests`). The engine scan lists it on its intake net
 class, kept beside `Intercooler` in `Induction` and applied after the intercoolers. While its vaporiser is switched on and
 holds liquid, every cylinder on its intake network draws a charge `OXYGEN_GAIN` (12%) denser and `CHARGE_COOLING` (5%) colder,
 which is all the sim needs: the injector decides whether the extra air is used (a lean engine cannot), and the pre-ignition
-model already reads intake pressure, so high compression pays for it. The liquid is used only while a cylinder on the
-vaporiser is burning, `DRAW_PER_SECOND` (20 mB) with all of them burning, so a full 1000 mB vaporiser lasts about 50 seconds at
-full burn; the gas stops with the liquid. The dynamometer leaves it out of a rating (nitrous is a burst, not a class) unless
+model already reads intake pressure, so high compression pays for it. The liquid is used per firing,
+`DRAW_PER_FIRING` (2 mB) for each firing of a cylinder on the vaporiser, so a V8 at 128 RPM (8.5 firings a second) uses about 17 mB
+a second and a full 1000 mB vaporiser lasts about a minute; faster engines use it faster. (The first cut charged 20 mB a second
+for each tick a cylinder was burning, but a cylinder burns for only a small part of its cycle, so a V8 used about 1 mB a
+second and a full vaporiser lasted about 15 minutes; the author saw that in game on 2026-12-02.) The gas stops with the liquid. The dynamometer leaves it out of a rating (nitrous is a burst, not a class) unless
 `EngineSimulation.setRatingWithNitrous` asks. No config key, no setting, no change to a cylinder with no vaporiser upstream
-(`compat/behaviour.txt` and `compat/trajectories.txt` untouched). The goggle line on the vaporiser gives how long its liquid
+(`compat/behaviour.txt` and `compat/trajectories.txt` untouched). The goggle line on the vaporiser gives how many firings its liquid
 lasts. **Measured** (`NitrousTest.theDynoTable`, 4 cylinders, gasoline, peak SU): crude 19,906 to 25,844 (+29.8%), low
 compression 18,447 to 24,091 (+30.6%), high compression 21,931 to 28,390 (+29.5%). The first guess (30% and 15%) doubled the
 power, far more than a turbo, so it was cut. High compression gains a little less than low, but the dyno runs a spark engine
 at its usual boost only, so how much pre-ignition costs a high compression engine on top of boost is not measured here. The
 dyno also cannot show a lean engine, because it runs a cylinder at full rack with fuel matched to its air. **The author's
-say is needed on 12%, 5% and 20 mB a second** (point 2 below); they were not asked. GameTests
+say is needed on 12%, 5% and 2 mB a firing** (point 2 below); they were not asked. GameTests
 (`NitrousEngineGameTests`): an engine runs through a vaporiser, the scan lists it, a switched-on one uses liquid and a
 switched-off one keeps it.
 **Still to do:** a way to make the liquid (the distillation chain below: the Compression Condenser, compost cake, nitre and the
@@ -2686,6 +2688,27 @@ boils at about -89°C, so no basin makes it. Nothing is built; names are placeho
 
 **How boiling cold can be shown** (read on 2026-11-30 from Create 6.0.10's classes and `CEFluids`; nothing was run or drawn).
 - **In the liquid itself, with no hooks.** Create's tank, basin, spout and pipe renderers draw a fluid from its still or
+**Proposed figures for the chain (Claude, 2026-12-02; the author has not approved any of them).** Set against what the vaporiser
+uses: 2 mB a firing, so a V8 at 128 RPM burns about 17 mB a second and a 1000 mB bucket buys about a minute of about 30% more
+power (`NitrousTest`). Against the refinery's own recipes: methanol gives 264 mB for 1000 mB of water at superheated, speed 0.5,
+and a log for every 250 mB; diesel gives 1100 mB at heated, speed 1.0.
+- **Compost cake:** 2 soot, 1 bone meal and 1 rotten flesh in a mixing basin make 2 cakes. Soot is the reason it is an
+  engine-owner's chain: it comes off engines that run rich.
+- **Nitre:** fan washing a cake leaves 2 nitre (the item), and a 25% chance of a third. So one cake is 2 to 3 nitre.
+- **Nitre solution:** 4 nitre and 1000 mB of water in a basin make 1000 mB of solution. No heat here.
+- **Refinery:** solution in, `heated`, speed 0.5 (as slow as methanol), no catalyst item (the nitre is the cost). It drives off
+  1000 mB of gas for each 1000 mB of solution.
+- **Compression Condenser:** turns that gas into 250 mB of liquid nitrous oxide, at 4 stress units per RPM (256 SU at 64 RPM)
+  while it works, which is a few cylinders' worth and lies under the brakes' cap (stress capped at spare capacity). It stops
+  with its inlet empty.
+- **What a minute of burst costs:** 1000 mB of liquid is four batches, 16 nitre, 8 cakes, so 8 soot, 4 bone meal and 4 rotten
+  flesh and a few minutes of a refinery. That is about the effort of a bucket of methanol times four, for a gain methanol does
+  not give (methanol is a fuel; this is on top of one), and a burst only a vaporiser can use.
+- **Why these numbers:** the yield of 250 is the methanol ratio, so nitrous is not easier than the fuel that boosts most; the
+  slow speed keeps a stockpile a thing you plan; the cost is items, not exotic ones, so no new ingredient chain is added.
+- **Open for the author:** every number above; whether the cake needs soot at all; whether a flare stack or a leak belongs
+  anywhere (it was dropped on 2026-11-30); whether the Condenser takes other gases later.
+
   flowing sprite and its tint, and so does the glass pipe's Flywheel visual. Nitrous gets animated sprites of its own (the
   mod's other fluids share two greyscale ones, tinted) and a pale tint: the restless surface and rising bubbles are painted
   into the frames. The bucket takes the same fluid.

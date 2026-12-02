@@ -81,35 +81,59 @@ class NitrousTest {
 		assertEquals(1, off.intakePressure, 0);
 	}
 
+	/** One firing: the cylinder burns for a tick, then is quiet for a tick. */
+	private static void fire(CylinderModel cylinder, Nitrous gas) {
+		cylinder.burned(1);
+		cylinder.endTick();
+		gas.tick(0.05);
+		cylinder.endTick();
+		gas.tick(0.05);
+	}
+
 	@Test
-	void liquidIsUsedOnlyWhileACylinderBurns() {
+	void liquidIsUsedPerFiringAndNotWhileNothingBurns() {
 		Tank tank = new Tank(500);
-		CylinderModel idle = cylinder(1, 1);
-		Nitrous gas = new Nitrous(List.of(idle), tank);
+		CylinderModel cylinder = cylinder(1, 1);
+		Nitrous gas = new Nitrous(List.of(cylinder), tank);
 		for (int i = 0; i < 400; i++)
 			gas.tick(0.05);
 		assertEquals(0, tank.drawn, "a gas that nothing burns costs nothing");
-		idle.burned(1);
-		idle.endTick();
-		for (int i = 0; i < 20; i++)
+		for (int i = 0; i < 10; i++)
+			fire(cylinder, gas);
+		assertEquals(10 * Nitrous.DRAW_PER_FIRING, tank.drawn, 1);
+	}
+
+	@Test
+	void aBurnThatLastsSeveralTicksIsOneFiring() {
+		Tank tank = new Tank(500);
+		CylinderModel cylinder = cylinder(1, 1);
+		Nitrous gas = new Nitrous(List.of(cylinder), tank);
+		for (int i = 0; i < 5; i++) {
+			cylinder.burned(1);
+			cylinder.endTick();
 			gas.tick(0.05);
-		// One second of every cylinder burning
-		assertEquals(Nitrous.DRAW_PER_SECOND, tank.drawn, 1);
+		}
+		assertEquals(Nitrous.DRAW_PER_FIRING, tank.drawn, 1);
+	}
+
+	@Test
+	void aV8OnAFullVaporiserLastsAboutAMinuteAt128Rpm() {
+		// Eight cylinders, each firing once every two turns: 8.53 firings a second
+		double seconds = 1000 / (Nitrous.DRAW_PER_FIRING * 8 * 128 / 120);
+		assertTrue(seconds > 45 && seconds < 75, "lasts " + seconds + " s");
 	}
 
 	@Test
 	void theGasStopsWithTheLiquid() {
 		Tank tank = new Tank(3);
-		CylinderModel burning = cylinder(1, 1);
-		burning.burned(1);
-		burning.endTick();
-		Nitrous gas = new Nitrous(List.of(burning), tank);
+		CylinderModel cylinder = cylinder(1, 1);
+		Nitrous gas = new Nitrous(List.of(cylinder), tank);
 		boolean ran = false;
-		for (int i = 0; i < 100 && tank.liquid > 0; i++) {
-			gas.tick(0.05);
+		for (int i = 0; i < 20 && tank.liquid > 0; i++) {
+			fire(cylinder, gas);
 			ran |= gas.active();
 		}
-		gas.tick(0.05);
+		fire(cylinder, gas);
 		assertTrue(ran);
 		assertFalse(gas.active());
 		assertEquals(0, tank.liquid);

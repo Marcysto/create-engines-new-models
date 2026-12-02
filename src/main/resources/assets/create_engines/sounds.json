@@ -57,6 +57,22 @@
       }
     ]
   },
+  "nitrous_spray": {
+    "sounds": [
+      {
+        "name": "create_engines:nitrous_spray",
+        "attenuation_distance": 24
+      }
+    ]
+  },
+  "nitrous_cutoff": {
+    "sounds": [
+      {
+        "name": "create_engines:nitrous_cutoff",
+        "attenuation_distance": 16
+      }
+    ]
+  },
   "turbo_whistle": {
     "sounds": [
       {

@@ -455,7 +455,7 @@ public final class CELang {
 		raw("goggles.nitrous_vaporiser.empty", "Empty: pipe Liquid Nitrous Oxide into a side face");
 		raw("goggles.nitrous_vaporiser.on", "Switched on by redstone");
 		raw("goggles.nitrous_vaporiser.off", "Switched off: a redstone signal turns it on");
-		raw("goggles.nitrous_vaporiser.lasts", "Enough liquid for about %1$s s of every cylinder burning");
+		raw("goggles.nitrous_vaporiser.lasts", "Enough liquid for about %1$s firings");
 		raw("goggles.nitrous_vaporiser.hint",
 			"Sits in an intake run. The air goes through its two ends; the liquid goes in on a side. While it is on, the cylinders on its intake draw a denser, colder charge, and a high compression engine may pre-ignite sooner. It uses liquid only while they burn");
 

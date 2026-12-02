@@ -4,11 +4,15 @@ import java.util.List;
 
 import org.jetbrains.annotations.Nullable;
 
+import com.createengines.config.CEClientConfig;
 import com.createengines.content.GoggleLines;
+import com.createengines.content.effects.BlowOffCrowd;
+import com.createengines.content.effects.Pitches;
 import com.createengines.content.airflow.IntakeCoreBlock;
 import com.createengines.engine.sim.Nitrous;
 import com.createengines.registry.CEFluids;
 import com.createengines.registry.CELang;
+import com.createengines.registry.CESounds;
 import com.simibubi.create.api.equipment.goggles.IHaveGoggleInformation;
 import com.simibubi.create.foundation.blockEntity.SmartBlockEntity;
 import com.simibubi.create.foundation.blockEntity.behaviour.BlockEntityBehaviour;
@@ -19,6 +23,7 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
@@ -32,7 +37,12 @@ public class NitrousVaporiserBlockEntity extends SmartBlockEntity implements IHa
 
 	public static final int CAPACITY = 1000;
 
+	/** Client only: the sprays heard lately, so a bank of vaporisers switched together does not add up to a roar. */
+	private static final BlowOffCrowd SPRAYS = new BlowOffCrowd();
+
 	protected SmartFluidTankBehaviour liquid;
+	/** Client only: whether it was spraying when last looked at; {@code null} until the first look, which makes no sound. */
+	private @Nullable Boolean spraying;
 
 	public NitrousVaporiserBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state) {
 		super(type, pos, state);
@@ -44,6 +54,26 @@ public class NitrousVaporiserBlockEntity extends SmartBlockEntity implements IHa
 		liquid.getPrimaryHandler()
 			.setValidator(CEFluids::isNitrous);
 		behaviours.add(liquid);
+	}
+
+	@Override
+	public void tick() {
+		super.tick();
+		if (level != null && level.isClientSide)
+			hear();
+	}
+
+	/** The spray as it opens and the cut-off as it shuts, heard from the block; a world just loaded makes none. */
+	private void hear() {
+		boolean now = ready();
+		Boolean before = spraying;
+		spraying = now;
+		if (before == null || before == now || CEClientConfig.boostVolume() <= 0)
+			return;
+		float share = SPRAYS.share(level.getGameTime(), worldPosition.getX(), worldPosition.getY(), worldPosition.getZ());
+		if (share > 0)
+			level.playLocalSound(worldPosition, (now ? CESounds.NITROUS_SPRAY : CESounds.NITROUS_CUTOFF).get(), SoundSource.BLOCKS,
+				share * CEClientConfig.boostVolume(), Pitches.near(1, level.random.nextFloat()), false);
 	}
 
 	public SmartFluidTank tank() {
@@ -107,7 +137,7 @@ public class NitrousVaporiserBlockEntity extends SmartBlockEntity implements IHa
 		GoggleLines.add(CELang.translate(on ? "goggles.nitrous_vaporiser.on" : "goggles.nitrous_vaporiser.off")
 			.style(on ? ChatFormatting.AQUA : ChatFormatting.GRAY), tooltip, 1);
 		if (!tank().isEmpty())
-			GoggleLines.add(CELang.translate("goggles.nitrous_vaporiser.lasts", Math.round(tank().getFluidAmount() / Nitrous.DRAW_PER_SECOND))
+			GoggleLines.add(CELang.translate("goggles.nitrous_vaporiser.lasts", Math.round(tank().getFluidAmount() / Nitrous.DRAW_PER_FIRING))
 				.style(ChatFormatting.GRAY), tooltip, 1);
 		if (isPlayerSneaking)
 			GoggleLines.add(CELang.translate("goggles.nitrous_vaporiser.hint")

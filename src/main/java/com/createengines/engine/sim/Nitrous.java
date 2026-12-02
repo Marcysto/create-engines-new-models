@@ -20,8 +20,12 @@ public final class Nitrous {
 	public static final double OXYGEN_GAIN = 0.12;
 	/** Share of the charge's temperature (ambient = 1) that boiling the liquid takes out. */
 	public static final double CHARGE_COOLING = 0.05;
-	/** Liquid boiled off a second while every cylinder on the vaporiser burns, in millibuckets. */
-	public static final double DRAW_PER_SECOND = 20;
+	/**
+	 * Liquid boiled off for each firing of a cylinder on the vaporiser, in millibuckets. A cylinder burns for only a small part
+	 * of its cycle, so the use follows how often the engine fires: a V8 at 128 RPM fires about 8.5 times a second, which is about
+	 * 17 mB a second and a full vaporiser in a minute.
+	 */
+	public static final double DRAW_PER_FIRING = 2;
 
 	/** Where the liquid comes from: the vaporiser's tank. */
 	public interface Feed {
@@ -51,6 +55,8 @@ public final class Nitrous {
 	private boolean active;
 	/** Liquid owed but not yet drawn, below a whole millibucket. */
 	private double owed;
+	/** Which cylinders were burning last tick, so a burn that lasts several ticks is one firing. */
+	private final boolean[] burning;
 
 	/**
 	 * @param charge cylinders that breathe through the vaporiser
@@ -59,6 +65,7 @@ public final class Nitrous {
 	public Nitrous(List<? extends Breather> charge, Feed feed) {
 		this.charge = List.copyOf(charge);
 		this.feed = feed;
+		this.burning = new boolean[this.charge.size()];
 	}
 
 	public Nitrous copyOnto(Map<? extends Breather, ? extends Breather> copies, Feed feed) {
@@ -81,19 +88,18 @@ public final class Nitrous {
 	}
 
 	/**
-	 * Reads the tank and uses liquid for the burning that went on last tick. Called once a tick, before the air is set.
+	 * Reads the tank and uses liquid for each cylinder that began a burn last tick. Called once a tick, before the air is set.
 	 */
 	void tick(double dt) {
 		active = feed.ready();
 		if (!active || charge.isEmpty())
 			return;
-		int burning = 0;
-		for (int i = 0, n = charge.size(); i < n; i++)
-			if (charge.get(i) instanceof CylinderModel cylinder && cylinder.burnHeatLastTick() > 0)
-				burning++;
-		if (burning == 0)
-			return;
-		owed += DRAW_PER_SECOND * dt * burning / charge.size();
+		for (int i = 0, n = charge.size(); i < n; i++) {
+			boolean now = charge.get(i) instanceof CylinderModel cylinder && cylinder.burnHeatLastTick() > 0;
+			if (now && !burning[i])
+				owed += DRAW_PER_FIRING;
+			burning[i] = now;
+		}
 		int whole = (int) owed;
 		if (whole <= 0)
 			return;
