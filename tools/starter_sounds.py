@@ -1,9 +1,7 @@
 """The starter motor's sounds, for generate_sounds.py (imported as starter_sounds):
 
-  starter_whir     a seamless loop of a geared starter motor turning an engine over: a smooth armature whine, a soft
-                   commutator hum, the reduction gears' low growl and the pinion's irregular rattle on the ring gear.
-                   Steady: the game bends its pitch with the crank's speed and dips it with every stroke.
-  starter_chug1..3 one compression stroke against the motor: a gruff, sagging 'rrup'; the game plays one per stroke
+  starter_whir     a steady loop of the motor's whine. Not played: the game streams a starter from StarterSynth (Java),
+                   which follows the engine's real compression strokes; this recording only stands behind the event.
   starter_engage   the solenoid throwing the pinion into the ring gear: a heavy clunk, a short metallic crunch of teeth
                    meeting, and the motor surging up under it
   starter_release  the pinion backing out: a clack as the solenoid drops, then the motor's whine falling away
@@ -33,8 +31,8 @@ def _seamless_phase(freq):
 
 
 def starter_loop():
-    """One second of the motor's own whine under the labouring, that repeats seamlessly. It is steady: the game dips its
-    pitch and loudness with every compression stroke (the engine's real ones) and plays a starter_chug on each."""
+    """One second of the motor's own whine under the labouring, that repeats seamlessly. The game no longer plays it: a
+    starter is streamed from StarterSynth, which follows the engine's real strokes. This stays behind the sound event."""
     rng = np.random.default_rng(59)
     n = SR
     t = np.arange(n) / SR
@@ -48,26 +46,6 @@ def starter_loop():
 
     mix = 0.5 * _unit(whine) + 0.08 * gear + 0.3 * _unit(growl) + 0.18 * body + 0.08 * _unit(grit)
     return finish(np.tanh(1.2 * mix), 0.8)
-
-
-def starter_chug(seed, pitch):
-    """One compression stroke against the motor: the pinion lurching as the piston climbs, a gruff, falling 'rrup'."""
-    rng = np.random.default_rng(seed)
-    n = int(0.22 * SR)
-    t = np.arange(n) / SR
-
-    # The armature slows as it takes the load: a tone sagging in pitch, rough with the teeth's lash
-    freq = pitch * (210 - 95 * (1 - np.exp(-t / 0.05)))
-    phase = 2 * np.pi * np.cumsum(freq) / SR
-    tone = sum(np.sin(k * phase) / k for k in range(1, 5))
-    lash = 0.7 + 0.3 * np.sin(2 * np.pi * 45 * t)
-    growl = lowpass(rng.standard_normal(n), 520 * pitch) * np.exp(-t / 0.07)
-    thud = np.sin(2 * np.pi * (60 + 40 * np.exp(-t / 0.02)) * pitch * t) * np.exp(-t / 0.05)
-    tick = band(rng.standard_normal(n), 1500, 5000, 2) * np.exp(-t / 0.006)
-
-    env = np.minimum(t / 0.006, 1) * np.exp(-t / 0.09)
-    mix = 0.6 * _unit(tone) * lash * env + 0.7 * _unit(growl) + 0.6 * thud + 0.25 * _unit(tick)
-    return finish(np.tanh(1.3 * mix), 0.8)
 
 
 def starter_engage(seed=41):
@@ -117,9 +95,6 @@ def starter_release(seed=43):
 
 SOUNDS = {
     "starter_whir": starter_loop,
-    "starter_chug1": lambda: starter_chug(61, 1.0),
-    "starter_chug2": lambda: starter_chug(67, 0.92),
-    "starter_chug3": lambda: starter_chug(71, 1.08),
     "starter_engage": starter_engage,
     "starter_release": starter_release,
 }

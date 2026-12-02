@@ -41,22 +41,6 @@
       }
     ]
   },
-  "starter_chug": {
-    "sounds": [
-      {
-        "name": "create_engines:starter_chug1",
-        "attenuation_distance": 14
-      },
-      {
-        "name": "create_engines:starter_chug2",
-        "attenuation_distance": 14
-      },
-      {
-        "name": "create_engines:starter_chug3",
-        "attenuation_distance": 14
-      }
-    ]
-  },
   "starter_engage": {
     "sounds": [
       {

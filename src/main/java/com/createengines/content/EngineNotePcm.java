@@ -13,7 +13,7 @@ import java.nio.ByteOrder;
  * JVM's direct memory faster than the garbage collector frees it: the game stalls on forced collections and then the
  * sound thread dies with an {@link OutOfMemoryError}, taking every other sound with it.
  */
-final class EngineNotePcm {
+public final class EngineNotePcm {
 
 	/**
 	 * A twentieth of a second of audio at a time, about one game tick: four are queued, so the note is at most about two
@@ -35,7 +35,7 @@ final class EngineNotePcm {
 	}
 
 	/** Fills {@code out[0, count)}; the synthesizer, or something else in a test. */
-	interface Renderer {
+	public interface Renderer {
 		void render(short[] out, int offset, int count);
 	}
 
@@ -52,7 +52,7 @@ final class EngineNotePcm {
 	}
 
 	/** A stream handed {@code chunk} samples at a time, for one that need not follow the game closely. */
-	EngineNotePcm(Renderer renderer, int chunk) {
+	public EngineNotePcm(Renderer renderer, int chunk) {
 		this.synth = renderer;
 		this.scratch = new short[chunk];
 		this.data = ByteBuffer.allocateDirect(chunk * 2)
@@ -63,7 +63,7 @@ final class EngineNotePcm {
 	 * The next stretch of the note, at most {@code size} bytes. The same buffer comes back every time, so it is only
 	 * valid until the next call. A synthesizer that throws gives silence instead of an exception on the sound thread.
 	 */
-	ByteBuffer read(int size) {
+	public ByteBuffer read(int size) {
 		int samples = Math.max(0, Math.min(scratch.length, size / 2));
 		try {
 			boolean timed = SoundProbe.active();
