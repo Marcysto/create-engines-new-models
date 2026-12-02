@@ -83,6 +83,34 @@ public class StarterLoopGameTests {
 		});
 	}
 
+	/**
+	 * A spark engine's starter geared onto the engine's own crank, turned by the batteries alone: the stress on the line stays
+	 * what the engine's own drag is (it once climbed for ever, to tens of digits), and when the bank goes flat the engine stops.
+	 */
+	@GameTest(template = "empty", timeoutTicks = 1500)
+	public static void aStarterLoopedOnItsOwnCrankDoesNotRunAwayAndStopsWhenTheBankIsFlat(GameTestHelper helper) {
+		TestEngine.buildSpark(helper.getLevel(), helper.absolutePos(BlockPos.ZERO), true);
+		helper.setBlock(TestEngine.ALTERNATOR, Blocks.AIR);
+		((CylinderHeadBlockEntity) helper.getBlockEntity(HEAD)).tank()
+			.drain(1000, FluidAction.EXECUTE);
+		((BatteryBlockEntity) helper.getBlockEntity(TestEngine.BATTERY)).charge(BatteryBlockEntity.CAPACITY);
+		loop(helper, CEBlocks.STARTER.getDefaultState());
+		helper.setBlock(KICK, Blocks.AIR);
+		for (int t = 100; t <= 1400; t += 100) {
+			int at = t;
+			helper.runAtTickTime(at, () -> {
+				CrankshaftBlockEntity crank = helper.getBlockEntity(PRIMARY);
+				helper.assertTrue(crank.networkStress() < 4000,
+					"The starter's drag must not feed itself: " + crank.networkStress() + " SU at tick " + at);
+				if (at == 1400) {
+					helper.assertTrue(crank.getTheoreticalSpeed() == 0,
+						"A flat bank should have stopped the engine: " + crank.getTheoreticalSpeed());
+					helper.succeed();
+				}
+			});
+		}
+	}
+
 	@GameTest(template = "empty_large", timeoutTicks = 1600)
 	public static void aStarterCranksFromAnotherEngineOnlyWhileThatOneRuns(GameTestHelper helper) {
 		buildSingleCylinder(helper, false);

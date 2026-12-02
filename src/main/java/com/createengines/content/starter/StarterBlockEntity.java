@@ -206,6 +206,11 @@ public class StarterBlockEntity extends KineticBlockEntity implements EngineMemb
 		com.createengines.content.effects.ExhaustFire.sparks(level, at, towards.scale(-0.05), 1, 0.08);
 	}
 
+	/** The stress it puts on its input network, SU per RPM. */
+	public float drag() {
+		return drag;
+	}
+
 	@Override
 	public float calculateStressApplied() {
 		lastStressApplied = drag;

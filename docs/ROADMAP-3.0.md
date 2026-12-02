@@ -2676,7 +2676,12 @@ re-run, since `engine/sim` changes. The fluid joins `compat/manifest.txt` when i
 
 ## Known bug, not placed: a dry engine lends capacity while driven (found 2026-12-01)
 
-**Not fixed, and not planned for any release.** Found while fixing the starter self-loop (`a1f1008`); the author asked for it
+**Partly fixed (2026-12-02, author said "fix both", after a CurseForge report of a starter and crank that ran for ever with
+stress of 25 digits).** The units are mended: the capacity is lent per RPM, as a network reads it, with twice the stress asked
+for as headroom, where it was lent as a stress and so came out as many times too big as the engine was turning RPM. An engine's
+own starters no longer count as a load on that engine, which was a loop that grew without end, and a starter with nothing on its
+input stops once its bank is flat (under 1%). **Still open:** a dry engine still lends capacity (up to twice the stress asked of
+it) while something else turns it; that is the part the "possible fix" below would remove. Found while fixing the starter self-loop (`a1f1008`); the author asked for it
 to be written down for later.
 
 - **What happens.** A turning engine with no torque of its own (dry or stalled) publishes stress capacity equal to whatever

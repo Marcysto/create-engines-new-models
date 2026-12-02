@@ -259,6 +259,19 @@ that changes how an existing engine behaves says so in its changelog. More on
 - [Design notes](https://github.com/R-unic/create-engines/blob/master/docs/DESIGN.md), how the simulation works
 ```
 
+## Changelog for 2.7.0
+
+- Fix (existing builds are affected), **a starter looped onto its own engine's crank no longer runs away**: with a spark engine
+  and a charged battery bank, a Starter geared back onto the crank turned the engine for ever, and the stress on the line climbed
+  without end (tens of digits in a long run). The engine counted its own starter's drag as a load, so the drag asked for more
+  effort, which was a bigger load again. It no longer does, and the stress holds at the starter's own drag.
+- Fix (existing builds are affected), **a dry or stalled engine that something else turns lends the right amount of capacity**:
+  it was lent as a stress where a network reads a capacity per RPM, so it came out as many times too big as the engine turned
+  RPM. It is now twice what the network asks for.
+- Fix (existing builds are affected), **a starter with nothing on its input stops on a flat bank**: it drew less and less as
+  the bank ran down but never stopped. Under 1% of the bank's charge it no longer turns the engine over. A weak bank (under 10%)
+  still cranks.
+
 ## Changelog for 2.6.0
 
 2.6 "Stop and Go".
