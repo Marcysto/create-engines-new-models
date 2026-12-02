@@ -44,7 +44,16 @@ def _stem(word):
 def _uses(text, wanted):
     """Whether the translation uses the glossary's word, in any of its forms."""
     folded = text.casefold()
-    return all(_stem(w.casefold()) in folded for w in wanted.split())
+    return all(any(form in folded for form in _forms(w.casefold())) for w in wanted.split())
+
+
+def _forms(word):
+    """What to look for: the stem, and for a word with a vowel that drops out (поршень, поршня, поршневое) the stem without it."""
+    forms = [_stem(word)]
+    root = word.rstrip('ьй')
+    if len(root) > 4 and root[-2] in 'ео' and re.fullmatch('[а-яё]+', root):
+        forms.append(root[:-2] + root[-1])
+    return forms
 
 
 def _has(text, phrase):

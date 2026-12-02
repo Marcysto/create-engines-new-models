@@ -131,8 +131,8 @@ trial), so prefer one that answers directly.
 
 A hosted free tier works the same way. A busy answer (HTTP 429) is waited out, as the server asks or for 15, 30 ... 90
 seconds, which outlasts a per-minute limit; one still there after that is the day's allowance, and the run stops and keeps
-what was finished. `CE_LLM_BATCH` sends more lines per request (a big model keeps count of 60), so a language costs fewer of
-the day's requests, and `CE_LLM_REASONING` sets how much a model that thinks may think (Gemini models get `minimal`, the
+what was finished. `CE_LLM_BATCH` sends more lines per request (a big model keeps count of 400), so a language costs fewer of
+the day's requests (and the lines a batch gets refused for are sent back together, one request for all of them), and `CE_LLM_REASONING` sets how much a model that thinks may think (Gemini models get `minimal`, the
 least they allow; a model that refuses that level is asked again without one). For Google's free Gemini tier, with a key from AI Studio (no card; free-tier content may be used to
 improve Google's products, which costs nothing here since the mod's text is public):
 
@@ -141,8 +141,16 @@ $env:CE_LLM_URL = "https://generativelanguage.googleapis.com/v1beta/openai"
 $env:CE_LLM_KEY = $env:GEMINI_API_KEY
 $env:CE_LLM_MODEL = "gemini-3.5-flash"     # tried live: 17 lines in seconds; 3.8-flash refuses the minimal level and was slow
                                           # (AI Studio lists each free-tier model's daily limit)
-$env:CE_LLM_BATCH = "60"
+$env:CE_LLM_BATCH = "400"
 ```
+
+What the free tier allows decides the workflow, so it was measured (December 2026): `gemini-3.5-flash` gets **20 requests a
+day**, and a request carries any number of lines, so the batch size is the lever; at 400 a language takes about four requests
+and a day finishes several. `gemini-3.5-flash-lite` gets 15 a minute and answered a 150-line batch in about two seconds, but it
+is not as accurate: against `gemini-3.5-flash` on 73 item and advancement lines it gave the same text for 35, and for the rest
+it made errors the bigger model did not ("Ведро бензинов", a wrong gender in "жидкого закиси азота", a pun translated word for
+word, "Кит обслуживания" for Service Kit). Use it to try the harness, not for lines that ship. A daily limit stops the run at
+once and says when it resets; a per-minute limit waits as long as the server says.
 
 **`azure`** is Azure Translator's free tier (F0). It needs an Azure account, which asks for a card and sometimes refuses to
 sign up at all, so it is optional. Its key is read from the environment, never from a file:

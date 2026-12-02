@@ -140,6 +140,64 @@ class Llm(unittest.TestCase):
         t.translate(['b'], RU, NONE)
         self.assertEqual(['reasoning_effort' in b for b in bodies], [True, False, False])
 
+    def test_a_daily_limit_stops_the_run_at_once_and_says_when_it_returns(self):
+        waits = []
+        said = b'{"error": {"message": "Generate content requests per day limit exceeded on Free Tier. Please retry in 12h32m1.47s."}}'
+
+        def opener(request, timeout):
+            raise urllib.error.HTTPError(request.full_url, 429, 'limit', {}, io.BytesIO(said))
+        with self.assertRaisesRegex(TranslatorError, r'allowance for the day.*retry in 12h32m1s'):
+            LlmTranslator(model='m', opener=opener, pause=waits.append).translate(['a'], RU, NONE)
+        self.assertEqual(waits, [])
+
+    def test_a_per_minute_limit_waits_as_long_as_the_server_says(self):
+        calls, waits = [], []
+        said = b'{"error": {"message": "requests per minute limit exceeded. Please retry in 30.28s."}}'
+
+        def opener(request, timeout):
+            calls.append(1)
+            if len(calls) == 1:
+                raise urllib.error.HTTPError(request.full_url, 429, 'limit', {}, io.BytesIO(said))
+            return io.BytesIO(json.dumps({'choices': [{'message': {'content': '["x"]'}}]}).encode())
+        self.assertEqual(LlmTranslator(model='m', opener=opener, pause=waits.append).translate(['a'], RU, NONE), ['x'])
+        self.assertEqual(waits, [31.28])
+
+    def test_every_refused_line_of_a_batch_is_sent_back_in_one_request(self):
+        asked = []
+
+        def opener(request, timeout):
+            asked.append(json.loads(request.data)['messages'][1]['content'])
+            return io.BytesIO(json.dumps({'choices': [{'message': {'content': '["один", "два"]'}}]}).encode())
+        t = LlmTranslator(model='m', opener=opener)
+        fixed = t.repair_many([('one', 'x', ['bad word'], 'item'), ('two', 'y', ['too long'], 'item')], RU, NONE)
+        self.assertEqual(fixed, ['один', 'два'])
+        self.assertEqual(len(asked), 1)
+        self.assertIn('bad word', asked[0])
+        self.assertIn('too long', asked[0])
+
+    def test_a_batch_repair_that_comes_back_wrong_leaves_the_lines_as_they_were(self):
+        t = LlmTranslator(model='m', opener=server('garbage'))
+        self.assertEqual(t.repair_many([('one', 'x', ['p'], ''), ('two', 'y', ['p'], '')], RU, NONE), ['x', 'y'])
+
+    def test_the_runner_repairs_a_whole_batch_in_one_request_per_round(self):
+        class Fake:
+            calls = 0
+
+            def repair_many(self, jobs, language, glossary):
+                Fake.calls += 1
+                return ['Поршень'] * len(jobs)
+        jobs = [{'key': 'item.create_engines.k%d' % i, 'english': 'Piston', 'result': 'bad', 'context': '', 'problems': ['p']}
+                for i in range(5)]
+        self.assertEqual(runner.repair_batch(Fake(), jobs, RU, NONE), 5)
+        self.assertEqual(Fake.calls, 1)
+        self.assertTrue(all(not j['problems'] for j in jobs))
+
+    def test_a_word_that_drops_a_vowel_is_still_the_glossary_word(self):
+        from i18n.checks import _uses
+        self.assertTrue(_uses('Поршневое кольцо', 'поршень'))
+        self.assertTrue(_uses('Двенадцать разгневанных поршней', 'поршень'))
+        self.assertFalse(_uses('Кольцо', 'поршень'))
+
     def test_a_per_minute_limit_is_waited_out(self):
         calls, waits = [], []
 

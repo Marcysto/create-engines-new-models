@@ -74,6 +74,33 @@ def repair_line(translator, key, english_text, result, problems, language, gloss
     return result, problems, 0
 
 
+def repair_batch(translator, jobs, language, glossary):
+    """jobs: dicts with key, english, result, problems, context; result and problems are updated. Every failed line of a batch
+    goes back in one request per round (REPAIRS rounds at most) when the translator can do that, else one request each.
+    Returns how many were fixed."""
+    fixed = 0
+    if not hasattr(translator, 'repair_many'):
+        for j in jobs:
+            j['result'], j['problems'], n = repair_line(translator, j['key'], j['english'], j['result'], j['problems'],
+                                                       language, glossary, j['context'])
+            fixed += n
+        return fixed
+    for _ in range(REPAIRS):
+        pending = [j for j in jobs if j['problems']]
+        if not pending:
+            break
+        try:
+            answers = translator.repair_many([(j['english'], j['result'], j['problems'], j['context']) for j in pending],
+                                             language, glossary)
+        except TranslatorError:
+            break
+        for j, answer in zip(pending, answers):
+            j['result'] = answer
+            j['problems'] = checks.check(j['key'], j['english'], answer, language, glossary)
+            fixed += not j['problems']
+    return fixed
+
+
 def translate_language(layout, language, english, glossary, translator, resolved, ledger):
     """Send what is missing, a batch at a time. The state is saved after every batch, so an interrupted run keeps its work."""
     done = Outcome()
@@ -95,21 +122,23 @@ def translate_language(layout, language, english, glossary, translator, resolved
         if translator.counts:
             ledger.add(chars)
         done.chars += chars
-        for (h, text), result in zip(batch, results):
-            for key in resolved.todo_keys[h]:
-                problems = checks.check(key, text, result, language, glossary)
-                if problems and hasattr(translator, 'repair'):
-                    result, problems, fixed = repair_line(translator, key, text, result, problems, language, glossary_now,
-                                                          context_of(key, english, by_segment))
-                    done.repaired += fixed
-                if problems:
-                    done.failed[key] = problems
-                    resolved.state.rejected[key] = {'h': h, 't': result, 'why': problems}
-                else:
-                    resolved.state.entries[key] = {'h': h, 't': result}
-                    resolved.state.rejected.pop(key, None)
-                    resolved.out[key] = result
-                    done.translated += 1
+        jobs = [{'h': h, 'key': key, 'english': text, 'result': result, 'context': '',
+                 'problems': checks.check(key, text, result, language, glossary)}
+                for (h, text), result in zip(batch, results) for key in resolved.todo_keys[h]]
+        if hasattr(translator, 'repair'):
+            failed = [j for j in jobs if j['problems']]
+            for j in failed:
+                j['context'] = context_of(j['key'], english, by_segment)
+            done.repaired += repair_batch(translator, failed, language, glossary_now)
+        for j in jobs:
+            if j['problems']:
+                done.failed[j['key']] = j['problems']
+                resolved.state.rejected[j['key']] = {'h': j['h'], 't': j['result'], 'why': j['problems']}
+            else:
+                resolved.state.entries[j['key']] = {'h': j['h'], 't': j['result']}
+                resolved.state.rejected.pop(j['key'], None)
+                resolved.out[j['key']] = j['result']
+                done.translated += 1
         save_state(layout, language, resolved)
     return done
 

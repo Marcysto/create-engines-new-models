@@ -67,6 +67,19 @@ class LlmTranslator(Translator):
         except BadAnswer:
             return attempt
 
+    def repair_many(self, jobs, language, glossary):
+        """jobs: (english, attempt, problems, context) for every line of a batch that failed the checks. One request for all of
+        them, since on a free daily allowance a request each costs more than the batch did. A line it gets wrong stays as it was."""
+        system = (system_prompt(language, glossary, [j[0] for j in jobs])
+                  + ' Translations you gave were refused. Answer with only a JSON array holding one corrected translation of each'
+                  + ' "text", in the order given.')
+        asked = json.dumps([{'where': j[3], 'text': j[0], 'your_translation': j[1], 'refused_because': j[2]} for j in jobs],
+                           ensure_ascii=False)
+        try:
+            return parse_answer(self._chat([{'role': 'system', 'content': system}, {'role': 'user', 'content': asked}]), len(jobs))
+        except BadAnswer:
+            return [j[1] for j in jobs]
+
     def _ask(self, texts, contexts, language, glossary):
         return self._chat([{'role': 'system', 'content': system_prompt(language, glossary, texts)},
                            {'role': 'user', 'content': json.dumps([{'where': c, 'text': t} for t, c in zip(texts, contexts)],
@@ -107,10 +120,15 @@ class LlmTranslator(Translator):
                 if e.code == 404:
                     raise TranslatorError('the model server has no such model or address (HTTP 404): check CE_LLM_MODEL and CE_LLM_URL')
                 if e.code == 429:
-                    # a per-minute limit passes if we wait; one that is still there after a few minutes is the day's allowance
+                    said = _body(e)
+                    if re.search(r'per day|daily', said, re.IGNORECASE):
+                        # waiting cannot help: stop now, say when it comes back, keep what was finished
+                        raise TranslatorError('the model server says the free allowance for the day is used up (HTTP 429)%s; '
+                                              'run again then, or use another model, finished lines are kept' % _comes_back(said))
+                    # a per-minute limit passes if we wait, as long as the server says; one still there after a few minutes is the day's
                     if busy < RATE_WAITS:
                         busy += 1
-                        self.pause(_retry_after(e) or 15 * busy)
+                        self.pause(_retry_after(e, said) or 15 * busy)
                         continue
                     raise TranslatorError('the model server says the free allowance is used up (HTTP 429, still after %d waits); '
                                           'run again later, finished lines are kept' % RATE_WAITS)
@@ -146,12 +164,30 @@ def _reason(error):
     return ': ' + re.sub(r'\s+', ' ', text)[:300] if text else ''
 
 
-def _retry_after(error):
-    """Seconds the server asked us to wait, from a Retry-After header, or 0."""
+def _body(error):
+    """What the server said with an error, whole, or '' when it said nothing."""
     try:
-        return min(300.0, float(error.headers.get('Retry-After', 0) or 0))
+        return error.read().decode('utf-8', 'replace')
+    except (OSError, AttributeError, ValueError):
+        return ''
+
+
+def _comes_back(said):
+    """' (it says retry in 12h32m1s)' from Google's wording, or ''."""
+    m = re.search(r'retry in ((?:\d+h)?(?:\d+m)?[\d.]+s)', said)
+    return ' (it says retry in %s)' % re.sub(r'\.\d+s', 's', m.group(1)) if m else ''
+
+
+def _retry_after(error, said=''):
+    """Seconds the server asked us to wait, from a Retry-After header or its 'retry in 30.2s' wording, or 0."""
+    try:
+        header = float(error.headers.get('Retry-After', 0) or 0)
     except (TypeError, ValueError, AttributeError):
-        return 0
+        header = 0
+    if not header:
+        m = re.search(r'retry in ([\d.]+)s', said)
+        header = float(m.group(1)) + 1 if m else 0
+    return min(300.0, header)
 
 
 def used_in(terms, texts):
