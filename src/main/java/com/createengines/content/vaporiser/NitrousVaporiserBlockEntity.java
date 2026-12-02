@@ -6,6 +6,7 @@ import org.jetbrains.annotations.Nullable;
 
 import com.createengines.content.GoggleLines;
 import com.createengines.content.airflow.IntakeCoreBlock;
+import com.createengines.engine.sim.Nitrous;
 import com.createengines.registry.CEFluids;
 import com.createengines.registry.CELang;
 import com.simibubi.create.api.equipment.goggles.IHaveGoggleInformation;
@@ -74,6 +75,21 @@ public class NitrousVaporiserBlockEntity extends SmartBlockEntity implements IHa
 			.getAmount();
 	}
 
+	/** What an engine breathing through this vaporiser draws on: the gas is there while it is switched on and holds liquid. */
+	public Nitrous.Feed feed() {
+		return new Nitrous.Feed() {
+			@Override
+			public boolean ready() {
+				return !isRemoved() && NitrousVaporiserBlockEntity.this.ready();
+			}
+
+			@Override
+			public int draw(int millibuckets) {
+				return NitrousVaporiserBlockEntity.this.draw(millibuckets);
+			}
+		};
+	}
+
 	/** What a comparator reads: 0 when empty, 1 to 15 as it fills, 15 only when full. */
 	public int comparatorSignal() {
 		int amount = tank().getFluidAmount();
@@ -90,6 +106,9 @@ public class NitrousVaporiserBlockEntity extends SmartBlockEntity implements IHa
 		boolean on = switchedOn();
 		GoggleLines.add(CELang.translate(on ? "goggles.nitrous_vaporiser.on" : "goggles.nitrous_vaporiser.off")
 			.style(on ? ChatFormatting.AQUA : ChatFormatting.GRAY), tooltip, 1);
+		if (!tank().isEmpty())
+			GoggleLines.add(CELang.translate("goggles.nitrous_vaporiser.lasts", Math.round(tank().getFluidAmount() / Nitrous.DRAW_PER_SECOND))
+				.style(ChatFormatting.GRAY), tooltip, 1);
 		if (isPlayerSneaking)
 			GoggleLines.add(CELang.translate("goggles.nitrous_vaporiser.hint")
 				.style(ChatFormatting.DARK_GRAY), tooltip, 2);

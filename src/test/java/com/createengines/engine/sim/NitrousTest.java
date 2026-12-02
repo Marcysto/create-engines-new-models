@@ -1,0 +1,207 @@
+package com.createengines.engine.sim;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Map;
+
+import org.junit.jupiter.api.Test;
+
+class NitrousTest {
+
+	private static final double SU_PER_TORQUE = 78.7;
+
+	/** A tank of a given size that counts what it is asked for. */
+	private static final class Tank implements Nitrous.Feed {
+		boolean on = true;
+		int liquid;
+		int drawn;
+
+		Tank(int liquid) {
+			this.liquid = liquid;
+		}
+
+		@Override
+		public boolean ready() {
+			return on && liquid > 0;
+		}
+
+		@Override
+		public int draw(int millibuckets) {
+			int taken = Math.min(millibuckets, liquid);
+			liquid -= taken;
+			drawn += taken;
+			return taken;
+		}
+	}
+
+	private static CylinderModel cylinder(double pressure, double temperature) {
+		CylinderModel cylinder = new CylinderModel(CylinderSpec.CRUDE, CamProfile.BASIC, 0, new Camshaft(), 0);
+		cylinder.intakePressure = pressure;
+		cylinder.intakeTemperature = temperature;
+		return cylinder;
+	}
+
+	@Test
+	void gasAddsChargeAndCoolsIt() {
+		CylinderModel cylinder = cylinder(1.5, 1.4);
+		Nitrous gas = new Nitrous(List.of(cylinder), new Tank(500));
+		gas.tick(0.05);
+		gas.apply();
+		assertEquals(1.5 * (1 + Nitrous.OXYGEN_GAIN), cylinder.intakePressure, 1e-12);
+		assertEquals(1.4 * (1 - Nitrous.CHARGE_COOLING), cylinder.intakeTemperature, 1e-12);
+		assertTrue(gas.active());
+	}
+
+	@Test
+	void noLiquidOrSwitchedOffLeavesTheAirAlone() {
+		for (Tank tank : new Tank[] {new Tank(0), new Tank(500)}) {
+			tank.on = tank.liquid > 0 ? false : true;
+			CylinderModel cylinder = cylinder(1.25, 1.1);
+			Nitrous gas = new Nitrous(List.of(cylinder), tank);
+			gas.tick(0.05);
+			gas.apply();
+			assertFalse(gas.active());
+			assertEquals(1.25, cylinder.intakePressure, 0);
+			assertEquals(1.1, cylinder.intakeTemperature, 0);
+		}
+	}
+
+	@Test
+	void cylindersOffTheVaporiserAreNotTouched() {
+		CylinderModel on = cylinder(1, 1);
+		CylinderModel off = cylinder(1, 1);
+		Nitrous gas = new Nitrous(List.of(on), new Tank(500));
+		gas.tick(0.05);
+		gas.apply();
+		assertTrue(on.intakePressure > 1);
+		assertEquals(1, off.intakePressure, 0);
+	}
+
+	@Test
+	void liquidIsUsedOnlyWhileACylinderBurns() {
+		Tank tank = new Tank(500);
+		CylinderModel idle = cylinder(1, 1);
+		Nitrous gas = new Nitrous(List.of(idle), tank);
+		for (int i = 0; i < 400; i++)
+			gas.tick(0.05);
+		assertEquals(0, tank.drawn, "a gas that nothing burns costs nothing");
+		idle.burned(1);
+		idle.endTick();
+		for (int i = 0; i < 20; i++)
+			gas.tick(0.05);
+		// One second of every cylinder burning
+		assertEquals(Nitrous.DRAW_PER_SECOND, tank.drawn, 1);
+	}
+
+	@Test
+	void theGasStopsWithTheLiquid() {
+		Tank tank = new Tank(3);
+		CylinderModel burning = cylinder(1, 1);
+		burning.burned(1);
+		burning.endTick();
+		Nitrous gas = new Nitrous(List.of(burning), tank);
+		boolean ran = false;
+		for (int i = 0; i < 100 && tank.liquid > 0; i++) {
+			gas.tick(0.05);
+			ran |= gas.active();
+		}
+		gas.tick(0.05);
+		assertTrue(ran);
+		assertFalse(gas.active());
+		assertEquals(0, tank.liquid);
+	}
+
+	@Test
+	void aCopyKeepsOnlyTheCylindersItWasMappedTo() {
+		CylinderModel original = cylinder(1, 1);
+		CylinderModel unmapped = cylinder(1, 1);
+		CylinderModel copy = cylinder(1, 1);
+		Nitrous copied = new Nitrous(List.of(original, unmapped), new Tank(1)).copyOnto(Map.of(original, copy), Nitrous.Feed.UNLIMITED);
+		assertEquals(List.of(copy), copied.charge());
+	}
+
+	/** Peak power with the gas on or off, for one cylinder spec and one fuel metering. */
+	private static double peak(CylinderSpec spec, double metering, boolean gas) {
+		Camshaft cam = new Camshaft();
+		List<CylinderModel> models = new ArrayList<>();
+		for (int i = 0; i < 4; i++) {
+			double fire = i * 180;
+			CylinderModel model = new CylinderModel(spec, CamProfile.BASIC, fire % 360, cam, fire / 2);
+			model.fuelSupply = MixtureTest.unlimited(FuelSpec.GASOLINE);
+			model.metering = metering;
+			model.airMatch = 1;
+			model.ignition = IgnitionSource.UNLIMITED;
+			models.add(model);
+		}
+		EngineSimulation sim = new EngineSimulation(models, 4 * 0.35 + 1, 9 * 0.01);
+		for (CylinderModel model : models)
+			model.resetGas(0);
+		if (gas) {
+			sim.addNitrous(new Nitrous(models, Nitrous.Feed.UNLIMITED));
+			sim.setRatingWithNitrous(true);
+		}
+		double[] torque = Dynamometer.torqueCurve(sim);
+		double best = Double.NEGATIVE_INFINITY;
+		for (int i = 0; i < torque.length; i++)
+			best = Math.max(best, torque[i] * Dynamometer.SPEEDS[i] * SU_PER_TORQUE);
+		return best;
+	}
+
+	private static CylinderSpec high() {
+		return CylinderSpec.build(false, false, false, false, PartEffects.Part.HIGH_COMPRESSION, List.of());
+	}
+
+	private static CylinderSpec low() {
+		return CylinderSpec.build(false, false, false, false, PartEffects.Part.LOW_COMPRESSION, List.of());
+	}
+
+	@Test
+	void theRatingIgnoresTheGasUnlessAskedToMeasureIt() {
+		CylinderModel model = new CylinderModel(CylinderSpec.CRUDE, CamProfile.BASIC, 0, new Camshaft(), 0);
+		EngineSimulation sim = new EngineSimulation(List.of(model), 2, 0.05);
+		sim.addNitrous(new Nitrous(List.of(model), new Tank(500)));
+		assertFalse(sim.ratingWithNitrous());
+		assertEquals(1, sim.nitrous().size());
+	}
+
+	@Test
+	void theDynoTable() {
+		StringBuilder table = new StringBuilder("\nNitrous dyno (4 cylinders, gasoline, peak SU): off -> on\n");
+		for (Object[] row : new Object[][] {{"crude", CylinderSpec.CRUDE}, {"low compression", low()}, {"high compression", high()}})
+			for (double metering : new double[] {2}) {
+				double off = peak((CylinderSpec) row[1], metering, false);
+				double on = peak((CylinderSpec) row[1], metering, true);
+				table.append(String.format("%-17s metering %.1f: %8.0f -> %8.0f (%+.1f%%)%n", row[0], metering, off, on, 100 * (on / off - 1)));
+			}
+		System.out.println(table);
+	}
+
+	@Test
+	void gasMakesPowerOnARichEngine() {
+		assertTrue(peak(CylinderSpec.CRUDE, 2, true) > peak(CylinderSpec.CRUDE, 2, false) * 1.02);
+	}
+
+	@Test
+	void highCompressionTakesTheGasWorseThanLow() {
+		double lowGain = peak(low(), 2, true) / peak(low(), 2, false);
+		double highGain = peak(high(), 2, true) / peak(high(), 2, false);
+		assertTrue(highGain < lowGain, "high " + highGain + " low " + lowGain);
+	}
+
+	@Test
+	void everyResultIsFiniteAndNeverNegative() {
+		for (double pressure : new double[] {0, 0.3, 1, 3, 12})
+			for (double temperature : new double[] {0, 0.5, 1, 4}) {
+				CylinderModel cylinder = cylinder(pressure, temperature);
+				Nitrous gas = new Nitrous(List.of(cylinder), new Tank(500));
+				gas.tick(0.05);
+				gas.apply();
+				assertTrue(Double.isFinite(cylinder.intakePressure) && cylinder.intakePressure >= 0);
+				assertTrue(Double.isFinite(cylinder.intakeTemperature) && cylinder.intakeTemperature >= 0);
+			}
+	}
+}

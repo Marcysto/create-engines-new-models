@@ -14,6 +14,7 @@ import com.createengines.content.crankshaft.CrankshaftBlockEntity;
 import com.createengines.content.starter.StarterBlockEntity;
 import com.createengines.content.supercharger.SuperchargerBlock;
 import com.createengines.content.turbo.TurbochargerBlock;
+import com.createengines.content.vaporiser.NitrousVaporiserBlockEntity;
 import com.createengines.engine.sim.CamProfiles;
 import com.createengines.engine.sim.Camshaft;
 import com.createengines.engine.sim.CoolantSupply;
@@ -30,6 +31,7 @@ import com.createengines.engine.sim.IgnitionCoil;
 import com.createengines.engine.sim.InjectorAssist;
 import com.createengines.engine.sim.Torsion;
 import com.createengines.engine.sim.Intercooler;
+import com.createengines.engine.sim.Nitrous;
 import com.createengines.engine.sim.Supercharger;
 import com.createengines.engine.sim.Turbocharger;
 import com.createengines.engine.sim.OilSupply;
@@ -314,6 +316,9 @@ public final class EngineController {
 		}
 		for (EngineLayout.Inline placed : layout.intercoolers())
 			sim.addIntercooler(new Intercooler(breathingOn(placed.intake(), provided, providedIntake)));
+		for (EngineLayout.Inline placed : layout.vaporisers())
+			if (level.getBlockEntity(placed.pos()) instanceof NitrousVaporiserBlockEntity vaporiser)
+				sim.addNitrous(new Nitrous(breathingOn(placed.intake(), provided, providedIntake), vaporiser.feed()));
 		for (int i = 0; i < provided.size(); i++) {
 			TorqueSource source = provided.get(i)
 				.source();

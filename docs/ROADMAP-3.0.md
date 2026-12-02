@@ -2607,13 +2607,29 @@ moving contraption, and a client profile on a large tank bank.
 **The Nitrous Vaporiser block (2026-12-02, never seen in game, no recipe):** `create_engines:nitrous_vaporiser`, an intake
 core like the intercooler (air through its two ends), a drum with a brass liquid inlet drawn by `generate_models.py`. It holds
 1000 mB, takes only liquid nitrous oxide and only on a side face, shows a comparator level, and is switched on by a redstone
-signal (`NitrousVaporiserGameTests`). The engine scan lists it on its intake network (`PortNetwork.vaporisers()`), but **no
-engine uses it yet**: nothing draws its liquid and the air is unchanged. Still to do: the `Nitrous` sim and its wiring (the
-power, oxygen and draw figures are the author's, from a measured dyno table first), its own frost, the goggle line for power
-and margin, a recipe, the Ponder page, the trailer and blueprint round-trip.
-Not built: the Compression Condenser and the chain before it, the
-Vaporiser and `Nitrous` sim, vapour and frost, the goggle line and Ponder page. The changelog entry waits until a player can
-make it.
+signal (`NitrousVaporiserGameTests`). The engine scan lists it on its intake network (`PortNetwork.vaporisers()`, and now `EngineLayout.vaporisers()`).
+
+**The gas in the intake (2026-12-02, unseen in game, figures proposed and not yet approved):** `engine/sim/Nitrous` is the pure
+class, kept beside `Intercooler` in `Induction` and applied after the intercoolers. While its vaporiser is switched on and
+holds liquid, every cylinder on its intake network draws a charge `OXYGEN_GAIN` (12%) denser and `CHARGE_COOLING` (5%) colder,
+which is all the sim needs: the injector decides whether the extra air is used (a lean engine cannot), and the pre-ignition
+model already reads intake pressure, so high compression pays for it. The liquid is used only while a cylinder on the
+vaporiser is burning, `DRAW_PER_SECOND` (20 mB) with all of them burning, so a full 1000 mB vaporiser lasts about 50 seconds at
+full burn; the gas stops with the liquid. The dynamometer leaves it out of a rating (nitrous is a burst, not a class) unless
+`EngineSimulation.setRatingWithNitrous` asks. No config key, no setting, no change to a cylinder with no vaporiser upstream
+(`compat/behaviour.txt` and `compat/trajectories.txt` untouched). The goggle line on the vaporiser gives how long its liquid
+lasts. **Measured** (`NitrousTest.theDynoTable`, 4 cylinders, gasoline, peak SU): crude 19,906 to 25,844 (+29.8%), low
+compression 18,447 to 24,091 (+30.6%), high compression 21,931 to 28,390 (+29.5%). The first guess (30% and 15%) doubled the
+power, far more than a turbo, so it was cut. High compression gains a little less than low, but the dyno runs a spark engine
+at its usual boost only, so how much pre-ignition costs a high compression engine on top of boost is not measured here. The
+dyno also cannot show a lean engine, because it runs a cylinder at full rack with fuel matched to its air. **The author's
+say is needed on 12%, 5% and 20 mB a second** (point 2 below); they were not asked. GameTests
+(`NitrousEngineGameTests`): an engine runs through a vaporiser, the scan lists it, a switched-on one uses liquid and a
+switched-off one keeps it.
+**Still to do:** a way to make the liquid (the distillation chain below: the Compression Condenser, compost cake, nitre and the
+Refinery stage; its inputs, yields and stress are the author's), the vaporiser's own frost and vapour, a Ponder page, the
+trailer shot, a blueprint round-trip test, a `ConfigMatrixTest` row, `pitest` re-run (`engine/sim` changed), and the changelog
+entry, which waits until a player can make the liquid.
 
 **Answered by the author on 2026-11-30**, settling points the design below still lists as open: one Vaporiser, liquid
 input only, switched by redstone; a goggle line and a Ponder page explain the fluid, with no tank readout of its own.

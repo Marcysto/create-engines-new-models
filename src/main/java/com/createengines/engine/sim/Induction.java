@@ -15,6 +15,8 @@ final class Induction {
 	final List<Turbocharger> turbos = new ArrayList<>();
 	final List<Supercharger> superchargers = new ArrayList<>();
 	final List<Intercooler> intercoolers = new ArrayList<>();
+	/** Nitrous vaporisers, whose gas goes into the air last of all; an engine with one always takes the full path below. */
+	final List<Nitrous> nitrous = new ArrayList<>();
 	/**
 	 * Sources that are not cylinders but breathe through the engine's networks like one ({@link Breather}), and were attached
 	 * to a port: they get the same pressures a cylinder on that network does, and are not given the engine-wide average.
@@ -48,6 +50,8 @@ final class Induction {
 				blower.rpm = blower.driveRatio * crankRpm;
 			blower.tick(EngineSimulation.TICK);
 		}
+		for (int nitrousI = 0, nitrousN = nitrous.size(); nitrousI < nitrousN; nitrousI++)
+			nitrous.get(nitrousI).tick(EngineSimulation.TICK);
 		apply(cylinders, cool);
 	}
 
@@ -57,7 +61,7 @@ final class Induction {
 	 * run each hold it up, so their back-pressures add.
 	 */
 	private void apply(List<CylinderModel> cylinders, double cool) {
-		if (turbos.isEmpty() && superchargers.isEmpty() && intercoolers.isEmpty()) {
+		if (turbos.isEmpty() && superchargers.isEmpty() && intercoolers.isEmpty() && nitrous.isEmpty()) {
 			// No compressors, but a cool engine still draws a denser charge
 			for (int cylinderI = 0, cylinderN = cylinders.size(); cylinderI < cylinderN; cylinderI++) {
 				CylinderModel cylinder = cylinders.get(cylinderI);
@@ -145,6 +149,8 @@ final class Induction {
 			Intercooler cooler = intercoolers.get(coolerI);
 			cooler.cool();
 		}
+		for (int nitrousI = 0, nitrousN = nitrous.size(); nitrousI < nitrousN; nitrousI++)
+			nitrous.get(nitrousI).apply();
 		if (chill != 1)
 			for (int cylinderI = 0, cylinderN = cylinders.size(); cylinderI < cylinderN; cylinderI++) {
 				CylinderModel cylinder = cylinders.get(cylinderI);
