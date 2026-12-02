@@ -288,6 +288,7 @@ game with shaders, records it and writes the full trailer, a teaser, the thumbna
 page's pictures, each kept under 2 MB. Both are in [docs/SMOKE.md](docs/SMOKE.md) and open a real game window, so do not run
 them while doing something else on the machine.
 
+To report a bug, suggest a change or send a model or some code, see [CONTRIBUTING.md](CONTRIBUTING.md).
 Design notes and how the simulation works are in [docs/DESIGN.md](docs/DESIGN.md). Where the project is going is in
 [docs/ROADMAP-3.0.md](docs/ROADMAP-3.0.md). How a release is checked is in [docs/STABILITY.md](docs/STABILITY.md), with the test
 layers in [docs/SMOKE.md](docs/SMOKE.md) and the rules that keep old worlds loading in
