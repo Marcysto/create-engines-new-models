@@ -2641,7 +2641,11 @@ bucket), crafting recipes for the Vaporiser and the Condenser. The gas is never 
 step. `NitrousChainRecipesTest` pins the figures; `NitrousChainGameTests` runs a column with and without a turning condenser. The
 item textures are drawn like vanilla's amethyst shard and Create's doughs; the Condenser's model is a first cut (a brass
 chamber between two copper casing rings, drawn by `generate_models.py`).
-**Still to do:** the vaporiser's own frost and vapour, a Ponder page for the chain and the vaporiser, the trailer shot (`later`
+**Ponder (2026-12-02):** two pages in `ponder/NitrousScenes`, "Nitrous Vaporiser" (on the intake schematic: the vaporiser, a pump and
+tank, the redstone signal, what the gas does and what it uses) and "Making Nitrous Oxide" (on the refinery schematic: cake, nitre,
+solution, the column and a Condenser turning against it), each pointing at the other. They open from the Vaporiser, the Condenser,
+nitre, compost cake and both buckets. They have been played by the client audit, never looked at.
+**Still to do:** the vaporiser's own frost and vapour, the trailer shot (`later`
 in `trailer-parts.txt`), a blueprint round-trip test, a `ConfigMatrixTest` row, `pitest` re-run (`engine/sim` changed), and the
 author's say on the gas's figures (12%, 5%, 2 mB a firing).
 

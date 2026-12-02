@@ -96,6 +96,16 @@ public class CEPonderPlugin implements PonderPlugin {
 			.addStoryBoard("supercharger", InductionScenes::supercharger);
 		scenes.forComponents(CEBlocks.TURBOCHARGER)
 			.addStoryBoard("supercharger", InductionScenes::supercharger);
+		scenes.forComponents(com.createengines.registry.CENitrousBlocks.NITROUS_VAPORISER)
+			.addStoryBoard("airflow", NitrousScenes::vaporiser)
+			.addStoryBoard("refinery", NitrousScenes::chain);
+		scenes.forComponents(com.createengines.registry.CENitrousBlocks.COMPRESSION_CONDENSER, CEItems.NITRE, CEItems.COMPOST_CAKE)
+			.addStoryBoard("refinery", NitrousScenes::chain)
+			.addStoryBoard("airflow", NitrousScenes::vaporiser);
+		for (String fluid : new String[] {"nitrous_oxide", "nitre_solution"})
+			helper.forComponents(CreateEngines.asResource(fluid + "_bucket"))
+				.addStoryBoard("refinery", NitrousScenes::chain)
+				.addStoryBoard("airflow", NitrousScenes::vaporiser);
 		scenes.forComponents(CEBlocks.TRANSMISSION)
 			.addStoryBoard("transmission", DrivelineScenes::transmission);
 		scenes.forComponents(CEBlocks.ROTOR_HOUSING, CEItems.ROTOR, CEItems.APEX_SEALS)
