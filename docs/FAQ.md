@@ -101,7 +101,7 @@ So the comment can be checked against the code when something changes:
 - Open source under MIT: `mod_license` in `gradle.properties` and the `LICENSE` file.
 - Fuel shared along the crankshaft, starting, compression and spark: [DESIGN.md](DESIGN.md) (the fuel gallery, "Starting",
   and the fuel tooltips).
-- Stopping with redstone on a camshaft line: the Camshaft Ponder page and `FuelCutGameTests`.
+- Stopping with redstone on a camshaft line: the Camshaft Ponder page and `FuelCutGameTests`. Rotaries: the Exhaust Brake page.
 - Fuels and the mods they come from: "Feed it" in [LISTING.md](LISTING.md), and each mod's checks in
   [COMPAT-CHECKS.md](COMPAT-CHECKS.md).
 - Create's speed limit: "Recommended: raise Create's RPM limit" in [LISTING.md](LISTING.md), and

@@ -111,6 +111,7 @@ public final class EngineSimulation {
 	private double cycleMeanSeconds;
 	/** The speed seen from outside; nothing in the simulation reads it. */
 	private final MeanSpeed meanSpeed = new MeanSpeed();
+	private final SlidingSpeed slidingSpeed = new SlidingSpeed();
 
 	public EngineSimulation(List<CylinderModel> cylinders, double baseInertia, double baseFriction) {
 		this(cylinders, baseInertia, baseFriction, 0);
@@ -299,6 +300,7 @@ public final class EngineSimulation {
 		tickFrictionWork = 0;
 		// With a clutch holding the crank there is no cycle of its own to go by
 		meanSpeed.update(rpm(), crankingTorque() > 0 ? 0 : omegaToRpm(cycleMeanOmega), cycleMeanSeconds, TICK);
+		slidingSpeed.update(rpm(), !(crankingTorque() > 0));
 		double cold = thermal.felt();
 		double hot = thermal.hotness();
 		for (int i = 0; i < sources.size(); i++) {
@@ -393,6 +395,7 @@ public final class EngineSimulation {
 		cycleOmegaMin = Math.min(cycleOmegaMin, omega);
 		cycleOmegaMax = Math.max(cycleOmegaMax, omega);
 		cycleProgress += delta;
+		slidingSpeed.turn(delta, dt);
 		if (cycleProgress >= SimMath.CYCLE)
 			finishRotorCycle();
 		return gasWork;
@@ -589,6 +592,7 @@ public final class EngineSimulation {
 		for (Camshaft camshaft : camshafts)
 			camshaft.angle = this.angle / 2;
 		meanSpeed.update(rpm(), 0, 0, TICK);
+		slidingSpeed.update(rpm(), false);
 		carryDegrees = 0;
 	}
 
@@ -649,6 +653,7 @@ public final class EngineSimulation {
 		cycleMeanOmega = old.cycleMeanOmega;
 		cycleMeanSeconds = old.cycleMeanSeconds;
 		meanSpeed.copyFrom(old.meanSpeed);
+		slidingSpeed.copyFrom(old.slidingSpeed);
 	}
 
 	public List<Camshaft> camshafts() {
@@ -687,6 +692,11 @@ public final class EngineSimulation {
 	 */
 	public double meanRpm() {
 		return isStopped() ? 0 : meanSpeed.rpm();
+	}
+
+	/** As {@link #meanRpm}, but with no more than a cycle's lag (see {@link SlidingSpeed}). */
+	public double slidingRpm() {
+		return isStopped() ? 0 : slidingSpeed.rpm();
 	}
 
 	public int direction() {

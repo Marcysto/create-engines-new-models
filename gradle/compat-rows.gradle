@@ -1,6 +1,6 @@
 // The compatibility GameTest runs added for the compatibility scores (docs/COMPAT.md): the same GameTests as the main run,
-// with one other mod loaded, so that mod's checks (src/smoke/compat-checks.txt) have something to check. They are not part of
-// compatMatrix or the release gate. Kept here so build.gradle stays readable.
+// with one other mod loaded, so that mod's checks (src/smoke/compat-checks.txt) have something to check. Only a row build.gradle
+// lists in compatMatrix is part of it and of the release gate. Kept here so build.gradle stays readable.
 
 // Every run is told where the list of checks is
 neoForge.runs.configureEach {
@@ -25,10 +25,13 @@ tasks.matching { it.name.startsWith('runGameTestServer') }.configureEach {
 
 configurations.create('dieselGeneratorsRuntime')
 configurations.create('factoryRuntime')
+configurations.create('lowHeatedRuntime')
 dependencies {
     // Modrinth version ids: Create: Diesel Generators 1.21.1-1.3.16 and Create Ultimate Factory 2.2.4
     dieselGeneratorsRuntime('maven.modrinth:create-diesel-generators:yzsE99E2') { transitive = false }
     factoryRuntime('maven.modrinth:create-ultimate-factory:AEMRNsNS') { transitive = false }
+    // Create: Low-Heated 1.21.1-6.0.10-4
+    lowHeatedRuntime('maven.modrinth:create-low-heated:JiqRu1dV') { transitive = false }
 }
 
 def verifyOutput = sourceSets.main.output
@@ -43,7 +46,10 @@ def kubeScriptsDir = file('src/smoke/kubejs')
  [name: 'DieselGenerators', folder: 'run/gametest-diesel-generators', mods: 'dieselGeneratorsRuntime',
   // This row alone also ignores the loot table Diesel Generators' jar cannot load without another mod
   ownAllow: 'src/smoke/log-allowlist-diesel-generators.txt'],
- [name: 'Factory', folder: 'run/gametest-factory', mods: 'factoryRuntime']].each { row ->
+ [name: 'Factory', folder: 'run/gametest-factory', mods: 'factoryRuntime'],
+ [name: 'LowHeated', folder: 'run/gametest-low-heated', mods: 'lowHeatedRuntime',
+  // Its tests fail rather than pass over when the mod did not load
+  require: 'create_engines.requireLowHeated']].each { row ->
     def rowDir = file(row.folder)
     def rowMods = configurations.getByName(row.mods).incoming.files
     def scripts = row.name == 'Kubejs'
@@ -51,6 +57,9 @@ def kubeScriptsDir = file('src/smoke/kubejs')
         type = 'gameTestServer'
         gameDirectory = rowDir
         systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
+        if (row.require) {
+            systemProperty row.require, 'true'
+        }
     }
     def verifyName = "verifyGameTests${row.name}"
     // The shared list, joined with the row's own when it has one

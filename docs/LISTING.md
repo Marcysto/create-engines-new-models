@@ -14,7 +14,7 @@ Copy-paste material for the project pages. Not shipped in the jar.
 | Categories | Technology, plus the Create addon tag where the site offers one |
 | Game version | 1.21.1 |
 | Loader | NeoForge |
-| Dependencies | Create 6.0.10 (required). Pollution of the Realms (optional; list it as an optional dependency where the site has one). JEI, EMI, KubeJS, CC: Tweaked, Create Aeronautics, Create Ultimate Factory and Create: The Factory Must Grow are integrations, not dependencies |
+| Dependencies | Create 6.0.10 (required). Pollution of the Realms (optional; list it as an optional dependency where the site has one). JEI, EMI, KubeJS, CC: Tweaked, Create Aeronautics, Create Ultimate Factory, Create: The Factory Must Grow and Create: Low-Heated are integrations, not dependencies |
 | Environment | Client and server (required on both) |
 | License | MIT |
 | Source | https://github.com/R-unic/create-engines |
@@ -130,7 +130,10 @@ and valves yourself, pipe in air and fuel, and the engine you built fires in ord
 - **Flywheels that matter:** a rough engine is rated for less, and rotating mass smooths it out
 - **A 13-gear transmission** with an Auto mode that shifts to suit the engine
 - **Dynamometer:** draws an engine's torque and power curves, and compares a new run with the last
-- **Governors and MAF sensors** for the late game
+- **Governors and MAF sensors** for the late game, and a **Variable Governor** that takes redstone as a hand throttle
+  between a low and a high idle you set
+- **Brakes:** a **Compression Brake** for pistons and an **Exhaust Brake** for rotaries, graded by redstone. They stop an
+  engine sooner and hold back a network that something else is turning
 - **Black Box:** a flight recorder that keeps ten minutes of speed, load and temperature and says why an engine stalled
 - **Engine temperature:** a cold engine drags until it warms through, and a cooled one breathes better. Water or coolant
   goes into the same sump
@@ -142,6 +145,7 @@ and valves yourself, pipe in air and fuel, and the engine you built fires in ord
 - A turbo whistle that climbs with the wheel, a blow-off flutter when redstone dumps the boost or the throttle lifts,
   anti-lag crackle, and a supercharger whine that rises with its shaft
 - A squeal when an engine runs dry. Nothing runs underwater
+- **Slow engines bang:** where each firing is heard by itself, as on a single, it hits harder, with a growl and a steady thud
 - **Straight pipes bark:** an open exhaust is louder and raspier, a piped one most of all, and it never settles quieter
 - **Muffler:** quiets the note, the bangs and the pops, and dulls the note, without costing any power
 - **Engine Casing:** joins into one plate and clads cylinders, pipes, cams, and Create's own shafts and cogwheels to
@@ -212,10 +216,13 @@ covers only what its checks try, not every way of playing the two together.
 | Create: The Factory Must Grow | [![TFMG 1.3.3a](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FR-unic%2Fcreate-engines%2Fbadges%2Fcompat%2Ftfmg-1.3.3a.json)](https://github.com/R-unic/create-engines/blob/badges/compat/tfmg-1.3.3a.md) |
 | Create: Petrochem | [![Petrochem 1.3.3](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FR-unic%2Fcreate-engines%2Fbadges%2Fcompat%2Fpetrochem-1.3.3.json)](https://github.com/R-unic/create-engines/blob/badges/compat/petrochem-1.3.3.md) |
 | Create: Pocket Sized | [![Pocket Sized 0.32.0](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FR-unic%2Fcreate-engines%2Fbadges%2Fcompat%2Fpocket-0.32.0.json)](https://github.com/R-unic/create-engines/blob/badges/compat/pocket-0.32.0.md) |
+| Create: Electro Energetics | [![Electro Energetics 1.1.4](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FR-unic%2Fcreate-engines%2Fbadges%2Fcompat%2Felectroenergetics-1.1.4.json)](https://github.com/R-unic/create-engines/blob/badges/compat/electroenergetics-1.1.4.md) |
+| Create: Atmospherics | [![Atmospherics 2.1.0](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FR-unic%2Fcreate-engines%2Fbadges%2Fcompat%2Fatmospherics-2.1.0.json)](https://github.com/R-unic/create-engines/blob/badges/compat/atmospherics-2.1.0.md) |
 | Create: Power Grid | [![Power Grid 0.6.2](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FR-unic%2Fcreate-engines%2Fbadges%2Fcompat%2Fpowergrid-0.6.2.json)](https://github.com/R-unic/create-engines/blob/badges/compat/powergrid-0.6.2.md) |
 | Create Crafts & Additions | [![Crafts & Additions 1.6.0](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FR-unic%2Fcreate-engines%2Fbadges%2Fcompat%2Fcreateaddition-1.6.0.json)](https://github.com/R-unic/create-engines/blob/badges/compat/createaddition-1.6.0.md) |
 | Create: Diesel Generators | [![Diesel Generators 1.3.16](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FR-unic%2Fcreate-engines%2Fbadges%2Fcompat%2Fcreatedieselgenerators-1.3.16.json)](https://github.com/R-unic/create-engines/blob/badges/compat/createdieselgenerators-1.3.16.md) |
 | Create Ultimate Factory | [![Ultimate Factory 2.2.4](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FR-unic%2Fcreate-engines%2Fbadges%2Fcompat%2Ffactory-2.2.4.json)](https://github.com/R-unic/create-engines/blob/badges/compat/factory-2.2.4.md) |
+| Create: Low-Heated | [![Low-Heated 6.0.10-4](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FR-unic%2Fcreate-engines%2Fbadges%2Fcompat%2Flowheated-6.0.10-4.json)](https://github.com/R-unic/create-engines/blob/badges/compat/lowheated-6.0.10-4.md) |
 | KubeJS | [![KubeJS 2101.7.2](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FR-unic%2Fcreate-engines%2Fbadges%2Fcompat%2Fkubejs-2101.7.2.json)](https://github.com/R-unic/create-engines/blob/badges/compat/kubejs-2101.7.2.md) |
 | CC: Tweaked | [![CC: Tweaked 1.120.2](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FR-unic%2Fcreate-engines%2Fbadges%2Fcompat%2Fcc-tweaked-1.120.2.json)](https://github.com/R-unic/create-engines/blob/badges/compat/cc-tweaked-1.120.2.md) |
 | JEI | [![JEI 19.70.0.469](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FR-unic%2Fcreate-engines%2Fbadges%2Fcompat%2Fjei-19.70.0.469.json)](https://github.com/R-unic/create-engines/blob/badges/compat/jei-19.70.0.469.md) |
@@ -254,6 +261,36 @@ that changes how an existing engine behaves says so in its changelog. More on
 
 ## Changelog for 2.6.0
 
+2.6 "Stop and Go".
+
+- **New block, the Variable Governor:** a Governor that redstone works as a hand throttle. It has two value panels, Low
+  Idle and High Idle (60 and 160 RPM as placed, any speed the Governor's panel takes). With no signal it holds the low
+  idle, at 15 the high idle, and between them in a straight line; under load it settles back on the speed asked. Beside
+  other governors the lowest speed asked governs. Crafted from a lever, a Governor and a brass sheet; it has a Ponder page.
+  The Governor works as before.
+- **New block, the Compression Brake:** a length of camshaft. With the camshaft's fuel cut (a signal of 15 on the rest of
+  the line), redstone on the brake opens the exhaust valves as each piston reaches the top of compression, 1 to 15 for how
+  hard. The engine stops sooner, its exhaust rattling with a hard, raspy bark at each release, which a Muffler quiets.
+  While something else turns the crank it takes stress from that network, rising with speed and never more than the
+  network has to spare; an engine turning only itself is never charged. Bigger, higher-compression and boosted engines
+  brake harder. Rotors ignore it. Made from a Brake Rocker (new item) and an andesite casing; it has a Ponder page.
+- **New block, the Exhaust Brake:** a butterfly valve piped into an exhaust, for rotaries. Any redstone signal cuts the
+  fuel of the rotors on that exhaust, and a higher one brakes them harder; it loads a driven network the same way.
+  Pistons on the same exhaust are left alone. Its valve claps shut, the exhaust chokes down behind it and rushes past with
+  each pulse, and letting go releases the pressure in one breath; a Muffler quiets it. Made from a Butterfly Valve (new
+  item) and an andesite casing; it has a Ponder page.
+- **Bangs hit harder:** where firings are heard apart, as on a single, each has more growl and low end, without the
+  bubbly falling thump. Muffled and many-cylindered engines at speed sound as they did.
+- Fixed, with some other mods installed the Alternator made a little garbage every tick looking for the batteries beside it.
+  It now keeps the ones it has found. How it charges is unchanged.
+- Tested, **Create: Electro Energetics 1.1.4**: its Converter takes Forge Energy from the Alternator and from a Battery into
+  its circuit, and charges a Battery out of it; a bank its Alternator is charging takes nothing back. Tried on a test server,
+  not yet in a world.
+- **Changed, throttle response (existing builds are affected):** an engine's shaft now answers a throttle, fuel rack or governor
+  signal sooner. Redstone on a camshaft is read every tick (before, every half second), and for 3 seconds after any of these
+  signals changes, the shaft, goggles and sound follow smaller changes of speed with less lag. On a one-cylinder test engine
+  the shaft started to climb after about 1 to 2 seconds where it took 2.5 to 3.5. Engines do not climb faster, and their torque,
+  stress capacity and steady speed are unchanged. At all other times speeds are sent as before.
 - New (existing builds are affected), **Create: Low-Heated under a Refining Column**: its Basic Burner, and anything else it
   counts as low heat, now runs a column's heated routes at half speed. Superheated routes still need a seething Blaze
   Burner or a hot enough heat exchanger. Goggles say "Low heat base". Before, a column over one stayed cold.
@@ -263,7 +300,8 @@ that changes how an existing engine behaves says so in its changelog. More on
   source, or another engine that is running. Its goggles say when its input doesn't count.
 - Changed, **the V layout**: the Bank Builder's Vee now stands two upright banks diagonal to the crank, one block out and one
   to each side, with the cam lobes straight out from the throw between them. It was an L: one bank on the clicked face and one
-  a quarter turn round. L-shaped engines already built run as before.
+  a quarter turn round. L-shaped engines already built run as before. A cylinder with nothing behind it that stands diagonal to
+  exactly one crankshaft now joins that crank's engine, where it used to join nothing.
 - New, **diagonal cylinders**: sneak and click near the side edge of a Crank Throw's face to place a cylinder diagonally by hand. A
   camshaft between the banks is geared from a small cogwheel beside the crank to a large one on the camshaft.
 - Fix, **pipes break in their own colour**: breaking a bare Intake Manifold or any other pipe part threw Engine Casing

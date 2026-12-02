@@ -351,13 +351,11 @@ public class BankBuilderItem extends Item {
 		for (BlockPos throwPos : throwPositions) {
 			for (Seat seat : seats) {
 				Direction bore = seat.bore();
-				boolean offset = seat.lean() != null;
 				BlockPos cylinderPos = seat.cylinder(throwPos);
 				BlockPos headPos = cylinderPos.relative(bore);
 
 				BlockState cylinder = level.getBlockState(cylinderPos);
-				if (!(cylinder.getBlock() instanceof CylinderBlock) || cylinder.getValue(CylinderBlock.FACING) != bore
-					|| cylinder.getValue(CylinderBlock.OFFSET) != offset) {
+				if (!(cylinder.getBlock() instanceof CylinderBlock) || cylinder.getValue(CylinderBlock.FACING) != bore) {
 					if (!canBuildOn(level, cylinderPos, player)) {
 						blocked++;
 						continue;
@@ -369,8 +367,7 @@ public class BankBuilderItem extends Item {
 						continue;
 					}
 					cylinder = block.defaultBlockState()
-						.setValue(CylinderBlock.FACING, bore)
-						.setValue(CylinderBlock.OFFSET, offset);
+						.setValue(CylinderBlock.FACING, bore);
 					level.setBlockAndUpdate(cylinderPos, cylinder);
 					cylinders++;
 				} else if (!BuildPermission.mayBuild(player, level, cylinderPos)) {

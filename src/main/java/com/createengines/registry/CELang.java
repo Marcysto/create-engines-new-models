@@ -749,6 +749,7 @@ public final class CELang {
 		raw("jade.engine.boost", "Boost: %1$s");
 		REGISTRATE.addRawLang("config.jade.plugin_create_engines.engine", "Engine state");
 		REGISTRATE.addRawLang("plugin_create_engines", "Create: Engine Engineer");
+		CEControlLang.register();
 	}
 
 	private static void raw(String key, String value) {

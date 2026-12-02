@@ -123,6 +123,11 @@ public final class EngineDials {
 			e -> ((MafSensorBlockEntity) e).target));
 		add(t, CEBlocks.GOVERNOR, new Dial("target", GovernorBlockEntity.MIN_TARGET, GovernorBlockEntity::maxTarget,
 			e -> ((GovernorBlockEntity) e).target));
+		add(t, com.createengines.registry.CEControlBlocks.VARIABLE_GOVERNOR,
+			new Dial("target", GovernorBlockEntity.MIN_TARGET, GovernorBlockEntity::maxTarget,
+				e -> ((GovernorBlockEntity) e).target),
+			new Dial("idle_target", GovernorBlockEntity.MIN_TARGET, GovernorBlockEntity::maxTarget,
+				e -> ((com.createengines.content.governor.VariableGovernorBlockEntity) e).low));
 		Dial turboLimit = new Dial("limit", TurbochargerBlockEntity.MIN_LIMIT, TurbochargerBlockEntity.MAX_LIMIT,
 			e -> ((TurbochargerBlockEntity) e).limit);
 		Dial antiLag = new Dial("anti_lag", 0, Turbocharger.MAX_ANTI_LAG, e -> ((TurbochargerBlockEntity) e).antiLag);

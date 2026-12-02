@@ -169,6 +169,14 @@ def core(style):
                 # the electronics housing and its plug, kept just inside the arm that can run up through them
                 box((5.05, 12, 5.05), (10.95, 13.95, 10.95), "dark"),
                 box((6, 13.95, 8), (10, 15.95, 12.45), "plug")]
+    if style == "brake":
+        return [box((4, 4, 4), (12, 12, 12), "body"),
+                # the actuator on the spindle, with its lever and red cap, and the spindle's end underneath; the actuator
+                # is kept just inside the arm that can run up through it
+                box((5.05, 12, 5.05), (10.95, 14, 10.95), "can"),
+                box((6.5, 14, 6.5), (9.5, 15, 9.5), "bead"),
+                box((7, 15, 6), (10.9, 15.95, 8), "grip"),
+                box((7, 2.5, 7), (9, 4, 9), "bolt")]
     if style == "heat":
         return [box((4, 4, 4), (12, 12, 12), "body"),
                 # two broad fins and the hot plate a basin sits on
@@ -231,6 +239,8 @@ PIPE_STYLES = {
                               "particle": IRON_BLOCK}),
     "maf_sensor": ("maf", {"pipe": INTAKE_PIPE, "bead": COPPER, "flange": INTAKE_FLANGE, "gasket": DARK, "body": BRASS,
                            "dark": DARK, "plug": RED, "bolt": BRASS, "particle": BRASS}),
+    "exhaust_brake": ("brake", {"pipe": DARK, "bead": IRON, "flange": IRON, "gasket": DARK, "wrap": SMOOTH,
+                                "body": IRON_BLOCK, "can": BRASS, "grip": RED, "bolt": BRASS, "particle": DARK}),
     "heat_exchanger": ("heat", {"pipe": DARK, "bead": IRON, "flange": IRON, "gasket": DARK, "wrap": SMOOTH,
                                  "body": IRON_BLOCK, "fin": COPPER, "plate": DARK, "bolt": BRASS,
                                  "particle": DARK}),
@@ -239,7 +249,7 @@ PIPE_STYLES = {
 
 def pipes():
     for name, (style, textures) in PIPE_STYLES.items():
-        arm_style = "exhaust" if style in ("exhaust", "heat") else "intake"
+        arm_style = "exhaust" if style in ("exhaust", "heat", "brake") else "intake"
         core_elements = core(style)
         if style == "intake":
             core_elements = [skinned(e, None) for e in core_elements]

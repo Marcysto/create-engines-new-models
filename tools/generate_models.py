@@ -1,16 +1,15 @@
 """Writes the block models under src/main/resources/assets/create_engines/models/block/.
 
-Run from the repository root: python tools/generate_models.py
-Everything here is built from boxes in 1/16 block units, textured with Create's casings and shafts and with the metals
+Run from the repository root: python tools/generate_models.py. The models are drawn by the modules in tools/models/,
+one per subject. Everything here is built from boxes in 1/16 block units, textured with Create's casings and shafts and with the metals
 drawn by tools/generate_textures.py, which are made to sit next to them. Parts that
 the engine animates (piston, rod, valve, crank, cam) keep the pivot and extent the renderers expect: they are drawn
 about the same axis and stay inside the same envelope, with detail added inside it.
-
-The models are drawn by the modules in tools/models/, one per subject.
 """
 
 from models.airflow import air_intake, exhaust_outlet, framed_blueprint, maker_plate, pipes, rain_cap
 from models.casing import engine_casing
+from models.controls import controls
 from models.crank import cam_lobe, camshaft, crank_throws, crankshaft
 from models.cylinder import cylinder, rod
 from models.electric import alternator, battery, starter
@@ -36,6 +35,7 @@ def main():
     piston_rings()
     precision_injector_item()
     governor()
+    controls()
     timing_tool()
     bank_builder()
     headphones()

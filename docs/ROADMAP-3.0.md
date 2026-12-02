@@ -38,11 +38,11 @@ question, not an obstacle ([CLAUDE.md](../CLAUDE.md)).
 | 2.3 | Wear and Tear | **The opt-in wear mode and nothing else** (author, 2026-11-24): pistons, rods, gaskets (stock and three tiers), rotary apex seals and batteries wear, precision parts wear slower, a rod can be thrown (a flag, a misfire, a broken head, with spectacle) and a gasket can blow, light wear is repaired by an automatable, durable Service Kit and the rest by replacing the part, worn parts keep their wear as items, and the Black Box and Display Link report each part and a total; off by default, nothing runs with it off, and gaskets and seals are not required with it off | Medium to large |
 | 2.4 | Running Hot | **Temperature in degrees, overheating you can reach** (a soft power loss in both modes, an exception the author approved on 2026-11-25), heat that follows work, **the Radiator** (closed loop, sheds more with a fan or on a moving contraption), and **the wear overhaul, part 2** (heat drives wear and failures, rod wear from load, plug and turbo wear wired, gasket recipes) (author, 2026-11-25), **a full sound rework** (each engine's note built from its banks, exhausts, cylinder size, cam and fuel instead of one shared firing sound; client-side only, and bearable with many engines running in a build) (author, 2026-11-25), and **splitting the giant source files**, with no behaviour change (author, 2026-11-26) | Large |
 | 2.5 | Open Garage (was 2.4 until 2026-11-25) | Reach: a new API minor (**fuel supply, a shared combustion model and animation for addon engines**, author, 2026-11-26), energy and probe mods, the next Create, a second example addon; **Create: Petrochem and Create: Pocket Sized support** (author, 2026-11-27; planned); **piston rings**, **polluted intake air**, **high- and low-compression piston variants**, **rotor variants (a precision rotor among them) with an exhaust niche**, (author, 2026-11-23), a **W layout for the Bank Builder** (author, 2026-11-24), **light, standard and heavy-duty crank types** (author, 2026-11-27; proposed), then **look, sound and performance** only where the 2.0.x pass found something (all of it was 2.3 until the author moved it, 2026-11-24; its sound went to 2.4's sound rework, 2026-11-25); **displacement noise in the engine note** (author, 2026-11-27; a first version is in); **a texture rework, with some new models, so the mod looks like part of Create** (author, 2026-11-25, from player complaints; moved from 2.4 on 2026-11-26); **Doppler on moving engines** and **a very subtle close-range rumble** (author, 2026-11-29; built, not heard or seen in game) | Medium to large |
-| 2.6 | Stop and Go (working title) | A **compression brake** that lets an engine hold a network back, and **intake air from the biome** as an option, off by default (author, 2026-11-29); a **Create: Power Grid test row** (author, 2026-11-29); **engines in the dry hulls of Create: Atmospherics** (author, 2026-11-29) (biome air, Power Grid and the dry hulls moved to 2.5.1 and built, author, 2026-11-30); **the baseline translations** (author, 2026-11-29); a **Variable Governor** that redstone moves between a low and a high idle (author, 2026-11-30); **a throttle that takes hold sooner** (author, 2026-11-30); an **Exhaust Brake** that stops and brakes rotaries (author, 2026-11-30); a **Create: Electro Energetics test row** and a **Create: Atmospherics test row** (author, 2026-11-30); a **Create: Low-Heated test row** (author, 2026-12-01; the reboiler support itself is built); nothing else built | Medium to large |
-| 2.7 | Many Tongues (working title) | **A translation harness** that translates all new and changed text by machine (author, 2026-11-29; placed here rather than in 3.0 by choice, as the author left it open); **nitrous oxide**: a liquid, a vaporiser and a gas in the intake manifolds (author, 2026-11-23; moved from 2.6 on 2026-12-01); nothing built | Medium to large |
+| 2.6 | Stop and Go (working title) | A **compression brake** that lets an engine hold a network back, and **intake air from the biome** as an option, off by default (author, 2026-11-29); a **Create: Power Grid test row** (author, 2026-11-29); **engines in the dry hulls of Create: Atmospherics** (author, 2026-11-29) (biome air, Power Grid and the dry hulls moved to 2.5.1 and built, author, 2026-11-30); a **Variable Governor** that redstone moves between a low and a high idle (author, 2026-11-30); **a throttle that takes hold sooner** (author, 2026-11-30); an **Exhaust Brake** that stops and brakes rotaries (author, 2026-11-30); a **Create: Electro Energetics test row** and a **Create: Atmospherics test row** (author, 2026-11-30); a **Create: Low-Heated test row** (author, 2026-12-01; built, as is the reboiler support); the brakes, the governor and the throttle are built too; the baseline translations moved to 2.7 (author, 2026-12-01) | Medium to large |
+| 2.7 | Many Tongues (working title) | **The baseline translations** (author, 2026-11-29; moved here from 2.6 on 2026-12-01, below) and **a translation harness** that translates all new and changed text by machine (author, 2026-11-29; placed here rather than in 3.0 by choice, as the author left it open); **nitrous oxide**: a liquid, a vaporiser and a gas in the intake manifolds (author, 2026-11-23; moved from 2.6 on 2026-12-01); nothing built | Medium to large |
 | 3.0 | Clean Slate | The second breaking cleanup: drop 1.x migrations, regenerate baselines, API 2.0 | Large |
 
-**Shipped so far (tags):** 2.0.0 (2026-11-21), 2.0.1 and 2.0.2 (2026-11-22), 2.1.0 (2026-11-23), 2.2.0 (2026-11-24), 2.3.0 (2026-11-25) and 2.4.0 (2026-11-27). 2.5 is in progress and
+**Shipped so far (tags):** 2.0.0 (2026-11-21), 2.0.1 and 2.0.2 (2026-11-22), 2.1.0 (2026-11-23), 2.2.0 (2026-11-24), 2.3.0 (2026-11-25), 2.4.0 (2026-11-27), 2.5.0 (2026-11-29) and 2.5.1 (2026-11-30). 2.6 is in progress and
 not released, and 3.0 is not started; 2.3.1 was dropped by the author on 2026-11-25 and its fixes go out in 2.4. Each shipped release has its sign-off record in [releases](releases), which lists what the machine gate did not see in a running
 game and what the author's Part 3 pass covered; the "built, not seen in game" notes below are the state at the time of building, kept for the record.
 
@@ -2029,6 +2029,12 @@ for any input), GameTests (a braked engine stops sooner than an unbraked one; wi
 brake adds load; the fuel on means no braking; a Rotor Housing ignores it; save and reload; chunk unload), a
 `LegacyWorldGameTests` case showing a 2.0 world with a cam line runs the same, and `pitest`, since `engine/sim` changes.
 
+**Built 2026-12-01** on `2.6-stop-and-go` (how it works and the measured strengths: `docs/DESIGN.md`, Compression Brake
+and "How hard the brakes are"). It is the design above with these settled while building: the rest of the camshaft takes
+the fuel cut and the brake takes its own signal; recipes are two iron sheets and andesite alloy for the Brake Rocker, then
+the rocker over an andesite casing. **The strengths wait for the author.** Not seen or heard in game; its trailer shot is
+owed.
+
 ### Exhaust Brake: stopping and braking rotaries (author, 2026-11-30; planned)
 
 The author asked for a way to stop rotaries as well as brake them. Today the fuel cut works only through a camshaft line,
@@ -2045,6 +2051,11 @@ Nothing is built.
 - **Built like the rest of 2.x:** lang, goggle line, Ponder page, recipe, model with its outline, blueprint round trip and a
   place in the trailer. **Tests:** a signal stops a rotary and no signal reproduces today's run; braking rises with the signal;
   pistons are unaffected; save and reload; chunk unload; `pitest`.
+
+**Built 2026-12-01** on `2.6-stop-and-go` (`docs/DESIGN.md`, Exhaust Brake). Its recipe was settled while building: iron
+sheet, shaft, iron sheet for the Butterfly Valve, then the valve over an andesite casing; it cannot be encased, like a
+Throttle Body, and has no sound of its own. **The strength waits for the author.** Not seen in game; its trailer shot is
+owed.
 
 ### How Create can take a brake's load (read 2026-11-30; nothing run)
 
@@ -2102,6 +2113,11 @@ out and hold speed as the Governor does).
 **The author, 2026-11-30:** the block is wanted, and its dials **must scale with Create's maximum RPM and the RPM scaling as
 the Governor's does**. The name, recipe, default range and droop are still open.
 
+**Built 2026-12-01** on `2.6-stop-and-go`, with the name, recipe and defaults the author chose on 2026-11-30 (how it
+works and what was measured: `docs/DESIGN.md`, Variable Governor). **The ramp against stalls was measured and not added:** it
+changed nothing, since the stalls at 40 and 20 RPM come from engines that cannot hold those speeds under load at all. Not seen
+in game; its trailer shot is owed.
+
 ### Throttle response: how soon it kicks in (author, 2026-11-30; planned)
 
 The author's report: turning rev response up changes how fast the engine climbs, not how soon the throttle takes hold. The
@@ -2144,6 +2160,14 @@ opening changes.
 
 **Tests:** a unit test that the sliding mean is steady on a rippling crank and lags no more than a cycle; GameTests holding the
 measured tick counts for the rack, throttle and both governors; the behaviour guards stay as they are; the server budget test still passes; `pitest` re-run.
+
+**Built (2026-11-30), not seen or heard in game.** Steps 1 to 3 and 5; figures and how it works are in [DESIGN.md](DESIGN.md)
+2.3. Two things turned out differently from the plan above. **Step 4:** the 10-tick floor stays, because Create broke a
+block when it was shortened; only the smaller 1% change was added. **Step 3:** the sliding mean is used only for 3 seconds
+after a throttle change, since used always it sent more speeds from a governed engine and moved the speed of a lugged one
+(`ServerBudgetGameTests`, `SteadySpeedGameTests`). Step 5 sends the summary with each speed in that window; nothing new
+about the throttle itself is sent, so the note's load answers no sooner than before. The Variable Governor is not built, so
+its test is still owed.
 
 ### Intake air from the biome and dimension (author, 2026-11-29; proposed; an option, off by default in 2.x)
 
@@ -2324,6 +2348,11 @@ only downloaded to run, never shipped or compiled against.
 
 **Open for the author:** whether the row joins `compatMatrix`. The proposal: outside it, as the Aeronautics rows are.
 
+**Built (2026-11-30):** the row `atmospherics-2.1.0`, green in three runs ([COMPAT.md](COMPAT.md)) and in `compatMatrix`
+from 2.6. Settled: an exhaust led through the wall on manifolds does not unseal the hull, and the Ballast Valve floods on a
+redstone signal and dries when it is taken away. The `outside-wet` check tries an exhaust only. Not done: the pass in a world
+(step 5) with an engine in a dried hull.
+
 ### A Create: Electro Energetics test row (author, 2026-11-30; planned)
 
 **Placed here by the author on 2026-11-30.** What follows was read that day from Modrinth, the metadata in the 1.1.4 jar and the
@@ -2391,7 +2420,10 @@ Modrinth version `ZMfRgLy5`, NeoForge 1.21.1, MIT, [source](https://github.com/g
 **Open for the author:** whether the row joins `compatMatrix` (and so the release gate). The proposal: outside it, like Power
 Grid, until it has proved stable over several runs. It would still get a score badge from CI.
 
-### Create: Low-Heated test row (author, 2026-12-01; planned)
+**Built (2026-11-30):** the row `electroenergetics-1.1.4`, green in three runs ([COMPAT.md](COMPAT.md)). A converter placed
+by a GameTest does register. Not done: the pass in a world (step 5), and whether it joins `compatMatrix` is still the author's.
+
+### Create: Low-Heated test row (author, 2026-12-01; built)
 
 **Asked for by the author on 2026-12-01** as a matrix row. The support is built: a column over a low heat base runs heated
 routes at half speed (`641bcb2`). It has been run with the mod once by hand ([COMPAT.md](COMPAT.md)). No task or CI job
@@ -2429,9 +2461,12 @@ loads the mod. The version run was 1.21.1-6.0.10-4 (Modrinth version `JiqRu1dV`)
 - **Passive heat.** The mod changes what passive heaters give a basin and a boiler. Not yet tried here: this mod's Radiator
   and heat exchanger on a boiler beside it.
 
+**Built (2026-12-01):** steps 1 to 4, and the three runs of step 5, all green ([COMPAT.md](COMPAT.md)). Open: the pass in
+a world (step 6). A boiler beside the mod has no check yet.
+
 **Open for the author:** whether half speed is the figure.
 
-### Translations: the baseline (author, 2026-11-29; planned)
+### Translations: the baseline (author, 2026-11-29; moved from 2.6 to 2.7 on 2026-12-01; planned)
 
 Spanish, Russian, Portuguese, Mandarin, Hindi, Arabic, French and Turkish (added by the author, 2026-12-01). Measured on
 2026-11-29: 1,279 strings, about 16,900 words, of which Ponder is 353 strings and about 10,200 words. **There are no
@@ -2467,7 +2502,7 @@ reviewers but the mod's casual players** (the author, 2026-11-29), so every lang
   player reads English.
 - **Glossary first:** about 80 engineering terms per language, using Create's own wording where it has one.
 - **Order of text:** names, tooltips and goggles, advancements, Ponder. The two pilots go all the way through first. Bulk
-  translation waits until 2.6's English text has settled.
+  translation waits until the English text has settled (2.6 shipped English only).
 - **Tests:** no unknown keys, arguments matching the English, no empty values, glossary terms used, the right script for the
   language, no stale entry at release, and the lang template test extended to the new files. A per-language smoke pass
   screenshots goggles, Ponder, advancements, tooltips and recipe viewers and flags text wider than its space.

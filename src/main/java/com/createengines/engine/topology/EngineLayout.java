@@ -159,7 +159,17 @@ public record EngineLayout(BlockPos primary, Axis axis, List<Segment> segments, 
 	public record PortNetwork(PortKind kind, int openings, int flooded, int heads, List<BlockPos> outlets,
 							  List<BlockPos> throttles, List<BlockPos> sensors, List<BlockPos> turbos,
 							  List<BlockPos> superchargers, List<BlockPos> intercoolers, Set<BlockPos> parallel,
-							  List<BlockPos> mufflers, List<BlockPos> traps, int run, List<BlockPos> airFilters) {
+							  List<BlockPos> mufflers, List<BlockPos> traps, int run, List<BlockPos> airFilters,
+							  List<BlockPos> exhaustBrakes) {
+
+		/** A line with no exhaust brake in it. */
+		public PortNetwork(PortKind kind, int openings, int flooded, int heads, List<BlockPos> outlets,
+						   List<BlockPos> throttles, List<BlockPos> sensors, List<BlockPos> turbos,
+						   List<BlockPos> superchargers, List<BlockPos> intercoolers, Set<BlockPos> parallel,
+						   List<BlockPos> mufflers, List<BlockPos> traps, int run, List<BlockPos> airFilters) {
+			this(kind, openings, flooded, heads, outlets, throttles, sensors, turbos, superchargers, intercoolers, parallel, mufflers,
+				traps, run, airFilters, List.of());
+		}
 
 		/** A line with no air filter in it. */
 		public PortNetwork(PortKind kind, int openings, int flooded, int heads, List<BlockPos> outlets,

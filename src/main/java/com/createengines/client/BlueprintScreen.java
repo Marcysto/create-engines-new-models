@@ -105,7 +105,7 @@ public class BlueprintScreen extends Screen {
 			return 0xFFE6E2D2;
 		if (path.contains("cylinder"))
 			return 0xFFE0A840;
-		if (path.startsWith("cam"))
+		if (path.startsWith("cam") || path.startsWith("compression_brake"))
 			return 0xFF72B872;
 		if (path.contains("intake") || path.contains("throttle") || path.contains("maf") || path.contains("supercharger"))
 			return 0xFF64A8E8;

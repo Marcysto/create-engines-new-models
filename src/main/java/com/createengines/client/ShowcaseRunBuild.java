@@ -269,7 +269,9 @@ final class ShowcaseRunBuild {
 						.setValue(com.createengines.content.intercooler.IntercoolerBlock.AXIS, intake.getAxis()), Block.UPDATE_ALL);
 				else
 					level.setBlock(feed, throttleState(exhaust, intake), Block.UPDATE_ALL);
-				pipe(level, feed.relative(intake), CEBlocks.INTAKE_MANIFOLD.get());
+				// An intercooled vee packs in more air than the default shot can light, so a MAF sensor in the shared row sets it
+				pipe(level, feed.relative(intake), vee && kit.intercooler() ? (ManifoldBlock) CEBlocks.MAF_SENSOR.get()
+					: CEBlocks.INTAKE_MANIFOLD.get());
 			} else {
 				// Gas out through a muffler and an outlet at the east end
 				BlockPos muffler = exhaustLast.east();

@@ -96,6 +96,17 @@ create_ultimate_factory.makes-ours | None of its recipes makes an item or fluid 
 create_ultimate_factory.fuel-tags | It puts nothing of its own among the fuels, oils and coolants this mod's engines take
 create_ultimate_factory.runs | An engine runs on this mod's fuel beside it
 
+[lowheated] Create: Low-Heated
+lowheated.burner-runs | A refining column over a lit Basic Burner makes diesel on low heat
+lowheated.half-speed | That column passes half the feed of one over a kindled Blaze Burner
+lowheated.no-superheat | A route that needs superheat stays held back over a Basic Burner
+lowheated.burner-out | A column goes cold when its Basic Burner burns out, and picks up when it is lit again
+lowheated.blaze | A column over a kindled or seething Blaze Burner reads heated or superheated
+lowheated.exchanger | A basin and a column read the heat exchanger and Radiator as they do without it
+lowheated.our-recipes | All of this mod's recipes load beside it
+lowheated.its-recipes | All of its recipes load beside this mod
+lowheated.makes-ours | None of its recipes makes an item or fluid of this mod's
+
 [computercraft] CC: Tweaked
 computercraft.engine | A computer's program reads a running engine
 computercraft.battery | A computer reads a battery's charge
@@ -149,6 +160,25 @@ pocket.sizes | An engine runs at the smallest and largest sizes
 pocket.running-moved | An engine pocketed while running and set down on another plot keeps its drive train | known: Pocket Sized keeps Create's rotation links to the old plot, so a turning drive train comes apart (plain Create shafts do too)
 pocket.tiny-stays | An engine shrunk to the smallest size and left to gravity stays on the ground | known: it fell below the world in 6 of 6 tries (rows of plain shafts in 3 of 6)
 pocket.restart | A pocketed engine survives a server restart | untested: not tried
+
+[electroenergetics] Create: Electro Energetics
+electroenergetics.alternator | Its source Converter takes Forge Energy from a running Alternator
+electroenergetics.battery-feeds | Its source Converter takes Forge Energy from a charged Battery
+electroenergetics.charges-battery | Its sink Converter charges a Battery over two of its wires
+electroenergetics.no-gain | The second Battery gains no more than the first lost
+electroenergetics.no-loop | A battery its Alternator is charging takes nothing back from the circuit
+electroenergetics.our-recipes | All of this mod's recipes load beside it
+electroenergetics.its-recipes | All of its recipes load beside this mod
+electroenergetics.makes-ours | None of its recipes makes this mod's things
+
+[atmospherics] Create: Atmospherics
+atmospherics.dry-hull | An engine sealed in a hull below the water keeps running, dried by the mod itself
+atmospherics.flooded | Its Ballast Valve floods the space and the engine reports it is underwater
+atmospherics.drained | With the space emptied again the engine runs
+atmospherics.outside-wet | An exhaust that opens outside the hull stays flooded
+atmospherics.our-recipes | All of this mod's recipes load beside it
+atmospherics.its-recipes | All of its recipes load beside this mod
+atmospherics.makes-ours | None of its recipes makes this mod's things
 
 [powergrid] Create: Power Grid
 powergrid.alternator | Its FE Inverter takes the Forge Energy an Alternator makes

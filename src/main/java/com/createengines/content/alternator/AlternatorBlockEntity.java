@@ -238,6 +238,8 @@ public class AlternatorBlockEntity extends KineticBlockEntity implements EngineM
 		return lastStressApplied;
 	}
 
+	private final TouchingBatteries beside = new TouchingBatteries();
+
 	private BlockPos[] touching() {
 		if (touching == null) {
 			touching = new BlockPos[SIDES.length];
@@ -257,16 +259,18 @@ public class AlternatorBlockEntity extends KineticBlockEntity implements EngineM
 		if (!turning)
 			return found;
 		List<BatteryBlockEntity> last = null;
-		for (BlockPos pos : touching())
-			last = addBank(pos, last);
+		for (int side = 0; side < SIDES.length; side++)
+			last = addBank(beside.at(level, touching()[side], side), last);
 		for (int i = 0; i < engineBatteries.size(); i++)
-			last = addBank(engineBatteries.get(i), last);
+			last = addBank(LoadedBlocks.blockEntity(level, engineBatteries.get(i)) instanceof BatteryBlockEntity battery
+				? battery
+				: null, last);
 		return found;
 	}
 
-	/** Adds the bank of the battery at {@code pos}, if there is one, and returns the last bank added. */
-	private List<BatteryBlockEntity> addBank(BlockPos pos, List<BatteryBlockEntity> last) {
-		if (!(LoadedBlocks.blockEntity(level, pos) instanceof BatteryBlockEntity battery))
+	/** Adds the bank of {@code battery}, if there is one, and returns the last bank added. */
+	private List<BatteryBlockEntity> addBank(@Nullable BatteryBlockEntity battery, List<BatteryBlockEntity> last) {
+		if (battery == null)
 			return last;
 		List<BatteryBlockEntity> bank = battery.bank();
 		// The members of a bank share one list, so a second battery of it brings nothing new
@@ -382,7 +386,7 @@ public class AlternatorBlockEntity extends KineticBlockEntity implements EngineM
 			if (output.energy <= 0)
 				break;
 			// A battery is charged in sparks (see tick): pushing energy into it as well would charge it twice for the same stress
-			if (LoadedBlocks.blockEntity(level, touching()[side]) instanceof BatteryBlockEntity)
+			if (beside.at(level, touching()[side], side) != null)
 				continue;
 			IEnergyStorage neighbour = takerAt(side);
 			if (neighbour == null || !neighbour.canReceive())

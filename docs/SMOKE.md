@@ -20,7 +20,7 @@ Run it in a private copy of the checkout (see "Running it"): other Gradle runs a
 |---|---|---|---|
 | Unit tests | `./gradlew test` | seconds | simulation maths, parsers, sound synthesis, **the harness's own logic** (the tests in the `smoke` package) |
 | GameTests | `./gradlew runGameTestServer` (verified by `verifyGameTests`) | ~1 min | engine behaviour; **every block, item, fluid, recipe, loot table and advancement complete; every block entity placed, ticked, saved, loaded, fed garbage and broken in every sampled state; 16 engines at once under a tick budget; engines whose chunks unload, load staggered, stop ticking, or straddle a border; every tuning and config setting at both ends of its range (a setting left out of the sweep fails it); the lifecycle sweep again with the wear mode on; NaN, infinities and the ends of each number type in place of every saved number, on single blocks and on running diesel, spark and rotary engines** |
-| Client audit | `./gradlew runSmokeAudit` (verified by `verifyClientSmoke`) | ~2 min | **every item's tooltip with the wear mode both ways; every goggle and hover readout of the fleet and the gallery; every block state's model and sprites, every item model, translation, sound, particle sheet and Flywheel partial; all 128 Ponder storyboards played to their end; six engines, a refinery, a turbo and a supercharger run for a minute with heap, direct memory, particles, sound voices and frame times tracked; the player walking 3000 blocks away and back; screenshots judged by pixels; then about a minute of thread churn (below)** |
+| Client audit | `./gradlew runSmokeAudit` (verified by `verifyClientSmoke`) | ~2 min | **every item's tooltip with the wear mode both ways; every goggle and hover readout of the fleet and the gallery; every block state's model and sprites, every item model, translation, sound, particle sheet and Flywheel partial; every Ponder storyboard played to its end; six engines, a refinery, a turbo and a supercharger run for a minute with heap, direct memory, particles, sound voices and frame times tracked; the player walking 3000 blocks away and back; screenshots judged by pixels; then about a minute of thread churn (below)** |
 | Jar server | `./gradlew jarServer` (not part of `smoke`, see "The jar server") | 2-10 min | **a real NeoForge dedicated server booted from the built jar with Create alone: every block the jar has a blockstate for is placed and left ticking, the three newest engine fixtures are built from console commands and must turn, and a second boot must find the same blocks and engines; both logs are scanned** |
 | Log check | automatic after each run above | seconds | errors the game does not call failures: missing model/texture/sound/recipe messages, stack traces, `OutOfMemoryError`, stale classes, anything logged at ERROR, a crash report |
 | Visual smoke | `./gradlew runVisualSmokeTest [-PsmokeEffects ...]` | 2-10 min | the original picture-taking runs, for a person (or Claude) to *look* at: composition, colour, whether it reads as Create. Their log is scanned too, as warnings only |
@@ -88,8 +88,9 @@ A harness that has only ever passed has proved nothing. `scripts/smoke-mutations
 known ways and lists what must turn red. The first ten rows below were verified 2026-11-16, the next two on 2026-11-18 (the
 client set, in a private copy: every EXPECT line appeared among the failures), and the last two (the `threads` and `jar`
 sets) on 2026-11-25, each caught by the check named. The last five rows were verified 2026-11-29 with the `server` set.
-That set's slow tick now stops after the first 20,000 engine ticks, which covers the 16-engine budget in the first test
-batch; the whole set was caught in one run the same day:
+That set's slow tick starts with the 16-engine test and stops after 20,000 engine ticks, which covers that test (it used to
+count from the start of the run, and the test moved later as tests were added); the whole set was caught in one run the
+same day, and again on 2026-12-01 at the 2.6.0 gate with the slow tick moved and two anchors re-pointed to the code's new places:
 
 | Break | Caught by |
 |---|---|
@@ -347,8 +348,9 @@ python tools/trailer/record.py --post-only  # cuts the last recordings again (ne
   are dropped on the floor (any that are get discarded). `fe_goggles`, `headphones_on` and `service_sump` are first person
   too; `fe_goggles` wears Create's goggles.
 - **The later pads and what is real in them.** Bays 15 to 17 (past the car's drive) hold the casing styles (four styles of
-  cased shaft and cogs between casing pillars, and a Maker's Plate), a precision twin-turbo V16 that stands cold until a cue
-  gives its heavy starter power, and a service bay. (`headphones_on` is by the turbocharged six.) The service bay and the
+  cased shaft and cogs between casing pillars, and a Maker's Plate), a precision twin-turbo V16 with a MAF sensor that
+  stands cold until a cue gives its heavy starter power, and a service bay. (`headphones_on` is by the turbocharged six.)
+  The service bay and the
   refinery are built from Create's own machines and only the heat exchangers' heat, and the stock a tank or barrel starts
   with, is the harness's: used oil goes from the pan by a pump to a basin under a mixer (driven from the engine's crank,
   through a shaft, a gearbox and a cogwheel the mixer meshes with), charcoal and clay come from a barrel through a pair of

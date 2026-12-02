@@ -224,7 +224,7 @@ final class NoteBangs {
 			againIn = againLeft > 0 ? AGAIN_AFTER[0] + (int) (unit() * AGAIN_SPREAD) : 0;
 			fizz = strength * POP_FIZZ;
 		} else {
-			take = EngineNoteSynth.nextTake(take, unit());
+			take = NoteFirings.nextTake(take, unit());
 			blows.strike(grains.body(false, 1, 0, take), strength * SPIT_BODY);
 			jetDrive = Math.max(jetDrive, strength * SPIT_JET);
 			jetBright = 1;
@@ -235,7 +235,7 @@ final class NoteBangs {
 	/** One charge going off in the pipe. */
 	private void goOff(float strength) {
 		opened = 0;
-		take = EngineNoteSynth.nextTake(take, unit());
+		take = NoteFirings.nextTake(take, unit());
 		blows.strike(grains.body(false, EngineGrains.SIZES - 1, EngineGrains.LOADS - 1, take), strength * POP_BODY);
 		raps.strike(grains.crack(EngineGrains.SIZES - 1, take), strength * POP_CRACK);
 		flameDrive += strength * POP_FLAME;
@@ -266,7 +266,7 @@ final class NoteBangs {
 		if (rest >= 0) {
 			for (int i = 0; i < ROCK_AT.length; i++)
 				if (rest == ROCK_AT[i]) {
-					take = EngineNoteSynth.nextTake(take, unit());
+					take = NoteFirings.nextTake(take, unit());
 					blows.strike(grains.body(false, EngineGrains.SIZES - 1, 0, take), slam * ROCK_FORCE[i] * ROCK_BODY);
 				}
 			sighLow += SIGH_POLE * (white() - sighLow);

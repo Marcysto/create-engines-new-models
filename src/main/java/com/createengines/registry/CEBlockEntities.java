@@ -25,6 +25,9 @@ import com.createengines.content.cylinder.CylinderVisual;
 import com.createengines.content.head.CylinderHeadBlockEntity;
 import com.createengines.content.head.CylinderHeadVisual;
 import com.createengines.content.governor.GovernorBlockEntity;
+import com.createengines.content.governor.VariableGovernorBlockEntity;
+import com.createengines.content.camshaft.CompressionBrakeBlockEntity;
+import com.createengines.content.exhaust.ExhaustBrakeBlockEntity;
 import com.createengines.content.rotor.RotorHousingBlockEntity;
 import com.createengines.content.rotor.RotorHousingVisual;
 import com.createengines.content.starter.StarterBlockEntity;
@@ -80,6 +83,18 @@ public final class CEBlockEntities {
 		.renderer(() -> EnginePartRenderers.Camshaft::new)
 		.register();
 
+	public static final BlockEntityEntry<CompressionBrakeBlockEntity> COMPRESSION_BRAKE = REGISTRATE
+		.blockEntity("compression_brake", CompressionBrakeBlockEntity::new)
+		.visual(() -> CamshaftVisual::new, false)
+		.validBlocks(CEControlBlocks.COMPRESSION_BRAKE)
+		.renderer(() -> EnginePartRenderers.Camshaft::new)
+		.register();
+
+	public static final BlockEntityEntry<ExhaustBrakeBlockEntity> EXHAUST_BRAKE = REGISTRATE
+		.blockEntity("exhaust_brake", ExhaustBrakeBlockEntity::new)
+		.validBlocks(CEControlBlocks.EXHAUST_BRAKE)
+		.register();
+
 	public static final BlockEntityEntry<CylinderBlockEntity> CYLINDER = REGISTRATE
 		.blockEntity("cylinder", CylinderBlockEntity::new)
 		.visual(() -> CylinderVisual::new)
@@ -112,6 +127,11 @@ public final class CEBlockEntities {
 	public static final BlockEntityEntry<GovernorBlockEntity> GOVERNOR = REGISTRATE
 		.blockEntity("governor", GovernorBlockEntity::new)
 		.validBlocks(CEBlocks.GOVERNOR)
+		.register();
+
+	public static final BlockEntityEntry<VariableGovernorBlockEntity> VARIABLE_GOVERNOR = REGISTRATE
+		.blockEntity("variable_governor", VariableGovernorBlockEntity::new)
+		.validBlocks(CEControlBlocks.VARIABLE_GOVERNOR)
 		.register();
 
 	public static final BlockEntityEntry<StarterBlockEntity> STARTER = REGISTRATE

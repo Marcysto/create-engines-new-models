@@ -264,8 +264,10 @@ public class FlywheelBankGameTests {
 		for (Direction lean : new Direction[] {Direction.UP, Direction.DOWN}) {
 			BlockPos bank = new BlockPos(2, 3, 3).relative(Direction.NORTH)
 				.relative(lean);
-			helper.assertBlockState(bank, s -> s.getBlock() instanceof CylinderBlock && s.getValue(CylinderBlock.OFFSET)
+			helper.assertBlockState(bank, s -> s.getBlock() instanceof CylinderBlock
 				&& s.getValue(CylinderBlock.FACING) == Direction.NORTH, () -> "Vee bank at " + bank);
+			helper.assertTrue(com.createengines.content.cylinder.CylinderSeat.offset(helper.absolutePos(new BlockPos(2, 3, 3)),
+				helper.absolutePos(bank), Direction.NORTH), "Vee bank is diagonal to the throw at " + bank);
 		}
 		helper.succeed();
 	}

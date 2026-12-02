@@ -9,6 +9,7 @@ import com.createengines.content.crankshaft.CrankshaftBlockEntity;
 import com.createengines.content.cylinder.CylinderBlock;
 import com.createengines.content.cylinder.CylinderBlockEntity;
 import com.createengines.content.cylinder.CylinderItem;
+import com.createengines.content.cylinder.CylinderSeat;
 import com.createengines.content.head.CylinderHeadBlock;
 import com.createengines.content.head.CylinderHeadBlockEntity;
 import com.createengines.engine.CylinderStatus;
@@ -48,10 +49,10 @@ public class OffsetVeeGameTests {
 	private static final BlockPos SOUTH_BANK = new BlockPos(2, 3, 3);
 	private static final BlockPos VALLEY = new BlockPos(2, 3, 2);
 
-	private static BlockState cylinder(boolean offset) {
+	/** An upright cylinder: whether it is offset depends on where it stands, not on its state. */
+	private static BlockState cylinder() {
 		return CEBlocks.CYLINDER.getDefaultState()
 			.setValue(CylinderBlock.FACING, Direction.UP)
-			.setValue(CylinderBlock.OFFSET, offset)
 			.setValue(CylinderBlock.HAS_PISTON, true)
 			.setValue(CylinderBlock.HAS_ROD, true);
 	}
@@ -70,8 +71,8 @@ public class OffsetVeeGameTests {
 	@GameTest(template = "empty")
 	public static void twoDiagonalCylindersShareOneThrow(GameTestHelper helper) {
 		crank(helper);
-		helper.setBlock(NORTH_BANK, cylinder(true));
-		helper.setBlock(SOUTH_BANK, cylinder(true));
+		helper.setBlock(NORTH_BANK, cylinder());
+		helper.setBlock(SOUTH_BANK, cylinder());
 		EngineLayout layout = scan(helper);
 		helper.assertTrue(layout != null && layout.cylinders()
 			.size() == 2, "Two cylinders: " + layout);
@@ -97,14 +98,25 @@ public class OffsetVeeGameTests {
 		helper.succeed();
 	}
 
-	/** A cylinder from before there were offset ones, diagonal to a throw, stays out of the engine as it always did. */
+	/**
+	 * A cylinder with a crank right behind it is straight on that crank, whatever else is diagonal to it: it joins the
+	 * crank it stands on and no other, and is not an offset one.
+	 */
 	@GameTest(template = "empty")
-	public static void aStraightCylinderDiagonalToAThrowStaysUnconnected(GameTestHelper helper) {
+	public static void aCylinderOnAThrowIsStraightWhateverIsDiagonalToIt(GameTestHelper helper) {
 		crank(helper);
-		helper.setBlock(NORTH_BANK, cylinder(false));
+		helper.setBlock(VALLEY, cylinder());
+		// A second crank diagonal to it, which it must not take instead
+		helper.setBlock(THROW.south(), axisX(CEBlocks.CRANK_THROW.getDefaultState()));
 		EngineLayout layout = scan(helper);
 		helper.assertTrue(layout != null && layout.cylinders()
-			.isEmpty(), "Not part of the engine: " + layout);
+			.size() == 1, "One cylinder: " + layout);
+		var placed = layout.cylinders()
+			.get(0);
+		helper.assertTrue(placed.throwPos()
+			.equals(helper.absolutePos(THROW)), "On the throw behind it: " + placed);
+		helper.assertTrue(!CylinderSeat.offset(helper.absolutePos(THROW), helper.absolutePos(VALLEY), Direction.UP),
+			"Straight, not offset");
 		helper.succeed();
 	}
 
@@ -112,7 +124,7 @@ public class OffsetVeeGameTests {
 	@GameTest(template = "empty")
 	public static void anOffsetCylinderBetweenTwoCranksTakesNeither(GameTestHelper helper) {
 		crank(helper);
-		helper.setBlock(NORTH_BANK, cylinder(true));
+		helper.setBlock(NORTH_BANK, cylinder());
 		helper.setBlock(THROW.north(2), axisX(CEBlocks.CRANK_THROW.getDefaultState()));
 		EngineLayout layout = scan(helper);
 		helper.assertTrue(layout != null && layout.cylinders()
@@ -129,7 +141,7 @@ public class OffsetVeeGameTests {
 		for (BlockPos bank : new BlockPos[] {turned.above()
 			.east(), turned.above()
 				.west()})
-			helper.setBlock(bank, cylinder(true).rotate(Rotation.CLOCKWISE_90));
+			helper.setBlock(bank, cylinder().rotate(Rotation.CLOCKWISE_90));
 		EngineLayout layout = EngineScanner.scan(helper.getLevel(), helper.absolutePos(turned));
 		helper.assertTrue(layout != null && layout.cylinders()
 			.size() == 2, "Both banks on the turned crank: " + layout);
@@ -150,11 +162,15 @@ public class OffsetVeeGameTests {
 			player.setShiftKeyDown(true);
 			held.useOn(new UseOnContext(player, InteractionHand.MAIN_HAND, new BlockHitResult(hit, Direction.UP, at, false)));
 		}
-		for (BlockPos bank : new BlockPos[] {NORTH_BANK, SOUTH_BANK})
-			helper.assertBlockState(bank, s -> s.getBlock() instanceof CylinderBlock && s.getValue(CylinderBlock.OFFSET)
-				&& s.getValue(CylinderBlock.FACING) == Direction.UP, () -> "A diagonal cylinder at " + bank);
-		helper.assertBlockState(VALLEY, s -> s.getBlock() instanceof CylinderBlock && !s.getValue(CylinderBlock.OFFSET),
-			() -> "A straight cylinder on the throw");
+		for (BlockPos bank : new BlockPos[] {NORTH_BANK, SOUTH_BANK}) {
+			helper.assertBlockState(bank, s -> s.getBlock() instanceof CylinderBlock
+				&& s.getValue(CylinderBlock.FACING) == Direction.UP, () -> "A cylinder at " + bank);
+			helper.assertTrue(CylinderSeat.offset(helper.absolutePos(THROW), helper.absolutePos(bank), Direction.UP),
+				"Diagonal to the throw at " + bank);
+		}
+		helper.assertBlockState(VALLEY, s -> s.getBlock() instanceof CylinderBlock, () -> "A cylinder on the throw");
+		helper.assertTrue(!CylinderSeat.offset(helper.absolutePos(THROW), helper.absolutePos(VALLEY), Direction.UP),
+			"Straight on the throw");
 		helper.assertTrue(CylinderItem.side(Axis.X, Direction.UP, new Vec3(0.4, 0.5, 0)) == null,
 			"The edges across the crank's ends do not lean");
 		// Without sneaking the same edge click places straight on, as it always has
@@ -164,8 +180,9 @@ public class OffsetVeeGameTests {
 		held.useOn(new UseOnContext(player, InteractionHand.MAIN_HAND,
 			new BlockHitResult(Vec3.atCenterOf(at)
 				.add(0, 0.5, 0.4), Direction.UP, at, false)));
-		helper.assertBlockState(VALLEY, s -> s.getBlock() instanceof CylinderBlock && !s.getValue(CylinderBlock.OFFSET),
-			() -> "An edge click without sneaking is straight on");
+		helper.assertBlockState(VALLEY, s -> s.getBlock() instanceof CylinderBlock, () -> "An edge click without sneaking places a cylinder");
+		helper.assertTrue(!CylinderSeat.offset(helper.absolutePos(THROW), helper.absolutePos(VALLEY), Direction.UP),
+			"An edge click without sneaking is straight on");
 		helper.succeed();
 	}
 
@@ -180,7 +197,7 @@ public class OffsetVeeGameTests {
 			new BlockPos(6, 3, 3), new BlockPos(6, 4, 3)})
 			helper.setBlock(gone, Blocks.AIR);
 		for (BlockPos bank : new BlockPos[] {NORTH_BANK, SOUTH_BANK}) {
-			helper.setBlock(bank, cylinder(true));
+			helper.setBlock(bank, cylinder());
 			helper.setBlock(bank.above(), CEBlocks.CYLINDER_HEAD.getDefaultState()
 				.setValue(CylinderHeadBlock.FACING, Direction.UP)
 				.setValue(CylinderHeadBlock.HAS_INJECTOR, true));
