@@ -197,8 +197,8 @@ public final class ColdFrost {
 			// A tank is frosted over its whole height, strongest where the liquid is and fading out above it
 			boolean tank = rime.width > 0 && rime.fill >= 0;
 			List<FrostShape.Box> boxes = tank ? List.of(FrostShape.tank(rime.width, rime.height, 1f)) : rime.boxes;
-			float fill = tank ? rime.shownFill : -1f;
-			float band = tank ? Math.min(1f, 1.5f / rime.height) : 1f;
+			float fill = tank ? FrostLevel.plateau(rime.shownFill, rime.height) : -1f;
+			float band = tank ? FrostLevel.fade(rime.height) : 1f;
 			float span = rime.width > 0 ? rime.height : 1;
 			float phase = (at.hashCode() & 255) * 0.1f;
 			float glint = FrostLevel.glint(now, phase);

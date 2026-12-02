@@ -111,4 +111,16 @@ class FrostLevelTest {
 					assertTrue(r >= 0 && r <= 1, a + " " + b + " " + c);
 				}
 	}
+
+	@Test
+	void aDropOfLiquidFrostsAsFarAsAHalfFullTwoHighTank() {
+		assertEquals(0.5f, FrostLevel.plateau(0.0005f, 2), 1e-6f);
+		assertEquals(0.5f, FrostLevel.plateau(0.5f, 2), 1e-6f);
+		assertEquals(0.9f, FrostLevel.plateau(0.9f, 2), 1e-6f);
+		assertEquals(1f, FrostLevel.plateau(0.01f, 1), 1e-6f);
+		assertEquals(0.25f, FrostLevel.plateau(0f, 4), 1e-6f);
+		assertEquals(1f, FrostLevel.plateau(Float.NaN, Float.NaN), 1e-6f);
+		assertEquals(0.625f, FrostLevel.fade(4), 1e-6f);
+		assertEquals(1f, FrostLevel.fade(1), 1e-6f);
+	}
 }

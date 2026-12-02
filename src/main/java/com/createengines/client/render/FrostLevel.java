@@ -37,6 +37,24 @@ public final class FrostLevel {
 		return alpha(l * (1 + SPREAD) - f * SPREAD);
 	}
 
+	/** Blocks of a tank always frosted, however little liquid it holds: one millibucket frosts like half a 1x2x1 tank. */
+	public static final float MIN_PLATEAU = 1f;
+	/** Blocks over which the frost fades out above the plateau. */
+	public static final float FADE_BLOCKS = 2.5f;
+
+	/** Where the full-strength frost ends, as 0..1 of a tank {@code height} blocks tall holding {@code fill} of liquid. */
+	public static float plateau(float fill, float height) {
+		float h = Float.isFinite(height) && height >= 1 ? height : 1;
+		float f = Float.isFinite(fill) ? Math.max(0, Math.min(1, fill)) : 0;
+		return Math.min(1, Math.max(f, MIN_PLATEAU / h));
+	}
+
+	/** The fade length above the plateau as 0..1 of a tank {@code height} blocks tall. */
+	public static float fade(float height) {
+		float h = Float.isFinite(height) && height >= 1 ? height : 1;
+		return Math.min(1, FADE_BLOCKS / h);
+	}
+
 	/**
 	 * How much of the frost shows at {@code frac} of a tank's height given the liquid at {@code fill} (both 0..1): all of it at
 	 * and below the liquid, easing to none over {@code band} above it, so the frost is a gradient and not a hard edge. A negative
