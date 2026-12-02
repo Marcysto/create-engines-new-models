@@ -6,9 +6,11 @@ import com.createengines.registry.CEBlockEntities;
 import com.simibubi.create.foundation.block.IBE;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
 /**
@@ -25,6 +27,12 @@ public class NitrousVaporiserBlock extends IntakeCoreBlock implements IBE<Nitrou
 	@Override
 	protected VoxelShape[] shapes() {
 		return PartShapes.NITROUS_VAPORISER;
+	}
+
+	/** A full cube to anything mounted on it: the outline follows the drum, but a button or lever still has to go on. */
+	@Override
+	protected VoxelShape getBlockSupportShape(BlockState state, BlockGetter level, BlockPos pos) {
+		return Shapes.block();
 	}
 
 	@Override

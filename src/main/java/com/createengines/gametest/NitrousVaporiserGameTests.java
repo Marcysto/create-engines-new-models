@@ -16,6 +16,9 @@ import net.minecraft.core.Direction.Axis;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.AttachFace;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.material.Fluids;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.fluids.FluidStack;
@@ -45,6 +48,27 @@ public class NitrousVaporiserGameTests {
 	private static IFluidHandler handler(GameTestHelper helper, Direction side) {
 		return helper.getLevel()
 			.getCapability(Capabilities.FluidHandler.BLOCK, helper.absolutePos(AT), side);
+	}
+
+	/** A vaporiser runs on redstone, so a button or lever has to be able to go straight on it, on any side and either axis. */
+	@GameTest(template = "empty")
+	public static void buttonsAndLeversMountOnAVaporiser(GameTestHelper helper) {
+		for (Axis axis : Axis.values()) {
+			helper.setBlock(AT, CENitrousBlocks.NITROUS_VAPORISER.getDefaultState()
+				.setValue(NitrousVaporiserBlock.AXIS, axis));
+			for (Direction side : Direction.values())
+				for (net.minecraft.world.level.block.Block mounted : java.util.List.of(Blocks.STONE_BUTTON, Blocks.LEVER)) {
+					BlockState state = mounted.defaultBlockState()
+						.setValue(BlockStateProperties.ATTACH_FACE, side == Direction.UP ? AttachFace.FLOOR
+							: side == Direction.DOWN ? AttachFace.CEILING : AttachFace.WALL);
+					if (side.getAxis()
+						.isHorizontal())
+						state = state.setValue(BlockStateProperties.HORIZONTAL_FACING, side);
+					helper.assertTrue(state.canSurvive(helper.getLevel(), helper.absolutePos(AT.relative(side))),
+						mounted + " should mount on the " + side + " side of a vaporiser on the " + axis + " axis");
+				}
+		}
+		helper.succeed();
 	}
 
 	@GameTest(template = "empty")
