@@ -7,6 +7,7 @@ import org.jetbrains.annotations.Nullable;
 import com.createengines.config.CEClientConfig;
 import com.createengines.content.GoggleLines;
 import com.createengines.content.effects.BlowOffCrowd;
+import com.createengines.content.effects.GlowParticleOptions;
 import com.createengines.content.effects.Pitches;
 import com.createengines.content.airflow.IntakeCoreBlock;
 import com.createengines.engine.sim.Nitrous;
@@ -59,8 +60,33 @@ public class NitrousVaporiserBlockEntity extends SmartBlockEntity implements IHa
 	@Override
 	public void tick() {
 		super.tick();
-		if (level != null && level.isClientSide)
+		if (level != null && level.isClientSide) {
 			hear();
+			shedVapour();
+		}
+	}
+
+	/** Cold vapour that pours off the drum's sides and sinks, like dry ice; more while it sprays. Off with the particles setting. */
+	private void shedVapour() {
+		if (!CEClientConfig.particles())
+			return;
+		float fill = (float) tank().getFluidAmount() / CAPACITY;
+		int count = VaporiserVapour.count(VaporiserVapour.perTick(fill, ready()), level.random.nextFloat());
+		Direction.Axis axis = getBlockState().getValue(IntakeCoreBlock.AXIS);
+		for (int i = 0; i < count; i++) {
+			// A side face of the drum (never an end), and a spot on it a little off the surface
+			Direction side;
+			do
+				side = Direction.values()[level.random.nextInt(6)];
+			while (side.getAxis() == axis);
+			double[] at = {worldPosition.getX() + 0.5, worldPosition.getY() + 0.5, worldPosition.getZ() + 0.5};
+			for (Direction.Axis a : Direction.Axis.values())
+				at[a.ordinal()] += a == side.getAxis() ? side.getAxisDirection()
+					.getStep() * 0.53 : (level.random.nextDouble() - 0.5) * 0.6;
+			level.addParticle(GlowParticleOptions.mist(0xF2FBFF, 0x9CC8EE, 0.11f, 0.4f, 1.6f, 38), at[0], at[1], at[2],
+				side.getStepX() * 0.012 + (level.random.nextDouble() - 0.5) * 0.01, -0.03 - level.random.nextDouble() * 0.015,
+				side.getStepZ() * 0.012 + (level.random.nextDouble() - 0.5) * 0.01);
+		}
 	}
 
 	/** The spray as it opens and the cut-off as it shuts, heard from the block; a world just loaded makes none. */

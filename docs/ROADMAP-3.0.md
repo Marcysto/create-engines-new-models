@@ -2629,7 +2629,7 @@ say is needed on 12%, 5% and 2 mB a firing** (point 2 below); they were not aske
 (`NitrousEngineGameTests`): an engine runs through a vaporiser, the scan lists it, a switched-on one uses liquid and a
 switched-off one keeps it.
 **Still to do:** a way to make the liquid (the distillation chain below: the Compression Condenser, compost cake, nitre and the
-Refinery stage; its inputs, yields and stress are the author's), the vaporiser's own frost and vapour, a Ponder page, the
+Refinery stage; its inputs, yields and stress are the author's), the vaporiser's own frost (its **vapour is built**, 2026-12-02: `VaporiserVapour` sets a dry-ice wisp of pale mist that sinks off the drum's sides while it holds liquid, heavier while it sprays, unseen in game), a Ponder page, the
 trailer shot, a blueprint round-trip test, a `ConfigMatrixTest` row, `pitest` re-run (`engine/sim` changed), and the changelog
 entry, which waits until a player can make the liquid.
 
