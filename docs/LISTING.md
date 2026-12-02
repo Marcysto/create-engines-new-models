@@ -289,6 +289,9 @@ that changes how an existing engine behaves says so in its changelog. More on
   sends a long non-English paste that is over the connection's byte limit, which got the player disconnected.
 - Fix, **the Bank Builder's outline preview** draws the 1,500 cells nearest the crankshaft on a huge blueprint, as it was
   documented to (it drew the first 1,500 by height).
+- Change (existing builds are affected, sound only), **the starter sounds like a car's turning over**: every compression stroke
+  of the engine it cranks drags the motor, so its whine sags and strains in time with the engine's own cylinders and speed, deeper
+  on a diesel. The pinion is heard clunking in as it takes hold and clacking out as it lets go, with the motor winding down.
 - Faster, no change in what is shown: recording a big engine, applying a blueprint to a different engine, and the drawing on the
   drafting sheet and in a Framed Blueprint (only the top block of each column is painted, and the box is measured once).
 
