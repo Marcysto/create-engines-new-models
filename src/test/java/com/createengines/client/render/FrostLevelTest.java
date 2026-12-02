@@ -53,4 +53,37 @@ class FrostLevelTest {
 		assertEquals(0.4f, FrostLevel.step(0.4f, true, 0));
 		assertEquals(0.4f, FrostLevel.step(0.4f, false, -3));
 	}
+
+	@Test
+	void frostClimbsFromTheBottomAndFillsEverythingAtFullLevel() {
+		for (float frac = 0; frac <= 1; frac += 0.1f)
+			assertEquals(1, FrostLevel.creep(1, frac), 1e-5);
+		assertEquals(0, FrostLevel.creep(0, 0), 1e-6);
+		float level = 0.5f;
+		assertTrue(FrostLevel.creep(level, 0) > FrostLevel.creep(level, 0.5f));
+		assertTrue(FrostLevel.creep(level, 0.5f) > FrostLevel.creep(level, 1));
+		float last = 0;
+		for (float l = 0; l <= 1; l += 0.05f) {
+			float a = FrostLevel.creep(l, 0.7f);
+			assertTrue(a >= last - 1e-6, "monotonic at " + l);
+			last = a;
+		}
+	}
+
+	@Test
+	void creepAndGlintStayInRangeForOddInput() {
+		float[] odd = {Float.NaN, Float.POSITIVE_INFINITY, Float.NEGATIVE_INFINITY, -5, 5, 0, 1, Float.MAX_VALUE};
+		for (float a : odd)
+			for (float b : odd) {
+				float c = FrostLevel.creep(a, b), g = FrostLevel.glint(a, b);
+				assertTrue(c >= 0 && c <= 1, a + " " + b);
+				assertTrue(g >= 0 && g <= 1, a + " " + b);
+			}
+	}
+
+	@Test
+	void glintMovesOverTimeAndDiffersBetweenBlocks() {
+		assertTrue(Math.abs(FrostLevel.glint(0, 0) - FrostLevel.glint(20, 0)) > 0.05f);
+		assertTrue(Math.abs(FrostLevel.glint(5, 0) - FrostLevel.glint(5, 2)) > 0.05f);
+	}
 }

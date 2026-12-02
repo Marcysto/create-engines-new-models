@@ -54,7 +54,8 @@ public final class ColdFrost {
 	private static final int SCAN_EVERY = 20;
 	private static final ResourceLocation TEXTURE = CreateEngines.asResource("textures/block/frost.png");
 
-	private record Cold(BlockPos pos, List<FrostShape.Box> boxes) {
+	/** A cold block found by a scan. A tank carries its size and fill ({@code width} above 0) so the fill can ease between scans. */
+	private record Cold(BlockPos pos, List<FrostShape.Box> boxes, int width, int height, float fill) {
 	}
 
 	/** One block's frost: its level, the game time it was last stepped, and what it covers. */
@@ -63,6 +64,8 @@ public final class ColdFrost {
 		float stamp = -1;
 		boolean cold;
 		List<FrostShape.Box> boxes = List.of();
+		int width, height;
+		float fill = -1, shownFill;
 	}
 
 	private static final Map<BlockPos, Rime> RIME = new HashMap<>();
@@ -104,11 +107,12 @@ public final class ColdFrost {
 						if (tank.isController() && isNitrous(tank.getTankInventory()
 							.getFluid()))
 							tanks.add(new Cold(tank.getBlockPos(),
-								List.of(FrostShape.tank(tank.getWidth(), tank.getHeight(), tank.getFillState()))));
+								List.of(FrostShape.tank(tank.getWidth(), tank.getHeight(), tank.getFillState())), tank.getWidth(),
+								tank.getHeight(), tank.getFillState()));
 					} else if (be instanceof FluidPipeBlockEntity || be instanceof StraightPipeBlockEntity) {
 						Set<FrostShape.Face> arms = coldArms(be);
 						if (arms != null)
-							pipes.add(new Cold(be.getBlockPos(), FrostShape.pipe(arms)));
+							pipes.add(new Cold(be.getBlockPos(), FrostShape.pipe(arms), 0, 0, 0));
 					}
 				}
 			}
@@ -141,6 +145,11 @@ public final class ColdFrost {
 			Rime rime = RIME.computeIfAbsent(cold.pos, k -> new Rime());
 			rime.cold = true;
 			rime.boxes = cold.boxes;
+			rime.width = cold.width;
+			rime.height = cold.height;
+			if (rime.fill < 0)
+				rime.shownFill = cold.fill;
+			rime.fill = cold.fill;
 		}
 	}
 
@@ -163,23 +172,36 @@ public final class ColdFrost {
 		List<BlockPos> gone = new ArrayList<>();
 		for (var entry : RIME.entrySet()) {
 			Rime rime = entry.getValue();
-			rime.level = FrostLevel.step(rime.level, rime.cold, rime.stamp < 0 ? 0 : now - rime.stamp);
+			float dt = rime.stamp < 0 ? 0 : now - rime.stamp;
+			rime.level = FrostLevel.step(rime.level, rime.cold, dt);
 			rime.stamp = now;
+			// The liquid's level is only read once a second, so the frost line eases to it rather than jumping
+			if (rime.width > 0 && rime.fill >= 0)
+				rime.shownFill += (rime.fill - rime.shownFill) * (1 - (float) Math.exp(-dt / 8f));
 			if (rime.level <= 0 && !rime.cold) {
 				gone.add(entry.getKey());
 				continue;
 			}
-			float alpha = FrostLevel.alpha(rime.level);
-			if (alpha <= 0.01f)
+			if (rime.level <= 0.01f)
 				continue;
 			if (out == null)
 				out = buffers.getBuffer(type);
 			BlockPos at = entry.getKey();
 			int light = LightTexture.pack(level.getBrightness(LightLayer.BLOCK, at), level.getBrightness(LightLayer.SKY, at));
 			double ox = at.getX() - camera.x, oy = at.getY() - camera.y, oz = at.getZ() - camera.z;
-			for (FrostShape.Box box : rime.boxes)
-				if (box.y1() - box.y0() > 2 * FrostShape.LIFT + 0.01)
-					draw(pose.last(), out, box, ox, oy, oz, alpha, light);
+			List<FrostShape.Box> boxes = rime.width > 0 && rime.fill >= 0
+				? List.of(FrostShape.tank(rime.width, rime.height, rime.shownFill))
+				: rime.boxes;
+			float span = rime.width > 0 ? rime.height : 1;
+			float phase = (at.hashCode() & 255) * 0.1f;
+			float glint = FrostLevel.glint(now, phase);
+			for (FrostShape.Box box : boxes)
+				if (box.y1() - box.y0() > 2 * FrostShape.LIFT + 0.01) {
+					draw(pose.last(), out, box, ox, oy, oz, rime.level, span, 1f, 1f, 0f, 0f, light);
+					// A second, finer layer drifts slowly over the first and twinkles, so the rime looks alive
+					draw(pose.last(), out, box, ox, oy, oz, rime.level, span, 0.3f * glint, 0.5f, now * 0.0035f + phase,
+						now * -0.002f, light);
+				}
 		}
 		gone.forEach(RIME::remove);
 		if (out != null)
@@ -187,34 +209,38 @@ public final class ColdFrost {
 	}
 
 	/** The box's drawn faces, a texture tile to every block, facing outward. */
-	private static void draw(PoseStack.Pose m, VertexConsumer out, FrostShape.Box b, double ox, double oy, double oz, float alpha,
-		int light) {
+	private static void draw(PoseStack.Pose m, VertexConsumer out, FrostShape.Box b, double ox, double oy, double oz, float level,
+		float span, float mul, float scale, float shiftU, float shiftV, int light) {
+		if (mul <= 0.003f)
+			return;
+		// The frost front climbs from the bottom: each edge of a face has its own opacity by its height in the block or tank
+		float lo = FrostLevel.creep(level, (float) (b.y0() / span)) * mul, hi = FrostLevel.creep(level, (float) (b.y1() / span)) * mul;
 		float x0 = (float) (b.x0() + ox), y0 = (float) (b.y0() + oy), z0 = (float) (b.z0() + oz);
 		float x1 = (float) (b.x1() + ox), y1 = (float) (b.y1() + oy), z1 = (float) (b.z1() + oz);
 		// UVs are world-sized, so a tile is one block whatever the box's size
-		float u0x = (float) b.x0(), u1x = (float) b.x1(), u0y = (float) b.y0(), u1y = (float) b.y1(), u0z = (float) b.z0(),
-			u1z = (float) b.z1();
+		float u0x = (float) b.x0() * scale + shiftU, u1x = (float) b.x1() * scale + shiftU, u0y = (float) b.y0() * scale + shiftV,
+			u1y = (float) b.y1() * scale + shiftV, u0z = (float) b.z0() * scale + shiftU, u1z = (float) b.z1() * scale + shiftU;
 		if (b.draws(FrostShape.Face.NORTH))
-			quad(m, out, alpha, light, x1, y0, z0, x0, y0, z0, x0, y1, z0, x1, y1, z0, u0x, u1x, u0y, u1y, 0, 0, -1);
+			quad(m, out, lo, hi, light, x1, y0, z0, x0, y0, z0, x0, y1, z0, x1, y1, z0, u0x, u1x, u0y, u1y, 0, 0, -1);
 		if (b.draws(FrostShape.Face.SOUTH))
-			quad(m, out, alpha, light, x0, y0, z1, x1, y0, z1, x1, y1, z1, x0, y1, z1, u0x, u1x, u0y, u1y, 0, 0, 1);
+			quad(m, out, lo, hi, light, x0, y0, z1, x1, y0, z1, x1, y1, z1, x0, y1, z1, u0x, u1x, u0y, u1y, 0, 0, 1);
 		if (b.draws(FrostShape.Face.WEST))
-			quad(m, out, alpha, light, x0, y0, z0, x0, y0, z1, x0, y1, z1, x0, y1, z0, u0z, u1z, u0y, u1y, -1, 0, 0);
+			quad(m, out, lo, hi, light, x0, y0, z0, x0, y0, z1, x0, y1, z1, x0, y1, z0, u0z, u1z, u0y, u1y, -1, 0, 0);
 		if (b.draws(FrostShape.Face.EAST))
-			quad(m, out, alpha, light, x1, y0, z1, x1, y0, z0, x1, y1, z0, x1, y1, z1, u0z, u1z, u0y, u1y, 1, 0, 0);
+			quad(m, out, lo, hi, light, x1, y0, z1, x1, y0, z0, x1, y1, z0, x1, y1, z1, u0z, u1z, u0y, u1y, 1, 0, 0);
 		if (b.draws(FrostShape.Face.UP))
-			quad(m, out, alpha, light, x0, y1, z1, x1, y1, z1, x1, y1, z0, x0, y1, z0, u0x, u1x, u0z, u1z, 0, 1, 0);
+			quad(m, out, hi, hi, light, x0, y1, z1, x1, y1, z1, x1, y1, z0, x0, y1, z0, u0x, u1x, u0z, u1z, 0, 1, 0);
 		if (b.draws(FrostShape.Face.DOWN))
-			quad(m, out, alpha, light, x0, y0, z0, x1, y0, z0, x1, y0, z1, x0, y0, z1, u0x, u1x, u0z, u1z, 0, -1, 0);
+			quad(m, out, lo, lo, light, x0, y0, z0, x1, y0, z0, x1, y0, z1, x0, y0, z1, u0x, u1x, u0z, u1z, 0, -1, 0);
 	}
 
-	private static void quad(PoseStack.Pose m, VertexConsumer out, float alpha, int light, float ax, float ay, float az, float bx,
+	private static void quad(PoseStack.Pose m, VertexConsumer out, float alphaLow, float alphaHigh, int light, float ax, float ay, float az, float bx,
 		float by, float bz, float cx, float cy, float cz, float dx, float dy, float dz, float u0, float u1, float v0, float v1,
 		float nx, float ny, float nz) {
-		vertex(m, out, alpha, light, ax, ay, az, u0, v1, nx, ny, nz);
-		vertex(m, out, alpha, light, bx, by, bz, u1, v1, nx, ny, nz);
-		vertex(m, out, alpha, light, cx, cy, cz, u1, v0, nx, ny, nz);
-		vertex(m, out, alpha, light, dx, dy, dz, u0, v0, nx, ny, nz);
+		vertex(m, out, alphaLow, light, ax, ay, az, u0, v1, nx, ny, nz);
+		vertex(m, out, alphaLow, light, bx, by, bz, u1, v1, nx, ny, nz);
+		vertex(m, out, alphaHigh, light, cx, cy, cz, u1, v0, nx, ny, nz);
+		vertex(m, out, alphaHigh, light, dx, dy, dz, u0, v0, nx, ny, nz);
 	}
 
 	private static void vertex(PoseStack.Pose m, VertexConsumer out, float alpha, int light, float x, float y, float z, float u,

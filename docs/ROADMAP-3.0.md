@@ -2601,7 +2601,7 @@ within five chunks of the player once a second for Create fluid tanks holding ni
 pipes with nitrous flowing in them (at most 128), nearest first. It draws a translucent rime texture (`block/frost`) over a
 tank's sides and top up to the liquid's level, and over a pipe's body and its arms (`FrostShape`), after translucent blocks.
 It reads them and changes nothing; no mixin. Encased pipes, pumps and valves get none. `FrostLevel` is the pure build-up: 3
-seconds to full, 5 to melt (tuned by eye later). Not done: the particles and crackle, a look in Flywheel, Sodium and on a
+seconds to full, 5 to melt (tuned by eye later). The frost climbs from the bottom as it builds (`FrostLevel.creep`, a soft front, so it grows up and melts back down), a tank's frost line eases to the liquid level instead of jumping once a second, and a second finer layer drifts and twinkles over the first (`FrostLevel.glint`). Not done: the particles and crackle, a look in Flywheel, Sodium and on a
 moving contraption, and a client profile on a large tank bank.
 
 **The Nitrous Vaporiser block (2026-12-02, never seen in game, no recipe):** `create_engines:nitrous_vaporiser`, an intake
