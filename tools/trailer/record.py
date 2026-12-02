@@ -62,8 +62,12 @@ class SoundRecorder:
 
     Loopback delivers nothing while nothing is playing, which would stall the recording and shift everything after the
     silence, so a second thread plays an inaudible hiss through the same speakers to keep the stream alive. The hiss is
-    under the least a 16-bit WAV holds: a cut that raises the game's quiet sound would raise it with it.
+    under the least a 16-bit WAV holds: a cut that raises the game's quiet sound would raise it with it. The sound bench
+    plays it louder (``HISS``): some speaker devices round the quiet one to nothing and then deliver no audio while the game
+    is silent, and the recorder pads those stretches with zeros.
     """
+
+    HISS = 1e-6
 
     def __init__(self, blocksize=None):
         # Frames each end of the loopback may buffer. None is the library's default, about 10 ms, which a busy machine overruns
@@ -104,7 +108,7 @@ class SoundRecorder:
         try:
             import numpy as np
             import soundcard as sc
-            hiss = (np.random.default_rng(1).standard_normal((SAMPLE_RATE // 10, 2)) * 1e-6).astype("float32")
+            hiss = (np.random.default_rng(1).standard_normal((SAMPLE_RATE // 10, 2)) * self.HISS).astype("float32")
             with sc.default_speaker().player(samplerate=SAMPLE_RATE, channels=2, blocksize=self.blocksize) as player:
                 while not self.stop.is_set():
                     player.play(hiss)
