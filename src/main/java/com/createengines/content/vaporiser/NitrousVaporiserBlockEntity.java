@@ -1,0 +1,99 @@
+package com.createengines.content.vaporiser;
+
+import java.util.List;
+
+import org.jetbrains.annotations.Nullable;
+
+import com.createengines.content.GoggleLines;
+import com.createengines.content.airflow.IntakeCoreBlock;
+import com.createengines.registry.CEFluids;
+import com.createengines.registry.CELang;
+import com.simibubi.create.api.equipment.goggles.IHaveGoggleInformation;
+import com.simibubi.create.foundation.blockEntity.SmartBlockEntity;
+import com.simibubi.create.foundation.blockEntity.behaviour.BlockEntityBehaviour;
+import com.simibubi.create.foundation.blockEntity.behaviour.fluid.SmartFluidTankBehaviour;
+import com.simibubi.create.foundation.fluid.SmartFluidTank;
+
+import net.minecraft.ChatFormatting;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraft.world.level.block.state.BlockState;
+import net.neoforged.neoforge.fluids.capability.IFluidHandler;
+
+/**
+ * The liquid a Nitrous Vaporiser holds, and whether it is switched on. It does no work of its own: an engine breathing through it
+ * asks {@link #ready()} and takes what it boils off with {@link #draw}. Only liquid nitrous oxide goes in, and only on a side
+ * face; the two ends carry the intake air.
+ */
+public class NitrousVaporiserBlockEntity extends SmartBlockEntity implements IHaveGoggleInformation {
+
+	public static final int CAPACITY = 1000;
+
+	protected SmartFluidTankBehaviour liquid;
+
+	public NitrousVaporiserBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state) {
+		super(type, pos, state);
+	}
+
+	@Override
+	public void addBehaviours(List<BlockEntityBehaviour> behaviours) {
+		liquid = SmartFluidTankBehaviour.single(this, CAPACITY);
+		liquid.getPrimaryHandler()
+			.setValidator(CEFluids::isNitrous);
+		behaviours.add(liquid);
+	}
+
+	public SmartFluidTank tank() {
+		return liquid.getPrimaryHandler();
+	}
+
+	/** The liquid inlet: any side face, never the two ends the air goes through. */
+	public @Nullable IFluidHandler fluidCapability(@Nullable Direction side) {
+		if (side != null && side.getAxis() == getBlockState().getValue(IntakeCoreBlock.AXIS))
+			return null;
+		return liquid.getCapability();
+	}
+
+	/** Switched on by a redstone signal. */
+	public boolean switchedOn() {
+		return level != null && level.hasNeighborSignal(worldPosition);
+	}
+
+	/** Switched on and holding liquid: the cylinders downstream breathe nitrous. */
+	public boolean ready() {
+		return switchedOn() && !tank().isEmpty();
+	}
+
+	/** Boils off up to {@code millibuckets} of liquid, and says how much there was. Nothing while switched off. */
+	public int draw(int millibuckets) {
+		if (millibuckets <= 0 || !switchedOn())
+			return 0;
+		return tank().drain(millibuckets, IFluidHandler.FluidAction.EXECUTE)
+			.getAmount();
+	}
+
+	/** What a comparator reads: 0 when empty, 1 to 15 as it fills, 15 only when full. */
+	public int comparatorSignal() {
+		int amount = tank().getFluidAmount();
+		return amount <= 0 ? 0 : 1 + (int) (14L * Math.min(amount, CAPACITY) / CAPACITY);
+	}
+
+	@Override
+	public boolean addToGoggleTooltip(List<Component> tooltip, boolean isPlayerSneaking) {
+		CELang.translate("goggles.nitrous_vaporiser")
+			.forGoggles(tooltip);
+		if (tank().isEmpty())
+			GoggleLines.add(CELang.translate("goggles.nitrous_vaporiser.empty")
+				.style(ChatFormatting.RED), tooltip, 1);
+		boolean on = switchedOn();
+		GoggleLines.add(CELang.translate(on ? "goggles.nitrous_vaporiser.on" : "goggles.nitrous_vaporiser.off")
+			.style(on ? ChatFormatting.AQUA : ChatFormatting.GRAY), tooltip, 1);
+		if (isPlayerSneaking)
+			GoggleLines.add(CELang.translate("goggles.nitrous_vaporiser.hint")
+				.style(ChatFormatting.DARK_GRAY), tooltip, 2);
+		containedFluidTooltip(tooltip, isPlayerSneaking, liquid.getCapability());
+		return true;
+	}
+}

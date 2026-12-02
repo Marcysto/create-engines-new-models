@@ -299,6 +299,12 @@ public final class CEFluids {
 	public static void register() {
 	}
 
+	/** Whether a fluid is liquid nitrous oxide. */
+	public static boolean isNitrous(FluidStack stack) {
+		return stack != null && !stack.isEmpty() && stack.getFluid()
+			.isSame(NITROUS_OXIDE.get());
+	}
+
 	public static boolean isEngineOil(FluidStack stack) {
 		return !stack.isEmpty() && stack.getFluid()
 			.isSame(ENGINE_OIL.get());

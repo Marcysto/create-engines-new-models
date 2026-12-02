@@ -91,6 +91,24 @@ def air_filter():
     write_item("air_filter/item", "air_filter/block")
 
 
+def nitrous_vaporiser():
+    """A nitrous vaporiser along the Y axis (the block state turns it): a steel boiling drum between two copper casing end
+    plates, held by two brass bands, with a brass fluid inlet on one side where the liquid comes in."""
+    textures = {"plate": COPPER_CASING, "drum": IRON_BLOCK, "band": BRASS, "inlet": BRASS, "particle": IRON_BLOCK}
+    elements = [box((2, 0, 2), (14, 2, 14), "plate"), box((3, 2, 3), (13, 14, 13), "drum"),
+                box((2, 14, 2), (14, 16, 14), "plate"), box((2.5, 4, 2.5), (13.5, 5.5, 13.5), "band"),
+                box((2.5, 10.5, 2.5), (13.5, 12, 13.5), "band"), box((13, 6, 6), (16, 10, 10), "inlet")]
+    write("nitrous_vaporiser/block", textures, elements)
+    write_item("nitrous_vaporiser/item", "nitrous_vaporiser/block")
+
+
+def intake_cores():
+    """Every core that sits in an intake run: intercooler, air filter and nitrous vaporiser."""
+    intercooler()
+    air_filter()
+    nitrous_vaporiser()
+
+
 def muffler():
     """A muffler along the Y axis (the block state turns it): a plain cast can in the pipe run."""
     textures = {"flange": IRON, "seam": DARK, "shell": IRON, "particle": IRON}

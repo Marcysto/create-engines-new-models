@@ -2596,12 +2596,21 @@ service-limits page an hour).
 animated still and flowing sprites (clear and pale, a restless surface, small rising bubbles; the first step of "How boiling
 cold can be shown", still **unlooked at in game**), a pale tint, density 1220 and temperature 184 K. Its block is inert (not
 a fuel block), and it is no fuel, oil or coolant (`NitrousFluidGameTests`). It has **no recipe and no way to make it yet**, so
-it is reachable only from the creative tab or a command. **Frost on a tank (2026-12-02, first cut, never seen in game):** `client/render/TankFrost` scans the loaded chunks within five
-chunks of the player once a second for Create fluid tanks holding nitrous oxide (at most 24, nearest first) and draws a
-translucent rime texture (`block/frost`) over the tank's sides and top up to the liquid's level, after translucent blocks. It
-reads the tank and changes nothing; no mixin. `FrostLevel` is the pure build-up: 3 seconds to full, 5 to melt (tuned by eye
-later). Not done: the particles and crackle, a look in Flywheel, Sodium and on a moving contraption, a client profile on a
-large tank bank, and the Vaporiser's own frost.
+it is reachable only from the creative tab or a command. **Frost on tanks and pipes (2026-12-02, first cut, never seen in game):** `client/render/ColdFrost` scans the loaded chunks
+within five chunks of the player once a second for Create fluid tanks holding nitrous oxide (at most 24) and fluid and glass
+pipes with nitrous flowing in them (at most 128), nearest first. It draws a translucent rime texture (`block/frost`) over a
+tank's sides and top up to the liquid's level, and over a pipe's body and its arms (`FrostShape`), after translucent blocks.
+It reads them and changes nothing; no mixin. Encased pipes, pumps and valves get none. `FrostLevel` is the pure build-up: 3
+seconds to full, 5 to melt (tuned by eye later). Not done: the particles and crackle, a look in Flywheel, Sodium and on a
+moving contraption, and a client profile on a large tank bank.
+
+**The Nitrous Vaporiser block (2026-12-02, never seen in game, no recipe):** `create_engines:nitrous_vaporiser`, an intake
+core like the intercooler (air through its two ends), a drum with a brass liquid inlet drawn by `generate_models.py`. It holds
+1000 mB, takes only liquid nitrous oxide and only on a side face, shows a comparator level, and is switched on by a redstone
+signal (`NitrousVaporiserGameTests`). The engine scan lists it on its intake network (`PortNetwork.vaporisers()`), but **no
+engine uses it yet**: nothing draws its liquid and the air is unchanged. Still to do: the `Nitrous` sim and its wiring (the
+power, oxygen and draw figures are the author's, from a measured dyno table first), its own frost, the goggle line for power
+and margin, a recipe, the Ponder page, the trailer and blueprint round-trip.
 Not built: the Compression Condenser and the chain before it, the
 Vaporiser and `Nitrous` sim, vapour and frost, the goggle line and Ponder page. The changelog entry waits until a player can
 make it.

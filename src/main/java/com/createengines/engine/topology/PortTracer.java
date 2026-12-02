@@ -23,6 +23,7 @@ import com.createengines.content.head.CylinderHeadBlock;
 import com.createengines.content.rotor.RotorHousingBlock;
 import com.createengines.content.airflow.InlineDuct;
 import com.createengines.content.airfilter.AirFilterBlock;
+import com.createengines.content.vaporiser.NitrousVaporiserBlock;
 import com.createengines.content.intercooler.IntercoolerBlock;
 import com.createengines.content.muffler.MufflerBlock;
 import com.createengines.content.exhaust.ExhaustBrakeBlock;
@@ -197,6 +198,7 @@ final class PortTracer {
 		List<BlockPos> mufflers = new ArrayList<>();
 		List<BlockPos> traps = new ArrayList<>();
 		List<BlockPos> brakes = new ArrayList<>();
+		List<BlockPos> vaporisers = new ArrayList<>();
 		for (BlockPos pos : visited) {
 			Block block = scanner.state(pos).getBlock();
 			if (block instanceof ThrottleBlock)
@@ -217,6 +219,8 @@ final class PortTracer {
 				traps.add(pos);
 			else if (block instanceof ExhaustBrakeBlock)
 				brakes.add(pos);
+			else if (block instanceof NitrousVaporiserBlock)
+				vaporisers.add(pos);
 		}
 
 		// A compressor, turbine or muffler that the air can go round (another branch of the run reaches an opening without
@@ -231,7 +235,7 @@ final class PortTracer {
 		scanner.ports.add(new PortNetwork(kind, open, flooded, Math.max(1, heads.size()), List.copyOf(openings), List.copyOf(throttles), List.copyOf(sensors),
 			List.copyOf(turbos), List.copyOf(superchargers), List.copyOf(intercoolers), Set.copyOf(parallel),
 			List.copyOf(mufflers), List.copyOf(traps), runLength(visited, openings, heads), List.copyOf(filters),
-			List.copyOf(brakes)));
+			List.copyOf(brakes), List.copyOf(vaporisers)));
 		for (BlockPos pos : visited) {
 			index.put(pos, number);
 			scanner.members.add(pos);

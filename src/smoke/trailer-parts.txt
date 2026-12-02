@@ -75,6 +75,8 @@ large_battery: electric_battery
 maf_sensor: tuning_maf
 maker_plate: casing_styles
 methanol: skip - fluid
+nitrous_oxide: skip - fluid
+nitrous_vaporiser: later - a shot in the 2.7 trailer, which is composed afresh, once the vaporiser feeds an engine
 muffler: flat6_pipes
 oil_filter: service_sump
 piston: skip - inside the cylinder

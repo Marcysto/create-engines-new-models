@@ -451,6 +451,13 @@ public final class CELang {
 		raw("goggles.radiator.hint",
 			"A closed loop: it uses up no coolant unless the engine is critically hot");
 
+		raw("goggles.nitrous_vaporiser", "Nitrous Vaporiser");
+		raw("goggles.nitrous_vaporiser.empty", "Empty: pipe Liquid Nitrous Oxide into a side face");
+		raw("goggles.nitrous_vaporiser.on", "Switched on by redstone");
+		raw("goggles.nitrous_vaporiser.off", "Switched off: a redstone signal turns it on");
+		raw("goggles.nitrous_vaporiser.hint",
+			"Sits in an intake run. The air goes through its two ends; the liquid goes in on a side");
+
 		raw("goggles.sump", "Oil Sump");
 		raw("tooltip.jerry_can.empty", "Empty: holds %1$s mB of one fluid");
 		raw("tooltip.jerry_can.pour", "Sneak and use on a block to pour a bucket of it onto the ground");

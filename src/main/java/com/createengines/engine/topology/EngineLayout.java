@@ -153,6 +153,7 @@ public record EngineLayout(BlockPos primary, Axis axis, List<Segment> segments, 
 	 *                      other branches; any other is in series, and all of the flow goes through it
 	 * @param mufflers      mufflers in an exhaust line, which quiet what the engine sounds like
 	 * @param traps         soot traps in an exhaust line, which catch the soot of a rich engine
+	 * @param vaporisers    nitrous vaporisers in an intake line, which boil liquid nitrous oxide into its air
 	 * @param run           how many blocks the gas goes through from a head to the nearest opening, the opening included,
 	 *                      averaged over the heads: how long a run it is, which sets how its exhaust rings (only the sound)
 	 */
@@ -160,7 +161,17 @@ public record EngineLayout(BlockPos primary, Axis axis, List<Segment> segments, 
 							  List<BlockPos> throttles, List<BlockPos> sensors, List<BlockPos> turbos,
 							  List<BlockPos> superchargers, List<BlockPos> intercoolers, Set<BlockPos> parallel,
 							  List<BlockPos> mufflers, List<BlockPos> traps, int run, List<BlockPos> airFilters,
-							  List<BlockPos> exhaustBrakes) {
+							  List<BlockPos> exhaustBrakes, List<BlockPos> vaporisers) {
+
+		/** A line with no nitrous vaporiser in it. */
+		public PortNetwork(PortKind kind, int openings, int flooded, int heads, List<BlockPos> outlets,
+						   List<BlockPos> throttles, List<BlockPos> sensors, List<BlockPos> turbos,
+						   List<BlockPos> superchargers, List<BlockPos> intercoolers, Set<BlockPos> parallel,
+						   List<BlockPos> mufflers, List<BlockPos> traps, int run, List<BlockPos> airFilters,
+						   List<BlockPos> exhaustBrakes) {
+			this(kind, openings, flooded, heads, outlets, throttles, sensors, turbos, superchargers, intercoolers, parallel, mufflers,
+				traps, run, airFilters, exhaustBrakes, List.of());
+		}
 
 		/** A line with no exhaust brake in it. */
 		public PortNetwork(PortKind kind, int openings, int flooded, int heads, List<BlockPos> outlets,

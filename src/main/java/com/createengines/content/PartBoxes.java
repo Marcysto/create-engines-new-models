@@ -107,6 +107,13 @@ public final class PartBoxes {
 		{3, 2, 3, 13, 14, 13},
 		{2, 14, 2, 14, 16, 14}};
 
+	/** Nitrous vaporiser: the two end plates, the drum between them and its fluid inlet. Pipes along Y. */
+	public static final double[][] NITROUS_VAPORISER = {
+		{2, 0, 2, 14, 2, 14},
+		{2.5, 2, 2.5, 13.5, 14, 13.5},
+		{2, 14, 2, 14, 16, 14},
+		{13.5, 6, 6, 16, 10, 10}};
+
 	/** Intercooler: the two end tanks and the core between them. Pipes along Y. */
 	public static final double[][] INTERCOOLER = {
 		{2, 0, 2, 14, 3, 14},

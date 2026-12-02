@@ -60,6 +60,7 @@ data:data/create_engines/loot_table/blocks/light_crank_throw.json	e6a9bc4f358d72
 data:data/create_engines/loot_table/blocks/maf_sensor.json	a987ca9024d0a1d4b8b78f4fe2017a5e160e6746
 data:data/create_engines/loot_table/blocks/maker_plate.json	e9f250566c609adbba83e7eac8716e2a45262eb9
 data:data/create_engines/loot_table/blocks/muffler.json	200c1c89d2c4aa040e8749b66a3dad5759bc4d64
+data:data/create_engines/loot_table/blocks/nitrous_vaporiser.json	392655478c7325ce01ea10cb3bb6af1819b20228
 data:data/create_engines/loot_table/blocks/precision_cylinder.json	0a0c4e53304a78d08c8c74397fb279cdeab54b85
 data:data/create_engines/loot_table/blocks/precision_cylinder_head.json	8ca861870ed73ac27189d2571e077e4c3084a2ac
 data:data/create_engines/loot_table/blocks/radiator.json	e241a4884a4cf75216a76f17bfc412ccf89cf2fa
@@ -684,6 +685,7 @@ reg:block:light_crank_throw
 reg:block:maf_sensor
 reg:block:maker_plate
 reg:block:muffler
+reg:block:nitrous_vaporiser
 reg:block:precision_cylinder
 reg:block:precision_cylinder_head
 reg:block:radiator
@@ -723,6 +725,7 @@ reg:blockEntity:heat_exchanger
 reg:blockEntity:maf_sensor
 reg:blockEntity:maker_plate
 reg:blockEntity:manifold
+reg:blockEntity:nitrous_vaporiser
 reg:blockEntity:radiator
 reg:blockEntity:rain_cap
 reg:blockEntity:rotor_housing

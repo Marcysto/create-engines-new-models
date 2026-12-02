@@ -35,6 +35,7 @@ import com.createengines.content.starter.StarterRenderer;
 import com.createengines.content.starter.StarterVisual;
 import com.createengines.content.refinery.ColumnPortBlockEntity;
 import com.createengines.content.radiator.RadiatorBlockEntity;
+import com.createengines.content.vaporiser.NitrousVaporiserBlockEntity;
 import com.createengines.content.sump.SumpBlockEntity;
 import com.createengines.content.supercharger.SuperchargerBlockEntity;
 import com.createengines.content.supercharger.SuperchargerVisual;
@@ -192,6 +193,11 @@ public final class CEBlockEntities {
 		.validBlocks(CEBlocks.SUMP)
 		.register();
 
+	public static final BlockEntityEntry<NitrousVaporiserBlockEntity> NITROUS_VAPORISER = REGISTRATE
+		.blockEntity("nitrous_vaporiser", NitrousVaporiserBlockEntity::new)
+		.validBlocks(CENitrousBlocks.NITROUS_VAPORISER)
+		.register();
+
 	public static final BlockEntityEntry<RadiatorBlockEntity> RADIATOR = REGISTRATE
 		.blockEntity("radiator", RadiatorBlockEntity::new)
 		.validBlocks(CEBlocks.RADIATOR)
@@ -290,6 +296,7 @@ public final class CEBlockEntities {
 			(be, side) -> be.fluidCapability());
 		event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, SUMP.get(), (be, side) -> be.fluidCapability());
 		event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, RADIATOR.get(), (be, side) -> be.fluidCapability());
+		event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, NITROUS_VAPORISER.get(), (be, side) -> be.fluidCapability(side));
 		event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, COLUMN_PORT.get(), (be, side) -> be.fluidCapability());
 		event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, COLUMN_PORT.get(), (be, side) -> be.itemCapability());
 		event.registerItem(Capabilities.FluidHandler.ITEM, (stack, context) -> JerryCanItem.handler(stack),
