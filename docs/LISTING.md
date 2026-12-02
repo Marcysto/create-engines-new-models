@@ -276,6 +276,21 @@ that changes how an existing engine behaves says so in its changelog. More on
 - Fix (existing builds are affected), **a starter with nothing on its input stops on a flat bank**: it drew less and less as
   the bank ran down but never stopped. Under 1% of the bank's charge it no longer turns the engine over. A weak bank (under 10%)
   still cranks.
+- Change (existing builds are affected), **a blueprint build is refused while a mob or another player stands where a solid block
+  would go**, naming the place, as for any block you lay by hand. It used to wall them in. You do not count, and an item on the
+  ground does not.
+- Change (existing builds are affected), **a blueprint's name and builder lose section signs, invisible and direction-changing
+  characters** when read (a pasted name could dress up as a game message). Letters of every script and emoji stay.
+- Change (existing builds are affected), **one blueprint import a second for each player**: a flood of pastes from a client was
+  answered in full each time, a full check and re-pack on the server thread. Pasting by hand never notices.
+- Fix, **writing a blueprint as a schematic** refuses a player name that is not a plain folder name (a server that lets in names
+  on its own authority could have one with a slash, which picked the folder).
+- Fix, **the paste box says when the text is too long** instead of cutting it short (so it read as damaged), and no longer
+  sends a long non-English paste that is over the connection's byte limit, which got the player disconnected.
+- Fix, **the Bank Builder's outline preview** draws the 1,500 cells nearest the crankshaft on a huge blueprint, as it was
+  documented to (it drew the first 1,500 by height).
+- Faster, no change in what is shown: recording a big engine, applying a blueprint to a different engine, and the drawing on the
+  drafting sheet and in a Framed Blueprint (only the top block of each column is painted, and the box is measured once).
 
 ## Changelog for 2.6.0
 
@@ -1298,8 +1313,8 @@ into used oil, and a refining column keeps and reports its catalyst better. Ever
   make a crank run the other way is built mirrored across the crank, which is the same engine. With an Empty Schematic in the other hand, using the blueprint in the air writes a Create
   schematic of the engine's blocks (dials are not in a schematic; apply the blueprint after).
 - Share: a blank blueprint used in the air opens a box to paste a string into; the server decodes it, checks every rule
-  (this mod's blocks only, every state and dial real and in range, at most 4096 parts, 30,000 characters) and refuses bad
-  ones with a reason. Sneak and use a recorded one in the air copies its string. The string carries a format version, so a
+  (this mod's blocks only, every state and dial real and in range, at most 4096 parts, 30,000 characters, one import a second
+  for each player) and refuses bad ones with a reason. Sneak and use a recorded one in the air copies its string. The string carries a format version, so a
   later release reads this one.
 - Framed Blueprint (block `framed_blueprint`, iron nuggets round paper): hang a recorded blueprint on any wall, floor or
   ceiling; it draws the plan and the plate figures on the paper. Frames that touch edge to edge and make a full

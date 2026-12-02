@@ -9,6 +9,7 @@ import com.createengines.engine.blueprint.BlueprintCodec;
 import com.createengines.engine.blueprint.BlueprintException;
 import com.createengines.engine.blueprint.FrameSheet;
 import com.createengines.engine.blueprint.PaperTurn;
+import com.createengines.engine.blueprint.PlanView;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -38,6 +39,7 @@ public class FramedBlueprintBlockEntity extends BlockEntity {
 	private static final int SHEET_REFRESH_TICKS = 20;
 	private FrameSheet.Sheet sheet;
 	private List<Blueprint.Part> byHeight = List.of();
+	private @Nullable PlanView view;
 	private long sheetAt;
 
 	public FramedBlueprintBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state) {
@@ -124,6 +126,14 @@ public class FramedBlueprintBlockEntity extends BlockEntity {
 		return byHeight;
 	}
 
+	/**
+	 * The drawing's box and the part seen in each column, worked out when the blueprint is hung, so a frame draws only what
+	 * shows and does not measure the whole engine again every frame. Null if the frame has nothing to draw.
+	 */
+	public @Nullable PlanView planView() {
+		return view;
+	}
+
 	public void hang(RecordedBlueprint plan) {
 		set(plan);
 		changed();
@@ -154,6 +164,7 @@ public class FramedBlueprintBlockEntity extends BlockEntity {
 				.stream()
 				.sorted((a, b) -> Integer.compare(a.y(), b.y()))
 				.toList();
+		this.view = decoded == null ? null : PlanView.of(decoded.parts());
 	}
 
 	private void changed() {

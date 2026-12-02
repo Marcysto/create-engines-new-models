@@ -1,7 +1,5 @@
 package com.createengines.client;
 
-import java.util.List;
-
 import org.joml.Matrix3f;
 import org.joml.Matrix4f;
 
@@ -11,6 +9,7 @@ import com.createengines.content.plate.MakerPlateBlockEntity;
 import com.createengines.engine.blueprint.Blueprint;
 import com.createengines.engine.blueprint.FrameSheet;
 import com.createengines.engine.blueprint.PaperTurn;
+import com.createengines.engine.blueprint.PlanView;
 import com.createengines.engine.sim.PlateFigures;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
@@ -52,7 +51,7 @@ public class FramedBlueprintRenderer extends SafeBlockEntityRenderer<FramedBluep
 	protected void renderSafe(FramedBlueprintBlockEntity be, float partialTicks, PoseStack ms, MultiBufferSource buffer, int light,
 							  int overlay) {
 		Blueprint blueprint = be.drawing();
-		if (blueprint == null)
+		if (blueprint == null || be.planView() == null)
 			return;
 		// Frames joined into one sheet show the picture of its source frame across all of them; the others draw nothing.
 		FrameSheet.Sheet sheet = be.sheet();
@@ -92,26 +91,17 @@ public class FramedBlueprintRenderer extends SafeBlockEntityRenderer<FramedBluep
 			ms.mulPose(new org.joml.Quaternionf().rotateZ(PaperTurn.radians(turn)));
 			ms.translate(-cx, -cy, 0);
 		}
-		drawPlan(ms, buffer, blueprint, be.partsByHeight(), cx, cy, spanX + HALF, spanY + HALF_HEIGHT, textScale, 8f * Math.max(sheet.width(), sheet.height()));
+		drawPlan(ms, buffer, be.planView(), cx, cy, spanX + HALF, spanY + HALF_HEIGHT, textScale, 8f * Math.max(sheet.width(), sheet.height()));
 		drawText(ms, buffer, blueprint, light, cx, cy, spanX + HALF, spanY + HALF_HEIGHT, textScale);
 		ms.popPose();
 	}
 
 	/** The plan, as the drafting sheet draws it, between the name and the figures. */
-	private void drawPlan(PoseStack ms, MultiBufferSource buffer, Blueprint blueprint, List<Blueprint.Part> byHeight, float cx, float cy, float halfW, float halfH,
+	private void drawPlan(PoseStack ms, MultiBufferSource buffer, PlanView view, float cx, float cy, float halfW, float halfH,
 						  float s, float maxCell) {
-		int minX = Integer.MAX_VALUE, maxX = Integer.MIN_VALUE, minZ = Integer.MAX_VALUE, maxZ = Integer.MIN_VALUE;
-		int minY = Integer.MAX_VALUE, maxY = Integer.MIN_VALUE;
-		for (Blueprint.Part part : blueprint.parts()) {
-			minX = Math.min(minX, part.x());
-			maxX = Math.max(maxX, part.x());
-			minZ = Math.min(minZ, part.z());
-			maxZ = Math.max(maxZ, part.z());
-			minY = Math.min(minY, part.y());
-			maxY = Math.max(maxY, part.y());
-		}
-		float spanX = maxX - minX + 1;
-		float spanZ = maxZ - minZ + 1;
+		int minX = view.minX(), minZ = view.minZ(), minY = view.minY(), maxY = view.maxY();
+		float spanX = view.spanX();
+		float spanZ = view.spanZ();
 		float areaW = halfW * 2 - 4;
 		float areaH = halfH * 2 - 36f * s;
 		float cell = Math.min(maxCell, Math.min(areaW / spanX, areaH / spanZ));
@@ -121,7 +111,8 @@ public class FramedBlueprintRenderer extends SafeBlockEntityRenderer<FramedBluep
 		VertexConsumer vc = buffer.getBuffer(RenderType.debugQuads());
 		Matrix4f pose = ms.last()
 			.pose();
-		for (Blueprint.Part part : byHeight) {
+		// Only the top of each column shows; the rest would be painted over
+		for (Blueprint.Part part : view.seen()) {
 			float px = left + (part.x() - minX) * cell;
 			float py = top + (part.z() - minZ) * cell;
 			int colour = BlueprintScreen.shade(BlueprintScreen.colourOf(part.block()), 1 - (part.y() - minY) / range);

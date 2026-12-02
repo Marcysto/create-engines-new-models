@@ -48,7 +48,8 @@ public class BlueprintImportScreen extends Screen {
 	protected void init() {
 		int middle = width / 2;
 		box = new EditBox(font, middle - 150, height / 2 - 10, 300, 20, title);
-		box.setMaxLength(BlueprintImport.MAX_TEXT);
+		// Room for more than can be sent, so a paste that is too long says so instead of being cut short and reading as damaged
+		box.setMaxLength(BlueprintImport.MAX_TEXT * 4);
 		addRenderableWidget(box);
 		setInitialFocus(box);
 		addRenderableWidget(Button.builder(CELang.translate("blueprint.import.button")
@@ -62,9 +63,18 @@ public class BlueprintImportScreen extends Screen {
 	}
 
 	private void send() {
-		String text = box.getValue();
-		if (!text.isBlank())
-			PacketDistributor.sendToServer(new BlueprintImport.Payload(text.strip()));
+		String text = box.getValue()
+			.strip();
+		if (!text.isBlank()) {
+			if (BlueprintImport.fits(text))
+				PacketDistributor.sendToServer(new BlueprintImport.Payload(text));
+			else if (minecraft != null && minecraft.player != null)
+				// Said here, not sent: a packet over the connection's limit would get the player disconnected
+				minecraft.player.displayClientMessage(CELang.translate("blueprint.import.too_long", BlueprintImport.MAX_TEXT)
+					.component()
+					.copy()
+					.withStyle(net.minecraft.ChatFormatting.RED), true);
+		}
 		onClose();
 	}
 

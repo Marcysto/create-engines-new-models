@@ -1,6 +1,7 @@
 package com.createengines.content.blueprint;
 
 import java.io.IOException;
+import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.util.List;
 
@@ -9,6 +10,7 @@ import com.createengines.engine.blueprint.Blueprint.Limits;
 import com.createengines.engine.blueprint.BlueprintCodec;
 import com.createengines.engine.blueprint.BlueprintDiff;
 import com.createengines.engine.blueprint.BlueprintException;
+import com.createengines.engine.blueprint.BlueprintNames;
 import com.createengines.engine.blueprint.BlueprintRules;
 import com.createengines.registry.CEComponents;
 import com.createengines.registry.CELang;
@@ -78,8 +80,16 @@ public class BlueprintItem extends Item {
 			BlueprintRules.check(blueprint, EngineBlueprintPolicy.INSTANCE);
 			String owner = player.getGameProfile()
 				.getName();
-			String file = BlueprintSchematic.write(blueprint, Paths.get("schematics", "uploaded")
-				.resolve(owner));
+			// A server that lets in names on its own authority can have one with a slash or dots: that must not pick the folder
+			Path root = Paths.get("schematics", "uploaded");
+			Path folder = root.resolve(owner);
+			if (!BlueprintNames.isSafeFolder(owner) || !folder.normalize()
+				.startsWith(root.normalize())) {
+				tell(player, CELang.translate("blueprint.export.failed")
+					.component(), ChatFormatting.RED);
+				return;
+			}
+			String file = BlueprintSchematic.write(blueprint, folder);
 			if (file == null) {
 				tell(player, CELang.translate("blueprint.export.failed")
 					.component(), ChatFormatting.RED);

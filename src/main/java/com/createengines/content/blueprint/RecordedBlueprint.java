@@ -1,6 +1,7 @@
 package com.createengines.content.blueprint;
 
 import com.createengines.engine.blueprint.Blueprint.Limits;
+import com.createengines.engine.blueprint.BlueprintNames;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 
@@ -19,6 +20,11 @@ import net.minecraft.network.codec.StreamCodec;
  * @param parts how many blocks it has
  */
 public record RecordedBlueprint(String text, String name, int parts) {
+
+	/** The name is shown on tooltips and in messages, so it is cleaned as {@code Blueprint}'s is, whoever made the stack. */
+	public RecordedBlueprint {
+		name = BlueprintNames.clean(name);
+	}
 
 	public static final Codec<RecordedBlueprint> CODEC = RecordCodecBuilder.create(i -> i.group(
 		Codec.string(0, Limits.MAX_TEXT)
