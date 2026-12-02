@@ -92,7 +92,7 @@
       "id": "electroenergetics-1.1.4",
       "label": "Electro Energetics 1.1.4",
       "checks": ["electroenergetics"],
-      "loads": {"electroenergetics": "1.1.4"},
+      "loads": {"electroenergetics": "1.21.1-1.1.4"},
       "runs": [{"task": "runGameTestServerElectroEnergetics", "dir": "run/gametest-electroenergetics"}]
     },
     {

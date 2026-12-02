@@ -95,6 +95,11 @@ The mods' GameTest rows run by name (`./gradlew runGameTestServerCc`, and `Kubej
 `DieselGenerators`, `Factory`, `LowHeated`, made in [compat-rows.gradle](../gradle/compat-rows.gradle)). Only
 `LowHeated` is part of `compatMatrix` and the release gate.
 
+A row's launch that crashes with `Found unused register callbacks` is launched once more (`scripts/compat-row.sh`), and the
+log says so. That is Registrate's check, made only in a development environment, tripping when another mod (Create: Power Grid
+does, now and then) adds a callback while Create registers: a player's game does not make the check, so it cannot happen there.
+Any other failure, and a second crash, count as they are.
+
 CI runs on Linux with a virtual display, software rendering and no sound device. It installs `libflite1`, without which
 the game's narrator logs an error in every client audit. A check that fails only because of how CI runs
 still counts against the score: the score is what that run measured, and the run's logs and report are kept with it. Rows
