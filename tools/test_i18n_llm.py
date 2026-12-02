@@ -102,6 +102,27 @@ class Llm(unittest.TestCase):
             LlmTranslator(model='m', opener=opener, pause=waits.append).translate(['a'], RU, NONE)
         self.assertEqual(waits, [15, 30, 45, 60, 75, 90])
 
+    def test_a_refused_request_says_why_the_server_refused_it(self):
+        def opener(request, timeout):
+            raise urllib.error.HTTPError(request.full_url, 400, 'bad', {}, io.BytesIO(b'{"error": {"message": "model not found"}}'))
+        with self.assertRaisesRegex(TranslatorError, r'HTTP 400: .*model not found'):
+            LlmTranslator(model='m', opener=opener).translate(['a'], RU, NONE)
+
+    def test_a_model_that_refuses_our_thinking_level_is_asked_again_without_one(self):
+        bodies = []
+
+        def opener(request, timeout):
+            body = json.loads(request.data)
+            bodies.append(body)
+            if 'reasoning_effort' in body:
+                raise urllib.error.HTTPError(request.full_url, 400, 'bad', {},
+                                             io.BytesIO(b'{"error": {"message": "Thinking level MINIMAL is not supported for this model."}}'))
+            return io.BytesIO(json.dumps({'choices': [{'message': {'content': '["а"]'}}]}).encode())
+        t = LlmTranslator(model='gemini-x', opener=opener)
+        self.assertEqual(t.translate(['a'], RU, NONE), ['а'])
+        t.translate(['b'], RU, NONE)
+        self.assertEqual(['reasoning_effort' in b for b in bodies], [True, False, False])
+
     def test_a_per_minute_limit_is_waited_out(self):
         calls, waits = [], []
 

@@ -133,13 +133,14 @@ A hosted free tier works the same way. A busy answer (HTTP 429) is waited out, a
 seconds, which outlasts a per-minute limit; one still there after that is the day's allowance, and the run stops and keeps
 what was finished. `CE_LLM_BATCH` sends more lines per request (a big model keeps count of 60), so a language costs fewer of
 the day's requests, and `CE_LLM_REASONING` sets how much a model that thinks may think (Gemini models get `minimal`, the
-least they allow). For Google's free Gemini tier, with a key from AI Studio (no card; free-tier content may be used to
+least they allow; a model that refuses that level is asked again without one). For Google's free Gemini tier, with a key from AI Studio (no card; free-tier content may be used to
 improve Google's products, which costs nothing here since the mod's text is public):
 
 ```powershell
 $env:CE_LLM_URL = "https://generativelanguage.googleapis.com/v1beta/openai"
 $env:CE_LLM_KEY = $env:GEMINI_API_KEY
-$env:CE_LLM_MODEL = "gemini-3.8-flash"     # a free-tier model; AI Studio lists each one's daily limit
+$env:CE_LLM_MODEL = "gemini-3.5-flash"     # tried live: 17 lines in seconds; 3.8-flash refuses the minimal level and was slow
+                                          # (AI Studio lists each free-tier model's daily limit)
 $env:CE_LLM_BATCH = "60"
 ```
 

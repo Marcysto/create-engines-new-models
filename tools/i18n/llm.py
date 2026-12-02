@@ -81,7 +81,13 @@ class LlmTranslator(Translator):
         headers = {'Content-Type': 'application/json'}
         if self.key:
             headers['Authorization'] = 'Bearer ' + self.key
-        reply = self._post(self.url + '/chat/completions', headers, json.dumps(body).encode('utf-8'))
+        try:
+            reply = self._post(self.url + '/chat/completions', headers, json.dumps(body).encode('utf-8'))
+        except TranslatorError as e:
+            if not self.reasoning or 'thinking level' not in str(e).lower():
+                raise
+            self.reasoning = ''        # this model does not take the level we chose: let it think as it likes, for the whole run
+            return self._chat(messages)
         try:
             return reply['choices'][0]['message']['content'] or ''
         except (KeyError, IndexError, TypeError):
@@ -110,13 +116,22 @@ class LlmTranslator(Translator):
                 if e.code >= 500 and attempt - busy < 2:
                     self.pause(2 ** attempt * 2)
                     continue
-                raise TranslatorError('the model server answered HTTP %d' % e.code)
+                raise TranslatorError('the model server answered HTTP %d%s' % (e.code, _reason(e)))
             except (urllib.error.URLError, TimeoutError, ConnectionError) as e:
                 raise TranslatorError('could not reach the model server at %s (is Ollama running?): %s' % (self.url, e))
         raise TranslatorError('the model server did not answer')
 
 
 RATE_WAITS = 6     # waits of 15, 30 ... 90 seconds: about five minutes in all, past any per-minute limit
+
+
+def _reason(error):
+    """What the server said was wrong, shortened, so a 400 names its cause (a bad model name, an option it does not take)."""
+    try:
+        text = error.read().decode('utf-8', 'replace').strip()
+    except (OSError, AttributeError, ValueError):
+        return ''
+    return ': ' + re.sub(r'\s+', ' ', text)[:300] if text else ''
 
 
 def _retry_after(error):
