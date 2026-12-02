@@ -32,6 +32,8 @@ def parse(argv):
     p.add_argument('--strict', action='store_true', help='with --check: anything not up to date is a problem (the release gate)')
     p.add_argument('--adopt', action='store_true',
                    help='keep lines typed straight into a shipped lang file as your own (in human.json), then rebuild it')
+    p.add_argument('--vocabulary', action='store_true',
+                   help="read Create's own names for shared terms from its jar into translations/<code>/create_terms.json")
     p.add_argument('--export', metavar='LANG', help='print a tab separated sheet for one language')
     return p.parse_args(argv)
 

@@ -11,6 +11,7 @@ import time
 import urllib.error
 import urllib.request
 
+from .placeholders import phrase_pattern, term_pattern
 from .translators import Translator, TranslatorError
 
 DEFAULT_URL = 'http://localhost:11434/v1'
@@ -48,11 +49,25 @@ class LlmTranslator(Translator):
             return (self._go(texts[:half], contexts[:half], language, glossary)
                     + self._go(texts[half:], contexts[half:], language, glossary))
 
+    def repair(self, english, attempt, problems, language, glossary, context=''):
+        """Ask again for one line that failed the checks, telling the model what was wrong with its answer. Returns the new
+        translation, or the old one when the model still cannot answer in the right shape."""
+        system = (system_prompt(language, glossary, [english])
+                  + ' A translation you gave was refused. Answer with only a JSON array holding one corrected translation of "text".')
+        asked = json.dumps([{'where': context, 'text': english, 'your_translation': attempt, 'refused_because': problems}],
+                           ensure_ascii=False)
+        try:
+            return parse_answer(self._chat([{'role': 'system', 'content': system}, {'role': 'user', 'content': asked}]), 1)[0]
+        except BadAnswer:
+            return attempt
+
     def _ask(self, texts, contexts, language, glossary):
-        body = {'model': self.model, 'temperature': 0, 'stream': False,
-                'messages': [{'role': 'system', 'content': system_prompt(language, glossary)},
-                             {'role': 'user', 'content': json.dumps([{'where': c, 'text': t} for t, c in zip(texts, contexts)],
-                                                                    ensure_ascii=False)}]}
+        return self._chat([{'role': 'system', 'content': system_prompt(language, glossary, texts)},
+                           {'role': 'user', 'content': json.dumps([{'where': c, 'text': t} for t, c in zip(texts, contexts)],
+                                                                  ensure_ascii=False)}])
+
+    def _chat(self, messages):
+        body = {'model': self.model, 'temperature': 0, 'stream': False, 'messages': messages}
         headers = {'Content-Type': 'application/json'}
         if self.key:
             headers['Authorization'] = 'Bearer ' + self.key
@@ -84,7 +99,12 @@ class LlmTranslator(Translator):
         raise TranslatorError('the model server did not answer')
 
 
-def system_prompt(language, glossary):
+def used_in(terms, texts):
+    """Only the terms a batch contains, so the prompt stays short for a small model."""
+    return {t: v for t, v in terms.items() if any(re.search(term_pattern(t), x, re.IGNORECASE) for x in texts)}
+
+
+def system_prompt(language, glossary, texts=()):
     lines = [
         'You translate text for a Minecraft mod about engines, an addon to the Create mod, from English into %s.'
         % (language.name or language.code),
@@ -95,11 +115,21 @@ def system_prompt(language, glossary):
         'Keep the numbers, units (SU, RPM, mB, kPa), item names in quotes and any text in code ticks as they are. '
         'Use the established Minecraft and Create wording of the language. Do not explain or add anything.',
     ]
-    if glossary.keep:
-        lines.append('Never translate: ' + '; '.join(glossary.keep) + '.')
-    terms = glossary.for_language(language.code)
+    keep = [k for k in glossary.keep if any(re.search(phrase_pattern(k), x) for x in texts)] if texts else list(glossary.keep)
+    if keep:
+        lines.append('Never translate these, write them exactly as they are: ' + '; '.join(keep) + '.')
+    terms = used_in(glossary.for_language(language.code), texts) if texts else glossary.for_language(language.code)
     if terms:
         lines.append('Always translate these terms as shown: ' + '; '.join('%s = %s' % (k, v) for k, v in terms.items()) + '.')
+    notes = used_in(glossary.notes, texts) if texts else {}
+    if notes:
+        lines.append('What these words mean in this mod (use the right sense in the translation): '
+                     + ' '.join(note for note in dict.fromkeys(notes.values())))
+    hints = used_in(glossary.soft_for_language(language.code), texts) if texts else {}
+    if hints:
+        lines.append("These are Create's own names for the same things in its %s translation; use them, in whatever grammatical "
+                     'form the sentence needs: ' % (language.name or language.code)
+                     + '; '.join('%s = %s' % (k, v) for k, v in hints.items()) + '.')
     return '\n'.join(lines)
 
 

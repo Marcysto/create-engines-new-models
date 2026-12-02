@@ -33,7 +33,7 @@ TORQUE = 'create_engines.goggles.torque'
 
 
 def args(**kw):
-    base = dict(lang=None, dry_run=False, fake=True, engine=None, adopt=False, keys=None, retry=False, full=False, confirm_chars=-1, build=False,
+    base = dict(lang=None, dry_run=False, fake=True, engine=None, adopt=False, vocabulary=False, keys=None, retry=False, full=False, confirm_chars=-1, build=False,
                 check=False, strict=False, export=None)
     base.update(kw)
     return argparse.Namespace(**base)

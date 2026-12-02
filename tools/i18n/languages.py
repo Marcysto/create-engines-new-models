@@ -17,7 +17,7 @@ class Language:
     code: str                 # the file name Minecraft reads: zh_cn
     name: str = ''            # the language in English, for a translator that is told in words
     azure: str = ''           # the code the translator is asked for
-    script: str = 'latin'
+    script: str = ''          # latin, han, cyrillic, arabic or devanagari; empty for a language nobody described: no script checks
     copies: tuple = ()        # more codes that get the same file (es_es to es_mx)
     machine: bool = False     # false: people only; the harness checks the file and never translates
 
@@ -29,10 +29,16 @@ class Language:
 @dataclass(frozen=True)
 class Glossary:
     keep: tuple = ()          # phrases that are never translated (the mod's name)
-    terms: dict = field(default_factory=dict)   # English term -> {code: wanted translation}
+    terms: dict = field(default_factory=dict)   # English term -> {code: wanted translation}; the checks insist on these
+    soft: dict = field(default_factory=dict)    # the same from Create's own lang files; only a hint, since words inflect
+    notes: dict = field(default_factory=dict)   # English word -> what it means in this mod, told to a model when a line uses it
 
     def for_language(self, code):
         return {term: by[code] for term, by in self.terms.items() if code in by}
+
+    def soft_for_language(self, code):
+        hints = {term: by[code] for term, by in self.soft.items() if code in by}
+        return {t: v for t, v in hints.items() if t not in self.terms}
 
 
 def load_languages(layout):
@@ -56,4 +62,9 @@ def load_languages(layout):
 
 def load_glossary(layout):
     raw = read_json(layout.glossary_file, {})
-    return Glossary(tuple(raw.get('keep', ())), dict(raw.get('terms', {})))
+    soft = {}
+    if layout.translations.exists():
+        for folder in sorted(layout.translations.iterdir()):
+            for term, wanted in read_json(folder / 'create_terms.json', {}).items() if folder.is_dir() else ():
+                soft.setdefault(term, {})[folder.name] = wanted
+    return Glossary(tuple(raw.get('keep', ())), dict(raw.get('terms', {})), soft, dict(raw.get('notes', {})))

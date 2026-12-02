@@ -51,7 +51,7 @@ class Llm(unittest.TestCase):
         seen = []
         glossary = Glossary(keep=('Create: Engine Engineer',), terms={'flywheel': {'ru_ru': 'маховик'}})
         t = LlmTranslator(model='m', opener=server('["Маховик"]', seen))
-        self.assertEqual(t.translate(['Flywheel'], RU, glossary, ['the name of a block']), ['Маховик'])
+        self.assertEqual(t.translate(['Flywheel of Create: Engine Engineer'], RU, glossary, ['the name of a block']), ['Маховик'])
         url, headers, body = seen[0]
         self.assertEqual(url, 'http://localhost:11434/v1/chat/completions')
         self.assertNotIn('Authorization', headers)
@@ -61,7 +61,7 @@ class Llm(unittest.TestCase):
         self.assertIn('Russian', system)
         self.assertIn('flywheel = маховик', system)
         self.assertIn('Create: Engine Engineer', system)
-        self.assertEqual(json.loads(body['messages'][1]['content']), [{'where': 'the name of a block', 'text': 'Flywheel'}])
+        self.assertEqual(json.loads(body['messages'][1]['content']), [{'where': 'the name of a block', 'text': 'Flywheel of Create: Engine Engineer'}])
 
     def test_a_key_is_sent_as_a_bearer_token_only_when_given(self):
         seen = []
@@ -133,3 +133,42 @@ class WholeRun(base.Folder):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class Repair(base.Folder):
+    """A line that fails the checks is sent back to the model with the reason before it is given up on."""
+
+    def model(self, repaired):
+        calls = []
+
+        def answer(body):
+            asked = json.loads(body['messages'][1]['content'])
+            calls.append(asked)
+            if 'your_translation' in asked[0]:
+                return json.dumps([repaired(asked[0])], ensure_ascii=False)
+            return json.dumps(['Момент' if '%' in a['text'] else 'Перевод: ' + a['text'] for a in asked], ensure_ascii=False)
+        return LlmTranslator(model='m', opener=server(answer)), calls
+
+    def test_the_reason_is_sent_back_and_the_fixed_line_is_kept(self):
+        translator, calls = self.model(lambda ask: 'Момент %1$s при %2$s')
+        self.assertEqual(self.go(translator, lang='ru_ru'), 0, self.out.getvalue())
+        self.assertEqual(read_json(self.layout.out('ru_ru'))[base.TORQUE], 'Момент %1$s при %2$s')
+        sent_back = [c for c in calls if 'your_translation' in c[0]]
+        self.assertEqual(len(sent_back), 1)
+        self.assertEqual(sent_back[0][0]['your_translation'], 'Момент')
+        self.assertIn('arguments differ', sent_back[0][0]['refused_because'][0])
+        self.assertIn('1 after being sent back', self.out.getvalue())
+
+    def test_a_line_that_stays_wrong_is_tried_twice_then_listed(self):
+        translator, calls = self.model(lambda ask: 'Всё ещё неверно')
+        self.go(translator, lang='ru_ru')
+        self.assertEqual(len([c for c in calls if 'your_translation' in c[0]]), 2)
+        self.assertNotIn(base.TORQUE, read_json(self.layout.out('ru_ru')))
+        self.assertIn('arguments differ', self.out.getvalue())
+
+    def test_a_model_that_cannot_repair_in_the_right_shape_changes_nothing(self):
+        t = LlmTranslator(model='m', opener=server('rubbish'))
+        self.assertEqual(t.repair('Sump', 'Старое', ['empty'], RU, NONE), 'Старое')
+
+    def test_translators_that_cannot_repair_are_not_asked(self):
+        self.assertFalse(hasattr(base.FakeTranslator(), 'repair'))

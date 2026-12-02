@@ -14,6 +14,7 @@ from .translators import Ledger, TranslatorError, batches
 class Outcome:
     def __init__(self):
         self.translated = 0
+        self.repaired = 0         # lines that failed the checks, were sent back with the reason and then passed
         self.failed = {}          # key -> problems
         self.chars = 0
         self.stopped = ''         # why a run ended early, or ''
@@ -43,6 +44,23 @@ def write_outputs(layout, language, resolved):
             path.unlink()
 
 
+REPAIRS = 2     # how many times a line that failed the checks is sent back with the reason
+
+
+def repair_line(translator, key, english, result, problems, language, glossary):
+    """(result, problems, repaired): the model is told what was wrong and asked again, a couple of times at most. Costs only the
+    few lines that failed; a translator that cannot repair never gets here."""
+    for _ in range(REPAIRS):
+        try:
+            result = translator.repair(english, result, problems, language, glossary, describe(key))
+        except TranslatorError:
+            break
+        problems = checks.check(key, english, result, language, glossary)
+        if not problems:
+            return result, [], 1
+    return result, problems, 0
+
+
 def translate_language(layout, language, english, glossary, translator, resolved, ledger):
     """Send what is missing, a batch at a time. The state is saved after every batch, so an interrupted run keeps its work."""
     done = Outcome()
@@ -63,6 +81,9 @@ def translate_language(layout, language, english, glossary, translator, resolved
         for (h, text), result in zip(batch, results):
             for key in resolved.todo_keys[h]:
                 problems = checks.check(key, text, result, language, glossary)
+                if problems and hasattr(translator, 'repair'):
+                    result, problems, fixed = repair_line(translator, key, text, result, problems, language, glossary)
+                    done.repaired += fixed
                 if problems:
                     done.failed[key] = problems
                     resolved.state.rejected[key] = {'h': h, 't': result, 'why': problems}
@@ -167,6 +188,10 @@ def run(args, layout=None, translator=None, out=sys.stdout):
         out.write(export_sheet(layout, args.export))
         return 0
 
+    if args.vocabulary:
+        from .vocabulary import refresh
+        return refresh(layout, [c for c in (args.lang.split(',') if args.lang else languages) if c], out)
+
     wanted = [c for c in (args.lang.split(',') if args.lang else languages) if c]
     unknown = [c for c in wanted if c not in languages]
     if unknown:
@@ -224,8 +249,8 @@ def run(args, layout=None, translator=None, out=sys.stdout):
             if not p.todo:
                 continue
             done = translate_language(layout, language, english, glossary, translator, p, ledger)
-            print('%s: translated %d, %d failed the checks, %d characters sent'
-                  % (language.code, done.translated, len(done.failed), done.chars), file=out)
+            print('%s: translated %d (%d after being sent back once or twice), %d failed the checks, %d characters sent'
+                  % (language.code, done.translated, done.repaired, len(done.failed), done.chars), file=out)
             for key, why in sorted(done.failed.items()):
                 print('  %s: %s' % (key, '; '.join(why)), file=out)
             if done.stopped:

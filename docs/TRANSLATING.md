@@ -64,7 +64,8 @@ check the committed files, and the translations are committed and reviewed like 
 | --- | --- | --- |
 | `src/generated/resources/assets/create_engines/lang/en_us.json` | `runData` | the English, the source of everything |
 | `translations/languages.json` | the author | each language: its file code, the translator's code, its script, copies (`es_es` also ships as `es_mx`), and whether the machine translates it |
-| `translations/glossary.json` | the author | terms that are never translated (`keep`) and the word wanted for an engineering term in each language |
+| `translations/glossary.json` | the author | `keep`: phrases never translated (the mod's name, units such as RPM and FE, "Forge Energy"); `terms`: the word wanted for an engineering term in each language, which the checks insist on; `notes`: a sentence on what an English word means in this mod, told to the model whenever a line uses it ("torque is the turning force of a shaft, not power") |
+| `translations/<code>/create_terms.json` | `--vocabulary` | what Create's own translation calls the things this mod names too (Cogwheel, Shaft, Flywheel, Engineer's Goggles), read from Create's jar and committed so nobody else needs it; a hint to the translator, not a rule |
 | `translations/<code>/human.json` | people | corrections and whole languages, as above |
 | `translations/<code>/state.json` | the harness | the machine's text, each with the hash of the English it came from; lines that failed the checks; what was last seen of each person's line |
 | `translations/usage.json` | the harness | characters sent each month |
@@ -101,6 +102,8 @@ python tools/translate.py --check --strict
   the checks, a shipped key the English has not got. A stale line, a line set aside or rejected, a key left over, and a file
   that does not match its sources are warnings. With `--strict`, the release gate's form, those are problems too, and so is a
   machine language with untranslated lines.
+- `--vocabulary` rereads Create's names for shared terms from its jar (needs one Gradle build, so the jar is in the cache). Run it
+  when the English gains a new name that Create also has.
 - `--export CODE` prints the sheet of key, English and translation.
 - **`--full` is never routine.** It translates every line again, prints the character count and stops; it goes ahead only
   when run again with `--confirm-chars N` for that count, which is the author's yes. One full regeneration of eight
@@ -122,7 +125,8 @@ $env:CE_LLM_URL = "http://localhost:11434/v1"   # optional; this is the default
 $env:CE_LLM_KEY = "..."                   # optional; only a hosted server wants one
 ```
 
-A model that thinks before answering is slow (about ten hours for one language on a mid-range graphics card in the first
+Each request carries only the glossary terms, kept phrases and Create names (from `create_terms.json`) that its lines use, so a
+small model's prompt stays short. A model that thinks before answering is slow (about ten hours for one language on a mid-range graphics card in the first
 trial), so prefer one that answers directly. A hosted server that says its free allowance is used up (HTTP 429) stops the run
 and keeps what was finished.
 
@@ -139,6 +143,24 @@ terms go through Azure's dynamic dictionary. The harness counts the characters i
 (1,800,000 a month by default, under the free tier's 2,000,000; `CE_TRANSLATE_LIMIT` changes it), keeping what it finished. The
 count only knows runs made from this checkout; the key's own count is on Azure's side.
 
+### Keeping the machine faithful
+
+The first live trials showed what a small model gets wrong, and each fault has its own fix in the harness:
+
+| Fault seen | Fix |
+| --- | --- |
+| a unit translated (`FE` became the Russian letters for it) and "Forge Energy" translated literally | `keep` list; the check refuses a line that changes one, and the prompt names the ones a batch uses |
+| a word that has a Create name translated differently from Create's own translation | `--vocabulary` reads Create's names from its jar; they go to the model as a hint, in whatever form the sentence needs |
+| the wrong sense of an engine word ("Air Intake" became an intake *valve*, torque became *power*) | `notes` tell the model the sense; `terms` fix the word, and the check refuses a line without it |
+| a glossary word refused because Russian declines it | the check compares word stems for scripts with endings (`крутящий момент` passes as `крутящего момента`), and a plural counts as its term; Chinese matches exactly |
+| a line refused by the checks stays in English | the line goes back to the model with the exact reasons, twice at most (`llm` only; it costs only the few lines that failed), then is listed |
+| a Chinese phrase inside a Russian line | the check refuses letters of a script the language does not use (Latin stays welcome for units and names; a language nobody described in `languages.json` is not checked, so a contributor's Ukrainian or Japanese is never refused for its script) |
+| a model that thinks first, so one language takes hours | a small answering model, and short batches with only the terms they use. Measured on a 3060 Ti: 3,900 characters in 46 to 95 seconds, about half an hour a language, against about ten hours for the first model |
+
+The terms in `glossary.json` for `ru_ru` and `zh_cn` were **seeded by Claude and have not been read by a native speaker**. They
+are the plainest engine words, but a wrong one forces its word everywhere, so a player's correction to one is the fix: change it
+in `terms` and run `--keys` over the lines that use it.
+
 ### The checks
 
 Nobody reviews the machine's work, so each line must pass these before it is written. A line that fails is **left in English and
@@ -149,7 +171,8 @@ listed**, never written anyway:
 - no `%` that is not an argument or `%%`;
 - no translator markup left in it;
 - the right script for the language (Cyrillic for Russian, Han for Mandarin and so on), and not the English unchanged;
-- phrases in the glossary's `keep` list still there; the glossary's wanted word used where its term appears;
+- phrases in the glossary's `keep` list still there as written (a unit next to Chinese or Arabic letters still counts, and `FE`
+  is not demanded inside `FEED`); the glossary's wanted word used where its term appears;
 - a length limit by place (a block name, an advancement, a Ponder line each have their own), where Chinese characters count
   double. The figures are in `tools/i18n/checks.py` and are a starting point to tune from real screenshots.
 
@@ -165,6 +188,8 @@ exist, nothing empty, arguments match) and `LangTemplateTest` (every `%` is vali
   `human.json`).
 - Text built in code (the gasket tier name, the blueprint's messages, the "Chief Engineer" name) is not translatable yet.
 - The Azure adapter has not been run against the live service: its request and answer are tested against a recorded shape only.
-- The `llm` adapter has had one small live run (12 Russian lines on a local Ollama model, all passed the checks). Quality across
-  all lines and languages, and which model to use, are not settled; the glossary has no terms yet, so "Forge Energy" was
-  translated literally.
+- The `llm` adapter has had small live runs only (75 lines each of Russian and Chinese on a local `qwen2.5:7b`). Chinese came out
+  well (75 of 75 passed after repair); Russian is weaker (4 of 75 refused, and meaning errors the checks cannot see: "Bank Builder"
+  as a financial bank, "Crank Throw" as "Crankshaft", "Redstone" as a transliteration). A larger or Russian-trained model, or
+  more `notes` and `terms`, is the fix; which model to use for each language is not settled, and none of the output has been read
+  by a native speaker.

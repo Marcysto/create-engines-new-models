@@ -11,7 +11,7 @@ import urllib.error
 import urllib.request
 
 from .layout import read_json, write_json
-from .placeholders import ARGUMENT
+from .placeholders import ARGUMENT, phrase_pattern
 
 MONTHLY_LIMIT = 1_800_000        # under Azure F0's 2,000,000 so other uses of the key have room; CE_TRANSLATE_LIMIT overrides
 BATCH_ITEMS = 100
@@ -102,7 +102,7 @@ class AzureTranslator(Translator):
 
 def mark_up(text, keep, terms):
     """English to the translator's HTML: arguments and kept phrases as notranslate, glossary terms as dictionary entries."""
-    protect = [re.escape(k) for k in sorted(keep, key=len, reverse=True)]
+    protect = [phrase_pattern(k) for k in sorted(keep, key=len, reverse=True)]
     pattern = re.compile('|'.join([ARGUMENT.pattern] + protect))
     out, last = [], 0
     for m in pattern.finditer(text):

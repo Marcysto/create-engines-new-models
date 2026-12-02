@@ -2522,8 +2522,12 @@ set aside when its English changes, the checks (arguments, `%`, script, glossary
 ledger that stops before the allowance, a `--full` that only prints its count until `--confirm-chars` repeats it, a fake
 translator, an Azure adapter, and **a free engine that needs no account (the default)**: any OpenAI-compatible chat server,
 such as a local Ollama, told what each line is (Azure signed the author up for nothing, 2026-12-02, so "always free" had to
-come from somewhere else; one live trial of 12 Russian lines passed the checks but a thinking model took ten hours a
-language, so a faster model is to be chosen). Lang files typed straight into the mod are kept, not overwritten (`--adopt`).
+come from somewhere else). Measured with local models on a 3060 Ti: a thinking model took about ten hours a language;
+`qwen2.5:7b` takes about half an hour, passes 75 of 75 Chinese lines and 71 of 75 Russian lines after the harness sends refused
+lines back with the reason, and still makes meaning errors in Russian that no check can see (the quality table in
+[TRANSLATING.md](TRANSLATING.md)). Quality fixes in the harness: units and names kept, Create's own wording read from its
+jar, domain notes and a seeded glossary (unreviewed by a native speaker), inflection-tolerant glossary checks, a wrong-script
+check, and the repair pass. Lang files typed straight into the mod are kept, not overwritten (`--adopt`).
 Tests: `tools/test_i18n*.py` (118 cases against fake servers and translators), `TranslationFilesTest`,
 and `LangTemplateTest` extended to the shipped folder; CI runs `translate.py --check`, and the release template and gate carry
 the `--strict` line. **Not built or not run:** the Azure adapter has never met the live service (no key yet), the 100-string
