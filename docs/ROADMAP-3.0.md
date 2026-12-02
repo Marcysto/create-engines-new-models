@@ -1171,7 +1171,7 @@ reading them (`EngineController.java` was the most-read file).
 | `client/ShowcaseRun.java` | `ShowcaseBuild` (floor, engines, bank, pipes, fuelling), `ShowcaseTrailer` (shots, poses, cues, shot list), `ShowcaseHooks` (event handlers), beside the existing `ShowcaseRunAero` and `ShowcaseRunFeatures` | `TrailerCoverageTest`, `TrailerFramingTest` and the skills move with it. |
 | `tools/generate_models.py` | A `tools/models/` package: a core module (`box`, `write`) and one module per existing `# ---` section | Output byte-identical, checked by diffing the generated folder. |
 | `gametest/BlueprintGameTests.java`, `gametest/StressGameTests.java` | By subject, as `EngineGameTests` | Saved-data tests stay in the original class. |
-| `registry/CEBlocks.java` | Block families (`CEEngineBlocks`, `CEInductionBlocks`, `CEElectricBlocks` and so on), blockstate helpers in `CEBlockstates` | Registration order kept, so the creative tab order does not move. `reg:` manifest keys use the Registrate ID and are safe. |
+| `registry/CEBlocks.java` | Block families (`CEEngineBlocks`, `CEInductionBlocks`, `CEElectricBlocks` and so on), blockstate helpers in `CEBlockstates` | Registration order is free to change: the creative tab order is set by `CECreativeOrder`. `reg:` manifest keys use the Registrate ID and are safe. |
 | `engine/topology/EngineScanner.java` | Optional: `PortTracer` (trace, run length, port network) and `CrankSeeds` | May stay whole if it reads well. |
 | `client/VisualSmokeTest.java` | Later | The sound plan's step 0 is editing it. |
 
@@ -1188,7 +1188,7 @@ All are now under 800 lines. Where the result differs from the first design:
 - `EngineScanner` was split after all, into `PortTracer` and `CrankSeeds`.
 - `ShowcaseRun` became `ShowcaseRunBuild`, `Works`, `Rover`, `Camera` and `Hooks`, keeping the prefix that leaves them out of the jar.
 - `VisualSmokeTest` became it, `VisualSmokeTestScenes` and `VisualSmokeTestEffects`.
-- `CEBlocks` gave up only `CEBlockstates` and `CECasingBlocks`; the rest reads well as one list, and its order is the creative tab's.
+- `CEBlocks` gave up only `CEBlockstates` and `CECasingBlocks`; the rest reads well as one list (the creative tab order lives in `CECreativeOrder`).
 - **Not run in a client:** the showcase and visual smoke splits are compiled only.
 - `generate_models.py` is now its `main()` over the `tools/models/` package. Its output was compared before and after: identical.
 

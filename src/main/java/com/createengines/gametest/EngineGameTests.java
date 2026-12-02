@@ -247,6 +247,8 @@ public class EngineGameTests {	private static final BlockPos MOTOR = TestEngine.
 				assertNotListed(helper, search.getDisplayItems(), entry, "search");
 				continue;
 			}
+			helper.assertTrue(com.createengines.registry.CECreativeOrder.isPlaced(entry.getId()
+				.getPath()), entry.getId() + " has no place in CECreativeOrder");
 			assertListedOnce(helper, CECreativeTabs.MAIN.get()
 				.getDisplayItems(), entry, "our tab");
 			assertListedOnce(helper, search.getDisplayItems(), entry, "search");
