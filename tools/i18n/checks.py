@@ -91,6 +91,8 @@ def check(key, english, text, language, glossary):
         problems.append('too long for its place: width %d, English %d (limit %d)'
                         % (width(text), width(english), width(english) * ratio + slack))
     for term, wanted in glossary.for_language(language.code).items():
+        if any(key.startswith(prefix) for prefix in glossary.skip.get(term, ())):
+            continue
         if re.search(term_pattern(term), english, re.IGNORECASE) and not _uses(text, wanted):
             problems.append('uses another word for "%s" (the glossary says "%s")' % (term, wanted))
     return problems

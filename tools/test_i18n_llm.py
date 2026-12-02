@@ -198,6 +198,14 @@ class Llm(unittest.TestCase):
         self.assertTrue(_uses('Двенадцать разгневанных поршней', 'поршень'))
         self.assertFalse(_uses('Кольцо', 'поршень'))
 
+    def test_a_word_with_two_meanings_is_not_insisted_on_where_the_glossary_skips_it(self):
+        from i18n import checks
+        g = Glossary(terms={'bank': {'ru_ru': 'ряд цилиндров'}},
+                     skip={'bank': ['create_engines.goggles.battery.']})
+        batteries = 'Блок из аккумуляторов'
+        self.assertEqual(checks.check('create_engines.goggles.battery.bank', 'Bank of batteries', batteries, RU, g), [])
+        self.assertTrue(checks.check('create_engines.goggles.dyno.bank', 'Bank of cylinders', batteries, RU, g))
+
     def test_a_per_minute_limit_is_waited_out(self):
         calls, waits = [], []
 

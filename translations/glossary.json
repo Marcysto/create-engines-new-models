@@ -16,6 +16,7 @@
     "crankshaft": "A crankshaft is the engine's main rotating shaft, turned by the pistons through the cranks.",
     "head": "A cylinder head is the part that closes the top of an engine cylinder and holds its valves and spark plug; it is not a person's head.",
     "boost": "Boost is extra intake air pressure made by a turbocharger or supercharger.",
+    "bank": "In engine text a bank is a row of cylinders on one side of a crankshaft (a V engine has two banks). In battery text a bank is a group of batteries that touch and act as one; it is not a row of cylinders.",
     "idle": "Idle is the slow speed an engine keeps running at with no load.",
     "stall": "Stall means the engine stops running by itself.",
     "governor": "A governor is a device that holds an engine's speed steady.",
@@ -65,5 +66,13 @@
     "alternator": {"ru_ru": "генератор", "zh_cn": "发电机"},
     "engine oil": {"ru_ru": "моторное масло", "zh_cn": "机油"},
     "mixture": {"ru_ru": "смесь", "zh_cn": "混合气"}
+  },
+  "skip": {
+    "bank": [
+      "create_engines.goggles.battery.",
+      "create_engines.ponder.battery_sizes.",
+      "create_engines.ponder.engine_readouts.text_5",
+      "create_engines.ponder.starter.text_5"
+    ]
   }
 }
