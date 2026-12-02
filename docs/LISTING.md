@@ -261,6 +261,10 @@ that changes how an existing engine behaves says so in its changelog. More on
 
 ## Changelog for 2.7.0
 
+- Change (existing builds are affected, creative tab only), **the creative tab is grouped by use**: engine blocks (crank, cylinders,
+  heads, cams, flywheels), parts fitted into them (pistons, rods, rotors, gaskets, plugs, injectors), casings, intake and forced
+  induction, exhaust and engine brakes, cooling and oil, control and instruments, batteries, fuel (containers, refinery, buckets),
+  then Blueprints and service kits. It was in the order the items were registered. No ID, recipe or saved data changes.
 - Change (Ponder text only), **the Ponder pages are reworked to cover everything their items do, in shorter steps**: every text
   box now fits in 250 characters and stays up long enough to read (the longest said 474 characters in under ten seconds), and a page
   that sends you elsewhere names the page ("see Choosing a Fuel"). Added where the page left them out: the alternator's 25 to 100%
@@ -306,7 +310,9 @@ that changes how an existing engine behaves says so in its changelog. More on
   documented to (it drew the first 1,500 by height).
 - Change (existing builds are affected, sound only), **the starter sounds like a car's turning over**: every compression stroke
   of the engine it cranks drags the motor, so its whine sags and strains in time with the engine's own cylinders and speed, deeper
-  on a diesel. The pinion is heard clunking in as it takes hold and clacking out as it lets go, with the motor winding down.
+  on a diesel, with a buzz and a chuff of air at the top of each stroke so the rhythm is heard on any speaker at the slow speed
+  a starter turns, not only the whir. The pinion is heard clunking in as it takes hold and clacking out as it lets go, with the
+  motor winding down.
 - Faster, no change in what is shown: recording a big engine, applying a blueprint to a different engine, and the drawing on the
   drafting sheet and in a Framed Blueprint (only the top block of each column is painted, and the box is measured once).
 
