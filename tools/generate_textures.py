@@ -496,6 +496,67 @@ def fluid(name, painter, size, frames, frametime, levels):
     write_strip("block/fluid/" + name, strip, frametime)
 
 
+def drawn(art, palette):
+    """A 16 by 16 picture from rows of letters: '.' is clear and every other letter is a colour in the palette."""
+    assert len(art) == SIZE and all(len(row) == SIZE for row in art), "a picture is 16 rows of 16"
+    return [[palette[c] if c != "." else (0, 0, 0, 0) for c in row] for row in art]
+
+
+# Nitre as the crystal it grows, drawn like vanilla's amethyst shard: a faceted prism on the slant, bright at its upper end and
+# shading to its darker lower edge, with a smaller shard beside it. No black rim: the edge is the darkest tone of the crystal
+NITRE_ART = (
+    "................",
+    "................",
+    ".........aaaaa..",
+    "........abbbbc..",
+    ".......adbbefc..",
+    "......abddefgc..",
+    ".....afbdfaggc..",
+    "....adfbfgagc...",
+    "...addfeagac.aa.",
+    "..agggbdagc.adfc",
+    "..cagdgdac..adgc",
+    "..cccagdc..acgc.",
+    "..ccacgc....cc..",
+    "...ccga.........",
+    "....aa..........",
+    "................",
+)
+NITRE_COLOURS = {"c": (118, 122, 96), "a": (152, 156, 126), "g": (190, 194, 162), "d": (222, 226, 198), "f": (238, 242, 218),
+                 "b": (255, 255, 244), "e": (255, 246, 190)}
+
+# A compost cake, the way Create draws its doughs and chunks: a thick pressed slab, lit on its top face, with a dark rim,
+# pale flecks of bone and a little green where it rots
+CAKE_ART = (
+    "................",
+    "................",
+    "................",
+    "...oooooooooo...",
+    "..occbcccbbcco..",
+    ".ocbcfcbkcbbbao.",
+    ".occbbbcbcabbbo.",
+    ".ocbkcbfbbbcbao.",
+    ".obbcbabbgbbbao.",
+    ".oaabaakabaabao.",
+    ".oakaaabaaakaao.",
+    "..oaaakaaabaao..",
+    "...oooooooooo...",
+    "................",
+    "................",
+    "................",
+)
+CAKE_COLOURS = {"o": (26, 20, 14), "a": (54, 41, 29), "b": (82, 64, 44), "c": (108, 86, 58), "k": (38, 30, 24),
+                "f": (222, 214, 188), "g": (96, 120, 50)}
+
+
+def nitre():
+    return drawn(NITRE_ART, NITRE_COLOURS)
+
+
+def compost_cake():
+    return drawn(CAKE_ART, CAKE_COLOURS)
+
+
 def frost():
     """Frost on the outside of a cold tank: a pale rime with a few brighter crystals and clear gaps, translucent so the tank
     shows through. It tiles (the noise repeats every 4 cells), so a big tank's faces carry it without a seam."""

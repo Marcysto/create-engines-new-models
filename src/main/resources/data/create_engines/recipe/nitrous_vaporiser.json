@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "E": {
+      "item": "create:copper_sheet"
+    },
+    "I": {
+      "item": "minecraft:iron_ingot"
+    },
+    "K": {
+      "item": "create:copper_casing"
+    },
+    "P": {
+      "item": "create:fluid_pipe"
+    }
+  },
+  "pattern": [
+    "EIE",
+    "PKP",
+    "EIE"
+  ],
+  "result": {
+    "count": 1,
+    "id": "create_engines:nitrous_vaporiser"
+  }
+}

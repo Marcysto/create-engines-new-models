@@ -451,6 +451,13 @@ public final class CELang {
 		raw("goggles.radiator.hint",
 			"A closed loop: it uses up no coolant unless the engine is critically hot");
 
+		raw("goggles.compression_condenser", "Compression Condenser");
+		raw("goggles.compression_condenser.working", "Compressing: the column's gas is being made liquid");
+		raw("goggles.compression_condenser.idle", "Turning, with no gas to condense");
+		raw("goggles.compression_condenser.slow", "Not turning fast enough to compress");
+		raw("goggles.compression_condenser.hint",
+			"Set against a refining column running nitre solution. It puts stress on its shaft only while it compresses");
+
 		raw("goggles.nitrous_vaporiser", "Nitrous Vaporiser");
 		raw("goggles.nitrous_vaporiser.empty", "Empty: pipe Liquid Nitrous Oxide into a side face");
 		raw("goggles.nitrous_vaporiser.on", "Switched on by redstone");
@@ -576,6 +583,7 @@ public final class CELang {
 		raw("goggles.column.limit.wrong_catalyst", "Held back: the catalyst loaded is not for this feed");
 		raw("column.catalyst.refused", "The catalyst slot is full, or holds a different catalyst");
 		raw("goggles.column.limit.product_full", "Held back: the product tank is full");
+		raw("goggles.column.limit.no_compression", "Held back: no Compression Condenser is turning against the column");
 		raw("goggles.column.catalyst", "Catalyst: %1$s x %2$s");
 		raw("goggles.column.catalyst.none", "No catalyst loaded");
 		raw("goggles.column.hint", "A column is a square of Reboilers (1 to 3 blocks wide), Column Sections of the same square on them, and Condensers of that square on top");

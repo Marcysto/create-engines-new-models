@@ -1,0 +1,23 @@
+{
+  "type": "create:mixing",
+  "ingredients": [
+    {
+      "item": "create_engines:soot"
+    },
+    {
+      "item": "create_engines:soot"
+    },
+    {
+      "item": "minecraft:bone_meal"
+    },
+    {
+      "item": "minecraft:rotten_flesh"
+    }
+  ],
+  "results": [
+    {
+      "count": 2,
+      "id": "create_engines:compost_cake"
+    }
+  ]
+}

@@ -2629,10 +2629,21 @@ dyno also cannot show a lean engine, because it runs a cylinder at full rack wit
 say is needed on 12%, 5% and 2 mB a firing** (point 2 below); they were not asked. GameTests
 (`NitrousEngineGameTests`): an engine runs through a vaporiser, the scan lists it, a switched-on one uses liquid and a
 switched-off one keeps it.
-**Still to do:** a way to make the liquid (the distillation chain below: the Compression Condenser, compost cake, nitre and the
-Refinery stage; its inputs, yields and stress are the author's), the vaporiser's own frost (its **vapour is built**, 2026-12-02: `VaporiserVapour` sets a dry-ice wisp of pale mist that sinks off the drum's sides while it holds liquid, heavier while it sprays, unseen in game), a Ponder page, the
-trailer shot, a blueprint round-trip test, a `ConfigMatrixTest` row, `pitest` re-run (`engine/sim` changed), and the changelog
-entry, which waits until a player can make the liquid.
+**The chain is built (2026-12-02, approved by the author as proposed, none of it seen in game):** compost cake (2 soot, bone meal,
+rotten flesh, in a basin, makes 2), fan washing (2 nitre, 25% chance of a third), nitre solution (4 nitre and 1000 mB of
+water, 1000 mB), and a refining route (`refining/nitrous_oxide.json`: 1000 mB of solution to 250 mB of liquid nitrous oxide,
+heated, speed 0.5, no catalyst, and a new optional recipe field `"compression": true`). A route with `compression` runs only
+while a Compression Condenser (`create_engines:compression_condenser`, a shaft block) touching any block of the column is
+turning at 8 RPM or more and not overstressed; the column asks it each tick it has feed and room, and it loads its shaft with 4
+SU per RPM only while asked, so it stops with an empty inlet. With none turning, the column says so on its goggles
+(`Limit.NO_COMPRESSION`) and keeps its solution. Items `nitre` and `compost_cake`, fluid `nitre_solution` (inert, with a
+bucket), crafting recipes for the Vaporiser and the Condenser. The gas is never a stored fluid: the condenser does the whole
+step. `NitrousChainRecipesTest` pins the figures; `NitrousChainGameTests` runs a column with and without a turning condenser. The
+item textures are drawn like vanilla's amethyst shard and Create's doughs; the Condenser's model is a first cut (a brass
+chamber between two copper casing rings, drawn by `generate_models.py`).
+**Still to do:** the vaporiser's own frost and vapour, a Ponder page for the chain and the vaporiser, the trailer shot (`later`
+in `trailer-parts.txt`), a blueprint round-trip test, a `ConfigMatrixTest` row, `pitest` re-run (`engine/sim` changed), and the
+author's say on the gas's figures (12%, 5%, 2 mB a firing).
 
 **Answered by the author on 2026-11-30**, settling points the design below still lists as open: one Vaporiser, liquid
 input only, switched by redstone; a goggle line and a Ponder page explain the fluid, with no tank readout of its own.
@@ -2687,9 +2698,7 @@ boils at about -89°C, so no basin makes it. Nothing is built; names are placeho
 - **To check:** that a refining recipe can have an output that exists only once condensed. Inputs, yields, stress and cost
   are not settled.
 
-**How boiling cold can be shown** (read on 2026-11-30 from Create 6.0.10's classes and `CEFluids`; nothing was run or drawn).
-- **In the liquid itself, with no hooks.** Create's tank, basin, spout and pipe renderers draw a fluid from its still or
-**Proposed figures for the chain (Claude, 2026-12-02; the author has not approved any of them).** Set against what the vaporiser
+**Figures for the chain (proposed by Claude and approved by the author on 2026-12-02; built as below).** Set against what the vaporiser
 uses: 2 mB a firing, so a V8 at 128 RPM burns about 17 mB a second and a 1000 mB bucket buys about a minute of about 30% more
 power (`NitrousTest`). Against the refinery's own recipes: methanol gives 264 mB for 1000 mB of water at superheated, speed 0.5,
 and a log for every 250 mB; diesel gives 1100 mB at heated, speed 1.0.

@@ -198,6 +198,13 @@ public final class CEBlockEntities {
 		.validBlocks(CENitrousBlocks.NITROUS_VAPORISER)
 		.register();
 
+	public static final BlockEntityEntry<com.createengines.content.condenser.CompressionCondenserBlockEntity> COMPRESSION_CONDENSER = REGISTRATE
+		.blockEntity("compression_condenser", com.createengines.content.condenser.CompressionCondenserBlockEntity::new)
+		.visual(() -> ShaftVisual::new, false)
+		.validBlocks(CENitrousBlocks.COMPRESSION_CONDENSER)
+		.renderer(() -> ShaftRenderer::new)
+		.register();
+
 	public static final BlockEntityEntry<RadiatorBlockEntity> RADIATOR = REGISTRATE
 		.blockEntity("radiator", RadiatorBlockEntity::new)
 		.validBlocks(CEBlocks.RADIATOR)

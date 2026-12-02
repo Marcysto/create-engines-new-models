@@ -81,6 +81,7 @@ public class ColumnPortBlockEntity extends SmartBlockEntity implements IHaveGogg
 
 	private ColumnShape.Result shape = new ColumnShape.Result(Fault.BASE, 0, 0, 0, 0, 0);
 	private final RefiningColumn column = new RefiningColumn();
+	private final CondenserLink condensers = new CondenserLink();
 	private Heat heat = Heat.NONE;
 	private Limit limit = Limit.NO_FEED;
 	/** Product made, mB a second, smoothed. */
@@ -325,7 +326,11 @@ public class ColumnPortBlockEntity extends SmartBlockEntity implements IHaveGogg
 				wrongCatalyst = wrong;
 				dirty = true;
 			}
-			RefiningColumn.Step step = column.tick(sim, shape.width(), shape.height(), heat, feedFluid.getAmount(), room, items);
+			// A route that compresses a gas waits for a Compression Condenser turning against the column
+			boolean wanted = feedFluid.getAmount() > 0 && room > 0;
+			RefiningColumn.Step step = recipe.compression() && wanted && !condensers.compress(level, shape, true)
+				? new RefiningColumn.Step(0, 0, 0, Limit.NO_COMPRESSION)
+				: column.tick(sim, shape.width(), shape.height(), heat, feedFluid.getAmount(), room, items);
 			if (step.feedUsed() > 0)
 				feedTank().drain(step.feedUsed(), IFluidHandler.FluidAction.EXECUTE);
 			if (step.productMade() > 0)

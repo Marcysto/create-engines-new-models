@@ -102,6 +102,23 @@ def nitrous_vaporiser():
     write_item("nitrous_vaporiser/item", "nitrous_vaporiser/block")
 
 
+def compression_condenser():
+    """A compression condenser along the Y axis (the block state turns it): a heavy brass chamber between two copper casing
+    plates, each a ring round the shaft hole (the shaft itself is drawn turning, by Create's renderer), held by two iron
+    bands, with a gas inlet on one side and the liquid's outlet on the opposite one."""
+    textures = {"plate": COPPER_CASING, "chamber": BRASS, "band": IRON_BLOCK, "pipe": IRON, "particle": BRASS}
+    elements = []
+    for lo, hi in ((0, 3), (13, 16)):
+        elements += [box((1, lo, 1), (15, hi, 6), "plate"), box((1, lo, 10), (15, hi, 15), "plate"),
+                     box((1, lo, 6), (6, hi, 10), "plate"), box((10, lo, 6), (15, hi, 10), "plate")]
+    elements += [box((2, 3, 2), (14, 13, 6), "chamber"), box((2, 3, 10), (14, 13, 14), "chamber"),
+                 box((2, 3, 6), (6, 13, 10), "chamber"), box((10, 3, 6), (14, 13, 10), "chamber"),
+                 box((1.5, 5, 1.5), (14.5, 6.5, 14.5), "band"), box((1.5, 9.5, 1.5), (14.5, 11, 14.5), "band"),
+                 box((0, 6.5, 6.5), (2, 9.5, 9.5), "pipe"), box((14, 6.5, 6.5), (16, 9.5, 9.5), "pipe")]
+    write("compression_condenser/block", textures, elements)
+    write_item("compression_condenser/item", "compression_condenser/block")
+
+
 def intake_cores():
     """Every core that sits in an intake run: intercooler, air filter and nitrous vaporiser."""
     intercooler()

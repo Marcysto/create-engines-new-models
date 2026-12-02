@@ -1,0 +1,19 @@
+{
+  "type": "create:splashing",
+  "ingredients": [
+    {
+      "item": "create_engines:compost_cake"
+    }
+  ],
+  "results": [
+    {
+      "count": 2,
+      "id": "create_engines:nitre"
+    },
+    {
+      "chance": 0.25,
+      "count": 1,
+      "id": "create_engines:nitre"
+    }
+  ]
+}

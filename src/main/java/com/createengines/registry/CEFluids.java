@@ -51,6 +51,7 @@ public final class CEFluids {
 	private static final int USED_OIL_COLOUR = 0xFF7F7A74;
 	private static final int COOLANT_COLOUR = 0xFF6CE02E;
 	private static final int NITROUS_COLOUR = 0xFFDDF2FA;
+	private static final int NITRE_COLOUR = 0xFFE4E6A8;
 
 	public static final FluidEntry<BaseFlowingFluid.Flowing> PLANT_OIL =
 		REGISTRATE.fluid("plant_oil", THICK_STILL, THICK_FLOW, tinted(PLANT_OIL_COLOUR))
@@ -286,6 +287,27 @@ public final class CEFluids {
 			.build()
 			.bucket()
 			.lang("Liquid Nitrous Oxide Bucket")
+			.model(CEFluids::bucketModel)
+			.build()
+			.register();
+
+	/** Nitre dissolved in water: the feed of the route that makes liquid nitrous oxide. Inert, and no fuel, oil or coolant. */
+	public static final FluidEntry<BaseFlowingFluid.Flowing> NITRE_SOLUTION =
+		REGISTRATE.fluid("nitre_solution", THIN_STILL, THIN_FLOW, tinted(NITRE_COLOUR))
+			.lang("Nitre Solution")
+			.properties(b -> b.viscosity(1100)
+				.density(1100))
+			.fluidProperties(p -> p.levelDecreasePerBlock(2)
+				.tickRate(10)
+				.slopeFindDistance(4)
+				.explosionResistance(100f))
+			.source(BaseFlowingFluid.Source::new)
+			.block()
+			.properties(p -> p.mapColor(MapColor.COLOR_YELLOW))
+			.lang("Nitre Solution")
+			.build()
+			.bucket()
+			.lang("Nitre Solution Bucket")
 			.model(CEFluids::bucketModel)
 			.build()
 			.register();

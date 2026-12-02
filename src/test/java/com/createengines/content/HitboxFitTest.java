@@ -135,6 +135,8 @@ class HitboxFitTest {
 		fit("air_filter", PartBoxes.AIR_FILTER, "air_filter/block");
 		fit("intercooler", PartBoxes.INTERCOOLER, "intercooler/block");
 		fit("nitrous_vaporiser", PartBoxes.NITROUS_VAPORISER, "nitrous_vaporiser/block");
+		// Its shaft, up the middle, is drawn turning in code, not in the model
+		fit("compression_condenser", PartBoxes.COMPRESSION_CONDENSER, List.of(new double[] {6, 0, 6, 10, 16, 10}), "compression_condenser/block");
 		fit("muffler", PartBoxes.EXHAUST_CANISTER, "muffler/block");
 		fit("soot_trap", PartBoxes.EXHAUST_CANISTER, "soot_trap/block");
 	}
@@ -203,7 +205,7 @@ class HitboxFitTest {
 			PartBoxes.CAM_LOBE, PartBoxes.CRANK_THROW, PartBoxes.THROTTLE_BODY, PartBoxes.MAF_BODY,
 			PartBoxes.EXCHANGER_BODY, PartBoxes.VARIABLE_TURBOCHARGER, PartBoxes.SUPERCHARGER,
 			PartBoxes.VARIABLE_SUPERCHARGER, PartBoxes.AIR_FILTER, PartBoxes.INTERCOOLER, PartBoxes.EXHAUST_CANISTER,
-			PartBoxes.NITROUS_VAPORISER};
+			PartBoxes.NITROUS_VAPORISER, PartBoxes.COMPRESSION_CONDENSER};
 		for (double[][] boxes : all)
 			for (int facing = 0; facing < 6; facing++)
 				for (double[] b : PartBoxes.directional(facing, boxes))

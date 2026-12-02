@@ -315,6 +315,18 @@ that changes how an existing engine behaves says so in its changelog. More on
   motor winding down.
 - Faster, no change in what is shown: recording a big engine, applying a blueprint to a different engine, and the drawing on the
   drafting sheet and in a Framed Blueprint (only the top block of each column is painted, and the box is measured once).
+- New, **nitrous oxide**: a short, strong burst of power for any engine. Make soot and bone meal and rotten flesh into Compost
+  Cakes (2 soot, 1 bone meal, 1 rotten flesh in a basin make 2), wash a cake in a fan for Nitre (2, and a quarter of a chance of a
+  third), make Nitre Solution from 4 nitre and a bucket of water, and refine it in a column over a heated base (half speed, no
+  catalyst) with a Compression Condenser turning against the column, which puts 4 SU per RPM on its shaft only while it works.
+  1000 mB of solution makes 250 mB of Liquid Nitrous Oxide, so a bucket of it is 16 nitre. Pipe the liquid into the side of a
+  Nitrous Vaporiser set in an intake run and switch it on with redstone: every cylinder on that intake draws a denser, colder
+  charge (about 30% more power on the dyno), a high compression engine may pre-ignite sooner, and the liquid is used 2 mB for
+  each firing, so a V8 at 128 RPM uses about 17 mB a second and a full vaporiser (1000 mB) lasts about a minute. It opens with a
+  hiss of cold gas and shuts with a click. The liquid frosts the tanks and pipes that hold it. The Vaporiser and the Condenser have
+  crafting recipes. Nothing else changes: an engine with no vaporiser runs as before. The chain's figures were approved by the
+  author on 2026-12-02; the gas's own (12% more charge, 5% colder, 2 mB a firing) are proposals not yet approved, and none of it
+  has been tuned in play.
 
 ## Changelog for 2.6.0
 

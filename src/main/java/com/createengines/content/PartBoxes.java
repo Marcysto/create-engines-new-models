@@ -114,6 +114,16 @@ public final class PartBoxes {
 		{2, 14, 2, 14, 16, 14},
 		{13.5, 6, 6, 16, 10, 10}};
 
+	/** Compression condenser: the two end plates and the heavy chamber between them (a shaft runs through it) and the gas inlet and liquid outlet pipes on two sides. Shaft along Y. */
+	public static final double[][] COMPRESSION_CONDENSER = {
+		{1, 0, 1, 15, 3, 15},
+		{2, 3, 2, 14, 13, 14},
+		{1, 13, 1, 15, 16, 15},
+		{1.5, 5, 1.5, 14.5, 6.5, 14.5},
+		{1.5, 9.5, 1.5, 14.5, 11, 14.5},
+		{0, 6.5, 6.5, 2, 9.5, 9.5},
+		{14, 6.5, 6.5, 16, 9.5, 9.5}};
+
 	/** Intercooler: the two end tanks and the core between them. Pipes along Y. */
 	public static final double[][] INTERCOOLER = {
 		{2, 0, 2, 14, 3, 14},
