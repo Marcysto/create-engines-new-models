@@ -41,6 +41,22 @@
       }
     ]
   },
+  "starter_engage": {
+    "sounds": [
+      {
+        "name": "create_engines:starter_engage",
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "starter_release": {
+    "sounds": [
+      {
+        "name": "create_engines:starter_release",
+        "attenuation_distance": 14
+      }
+    ]
+  },
   "turbo_whistle": {
     "sounds": [
       {

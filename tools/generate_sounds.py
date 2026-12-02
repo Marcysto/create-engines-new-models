@@ -18,6 +18,9 @@ Sounds:
   cylinder_fire1..3  the bang of a charge igniting, three cylinders' worth: a hard crack, a mid slap, a gritty thump, an
                      echo off the pipe's end and the pipe ringing after
   starter_whir       a seamless loop of a starter motor turning over; the game bends its pitch with the motor's speed
+                     (starter_sounds.py)
+  starter_engage, starter_release  the pinion thrown into the ring gear with the motor surging up, and backing out with
+                     the whine falling away (starter_sounds.py)
   turbo_whistle      a seamless loop of a spooling turbo: a breathy whistle over a little rushing air (boost_sounds.py)
   turbo_blowoff, turbo_blowoff2..3  the blow-off valve dumping boost: a hiss of air that starts to flutter as the
                      compressor surges; three takes, fluttering at their own rates (boost_sounds.py)
@@ -60,6 +63,7 @@ import exhaust_pop_sounds
 import failure_sounds
 import sound_levels
 import start_stall_sounds
+import starter_sounds
 from sound_dsp import SR, band, finish, highpass, lowpass
 
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "src", "main", "resources", "assets",
@@ -186,31 +190,6 @@ def periodic_noise(rng, n, shape):
     spectrum = shape(freqs) * np.exp(1j * rng.uniform(0, 2 * np.pi, len(freqs)))
     spectrum[0] = 0
     return np.fft.irfft(spectrum, n)
-
-
-def starter_loop():
-    """One second of starter motor that repeats seamlessly: every component is a whole number of cycles long."""
-    rng = np.random.default_rng(7)
-    n = SR
-    t = np.arange(n) / SR
-
-    # Armature whine: a stack of harmonics, the gear mesh sitting at a higher multiple
-    f0 = 172
-    whine = sum(np.sin(2 * np.pi * k * f0 * t + rng.uniform(0, 2 * np.pi)) / k ** 1.15 for k in range(1, 9))
-    whine += 0.35 * np.sin(2 * np.pi * 11 * f0 * t)
-
-    # Pinion teeth catching the ring gear: a rough buzz at 18 Hz that the whine and the grit both ride on
-    teeth = 0.6 + 0.4 * np.cos(2 * np.pi * 18 * t)
-    pulses = (0.5 + 0.5 * np.cos(2 * np.pi * 18 * t - 0.6)) ** 2.5
-
-    grit = periodic_noise(rng, n, lambda f: np.where((f > 1100) & (f < 5200), 1 / np.sqrt(np.maximum(f, 1)), 0))
-    grit = grit / np.max(np.abs(grit))
-    rumble = periodic_noise(rng, n, lambda f: np.where((f > 25) & (f < 160), 1.0, 0.0))
-    rumble = rumble / np.max(np.abs(rumble)) + 0.6 * np.sin(2 * np.pi * 54 * t)
-
-    mix = 0.5 * whine / np.max(np.abs(whine)) * teeth + 0.38 * grit * pulses + 0.3 * rumble
-    mix = np.tanh(1.3 * mix)
-    return finish(mix, 0.8)
 
 
 def metal_tick(seed, f0):
@@ -364,7 +343,7 @@ SOUNDS = {
     "cylinder_fire1": lambda: bang(11, 1.0, 1.0),
     "cylinder_fire2": lambda: bang(23, 0.9, 0.78),
     "cylinder_fire3": lambda: bang(37, 1.1, 1.3),
-    "starter_whir": starter_loop,
+    **starter_sounds.SOUNDS,
     **boost_sounds.SOUNDS,
     **start_stall_sounds.SOUNDS,
     **exhaust_pop_sounds.SOUNDS,

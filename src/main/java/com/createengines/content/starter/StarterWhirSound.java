@@ -31,6 +31,8 @@ public final class StarterWhirSound extends AbstractTickableSoundInstance {
 	private final long startedAt;
 	/** How far the motor has wound up, 0 (stopped) to 1 (at speed). */
 	private float spin;
+	/** Whether the pinion was in mesh last tick, so letting go is heard once. */
+	private boolean meshed;
 
 	private static boolean near(double x, double y, double z) {
 		Player player = Minecraft.getInstance().player;
@@ -74,6 +76,9 @@ public final class StarterWhirSound extends AbstractTickableSoundInstance {
 		StarterWhirSound whir = new StarterWhirSound(starter, now);
 		PLAYING.put(starter, whir);
 		sounds.play(whir);
+		// The pinion throws in with the whir's first moment, not on every replacement of a declined instance
+		if (current == null)
+			clunk(starter, CESounds.STARTER_ENGAGE.get(), 0.7f);
 	}
 
 	/** Forgets every whir, for when the player leaves a world: the sound engine has already dropped them. */
@@ -94,6 +99,9 @@ public final class StarterWhirSound extends AbstractTickableSoundInstance {
 			return;
 		}
 		boolean turning = starter.isTurning() && near(x, y, z);
+		if (meshed && !turning)
+			clunk(starter, CESounds.STARTER_RELEASE.get(), 0.6f);
+		meshed = turning;
 		spin = Mth.clamp(spin + (turning ? SPIN_UP : -SPIN_DOWN), 0, 1);
 		if (spin <= 0 && !turning) {
 			finish();
@@ -102,6 +110,15 @@ public final class StarterWhirSound extends AbstractTickableSoundInstance {
 		float speed = LoopSanity.finite((float) starter.crankRpm(), 0, 128, 0) / 128f;
 		volume = 0.8f * spin;
 		pitch = (0.75f + 0.6f * speed) * (0.55f + 0.45f * spin);
+	}
+
+	private static void clunk(StarterBlockEntity starter, net.minecraft.sounds.SoundEvent sound, float volume) {
+		Minecraft minecraft = Minecraft.getInstance();
+		if (minecraft.level == null || !near(starter.getBlockPos().getX() + 0.5, starter.getBlockPos().getY() + 0.5,
+			starter.getBlockPos().getZ() + 0.5))
+			return;
+		minecraft.level.playLocalSound(starter.getBlockPos(), sound, SoundSource.BLOCKS, volume,
+			0.95f + 0.1f * minecraft.level.random.nextFloat(), false);
 	}
 
 	private void finish() {
