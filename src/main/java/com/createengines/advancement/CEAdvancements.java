@@ -227,7 +227,7 @@ public final class CEAdvancements {
 			Milestone.ENGINE_DISPLAYED, "Instrument Panel",
 			"Point a Display Link at a running engine's crankshaft and show its figures on a Display Board or nixie tubes.");
 		on("tuning/stampede", "tuning/engine_display", () -> AllBlocks.DISPLAY_LINK.get(), AdvancementType.GOAL,
-			Milestone.STAMPEDE, "Stampede", "Show an engine delivering 500 horsepower or more on a Display Link.");
+			Milestone.STAMPEDE, "Stampede", "Show an engine delivering 1,600 horsepower or more on a Display Link.");
 		on("tuning/dyno_run", "tuning/engine_display", () -> CEBlocks.DYNO.get(), AdvancementType.TASK,
 			Milestone.DYNO_RUN, "On the Rollers",
 			"Read a running engine's torque and power curves with a Dynamometer set against it.");

@@ -128,7 +128,7 @@
   "advancement.create_engines.tuning.governed": "Cruise Control",
   "advancement.create_engines.tuning.governed.desc": "Let a Governor hold a loaded engine on its setting for ten seconds.",
   "advancement.create_engines.tuning.stampede": "Stampede",
-  "advancement.create_engines.tuning.stampede.desc": "Show an engine delivering 500 horsepower or more on a Display Link.",
+  "advancement.create_engines.tuning.stampede.desc": "Show an engine delivering 1,600 horsepower or more on a Display Link.",
   "block.create_engines.air_filter": "Air Filter",
   "block.create_engines.air_intake": "Air Intake",
   "block.create_engines.alternator": "Alternator",

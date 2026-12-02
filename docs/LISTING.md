@@ -261,6 +261,11 @@ that changes how an existing engine behaves says so in its changelog. More on
 
 ## Changelog for 2.7.0
 
+- Change (existing builds are affected, display only), **horsepower readouts are recalibrated**: one horsepower is now 350 SU
+  where it was 1,140, so every engine reads about 3.3 times the hp it did (goggles, Display Link, Dynamometer, Maker Plate and
+  Blueprint). It is scaled to real engines at half a litre a cylinder: a precision twin-turbo diesel V6 (3.0 L) reads about 350 hp
+  where it read 110, and a boosted methanol W24 (12 L) about 2,800. Nothing an engine delivers changes, only the number shown.
+  The Stampede advancement keeps its place: it asks for 1,600 hp (560,000 SU) where it asked for 500 hp (570,000 SU).
 - Fix (existing builds are affected), **a starter looped onto its own engine's crank no longer runs away**: with a spark engine
   and a charged battery bank, a Starter geared back onto the crank turned the engine for ever, and the stress on the line climbed
   without end (tens of digits in a long run). The engine counted its own starter's drag as a load, so the drag asked for more

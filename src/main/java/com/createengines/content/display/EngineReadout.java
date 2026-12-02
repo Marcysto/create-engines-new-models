@@ -36,15 +36,17 @@ public final class EngineReadout {
 	}
 
 	/**
-	 * Stress capacity, in SU, that makes one horsepower. Create has no unit of power, so this is calibrated to the game:
-	 * a basic naturally aspirated gasoline inline four (crude parts, rated about 445 SU per RPM) offers about 114,000 SU
-	 * at Create's default 256 RPM limit, and that engine reads 100 hp.
+	 * Stress capacity, in SU, that makes one horsepower. Create has no unit of power, so this is calibrated to the game
+	 * against real engines at half a litre a cylinder: a precision twin-turbo diesel V6 (3.0 L) lands near 350 hp and a
+	 * boosted methanol W24 (12 L) near 2,800 hp, which is how the shipped balance spreads (about 125,000 SU and 1,000,000 SU).
+	 * It is a readout only: it changes what is shown, never what an engine delivers. It was 1140 before 2.7, when a basic
+	 * four read 100 hp but every boosted build read far too low.
 	 */
-	public static final float SU_PER_HP = 1140f;
+	public static final float SU_PER_HP = 350f;
 	/** Horsepower in one SU of stress capacity. */
 	public static final float HP_PER_SU_RPM = 1f / SU_PER_HP;
-	/** The horsepower a Display Link has to show for the Stampede advancement: five of the basic fours' worth. */
-	public static final float STAMPEDE_HP = 500f;
+	/** The horsepower a Display Link has to show for the Stampede advancement (560,000 SU; it was 500 hp at 1140 SU per hp). */
+	public static final float STAMPEDE_HP = 1600f;
 
 	/** Horsepower of a stress capacity (SU per RPM) turning at a speed. */
 	public static float horsepower(float suPerRpm, float rpm) {
@@ -147,7 +149,7 @@ public final class EngineReadout {
 		return Math.round(share * 100);
 	}
 
-	/** Tells the engine's operator a link is showing a hundred horsepower or more. */
+	/** Tells the engine's operator a link is showing the Stampede figure or more. */
 	public static void noteHorsepower(DisplayLinkContext context, @Nullable EngineSummary engine) {
 		if (engine != null && engine.state() == EngineState.RUNNING && output(engine) >= STAMPEDE_HP)
 			Achievements.award(context.level(), List.of(context.getSourcePos()), Milestone.STAMPEDE);
