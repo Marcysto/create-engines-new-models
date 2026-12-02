@@ -93,11 +93,37 @@ class Llm(unittest.TestCase):
         with self.assertRaisesRegex(TranslatorError, 'Ollama running'):
             LlmTranslator(model='m', opener=opener).translate(['a'], RU, NONE)
 
-    def test_a_used_up_free_tier_stops_the_run(self):
+    def test_a_used_up_free_tier_stops_the_run_after_waiting_a_few_minutes(self):
+        waits = []
+
         def opener(request, timeout):
             raise urllib.error.HTTPError(request.full_url, 429, 'limit', {}, io.BytesIO())
         with self.assertRaisesRegex(TranslatorError, 'allowance'):
-            LlmTranslator(model='m', opener=opener).translate(['a'], RU, NONE)
+            LlmTranslator(model='m', opener=opener, pause=waits.append).translate(['a'], RU, NONE)
+        self.assertEqual(waits, [15, 30, 45, 60, 75, 90])
+
+    def test_a_per_minute_limit_is_waited_out(self):
+        calls, waits = [], []
+
+        def opener(request, timeout):
+            calls.append(1)
+            if len(calls) < 3:
+                raise urllib.error.HTTPError(request.full_url, 429, 'slow down', {'Retry-After': '7'}, io.BytesIO())
+            return server('["готово"]')(request, timeout)
+        self.assertEqual(LlmTranslator(model='m', opener=opener, pause=waits.append).translate(['a'], RU, NONE), ['готово'])
+        self.assertEqual(waits, [7.0, 7.0])                  # what the server asked for, not our own guess
+
+    def test_gemini_is_asked_to_think_as_little_as_it_can_and_others_are_not_asked(self):
+        for model, expected in (('gemini-3.8-flash', 'minimal'), ('qwen3:8b', None)):
+            seen = []
+            LlmTranslator(model=model, opener=server('["a"]', seen)).translate(['x'], RU, NONE)
+            self.assertEqual(seen[0][2].get('reasoning_effort'), expected, model)
+
+    def test_bigger_batches_can_be_asked_for(self):
+        os.environ['CE_LLM_BATCH'] = '60'
+        self.addCleanup(os.environ.pop, 'CE_LLM_BATCH', None)
+        t = LlmTranslator(model='m')
+        self.assertEqual((t.max_items, t.max_chars), (60, 7200))
 
     def test_the_prompt_tells_the_model_to_keep_arguments(self):
         self.assertIn('%1$s', system_prompt(RU, NONE))

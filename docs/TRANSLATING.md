@@ -127,8 +127,21 @@ $env:CE_LLM_KEY = "..."                   # optional; only a hosted server wants
 
 Each request carries only the glossary terms, kept phrases and Create names (from `create_terms.json`) that its lines use, so a
 small model's prompt stays short. A model that thinks before answering is slow (about ten hours for one language on a mid-range graphics card in the first
-trial), so prefer one that answers directly. A hosted server that says its free allowance is used up (HTTP 429) stops the run
-and keeps what was finished.
+trial), so prefer one that answers directly.
+
+A hosted free tier works the same way. A busy answer (HTTP 429) is waited out, as the server asks or for 15, 30 ... 90
+seconds, which outlasts a per-minute limit; one still there after that is the day's allowance, and the run stops and keeps
+what was finished. `CE_LLM_BATCH` sends more lines per request (a big model keeps count of 60), so a language costs fewer of
+the day's requests, and `CE_LLM_REASONING` sets how much a model that thinks may think (Gemini models get `minimal`, the
+least they allow). For Google's free Gemini tier, with a key from AI Studio (no card; free-tier content may be used to
+improve Google's products, which costs nothing here since the mod's text is public):
+
+```powershell
+$env:CE_LLM_URL = "https://generativelanguage.googleapis.com/v1beta/openai"
+$env:CE_LLM_KEY = $env:GEMINI_API_KEY
+$env:CE_LLM_MODEL = "gemini-3.8-flash"     # a free-tier model; AI Studio lists each one's daily limit
+$env:CE_LLM_BATCH = "60"
+```
 
 **`azure`** is Azure Translator's free tier (F0). It needs an Azure account, which asks for a card and sometimes refuses to
 sign up at all, so it is optional. Its key is read from the environment, never from a file:

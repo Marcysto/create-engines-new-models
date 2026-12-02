@@ -33,6 +33,10 @@ class LlmTranslator(Translator):
         self.url = (url or os.environ.get('CE_LLM_URL') or DEFAULT_URL).rstrip('/')
         self.key = key or os.environ.get('CE_LLM_KEY', '')
         self.opener, self.pause, self.timeout = opener, pause, timeout
+        # a big hosted model keeps count of a long list, and fewer requests matter more on a free daily allowance
+        self.max_items = int(os.environ.get('CE_LLM_BATCH', 0)) or self.max_items
+        self.max_chars = self.max_items * 120 if os.environ.get('CE_LLM_BATCH') else self.max_chars
+        self.reasoning = os.environ.get('CE_LLM_REASONING', '') or ('minimal' if 'gemini' in self.model.lower() else '')
         if not self.model:
             raise TranslatorError('CE_LLM_MODEL is not set: name a model the server has (for Ollama, one from `ollama list`).')
 
@@ -72,6 +76,8 @@ class LlmTranslator(Translator):
             messages = [dict(m) for m in messages]
             messages[0]['content'] += ' ' + self.no_think
         body = {'model': self.model, 'temperature': 0, 'stream': False, 'messages': messages}
+        if self.reasoning:
+            body['reasoning_effort'] = self.reasoning      # Gemini 3 cannot stop thinking, only think as little as it can
         headers = {'Content-Type': 'application/json'}
         if self.key:
             headers['Authorization'] = 'Bearer ' + self.key
@@ -82,7 +88,8 @@ class LlmTranslator(Translator):
             raise TranslatorError('the model server answered in an unexpected shape: %.200r' % (reply,))
 
     def _post(self, url, headers, data):
-        for attempt in range(3):
+        busy = 0
+        for attempt in range(3 + RATE_WAITS):
             try:
                 request = urllib.request.Request(url, data=data, headers=headers, method='POST')
                 with self.opener(request, timeout=self.timeout) as r:
@@ -93,14 +100,31 @@ class LlmTranslator(Translator):
                 if e.code == 404:
                     raise TranslatorError('the model server has no such model or address (HTTP 404): check CE_LLM_MODEL and CE_LLM_URL')
                 if e.code == 429:
-                    raise TranslatorError('the model server says the free allowance is used up (HTTP 429); run again later')
-                if e.code >= 500 and attempt < 2:
+                    # a per-minute limit passes if we wait; one that is still there after a few minutes is the day's allowance
+                    if busy < RATE_WAITS:
+                        busy += 1
+                        self.pause(_retry_after(e) or 15 * busy)
+                        continue
+                    raise TranslatorError('the model server says the free allowance is used up (HTTP 429, still after %d waits); '
+                                          'run again later, finished lines are kept' % RATE_WAITS)
+                if e.code >= 500 and attempt - busy < 2:
                     self.pause(2 ** attempt * 2)
                     continue
                 raise TranslatorError('the model server answered HTTP %d' % e.code)
             except (urllib.error.URLError, TimeoutError, ConnectionError) as e:
                 raise TranslatorError('could not reach the model server at %s (is Ollama running?): %s' % (self.url, e))
         raise TranslatorError('the model server did not answer')
+
+
+RATE_WAITS = 6     # waits of 15, 30 ... 90 seconds: about five minutes in all, past any per-minute limit
+
+
+def _retry_after(error):
+    """Seconds the server asked us to wait, from a Retry-After header, or 0."""
+    try:
+        return min(300.0, float(error.headers.get('Retry-After', 0) or 0))
+    except (TypeError, ValueError, AttributeError):
+        return 0
 
 
 def used_in(terms, texts):
