@@ -130,6 +130,9 @@ public final class ColdFrost {
 		boolean cold = false;
 		Set<FrostShape.Face> arms = EnumSet.noneOf(FrostShape.Face.class);
 		for (Map.Entry<Direction, PipeConnection> side : transport.interfaces.entrySet()) {
+			// Only the sides the pipe's shape really opens on are arms; the map can hold more, which drew a corner as a T
+			if (!transport.canHaveFlowToward(pipe.getBlockState(), side.getKey()))
+				continue;
 			arms.add(FrostShape.Face.values()[side.getKey()
 				.ordinal()]);
 			PipeConnection.Flow flow = transport.getFlow(side.getKey());
