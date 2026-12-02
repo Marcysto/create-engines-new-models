@@ -225,7 +225,7 @@ The models stay simple boxes in Create's manner, built by `tools/generate_models
 `tools/generate_textures.py` draws everything else (the pistons' and rotor's own textures are in `tools/part_textures.py`), and its metals are built the way Create's are, from Create's colours: a dark
 outer rim, a bright inner rim lit along the top and left, and an inside of broad low-contrast strokes (diagonal on brass and
 copper, horizontal on iron and steel). Vanilla's copper, magma, lava, smooth stone and trapdoor are gone from the models, and water's
-textures from the fluids, which now have a thin and a thick greyscale set tinted in `CEFluids`, and each fuel (gasoline, diesel, kerosene, methanol, ethanol, plant oil) its own, from `tools/fuel_textures.py`. The advancement tab has its
+textures from the fluids, which now have a thin and a thick greyscale set tinted in `CEFluids`, and each fuel, oil and coolant (gasoline, diesel, kerosene, methanol, ethanol, plant oil, engine oil, used oil, coolant) its own, from `tools/fuel_textures.py`. The advancement tab has its
 own tread plate. `tools/preview_models.py` renders models to a contact sheet without starting the game.
 
 A version that baked per-face pixel art with ambient occlusion onto stepped voxel circles was tried first and thrown away on the

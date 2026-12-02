@@ -261,11 +261,12 @@ that changes how an existing engine behaves says so in its changelog. More on
 
 ## Changelog for 2.7.0
 
-- Change (existing builds are affected, looks only), **each fuel has a fluid sprite of its own**: gasoline, diesel, kerosene, methanol, ethanol and plant oil
-  no longer share two greyscale sprites tinted in different colours. Gasoline ripples fast with flaring glints, diesel runs in slow bands with a
-  sheen across it, kerosene in long smooth waves, methanol in rising wisps, ethanol in a slow web of light, and plant oil is thick with
-  impurities drifting in it. Tanks, buckets and flowing fluid show them; colours, IDs and every number are unchanged. Engine oil, glycerin,
-  used oil, sugar mash, coolant and nitre solution keep the shared sprites.
+- Change (existing builds are affected, looks only), **each fuel, oil and coolant has a fluid sprite of its own**: gasoline, diesel, kerosene, methanol, ethanol, plant oil,
+  engine oil, used oil and coolant no longer share two greyscale sprites tinted in different colours. Gasoline ripples fast with flaring glints, diesel runs in slow bands with a
+  sheen across it, kerosene in long smooth waves, methanol in rising wisps, ethanol in a slow web of light, plant oil is thick with
+  impurities drifting in it, engine oil is glossy with a sheen gliding over it, used oil is gritty sludge, and coolant is a lively current with
+  bubbles rising in it. Tanks, buckets and flowing fluid show them; colours, IDs and every number are unchanged. Glycerin, sugar mash
+  and nitre solution keep the shared sprites.
 - Change (existing builds are affected, creative tab only), **the creative tab is grouped by use**: engine blocks (crank, cylinders,
   heads, cams, flywheels), parts fitted into them (pistons, rods, rotors, gaskets, plugs, injectors), casings, intake and forced
   induction, exhaust and engine brakes, cooling and oil, control and instruments, batteries, fuel (containers, refinery, buckets),

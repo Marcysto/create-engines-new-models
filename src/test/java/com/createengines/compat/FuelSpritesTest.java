@@ -15,12 +15,13 @@ import javax.imageio.ImageIO;
 
 import org.junit.jupiter.api.Test;
 
-/** Each fuel has sprites of its own (so no two fuels look like one liquid in two colours): whole, animated, and all different. */
+/** Each fuel, oil and coolant has sprites of its own (so no two fuels look like one liquid in two colours): whole, animated, and all different. */
 class FuelSpritesTest {
 
 	private static final Path FLUID = Path.of("").toAbsolutePath()
 		.resolve("src/main/resources/assets/create_engines/textures/block/fluid");
-	private static final List<String> FUELS = List.of("gasoline", "diesel", "kerosene", "methanol", "ethanol", "plant_oil");
+	private static final List<String> FUELS = List.of("gasoline", "diesel", "kerosene", "methanol", "ethanol", "plant_oil", "engine_oil", "used_oil",
+		"coolant");
 
 	@Test
 	void everyFuelHasWholeAnimatedSprites() throws IOException {

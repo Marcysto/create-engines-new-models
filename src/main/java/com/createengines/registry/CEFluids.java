@@ -48,6 +48,12 @@ public final class CEFluids {
 	private static final ResourceLocation ETHANOL_FLOW = CreateEngines.asResource("block/fluid/ethanol_flow");
 	private static final ResourceLocation PLANT_OIL_STILL = CreateEngines.asResource("block/fluid/plant_oil_still");
 	private static final ResourceLocation PLANT_OIL_FLOW = CreateEngines.asResource("block/fluid/plant_oil_flow");
+	private static final ResourceLocation ENGINE_OIL_STILL = CreateEngines.asResource("block/fluid/engine_oil_still");
+	private static final ResourceLocation ENGINE_OIL_FLOW = CreateEngines.asResource("block/fluid/engine_oil_flow");
+	private static final ResourceLocation USED_OIL_STILL = CreateEngines.asResource("block/fluid/used_oil_still");
+	private static final ResourceLocation USED_OIL_FLOW = CreateEngines.asResource("block/fluid/used_oil_flow");
+	private static final ResourceLocation COOLANT_STILL = CreateEngines.asResource("block/fluid/coolant_still");
+	private static final ResourceLocation COOLANT_FLOW = CreateEngines.asResource("block/fluid/coolant_flow");
 	private static final ResourceLocation NITROUS_STILL = CreateEngines.asResource("block/fluid/nitrous_still");
 	private static final ResourceLocation NITROUS_FLOW = CreateEngines.asResource("block/fluid/nitrous_flow");
 
@@ -122,7 +128,7 @@ public final class CEFluids {
 
 	/** Lubricates an engine's moving parts: a thick, dark oil, made from plant oil. Not a fuel. */
 	public static final FluidEntry<BaseFlowingFluid.Flowing> ENGINE_OIL =
-		REGISTRATE.fluid("engine_oil", THICK_STILL, THICK_FLOW, tinted(ENGINE_OIL_COLOUR))
+		REGISTRATE.fluid("engine_oil", ENGINE_OIL_STILL, ENGINE_OIL_FLOW, tinted(ENGINE_OIL_COLOUR))
 			.lang("Engine Oil")
 			.properties(b -> b.viscosity(2500)
 				.density(880))
@@ -239,7 +245,7 @@ public final class CEFluids {
 	 * in, and it has to go somewhere: burned as a poor fuel, refined back into oil, coked into charcoal, or let go.
 	 */
 	public static final FluidEntry<BaseFlowingFluid.Flowing> USED_OIL =
-		REGISTRATE.fluid("used_oil", THICK_STILL, THICK_FLOW, tinted(USED_OIL_COLOUR))
+		REGISTRATE.fluid("used_oil", USED_OIL_STILL, USED_OIL_FLOW, tinted(USED_OIL_COLOUR))
 			.lang("Used Oil")
 			.properties(b -> b.viscosity(3000)
 				.density(900))
@@ -258,7 +264,7 @@ public final class CEFluids {
 
 	/** Water thickened with glycerin so it carries more heat before it boils. Cools an engine; not a fuel. */
 	public static final FluidEntry<BaseFlowingFluid.Flowing> COOLANT =
-		REGISTRATE.fluid("coolant", THIN_STILL, THIN_FLOW, tinted(COOLANT_COLOUR))
+		REGISTRATE.fluid("coolant", COOLANT_STILL, COOLANT_FLOW, tinted(COOLANT_COLOUR))
 			.lang("Engine Coolant")
 			.properties(b -> b.viscosity(1100)
 				.density(1030))

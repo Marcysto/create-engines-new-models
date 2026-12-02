@@ -9,6 +9,9 @@ catches the light, not by colour:
   methanol   a spirit: thin wisps rising off it, with a few cold glints
   ethanol    clear: a slow web of light, like the bottom of a pool
   plant oil  thick and gold: soft slow blobs with impurities drifting in it
+  engine oil glossy and smooth: slow blobs with a bright sheen gliding over them
+  used oil   sludge: dark clumps, with grit and dirt through it
+  coolant    thin and circulating: a lively current, with small bubbles rising in it
 
 Every painter takes (i, j, t, size, flow): a pixel, the point in the loop (0 to 1), the sprite's width (16 still, 32 flowing)
 and whether the liquid is running down. Every motion is a whole number of laps of the sprite per loop, so the strip tiles in
@@ -96,6 +99,28 @@ def plant_oil(i, j, t, size, flow):
     return 0.34 + blobs * 0.42 + (soft - 0.5) * 0.14 - seeds * 0.3
 
 
+def engine_oil(i, j, t, size, flow):
+    blobs = layer(i, j, t, size, 8, 8, 1, -1 if flow else 0, 71)
+    soft = layer(i, j, t, size, 4, 4, 0, 0, 72)
+    sheen = max(0.0, math.sin(((i + 2 * j) / size - t) * math.tau)) ** 3
+    return 0.3 + blobs * 0.4 + (soft - 0.5) * 0.08 + sheen * 0.35
+
+
+def used_oil(i, j, t, size, flow):
+    lumps = layer(i, j, t, size, 4, 4, 1, -1 if flow else 0, 73)
+    mud = layer(i, j, t, size, 2, 2, -1, 0, 74)
+    dirt = specks(i, j, t, size, size // 2, 75, 0 if flow else 1, 1 if flow else 0, 1)
+    grit = specks(i, j, t, size, size // 4, 76, 0 if flow else -1, 1 if flow else 0, 1)
+    return 0.25 + lumps * 0.5 + mud * 0.2 - dirt * 0.35 + grit * 0.4
+
+
+def coolant(i, j, t, size, flow):
+    wobble = math.sin(math.tau * (i / size + t)) * 0.15
+    current = 0.5 + 0.5 * math.sin(math.tau * (2 * j / size + wobble - (2 if flow else 1) * t))
+    bubbles = specks(i, j, t, size, size // 4, 81, 0, 1 if flow else -1, 1)
+    return 0.12 + current ** 2 * 0.35 + layer(i, j, t, size, 4, 4, 2, 0, 82) * 0.3 + bubbles * 0.6
+
+
 def write_all():
     g = _lib()
     thin = lambda low, high, alpha: g.grey_levels(low, high, 12, alpha)
@@ -107,6 +132,9 @@ def write_all():
         ("methanol", methanol, 2, 2, thin(150, 255, 180)),
         ("ethanol", ethanol, 3, 3, thin(180, 255, 165)),
         ("plant_oil", plant_oil, 5, 4, g.grey_levels(135, 230, 10, 245)),
+        ("engine_oil", engine_oil, 5, 4, g.grey_levels(125, 235, 10, 245)),
+        ("used_oil", used_oil, 5, 4, g.grey_levels(95, 200, 10, 250)),
+        ("coolant", coolant, 2, 2, thin(150, 255, 185)),
     )
     for name, painter, still_time, flow_time, levels in fuels:
         g.fluid(name + "_still", lambda i, j, t, p=painter: p(i, j, t, 16, False), 16, 32, still_time, levels)
