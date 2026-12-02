@@ -1,5 +1,14 @@
 {
-  "keep": ["Create: Engine Engineer", "Forge Energy", "RPM", "mB", "FE", "SU", "HU", "MAF"],
+  "keep": [
+    "Create: Engine Engineer",
+    "Forge Energy",
+    "RPM",
+    "mB",
+    "FE",
+    "SU",
+    "HU",
+    "MAF"
+  ],
   "notes": {
     "torque": "Torque is the turning force of a shaft; it is not power and not strength.",
     "intake": "An intake is where an engine draws in air or fuel (an air intake, an intake manifold); it is not a valve.",
@@ -34,6 +43,27 @@
     "turbocharger": {"ru_ru": "турбонагнетатель", "zh_cn": "涡轮增压器"},
     "supercharger": {"ru_ru": "нагнетатель", "zh_cn": "机械增压器"},
     "radiator": {"ru_ru": "радиатор", "zh_cn": "散热器"},
-    "intake": {"ru_ru": "впуск", "zh_cn": "进气"}
+    "intake": {"ru_ru": "впуск", "zh_cn": "进气"},
+    "bank": {"ru_ru": "ряд цилиндров", "zh_cn": "缸列"},
+    "cam lobe": {"ru_ru": "кулачок", "zh_cn": "凸轮"},
+    "cam": {"ru_ru": "кулачок", "zh_cn": "凸轮"},
+    "crank throw": {"ru_ru": "колено", "zh_cn": "曲拐"},
+    "throw": {"ru_ru": "колено", "zh_cn": "曲拐"},
+    "cylinder head": {"ru_ru": "головка цилиндра", "zh_cn": "气缸盖"},
+    "head": {"ru_ru": "головка", "zh_cn": "缸盖"},
+    "connecting rod": {"ru_ru": "шатун", "zh_cn": "连杆"},
+    "rod": {"ru_ru": "шатун", "zh_cn": "连杆"},
+    "manifold": {"ru_ru": "коллектор", "zh_cn": "歧管"},
+    "wastegate": {"ru_ru": "перепускной клапан", "zh_cn": "废气旁通阀"},
+    "intercooler": {"ru_ru": "интеркулер", "zh_cn": "中冷器"},
+    "boost": {"ru_ru": "наддув", "zh_cn": "增压"},
+    "idle": {"ru_ru": "холостой ход", "zh_cn": "怠速"},
+    "governor": {"ru_ru": "регулятор", "zh_cn": "调速器"},
+    "rotor": {"ru_ru": "ротор", "zh_cn": "转子"},
+    "muffler": {"ru_ru": "глушитель", "zh_cn": "消音器"},
+    "sump": {"ru_ru": "поддон", "zh_cn": "油底壳"},
+    "alternator": {"ru_ru": "генератор", "zh_cn": "发电机"},
+    "engine oil": {"ru_ru": "моторное масло", "zh_cn": "机油"},
+    "mixture": {"ru_ru": "смесь", "zh_cn": "混合气"}
   }
 }

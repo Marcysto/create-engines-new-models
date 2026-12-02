@@ -2527,7 +2527,10 @@ come from somewhere else). Measured with local models on a 3060 Ti: a thinking m
 lines back with the reason, and still makes meaning errors in Russian that no check can see (the quality table in
 [TRANSLATING.md](TRANSLATING.md)). Quality fixes in the harness: units and names kept, Create's own wording read from its
 jar, domain notes and a seeded glossary (unreviewed by a native speaker), inflection-tolerant glossary checks, a wrong-script
-check, and the repair pass. Lang files typed straight into the mod are kept, not overwritten (`--adopt`).
+check, and the repair pass; then, as the author found the meaning errors too large, the mod's own lines as context for each name,
+names translated first and told to every line that mentions them, and a 35-term glossary of the mod's nouns for both pilots.
+The tested model is now `qwen3:8b` (on 18 hard lines it got the mod's nouns right in both pilots). Lang files typed straight
+into the mod are kept, not overwritten (`--adopt`).
 Tests: `tools/test_i18n*.py` (118 cases against fake servers and translators), `TranslationFilesTest`,
 and `LangTemplateTest` extended to the shipped folder; CI runs `translate.py --check`, and the release template and gate carry
 the `--strict` line. **Not built or not run:** the Azure adapter has never met the live service (no key yet), the 100-string

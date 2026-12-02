@@ -120,7 +120,7 @@ list can lose count, so a batch it gets wrong is split until it gets it right, a
 and listed. Set it in PowerShell:
 
 ```powershell
-$env:CE_LLM_MODEL = "qwen2.5:7b"          # a model the server has (`ollama list`)
+$env:CE_LLM_MODEL = "qwen3:8b"            # a model the server has (`ollama list`); the tested choice for an 8 GB card
 $env:CE_LLM_URL = "http://localhost:11434/v1"   # optional; this is the default
 $env:CE_LLM_KEY = "..."                   # optional; only a hosted server wants one
 ```
@@ -153,11 +153,20 @@ The first live trials showed what a small model gets wrong, and each fault has i
 | a word that has a Create name translated differently from Create's own translation | `--vocabulary` reads Create's names from its jar; they go to the model as a hint, in whatever form the sentence needs |
 | the wrong sense of an engine word ("Air Intake" became an intake *valve*, torque became *power*) | `notes` tell the model the sense; `terms` fix the word, and the check refuses a line without it |
 | a glossary word refused because Russian declines it | the check compares word stems for scripts with endings (`крутящий момент` passes as `крутящего момента`), and a plural counts as its term; Chinese matches exactly |
+| a short name translated in the wrong sense ("Crank Throw", "Cam Lobe") | each line is sent with what the mod itself says about the thing: a name with its tooltip or a Ponder line that mentions it, a pun title with its description, a Ponder title with its first line (90 of 125 names have such a line) |
+| the mod's own nouns still wrong after the notes ("Bank Builder" as a money bank) | the glossary covers the mod's nouns (35 terms for `ru_ru` and `zh_cn`: bank, cam lobe, crank throw, head, rod, boost, idle and so on) |
+| one part called two things in two lines | names are translated first, and every later line that mentions a part is told what its name line calls it (a person's name for it wins) |
 | a line refused by the checks stays in English | the line goes back to the model with the exact reasons, twice at most (`llm` only; it costs only the few lines that failed), then is listed |
 | a Chinese phrase inside a Russian line | the check refuses letters of a script the language does not use (Latin stays welcome for units and names; a language nobody described in `languages.json` is not checked, so a contributor's Ukrainian or Japanese is never refused for its script) |
-| a model that thinks first, so one language takes hours | a small answering model, and short batches with only the terms they use. Measured on a 3060 Ti: 3,900 characters in 46 to 95 seconds, about half an hour a language, against about ten hours for the first model |
+| a model that thinks first, so one language takes hours | `qwen3:8b` told not to think (`/no_think`; `CE_LLM_THINK=1` turns it back on), and short batches with only the terms they use |
 
-The terms in `glossary.json` for `ru_ru` and `zh_cn` were **seeded by Claude and have not been read by a native speaker**. They
+**Choosing the model** (an RTX 3060 Ti with 8 GB, 18 hard lines, 2026-12-02): `qwen2.5:7b` made meaning errors no check
+could see; `qwen3:8b` with the glossary and context got the mod's nouns right in both languages and was fast once loaded
+(about 30 seconds for the 18 lines); `translategemma:12b` read more naturally in Russian but does not fit in 8 GB, ran about ten
+times slower and inverted a meaning ("dumping the boost" as supplying it). A model has to fit wholly on the graphics card to be
+fast: check with `ollama ps` (PROCESSOR should say 100% GPU).
+
+The 35 terms in `glossary.json` for `ru_ru` and `zh_cn` were **seeded by Claude and have not been read by a native speaker**. They
 are the plainest engine words, but a wrong one forces its word everywhere, so a player's correction to one is the fix: change it
 in `terms` and run `--keys` over the lines that use it.
 
@@ -188,8 +197,6 @@ exist, nothing empty, arguments match) and `LangTemplateTest` (every `%` is vali
   `human.json`).
 - Text built in code (the gasket tier name, the blueprint's messages, the "Chief Engineer" name) is not translatable yet.
 - The Azure adapter has not been run against the live service: its request and answer are tested against a recorded shape only.
-- The `llm` adapter has had small live runs only (75 lines each of Russian and Chinese on a local `qwen2.5:7b`). Chinese came out
-  well (75 of 75 passed after repair); Russian is weaker (4 of 75 refused, and meaning errors the checks cannot see: "Bank Builder"
-  as a financial bank, "Crank Throw" as "Crankshaft", "Redstone" as a transliteration). A larger or Russian-trained model, or
-  more `notes` and `terms`, is the fix; which model to use for each language is not settled, and none of the output has been read
-  by a native speaker.
+- The `llm` adapter has had small live runs only: 75 lines of each pilot on `qwen2.5:7b`, then 18 hard lines on three models (above).
+  With `qwen3:8b`, the glossary and the context, the hard lines came out right in both pilots, with one Russian line refused and left in
+  English. Advancement puns are still translated word for word, and none of the output has been read by a native speaker.

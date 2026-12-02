@@ -32,6 +32,8 @@ class Glossary:
     terms: dict = field(default_factory=dict)   # English term -> {code: wanted translation}; the checks insist on these
     soft: dict = field(default_factory=dict)    # the same from Create's own lang files; only a hint, since words inflect
     notes: dict = field(default_factory=dict)   # English word -> what it means in this mod, told to a model when a line uses it
+    names: dict = field(default_factory=dict)   # this mod's own names already translated in the language being run, so every
+                                                # line that mentions a part calls it what its name line does
 
     def for_language(self, code):
         return {term: by[code] for term, by in self.terms.items() if code in by}

@@ -26,6 +26,7 @@ class LlmTranslator(Translator):
     counts = False          # a local model has no allowance; a hosted free tier says so with HTTP 429, which stops the run
     max_items = 15          # small batches: a 7 to 9 billion parameter model loses count of a long list
     max_chars = 1800
+    no_think = '/no_think'      # added to the prompt for models that reason first (Qwen3); harmless to the others
 
     def __init__(self, model=None, url=None, key=None, opener=urllib.request.urlopen, pause=time.sleep, timeout=900):
         self.model = model or os.environ.get('CE_LLM_MODEL', '')
@@ -67,6 +68,9 @@ class LlmTranslator(Translator):
                                                                   ensure_ascii=False)}])
 
     def _chat(self, messages):
+        if os.environ.get('CE_LLM_THINK', '') != '1' and 'qwen3' in self.model.lower():
+            messages = [dict(m) for m in messages]
+            messages[0]['content'] += ' ' + self.no_think
         body = {'model': self.model, 'temperature': 0, 'stream': False, 'messages': messages}
         headers = {'Content-Type': 'application/json'}
         if self.key:
@@ -125,6 +129,10 @@ def system_prompt(language, glossary, texts=()):
     if notes:
         lines.append('What these words mean in this mod (use the right sense in the translation): '
                      + ' '.join(note for note in dict.fromkeys(notes.values())))
+    names = used_in(glossary.names, texts) if texts else {}
+    if names:
+        lines.append("This mod's own parts, already translated: call them exactly this (changing only the grammatical form): "
+                     + '; '.join('%s = %s' % (k, v) for k, v in names.items()) + '.')
     hints = used_in(glossary.soft_for_language(language.code), texts) if texts else {}
     if hints:
         lines.append("These are Create's own names for the same things in its %s translation; use them, in whatever grammatical "

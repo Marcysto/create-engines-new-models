@@ -172,3 +172,39 @@ class Repair(base.Folder):
 
     def test_translators_that_cannot_repair_are_not_asked(self):
         self.assertFalse(hasattr(base.FakeTranslator(), 'repair'))
+
+
+class NamesStayTheSame(base.Folder):
+    """A part is called the same in its name line and in every line that mentions it."""
+
+    def test_names_go_first_and_later_lines_are_told_them(self):
+        self.english.update({'item.create_engines.bank_builder': 'Bank Builder',
+                             'create_engines.tool.bank_builder.hint': 'Use the Bank Builder on a crank'})
+        self.save_english()
+        prompts = []
+
+        def answer(body):
+            prompts.append(body['messages'][0]['content'])
+            asked = json.loads(body['messages'][1]['content'])
+            return json.dumps(['Перевод: ' + a['text'] for a in asked], ensure_ascii=False)
+        t = LlmTranslator(model='m', opener=server(answer))
+        t.max_items = 1
+        self.assertEqual(self.go(t, lang='ru_ru'), 0, self.out.getvalue())
+        first_two = ' '.join(prompts[:2])
+        self.assertNotIn('already translated', first_two)            # the two names go first, with nothing to be told yet
+        hint = [p for p in prompts if 'Use the Bank Builder' in p or 'Bank Builder =' in p]
+        self.assertTrue(any('Bank Builder = Перевод: Bank Builder' in p for p in hint), prompts)
+
+    def test_a_persons_name_is_what_the_machine_is_told(self):
+        from i18n.layout import write_json
+        self.english.update({'item.create_engines.bank_builder': 'Bank Builder',
+                             'create_engines.tool.bank_builder.hint': 'Use the Bank Builder on a crank'})
+        self.save_english()
+        write_json(self.layout.human('ru_ru'), {'item.create_engines.bank_builder': 'Сборщик рядов цилиндров'})
+        prompts = []
+
+        def answer(body):
+            prompts.append(body['messages'][0]['content'])
+            return json.dumps(['Перевод: ' + a['text'] for a in json.loads(body['messages'][1]['content'])], ensure_ascii=False)
+        self.go(LlmTranslator(model='m', opener=server(answer)), lang='ru_ru')
+        self.assertTrue(any('Bank Builder = Сборщик рядов цилиндров' in p for p in prompts))

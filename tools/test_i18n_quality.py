@@ -211,3 +211,54 @@ class StaysInItsOwnScript(unittest.TestCase):
     def test_a_latin_language_refuses_any_other_script(self):
         es = Language('es_es', 'Spanish', 'es', 'latin')
         self.assertTrue(any('another script' in p for p in check('The engine runs smoothly now', 'El motor funciona 很好 ahora', es)))
+
+
+class ContextFromTheModItself(unittest.TestCase):
+    """A short name is ambiguous; the mod's own lines about the same thing say what it is."""
+    english = {
+        'block.create_engines.crank_throw': 'Crank Throw',
+        'create_engines.tooltip.part.crank_throw': 'The all-rounder: best on a line of six to eight throws',
+        'block.create_engines.cam_lobe': 'Cam Lobe',
+        'create_engines.ponder.cams.text_2': 'A Cam Lobe touching a cylinder head opens its valves as the camshaft turns.',
+        'block.create_engines.lonely': 'Lonely Part',
+        'advancement.create_engines.builder.bank_builder': 'Assembly Line',
+        'advancement.create_engines.builder.bank_builder.desc': 'Use a Bank Builder on a crankshaft.',
+        'create_engines.ponder.cams.header': 'Cams',
+        'create_engines.ponder.cams.text_1': 'A camshaft times the valves.',
+    }
+
+    def explain(self, key):
+        from i18n import related
+        return related.explain(key, self.english, related.index(self.english))
+
+    def test_a_name_gets_its_own_tooltip(self):
+        self.assertIn('six to eight throws', self.explain('block.create_engines.crank_throw'))
+
+    def test_a_name_with_no_lines_of_its_own_borrows_lines_that_mention_it(self):
+        self.assertIn('opens its valves', self.explain('block.create_engines.cam_lobe'))
+
+    def test_a_pun_title_gets_its_description(self):
+        self.assertEqual(self.explain('advancement.create_engines.builder.bank_builder'), 'Use a Bank Builder on a crankshaft.')
+
+    def test_a_ponder_title_gets_its_first_line(self):
+        self.assertEqual(self.explain('create_engines.ponder.cams.header'), 'A camshaft times the valves.')
+
+    def test_ordinary_lines_and_names_nobody_mentions_get_nothing(self):
+        self.assertEqual(self.explain('create_engines.ponder.cams.text_1'), '')
+        self.assertEqual(self.explain('block.create_engines.lonely'), '')
+
+    def test_the_model_is_told_the_context(self):
+        from i18n import related, runner
+        context = runner.context_of('block.create_engines.crank_throw', self.english, related.index(self.english))
+        self.assertIn('the name of a block', context)
+        self.assertIn('six to eight throws', context)
+
+
+class Thinking(unittest.TestCase):
+    def test_qwen3_is_told_not_to_think_and_other_models_are_left_alone(self):
+        from test_i18n_llm import server
+        from i18n.llm import LlmTranslator
+        for model, expected in (('qwen3:8b', True), ('qwen2.5:7b', False)):
+            seen = []
+            LlmTranslator(model=model, opener=server('["a"]', seen)).translate(['x'], RU, Glossary())
+            self.assertEqual('/no_think' in seen[0][2]['messages'][0]['content'], expected, model)

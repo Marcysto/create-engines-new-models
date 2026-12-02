@@ -1,4 +1,5 @@
 """The harness itself: find what each language lacks, translate it, check it, write the files. Nothing here is in the Gradle build."""
+import dataclasses
 import os
 import sys
 
@@ -6,6 +7,7 @@ from . import checks
 from .languages import load_glossary, load_languages
 from .handmade import adopt, advice, unclaimed
 from .layout import Layout, read_english, read_json, write_json
+from . import related
 from .places import describe
 from .resolve import State, resolve, restrict
 from .translators import Ledger, TranslatorError, batches
@@ -47,15 +49,26 @@ def write_outputs(layout, language, resolved):
 REPAIRS = 2     # how many times a line that failed the checks is sent back with the reason
 
 
-def repair_line(translator, key, english, result, problems, language, glossary):
+def known_names(english, out):
+    """English name -> its translation, for this mod's blocks, items and fluids translated so far (a person's or the machine's)."""
+    return {english[k]: v for k, v in out.items() if k in english and related.object_id(k)}
+
+
+def context_of(key, english, by_segment):
+    """What a translator that takes a hint is told about a line: where it is shown, and what the mod says about the thing."""
+    about = related.explain(key, english, by_segment)
+    return describe(key) + ('. The mod describes it elsewhere as: ' + about if about else '')
+
+
+def repair_line(translator, key, english_text, result, problems, language, glossary, context=''):
     """(result, problems, repaired): the model is told what was wrong and asked again, a couple of times at most. Costs only the
     few lines that failed; a translator that cannot repair never gets here."""
     for _ in range(REPAIRS):
         try:
-            result = translator.repair(english, result, problems, language, glossary, describe(key))
+            result = translator.repair(english_text, result, problems, language, glossary, context)
         except TranslatorError:
             break
-        problems = checks.check(key, english, result, language, glossary)
+        problems = checks.check(key, english_text, result, language, glossary)
         if not problems:
             return result, [], 1
     return result, problems, 0
@@ -64,14 +77,18 @@ def repair_line(translator, key, english, result, problems, language, glossary):
 def translate_language(layout, language, english, glossary, translator, resolved, ledger):
     """Send what is missing, a batch at a time. The state is saved after every batch, so an interrupted run keeps its work."""
     done = Outcome()
-    for batch in batches(list(resolved.todo.items()), translator.max_items, translator.max_chars):
+    by_segment = related.index(english)
+    # names first, so every later line can be told what its parts are called
+    work = sorted(resolved.todo.items(), key=lambda item: not any(related.object_id(k) for k in resolved.todo_keys[item[0]]))
+    for batch in batches(work, translator.max_items, translator.max_chars):
+        glossary_now = dataclasses.replace(glossary, names=known_names(english, resolved.out))
         chars = sum(len(text) for _, text in batch)
         if translator.counts and chars > ledger.left:
             done.stopped = 'the month\'s allowance (%d of %d characters) would run out' % (ledger.used, ledger.limit)
             break
         try:
-            results = translator.translate([text for _, text in batch], language, glossary,
-                                           [describe(resolved.todo_keys[h][0]) for h, _ in batch])
+            results = translator.translate([text for _, text in batch], language, glossary_now,
+                                           [context_of(resolved.todo_keys[h][0], english, by_segment) for h, _ in batch])
         except TranslatorError as e:
             done.stopped = str(e)
             break
@@ -82,7 +99,8 @@ def translate_language(layout, language, english, glossary, translator, resolved
             for key in resolved.todo_keys[h]:
                 problems = checks.check(key, text, result, language, glossary)
                 if problems and hasattr(translator, 'repair'):
-                    result, problems, fixed = repair_line(translator, key, text, result, problems, language, glossary)
+                    result, problems, fixed = repair_line(translator, key, text, result, problems, language, glossary_now,
+                                                          context_of(key, english, by_segment))
                     done.repaired += fixed
                 if problems:
                     done.failed[key] = problems
