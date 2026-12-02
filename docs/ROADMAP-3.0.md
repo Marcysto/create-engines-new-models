@@ -2748,6 +2748,62 @@ in, vaporiser on, a cylinder downstream gains; a cylinder on another network doe
 reload with the gas on; chunk unload), a `LegacyWorldGameTests` case showing a 2.0 world with intake manifolds runs the same, a soak test of the draw on the tick path, and `pitest`
 re-run, since `engine/sim` changes. The fluid joins `compat/manifest.txt` when it ships.
 
+## 2.8 Breathing Room (working title; author, 2026-12-02; proposed)
+
+The author picked one idea from a talk about adding depth to the exhaust. Nothing is built.
+
+- **Hi-flow exhaust manifold.** A new block beside the standard Exhaust Manifold, made bigger and of better metal: less
+  restriction (so less back-pressure and a small power gain at high flow) and more tolerance of heat, at a higher price.
+  The standard manifold keeps every number it has, so no existing build changes ([COMPATIBILITY.md](COMPATIBILITY.md)).
+  It takes the same exhaust runs, so nothing in a saved world needs to move.
+- **Figures are open.** The size of the flow and heat gains, the price and the recipe are not set; they need the author's
+  say before building, and the new block needs a test of its own, a Ponder line and a trailer entry.
+- **Still to look at before building:** how `ManifoldBlock` and `PlainManifoldBlock` are built, and whether the sim has a
+  place for an exhaust flow figure (today only a turbine and the Exhaust Brake add back-pressure).
+
+### The Maker's Plate, deeper and dyeable (author, 2026-12-02; proposed, nothing built)
+
+The author liked all the dye ideas and two of the depth ideas. Today the plate is a flat brass block with a name, a builder
+and one stamped run (peak power and the speed it comes at); its text is a fixed dark brown, and the torque figure is kept but
+shown only in goggles and on the blueprint frame. Dyeing is a new, optional behaviour on an existing block, so it fits
+[COMPATIBILITY.md](COMPATIBILITY.md): a plate with no paint stays brass and an old world loads unchanged.
+
+- **Dye the enamel.** A dye colours the face of the plate; water washes it back to bare brass. It reuses the `CasingPaint`
+  rules (a dye is used up outside creative, water is kept). Paint lives in the plate's block entity as an optional field, and
+  the model is tinted with a tint index, so there are no sixteen extra models. The text colour is picked for contrast with
+  the paint.
+- **Two dye slots.** One dye for the face and one for the rim (sneak with the dye for the rim), for 256 combinations.
+- **Glow ink.** A glow ink sac makes the text glow; an ordinary ink sac turns it off again.
+- **Torque on the plate.** The renderer already has the figure; the plate alternates between the power line and the torque
+  line, or shows both when the plate is big enough to read them.
+- **A stale stamp (decided by the author, 2026-12-02).** The plate keeps the rating it was stamped at. When the engine's
+  measured rating changes (a new peak, from a part swapped, a cylinder added, a different fuel), goggles say the stamp is out
+  of date and the figures on the plate dim, until it is stamped again. **Wear does not count**, so worn parts never dim a
+  plate. The check reads the same measured curve the Dynamometer reads, so no fingerprint of parts is kept. Open: whether a
+  lower rating counts as stale as well as a higher one (the plan is that any change does), and how far the rating must move
+  before it counts, so a rounding wobble does not.
+- **A performance class, in the style of Forza's car classes (decided by the author, 2026-12-02).** Each stamp gets a
+  **rating**, a single number from 100 to 999, and a class from it, worst to best: **D, C, B, A, S1, S2, X**. The rating is
+  **a blend of peak power and peak torque** (author's choice), and **X is simply the best class possible: a rating of 999 or
+  more** (the number tops out at 999). The class is shown as a badge on the plate (with the rating), in goggles, on the framed
+  blueprint and in the Blueprint screen. It is worked out from the figures a plate already stores, so existing plates get one
+  without being stamped again, and it changes nothing about the engine. Open and for the author: the blend (the weight of
+  torque against power, and the scale that puts a typical engine near the middle of the range) and the six class boundaries;
+  both are set from the real figures of today's engines, shown to the author before they are built in.
+- **Still to look at before building:** how the tint reaches a block-entity-painted part (`PaintedBlockEntity`, the
+  Cylinder and Crankshaft blocks), where `PlateFigures` keeps its numbers so the rating and class have one owner, and how the plate
+  reads the engine's current rating for the stale check.
+- **Tests and docs when built:** a unit test that every rating lands in exactly one class, the classes are monotonic and a rating of 999 or more is X, a stale-stamp test (a changed rating goes stale, wear alone does not), a
+  `LegacyWorldGameTests` plate with no paint, a dye, wash and save and reload GameTest, a hitbox check if the model
+  changes, and a Ponder line, a goggle line, a trailer entry and a changelog line. The class thresholds are written in
+  one table that the docs read, so they cannot drift.
+
+Ideas discussed on 2026-12-02 and not placed: headers (tuned primary lengths); catalytic converters and DPFs as Pollution
+of the Realms blocks like the Air Filter, which the author wants but not for 2.7; a cold-air intake for naturally
+aspirated engines; exhaust gas recirculation; and an intake-side counterpart, which the author found too basic as a
+bigger-pipe upgrade (tuned runner length, plenum size, individual throttle bodies and a variable-length intake were the
+alternatives). None is a commitment.
+
 ## Known bug, not placed: a dry engine lends capacity while driven (found 2026-12-01)
 
 **Partly fixed (2026-12-02, author said "fix both", after a CurseForge report of a starter and crank that ran for ever with
