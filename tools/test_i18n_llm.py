@@ -93,6 +93,23 @@ class Llm(unittest.TestCase):
         with self.assertRaisesRegex(TranslatorError, 'Ollama running'):
             LlmTranslator(model='m', opener=opener).translate(['a'], RU, NONE)
 
+    def test_a_dropped_connection_is_asked_again(self):
+        calls, waits = [], []
+
+        def opener(request, timeout):
+            calls.append(1)
+            if len(calls) < 3:
+                raise urllib.error.URLError(ConnectionResetError('closed'))
+            return io.BytesIO(json.dumps({'choices': [{'message': {'content': '["x"]'}}]}).encode())
+        self.assertEqual(LlmTranslator(model='m', opener=opener, pause=waits.append).translate(['a'], RU, NONE), ['x'])
+        self.assertEqual(len(calls), 3)
+
+    def test_a_connection_that_keeps_dropping_stops_the_run(self):
+        def opener(request, timeout):
+            raise urllib.error.URLError(ConnectionResetError('closed'))
+        with self.assertRaisesRegex(TranslatorError, 'could not reach'):
+            LlmTranslator(model='m', opener=opener, pause=lambda s: None).translate(['a'], RU, NONE)
+
     def test_a_used_up_free_tier_stops_the_run_after_waiting_a_few_minutes(self):
         waits = []
 

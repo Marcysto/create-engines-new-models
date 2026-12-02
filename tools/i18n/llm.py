@@ -4,6 +4,7 @@ glossary wants, so a goggle readout and a Ponder paragraph are not translated al
 
 Set CE_LLM_MODEL (required). CE_LLM_URL defaults to Ollama's http://localhost:11434/v1; CE_LLM_KEY is sent as a bearer token
 when the server wants one. The checks still decide what is written: a model that drops an argument gets the line rejected."""
+import http.client
 import json
 import os
 import re
@@ -117,12 +118,23 @@ class LlmTranslator(Translator):
                     self.pause(2 ** attempt * 2)
                     continue
                 raise TranslatorError('the model server answered HTTP %d%s' % (e.code, _reason(e)))
-            except (urllib.error.URLError, TimeoutError, ConnectionError) as e:
+            except (urllib.error.URLError, TimeoutError, ConnectionError, http.client.HTTPException) as e:
+                if attempt - busy < 3 and _dropped(e):
+                    self.pause(2 ** attempt * 2)       # a hosted server now and then closes a connection: ask again
+                    continue
                 raise TranslatorError('could not reach the model server at %s (is Ollama running?): %s' % (self.url, e))
         raise TranslatorError('the model server did not answer')
 
 
 RATE_WAITS = 6     # waits of 15, 30 ... 90 seconds: about five minutes in all, past any per-minute limit
+
+
+def _dropped(error):
+    """True for a connection that was cut or timed out mid-request, not one that was refused (no server there at all)."""
+    cause = getattr(error, 'reason', error)
+    if isinstance(cause, ConnectionRefusedError):
+        return False
+    return isinstance(cause, (TimeoutError, ConnectionError, http.client.HTTPException))
 
 
 def _reason(error):
