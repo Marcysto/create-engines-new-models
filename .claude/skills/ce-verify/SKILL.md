@@ -62,7 +62,10 @@ GameTest server and rewrites the server toml in a loop, flipping `Tuning` toggle
 - The unit test classpath has no Minecraft: keep sim, recorder and synth classes free of `net.minecraft` imports.
 - A forced chunk far from the test area ticks only once the chunks round it are generated and its entities read, both on
   other threads: in a full batch that took 319 ticks once. Start a far test's clock when its chunk ticks
-  (`LoadedEdgeGameTests.ticking`), never at a fixed tick.
+  (`LoadedEdgeGameTests.ticking`), never at a fixed tick or when it is merely loaded (`hasChunk`).
+- The GameTest server does not wait between ticks (an idle batch runs 20 ticks in 13 ms), so a tick count is no measure of
+  work on other threads. Call `NormalPace.hold(level)` on each tick a test waits on chunk loading, saving or generation, and
+  never on the ticks it measures an engine over.
 
 ## In-game looks and sound
 

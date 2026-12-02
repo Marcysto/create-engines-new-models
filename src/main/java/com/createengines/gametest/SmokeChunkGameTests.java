@@ -150,9 +150,13 @@ public class SmokeChunkGameTests {
 		return false;
 	}
 
-	private static boolean allLoaded(ServerLevel level, int chunkX, int chunkZ, int span) {
+	/**
+	 * Whether every chunk of the engine ticks its block entities again. Being back in memory is not enough: until its
+	 * neighbours are loaded and its entities read, both on other threads, a chunk holds the crank but does not tick it.
+	 */
+	private static boolean allTicking(ServerLevel level, BlockPos at, int span) {
 		for (int i = 0; i < span; i++)
-			if (!level.hasChunk(chunkX + i, chunkZ))
+			if (!LoadedEdgeGameTests.ticking(level, at.offset(i * 16, 0, 0)))
 				return false;
 		return true;
 	}
@@ -187,6 +191,9 @@ public class SmokeChunkGameTests {
 		});
 		EveryTick.run(helper, () -> {
 			long elapsed = helper.getTick() - stageStart[0];
+			// Unloading and loading wait on other threads; only the engine's own 200 ticks after it is back run unheld
+			if (stage[0] == 1 || stage[0] == 2 || stage[0] == 4)
+				NormalPace.hold(level);
 			switch (stage[0]) {
 				case 1 -> {
 					if (!anyLoaded(level, chunkX, chunkZ, span)) {
@@ -215,11 +222,12 @@ public class SmokeChunkGameTests {
 					}
 				}
 				case 2 -> {
-					if (allLoaded(level, chunkX, chunkZ, span)) {
+					// The engine's clock starts when its chunks tick it again, not when they are back in memory
+					if (allTicking(level, at, span)) {
 						stage[0] = 3;
 						stageStart[0] = helper.getTick();
 					} else if (elapsed > 600) {
-						report.fail("chunks", "the chunk loaded again", "still not loaded 600 ticks after being forced");
+						report.fail("chunks", "the chunk loaded again", "still not ticking 600 ticks after being forced");
 						stage[0] = 9;
 						conclude(helper, report);
 					}

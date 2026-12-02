@@ -105,6 +105,7 @@ public class LoadedEdgeGameTests {
 		long[] from = {-1};
 		EveryTick.run(helper, () -> {
 			if (from[0] < 0) {
+				NormalPace.hold(level);
 				if (ticking(level, at))
 					from[0] = helper.getTick();
 				else if (helper.getTick() > TICKING_WITHIN)
@@ -154,6 +155,9 @@ public class LoadedEdgeGameTests {
 		EveryTick.run(helper, () -> {
 			long elapsed = helper.getTick() - since[0];
 			int at = stage[0];
+			// Every stage but the engine's own running waits on chunks loaded, saved and read on other threads
+			if (at == -1 || at == 1 || at == 2 || at == 3)
+				NormalPace.hold(level);
 			switch (at) {
 				case -1 -> {
 					if (ticking(level, primary) && ticking(level, rest)) {
@@ -239,12 +243,13 @@ public class LoadedEdgeGameTests {
 
 	/**
 	 * Ticks a far chunk is given to start ticking. It ticks only once the chunks round it are generated and its entities are read,
-	 * both on other threads, so with a batch of tests running beside it that can take hundreds of ticks.
+	 * both on other threads, so with a batch of tests running beside it that can take hundreds of ticks. Counted at the normal
+	 * tick rate ({@link NormalPace}): the test server's own ticks are no measure of work on other threads.
 	 */
 	private static final int TICKING_WITHIN = 1200;
 
 	/** Whether the block entities at {@code pos} tick, as {@code LevelChunk.isTicking} decides it. */
-	private static boolean ticking(ServerLevel level, BlockPos pos) {
+	static boolean ticking(ServerLevel level, BlockPos pos) {
 		return level.getChunkSource()
 			.getChunkNow(pos.getX() >> 4, pos.getZ() >> 4) instanceof LevelChunk chunk
 			&& chunk.getFullStatus()
