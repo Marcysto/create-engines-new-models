@@ -86,4 +86,29 @@ class FrostLevelTest {
 		assertTrue(Math.abs(FrostLevel.glint(0, 0) - FrostLevel.glint(20, 0)) > 0.05f);
 		assertTrue(Math.abs(FrostLevel.glint(5, 0) - FrostLevel.glint(5, 2)) > 0.05f);
 	}
+
+	@Test
+	void reachIsFullAtTheLiquidAndFadesAboveIt() {
+		assertEquals(1f, FrostLevel.reach(0.2f, 0.5f, 0.4f), 1e-6f);
+		assertEquals(1f, FrostLevel.reach(0.5f, 0.5f, 0.4f), 1e-6f);
+		assertEquals(0f, FrostLevel.reach(0.9f, 0.5f, 0.4f), 1e-6f);
+		float last = 1;
+		for (float f = 0.5f; f <= 0.9f; f += 0.02f) {
+			float r = FrostLevel.reach(f, 0.5f, 0.4f);
+			assertTrue(r <= last + 1e-6f, "falls at " + f);
+			last = r;
+		}
+		assertEquals(1f, FrostLevel.reach(0.9f, -1f, 0.4f), 1e-6f, "no liquid line shows everything");
+	}
+
+	@Test
+	void reachStaysInRangeForOddInput() {
+		float[] odd = {Float.NaN, Float.POSITIVE_INFINITY, Float.NEGATIVE_INFINITY, -5, 5, 0, 1};
+		for (float a : odd)
+			for (float b : odd)
+				for (float c : odd) {
+					float r = FrostLevel.reach(a, b, c);
+					assertTrue(r >= 0 && r <= 1, a + " " + b + " " + c);
+				}
+	}
 }

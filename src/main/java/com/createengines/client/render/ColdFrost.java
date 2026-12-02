@@ -194,18 +194,20 @@ public final class ColdFrost {
 			BlockPos at = entry.getKey();
 			int light = LightTexture.pack(level.getBrightness(LightLayer.BLOCK, at), level.getBrightness(LightLayer.SKY, at));
 			double ox = at.getX() - camera.x, oy = at.getY() - camera.y, oz = at.getZ() - camera.z;
-			List<FrostShape.Box> boxes = rime.width > 0 && rime.fill >= 0
-				? List.of(FrostShape.tank(rime.width, rime.height, rime.shownFill))
-				: rime.boxes;
+			// A tank is frosted over its whole height, strongest where the liquid is and fading out above it
+			boolean tank = rime.width > 0 && rime.fill >= 0;
+			List<FrostShape.Box> boxes = tank ? List.of(FrostShape.tank(rime.width, rime.height, 1f)) : rime.boxes;
+			float fill = tank ? rime.shownFill : -1f;
+			float band = tank ? Math.min(1f, 1.5f / rime.height) : 1f;
 			float span = rime.width > 0 ? rime.height : 1;
 			float phase = (at.hashCode() & 255) * 0.1f;
 			float glint = FrostLevel.glint(now, phase);
 			for (FrostShape.Box box : boxes)
 				if (box.y1() - box.y0() > 2 * FrostShape.LIFT + 0.01) {
-					draw(pose.last(), out, box, ox, oy, oz, rime.level, span, BASE_OPACITY, 1f, 0f, 0f, light);
+					draw(pose.last(), out, box, ox, oy, oz, rime.level, span, fill, band, BASE_OPACITY, 1f, 0f, 0f, light);
 					// A second, finer layer drifts slowly over the first and twinkles, so the rime looks alive
-					draw(pose.last(), out, box, ox, oy, oz, rime.level, span, 0.3f * glint, 0.5f, now * 0.0035f + phase,
-						now * -0.002f, light);
+					draw(pose.last(), out, box, ox, oy, oz, rime.level, span, fill, band, 0.3f * glint, 0.5f,
+						now * 0.0035f + phase, now * -0.002f, light);
 				}
 		}
 		gone.forEach(RIME::remove);
@@ -215,28 +217,45 @@ public final class ColdFrost {
 
 	/** The box's drawn faces, a texture tile to every block, facing outward. */
 	private static void draw(PoseStack.Pose m, VertexConsumer out, FrostShape.Box b, double ox, double oy, double oz, float level,
-		float span, float mul, float scale, float shiftU, float shiftV, int light) {
+		float span, float fill, float band, float mul, float scale, float shiftU, float shiftV, int light) {
 		if (mul <= 0.003f)
 			return;
-		// The frost front climbs from the bottom: each edge of a face has its own opacity by its height in the block or tank
-		float lo = FrostLevel.creep(level, (float) (b.y0() / span)) * mul, hi = FrostLevel.creep(level, (float) (b.y1() / span)) * mul;
-		float x0 = (float) (b.x0() + ox), y0 = (float) (b.y0() + oy), z0 = (float) (b.z0() + oz);
-		float x1 = (float) (b.x1() + ox), y1 = (float) (b.y1() + oy), z1 = (float) (b.z1() + oz);
+		// The frost front climbs from the bottom: each edge of a face has its own opacity by its height in the block or tank,
+		// and over a tank it fades out above the liquid
+		float lo = opacity(level, b.y0(), span, fill, band) * mul, hi = opacity(level, b.y1(), span, fill, band) * mul;
+		float x0 = (float) (b.x0() + ox), z0 = (float) (b.z0() + oz);
+		float x1 = (float) (b.x1() + ox), z1 = (float) (b.z1() + oz);
+		float y0 = (float) (b.y0() + oy), y1 = (float) (b.y1() + oy);
 		// UVs are world-sized, so a tile is one block whatever the box's size
 		float u0x = (float) b.x0() * scale + shiftU, u1x = (float) b.x1() * scale + shiftU, u0y = (float) b.y0() * scale + shiftV,
 			u1y = (float) b.y1() * scale + shiftV, u0z = (float) b.z0() * scale + shiftU, u1z = (float) b.z1() * scale + shiftU;
-		if (b.draws(FrostShape.Face.NORTH))
-			quad(m, out, lo, hi, light, x1, y0, z0, x0, y0, z0, x0, y1, z0, x1, y1, z0, u0x, u1x, u0y, u1y, 0, 0, -1);
-		if (b.draws(FrostShape.Face.SOUTH))
-			quad(m, out, lo, hi, light, x0, y0, z1, x1, y0, z1, x1, y1, z1, x0, y1, z1, u0x, u1x, u0y, u1y, 0, 0, 1);
-		if (b.draws(FrostShape.Face.WEST))
-			quad(m, out, lo, hi, light, x0, y0, z0, x0, y0, z1, x0, y1, z1, x0, y1, z0, u0z, u1z, u0y, u1y, -1, 0, 0);
-		if (b.draws(FrostShape.Face.EAST))
-			quad(m, out, lo, hi, light, x1, y0, z1, x1, y0, z0, x1, y1, z0, x1, y1, z1, u0z, u1z, u0y, u1y, 1, 0, 0);
+		// A gradient that is not a straight line is drawn in strips, a few to every block of a tank's height
+		int strips = fill >= 0 ? Math.max(1, Math.min(48, (int) Math.ceil((b.y1() - b.y0()) * 6))) : 1;
+		for (int i = 0; i < strips; i++) {
+			double ta = (double) i / strips, tb = (double) (i + 1) / strips;
+			double wa = b.y0() + (b.y1() - b.y0()) * ta, wb = b.y0() + (b.y1() - b.y0()) * tb;
+			float sa = i == 0 ? lo : opacity(level, wa, span, fill, band) * mul, sb = i == strips - 1 ? hi : opacity(level, wb, span, fill, band) * mul;
+			float ya = (float) (wa + oy), yb = (float) (wb + oy);
+			float va = (float) wa * scale + shiftV, vb = (float) wb * scale + shiftV;
+			if (b.draws(FrostShape.Face.NORTH))
+				quad(m, out, sa, sb, light, x1, ya, z0, x0, ya, z0, x0, yb, z0, x1, yb, z0, u0x, u1x, va, vb, 0, 0, -1);
+			if (b.draws(FrostShape.Face.SOUTH))
+				quad(m, out, sa, sb, light, x0, ya, z1, x1, ya, z1, x1, yb, z1, x0, yb, z1, u0x, u1x, va, vb, 0, 0, 1);
+			if (b.draws(FrostShape.Face.WEST))
+				quad(m, out, sa, sb, light, x0, ya, z0, x0, ya, z1, x0, yb, z1, x0, yb, z0, u0z, u1z, va, vb, -1, 0, 0);
+			if (b.draws(FrostShape.Face.EAST))
+				quad(m, out, sa, sb, light, x1, ya, z1, x1, ya, z0, x1, yb, z0, x1, yb, z1, u0z, u1z, va, vb, 1, 0, 0);
+		}
 		if (b.draws(FrostShape.Face.UP))
 			quad(m, out, hi, hi, light, x0, y1, z1, x1, y1, z1, x1, y1, z0, x0, y1, z0, u0x, u1x, u0z, u1z, 0, 1, 0);
 		if (b.draws(FrostShape.Face.DOWN))
 			quad(m, out, lo, lo, light, x0, y0, z0, x1, y0, z0, x1, y0, z1, x0, y0, z1, u0x, u1x, u0z, u1z, 0, -1, 0);
+	}
+
+	/** Frost opacity at height {@code y} of a block or tank {@code span} tall: the climbing front, fading out above the liquid. */
+	private static float opacity(float level, double y, float span, float fill, float band) {
+		float frac = (float) (y / span);
+		return FrostLevel.creep(level, frac) * FrostLevel.reach(frac, fill, band);
 	}
 
 	private static void quad(PoseStack.Pose m, VertexConsumer out, float alphaLow, float alphaHigh, int light, float ax, float ay, float az, float bx,

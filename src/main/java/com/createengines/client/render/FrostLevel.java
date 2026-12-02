@@ -37,6 +37,19 @@ public final class FrostLevel {
 		return alpha(l * (1 + SPREAD) - f * SPREAD);
 	}
 
+	/**
+	 * How much of the frost shows at {@code frac} of a tank's height given the liquid at {@code fill} (both 0..1): all of it at
+	 * and below the liquid, easing to none over {@code band} above it, so the frost is a gradient and not a hard edge. A negative
+	 * {@code fill} means no liquid line (a pipe) and shows everything. Never non-finite and never outside 0..1.
+	 */
+	public static float reach(float frac, float fill, float band) {
+		if (!(fill >= 0) || !Float.isFinite(frac) || !Float.isFinite(fill))
+			return 1;
+		float width = Float.isFinite(band) && band > 0.001f ? band : 0.001f;
+		float t = Math.max(0, Math.min(1, (frac - fill) / width));
+		return 1 - t * t * (3 - 2 * t);
+	}
+
 	/** A slow twinkle from 0 to 1 at game time {@code now}; {@code phase} keeps neighbouring blocks out of step. */
 	public static float glint(float now, float phase) {
 		if (!Float.isFinite(now) || !Float.isFinite(phase))
