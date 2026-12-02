@@ -26,6 +26,10 @@ public final class StarterWhirSound extends AbstractTickableSoundInstance {
 	private static final Map<StarterBlockEntity, StarterWhirSound> PLAYING = new IdentityHashMap<>();
 	private static final float SPIN_UP = 0.12f;
 	private static final float SPIN_DOWN = 0.18f;
+	/** Past this many strokes a second they run together, and the motor just whines. */
+	private static final float MAX_CHUG_RATE = 12;
+	/** How far a stroke drags the motor's pitch down at the top of the climb. */
+	private static final float SAG = 0.2f;
 
 	private final StarterBlockEntity starter;
 	private final long startedAt;
@@ -33,6 +37,8 @@ public final class StarterWhirSound extends AbstractTickableSoundInstance {
 	private float spin;
 	/** Whether the pinion was in mesh last tick, so letting go is heard once. */
 	private boolean meshed;
+	/** How far round the compression strokes it has turned: a whole number is a piston at the top of its climb. */
+	private float stroke;
 
 	private static boolean near(double x, double y, double z) {
 		Player player = Minecraft.getInstance().player;
@@ -108,8 +114,36 @@ public final class StarterWhirSound extends AbstractTickableSoundInstance {
 			return;
 		}
 		float speed = LoopSanity.finite((float) starter.crankRpm(), 0, 128, 0) / 128f;
-		volume = 0.8f * spin;
-		pitch = (0.75f + 0.6f * speed) * (0.55f + 0.45f * spin);
+		// The engine's own strokes: its cylinders, each compressing once every other turn, at the speed it is turned at
+		float rate = turning ? strokeRate() : 0;
+		float labour = 0;
+		if (rate >= 0.3f && rate <= MAX_CHUG_RATE) {
+			stroke += rate / 20f;
+			if (stroke >= 1) {
+				stroke -= (int) stroke;
+				clunk(starter, CESounds.STARTER_CHUG.get(), 0.55f);
+			}
+			labour = 0.5f + 0.5f * Mth.cos(Mth.TWO_PI * stroke);
+		}
+		volume = 0.8f * spin * (1 - 0.2f * labour);
+		pitch = (0.75f + 0.6f * speed) * (0.55f + 0.45f * spin) * (1 - SAG * labour);
+	}
+
+	/** Compression strokes a second: cylinders times half the engine's turns a second, from what the client knows of it. */
+	private float strokeRate() {
+		int cylinders = 4;
+		float rpm = (float) starter.crankRpm();
+		var pos = starter.primaryPos();
+		if (pos != null && starter.getLevel() != null
+			&& starter.getLevel().getBlockEntity(pos) instanceof com.createengines.content.crankshaft.CrankshaftBlockEntity crank
+			&& crank.summary() != null) {
+			var summary = crank.summary();
+			if (summary.cylinders() > 0)
+				cylinders = summary.cylinders();
+			if (summary.rpm() > 1)
+				rpm = summary.rpm();
+		}
+		return LoopSanity.finite(cylinders * Math.abs(rpm) / 120f, 0, 100, 0);
 	}
 
 	private static void clunk(StarterBlockEntity starter, net.minecraft.sounds.SoundEvent sound, float volume) {

@@ -167,6 +167,11 @@ public class StarterBlockEntity extends KineticBlockEntity implements EngineMemb
 		sendData();
 	}
 
+	/** The engine it cranks, as last told by that engine, or null while it has none. */
+	public @Nullable BlockPos primaryPos() {
+		return primaryPos;
+	}
+
 	/** Whether the batteries behind it are nearly flat. */
 	public boolean isBatteryWeak() {
 		return batteryWeak;

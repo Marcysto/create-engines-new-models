@@ -2,7 +2,8 @@
 
   starter_whir     a seamless loop of a geared starter motor turning an engine over: a smooth armature whine, a soft
                    commutator hum, the reduction gears' low growl and the pinion's irregular rattle on the ring gear.
-                   The game bends its pitch with the crank's speed.
+                   Steady: the game bends its pitch with the crank's speed and dips it with every stroke.
+  starter_chug1..3 one compression stroke against the motor: a gruff, sagging 'rrup'; the game plays one per stroke
   starter_engage   the solenoid throwing the pinion into the ring gear: a heavy clunk, a short metallic crunch of teeth
                    meeting, and the motor surging up under it
   starter_release  the pinion backing out: a clack as the solenoid drops, then the motor's whine falling away
@@ -32,35 +33,41 @@ def _seamless_phase(freq):
 
 
 def starter_loop():
-    """One second of a car's starter turning an engine over, that repeats seamlessly. What makes it a car and not a
-    machine is the labour: the motor slows against each compression stroke and speeds up between, eight times a
-    second, so the whine sags in pitch and loudness in a steady 'rrr-rrr-rrr' over a gruff, low growl."""
-    rng = np.random.default_rng(53)
+    """One second of the motor's own whine under the labouring, that repeats seamlessly. It is steady: the game dips its
+    pitch and loudness with every compression stroke (the engine's real ones) and plays a starter_chug on each."""
+    rng = np.random.default_rng(59)
     n = SR
     t = np.arange(n) / SR
 
-    # Compression strokes: a sharp load, then a longer free run. 0 = free, 1 = hardest against compression
-    strokes = 8
-    load = (0.5 + 0.5 * np.cos(2 * np.pi * strokes * t)) ** 1.6
-    load = load * (1 + 0.15 * np.sin(2 * np.pi * 3 * t + 0.7))
+    f0 = 210
+    whine = sum(np.sin(2 * np.pi * k * f0 * t + rng.uniform(0, 2 * np.pi)) / k ** 1.4 for k in range(1, 6))
+    gear = np.sin(2 * np.pi * 3 * 211 * t + 0.4) + 0.5 * np.sin(2 * np.pi * 5 * 211 * t)
+    growl = _periodic_noise(rng, n, lambda f: np.where((f > 50) & (f < 500), 1 / np.sqrt(np.maximum(f, 1)), 0))
+    grit = _periodic_noise(rng, n, lambda f: np.where((f > 1200) & (f < 4200), 1 / np.maximum(f, 1), 0))
+    body = np.sin(2 * np.pi * 52 * t) + 0.5 * np.sin(2 * np.pi * 104 * t + 0.6)
 
-    # Armature and gear whine, dragged down in pitch under load
-    freq = 230 * (1 - 0.22 * load)
-    phase = _seamless_phase(freq)
-    whine = sum(np.sin(k * phase + rng.uniform(0, 2 * np.pi)) / k ** 1.3 for k in range(1, 6))
-    gear = np.sin(_seamless_phase(freq * 2.75) + 1.3)
-    tone = _unit(whine) + 0.25 * gear
+    mix = 0.5 * _unit(whine) + 0.08 * gear + 0.3 * _unit(growl) + 0.18 * body + 0.08 * _unit(grit)
+    return finish(np.tanh(1.2 * mix), 0.8)
 
-    # The growl of the motor straining: low noise that swells with each stroke, and a heavy 55 Hz body
-    growl = _periodic_noise(rng, n, lambda f: np.where((f > 50) & (f < 600), 1 / np.sqrt(np.maximum(f, 1)), 0))
-    body = np.sin(2 * np.pi * 55 * t) + 0.5 * np.sin(2 * np.pi * 110 * t + 0.6)
 
-    # Brush and pinion grit, only really there as it labours
-    grit = _periodic_noise(rng, n, lambda f: np.where((f > 1200) & (f < 4500), 1 / np.maximum(f, 1), 0))
+def starter_chug(seed, pitch):
+    """One compression stroke against the motor: the pinion lurching as the piston climbs, a gruff, falling 'rrup'."""
+    rng = np.random.default_rng(seed)
+    n = int(0.22 * SR)
+    t = np.arange(n) / SR
 
-    swell = 0.55 + 0.45 * load
-    mix = 0.55 * tone * (1 - 0.35 * load) + 0.5 * _unit(growl) * swell + 0.25 * body * swell + 0.12 * _unit(grit) * load
-    return finish(np.tanh(1.25 * mix), 0.8)
+    # The armature slows as it takes the load: a tone sagging in pitch, rough with the teeth's lash
+    freq = pitch * (210 - 95 * (1 - np.exp(-t / 0.05)))
+    phase = 2 * np.pi * np.cumsum(freq) / SR
+    tone = sum(np.sin(k * phase) / k for k in range(1, 5))
+    lash = 0.7 + 0.3 * np.sin(2 * np.pi * 45 * t)
+    growl = lowpass(rng.standard_normal(n), 520 * pitch) * np.exp(-t / 0.07)
+    thud = np.sin(2 * np.pi * (60 + 40 * np.exp(-t / 0.02)) * pitch * t) * np.exp(-t / 0.05)
+    tick = band(rng.standard_normal(n), 1500, 5000, 2) * np.exp(-t / 0.006)
+
+    env = np.minimum(t / 0.006, 1) * np.exp(-t / 0.09)
+    mix = 0.6 * _unit(tone) * lash * env + 0.7 * _unit(growl) + 0.6 * thud + 0.25 * _unit(tick)
+    return finish(np.tanh(1.3 * mix), 0.8)
 
 
 def starter_engage(seed=41):
@@ -110,6 +117,9 @@ def starter_release(seed=43):
 
 SOUNDS = {
     "starter_whir": starter_loop,
+    "starter_chug1": lambda: starter_chug(61, 1.0),
+    "starter_chug2": lambda: starter_chug(67, 0.92),
+    "starter_chug3": lambda: starter_chug(71, 1.08),
     "starter_engage": starter_engage,
     "starter_release": starter_release,
 }

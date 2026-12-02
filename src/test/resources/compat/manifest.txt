@@ -635,6 +635,7 @@ reg:CESounds:preignition_knock
 reg:CESounds:rod_thrown
 reg:CESounds:seize_warning
 reg:CESounds:soot_catch
+reg:CESounds:starter_chug
 reg:CESounds:starter_engage
 reg:CESounds:starter_release
 reg:CESounds:starter_whir

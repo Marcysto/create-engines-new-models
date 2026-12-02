@@ -23,6 +23,8 @@ public final class CESounds {
 	public static final DeferredHolder<SoundEvent, SoundEvent> ENGINE_NOTE = register("engine_note");
 	/** The starter motor turning an engine over: a seamless loop, played for as long as it is cranking. */
 	public static final DeferredHolder<SoundEvent, SoundEvent> STARTER_WHIR = register("starter_whir");
+	/** One compression stroke against the starter motor: three takes, played once per stroke while it cranks. */
+	public static final DeferredHolder<SoundEvent, SoundEvent> STARTER_CHUG = register("starter_chug");
 	/** The starter's pinion thrown into the ring gear as it takes hold: a clunk, a crunch and the motor surging up. */
 	public static final DeferredHolder<SoundEvent, SoundEvent> STARTER_ENGAGE = register("starter_engage");
 	/** The starter's pinion backing out as it lets go: a clack and the motor winding down. */
