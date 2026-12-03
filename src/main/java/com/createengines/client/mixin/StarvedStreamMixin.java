@@ -43,7 +43,13 @@ public abstract class StarvedStreamMixin {
 	@Unique
 	private volatile boolean createEngines$stopped;
 
-	@Inject(method = "stop", at = @At("HEAD"))
+	/**
+	 * A stop asked for, or the source being deleted. A sound reload or "stop all sounds" never calls {@code stop} here (see
+	 * {@code SoundStopRaceMixin}): it releases every channel, which deletes the source and takes it off the list
+	 * {@code updateStream} is called from. A top-up already under way on the sound thread when that happens must not play
+	 * the source on, so {@code destroy} counts as well.
+	 */
+	@Inject(method = {"stop", "destroy"}, at = @At("HEAD"))
 	private void createEngines$stoppedOnPurpose(CallbackInfo callback) {
 		createEngines$stopped = true;
 	}

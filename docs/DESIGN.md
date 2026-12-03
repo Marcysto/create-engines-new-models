@@ -1470,7 +1470,7 @@ streamed sound clicks when the filter goes on mid-sound is still to be listened 
   reads ahead (a fifth of a second for an engine note) and tops it up once a client tick, so a longer hitch plays the queue out and OpenAL stops the
   source; `ChannelAccess.scheduleTick` then lets go of any stopped source as a finished sound. Every engine note and the shared voice ended together on
   such a hitch, and a hitch every second or so (a busy machine) kept them silent most of the time. The mixin, at the end of `Channel.updateStream`,
-  plays on a source of `EngineNoteSound.Stream` that is stopped with audio queued and was not stopped by `Channel.stop` (`StarvedStreams.resume`, tested in
+  plays on a source of `EngineNoteSound.Stream` that is stopped with audio queued and was not stopped or deleted on purpose (`Channel.stop`, `Channel.destroy`; `StarvedStreams.resume`, tested in
   `StarvedStreamsTest`). Vanilla and other mods' streams, which end by running out, are left alone. It fails soft (`defaultRequire` 0), and the client
   audit's thread churn stalls the client half a second and fails if the heard engine's note was not played on.
 - **Not done, on purpose.** No config option (the numbers are constants until someone has heard them); no advancement (the tab is crowded); no
