@@ -354,10 +354,10 @@ final class ShowcaseRunCamera {
 			new Stage(vee, 4, false, plain), new Stage(vee, 8, false, plain), new Stage(vee, 8, true, plain),
 			new Stage(vee, 8, true, boosted) };
 		// One cylinder, an inline four, a V8, a V16, the V16 in precision parts, then boosted: each is the Bank Builder's work
-		// on a fresh crank line, two seconds apart, with the starter turning each over. The last gets its timing set and is
-		// let go to run on its own.
+		// on a fresh crank line, two seconds apart, timed as it is built, with the starter turning each over. The last is let
+		// go to run on its own.
 		for (int i = 0; i < stages.length; i++)
-			layStage("grow_engine", 0.2 + 2.0 * i, stages[i], i == stages.length - 1);
+			layStage("grow_engine", 0.2 + 2.0 * i, stages[i]);
 		CUES.add(new Cue("grow_engine", 0.2 + 2.0 * (stages.length - 1) + 2.5, () -> withPlayer((level, player) ->
 			level.removeBlock(pad(10).offset(0, CY - 1, CZ), false))));
 		CUES.add(new Cue("grow_engine", 14.5, () -> shot("trailer_grow_end")));
@@ -366,7 +366,7 @@ final class ShowcaseRunCamera {
 		// starter whirring each stage over was most of what the first cut of the Short played, and was taken for the engine)
 		for (int i = 0; i < stages.length; i++) {
 			double at = 0.2 + 2.0 * i;
-			layStage("short_grow", at, stages[i], i == stages.length - 1);
+			layStage("short_grow", at, stages[i]);
 			CUES.add(new Cue("short_grow", at, () -> withPlayer((level, player) -> {
 				level.removeBlock(pad(10).offset(0, CY - 1, CZ), false);
 				unmuffle(level);
@@ -430,20 +430,25 @@ final class ShowcaseRunCamera {
 	/** The speed each stage of the Short's growing engine is set turning at, so it fires at once: a fast idle. */
 	static final double GROW_RPM = 240;
 
-	/** One step of a clip on the bare pad: the Bank Builder's work on a fresh crank line, and the last one timed. */
-	static void layStage(String shot, double at, Stage stage, boolean last) {
+	/**
+	 * One step of a clip on the bare pad: the Bank Builder's work on a fresh crank line, timed with the Timing Tool as it is
+	 * built and again a moment later, once the new engine has formed, so every layout fires as it should (only the last was
+	 * timed at first, and the ones before it ran rough).
+	 */
+	static void layStage(String shot, double at, Stage stage) {
 		CUES.add(new Cue(shot, at, () -> {
 			if (stage.throwsCount() != 1)
 				swing();
 			withPlayer((level, player) -> {
 				growTo(level, player, stage);
-				if (last)
-					TimingToolItem.apply(level, pad(10).offset(1, CY, CZ), FiringPlanner.Style.SMOOTH);
+				TimingToolItem.apply(level, pad(10).offset(1, CY, CZ), FiringPlanner.Style.SMOOTH);
 				level.playSound(null, pad(10).offset(4, CY, CZ), SoundEvents.NETHERITE_BLOCK_PLACE,
 					net.minecraft.sounds.SoundSource.BLOCKS, 0.8f, 1.0f + 0.05f * stage.throwsCount());
 			});
 			fuelUp();
 		}));
+		CUES.add(new Cue(shot, at + 0.15, () -> withPlayer((level, player) -> TimingToolItem.apply(level, pad(10).offset(1, CY, CZ),
+			FiringPlanner.Style.SMOOTH))));
 	}
 
 	/** Takes the pad's engine down (no drops: blocks are set to air, not broken) and builds the stage's in its place. */
