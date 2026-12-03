@@ -132,6 +132,14 @@ class LlmTranslator(Translator):
                         continue
                     raise TranslatorError('the model server says the free allowance is used up (HTTP 429, still after %d waits); '
                                           'run again later, finished lines are kept' % RATE_WAITS)
+                if e.code == 503:
+                    # an overloaded hosted model ("high demand") clears in minutes, not seconds: wait as for a per-minute limit
+                    if busy < RATE_WAITS:
+                        busy += 1
+                        self.pause(_retry_after(e) or 15 * busy)
+                        continue
+                    raise TranslatorError('the model server is still overloaded (HTTP 503, after %d waits)%s; '
+                                          'run again later, finished lines are kept' % (RATE_WAITS, _reason(e)))
                 if e.code >= 500 and attempt - busy < 2:
                     self.pause(2 ** attempt * 2)
                     continue
