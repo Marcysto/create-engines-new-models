@@ -24,7 +24,8 @@ import net.minecraft.world.inventory.InventoryMenu;
  * The name and the figures on the face of a plate. The text is laid out for a plate facing up, then turned onto the way
  * the plate faces exactly as the blockstate turns the model (the same turning as the rain cap's flap). A dyed plate's enamel
  * ({@link PlateFinish}) is drawn here too, as tinted steel laid over the brass face and rim, so the model and its outline stay
- * as they were. A stamped plate's second line takes turns between power and torque.
+ * as they were. A stamped plate's second line takes turns between power and torque, and a third carries its class and rating
+ * ({@link com.createengines.engine.sim.PlateClass}). When the engine has changed since the stamp, both fade into the plate.
  */
 public class MakerPlateRenderer extends SafeBlockEntityRenderer<MakerPlateBlockEntity> {
 
@@ -87,11 +88,17 @@ public class MakerPlateRenderer extends SafeBlockEntityRenderer<MakerPlateBlockE
 		long time = be.getLevel() == null ? 0 : be.getLevel()
 			.getGameTime();
 		String line2 = stamped ? figuresLine(be, time) : be.builder();
+		String badge = stamped ? com.createengines.engine.sim.PlateClass.badge(be.rating()) : "";
 		int colour = PlateFinish.textColour(face);
+		int figures = be.stale() ? PlateFinish.dimmed(colour, face) : colour;
 		int textLight = be.glows() ? LightTexture.FULL_BRIGHT : light;
-		drawCentred(ms, buffer, name.isEmpty() ? be.builder() : name, -9, colour, textLight);
+		// Three lines sit a little higher than two, so the block of text stays in the middle of the face
+		int top = badge.isEmpty() ? -9 : -15;
+		drawCentred(ms, buffer, name.isEmpty() ? be.builder() : name, top, colour, textLight);
 		if (!line2.isEmpty() && !name.isEmpty() || stamped)
-			drawCentred(ms, buffer, line2, 2, colour, textLight);
+			drawCentred(ms, buffer, line2, top + 11, stamped ? figures : colour, textLight);
+		if (!badge.isEmpty())
+			drawCentred(ms, buffer, badge, top + 22, figures, textLight);
 		ms.popPose();
 	}
 

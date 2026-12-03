@@ -1281,7 +1281,15 @@ list of IDs are in each release's record (`docs/releases/`) and changelog (`docs
   Since 2.8 it also keeps an optional enamel (`PlateFinish`): a dye for the face, one for the rim (a sneaking dye, let through
   to the block by a `RightClickBlock` listener) and glowing text, written to the save only when set. The renderer lays tinted
   steel over the painted face and rim, so the model and outline are unchanged, and the second line takes turns between power
-  and torque.
+  and torque. A third line is the class badge (`engine.sim.PlateClass`, the one owner of the rating's blend, its two pins
+  and the class table): read from the four figures with the torque taken back to `power.rpmScale` 1, so nothing new is saved
+  for it. The stale stamp keeps, out of sight, the engine's figures as built and as new at the stamp (`Reference`, written
+  only when there is one). Every 40 ticks the server asks the engine for them now (`EngineController.asNewFigures`, measured
+  by `engine.AsNewRating` with `Dynamometer.Measurement`'s as-new mode: each cylinder's `Wear.State.asNew()`, which keeps its
+  gasket and rod, a sound turbo, fitted plugs as powered, normal temperature, fresh oil and the standard air) and marks the
+  stamp stale (`Stale`) when peak power or torque has moved more than 2%. The as-new curve is measured again only when
+  `RatingKey.addBuild` changes, while a plate asked in the last 200 ticks, on ticks the engine's own rating is idle. A plate
+  saved with no reference takes the engine as it is the first time it can read it.
   **Cost found in 1.3:** `casing_style` on the five pipe blocks triples their block states, each with the 64-way connection
   multipart, which added about 440 MB to settled heap at model load (`docs/releases/v1.3.0.md`, Exceptions). Cheaper pipe
   models are on the 1.4 list. The states of a block share one baked model (`client.SharedCasingModels`), one more for each

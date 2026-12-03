@@ -5,6 +5,8 @@ import java.util.List;
 import com.createengines.content.CasingPaint;
 import com.createengines.content.GoggleLines;
 import com.createengines.content.display.EngineReadout;
+import com.createengines.engine.EngineController;
+import com.createengines.engine.sim.PlateClass;
 import com.createengines.engine.sim.PlateFigures;
 import com.createengines.registry.CELang;
 import com.simibubi.create.api.equipment.goggles.IHaveGoggleInformation;
@@ -21,10 +23,17 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 
-/** What is stamped on a Maker's Plate: the engine's name, who built it, and the figures from its last measured run. */
+/**
+ * What is stamped on a Maker's Plate: the engine's name, who built it, and the figures from its last measured run. It also
+ * keeps, out of sight, the engine's figures as built and as new when it was stamped, and every {@link #CHECK_TICKS} the
+ * server compares them with the engine's as-new figures now: when the build has changed since, the stamp is out of date
+ * ({@link PlateClass#stale}). Wear never counts, since both are as new.
+ */
 public class MakerPlateBlockEntity extends BlockEntity implements IHaveGoggleInformation {
 
 	public static final int NAME_LIMIT = 24;
+	/** Ticks between two checks of whether the stamp is still the engine's. */
+	public static final int CHECK_TICKS = 40;
 
 	private String name = "";
 	private String builder = "";
@@ -33,6 +42,13 @@ public class MakerPlateBlockEntity extends BlockEntity implements IHaveGoggleInf
 	private CasingPaint face = CasingPaint.NONE;
 	private CasingPaint rim = CasingPaint.NONE;
 	private boolean glow;
+	/**
+	 * The engine as built and as new when it was stamped; none on a plate stamped before plates kept it, or before the engine's
+	 * as-new figures were measured, which then takes the engine as it is the first time it can be read.
+	 */
+	private PlateFigures reference = PlateFigures.NONE;
+	private boolean stale;
+	private int ticks;
 
 	public MakerPlateBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state) {
 		super(type, pos, state);
@@ -62,6 +78,20 @@ public class MakerPlateBlockEntity extends BlockEntity implements IHaveGoggleInf
 		return glow;
 	}
 
+	/** Whether the engine has been changed since the plate was stamped. */
+	public boolean stale() {
+		return stale;
+	}
+
+	public PlateFigures reference() {
+		return reference;
+	}
+
+	/** The plate's rating, 0 when it is not stamped (see {@link PlateClass}). */
+	public int rating() {
+		return PlateClass.rating(figures, EngineController.speedScale());
+	}
+
 	public void finish(CasingPaint face, CasingPaint rim, boolean glow) {
 		this.face = face;
 		this.rim = rim;
@@ -76,8 +106,36 @@ public class MakerPlateBlockEntity extends BlockEntity implements IHaveGoggleInf
 	}
 
 	public void stamp(PlateFigures figures) {
+		stamp(figures, null);
+	}
+
+	/** Stamps the figures, with the engine's as-new figures to tell a later change by (null while they are measured). */
+	public void stamp(PlateFigures figures, PlateFigures asNew) {
 		this.figures = figures;
+		this.reference = asNew == null ? PlateFigures.NONE : asNew;
+		this.stale = false;
 		changed();
+	}
+
+	/** Server side: now and then, whether the engine behind is still the one stamped. */
+	public void serverTick() {
+		if (level == null || level.isClientSide || !figures.stamped() || ++ticks % CHECK_TICKS != 0)
+			return;
+		EngineController engine = MakerPlateBlock.engineBehind(level, worldPosition, getBlockState());
+		PlateFigures now = engine == null ? null : engine.asNewFigures();
+		// No engine to read, or its as-new figures being measured: the stamp stays as it is
+		if (now == null)
+			return;
+		if (!reference.stamped()) {
+			reference = now;
+			setChanged();
+			return;
+		}
+		boolean next = PlateClass.stale(reference, now);
+		if (next != stale) {
+			stale = next;
+			changed();
+		}
 	}
 
 	private void changed() {
@@ -99,6 +157,10 @@ public class MakerPlateBlockEntity extends BlockEntity implements IHaveGoggleInf
 			tag.putString("Rim", rim.getSerializedName());
 		if (glow)
 			tag.putBoolean("Glow", true);
+		if (reference.stamped())
+			tag.putIntArray("Reference", reference.pack());
+		if (stale)
+			tag.putBoolean("Stale", true);
 	}
 
 	@Override
@@ -110,6 +172,8 @@ public class MakerPlateBlockEntity extends BlockEntity implements IHaveGoggleInf
 		face = CasingPaint.byName(tag.getString("Face"));
 		rim = CasingPaint.byName(tag.getString("Rim"));
 		glow = tag.getBoolean("Glow");
+		reference = PlateFigures.unpack(tag.getIntArray("Reference"));
+		stale = tag.getBoolean("Stale");
 	}
 
 	@Override
@@ -151,6 +215,14 @@ public class MakerPlateBlockEntity extends BlockEntity implements IHaveGoggleInf
 		GoggleLines.add(CELang.translate("goggles.plate.power", compact(figures.peakPower()), figures.powerRpm(),
 				EngineReadout.hp(EngineReadout.horsepower(figures.peakPower())))
 			.style(ChatFormatting.GREEN), tooltip, 1);
+		int rating = rating();
+		PlateClass.Tier tier = PlateClass.tier(rating);
+		if (tier != null)
+			GoggleLines.add(CELang.translate("goggles.plate.class", tier.label(), rating)
+				.style(ChatFormatting.GOLD), tooltip, 1);
+		if (stale)
+			GoggleLines.add(CELang.translate("goggles.plate.stale")
+				.style(ChatFormatting.RED), tooltip, 1);
 		return true;
 	}
 }

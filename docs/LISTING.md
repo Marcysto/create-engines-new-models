@@ -288,6 +288,22 @@ that changes how an existing engine behaves says so in its changelog. More on
   water washes both back to brass. A glow ink sac makes the text glow and an ink sac puts it out. The text is picked to
   stand out on the paint. A stamped plate now also shows its peak torque, taking turns with peak power every three seconds.
   A plate with no paint looks and saves as before.
+- New, **the Maker's Plate has a class**: a stamped plate shows a rating from 100 to 999 and a class from it, worst to best
+  D, C, B, A, S1, S2 and X, scored from its peak power and peak torque. One crude cylinder on plant oil rates 100, and a
+  32-cylinder precision gasoline engine with two turbos and an intercooler rates 999, which is X. The class is on the plate,
+  in goggles, on the Blueprint sheet and on a framed blueprint. `power.rpmScale` does not move it. Plates stamped before get
+  one without being stamped again.
+- New, **a Maker's Plate notices a changed engine**: when the engine it is on has been changed since it was stamped (a part
+  swapped, a cylinder added, another fuel, a dial turned) so that its peak power or torque moves by more than 2%, the
+  figures and class fade and goggles say the stamp is out of date, until it is stamped again. Wear never counts, nor do heat,
+  oil, the air or a flat battery: the plate compares the engine as built and as new. While a plate is on an engine, the
+  engine measures that as-new curve as well, only when it is built differently and on ticks its own rating is not being
+  measured, so an engine with no plate does no more work than before.
+- New, **goggles say when the injector is what runs an engine lean**: where they used to suggest more metering, a cylinder
+  or rotor housing whose MAF Sensor asked for more fuel than the injector passes (by 5% or more, as hard boost does) now
+  names what would pass more: a Precision Injector, an Injector Assist, charge for an assist that has none, or, with all of
+  them working, less boost. A head without a MAF Sensor that runs lean at its top metering is told that a MAF Sensor lets
+  those parts pass more. Only what goggles say changes; no engine runs differently.
 - Fix, **a crash in the sound engine** (`ConcurrentModificationException` in `SoundEngine.tickNonPaused`): the shared voice
   that plays the farther engines could start a fresh copy of itself from inside its own sound tick, which changed the sound
   engine's list of ticking sounds while it was being walked. It was likeliest with a short render distance, where no

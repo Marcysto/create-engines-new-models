@@ -182,6 +182,15 @@ public class DynoBlockEntity extends SmartBlockEntity implements IHaveGoggleInfo
 
 	/** The curve of the engine that the part at {@code part} belongs to, or null if it is not part of one. */
 	public static @Nullable Readout readEngineAt(net.minecraft.world.level.Level level, BlockPos part) {
+		EngineController controller = engineAt(level, part);
+		if (controller == null)
+			return null;
+		EngineController.Curve curve = controller.curve();
+		return new Readout(curve.rpm(), curve.torque(), curve.current(), curve.rated(), curve.complete());
+	}
+
+	/** The engine that the part at {@code part} belongs to, or null if it is not part of one. */
+	public static @Nullable EngineController engineAt(net.minecraft.world.level.Level level, BlockPos part) {
 		Set<BlockPos> seeds = EngineScanner.crankSeeds(level, part);
 		if (seeds.isEmpty())
 			return null;
@@ -192,10 +201,7 @@ public class DynoBlockEntity extends SmartBlockEntity implements IHaveGoggleInfo
 		BlockPos primary = crank.primaryPos();
 		if (controller == null && primary != null && LoadedBlocks.blockEntity(level, primary) instanceof CrankshaftBlockEntity main)
 			controller = main.controller();
-		if (controller == null)
-			return null;
-		EngineController.Curve curve = controller.curve();
-		return new Readout(curve.rpm(), curve.torque(), curve.current(), curve.rated(), curve.complete());
+		return controller;
 	}
 
 	@Override

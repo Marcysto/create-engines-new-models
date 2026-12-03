@@ -536,6 +536,28 @@ public final class ToolScenes {
 				.blockSurface(platePos, Direction.SOUTH))
 			.placeNearTarget();
 		scene.idle(140);
+
+		scene.world()
+			.modifyBlockEntity(platePos, MakerPlateBlockEntity.class,
+				be -> be.stamp(new com.createengines.engine.sim.PlateFigures(200, 96, 30000, 192)));
+		scene.idle(20);
+		scene.overlay()
+			.showText(140)
+			.attachKeyFrame()
+			.colored(PonderPalette.BLUE)
+			.text("A stamped plate carries a class, from D up through C, B, A, S1 and S2 to X, and a rating from 100 to 999, worked out from its peak power and peak torque.")
+			.pointAt(util.vector()
+				.blockSurface(platePos, Direction.SOUTH))
+			.placeNearTarget();
+		scene.idle(150);
+		scene.overlay()
+			.showText(130)
+			.colored(PonderPalette.RED)
+			.text("Change the engine after stamping it and the figures fade: the stamp is out of date until it is stamped again. Wear never counts.")
+			.pointAt(util.vector()
+				.blockSurface(platePos, Direction.SOUTH))
+			.placeNearTarget();
+		scene.idle(140);
 		scene.markAsFinished();
 	}
 

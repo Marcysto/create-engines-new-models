@@ -36,6 +36,7 @@ import com.createengines.engine.sim.Supercharger;
 import com.createengines.engine.sim.Turbocharger;
 import com.createengines.engine.sim.OilSupply;
 import com.createengines.engine.sim.OutputGearing;
+import com.createengines.engine.sim.PlateFigures;
 import com.createengines.engine.topology.CylinderFault;
 import com.createengines.engine.topology.EngineLayout;
 import com.createengines.engine.topology.EngineLayout.CamLine;
@@ -705,7 +706,7 @@ public final class EngineController {
 	}
 
 	/** How many times as fast as the engine its shaft turns ({@code power.rpmScale}, see {@link OutputGearing}). */
-	static double speedScale() {
+	public static double speedScale() {
 		return OutputGearing.scale(CEConfig.RPM_SCALE.get(), AllConfigs.server().kinetics.maxRotationSpeed.get());
 	}
 
@@ -729,6 +730,11 @@ public final class EngineController {
 	/** What a dynamometer block shows; asking for it counts as a dynamometer reading this engine. */
 	public Curve curve() {
 		return ratings.curve();
+	}
+
+	/** The engine's figures as built and as new, or null while measured ({@link AsNewRating}); asking keeps them measured. */
+	public @Nullable PlateFigures asNewFigures() {
+		return ratings.asNew.figures();
 	}
 
 	/** Tells the engine how thick its air is, as {@code EngineAmbient} does on a moving structure. */

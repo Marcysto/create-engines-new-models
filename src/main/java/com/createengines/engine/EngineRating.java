@@ -15,9 +15,12 @@ import com.createengines.engine.sim.TorqueSource;
 final class EngineRating {
 
 	private final EngineController engine;
+	/** The engine as built and as new, for a Maker's Plate's stale stamp: measured beside the rating, never in the same tick. */
+	final AsNewRating asNew;
 
 	EngineRating(EngineController engine) {
 		this.engine = engine;
+		this.asNew = new AsNewRating(engine);
 	}
 
 	static final int CAPACITY_INTERVAL = 5;
@@ -44,20 +47,10 @@ final class EngineRating {
 		List<Object> key = ratingSpare != null ? ratingSpare : new ArrayList<>();
 		key.clear();
 		RatingKey.add(key, engine.sim);
-		// What packs and addons drive the crank with, as far as each says its rating depends on anything
-		List<TorqueSource> sources = engine.sim.sources();
-		for (int i = engine.sim.cylinders().size(); i < sources.size(); i++) {
-			try {
-				key.add(sources.get(i).ratingState());
-			} catch (RuntimeException e) {
-				EngineProviders.reportSourceFailure(engine.layout.primary(), e);
-			}
-		}
 		// The curve runs as fast as the engine is allowed to turn, so a raised limit has to be measured for
 		float maxRpm = EngineController.engineLimit();
-		key.add(maxRpm);
-		// And the server's settings scale what is measured
-		key.add(CEConfig.revision());
+		addSourcesAndSettings(key, maxRpm);
+		asNew.update();
 		if (key.equals(ratingKey)) {
 			ratingSpare = key;
 			return;
@@ -67,12 +60,29 @@ final class EngineRating {
 		rating = new Dynamometer.Measurement(engine.sim, maxRpm);
 	}
 
+	/** Adds what packs and addons drive the crank with, the speed the curve runs to and the server's settings to a rating key. */
+	void addSourcesAndSettings(List<Object> key, float maxRpm) {
+		// What packs and addons drive the crank with, as far as each says its rating depends on anything
+		List<TorqueSource> sources = engine.sim.sources();
+		for (int i = engine.sim.cylinders().size(); i < sources.size(); i++) {
+			try {
+				key.add(sources.get(i).ratingState());
+			} catch (RuntimeException e) {
+				EngineProviders.reportSourceFailure(engine.layout.primary(), e);
+			}
+		}
+		key.add(maxRpm);
+		// And the server's settings scale what is measured
+		key.add(CEConfig.revision());
+	}
+
 	/**
 	 * Measures one more speed of the torque curve being re-measured. The curve in use stays the old one until the new
 	 * one is whole, except for an engine that has none yet, which uses its new one as it fills: it is measured from the
 	 * slowest speed up, so the speeds it is turning at are there first.
 	 */
 	void continueRating() {
+		asNew.continueRating(rating != null);
 		if (rating == null)
 			return;
 		boolean done = rating.advance();

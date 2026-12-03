@@ -198,26 +198,46 @@ public final class Wear {
 		default double lean() {
 			return 1;
 		}
+
+		/**
+		 * The same cylinder with every part in it as new: the gasket and rod it holds kept, nothing worn, warped or spent. What a
+		 * Maker's Plate reads the engine's build by, so wear never makes a stamp go stale.
+		 */
+		default State asNew() {
+			return NONE;
+		}
 	}
 
 	/** {@code state} with a rod of this kind in the cylinder; a standard rod changes nothing, and gives back the very same state. */
 	public static State withRod(State state, Rod rod) {
-		return rod == Rod.STANDARD ? state : state(state.seal(), state.drag(), rod.viscous, rod.mass, state.misfire(), state.lean());
+		if (rod == Rod.STANDARD)
+			return state;
+		// A state that is already as new gives one that is its own as-new state
+		State fresh = state.asNew();
+		return state(state.seal(), state.drag(), rod.viscous, rod.mass, state.misfire(), state.lean(), fresh == state ? null : withRod(fresh, rod));
 	}
 
 	/** {@code state} with a spark plug this worn; one that has not worn changes nothing, and gives back the very same state. */
 	public static State withPlug(State state, double plugWear) {
 		return clamp(plugWear) == 0 ? state
-			: state(state.seal(), state.drag(), state.viscous(), state.mass(), PlugWear.misfireChance(plugWear), PlugWear.leanScale(plugWear));
+			: state(state.seal(), state.drag(), state.viscous(), state.mass(), PlugWear.misfireChance(plugWear), PlugWear.leanScale(plugWear),
+				state.asNew());
 	}
 
 	/** {@code state} under a warped head, which loses {@link #WARP_SEAL_LOSS} of every burn past its joint. */
 	public static State warped(State state) {
-		return state(state.seal() * (1 - WARP_SEAL_LOSS), state.drag(), state.viscous(), state.mass(), state.misfire(), state.lean());
+		return state(state.seal() * (1 - WARP_SEAL_LOSS), state.drag(), state.viscous(), state.mass(), state.misfire(), state.lean(),
+			state.asNew());
 	}
 
-	private static State state(double seal, double drag, double viscous, double mass, double misfire, double lean) {
+	/** A state of these figures; {@code asNew} null makes it its own as-new state. */
+	private static State state(double seal, double drag, double viscous, double mass, double misfire, double lean, State asNew) {
 		return new State() {
+			@Override
+			public State asNew() {
+				return asNew == null ? this : asNew;
+			}
+
 			@Override
 			public double seal() {
 				return seal;
@@ -500,6 +520,11 @@ public final class Wear {
 				}
 
 				@Override
+				public State asNew() {
+					return this;
+				}
+
+				@Override
 				public double drag() {
 					return 1;
 				}
@@ -524,7 +549,13 @@ public final class Wear {
 	public static State of(double piston, Gasket gasket, double gasketWear, boolean fitted) {
 		double seal = pistonSeal(piston) * gasketSeal(gasket, gasketWear) * (fitted ? fittedSeal(gasket, gasketWear) : 1);
 		double drag = pistonDrag(piston);
+		State asNew = fitted ? fitted(gasket) : NONE;
 		return new State() {
+			@Override
+			public State asNew() {
+				return asNew;
+			}
+
 			@Override
 			public double seal() {
 				return seal;

@@ -90,4 +90,21 @@ public final class PlateFinish {
 		double luminance = 0.2126 * (tint >> 16 & 0xFF) + 0.7152 * (tint >> 8 & 0xFF) + 0.0722 * (tint & 0xFF);
 		return luminance > 110 ? 0x1A1208 : 0xF2E8CF;
 	}
+
+	/** Bare brass, as the dimmed text fades towards it. */
+	static final int BRASS = 0xB8924A;
+	/** How far a stale stamp's figures fade towards the plate they are on. */
+	static final double DIM = 0.55;
+
+	/** The text colour of a stale stamp's figures: faded part way into the face it is on, so it still reads, but dull. */
+	public static int dimmed(int text, CasingPaint face) {
+		int under = face == CasingPaint.NONE ? BRASS : face.tint();
+		int out = 0;
+		for (int shift = 0; shift <= 16; shift += 8) {
+			int a = text >> shift & 0xFF;
+			int b = under >> shift & 0xFF;
+			out |= (int) Math.round(a + (b - a) * DIM) << shift;
+		}
+		return out;
+	}
 }

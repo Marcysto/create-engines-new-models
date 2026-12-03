@@ -164,8 +164,8 @@ Minecraft 1.21.1 · NeoForge 21.1.219 or newer · Create 6.0.10 (build 257 or ne
 - A **Muffler** that quiets the note, the bangs and the pops (and dulls the note) without costing the engine any power, and **Engine Casing**
   that joins into one plate and clads cylinders, pipes, cams, and Create's own shafts and cogwheels to hide the sprawl, in
   plain, riveted, louvred and window styles and any of Create's dye colours. A **Rain Cap** flaps on an exhaust outlet, and
-  a **Maker's Plate** carries an engine's name, its builder and the figures from its last Dynamometer run, in any dye on its
-  face and rim, with glowing text if you like. All of it is
+  a **Maker's Plate** carries an engine's name, its builder, the figures from its last Dynamometer run and a class from D to X,
+  in any dye on its face and rim, with glowing text if you like, and fades when the engine is changed. All of it is
   cosmetic and never changes an engine's rating
 - Exhaust that tells the truth: a thin haze when the mixture is right, black when it is rich, white vapour until the
   block warms, a blue cast when fuel has thinned the oil, and a crack of flame when unburned fuel meets a hot pipe.

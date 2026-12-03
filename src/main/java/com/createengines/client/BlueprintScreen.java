@@ -8,6 +8,8 @@ import java.util.TreeMap;
 import com.createengines.content.blueprint.RecordedBlueprint;
 import com.createengines.content.display.EngineReadout;
 import com.createengines.content.plate.MakerPlateBlockEntity;
+import com.createengines.engine.EngineController;
+import com.createengines.engine.sim.PlateClass;
 import com.createengines.engine.blueprint.Blueprint;
 import com.createengines.engine.blueprint.BlueprintCodec;
 import com.createengines.engine.blueprint.BlueprintException;
@@ -139,6 +141,10 @@ public class BlueprintScreen extends Screen {
 			graphics.fill(left, y, left + WIDTH, y + 1, PAPER_GRID);
 
 		graphics.drawString(font, title, left + 8, top + 8, INK, false);
+		// The plate's class, at the far end of the title line
+		String badge = damaged ? "" : PlateClass.badge(PlateClass.rating(blueprint.figures(), EngineController.speedScale()));
+		if (!badge.isEmpty())
+			graphics.drawString(font, badge, left + WIDTH - 8 - font.width(badge), top + 8, 0xFFFFD27A, false);
 		if (damaged) {
 			graphics.drawString(font, CELang.translate("blueprint.sheet.damaged")
 				.component(), left + 8, top + 28, 0xFFFF9090, false);

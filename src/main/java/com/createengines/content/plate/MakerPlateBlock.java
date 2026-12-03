@@ -3,6 +3,7 @@ package com.createengines.content.plate;
 import org.jetbrains.annotations.Nullable;
 
 import com.createengines.content.dyno.DynoBlockEntity;
+import com.createengines.engine.EngineController;
 import com.createengines.engine.sim.PlateFigures;
 import com.createengines.registry.CEBlockEntities;
 import com.createengines.registry.CELang;
@@ -28,6 +29,8 @@ import net.minecraft.world.level.block.DirectionalBlock;
 import net.minecraft.world.level.block.Mirror;
 import net.minecraft.world.level.block.RenderShape;
 import net.minecraft.world.level.block.Rotation;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.entity.BlockEntityTicker;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
@@ -126,13 +129,29 @@ public class MakerPlateBlock extends DirectionalBlock implements IWrenchable, IB
 				.component(), true);
 			return InteractionResult.CONSUME;
 		}
-		plate.stamp(figures);
+		EngineController engine = engineBehind(level, pos, state);
+		plate.stamp(figures, engine == null ? null : engine.asNewFigures());
 		level.playSound(null, pos, net.minecraft.sounds.SoundEvents.ANVIL_PLACE, net.minecraft.sounds.SoundSource.BLOCKS,
 			0.4f, 1.6f);
 		player.displayClientMessage(CELang.translate("plate.stamped", MakerPlateBlockEntity.compact(figures.peakPower()),
 				figures.powerRpm())
 			.component(), true);
 		return InteractionResult.CONSUME;
+	}
+
+	/** The engine the plate is fixed to, or null. */
+	static @Nullable EngineController engineBehind(Level level, BlockPos pos, BlockState state) {
+		return DynoBlockEntity.engineAt(level, pos.relative(state.getValue(FACING)
+			.getOpposite()));
+	}
+
+	@Override
+	public <T extends BlockEntity> @Nullable BlockEntityTicker<T> getTicker(Level level, BlockState state, BlockEntityType<T> type) {
+		// Only the server checks the stamp; the client is told when it goes stale
+		return level.isClientSide ? null : (tickLevel, tickPos, tickState, be) -> {
+			if (be instanceof MakerPlateBlockEntity plate)
+				plate.serverTick();
+		};
 	}
 
 	@Override

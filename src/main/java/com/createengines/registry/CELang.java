@@ -149,6 +149,8 @@ public final class CELang {
 		raw("goggles.plate.blank", "Not stamped yet: use it with an empty hand against a measured engine");
 		raw("goggles.plate.torque", "Peak torque: %1$s SU per RPM at %2$s RPM");
 		raw("goggles.plate.power", "Peak power: %1$s SU (%3$s hp) at %2$s RPM");
+		raw("goggles.plate.class", "Class %1$s, rated %2$s");
+		raw("goggles.plate.stale", "Stamp out of date: the engine has changed. Stamp it again with an empty hand");
 		raw("plate.no_engine", "The plate is not fixed to an engine");
 		raw("plate.measuring", "The engine's curve is still being measured");
 		raw("plate.no_power", "The engine has no power to stamp");
