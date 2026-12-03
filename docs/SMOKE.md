@@ -306,9 +306,9 @@ earlier long trailer leaving at about a minute whatever its length, so 2.7's and
 quick shots of everything else run a beat and a half each under captions that carry on over several. Its teaser (16.5 s)
 has no card at either end: the 19 s teaser of 2.4 lost a sixth of its viewers in the second its still end card came in, and
 most of its views came from loops. Its vertical cut (46.5 s) opens on a V8 under "In Create, build real engines", then
-nitrous, and ends on an arrow down to the Short's related video. It was recorded on 2026-12-03; what changed after the author
-watched that take (the parts display, the flames by day, spark engines for diesels, the camera's paths and lenses, the 90 s
-cut and the teaser without cards) is not yet recorded.
+nitrous, and ends on an arrow down to the Short's related video. It was recorded on 2026-12-03 and recorded again the same
+day after the author watched that take, with the parts display, the flames by day, spark engines for diesels, the camera's
+paths and lenses, the 90 s cut and the teaser without cards.
 
 ```
 python tools/trailer/record.py              # plays the game, records screen and sound, cuts the videos
