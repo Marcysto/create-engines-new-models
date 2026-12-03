@@ -9,7 +9,7 @@
 # A new part fails the test until it is added here. Add a significant part to a pad in ShowcaseRun (and a shot) and name the shot.
 
 air_intake: inline6_turbo
-alternator: electric_alternator
+alternator: electric_battery
 bank_builder: grow_engine
 battery: electric_battery
 black_box: instruments_governor
@@ -20,15 +20,15 @@ cam_lobe: inline6_pass
 camshaft: inline6_pass
 cast_flywheel: first_rises
 compost_cake: skip - an item, a step on the way to nitre
-compression_brake: later - a shot in the 2.6 trailer, which is composed afresh: a braked engine barking to a stop
-compression_condenser: later - a shot in the 2.7 trailer, which is composed afresh: nitrous made from nitre in a refining column
+compression_brake: compression_brake
+compression_condenser: nitrous_column
 coolant: skip - fluid
 column_section: refinery_column
 condenser: refinery_column
-connecting_rod: skip - inside the cylinder
-exhaust_brake: later - a shot in the 2.6 trailer, which is composed afresh: a rotor stopped by its exhaust valve
-light_connecting_rod: rods_light_heavy
-heavy_connecting_rod: rods_light_heavy
+connecting_rod: new_rods
+exhaust_brake: exhaust_brake
+light_connecting_rod: new_rods
+heavy_connecting_rod: new_rods
 crank_throw: inline6_pass
 crankshaft: first_rises
 cylinder: first_rises
@@ -67,8 +67,8 @@ governor: instruments_governor
 headphones: headphones_on
 heat_exchanger: refinery_column
 heavy_starter: heavy_starter
-ignition_coil: electric_heads
-injector_assist: electric_heads
+ignition_coil: electric_battery
+injector_assist: electric_battery
 intake_manifold: inline6_pass
 intercooler: blown_i6_blower
 jerry_can: service_cans
@@ -80,7 +80,7 @@ methanol: skip - fluid
 nitre: skip - an item, washed out of compost cake
 nitre_solution: skip - fluid
 nitrous_oxide: skip - fluid
-nitrous_vaporiser: later - a shot in the 2.7 trailer, which is composed afresh, once the vaporiser feeds an engine
+nitrous_vaporiser: nitrous_vapour
 muffler: flat6_pipes
 oil_filter: service_sump
 piston: skip - inside the cylinder
@@ -90,11 +90,11 @@ precision_cylinder_head: grow_engine
 precision_injector: grow_engine
 rain_cap: inline6_turbo
 reboiler: refinery_column
-rotor: rotary_orbit
-rotor_housing: rotary_orbit
+rotor: voice_rotary
+rotor_housing: voice_rotary
 soot: skip - an item left by a rich engine
 soot_trap: later - needs a diesel with a trap fitted
-spark_plug: electric_heads
+spark_plug: electric_battery
 starter: inline6_pass
 sugar_mash: skip - fluid
 radiator: radiator_fan_basin
@@ -105,7 +105,7 @@ timing_tool: skip - a tool; every engine in the trailer is timed with it
 transmission: factory_gearbox
 turbocharger: inline6_turbo
 used_oil: skip - fluid
-variable_governor: later - a shot in the 2.6 trailer, which is composed afresh: the speed following a lever
+variable_governor: governor_lever
 variable_supercharger: blown_i6_blower
 variable_turbocharger: tuning_vgt
 cardboard_gasket: wear_parts
@@ -118,11 +118,11 @@ creative_service_kit: new_rings
 apex_seals: wear_parts
 high_compression_piston: new_pistons
 low_compression_piston: new_pistons
-high_compression_rotor: new_pistons
-low_compression_rotor: new_pistons
+high_compression_rotor: new_rotors
+low_compression_rotor: new_rotors
 piston_ring: new_rings
 air_filter: skip - only in packs with Pollution of the Realms, which the trailer is not shot with
-lightweight_rotor: new_pistons
-precision_rotor: new_pistons
+lightweight_rotor: new_rotors
+precision_rotor: new_rotors
 light_crank_throw: crank_throws
 heavy_crank_throw: crank_throws

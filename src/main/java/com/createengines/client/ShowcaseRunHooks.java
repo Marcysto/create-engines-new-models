@@ -24,6 +24,17 @@ final class ShowcaseRunHooks {
 	private ShowcaseRunHooks() {
 	}
 
+	/** Puts every handler here on the game's event bus, and keeps other pads' engines out of the shared engine voice. */
+	static void listen() {
+		var bus = net.neoforged.neoforge.common.NeoForge.EVENT_BUS;
+		bus.addListener(ShowcaseRunHooks::onRenderFrame);
+		bus.addListener(ShowcaseRunHooks::onPlaySound);
+		com.createengines.content.EngineNoteSound.hearOnly(ShowcaseRunCamera::engineInShot);
+		bus.addListener(ShowcaseRunHooks::onRenderGuiLayer);
+		bus.addListener(ShowcaseRunHooks::onFov);
+		bus.addListener(ShowcaseRunHooks::onRenderHand);
+	}
+
 	static boolean onPad(int bay, double x, double z) {
 		BlockPos pad = pad(bay);
 		return x >= pad.getX() + PAD_X0 && x <= pad.getX() + PAD_X1 + 1
@@ -43,12 +54,25 @@ final class ShowcaseRunHooks {
 	}
 
 	/**
-	 * The trailer is filmed with one lens, whatever the player's setting or the flying camera's widening would make it, so the
-	 * framing's sums hold. The hand in the first-person clips keeps its own.
+	 * The trailer is filmed with the shot's own lens (its pose carries it, so a zoom moves with the frame), whatever the player's
+	 * setting or the flying camera's widening would make it, so the framing's sums hold. The hand in the first-person clips keeps
+	 * its own.
 	 */
 	static void onFov(net.neoforged.neoforge.client.event.ViewportEvent.ComputeFov event) {
-		if (event.usedConfiguredFov() && trailerStart >= 0)
-			event.setFOV(ShowcaseRunFraming.FOV);
+		if (!event.usedConfiguredFov() || trailerStart < 0)
+			return;
+		double[] pose = trailerPose;
+		event.setFOV(pose != null && pose.length > 5 ? pose[5] : ShowcaseRunFraming.FOV);
+	}
+
+	/**
+	 * An empty hand is never drawn: the shot read through the goggles is first person with nothing held, and a bare arm in the
+	 * corner of the frame reads as a mistake. A hand holding the shot's item (the Bank Builder, a filter) is the point of its shot.
+	 */
+	static void onRenderHand(net.neoforged.neoforge.client.event.RenderHandEvent event) {
+		if (trailerStart >= 0 && event.getItemStack()
+			.isEmpty())
+			event.setCanceled(true);
 	}
 
 	/** A sound from another pad never starts: the engines of the other courtyards are not heard in this one. */
@@ -64,8 +88,18 @@ final class ShowcaseRunHooks {
 			event.setSound(null);
 		} else if (!inCurrentPad(sound))
 			event.setSound(null);
-		else
+		else {
 			HEARD.add(sound);
+			// Each blow-off heard is written down with where it came from, so a take with too many can be traced to its turbo
+			if (path.contains("blowoff") && !SHOTS.isEmpty())
+				CreateEngines.LOGGER.info("Showcase blow-off heard in {}: at {} {} {}", shotName(), (int) Math.floor(sound.getX()),
+					(int) Math.floor(sound.getY()), (int) Math.floor(sound.getZ()));
+			// And each pop, spit and ping played as a sound of its own (those an engine's note plays are counted by ShowcaseRunEars)
+			else if ((path.contains("backfire") || path.contains("spit") || path.contains("knock") || path.contains("afterfire"))
+				&& !SHOTS.isEmpty())
+				CreateEngines.LOGGER.info("Showcase pop heard in {}: {} at {} {} {}", shotName(), path, (int) Math.floor(sound.getX()),
+					(int) Math.floor(sound.getY()), (int) Math.floor(sound.getZ()));
+		}
 	}
 
 	/** Stops the sounds already playing from a pad the camera has left. */
@@ -138,6 +172,7 @@ final class ShowcaseRunHooks {
 			if (!trailerStill && t >= 0.5) {
 				trailerStill = true;
 				shot(String.format(Locale.ROOT, "trailer_%02d_%s", i + 1, shot.name()));
+				ShowcaseRunEars.check(shot.name(), shot.scene());
 			}
 			return;
 		}

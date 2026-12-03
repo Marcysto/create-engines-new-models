@@ -134,13 +134,7 @@ public final class ShowcaseRun {
 		if (TRAILER && aero())
 			ShowcaseRunAero.listen();
 		if (TRAILER)
-		{
-			NeoForge.EVENT_BUS.addListener(ShowcaseRunHooks::onRenderFrame);
-			NeoForge.EVENT_BUS.addListener(ShowcaseRunHooks::onPlaySound);
-			com.createengines.content.EngineNoteSound.hearOnly(ShowcaseRunCamera::engineInShot);
-			NeoForge.EVENT_BUS.addListener(ShowcaseRunHooks::onRenderGuiLayer);
-			NeoForge.EVENT_BUS.addListener(ShowcaseRunHooks::onFov);
-		}
+			ShowcaseRunHooks.listen();
 		schedule();
 	}
 
@@ -212,7 +206,10 @@ public final class ShowcaseRun {
 				return;
 			}
 			firstEngine(level, pad(0));
-			bank(level, player, pad(1), BankBuilderItem.Layout.INLINE, 6, new Kit(Fuel.DIESEL, 1, false, 0, false, false, false));
+			// The trailer's engines are spark engines, an intercooler on the boosted ones: a diesel's knock and a hot charge's
+			// spits made a take sound rough (docs/SMOKE.md, "Clean sound")
+			bank(level, player, pad(1), BankBuilderItem.Layout.INLINE, 6, new Kit(TRAILER ? Fuel.GASOLINE : Fuel.DIESEL, 1, false, 0,
+				false, TRAILER, false));
 			bank(level, player, pad(2), BankBuilderItem.Layout.VEE, 4, Kit.plain(Fuel.GASOLINE));
 			bank(level, player, pad(3), BankBuilderItem.Layout.FLAT, 3, Kit.plain(Fuel.GASOLINE));
 			rotary(level, pad(4));
@@ -221,7 +218,7 @@ public final class ShowcaseRun {
 				bank(level, player, pad(6), BankBuilderItem.Layout.INLINE, 6,
 					new Kit(Fuel.GASOLINE, 0, false, 1, true, true, false));
 				bank(level, player, pad(7), BankBuilderItem.Layout.INLINE, 4,
-					new Kit(Fuel.DIESEL, 0, false, 0, false, false, true));
+					new Kit(Fuel.GASOLINE, 0, false, 0, false, false, true));
 				// The later pads (a pad that cannot be built is logged, and the others still stand)
 					try {
 						casing(level, pad(CASING_BAY));
@@ -260,6 +257,8 @@ public final class ShowcaseRun {
 				if (TRAILER) {
 					ShowcaseRunSounds.build(level, player);
 					ShowcaseRunWear.build(level, player);
+					ShowcaseRunStopGo.build(level, player);
+					ShowcaseRunNitrous.build(level, player);
 				}
 				if (aero())
 					try {
@@ -298,6 +297,7 @@ public final class ShowcaseRun {
 		STEPS.add(new Step(900, () -> logEngines("running")));
 
 		if (TRAILER) {
+			ShowcaseRunStopGo.schedule();
 			scheduleTrailer();
 			return;
 		}
@@ -446,6 +446,9 @@ public final class ShowcaseRun {
 		SCENES.add(new Scene("wear", ShowcaseRunWear.WEAR_BAY, crank, true, List.of(over)));
 		SCENES.add(new Scene("rods", ShowcaseRunWear.ROD_BAY, crank, true, List.of(over)));
 		SCENES.add(new Scene("wear_parts", ShowcaseRunWear.PARTS_BAY, null, false, List.of(over)));
+		// The 2.7 trailer's pads: 2.6's governor and brakes, and the nitrous V8 with its column and a row of every fluid
+		SCENES.add(new Scene("stop_go", ShowcaseRunStopGo.STOP_GO_BAY, crank, true, List.of(over)));
+		SCENES.add(new Scene("nitrous", ShowcaseRunNitrous.NITROUS_BAY, crank, true, List.of(over)));
 		// An inline six on a moving structure, driving itself on wheels: only with Create Aeronautics (its Offroad wheels) and Sable in
 		// the run. Its views are offsets from the craft, which the camera follows (see pose)
 		if (aero())
@@ -713,6 +716,10 @@ public final class ShowcaseRun {
 			server(server -> teleport(server, pose));
 		if (TRAILER && ticksInWorld % 10 == 0)
 			sweepSounds();
+		if (TRAILER && ticksInWorld % ShowcaseRunTurntable.TURN_TICKS == 0) {
+			int tick = ticksInWorld;
+			server(server -> ShowcaseRunTurntable.turn(server, tick));
+		}
 		for (Step step : STEPS)
 			if (step.tick() == ticksInWorld)
 				step.action()

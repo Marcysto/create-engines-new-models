@@ -10,17 +10,24 @@
 # ai_docs_url            the address of that page (docs/AI.md), under the AI notice in the video descriptions
 # caption <shot>         the line shown over that shot in the full trailer (every shot has one; a `quiet` piece of edit.txt
 #                        does not show its own, the one before stays up)
-# short_shots            the shots of the teaser, in order, three seconds each
-# short_caption <shot>   the few big words over each of those
-# thumbnail              the shot the thumbnail is taken from (the middle of it)
-# vertical_*             only for a version that has a vertical cut (tools/trailer/vertical.txt, which 2.5 has not):
+# short_shots            the shots of the teaser, in order, three seconds each (the last a bar and a half): the title lies over
+#                        the first, and the links and the AI notice come in over the last, which loops straight back to the first
+# short_caption <shot>   the few big words over each of those; the first one's is the line under the title
+# thumbnail              the shot (or thumbnail still) the thumbnail is taken from (the middle of it, or thumbnail_at seconds in)
+# thumbnail_title        the version's own 16:9 layout: lines split by | on a dark band at the right (the first big and gold,
+#                        the rest white), the wordmark under them and thumbnail_badge on a copper plate; thumbnail_zoom, _x and _y push in and place
+#                        the frame. Without it, the older layout (the wordmark at the lower left). Make each version's look
+#                        different: YouTube treats look-alike thumbnails as the same video
+# vertical_*             only for a version that has a vertical cut (tools/trailer/vertical.txt):
 #                        vertical_description (the first line of its description), vertical_thumbnail (the shot its 9:16
 #                        thumbnail is taken from, vertical_thumbnail_at seconds into it; _zoom, _x and _y place the window),
-#                        vertical_title (two big lines split by |), vertical_sub and vertical_badge (small lines)
+#                        vertical_title (two big lines split by |), vertical_sub and vertical_badge (small lines), and
+#                        vertical_pointer (the two lines, split by |, of the end piece's arrow down to the Short's related video:
+#                        set the full trailer as that video when uploading)
 # description            the pitch at the top of the video description (post.py writes run/trailer/description.txt with every full cut)
 # link <name>            a line of the description's Links list: "link GitHub: https://..." (add the Modrinth and CurseForge pages here
 #                        once their addresses are fixed; post.py never guesses them)
-# chapter <shot>         a chapter: the gold line over its captions, a flash and a hit where it starts in the cut, and a chapter of the description starting at that shot (a shot a run lacks is skipped; chapters under ten seconds are folded into the one before)
+# chapter <shot>         a chapter: the gold line over its captions, a punch-in and a hit where it starts in the cut, and a chapter of the description starting at that shot (a shot a run lacks is skipped; chapters under ten seconds are folded into the one before)
 # Keep captions to one line (about 60 characters at 1080p), plain ASCII (the font's own characters), and true: say only what
 # the mod does.
 
@@ -34,67 +41,85 @@ outro_notice: Built with AI: nearly all of this mod, its sounds and models, and 
 ai_docs: How AI is used: docs/AI.md on GitHub (R-unic/create-engines)
 ai_docs_url: https://github.com/R-unic/create-engines/blob/master/docs/AI.md
 
-description: Version 2.5, Open Garage, of real combustion engines for Create: redrawn parts, high and low compression pistons, new rotors and crank throws, piston rings, electricity in FE, easier breathing and engines that each sound like themselves. Everything in this trailer is made in the game with the mod.
+description: Version 2.7, Laughing Gas, of real combustion engines for Create, and everything new since 2.4: nitrous oxide refined from nitre, a Variable Governor and two engine brakes, high and low compression pistons, new rotors and crank throws, piston rings, redrawn parts, electricity in FE and engines that each sound like themselves. Everything in this trailer is made in the game with the mod, filmed with the server setting rpmScale at 3 (every engine's shaft turns three times as fast, with Create's maxRotationSpeed raised to 768).
 
 link GitHub: https://github.com/R-unic/create-engines
 link Report a bug: https://github.com/R-unic/create-engines/issues
 link Discord: https://discord.gg/QYVpy2dqGE
 
-chapter title_sequence: After dark
-chapter antilag_flames: After dark
-chapter electric_heads: A new look
+chapter title_sequence: Laughing Gas
+chapter governor_lever: Stop and Go
 chapter new_pistons: New parts
-chapter voice_flat6: New voices
-chapter grow_engine: Everything else
-chapter finale_door: Open Garage
+chapter flames_day: A new look
+chapter voice_v8: New voices
+chapter grow_engine: Still here
+chapter antilag_flames: After dark
 
-caption title_sequence: Update 2.5: Open Garage
-caption antilag_flames: Anti-lag now spits flame from the exhaust too.
-caption night_rev: Revving is heard as pitch.
-caption electric_heads: Heads, coils and injector assists are redrawn.
-caption inline6_turbo: So are the intake and exhaust parts,
-caption flat6_pipes: mufflers, throttles and openings included.
-caption blown_i6_blower: Intercoolers too,
-caption tuning_maf: and the airflow sensor.
-caption rotary_orbit: The rotor housing has a new shape.
-caption heavy_starter: Both starters are simpler.
-caption service_sump: The oil pan is simpler, and can be turned.
-caption electric_battery: Batteries are cleaner,
-caption electric_alternator: and so is the alternator.
-caption first_rises: The cast flywheel is now an even octagon.
-caption new_pistons: High and low compression pistons, and four new rotors.
+caption title_sequence: Update 2.7: Laughing Gas. Everything new since 2.4.
+caption nitrous_vapour: Nitrous oxide for a strong burst. Refine it from nitre.
+caption nitrous_frost: The liquid frosts the tank and pipes that hold it.
+caption nitrous_column: Refine it from nitre, with a Compression Condenser.
+caption governor_lever: A Variable Governor: redstone sets the speed.
+caption compression_brake: A Compression Brake slows an engine with a hard bark.
+caption exhaust_brake: Rotaries stop on an Exhaust Brake. V banks stand diagonal.
+caption vee_front: V banks stand diagonal; one opening feeds four heads.
+caption new_pistons: High and low compression pistons and rotors,
+caption new_rotors: four new rotors: high and low compression, light, precision.
+caption new_rods: light and heavy connecting rods, and piston rings.
 caption new_rings: Piston rings, and a Service Kit for creative.
 caption crank_throws: Light crank throws rev sooner. Heavy ones suit long lines.
-caption fe_goggles: Batteries read in FE, and cables can charge them.
-caption breathing: One opening now feeds four heads well.
-caption voice_flat6: Engines sound less alike: a flat six,
-caption voice_v8: a crossplane V8,
-caption voice_rotary: and a rotary.
-caption wear_gasket_blown: Failures sound like machinery now.
-caption grow_engine: And everything from before is still here.
+caption flames_day: Redrawn: exhaust flames, coils, injector assists, batteries,
+caption electric_battery: batteries and the alternator, which make FE.
+caption inline6_turbo: intakes, exhausts, mufflers, throttles, intercoolers, the MAF,
+caption flat6_pipes: mufflers, throttles and openings,
+caption blown_i6_blower: intercoolers,
+caption tuning_maf: and the airflow sensor.
+caption heavy_starter: starters that crank like a car, oil pans, six-sided flywheels.
+caption service_sump: The oil pan is simpler, and can be turned.
+caption first_rises: and the cast flywheel, which now has six sides.
+caption voice_v8: Every engine sounds like itself, and failures like machinery.
+caption voice_rotary: a rotary in its new housing,
+caption wear_gasket_blown: and a gasket letting go.
+caption grow_engine: Still here: lay whole engines with the Bank Builder,
+caption inline6_pass: Inline, flat, V and rotary engines.
 caption instruments_dyno: The dynamometer shows what it actually makes.
 caption instruments_governor: The governor keeps it at the speed you pick.
-caption inline6_pass: Inline, flat, V and rotary engines.
 caption tuning_vgt: Variable-geometry turbos have moving vanes.
-caption rods_light_heavy: Light rods rev up quicker, heavy rods run smoother.
-caption headphones_on: There are noise-cancelling headphones.
+caption headphones_on: noise-cancelling headphones, casing styles, radiators, wear,
 caption casing_styles: Shafts and cogs have four casing styles.
-caption service_cans: Cans can be filled, belted over and emptied.
 caption radiator_fan_basin: Radiators keep it cool.
 caption wear_parts: With wear on, parts wear out.
-caption gasket_saw: Rubber gaskets are cut from belts.
+caption gasket_saw: gaskets cut from belts, jerry cans, a 13-gear gearbox,
 caption gasket_line: Press copper onto one for a Copper Gasket.
+caption service_cans: Cans can be filled, belted over and emptied.
 caption factory_flywheel: A dual-mass flywheel smooths things out.
 caption factory_gearbox: The gearbox has thirteen gears.
-caption refinery_column: You can refine your own fuel.
+caption refinery_column: and fuel you refine yourself.
 caption refinery_flare: The column makes four fuels.
-caption rover_departs: With Create Aeronautics you can drive it around.
-caption finale_door: Open the garage and build something.
+caption antilag_flames: Off the throttle, anti-lag burns fuel to keep the turbos spinning.
+caption finale_night: Now build one of your own.
 
-short_shots: antilag_flames new_pistons inline6_turbo voice_rotary
-short_caption antilag_flames: More flame
-short_caption new_pistons: New pistons
-short_caption inline6_turbo: A new look
-short_caption voice_rotary: New voices
+short_shots: nitrous_vapour governor_lever compression_brake new_pistons antilag_flames
+short_caption nitrous_vapour: Real combustion engines, now with nitrous
+short_caption governor_lever: Redstone / sets the speed
+short_caption compression_brake: Brake it / with compression
+short_caption new_pistons: High and low / compression pistons
+short_caption antilag_flames: Anti-lag / flames
 
-thumbnail: antilag_flames
+thumbnail: thumb_nitrous
+thumbnail_title: NITROUS|FOR ENGINES
+thumbnail_badge: Update 2.7
+thumbnail_zoom: 1.4
+thumbnail_x: 0.88
+thumbnail_y: 0.3
+
+vertical_description: Real combustion engines for Create: build engines from one cylinder to a V16, boost them with nitrous, tune them part by part, refine your own fuel. Filmed with the server setting rpmScale at 3.
+vertical_thumbnail: thumb_tank
+vertical_thumbnail_at: 1.5
+vertical_thumbnail_zoom: 1.1
+vertical_thumbnail_x: 0.5
+vertical_thumbnail_y: 0.3
+vertical_title: NITROUS|FOR ENGINES
+vertical_sub: in Create
+vertical_badge: Update 2.7
+vertical_pointer: Watch the|full trailer

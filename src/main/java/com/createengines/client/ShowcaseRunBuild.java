@@ -57,15 +57,7 @@ final class ShowcaseRunBuild {
 		BlockState polished = Blocks.POLISHED_DEEPSLATE.defaultBlockState();
 		BlockState dark = Blocks.POLISHED_BLACKSTONE.defaultBlockState();
 		BlockState line = Blocks.WAXED_CUT_COPPER.defaultBlockState();
-		BlockState base = Blocks.POLISHED_DEEPSLATE.defaultBlockState();
 		BlockState bricks = Blocks.STONE_BRICKS.defaultBlockState();
-		BlockState mossy = Blocks.MOSSY_STONE_BRICKS.defaultBlockState();
-		BlockState cracked = Blocks.CRACKED_STONE_BRICKS.defaultBlockState();
-		BlockState band = Blocks.DEEPSLATE_BRICKS.defaultBlockState();
-		BlockState cap = Blocks.STONE_BRICK_SLAB.defaultBlockState();
-		BlockState pillar = Blocks.STRIPPED_DARK_OAK_LOG.defaultBlockState();
-		BlockState copper = Blocks.WAXED_CUT_COPPER.defaultBlockState();
-		BlockState lantern = Blocks.LANTERN.defaultBlockState();
 		for (int x = PAD_X0; x <= PAD_X1; x++)
 			for (int z = PAD_Z0; z <= PAD_Z1; z++) {
 				boolean border = x == PAD_X0 || x == PAD_X1 || z == PAD_Z0 || z == PAD_Z1;
@@ -78,15 +70,38 @@ final class ShowcaseRunBuild {
 					continue;
 				boolean post = ((x - PAD_X0) % 6 == 0 && (z == PAD_Z0 || z == PAD_Z1))
 					|| ((z - PAD_Z0) % 6 == 0 && (x == PAD_X0 || x == PAD_X1));
-				for (int y = 0; y < WALL; y++) {
-					int hash = Math.floorMod(x * 7 + z * 13 + y * 5, 17);
-					// A plinth of slate, weathered brick above it, a darker band under the cap, a copper capital on each pillar
-					BlockState wall = y < 2 ? base : y == WALL - 2 ? band : hash == 0 ? mossy : hash == 1 ? cracked : bricks;
-					BlockState here = post ? (y == WALL - 1 ? copper : pillar) : wall;
-					level.setBlock(corner.offset(x, y, z), here, Block.UPDATE_CLIENTS);
-				}
-				level.setBlock(corner.offset(x, WALL, z), post ? lantern : cap, Block.UPDATE_CLIENTS);
+				wallColumn(level, corner, x, z, post);
 			}
+	}
+
+	/**
+	 * A wall across a pad from its north wall to its south one at {@code x} blocks from the corner, in the courtyard's own
+	 * brick and pillars: two rooms on one pad, so neither's subject stands in the other's shots.
+	 */
+	static void crossWall(ServerLevel level, BlockPos corner, int x) {
+		for (int z = PAD_Z0 + 1; z < PAD_Z1; z++)
+			wallColumn(level, corner, x, z, (z - PAD_Z0) % 6 == 0);
+	}
+
+	/** One column of a courtyard wall: a plinth of slate, weathered brick, a darker band and a cap, or a pillar with a lantern. */
+	private static void wallColumn(ServerLevel level, BlockPos corner, int x, int z, boolean post) {
+		BlockState base = Blocks.POLISHED_DEEPSLATE.defaultBlockState();
+		BlockState bricks = Blocks.STONE_BRICKS.defaultBlockState();
+		BlockState mossy = Blocks.MOSSY_STONE_BRICKS.defaultBlockState();
+		BlockState cracked = Blocks.CRACKED_STONE_BRICKS.defaultBlockState();
+		BlockState band = Blocks.DEEPSLATE_BRICKS.defaultBlockState();
+		BlockState cap = Blocks.STONE_BRICK_SLAB.defaultBlockState();
+		BlockState pillar = Blocks.STRIPPED_DARK_OAK_LOG.defaultBlockState();
+		BlockState copper = Blocks.WAXED_CUT_COPPER.defaultBlockState();
+		BlockState lantern = Blocks.LANTERN.defaultBlockState();
+		for (int y = 0; y < WALL; y++) {
+			int hash = Math.floorMod(x * 7 + z * 13 + y * 5, 17);
+			// A plinth of slate, weathered brick above it, a darker band under the cap, a copper capital on each pillar
+			BlockState wall = y < 2 ? base : y == WALL - 2 ? band : hash == 0 ? mossy : hash == 1 ? cracked : bricks;
+			BlockState here = post ? (y == WALL - 1 ? copper : pillar) : wall;
+			level.setBlock(corner.offset(x, y, z), here, Block.UPDATE_CLIENTS);
+		}
+		level.setBlock(corner.offset(x, WALL, z), post ? lantern : cap, Block.UPDATE_CLIENTS);
 	}
 
 	/** A Creative Motor at {@code pos} turning at {@code rpm}. */
@@ -105,11 +120,15 @@ final class ShowcaseRunBuild {
 				level.setBlock(at.offset(x, 0, z), stone, Block.UPDATE_CLIENTS);
 	}
 
-	/** The crude single-cylinder diesel with a flywheel on its free end. */
+	/** The crude single-cylinder engine with a flywheel on its free end: a diesel, or in the trailer a spark engine. */
 	static void firstEngine(ServerLevel level, BlockPos at) {
-		TestEngine.build(level, at, false);
+		// In the trailer a spark single with its battery, which is heard as a clean thump rather than a diesel's knock
+		if (ShowcaseRun.TRAILER)
+			TestEngine.buildSpark(level, at, true);
+		else
+			TestEngine.build(level, at, false);
 		set(level, at, 0, 2, 2, axisX(CEBlocks.CAST_FLYWHEEL.getDefaultState()));
-		register(at.offset(TestEngine.HEAD), Fuel.DIESEL);
+		register(at.offset(TestEngine.HEAD), ShowcaseRun.TRAILER ? Fuel.GASOLINE : Fuel.DIESEL);
 	}
 
 	/** A twin-rotor engine on gasoline. */
@@ -406,6 +425,7 @@ final class ShowcaseRunBuild {
 			serviceStock(level);
 			refineryStock(level);
 			ShowcaseRunFeatures.stock(level);
+			ShowcaseRunNitrous.stock(level);
 			// (the refinery and the service bay are fed by their own pumps and funnels: see refinery() and serviceStock())
 		});
 	}

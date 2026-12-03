@@ -56,13 +56,16 @@ class Layout:
 
 
 LAYOUTS = {
-    "wide": Layout(size=(1920, 1080), icon=120, icon_y=95, create=520, create_y=225, mark=1040, mark_y=372, rule_y=752, sub=5,
-                   sub_y=787, links=4, links_y=845, ver=3, ver_y=900, lone=65, notice=3, notice_y=955, docs=3,
+    # The wide cards keep everything inside the letterbox's bars (CARD_MARGIN clear of them), and rendering stops if they would not
+    "wide": Layout(size=(1920, 1080), icon=104, icon_y=126, create=460, create_y=240, mark=900, mark_y=352, rule_y=668, sub=5,
+                   sub_y=692, links=4, links_y=758, ver=3, ver_y=810, lone=50, notice=3, notice_y=862, docs=3,
                    caption=4, kicker=3, caption_x=110, caption_gap=28, letterbox=LETTERBOX, big=9, big_gap=56),
     # The tall cut keeps every word above SAFE_BOTTOM, and its end piece's smallest words are four screen pixels to a font pixel:
     # smaller ones were too hard to read on a phone
-    "tall": Layout(size=(1080, 1920), icon=130, icon_y=140, create=540, create_y=280, mark=780, mark_y=432, rule_y=735, sub=6,
-                   sub_y=768, links=5, links_y=845, ver=4, ver_y=918, lone=0, notice=4, notice_y=1040, docs=4,
+    # Its end card has no links line (the pointer to the related video, pointer(), stands in its place, under the card and above
+    # SAFE_BOTTOM), so the version line and the notice sit where the links were
+    "tall": Layout(size=(1080, 1920), icon=120, icon_y=96, create=520, create_y=226, mark=760, mark_y=372, rule_y=668, sub=6,
+                   sub_y=698, links=5, links_y=770, ver=4, ver_y=776, lone=0, notice=4, notice_y=884, docs=4,
                    caption=3, kicker=2, caption_x=70, caption_gap=330, letterbox=0, big=8, big_gap=560),
 }
 # Shorts and TikTok draw the description, the sound's name and their buttons over the bottom of the video: no word of the tall
@@ -72,6 +75,7 @@ SAFE_BOTTOM = 1380
 BIG_SETUP, BIG_KEY = 10, 17
 GOLD_TOP, GOLD_BOTTOM = (255, 232, 96), (255, 146, 20)  # the gold line's shading, top to bottom
 TALL_MARGIN = 130  # the margins the tall cut's big words keep clear of the app's buttons down the right edge
+CARD_MARGIN = 16  # pixels a wide card's words and art keep clear of the letterbox's bars
 
 
 # ---------------------------------------------------------------------------------------------------------------- pieces of art
@@ -166,7 +170,7 @@ def card_image(line, layout, path, footer=None, notice=None, links=None, docs=No
     saying where to read how AI is used. On the dark card, or with `overlay` on clear glass with a shade (`shade` of 255), to
     lie over footage."""
     lay = LAYOUTS[layout]
-    image = Image.new("RGBA", lay.size, (0, 0, 0, shade) if overlay else BACKGROUND)
+    image = Image.new("RGBA", lay.size, (0, 0, 0, 0))  # what is drawn, laid on its background at the end
     dy = 0 if footer or notice else lay.lone  # a title card has no lines at the foot, so it sits lower
     centred(image, wordmark(lay.mark), lay.mark_y + dy)
     create_lettering.place(image, lay.create, lay.create_y + dy)
@@ -194,7 +198,14 @@ def card_image(line, layout, path, footer=None, notice=None, links=None, docs=No
             y = _centred_rows(image, wrapped(docs, lay.docs, limit), lay.docs, GOLD, y + lay.docs * 4)
         if layout == "tall" and y > SAFE_BOTTOM:
             sys.exit(f"the end card's words reach y {y}, below {SAFE_BOTTOM} where the app draws its description")
-    (image if overlay else image.convert("RGB")).save(path)
+    if lay.letterbox:
+        rows = np.nonzero(np.array(image.getchannel("A")).max(axis=1))[0]
+        top, bottom = lay.letterbox + CARD_MARGIN, lay.size[1] - lay.letterbox - CARD_MARGIN
+        if len(rows) and (rows[0] < top or rows[-1] >= bottom):
+            sys.exit(f"the card reaches rows {rows[0]} to {rows[-1]}, past the letterbox's bars (it must keep to {top}..{bottom})")
+    back = Image.new("RGBA", lay.size, (0, 0, 0, shade) if overlay else BACKGROUND)
+    back.alpha_composite(image)
+    (back if overlay else back.convert("RGB")).save(path)
 
 
 def lower_third(kicker, text, layout, path):
@@ -252,3 +263,38 @@ def big_words(text, layout, path):
     image, _ = soft_shadow(block, reach=14, strength=120)
     image.save(path)
     return image.height
+
+
+def pointer(text, path):
+    """The tall cut's pointer to the related video, which Shorts shows as a link just under the video's words: `text` as two
+    lines split by `|`, a small white one and a big gold one, with a fat arrow beside them pointing down at the link. Returns the
+    picture's size."""
+    setup, _, key = text.partition("|")
+    rows = [outlined(setup.strip().upper(), 5, WHITE, INK, 4, 4)] if setup.strip() else []
+    rows.append(shaded(outlined(key.strip().upper(), 9, GOLD, INK, 6, 6), GOLD, GOLD_TOP, GOLD_BOTTOM))
+    words_height = sum(r.height for r in rows) + 6 * (len(rows) - 1)
+    # The arrow: a shaft and a head, drawn as a mask and outlined and dropped like the words
+    width, height, reach = 84, max(words_height, 150), 6
+    mask = Image.new("L", (width + 3 * reach, height + 3 * reach), 0)
+    draw = ImageDraw.Draw(mask)
+    shaft = 26
+    draw.rectangle((reach + (width - shaft) // 2, reach, reach + (width + shaft) // 2, reach + height - 52), fill=255)
+    draw.polygon([(reach, reach + height - 60), (reach + width, reach + height - 60), (reach + width // 2, reach + height - 1)],
+                 fill=255)
+    grown = mask.filter(ImageFilter.MaxFilter(2 * reach + 1))
+    arrow = Image.new("RGBA", mask.size, (0, 0, 0, 0))
+    arrow.paste(Image.new("RGBA", mask.size, (0, 0, 0, 255)), (reach, reach), grown)
+    arrow.paste(Image.new("RGBA", mask.size, INK), (0, 0), grown)
+    arrow.paste(Image.new("RGBA", mask.size, (*WHITE, 255)), (0, 0), mask)
+    arrow = shaded(arrow, WHITE, GOLD_TOP, GOLD_BOTTOM)
+    gap = 18
+    block = Image.new("RGBA", (arrow.width + gap + max(r.width for r in rows), max(arrow.height, words_height)), (0, 0, 0, 0))
+    block.alpha_composite(arrow, (0, 0))
+    y = block.height - words_height
+    for row in rows:
+        block.alpha_composite(row, (arrow.width + gap, y))
+        y += row.height + 6
+    image, _ = soft_shadow(block, reach=12, strength=120)
+    image.save(path)
+    return image.size
+

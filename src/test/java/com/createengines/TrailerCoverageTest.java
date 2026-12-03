@@ -39,6 +39,13 @@ class TrailerCoverageTest {
 
 	private static final Pattern PART_KEY = Pattern.compile("\"(?:block|item)\\.create_engines\\.([a-z0-9_]+)\"");
 	private static final Pattern SHOT = Pattern.compile("new Shot\\(\"([a-z0-9_]+)\"");
+	/** A thumbnail still: filmed after the last shot for a thumbnail only, never in a cut, so it needs no caption or edit line. */
+	private static final Pattern STILL = Pattern.compile("still\\(\"([a-z0-9_]+)\"");
+	/**
+	 * A shot of the vertical cut's own, framed for its tall window: in vertical.txt and in no other edit, so it needs no
+	 * caption or edit.txt line.
+	 */
+	private static final Pattern TALL = Pattern.compile("tall\\(shots, \"([a-z0-9_]+)\"");
 	private static final Pattern STATUS = Pattern.compile("(skip|later) - \\S.*");
 
 	private static Set<String> registeredParts() throws IOException {
@@ -76,6 +83,7 @@ class TrailerCoverageTest {
 	void everyPieceFitsInsideTheShotItIsCutFrom() throws IOException {
 		Map<String, Double> seconds = shotSeconds();
 		assertEquals(shots(), seconds.keySet(), "The length of every shot must be readable from the shot list");
+		seconds.putAll(tallShots());
 		List<String> over = new ArrayList<>();
 		for (Path edit : Files.exists(VERTICAL) ? List.of(EDIT, VERTICAL) : List.of(EDIT))
 			for (String line : Files.readAllLines(edit, StandardCharsets.UTF_8)) {
@@ -202,6 +210,25 @@ class TrailerCoverageTest {
 		assertTrue(offBeat.isEmpty(), "Pieces of edit.txt that are not a whole number of half bars (1.5 s): " + offBeat);
 	}
 
+	/**
+	 * The longest the full cut may run, title shot and end piece included (docs/SMOKE.md, "Length budget"): viewers of every
+	 * earlier long trailer left at about a minute, whatever its length.
+	 */
+	static final double FULL_CUT_LIMIT = 90;
+
+	/** The full cut keeps to its length budget: new shots are made room for by trimming, not by letting it grow. */
+	@Test
+	void theFullCutKeepsToItsLengthBudget() throws IOException {
+		double total = 0;
+		for (String line : Files.readAllLines(EDIT, StandardCharsets.UTF_8)) {
+			String text = line.split("#", 2)[0].trim();
+			if (!text.isEmpty())
+				total += Double.parseDouble(text.split("\\s+")[1]);
+		}
+		assertTrue(total > 0 && total <= FULL_CUT_LIMIT, "The full cut runs " + total + " s, past the " + FULL_CUT_LIMIT
+			+ " s it must stay within");
+	}
+
 	/** The captions.txt lines that are one `key: value` each. */
 	private static Map<String, String> words() throws IOException {
 		Map<String, String> out = new TreeMap<>();
@@ -236,6 +263,7 @@ class TrailerCoverageTest {
 	void theVerticalCutNamesRealShotsAndKeepsTheBeat() throws IOException {
 		assumeTrue(Files.exists(VERTICAL), "this version has no vertical cut");
 		Set<String> shots = shots();
+		shots.addAll(tallShots().keySet());
 		List<String> pieces = new ArrayList<>();
 		for (String line : Files.readAllLines(VERTICAL, StandardCharsets.UTF_8)) {
 			String text = line.split("#", 2)[0].trim();
@@ -265,9 +293,65 @@ class TrailerCoverageTest {
 		assertTrue(total <= 90, "The vertical cut runs " + total + " s, past the 90 s it must stay within");
 	}
 
+	/** The vertical cut's own shots (see {@link #TALL}), with how long each is filmed for. */
+	private static Map<String, Double> tallShots() throws IOException {
+		Map<String, Double> out = new TreeMap<>();
+		Matcher m = Pattern.compile("tall\\(shots, \"([a-z0-9_]+)\"(.*?)\\);", Pattern.DOTALL)
+			.matcher(Files.readString(SHOWCASE, StandardCharsets.UTF_8));
+		while (m.find()) {
+			String[] values = m.group(2)
+				.split(",");
+			out.put(m.group(1), Double.parseDouble(values[values.length - 2].trim()));
+		}
+		Matcher names = TALL.matcher(Files.readString(SHOWCASE, StandardCharsets.UTF_8));
+		while (names.find())
+			assertTrue(out.containsKey(names.group(1)), "The length of the vertical cut's shot " + names.group(1) + " is not readable");
+		return out;
+	}
+
+	/** Every shot filmed for the vertical cut alone is in it, and in no other edit; none has the name of a shot of the full cut. */
+	@Test
+	void theVerticalCutUsesEveryShotFilmedForItAndNoOtherEditDoes() throws IOException {
+		Set<String> tall = tallShots().keySet();
+		if (tall.isEmpty())
+			return;
+		assertTrue(Files.exists(VERTICAL), "Shots are filmed for a vertical cut, but there is no tools/trailer/vertical.txt: " + tall);
+		Set<String> inVertical = new TreeSet<>();
+		for (String line : Files.readAllLines(VERTICAL, StandardCharsets.UTF_8)) {
+			String text = line.split("#", 2)[0].split("\\|", 2)[0].trim();
+			if (!text.isEmpty())
+				inVertical.add(text.split("\\s+")[0]);
+		}
+		Set<String> unused = new TreeSet<>(tall);
+		unused.removeAll(inVertical);
+		assertTrue(unused.isEmpty(), "Shots filmed for the vertical cut that it never uses: " + unused);
+		Set<String> inEdit = new TreeSet<>();
+		for (String line : Files.readAllLines(EDIT, StandardCharsets.UTF_8)) {
+			String text = line.split("#", 2)[0].trim();
+			if (!text.isEmpty())
+				inEdit.add(text.split("\\s+")[0]);
+		}
+		inEdit.retainAll(tall);
+		assertTrue(inEdit.isEmpty(), "edit.txt uses shots framed for the vertical cut's tall window: " + inEdit);
+		Set<String> both = new TreeSet<>(tall);
+		both.retainAll(shots());
+		assertTrue(both.isEmpty(), "A vertical cut's shot has the name of a shot of the full cut: " + both);
+	}
+
+	/** The thumbnail stills of the shot list (see {@link #STILL}). */
+	private static Set<String> stills() throws IOException {
+		Set<String> out = new TreeSet<>();
+		Matcher m = STILL.matcher(Files.readString(SHOWCASE, StandardCharsets.UTF_8));
+		while (m.find())
+			out.add(m.group(1));
+		return out;
+	}
+
 	@Test
 	void theTeaserAndTheThumbnailNameRealShotsAndTheTeaserHasItsWords() throws IOException {
 		Set<String> shots = shots();
+		Set<String> framable = new TreeSet<>(shots);
+		framable.addAll(stills());
 		Set<String> teaser = new TreeSet<>();
 		Set<String> teaserWords = new TreeSet<>();
 		String thumbnail = null;
@@ -290,9 +374,9 @@ class TrailerCoverageTest {
 		assertTrue(!teaser.isEmpty(), "tools/trailer/captions.txt has no short_shots: line");
 		assertTrue(shots.containsAll(teaser), "short_shots names a shot that does not exist: " + teaser + " of " + shots);
 		assertEquals(teaser, teaserWords, "Every short shot needs a short_caption, and no short_caption may be left over");
-		assertTrue(thumbnail != null && shots.contains(thumbnail), "thumbnail: must name a shot: " + thumbnail);
+		assertTrue(thumbnail != null && framable.contains(thumbnail), "thumbnail: must name a shot or a still: " + thumbnail);
 		if (Files.exists(VERTICAL))
-			assertTrue(verticalThumbnail != null && shots.contains(verticalThumbnail),
-				"vertical_thumbnail: must name a shot: " + verticalThumbnail);
+			assertTrue(verticalThumbnail != null && framable.contains(verticalThumbnail),
+				"vertical_thumbnail: must name a shot or a still: " + verticalThumbnail);
 	}
 }

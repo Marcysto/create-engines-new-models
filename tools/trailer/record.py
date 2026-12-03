@@ -149,6 +149,12 @@ TRAILER_CONFIG = {
 # chance (ShowcaseRunWear): each failure is set on its shot's cue.
 TRAILER_FEATURES = {"wearMode": "true"}
 
+# Every engine's shaft turns three times as fast (the mod's own server setting, power.rpmScale), which the author finds sounds much
+# better on film; Create's speed limit is raised to match, or the scale would do nothing. The video descriptions say so
+# (captions.txt, `description` and `vertical_description`).
+TRAILER_POWER = {"rpmScale": 3.0}
+TRAILER_CREATE = {"maxRotationSpeed": 768}
+
 
 def trailer_config(run_dir):
     """Writes TRAILER_CONFIG and TRAILER_FEATURES into the private game folder's config for the mod (creating the file if the
@@ -156,7 +162,7 @@ def trailer_config(run_dir):
     path = PRIVATE / run_dir / "config" / "create_engines-v2-server.toml"
     path.parent.mkdir(parents=True, exist_ok=True)
     text = path.read_text(encoding="utf-8") if path.is_file() else ""
-    for section, values in (("crankshaft", TRAILER_CONFIG), ("wear", TRAILER_FEATURES)):
+    for section, values in (("crankshaft", TRAILER_CONFIG), ("wear", TRAILER_FEATURES), ("power", TRAILER_POWER)):
         header = f"[{section}]"
         if header not in text:
             text += header + chr(10)
@@ -166,6 +172,20 @@ def trailer_config(run_dir):
                 text = re.sub(rf"^\s*{key}\s*=.*$", line, text, flags=re.M)
             else:
                 text = text.replace(header, header + chr(10) + line, 1)
+    path.write_text(text, encoding="utf-8")
+    create_speed_limit(run_dir)
+
+
+def create_speed_limit(run_dir):
+    """Raises Create's maxRotationSpeed in the private game folder (TRAILER_CREATE), so rpmScale can take effect. Create writes
+    its server file on the first run; before that there is nothing to change, and the game logs that the scale is held at 1."""
+    path = PRIVATE / run_dir / "config" / "create-server.toml"
+    if not path.is_file():
+        print("no create-server.toml yet: rpmScale takes effect from the next run")
+        return
+    text = path.read_text(encoding="utf-8")
+    for key, value in TRAILER_CREATE.items():
+        text = re.sub(rf"^(\s*){key}\s*=.*$", rf"\g<1>{key} = {value}", text, flags=re.M)
     path.write_text(text, encoding="utf-8")
 
 

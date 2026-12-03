@@ -1,5 +1,5 @@
 """Cuts the trailer from the recordings: the shots in the order and at the lengths of edit.txt, graded and letterboxed, a
-caption under each with its chapter's name over it, a flash and a hit where a chapter starts, the title over the title shot,
+caption under each with its chapter's name over it, a punch-in and a hit where a chapter starts, the title over the title shot,
 the calls to action over the last shot, and the game's sound mixed with the music, which drops when an engine is the point of a shot.
 
     python tools/trailer/post.py --raw RAW.mp4 --shots trailer_shots.json --offset SECONDS --out trailer.mp4
@@ -11,10 +11,11 @@ the same for the recording of the game's sound, GAME.wav). The words are in tool
 tools/trailer/edit.txt. The music is, in order: --music, the first file in tools/trailer/music/, or a backing track that
 tools/trailer/music.py makes; the hits come from sfx.py.
 
---cut full is the whole trailer. teaser is a title card, four three-second shots (the `short_shots` of captions.txt) with a
-few big words each, and an end card. vertical is the 9:16 cut for Shorts, with its own edit (tools/trailer/vertical.txt): no
-title card, words from the first frame, and an end piece over footage with the title, the links, the AI notice and where to
-read how AI is used (docs/AI.md); it loops. Every piece of an edit lasts a whole number of half bars of the music (80 beats a
+--cut full is the whole trailer. teaser is the `short_shots` of captions.txt, three seconds each, with no card and no fade, so
+it loops: the title over the first from its first frame, a few big words over each after it, and the links and the AI
+notice over the last. vertical is the 9:16 cut for Shorts, with its own edit (tools/trailer/vertical.txt): no
+title card, words from the first frame, and an end piece over footage with the title, the AI notice, where to read how AI is
+used (docs/AI.md) and an arrow down to the Short's related video; it loops. Every piece of an edit lasts a whole number of half bars of the music (80 beats a
 minute), so the cuts fall on the beat. A .srt of the captions is written beside the video; the full cut also writes the video
 description, and the vertical cut the Shorts description.
 
@@ -22,7 +23,7 @@ Every piece of the cut is rendered on its own, the pieces are joined, and the so
 plan.py (what goes in), cards.py (what is drawn), render.py (each piece), soundtrack.py (the sound), export.py (.srt,
 descriptions, thumbnails).
 
-Needs ffmpeg (winget install Gyan.FFmpeg), Pillow and numpy.
+Needs ffmpeg (winget install Gyan.FFmpeg), Pillow, numpy and scipy (for the music).
 """
 import argparse
 import shutil
@@ -32,7 +33,7 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 import export
-from cards import card_image
+from cards import card_image, pointer
 from media import ffmpeg_command, find_ffmpeg
 from plan import (TITLE_SHOT, Take, captions_of, load_shots, place, plan_full, plan_short, plan_vertical, read_captions,
                   read_edit, versions)
@@ -68,14 +69,19 @@ def make_cards(cut, layout, words, work):
     subtitle = words.get("subtitle", "")
     closing = dict(footer=versions(), links=words.get("outro_links"))
     if cut == "teaser":
-        draw("open", subtitle)
-        draw("close", words.get("outro_sub", ""), notice=words.get("outro_notice"), **closing)
-        return paths
-    if cut == "full":
+        # The title over the first shot, its short_caption the line under it
+        first = words["short_shots"].split()[0]
+        draw("title", words["short_captions"].get(first, subtitle), overlay=True)
+        ending = dict(shade=165)
+    elif cut == "full":
         draw("title", words["captions"].get(TITLE_SHOT, subtitle), overlay=True)
         ending = dict(shade=165)
     else:
+        # A Short points at its related video (the full trailer) instead of at a description few open
         ending = dict(shade=185, docs=words["ai_docs"])
+        closing["links"] = None
+        paths["pointer"] = work / "pointer.png"
+        pointer(words["vertical_pointer"], paths["pointer"])
     draw("end", words.get("outro_sub", ""), notice=words["outro_notice"], overlay=True, **closing, **ending)
     return paths
 

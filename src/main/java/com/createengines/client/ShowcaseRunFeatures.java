@@ -47,12 +47,12 @@ import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 
 /**
  * More of the trailer's pads and what happens on them (see {@link ShowcaseRun}, which holds the shot list): the engine that
- * carries the radiators, the variable turbocharger and MAF sensor, the 2.5 pistons, rotors and rings on depots, its crank
- * throws on a bare line, the Copper
+ * carries the radiators, the variable turbocharger and MAF sensor, the parts pad (built by {@link ShowcaseRunTurntable}), the
+ * crank throws on a bare line, the Copper
  * Gasket line, and the engine of the night shots. The engines, machines, particles and sounds are the mod's and Create's
- * own. What is staged: as the night shots begin the harness warms that engine once and gives it the mod's own crank
- * inertia back (see {@link ShowcaseRunStaging#light}). Everything else, the rev and the anti-lag included, is the
- * simulation's.
+ * own. What is staged: as the first of that engine's shots begins (the flames by day) the harness warms it and gives it the
+ * mod's own crank inertia back (see {@link ShowcaseRunStaging#light}), and its anti-lag dial is turned up or off per shot.
+ * Everything else, the rev and the flames included, is the simulation's.
  */
 final class ShowcaseRunFeatures {
 
@@ -89,26 +89,10 @@ final class ShowcaseRunFeatures {
 		ShowcaseRun.attempt("the tuning pad", () -> tuning(level, player, pad(TUNING_BAY)));
 		ShowcaseRun.attempt("the gasket line", () -> gasketLine(level, pad(GASKET_BAY)));
 		ShowcaseRun.attempt("the night engine", () -> night(level, player, pad(NIGHT_BAY)));
-		ShowcaseRun.attempt("the new parts", () -> newParts(level, pad(NEW_PARTS_BAY)));
+		ShowcaseRun.attempt("the new parts", () -> ShowcaseRunTurntable.build(level, pad(NEW_PARTS_BAY)));
 		ShowcaseRun.attempt("the crank throws", () -> crankThrows(level, pad(THROWS_BAY)));
-	}
-
-	/**
-	 * The 2.5 parts, each on a depot of its own: the three pistons, then the five rotors (high, stock and low compression,
-	 * lightweight and precision), a gap apart; and further along the Piston Ring and the Creative Service Kit.
-	 */
-	private static void newParts(ServerLevel level, BlockPos at) {
-		ShowcaseRunBuild.dais(level, at, 14);
-		depot(level, at, 1, CEItems.HIGH_COMPRESSION_PISTON.get());
-		depot(level, at, 2, CEItems.FORGED_PISTON.get());
-		depot(level, at, 3, CEItems.LOW_COMPRESSION_PISTON.get());
-		depot(level, at, 5, CEItems.HIGH_COMPRESSION_ROTOR.get());
-		depot(level, at, 6, CEItems.ROTOR.get());
-		depot(level, at, 7, CEItems.LOW_COMPRESSION_ROTOR.get());
-		depot(level, at, 8, CEItems.LIGHTWEIGHT_ROTOR.get());
-		depot(level, at, 9, CEItems.PRECISION_ROTOR.get());
-		depot(level, at, 11, CEItems.PISTON_RING.get());
-		depot(level, at, 12, CEItems.CREATIVE_SERVICE_KIT.get());
+		// Along the north wall, behind the camera in the throws' shot, which looks south
+		ShowcaseRun.attempt("the row of fluids", () -> ShowcaseRunNitrous.fluidRow(level, pad(THROWS_BAY)));
 	}
 
 	/**
@@ -149,10 +133,13 @@ final class ShowcaseRunFeatures {
 		}
 	}
 
-	/** A diesel four with a variable-geometry turbocharger, and a MAF sensor in the intake pipe on the turbo's way in. */
+	/**
+	 * A gasoline four (a diesel's knock is loud in a take) with a variable-geometry turbocharger, and a MAF sensor in the intake
+	 * pipe on the turbo's way in.
+	 */
 	private static void tuning(ServerLevel level, ServerPlayer player, BlockPos at) {
 		ShowcaseRunBuild.bank(level, player, at, BankBuilderItem.Layout.INLINE, 4,
-			new ShowcaseRun.Kit(ShowcaseRun.Fuel.DIESEL, 1, true, 0, false, false, false));
+			new ShowcaseRun.Kit(ShowcaseRun.Fuel.GASOLINE, 1, true, 0, false, false, false));
 		// The last pipe between the throttle off the compressor and the intake row (an inline's intake is on its north side)
 		ShowcaseRunBuild.pipe(level, at.offset(6, CY + 2, CZ - 1), (ManifoldBlock) CEBlocks.MAF_SENSOR.get());
 	}
@@ -199,9 +186,7 @@ final class ShowcaseRunFeatures {
 		ShowcaseRunBuild.bank(level, player, at, BankBuilderItem.Layout.VEE, NIGHT_THROWS,
 			new ShowcaseRun.Kit(ShowcaseRun.Fuel.GASOLINE, 2, false, 0, false, false, false));
 		set(level, at, NIGHT_THROWS + 5, CY, CZ, Blocks.AIR.defaultBlockState());
-		for (BlockEntity part : ShowcaseRunStaging.parts(level, NIGHT_BAY, NIGHT_THROWS))
-			if (part instanceof TurbochargerBlockEntity turbo)
-				turbo.antiLag.setValue(Turbocharger.MAX_ANTI_LAG);
+		antiLag(level, true);
 		throttles(level, false);
 	}
 
@@ -235,22 +220,35 @@ final class ShowcaseRunFeatures {
 	}
 
 	static void defineCues(java.util.function.BiConsumer<String, Cued> cue) {
-		// The title shot: the night engine is warmed, given its stock crank, opened up and lifted off twice, so the title has
-		// flames under it
-		cue.accept("title_sequence", new Cued(0, level -> {
-			ShowcaseRunStaging.heat(level, NIGHT_BAY, WARM_BLOCK);
-			ShowcaseRunStaging.light(level, NIGHT_BAY);
-			throttles(level, true);
-		}));
-		lifts(cue, "title_sequence", 2.0, 3.0, 4.0, 5.0);
-		// Close on the openings while the anti-lag flickers out of them
-		lifts(cue, "antilag_flames", 1.0, 2.2, 3.4, 4.6);
-		// From idle the throttles open and the note climbs; one lift near the end
-		cue.accept("night_rev", new Cued(0, level -> throttles(level, false)));
-		cue.accept("night_rev", new Cued(2.0, level -> throttles(level, true)));
-		lifts(cue, "night_rev", 6.5, 8.0);
-		// Back to idle once the camera has left
-		cue.accept("electric_heads", new Cued(0, level -> throttles(level, false)));
+		// The same engine by day first, for the redrawn flames: warmed, given its stock crank and opened up, then lifted off once
+		// while the camera is close on its openings, so the anti-lag throws flame out of them
+		cue.accept("flames_day", new Cued(0, level -> wakeNight(level, true)));
+		lifts(cue, "flames_day", 0.8, 2.0);
+		// After dark, the same again: anti-lag is something it does whenever it lifts, not only at night
+		cue.accept("antilag_flames", new Cued(0, level -> wakeNight(level, true)));
+		// The throttles stay open through the night shots: each drop to idle, like each lift, opens both blow-off valves, so
+		// there is one short lift a shot (a valve held open repeats about once a second). Back on the fuel, the note climbs again
+		lifts(cue, "antilag_flames", 1.2, 2.4);
+		// For the end the anti-lag is switched off, so the note is heard clean under it, with no lift
+		cue.accept("finale_night", new Cued(0, level -> antiLag(level, false)));
+		// The Short's: anti-lag on again and lifted off over and over, a flame from the openings every second and a half
+		cue.accept("short_flames", new Cued(0, level -> wakeNight(level, true)));
+		lifts(cue, "short_flames", 0.3, 1.1, 1.8, 2.6, 3.3, 4.1, 4.8, 5.6, 6.3, 7.1, 7.8, 8.6);
+	}
+
+	/** Warms the night engine, gives it its stock crank (once: {@link ShowcaseRunStaging#light}), opens its throttles and sets its anti-lag. */
+	private static void wakeNight(ServerLevel level, boolean antiLag) {
+		ShowcaseRunStaging.heat(level, NIGHT_BAY, WARM_BLOCK);
+		ShowcaseRunStaging.light(level, NIGHT_BAY);
+		throttles(level, true);
+		antiLag(level, antiLag);
+	}
+
+	/** The night engine's two turbochargers' anti-lag, all the way up or off. */
+	private static void antiLag(ServerLevel level, boolean on) {
+		for (BlockEntity part : ShowcaseRunStaging.parts(level, NIGHT_BAY, NIGHT_THROWS))
+			if (part instanceof TurbochargerBlockEntity turbo)
+				turbo.antiLag.setValue(on ? Turbocharger.MAX_ANTI_LAG : 0);
 	}
 
 	/** Lifts off and gets back on, in turn, at the given seconds into a shot. */

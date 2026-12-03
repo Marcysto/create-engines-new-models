@@ -95,10 +95,25 @@ def _save(image, path):
     image.convert("RGB").save(path)
 
 
+def wide_crop(words):
+    """The ffmpeg filter for the 16:9 thumbnail's frame: `thumbnail_zoom` (1 or more) pushes in, `thumbnail_x` and
+    `thumbnail_y` (0..1, default 0.5) place the window."""
+    zoom = float(words.get("thumbnail_zoom", 1))
+    x, y = (float(words.get(f"thumbnail_{axis}", 0.5)) for axis in "xy")
+    return (f"scale=1920:1080:flags=lanczos,crop={round(1920 / zoom)}:{round(1080 / zoom)}:(iw-ow)*{x}:(ih-oh)*{y},"
+            "scale=1280:720:flags=lanczos")
+
+
 def thumbnail(ffmpeg, words, shots, work, path):
-    """A 1280x720 still for the mod pages: a frame from the middle of the `thumbnail` shot, the wordmark."""
+    """A 1280x720 still for the mod pages: a frame from the middle of the `thumbnail` shot (or `thumbnail_at` seconds in),
+    and the words. With a `thumbnail_title`, the version's own headline layout (YouTube treats thumbnails that look alike
+    as the same video, so each version's should look like itself); without one, the wordmark at the lower left."""
     shot = shot_named(shots, words["thumbnail"], "thumbnail")
-    image = _grab(ffmpeg, shot, shot.length / 2, "scale=1280:720:flags=lanczos", work / "frame.png").convert("RGBA")
+    after = float(words.get("thumbnail_at", shot.length / 2))
+    if words.get("thumbnail_title"):
+        _headline_thumbnail(_grab(ffmpeg, shot, after, wide_crop(words), work / "frame.png"), words, path)
+        return
+    image = _grab(ffmpeg, shot, after, "scale=1280:720:flags=lanczos", work / "frame.png").convert("RGBA")
     half = image.height // 2
     image.alpha_composite(row_shade(image.size, (0, 0, 0), range(half, image.height),
                                     lambda y: 190 * (y - half) / (image.height / 2)))
@@ -107,6 +122,66 @@ def thumbnail(ffmpeg, words, shots, work, path):
     image.alpha_composite(mark, (48, mark_y))
     create_lettering.place(image, 380, mark_y - create_lettering.height(380) - 10, 48 + (720 - 380) // 2)
     image.alpha_composite(logo(150), (36, 36))
+    _save(image, path)
+
+
+def _headline_thumbnail(frame, words, path):
+    """The headline layout: the frame warmed and sharpened, a dark band down the right with the version's title in outlined
+    letters (`thumbnail_title`, lines split by |: the first gold and as big as fits, the rest white and smaller), under a
+    copper rule the mod's CREATE lettering and wordmark, the `thumbnail_badge` on a copper plate, and the logo at the top
+    left."""
+    image = ImageEnhance.Color(frame.convert("RGB")).enhance(1.3)
+    image = ImageEnhance.Contrast(image).enhance(1.1)
+    image = image.filter(ImageFilter.UnsharpMask(radius=2, percent=60, threshold=2)).convert("RGBA")
+    width, height = image.size
+    panel = 540  # the band on the right that holds the words
+    shade = Image.new("RGBA", image.size, (0, 0, 0, 0))
+    draw = ImageDraw.Draw(shade)
+    start = width - panel - 220
+    for x in range(start, width):
+        alpha = min(1.0, (x - start) / 260) ** 1.3 * 215
+        draw.line((x, 0, x, height), fill=(6, 4, 10, int(alpha)))
+    image.alpha_composite(shade)
+    middle = width - panel // 2 - 20
+    room = panel - 40
+
+    def fitted(line, color, top):  # one line as big as fits the band, up to `top`
+        scale = 1
+        while scale < top and mcfont.width(line) * (scale + 1) <= room:
+            scale += 1
+        reach = max(3, scale // 5)
+        return outlined(line, scale, color, INK, reach=reach, drop=reach), reach
+
+    # The title: its first line gold and as big as it goes, the second white and smaller
+    lines = words["thumbnail_title"].upper().split("|")
+    arts = [fitted(line, GOLD if i == 0 else WHITE, 11 if i == 0 else 7) for i, line in enumerate(lines)]
+    lettering_width = 230
+    mark = wordmark(room - 40)
+    badge = words.get("thumbnail_badge")
+    badge_art = mcfont.render(badge.upper(), 5, WHITE) if badge else None
+    block = (sum(art.height - reach for art, reach in arts) + 30 + create_lettering.height(lettering_width) + 6 + mark.height
+             + (badge_art.height + 50 if badge_art else 0))
+    y = (height - block) // 2 + 10
+    for art, reach in arts:
+        image.alpha_composite(art, (middle - art.width // 2, y))
+        y += art.height - reach
+    # Under a copper rule, the mod's own CREATE lettering and wordmark
+    image.alpha_composite(Image.new("RGBA", (room - 60, 8), COPPER), (middle - (room - 60) // 2, y + 10))
+    y += 30
+    create_lettering.place(image, lettering_width, y, middle - lettering_width // 2)
+    y += create_lettering.height(lettering_width) + 6
+    image.alpha_composite(mark, (middle - mark.width // 2, y))
+    y += mark.height
+    if badge_art:
+        top = y + 18
+        left = middle - badge_art.width // 2
+        ImageDraw.Draw(image).rectangle((left - 22, top, left + badge_art.width + 21, top + badge_art.height + 26),
+                                        fill=COPPER, outline=INK, width=4)
+        image.alpha_composite(badge_art, (left, top + 13))
+    ring = Image.new("RGBA", (130, 130), (0, 0, 0, 0))
+    ImageDraw.Draw(ring).ellipse((0, 0, 129, 129), fill=(255, 255, 255, 255))
+    image.alpha_composite(ring, (28, 28))
+    image.alpha_composite(logo(114), (36, 36))
     _save(image, path)
 
 

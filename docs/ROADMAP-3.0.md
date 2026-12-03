@@ -2649,6 +2649,13 @@ nitre, compost cake and both buckets. They have been played by the client audit,
 **Still to do:** the vaporiser's own frost and vapour, the trailer shot (`later`
 in `trailer-parts.txt`), a blueprint round-trip test, a `ConfigMatrixTest` row, `pitest` re-run (`engine/sim` changed), and the
 author's say on the gas's figures (13%, 5%, 2 mB a firing; `nitrousUse` scales the last).
+**Trailer (2026-12-03):** the 2.7 trailer is composed afresh (branch `trailer-2-7`, [SMOKE.md](SMOKE.md), "The trailer"):
+it opens on the vaporiser and covers 2.5 and 2.6 as well, as no trailer went out for them. The Vaporiser, the Compression
+Condenser, the Variable Governor and both brakes have shots now. Not checked in game, not recorded.
+
+**Trailer review (2026-12-03):** recorded the same day; after the author watched it the parts got a turning display, the
+flames a shot by day, the cuts a punch-in for the white flash, the music a new track, the Short an opening that says what
+the mod is and an arrow to its related video, and the knocking diesels became spark engines. Not yet re-recorded.
 
 **Answered by the author on 2026-11-30**, settling points the design below still lists as open: one Vaporiser, liquid
 input only, switched by redstone; a goggle line and a Ponder page explain the fluid, with no tank readout of its own.

@@ -22,6 +22,7 @@ import com.createengines.content.tool.TimingToolItem;
 import com.createengines.engine.topology.FiringPlanner;
 import com.createengines.registry.CEBlocks;
 import com.createengines.registry.CEItems;
+import com.createengines.engine.sim.EngineSimulation;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
@@ -109,7 +110,7 @@ final class ShowcaseRunCamera {
 	}
 
 	static void defineTrailer() {
-		ShowcaseRunShots.define(SHOTS, aero());
+		ShowcaseRunShots.define(SHOTS);
 		defineCues();
 		filterShots();
 	}
@@ -148,58 +149,71 @@ final class ShowcaseRunCamera {
 		}));
 	}
 
-	/** Where the camera is, as {x, eyeY, z, yaw, pitch}, {@code t} of the way (0 to 1) through the shot. */
+	/** Each shot's camera path, worked out the first time the shot is filmed. */
+	static final java.util.Map<String, ShowcaseRunCameraPath> PATHS = new java.util.HashMap<>();
+
+	/**
+	 * How far a camera drifts, in degrees, in a shot that does not hold still: enough that the frame is not locked off, too
+	 * little to read as a shake.
+	 */
+	static final double DRIFT = 0.35;
+
+	/** Where the camera is, as {x, eyeY, z, yaw, pitch, fov}, {@code t} of the way (0 to 1) through the shot. */
 	static double[] pose(Shot shot, double t) {
 		Scene scene = SCENES.stream()
 			.filter(s -> s.name().equals(shot.scene()))
 			.findFirst()
 			.orElseThrow();
 		BlockPos pad = pad(scene.bay());
-		// Half linear and half eased: the shot starts and ends gently without crawling in the middle
-		double e = 0.5 * t + 0.5 * t * t * (3 - 2 * t);
-		double yaw = shot.yaw0() + (shot.yaw1() - shot.yaw0()) * e;
-		double pitch = shot.pitch0() + (shot.pitch1() - shot.pitch0()) * e;
-		double fill = shot.fill0() + (shot.fill1() - shot.fill0()) * e;
-		ShowcaseRunFraming.Box subject = shot.subject();
-		ShowcaseRunShots.Move move = ShowcaseRunShots.MOVES.get(shot.name());
-		if (move != null)
-			subject = ShowcaseRunFraming.between(subject, move.to(), move.along(t));
-		Double reach = ShowcaseRunShots.REACH.get(shot.name());
-		ShowcaseRunFraming.Placing placing = reach == null ? ShowcaseRunFraming.place(subject, yaw, pitch, fill)
-			: ShowcaseRunFraming.atDistance(subject, yaw, pitch, reach);
-		double tx = pad.getX() + placing.aimX() + shot.travelX() * (e - 0.5);
-		double ty = pad.getY() + placing.aimY();
-		double tz = pad.getZ() + placing.aimZ();
-		double x = pad.getX() + placing.eyeX() + shot.travelX() * (e - 0.5);
-		double y = Math.max(pad.getY() + placing.eyeY(), pad.getY() + 1.8);
-		double z = pad.getZ() + placing.eyeZ();
+		ShowcaseRunCameraPath path = PATHS.computeIfAbsent(shot.name(), name -> path(shot, scene));
+		ShowcaseRunCameraPath.Pose at = path.at(t);
+		double x = pad.getX() + at.x();
+		double y = pad.getY() + at.y();
+		double z = pad.getZ() + at.z();
 		if (scene.bay() == AERO_BAY) {
 			// Open ground, no walls to stay inside: the camera follows the craft by however far it has moved since it left its pad
 			double[] moved = followedMove();
-			tx += moved[0];
-			ty += moved[1];
-			tz += moved[2];
 			x += moved[0];
 			y = Math.max(y + moved[1], pad.getY() + 1.8);
 			z += moved[2];
-		} else if (scene.bay() != ShowcaseRunSounds.V8_BAY) {
-			// Stay inside the courtyard: a wall is a block thick and the camera must not come out of it or look through it
-			double inX = Math.max(pad.getX() + PAD_X0 + 1.6, Math.min(pad.getX() + PAD_X1 - 0.6, x));
-			double inZ = Math.max(pad.getZ() + PAD_Z0 + 1.6, Math.min(pad.getZ() + PAD_Z1 - 0.6, z));
-			double inY = Math.min(y, pad.getY() + WALL - 1.5);
-			// A camera held in by a wall stands nearer than the framing asked, so say so: the shot's angle wants changing
-			if (Math.abs(inX - x) + Math.abs(inY - y) + Math.abs(inZ - z) > 0.75 && CLAMPED.add(shot.name()))
-				CreateEngines.LOGGER.warn("Showcase trailer shot {}: held inside the walls, {} blocks from its framing", shot.name(),
-					String.format(Locale.ROOT, "%.1f", Math.abs(inX - x) + Math.abs(inY - y) + Math.abs(inZ - z)));
-			x = inX;
-			y = inY;
-			z = inZ;
 		}
-		// Look at the aim from where the camera ended up, so the clamps do not turn it away
-		double lookPitch = Math.toDegrees(Math.atan2(y - ty, Math.hypot(x - tx, z - tz)));
-		double lookYaw = Math.hypot(x - tx, z - tz) < 0.01 ? yaw : Math.toDegrees(Math.atan2(x - tx, tz - z));
-		return new double[] { x, y, z, lookYaw, lookPitch };
+		// A camera held in by a wall stands nearer than the framing asked, so say so: the shot's angle wants changing
+		if (at.held() > 0.75 && CLAMPED.add(shot.name()))
+			CreateEngines.LOGGER.warn("Showcase trailer shot {}: held inside the walls, {} blocks from its framing", shot.name(),
+				String.format(Locale.ROOT, "%.1f", at.held()));
+		return new double[] { x, y, z, at.yaw(), at.pitch(), at.fov() };
 	}
+
+	/** A shot's path: its framing, its lens and the room its camera may stand in. */
+	static ShowcaseRunCameraPath path(Shot shot, Scene scene) {
+		ShowcaseRunShots.Move move = ShowcaseRunShots.MOVES.get(shot.name());
+		ShowcaseRunShots.Lens lens = ShowcaseRunShots.LENSES.getOrDefault(shot.name(), ShowcaseRunShots.Lens.USUAL);
+		Double reach = ShowcaseRunShots.REACH.get(shot.name());
+		boolean still = shot.yaw0() == shot.yaw1() && shot.pitch0() == shot.pitch1() && shot.fill0() == shot.fill1()
+			&& shot.travelX() == 0 && move == null;
+		double drift = still || reach != null || FIRST_PERSON.containsKey(shot.name()) ? 0 : DRIFT;
+		ShowcaseRunCameraPath.Room room;
+		if (scene.bay() == AERO_BAY)
+			room = ShowcaseRunCameraPath.Room.open(FLOOR_CLEARANCE);
+		else if (scene.bay() == ShowcaseRunSounds.V8_BAY)
+			// No walls, but over its own floor: a camera stood further off looked at the next pad's wall
+			room = new ShowcaseRunCameraPath.Room(PAD_X0 + 1.6, PAD_X1 - 0.6, PAD_Z0 + 1.6, PAD_Z1 - 0.6, FLOOR_CLEARANCE,
+				OPEN_CEILING);
+		else
+			// Inside the courtyard: a wall is a block thick and the camera must not come out of it or look through it
+			room = ShowcaseRunStopGo.room(shot.name(), scene.bay(), new ShowcaseRunCameraPath.Room(PAD_X0 + 1.6, PAD_X1 - 0.6,
+				PAD_Z0 + 1.6, PAD_Z1 - 0.6, FLOOR_CLEARANCE, WALL - 1.5));
+		return new ShowcaseRunCameraPath(new ShowcaseRunCameraPath.Spec(shot.subject(), move == null ? null : move.to(),
+			move == null ? 1 : move.over(), shot.yaw0(), shot.yaw1(), shot.pitch0(), shot.pitch1(), shot.fill0(), shot.fill1(),
+			lens.fov0(), lens.fov1(), shot.travelX(), reach == null ? 0 : reach, shot.seconds(), room, drift,
+			ShowcaseRunShots.TALL.contains(shot.name()) ? ShowcaseRunFraming.Safe.TALL : ShowcaseRunFraming.Safe.WIDE), shot.name()
+				.hashCode());
+	}
+
+	/** How low the camera's eye may go, in blocks above the floor: low enough for a shot from the ground, clear of the tiles. */
+	static final double FLOOR_CLEARANCE = 0.9;
+	/** How high a camera over a pad with no walls may go: above it, the grass round the pad fills the back of the frame. */
+	static final double OPEN_CEILING = 12;
 
 	/** The shots already reported as held in by a wall, so each is said once. */
 	static final java.util.Set<String> CLAMPED = new java.util.HashSet<>();
@@ -296,7 +310,6 @@ final class ShowcaseRunCamera {
 	/** Shots seen through the player's own eyes, with the shot's item (the Bank Builder, a filter) in hand, not a spectator's camera. */
 	static final java.util.Map<String, java.util.function.Supplier<ItemStack>> FIRST_PERSON = java.util.Map.of(
 		"grow_engine", () -> new ItemStack(CEItems.BANK_BUILDER.get()),
-		"fe_goggles", () -> ItemStack.EMPTY,
 		"headphones_on", () -> new ItemStack(CEItems.HEADPHONES.get()),
 		"service_sump", () -> new ItemStack(CEItems.OIL_FILTER.get()));
 
@@ -348,13 +361,32 @@ final class ShowcaseRunCamera {
 		CUES.add(new Cue("grow_engine", 0.2 + 2.0 * (stages.length - 1) + 2.5, () -> withPlayer((level, player) ->
 			level.removeBlock(pad(10).offset(0, CY - 1, CZ), false))));
 		CUES.add(new Cue("grow_engine", 14.5, () -> shot("trailer_grow_end")));
+		// The Short's own growth, from one cylinder again, seen from a spectator's camera. Each stage is heard running, not
+		// cranked: its starter's power is taken away as it is built and the engine is set turning, so it fires at once (the
+		// starter whirring each stage over was most of what the first cut of the Short played, and was taken for the engine)
+		for (int i = 0; i < stages.length; i++) {
+			double at = 0.2 + 2.0 * i;
+			layStage("short_grow", at, stages[i], i == stages.length - 1);
+			CUES.add(new Cue("short_grow", at, () -> withPlayer((level, player) -> {
+				level.removeBlock(pad(10).offset(0, CY - 1, CZ), false);
+				unmuffle(level);
+			})));
+			for (double after : new double[] { 0.1, 0.25, 0.5 })
+				CUES.add(new Cue("short_grow", at + after, () -> withPlayer((level, player) -> {
+					if (ShowcaseRunStaging.simulation(level, 10) != null && ShowcaseRunStaging.simulation(level, 10)
+						.omega() < EngineSimulation.rpmToOmega(GROW_RPM) * 0.5)
+						ShowcaseRunStaging.spin(level, 10, GROW_RPM);
+				})));
+		}
 		// More stills, of what a shot's middle does not show, to check it without watching
-		for (var still : java.util.List.of(java.util.Map.entry("title_sequence", 2.1), java.util.Map.entry("antilag_flames", 1.1),
-			java.util.Map.entry("antilag_flames", 3.5), java.util.Map.entry("night_rev", 6.6),
-			java.util.Map.entry("fe_goggles", 5.5), java.util.Map.entry("wear_gasket_blown", 3.0),
-			java.util.Map.entry("rods_light_heavy", 5.0), java.util.Map.entry("gasket_saw", 5.0),
-			java.util.Map.entry("radiator_fan_basin", 5.8), java.util.Map.entry("finale_door", 0.1),
-			java.util.Map.entry("finale_door", 8.8)))
+		for (var still : java.util.List.of(java.util.Map.entry("title_sequence", 2.1), java.util.Map.entry("title_sequence", 4.5),
+			java.util.Map.entry("nitrous_vapour", 5.0), java.util.Map.entry("governor_lever", 1.0),
+			java.util.Map.entry("governor_lever", 8.0), java.util.Map.entry("compression_brake", 6.5),
+			java.util.Map.entry("exhaust_brake", 4.5), java.util.Map.entry("flames_day", 1.2),
+			java.util.Map.entry("crank_throws", 1.0), java.util.Map.entry("crank_throws", 5.0), java.util.Map.entry("antilag_flames", 1.1),
+			java.util.Map.entry("antilag_flames", 3.5), java.util.Map.entry("gasket_saw", 5.0),
+			java.util.Map.entry("radiator_fan_basin", 5.8), java.util.Map.entry("finale_night", 0.1),
+			java.util.Map.entry("finale_night", 8.8)))
 			CUES.add(new Cue(still.getKey(), still.getValue(),
 				() -> shot("check_" + still.getKey() + "_" + Math.round(still.getValue() * 10))));
 		// The heavy starter turns the cold V16 over (a redstone block under its input, as the other pads' starters get while they
@@ -379,9 +411,24 @@ final class ShowcaseRunCamera {
 		ShowcaseRunFeatures.defineCues(cue);
 		ShowcaseRunSounds.defineCues(cue);
 		ShowcaseRunWear.defineCues(cue);
-		// The wheeled engine is lifted into its structure, off the ground, as its first shot begins
-		CUES.add(new Cue("rover_departs", 0.0, ShowcaseRunRover::liftOff));
+		ShowcaseRunStopGo.defineCues(cue);
+		ShowcaseRunNitrous.defineCues(cue);
 	}
+
+	/**
+	 * Swaps every muffler on the growing engine's pad for a plain exhaust pipe, so the Short hears each stage bare: muffled,
+	 * the plain stages were all but silent under the music.
+	 */
+	static void unmuffle(ServerLevel level) {
+		BlockPos at = pad(10);
+		for (BlockPos pos : BlockPos.betweenClosed(at.offset(-1, 0, CZ - 7), at.offset(19, CY + 7, CZ + 7)))
+			if (level.getBlockState(pos)
+				.is(CEBlocks.MUFFLER.get()))
+				ShowcaseRunBuild.pipe(level, pos.immutable(), CEBlocks.EXHAUST_MANIFOLD.get());
+	}
+
+	/** The speed each stage of the Short's growing engine is set turning at, so it fires at once: a fast idle. */
+	static final double GROW_RPM = 240;
 
 	/** One step of a clip on the bare pad: the Bank Builder's work on a fresh crank line, and the last one timed. */
 	static void layStage(String shot, double at, Stage stage, boolean last) {
@@ -430,9 +477,7 @@ final class ShowcaseRunCamera {
 		withPlayer((level, player) -> {
 			player.setGameMode(firstPerson ? GameType.CREATIVE : GameType.SPECTATOR);
 			// The headphones come off between shots, so only the shot that puts them on is muffled
-			// One shot reads a battery through Create's goggles
-			player.setItemSlot(net.minecraft.world.entity.EquipmentSlot.HEAD,
-				shot.name().equals("fe_goggles") ? new ItemStack(com.simibubi.create.AllItems.GOGGLES.get()) : ItemStack.EMPTY);
+			player.setItemSlot(net.minecraft.world.entity.EquipmentSlot.HEAD, ItemStack.EMPTY);
 			if (firstPerson) {
 				// Only the shot's own item on the hotbar (the Bank Builder, an oil filter, a dye); the parts the Bank Builder builds
 				// with move up into the main inventory
@@ -477,7 +522,13 @@ final class ShowcaseRunCamera {
 			return true;
 		Scene scene = shotScene();
 		// The wheeled car has no courtyard, and its sounds are made where its structure is kept, not where it is seen
-		return scene == null || scene.bay() == AERO_BAY || onPad(scene.bay(), sound.getX(), sound.getZ());
+		return scene == null || scene.bay() == AERO_BAY || onPad(scene.bay(), sound.getX(), sound.getZ())
+			&& ShowcaseRunStopGo.heard(shotName(), scene.bay(), sound.getX());
+	}
+
+	static String shotName() {
+		return SHOTS.get(Math.max(trailerShot, 0))
+			.name();
 	}
 
 	/**
@@ -491,7 +542,8 @@ final class ShowcaseRunCamera {
 		if (scene == null)
 			return true;
 		if (scene.bay() != AERO_BAY)
-			return onPad(scene.bay(), at.getX() + 0.5, at.getZ() + 0.5);
+			return onPad(scene.bay(), at.getX() + 0.5, at.getZ() + 0.5)
+				&& ShowcaseRunStopGo.heard(shotName(), scene.bay(), at.getX() + 0.5);
 		return SCENES.stream()
 			.noneMatch(other -> other.bay() != AERO_BAY && onPad(other.bay(), at.getX() + 0.5, at.getZ() + 0.5));
 	}
