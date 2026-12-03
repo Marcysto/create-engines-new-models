@@ -76,6 +76,15 @@ public class StarterBlockEntity extends KineticBlockEntity implements EngineMemb
 		return electricReady ? ELECTRIC_RPM * Balance.electricStarterSpeed : 0;
 	}
 
+	/**
+	 * Whether it is powered with no drive on its input: what a starter on the batteries alone looks like, whether or not the bank has
+	 * charge left to turn it. It stays so as the bank runs flat, which is what keeps an alternator from refilling that bank from the
+	 * engine's coasting and so starting the starter again, for ever.
+	 */
+	public boolean awaitsBatteries() {
+		return level != null && !isShaftDriven() && Signals.hasNeighbour(level, worldPosition);
+	}
+
 	/** Whether the batteries, not a shaft, are what is turning it: no drive on its input and a charged bank on a spark engine. */
 	public boolean isElectric() {
 		return !isShaftDriven() && electricReady;

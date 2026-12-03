@@ -151,6 +151,14 @@ final class EngineStarters {
 		return false;
 	}
 
+	/** Whether one of them is powered with no drive on its input, so that the batteries alone are what would crank the engine. */
+	boolean awaitingBatteries() {
+		for (StarterBlockEntity starter : found)
+			if (starter != null && starter.awaitsBatteries())
+				return true;
+		return false;
+	}
+
 	/** The strength of all those pushing, in plain starters. */
 	double strength() {
 		double strength = 0;

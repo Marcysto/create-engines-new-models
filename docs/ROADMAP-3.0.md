@@ -2603,7 +2603,7 @@ within five chunks of the player once a second for Create fluid tanks holding ni
 pipes with nitrous flowing in them (at most 128), nearest first. It draws a translucent rime texture (`block/frost`) over a
 tank's sides and top up to the liquid's level, and over a pipe's body and its arms (`FrostShape`), after translucent blocks.
 It reads them and changes nothing; no mixin. Encased pipes, pumps and valves get none. `FrostLevel` is the pure build-up: 3
-seconds to full, 5 to melt (tuned by eye later). The frost climbs from the bottom as it builds (`FrostLevel.creep`, a soft front, so it grows up and melts back down), a tank is frosted over its whole height, strongest at the liquid and fading out above it (`FrostLevel.reach`, no hard edge; even 1 mB frosts the lowest block, `FrostLevel.plateau`), and that liquid line eases instead of jumping once a second, and a second finer layer drifts and twinkles over the first (`FrostLevel.glint`). Not done: the particles and crackle, a look in Flywheel, Sodium and on a
+seconds to full, 5 to melt (tuned by eye later). The frost climbs from the bottom as it builds (`FrostLevel.creep`, a soft front, so it grows up and melts back down), a tank is frosted over its whole height, strongest at the liquid and fading out above it (`FrostLevel.reach`, no hard edge; the fade is one block, `FrostLevel.fade`), and that liquid line eases instead of jumping once a second, and a second finer layer drifts and twinkles over the first (`FrostLevel.glint`). Not done: the particles and crackle, a look in Flywheel, Sodium and on a
 moving contraption, and a client profile on a large tank bank.
 
 **The Nitrous Vaporiser block (2026-12-02, never seen in game, no recipe):** `create_engines:nitrous_vaporiser`, an intake
@@ -2826,7 +2826,7 @@ alternatives). None is a commitment.
 stress of 25 digits).** The units are mended: the capacity is lent per RPM, as a network reads it, with twice the stress asked
 for as headroom, where it was lent as a stress and so came out as many times too big as the engine was turning RPM. An engine's
 own starters no longer count as a load on that engine, which was a loop that grew without end, and a starter with nothing on its
-input stops once its bank is flat (under 1%). **Still open:** a dry engine still lends capacity (up to twice the stress asked of
+input stops once its bank is flat (under 1%). **Also fixed (2026-12-03, author said "Yes, fix it"):** an alternator on a spark engine's crank no longer charges while the engine is not burning, nothing else drives it and a powered starter has no drive on its input (it made about three times the starter's draw, so a dry engine turned for ever; the bank went 113 to 200 and the crank held 48 RPM for 1,400 ticks). A shaft-driven or hand-cranked start still charges. Test: `anAlternatorOnABatteryCrankedDryEngineMakesNoCharge`. Release exception owed. **Still open:** a dry engine still lends capacity (up to twice the stress asked of
 it) while something else turns it; that is the part the "possible fix" below would remove. Found while fixing the starter self-loop (`a1f1008`); the author asked for it
 to be written down for later.
 

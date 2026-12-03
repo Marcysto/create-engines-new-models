@@ -111,6 +111,35 @@ public class StarterLoopGameTests {
 		}
 	}
 
+	/**
+	 * A dry spark engine turned by its starter on the batteries, with its own alternator on the crank: the alternator once made about
+	 * three times what the starter drew, so the bank filled and the engine turned for ever. It must make nothing, and the bank runs down.
+	 */
+	@GameTest(template = "empty", timeoutTicks = 1500)
+	public static void anAlternatorOnABatteryCrankedDryEngineMakesNoCharge(GameTestHelper helper) {
+		TestEngine.buildSpark(helper.getLevel(), helper.absolutePos(BlockPos.ZERO), true);
+		((CylinderHeadBlockEntity) helper.getBlockEntity(HEAD)).tank()
+			.drain(1000, FluidAction.EXECUTE);
+		helper.setBlock(TestEngine.MOTOR, Blocks.AIR);
+		BatteryBlockEntity battery = helper.getBlockEntity(TestEngine.BATTERY);
+		battery.charge(BatteryBlockEntity.CAPACITY * 0.25f);
+		float[] start = new float[1];
+		helper.runAtTickTime(100, () -> start[0] = battery.charge());
+		for (int t = 200; t <= 1400; t += 200) {
+			int at = t;
+			helper.runAtTickTime(at, () -> {
+				CrankshaftBlockEntity crank = helper.getBlockEntity(PRIMARY);
+				helper.assertTrue(battery.charge() <= start[0] + 0.01f,
+					"Cranking on the batteries must not charge them: " + battery.charge() + " from " + start[0] + " at tick " + at);
+				if (at == 1400) {
+					helper.assertTrue(crank.getTheoreticalSpeed() == 0,
+						"The bank should have run down and stopped the engine: " + crank.getTheoreticalSpeed() + ", charge " + battery.charge());
+					helper.succeed();
+				}
+			});
+		}
+	}
+
 	@GameTest(template = "empty_large", timeoutTicks = 1600)
 	public static void aStarterCranksFromAnotherEngineOnlyWhileThatOneRuns(GameTestHelper helper) {
 		buildSingleCylinder(helper, false);

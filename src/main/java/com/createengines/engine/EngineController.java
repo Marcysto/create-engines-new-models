@@ -586,6 +586,11 @@ public final class EngineController {
 		// on its input, however many there are and however strong, so a heavy one runs a big engine off a weak source
 		double share = crankingStress / Math.max(1, starters.strength());
 		starters.report(layout.primary(), share, drawsBattery, cranking, ignitionSupply);
+		// Charge made from the batteries' own charge by turning a dry engine would run it for ever
+		boolean batteryCranked = drawsBattery && !sim.isSustaining() && !drivenFromOutside() && starters.awaitingBatteries();
+		for (BlockPos pos : layout.alternators())
+			if (LoadedBlocks.blockEntity(level, pos) instanceof com.createengines.content.alternator.AlternatorBlockEntity alternator)
+				alternator.setBatteryCranked(batteryCranked);
 
 		boolean sent = shaft.publish(ticks);
 		ratings.publishCapacity(torqueScale);
