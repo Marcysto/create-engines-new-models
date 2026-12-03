@@ -69,7 +69,7 @@ public final class AeronauticsScenes {
 			.showText(150)
 			.attachKeyFrame()
 			.colored(PonderPalette.BLUE)
-			.text("The air thins as it climbs. Above height 128 an engine breathes less and loses power; a turbocharger or a supercharger makes up for it. The engine reads its height in the world, not where its blocks are stored.")
+			.text("The air thins as it climbs: Sable's own air pressure at the engine's height, or past height 128 without it. Thin air costs power; a turbo or supercharger makes up for it. Height is read where the structure really is.")
 			.pointAt(util.vector()
 				.centerOf(2, 6, 3))
 			.placeNearTarget();

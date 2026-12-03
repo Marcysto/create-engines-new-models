@@ -33,8 +33,11 @@ and collision change with it in the same pull request.
 
 ## Translations
 
-Not yet: a translation harness and the first set of languages are planned for 2.7 (see the roadmap), and a short page on adding
-a language or fixing a string comes with them.
+Every language is machine translated first and corrected by players, and a line a person wrote always wins. Fixing one line or
+adding a language is editing one plain JSON file (or an ordinary Minecraft lang file), with no API key and no Java, and
+building the mod never needs Python: [docs/TRANSLATING.md](docs/TRANSLATING.md) says
+how, and how the harness that translates new and changed text works. The first set of languages is planned for 2.7 (see the
+roadmap).
 
 ## Code
 

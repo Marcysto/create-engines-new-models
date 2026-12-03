@@ -184,6 +184,16 @@ public final class CEItems {
 		.model((c, p) -> p.generated(c, p.modLoc("item/soot")))
 		.register();
 
+	/** Leached from a washed compost cake: the salt that nitre solution, and so nitrous oxide, is made from. */
+	public static final ItemEntry<Item> NITRE = REGISTRATE.item("nitre", Item::new)
+		.model((c, p) -> p.generated(c, p.modLoc("item/nitre")))
+		.register();
+
+	/** Soot, bone meal and rotten flesh pressed together; washed in a fan, it gives up nitre. */
+	public static final ItemEntry<Item> COMPOST_CAKE = REGISTRATE.item("compost_cake", Item::new)
+		.model((c, p) -> p.generated(c, p.modLoc("item/compost_cake")))
+		.register();
+
 	/** Four buckets of one fluid in one item, for carrying fuel where there is no pipe. */
 	public static final ItemEntry<JerryCanItem> JERRY_CAN = REGISTRATE.item("jerry_can", JerryCanItem::new)
 		.model((c, p) -> p.withExistingParent(c.getName(), p.modLoc("block/jerry_can/item")))

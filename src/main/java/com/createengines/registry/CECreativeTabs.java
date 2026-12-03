@@ -2,10 +2,11 @@ package com.createengines.registry;
 
 import static com.createengines.CreateEngines.REGISTRATE;
 
+import java.util.Comparator;
+
 import com.createengines.CreateEngines;
 import com.createengines.compat.pollution.PollutionCompat;
 import com.simibubi.create.content.processing.sequenced.SequencedAssemblyItem;
-import com.tterrag.registrate.util.entry.RegistryEntry;
 
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
@@ -25,9 +26,13 @@ public final class CECreativeTabs {
 			.title(Component.translatable("itemGroup.create_engines.main"))
 			.icon(CEBlocks.CRANK_THROW::asStack)
 			.displayItems((parameters, output) -> {
-				for (RegistryEntry<Item, Item> entry : REGISTRATE.getAll(Registries.ITEM))
-					if (isListed(entry.get()))
-						output.accept(entry.get());
+				// Sorted by group; the sort is stable, so an item with no place keeps its registration order at the end
+				REGISTRATE.getAll(Registries.ITEM)
+					.stream()
+					.filter(entry -> isListed(entry.get()))
+					.sorted(Comparator.comparingInt(entry -> CECreativeOrder.rank(entry.getId()
+						.getPath())))
+					.forEach(entry -> output.accept(entry.get()));
 			})
 			.build());
 

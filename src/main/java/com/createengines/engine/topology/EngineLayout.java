@@ -27,6 +27,7 @@ import net.minecraft.core.Direction.Axis;
  * @param turbos     turbochargers on the engine's port networks
  * @param superchargers superchargers in the engine's intake networks
  * @param intercoolers intercoolers in the engine's intake networks
+ * @param vaporisers nitrous vaporisers in the engine's intake networks
  * @param heads      every cylinder head on the crankshaft; their tanks form one fuel and oil gallery for the engine
  * @param lines      how many crank lines the engine has; more than one where cranks are geared together one to one, in
  *                   which case {@link #segments()} lists them all, the first line's first
@@ -46,7 +47,7 @@ public record EngineLayout(BlockPos primary, Axis axis, List<Segment> segments, 
 						   List<BlockPos> batteries, List<BlockPos> alternators, List<BlockPos> sumps,
 						   List<BlockPos> radiators,
 						   List<BlockPos> governors, List<BlockPos> heads,
-						   List<Turbo> turbos, List<Inline> superchargers, List<Inline> intercoolers, double flywheelInertia,
+						   List<Turbo> turbos, List<Inline> superchargers, List<Inline> intercoolers, List<Inline> vaporisers, double flywheelInertia,
 							   double isolatedInertia, double isolatedResonanceFactor,
 							   int lines, Set<BlockPos> members, java.util.Map<BlockPos, Integer> portCells, boolean incomplete,
 							   boolean broken) {
@@ -82,7 +83,7 @@ public record EngineLayout(BlockPos primary, Axis axis, List<Segment> segments, 
 	}
 
 	/**
-	 * A supercharger or an intercooler, which sits in one of this engine's intake networks.
+	 * A supercharger, an intercooler or a nitrous vaporiser, which sits in one of this engine's intake networks.
 	 *
 	 * @param intake index into {@link #ports()} of the intake network it is in
 	 * @param parallel the air can reach the heads without going through it, so it shares the flow
@@ -153,6 +154,7 @@ public record EngineLayout(BlockPos primary, Axis axis, List<Segment> segments, 
 	 *                      other branches; any other is in series, and all of the flow goes through it
 	 * @param mufflers      mufflers in an exhaust line, which quiet what the engine sounds like
 	 * @param traps         soot traps in an exhaust line, which catch the soot of a rich engine
+	 * @param vaporisers    nitrous vaporisers in an intake line, which boil liquid nitrous oxide into its air
 	 * @param run           how many blocks the gas goes through from a head to the nearest opening, the opening included,
 	 *                      averaged over the heads: how long a run it is, which sets how its exhaust rings (only the sound)
 	 */
@@ -160,7 +162,17 @@ public record EngineLayout(BlockPos primary, Axis axis, List<Segment> segments, 
 							  List<BlockPos> throttles, List<BlockPos> sensors, List<BlockPos> turbos,
 							  List<BlockPos> superchargers, List<BlockPos> intercoolers, Set<BlockPos> parallel,
 							  List<BlockPos> mufflers, List<BlockPos> traps, int run, List<BlockPos> airFilters,
-							  List<BlockPos> exhaustBrakes) {
+							  List<BlockPos> exhaustBrakes, List<BlockPos> vaporisers) {
+
+		/** A line with no nitrous vaporiser in it. */
+		public PortNetwork(PortKind kind, int openings, int flooded, int heads, List<BlockPos> outlets,
+						   List<BlockPos> throttles, List<BlockPos> sensors, List<BlockPos> turbos,
+						   List<BlockPos> superchargers, List<BlockPos> intercoolers, Set<BlockPos> parallel,
+						   List<BlockPos> mufflers, List<BlockPos> traps, int run, List<BlockPos> airFilters,
+						   List<BlockPos> exhaustBrakes) {
+			this(kind, openings, flooded, heads, outlets, throttles, sensors, turbos, superchargers, intercoolers, parallel, mufflers,
+				traps, run, airFilters, exhaustBrakes, List.of());
+		}
 
 		/** A line with no exhaust brake in it. */
 		public PortNetwork(PortKind kind, int openings, int flooded, int heads, List<BlockPos> outlets,

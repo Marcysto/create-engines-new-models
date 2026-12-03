@@ -22,7 +22,7 @@ import com.tterrag.registrate.util.entry.BlockEntry;
 import net.minecraft.world.level.material.MapColor;
 
 /** The engine casing in its styles, and the shafts and cogwheels clad in it. Registered from the middle of
- * {@link CEBlocks}, which keeps the order the creative tab lists them in. */
+ * {@link CEBlocks}. The creative tab order is set by {@link CECreativeOrder}. */
 public final class CECasingBlocks {
 
 	private CECasingBlocks() {

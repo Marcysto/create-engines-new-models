@@ -96,14 +96,32 @@ public final class BuildPreview {
 
 	/** The cells the blueprint would fill with its origin at {@code origin}, at most {@link #MAX_DRAWN} of them. */
 	public static List<BlockPos> cells(Blueprint blueprint, BlockPos origin) {
-		List<BlockPos> cells = new ArrayList<>(Math.min(blueprint.parts()
-			.size(), MAX_DRAWN));
-		for (Blueprint.Part part : blueprint.parts()) {
-			if (cells.size() >= MAX_DRAWN)
-				break;
+		List<Blueprint.Part> drawn = drawn(blueprint);
+		List<BlockPos> cells = new ArrayList<>(drawn.size());
+		for (Blueprint.Part part : drawn)
 			cells.add(origin.offset(part.x(), part.y(), part.z()));
-		}
 		return cells;
+	}
+
+	private static @Nullable Blueprint drawnFor;
+	private static List<Blueprint.Part> drawnParts = List.of();
+
+	/**
+	 * The parts that get an outline: all of them, or the {@link #MAX_DRAWN} nearest the origin if there are more. Chosen once per
+	 * blueprint, not every frame (the sort is the cost this cap exists to avoid).
+	 */
+	private static List<Blueprint.Part> drawn(Blueprint blueprint) {
+		if (blueprint == drawnFor)
+			return drawnParts;
+		List<Blueprint.Part> parts = blueprint.parts();
+		if (parts.size() > MAX_DRAWN) {
+			List<Blueprint.Part> sorted = new ArrayList<>(parts);
+			sorted.sort(java.util.Comparator.comparingLong(p -> (long) p.x() * p.x() + (long) p.y() * p.y() + (long) p.z() * p.z()));
+			parts = List.copyOf(sorted.subList(0, MAX_DRAWN));
+		}
+		drawnParts = parts;
+		drawnFor = blueprint;
+		return parts;
 	}
 
 	/**

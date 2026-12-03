@@ -13,7 +13,7 @@ from models.controls import controls
 from models.crank import cam_lobe, camshaft, crank_throws, crankshaft
 from models.cylinder import cylinder, rod
 from models.electric import alternator, battery, starter
-from models.fittings import air_filter, black_box, dyno, intercooler, jerry_can, muffler, soot, soot_trap
+from models.fittings import black_box, compression_condenser, dyno, intake_cores, jerry_can, muffler, soot, soot_trap
 from models.flywheel import cast_flywheel, dual_mass_flywheel
 from models.head import head, valve
 from models.induction import supercharger, turbo_port, turbocharger, variable_supercharger, variable_turbocharger
@@ -69,8 +69,7 @@ def main():
     dual_mass_flywheel()
     dyno()
     black_box()
-    intercooler()
-    air_filter()
+    intake_cores()
     transmission()
     muffler()
     engine_casing()
@@ -79,6 +78,7 @@ def main():
     refinery()
     flare_stack()
     soot_trap()
+    compression_condenser()
     soot()
     jerry_can()
 

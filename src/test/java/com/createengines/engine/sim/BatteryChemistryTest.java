@@ -189,4 +189,13 @@ class BatteryChemistryTest {
 		assertEquals(Double.POSITIVE_INFINITY, BatteryChemistry.ticksLeft(50, -1), "a negative rate is nothing drawn");
 		assertEquals(0, BatteryChemistry.ticksLeft(-3, 1), EPS, "no charge: none left");
 	}
+
+	@Test
+	void aBankBelowTheFlatLineCannotTurnAnEngineOver() {
+		assertTrue(!BatteryChemistry.isFlat(BatteryChemistry.FLAT_BELOW), "at the line it is not yet flat");
+		assertTrue(BatteryChemistry.isFlat(BatteryChemistry.FLAT_BELOW - 1e-6));
+		assertTrue(BatteryChemistry.isFlat(0));
+		assertTrue(BatteryChemistry.isFlat(Double.NaN), "a reading that is not a number is flat");
+		assertTrue(BatteryChemistry.FLAT_BELOW < BatteryChemistry.SAG_BELOW, "weak comes before flat");
+	}
 }

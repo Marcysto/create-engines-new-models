@@ -39,7 +39,8 @@ question, not an obstacle ([CLAUDE.md](../CLAUDE.md)).
 | 2.4 | Running Hot | **Temperature in degrees, overheating you can reach** (a soft power loss in both modes, an exception the author approved on 2026-11-25), heat that follows work, **the Radiator** (closed loop, sheds more with a fan or on a moving contraption), and **the wear overhaul, part 2** (heat drives wear and failures, rod wear from load, plug and turbo wear wired, gasket recipes) (author, 2026-11-25), **a full sound rework** (each engine's note built from its banks, exhausts, cylinder size, cam and fuel instead of one shared firing sound; client-side only, and bearable with many engines running in a build) (author, 2026-11-25), and **splitting the giant source files**, with no behaviour change (author, 2026-11-26) | Large |
 | 2.5 | Open Garage (was 2.4 until 2026-11-25) | Reach: a new API minor (**fuel supply, a shared combustion model and animation for addon engines**, author, 2026-11-26), energy and probe mods, the next Create, a second example addon; **Create: Petrochem and Create: Pocket Sized support** (author, 2026-11-27; planned); **piston rings**, **polluted intake air**, **high- and low-compression piston variants**, **rotor variants (a precision rotor among them) with an exhaust niche**, (author, 2026-11-23), a **W layout for the Bank Builder** (author, 2026-11-24), **light, standard and heavy-duty crank types** (author, 2026-11-27; proposed), then **look, sound and performance** only where the 2.0.x pass found something (all of it was 2.3 until the author moved it, 2026-11-24; its sound went to 2.4's sound rework, 2026-11-25); **displacement noise in the engine note** (author, 2026-11-27; a first version is in); **a texture rework, with some new models, so the mod looks like part of Create** (author, 2026-11-25, from player complaints; moved from 2.4 on 2026-11-26); **Doppler on moving engines** and **a very subtle close-range rumble** (author, 2026-11-29; built, not heard or seen in game) | Medium to large |
 | 2.6 | Stop and Go (working title) | A **compression brake** that lets an engine hold a network back, and **intake air from the biome** as an option, off by default (author, 2026-11-29); a **Create: Power Grid test row** (author, 2026-11-29); **engines in the dry hulls of Create: Atmospherics** (author, 2026-11-29) (biome air, Power Grid and the dry hulls moved to 2.5.1 and built, author, 2026-11-30); a **Variable Governor** that redstone moves between a low and a high idle (author, 2026-11-30); **a throttle that takes hold sooner** (author, 2026-11-30); an **Exhaust Brake** that stops and brakes rotaries (author, 2026-11-30); a **Create: Electro Energetics test row** and a **Create: Atmospherics test row** (author, 2026-11-30); a **Create: Low-Heated test row** (author, 2026-12-01; built, as is the reboiler support); the brakes, the governor and the throttle are built too; the baseline translations moved to 2.7 (author, 2026-12-01) | Medium to large |
-| 2.7 | Many Tongues (working title) | **The baseline translations** (author, 2026-11-29; moved here from 2.6 on 2026-12-01, below) and **a translation harness** that translates all new and changed text by machine (author, 2026-11-29; placed here rather than in 3.0 by choice, as the author left it open); **nitrous oxide**: a liquid, a vaporiser and a gas in the intake manifolds (author, 2026-11-23; moved from 2.6 on 2026-12-01); nothing built | Medium to large |
+| 2.7 | Laughing Gas (working title; was Many Tongues until 2026-12-02) | **The baseline translations** (author, 2026-11-29; moved here from 2.6 on 2026-12-01, below) and **a translation harness** that translates all new and changed text by machine (author, 2026-11-29; placed here rather than in 3.0 by choice, as the author left it open); **nitrous oxide**: a liquid, a vaporiser and a gas in the intake manifolds (author, 2026-11-23; moved from 2.6 on 2026-12-01); built so far: the liquid itself (2026-12-02) | Medium to large |
+| 2.8 | Breathing Room (working title) | **A hi-flow exhaust manifold**: a new block that flows better and takes more heat, with the standard manifold unchanged (author, 2026-12-02; proposed); **a dyeable, deeper Maker's Plate**: dye for the face and rim, glow ink, torque on the plate, a stale-stamp note and a performance rating and class from D to X, scored from power and torque (author, 2026-12-02; proposed) | Small to medium |
 | 3.0 | Clean Slate | The second breaking cleanup: drop 1.x migrations, regenerate baselines, API 2.0 | Large |
 
 **Shipped so far (tags):** 2.0.0 (2026-11-21), 2.0.1 and 2.0.2 (2026-11-22), 2.1.0 (2026-11-23), 2.2.0 (2026-11-24), 2.3.0 (2026-11-25), 2.4.0 (2026-11-27), 2.5.0 (2026-11-29) and 2.5.1 (2026-11-30). 2.6 is in progress and
@@ -1171,7 +1172,7 @@ reading them (`EngineController.java` was the most-read file).
 | `client/ShowcaseRun.java` | `ShowcaseBuild` (floor, engines, bank, pipes, fuelling), `ShowcaseTrailer` (shots, poses, cues, shot list), `ShowcaseHooks` (event handlers), beside the existing `ShowcaseRunAero` and `ShowcaseRunFeatures` | `TrailerCoverageTest`, `TrailerFramingTest` and the skills move with it. |
 | `tools/generate_models.py` | A `tools/models/` package: a core module (`box`, `write`) and one module per existing `# ---` section | Output byte-identical, checked by diffing the generated folder. |
 | `gametest/BlueprintGameTests.java`, `gametest/StressGameTests.java` | By subject, as `EngineGameTests` | Saved-data tests stay in the original class. |
-| `registry/CEBlocks.java` | Block families (`CEEngineBlocks`, `CEInductionBlocks`, `CEElectricBlocks` and so on), blockstate helpers in `CEBlockstates` | Registration order kept, so the creative tab order does not move. `reg:` manifest keys use the Registrate ID and are safe. |
+| `registry/CEBlocks.java` | Block families (`CEEngineBlocks`, `CEInductionBlocks`, `CEElectricBlocks` and so on), blockstate helpers in `CEBlockstates` | Registration order is free to change: the creative tab order is set by `CECreativeOrder`. `reg:` manifest keys use the Registrate ID and are safe. |
 | `engine/topology/EngineScanner.java` | Optional: `PortTracer` (trace, run length, port network) and `CrankSeeds` | May stay whole if it reads well. |
 | `client/VisualSmokeTest.java` | Later | The sound plan's step 0 is editing it. |
 
@@ -1188,7 +1189,7 @@ All are now under 800 lines. Where the result differs from the first design:
 - `EngineScanner` was split after all, into `PortTracer` and `CrankSeeds`.
 - `ShowcaseRun` became `ShowcaseRunBuild`, `Works`, `Rover`, `Camera` and `Hooks`, keeping the prefix that leaves them out of the jar.
 - `VisualSmokeTest` became it, `VisualSmokeTestScenes` and `VisualSmokeTestEffects`.
-- `CEBlocks` gave up only `CEBlockstates` and `CECasingBlocks`; the rest reads well as one list, and its order is the creative tab's.
+- `CEBlocks` gave up only `CEBlockstates` and `CECasingBlocks`; the rest reads well as one list (the creative tab order lives in `CECreativeOrder`).
 - **Not run in a client:** the showcase and visual smoke splits are compiled only.
 - `generate_models.py` is now its `main()` over the `tools/models/` package. Its output was compared before and after: identical.
 
@@ -2509,12 +2510,35 @@ reviewers but the mod's casual players** (the author, 2026-11-29), so every lang
 - **Compatibility:** new files only; no ID, key or saved data moves.
 - Not included: the listing page, the docs and trailer captions.
 
-## 2.7 Many Tongues (working title; author, 2026-11-29)
+## 2.7 Laughing Gas (working title; author, 2026-12-02)
 
-The translation harness, and nitrous oxide, which the author moved here from 2.6 on 2026-12-01. The working title was
-chosen for the harness alone.
+The translation harness, and nitrous oxide, which the author moved here from 2.6 on 2026-12-01. The first working
+title, Many Tongues (2026-11-29), was chosen for the harness alone; the author renamed it Laughing Gas on 2026-12-02
+to cover nitrous.
 
-### The translation harness (planned)
+### The translation harness (planned; the tool is built, 2026-12-02)
+
+**Built (2026-12-02):** `tools/translate.py` and `tools/i18n/`, described in [TRANSLATING.md](TRANSLATING.md): finding work by
+the hash of the English (moved lines keep their translation, removed keys pruned), a person's file that always wins and is
+set aside when its English changes, the checks (arguments, `%`, script, glossary, length by place), a per-month character
+ledger that stops before the allowance, a `--full` that only prints its count until `--confirm-chars` repeats it, a fake
+translator, an Azure adapter, and **a free engine that needs no account (the default)**: any OpenAI-compatible chat server,
+such as a local Ollama, told what each line is (Azure signed the author up for nothing, 2026-12-02, so "always free" had to
+come from somewhere else). Measured with local models on a 3060 Ti: a thinking model took about ten hours a language;
+`qwen2.5:7b` takes about half an hour, passes 75 of 75 Chinese lines and 71 of 75 Russian lines after the harness sends refused
+lines back with the reason, and still makes meaning errors in Russian that no check can see (the quality table in
+[TRANSLATING.md](TRANSLATING.md)). Quality fixes in the harness: units and names kept, Create's own wording read from its
+jar, domain notes and a seeded glossary (unreviewed by a native speaker), inflection-tolerant glossary checks, a wrong-script
+check, and the repair pass; then, as the author found the meaning errors too large, the mod's own lines as context for each name,
+names translated first and told to every line that mentions them, and a 35-term glossary of the mod's nouns for both pilots.
+The tested model is now `qwen3:8b` (on 18 hard lines it got the mod's nouns right in both pilots). Lang files typed straight
+into the mod are kept, not overwritten (`--adopt`).
+Tests: `tools/test_i18n*.py` (118 cases against fake servers and translators), `TranslationFilesTest`,
+and `LangTemplateTest` extended to the shipped folder; CI runs `translate.py --check`, and the release template and gate carry
+the `--strict` line. **Not built or not run:** the Azure adapter has never met the live service (no key yet), the 100-string
+Azure-against-AI sample below is still to do, the glossary's terms are empty, `languages.json` marks only `zh_cn` and `ru_ru`
+as machine translated (the two pilots; the rest wait for their turn in the baseline order), credits and taking a sheet back
+in are not built, and there are no translations yet.
 
 The author asked for a harness that translates all new and changed text automatically once the baseline exists. It goes in
 2.7, not 3.0: it only adds a tool, and until it exists every English change leaves players reading English in that spot.
@@ -2570,6 +2594,62 @@ service-limits page an hour).
 
 ### Nitrous oxide: a liquid, a vaporiser and a gas in the intake (author, 2026-11-23; proposed)
 
+**Built so far (2026-12-02):** the liquid, `create_engines:nitrous_oxide` ("Liquid Nitrous Oxide"), with a bucket, its own
+animated still and flowing sprites (clear and pale, a restless surface, small rising bubbles; the first step of "How boiling
+cold can be shown", still **unlooked at in game**), a pale tint, density 1220 and temperature 184 K. Its block is inert (not
+a fuel block), and it is no fuel, oil or coolant (`NitrousFluidGameTests`). It has **no recipe and no way to make it yet**, so
+it is reachable only from the creative tab or a command. **Frost on tanks and pipes (2026-12-02, first cut, never seen in game):** `client/render/ColdFrost` scans the loaded chunks
+within five chunks of the player once a second for Create fluid tanks holding nitrous oxide (at most 24) and fluid and glass
+pipes with nitrous flowing in them (at most 128), nearest first. It draws a translucent rime texture (`block/frost`) over a
+tank's sides and top up to the liquid's level, and over a pipe's body and its arms (`FrostShape`), after translucent blocks.
+It reads them and changes nothing; no mixin. Encased pipes, pumps and valves get none. `FrostLevel` is the pure build-up: 3
+seconds to full, 5 to melt (tuned by eye later). The frost climbs from the bottom as it builds (`FrostLevel.creep`, a soft front, so it grows up and melts back down), a tank is frosted over its whole height, strongest at the liquid and fading out above it (`FrostLevel.reach`, no hard edge; even 1 mB frosts the lowest block, `FrostLevel.plateau`), and that liquid line eases instead of jumping once a second, and a second finer layer drifts and twinkles over the first (`FrostLevel.glint`). Not done: the particles and crackle, a look in Flywheel, Sodium and on a
+moving contraption, and a client profile on a large tank bank.
+
+**The Nitrous Vaporiser block (2026-12-02, never seen in game, no recipe):** `create_engines:nitrous_vaporiser`, an intake
+core like the intercooler (air through its two ends), a drum with a brass liquid inlet drawn by `generate_models.py`. It holds
+1000 mB, takes only liquid nitrous oxide and only on a side face, shows a comparator level, and is switched on by a redstone
+signal (`NitrousVaporiserGameTests`). The engine scan lists it on its intake network (`PortNetwork.vaporisers()`, and now `EngineLayout.vaporisers()`).
+
+**The gas in the intake (2026-12-02, unseen in game, figures proposed and not yet approved):** `engine/sim/Nitrous` is the pure
+class, kept beside `Intercooler` in `Induction` and applied after the intercoolers. While its vaporiser is switched on and
+holds liquid, every cylinder on its intake network draws a charge `OXYGEN_GAIN` (13%, times the `nitrousGain` setting) denser and `CHARGE_COOLING` (5%) colder,
+which is all the sim needs: the injector decides whether the extra air is used (a lean engine cannot), and the pre-ignition
+model already reads intake pressure, so high compression pays for it. The liquid is used per firing,
+`DRAW_PER_FIRING` (2 mB) for each firing of a cylinder on the vaporiser, so a V8 at 128 RPM (8.5 firings a second) uses about 17 mB
+a second and a full 1000 mB vaporiser lasts about a minute; faster engines use it faster. (The first cut charged 20 mB a second
+for each tick a cylinder was burning, but a cylinder burns for only a small part of its cycle, so a V8 used about 1 mB a
+second and a full vaporiser lasted about 15 minutes; the author saw that in game on 2026-12-02.) The gas stops with the liquid. The dynamometer leaves it out of a rating (nitrous is a burst, not a class) unless
+`EngineSimulation.setRatingWithNitrous` asks. No config key, no setting, no change to a cylinder with no vaporiser upstream
+(`compat/behaviour.txt` and `compat/trajectories.txt` untouched). The goggle line on the vaporiser gives how many firings its liquid
+lasts. **Measured** (`NitrousTest.theDynoTable`, 4 cylinders, gasoline, peak SU): crude 19,906 to 25,844 (+29.8%), low
+compression 18,447 to 24,091 (+30.6%), high compression 21,931 to 28,390 (+29.5%). The first guess (30% and 15%) doubled the
+power, far more than a turbo, so it was cut. High compression gains a little less than low, but the dyno runs a spark engine
+at its usual boost only, so how much pre-ignition costs a high compression engine on top of boost is not measured here. The
+dyno also cannot show a lean engine, because it runs a cylinder at full rack with fuel matched to its air. **The author's
+say is needed on 12%, 5% and 2 mB a firing** (point 2 below); they were not asked. GameTests
+(`NitrousEngineGameTests`): an engine runs through a vaporiser, the scan lists it, a switched-on one uses liquid and a
+switched-off one keeps it.
+**The chain is built (2026-12-02, approved by the author as proposed, none of it seen in game):** compost cake (2 soot, bone meal,
+rotten flesh, in a basin, makes 2), fan washing (2 nitre, 25% chance of a third), nitre solution (4 nitre and 1000 mB of
+water, 1000 mB), and a refining route (`refining/nitrous_oxide.json`: 1000 mB of solution to 250 mB of liquid nitrous oxide,
+heated, speed 0.5, no catalyst, and a new optional recipe field `"compression": true`). A route with `compression` runs only
+while a Compression Condenser (`create_engines:compression_condenser`, a shaft block) touching any block of the column is
+turning at 8 RPM or more and not overstressed; the column asks it each tick it has feed and room, and it loads its shaft with 4
+SU per RPM only while asked, so it stops with an empty inlet. With none turning, the column says so on its goggles
+(`Limit.NO_COMPRESSION`) and keeps its solution. Items `nitre` and `compost_cake`, fluid `nitre_solution` (inert, with a
+bucket), crafting recipes for the Vaporiser and the Condenser. The gas is never a stored fluid: the condenser does the whole
+step. `NitrousChainRecipesTest` pins the figures; `NitrousChainGameTests` runs a column with and without a turning condenser. The
+item textures are drawn like vanilla's amethyst shard and Create's doughs; the Condenser's model is a first cut (a brass
+chamber between two copper casing rings, drawn by `generate_models.py`).
+**Ponder (2026-12-02):** two pages in `ponder/NitrousScenes`, "Nitrous Vaporiser" (on the intake schematic: the vaporiser, a pump and
+tank, the redstone signal, what the gas does and what it uses) and "Making Nitrous Oxide" (on the refinery schematic: cake, nitre,
+solution, the column and a Condenser turning against it), each pointing at the other. They open from the Vaporiser, the Condenser,
+nitre, compost cake and both buckets. They have been played by the client audit, never looked at.
+**Still to do:** the vaporiser's own frost and vapour, the trailer shot (`later`
+in `trailer-parts.txt`), a blueprint round-trip test, a `ConfigMatrixTest` row, `pitest` re-run (`engine/sim` changed), and the
+author's say on the gas's figures (13%, 5%, 2 mB a firing; `nitrousUse` scales the last).
+
 **Answered by the author on 2026-11-30**, settling points the design below still lists as open: one Vaporiser, liquid
 input only, switched by redstone; a goggle line and a Ponder page explain the fluid, with no tank readout of its own.
 
@@ -2623,6 +2703,27 @@ boils at about -89°C, so no basin makes it. Nothing is built; names are placeho
 - **To check:** that a refining recipe can have an output that exists only once condensed. Inputs, yields, stress and cost
   are not settled.
 
+**Figures for the chain (proposed by Claude and approved by the author on 2026-12-02; built as below).** Set against what the vaporiser
+uses: 2 mB a firing, so a V8 at 128 RPM burns about 17 mB a second and a 1000 mB bucket buys about a minute of about 30% more
+power (`NitrousTest`). Against the refinery's own recipes: methanol gives 264 mB for 1000 mB of water at superheated, speed 0.5,
+and a log for every 250 mB; diesel gives 1100 mB at heated, speed 1.0.
+- **Compost cake:** 2 soot, 1 bone meal and 1 rotten flesh in a mixing basin make 2 cakes. Soot is the reason it is an
+  engine-owner's chain: it comes off engines that run rich.
+- **Nitre:** fan washing a cake leaves 2 nitre (the item), and a 25% chance of a third. So one cake is 2 to 3 nitre.
+- **Nitre solution:** 4 nitre and 1000 mB of water in a basin make 1000 mB of solution. No heat here.
+- **Refinery:** solution in, `heated`, speed 0.5 (as slow as methanol), no catalyst item (the nitre is the cost). It drives off
+  1000 mB of gas for each 1000 mB of solution.
+- **Compression Condenser:** turns that gas into 250 mB of liquid nitrous oxide, at 4 stress units per RPM (256 SU at 64 RPM)
+  while it works, which is a few cylinders' worth and lies under the brakes' cap (stress capped at spare capacity). It stops
+  with its inlet empty.
+- **What a minute of burst costs:** 1000 mB of liquid is four batches, 16 nitre, 8 cakes, so 8 soot, 4 bone meal and 4 rotten
+  flesh and a few minutes of a refinery. That is about the effort of a bucket of methanol times four, for a gain methanol does
+  not give (methanol is a fuel; this is on top of one), and a burst only a vaporiser can use.
+- **Why these numbers:** the yield of 250 is the methanol ratio, so nitrous is not easier than the fuel that boosts most; the
+  slow speed keeps a stockpile a thing you plan; the cost is items, not exotic ones, so no new ingredient chain is added.
+- **Open for the author:** every number above; whether the cake needs soot at all; whether a flare stack or a leak belongs
+  anywhere (it was dropped on 2026-11-30); whether the Condenser takes other gases later.
+
 **How boiling cold can be shown** (read on 2026-11-30 from Create 6.0.10's classes and `CEFluids`; nothing was run or drawn).
 - **In the liquid itself, with no hooks.** Create's tank, basin, spout and pipe renderers draw a fluid from its still or
   flowing sprite and its tint, and so does the glass pipe's Flywheel visual. Nitrous gets animated sprites of its own (the
@@ -2663,9 +2764,70 @@ in, vaporiser on, a cylinder downstream gains; a cylinder on another network doe
 reload with the gas on; chunk unload), a `LegacyWorldGameTests` case showing a 2.0 world with intake manifolds runs the same, a soak test of the draw on the tick path, and `pitest`
 re-run, since `engine/sim` changes. The fluid joins `compat/manifest.txt` when it ships.
 
+## 2.8 Breathing Room (working title; author, 2026-12-02; proposed)
+
+The author picked one idea from a talk about adding depth to the exhaust. Nothing is built.
+
+- **Hi-flow exhaust manifold.** A new block beside the standard Exhaust Manifold, made bigger and of better metal: less
+  restriction (so less back-pressure and a small power gain at high flow) and more tolerance of heat, at a higher price.
+  The standard manifold keeps every number it has, so no existing build changes ([COMPATIBILITY.md](COMPATIBILITY.md)).
+  It takes the same exhaust runs, so nothing in a saved world needs to move.
+- **Figures are open.** The size of the flow and heat gains, the price and the recipe are not set; they need the author's
+  say before building, and the new block needs a test of its own, a Ponder line and a trailer entry.
+- **Still to look at before building:** how `ManifoldBlock` and `PlainManifoldBlock` are built, and whether the sim has a
+  place for an exhaust flow figure (today only a turbine and the Exhaust Brake add back-pressure).
+
+### The Maker's Plate, deeper and dyeable (author, 2026-12-02; proposed, nothing built)
+
+The author liked all the dye ideas and two of the depth ideas. Today the plate is a flat brass block with a name, a builder
+and one stamped run (peak power and the speed it comes at); its text is a fixed dark brown, and the torque figure is kept but
+shown only in goggles and on the blueprint frame. Dyeing is a new, optional behaviour on an existing block, so it fits
+[COMPATIBILITY.md](COMPATIBILITY.md): a plate with no paint stays brass and an old world loads unchanged.
+
+- **Dye the enamel.** A dye colours the face of the plate; water washes it back to bare brass. It reuses the `CasingPaint`
+  rules (a dye is used up outside creative, water is kept). Paint lives in the plate's block entity as an optional field, and
+  the model is tinted with a tint index, so there are no sixteen extra models. The text colour is picked for contrast with
+  the paint.
+- **Two dye slots.** One dye for the face and one for the rim (sneak with the dye for the rim), for 256 combinations.
+- **Glow ink.** A glow ink sac makes the text glow; an ordinary ink sac turns it off again.
+- **Torque on the plate.** The renderer already has the figure; the plate alternates between the power line and the torque
+  line, or shows both when the plate is big enough to read them.
+- **A stale stamp (decided by the author, 2026-12-02).** The plate keeps the rating it was stamped at. When the engine's
+  measured rating changes (a new peak, from a part swapped, a cylinder added, a different fuel), goggles say the stamp is out
+  of date and the figures on the plate dim, until it is stamped again. **Wear does not count**, so worn parts never dim a
+  plate. The check reads the same measured curve the Dynamometer reads, so no fingerprint of parts is kept. Open: whether a
+  lower rating counts as stale as well as a higher one (the plan is that any change does), and how far the rating must move
+  before it counts, so a rounding wobble does not.
+- **A performance class, in the style of Forza's car classes (decided by the author, 2026-12-02).** Each stamp gets a
+  **rating**, a single number from 100 to 999, and a class from it, worst to best: **D, C, B, A, S1, S2, X**. The rating is
+  **a blend of peak power and peak torque** (author's choice), and **X is simply the best class possible: a rating of 999 or
+  more** (the number tops out at 999). The class is shown as a badge on the plate (with the rating), in goggles, on the framed
+  blueprint and in the Blueprint screen. It is worked out from the figures a plate already stores, so existing plates get one
+  without being stamped again, and it changes nothing about the engine. Open and for the author: the blend (the weight of
+  torque against power, and the scale that puts a typical engine near the middle of the range) and the six class boundaries;
+  both are set from the real figures of today's engines, shown to the author before they are built in.
+- **Still to look at before building:** how the tint reaches a block-entity-painted part (`PaintedBlockEntity`, the
+  Cylinder and Crankshaft blocks), where `PlateFigures` keeps its numbers so the rating and class have one owner, and how the plate
+  reads the engine's current rating for the stale check.
+- **Tests and docs when built:** a unit test that every rating lands in exactly one class, the classes are monotonic and a rating of 999 or more is X, a stale-stamp test (a changed rating goes stale, wear alone does not), a
+  `LegacyWorldGameTests` plate with no paint, a dye, wash and save and reload GameTest, a hitbox check if the model
+  changes, and a Ponder line, a goggle line, a trailer entry and a changelog line. The class thresholds are written in
+  one table that the docs read, so they cannot drift.
+
+Ideas discussed on 2026-12-02 and not placed: headers (tuned primary lengths); catalytic converters and DPFs as Pollution
+of the Realms blocks like the Air Filter, which the author wants but not for 2.7; a cold-air intake for naturally
+aspirated engines; exhaust gas recirculation; and an intake-side counterpart, which the author found too basic as a
+bigger-pipe upgrade (tuned runner length, plenum size, individual throttle bodies and a variable-length intake were the
+alternatives). None is a commitment.
+
 ## Known bug, not placed: a dry engine lends capacity while driven (found 2026-12-01)
 
-**Not fixed, and not planned for any release.** Found while fixing the starter self-loop (`a1f1008`); the author asked for it
+**Partly fixed (2026-12-02, author said "fix both", after a CurseForge report of a starter and crank that ran for ever with
+stress of 25 digits).** The units are mended: the capacity is lent per RPM, as a network reads it, with twice the stress asked
+for as headroom, where it was lent as a stress and so came out as many times too big as the engine was turning RPM. An engine's
+own starters no longer count as a load on that engine, which was a loop that grew without end, and a starter with nothing on its
+input stops once its bank is flat (under 1%). **Still open:** a dry engine still lends capacity (up to twice the stress asked of
+it) while something else turns it; that is the part the "possible fix" below would remove. Found while fixing the starter self-loop (`a1f1008`); the author asked for it
 to be written down for later.
 
 - **What happens.** A turning engine with no torque of its own (dry or stalled) publishes stress capacity equal to whatever

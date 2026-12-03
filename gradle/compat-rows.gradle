@@ -16,10 +16,15 @@ tasks.matching { it.name.startsWith('runGameTestServer') }.configureEach {
     def suffix = it.name.substring('run'.length())
     def runName = suffix.substring(0, 1).toLowerCase() + suffix.substring(1)
     def fml = new File(gameRuns.getByName(runName).gameDirectory.get().asFile, 'config/fml.toml')
+    // With Power Grid loaded, mods loading in parallel crashed about one launch in twelve with Registrate's "Found unused
+    // register callbacks" for one of Create's own blocks, before any test ran: 5 of 60 launches, against 0 of 40 loading on
+    // one thread and 0 of 30 without Power Grid (2026-12-02, docs/COMPAT.md). A race between the two mods, not this one's
+    def oneThread = it.name == 'runGameTestServerPowerGrid'
     doFirst {
         fml.parentFile.mkdirs()
         // FML fills in every other setting with its default
-        fml.text = 'disableConfigWatcher = true' + System.lineSeparator()
+        fml.text = 'disableConfigWatcher = true' + System.lineSeparator() +
+                (oneThread ? 'maxThreads = 1' + System.lineSeparator() : '')
     }
 }
 

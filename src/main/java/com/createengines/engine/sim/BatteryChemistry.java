@@ -84,6 +84,14 @@ public final class BatteryChemistry {
 		return Math.max(0, Math.min(charge, deliverableLimit(capacity, cold, enabled, coldLoss)));
 	}
 
+	/** Below this share of its capacity a bank is flat: too empty for a starter to turn an engine over with nothing on its input. */
+	public static final double FLAT_BELOW = 0.01;
+
+	/** Whether a bank holding {@code deliverableShare} of its capacity is flat, or not a number: see {@link #FLAT_BELOW}. */
+	public static boolean isFlat(double deliverableShare) {
+		return !(deliverableShare >= FLAT_BELOW);
+	}
+
 	/** Whether a bank holding {@code deliverableShare} of its capacity is low enough to hold a starter back: below {@link #SAG_BELOW}, or not a number. */
 	public static boolean isLow(double deliverableShare) {
 		return !(deliverableShare >= SAG_BELOW);

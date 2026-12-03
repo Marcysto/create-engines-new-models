@@ -1,0 +1,28 @@
+{
+  "type": "create:mixing",
+  "ingredients": [
+    {
+      "item": "create_engines:nitre"
+    },
+    {
+      "item": "create_engines:nitre"
+    },
+    {
+      "item": "create_engines:nitre"
+    },
+    {
+      "item": "create_engines:nitre"
+    },
+    {
+      "type": "neoforge:single",
+      "amount": 1000,
+      "fluid": "minecraft:water"
+    }
+  ],
+  "results": [
+    {
+      "amount": 1000,
+      "id": "create_engines:nitre_solution"
+    }
+  ]
+}

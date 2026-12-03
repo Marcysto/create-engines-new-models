@@ -1,5 +1,5 @@
-# Names and data a saved world or a built factory depends on. See CompatManifestTest.
 # Append only. Removing or editing a line breaks old worlds: major releases only.
+# Names and data a saved world or a built factory depends on. See CompatManifestTest.
 data:data/c/tags/fluid/biodiesel.json
 data:data/c/tags/fluid/diesel.json
 data:data/c/tags/fluid/ethanol.json
@@ -20,6 +20,7 @@ data:data/create_engines/loot_table/blocks/camshaft.json	0a79f51aa0546d69eff349a
 data:data/create_engines/loot_table/blocks/cast_flywheel.json	ccce2b517b9fb7756614fdd89c501bb95d8b8e55
 data:data/create_engines/loot_table/blocks/column_section.json	c739b559bfe6f3d98102dca1a31cd5ab9f35e9a3
 data:data/create_engines/loot_table/blocks/compression_brake.json	84f6bac8200239579c561e07ebc20d2a04cb306a
+data:data/create_engines/loot_table/blocks/compression_condenser.json	e91743ff91a4aeed3a638ba4fd622d8a1da06812
 data:data/create_engines/loot_table/blocks/condenser.json	27e7d6fb0a7eb139a7871a075d564752d3eef40a
 data:data/create_engines/loot_table/blocks/crank_throw.json	afbb397028cc69ded3b7e2aa067b455a83a5525b
 data:data/create_engines/loot_table/blocks/crankshaft.json	7113e84eaceec514032b21086eb941bf38ecdea0
@@ -60,6 +61,7 @@ data:data/create_engines/loot_table/blocks/light_crank_throw.json	e6a9bc4f358d72
 data:data/create_engines/loot_table/blocks/maf_sensor.json	a987ca9024d0a1d4b8b78f4fe2017a5e160e6746
 data:data/create_engines/loot_table/blocks/maker_plate.json	e9f250566c609adbba83e7eac8716e2a45262eb9
 data:data/create_engines/loot_table/blocks/muffler.json	200c1c89d2c4aa040e8749b66a3dad5759bc4d64
+data:data/create_engines/loot_table/blocks/nitrous_vaporiser.json	392655478c7325ce01ea10cb3bb6af1819b20228
 data:data/create_engines/loot_table/blocks/precision_cylinder.json	0a0c4e53304a78d08c8c74397fb279cdeab54b85
 data:data/create_engines/loot_table/blocks/precision_cylinder_head.json	8ca861870ed73ac27189d2571e077e4c3084a2ac
 data:data/create_engines/loot_table/blocks/radiator.json	e241a4884a4cf75216a76f17bfc412ccf89cf2fa
@@ -102,6 +104,7 @@ data:data/create_engines/recipe/compacting/sugar_mash_beetroot.json	1a6d8ad8f1f6
 data:data/create_engines/recipe/compacting/sugar_mash_cane.json	562e80900c6051d18cfb964749bccd7b30bda6ee
 data:data/create_engines/recipe/compacting/sugar_mash_potato.json	7c2a4b50347b50b16371f10b658ef06ce9aa2c09
 data:data/create_engines/recipe/compression_brake.json	ad08d8c6446c4aa4ec80421e16d3d12443392b66
+data:data/create_engines/recipe/compression_condenser.json	c2e0b592eb9a2de64bd8407cacbf5f3f045dfe7a
 data:data/create_engines/recipe/condenser.json	04fa6f737060eb8dfd32290aa0404b615f62af91
 data:data/create_engines/recipe/connecting_rod.json	70877361c899d8110f3a79337af5a0c244e37954
 data:data/create_engines/recipe/copper_gasket.json	8012ae17221a43f7364f26375ada4cb7cb166954
@@ -146,6 +149,7 @@ data:data/create_engines/recipe/low_compression_rotor.json	8de2f9fca675ff51cc418
 data:data/create_engines/recipe/maf_sensor.json	8eae49b79a9f798037a0079678e818863569641a
 data:data/create_engines/recipe/maker_plate.json	78527074be9b6971f2d1f17d2dfcdbe167fcb6ff
 data:data/create_engines/recipe/mixing/biodiesel.json	c82cf8bed2a888b6c2502bb532606d1363ed2028
+data:data/create_engines/recipe/mixing/compost_cake.json	09809ad3957ec7edc0c31549a80401d9cfd3e4d3
 data:data/create_engines/recipe/mixing/coolant.json	66b2bd7199c573cbacbca5b957905eafd23a49be
 data:data/create_engines/recipe/mixing/diesel.json	ffa061c416ca73af16fac2a0ad903eba277266f6
 data:data/create_engines/recipe/mixing/engine_oil.json	86e9f64988ec630f0eff53ade07f3b0af9321bac
@@ -160,8 +164,10 @@ data:data/create_engines/recipe/mixing/gasoline.json	bce6670745b16a7fe3d489cc012
 data:data/create_engines/recipe/mixing/gunpowder_from_soot.json	2c15a43be9f8e2a35afcc089bad39cacf51a57a8
 data:data/create_engines/recipe/mixing/kerosene.json	bf3070e6fedcb0d35497de5cca0f5f8e85629354
 data:data/create_engines/recipe/mixing/methanol.json	b9b3a8e24e055d9b4d9ec46c78fb1fa8c2078a90
+data:data/create_engines/recipe/mixing/nitre_solution.json	a8116eb76384ff99a46f4939814ad9f273ee7d0a
 data:data/create_engines/recipe/mixing/used_oil_coking.json	99828c0102226fcafe8b7600386e421d4b0b77a7
 data:data/create_engines/recipe/muffler.json	864a395480f07c166f4a706285ed9600367c2c09
+data:data/create_engines/recipe/nitrous_vaporiser.json	b5df80b8fae60c4de355f716b417790837132a56
 data:data/create_engines/recipe/oil_filter.json	62c44a4d17bea6ba52f6a9c9a42859641b9e487f
 data:data/create_engines/recipe/piston.json	61ec10f0ff3fc780f65c89e50d6993d5120d3631
 data:data/create_engines/recipe/piston_ring.json	e4e9002a96bd092e2da44133c1444c277aa6891a
@@ -178,12 +184,14 @@ data:data/create_engines/recipe/refining/ethanol_superheated.json	a68d901592ac4e
 data:data/create_engines/recipe/refining/gasoline.json	511ec16d5d59c66c585d83576ef276dacf472daa
 data:data/create_engines/recipe/refining/kerosene.json	0c43d682c07d87ad0ba6e05254d1fd69bf61042f
 data:data/create_engines/recipe/refining/methanol.json	5042e780e85e42f9fe3380ef69e8f4e857794c62
+data:data/create_engines/recipe/refining/nitrous_oxide.json	7e149e3d22d4d84045a02e4ba316c8d442ed5b30
 data:data/create_engines/recipe/rotor.json	bee80aa4d15f8ca51240133b1027badac7a49988
 data:data/create_engines/recipe/rotor_housing.json	732d9f6aa816024908b517c83ebd642a341ef764
 data:data/create_engines/recipe/rubber_gasket.json	c7d48b8c9d28c596a6b1bef4c133be0800ab0c54
 data:data/create_engines/recipe/service_kit.json	3d8732e7837cca45263eeb88da114c9f863eb983
 data:data/create_engines/recipe/soot_trap.json	67b41c2da2baf9b530e6f9167b5fb2e3596b94d2
 data:data/create_engines/recipe/spark_plug.json	7094217cda0ec6985913935375ca6614ed445b75
+data:data/create_engines/recipe/splashing/nitre.json	de2f67bcf6c2c029d43321a56bbde766d3dd132a
 data:data/create_engines/recipe/starter.json	01c323ef686cfdeebfb4578d55d86c643872cd37
 data:data/create_engines/recipe/stock_gasket.json	c308b8b3f0a3be2d0b44ef255b5dbbca6c6d3048
 data:data/create_engines/recipe/sump.json	778a923465949b69a5c44140f23f96d5765d9cb9
@@ -313,6 +321,7 @@ nbt:ColumnPortBlockEntity:Size
 nbt:ColumnPortBlockEntity:Width
 nbt:ColumnPortBlockEntity:WrongCatalyst
 nbt:CompressionBrakeBlockEntity:BrakeCut
+nbt:CompressionCondenserBlockEntity:Working
 nbt:CrankshaftBlockEntity:Angle
 nbt:CrankshaftBlockEntity:Condition
 nbt:CrankshaftBlockEntity:Dilution
@@ -630,11 +639,16 @@ reg:CESounds:gasket_blow
 reg:CESounds:head_warp
 reg:CESounds:intake_roar
 reg:CESounds:metal_tick
+reg:CESounds:nitrous_cutoff
+reg:CESounds:nitrous_flow
+reg:CESounds:nitrous_spray
 reg:CESounds:piston_seize
 reg:CESounds:preignition_knock
 reg:CESounds:rod_thrown
 reg:CESounds:seize_warning
 reg:CESounds:soot_catch
+reg:CESounds:starter_engage
+reg:CESounds:starter_release
 reg:CESounds:starter_whir
 reg:CESounds:supercharger_whine
 reg:CESounds:turbo_blowoff
@@ -651,6 +665,7 @@ reg:block:camshaft
 reg:block:cast_flywheel
 reg:block:column_section
 reg:block:compression_brake
+reg:block:compression_condenser
 reg:block:condenser
 reg:block:crank_throw
 reg:block:crankshaft
@@ -682,6 +697,7 @@ reg:block:light_crank_throw
 reg:block:maf_sensor
 reg:block:maker_plate
 reg:block:muffler
+reg:block:nitrous_vaporiser
 reg:block:precision_cylinder
 reg:block:precision_cylinder_head
 reg:block:radiator
@@ -705,6 +721,7 @@ reg:blockEntity:camshaft
 reg:blockEntity:cast_flywheel
 reg:blockEntity:column_port
 reg:blockEntity:compression_brake
+reg:blockEntity:compression_condenser
 reg:blockEntity:crankshaft
 reg:blockEntity:cylinder
 reg:blockEntity:cylinder_head
@@ -721,6 +738,7 @@ reg:blockEntity:heat_exchanger
 reg:blockEntity:maf_sensor
 reg:blockEntity:maker_plate
 reg:blockEntity:manifold
+reg:blockEntity:nitrous_vaporiser
 reg:blockEntity:radiator
 reg:blockEntity:rain_cap
 reg:blockEntity:rotor_housing
@@ -754,6 +772,8 @@ reg:fluid:gasoline
 reg:fluid:glycerin
 reg:fluid:kerosene
 reg:fluid:methanol
+reg:fluid:nitre_solution
+reg:fluid:nitrous_oxide
 reg:fluid:plant_oil
 reg:fluid:sugar_mash
 reg:fluid:used_oil
@@ -763,6 +783,7 @@ reg:item:blueprint
 reg:item:brake_rocker
 reg:item:butterfly_valve
 reg:item:cardboard_gasket
+reg:item:compost_cake
 reg:item:connecting_rod
 reg:item:copper_gasket
 reg:item:creative_service_kit
@@ -780,6 +801,7 @@ reg:item:light_connecting_rod
 reg:item:lightweight_rotor
 reg:item:low_compression_piston
 reg:item:low_compression_rotor
+reg:item:nitre
 reg:item:oil_filter
 reg:item:piston
 reg:item:piston_ring

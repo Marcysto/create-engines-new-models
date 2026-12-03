@@ -28,7 +28,8 @@ public class GlowParticle extends TextureSheetParticle {
 		yd = ySpeed;
 		zd = zSpeed;
 		friction = 0.88f;
-		gravity = 0;
+		// A heavy vapour settles; nothing else weighs anything
+		gravity = options.weight() > 0 ? 0.07f * Mth.clamp(options.weight(), 0, 1) : 0;
 		hasPhysics = false;
 		quadSize = options.size() * (0.8f + random.nextFloat() * 0.4f);
 		lifetime = Math.max(2, Math.round(options.lifetime() * (0.8f + random.nextFloat() * 0.4f)));
@@ -64,9 +65,10 @@ public class GlowParticle extends TextureSheetParticle {
 		// Swirling turbulence: a smooth flow field that is nearly the same for neighbouring blobs, so a crowd of them
 		// moves as one eddying cloud instead of a spray of unrelated dots
 		double t = age * 0.35;
-		double push = 0.006 + quadSize * 0.05;
+		double push = (0.006 + quadSize * 0.05) * (1 - 0.85 * Mth.clamp(options.weight(), 0, 1));
 		xd += Math.sin(y * 19 + t + z * 7) * push;
-		yd += Math.sin(z * 17 + t * 1.3 + x * 5) * push;
+		// A weighty vapour is not lifted: it only sways sideways as it sinks
+		yd += Math.sin(z * 17 + t * 1.3 + x * 5) * push * (options.weight() > 0 ? 0.2 : 1);
 		zd += Math.sin(x * 21 + t * 0.8 + y * 6) * push;
 		oRoll = roll;
 		roll += 0.04f * (random.nextFloat() - 0.3f);

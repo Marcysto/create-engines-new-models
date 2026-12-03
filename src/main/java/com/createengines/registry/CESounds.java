@@ -21,13 +21,23 @@ public final class CESounds {
 	public static final DeferredHolder<SoundEvent, SoundEvent> CYLINDER_FIRE = register("cylinder_fire");
 	/** An engine's exhaust note, made up as it plays; the recording named in sounds.json is never read. */
 	public static final DeferredHolder<SoundEvent, SoundEvent> ENGINE_NOTE = register("engine_note");
-	/** The starter motor turning an engine over: a seamless loop, played for as long as it is cranking. */
+	/** The starter motor turning an engine over. Streamed from StarterSynth; its recording only stands behind the event. */
 	public static final DeferredHolder<SoundEvent, SoundEvent> STARTER_WHIR = register("starter_whir");
+	/** The starter's pinion thrown into the ring gear as it takes hold: a clunk, a crunch and the motor surging up. */
+	public static final DeferredHolder<SoundEvent, SoundEvent> STARTER_ENGAGE = register("starter_engage");
+	/** The starter's pinion backing out as it lets go: a clack and the motor winding down. */
+	public static final DeferredHolder<SoundEvent, SoundEvent> STARTER_RELEASE = register("starter_release");
 
 	/** A turbocharger's wheel spooling: a seamless loop, pitched with the wheel's speed. */
 	public static final DeferredHolder<SoundEvent, SoundEvent> TURBO_WHISTLE = register("turbo_whistle");
 	/** A blow-off valve dumping boost, with the flutter of the compressor surging. */
 	public static final DeferredHolder<SoundEvent, SoundEvent> TURBO_BLOWOFF = register("turbo_blowoff");
+	/** A Nitrous Vaporiser opening: a solenoid tick and a hard rush of cold gas out of the tank and down the tube. */
+	public static final DeferredHolder<SoundEvent, SoundEvent> NITROUS_SPRAY = register("nitrous_spray");
+	/** The settled rush of gas, a seamless loop that plays while a Nitrous Vaporiser is feeding an engine. */
+	public static final DeferredHolder<SoundEvent, SoundEvent> NITROUS_FLOW = register("nitrous_flow");
+	/** A Nitrous Vaporiser shutting: a click and the rush dying away. */
+	public static final DeferredHolder<SoundEvent, SoundEvent> NITROUS_CUTOFF = register("nitrous_cutoff");
 	/** A supercharger's gears and lobes: a seamless loop, pitched with its shaft. */
 	public static final DeferredHolder<SoundEvent, SoundEvent> SUPERCHARGER_WHINE = register("supercharger_whine");
 

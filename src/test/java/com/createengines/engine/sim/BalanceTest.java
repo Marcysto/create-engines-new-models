@@ -253,4 +253,25 @@ class BalanceTest {
 	void aColumnRefinesAtItsSpeed() {
 		scales(v -> Balance.refiningSpeed = v, () -> RefiningColumn.ratePerTick(2, 4), 2);
 	}
+
+	@Test
+	void nitrousFollowsItsSettings() {
+		scales(v -> Balance.nitrousUse = v, Nitrous::drawPerFiring, 2);
+		// The gain is a share of the intake pressure, so the extra charge doubles with the setting
+		scales(v -> Balance.nitrousGain = v, () -> nitrousCharge() - 1, 2);
+		Balance.nitrousGain = 0;
+		assertEquals(1, nitrousCharge(), EPS, "at 0 the gas adds nothing");
+		Balance.nitrousUse = 0;
+		assertEquals(0, Nitrous.drawPerFiring(), 0, "at 0 the liquid is not used");
+	}
+
+	/** The intake pressure of an idle cylinder (1) after a switched-on gas with liquid has acted on it. */
+	private static double nitrousCharge() {
+		CylinderModel cylinder = new CylinderModel(CylinderSpec.CRUDE, CamProfile.BASIC, 0, new Camshaft(), 0);
+		cylinder.intakePressure = 1;
+		Nitrous gas = new Nitrous(List.of(cylinder), Nitrous.Feed.UNLIMITED);
+		gas.tick(0.05);
+		gas.apply();
+		return cylinder.intakePressure;
+	}
 }

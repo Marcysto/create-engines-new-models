@@ -48,12 +48,12 @@ public class EngineReadoutGameTests {
 	}
 
 	@GameTest(template = "empty")
-	public static void horsepowerIsCalibratedSoTheBasicFourReadsAHundred(GameTestHelper helper) {
-		helper.assertTrue(EngineReadout.horsepower(1140f) == 1f, "1140 SU is one horsepower");
+	public static void horsepowerIsCalibratedToRealEnginesAtHalfALitreACylinder(GameTestHelper helper) {
+		helper.assertTrue(EngineReadout.horsepower(350f) == 1f, "350 SU is one horsepower");
 		helper.assertTrue(EngineReadout.horsepower(-50f) == 0f, "a negative power reads zero");
 		helper.assertTrue(EngineReadout.horsepower(0f, 256f) == 0f && EngineReadout.horsepower(445f, -10f) == 0f,
 			"no capacity or a backwards shaft reads zero");
-		helper.assertTrue(Math.abs(EngineReadout.horsepower(445f, 256f) - 99.9f) < 0.1f, "a 445 SU/RPM engine at 256 RPM is about 100 hp");
+		helper.assertTrue(Math.abs(EngineReadout.horsepower(445f, 256f) - 325.5f) < 0.1f, "a 445 SU/RPM engine at 256 RPM is about 325 hp");
 		helper.assertTrue(EngineReadout.hp(99.94f)
 			.equals("99.9"), "below 100 hp one decimal is shown");
 		helper.assertTrue(EngineReadout.hp(250.4f)
@@ -67,10 +67,10 @@ public class EngineReadoutGameTests {
 	public static void anEnginesOutputIsWhatIsAskedForUpToWhatItCanGive(GameTestHelper helper) {
 		EngineSummary light = summary(EngineState.RUNNING, 256, 445, 200, 1, 0, Diagnosis.Cause.NONE);
 		EngineSummary heavy = summary(EngineState.OVERLOADED, 256, 445, 900, 1, 0, Diagnosis.Cause.NONE);
-		helper.assertTrue(Math.abs(EngineReadout.output(light) - 44.9f) < 0.1f, "a light load delivers what it asks: " + EngineReadout.output(light));
+		helper.assertTrue(Math.abs(EngineReadout.output(light) - 146.3f) < 0.1f, "a light load delivers what it asks: " + EngineReadout.output(light));
 		helper.assertTrue(Math.abs(EngineReadout.output(heavy) - EngineReadout.capacity(heavy)) < 0.001f,
 			"an overloaded engine delivers all it has");
-		helper.assertTrue(Math.abs(EngineReadout.capacity(light) - 99.9f) < 0.1f, "capacity is what it could give at this speed");
+		helper.assertTrue(Math.abs(EngineReadout.capacity(light) - 325.5f) < 0.1f, "capacity is what it could give at this speed");
 		helper.succeed();
 	}
 

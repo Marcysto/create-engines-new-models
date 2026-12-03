@@ -14,6 +14,7 @@ import com.createengines.content.crankshaft.CrankshaftBlockEntity;
 import com.createengines.content.starter.StarterBlockEntity;
 import com.createengines.content.supercharger.SuperchargerBlock;
 import com.createengines.content.turbo.TurbochargerBlock;
+import com.createengines.content.vaporiser.NitrousVaporiserBlockEntity;
 import com.createengines.engine.sim.CamProfiles;
 import com.createengines.engine.sim.Camshaft;
 import com.createengines.engine.sim.CoolantSupply;
@@ -30,6 +31,7 @@ import com.createengines.engine.sim.IgnitionCoil;
 import com.createengines.engine.sim.InjectorAssist;
 import com.createengines.engine.sim.Torsion;
 import com.createengines.engine.sim.Intercooler;
+import com.createengines.engine.sim.Nitrous;
 import com.createengines.engine.sim.Supercharger;
 import com.createengines.engine.sim.Turbocharger;
 import com.createengines.engine.sim.OilSupply;
@@ -134,8 +136,7 @@ public final class EngineController {
 	/** Ticks left that a heavy starter is still choking the engine; full strength until {@link #COLD_ASSIST_FADE} remain. */
 	int coldAssistTicks;
 	@Nullable BlockPos activeStarter;
-	private final EngineStarters starters;
-	/** What the spark plugs draw from, told how cold the engine is each tick and drawn on by a starter. */
+	private final EngineStarters starters;	/** What the spark plugs draw from, told how cold the engine is each tick and drawn on by a starter. */
 	private final BatteryIgnition ignitionSupply;
 	/** Whether a working cylinder has a spark plug: only a spark engine's starter draws on the batteries. */
 	private final boolean sparkEngine;
@@ -315,6 +316,9 @@ public final class EngineController {
 		}
 		for (EngineLayout.Inline placed : layout.intercoolers())
 			sim.addIntercooler(new Intercooler(breathingOn(placed.intake(), provided, providedIntake)));
+		for (EngineLayout.Inline placed : layout.vaporisers())
+			if (level.getBlockEntity(placed.pos()) instanceof NitrousVaporiserBlockEntity vaporiser)
+				sim.addNitrous(new Nitrous(breathingOn(placed.intake(), provided, providedIntake), vaporiser.feed()));
 		for (int i = 0; i < provided.size(); i++) {
 			TorqueSource source = provided.get(i)
 				.source();
@@ -540,7 +544,9 @@ public final class EngineController {
 			.felt());
 		boolean drawsBattery = com.createengines.engine.sim.Tuning.crankingDraw && sparkEngine && ignitionSupply.hasBatteries();
 		// A spark engine with charge in its batteries can be cranked by a starter with nothing on its input; a compression engine cannot
-		boolean electricStart = drawsBattery && ignitionSupply.deliverableShare() > 0;
+		// The draw falls with the bank, so it never reaches nothing: a flat bank has to stop turning the engine, or a starter looped
+		// onto its own crank would go on for ever on what is left
+		boolean electricStart = drawsBattery && !com.createengines.engine.sim.BatteryChemistry.isFlat(ignitionSupply.deliverableShare());
 		starters.resolve(level);
 		starters.setElectricReady(electricStart);
 		starters.judgeFeeds(primary);
@@ -556,7 +562,7 @@ public final class EngineController {
 		// An overstressed network has stopped everything on it, so nothing is drawing on the engine. A brake's own load is
 		// not a draw: it is what the engine puts on the others
 		double load = crankSpeed == 0 || primary.isOverStressed() ? 0
-			: Math.max(0, primary.networkStress() - brakes.stress()) / Math.abs(crankSpeed) / torqueScale;
+			: Math.max(0, primary.networkStress() - brakes.stress() - starters.ownStress(primary)) / Math.abs(crankSpeed) / torqueScale;
 		smoothedLoad += (load - smoothedLoad) * 0.1;
 		double maxOmega = EngineSimulation.rpmToOmega(engineLimit());
 		sim.tickCranked(load, maxOmega, floor, floorDirection);

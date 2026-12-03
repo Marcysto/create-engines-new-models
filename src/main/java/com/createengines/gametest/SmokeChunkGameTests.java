@@ -76,8 +76,11 @@ public class SmokeChunkGameTests {
 	/**
 	 * A chunk can stay loaded without ticking, which is how the edge of a player's simulation distance behaves: blocks are
 	 * there, nothing runs. An engine caught in that and then ticked again must carry on, not wake up dead.
+	 * <p>
+	 * The chunk is far away, so it ticks only once other threads have loaded it: each of the engine's stages is counted from
+	 * when its chunk ticks, never from a fixed tick. The timeout covers the engine's 1200 ticks and two waits of 600.
 	 */
-	@GameTest(template = "empty", batch = "smoke-chunks", timeoutTicks = 2400)
+	@GameTest(template = "empty", batch = "smoke-chunks", timeoutTicks = 2500)
 	public static void anEngineInAChunkThatStopsTickingRunsAgainWhenItTicksAgain(GameTestHelper helper) {
 		SmokeReport report = new SmokeReport("chunks-limbo");
 		ServerLevel level = helper.getLevel();
@@ -90,30 +93,65 @@ public class SmokeChunkGameTests {
 			.create("smoke_limbo", java.util.Comparator.comparingLong(net.minecraft.world.level.ChunkPos::toLong), 0);
 		level.setChunkForced(chunkX, chunkZ, true);
 		TestEngine.build(level, at, true);
-		helper.runAtTickTime(300, () -> level.removeBlock(at.offset(STARTER_POWER), false));
-		helper.runAtTickTime(700, () -> {
-			EngineSummary before = summaryAt(level, at);
-			report.check("chunks", "the engine runs before its chunk stops ticking", before != null && before.state() == EngineState.RUNNING,
-				"state " + (before == null ? "none" : before.state()));
-			level.getChunkSource()
-				.addRegionTicket(limbo, chunk, 0, chunk);
-			level.setChunkForced(chunkX, chunkZ, false);
-		});
-		helper.runAtTickTime(900, () -> {
-			report.check("chunks", "the chunk is loaded but not ticking", level.hasChunk(chunkX, chunkZ)
-				&& !level.getChunkSource()
-					.isPositionTicking(chunk.toLong()),
-				"loaded " + level.hasChunk(chunkX, chunkZ) + ", ticking " + level.getChunkSource()
-					.isPositionTicking(chunk.toLong()));
-			level.setChunkForced(chunkX, chunkZ, true);
-			level.getChunkSource()
-				.removeRegionTicket(limbo, chunk, 0, chunk);
-		});
-		helper.runAtTickTime(1200, () -> {
-			EngineSummary after = summaryAt(level, at);
-			report.check("chunks", "the engine runs again once its chunk ticks again", after != null && after.state() == EngineState.RUNNING,
-				after == null ? "no engine" : "state " + after.state() + ", " + after.rpm() + " rpm");
-			conclude(helper, report);
+		int[] stage = {0};
+		long[] since = {0};
+		EveryTick.run(helper, () -> {
+			long elapsed = helper.getTick() - since[0];
+			int was = stage[0];
+			switch (was) {
+				// Waits on other threads, held to the normal tick rate
+				case 0, 3 -> {
+					NormalPace.hold(level);
+					if (LoadedEdgeGameTests.ticking(level, at))
+						stage[0] = was + 1;
+					else if (elapsed > 600) {
+						report.fail("chunks", was == 0 ? "the engine's chunk ticks" : "the engine's chunk ticks again",
+							"not ticking 600 ticks after being forced");
+						stage[0] = 9;
+						conclude(helper, report);
+					}
+				}
+				case 1 -> {
+					if (elapsed == 300)
+						level.removeBlock(at.offset(STARTER_POWER), false);
+					else if (elapsed == 700) {
+						EngineSummary before = summaryAt(level, at);
+						report.check("chunks", "the engine runs before its chunk stops ticking",
+							before != null && before.state() == EngineState.RUNNING, "state " + (before == null ? "none" : before.state()));
+						level.getChunkSource()
+							.addRegionTicket(limbo, chunk, 0, chunk);
+						level.setChunkForced(chunkX, chunkZ, false);
+						stage[0] = 2;
+					}
+				}
+				case 2 -> {
+					if (elapsed == 200) {
+						report.check("chunks", "the chunk is loaded but not ticking", level.hasChunk(chunkX, chunkZ)
+							&& !level.getChunkSource()
+								.isPositionTicking(chunk.toLong()),
+							"loaded " + level.hasChunk(chunkX, chunkZ) + ", ticking " + level.getChunkSource()
+								.isPositionTicking(chunk.toLong()));
+						level.setChunkForced(chunkX, chunkZ, true);
+						level.getChunkSource()
+							.removeRegionTicket(limbo, chunk, 0, chunk);
+						stage[0] = 3;
+					}
+				}
+				case 4 -> {
+					if (elapsed == 300) {
+						EngineSummary after = summaryAt(level, at);
+						report.check("chunks", "the engine runs again once its chunk ticks again",
+							after != null && after.state() == EngineState.RUNNING,
+							after == null ? "no engine" : "state " + after.state() + ", " + after.rpm() + " rpm");
+						stage[0] = 9;
+						conclude(helper, report);
+					}
+				}
+				default -> {
+				}
+			}
+			if (stage[0] != was)
+				since[0] = helper.getTick();
 		});
 	}
 
@@ -150,9 +188,13 @@ public class SmokeChunkGameTests {
 		return false;
 	}
 
-	private static boolean allLoaded(ServerLevel level, int chunkX, int chunkZ, int span) {
+	/**
+	 * Whether every chunk of the engine ticks its block entities again. Being back in memory is not enough: until its
+	 * neighbours are loaded and its entities read, both on other threads, a chunk holds the crank but does not tick it.
+	 */
+	private static boolean allTicking(ServerLevel level, BlockPos at, int span) {
 		for (int i = 0; i < span; i++)
-			if (!level.hasChunk(chunkX + i, chunkZ))
+			if (!LoadedEdgeGameTests.ticking(level, at.offset(i * 16, 0, 0)))
 				return false;
 		return true;
 	}
@@ -187,6 +229,9 @@ public class SmokeChunkGameTests {
 		});
 		EveryTick.run(helper, () -> {
 			long elapsed = helper.getTick() - stageStart[0];
+			// Unloading and loading wait on other threads; only the engine's own 200 ticks after it is back run unheld
+			if (stage[0] == 1 || stage[0] == 2 || stage[0] == 4)
+				NormalPace.hold(level);
 			switch (stage[0]) {
 				case 1 -> {
 					if (!anyLoaded(level, chunkX, chunkZ, span)) {
@@ -215,11 +260,12 @@ public class SmokeChunkGameTests {
 					}
 				}
 				case 2 -> {
-					if (allLoaded(level, chunkX, chunkZ, span)) {
+					// The engine's clock starts when its chunks tick it again, not when they are back in memory
+					if (allTicking(level, at, span)) {
 						stage[0] = 3;
 						stageStart[0] = helper.getTick();
 					} else if (elapsed > 600) {
-						report.fail("chunks", "the chunk loaded again", "still not loaded 600 ticks after being forced");
+						report.fail("chunks", "the chunk loaded again", "still not ticking 600 ticks after being forced");
 						stage[0] = 9;
 						conclude(helper, report);
 					}

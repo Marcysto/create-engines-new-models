@@ -259,6 +259,85 @@ that changes how an existing engine behaves says so in its changelog. More on
 - [Design notes](https://github.com/R-unic/create-engines/blob/master/docs/DESIGN.md), how the simulation works
 ```
 
+## Changelog for 2.7.0
+
+- Change (existing builds are affected, looks only), **each fuel, oil and coolant has a fluid sprite of its own**: gasoline, diesel, kerosene, methanol, ethanol, plant oil,
+  engine oil, used oil and coolant no longer share two greyscale sprites tinted in different colours. Gasoline ripples fast with flaring glints, diesel runs in slow bands with a
+  sheen across it, kerosene in long smooth waves, methanol in rising wisps, ethanol in a slow web of light, plant oil is thick with
+  impurities drifting in it, engine oil is glossy with a sheen gliding over it, used oil is gritty sludge, and coolant is a lively current with
+  bubbles rising in it. Tanks, buckets and flowing fluid show them; colours, IDs and every number are unchanged. Glycerin, sugar mash
+  and nitre solution keep the shared sprites.
+- Change (existing builds are affected, creative tab only), **the creative tab is grouped by use**: engine blocks (crank, cylinders,
+  heads, cams, flywheels), parts fitted into them (pistons, rods, rotors, gaskets, plugs, injectors), casings, intake and forced
+  induction, exhaust and engine brakes, cooling and oil, control and instruments, batteries, fuel (containers, refinery, buckets),
+  then Blueprints and service kits. It was in the order the items were registered. No ID, recipe or saved data changes.
+- Change (Ponder text only), **the Ponder pages are reworked to cover everything their items do, in shorter steps**: every text
+  box now fits in 250 characters and stays up long enough to read (the longest said 474 characters in under ten seconds), and a page
+  that sends you elsewhere names the page ("see Choosing a Fuel"). Added where the page left them out: the alternator's 25 to 100%
+  rate panel; a battery bank's FE for other mods, its Threshold Switch reading and its wear; the Timing Tool's tune mode; the Bank
+  Builder building from a Blueprint, and its layout cycle explained; the Dynamometer comparing a run with the last; the Engine
+  Horsepower, Smoothness and Wear readouts; Light and Heavy Crank Throws; Light and Heavy Connecting Rods; the plain and Forged
+  Piston and every rotor; casing styles, cladding, dye and washing; soot's uses (dyes, coal, gunpowder); pouring a Jerry Can; every
+  refining catalyst; plant oil from sunflowers, cocoa and kelp; Engine Oil from magma cream, clay and other mods' lubricants; the
+  Creative Service Kit; a Blaze Burner preheating a cold engine through a Heat Exchanger; and stopping a rotary with the Exhaust
+  Brake. Fixed where a page was wrong: the basin page's ethanol and used-oil recipes (the sugar and the clay go in the heated
+  recipes, and over superheat they must be left out), biodiesel (it comes from other mods), soot (it is crafted into dye, not
+  ground), the readouts page (Battery Charge reads a battery, not the crankshaft) and the thin-air step (with Sable it follows
+  Sable's air pressure). The Spark page is now about spark plugs, batteries and the alternator, with Fuel Metering left to its
+  own page; the Radiator page is now Engine Temperature and the Radiator, and the Sump and coolant bucket open it too.
+
+- Change (existing builds are affected, display only), **horsepower readouts are recalibrated**: one horsepower is now 350 SU
+  where it was 1,140, so every engine reads about 3.3 times the hp it did (goggles, Display Link, Dynamometer, Maker Plate and
+  Blueprint). It is scaled to real engines at half a litre a cylinder: a precision twin-turbo diesel V6 (3.0 L) reads about 350 hp
+  where it read 110, and a boosted methanol W24 (12 L) about 2,800. Nothing an engine delivers changes, only the number shown.
+  The Stampede advancement keeps its place: it asks for 1,600 hp (560,000 SU) where it asked for 500 hp (570,000 SU).
+- Fix (existing builds are affected), **a starter looped onto its own engine's crank no longer runs away**: with a spark engine
+  and a charged battery bank, a Starter geared back onto the crank turned the engine for ever, and the stress on the line climbed
+  without end (tens of digits in a long run). The engine counted its own starter's drag as a load, so the drag asked for more
+  effort, which was a bigger load again. It no longer does, and the stress holds at the starter's own drag.
+- Fix (existing builds are affected), **a dry or stalled engine that something else turns lends the right amount of capacity**:
+  it was lent as a stress where a network reads a capacity per RPM, so it came out as many times too big as the engine turned
+  RPM. It is now twice what the network asks for.
+- Fix (existing builds are affected), **a starter with nothing on its input stops on a flat bank**: it drew less and less as
+  the bank ran down but never stopped. Under 1% of the bank's charge it no longer turns the engine over. A weak bank (under 10%)
+  still cranks.
+- Change (existing builds are affected), **a blueprint build is refused while a mob or another player stands where a solid block
+  would go**, naming the place, as for any block you lay by hand. It used to wall them in. You do not count, and an item on the
+  ground does not.
+- Change (existing builds are affected), **a blueprint's name and builder lose section signs, invisible and direction-changing
+  characters** when read (a pasted name could dress up as a game message). Letters of every script and emoji stay.
+- Change (existing builds are affected), **one blueprint import a second for each player**: a flood of pastes from a client was
+  answered in full each time, a full check and re-pack on the server thread. Pasting by hand never notices.
+- Fix, **writing a blueprint as a schematic** refuses a player name that is not a plain folder name (a server that lets in names
+  on its own authority could have one with a slash, which picked the folder).
+- Fix, **the paste box says when the text is too long** instead of cutting it short (so it read as damaged), and no longer
+  sends a long non-English paste that is over the connection's byte limit, which got the player disconnected.
+- Fix, **the Bank Builder's outline preview** draws the 1,500 cells nearest the crankshaft on a huge blueprint, as it was
+  documented to (it drew the first 1,500 by height).
+- Change (existing builds are affected, sound only), **the starter sounds like a car's turning over**: every compression stroke
+  of the engine it cranks drags the motor, so its whine sags and strains in time with the engine's own cylinders and speed, deeper
+  on a diesel, with a buzz and a chuff of air at the top of each stroke so the rhythm is heard on any speaker at the slow speed
+  a starter turns, not only the whir. The pinion is heard clunking in as it takes hold and clacking out as it lets go, with the
+  motor winding down.
+- Faster, no change in what is shown: recording a big engine, applying a blueprint to a different engine, and the drawing on the
+  drafting sheet and in a Framed Blueprint (only the top block of each column is painted, and the box is measured once).
+- New, **nitrous oxide**: a short, strong burst of power for any engine. Make soot and bone meal and rotten flesh into Compost
+  Cakes (2 soot, 1 bone meal, 1 rotten flesh in a basin make 2), wash a cake in a fan for Nitre (2, and a quarter of a chance of a
+  third), make Nitre Solution from 4 nitre and a bucket of water, and refine it in a column over a heated base (half speed, no
+  catalyst) with a Compression Condenser turning against the column, which puts 4 SU per RPM on its shaft only while it works.
+  1000 mB of solution makes 250 mB of Liquid Nitrous Oxide, so a bucket of it is 16 nitre. Pipe the liquid into the side of a
+  Nitrous Vaporiser set in an intake run and switch it on with redstone: every cylinder on that intake draws a denser, colder
+  charge (about 30% more power on the dyno), a high compression engine may pre-ignite sooner, and the liquid is used 2 mB for
+  each firing (both settings, `induction.nitrousGain` and `induction.nitrousUse`, are in the server config), so a V8 at 128 RPM uses about 17 mB a second and a full vaporiser (1000 mB) lasts about a minute. It opens with a
+  hiss of cold gas, keeps hissing while the engine draws on it, and shuts with a click; its cold vapour sinks and spreads
+  like dry ice. The liquid frosts the tanks and pipes that hold it. Poured out in the open (a bucket or a
+  dispenser) it boils off at once, as water does in the Nether but in a bigger cloud of white vapour, so keep it in tanks and pipes.
+  The Vaporiser and the Condenser have
+  crafting recipes, and two Ponder pages (Nitrous Vaporiser, Making Nitrous Oxide) explain it. Nothing else changes: an engine with
+  no vaporiser runs as before. The chain's figures were approved by the
+  author on 2026-12-02; the gas's own (13% more charge, 5% colder, 2 mB a firing) are proposals not yet approved, and none of it
+  has been tuned in play.
+
 ## Changelog for 2.6.0
 
 2.6 "Stop and Go".
@@ -1280,8 +1359,8 @@ into used oil, and a refining column keeps and reports its catalyst better. Ever
   make a crank run the other way is built mirrored across the crank, which is the same engine. With an Empty Schematic in the other hand, using the blueprint in the air writes a Create
   schematic of the engine's blocks (dials are not in a schematic; apply the blueprint after).
 - Share: a blank blueprint used in the air opens a box to paste a string into; the server decodes it, checks every rule
-  (this mod's blocks only, every state and dial real and in range, at most 4096 parts, 30,000 characters) and refuses bad
-  ones with a reason. Sneak and use a recorded one in the air copies its string. The string carries a format version, so a
+  (this mod's blocks only, every state and dial real and in range, at most 4096 parts, 30,000 characters, one import a second
+  for each player) and refuses bad ones with a reason. Sneak and use a recorded one in the air copies its string. The string carries a format version, so a
   later release reads this one.
 - Framed Blueprint (block `framed_blueprint`, iron nuggets round paper): hang a recorded blueprint on any wall, floor or
   ceiling; it draws the plan and the plate figures on the paper. Frames that touch edge to edge and make a full

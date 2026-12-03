@@ -231,6 +231,12 @@ public final class CEConfig {
 		value("induction.superchargerStress", builder.comment(
 				"Stress a Supercharger puts on its shaft for the boost it makes.")
 			.defineInRange("superchargerStress", 1.0, 0.0, 10.0));
+		value("induction.nitrousGain", builder.comment(
+				"The extra charge nitrous oxide adds to the cylinders downstream of a Nitrous Vaporiser. 0 makes the gas do nothing.")
+			.defineInRange("nitrousGain", 1.0, 0.0, 3.0));
+		value("induction.nitrousUse", builder.comment(
+				"Liquid nitrous oxide a Nitrous Vaporiser boils off for each firing of a cylinder. 0 makes the liquid last forever.")
+			.defineInRange("nitrousUse", 1.0, 0.0, 10.0));
 		builder.pop();
 
 		builder.comment("Warming up, cooling, overheating, radiators and the Exhaust Heat Exchanger.")

@@ -303,7 +303,7 @@ public final class EngineScanner {
 			List.copyOf(ports), List.copyOf(camLines), List.copyOf(starters), List.copyOf(batteries),
 			List.copyOf(alternators), List.copyOf(sumps),
 			List.copyOf(radiators), List.copyOf(governors), List.copyOf(heads),
-			turbos(), inlines(true), inlines(false), flywheelInertia, isolatedInertia, resonanceFactor, lines.size(), Set.copyOf(members), portCells(), incomplete, brokenCrank);
+			turbos(), inlines(Inlines.SUPERCHARGERS), inlines(Inlines.INTERCOOLERS), inlines(Inlines.VAPORISERS), flywheelInertia, isolatedInertia, resonanceFactor, lines.size(), Set.copyOf(members), portCells(), incomplete, brokenCrank);
 	}
 
 	/** Every pipe and opening of every port network found, by the network's index. */
@@ -314,12 +314,20 @@ public final class EngineScanner {
 		return Map.copyOf(cells);
 	}
 
-	/** Every supercharger (or, if not {@code superchargers}, intercooler) on one of this engine's intake networks. */
-	private List<EngineLayout.Inline> inlines(boolean superchargers) {
+	private enum Inlines {
+		SUPERCHARGERS, INTERCOOLERS, VAPORISERS
+	}
+
+	/** Every part of one kind that sits in the line of one of this engine's intake networks. */
+	private List<EngineLayout.Inline> inlines(Inlines kind) {
 		List<EngineLayout.Inline> found = new ArrayList<>();
 		for (int i = 0; i < ports.size(); i++) {
 			PortNetwork network = ports.get(i);
-			for (BlockPos pos : superchargers ? network.superchargers() : network.intercoolers())
+			for (BlockPos pos : switch (kind) {
+				case SUPERCHARGERS -> network.superchargers();
+				case INTERCOOLERS -> network.intercoolers();
+				case VAPORISERS -> network.vaporisers();
+			})
 				found.add(new EngineLayout.Inline(pos, i, network.parallel().contains(pos)));
 		}
 		return found;

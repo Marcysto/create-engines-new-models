@@ -58,6 +58,8 @@ public final class PartShapes {
 	public static final VoxelShape[] SUPERCHARGER = axial(PartBoxes.SUPERCHARGER);
 	public static final VoxelShape[] VARIABLE_SUPERCHARGER = axial(PartBoxes.VARIABLE_SUPERCHARGER);
 	public static final VoxelShape[] AIR_FILTER = axial(PartBoxes.AIR_FILTER);
+	public static final VoxelShape[] NITROUS_VAPORISER = axial(PartBoxes.NITROUS_VAPORISER);
+	public static final VoxelShape[] COMPRESSION_CONDENSER = axial(PartBoxes.COMPRESSION_CONDENSER);
 	public static final VoxelShape[] INTERCOOLER = axial(PartBoxes.INTERCOOLER);
 	public static final VoxelShape[] EXHAUST_CANISTER = axial(PartBoxes.EXHAUST_CANISTER);
 	public static final VoxelShape[] CAM_LOBE = axial(PartBoxes.CAM_LOBE);

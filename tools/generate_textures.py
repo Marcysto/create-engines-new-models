@@ -455,10 +455,125 @@ def thick_flow(i, j, t):
     return 0.15 + rope * 0.7
 
 
+NITROUS_LEVELS = grey_levels(175, 255, 10, 165)
+
+
+def bubbles(i, j, t, size, count, seed, wobble):
+    """Small bubbles rising once round the frame loop (so the strip tiles), each in its own column and speed."""
+    best = 0.0
+    for n in range(count):
+        column = int(hashed(n, 0, seed) * size)
+        rise = 1 + int(hashed(n, 1, seed) * 2)
+        start = hashed(n, 2, seed) * size
+        row = (start - t * size * rise) % size
+        sway = round(math.sin(t * math.tau * rise + n) * wobble)
+        if (column + sway) % size == i and int(row) == j:
+            best = 1.0
+        elif (column + sway) % size == i and int(row + 1) % size == j:
+            best = max(best, 0.7)
+    return best
+
+
+def nitrous_still(i, j, t):
+    """Boiling cold: a clear, pale liquid whose surface is restless, with small bubbles rising through it."""
+    a = periodic_noise(i / 3 + t * 8, j / 3, 5, 5, 11)
+    b = periodic_noise(i / 2, j / 2 - t * 8, 8, 8, 12)
+    base = 0.1 + a * 0.3 + b * 0.25
+    return max(base, bubbles(i, j, t, 16, 4, 13, 1) * 0.95 + 0.05)
+
+
+def nitrous_flow(i, j, t):
+    """The flowing sprite, 32 across: the same liquid with its bubbles and streaks carried downward."""
+    streak = periodic_noise(i / 3, j / 8 - t * 4, 11, 4, 14)
+    fine = periodic_noise(i / 2, j / 4 - t * 8, 16, 8, 15)
+    base = 0.1 + streak * 0.4 + (fine - 0.5) * 0.2
+    return max(base, bubbles(i, j, t, 32, 9, 16, 1) * 0.95 + 0.05)
+
+
 def fluid(name, painter, size, frames, frametime, levels):
     strip = [[[pick(levels, painter(i, j, f / frames) * (len(levels) - 1)) for i in range(size)] for j in range(size)]
              for f in range(frames)]
     write_strip("block/fluid/" + name, strip, frametime)
+
+
+def drawn(art, palette):
+    """A 16 by 16 picture from rows of letters: '.' is clear and every other letter is a colour in the palette."""
+    assert len(art) == SIZE and all(len(row) == SIZE for row in art), "a picture is 16 rows of 16"
+    return [[palette[c] if c != "." else (0, 0, 0, 0) for c in row] for row in art]
+
+
+# Nitre as the crystal it grows, drawn like vanilla's amethyst shard: a faceted prism on the slant, bright at its upper end and
+# shading to its darker lower edge, with a smaller shard beside it. No black rim: the edge is the darkest tone of the crystal
+NITRE_ART = (
+    "................",
+    "................",
+    ".........aaaaa..",
+    "........abbbbc..",
+    ".......adbbefc..",
+    "......abddefgc..",
+    ".....afbdfaggc..",
+    "....adfbfgagc...",
+    "...addfeagac.aa.",
+    "..agggbdagc.adfc",
+    "..cagdgdac..adgc",
+    "..cccagdc..acgc.",
+    "..ccacgc....cc..",
+    "...ccga.........",
+    "....aa..........",
+    "................",
+)
+NITRE_COLOURS = {"c": (118, 122, 96), "a": (152, 156, 126), "g": (190, 194, 162), "d": (222, 226, 198), "f": (238, 242, 218),
+                 "b": (255, 255, 244), "e": (255, 246, 190)}
+
+# A compost cake, the way Create draws its doughs and chunks: a thick pressed slab, lit on its top face, with a dark rim,
+# pale flecks of bone and a little green where it rots
+CAKE_ART = (
+    "................",
+    "................",
+    "................",
+    "...oooooooooo...",
+    "..occbcccbbcco..",
+    ".ocbcfcbkcbbbao.",
+    ".occbbbcbcabbbo.",
+    ".ocbkcbfbbbcbao.",
+    ".obbcbabbgbbbao.",
+    ".oaabaakabaabao.",
+    ".oakaaabaaakaao.",
+    "..oaaakaaabaao..",
+    "...oooooooooo...",
+    "................",
+    "................",
+    "................",
+)
+CAKE_COLOURS = {"o": (26, 20, 14), "a": (54, 41, 29), "b": (82, 64, 44), "c": (108, 86, 58), "k": (38, 30, 24),
+                "f": (222, 214, 188), "g": (96, 120, 50)}
+
+
+def nitre():
+    return drawn(NITRE_ART, NITRE_COLOURS)
+
+
+def compost_cake():
+    return drawn(CAKE_ART, CAKE_COLOURS)
+
+
+def frost():
+    """Frost on the outside of a cold tank: a pale rime with a few brighter crystals and clear gaps, translucent so the tank
+    shows through. It tiles (the noise repeats every 4 cells), so a big tank's faces carry it without a seam."""
+    rows = []
+    for j in range(SIZE):
+        row = []
+        for i in range(SIZE):
+            n = periodic_noise(i / 2, j / 2, 8, 8, 21)
+            fine = hashed(i, j, 22)
+            if n < 0.3:
+                row.append((235, 247, 255, 0 if fine < 0.5 else 70))
+            elif fine > 0.92:
+                row.append((255, 255, 255, 235))
+            else:
+                row.append((225, 242, 252, 110 + int(n * 90)))
+        rows.append(row)
+    return rows
 
 
 def heat(name, colours, seed):
@@ -727,6 +842,11 @@ def main():
     fluid("thin_flow", thin_flow, 32, 32, 2, THIN_LEVELS)
     fluid("thick_still", thick_still, 16, 32, 5, THICK_LEVELS)
     fluid("thick_flow", thick_flow, 32, 32, 4, THICK_LEVELS)
+    write_png("block/frost", frost())
+    fluid("nitrous_still", nitrous_still, 16, 32, 2, NITROUS_LEVELS)
+    fluid("nitrous_flow", nitrous_flow, 32, 32, 2, NITROUS_LEVELS)
+    import fuel_textures
+    fuel_textures.write_all()
     heat("kindled", KINDLED, 31)
     heat("seething", SEETHING, 41)
     tread_plate()

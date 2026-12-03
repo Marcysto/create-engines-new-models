@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "create_engines:block/nitrous_oxide"
+    }
+  }
+}

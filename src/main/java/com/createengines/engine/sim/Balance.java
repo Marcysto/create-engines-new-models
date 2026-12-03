@@ -59,6 +59,10 @@ public final class Balance {
 	public static volatile double intercooling = 1;
 	/** {@code induction.superchargerStress}: Stress a Supercharger puts on its shaft for the boost it makes. */
 	public static volatile double superchargerStress = 1;
+	/** {@code induction.nitrousGain}: The extra charge nitrous oxide adds to the cylinders downstream of a Nitrous Vaporiser. 0 makes the gas do nothing. */
+	public static volatile double nitrousGain = 1;
+	/** {@code induction.nitrousUse}: Liquid nitrous oxide a Nitrous Vaporiser boils off for each firing of a cylinder. 0 makes the liquid last forever. */
+	public static volatile double nitrousUse = 1;
 	/** {@code heat.radiatorStrength}: Heat a Radiator sheds. */
 	public static volatile double radiatorStrength = 1;
 	/** {@code electrical.sparkCost}: Battery charge one spark takes. */
@@ -105,6 +109,8 @@ public final class Balance {
 		antiLagFuel = 1;
 		intercooling = 1;
 		superchargerStress = 1;
+		nitrousGain = 1;
+		nitrousUse = 1;
 		radiatorStrength = 1;
 		sparkCost = 1;
 		batteryColdLoss = 1;

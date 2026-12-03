@@ -97,15 +97,16 @@ public final class BlueprintRecorder {
 			return Result.failed(Failure.INCOMPLETE, "");
 		BlockPos origin = layout.primary();
 		List<BlockPos> members = new ArrayList<>(layout.members());
+		// A set beside the list: asking a list whether it holds a block is a walk of the whole engine, once per block
+		Set<BlockPos> known = new java.util.HashSet<>(members);
 		// The gearing that turns the camshafts is Create's, and the scanner does not follow it, so find it here
 		EngineGearing.Result gearing = EngineGearing.find(level, layout, CEConfig.MAX_COUPLING_WALK.get());
 		for (BlockPos pos : gearing.blocks())
-			if (!layout.members()
-				.contains(pos))
+			if (known.add(pos))
 				members.add(pos);
 		// Parts a pack or addon added beside the crankshaft, which the scanner does not know
 		for (BlockPos pos : EngineProviders.claimedBlocks(level, layout))
-			if (!members.contains(pos))
+			if (known.add(pos))
 				members.add(pos);
 		members.sort(Comparator.<BlockPos>comparingInt(p -> p.getY())
 			.thenComparingInt(p -> p.getZ())
@@ -135,7 +136,7 @@ public final class BlueprintRecorder {
 			return Result.failed(Failure.NO_ENGINE, "");
 		// The fluid system and Black Boxes come after the engine's own blocks, and one that cannot be held (too far, too
 		// many, too many properties) is left out and counted rather than failing a recording that works without it
-		EngineAttachments.Found attached = EngineAttachments.find(level, new java.util.HashSet<>(members),
+		EngineAttachments.Found attached = EngineAttachments.find(level, known,
 			Math.min(EngineAttachments.MAX_FLUID_BLOCKS, Math.max(0, Limits.MAX_PARTS - parts.size())));
 		skipped += attached.overflow();
 		for (BlockPos pos : attached.blocks()) {

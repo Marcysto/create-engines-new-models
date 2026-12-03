@@ -189,6 +189,9 @@ public final class Dynamometer {
 			dyno.addSupercharger(blower.copyOnto(copyOf));
 		for (Intercooler cooler : engine.intercoolers())
 			dyno.addIntercooler(cooler.copyOnto(copyOf));
+		if (engine.ratingWithNitrous())
+			for (Nitrous gas : engine.nitrous())
+				dyno.addNitrous(gas.copyOnto(copyOf, Nitrous.Feed.UNLIMITED));
 		dyno.lubrication()
 			.setFilm(engine.lubrication()
 				.film());

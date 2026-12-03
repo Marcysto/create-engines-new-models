@@ -65,6 +65,8 @@
     "create_engines:heavy_crank_throw",
     "create_engines:variable_governor",
     "create_engines:compression_brake",
-    "create_engines:exhaust_brake"
+    "create_engines:exhaust_brake",
+    "create_engines:nitrous_vaporiser",
+    "create_engines:compression_condenser"
   ]
 }

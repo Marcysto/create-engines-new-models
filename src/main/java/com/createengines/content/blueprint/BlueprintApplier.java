@@ -122,7 +122,10 @@ public final class BlueprintApplier {
 			if (rotation == Rotation.NONE && BlueprintTurner.mirrorFor(blueprint, rotation) == Mirror.NONE)
 				continue;
 			Blueprint turned = BlueprintTurner.turn(blueprint, rotation);
-			if (turned == null)
+			// Two builds with a different number of blocks are not the same build: skip the (costly) comparisons for every candidate
+			if (turned == null || turned.parts()
+				.size() != actual.parts()
+					.size())
 				continue;
 			for (Blueprint.Part candidate : turned.parts()) {
 				if (!candidate.block()

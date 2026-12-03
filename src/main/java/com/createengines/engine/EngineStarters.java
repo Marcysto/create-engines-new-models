@@ -89,6 +89,19 @@ final class EngineStarters {
 		return idleEngine;
 	}
 
+	/**
+	 * The stress, SU, that this engine's own starters put on the network the engine itself drives. It is the engine's own effort
+	 * coming back round, not a load anything else puts on it: counted as load it feeds itself, each turn of the loop asking more
+	 * than the last.
+	 */
+	double ownStress(CrankshaftBlockEntity primary) {
+		double stress = 0;
+		for (StarterBlockEntity starter : found)
+			if (starter != null && starter.hasNetwork() && starter.network.equals(primary.network))
+				stress += starter.drag() * Math.abs(starter.getSpeed());
+		return stress;
+	}
+
 	void setElectricReady(boolean ready) {
 		for (StarterBlockEntity starter : found)
 			if (starter != null)

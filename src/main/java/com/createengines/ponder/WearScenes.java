@@ -55,92 +55,134 @@ public final class WearScenes {
 		scene.idle(20);
 
 		scene.overlay()
-			.showText(150)
+			.showText(90)
 			.attachKeyFrame()
-			.text("Wear and tear is a server option, off by default (wearMode in the config). Switched on, pistons, connecting rods and head gaskets wear as an engine runs: faster the faster it turns, the hotter it runs and the less oil it has, and a gasket faster under boost. A spark engine whose boost lights the charge early knocks, which wears its pistons faster still. A rotor housing's apex seals, a set fitted by right-clicking it, and batteries wear too.")
+			.text("Wear and tear is a server option, off by default (wearMode in the config). Switched on, the parts that work hardest slowly wear out as an engine runs.")
 			.pointAt(util.vector()
 				.centerOf(2, 3, 3))
 			.placeNearTarget();
-		scene.idle(160);
+		scene.idle(100);
 
 		scene.overlay()
-			.showText(150)
-			.attachKeyFrame()
-			.colored(PonderPalette.GREEN)
-			.text("Right-click a head with a gasket to fit it. A fitted gasket seals the joint and is worth a little power even with wear switched off: stock 1%%, cardboard 2.5%%, rubber 4%%, copper 6%%. A head with none fitted runs as it always did, so no gasket is ever required.")
-			.pointAt(util.vector()
-				.topOf(2, 3, 3))
-			.placeNearTarget();
-		scene.idle(160);
-
-		scene.overlay()
-			.showText(150)
-			.attachKeyFrame()
-			.colored(PonderPalette.BLUE)
-			.text("A worn part costs power and drags harder, and goggles show each part's wear. A Black Box or a Display Link on the engine gives one figure for the whole build, the plain mean of everything that wears. Parts keep their wear when taken out, so a worn piston goes back in as worn as it was.")
+			.showText(130)
+			.text("Pistons, rods and head gaskets wear faster the faster the engine turns, the hotter it runs and the less oil it has, and gaskets faster under boost. Knock, boost lighting a spark engine's charge early, wears pistons faster still.")
 			.pointAt(util.vector()
 				.centerOf(2, 2, 3))
 			.placeNearTarget();
-		scene.idle(160);
+		scene.idle(140);
 
 		scene.overlay()
-			.showText(150)
-			.attachKeyFrame()
-			.colored(PonderPalette.GREEN)
-			.text("A Service Kit sets light wear right, to a tenth, on a cylinder or head, or on a part held in the other hand. A Deployer holding one does the same to parts on a belt, in a basin or on a depot. A kit has 24 uses. Heavy wear needs a new part, and sneaking with a kit on a head takes its gasket out.")
+			.showText(120)
+			.text("Spark plugs wear with every spark, faster with a coil or soot, and a badly worn one misses. Turbochargers wear under boost and make less of it. A rotor's Apex Seals, fitted by right-clicking the housing, and batteries wear too.")
 			.pointAt(util.vector()
 				.topOf(2, 3, 3))
 			.placeNearTarget();
-		scene.idle(160);
+		scene.idle(130);
 
 		scene.overlay()
-			.showText(150)
+			.showText(110)
+			.attachKeyFrame()
+			.colored(PonderPalette.GREEN)
+			.text("Right-click a head with a gasket to fit it. A fitted gasket is worth a little power even with wear off: stock 1%%, cardboard 2.5%%, rubber 4%%, copper 6%%. A head with none runs as it always did.")
+			.pointAt(util.vector()
+				.topOf(2, 3, 3))
+			.placeNearTarget();
+		scene.idle(120);
+
+		scene.overlay()
+			.showText(100)
+			.attachKeyFrame()
+			.colored(PonderPalette.BLUE)
+			.text("A worn part costs power and drags harder, and goggles show each part's wear. A Black Box or a Display Link gives one figure for the whole build. Parts keep their wear when taken out.")
+			.pointAt(util.vector()
+				.centerOf(2, 2, 3))
+			.placeNearTarget();
+		scene.idle(110);
+
+		scene.overlay()
+			.showText(100)
+			.colored(PonderPalette.BLUE)
+			.text("A rod wears faster the harder the engine pulls: a light rod wears fast under load, a heavy one slowly. Wear or no wear, a light rod revs sooner and a heavy one runs smoother.")
+			.pointAt(util.vector()
+				.centerOf(2, 2, 3))
+			.placeNearTarget();
+		scene.idle(110);
+
+		scene.overlay()
+			.showText(90)
+			.attachKeyFrame()
+			.colored(PonderPalette.GREEN)
+			.text("A Service Kit sets light wear back to a tenth, on a part in the engine or one held in the other hand. A kit has 24 uses. Heavy wear needs a new part.")
+			.pointAt(util.vector()
+				.topOf(2, 3, 3))
+			.placeNearTarget();
+		scene.idle(100);
+
+		scene.overlay()
+			.showText(110)
+			.colored(PonderPalette.GREEN)
+			.text("A Deployer holding a kit services parts on a belt, in a basin or on a depot. Sneak with a kit on a head to take its gasket out. A Creative Service Kit mends anything, failures too, and never runs out.")
+			.pointAt(util.vector()
+				.topOf(2, 3, 3))
+			.placeNearTarget();
+		scene.idle(120);
+
+		scene.overlay()
+			.showText(70)
 			.attachKeyFrame()
 			.colored(PonderPalette.RED)
-			.text("A badly worn gasket can blow: the cylinder under it stops, smoking, until a gasket is fitted. A badly worn rod can be thrown. The piston and rod are lost, the head breaks, and a wreck stays in the cylinder, so the head is replaced and a Service Kit clears the wreck before new parts go in.")
+			.text("A badly worn gasket can blow: the cylinder under it stops, smoking, until a new gasket is fitted.")
 			.pointAt(util.vector()
 				.centerOf(2, 3, 3))
 			.placeNearTarget();
-		scene.idle(160);
+		scene.idle(80);
 
 		scene.overlay()
-			.showText(150)
+			.showText(110)
+			.colored(PonderPalette.RED)
+			.text("A badly worn rod can be thrown: the piston and rod are lost and the head breaks. Replace the head, then clear the wreck with a Service Kit before new parts go in. A worn turbocharger can fail too.")
+			.pointAt(util.vector()
+				.centerOf(2, 3, 3))
+			.placeNearTarget();
+		scene.idle(120);
+
+		scene.overlay()
+			.showText(80)
 			.attachKeyFrame()
 			.colored(PonderPalette.RED)
-			.text("Heat is the hardest thing on an engine. A very hot block wears pistons, rods and gaskets far faster and makes worn ones likelier to fail. Hotter still, a sound gasket can blow, an oiled piston can seize, and a head left there warps: its cylinder leaks power until the head is replaced.")
+			.text("Heat is the hardest thing on an engine. A very hot block wears pistons, rods and gaskets far faster and makes worn ones likelier to fail.")
 			.pointAt(util.vector()
 				.topOf(2, 3, 3))
 			.placeNearTarget();
-		scene.idle(160);
+		scene.idle(90);
 
 		scene.overlay()
-			.showText(150)
-			.attachKeyFrame()
-			.colored(PonderPalette.BLUE)
-			.text("A rod wears faster the harder the engine pulls. A light rod drags less and revs up sooner but runs rougher, and a heavy one runs smoother but drags more, wear on or off. In wear mode a light rod wears fast under load, a heavy one slowly.")
-			.pointAt(util.vector()
-				.centerOf(2, 2, 3))
-			.placeNearTarget();
-		scene.idle(160);
-
-		scene.overlay()
-			.showText(150)
-			.attachKeyFrame()
-			.colored(PonderPalette.BLUE)
-			.text("Spark plugs wear with every spark, faster with a coil or soot, and a badly worn one misses some. Turbochargers wear under boost, make less of it as they go, and can fail. A Service Kit sets light wear right on either.")
+			.showText(80)
+			.colored(PonderPalette.RED)
+			.text("Hotter still, a sound gasket can blow, an oiled piston can seize, and a head left there warps: its cylinder leaks power until the head is replaced.")
 			.pointAt(util.vector()
 				.topOf(2, 3, 3))
 			.placeNearTarget();
-		scene.idle(160);
+		scene.idle(90);
 
 		scene.overlay()
-			.showText(140)
+			.showText(110)
 			.attachKeyFrame()
 			.colored(PonderPalette.RED)
-			.text("Run a piston without oil for a few minutes and it seizes, a forged one far later: the cylinder locks and drags on the crank, and the piston is left badly worn. A Service Kit takes it out, ready for a new one. Keep the oil in, and the goggles will warn you before it comes to that.")
+			.text("Run a piston without oil for a few minutes and it seizes, a forged one far later: the cylinder locks and drags on the crank, and the piston is left badly worn. A Service Kit takes it out.")
 			.pointAt(util.vector()
 				.centerOf(2, 2, 3))
 			.placeNearTarget();
-		scene.idle(150);
+		scene.idle(120);
+
+		scene.overlay()
+			.showText(70)
+			.colored(PonderPalette.GREEN)
+			.text("Keep the oil in and the engine cool, and the goggles warn you before it comes to that.")
+			.pointAt(util.vector()
+				.centerOf(2, 2, 3))
+			.placeNearTarget();
+		scene.idle(80);
+		scene.markAsFinished();
 	}
 }

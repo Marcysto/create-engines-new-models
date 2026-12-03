@@ -377,6 +377,29 @@ public final class EngineSimulation {
 		return induction.intercoolers;
 	}
 
+	/** Adds a nitrous vaporiser, whose gas the cylinders downstream breathe while it has liquid. */
+	public void addNitrous(Nitrous nitrous) {
+		induction.nitrous.add(nitrous);
+	}
+
+	public List<Nitrous> nitrous() {
+		return induction.nitrous;
+	}
+
+	/**
+	 * Whether the dynamometer runs this engine's nitrous vaporisers on a full tank. Off for an engine in play, so the rating a
+	 * player reads is the engine's own (nitrous is a burst, not a class); on to measure what the gas adds.
+	 */
+	public void setRatingWithNitrous(boolean on) {
+		ratingWithNitrous = on;
+	}
+
+	public boolean ratingWithNitrous() {
+		return ratingWithNitrous;
+	}
+
+	private boolean ratingWithNitrous;
+
 	private double advance(double delta, double dt) {
 		for (Camshaft camshaft : camshafts)
 			camshaft.sync(angle);

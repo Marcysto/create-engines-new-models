@@ -7,6 +7,7 @@ import com.createengines.engine.blueprint.Blueprint;
 import com.createengines.engine.blueprint.BlueprintCodec;
 import com.createengines.engine.blueprint.BlueprintException;
 import com.createengines.engine.blueprint.BlueprintRules;
+import com.createengines.engine.blueprint.ImportThrottle;
 import com.createengines.registry.CEComponents;
 import com.createengines.registry.CELang;
 
@@ -34,6 +35,18 @@ public final class BlueprintImport {
 
 	/** The most text an import may carry. A full-size engine is a few thousand characters. */
 	public static final int MAX_TEXT = 30_000;
+
+	/**
+	 * The most bytes the text may take on the wire. A custom payload sent to the server may be 32767 bytes in all, and one
+	 * over that gets the sender disconnected, so a client that is about to send a long non-ASCII paste (several bytes a
+	 * character) must check this too, not only the character count.
+	 */
+	public static final int MAX_BYTES = 32_000;
+
+	/** Whether the text can be sent as one import packet without breaking a limit of the connection. */
+	public static boolean fits(String text) {
+		return text.length() <= MAX_TEXT && text.getBytes(java.nio.charset.StandardCharsets.UTF_8).length <= MAX_BYTES;
+	}
 
 	/** The one packet the client sends: the pasted text. */
 	public record Payload(String text) implements CustomPacketPayload {
@@ -68,6 +81,9 @@ public final class BlueprintImport {
 		}
 	}
 
+	/** One per server: packets are handled on the server thread. */
+	private static final ImportThrottle THROTTLE = new ImportThrottle();
+
 	private BlueprintImport() {
 	}
 
@@ -77,6 +93,10 @@ public final class BlueprintImport {
 
 	/** Handles a packet: imports into the blueprint in the player's main hand and tells them how it went. */
 	public static void accept(Player player, String text) {
+		// A flood of imports is dropped, not answered: each one costs the server a full check
+		if (!THROTTLE.allow(player.getUUID(), player.level()
+			.getGameTime()))
+			return;
 		ItemStack held = player.getItemInHand(InteractionHand.MAIN_HAND);
 		Result result = importInto(held, text);
 		switch (result.outcome()) {

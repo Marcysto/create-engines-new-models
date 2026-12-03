@@ -50,8 +50,9 @@ public record Blueprint(String name, String builder, List<Part> parts, @Nullable
 	}
 
 	public Blueprint {
-		name = name == null ? "" : name;
-		builder = builder == null ? "" : builder;
+		// Without section signs and invisible or direction-changing characters, so a name cannot dress up as a game message
+		name = BlueprintNames.clean(name);
+		builder = BlueprintNames.clean(builder);
 		parts = parts == null ? List.of() : List.copyOf(parts);
 		figures = figures != null && figures.stamped() ? figures : null;
 	}

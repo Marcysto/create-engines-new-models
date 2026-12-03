@@ -167,6 +167,11 @@ public class StarterBlockEntity extends KineticBlockEntity implements EngineMemb
 		sendData();
 	}
 
+	/** The engine it cranks, as last told by that engine, or null while it has none. */
+	public @Nullable BlockPos primaryPos() {
+		return primaryPos;
+	}
+
 	/** Whether the batteries behind it are nearly flat. */
 	public boolean isBatteryWeak() {
 		return batteryWeak;
@@ -204,6 +209,11 @@ public class StarterBlockEntity extends KineticBlockEntity implements EngineMemb
 			.add((level.random.nextDouble() - 0.5) * 0.5, (level.random.nextDouble() - 0.5) * 0.5,
 				(level.random.nextDouble() - 0.5) * 0.5);
 		com.createengines.content.effects.ExhaustFire.sparks(level, at, towards.scale(-0.05), 1, 0.08);
+	}
+
+	/** The stress it puts on its input network, SU per RPM. */
+	public float drag() {
+		return drag;
 	}
 
 	@Override

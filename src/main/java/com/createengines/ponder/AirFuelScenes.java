@@ -74,8 +74,16 @@ public final class AirFuelScenes {
 			.showSection(exhaust, Direction.NORTH);
 		scene.idle(15);
 		scene.overlay()
+			.showText(70)
+			.text("Exhaust Manifolds do the same for an Exhaust Outlet. Pipes can bend and join, like a real exhaust.")
+			.pointAt(util.vector()
+				.topOf(3, 4, 4))
+			.placeNearTarget();
+		scene.idle(80);
+
+		scene.overlay()
 			.showText(150)
-			.text("Exhaust Manifolds do the same for an Exhaust Outlet, as pipes can bend and join like a real exhaust. One opening for every four heads gives nearly all the air they can breathe, on the intake and the exhaust alike: a V8 needs only two of each. Openings touching each other count for half.")
+			.text("One opening for every four heads gives nearly all the air they can breathe, on the intake and the exhaust alike: a V8 needs only two of each. Openings touching each other count for half.")
 			.pointAt(util.vector()
 				.topOf(3, 4, 4))
 			.placeNearTarget();
@@ -124,7 +132,7 @@ public final class AirFuelScenes {
 
 	public static void spark(SceneBuilder builder, SceneBuildingUtil util) {
 		CreateSceneBuilder scene = new CreateSceneBuilder(builder);
-		scene.title("spark", "Spark Ignition and Fuel Metering");
+		scene.title("spark", "Spark Plugs, Batteries and the Alternator");
 		scene.configureBasePlate(0, 0, 6);
 		scene.world()
 			.showSection(util.select()
@@ -157,7 +165,7 @@ public final class AirFuelScenes {
 		scene.overlay()
 			.showText(100)
 			.attachKeyFrame()
-			.text("A Spark Plug installed in a Cylinder Head lights the fuel with a spark, instead of waiting for compression to heat it. Gasoline is too hard to light by compression alone, so it needs one.")
+			.text("A Spark Plug in a Cylinder Head lights the fuel with a spark instead of by compression. Gasoline, kerosene, ethanol and methanol need one; diesel and plant oil light without.")
 			.pointAt(util.vector()
 				.topOf(head))
 			.placeNearTarget();
@@ -169,7 +177,7 @@ public final class AirFuelScenes {
 		scene.overlay()
 			.showText(100)
 			.attachKeyFrame()
-			.text("Plugs fire from a Battery touching the crankshaft or a cylinder head. Each spark uses a little charge, and a flat battery gives no spark.")
+			.text("Plugs fire from a Battery touching the crankshaft or a cylinder head. Each spark uses a little charge, and a flat bank gives no spark.")
 			.pointAt(util.vector()
 				.topOf(1, 2, 3))
 			.placeNearTarget();
@@ -181,13 +189,22 @@ public final class AirFuelScenes {
 		scene.world()
 			.setKineticSpeed(crank.add(alternator), 48);
 		scene.overlay()
-			.showText(170)
+			.showText(100)
 			.attachKeyFrame()
-			.text("A battery makes no charge itself. An Alternator charges the batteries touching it, and those of the engine it touches, while its shaft turns, for a little stress. Its goggles say how fast it is charging and what share of the engine's rating it takes; fit several and each reads out its share of the charge made.")
+			.text("A battery makes no charge itself. An Alternator charges the batteries touching it, and those of the engine it touches, while its shaft turns, for a little stress.")
 			.pointAt(util.vector()
 				.topOf(0, 1, 3))
 			.placeNearTarget();
-		scene.idle(180);
+		scene.idle(110);
+
+		scene.overlay()
+			.showText(110)
+			.text("Its value panel holds it to 25, 50, 75 or 100%% of its output, for less stress. Goggles say how fast it charges and what share of the engine's rating it takes; fit several and each reads its own share.")
+			.pointAt(util.vector()
+				.blockSurface(util.grid()
+					.at(0, 1, 3), Direction.UP))
+			.placeNearTarget();
+		scene.idle(120);
 
 		scene.overlay()
 			.showText(100)
@@ -200,26 +217,26 @@ public final class AirFuelScenes {
 		scene.overlay()
 			.showText(110)
 			.attachKeyFrame()
-			.text("Batteries that touch are one bank: capacity adds up, and anything touching one of them reaches all of them. The lamps on a lid show its charge, and a Comparator reads the whole bank.")
+			.colored(PonderPalette.BLUE)
+			.text("Cold costs charge: a cold engine makes each spark cost more, and a cold battery gives only part of what it holds. Batteries: Three Sizes covers banks, reserves and keeping them warm.")
 			.pointAt(util.vector()
 				.topOf(1, 2, 3))
 			.placeNearTarget();
 		scene.idle(120);
 
 		scene.overlay()
-			.showText(170)
-			.colored(PonderPalette.BLUE)
-			.text("Cold costs charge. In a cold biome a battery gives only part of what it holds, and a cold engine makes each spark cost more. A heat source beside it, like a Blaze Burner, warms it. A starter draws on the batteries as it cranks a spark engine, less as they run low and none from an empty bank. With rotation on its input it still turns at full speed; with none, the batteries alone turn it, so an empty bank leaves it stopped. Keep them charged or crank by hand.")
+			.showText(110)
+			.text("A Starter cranking a spark engine draws on the batteries too. With rotation on its input it turns at full speed; with none, the batteries alone turn it, and a flat bank leaves it stopped.")
 			.pointAt(util.vector()
 				.topOf(1, 2, 3))
 			.placeNearTarget();
-		scene.idle(180);
+		scene.idle(120);
 
 		scene.overlay()
 			.showText(110)
 			.attachKeyFrame()
 			.colored(PonderPalette.RED)
-			.text("Each head's injector is metered by hand. A cylinder breathes less air as it speeds up, so a setting that is right at one speed is rich above it: fuel wasted, black smoke, less power. Too little runs lean.")
+			.text("A spark only lights a mixture that is neither too lean nor too rich, so tune each head's Fuel Metering: see Tuning the Fuel Mixture.")
 			.pointAt(util.vector()
 				.blockSurface(head, Direction.EAST))
 			.placeNearTarget();
@@ -227,7 +244,7 @@ public final class AirFuelScenes {
 
 		scene.overlay()
 			.showText(100)
-			.text("A spark can only light a mixture that is neither too lean nor too rich. Tune Fuel Metering to the speed the engine runs at, reading each cylinder's mixture through goggles.")
+			.text("Running rich cakes a plug with soot, and it misses until it burns clean. An Ignition Coil on the plug burns through soot: see Spending Charge.")
 			.pointAt(util.vector()
 				.blockSurface(head, Direction.EAST))
 			.placeNearTarget();
@@ -299,10 +316,19 @@ public final class AirFuelScenes {
 		scene.idle(110);
 
 		scene.overlay()
-			.showText(120)
+			.showText(80)
 			.attachKeyFrame()
 			.colored(PonderPalette.GREEN)
-			.text("Every injector on its network is given the fuel that air can burn, whichever way that moves the shot: trimmed back as the engine speeds up and the air thins, topped up as it slows. Fuel Metering no longer matters, and the injector can give at most twice its usual shot.")
+			.text("Every injector on its network is given the fuel that air can burn: trimmed back as the engine speeds up and the air thins, topped up as it slows.")
+			.pointAt(util.vector()
+				.topOf(2, 3, 3))
+			.placeNearTarget();
+		scene.idle(90);
+
+		scene.overlay()
+			.showText(120)
+			.colored(PonderPalette.GREEN)
+			.text("Fuel Metering no longer matters, and the injector can give at most twice its usual shot.")
 			.pointAt(util.vector()
 				.topOf(2, 3, 3))
 			.placeNearTarget();
@@ -456,7 +482,7 @@ public final class AirFuelScenes {
 		scene.overlay()
 			.showText(120)
 			.colored(PonderPalette.BLUE)
-			.text("A second dial, the Wide-Open Bore, sets how far full signal opens it: 100%% is the plain intake, and up to 150%% is a bigger bore that lets a fast engine breathe more than the intake alone gives. It does nothing with no signal.")
+			.text("A second value panel, the Wide-Open Bore, sets how far full signal opens it: 100%% is the plain intake, and up to 150%% is a bigger bore that lets a fast engine breathe more than the intake alone gives. It does nothing with no signal.")
 			.pointAt(util.vector()
 				.topOf(3, 3, 2))
 			.placeNearTarget();
@@ -469,8 +495,16 @@ public final class AirFuelScenes {
 		scene.world()
 			.setKineticSpeed(cam, 12);
 		scene.overlay()
+			.showText(90)
+			.text("Less air means less power: a throttled engine runs slower and has less torque to spare. Nearly shut, the piston spends more dragging air through the valve than it earns.")
+			.pointAt(util.vector()
+				.topOf(2, 2, 3))
+			.placeNearTarget();
+		scene.idle(100);
+
+		scene.overlay()
 			.showText(130)
-			.text("Less air means less power: a throttled engine runs slower and has less torque to spare. Nearly shut, the piston spends more dragging air through the valve than it earns. Air gain flattens as the valve opens, so the last stretch of travel adds little and the first stretch matters most.")
+			.text("Air gain flattens as the valve opens, so the first stretch of travel matters most and the last adds little.")
 			.pointAt(util.vector()
 				.topOf(2, 2, 3))
 			.placeNearTarget();
@@ -551,7 +585,7 @@ public final class AirFuelScenes {
 			.showText(90)
 			.attachKeyFrame()
 			.colored(PonderPalette.BLUE)
-			.text("Turn the dial on the cylinder head's value panel. Each head has its own.")
+			.text("Set it on the cylinder head's value panel. Each head has its own, and so does a Rotor Housing.")
 			.pointAt(util.vector()
 				.blockSurface(head, Direction.EAST))
 			.placeNearTarget();
@@ -599,14 +633,23 @@ public final class AirFuelScenes {
 		scene.idle(120);
 
 		scene.overlay()
-			.showText(120)
+			.showText(110)
 			.attachKeyFrame()
 			.colored(PonderPalette.BLUE)
-			.text("Scale Fuel Metering by the reading. At 2× rich, halve it; at 2× lean, double it. Do it with the engine at the speed and load it will really work at, and check again. Goggles suggest the figure when the mixture is off, and a Timing Tool in tune mode sets every injector for you, at the speed the engine is turning.")
+			.text("Scale Fuel Metering by the reading: at 2× rich halve it, at 2× lean double it. Do it with the engine at the speed and load it will really work at, then check again.")
 			.pointAt(util.vector()
 				.blockSurface(head, Direction.EAST))
 			.placeNearTarget();
-		scene.idle(130);
+		scene.idle(120);
+
+		scene.overlay()
+			.showText(110)
+			.colored(PonderPalette.BLUE)
+			.text("Goggles suggest the figure when the mixture is off. A Timing Tool set to tune does every injector at once, for the speed the engine is turning: see Setting a Firing Order.")
+			.pointAt(util.vector()
+				.blockSurface(head, Direction.EAST))
+			.placeNearTarget();
+		scene.idle(120);
 
 		scene.overlay()
 			.showText(120)
@@ -618,12 +661,12 @@ public final class AirFuelScenes {
 		scene.idle(130);
 
 		scene.overlay()
-			.showText(90)
-			.text("To cut fuel to every injector at once, power the camshaft with redstone. A Throttle Body trims it with the air.")
+			.showText(100)
+			.text("A MAF Sensor in the intake does this tuning by itself, at every speed: see Matching Fuel to Air with a MAF Sensor.")
 			.pointAt(util.vector()
-				.topOf(2, 4, 3))
+				.topOf(2, 3, 4))
 			.placeNearTarget();
-		scene.idle(100);
+		scene.idle(110);
 		scene.markAsFinished();
 	}
 
@@ -650,34 +693,43 @@ public final class AirFuelScenes {
 			.setKineticSpeed(drive, 32);
 		scene.idle(15);
 		scene.overlay()
-			.showText(130)
+			.showText(120)
 			.attachKeyFrame()
-			.text("A Basin is the simple way to make fuel; a Refining Column makes the same fuels faster and gives more from the feed. Seeds or saplings pressed in a Basin make Plant Oil, six seeds to 100 mB or two saplings to 50 mB. Sugar cane, beetroot or potatoes pressed with water make Sugar Mash.")
+			.text("A Basin makes every fuel; a Refining Column makes the same ones faster and from less feed. Pressed, six seeds make 100 mB of Plant Oil, and two saplings or sunflowers, four cocoa beans or six dried kelp 50 mB.")
 			.pointAt(util.vector()
 				.topOf(1, 2, 3))
 			.placeNearTarget();
-		scene.idle(140);
+		scene.idle(130);
+
+		scene.overlay()
+			.showText(100)
+			.text("Four sugar cane or beetroot, or three potatoes, pressed with 250 mB of water make 250 mB of Sugar Mash, the feed for Ethanol.")
+			.pointAt(util.vector()
+				.topOf(1, 2, 3))
+			.placeNearTarget();
+		scene.idle(110);
 
 		scene.world()
 			.showSection(heated, Direction.DOWN);
 		scene.idle(15);
 		scene.overlay()
-			.showText(140)
+			.showText(120)
 			.attachKeyFrame()
 			.colored(PonderPalette.GREEN)
-			.text("Over a blaze burner, or an Exhaust Heat Exchanger, a heated Basin cooks Plant Oil with coal into Diesel, and Sugar Mash with an apple or any mushroom into Ethanol.")
+			.text("Heated, over a Blaze Burner or an Exhaust Heat Exchanger, a Basin cooks Plant Oil with coal into Diesel. Diesel then cracks with blaze powder into Gasoline, or with glowstone dust into Kerosene.")
 			.pointAt(util.vector()
 				.topOf(3, 2, 3))
 			.placeNearTarget();
-		scene.idle(150);
+		scene.idle(130);
 
 		scene.overlay()
-			.showText(140)
-			.text("Plant Oil, Ethanol and bone meal make more Diesel, with Glycerin on the side. Plant Oil with Glycerin makes a better Engine Oil.")
+			.showText(120)
+			.colored(PonderPalette.GREEN)
+			.text("Sugar Mash with a sugar and an apple or any mushroom ferments into 35 mB of Ethanol. Plant Oil with a little Ethanol and bone meal makes more Diesel than the oil it took, with Glycerin on the side.")
 			.pointAt(util.vector()
 				.topOf(3, 2, 3))
 			.placeNearTarget();
-		scene.idle(150);
+		scene.idle(130);
 
 		scene.world()
 			.showSection(superheated, Direction.DOWN);
@@ -686,58 +738,48 @@ public final class AirFuelScenes {
 			.showText(120)
 			.attachKeyFrame()
 			.colored(PonderPalette.RED)
-			.text("Heated too, Diesel with blaze powder cracks into Gasoline, at no more than the cost of making Diesel.")
+			.text("Superheated, as over a big engine's Exhaust Heat Exchanger, the same mash needs no sugar and gives 70 mB. Leave the sugar out: with it, the basin runs the heated recipe instead.")
 			.pointAt(util.vector()
 				.topOf(5, 2, 3))
 			.placeNearTarget();
 		scene.idle(130);
 
 		scene.overlay()
-			.showText(150)
+			.showText(90)
 			.colored(PonderPalette.RED)
-			.text("Superheated, as over a big engine's Exhaust Heat Exchanger, Sugar Mash with an apple or mushroom and a sugar distils 100 mB of Ethanol instead of 50. Create runs the recipe that asks for the most items, so the extra sugar is what selects it.")
+			.text("Superheated too, logs and water make Methanol: 60 mB to the log.")
 			.pointAt(util.vector()
 				.topOf(5, 2, 3))
 			.placeNearTarget();
-		scene.idle(160);
+		scene.idle(100);
 
 		scene.overlay()
-			.showText(150)
-			.colored(PonderPalette.BLUE)
-			.text("Diesel burns by compression alone. Gasoline and Ethanol need a spark plug, or a diesel pilot shot. Ethanol carries less energy than gasoline, but a hot, boosted charge will not light it early.")
-			.pointAt(util.vector()
-				.topOf(5, 2, 3))
-			.placeNearTarget();
-		scene.idle(160);
-
-		scene.overlay()
-			.showText(150)
+			.showText(120)
 			.attachKeyFrame()
 			.colored(PonderPalette.GREEN)
-			.text("Water with Glycerin makes Engine Coolant. Used Oil from an oil exchange heated with charcoal makes Engine Oil again, 300 mB instead of 250 if superheated with a clay ball as well, or coked on its own it makes charcoal, which goes back into Diesel. Nothing is wasted.")
+			.text("Nothing is wasted. Glycerin with water makes Engine Coolant, and with Plant Oil a better Engine Oil. Used Oil from an oil exchange, heated on its own, cokes into charcoal for the next Diesel.")
 			.pointAt(util.vector()
 				.topOf(3, 2, 3))
 			.placeNearTarget();
-		scene.idle(160);
+		scene.idle(130);
 
 		scene.overlay()
-			.showText(150)
-			.colored(PonderPalette.BLUE)
-			.text("Heated, Diesel with glowstone dust makes Kerosene instead of Gasoline. A refining column goes the way of the catalyst fed to its Reboiler. Kerosene needs a spark plug, carries more energy than Diesel and a little less than Gasoline, and holds out against a hot, boosted charge better than Gasoline does.")
+			.showText(120)
+			.colored(PonderPalette.GREEN)
+			.text("Or cook it back into oil: 400 mB of Used Oil with charcoal and a clay ball makes 250 mB of Engine Oil, and superheated with charcoal alone 400 mB. Again, leave the clay out over superheat.")
 			.pointAt(util.vector()
-				.topOf(3, 2, 3))
+				.topOf(5, 2, 3))
 			.placeNearTarget();
-		scene.idle(160);
+		scene.idle(130);
 
 		scene.overlay()
-			.showText(150)
-			.attachKeyFrame()
+			.showText(90)
 			.colored(PonderPalette.BLUE)
-			.text("Superheated, logs and water make Methanol: 60 mB to the log in a basin, a little more in a refining column with a log fed to a Reboiler. It needs a spark plug and carries the least energy of any fuel, so an injector must give it a lot more flow. In return it cools the charge most, leaves no soot, and a hot, boosted charge will hardly light it early, even past what Ethanol takes.")
+			.text("What each fuel is good for, and which need a spark plug, is on Choosing a Fuel.")
 			.pointAt(util.vector()
 				.topOf(3, 2, 3))
 			.placeNearTarget();
-		scene.idle(160);
+		scene.idle(100);
 		scene.markAsFinished();
 	}
 }

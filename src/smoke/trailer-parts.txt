@@ -19,7 +19,9 @@ butterfly_valve: skip - an ingredient of the Exhaust Brake
 cam_lobe: inline6_pass
 camshaft: inline6_pass
 cast_flywheel: first_rises
+compost_cake: skip - an item, a step on the way to nitre
 compression_brake: later - a shot in the 2.6 trailer, which is composed afresh: a braked engine barking to a stop
+compression_condenser: later - a shot in the 2.7 trailer, which is composed afresh: nitrous made from nitre in a refining column
 coolant: skip - fluid
 column_section: refinery_column
 condenser: refinery_column
@@ -75,6 +77,10 @@ large_battery: electric_battery
 maf_sensor: tuning_maf
 maker_plate: casing_styles
 methanol: skip - fluid
+nitre: skip - an item, washed out of compost cake
+nitre_solution: skip - fluid
+nitrous_oxide: skip - fluid
+nitrous_vaporiser: later - a shot in the 2.7 trailer, which is composed afresh, once the vaporiser feeds an engine
 muffler: flat6_pipes
 oil_filter: service_sump
 piston: skip - inside the cylinder

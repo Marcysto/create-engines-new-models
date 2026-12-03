@@ -32,6 +32,7 @@ import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.Property;
+import net.minecraft.world.phys.shapes.VoxelShape;
 
 /**
  * Lays an engine out from a recorded blueprint, as the player: every block in the blueprint, turned by the way the player
@@ -158,7 +159,8 @@ public final class BlueprintBuilder {
 		List<String> lines = new ArrayList<>();
 		for (Placement placement : placements) {
 			BlockState there = level.getBlockState(placement.pos);
-			if (!(there.isAir() || there.canBeReplaced()) && lines.size() < MAX_LINES)
+			boolean taken = !(there.isAir() || there.canBeReplaced()) || isOccupied(player, level, placement);
+			if (taken && lines.size() < MAX_LINES)
 				lines.add(at(placement.pos));
 		}
 		if (!lines.isEmpty())
@@ -209,6 +211,16 @@ public final class BlueprintBuilder {
 	}
 
 	private record Placement(Blueprint.Part part, BlockPos pos, BlockState state) {
+	}
+
+	/**
+	 * Whether a mob, another player or a vehicle stands where a solid block of the engine would go, as for any block a player
+	 * lays: a build never walls anyone in. The builder is not counted, so building beside or over oneself works as it always has.
+	 */
+	private static boolean isOccupied(Player player, Level level, Placement placement) {
+		VoxelShape shape = placement.state.getCollisionShape(level, placement.pos);
+		return !shape.isEmpty() && !level.isUnobstructed(player, shape.move(placement.pos.getX(), placement.pos.getY(),
+			placement.pos.getZ()));
 	}
 
 	private static final class Need {

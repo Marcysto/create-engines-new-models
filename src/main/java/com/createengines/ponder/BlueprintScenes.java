@@ -37,7 +37,7 @@ public final class BlueprintScenes {
 		scene.overlay()
 			.showText(130)
 			.attachKeyFrame()
-			.text("A blank Blueprint records an engine. Use it on any block of a built engine and it remembers every block, how each is fitted, and every dial: throw angles, cam timing and fuel metering.")
+			.text("A blank Blueprint records an engine. Use it on any block of a built engine and it remembers every block, how each is fitted, and every setting: throw angles, cam timing and fuel metering.")
 			.pointAt(util.vector()
 				.topOf(cylinder))
 			.placeNearTarget();
@@ -61,7 +61,7 @@ public final class BlueprintScenes {
 		scene.overlay()
 			.showText(140)
 			.attachKeyFrame()
-			.text("Use a recorded Blueprint on an engine of the same build and every dial is set to match. If anything is built differently, nothing changes and the first differences are named.")
+			.text("Use a recorded Blueprint on an engine of the same build and every setting is copied over. If anything is built differently, nothing changes and the first differences are named.")
 			.pointAt(util.vector()
 				.topOf(new BlockPos(2, 4, 3)))
 			.placeNearTarget();
@@ -91,9 +91,17 @@ public final class BlueprintScenes {
 		scene.idle(150);
 
 		scene.overlay()
-			.showText(140)
+			.showText(110)
 			.attachKeyFrame()
-			.text("Sneak and use a recorded Blueprint in the air to copy it as text. A blank one used in the air asks you to paste a blueprint someone shared; the server checks every block and dial before it keeps it. An Empty Schematic in the other hand turns it into a Create schematic.")
+			.text("Sneak and use a recorded Blueprint in the air to copy it as text. A blank one used in the air asks you to paste a blueprint someone shared; the server checks every block and setting before it keeps it.")
+			.pointAt(util.vector()
+				.topOf(cylinder))
+			.placeNearTarget();
+		scene.idle(120);
+
+		scene.overlay()
+			.showText(140)
+			.text("An Empty Schematic in the other hand turns a recorded Blueprint into a Create schematic.")
 			.pointAt(util.vector()
 				.topOf(cylinder))
 			.placeNearTarget();
