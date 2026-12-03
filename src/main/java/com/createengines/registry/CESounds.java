@@ -34,6 +34,8 @@ public final class CESounds {
 	public static final DeferredHolder<SoundEvent, SoundEvent> TURBO_BLOWOFF = register("turbo_blowoff");
 	/** A Nitrous Vaporiser opening: a solenoid tick and a hard rush of cold gas out of the tank and down the tube. */
 	public static final DeferredHolder<SoundEvent, SoundEvent> NITROUS_SPRAY = register("nitrous_spray");
+	/** The settled rush of gas, a seamless loop that plays while a Nitrous Vaporiser is feeding an engine. */
+	public static final DeferredHolder<SoundEvent, SoundEvent> NITROUS_FLOW = register("nitrous_flow");
 	/** A Nitrous Vaporiser shutting: a click and the rush dying away. */
 	public static final DeferredHolder<SoundEvent, SoundEvent> NITROUS_CUTOFF = register("nitrous_cutoff");
 	/** A supercharger's gears and lobes: a seamless loop, pitched with its shaft. */

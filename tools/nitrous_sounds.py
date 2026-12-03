@@ -7,6 +7,7 @@ click and the rush dying away in a few tenths of a second.
 """
 import numpy as np
 
+from boost_sounds import noise_band, tone
 from sound_dsp import SR, band, finish, highpass, lowpass
 
 TAU = 2 * np.pi
@@ -72,7 +73,24 @@ def nitrous_cutoff():
     return finish(mix, 0.7)
 
 
+def nitrous_flow():
+    """The gas running steadily down the line while the engine takes it: a seamless one-second loop of the settled rush,
+    a bright jet hiss over a wide rush and a little body, with the tube's ring held at one note and the flow swelling
+    and easing unevenly (whole hertz, so the loop has no seam). Played for as long as the vaporiser is feeding."""
+    rng = np.random.default_rng(13)
+    n = SR
+    t = np.arange(n) / SR
+    flutter = 1 + 0.12 * tone(t, 9, 0.2) + 0.07 * tone(t, 23, 0.6) + 0.04 * tone(t, 41, 0.1)
+    hiss = noise_band(rng, n, 7000, 7000, 1)
+    rush = noise_band(rng, n, 2800, 3000)
+    body = noise_band(rng, n, 800, 800)
+    ring = noise_band(rng, n, 760, 160)
+    mix = (0.75 * hiss + 0.55 * rush + 0.28 * body + 0.2 * ring) * flutter
+    return finish(np.tanh(0.7 * mix), 0.5)
+
+
 SOUNDS = {
+    "nitrous_flow": nitrous_flow,
     "nitrous_spray": nitrous_spray,
     "nitrous_cutoff": nitrous_cutoff,
 }

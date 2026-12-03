@@ -29,6 +29,20 @@ public class NitrousFluidGameTests {
 	}
 
 	@GameTest(template = "empty")
+	public static void nitrousBoilsOffWhenPouredInTheOpen(GameTestHelper helper) {
+		var stack = new FluidStack(CEFluids.NITROUS_OXIDE.get()
+			.getSource(), 1000);
+		helper.assertTrue(stack.getFluidType()
+			.isVaporizedOnPlacement(helper.getLevel(), helper.absolutePos(net.minecraft.core.BlockPos.ZERO), stack),
+			"A bucket of liquid nitrous oxide boils off in the open, in any dimension");
+		var water = new FluidStack(net.minecraft.world.level.material.Fluids.WATER, 1000);
+		helper.assertTrue(!water.getFluidType()
+			.isVaporizedOnPlacement(helper.getLevel(), helper.absolutePos(net.minecraft.core.BlockPos.ZERO), water),
+			"Water still pours normally in the overworld");
+		helper.succeed();
+	}
+
+	@GameTest(template = "empty")
 	public static void nitrousSpillsInertWithABucket(GameTestHelper helper) {
 		helper.assertTrue(!(CEFluids.NITROUS_OXIDE.get()
 			.getSource()

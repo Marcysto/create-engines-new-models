@@ -12,7 +12,7 @@ from scipy import ndimage, signal
 import sound_audit
 from sound_dsp import SR
 
-LOOPS = {"starter_whir", "turbo_whistle", "supercharger_whine", "engine_clatter", "bearing_squeal", "intake_roar"}
+LOOPS = {"starter_whir", "turbo_whistle", "supercharger_whine", "engine_clatter", "bearing_squeal", "intake_roar", "nitrous_flow"}
 
 TARGETS = {
     # Heard in place of, or over, the note

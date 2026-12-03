@@ -5,6 +5,8 @@ import java.util.List;
 import org.jetbrains.annotations.Nullable;
 
 import com.createengines.config.CEClientConfig;
+import com.createengines.content.LoopSource;
+import com.createengines.content.MachineLoopSound;
 import com.createengines.content.GoggleLines;
 import com.createengines.content.effects.BlowOffCrowd;
 import com.createengines.content.effects.GlowParticleOptions;
@@ -23,6 +25,8 @@ import com.simibubi.create.foundation.fluid.SmartFluidTank;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.level.block.entity.BlockEntityType;
@@ -34,7 +38,7 @@ import net.neoforged.neoforge.fluids.capability.IFluidHandler;
  * asks {@link #ready()} and takes what it boils off with {@link #draw}. Only liquid nitrous oxide goes in, and only on a side
  * face; the two ends carry the intake air.
  */
-public class NitrousVaporiserBlockEntity extends SmartBlockEntity implements IHaveGoggleInformation {
+public class NitrousVaporiserBlockEntity extends SmartBlockEntity implements IHaveGoggleInformation, LoopSource {
 
 	public static final int CAPACITY = 1000;
 
@@ -44,6 +48,14 @@ public class NitrousVaporiserBlockEntity extends SmartBlockEntity implements IHa
 	protected SmartFluidTankBehaviour liquid;
 	/** Client only: whether it was spraying when last looked at; {@code null} until the first look, which makes no sound. */
 	private @Nullable Boolean spraying;
+	/** How long after an engine last drew liquid it still counts as feeding, ticks: firings at a slow idle are this far apart. */
+	private static final int FEEDING_TICKS = 14;
+	/** The loop's volume at its loudest. */
+	private static final float LOUDEST_FLOW = 0.3f;
+	/** Server: the tick an engine last drew liquid. */
+	private long lastDraw = Long.MIN_VALUE / 2;
+	/** Whether an engine is drawing liquid now: kept on the server and sent to the client when it changes. */
+	private boolean feeding;
 
 	public NitrousVaporiserBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state) {
 		super(type, pos, state);
@@ -60,10 +72,55 @@ public class NitrousVaporiserBlockEntity extends SmartBlockEntity implements IHa
 	@Override
 	public void tick() {
 		super.tick();
-		if (level != null && level.isClientSide) {
+		if (level == null)
+			return;
+		if (level.isClientSide) {
 			hear();
 			shedVapour();
+			if (feeding && CEClientConfig.boostVolume() > 0)
+				MachineLoopSound.ensurePlaying(this, worldPosition, CESounds.NITROUS_FLOW.get(), LOUDEST_FLOW, this);
+			return;
 		}
+		boolean now = level.getGameTime() - lastDraw <= FEEDING_TICKS;
+		if (now != feeding) {
+			feeding = now;
+			sendData();
+		}
+	}
+
+	/** The gas runs for as long as an engine is taking it, not only at the moment of opening. */
+	@Override
+	public float loopLevel() {
+		return feeding ? 1 : 0;
+	}
+
+	@Override
+	public float loopPitch() {
+		return 1;
+	}
+
+	@Override
+	public float loopSpinUp() {
+		return 0.25f;
+	}
+
+	@Override
+	public float loopSpinDown() {
+		return 0.2f;
+	}
+
+	@Override
+	protected void write(CompoundTag tag, HolderLookup.Provider registries, boolean clientPacket) {
+		super.write(tag, registries, clientPacket);
+		if (clientPacket)
+			tag.putBoolean("Feeding", feeding);
+	}
+
+	@Override
+	protected void read(CompoundTag tag, HolderLookup.Provider registries, boolean clientPacket) {
+		super.read(tag, registries, clientPacket);
+		if (clientPacket)
+			feeding = tag.getBoolean("Feeding");
 	}
 
 	/** Cold vapour that pours off the drum's sides and sinks, like dry ice; more while it sprays. Off with the particles setting. */
@@ -83,9 +140,9 @@ public class NitrousVaporiserBlockEntity extends SmartBlockEntity implements IHa
 			for (Direction.Axis a : Direction.Axis.values())
 				at[a.ordinal()] += a == side.getAxis() ? side.getAxisDirection()
 					.getStep() * 0.53 : (level.random.nextDouble() - 0.5) * 0.6;
-			level.addParticle(GlowParticleOptions.mist(0xF2FBFF, 0x9CC8EE, 0.11f, 0.4f, 1.6f, 38), at[0], at[1], at[2],
-				side.getStepX() * 0.012 + (level.random.nextDouble() - 0.5) * 0.01, -0.03 - level.random.nextDouble() * 0.015,
-				side.getStepZ() * 0.012 + (level.random.nextDouble() - 0.5) * 0.01);
+			level.addParticle(GlowParticleOptions.vapour(0xF2FBFF, 0xA9CFEF, 0.2f, 0.34f, 2.4f, 46, 1f), at[0], at[1], at[2],
+				side.getStepX() * 0.03 + (level.random.nextDouble() - 0.5) * 0.01, -0.01 - level.random.nextDouble() * 0.01,
+				side.getStepZ() * 0.03 + (level.random.nextDouble() - 0.5) * 0.01);
 		}
 	}
 
@@ -127,8 +184,11 @@ public class NitrousVaporiserBlockEntity extends SmartBlockEntity implements IHa
 	public int draw(int millibuckets) {
 		if (millibuckets <= 0 || !switchedOn())
 			return 0;
-		return tank().drain(millibuckets, IFluidHandler.FluidAction.EXECUTE)
+		int drawn = tank().drain(millibuckets, IFluidHandler.FluidAction.EXECUTE)
 			.getAmount();
+		if (drawn > 0 && level != null)
+			lastDraw = level.getGameTime();
+		return drawn;
 	}
 
 	/** What an engine breathing through this vaporiser draws on: the gas is there while it is switched on and holds liquid. */
@@ -162,8 +222,8 @@ public class NitrousVaporiserBlockEntity extends SmartBlockEntity implements IHa
 		boolean on = switchedOn();
 		GoggleLines.add(CELang.translate(on ? "goggles.nitrous_vaporiser.on" : "goggles.nitrous_vaporiser.off")
 			.style(on ? ChatFormatting.AQUA : ChatFormatting.GRAY), tooltip, 1);
-		if (!tank().isEmpty())
-			GoggleLines.add(CELang.translate("goggles.nitrous_vaporiser.lasts", Math.round(tank().getFluidAmount() / Nitrous.DRAW_PER_FIRING))
+		if (!tank().isEmpty() && Nitrous.drawPerFiring() > 0)
+			GoggleLines.add(CELang.translate("goggles.nitrous_vaporiser.lasts", Math.round(tank().getFluidAmount() / Nitrous.drawPerFiring()))
 				.style(ChatFormatting.GRAY), tooltip, 1);
 		if (isPlayerSneaking)
 			GoggleLines.add(CELang.translate("goggles.nitrous_vaporiser.hint")

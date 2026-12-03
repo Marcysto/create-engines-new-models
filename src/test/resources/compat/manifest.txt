@@ -640,6 +640,7 @@ reg:CESounds:head_warp
 reg:CESounds:intake_roar
 reg:CESounds:metal_tick
 reg:CESounds:nitrous_cutoff
+reg:CESounds:nitrous_flow
 reg:CESounds:nitrous_spray
 reg:CESounds:piston_seize
 reg:CESounds:preignition_knock

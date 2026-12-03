@@ -207,12 +207,12 @@ public final class NitrousScenes {
 		scene.idle(150);
 
 		scene.overlay()
-			.showText(100)
-			.text("A bucket of solution makes a quarter bucket of liquid, so a bucket of liquid costs 16 nitre.")
+			.showText(130)
+			.text("A bucket of solution makes a quarter bucket of liquid, so a bucket of liquid costs 16 nitre. Never pour it out in the open: it boils off at once, bucket and all. Keep it in tanks and pipes.")
 			.pointAt(util.vector()
 				.blockSurface(new BlockPos(2, 3, 2), Direction.WEST))
 			.placeNearTarget();
-		scene.idle(110);
+		scene.idle(140);
 		scene.overlay()
 			.showText(100)
 			.text("With nothing turning the condenser the column holds back and keeps its solution. For what the liquid does, see Nitrous Vaporiser.")

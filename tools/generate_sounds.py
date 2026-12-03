@@ -24,6 +24,8 @@ Sounds:
   turbo_whistle      a seamless loop of a spooling turbo: a breathy whistle over a little rushing air (boost_sounds.py)
   turbo_blowoff, turbo_blowoff2..3  the blow-off valve dumping boost: a hiss of air that starts to flutter as the
                      compressor surges; three takes, fluttering at their own rates (boost_sounds.py)
+  nitrous_flow       a seamless loop of the settled rush of gas, played while a Nitrous Vaporiser is feeding an engine
+                     (nitrous_sounds.py)
   nitrous_spray, nitrous_cutoff  the Nitrous Vaporiser opening (a solenoid tick and a hard rush of cold gas out of the
                      tank and down the tube) and shutting (a click and the rush dying away) (nitrous_sounds.py)
   supercharger_whine a seamless loop of a roots blower: the singing tone of its lobes, the growl of its gears and the air
