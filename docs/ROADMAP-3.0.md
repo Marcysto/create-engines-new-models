@@ -2896,7 +2896,8 @@ changes ([COMPATIBILITY.md](COMPATIBILITY.md)).
 - **Splitting: one engine into two loads.** The real open differential's catch comes with it: both sides get the same torque,
   so when one side's load drops it spins up and the other side starves (the one wheel on ice). That gives a ladder:
   - **Open** (andesite, early): cheap, and it misbehaves.
-  - **Limited-slip** (brass): a clutch pack bounds how far the sides can differ. In wear mode the pack wears while it slips.
+  - **Limited-slip** (brass): a clutch pack bounds how far the sides can differ, set with a dial (a Create value box,
+    decided by the author, 2026-12-03): from almost open to almost locked. In wear mode the pack wears while it slips.
   - **Locked** by a redstone signal: both sides at one speed, like a plain shaft.
 - **A speed comparator.** The comparator output reads the difference between the two sides, for keeping two engines in
   step; it pairs with the Variable Governor.
@@ -2931,7 +2932,7 @@ does not show the way: it is a split shaft that changes a ratio within one netwo
 **Decided (author, 2026-12-03): splitting comes first**, one engine into two loads with the open, limited-slip and locked
 tiers; summing follows. So the "each side its own network" question above is the one to settle first.
 
-**Open for the author:** the tiers and recipes, whether limited-slip bias is a value box or fixed per tier, and whether the
+**Open for the author:** the tiers and recipes, the dial's range and default, and whether the
 comparator reads the difference or the lock. **When built:** unit tests of the split in `engine/sim`, GameTests for summing
 two engines, a side losing its load, locking and save and reload, a pitest pass on the new sim code, a Ponder scene, goggle
 lines, a hitbox fit for the model, a trailer entry and a changelog line.
