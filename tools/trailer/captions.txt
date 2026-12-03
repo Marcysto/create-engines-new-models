@@ -113,7 +113,7 @@ thumbnail_zoom: 1.4
 thumbnail_x: 0.88
 thumbnail_y: 0.3
 
-vertical_description: Real combustion engines for Create: lay a V16 in seconds, boost it with nitrous, tune it part by part, refine your own fuel. Filmed with the server setting rpmScale at 3.
+vertical_description: Real combustion engines for Create: build engines from one cylinder to a V16, boost them with nitrous, tune them part by part, refine your own fuel. Filmed with the server setting rpmScale at 3.
 vertical_thumbnail: thumb_tank
 vertical_thumbnail_at: 1.5
 vertical_thumbnail_zoom: 1.1

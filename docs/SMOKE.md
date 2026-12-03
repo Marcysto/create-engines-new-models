@@ -306,7 +306,7 @@ earlier long trailer leaving at about a minute whatever its length, so 2.7's and
 quick shots of everything else run a beat and a half each under captions that carry on over several. Its teaser (16.5 s)
 has no card at either end: the 19 s teaser of 2.4 lost a sixth of its viewers in the second its still end card came in, and
 most of its views came from loops. Its vertical cut (28.5 s) is made of shots of its own, framed for its tall window: it
-opens on the anti-lag V8 spitting flame under "In Create, build real engines", lays a V16 down in seconds, boosts it with
+opens on the anti-lag V8 spitting flame under "In Create, build real engines", grows an engine from one cylinder to a V16, boosts it with
 nitrous, glides past the new parts, blows a gasket and rises up the refinery, and ends back on the flames with an arrow down
 to the Short's related video. It was recorded on 2026-12-03 and recorded again the same
 day after the author watched that take, with the parts display, the flames by day, spark engines for diesels, the camera's
