@@ -183,6 +183,12 @@ public final class ColdFrost {
 			// The liquid's level is only read once a second, so the frost line eases to it rather than jumping
 			if (rime.width > 0 && rime.fill >= 0)
 				rime.shownFill += (rime.fill - rime.shownFill) * (1 - (float) Math.exp(-dt / 8f));
+			// A broken tank or pipe takes its frost with it at once; only an emptied one melts slowly
+			BlockEntity there = level.getBlockEntity(entry.getKey());
+			if (!(there instanceof FluidTankBlockEntity || there instanceof FluidPipeBlockEntity || there instanceof StraightPipeBlockEntity)) {
+				gone.add(entry.getKey());
+				continue;
+			}
 			if (rime.level <= 0 && !rime.cold) {
 				gone.add(entry.getKey());
 				continue;

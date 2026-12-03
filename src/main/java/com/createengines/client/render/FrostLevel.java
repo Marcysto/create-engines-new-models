@@ -37,10 +37,10 @@ public final class FrostLevel {
 		return alpha(l * (1 + SPREAD) - f * SPREAD);
 	}
 
-	/** Blocks of a tank always frosted, however little liquid it holds: one millibucket frosts like half a 1x2x1 tank. */
-	public static final float MIN_PLATEAU = 1f;
+	/** Blocks of a tank always frosted at full strength, however little liquid it holds: none, so a drop of liquid frosts only a little. */
+	public static final float MIN_PLATEAU = 0f;
 	/** Blocks over which the frost fades out above the plateau. */
-	public static final float FADE_BLOCKS = 2.5f;
+	public static final float FADE_BLOCKS = 1f;
 
 	/** Where the full-strength frost ends, as 0..1 of a tank {@code height} blocks tall holding {@code fill} of liquid. */
 	public static float plateau(float fill, float height) {
