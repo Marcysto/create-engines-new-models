@@ -242,13 +242,11 @@ final class ShowcaseRunFeatures {
 			ShowcaseRunStaging.light(level, NIGHT_BAY);
 			throttles(level, true);
 		}));
-		lifts(cue, "antilag_flames", 1.2, 2.2, 3.4, 4.6);
-		// From idle the throttles open and the note climbs; one lift near the end
-		cue.accept("night_rev", new Cued(0, level -> throttles(level, false)));
-		cue.accept("night_rev", new Cued(2.0, level -> throttles(level, true)));
-		lifts(cue, "night_rev", 6.5, 8.0);
-		// Flames under the title and the links as the camera pulls back
-		lifts(cue, "finale_night", 1.0, 2.0, 3.5, 4.5, 6.0, 7.0);
+		// The throttles stay open through the three night shots: each drop to idle, like each lift, opens both blow-off valves,
+		// so there is one short lift a shot (a valve held open repeats about once a second). Back on the fuel, the note climbs again
+		lifts(cue, "antilag_flames", 1.2, 2.4);
+		lifts(cue, "night_rev", 2.5, 3.5);
+		lifts(cue, "finale_night", 2.0, 3.5);
 	}
 
 	/** Lifts off and gets back on, in turn, at the given seconds into a shot. */

@@ -30,9 +30,10 @@ nitrous_frost         4.5   at=0.75
 nitrous_column        4.5   at=0.75
 fluid_tanks           4.5   at=0.75
 # Stop and Go
-governor_lever        7.5   at=1.0  engine
-compression_brake     7.5   at=1.0  engine
+governor_lever        9     at=1.5  engine
+compression_brake     10.5  at=1.0  engine
 exhaust_brake         4.5   at=0.75 engine
+vee_front             4.5   at=0.75
 # New parts
 new_pistons           4.5   at=0.75
 new_rings             3     at=1.5

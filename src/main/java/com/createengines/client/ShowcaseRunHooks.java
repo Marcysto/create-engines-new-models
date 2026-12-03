@@ -64,8 +64,13 @@ final class ShowcaseRunHooks {
 			event.setSound(null);
 		} else if (!inCurrentPad(sound))
 			event.setSound(null);
-		else
+		else {
 			HEARD.add(sound);
+			// Each blow-off heard is written down with where it came from, so a take with too many can be traced to its turbo
+			if (path.contains("blowoff") && !SHOTS.isEmpty())
+				CreateEngines.LOGGER.info("Showcase blow-off heard in {}: at {} {} {}", shotName(), (int) Math.floor(sound.getX()),
+					(int) Math.floor(sound.getY()), (int) Math.floor(sound.getZ()));
+		}
 	}
 
 	/** Stops the sounds already playing from a pad the camera has left. */

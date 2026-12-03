@@ -31,6 +31,9 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.LeverBlock;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.AttachFace;
 import net.minecraft.world.level.material.Fluid;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.fluids.FluidStack;
@@ -43,7 +46,7 @@ import net.neoforged.neoforge.fluids.capability.IFluidHandler;
  * each of the mod's fuels, oils and coolant, for their own sprites. The engine, the vaporiser's vapour and sound, the frost
  * and the column are the mod's own. What is staged: the stock in the tanks, the column's feed and the vaporiser are topped up
  * by the harness and the column's product is drawn off (see {@link #stock}), the vaporiser is switched on by a redstone block
- * a cue places on it, and the V8 gets the mod's own crank inertia back for its shots ({@link ShowcaseRunStaging#light}).
+ * a cue switches on a lever on a casing on top of it, and the V8 gets the mod's own crank inertia back for its shots ({@link ShowcaseRunStaging#light}).
  */
 final class ShowcaseRunNitrous {
 
@@ -92,6 +95,12 @@ final class ShowcaseRunNitrous {
 		level.setBlock(vaporiser.west(), CEBlocks.AIR_INTAKE.getDefaultState()
 			.setValue(PortOpeningBlock.FACING, Direction.WEST), Block.UPDATE_ALL);
 		fillVaporiser(level);
+		// Its switch: a casing on top and a lever on the casing's west face (see vaporiser())
+		level.setBlock(vaporiser.above(), AllBlocks.ANDESITE_CASING.getDefaultState(), Block.UPDATE_ALL);
+		level.setBlock(vaporiser.above()
+			.west(), Blocks.LEVER.defaultBlockState()
+				.setValue(LeverBlock.FACE, AttachFace.WALL)
+				.setValue(LeverBlock.FACING, Direction.WEST), Block.UPDATE_ALL);
 
 		// Pump into its north face, a pipe, then the tank, standing on the floor and as tall as the vaporiser is high
 		int height = vaporiser.getY() - at.getY();
@@ -189,12 +198,20 @@ final class ShowcaseRunNitrous {
 			top.drain(1000, IFluidHandler.FluidAction.EXECUTE);
 	}
 
-	/** Switches the vaporiser on or off with a redstone block on its top, as a player would. */
+	/**
+	 * Switches the vaporiser on or off as a player would: a lever on the west face of a casing block on top of it, which powers the
+	 * casing and so the vaporiser under it.
+	 */
 	private static void vaporiser(ServerLevel level, boolean on) {
 		if (vaporiser == null)
 			return;
-		level.setBlock(vaporiser.above(), on ? Blocks.REDSTONE_BLOCK.defaultBlockState() : Blocks.AIR.defaultBlockState(),
-			Block.UPDATE_ALL);
+		BlockPos lever = vaporiser.above()
+			.west();
+		BlockState state = level.getBlockState(lever);
+		if (state.getBlock() instanceof LeverBlock)
+			level.setBlock(lever, state.setValue(LeverBlock.POWERED, on), Block.UPDATE_ALL);
+		level.updateNeighborsAt(vaporiser.above(), Blocks.LEVER);
+		level.updateNeighborsAt(vaporiser, CENitrousBlocks.NITROUS_VAPORISER.get());
 		ShowcaseRunStaging.log(level, NITROUS_BAY, on ? "nitrous on" : "nitrous off");
 	}
 

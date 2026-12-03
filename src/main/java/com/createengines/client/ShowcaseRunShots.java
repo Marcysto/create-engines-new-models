@@ -77,22 +77,24 @@ final class ShowcaseRunShots {
 	 */
 	private static void laughingGas(List<Shot> shots) {
 		shots.add(new Shot("title_sequence", "nitrous", box(-2, 1, 1.5, 10, 7, 8), -64, -38, 10, 15, 0.9, 1.04, 0, 6, DAY));
-		shots.add(new Shot("nitrous_vapour", "nitrous", box(-2, 2.5, 3.5, 2.5, 7, 6.5), -112, -78, 12, 20, 0.92, 1.1, 0, 6,
-			NO_TIME));
+		// Close on the drum from the south-west, the tank behind it: the vapour is fine and sinks, so the box reaches below it
+		shots.add(new Shot("nitrous_vapour", "nitrous", box(-1.5, 3, 4, 1.5, 6.2, 6), -118, -146, 20, 26, 0.9, 1.05, 0, 6, NO_TIME));
 		shots.add(new Shot("nitrous_frost", "nitrous", box(-1.5, 1, 1.5, 1.5, 6.5, 4.5), -20, -58, 6, 16, 0.95, 1.1, 0, 6, NO_TIME));
 		shots.add(new Shot("nitrous_column", "nitrous", box(13.5, 0, 4, 16, 5, 7), -28, -60, 5, 14, 0.94, 1.08, 0, 6, NO_TIME));
 		// A dolly along the row by the north wall, from the south
 		int z = ShowcaseRunNitrous.TANK_ROW_Z;
-		shots.add(new Shot("fluid_tanks", "nitrous", box(5.5, 1, z - 0.5, 10.5, 3, z + 0.5), 192, 168, 10, 14, 1, 1, 11, 6,
+		shots.add(new Shot("fluid_tanks", "nitrous", box(5.5, 1, z - 0.5, 10.5, 3, z + 0.5), 192, 168, 10, 14, 0.8, 0.8, 11, 6,
 			NO_TIME));
 	}
 
-	/** 2.6: the speed following the Variable Governor's signal, the four braked to a stop, and the rotary's exhaust brake. */
+	/** 2.6: the speed following the Variable Governor's signal, the four braked to a stop, the rotary's exhaust brake, the new vee. */
 	private static void stopAndGo(List<Shot> shots) {
-		shots.add(new Shot("governor_lever", "stop_go", box(-0.5, 1, 3, 11, 7, 7.5), -36, -62, 14, 10, 0.94, 1.06, 0, 9, NO_TIME));
-		shots.add(new Shot("compression_brake", "stop_go", box(1, 2.5, 2.5, 9, 7, 7), 22, -8, 20, 13, 0.96, 1.1, 0, 9, NO_TIME));
+		shots.add(new Shot("governor_lever", "stop_go", box(-0.5, 1, 3, 10.5, 7, 7.5), -36, -62, 14, 10, 1.04, 1.18, 0, 12, NO_TIME));
+		shots.add(new Shot("compression_brake", "stop_go", box(1, 2.5, 2.5, 9, 7, 7), 22, -8, 20, 13, 0.96, 1.1, 0, 12, NO_TIME));
 		shots.add(new Shot("exhaust_brake", "stop_go", box(14.5, 0.5, 3.5, 21, 5.5, 6.5), -24, 6, 16, 22, 0.95, 1.1, 0, 6,
 			NO_TIME));
+		// The new V layout, end on: two banks standing diagonal to the crank, one block out and one to each side
+		shots.add(new Shot("vee_front", "open_v8", box(-1, 1, 2, 2.5, 7, 8), -104, -76, 8, 14, 0.9, 1.02, 0, 6, NO_TIME));
 	}
 
 	/** 2.5: the new pistons, rotors, rings and the creative kit on depots, the crank throws turning, the sparse openings, FE in the goggles. */

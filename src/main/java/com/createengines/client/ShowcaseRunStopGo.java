@@ -34,8 +34,9 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 
 /**
- * The 2.7 trailer's pad for 2.6's Stop and Go blocks (see {@link ShowcaseRun}): a diesel inline four with a Variable Governor
- * on its far journal, a Compression Brake in its cam line and a Create speedometer on the end of its crank line; and east of it
+ * The 2.7 trailer's pad for 2.6's Stop and Go blocks (see {@link ShowcaseRun}): a gasoline inline four with no flywheel, with
+ * a Variable Governor on its far journal, a Compression Brake in its cam line and a Create speedometer on the end of its
+ * crank line; and east of it
  * a twin-rotor rotary whose two exhausts each go out through an Exhaust Brake. The speeds, the barks and the valve are the
  * mod's own. What is staged: the redstone, which cues set (target blocks set to a strength, as the GameTests do), and the
  * mod's own crank inertia given back to each engine for its shot ({@link ShowcaseRunStaging#light}), as the recorder's heavy
@@ -45,13 +46,32 @@ final class ShowcaseRunStopGo {
 
 	static final int STOP_GO_BAY = 18;
 	private static final int THROWS = 4;
-	/** The Variable Governor's two dials, RPM: a slow idle, and the speed a full signal asks for. */
-	private static final int LOW_IDLE = 40;
-	private static final int HIGH_IDLE = 120;
+	/**
+	 * The Variable Governor's two dials, shaft RPM: a slow idle, and the speed a full signal asks for. The trailer runs at an
+	 * rpmScale of 3 (tools/trailer/record.py), so the engine itself turns at 40 to 120: any slower and a four fires too seldom
+	 * to climb within a shot.
+	 */
+	private static final int LOW_IDLE = 120;
+	private static final int HIGH_IDLE = 360;
 	/** The rotary's corner on the pad, east of the four (its crank is a block in and two up from it). */
 	static final BlockPos ROTARY = new BlockPos(14, 0, CZ - 2);
 
+	/** The pad's two engines are heard one at a time: the four west of this line (blocks from the pad's corner), the rotary east. */
+	private static final double SPLIT_X = 12;
+	private static final java.util.Set<String> ROTARY_SHOTS = java.util.Set.of("exhaust_brake");
+
 	private ShowcaseRunStopGo() {
+	}
+
+	/**
+	 * Whether a sound at {@code x} on the pad of {@code bay} belongs to the shot: on this pad only the engine the shot frames is
+	 * heard, or the bare-exhaust rotary drowns the muffled four. Every sound on any other pad passes.
+	 */
+	static boolean heard(String shot, int bay, double x) {
+		if (bay != STOP_GO_BAY)
+			return true;
+		boolean east = x >= pad(STOP_GO_BAY).getX() + SPLIT_X;
+		return east == ROTARY_SHOTS.contains(shot);
 	}
 
 	/** On top of the four's far journal, where a test-bed engine has its governor. */
@@ -70,8 +90,9 @@ final class ShowcaseRunStopGo {
 	}
 
 	private static void four(ServerLevel level, ServerPlayer player, BlockPos at) {
+		// Gasoline and no flywheel (the gauge takes its place), so the speed answers the governor and the brake within a shot
 		ShowcaseRunBuild.bank(level, player, at, BankBuilderItem.Layout.INLINE, THROWS,
-			ShowcaseRun.Kit.plain(ShowcaseRun.Fuel.DIESEL));
+			ShowcaseRun.Kit.plain(ShowcaseRun.Fuel.GASOLINE));
 		BlockPos governor = governor(at);
 		level.setBlock(governor, CEControlBlocks.VARIABLE_GOVERNOR.getDefaultState(), Block.UPDATE_ALL);
 		if (level.getBlockEntity(governor) instanceof VariableGovernorBlockEntity be) {
@@ -81,11 +102,11 @@ final class ShowcaseRunStopGo {
 		// Its signal comes from the south, clear of the camshaft on its north side, which would take it as a fuel rack
 		signal(level, governor.south(), 0);
 		level.setBlock(brake(at), axisX(CEControlBlocks.COMPRESSION_BRAKE.getDefaultState()), Block.UPDATE_ALL);
-		// A speedometer past the flywheel, its dial to the north, where the camera mostly stands
+		// A speedometer where the flywheel was, its dial to the north, where the camera mostly stands
 		BlockState gauge = AllBlocks.SPEEDOMETER.getDefaultState()
 			.setValue(DirectionalKineticBlock.FACING, Direction.NORTH)
 			.setValue(DirectionalAxisKineticBlock.AXIS_ALONG_FIRST_COORDINATE, true);
-		set(level, at, THROWS + 6, CY, CZ, gauge);
+		set(level, at, THROWS + 5, CY, CZ, gauge);
 		CreateEngines.LOGGER.info("Showcase Stop and Go four: governor at {}, brake at {}", governor, brake(at));
 	}
 
@@ -138,16 +159,14 @@ final class ShowcaseRunStopGo {
 	}
 
 	static void defineCues(BiConsumer<String, Cued> cue) {
-		// The governor: from its low idle, the signal is turned up in three steps and the speed follows, needle and all
+		// The governor: from its low idle the signal goes to full, and the speed climbs after it, needle and all (a four takes some
+		// seconds to get there, so it is one step, not several)
 		cue.accept("governor_lever", new Cued(0, level -> ShowcaseRunStaging.light(level, STOP_GO_BAY)));
-		int[] steps = { 5, 10, 15 };
-		for (int i = 0; i < steps.length; i++) {
-			int power = steps[i];
-			cue.accept("governor_lever", new Cued(1.5 + 1.75 * i, level -> {
-				signal(level, governor(pad(STOP_GO_BAY)).south(), power);
-				log(level, pad(STOP_GO_BAY).offset(1, CY, CZ), "governor signal " + power);
-			}));
-		}
+		cue.accept("governor_lever", new Cued(0.75, level -> {
+			signal(level, governor(pad(STOP_GO_BAY)).south(), 15);
+			log(level, pad(STOP_GO_BAY).offset(1, CY, CZ), "governor signal 15");
+		}));
+		cue.accept("governor_lever", new Cued(10.0, level -> log(level, pad(STOP_GO_BAY).offset(1, CY, CZ), "governed up")));
 		// The compression brake: the cam line's fuel is cut (redstone beside a plain camshaft block) and the brake given a full
 		// signal, and the four barks down to a stop
 		cue.accept("compression_brake", new Cued(1.5, level -> {
@@ -157,7 +176,13 @@ final class ShowcaseRunStopGo {
 			signal(level, brake(at).north(), 15);
 			log(level, at.offset(1, CY, CZ), "fuel cut, brake on");
 		}));
-		cue.accept("compression_brake", new Cued(7.0, level -> log(level, pad(STOP_GO_BAY).offset(1, CY, CZ), "braked")));
+		for (double at : new double[] { 3.0, 6.0, 9.0, 11.5 })
+			cue.accept("compression_brake", new Cued(at, level -> {
+				log(level, pad(STOP_GO_BAY).offset(1, CY, CZ), "braking");
+				if (level.getBlockEntity(brake(pad(STOP_GO_BAY))) instanceof com.createengines.content.camshaft.CompressionBrakeBlockEntity be)
+					CreateEngines.LOGGER.info("Showcase Stop and Go, the brake: signal {}, strength {}, stress {}", be.signal(), be.strength(),
+						be.stress());
+			}));
 		// The exhaust brake: both valves shut on a full signal and the rotary chokes down; near the end they let go
 		cue.accept("exhaust_brake", new Cued(0, level -> lightRotary(level)));
 		cue.accept("exhaust_brake", new Cued(1.0, level -> valves(level, 15)));

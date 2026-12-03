@@ -482,7 +482,13 @@ final class ShowcaseRunCamera {
 			return true;
 		Scene scene = shotScene();
 		// The wheeled car has no courtyard, and its sounds are made where its structure is kept, not where it is seen
-		return scene == null || scene.bay() == AERO_BAY || onPad(scene.bay(), sound.getX(), sound.getZ());
+		return scene == null || scene.bay() == AERO_BAY || onPad(scene.bay(), sound.getX(), sound.getZ())
+			&& ShowcaseRunStopGo.heard(shotName(), scene.bay(), sound.getX());
+	}
+
+	static String shotName() {
+		return SHOTS.get(Math.max(trailerShot, 0))
+			.name();
 	}
 
 	/**
@@ -496,7 +502,8 @@ final class ShowcaseRunCamera {
 		if (scene == null)
 			return true;
 		if (scene.bay() != AERO_BAY)
-			return onPad(scene.bay(), at.getX() + 0.5, at.getZ() + 0.5);
+			return onPad(scene.bay(), at.getX() + 0.5, at.getZ() + 0.5)
+				&& ShowcaseRunStopGo.heard(shotName(), scene.bay(), at.getX() + 0.5);
 		return SCENES.stream()
 			.noneMatch(other -> other.bay() != AERO_BAY && onPad(other.bay(), at.getX() + 0.5, at.getZ() + 0.5));
 	}

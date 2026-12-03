@@ -301,7 +301,7 @@ Every composition keeps viewers through its first and last seconds, each form in
 
 The composition now in the harness is 2.7.0's (Laughing Gas, a working title), which follows both rules. No trailer was
 published for 2.5 or 2.6, so it shows what those added too, briefly: a feature gets a shot when it can be seen or heard, not
-for every tuning change. It has no vertical cut. Its new pads and shots have not been checked in game, and it has not been
+for every tuning change. Its vertical cut (54 s) opens on the nitrous V8 already running. Its new pads and shots have not been checked in game, and it has not been
 recorded.
 
 ```
@@ -317,7 +317,7 @@ python tools/trailer/record.py --post-only  # cuts the last recordings again (ne
   number of bars of the music (three seconds) so the cuts land on the beat. The story: by day, the title over a V8 as its
   Nitrous Vaporiser opens and the cold vapour pours off it, the frosted tank that feeds it, the column that refines the liquid
   from nitre, and a row of tanks with each fluid's own sprite; 2.6's Variable Governor (the speed following a signal turned
-  up, on a speedometer), Compression Brake and Exhaust Brake; 2.5's pistons, rotors, rings and crank throws, an open V8 with
+  up, on a speedometer), Compression Brake and Exhaust Brake, and the new V layout end on; 2.5's pistons, rotors, rings and crank throws, an open V8 with
   one intake and one exhaust opening a bank, and FE through goggles; the redrawn parts one family at a time; a flat six, a
   crossplane V8, a rotary and a gasket letting go, heard; a montage of what earlier versions added, ending on the refinery
   at golden hour; and after dark the anti-lag V8's openings spitting flame, a rev heard as pitch, and a pull-back from its
@@ -381,25 +381,27 @@ python tools/trailer/record.py --post-only  # cuts the last recordings again (ne
   gasoline four that loses a gasket in `wear_gasket_blown`; a twin with no flywheel whose light rods are changed for heavy
   ones half-way through `rods_light_heavy`; the wear parts on depots and a face-up Mechanical Saw that belts are dropped onto;
   and an open-air V8 with a bare exhaust on each bank and no flywheel, timed crossplane, for `breathing` and `voice_v8`.
-- **The 2.7 pads** (bays 18 and 21; `client/ShowcaseRunStopGo` and `client/ShowcaseRunNitrous`). Bay 18: a diesel inline
-  four with a Variable Governor on its far journal (low idle 40, high idle 120 RPM), a Compression Brake in its cam line and a
-  Create speedometer past its flywheel, and east of it a twin-rotor rotary whose two exhausts each go out through an Exhaust
+- **The 2.7 pads** (bays 18 and 21; `client/ShowcaseRunStopGo` and `client/ShowcaseRunNitrous`). Bay 18: a gasoline inline
+  four with no flywheel, so its speed answers within a shot, with a Variable Governor on its far journal (low idle 120, high
+  idle 360 shaft RPM, 40 to 120 at the engine with the trailer's rpmScale of 3), a Compression Brake in its cam line and a Create speedometer where the flywheel would be, and east of it a twin-rotor rotary whose two exhausts each go out through an Exhaust
   Brake. Their redstone is target blocks set to a strength, as in the GameTests: `governor_lever` turns the governor's signal
-  up in three steps, `compression_brake` cuts the cam line's fuel and puts 15 on the brake, `exhaust_brake` shuts both valves
+  to full (the four takes some seconds to climb after it), `compression_brake` cuts the cam line's fuel and puts 15 on the brake, `exhaust_brake` shuts both valves
   and lets them go. Bay 21: a gasoline V8 at part throttle (an idle stop of 30%) whose shared intake breathes at its west end
   through a Nitrous Vaporiser, fed into its north face by a pump from a tank of liquid nitrous oxide as tall as the engine
   (the tank and pipe frost); a one-block refining column (a kindled Heat Exchanger, a Reboiler, two sections and a Condenser)
   with a Compression Condenser turned by a motor; and along the north wall a tank of each fuel, oil and coolant. A redstone
-  block on the vaporiser switches it on during `title_sequence` and off near the end of `nitrous_vapour`. The harness keeps
+  block under the vaporiser switches it on during `title_sequence` and off near the end of `nitrous_vapour`. The harness keeps
   the vaporiser, the nitrous tank and the column's nitre solution topped up and draws the liquid off the column's top, so it
-  never stops full. Each engine gets the mod's own crank inertia back for its shots, so the changes of speed show.
+  never stops full. Each engine gets the mod's own crank inertia back for its shots, so the changes of speed show. The
+  pad's two engines are heard one at a time (`ShowcaseRunStopGo.heard`): the four in its shots, the rotary in `exhaust_brake`.
 - **What is staged for wear and heat.** `record.py` turns the wear mode on in the trailer's private game folder
   (`TRAILER_FEATURES`; a run started without it logs a warning and shows no damage). No part fails by chance during the run
   (`WearKeeper.roller`, the GameTests' hook). A cue puts the gasket in the mod's own failed state, with its own sound and
   smoke, because a real failure cannot be waited for. The radiator engine's block is held hot, short of critical. The V8s
   and the rod twin get the mod's own crank inertia while they rev, as the recorder's heavy crank would hide it. An engine
   just re-timed misfires for about five seconds, which is why the V8 is timed in the first shot, long before it is heard.
-- **Sound and walls.** Only the courtyard the camera is in is heard (sounds from other pads are cancelled as they start and stopped when
+- **Sound and walls.** Every turbo blow-off heard is logged (`Showcase blow-off heard in <shot>: at x y z`), to trace a take
+  with too many to its turbo. Only the courtyard the camera is in is heard (sounds from other pads are cancelled as they start and stopped when
   the camera moves on). Engines are also kept to the courtyard by where their crankshaft is, because the shared "engine room"
   voice has no place of its own to filter by; during the car's shots only the engine on no courtyard is heard. The camera is held
   inside the walls (see Framing).
@@ -419,6 +421,10 @@ python tools/trailer/record.py --post-only  # cuts the last recordings again (ne
   network shows it as shafts and presses that surge and jump. `record.py` gives the trailer's private game folder five times the
   inertia on the crank blocks and flywheels (`TRAILER_CONFIG`; a ripple goes as one over the inertia). It touches nothing in the mod.
   The shots named above that need a lively crank take it off their own engine.
+- **Faster shafts.** From 2.7 the trailer's game folder also has the mod's server setting `power.rpmScale` at 3 (`TRAILER_POWER`),
+  with Create's `maxRotationSpeed` raised to 768 to let it work (`TRAILER_CREATE`; Create writes its file on the first run, so a
+  brand-new private copy takes it from the second). Every engine's shaft turns three times as fast, which sounds much better on film
+  (author, 2026-12-03). The video descriptions say so (`description` and `vertical_description` in `captions.txt`).
 - **The post-production code.** `post.py` is the command; each stage has a file beside it: `plan.py` (the words, the edits, the
   shots and their pickups, and from them the pieces of a cut), `cards.py` (everything drawn), `render.py` (one piece to a video
   file), `soundtrack.py` (the mix) and `export.py` (`.srt`, descriptions, thumbnails). `media.py` holds what these share with
@@ -443,7 +449,7 @@ python tools/trailer/record.py --post-only  # cuts the last recordings again (ne
   music is the first file in `tools/trailer/music/` if there is one, otherwise a backing track that `tools/trailer/music.py`
   synthesises (original, so nothing to license; a placeholder for a real track; 80 beats a minute, a bar of three seconds).
 - **The cuts.** The full trailer, a teaser (a title card, four three-second shots named by `short_shots` in `captions.txt` with a
-  few big words each, and the end card) and, for a version with a `tools/trailer/vertical.txt` (2.7 has none), a vertical cut
+  few big words each, and the end card) and, for a version with a `tools/trailer/vertical.txt` (2.7 has one), a vertical cut
   for Shorts, each with a `.srt` of its captions, a thumbnail from the shot `thumbnail:` names, and for the vertical cut a 9:16
   thumbnail from the shot `vertical_thumbnail:` names
   (`vertical_thumbnail_at:` seconds in, with `vertical_title:` and `vertical_sub:` for its words;
@@ -451,10 +457,11 @@ python tools/trailer/record.py --post-only  # cuts the last recordings again (ne
   of its own. It has to stop someone who is only browsing YouTube, and show the update at a glance: the framing does that
   (2.4's was the exhaust flame, for Running Hot), so the title need not. The title is a few words that hook, with "for Create" under it,
   and `vertical_badge:` names the update on a plate of its own, so no version number reads as Create's.
-- **A vertical cut,** when a version has one: its own edit, `tools/trailer/vertical.txt` (2.4's, in git, says what each option
+- **A vertical cut,** when a version has one: its own edit, `tools/trailer/vertical.txt` (its header says what each option
   does), cut for a feed where a
-  viewer decides in the first second: no title card and no 16:9 band at the start, but a full-frame pull-back from a barking
-  exhaust mouth to the whole engine revving, with big words on the first frame, every piece
+  viewer decides in the first second: no title card and no 16:9 band at the start, but full-frame fast machinery (2.4's
+  pulled back from a barking exhaust mouth; 2.7's opens on the nitrous V8 already pouring vapour), with big words on the
+  first frame, every piece
   at least three seconds and the whole cut at most ninety, the words clear of the bottom fifth and the right edge where the app draws its own buttons. A `fit` piece
   shows the whole 16:9 picture in a band on a blurred copy of itself (`zoom=` for a small subject), the others a 9:16 window
   (`x=` moves it). The AI notice is on the end piece only, with nothing in a corner before it (author, 2026-11-27):
@@ -473,7 +480,7 @@ python tools/trailer/record.py --post-only  # cuts the last recordings again (ne
   caption, when a shot is missing from `edit.txt`, is there twice, or has a piece that is not a whole number of half bars, when a
   piece of either edit runs past the end of its shot, and when the full cut's last piece is not its one `end` piece. A significant new part goes on a pad (or a new one), gets a shot in `ShowcaseRunShots`, a caption and a line in `edit.txt`, and its line names the
   shot. A `later` line is a part that is significant and not in the trailer yet: a debt, kept in the open.
-- **Length budget.** The full trailer may run up to 240 seconds (title shot and the end piece included); 2.7's runs 147 s.
+- **Length budget.** The full trailer may run up to 240 seconds (title shot and the end piece included); 2.7's runs 156 s.
   `TrailerCoverageTest` fails an `edit.txt` that adds up to more. When new parts would push it past, trim or shorten shots rather
   than let it grow.
 - **What it cannot see.** The test cannot tell that a part is really on screen in its shot, and nobody has heard the synthesised music
