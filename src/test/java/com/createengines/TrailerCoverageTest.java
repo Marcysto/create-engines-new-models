@@ -202,6 +202,22 @@ class TrailerCoverageTest {
 		assertTrue(offBeat.isEmpty(), "Pieces of edit.txt that are not a whole number of half bars (1.5 s): " + offBeat);
 	}
 
+	/** The longest the full cut may run, title shot and end piece included (docs/SMOKE.md, "Length budget"). */
+	static final double FULL_CUT_LIMIT = 240;
+
+	/** The full cut keeps to its length budget: new shots are made room for by trimming, not by letting it grow. */
+	@Test
+	void theFullCutKeepsToItsLengthBudget() throws IOException {
+		double total = 0;
+		for (String line : Files.readAllLines(EDIT, StandardCharsets.UTF_8)) {
+			String text = line.split("#", 2)[0].trim();
+			if (!text.isEmpty())
+				total += Double.parseDouble(text.split("\\s+")[1]);
+		}
+		assertTrue(total > 0 && total <= FULL_CUT_LIMIT, "The full cut runs " + total + " s, past the " + FULL_CUT_LIMIT
+			+ " s it must stay within");
+	}
+
 	/** The captions.txt lines that are one `key: value` each. */
 	private static Map<String, String> words() throws IOException {
 		Map<String, String> out = new TreeMap<>();

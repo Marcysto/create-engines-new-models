@@ -349,12 +349,15 @@ final class ShowcaseRunCamera {
 			level.removeBlock(pad(10).offset(0, CY - 1, CZ), false))));
 		CUES.add(new Cue("grow_engine", 14.5, () -> shot("trailer_grow_end")));
 		// More stills, of what a shot's middle does not show, to check it without watching
-		for (var still : java.util.List.of(java.util.Map.entry("title_sequence", 2.1), java.util.Map.entry("antilag_flames", 1.1),
+		for (var still : java.util.List.of(java.util.Map.entry("title_sequence", 2.1), java.util.Map.entry("title_sequence", 4.5),
+			java.util.Map.entry("nitrous_vapour", 5.0), java.util.Map.entry("governor_lever", 1.0),
+			java.util.Map.entry("governor_lever", 8.0), java.util.Map.entry("compression_brake", 6.5),
+			java.util.Map.entry("exhaust_brake", 4.5), java.util.Map.entry("antilag_flames", 1.1),
 			java.util.Map.entry("antilag_flames", 3.5), java.util.Map.entry("night_rev", 6.6),
 			java.util.Map.entry("fe_goggles", 5.5), java.util.Map.entry("wear_gasket_blown", 3.0),
 			java.util.Map.entry("rods_light_heavy", 5.0), java.util.Map.entry("gasket_saw", 5.0),
-			java.util.Map.entry("radiator_fan_basin", 5.8), java.util.Map.entry("finale_door", 0.1),
-			java.util.Map.entry("finale_door", 8.8)))
+			java.util.Map.entry("radiator_fan_basin", 5.8), java.util.Map.entry("finale_night", 0.1),
+			java.util.Map.entry("finale_night", 8.8)))
 			CUES.add(new Cue(still.getKey(), still.getValue(),
 				() -> shot("check_" + still.getKey() + "_" + Math.round(still.getValue() * 10))));
 		// The heavy starter turns the cold V16 over (a redstone block under its input, as the other pads' starters get while they
@@ -379,6 +382,8 @@ final class ShowcaseRunCamera {
 		ShowcaseRunFeatures.defineCues(cue);
 		ShowcaseRunSounds.defineCues(cue);
 		ShowcaseRunWear.defineCues(cue);
+		ShowcaseRunStopGo.defineCues(cue);
+		ShowcaseRunNitrous.defineCues(cue);
 		// The wheeled engine is lifted into its structure, off the ground, as its first shot begins
 		CUES.add(new Cue("rover_departs", 0.0, ShowcaseRunRover::liftOff));
 	}

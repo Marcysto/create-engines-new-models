@@ -17,32 +17,40 @@
 # A shot that is not in this run (the Aeronautics shot without Sable) is left out of the cut. A chapter (captions.txt
 # `chapter <shot>:`) starts with a flash and a hit, and its name is the small gold line over the captions in it.
 
-# 2.5, Open Garage: short, flames first. The order is that of ShowcaseRunShots. at= is chosen so that what a cue does in
-# a shot is on screen: a lift off the throttle, the V8 opening up, a gasket letting go, the rods changing.
+# 2.7, Laughing Gas, the first trailer since 2.4, so it shows 2.5 and 2.6 as well: by day, nitrous first; then 2.6's
+# governor and brakes, 2.5's parts, look and voices, a montage of what came before, and after dark the anti-lag V8 that the
+# end lies over. at= is chosen so that what a cue does in a shot is on screen: the vaporiser opening, the signal turned up,
+# the brakes going on, a gasket letting go, the rods changing.
 
-# A brief title, already over flames
-title_sequence        3     at=1.5 engine
-# After dark
-antilag_flames        4.5   at=0.75 lift=0.5 engine
-night_rev             6     at=1.5 lift=0.5 engine
-# The new look: one family of parts at a time
-electric_heads        3     at=1.0
-inline6_turbo         3     at=1.5
-flat6_pipes           3     at=1.5
-blown_i6_blower       1.5   at=0.75
-tuning_maf            1.5   at=0.75 quiet
-rotary_orbit          3     at=1.5
-heavy_starter         3     at=0.5   engine
-service_sump          3     at=0.0
-electric_battery      3     at=1.5
-electric_alternator   1.5   at=0.75 quiet
-first_rises           3     at=1.5
-# New parts and new rules
+# The title, over the V8 as its vaporiser opens
+title_sequence        4.5   at=0.75 engine
+# Laughing Gas: nitrous oxide, and how it is made
+nitrous_vapour        4.5   at=0.75 engine
+nitrous_frost         4.5   at=0.75
+nitrous_column        4.5   at=0.75
+fluid_tanks           4.5   at=0.75
+# Stop and Go
+governor_lever        7.5   at=1.0  engine
+compression_brake     7.5   at=1.0  engine
+exhaust_brake         4.5   at=0.75 engine
+# New parts
 new_pistons           4.5   at=0.75
 new_rings             3     at=1.5
 crank_throws          3     at=1.5
-fe_goggles            4.5   at=0.75
 breathing             4.5   at=0.75
+fe_goggles            4.5   at=0.75
+# A new look: one family of parts at a time
+electric_heads        3     at=1.5
+inline6_turbo         3     at=1.5
+flat6_pipes           1.5   at=2.25 quiet
+blown_i6_blower       1.5   at=0.75 quiet
+tuning_maf            1.5   at=0.75 quiet
+rotary_orbit          3     at=1.5
+heavy_starter         4.5   at=0.25 engine
+service_sump          3     at=0.0
+electric_battery      1.5   at=2.25
+electric_alternator   1.5   at=0.75 quiet
+first_rises           3     at=1.5
 # New voices
 voice_flat6           3     at=1.5  engine
 voice_v8              4.5   at=0.75 engine
@@ -50,22 +58,24 @@ voice_rotary          3     at=1.5  engine
 wear_gasket_blown     3     at=1.0  engine
 # Everything else: a montage under one caption
 grow_engine           1.5   at=12.5
+inline6_pass          1.5   quiet
 instruments_dyno      1.5   quiet
 instruments_governor  1.5   quiet
-inline6_pass          1.5   quiet
 tuning_vgt            1.5   quiet
 rods_light_heavy      1.5   at=2.25 quiet
 headphones_on         1.5   at=1.5  quiet
 casing_styles         1.5   quiet
-service_cans          1.5   at=2.0  quiet
 radiator_fan_basin    1.5   quiet
 wear_parts            1.5   quiet
 gasket_saw            1.5   at=1.5  quiet
 gasket_line           1.5   quiet
+service_cans          1.5   at=2.0  quiet
 factory_flywheel      1.5   quiet
 factory_gearbox       1.5   at=1.5  quiet
+rover_departs         1.5   at=4.5  quiet
 refinery_column       1.5   quiet
 refinery_flare        1.5   quiet
-rover_departs         1.5   at=4.5  quiet
-# Out of the garage
-finale_door           7.5   at=0    end
+# After dark
+antilag_flames        4.5   at=0.75 lift=0.5 engine
+night_rev             6     at=1.5  lift=0.5 engine
+finale_night          7.5   at=0    lift=0.5 end

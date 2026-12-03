@@ -235,22 +235,20 @@ final class ShowcaseRunFeatures {
 	}
 
 	static void defineCues(java.util.function.BiConsumer<String, Cued> cue) {
-		// The title shot: the night engine is warmed, given its stock crank, opened up and lifted off twice, so the title has
-		// flames under it
-		cue.accept("title_sequence", new Cued(0, level -> {
+		// The night shots close the cut: as the first begins the engine is warmed, given its stock crank and opened up, and it is
+		// lifted off in turn while the camera is close on the openings, so the anti-lag flickers out of them
+		cue.accept("antilag_flames", new Cued(0, level -> {
 			ShowcaseRunStaging.heat(level, NIGHT_BAY, WARM_BLOCK);
 			ShowcaseRunStaging.light(level, NIGHT_BAY);
 			throttles(level, true);
 		}));
-		lifts(cue, "title_sequence", 2.0, 3.0, 4.0, 5.0);
-		// Close on the openings while the anti-lag flickers out of them
-		lifts(cue, "antilag_flames", 1.0, 2.2, 3.4, 4.6);
+		lifts(cue, "antilag_flames", 1.2, 2.2, 3.4, 4.6);
 		// From idle the throttles open and the note climbs; one lift near the end
 		cue.accept("night_rev", new Cued(0, level -> throttles(level, false)));
 		cue.accept("night_rev", new Cued(2.0, level -> throttles(level, true)));
 		lifts(cue, "night_rev", 6.5, 8.0);
-		// Back to idle once the camera has left
-		cue.accept("electric_heads", new Cued(0, level -> throttles(level, false)));
+		// Flames under the title and the links as the camera pulls back
+		lifts(cue, "finale_night", 1.0, 2.0, 3.5, 4.5, 6.0, 7.0);
 	}
 
 	/** Lifts off and gets back on, in turn, at the given seconds into a shot. */

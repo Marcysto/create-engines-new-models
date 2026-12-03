@@ -51,7 +51,12 @@ final class ShowcaseRunStaging {
 
 	/** The engine on a pad's first journal, or null. */
 	static EngineSimulation simulation(ServerLevel level, int bay) {
-		if (!(level.getBlockEntity(pad(bay).offset(1, CY, CZ)) instanceof CrankshaftBlockEntity crank)
+		return simulation(level, pad(bay).offset(1, CY, CZ), "bay " + bay);
+	}
+
+	/** The engine whose journal is at {@code journal}, or null; {@code what} names it in the log. */
+	static EngineSimulation simulation(ServerLevel level, BlockPos journal, String what) {
+		if (!(level.getBlockEntity(journal) instanceof CrankshaftBlockEntity crank)
 			|| crank.controller() == null)
 			return null;
 		try {
@@ -59,7 +64,7 @@ final class ShowcaseRunStaging {
 			sim.setAccessible(true);
 			return (EngineSimulation) sim.get(crank.controller());
 		} catch (ReflectiveOperationException e) {
-			CreateEngines.LOGGER.error("Showcase: could not reach the engine on bay {}", bay, e);
+			CreateEngines.LOGGER.error("Showcase: could not reach the engine on {}", what, e);
 			return null;
 		}
 	}
@@ -79,7 +84,12 @@ final class ShowcaseRunStaging {
 	 * mod has rebuilt.
 	 */
 	static void light(ServerLevel level, int bay) {
-		EngineSimulation sim = simulation(level, bay);
+		light(level, pad(bay).offset(1, CY, CZ), "bay " + bay);
+	}
+
+	/** As {@link #light(ServerLevel, int)}, for an engine whose first journal is not where a pad's is. */
+	static void light(ServerLevel level, BlockPos journal, String what) {
+		EngineSimulation sim = simulation(level, journal, what);
 		if (sim == null || LIGHTENED.containsKey(sim))
 			return;
 		double parts = sim.sources()
@@ -89,7 +99,7 @@ final class ShowcaseRunStaging {
 		double before = sim.inertia();
 		setInertia(sim, parts + (before - parts) / TRAILER_CRANK_WEIGHT);
 		LIGHTENED.put(sim, before);
-		CreateEngines.LOGGER.info("Showcase bay {}: stock crank, inertia {} to {}", bay, before, sim.inertia());
+		CreateEngines.LOGGER.info("Showcase {}: stock crank, inertia {} to {}", what, before, sim.inertia());
 	}
 
 	private static void setInertia(EngineSimulation sim, double value) {

@@ -260,6 +260,8 @@ public final class ShowcaseRun {
 				if (TRAILER) {
 					ShowcaseRunSounds.build(level, player);
 					ShowcaseRunWear.build(level, player);
+					ShowcaseRunStopGo.build(level, player);
+					ShowcaseRunNitrous.build(level, player);
 				}
 				if (aero())
 					try {
@@ -298,6 +300,7 @@ public final class ShowcaseRun {
 		STEPS.add(new Step(900, () -> logEngines("running")));
 
 		if (TRAILER) {
+			ShowcaseRunStopGo.schedule();
 			scheduleTrailer();
 			return;
 		}
@@ -446,6 +449,9 @@ public final class ShowcaseRun {
 		SCENES.add(new Scene("wear", ShowcaseRunWear.WEAR_BAY, crank, true, List.of(over)));
 		SCENES.add(new Scene("rods", ShowcaseRunWear.ROD_BAY, crank, true, List.of(over)));
 		SCENES.add(new Scene("wear_parts", ShowcaseRunWear.PARTS_BAY, null, false, List.of(over)));
+		// The 2.7 trailer's pads: 2.6's governor and brakes, and the nitrous V8 with its column and a row of every fluid
+		SCENES.add(new Scene("stop_go", ShowcaseRunStopGo.STOP_GO_BAY, crank, true, List.of(over)));
+		SCENES.add(new Scene("nitrous", ShowcaseRunNitrous.NITROUS_BAY, crank, true, List.of(over)));
 		// An inline six on a moving structure, driving itself on wheels: only with Create Aeronautics (its Offroad wheels) and Sable in
 		// the run. Its views are offsets from the craft, which the camera follows (see pose)
 		if (aero())

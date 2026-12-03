@@ -20,13 +20,13 @@ cam_lobe: inline6_pass
 camshaft: inline6_pass
 cast_flywheel: first_rises
 compost_cake: skip - an item, a step on the way to nitre
-compression_brake: later - a shot in the 2.6 trailer, which is composed afresh: a braked engine barking to a stop
-compression_condenser: later - a shot in the 2.7 trailer, which is composed afresh: nitrous made from nitre in a refining column
+compression_brake: compression_brake
+compression_condenser: nitrous_column
 coolant: skip - fluid
 column_section: refinery_column
 condenser: refinery_column
 connecting_rod: skip - inside the cylinder
-exhaust_brake: later - a shot in the 2.6 trailer, which is composed afresh: a rotor stopped by its exhaust valve
+exhaust_brake: exhaust_brake
 light_connecting_rod: rods_light_heavy
 heavy_connecting_rod: rods_light_heavy
 crank_throw: inline6_pass
@@ -80,7 +80,7 @@ methanol: skip - fluid
 nitre: skip - an item, washed out of compost cake
 nitre_solution: skip - fluid
 nitrous_oxide: skip - fluid
-nitrous_vaporiser: later - a shot in the 2.7 trailer, which is composed afresh, once the vaporiser feeds an engine
+nitrous_vaporiser: nitrous_vapour
 muffler: flat6_pipes
 oil_filter: service_sump
 piston: skip - inside the cylinder
@@ -105,7 +105,7 @@ timing_tool: skip - a tool; every engine in the trailer is timed with it
 transmission: factory_gearbox
 turbocharger: inline6_turbo
 used_oil: skip - fluid
-variable_governor: later - a shot in the 2.6 trailer, which is composed afresh: the speed following a lever
+variable_governor: governor_lever
 variable_supercharger: blown_i6_blower
 variable_turbocharger: tuning_vgt
 cardboard_gasket: wear_parts
