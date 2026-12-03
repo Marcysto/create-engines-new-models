@@ -505,6 +505,37 @@ public final class ToolScenes {
 				.blockSurface(platePos, Direction.UP))
 			.placeNearTarget();
 		scene.idle(110);
+
+		// Appended after the last line, so the numbered lines translations already have keep their meaning
+		scene.overlay()
+			.showControls(util.vector()
+				.blockSurface(platePos, Direction.SOUTH), Pointing.RIGHT, 40)
+			.rightClick()
+			.withItem(new ItemStack(net.minecraft.world.item.Items.CYAN_DYE));
+		scene.idle(20);
+		scene.world()
+			.modifyBlockEntity(platePos, MakerPlateBlockEntity.class, be -> be.finish(com.createengines.content.CasingPaint.CYAN,
+				com.createengines.content.CasingPaint.NONE, false));
+		scene.idle(30);
+		scene.overlay()
+			.showControls(util.vector()
+				.blockSurface(platePos, Direction.SOUTH), Pointing.RIGHT, 40)
+			.rightClick()
+			.whileSneaking()
+			.withItem(new ItemStack(net.minecraft.world.item.Items.BLACK_DYE));
+		scene.idle(20);
+		scene.world()
+			.modifyBlockEntity(platePos, MakerPlateBlockEntity.class, be -> be.finish(com.createengines.content.CasingPaint.CYAN,
+				com.createengines.content.CasingPaint.BLACK, true));
+		scene.idle(20);
+		scene.overlay()
+			.showText(130)
+			.attachKeyFrame()
+			.text("A dye colours its face, or its rim when sneaking, and a bucket of water washes it back to brass. A glow ink sac makes the text glow; an ink sac puts it out.")
+			.pointAt(util.vector()
+				.blockSurface(platePos, Direction.SOUTH))
+			.placeNearTarget();
+		scene.idle(140);
 		scene.markAsFinished();
 	}
 

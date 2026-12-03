@@ -1257,6 +1257,10 @@ list of IDs are in each release's record (`docs/releases/`) and changelog (`docs
   exhaust outlet, flapped by a renderer from the exhaust pulses. `content.plate` is the Maker's Plate: it stores a name,
   the builder and four figures (`engine.sim.PlateFigures`: peak torque and peak power, each with its speed) taken from the
   finished dyno curve. It does not keep the curve, so 1.4's blueprint reads the curve from the engine or a Dynamometer.
+  Since 2.8 it also keeps an optional enamel (`PlateFinish`): a dye for the face, one for the rim (a sneaking dye, let through
+  to the block by a `RightClickBlock` listener) and glowing text, written to the save only when set. The renderer lays tinted
+  steel over the painted face and rim, so the model and outline are unchanged, and the second line takes turns between power
+  and torque.
   **Cost found in 1.3:** `casing_style` on the five pipe blocks triples their block states, each with the 64-way connection
   multipart, which added about 440 MB to settled heap at model load (`docs/releases/v1.3.0.md`, Exceptions). Cheaper pipe
   models are on the 1.4 list. The states of a block share one baked model (`client.SharedCasingModels`), one more for each

@@ -985,6 +985,7 @@
   "create_engines.ponder.maker_plate.text_2": "Screw it to any solid part of the engine. Rename it on an anvil first and the name is engraved on the plate, with the name of whoever placed it.",
   "create_engines.ponder.maker_plate.text_3": "Use it with an empty hand once the engine's curve has been measured, as a Dynamometer does, and it stamps the engine's peak power and peak torque. Goggles read them back.",
   "create_engines.ponder.maker_plate.text_4": "It is for looks and bragging: it changes nothing about how the engine runs.",
+  "create_engines.ponder.maker_plate.text_5": "A dye colours its face, or its rim when sneaking, and a bucket of water washes it back to brass. A glow ink sac makes the text glow; an ink sac puts it out.",
   "create_engines.ponder.mixture.header": "Tuning the Fuel Mixture",
   "create_engines.ponder.mixture.text_1": "A Fuel Injector delivers the same shot however much air the cylinder drew in. Fuel Metering sets that shot as a share of the usual one.",
   "create_engines.ponder.mixture.text_2": "Set it on the cylinder head's value panel. Each head has its own, and so does a Rotor Housing.",

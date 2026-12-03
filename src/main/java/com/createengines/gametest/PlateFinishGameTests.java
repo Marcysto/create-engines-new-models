@@ -1,0 +1,148 @@
+package com.createengines.gametest;
+
+import com.createengines.CreateEngines;
+import com.createengines.content.CasingPaint;
+import com.createengines.content.plate.MakerPlateBlock;
+import com.createengines.content.plate.MakerPlateBlockEntity;
+import com.createengines.content.plate.PlateFinish;
+import com.createengines.registry.CEBlocks;
+
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.gametest.framework.GameTest;
+import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.ItemInteractionResult;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.GameType;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.Vec3;
+import net.neoforged.neoforge.common.CommonHooks;
+import net.neoforged.neoforge.common.util.TriState;
+import net.neoforged.neoforge.gametest.GameTestHolder;
+import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
+
+/** The Maker's Plate's enamel: dye on the face and, sneaking, the rim; water washes it; ink sacs light and put out the text. */
+@GameTestHolder(CreateEngines.MOD_ID)
+@PrefixGameTestTemplate(false)
+public class PlateFinishGameTests {
+
+	private static final BlockPos AT = new BlockPos(2, 1, 2);
+
+	private static MakerPlateBlockEntity plate(GameTestHelper helper) {
+		helper.setBlock(AT.south(), Blocks.STONE);
+		helper.setBlock(AT, CEBlocks.MAKER_PLATE.getDefaultState()
+			.setValue(MakerPlateBlock.FACING, Direction.NORTH));
+		return helper.getBlockEntity(AT);
+	}
+
+	private static ItemInteractionResult use(GameTestHelper helper, MakerPlateBlockEntity plate, Player player, ItemStack stack) {
+		return PlateFinish.apply(stack, plate, helper.getLevel(), helper.absolutePos(AT), player);
+	}
+
+	@GameTest(template = "empty")
+	public static void aDyeColoursTheFaceAndSneakingTheRimAndWaterWashesBoth(GameTestHelper helper) {
+		MakerPlateBlockEntity plate = plate(helper);
+		Player player = helper.makeMockPlayer(GameType.SURVIVAL);
+		ItemStack red = new ItemStack(Items.RED_DYE, 2);
+		helper.assertTrue(use(helper, plate, player, red).consumesAction() && plate.facePaint() == CasingPaint.RED
+			&& plate.rimPaint() == CasingPaint.NONE && red.getCount() == 1, "red on the face, one dye used: " + plate.facePaint());
+		helper.assertTrue(!use(helper, plate, player, red).consumesAction() && red.getCount() == 1,
+			"the same paint again passes and keeps the dye");
+		player.setShiftKeyDown(true);
+		ItemStack blue = new ItemStack(Items.BLUE_DYE);
+		use(helper, plate, player, blue);
+		helper.assertTrue(plate.rimPaint() == CasingPaint.BLUE && plate.facePaint() == CasingPaint.RED,
+			"sneaking dyes the rim alone: " + plate.rimPaint() + ", face " + plate.facePaint());
+		player.setShiftKeyDown(false);
+		ItemStack water = new ItemStack(Items.WATER_BUCKET);
+		use(helper, plate, player, water);
+		helper.assertTrue(plate.facePaint() == CasingPaint.NONE && plate.rimPaint() == CasingPaint.NONE && water.is(Items.WATER_BUCKET),
+			"water washes both back to brass and is kept");
+		helper.assertTrue(!use(helper, plate, player, water).consumesAction(), "water on bare brass passes");
+		helper.assertTrue(!use(helper, plate, player, new ItemStack(Items.STICK)).consumesAction(), "anything else passes");
+		helper.succeed();
+	}
+
+	@GameTest(template = "empty")
+	public static void aGlowInkSacLightsTheTextAndAnInkSacPutsItOut(GameTestHelper helper) {
+		MakerPlateBlockEntity plate = plate(helper);
+		Player player = helper.makeMockPlayer(GameType.SURVIVAL);
+		ItemStack glow = new ItemStack(Items.GLOW_INK_SAC);
+		use(helper, plate, player, glow);
+		helper.assertTrue(plate.glows() && glow.isEmpty(), "a glow ink sac lights the text and is used up");
+		ItemStack ink = new ItemStack(Items.INK_SAC, 2);
+		use(helper, plate, player, ink);
+		helper.assertTrue(!plate.glows() && ink.getCount() == 1, "an ink sac puts it out");
+		helper.assertTrue(!use(helper, plate, player, ink).consumesAction() && ink.getCount() == 1, "and passes on dark text");
+		Player creative = helper.makeMockPlayer(GameType.CREATIVE);
+		ItemStack kept = new ItemStack(Items.GREEN_DYE);
+		use(helper, plate, creative, kept);
+		helper.assertTrue(plate.facePaint() == CasingPaint.GREEN && kept.getCount() == 1, "creative keeps its dye");
+		helper.succeed();
+	}
+
+	/** A player sneaking with an item never reaches a block's own use: the plate lets a sneaking dye through, so the rim can be dyed. */
+	@GameTest(template = "empty")
+	public static void aSneakingDyeReachesThePlate(GameTestHelper helper) {
+		plate(helper);
+		Player player = helper.makeMockPlayer(GameType.SURVIVAL);
+		player.setShiftKeyDown(true);
+		player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.BLUE_DYE));
+		BlockPos pos = helper.absolutePos(AT);
+		var event = CommonHooks.onRightClickBlock(player, InteractionHand.MAIN_HAND, pos,
+			new BlockHitResult(Vec3.atCenterOf(pos), Direction.NORTH, pos, false));
+		helper.assertTrue(event.getUseBlock() == TriState.TRUE, "a sneaking dye is let through to the plate");
+		player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.STICK));
+		event = CommonHooks.onRightClickBlock(player, InteractionHand.MAIN_HAND, pos,
+			new BlockHitResult(Vec3.atCenterOf(pos), Direction.NORTH, pos, false));
+		helper.assertTrue(event.getUseBlock() != TriState.TRUE, "anything else sneaking is left alone");
+		helper.succeed();
+	}
+
+	/** A finish is saved and read back; a bare plate saves exactly what it did before plates could be dyed, and loads bare. */
+	@GameTest(template = "empty")
+	public static void aFinishIsSavedAndAnOldPlateLoadsBare(GameTestHelper helper) {
+		MakerPlateBlockEntity plate = plate(helper);
+		var access = helper.getLevel()
+			.registryAccess();
+		CompoundTag bare = plate.saveWithoutMetadata(access);
+		helper.assertTrue(!bare.contains("Face") && !bare.contains("Rim") && !bare.contains("Glow"),
+			"a bare plate writes nothing new: " + bare.getAllKeys());
+		plate.finish(CasingPaint.CYAN, CasingPaint.BLACK, true);
+		CompoundTag finished = plate.saveWithoutMetadata(access);
+		plate.finish(CasingPaint.NONE, CasingPaint.NONE, false);
+		plate.loadWithComponents(finished, access);
+		helper.assertTrue(plate.facePaint() == CasingPaint.CYAN && plate.rimPaint() == CasingPaint.BLACK && plate.glows(),
+			"read back as saved");
+		plate.loadWithComponents(bare, access);
+		helper.assertTrue(plate.facePaint() == CasingPaint.NONE && plate.rimPaint() == CasingPaint.NONE && !plate.glows(),
+			"a plate saved before dyes is bare brass");
+		helper.succeed();
+	}
+
+	/** Bare brass keeps the old dark brown; on paint the text is whichever of dark or pale reads better. */
+	@GameTest(template = "empty")
+	public static void theTextContrastsWithThePaint(GameTestHelper helper) {
+		helper.assertTrue(PlateFinish.textColour(CasingPaint.NONE) == 0x2B1B05, "bare brass keeps its text");
+		int onWhite = PlateFinish.textColour(CasingPaint.WHITE);
+		int onBlack = PlateFinish.textColour(CasingPaint.BLACK);
+		helper.assertTrue(brightness(onWhite) < 100 && brightness(onBlack) > 150,
+			"dark on white, pale on black: " + Integer.toHexString(onWhite) + ", " + Integer.toHexString(onBlack));
+		for (CasingPaint paint : CasingPaint.values()) {
+			if (paint == CasingPaint.NONE)
+				continue;
+			double gap = Math.abs(brightness(PlateFinish.textColour(paint)) - brightness(paint.tint()));
+			helper.assertTrue(gap > 60, paint + " leaves the text too close to it: " + gap);
+		}
+		helper.succeed();
+	}
+
+	private static double brightness(int rgb) {
+		return 0.2126 * (rgb >> 16 & 0xFF) + 0.7152 * (rgb >> 8 & 0xFF) + 0.0722 * (rgb & 0xFF);
+	}
+}

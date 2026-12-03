@@ -13,7 +13,9 @@ import com.simibubi.create.foundation.block.IBE;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.component.DataComponents;
+import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.ItemInteractionResult;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -39,7 +41,7 @@ import net.minecraft.world.phys.shapes.VoxelShape;
  * whoever places it is put down as the builder. An empty hand on the plate stamps the figures of the engine it is fixed
  * to, taken from the same measured curve the Dynamometer reads: peak torque and peak power, each with the speed it
  * comes at. A curve that is still being measured is turned away, so a plate never carries a half-finished run. Only for
- * looks and bragging: it changes nothing about the engine.
+ * looks and bragging: it changes nothing about the engine. A dye, water or an ink sac finishes it ({@link PlateFinish}).
  */
 public class MakerPlateBlock extends DirectionalBlock implements IWrenchable, IBE<MakerPlateBlockEntity> {
 
@@ -94,6 +96,14 @@ public class MakerPlateBlock extends DirectionalBlock implements IWrenchable, IB
 			.getString() : "";
 		plate.setNameAndBuilder(name, placer == null ? "" : placer.getName()
 			.getString());
+	}
+
+	@Override
+	protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player,
+											  InteractionHand hand, BlockHitResult hit) {
+		if (level.getBlockEntity(pos) instanceof MakerPlateBlockEntity plate)
+			return PlateFinish.apply(stack, plate, level, pos, player);
+		return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
 	}
 
 	@Override

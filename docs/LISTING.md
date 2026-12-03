@@ -267,6 +267,10 @@ that changes how an existing engine behaves says so in its changelog. More on
   turns it, it now offers its network nothing. Before, it lent up to twice the stress its network asked of it with no fuel
   behind it, so one weak source with a dry engine on it could carry almost any load. A build that leaned on that now reads
   overstressed until a real source carries the load.
+- New, **the Maker's Plate can be dyed**: a dye colours the face, a dye used while sneaking colours the rim, and a bucket of
+  water washes both back to brass. A glow ink sac makes the text glow and an ink sac puts it out. The text is picked to
+  stand out on the paint. A stamped plate now also shows its peak torque, taking turns with peak power every three seconds.
+  A plate with no paint looks and saves as before.
 
 ## Changelog for 2.7.0
 
@@ -296,7 +300,7 @@ that changes how an existing engine behaves says so in its changelog. More on
   own page; the Radiator page is now Engine Temperature and the Radiator, and the Sump and coolant bucket open it too.
 
 - Change (existing builds are affected, display only), **horsepower readouts are recalibrated**: one horsepower is now 350 SU
-  where it was 1,140, so every engine reads about 3.3 times the hp it did (goggles, Display Link, Dynamometer, Maker Plate and
+  where it was 1,140, so every engine reads about 3.3 times the hp it did (goggles, Display Link, Dynamometer, Maker's Plate and
   Blueprint). It is scaled to real engines at half a litre a cylinder: a precision twin-turbo diesel V6 (3.0 L) reads about 350 hp
   where it read 110, and a boosted methanol W24 (12 L) about 2,800. Nothing an engine delivers changes, only the number shown.
   The Stampede advancement keeps its place: it asks for 1,600 hp (560,000 SU) where it asked for 500 hp (570,000 SU).

@@ -2,6 +2,7 @@ package com.createengines.content.plate;
 
 import java.util.List;
 
+import com.createengines.content.CasingPaint;
 import com.createengines.content.GoggleLines;
 import com.createengines.content.display.EngineReadout;
 import com.createengines.engine.sim.PlateFigures;
@@ -28,6 +29,10 @@ public class MakerPlateBlockEntity extends BlockEntity implements IHaveGoggleInf
 	private String name = "";
 	private String builder = "";
 	private PlateFigures figures = PlateFigures.NONE;
+	/** The enamel, see {@link PlateFinish}: none on either is bare brass, as every plate was before it could be dyed. */
+	private CasingPaint face = CasingPaint.NONE;
+	private CasingPaint rim = CasingPaint.NONE;
+	private boolean glow;
 
 	public MakerPlateBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state) {
 		super(type, pos, state);
@@ -43,6 +48,25 @@ public class MakerPlateBlockEntity extends BlockEntity implements IHaveGoggleInf
 
 	public PlateFigures figures() {
 		return figures;
+	}
+
+	public CasingPaint facePaint() {
+		return face;
+	}
+
+	public CasingPaint rimPaint() {
+		return rim;
+	}
+
+	public boolean glows() {
+		return glow;
+	}
+
+	public void finish(CasingPaint face, CasingPaint rim, boolean glow) {
+		this.face = face;
+		this.rim = rim;
+		this.glow = glow;
+		changed();
 	}
 
 	public void setNameAndBuilder(String name, String builder) {
@@ -68,6 +92,13 @@ public class MakerPlateBlockEntity extends BlockEntity implements IHaveGoggleInf
 		tag.putString("Name", name);
 		tag.putString("Builder", builder);
 		tag.putIntArray("Figures", figures.pack());
+		// Only a finished plate writes these, so a bare one saves exactly as it did before plates could be dyed
+		if (face != CasingPaint.NONE)
+			tag.putString("Face", face.getSerializedName());
+		if (rim != CasingPaint.NONE)
+			tag.putString("Rim", rim.getSerializedName());
+		if (glow)
+			tag.putBoolean("Glow", true);
 	}
 
 	@Override
@@ -76,6 +107,9 @@ public class MakerPlateBlockEntity extends BlockEntity implements IHaveGoggleInf
 		name = PlateFigures.cleanName(tag.getString("Name"), NAME_LIMIT);
 		builder = PlateFigures.cleanName(tag.getString("Builder"), NAME_LIMIT);
 		figures = PlateFigures.unpack(tag.getIntArray("Figures"));
+		face = CasingPaint.byName(tag.getString("Face"));
+		rim = CasingPaint.byName(tag.getString("Rim"));
+		glow = tag.getBoolean("Glow");
 	}
 
 	@Override

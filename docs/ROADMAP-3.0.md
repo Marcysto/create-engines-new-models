@@ -2780,7 +2780,12 @@ The author picked one idea from a talk about adding depth to the exhaust. Nothin
 - **Still to look at before building:** how `ManifoldBlock` and `PlainManifoldBlock` are built, and whether the sim has a
   place for an exhaust flow figure (today only a turbine and the Exhaust Brake add back-pressure).
 
-### The Maker's Plate, deeper and dyeable (author, 2026-12-02; proposed, nothing built)
+### The Maker's Plate, deeper and dyeable (author, 2026-12-02; dye, glow ink and torque built 2026-12-03)
+
+**Built (2026-12-03):** face and rim dye, water wash, glow ink and the torque line, in `PlateFinish` and the renderer, tested in
+`PlateFinishGameTests`, with a Ponder line. The enamel is drawn by the renderer as tinted steel over the face and rim, not with a
+tint index on the model, so the model, blockstate and outline are unchanged; like the text, it is not drawn beyond block-entity
+render distance. Unseen in game. **Not built:** the stale stamp and the performance class, which wait on the author's figures.
 
 The author liked all the dye ideas and two of the depth ideas. Today the plate is a flat brass block with a name, a builder
 and one stamped run (peak power and the speed it comes at); its text is a fixed dark brown, and the torque figure is kept but
