@@ -2899,8 +2899,9 @@ changes ([COMPATIBILITY.md](COMPATIBILITY.md)).
   - **Limited-slip** (brass): a clutch pack bounds how far the sides can differ, set with a dial (a Create value box,
     decided by the author, 2026-12-03): from almost open to almost locked. In wear mode the pack wears while it slips.
   - **Locked** by a redstone signal: both sides at one speed, like a plain shaft.
-- **A speed comparator.** The comparator output reads the difference between the two sides, for keeping two engines in
-  step; it pairs with the Variable Governor.
+- **A speed comparator.** The comparator output reads the difference between the two sides (decided by the author,
+  2026-12-03: not the lock, which the redstone input already sets), so a build can tell when a side is slipping, or keep
+  two engines in step; it pairs with the Variable Governor.
 - **Moving builds (Aeronautics, Sable).** Steering by slowing one side, and counter-rotating propellers.
 
 **How it might look.** A chunky andesite or brass casing in Create's style, the input entering at right angles and the two
@@ -2932,8 +2933,7 @@ does not show the way: it is a split shaft that changes a ratio within one netwo
 **Decided (author, 2026-12-03): splitting comes first**, one engine into two loads with the open, limited-slip and locked
 tiers; summing follows. So the "each side its own network" question above is the one to settle first.
 
-**Open for the author:** the tiers and recipes, the dial's range and default, and whether the
-comparator reads the difference or the lock. **When built:** unit tests of the split in `engine/sim`, GameTests for summing
+**Open for the author:** the tiers and recipes, and the dial's range and default. **When built:** unit tests of the split in `engine/sim`, GameTests for summing
 two engines, a side losing its load, locking and save and reload, a pitest pass on the new sim code, a Ponder scene, goggle
 lines, a hitbox fit for the model, a trailer entry and a changelog line.
 
