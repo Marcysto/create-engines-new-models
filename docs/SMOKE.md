@@ -350,7 +350,8 @@ python tools/trailer/record.py --post-only  # cuts the last recordings again (ne
   keeps a moving shot from looking locked off (none in the stills, a shot through goggles or the first-person ones). A shot whose
   camera a wall holds more than 0.75 of a block nearer than its framing logs a warning (`held inside the walls`): look at its
   still. The camera's eye stays under the wall tops, so a high angle over a big subject in a courtyard comes in closer; the
-  open V8's pad (and the car's) has no walls, and its shots look down on a long lens so the floor is all there is behind.
+  open V8's pad (and the car's) has no walls; its camera still stays over its own floor and under 12 blocks, and its shots
+  look down on a long lens so the floor is all there is behind.
   An empty hand is never drawn (a first-person shot with nothing held, as a goggle shot is, showed a bare arm). A shot may set the time of day it cuts
   to.
 - **The wheeled car.** With Create Aeronautics (its Offroad wheels) and Sable in the run, pad 11 has a turbocharged precision diesel

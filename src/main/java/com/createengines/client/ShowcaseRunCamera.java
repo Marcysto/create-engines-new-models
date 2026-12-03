@@ -192,8 +192,12 @@ final class ShowcaseRunCamera {
 			&& shot.travelX() == 0 && move == null;
 		double drift = still || reach != null || FIRST_PERSON.containsKey(shot.name()) ? 0 : DRIFT;
 		ShowcaseRunCameraPath.Room room;
-		if (scene.bay() == AERO_BAY || scene.bay() == ShowcaseRunSounds.V8_BAY)
+		if (scene.bay() == AERO_BAY)
 			room = ShowcaseRunCameraPath.Room.open(FLOOR_CLEARANCE);
+		else if (scene.bay() == ShowcaseRunSounds.V8_BAY)
+			// No walls, but over its own floor: a camera stood further off looked at the next pad's wall
+			room = new ShowcaseRunCameraPath.Room(PAD_X0 + 1.6, PAD_X1 - 0.6, PAD_Z0 + 1.6, PAD_Z1 - 0.6, FLOOR_CLEARANCE,
+				OPEN_CEILING);
 		else
 			// Inside the courtyard: a wall is a block thick and the camera must not come out of it or look through it
 			room = ShowcaseRunStopGo.room(shot.name(), scene.bay(), new ShowcaseRunCameraPath.Room(PAD_X0 + 1.6, PAD_X1 - 0.6,
@@ -206,6 +210,8 @@ final class ShowcaseRunCamera {
 
 	/** How low the camera's eye may go, in blocks above the floor: low enough for a shot from the ground, clear of the tiles. */
 	static final double FLOOR_CLEARANCE = 0.9;
+	/** How high a camera over a pad with no walls may go: above it, the grass round the pad fills the back of the frame. */
+	static final double OPEN_CEILING = 12;
 
 	/** The shots already reported as held in by a wall, so each is said once. */
 	static final java.util.Set<String> CLAMPED = new java.util.HashSet<>();

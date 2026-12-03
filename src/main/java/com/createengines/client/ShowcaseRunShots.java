@@ -125,9 +125,9 @@ final class ShowcaseRunShots {
 		shots.add(new Shot("nitrous_frost", "nitrous", box(-1.5, 1, 1.5, 1.5, 6.5, 4.5), -64, -80, 2, 12, 0.92, 1, 0, 6, NO_TIME));
 		lens("nitrous_frost", 58, 52);
 		// Rising up the column from the north, the condenser beside it
-		shots.add(new Shot("nitrous_column", "nitrous", box(12.5, 0, 3.5, 16.5, 5.5, 7.5), -20, -40, -2, 10, 0.9, 1, 0, 6,
+		shots.add(new Shot("nitrous_column", "nitrous", box(13.5, 0, 4.5, 15.5, 5.5, 6.5), -15, -30, 0, 8, 0.9, 1, 0, 6,
 			NO_TIME));
-		lens("nitrous_column", 55, 50);
+		lens("nitrous_column", 44, 40);
 	}
 
 	/**
@@ -139,13 +139,14 @@ final class ShowcaseRunShots {
 		lens("governor_lever", 52, 46);
 		shots.add(new Shot("compression_brake", "stop_go", box(1, 2.5, 2.5, 9, 7, 7), 28, -6, 10, 6, 0.94, 1.08, 0, 12, NO_TIME));
 		lens("compression_brake", 64, 58);
-		shots.add(new Shot("exhaust_brake", "stop_go", box(14.5, 0.5, 3.5, 21, 5.5, 6.5), -20, 8, 6, 16, 0.95, 1.08, 0, 6,
+		shots.add(new Shot("exhaust_brake", "stop_go", box(14.5, 0.5, 3.5, 21, 5.5, 6.5), -20, 8, 6, 16, 1.05, 1.2, 0, 6,
 			NO_TIME));
 		lens("exhaust_brake", 56, 50);
-		// The new V layout, end on, from above on a long lens, so the floor is all there is behind it (the pad has no walls):
+		// The new V layout, end on (the box is the first pair of heads: the west end before them is bare crank), from above, so
+		// the floor is all there is behind it (the pad has no walls):
 		// two banks standing diagonal to the crank, one block out and one to each side
-		shots.add(new Shot("vee_front", "open_v8", box(-1, 1, 2, 2.5, 7, 8), -100, -80, 20, 15, 0.86, 0.96, 0, 6, NO_TIME));
-		lens("vee_front", 38, 34);
+		shots.add(new Shot("vee_front", "open_v8", box(1.5, 1, 2, 6.5, 7, 8), -100, -80, 18, 14, 0.9, 1, 0, 6, NO_TIME));
+		lens("vee_front", 46, 42);
 	}
 
 	/**
@@ -165,8 +166,8 @@ final class ShowcaseRunShots {
 		// A dolly along the line on a wide lens, close enough that each kind of throw fills the frame as it passes
 		shots.add(new Shot("crank_throws", "throws", box(1.2, 1.4, 4.4, 4.8, 3.6, 5.6), -14, -26, 12, 18, 1, 1, 5.5, 6, NO_TIME));
 		lens("crank_throws", 66, 60);
-		shots.add(new Shot("new_rings", "new_parts", box(17.2, 1, 4.5, 20.8, 4.2, 6.5), -14, 14, 16, 22, 0.9, 1.04, 0, 6, NO_TIME));
-		lens("new_rings", 50, 44);
+		shots.add(new Shot("new_rings", "new_parts", box(16.4, 1, 4.5, 21.6, 4.2, 6.5), -14, 14, 16, 22, 0.9, 1.04, 0, 6, NO_TIME));
+		lens("new_rings", 46, 42);
 	}
 
 	/**
@@ -197,7 +198,7 @@ final class ShowcaseRunShots {
 		// the batteries on top and the alternator at its west end
 		shots.add(new Shot("electric_battery", "electric", box(-0.5, 1.5, 3.5, 8, 7, 7), -36, -60, 14, 10, 0.95, 1.05, 0, 6,
 			NO_TIME));
-		lens("electric_battery", 52, 48);
+		lens("electric_battery", 58, 54);
 		shots.add(new Shot("first_rises", "first", box(0, 1, 1.4, 5, 5, 3.6), -48, -92, 16, 5, 0.92, 1.06, 0, 6, NO_TIME));
 		lens("first_rises", 50, 46);
 	}
@@ -205,7 +206,7 @@ final class ShowcaseRunShots {
 	/** Two kinds of engine, each with its own voice, and a gasket letting go with its re-made sound. */
 	private static void newVoices(List<Shot> shots) {
 		// The Short opens on this one: from above on a long lens, so the floor is all there is behind it (the pad has no walls)
-		shots.add(new Shot("voice_v8", "open_v8", box(0.5, 1.5, 3, 9, 6.8, 8), -30, -58, 26, 20, 0.94, 1.08, 0, 6, NO_TIME));
+		shots.add(new Shot("voice_v8", "open_v8", box(0.5, 1.5, 3, 9, 6.8, 8), -30, -58, 38, 32, 0.94, 1.08, 0, 6, NO_TIME));
 		lens("voice_v8", 42, 38);
 		shots.add(new Shot("voice_rotary", "rotary", box(1, 1.8, 1.2, 7, 4.6, 3.8), 204, 148, 18, 18, 0.96, 1.1, 0, 6, NO_TIME));
 		lens("voice_rotary", 50, 46);
