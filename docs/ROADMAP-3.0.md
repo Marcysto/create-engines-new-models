@@ -2473,14 +2473,17 @@ Spanish, Russian, Portuguese, Mandarin, Hindi, Arabic, French and Turkish (added
 2026-11-29: 1,279 strings, about 16,900 words, of which Ponder is 353 strings and about 10,200 words. **There are no
 reviewers but the mod's casual players** (the author, 2026-11-29), so every language is machine translated, says so on the listing, and is corrected from player reports.
 
+Order (author, 2026-12-03: Russian, then Chinese, then Turkish, everything else after; the order of
+`translations/languages.json`, which the harness follows):
+
 | Order | Language | Files | Note |
 | --- | --- | --- | --- |
-| 1 | Mandarin (Simplified) | `zh_cn` | pilot |
-| 2 | Russian | `ru_ru` | pilot; long lines, plural forms |
-| 3 | Portuguese (Brazil) | `pt_br` | long lines |
-| 4 | Spanish | `es_es`, copied to `es_mx` and `es_ar` | long lines |
-| 5 | French | `fr_fr` | long lines |
-| 6 | Turkish | `tr_tr` | long lines; suffixes on arguments (below) |
+| 1 | Russian | `ru_ru` | pilot; long lines, plural forms |
+| 2 | Mandarin (Simplified) | `zh_cn` | pilot |
+| 3 | Turkish | `tr_tr` | long lines; suffixes on arguments (below) |
+| 4 | Portuguese (Brazil) | `pt_br` | long lines |
+| 5 | Spanish | `es_es`, copied to `es_mx` and `es_ar` | long lines |
+| 6 | French | `fr_fr` | long lines |
 | 7 | Arabic | `ar_sa` | right to left; Ponder ships no Arabic, so its own buttons stay English |
 | 8 | Hindi | `hi_in` | **dropped if it renders badly** (author) |
 

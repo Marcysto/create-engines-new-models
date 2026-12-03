@@ -63,7 +63,7 @@ check the committed files, and the translations are committed and reviewed like 
 | File | Made by | What it is |
 | --- | --- | --- |
 | `src/generated/resources/assets/create_engines/lang/en_us.json` | `runData` | the English, the source of everything |
-| `translations/languages.json` | the author | each language: its file code, the translator's code, its script, copies (`es_es` also ships as `es_mx`), and whether the machine translates it |
+| `translations/languages.json` | the author | each language: its file code, the translator's code, its script, copies (`es_es` also ships as `es_mx`), and whether the machine translates it. Machine languages are translated in the table's order, so when a day's allowance runs out the first ones are finished |
 | `translations/glossary.json` | the author | `keep`: phrases never translated (the mod's name, units such as RPM and FE, "Forge Energy"); `terms`: the word wanted for an engineering term in each language, which the checks insist on; `notes`: a sentence on what an English word means in this mod, told to the model whenever a line uses it ("torque is the turning force of a shaft, not power"); `skip`: for a word with two meanings, the key prefixes where the checks do not insist on its term (a bank of batteries is not a bank of cylinders) |
 | `translations/<code>/create_terms.json` | `--vocabulary` | what Create's own translation calls the things this mod names too (Cogwheel, Shaft, Flywheel, Engineer's Goggles), read from Create's jar and committed so nobody else needs it; a hint to the translator, not a rule |
 | `translations/<code>/human.json` | people | corrections and whole languages, as above |
