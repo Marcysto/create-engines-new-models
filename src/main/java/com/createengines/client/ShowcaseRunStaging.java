@@ -102,6 +102,27 @@ final class ShowcaseRunStaging {
 		CreateEngines.LOGGER.info("Showcase {}: stock crank, inertia {} to {}", what, before, sim.inertia());
 	}
 
+	/**
+	 * Sets the engine on a pad turning at {@code rpm}, as if its starter had just let go: with fuel and spark it fires from the
+	 * next stroke and runs on by itself. For a shot where an engine has to be heard running at once, not cranked over (the
+	 * Short's growing engine, whose starter whirring each stage over was taken for the engine). Returns whether there was an
+	 * engine to spin.
+	 */
+	static boolean spin(ServerLevel level, int bay, double rpm) {
+		EngineSimulation sim = simulation(level, bay);
+		if (sim == null)
+			return false;
+		try {
+			Field field = EngineSimulation.class.getDeclaredField("omega");
+			field.setAccessible(true);
+			field.setDouble(sim, EngineSimulation.rpmToOmega(rpm));
+			return true;
+		} catch (ReflectiveOperationException e) {
+			CreateEngines.LOGGER.error("Showcase: could not spin the engine on bay {}", bay, e);
+			return false;
+		}
+	}
+
 	private static void setInertia(EngineSimulation sim, double value) {
 		try {
 			Field field = EngineSimulation.class.getDeclaredField("inertia");

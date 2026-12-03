@@ -22,6 +22,7 @@ import com.createengines.content.tool.TimingToolItem;
 import com.createengines.engine.topology.FiringPlanner;
 import com.createengines.registry.CEBlocks;
 import com.createengines.registry.CEItems;
+import com.createengines.engine.sim.EngineSimulation;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
@@ -360,11 +361,21 @@ final class ShowcaseRunCamera {
 		CUES.add(new Cue("grow_engine", 0.2 + 2.0 * (stages.length - 1) + 2.5, () -> withPlayer((level, player) ->
 			level.removeBlock(pad(10).offset(0, CY - 1, CZ), false))));
 		CUES.add(new Cue("grow_engine", 14.5, () -> shot("trailer_grow_end")));
-		// The Short's own growth, from one cylinder again, seen from a spectator's camera
-		for (int i = 0; i < stages.length; i++)
-			layStage("short_grow", 0.2 + 2.0 * i, stages[i], i == stages.length - 1);
-		CUES.add(new Cue("short_grow", 0.2 + 2.0 * (stages.length - 1) + 0.6, () -> withPlayer((level, player) ->
-			level.removeBlock(pad(10).offset(0, CY - 1, CZ), false))));
+		// The Short's own growth, from one cylinder again, seen from a spectator's camera. Each stage is heard running, not
+		// cranked: its starter's power is taken away as it is built and the engine is set turning, so it fires at once (the
+		// starter whirring each stage over was most of what the first cut of the Short played, and was taken for the engine)
+		for (int i = 0; i < stages.length; i++) {
+			double at = 0.2 + 2.0 * i;
+			layStage("short_grow", at, stages[i], i == stages.length - 1);
+			CUES.add(new Cue("short_grow", at, () -> withPlayer((level, player) ->
+				level.removeBlock(pad(10).offset(0, CY - 1, CZ), false))));
+			for (double after : new double[] { 0.1, 0.25, 0.5 })
+				CUES.add(new Cue("short_grow", at + after, () -> withPlayer((level, player) -> {
+					if (ShowcaseRunStaging.simulation(level, 10) != null && ShowcaseRunStaging.simulation(level, 10)
+						.omega() < EngineSimulation.rpmToOmega(GROW_RPM) * 0.5)
+						ShowcaseRunStaging.spin(level, 10, GROW_RPM);
+				})));
+		}
 		// More stills, of what a shot's middle does not show, to check it without watching
 		for (var still : java.util.List.of(java.util.Map.entry("title_sequence", 2.1), java.util.Map.entry("title_sequence", 4.5),
 			java.util.Map.entry("nitrous_vapour", 5.0), java.util.Map.entry("governor_lever", 1.0),
@@ -401,6 +412,9 @@ final class ShowcaseRunCamera {
 		ShowcaseRunStopGo.defineCues(cue);
 		ShowcaseRunNitrous.defineCues(cue);
 	}
+
+	/** The speed each stage of the Short's growing engine is set turning at, so it fires at once: a fast idle. */
+	static final double GROW_RPM = 240;
 
 	/** One step of a clip on the bare pad: the Bank Builder's work on a fresh crank line, and the last one timed. */
 	static void layStage(String shot, double at, Stage stage, boolean last) {
