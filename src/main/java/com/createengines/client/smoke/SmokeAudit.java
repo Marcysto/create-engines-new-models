@@ -248,6 +248,8 @@ public final class SmokeAudit {
 	/** Where each engine of the fleet stands, relative to the first. */
 	private static final List<BlockPos> FLEET = List.of(BlockPos.ZERO, new BlockPos(12, 0, 0), new BlockPos(24, 0, 0),
 		new BlockPos(36, 0, 0), new BlockPos(48, 0, 0), new BlockPos(60, 0, 0));
+	/** Where the first engine's Nitrous Vaporiser stands, once the fleet is built. */
+	private static BlockPos vaporiser = BlockPos.ZERO;
 	private static final String[] FLEET_NAMES = {"diesel", "rich diesel", "flooded", "dry", "turbo diesel", "supercharged spark"};
 
 	private static int[] soundCounts() {
@@ -374,6 +376,7 @@ public final class SmokeAudit {
 			VisualSmokeTest.server(server -> {
 				var level = server.overworld();
 				TestEngine.build(level, origin, true);
+				vaporiser = NitrousRig.add(level, origin);
 				BlockPos rich = origin.offset(FLEET.get(1));
 				TestEngine.build(level, rich, true);
 				if (level.getBlockEntity(rich.offset(TestEngine.HEAD)) instanceof com.createengines.content.head.CylinderHeadBlockEntity head)
@@ -399,6 +402,7 @@ public final class SmokeAudit {
 		}
 		if (t == 40)
 			VisualSmokeTest.server(server -> feedRefinery(server.overworld()));
+		NitrousRig.schedule(t, vaporiser);
 		// The whistle only starts for a player within earshot (48 blocks), and the turbo engine is further than that from the camera's
 		// home: stand beside it while the wheel is up to speed, before the boost is dumped, or the whistle is never heard
 		if (t == 250)
