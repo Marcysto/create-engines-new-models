@@ -95,7 +95,7 @@ switch ($Set) {
         # A face whose texture coordinates run past the edge of its sprite shows the sprite beside it (the 1.4.0 purple rockers)
         Edit-File "$d\src\main\resources\assets\create_engines\models\block\cylinder_head\rocker.json" "`"uv`": [`n            0,`n            0,`n            16,`n            16`n          ]" "`"uv`": [`n            0,`n            0,`n            24,`n            16`n          ]"
         $expect += 'EXPECT [models] partial model ROCKER keeps its texture coordinates inside its sprites'
-        Edit-File "$d\src\main\java\com\createengines\content\EngineNotePcm.java" 'ByteBuffer read(int size) {' "static final java.util.List<ByteBuffer> LEAK = new java.util.ArrayList<>();`n`tByteBuffer read(int size) {`n`t`tLEAK.add(ByteBuffer.allocateDirect(256 * 1024));"
+        Edit-File "$d\src\main\java\com\createengines\content\EngineNotePcm.java" 'public ByteBuffer read(int size) {' "public static final java.util.List<ByteBuffer> LEAK = new java.util.ArrayList<>();`n`tpublic ByteBuffer read(int size) {`n`t`tLEAK.add(ByteBuffer.allocateDirect(256 * 1024));"
         $expect += 'EXPECT [perf] direct memory does not climb while engines run'
         Edit-File "$d\src\main\java\com\createengines\content\WornPartItem.java" 'super.appendHoverText(stack, context, tooltip, flag);' 'super.appendHoverText(stack, context, tooltip, flag); tooltip.add(net.minecraft.network.chat.Component.translatable("create_engines.mutation.missing"));'
         $expect += 'EXPECT [gui] item piston tooltip'
