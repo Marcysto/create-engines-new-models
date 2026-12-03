@@ -265,6 +265,11 @@ that changes how an existing engine behaves says so in its changelog. More on
   that plays the farther engines could start a fresh copy of itself from inside its own sound tick, which changed the sound
   engine's list of ticking sounds while it was being walked. It was likeliest with a short render distance, where no
   running engine is ticking to start the voice first. It now waits for the start of the sound engine's next tick.
+- Fix, **engines no longer fall silent after a stutter**: a hitch longer than a fifth of a second (a garbage collection, a
+  burst of chunk loading, a busy computer) ran every engine note dry, and the game took a dry note for a finished one, so
+  all the engines went quiet together and came back a second or more later; a game that stuttered every second or so
+  kept them quiet most of the time. A note that runs dry now plays on as soon as the game is back. Other sounds are
+  untouched.
 
 ## Changelog for 2.7.0
 
