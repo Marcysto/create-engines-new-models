@@ -441,7 +441,11 @@ python tools/trailer/record.py --post-only  # cuts the last recordings again (ne
   over the title shot with a flash and a boom as the music starts, and ends with a riser into the last shot. There is no end
   card after it: five seconds before the end of that shot (the `end` piece) the title, the version line from `gradle.properties`,
   "Links in the description" and the AI notice (`outro_notice`) come in over the footage with a sting, and it fades to black.
-  Earlier versions' features are a montage of a beat and a half each, under one caption. The 16:9 thumbnail uses the same title;
+  Earlier versions' features are a montage of a beat and a half each, under one caption. Each version's 16:9 thumbnail should
+  look unlike the last ones, since YouTube treats look-alike thumbnails as the same video: with a `thumbnail_title:` it is drawn
+  in the headline layout (the frame pushed in and placed by `thumbnail_zoom:`, `_x:` and `_y:`, the title in big letters on a
+  dark band down the right, the mod's name under a copper rule, `thumbnail_badge:` on a plate, the logo top right; 2.7's reads
+  "ENGINES ON NITROUS"); without one, the older layout with the same title as the cut;
   `tools/listing_art.py` makes the golden listing tile `docs/images/listing_gold.png`.
   All the text is drawn in Minecraft's own font by `mcfont.py`, from the game's font bitmap.
 - **The sound.** Mixed in numpy (`soundtrack.py`): the game's sound of each piece (sped pieces keep their pitch), brought to one level; the music

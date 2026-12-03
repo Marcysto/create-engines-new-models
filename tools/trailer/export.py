@@ -95,10 +95,25 @@ def _save(image, path):
     image.convert("RGB").save(path)
 
 
+def wide_crop(words):
+    """The ffmpeg filter for the 16:9 thumbnail's frame: `thumbnail_zoom` (1 or more) pushes in, `thumbnail_x` and
+    `thumbnail_y` (0..1, default 0.5) place the window."""
+    zoom = float(words.get("thumbnail_zoom", 1))
+    x, y = (float(words.get(f"thumbnail_{axis}", 0.5)) for axis in "xy")
+    return (f"scale=1920:1080:flags=lanczos,crop={round(1920 / zoom)}:{round(1080 / zoom)}:(iw-ow)*{x}:(ih-oh)*{y},"
+            "scale=1280:720:flags=lanczos")
+
+
 def thumbnail(ffmpeg, words, shots, work, path):
-    """A 1280x720 still for the mod pages: a frame from the middle of the `thumbnail` shot, the wordmark."""
+    """A 1280x720 still for the mod pages: a frame from the middle of the `thumbnail` shot (or `thumbnail_at` seconds in),
+    and the words. With a `thumbnail_title`, the version's own headline layout (YouTube treats thumbnails that look alike
+    as the same video, so each version's should look like itself); without one, the wordmark at the lower left."""
     shot = shot_named(shots, words["thumbnail"], "thumbnail")
-    image = _grab(ffmpeg, shot, shot.length / 2, "scale=1280:720:flags=lanczos", work / "frame.png").convert("RGBA")
+    after = float(words.get("thumbnail_at", shot.length / 2))
+    if words.get("thumbnail_title"):
+        _headline_thumbnail(_grab(ffmpeg, shot, after, wide_crop(words), work / "frame.png"), words, path)
+        return
+    image = _grab(ffmpeg, shot, after, "scale=1280:720:flags=lanczos", work / "frame.png").convert("RGBA")
     half = image.height // 2
     image.alpha_composite(row_shade(image.size, (0, 0, 0), range(half, image.height),
                                     lambda y: 190 * (y - half) / (image.height / 2)))
@@ -107,6 +122,53 @@ def thumbnail(ffmpeg, words, shots, work, path):
     image.alpha_composite(mark, (48, mark_y))
     create_lettering.place(image, 380, mark_y - create_lettering.height(380) - 10, 48 + (720 - 380) // 2)
     image.alpha_composite(logo(150), (36, 36))
+    _save(image, path)
+
+
+def _headline_thumbnail(frame, words, path):
+    """The headline layout: the frame warmed and sharpened, a dark band down the right with the version's title in big
+    outlined letters (`thumbnail_title`, two lines split by |, the second gold), the mod's name under a copper rule, the
+    `thumbnail_badge` on a copper plate, and the logo at the top right."""
+    image = ImageEnhance.Color(frame.convert("RGB")).enhance(1.3)
+    image = ImageEnhance.Contrast(image).enhance(1.1)
+    image = image.filter(ImageFilter.UnsharpMask(radius=2, percent=60, threshold=2)).convert("RGBA")
+    width, height = image.size
+    panel = 540  # the band on the right that holds the words
+    shade = Image.new("RGBA", image.size, (0, 0, 0, 0))
+    draw = ImageDraw.Draw(shade)
+    start = width - panel - 220
+    for x in range(start, width):
+        alpha = min(1.0, (x - start) / 260) ** 1.3 * 215
+        draw.line((x, 0, x, height), fill=(6, 4, 10, int(alpha)))
+    image.alpha_composite(shade)
+    middle = width - panel // 2 - 20
+    lines = words["thumbnail_title"].upper().split("|")
+    room = panel - 40
+    scale = 1
+    while scale < 16 and all(mcfont.width(line) * (scale + 1) <= room for line in lines):
+        scale += 1
+    reach = max(3, scale // 5)
+    arts = [outlined(line, scale, color, INK, reach=reach, drop=reach) for line, color in zip(lines, (WHITE, GOLD))]
+    sub = outlined("CREATE: ENGINE ENGINEER", 4, WHITE, INK, reach=3, drop=3)
+    badge = words.get("thumbnail_badge")
+    badge_art = mcfont.render(badge.upper(), 5, WHITE) if badge else None
+    block = sum(a.height - reach for a in arts) + 18 + sub.height + (badge_art.height + 60 if badge_art else 0)
+    y = (height - block) // 2 + 20
+    for art in arts:
+        image.alpha_composite(art, (middle - art.width // 2, y))
+        y += art.height - reach
+    image.alpha_composite(Image.new("RGBA", (min(room, sub.width + 40), 8), COPPER), (middle - min(room, sub.width + 40) // 2, y + 8))
+    image.alpha_composite(sub, (middle - sub.width // 2, y + 26))
+    if badge_art:
+        top = y + 26 + sub.height + 24
+        left = middle - badge_art.width // 2
+        ImageDraw.Draw(image).rectangle((left - 22, top, left + badge_art.width + 21, top + badge_art.height + 26),
+                                        fill=COPPER, outline=INK, width=4)
+        image.alpha_composite(badge_art, (left, top + 13))
+    ring = Image.new("RGBA", (146, 146), (0, 0, 0, 0))
+    ImageDraw.Draw(ring).ellipse((0, 0, 145, 145), fill=(255, 255, 255, 255))
+    image.alpha_composite(ring, (width - 146 - 28, 28))
+    image.alpha_composite(logo(130), (width - 130 - 36, 36))
     _save(image, path)
 
 
