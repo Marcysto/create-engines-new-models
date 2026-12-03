@@ -261,6 +261,14 @@ that changes how an existing engine behaves says so in its changelog. More on
 
 ## Changelog for 2.8.0
 
+- Change (existing builds can be affected, approved by the author), **plain shafts and cogwheels geared to the crank one to
+  one are part of the engine**: a Create Flywheel, Cast Flywheel, Dual-Mass Flywheel or a pack's own flywheel on a Create
+  shaft or cogwheel (bare or encased) that turns at exactly the crank's speed, either way, now adds its mass, and an alternator
+  touching one of those shafts, cogwheels or flywheels is one of the engine's and charges its batteries. Before, a flywheel
+  counted only on the crank's own axis through plain shafts, and an alternator only touching the crank, a head or a flywheel.
+  A gearbox, chain drive, belt, clutch or a large-to-small gear change ends the driveline, and a starter still has to sit on the
+  crankshaft itself. An existing build with a flywheel or alternator geared to its crank one to one gains that mass or
+  alternator when the world loads.
 - Change (existing builds can be affected, approved by the author), **a dry engine lends capacity only while it coasts**: a
   turning engine with no torque of its own (dry or stalled) still carries its line when nothing else turns it, so a coasting
   engine's line is not overstressed when its drive lets go, but while a motor, a wheel, a starter or another firing engine

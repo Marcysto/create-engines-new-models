@@ -161,10 +161,10 @@ public final class CEConfig {
 		BEARING_FRICTION = value("crankshaft.bearingFriction", builder.comment("Friction torque per crankshaft block.")
 			.defineInRange("bearingFriction", 0.01, 0.0, 10.0));
 		FLYWHEEL_INERTIA = value("crankshaft.flywheelInertia",
-			builder.comment("Rotational inertia a Create Flywheel adds when coaxial with the crank.")
+			builder.comment("Rotational inertia a Create Flywheel adds on the crank's shaft, or on shafts and cogwheels turning with it one to one.")
 				.defineInRange("flywheelInertia", 2.5, 0.0, 100.0));
 		CAST_FLYWHEEL_INERTIA = value("crankshaft.castFlywheelInertia",
-			builder.comment("Rotational inertia a Cast Flywheel adds when coaxial with the crank.")
+			builder.comment("Rotational inertia a Cast Flywheel adds on the crank's shaft, or on shafts and cogwheels turning with it one to one.")
 				.defineInRange("castFlywheelInertia", 1.6, 0.0, 100.0));
 		DUAL_MASS_PRIMARY_INERTIA = value("crankshaft.dualMassPrimaryInertia", builder.comment(
 				"Rotational inertia of a Dual-Mass Flywheel's primary mass, bolted to the crank.",

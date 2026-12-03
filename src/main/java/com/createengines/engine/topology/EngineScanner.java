@@ -23,9 +23,6 @@ import com.createengines.content.camshaft.CamshaftBlock;
 import com.createengines.content.camshaft.CamshaftBlockEntity;
 import com.createengines.content.crankshaft.CrankshaftBlock;
 import com.createengines.content.crankshaft.CrankshaftBlockEntity;
-import com.createengines.content.flywheel.CastFlywheelBlock;
-import com.createengines.content.flywheel.DataFlywheelBlock;
-import com.createengines.content.flywheel.DualMassFlywheelBlock;
 import com.createengines.content.cylinder.CylinderBlock;
 import com.createengines.content.cylinder.CylinderSeat;
 import com.createengines.content.head.CylinderHeadBlock;
@@ -67,7 +64,7 @@ public final class EngineScanner {
 
 	final Level level;
 	final Set<BlockPos> members = new LinkedHashSet<>();
-	/** Flywheels on the crank lines' shafts: alternators touching one belong to the engine too. */
+	/** Flywheels on the crank lines' shafts, and the driveline's shafts and cogwheels: alternators touching one belong to the engine too. */
 	private final Set<BlockPos> flywheelBlocks = new LinkedHashSet<>();
 	final List<PortNetwork> ports = new ArrayList<>();
 	/** Known port networks by a member's position; a turbocharger is in one of each kind, so the kinds are kept apart. */
@@ -223,6 +220,11 @@ public final class EngineScanner {
 			isolatedInertia += line.isolatedInertia;
 			isolatedResonance += line.isolatedResonance;
 		}
+		double[] geared = new double[3];
+		addDriveline(segments, geared);
+		flywheelInertia += geared[0];
+		isolatedInertia += geared[1];
+		isolatedResonance += geared[2];
 		// With every dial at its middle setting the two sums are the same numbers, so the factor is exactly 1
 		double resonanceFactor = isolatedInertia > 0 ? isolatedResonance / isolatedInertia : 1;
 
@@ -230,7 +232,7 @@ public final class EngineScanner {
 		Set<BlockPos> alternators = new LinkedHashSet<>();
 		for (Segment segment : segments)
 			addElectricsAround(segment.pos(), batteries, alternators);
-		// A flywheel is part of the engine's shaft, so an alternator on its far side charges from it too
+		// A flywheel, shaft or cogwheel turning with the crank is part of the engine, so an alternator touching one charges from it too
 		for (BlockPos flywheel : flywheelBlocks)
 			for (Direction direction : Direction.values()) {
 				BlockPos neighbour = flywheel.relative(direction);
@@ -418,34 +420,17 @@ public final class EngineScanner {
 	 * end: what joins the crank's own, and what a dual-mass flywheel adds behind its spring pack (see {@code DualMass}).
 	 */
 	private double[] flywheelInertia(BlockPos from, Direction direction, Axis axis) {
-		double inertia = 0;
-		double isolated = 0;
-		// The secondary masses again, each weighted by how far its dial moves its resonance, so the engine has one resonance
-		double resonant = 0;
+		// The inertia joined to the crank's, the secondary masses behind spring packs, and those again weighted by how far
+		// each dial moves its resonance, so the engine has one resonance
+		double[] sums = new double[3];
 		BlockPos cursor = from;
 		for (int i = 0; i < MAX_SHAFT_WALK; i++) {
 			BlockState state = state(cursor);
 			boolean onAxis = state.hasProperty(BlockStateProperties.AXIS)
 				&& state.getValue(BlockStateProperties.AXIS) == axis;
-			if (onAxis && AllBlocks.FLYWHEEL.has(state))
-				inertia += CEConfig.FLYWHEEL_INERTIA.get();
-			else if (onAxis && state.getBlock() instanceof DualMassFlywheelBlock) {
-				// The spring-pack dial scales the secondary mass and where it resonates; its middle setting scales by exactly 1
-				int setting = level.getBlockEntity(cursor) instanceof com.createengines.content.flywheel.CastFlywheelBlockEntity be
-					? be.springPackSetting() : com.createengines.engine.sim.SpringPack.DEFAULT_SETTING;
-				double secondary = CEConfig.DUAL_MASS_SECONDARY_INERTIA.get() * com.createengines.engine.sim.SpringPack.massFactor(setting);
-				inertia += CEConfig.DUAL_MASS_PRIMARY_INERTIA.get();
-				isolated += secondary;
-				resonant += secondary * com.createengines.engine.sim.SpringPack.resonanceFactor(setting);
-			} else if (onAxis && state.getBlock() instanceof DataFlywheelBlock own) {
-				// A flywheel of a pack's or an addon's own: the masses its data map entry names, none if it names none
-				com.createengines.engine.FlywheelSpec spec = com.createengines.registry.CEDataMaps.flywheel(own);
-				inertia += spec.primaryInertia();
-				isolated += spec.secondaryInertia();
-				resonant += spec.secondaryInertia();
-			} else if (onAxis && state.getBlock() instanceof CastFlywheelBlock)
-				inertia += CEConfig.CAST_FLYWHEEL_INERTIA.get();
-			else if (i > 0 && isCrank(state, axis)) {
+			if (onAxis && EngineDriveline.addMass(level, state, cursor, sums)) {
+				// counted
+			} else if (i > 0 && isCrank(state, axis)) {
 				// A shaft in the middle of the crankshaft: the blocks either side of it are not one line
 				brokenCrank = true;
 				break;
@@ -456,7 +441,24 @@ public final class EngineScanner {
 			members.add(cursor.immutable());
 			cursor = cursor.relative(direction);
 		}
-		return new double[] {inertia, isolated, resonant};
+		return sums;
+	}
+
+	/**
+	 * The engine's driveline beyond its crank lines' own shafts (see {@link EngineDriveline}): the flywheels on it add their
+	 * masses to {@code sums}, and its shafts, cogwheels and flywheels join the engine, so alternators touching them do too.
+	 */
+	private void addDriveline(List<Segment> segments, double[] sums) {
+		EngineDriveline.Found found = EngineDriveline.find(level, segments.stream()
+			.map(Segment::pos)
+			.toList());
+		for (BlockPos flywheel : found.flywheels())
+			if (flywheelBlocks.add(flywheel)) {
+				EngineDriveline.addMass(level, state(flywheel), flywheel, sums);
+				members.add(flywheel);
+			}
+		flywheelBlocks.addAll(found.carriers());
+		members.addAll(found.carriers());
 	}
 
 	private final class CylinderDraft {

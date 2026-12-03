@@ -208,7 +208,7 @@ public final class AirFuelScenes {
 
 		scene.overlay()
 			.showText(100)
-			.text("On the crank's own shaft line, cranking charges the battery and the running engine keeps it topped up.")
+			.text("On the crank's own shaft line, or a shaft geared to it one to one, cranking charges the battery and the running engine keeps it topped up.")
 			.pointAt(util.vector()
 				.topOf(1, 2, 3))
 			.placeNearTarget();

@@ -68,8 +68,8 @@ Crankshaft and flywheels: their weight and friction set how fast engines rev and
 | `journalInertia` | `0.15` | 0.0 to 100.0 | Rotational inertia of a crankshaft journal block. |
 | `throwInertia` | `0.2` | 0.0 to 100.0 | Rotational inertia of a standard crank throw; a lightweight one has half of it, a heavy-duty one twice. |
 | `bearingFriction` | `0.01` | 0.0 to 10.0 | Friction torque per crankshaft block. |
-| `flywheelInertia` | `2.5` | 0.0 to 100.0 | Rotational inertia a Create Flywheel adds when coaxial with the crank. |
-| `castFlywheelInertia` | `1.6` | 0.0 to 100.0 | Rotational inertia a Cast Flywheel adds when coaxial with the crank. |
+| `flywheelInertia` | `2.5` | 0.0 to 100.0 | Rotational inertia a Create Flywheel adds on the crank's shaft, or on shafts and cogwheels turning with it one to one. |
+| `castFlywheelInertia` | `1.6` | 0.0 to 100.0 | Rotational inertia a Cast Flywheel adds on the crank's shaft, or on shafts and cogwheels turning with it one to one. |
 | `dualMassPrimaryInertia` | `0.45` | 0.0 to 100.0 | Rotational inertia of a Dual-Mass Flywheel's primary mass, bolted to the crank. It sets rev response, spool and starter load, like any flywheel. |
 | `dualMassSecondaryInertia` | `1.4` | 0.0 to 100.0 | Rotational inertia of a Dual-Mass Flywheel's secondary mass, behind its spring pack. It smooths the speed ripple the network sees but does not slow the crank, and only above the resonance. |
 | `dualMassResonance` | `48.0` | 1.0 to 100000.0 | Crank speed (RPM) at which a Dual-Mass Flywheel's spring pack resonates. The secondary mass does nothing at or below it and counts in full from three times it. |
