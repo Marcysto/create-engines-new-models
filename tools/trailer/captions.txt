@@ -10,8 +10,9 @@
 # ai_docs_url            the address of that page (docs/AI.md), under the AI notice in the video descriptions
 # caption <shot>         the line shown over that shot in the full trailer (every shot has one; a `quiet` piece of edit.txt
 #                        does not show its own, the one before stays up)
-# short_shots            the shots of the teaser, in order, three seconds each
-# short_caption <shot>   the few big words over each of those
+# short_shots            the shots of the teaser, in order, three seconds each (the last a bar and a half): the title lies over
+#                        the first, and the links and the AI notice come in over the last, which loops straight back to the first
+# short_caption <shot>   the few big words over each of those; the first one's is the line under the title
 # thumbnail              the shot (or thumbnail still) the thumbnail is taken from (the middle of it, or thumbnail_at seconds in)
 # thumbnail_title        the version's own 16:9 layout: lines split by | on a dark band at the right (the first big and gold,
 #                        the rest white), the wordmark under them and thumbnail_badge on a copper plate; thumbnail_zoom, _x and _y push in and place
@@ -50,69 +51,60 @@ chapter title_sequence: Laughing Gas
 chapter governor_lever: Stop and Go
 chapter new_pistons: New parts
 chapter flames_day: A new look
-chapter voice_flat6: New voices
+chapter voice_v8: New voices
 chapter grow_engine: Still here
 chapter antilag_flames: After dark
 
 caption title_sequence: Update 2.7: Laughing Gas. Everything new since 2.4.
-caption nitrous_vapour: Nitrous oxide: a short, strong burst of power.
-caption nitrous_frost: The liquid frosts the tanks and pipes that hold it.
+caption nitrous_vapour: Nitrous oxide for a strong burst. Refine it from nitre.
+caption nitrous_frost: The liquid frosts the tank and pipes that hold it.
 caption nitrous_column: Refine it from nitre, with a Compression Condenser.
-caption fluid_tanks: Every fuel, oil and coolant has a look of its own.
 caption governor_lever: A Variable Governor: redstone sets the speed.
 caption compression_brake: A Compression Brake slows an engine with a hard bark.
-caption exhaust_brake: Rotaries stop on an Exhaust Brake.
-caption vee_front: V engines now stand as two diagonal banks.
-caption new_pistons: High and low compression pistons, either side of a forged one.
-caption new_rotors: Four new rotors: high and low compression, light and precision.
-caption new_rods: Light connecting rods rev quicker, heavy ones run smoother.
+caption exhaust_brake: Rotaries stop on an Exhaust Brake. V banks stand diagonal.
+caption vee_front: V banks stand diagonal; one opening feeds four heads.
+caption new_pistons: High and low compression pistons and rotors,
+caption new_rotors: four new rotors: high and low compression, light, precision.
+caption new_rods: light and heavy connecting rods, and piston rings.
 caption new_rings: Piston rings, and a Service Kit for creative.
 caption crank_throws: Light crank throws rev sooner. Heavy ones suit long lines.
-caption breathing: One opening now feeds four heads.
-caption fe_goggles: Batteries read in FE, and cables can charge them.
-caption flames_day: Exhaust flames and sparks are redrawn.
-caption electric_heads: Ignition coils and injector assists are simpler,
-caption inline6_turbo: and so are the intake and exhaust parts,
+caption flames_day: Redrawn: exhaust flames, coils, injector assists, batteries,
+caption electric_battery: batteries and the alternator, which make FE.
+caption inline6_turbo: intakes, exhausts, mufflers, throttles, intercoolers, the MAF,
 caption flat6_pipes: mufflers, throttles and openings,
 caption blown_i6_blower: intercoolers,
 caption tuning_maf: and the airflow sensor.
-caption rotary_orbit: The rotor housing has a new shape.
-caption heavy_starter: Starters are simpler, and sound like a car turning over.
+caption heavy_starter: starters that crank like a car, oil pans, six-sided flywheels.
 caption service_sump: The oil pan is simpler, and can be turned.
-caption electric_battery: Batteries and the alternator are cleaner.
-caption electric_alternator: and so is the alternator.
-caption first_rises: The cast flywheel now has six sides.
-caption voice_flat6: Engines sound less alike: a flat six,
-caption voice_v8: a crossplane V8,
-caption voice_rotary: and a rotary.
-caption wear_gasket_blown: Failures sound like machinery.
-caption grow_engine: And everything from before is still here.
+caption first_rises: and the cast flywheel, which now has six sides.
+caption voice_v8: Every engine sounds like itself, and failures like machinery.
+caption voice_rotary: a rotary in its new housing,
+caption wear_gasket_blown: and a gasket letting go.
+caption grow_engine: Still here: lay whole engines with the Bank Builder,
 caption inline6_pass: Inline, flat, V and rotary engines.
 caption instruments_dyno: The dynamometer shows what it actually makes.
 caption instruments_governor: The governor keeps it at the speed you pick.
 caption tuning_vgt: Variable-geometry turbos have moving vanes.
-caption rods_light_heavy: Light rods rev up quicker, heavy rods run smoother.
-caption headphones_on: There are noise-cancelling headphones.
+caption headphones_on: noise-cancelling headphones, casing styles, radiators, wear,
 caption casing_styles: Shafts and cogs have four casing styles.
 caption radiator_fan_basin: Radiators keep it cool.
 caption wear_parts: With wear on, parts wear out.
-caption gasket_saw: Rubber gaskets are cut from belts.
+caption gasket_saw: gaskets cut from belts, jerry cans, a 13-gear gearbox,
 caption gasket_line: Press copper onto one for a Copper Gasket.
 caption service_cans: Cans can be filled, belted over and emptied.
 caption factory_flywheel: A dual-mass flywheel smooths things out.
 caption factory_gearbox: The gearbox has thirteen gears.
-caption rover_departs: With Create Aeronautics you can drive it around.
-caption refinery_column: You can refine your own fuel.
+caption refinery_column: and fuel you refine yourself.
 caption refinery_flare: The column makes four fuels.
 caption antilag_flames: Off the throttle, anti-lag burns fuel to keep the turbos spinning.
-caption night_rev: Revving is heard as pitch.
 caption finale_night: Now build one of your own.
 
-short_shots: nitrous_vapour compression_brake new_pistons antilag_flames
-short_caption nitrous_vapour: Nitrous
-short_caption compression_brake: Engine brakes
-short_caption new_pistons: New pistons
-short_caption antilag_flames: More flame
+short_shots: nitrous_vapour governor_lever compression_brake new_pistons antilag_flames
+short_caption nitrous_vapour: Real combustion engines, now with nitrous
+short_caption governor_lever: Redstone / sets the speed
+short_caption compression_brake: Brake it / with compression
+short_caption new_pistons: High and low / compression pistons
+short_caption antilag_flames: Anti-lag / flames
 
 thumbnail: thumb_nitrous
 thumbnail_title: NITROUS|FOR ENGINES

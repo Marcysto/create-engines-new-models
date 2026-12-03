@@ -9,7 +9,7 @@
 # A new part fails the test until it is added here. Add a significant part to a pad in ShowcaseRun (and a shot) and name the shot.
 
 air_intake: inline6_turbo
-alternator: electric_alternator
+alternator: electric_battery
 bank_builder: grow_engine
 battery: electric_battery
 black_box: instruments_governor
@@ -67,8 +67,8 @@ governor: instruments_governor
 headphones: headphones_on
 heat_exchanger: refinery_column
 heavy_starter: heavy_starter
-ignition_coil: electric_heads
-injector_assist: electric_heads
+ignition_coil: electric_battery
+injector_assist: electric_battery
 intake_manifold: inline6_pass
 intercooler: blown_i6_blower
 jerry_can: service_cans
@@ -90,11 +90,11 @@ precision_cylinder_head: grow_engine
 precision_injector: grow_engine
 rain_cap: inline6_turbo
 reboiler: refinery_column
-rotor: rotary_orbit
-rotor_housing: rotary_orbit
+rotor: voice_rotary
+rotor_housing: voice_rotary
 soot: skip - an item left by a rich engine
 soot_trap: later - needs a diesel with a trap fitted
-spark_plug: electric_heads
+spark_plug: electric_battery
 starter: inline6_pass
 sugar_mash: skip - fluid
 radiator: radiator_fan_basin

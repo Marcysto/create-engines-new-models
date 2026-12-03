@@ -109,7 +109,7 @@ final class ShowcaseRunCamera {
 	}
 
 	static void defineTrailer() {
-		ShowcaseRunShots.define(SHOTS, aero());
+		ShowcaseRunShots.define(SHOTS);
 		defineCues();
 		filterShots();
 	}
@@ -302,7 +302,6 @@ final class ShowcaseRunCamera {
 	/** Shots seen through the player's own eyes, with the shot's item (the Bank Builder, a filter) in hand, not a spectator's camera. */
 	static final java.util.Map<String, java.util.function.Supplier<ItemStack>> FIRST_PERSON = java.util.Map.of(
 		"grow_engine", () -> new ItemStack(CEItems.BANK_BUILDER.get()),
-		"fe_goggles", () -> ItemStack.EMPTY,
 		"headphones_on", () -> new ItemStack(CEItems.HEADPHONES.get()),
 		"service_sump", () -> new ItemStack(CEItems.OIL_FILTER.get()));
 
@@ -360,9 +359,7 @@ final class ShowcaseRunCamera {
 			java.util.Map.entry("governor_lever", 8.0), java.util.Map.entry("compression_brake", 6.5),
 			java.util.Map.entry("exhaust_brake", 4.5), java.util.Map.entry("flames_day", 1.2),
 			java.util.Map.entry("crank_throws", 1.0), java.util.Map.entry("crank_throws", 5.0), java.util.Map.entry("antilag_flames", 1.1),
-			java.util.Map.entry("antilag_flames", 3.5), java.util.Map.entry("night_rev", 6.6),
-			java.util.Map.entry("fe_goggles", 5.5), java.util.Map.entry("wear_gasket_blown", 3.0),
-			java.util.Map.entry("rods_light_heavy", 5.0), java.util.Map.entry("gasket_saw", 5.0),
+			java.util.Map.entry("antilag_flames", 3.5), java.util.Map.entry("gasket_saw", 5.0),
 			java.util.Map.entry("radiator_fan_basin", 5.8), java.util.Map.entry("finale_night", 0.1),
 			java.util.Map.entry("finale_night", 8.8)))
 			CUES.add(new Cue(still.getKey(), still.getValue(),
@@ -391,8 +388,6 @@ final class ShowcaseRunCamera {
 		ShowcaseRunWear.defineCues(cue);
 		ShowcaseRunStopGo.defineCues(cue);
 		ShowcaseRunNitrous.defineCues(cue);
-		// The wheeled engine is lifted into its structure, off the ground, as its first shot begins
-		CUES.add(new Cue("rover_departs", 0.0, ShowcaseRunRover::liftOff));
 	}
 
 	/** One step of a clip on the bare pad: the Bank Builder's work on a fresh crank line, and the last one timed. */
@@ -442,9 +437,7 @@ final class ShowcaseRunCamera {
 		withPlayer((level, player) -> {
 			player.setGameMode(firstPerson ? GameType.CREATIVE : GameType.SPECTATOR);
 			// The headphones come off between shots, so only the shot that puts them on is muffled
-			// One shot reads a battery through Create's goggles
-			player.setItemSlot(net.minecraft.world.entity.EquipmentSlot.HEAD,
-				shot.name().equals("fe_goggles") ? new ItemStack(com.simibubi.create.AllItems.GOGGLES.get()) : ItemStack.EMPTY);
+			player.setItemSlot(net.minecraft.world.entity.EquipmentSlot.HEAD, ItemStack.EMPTY);
 			if (firstPerson) {
 				// Only the shot's own item on the hotbar (the Bank Builder, an oil filter, a dye); the parts the Bank Builder builds
 				// with move up into the main inventory

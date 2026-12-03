@@ -229,9 +229,8 @@ final class ShowcaseRunFeatures {
 		// The throttles stay open through the night shots: each drop to idle, like each lift, opens both blow-off valves, so
 		// there is one short lift a shot (a valve held open repeats about once a second). Back on the fuel, the note climbs again
 		lifts(cue, "antilag_flames", 1.2, 2.4);
-		// For the rev and the end the anti-lag is switched off, so the note is heard clean: one lift for the rev, none under the end
-		cue.accept("night_rev", new Cued(0, level -> antiLag(level, false)));
-		lifts(cue, "night_rev", 2.5, 3.5);
+		// For the end the anti-lag is switched off, so the note is heard clean under it, with no lift
+		cue.accept("finale_night", new Cued(0, level -> antiLag(level, false)));
 	}
 
 	/** Warms the night engine, gives it its stock crank (once: {@link ShowcaseRunStaging#light}), opens its throttles and sets its anti-lag. */

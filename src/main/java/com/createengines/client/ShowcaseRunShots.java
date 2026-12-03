@@ -61,9 +61,10 @@ final class ShowcaseRunShots {
 
 	/**
 	 * Shots through the goggles, which only read a block the player can reach: the camera stands this many blocks from the
-	 * middle of the shot's box, which is under the crosshair, instead of where the box would fill the frame.
+	 * middle of the shot's box, which is under the crosshair, instead of where the box would fill the frame. 2.7's 90-second cut
+	 * has none (its goggle shot, fe_goggles, was cut for length).
 	 */
-	static final Map<String, Double> REACH = Map.of("fe_goggles", 4.2);
+	static final Map<String, Double> REACH = Map.of();
 
 	private ShowcaseRunShots() {
 	}
@@ -78,13 +79,13 @@ final class ShowcaseRunShots {
 	 * and after dark the anti-lag V8, which the end lies over. Every length is a whole number of bars at the backing track's
 	 * tempo (tools/trailer/music.py: 80 beats a minute, a bar of three seconds).
 	 */
-	static void define(List<Shot> shots, boolean aero) {
+	static void define(List<Shot> shots) {
 		laughingGas(shots);
 		stopAndGo(shots);
 		newParts(shots);
 		newLooks(shots);
 		newVoices(shots);
-		montage(shots, aero);
+		montage(shots);
 		afterDark(shots);
 		thumbnails(shots);
 	}
@@ -127,11 +128,6 @@ final class ShowcaseRunShots {
 		shots.add(new Shot("nitrous_column", "nitrous", box(12.5, 0, 3.5, 16.5, 5.5, 7.5), -20, -40, -2, 10, 0.9, 1, 0, 6,
 			NO_TIME));
 		lens("nitrous_column", 55, 50);
-		// A dolly along the row by the crank throws pad's north wall, from the south, on a long lens that stacks the tanks up
-		int z = ShowcaseRunNitrous.TANK_ROW_Z;
-		shots.add(new Shot("fluid_tanks", "throws", box(5.5, 1, z - 0.5, 10.5, 3, z + 0.5), 190, 170, 8, 12, 0.8, 0.85, 11, 6,
-			NO_TIME));
-		lens("fluid_tanks", 45, 45);
 	}
 
 	/**
@@ -171,10 +167,6 @@ final class ShowcaseRunShots {
 		lens("crank_throws", 66, 60);
 		shots.add(new Shot("new_rings", "new_parts", box(17.2, 1, 4.5, 20.8, 4.2, 6.5), -14, 14, 16, 22, 0.9, 1.04, 0, 6, NO_TIME));
 		lens("new_rings", 50, 44);
-		// Straight down over the open V8, turning: one intake and one exhaust opening on each bank of four heads
-		shots.add(new Shot("breathing", "open_v8", box(0, 1, 3, 10, 7, 8), 24, -16, 58, 66, 0.94, 1.04, 0, 6, NO_TIME));
-		lens("breathing", 40, 40);
-		shots.add(new Shot("fe_goggles", "electric", box(1, 5, 5, 2, 6, 6), -56, -48, 8, 8, 1, 1, 0, 6, NO_TIME));
 	}
 
 	/**
@@ -185,8 +177,6 @@ final class ShowcaseRunShots {
 	private static void newLooks(List<Shot> shots) {
 		shots.add(new Shot("flames_day", "night", box(5, 4, 3, 9, 8, 8), 152, 128, 4, 8, 1, 1.12, 0, 6, NO_TIME));
 		lens("flames_day", 54, 48);
-		shots.add(new Shot("electric_heads", "electric", box(2, 4.3, 4.4, 6, 6.4, 5.8), -46, -18, 14, 20, 0.9, 1.1, 0, 6, NO_TIME));
-		lens("electric_heads", 68, 60);
 		shots.add(new Shot("inline6_turbo", "inline6", box(5.5, 3.5, 3.8, 10.5, 7.2, 7), -188, -150, 16, 10, 0.95, 1.1, 0, 6,
 			NO_TIME));
 		lens("inline6_turbo", 62, 56);
@@ -197,27 +187,23 @@ final class ShowcaseRunShots {
 		lens("blown_i6_blower", 64, 58);
 		shots.add(new Shot("tuning_maf", "tuning", box(5.2, 4.2, 3.6, 7.4, 6.4, 5.4), -30, -6, 14, 20, 0.8, 0.94, 0, 3, NO_TIME));
 		lens("tuning_maf", 70, 62);
-		shots.add(new Shot("rotary_orbit", "rotary", box(1, 1.8, 1.2, 5, 4.6, 3.8), -40, 22, 18, 31, 0.96, 1.12, 0, 6, NO_TIME));
-		lens("rotary_orbit", 56, 50);
 		// The heavy starter turns the cold V16 over (see the cues), and is heard doing it: from the floor on a wide lens, the
 		// engine towering over it
 		shots.add(new Shot("heavy_starter", "bigblock", box(0, 0.8, 4, 3, 4, 6), -66, -34, 6, 0, 0.9, 1.06, 0, 6, NO_TIME));
 		lens("heavy_starter", 70, 64);
 		// First person: the player fits an oil filter into the simpler pan
 		shots.add(new Shot("service_sump", "service", box(-0.5, 1.5, 3, 4, 5, 6), -40, -40, 15, 15, 0.9, 0.9, 0, 6, NO_TIME));
-		shots.add(new Shot("electric_battery", "electric", box(0, 3.5, 4, 3, 7, 6), -52, -82, 11, 5, 0.86, 1.02, 0, 6, NO_TIME));
-		lens("electric_battery", 48, 44);
-		shots.add(new Shot("electric_alternator", "electric", box(-0.5, 2, 4, 3, 5, 6), -40, -62, 14, 10, 0.9, 1.04, 0, 3,
+		// The whole electric engine, three quarters on from the north-west: the redrawn coils and injector assists on its heads,
+		// the batteries on top and the alternator at its west end
+		shots.add(new Shot("electric_battery", "electric", box(-0.5, 1.5, 3.5, 8, 7, 7), -36, -60, 14, 10, 0.95, 1.05, 0, 6,
 			NO_TIME));
-		lens("electric_alternator", 55, 50);
+		lens("electric_battery", 52, 48);
 		shots.add(new Shot("first_rises", "first", box(0, 1, 1.4, 5, 5, 3.6), -48, -92, 16, 5, 0.92, 1.06, 0, 6, NO_TIME));
 		lens("first_rises", 50, 46);
 	}
 
-	/** Three kinds of engine, each with its own voice, and a gasket letting go with its re-made sound. */
+	/** Two kinds of engine, each with its own voice, and a gasket letting go with its re-made sound. */
 	private static void newVoices(List<Shot> shots) {
-		shots.add(new Shot("voice_flat6", "flat6", box(0.5, 1, 3, 9.5, 5.2, 8), -28, -62, 15, 21, 0.94, 1.08, 0, 6, NO_TIME));
-		lens("voice_flat6", 55, 50);
 		// The Short opens on this one: from above on a long lens, so the floor is all there is behind it (the pad has no walls)
 		shots.add(new Shot("voice_v8", "open_v8", box(0.5, 1.5, 3, 9, 6.8, 8), -30, -58, 26, 20, 0.94, 1.08, 0, 6, NO_TIME));
 		lens("voice_v8", 42, 38);
@@ -228,7 +214,7 @@ final class ShowcaseRunShots {
 	}
 
 	/** What earlier versions added, a beat and a half each in the cut, ending on the refinery at golden hour. */
-	private static void montage(List<Shot> shots, boolean aero) {
+	private static void montage(List<Shot> shots) {
 		// Gameplay: first person, standing still, the Bank Builder in hand: one cylinder grown into a boosted precision V16
 		shots.add(new Shot("grow_engine", "grow", box(0, 1, 3, 14.5, 7, 8), -22, -22, 14, 14, 1.17, 1.17, 0, 15, NO_TIME));
 		shots.add(new Shot("inline6_pass", "inline6", box(0.5, 1, 3.5, 12.5, 7, 7), -34, -56, 14, 10, 1.16, 1.06, 0, 3, NO_TIME));
@@ -241,8 +227,6 @@ final class ShowcaseRunShots {
 		lens("instruments_governor", 50, 46);
 		shots.add(new Shot("tuning_vgt", "tuning", box(5, 4, 4.8, 8.2, 7.2, 7), -140, -166, 8, 4, 1.04, 0.92, 0, 3, NO_TIME));
 		lens("tuning_vgt", 66, 60);
-		shots.add(new Shot("rods_light_heavy", "rods", box(1, 2, 4.3, 5, 5.2, 5.7), -12, -24, 6, 8, 0.8, 0.72, 0, 6, NO_TIME));
-		lens("rods_light_heavy", 60, 56);
 		// First person, standing by the turbo six, the player puts on headphones
 		shots.add(new Shot("headphones_on", "inline6", box(0.5, 1, 3.5, 12.5, 7, 7), -40, -40, 11, 11, 1, 1, 0, 6, NO_TIME));
 		// A dolly along the styles on a long lens, which stacks them up
@@ -263,11 +247,6 @@ final class ShowcaseRunShots {
 		lens("factory_flywheel", 52, 46);
 		shots.add(new Shot("factory_gearbox", "factory", box(-2, 1.5, 4, 2.5, 6.8, 6.5), -4, 22, 17, 13, 1.04, 0.92, 0, 6, NO_TIME));
 		lens("factory_gearbox", 54, 50);
-		// The engine on wheels: only with Create Aeronautics and Sable in the run (-PshowcaseSet=trailer on runShowcaseAeronautics)
-		if (aero) {
-			shots.add(new Shot("rover_departs", "rover", box(-6, 0, 2, 19, 8, 8), -8, -32, 12, 9, 1, 1.14, 0, 9, NO_TIME));
-			lens("rover_departs", 48, 52);
-		}
 		// Up the column from low on a wide lens, then the flare against the sky on a long one
 		shots.add(new Shot("refinery_column", "refinery", box(5, 0, 2, 10, 9, 6), -24, -48, 6, 0, 1.18, 1.08, 0, 6, GOLDEN_HOUR));
 		lens("refinery_column", 64, 58);
@@ -282,9 +261,6 @@ final class ShowcaseRunShots {
 	private static void afterDark(List<Shot> shots) {
 		shots.add(new Shot("antilag_flames", "night", box(5, 4, 3, 9, 8, 8), 130, 108, 1, 4, 0.9, 1.16, 0, 6, NIGHTFALL));
 		lens("antilag_flames", 48, 42);
-		// Three quarters on from the south-east, the low sun behind it: end on, the whole engine was a sliver
-		shots.add(new Shot("night_rev", "night", box(0.5, 1, 3, 10, 7.5, 8), 142, 118, 10, 6, 0.9, 1.04, 0, 9, NO_TIME));
-		lens("night_rev", 50, 46);
 		shots.add(new Shot("finale_night", "night", box(5, 4, 3, 9, 8, 8), 70, 30, 4, 9, 0.95, 1, 0, 9, NO_TIME));
 		lens("finale_night", 46, 52);
 	}

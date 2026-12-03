@@ -14,6 +14,8 @@ HALF_BAR = BAR / 2  # every piece of an edit is a whole number of these, so the 
 TITLE_SHOT = "title_sequence"  # the shot the title lies over
 END_OVER = 5.0  # seconds before the full cut's end that its end card comes in over the last shot
 SHORT_SHOT = BAR  # seconds of each teaser shot
+SHORT_LAST = BAR * 1.5  # the teaser's last shot, which the links and the AI notice come in over
+SHORT_END_AT = HALF_BAR  # when they come in, after the last shot's own words
 
 
 # ---------------------------------------------------------------------------------------------------------------- the words
@@ -260,14 +262,24 @@ def plan_full(shots, words, edit):
 
 
 def plan_short(shots, words):
-    """The pieces of the teaser: a title card, the `short_shots` with their big words, and an end card."""
-    pieces = [Piece(kind="card", name="open", dur=BAR, mix="card", fade_in=0.3)]
-    for name in words["short_shots"].split():
+    """The pieces of the teaser, which a Shorts player loops: the `short_shots`, three seconds each and the last a bar and a
+    half, with no card and no fade at either end (a dark title card lost viewers in its first frame, and a still end card was
+    read as the end and swiped past before the loop). The title lies over the first shot from its first frame, its
+    short_caption as the line under it; big words over the ones between; the last, the strongest, shows its words and then
+    the links and the AI notice over its own footage, and cuts straight back to the first."""
+    names = words["short_shots"].split()
+    pieces = []
+    for i, name in enumerate(names):
         shot = shot_named(shots, name, "short_shots")
-        # The middle three seconds of the shot: the camera is under way and has not finished
-        pieces.append(Piece(kind="shot", name=name, take=shot.take, src=shot.start + (shot.length - SHORT_SHOT) / 2,
-                            dur=SHORT_SHOT, mix="music", big=words["short_captions"].get(name), punch=True, hit=0.6))
-    pieces.append(Piece(kind="card", name="close", dur=BAR, mix="card", sting=True))
+        first, last = i == 0, i == len(names) - 1
+        dur = SHORT_LAST if last else SHORT_SHOT
+        # The middle of the shot: the camera is under way and has not finished
+        piece = Piece(kind="shot", name=name, take=shot.take, src=shot.start + (shot.length - dur) / 2, dur=dur, mix="music",
+                      big=None if first else words["short_captions"].get(name), title=first, hook=first, punch=not first,
+                      hit=0.9 if first else 0.6)
+        if last:
+            piece.end, piece.end_at, piece.sting = True, SHORT_END_AT, True
+        pieces.append(piece)
     return pieces
 
 

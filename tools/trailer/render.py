@@ -95,8 +95,9 @@ def _letterbox(graph, bar):
 
 def _title(graph, piece, card):
     source = graph.add_still(card, piece.dur)
-    graph.chains.append(f"[{source}:v]format=rgba,fade=t=in:st=0:d=0.12:alpha=1,"
-                        f"fade=t=out:st={piece.dur - 1.3:.2f}:d=1.0:alpha=1[title]")
+    # Over a hook (the teaser's first frame, which a feed shows before it plays) it is there from the start
+    fade_in = "" if piece.hook else "fade=t=in:st=0:d=0.12:alpha=1,"
+    graph.chains.append(f"[{source}:v]format=rgba,{fade_in}fade=t=out:st={piece.dur - 1.3:.2f}:d=1.0:alpha=1[title]")
     graph.then("v3", "[title]overlay=0:0")
 
 
@@ -123,7 +124,8 @@ def _big(graph, layout, piece, png):
     h = big_words(piece.big, layout, png)
     source = graph.add_still(png, piece.dur)
     # The hook's words are there on the first frame (the one a feed shows before it plays); the rest pop in on the cut
-    s, e = (0.0 if piece.hook else 0.12), piece.dur - 0.15
+    # They leave before an end card comes in over the same piece
+    s, e = (0.0 if piece.hook else 0.12), (piece.end_at if piece.end_at is not None else piece.dur) - 0.15
     steps = ["format=rgba"]
     if not piece.hook:
         steps.append(f"fade=t=in:st={s}:d=0.08:alpha=1")

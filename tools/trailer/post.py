@@ -11,8 +11,9 @@ the same for the recording of the game's sound, GAME.wav). The words are in tool
 tools/trailer/edit.txt. The music is, in order: --music, the first file in tools/trailer/music/, or a backing track that
 tools/trailer/music.py makes; the hits come from sfx.py.
 
---cut full is the whole trailer. teaser is a title card, four three-second shots (the `short_shots` of captions.txt) with a
-few big words each, and an end card. vertical is the 9:16 cut for Shorts, with its own edit (tools/trailer/vertical.txt): no
+--cut full is the whole trailer. teaser is the `short_shots` of captions.txt, three seconds each, with no card and no fade, so
+it loops: the title over the first from its first frame, a few big words over each after it, and the links and the AI
+notice over the last. vertical is the 9:16 cut for Shorts, with its own edit (tools/trailer/vertical.txt): no
 title card, words from the first frame, and an end piece over footage with the title, the AI notice, where to read how AI is
 used (docs/AI.md) and an arrow down to the Short's related video; it loops. Every piece of an edit lasts a whole number of half bars of the music (80 beats a
 minute), so the cuts fall on the beat. A .srt of the captions is written beside the video; the full cut also writes the video
@@ -68,10 +69,11 @@ def make_cards(cut, layout, words, work):
     subtitle = words.get("subtitle", "")
     closing = dict(footer=versions(), links=words.get("outro_links"))
     if cut == "teaser":
-        draw("open", subtitle)
-        draw("close", words.get("outro_sub", ""), notice=words.get("outro_notice"), **closing)
-        return paths
-    if cut == "full":
+        # The title over the first shot, its short_caption the line under it
+        first = words["short_shots"].split()[0]
+        draw("title", words["short_captions"].get(first, subtitle), overlay=True)
+        ending = dict(shade=165)
+    elif cut == "full":
         draw("title", words["captions"].get(TITLE_SHOT, subtitle), overlay=True)
         ending = dict(shade=165)
     else:

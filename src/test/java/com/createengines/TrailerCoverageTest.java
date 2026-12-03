@@ -204,8 +204,11 @@ class TrailerCoverageTest {
 		assertTrue(offBeat.isEmpty(), "Pieces of edit.txt that are not a whole number of half bars (1.5 s): " + offBeat);
 	}
 
-	/** The longest the full cut may run, title shot and end piece included (docs/SMOKE.md, "Length budget"). */
-	static final double FULL_CUT_LIMIT = 240;
+	/**
+	 * The longest the full cut may run, title shot and end piece included (docs/SMOKE.md, "Length budget"): viewers of every
+	 * earlier long trailer left at about a minute, whatever its length.
+	 */
+	static final double FULL_CUT_LIMIT = 90;
 
 	/** The full cut keeps to its length budget: new shots are made room for by trimming, not by letting it grow. */
 	@Test
