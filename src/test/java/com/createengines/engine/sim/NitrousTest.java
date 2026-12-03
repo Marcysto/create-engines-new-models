@@ -228,4 +228,53 @@ class NitrousTest {
 				assertTrue(Double.isFinite(cylinder.intakeTemperature) && cylinder.intakeTemperature >= 0);
 			}
 	}
+
+	/** A feed that always says it is ready and gives at most {@code gives} of what it is asked for, counting the asks. */
+	private static final class Stubborn implements Nitrous.Feed {
+		final int gives;
+		int asked;
+
+		Stubborn(int gives) {
+			this.gives = gives;
+		}
+
+		@Override
+		public boolean ready() {
+			return true;
+		}
+
+		@Override
+		public int draw(int millibuckets) {
+			asked++;
+			return Math.min(millibuckets, gives);
+		}
+	}
+
+	@Test
+	void theTankIsAskedOnlyWhenLiquidIsOwedAndTheGasStopsOnlyWhenItGaveShort() {
+		CylinderModel cylinder = cylinder(1, 1);
+		Stubborn exact = new Stubborn(2);
+		Nitrous gas = new Nitrous(List.of(cylinder), exact);
+		gas.tick(0.05);
+		assertEquals(0, exact.asked, "nothing burned, so nothing is owed and nothing is asked for");
+		cylinder.burned(1);
+		cylinder.endTick();
+		gas.tick(0.05);
+		assertEquals(1, exact.asked);
+		assertTrue(gas.active(), "a tank that gave all it was asked for keeps the gas on");
+
+		Stubborn short1 = new Stubborn(1);
+		CylinderModel other = cylinder(1, 1);
+		Nitrous starved = new Nitrous(List.of(other), short1);
+		other.burned(1);
+		other.endTick();
+		starved.tick(0.05);
+		assertFalse(starved.active(), "a tank that gave less than it was asked for stops the gas");
+	}
+
+	@Test
+	void anUnlimitedFeedIsAlwaysReadyAndGivesWhatIsAsked() {
+		assertTrue(Nitrous.Feed.UNLIMITED.ready());
+		assertEquals(7, Nitrous.Feed.UNLIMITED.draw(7));
+	}
 }

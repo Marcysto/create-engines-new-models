@@ -40,7 +40,7 @@ public class BalanceGameTests {
 	/** Ticks each setting is held with a fresh engine under it. */
 	private static final int PER_VARIANT = 500;
 
-	@GameTest(template = "empty", batch = "balance-sweep", timeoutTicks = 36000)
+	@GameTest(template = "empty", batch = "balance-sweep", timeoutTicks = 38000)
 	public static void everyBalanceSettingAtItsExtremesLeavesAnEngineSane(GameTestHelper helper) {
 		SmokeReport report = new SmokeReport("balance");
 		ServerLevel level = helper.getLevel();
@@ -65,7 +65,7 @@ public class BalanceGameTests {
 			});
 		}
 		// A setting added without room for it would time the sweep out and leave extreme values behind for every later test
-		helper.assertTrue(variants.size() * PER_VARIANT < 36000, "raise the sweep's time limit with the settings: " + variants.size());
+		helper.assertTrue(variants.size() * PER_VARIANT < 38000, "raise the sweep's time limit with the settings: " + variants.size());
 		BlockPos at = helper.absolutePos(new BlockPos(0, 1, 0));
 		boolean[] done = {false};
 		EveryTick.run(helper, () -> {

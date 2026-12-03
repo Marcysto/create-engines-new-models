@@ -17,7 +17,7 @@ import java.util.Map;
 public final class Nitrous {
 
 	/** Extra charge the gas adds, as a share of the intake pressure it arrives at (so on top of any boost). */
-	public static final double OXYGEN_GAIN = 0.12;
+	public static final double OXYGEN_GAIN = 0.13;
 	/** Share of the charge's temperature (ambient = 1) that boiling the liquid takes out. */
 	public static final double CHARGE_COOLING = 0.05;
 	/**
@@ -26,6 +26,11 @@ public final class Nitrous {
 	 * 17 mB a second and a full vaporiser in a minute.
 	 */
 	public static final double DRAW_PER_FIRING = 2;
+
+	/** Liquid boiled off for each firing now: {@link #DRAW_PER_FIRING} as the nitrousUse setting scales it. */
+	public static double drawPerFiring() {
+		return DRAW_PER_FIRING * Balance.nitrousUse;
+	}
 
 	/** Where the liquid comes from: the vaporiser's tank. */
 	public interface Feed {
@@ -97,7 +102,7 @@ public final class Nitrous {
 		for (int i = 0, n = charge.size(); i < n; i++) {
 			boolean now = charge.get(i) instanceof CylinderModel cylinder && cylinder.burnHeatLastTick() > 0;
 			if (now && !burning[i])
-				owed += DRAW_PER_FIRING;
+				owed += drawPerFiring();
 			burning[i] = now;
 		}
 		int whole = (int) owed;
@@ -115,7 +120,7 @@ public final class Nitrous {
 			return;
 		for (int i = 0, n = charge.size(); i < n; i++) {
 			Breather cylinder = charge.get(i);
-			cylinder.setIntakePressure(cylinder.intakePressure() * (1 + OXYGEN_GAIN));
+			cylinder.setIntakePressure(cylinder.intakePressure() * (1 + OXYGEN_GAIN * Balance.nitrousGain));
 			cylinder.setIntakeTemperature(cylinder.intakeTemperature() * (1 - CHARGE_COOLING));
 		}
 	}

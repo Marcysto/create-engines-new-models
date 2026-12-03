@@ -328,14 +328,14 @@ that changes how an existing engine behaves says so in its changelog. More on
   1000 mB of solution makes 250 mB of Liquid Nitrous Oxide, so a bucket of it is 16 nitre. Pipe the liquid into the side of a
   Nitrous Vaporiser set in an intake run and switch it on with redstone: every cylinder on that intake draws a denser, colder
   charge (about 30% more power on the dyno), a high compression engine may pre-ignite sooner, and the liquid is used 2 mB for
-  each firing, so a V8 at 128 RPM uses about 17 mB a second and a full vaporiser (1000 mB) lasts about a minute. It opens with a
+  each firing (both settings, `induction.nitrousGain` and `induction.nitrousUse`, are in the server config), so a V8 at 128 RPM uses about 17 mB a second and a full vaporiser (1000 mB) lasts about a minute. It opens with a
   hiss of cold gas, keeps hissing while the engine draws on it, and shuts with a click; its cold vapour sinks and spreads
   like dry ice. The liquid frosts the tanks and pipes that hold it. Poured out in the open (a bucket or a
   dispenser) it boils off at once, as water does in the Nether but in a bigger cloud of white vapour, so keep it in tanks and pipes.
   The Vaporiser and the Condenser have
   crafting recipes, and two Ponder pages (Nitrous Vaporiser, Making Nitrous Oxide) explain it. Nothing else changes: an engine with
   no vaporiser runs as before. The chain's figures were approved by the
-  author on 2026-12-02; the gas's own (12% more charge, 5% colder, 2 mB a firing) are proposals not yet approved, and none of it
+  author on 2026-12-02; the gas's own (13% more charge, 5% colder, 2 mB a firing) are proposals not yet approved, and none of it
   has been tuned in play.
 
 ## Changelog for 2.6.0

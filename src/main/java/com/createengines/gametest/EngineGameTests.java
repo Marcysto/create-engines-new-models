@@ -231,9 +231,7 @@ public class EngineGameTests {	private static final BlockPos MOTOR = TestEngine.
 	/** Each item should be listed once in our tab and in search; a duplicate crashes the creative inventory. */
 	@GameTest(template = "empty")
 	public static void creativeTabListsEachItemOnce(GameTestHelper helper) {
-		CreativeModeTabs.tryRebuildTabContents(helper.getLevel()
-			.enabledFeatures(), true, helper.getLevel()
-				.registryAccess());
+		CreativeModeTabs.tryRebuildTabContents(helper.getLevel().enabledFeatures(), true, helper.getLevel().registryAccess());
 		CreativeModeTab search = helper.getLevel()
 			.registryAccess()
 			.registryOrThrow(Registries.CREATIVE_MODE_TAB)
@@ -247,8 +245,7 @@ public class EngineGameTests {	private static final BlockPos MOTOR = TestEngine.
 				assertNotListed(helper, search.getDisplayItems(), entry, "search");
 				continue;
 			}
-			helper.assertTrue(com.createengines.registry.CECreativeOrder.isPlaced(entry.getId()
-				.getPath()), entry.getId() + " has no place in CECreativeOrder");
+			helper.assertTrue(com.createengines.registry.CECreativeOrder.isPlaced(entry.getId().getPath()), entry.getId() + " has no place in CECreativeOrder");
 			assertListedOnce(helper, CECreativeTabs.MAIN.get()
 				.getDisplayItems(), entry, "our tab");
 			assertListedOnce(helper, search.getDisplayItems(), entry, "search");

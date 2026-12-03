@@ -2510,10 +2510,11 @@ reviewers but the mod's casual players** (the author, 2026-11-29), so every lang
 - **Compatibility:** new files only; no ID, key or saved data moves.
 - Not included: the listing page, the docs and trailer captions.
 
-## 2.7 Many Tongues (working title; author, 2026-11-29)
+## 2.7 Laughing Gas (working title; author, 2026-12-02)
 
-The translation harness, and nitrous oxide, which the author moved here from 2.6 on 2026-12-01. The working title was
-chosen for the harness alone.
+The translation harness, and nitrous oxide, which the author moved here from 2.6 on 2026-12-01. The first working
+title, Many Tongues (2026-11-29), was chosen for the harness alone; the author renamed it Laughing Gas on 2026-12-02
+to cover nitrous.
 
 ### The translation harness (planned; the tool is built, 2026-12-02)
 
@@ -2602,7 +2603,7 @@ within five chunks of the player once a second for Create fluid tanks holding ni
 pipes with nitrous flowing in them (at most 128), nearest first. It draws a translucent rime texture (`block/frost`) over a
 tank's sides and top up to the liquid's level, and over a pipe's body and its arms (`FrostShape`), after translucent blocks.
 It reads them and changes nothing; no mixin. Encased pipes, pumps and valves get none. `FrostLevel` is the pure build-up: 3
-seconds to full, 5 to melt (tuned by eye later). The frost climbs from the bottom as it builds (`FrostLevel.creep`, a soft front, so it grows up and melts back down), a tank's frost line eases to the liquid level instead of jumping once a second, and a second finer layer drifts and twinkles over the first (`FrostLevel.glint`). Not done: the particles and crackle, a look in Flywheel, Sodium and on a
+seconds to full, 5 to melt (tuned by eye later). The frost climbs from the bottom as it builds (`FrostLevel.creep`, a soft front, so it grows up and melts back down), a tank is frosted over its whole height, strongest at the liquid and fading out above it (`FrostLevel.reach`, no hard edge; even 1 mB frosts the lowest block, `FrostLevel.plateau`), and that liquid line eases instead of jumping once a second, and a second finer layer drifts and twinkles over the first (`FrostLevel.glint`). Not done: the particles and crackle, a look in Flywheel, Sodium and on a
 moving contraption, and a client profile on a large tank bank.
 
 **The Nitrous Vaporiser block (2026-12-02, never seen in game, no recipe):** `create_engines:nitrous_vaporiser`, an intake
@@ -2612,7 +2613,7 @@ signal (`NitrousVaporiserGameTests`). The engine scan lists it on its intake net
 
 **The gas in the intake (2026-12-02, unseen in game, figures proposed and not yet approved):** `engine/sim/Nitrous` is the pure
 class, kept beside `Intercooler` in `Induction` and applied after the intercoolers. While its vaporiser is switched on and
-holds liquid, every cylinder on its intake network draws a charge `OXYGEN_GAIN` (12%) denser and `CHARGE_COOLING` (5%) colder,
+holds liquid, every cylinder on its intake network draws a charge `OXYGEN_GAIN` (13%, times the `nitrousGain` setting) denser and `CHARGE_COOLING` (5%) colder,
 which is all the sim needs: the injector decides whether the extra air is used (a lean engine cannot), and the pre-ignition
 model already reads intake pressure, so high compression pays for it. The liquid is used per firing,
 `DRAW_PER_FIRING` (2 mB) for each firing of a cylinder on the vaporiser, so a V8 at 128 RPM (8.5 firings a second) uses about 17 mB
@@ -2647,7 +2648,7 @@ solution, the column and a Condenser turning against it), each pointing at the o
 nitre, compost cake and both buckets. They have been played by the client audit, never looked at.
 **Still to do:** the vaporiser's own frost and vapour, the trailer shot (`later`
 in `trailer-parts.txt`), a blueprint round-trip test, a `ConfigMatrixTest` row, `pitest` re-run (`engine/sim` changed), and the
-author's say on the gas's figures (12%, 5%, 2 mB a firing).
+author's say on the gas's figures (13%, 5%, 2 mB a firing; `nitrousUse` scales the last).
 
 **Answered by the author on 2026-11-30**, settling points the design below still lists as open: one Vaporiser, liquid
 input only, switched by redstone; a goggle line and a Ponder page explain the fluid, with no tank readout of its own.
@@ -2723,6 +2724,8 @@ and a log for every 250 mB; diesel gives 1100 mB at heated, speed 1.0.
 - **Open for the author:** every number above; whether the cake needs soot at all; whether a flare stack or a leak belongs
   anywhere (it was dropped on 2026-11-30); whether the Condenser takes other gases later.
 
+**How boiling cold can be shown** (read on 2026-11-30 from Create 6.0.10's classes and `CEFluids`; nothing was run or drawn).
+- **In the liquid itself, with no hooks.** Create's tank, basin, spout and pipe renderers draw a fluid from its still or
   flowing sprite and its tint, and so does the glass pipe's Flywheel visual. Nitrous gets animated sprites of its own (the
   mod's other fluids share two greyscale ones, tinted) and a pale tint: the restless surface and rising bubbles are painted
   into the frames. The bucket takes the same fluid.

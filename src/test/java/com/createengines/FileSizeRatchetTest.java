@@ -26,7 +26,7 @@ class FileSizeRatchetTest {
 		Map.entry("src/main/java/com/createengines/engine/EngineController.java", 756),
 		Map.entry("src/main/java/com/createengines/engine/topology/EngineScanner.java", 739),
 		Map.entry("src/main/java/com/createengines/gametest/BlueprintGameTests.java", 550),
-		Map.entry("src/main/java/com/createengines/gametest/EngineGameTests.java", 769),
+		Map.entry("src/main/java/com/createengines/gametest/EngineGameTests.java", 768),
 		Map.entry("src/main/java/com/createengines/gametest/SmokeAuditGameTests.java", 633),
 		Map.entry("src/main/java/com/createengines/gametest/StressGameTests.java", 440),
 		Map.entry("src/main/java/com/createengines/ponder/EngineScenes.java", 0),

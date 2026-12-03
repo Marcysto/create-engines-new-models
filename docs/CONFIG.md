@@ -33,7 +33,7 @@ just stop doing that job.
 | [`[power]`](#power) | Engine strength and shaft speed: how much stress an engine gives and what its parts are worth. | `stressPerTorque`, `precisionBonus`, `roughnessPenalty`, `rpmScale`, `rotaryEngines`, `rotaryPower` |
 | [`[crankshaft]`](#crankshaft) | Crankshaft and flywheels: their weight and friction set how fast engines rev and how smoothly they run. | `revResponse`, `torsionalFlex`, `journalInertia`, `throwInertia`, `bearingFriction`, `flywheelInertia`, `castFlywheelInertia`, `dualMassPrimaryInertia`, `dualMassSecondaryInertia`, `dualMassResonance` |
 | [`[fuel]`](#fuel) | Fuel use and metering, pilot injection, the refinery and fuel spilled in the world. | `fuelConsumption`, `meterAllHeads`, `pilotInjection`, `refiningSpeed`, `fuelFire`, `fuelFireByVolatility` |
-| [`[induction]`](#induction) | Turbochargers, superchargers and intercoolers. | `forcedInduction`, `boostStrength`, `turboResponse`, `turboBackPressure`, `antiLagFuel`, `intercooling`, `superchargerStress` |
+| [`[induction]`](#induction) | Turbochargers, superchargers and intercoolers. | `forcedInduction`, `boostStrength`, `turboResponse`, `turboBackPressure`, `antiLagFuel`, `intercooling`, `superchargerStress`, `nitrousGain`, `nitrousUse` |
 | [`[heat]`](#heat) | Warming up, cooling, overheating, radiators and the Exhaust Heat Exchanger. | `engineTemperature`, `heatPerFuel`, `coldFriction`, `coolingBonus`, `overheatPenalty`, `coolantUse`, `radiatorStrength`, `heatRecovery`, `heatRecoveryOutput` |
 | [`[oil]`](#oil) | Engine oil: how fast it is used, ages and thins, and what running short of it costs. | `oilUse`, `dryFriction`, `oilAgeing`, `oilAgeRate`, `oilDilution`, `oilDilutionRate` |
 | [`[electrical]`](#electrical) | Spark plugs, batteries, starting and alternators. | `sparkFouling`, `sparkFoulingRate`, `sparkCost`, `batteryCold`, `batteryColdLoss`, `crankingDraw`, `crankingDrawRate`, `electricStarterSpeed`, `starterStress`, `alternatorCharge`, `alternatorStress`, `alternatorEnergy` |
@@ -100,6 +100,8 @@ Turbochargers, superchargers and intercoolers.
 | `antiLagFuel` | `1.0` | 0.1 to 10.0 | Fuel anti-lag burns for the same effect. |
 | `intercooling` | `1.0` | 0.0 to 1.5 | How much of the compressed air's extra heat an Intercooler takes out. |
 | `superchargerStress` | `1.0` | 0.0 to 10.0 | Stress a Supercharger puts on its shaft for the boost it makes. |
+| `nitrousGain` | `1.0` | 0.0 to 3.0 | The extra charge nitrous oxide adds to the cylinders downstream of a Nitrous Vaporiser. 0 makes the gas do nothing. |
+| `nitrousUse` | `1.0` | 0.0 to 10.0 | Liquid nitrous oxide a Nitrous Vaporiser boils off for each firing of a cylinder. 0 makes the liquid last forever. |
 
 ### `[heat]`
 
