@@ -62,9 +62,6 @@ public final class ShowcaseRun {
 	static final int CZ = 5;
 	/** Distance between pads. Short enough that every engine is inside the simulation distance of the camera. */
 	static final int BAY = 36;
-	/** Which way the Bank Builder puts the cam line and a vee's second bank, off the crank's line. */
-	static final int BESIDE_Z = Direction.UP.getClockWise(Axis.X)
-		.getStepZ();
 
 	enum Fuel {
 		DIESEL, GASOLINE
@@ -359,7 +356,7 @@ public final class ShowcaseRun {
 			new View("turbo", 8.5, 5, CZ + 1, 105, 12, 4.5),
 			new View("top", 6, 4, CZ, -20, 52, 9.5))));
 		// A V8, from the front it is the V that shows
-		double vz = CZ + BESIDE_Z;
+		double vz = CZ + 0.5;
 		SCENES.add(new Scene("v8", 2, new BlockPos(1, CY, CZ), true, List.of(
 			new View("hero", 4.5, 4, vz, -40, 15, 8),
 			new View("front", 4.5, 4, vz, -90, 10, 6.5),
@@ -416,13 +413,13 @@ public final class ShowcaseRun {
 				new View("tops", REFINERY_X + 0.5, 6.4, REFINERY_Z, -40, 12, 7.5))));
 		// The growing engine: a bare pad, and the player's own eyes standing still in front of it
 		SCENES.add(new Scene("grow", 10, null, false, List.of(
-			new View("stand", 7, 4, CZ + BESIDE_Z * 0.5, -20, 14, 12))));
+			new View("stand", 7, 4, CZ + 0.5, -20, 14, 12))));
 		// The four casing styles on one shaft line, between pillars of the same casing (and a Maker's Plate), turned by a motor
 		SCENES.add(new Scene("casing", CASING_BAY, null, false, List.of(
 			new View("row", 9.5, CY + 0.5, CZ, -10, 9, 13),
 			new View("plate", 2.5, CY + 1.5, CZ - 1, -35, 10, 5))));
 		// A precision turbocharged V16 with the heavy starter under its first journal: it is cold until the starter's cue
-		double bz = CZ + BESIDE_Z;
+		double bz = CZ + 0.5;
 		SCENES.add(new Scene("bigblock", BIGBLOCK_BAY, crank, true, List.of(
 			new View("starter", 1, CY - 0.6, CZ, -55, 10, 5.5),
 			new View("hero", 6.5, 4, bz, -45, 13, 14),
@@ -461,7 +458,7 @@ public final class ShowcaseRun {
 	/** The engines with accessories: turbos, blowers, intercoolers, flywheels and instruments. */
 	static void defineAccessoryScenes() {
 		BlockPos crank = new BlockPos(1, CY, CZ);
-		double vz = CZ + BESIDE_Z;
+		double vz = CZ + 0.5;
 		// A V8 with a turbo on each bank and a stack on each turbo
 		SCENES.add(new Scene("twinturbo_v8", 0, crank, true, List.of(
 			new View("hero", 4.5, 4, vz, -40, 15, 9),

@@ -111,12 +111,28 @@ final class EngineRating {
 			: Dynamometer.ratedTorque(torqueCurve, rippleCurve, engine.sim.meanRpm()) * RATING_MARGIN * Torsion.stiffness(engine.flexLoss);
 	}
 
+	/**
+	 * How much more than the network asks a coasting engine lends. The capacity is published in steps, so it trails a load that
+	 * rises: with no room, each rise overstressed the line and stopped it.
+	 */
+	private static final double CARRY_HEADROOM = 2;
+
+	/** Whether the capacity was last held at nothing for a brake that something else was driving. */
+	private boolean wasBraking;
+
 	void publishCapacity(double torqueScale) {
-		double target = ratedTorque() * torqueScale;
+		boolean braking = engine.brakes.driven();
+		// A braking engine that something else turns gives the network nothing: it is a load on it
+		double target = braking ? 0 : ratedTorque() * torqueScale;
 		// A turning engine with no torque of its own (dry, stalled) still carries what its network asks of it, as a flywheel
 		// does: offering none while publishing a speed overstresses the line and stops it each time a drive lets go
-		if (target == 0 && !engine.sim.isStopped())
-			target = engine.primary.networkStress();
+		// Capacity is published per RPM of the shaft, as a stress is not: the network multiplies it by the speed. Lent as a
+		// stress it came out that many times too big
+		if (target == 0 && !braking && !engine.sim.isStopped()) {
+			double speed = Math.abs(engine.primary.getTheoreticalSpeed());
+			target = speed == 0 ? 0
+				: CARRY_HEADROOM * Math.max(0, engine.primary.networkStress() - engine.brakes.stress()) / speed;
+		}
 		float current = engine.primary.publishedCapacity();
 		ticksSinceCapacity++;
 		boolean dropped = target == 0 && current != 0;
@@ -124,7 +140,10 @@ final class EngineRating {
 		// A change too small to be worth a network update is still published once things have been steady a while, so what
 		// the network offers never sits a few percent off what the dynamometer rates the engine at
 		boolean drifted = Math.abs(target - current) > 0.5 && ticksSinceCapacity >= SETTLE_INTERVAL;
-		if (dropped || significant && ticksSinceCapacity >= CAPACITY_INTERVAL || drifted) {
+		// The drive that took a brake's capacity to nothing has let go: the line must not wait to be carried again
+		boolean released = !braking && wasBraking && target > current;
+		wasBraking = braking;
+		if (dropped || released || significant && ticksSinceCapacity >= CAPACITY_INTERVAL || drifted) {
 			engine.primary.publishCapacity((float) target);
 			ticksSinceCapacity = 0;
 		}

@@ -126,7 +126,7 @@ public final class RefineryScenes {
 		scene.overlay()
 			.showText(130)
 			.attachKeyFrame()
-			.text("Some routes use up a catalyst: diesel and gasoline burn coal and blaze powder, ethanol takes Nether Wart. Hand it to a Reboiler, or let a funnel or hopper feed it.")
+			.text("Each route uses up a catalyst: coal for diesel, blaze powder for gasoline, glowstone dust for kerosene, Nether Wart for ethanol and a log for methanol. Hand it to a Reboiler, or let a funnel or hopper feed it.")
 			.pointAt(util.vector()
 				.topOf(3, 2, 3))
 			.placeNearTarget();
@@ -154,7 +154,7 @@ public final class RefineryScenes {
 			.showText(130)
 			.attachKeyFrame()
 			.colored(PonderPalette.BLUE)
-			.text("While it works the sight windows glow. The heat under the base picks the route, a wider and taller column runs faster, and the product is worth more than the same feed in a basin. A Flare Stack on a Condenser burns while it runs.")
+			.text("While it works the sight windows glow. The catalyst and the heat under the base pick the route, a wider and taller column runs faster, and it gives more than the same feed in a basin. A Flare Stack on a Condenser burns while it runs, for looks.")
 			.pointAt(util.vector()
 				.topOf(2, 6, 2))
 			.placeNearTarget();
@@ -326,7 +326,16 @@ public final class RefineryScenes {
 		scene.idle(15);
 		scene.overlay()
 			.showText(130)
-			.text("A hopper or funnel under it empties it for you. Soot grinds to black dye. A full trap lets the soot through to the pipe again.")
+			.text("A hopper or funnel under it empties it for you. A full trap lets the soot through to the pipe again.")
+			.pointAt(util.vector()
+				.blockSurface(new BlockPos(2, 2, 5), Direction.EAST))
+			.placeNearTarget();
+		scene.idle(140);
+
+		scene.overlay()
+			.showText(110)
+			.colored(PonderPalette.GREEN)
+			.text("Soot is worth keeping: craft it into black dye, or gray with bone meal. Heated, four compact into coal, and two mixed with a sugar make gunpowder.")
 			.pointAt(util.vector()
 				.blockSurface(new BlockPos(2, 2, 5), Direction.EAST))
 			.placeNearTarget();
@@ -399,6 +408,15 @@ public final class RefineryScenes {
 				.topOf(target))
 			.placeNearTarget();
 		scene.idle(140);
+
+		scene.overlay()
+			.showText(90)
+			.colored(PonderPalette.RED)
+			.text("Sneak and use it on the ground to pour out one bucket's worth, as a bucket would.")
+			.pointAt(util.vector()
+				.topOf(target))
+			.placeNearTarget();
+		scene.idle(100);
 		scene.markAsFinished();
 	}
 }

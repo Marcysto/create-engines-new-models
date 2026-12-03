@@ -1,0 +1,95 @@
+package com.createengines.engine;
+
+import com.createengines.content.crankshaft.CrankshaftBlockEntity;
+import com.createengines.engine.sim.EngineSimulation;
+import com.simibubi.create.infrastructure.config.AllConfigs;
+
+/**
+ * Tells a crankshaft's network how fast its engine turns. Every speed sent is a full propagation through the network, so a
+ * steady engine sends only a change worth having, and never within {@link #INTERVAL} ticks of the last. For a few seconds
+ * after the throttle is asked to move it sends smaller changes, of a mean with less lag: the engine takes hold as it is asked
+ * to. Part of {@link EngineController}.
+ * <p>
+ * The interval must not be shortened, even briefly. A faster speed has Create detach the network and attach it again, which
+ * counts every block of it as flickering; the count drains one a tick, and a block that passes 128 is broken. At one speed
+ * every three ticks a quick climb broke a crank throw within three seconds.
+ */
+final class ShaftPublisher {
+
+	/** The least ticks between two speeds. */
+	private static final int INTERVAL = 10;
+	/** The least change worth sending, as a share of the speed last sent. */
+	private static final float DEADBAND = 0.04f;
+	private static final float EAGER_DEADBAND = 0.01f;
+	/** How long after the throttle is asked to move the shaft is told of smaller changes and the quicker mean. */
+	private static final int EAGER_TICKS = 60;
+
+	private final CrankshaftBlockEntity primary;
+	private final EngineSimulation sim;
+	private int sinceSent = INTERVAL;
+	private int eagerTicks;
+	/** Set while the speed last sent is the quicker mean's, which the steadier one has yet to catch up with. */
+	private boolean ahead;
+
+	ShaftPublisher(CrankshaftBlockEntity primary, EngineSimulation sim) {
+		this.primary = primary;
+		this.sim = sim;
+	}
+
+	/** Once a tick: whether a throttle, a rack or a governed speed was asked to move. */
+	void throttle(boolean moved) {
+		if (moved)
+			eagerTicks = EAGER_TICKS;
+		else if (eagerTicks > 0)
+			eagerTicks--;
+	}
+
+	boolean eager() {
+		return eagerTicks > 0;
+	}
+
+	/** The engine speed to show and to send, RPM: the quicker mean just after a throttle change, the steadier one otherwise. */
+	double shownRpm() {
+		return eager() ? sim.slidingRpm() : sim.meanRpm();
+	}
+
+	/**
+	 * @param ticks the engine's age
+	 * @return whether a new speed went to the shaft
+	 */
+	boolean publish(int ticks) {
+		float maxSpeed = AllConfigs.server().kinetics.maxRotationSpeed.get();
+		double scale = EngineController.speedScale();
+		float target = 0;
+		if (!sim.isStopped())
+			target = sim.direction() * Math.min(maxSpeed, Math.max(1, Math.round(shownRpm() * scale)));
+		float current = primary.getGeneratedSpeed();
+		sinceSent++;
+		// Create zeroes a crank when a rotation conflict breaks a source beside it (a hand crank turned against the engine)
+		// or when it moves it into a moving structure, and never asks it again: the engine would run on, firing, with a crank
+		// that does not turn. Whatever it turns at now: a speed a little off the last one sent is not sent again by itself.
+		if (target != 0 && current != 0 && primary.getSpeed() == 0 && !primary.hasSource() && ticks % 20 == 0)
+			primary.updateGeneratedRotation();
+		if (target == current)
+			return false;
+		boolean eager = eager();
+		boolean startOrStop = target == 0 || current == 0 || Math.signum(target) != Math.signum(current);
+		boolean significant = Math.abs(target - current) >= Math.max(1, Math.abs(current) * (eager ? EAGER_DEADBAND : DEADBAND));
+		if (!startOrStop && !(significant && sinceSent >= INTERVAL))
+			return false;
+		// The steadier mean still lags a climb or a fall for a while: it must not take the shaft back the other way
+		if (!eager && ahead && !startOrStop
+			&& Math.signum(Math.abs(target) - Math.abs(current)) != Math.signum(sim.slidingRpm() * scale - Math.abs(current)))
+			return false;
+		// Create destroys a source whose speed it finds against, or faster than, the network it already belongs to: a
+		// hand crank or another engine turning this crank at a speed this engine would then overrun. Held until that stops.
+		float driven = primary.getTheoreticalSpeed();
+		if (primary.hasSource() && driven != 0 && target != 0
+			&& (Math.signum(target) != Math.signum(driven) || Math.abs(target) > Math.abs(driven)))
+			return false;
+		ahead = eager;
+		primary.publishSpeed(target);
+		sinceSent = 0;
+		return true;
+	}
+}

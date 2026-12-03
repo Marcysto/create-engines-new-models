@@ -121,6 +121,7 @@ public class CylinderBlock extends DirectionalBlock
 
 	@Override
 	public @Nullable BlockState getStateForPlacement(BlockPlaceContext context) {
+		// Whether it stands straight on a crank or diagonal to one is read from the world: see CylinderSeat
 		return defaultBlockState().setValue(FACING, context.getClickedFace());
 	}
 

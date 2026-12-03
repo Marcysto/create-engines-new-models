@@ -46,10 +46,13 @@ public class CreateEnginesClient {
 		modEventBus.addListener(CreateEnginesClient::registerCasingColours);
 		modEventBus.addListener(CreateEnginesClient::registerColumnColours);
 		modEventBus.addListener(com.createengines.client.SharedCasingModels::onModifyBakingResult);
+		modEventBus.addListener(net.neoforged.bus.api.EventPriority.LOWEST, com.createengines.client.SharedCasingModels::caseParticles);
 		NeoForge.EVENT_BUS.addListener(FuelTooltips::onTooltip);
 		NeoForge.EVENT_BUS.addListener(com.createengines.client.PartTooltips::onTooltip);
 		NeoForge.EVENT_BUS.addListener(com.createengines.client.BuildPreview::onRender);
 		NeoForge.EVENT_BUS.addListener(com.createengines.client.ShaftClock::onRenderFrame);
+		NeoForge.EVENT_BUS.addListener(com.createengines.client.render.ColdFrost::onRender);
+		NeoForge.EVENT_BUS.addListener(com.createengines.client.render.ColdFrost::onClientTick);
 		NeoForge.EVENT_BUS.addListener(com.createengines.client.CameraRumble::onCameraAngles);
 		com.createengines.content.effects.RumbleReports.member = com.createengines.client.CameraRumble::member;
 		com.createengines.content.effects.RumbleReports.engine = com.createengines.client.CameraRumble::engine;
@@ -156,7 +159,7 @@ public class CreateEnginesClient {
 	 */
 	private static void registerBucketColours(RegisterColorHandlersEvent.Item event) {
 		for (FluidEntry<?> fluid : List.of(CEFluids.PLANT_OIL, CEFluids.DIESEL, CEFluids.GASOLINE, CEFluids.ENGINE_OIL, CEFluids.SUGAR_MASH,
-			CEFluids.ETHANOL, CEFluids.GLYCERIN, CEFluids.USED_OIL, CEFluids.COOLANT, CEFluids.KEROSENE, CEFluids.METHANOL))
+			CEFluids.ETHANOL, CEFluids.GLYCERIN, CEFluids.USED_OIL, CEFluids.COOLANT, CEFluids.KEROSENE, CEFluids.METHANOL, CEFluids.NITROUS_OXIDE))
 			fluid.getBucket()
 				.ifPresent(bucket -> event.register(new DynamicFluidContainerModel.Colors(), bucket));
 	}

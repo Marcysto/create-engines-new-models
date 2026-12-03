@@ -20,6 +20,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.LevelChunk;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
@@ -49,9 +50,12 @@ public class LoadedEdgeGameTests {
 				for (net.minecraft.core.Direction side : net.minecraft.core.Direction.Plane.HORIZONTAL) {
 					BlockPos solid = part.relative(side);
 					if (solid.getX() >> 4 == cx && solid.getZ() >> 4 == cz)
-						level.getChunkAt(solid)
-							.setBlockState(solid, Blocks.STONE.defaultBlockState(), false);
+						putQuietly(level.getChunkAt(solid), solid, Blocks.STONE.defaultBlockState());
 				}
+				for (int[] n : beside)
+					helper.assertTrue(level.getChunkSource()
+						.getChunkNow(cx + n[0], cz + n[1]) == null,
+						"setting up the part at " + x + "," + z + " loaded the chunk at offset " + n[0] + "," + n[1]);
 				Signals.bestNeighbour(level, part);
 				Signals.hasNeighbour(level, part);
 				Signals.bestNeighbourIgnoring(level, part, state -> false);
@@ -61,6 +65,15 @@ public class LoadedEdgeGameTests {
 						"reading the redstone at " + x + "," + z + " loaded the chunk at offset " + n[0] + "," + n[1]);
 			}
 		helper.succeed();
+	}
+
+	/**
+	 * Writes a block into its chunk's section and tells nobody. {@code LevelChunk.setBlockState} is hooked by physics mods
+	 * (Sable), which read the blocks around the change and so load the chunk beside it before anything has been read here.
+	 */
+	private static void putQuietly(LevelChunk chunk, BlockPos pos, BlockState state) {
+		chunk.getSection(chunk.getSectionIndex(pos.getY()))
+			.setBlockState(pos.getX() & 15, pos.getY() & 15, pos.getZ() & 15, state);
 	}
 
 	/** With every chunk loaded a signal is read across a chunk's edge as it always was. */
@@ -92,6 +105,7 @@ public class LoadedEdgeGameTests {
 		long[] from = {-1};
 		EveryTick.run(helper, () -> {
 			if (from[0] < 0) {
+				NormalPace.hold(level);
 				if (ticking(level, at))
 					from[0] = helper.getTick();
 				else if (helper.getTick() > TICKING_WITHIN)
@@ -141,6 +155,9 @@ public class LoadedEdgeGameTests {
 		EveryTick.run(helper, () -> {
 			long elapsed = helper.getTick() - since[0];
 			int at = stage[0];
+			// Every stage but the engine's own running waits on chunks loaded, saved and read on other threads
+			if (at == -1 || at == 1 || at == 2 || at == 3)
+				NormalPace.hold(level);
 			switch (at) {
 				case -1 -> {
 					if (ticking(level, primary) && ticking(level, rest)) {
@@ -226,12 +243,13 @@ public class LoadedEdgeGameTests {
 
 	/**
 	 * Ticks a far chunk is given to start ticking. It ticks only once the chunks round it are generated and its entities are read,
-	 * both on other threads, so with a batch of tests running beside it that can take hundreds of ticks.
+	 * both on other threads, so with a batch of tests running beside it that can take hundreds of ticks. Counted at the normal
+	 * tick rate ({@link NormalPace}): the test server's own ticks are no measure of work on other threads.
 	 */
 	private static final int TICKING_WITHIN = 1200;
 
 	/** Whether the block entities at {@code pos} tick, as {@code LevelChunk.isTicking} decides it. */
-	private static boolean ticking(ServerLevel level, BlockPos pos) {
+	static boolean ticking(ServerLevel level, BlockPos pos) {
 		return level.getChunkSource()
 			.getChunkNow(pos.getX() >> 4, pos.getZ() >> 4) instanceof LevelChunk chunk
 			&& chunk.getFullStatus()

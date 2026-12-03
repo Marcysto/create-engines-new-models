@@ -97,6 +97,16 @@ public final class CylinderModel implements Breather {
 	 * governor holds speed with the torque in hand, it does not take any away.
 	 */
 	public double governor = 1;
+	/**
+	 * How far on a compression brake working this cylinder's exhaust valve is, 0 to 1 (see {@link CompressionBrake}). Not
+	 * part of the engine's rating, and never set on a cylinder with fuel coming.
+	 */
+	public double brake;
+	/**
+	 * How far shut an exhaust brake holds the way out of this cylinder, 0 (open) to 1 (as far as it closes; see
+	 * {@link ExhaustBrake}). Not part of the engine's rating.
+	 */
+	public double choke;
 	public double exhaustFactor = 1;
 	/** Pressure of the air the intake valve draws on, ambient (1) unless a compressor is pushing it. */
 	public double intakePressure = 1;
@@ -553,8 +563,13 @@ public final class CylinderModel implements Breather {
 			double mid = SimMath.wrap(camFrom + camDelta / 2);
 			ports.exchangeIntake(charge, v1, spec.intakeFlow() * intakeCurve.at(mid) * intakeFactor * governedAir(), dt,
 				intakePressure, intakeTemperature, combustion.evaporativeCooling());
-			ports.exchangeExhaust(charge, v1, spec.exhaustFlow() * exhaustCurve.at(mid) * exhaustFactor, dt, exhaustPressure,
-				current, last);
+			double exhaustLift = exhaustCurve.at(mid);
+			if (brake != 0)
+				exhaustLift += CompressionBrake.lift(mid, brake);
+			double behind = exhaustPressure;
+			if (choke != 0)
+				behind += ExhaustBrake.backPressure(choke);
+			ports.exchangeExhaust(charge, v1, spec.exhaustFlow() * exhaustLift * exhaustFactor, dt, behind, current, last);
 		}
 
 		// Rule 4: injection (triggered by the cam), ignition, combustion

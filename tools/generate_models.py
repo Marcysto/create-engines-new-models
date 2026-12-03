@@ -1,20 +1,19 @@
 """Writes the block models under src/main/resources/assets/create_engines/models/block/.
 
-Run from the repository root: python tools/generate_models.py
-Everything here is built from boxes in 1/16 block units, textured with Create's casings and shafts and with the metals
+Run from the repository root: python tools/generate_models.py. The models are drawn by the modules in tools/models/,
+one per subject. Everything here is built from boxes in 1/16 block units, textured with Create's casings and shafts and with the metals
 drawn by tools/generate_textures.py, which are made to sit next to them. Parts that
 the engine animates (piston, rod, valve, crank, cam) keep the pivot and extent the renderers expect: they are drawn
 about the same axis and stay inside the same envelope, with detail added inside it.
-
-The models are drawn by the modules in tools/models/, one per subject.
 """
 
 from models.airflow import air_intake, exhaust_outlet, framed_blueprint, maker_plate, pipes, rain_cap
 from models.casing import engine_casing
+from models.controls import controls
 from models.crank import cam_lobe, camshaft, crank_throws, crankshaft
 from models.cylinder import cylinder, rod
 from models.electric import alternator, battery, starter
-from models.fittings import air_filter, black_box, dyno, intercooler, jerry_can, muffler, soot, soot_trap
+from models.fittings import black_box, compression_condenser, dyno, intake_cores, jerry_can, muffler, soot, soot_trap
 from models.flywheel import cast_flywheel, dual_mass_flywheel
 from models.head import head, valve
 from models.induction import supercharger, turbo_port, turbocharger, variable_supercharger, variable_turbocharger
@@ -36,6 +35,7 @@ def main():
     piston_rings()
     precision_injector_item()
     governor()
+    controls()
     timing_tool()
     bank_builder()
     headphones()
@@ -69,8 +69,7 @@ def main():
     dual_mass_flywheel()
     dyno()
     black_box()
-    intercooler()
-    air_filter()
+    intake_cores()
     transmission()
     muffler()
     engine_casing()
@@ -79,6 +78,7 @@ def main():
     refinery()
     flare_stack()
     soot_trap()
+    compression_condenser()
     soot()
     jerry_can()
 

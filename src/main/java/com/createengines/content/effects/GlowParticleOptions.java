@@ -27,7 +27,12 @@ import net.minecraft.util.ExtraCodecs;
  * @param additive whether it glows (and is as bright as fire whatever the light) rather than shades
  */
 public record GlowParticleOptions(Vector3f from, Vector3f to, float size, float alpha, float growth, int lifetime,
-	boolean additive) implements ParticleOptions {
+	boolean additive, float weight) implements ParticleOptions {
+
+	/** A blob that weighs nothing and eddies about, as every one did before weight. */
+	public GlowParticleOptions(Vector3f from, Vector3f to, float size, float alpha, float growth, int lifetime, boolean additive) {
+		this(from, to, size, alpha, growth, lifetime, additive, 0);
+	}
 
 	public static final MapCodec<GlowParticleOptions> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
 			ExtraCodecs.VECTOR3F.fieldOf("from")
@@ -43,7 +48,9 @@ public record GlowParticleOptions(Vector3f from, Vector3f to, float size, float 
 			Codec.INT.fieldOf("lifetime")
 				.forGetter(GlowParticleOptions::lifetime),
 			Codec.BOOL.fieldOf("additive")
-				.forGetter(GlowParticleOptions::additive))
+				.forGetter(GlowParticleOptions::additive),
+			Codec.FLOAT.optionalFieldOf("weight", 0f)
+				.forGetter(GlowParticleOptions::weight))
 		.apply(instance, GlowParticleOptions::new));
 
 	/** Written by hand: {@code StreamCodec.composite} stops at six fields. */
@@ -56,8 +63,9 @@ public record GlowParticleOptions(Vector3f from, Vector3f to, float size, float 
 			buf.writeFloat(o.growth);
 			buf.writeVarInt(o.lifetime);
 			buf.writeBoolean(o.additive);
+			buf.writeFloat(o.weight);
 		}, buf -> new GlowParticleOptions(ByteBufCodecs.VECTOR3F.decode(buf), ByteBufCodecs.VECTOR3F.decode(buf),
-			buf.readFloat(), buf.readFloat(), buf.readFloat(), buf.readVarInt(), buf.readBoolean()));
+			buf.readFloat(), buf.readFloat(), buf.readFloat(), buf.readVarInt(), buf.readBoolean(), buf.readFloat()));
 
 	/** A glowing blob: flame, embers, hot charge. Colours are 0xRRGGBB. */
 	public static GlowParticleOptions fire(int from, int to, float size, float alpha, float growth, int lifetime) {
@@ -67,6 +75,14 @@ public record GlowParticleOptions(Vector3f from, Vector3f to, float size, float 
 	/** A shaded blob: air, mist, smoke. Colours are 0xRRGGBB. */
 	public static GlowParticleOptions mist(int from, int to, float size, float alpha, float growth, int lifetime) {
 		return new GlowParticleOptions(rgb(from), rgb(to), size, alpha, growth, lifetime, false);
+	}
+
+	/**
+	 * Cold heavy vapour, like dry ice: shaded haze that sinks and spreads instead of eddying about. {@code weight} 0 to 1 is how
+	 * hard it is pulled down and how much of the swirl is stilled.
+	 */
+	public static GlowParticleOptions vapour(int from, int to, float size, float alpha, float growth, int lifetime, float weight) {
+		return new GlowParticleOptions(rgb(from), rgb(to), size, alpha, growth, lifetime, false, weight);
 	}
 
 	private static Vector3f rgb(int code) {

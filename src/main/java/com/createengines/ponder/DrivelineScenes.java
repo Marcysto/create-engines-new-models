@@ -101,10 +101,19 @@ public final class DrivelineScenes {
 			.rightClick();
 		scene.idle(10);
 		scene.overlay()
-			.showText(110)
+			.showText(80)
 			.attachKeyFrame()
 			.colored(PonderPalette.BLUE)
-			.text("Its Governed Speed is set with the value panel to any exact speed up to 256 RPM, or in steps of 5 up to 1000, or further if Create's speed limit is higher. A spark engine is governed on its throttle instead, because a charge that is too lean will not light.")
+			.text("Its Governed Speed is set on the value panel: any exact speed up to 256 RPM, or in steps of 5 up to 1000, or further if Create's speed limit is higher.")
+			.pointAt(util.vector()
+				.blockSurface(block, Direction.NORTH))
+			.placeNearTarget();
+		scene.idle(90);
+
+		scene.overlay()
+			.showText(110)
+			.colored(PonderPalette.BLUE)
+			.text("A spark engine is governed on its throttle instead, because a charge that is too lean will not light.")
 			.pointAt(util.vector()
 				.blockSurface(block, Direction.NORTH))
 			.placeNearTarget();
@@ -277,10 +286,19 @@ public final class DrivelineScenes {
 		scene.idle(130);
 
 		scene.overlay()
-			.showText(130)
+			.showText(80)
 			.attachKeyFrame()
 			.colored(PonderPalette.GREEN)
-			.text("Past reverse on the panel is Auto. The Transmission watches the engine behind it and holds the tallest gear it can pull without overloading: it climbs a gear at a time while there is room, and drops straight to a gear that fits when the load gets too heavy.")
+			.text("Past reverse on the panel is Auto. The Transmission watches the engine behind it and holds the tallest gear it can pull without overloading.")
+			.pointAt(util.vector()
+				.blockSurface(boxPos, Direction.NORTH))
+			.placeNearTarget();
+		scene.idle(90);
+
+		scene.overlay()
+			.showText(130)
+			.colored(PonderPalette.GREEN)
+			.text("It climbs a gear at a time while there is room, and drops straight to a gear that fits when the load gets too heavy.")
 			.pointAt(util.vector()
 				.blockSurface(boxPos, Direction.NORTH))
 			.placeNearTarget();
@@ -424,6 +442,16 @@ public final class DrivelineScenes {
 				.topOf(housing))
 			.placeNearTarget();
 		scene.idle(110);
+
+		scene.overlay()
+			.showText(110)
+			.attachKeyFrame()
+			.colored(PonderPalette.BLUE)
+			.text("With no camshaft, it is stopped by an Exhaust Brake in its exhaust. Other rotors, an Ignition Coil and, in the wear mode, fresh Apex Seals all fit by right-click: see Choosing a Piston.")
+			.pointAt(util.vector()
+				.topOf(housing))
+			.placeNearTarget();
+		scene.idle(120);
 		scene.markAsFinished();
 	}
 
@@ -517,9 +545,18 @@ public final class DrivelineScenes {
 		scene.idle(140);
 
 		scene.overlay()
+			.showText(100)
+			.colored(PonderPalette.RED)
+			.text("The springs only isolate above their resonance, about 48 RPM. Below it the part is no better than its light mass alone, so a big Cast Flywheel still suits a slow, heavy engine.")
+			.pointAt(util.vector()
+				.topOf(flywheelPos))
+			.placeNearTarget();
+		scene.idle(110);
+
+		scene.overlay()
 			.showText(130)
 			.colored(PonderPalette.RED)
-			.text("The springs only isolate above their resonance, about 48 RPM. Below it the part is no better than its light mass alone, so a big Cast Flywheel still suits a slow, heavy engine. It is never worse than its light mass, and it costs a precision mechanism.")
+			.text("It is never worse than its light mass, and it costs a precision mechanism.")
 			.pointAt(util.vector()
 				.topOf(flywheelPos))
 			.placeNearTarget();

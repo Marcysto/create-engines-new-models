@@ -305,9 +305,8 @@ public class CylinderBlockEntity extends SmartBlockEntity implements IHaveGoggle
 
 	/** The crank throw this cylinder's connecting rod is on, if any: a plain journal has no pin for the rod to ride. */
 	public @Nullable CrankshaftBlockEntity crankThrow() {
-		Direction bore = getBlockState().getValue(CylinderBlock.FACING);
-		if (level != null && LoadedBlocks.blockEntity(level, worldPosition.relative(bore.getOpposite()))
-			instanceof CrankshaftBlockEntity crank && crank.getBlockState()
+		BlockPos at = level == null ? null : CylinderSeat.crankPos(level, worldPosition, getBlockState());
+		if (at != null && LoadedBlocks.blockEntity(level, at) instanceof CrankshaftBlockEntity crank && crank.getBlockState()
 				.getBlock() instanceof CrankshaftBlock block && block.isThrow())
 			return crank;
 		return null;

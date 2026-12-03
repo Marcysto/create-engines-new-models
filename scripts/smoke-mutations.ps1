@@ -23,7 +23,10 @@
 
   Last verified 2026-11-29: every set at the 2.5.0 gate, and the server set again in one run once its slow tick was limited
   to the first 20,000 engine ticks (all nine EXPECT lines, 13.5 minutes from a fresh copy; unlimited, it passed the task's
-  20-minute limit). If one stops being caught, a check has been weakened; fix the check, not this list.
+  20-minute limit). Verified again 2026-12-01 at the 2.6.0 gate: the server and client sets after two anchors were moved to
+  where the code now is (ShaftPublisher, SharedCasingModels) and the slow tick was tied to the 16-engine test, and the
+  threads, jar and crash sets as they were; every EXPECT line appeared. If one stops being caught, a check has been
+  weakened; fix the check, not this list.
 #>
 param(
     [Parameter(Mandatory = $true)][string]$Copy,
@@ -54,9 +57,11 @@ switch ($Set) {
         $expect += 'EXPECT [lifecycle] battery [] - IllegalStateException: mutation: hostile data'
         Edit-File "$d\src\main\resources\data\create_engines\recipe\mixing\biodiesel.json" '"item": "minecraft:bone_meal"' '"tag": "create_engines:nothing_here"'
         $expect += 'EXPECT [data] recipe mixing/biodiesel has no empty ingredient'
-        # Only the first 20,000 engine ticks are slow (about 14 s in all). The 16-engine budget runs in the first test batch and
-        # needs 14,400; slowing every engine of every later test held the run past the task's 20-minute limit.
-        Edit-File "$d\src\main\java\com\createengines\engine\EngineController.java" "public void tick() {`n`t`tLevel level = primary.getLevel();" "private static int mutationSlowed;`n`tpublic void tick() {`n`t`tif (mutationSlowed < 20_000) { mutationSlowed++; long mutationEnd = System.nanoTime() + 700_000L; while (System.nanoTime() < mutationEnd) { } }`n`t`tLevel level = primary.getLevel();"
+        # Engines are slow from the start of the 16-engine test, for its first 20,000 engine ticks only (about 14 s in all; it
+        # needs 14,400). Its batch's place in the run changes whenever tests are added (in 2.6 it moved behind the sweeps, past
+        # the first 20,000 ticks of the run), and slowing every engine of every test held the run past the task's 20-minute limit.
+        Edit-File "$d\src\main\java\com\createengines\engine\EngineController.java" "public void tick() {`n`t`tLevel level = primary.getLevel();" "public static volatile boolean mutationSlow;`n`tprivate static int mutationSlowed;`n`tpublic void tick() {`n`t`tif (mutationSlow && mutationSlowed < 20_000) { mutationSlowed++; long mutationEnd = System.nanoTime() + 700_000L; while (System.nanoTime() < mutationEnd) { } }`n`t`tLevel level = primary.getLevel();"
+        Edit-File "$d\src\main\java\com\createengines\gametest\SmokeAuditGameTests.java" 'SmokeReport report = new SmokeReport("crowd");' 'com.createengines.engine.EngineController.mutationSlow = true; SmokeReport report = new SmokeReport("crowd");'
         $expect += 'EXPECT [perf] 16 engines cost under 2 ms a tick'
         Edit-File "$d\src\main\java\com\createengines\content\battery\BatteryBlockEntity.java" 'float read = tag.getFloat("Charge");' 'if (Float.isNaN(tag.getFloat("Charge"))) throw new IllegalStateException("mutation: bad number"); float read = tag.getFloat("Charge");'
         $expect += 'EXPECT [hostile] battery state 0 NOT_A_NUMBER - IllegalStateException: mutation: bad number'
@@ -64,7 +69,9 @@ switch ($Set) {
         $expect += 'EXPECT [tuning] every Tuning setting is swept'
         # The server budgets: a speed republished for any change at all, a block marked that is not on the network, and a head
         # sent every few ticks
-        Edit-File "$d\src\main\java\com\createengines\engine\EngineController.java" 'Math.abs(current) * 0.04f);' 'Math.abs(current) * 0.0f);'
+        # The publishing rules moved from EngineController to ShaftPublisher in 2.6: its 4% deadband and the throttle's 1% both go
+        Edit-File "$d\src\main\java\com\createengines\engine\ShaftPublisher.java" 'private static final float DEADBAND = 0.04f;' 'private static final float DEADBAND = 0.0f;'
+        Edit-File "$d\src\main\java\com\createengines\engine\ShaftPublisher.java" 'private static final float EAGER_DEADBAND = 0.01f;' 'private static final float EAGER_DEADBAND = 0.0f;'
         $expect += 'EXPECT anenginepublishesnomoreoftenthanmeasured (speeds published, at most)'
         Edit-File "$d\src\main\java\com\createengines\content\crankshaft\CrankshaftBlockEntity.java" "publishedSpeed = speed;`n`t`tupdateGeneratedRotation();" "publishedSpeed = speed;`n`t`tupdateGeneratedRotation();`n`t`tif (level instanceof net.minecraft.server.level.ServerLevel mutationLevel) mutationLevel.getChunkSource().blockChanged(worldPosition.above(6));"
         $expect += 'EXPECT apublishedspeedsendseveryblockofthenetworkandnomore (and nothing outside it)'
@@ -83,12 +90,12 @@ switch ($Set) {
         $expect += 'EXPECT [ponder] sump (sump) plays'
         Edit-File "$d\src\main\resources\assets\create_engines\sounds.json" '"exhaust_pop": {' '"exhaust_pop_renamed": {'
         $expect += 'EXPECT [sound] event exhaust_pop is in sounds.json'
-        Edit-File "$d\src\main\java\com\createengines\client\SharedCasingModels.java" 'if (own != canonical) {' 'if (false) {'
+        Edit-File "$d\src\main\java\com\createengines\client\SharedCasingModels.java" 'if (own != wanted) {' 'if (false) {'
         $expect += "EXPECT [models] every multipart state of the mod shares its block's one baked model"
         # A face whose texture coordinates run past the edge of its sprite shows the sprite beside it (the 1.4.0 purple rockers)
         Edit-File "$d\src\main\resources\assets\create_engines\models\block\cylinder_head\rocker.json" "`"uv`": [`n            0,`n            0,`n            16,`n            16`n          ]" "`"uv`": [`n            0,`n            0,`n            24,`n            16`n          ]"
         $expect += 'EXPECT [models] partial model ROCKER keeps its texture coordinates inside its sprites'
-        Edit-File "$d\src\main\java\com\createengines\content\EngineNotePcm.java" 'ByteBuffer read(int size) {' "static final java.util.List<ByteBuffer> LEAK = new java.util.ArrayList<>();`n`tByteBuffer read(int size) {`n`t`tLEAK.add(ByteBuffer.allocateDirect(256 * 1024));"
+        Edit-File "$d\src\main\java\com\createengines\content\EngineNotePcm.java" 'public ByteBuffer read(int size) {' "public static final java.util.List<ByteBuffer> LEAK = new java.util.ArrayList<>();`n`tpublic ByteBuffer read(int size) {`n`t`tLEAK.add(ByteBuffer.allocateDirect(256 * 1024));"
         $expect += 'EXPECT [perf] direct memory does not climb while engines run'
         Edit-File "$d\src\main\java\com\createengines\content\WornPartItem.java" 'super.appendHoverText(stack, context, tooltip, flag);' 'super.appendHoverText(stack, context, tooltip, flag); tooltip.add(net.minecraft.network.chat.Component.translatable("create_engines.mutation.missing"));'
         $expect += 'EXPECT [gui] item piston tooltip'

@@ -20,10 +20,29 @@ if [ "$(field '.dropSlim // false')" = true ]; then
   sed -i 's/:slim")/")/' build.gradle
 fi
 
+# Registrate checks, in a development environment only, that no register callback is left over once the mods have
+# registered, and throws if one is. A mod that adds a callback while Create registers (Power Grid does, now and then, as
+# the game loads on parallel threads) makes the launch crash before a single test runs. A player's game is a production one
+# and never does the check, so this is the harness's problem and not the mod's: a launch that died of that alone is
+# launched once more, and the log says so. Any other failure, and a second crash, are scored as they are.
+unused='Found unused register callbacks'
+launch() {
+  xvfb-run -a -s "-screen 0 1920x1080x24" ./gradlew "$1" "${gradle_args[@]}" --no-daemon </dev/null 2>&1 | tee "$2"
+  return "${PIPESTATUS[0]}"
+}
+
 # Each run on its own, so one that crashes does not stop the next. A failed check fails Gradle too: the score says how many
 while read -r task; do
-  xvfb-run -a -s "-screen 0 1920x1080x24" ./gradlew "$task" "${gradle_args[@]}" --no-daemon </dev/null ||
-    echo "::warning::$task did not pass"
+  log=$(mktemp)
+  if ! launch "$task" "$log"; then
+    if grep -q "$unused" "$log"; then
+      echo "::warning::$task crashed while loading ('$unused', a check Registrate makes only in a development environment): launching it once more"
+      launch "$task" "$log" || echo "::warning::$task did not pass"
+    else
+      echo "::warning::$task did not pass"
+    fi
+  fi
+  rm -f "$log"
 done < <(field '.runs[].task')
 
 args=(--label "$label" --out "$out" --allow src/smoke/log-allowlist.txt --catalog src/smoke/compat-checks.txt)

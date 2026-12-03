@@ -37,6 +37,47 @@
     "sounds": [
       {
         "name": "create_engines:starter_whir",
+        "stream": true,
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "starter_engage": {
+    "sounds": [
+      {
+        "name": "create_engines:starter_engage",
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "starter_release": {
+    "sounds": [
+      {
+        "name": "create_engines:starter_release",
+        "attenuation_distance": 14
+      }
+    ]
+  },
+  "nitrous_spray": {
+    "sounds": [
+      {
+        "name": "create_engines:nitrous_spray",
+        "attenuation_distance": 24
+      }
+    ]
+  },
+  "nitrous_flow": {
+    "sounds": [
+      {
+        "name": "create_engines:nitrous_flow",
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "nitrous_cutoff": {
+    "sounds": [
+      {
+        "name": "create_engines:nitrous_cutoff",
         "attenuation_distance": 16
       }
     ]

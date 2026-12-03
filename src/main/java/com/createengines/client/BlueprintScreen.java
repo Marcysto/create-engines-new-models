@@ -11,6 +11,7 @@ import com.createengines.content.plate.MakerPlateBlockEntity;
 import com.createengines.engine.blueprint.Blueprint;
 import com.createengines.engine.blueprint.BlueprintCodec;
 import com.createengines.engine.blueprint.BlueprintException;
+import com.createengines.engine.blueprint.PlanView;
 import com.createengines.engine.sim.PlateFigures;
 import com.createengines.registry.CELang;
 
@@ -38,6 +39,7 @@ public class BlueprintScreen extends Screen {
 	private static final int DRAWING = 118;
 
 	private final Blueprint blueprint;
+	private final PlanView view;
 	private final boolean damaged;
 	private final List<String> lines = new ArrayList<>();
 
@@ -60,6 +62,7 @@ public class BlueprintScreen extends Screen {
 			// shown as a damaged sheet
 		}
 		blueprint = read;
+		view = read == null ? null : PlanView.of(read.parts());
 		damaged = read == null;
 		if (read != null)
 			for (Map.Entry<String, Integer> entry : counts(read).entrySet())
@@ -105,7 +108,7 @@ public class BlueprintScreen extends Screen {
 			return 0xFFE6E2D2;
 		if (path.contains("cylinder"))
 			return 0xFFE0A840;
-		if (path.startsWith("cam"))
+		if (path.startsWith("cam") || path.startsWith("compression_brake"))
 			return 0xFF72B872;
 		if (path.contains("intake") || path.contains("throttle") || path.contains("maf") || path.contains("supercharger"))
 			return 0xFF64A8E8;
@@ -154,25 +157,15 @@ public class BlueprintScreen extends Screen {
 	private void drawPlan(GuiGraphics graphics, int x0, int y0) {
 		graphics.fill(x0 - 1, y0 - 1, x0 + DRAWING + 1, y0 + DRAWING + 1, EDGE);
 		graphics.fill(x0, y0, x0 + DRAWING, y0 + DRAWING, 0xFF264A80);
-		int minX = Integer.MAX_VALUE, maxX = Integer.MIN_VALUE, minZ = Integer.MAX_VALUE, maxZ = Integer.MIN_VALUE;
-		int minY = Integer.MAX_VALUE, maxY = Integer.MIN_VALUE;
-		for (Blueprint.Part part : blueprint.parts()) {
-			minX = Math.min(minX, part.x());
-			maxX = Math.max(maxX, part.x());
-			minZ = Math.min(minZ, part.z());
-			maxZ = Math.max(maxZ, part.z());
-			minY = Math.min(minY, part.y());
-			maxY = Math.max(maxY, part.y());
-		}
-		int spanX = maxX - minX + 1;
-		int spanZ = maxZ - minZ + 1;
+		int minX = view.minX(), minZ = view.minZ(), minY = view.minY();
+		int spanX = view.spanX();
+		int spanZ = view.spanZ();
 		int cell = Math.max(1, Math.min(10, DRAWING / Math.max(spanX, spanZ)));
 		int offsetX = x0 + (DRAWING - spanX * cell) / 2;
 		int offsetY = y0 + (DRAWING - spanZ * cell) / 2;
-		List<Blueprint.Part> byHeight = new ArrayList<>(blueprint.parts());
-		byHeight.sort((a, b) -> Integer.compare(a.y(), b.y()));
-		double range = Math.max(1, maxY - minY);
-		for (Blueprint.Part part : byHeight) {
+		double range = Math.max(1, view.maxY() - minY);
+		// Worked out once when the sheet opened: only the top of each column shows, lowest column first
+		for (Blueprint.Part part : view.seen()) {
 			int px = offsetX + (part.x() - minX) * cell;
 			int py = offsetY + (part.z() - minZ) * cell;
 			int colour = shade(colourOf(part.block()), 1 - (part.y() - minY) / range);

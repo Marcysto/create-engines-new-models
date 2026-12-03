@@ -5,6 +5,7 @@ import com.createengines.content.effects.FlameMotion;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.particle.Particle;
 import net.minecraft.client.particle.ParticleProvider;
+import net.minecraft.client.particle.ParticleRenderType;
 import net.minecraft.client.particle.SpriteSet;
 import net.minecraft.core.particles.SimpleParticleType;
 import net.minecraft.util.Mth;
@@ -31,6 +32,11 @@ public class ExhaustFlameParticle extends StreakParticle {
 		lifetime = 5 + random.nextInt(5);
 		colour(0);
 		setSpriteFromAge(sprites);
+	}
+
+	@Override
+	public ParticleRenderType getRenderType() {
+		return ParticleLayer.FLAME;
 	}
 
 	@Override

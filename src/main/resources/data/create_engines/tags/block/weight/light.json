@@ -3,11 +3,13 @@
 	"values": [
 		"create_engines:intake_manifold",
 		"create_engines:exhaust_manifold",
+		"create_engines:exhaust_brake",
 		"create_engines:exhaust_outlet",
 		"create_engines:air_intake",
 		"create_engines:throttle",
 		"create_engines:maf_sensor",
 		"create_engines:governor",
+		"create_engines:variable_governor",
 		"create_engines:rain_cap"
 	]
 }

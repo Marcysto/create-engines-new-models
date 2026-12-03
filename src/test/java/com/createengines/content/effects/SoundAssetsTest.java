@@ -16,6 +16,8 @@ import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Map;
+import java.util.TreeMap;
 import java.util.Set;
 import java.util.TreeSet;
 import java.util.regex.Matcher;
@@ -76,6 +78,42 @@ class SoundAssetsTest {
 			"CESounds events and sounds.json entries differ, so one of them plays nothing");
 	}
 
+	/**
+	 * A voice that makes its own audio ({@code getStream}) is only asked for it when its event says {@code "stream": true}:
+	 * without that the game plays the recording behind the event and the synthesizer is never heard. The starter's whir
+	 * went out like that, and in game the author heard only the stand-in loop.
+	 */
+	@Test
+	void everyVoiceThatMakesItsOwnAudioHasAStreamedEvent() throws IOException {
+		Map<String, String> eventOf = new TreeMap<>();
+		Matcher registered = Pattern.compile("(\\w+)\\s*=\\s*register\\(\"([a-z0-9_]+)\"\\)").matcher(Files.readString(REGISTRY));
+		while (registered.find())
+			eventOf.put(registered.group(1), registered.group(2));
+		Set<String> synthesized = new TreeSet<>();
+		Pattern voice = Pattern.compile("super\\(CESounds\\.(\\w+)\\.get\\(\\)");
+		try (Stream<Path> files = Files.walk(Path.of("src/main/java"))) {
+			for (Path file : files.filter(path -> path.toString().endsWith(".java")).toList()) {
+				String source = Files.readString(file);
+				if (!source.contains("getStream(SoundBufferLibrary"))
+					continue;
+				Matcher made = voice.matcher(source);
+				while (made.find())
+					synthesized.add(eventOf.getOrDefault(made.group(1), made.group(1)));
+			}
+		}
+		assertTrue(synthesized.contains("engine_note") && synthesized.contains("starter_whir"),
+			"found only " + synthesized + " as streamed voices; did the classes change shape?");
+		JsonObject json = soundsJson();
+		for (String event : synthesized) {
+			assertTrue(json.has(event), event + " has no entry in sounds.json");
+			for (JsonElement sound : json.getAsJsonObject(event).getAsJsonArray("sounds")) {
+				JsonElement stream = sound.getAsJsonObject().get("stream");
+				assertTrue(stream != null && stream.getAsBoolean(),
+					event + " is made by a synthesizer but is not \"stream\": true, so the game plays its recording instead");
+			}
+		}
+	}
+
 	@Test
 	void everyEntryNamesRecordingsThatExistAndSetsAnAttenuation() throws IOException {
 		JsonObject json = soundsJson();
@@ -131,7 +169,7 @@ class SoundAssetsTest {
 	@Test
 	void loopsAreLongEnoughToLoopWithoutAFlutter() throws IOException {
 		Set<String> loops = new HashSet<>(List.of("starter_whir", "turbo_whistle", "supercharger_whine",
-			"engine_clatter", "bearing_squeal", "intake_roar"));
+			"engine_clatter", "bearing_squeal", "intake_roar", "nitrous_flow"));
 		for (String loop : loops) {
 			Vorbis info = Vorbis.read(Files.readAllBytes(SOUNDS_DIR.resolve(loop + ".ogg")));
 			assertTrue(info.seconds >= 0.4, loop + " is a loop but only " + info.seconds + " s long");
@@ -139,7 +177,7 @@ class SoundAssetsTest {
 	}
 
 	private static final Set<String> LOOPS = Set.of("starter_whir", "turbo_whistle", "supercharger_whine",
-		"engine_clatter", "bearing_squeal", "intake_roar");
+		"engine_clatter", "bearing_squeal", "intake_roar", "nitrous_flow");
 
 	/** A recording that plays once starts and ends in silence, sits on zero and leaves itself some headroom. */
 	@Test

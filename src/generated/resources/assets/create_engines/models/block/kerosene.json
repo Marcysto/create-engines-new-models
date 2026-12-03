@@ -1,5 +1,5 @@
 {
   "textures": {
-    "particle": "create_engines:block/fluid/thin_still"
+    "particle": "create_engines:block/fluid/kerosene_still"
   }
 }

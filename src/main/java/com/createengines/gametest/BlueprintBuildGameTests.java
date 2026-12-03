@@ -155,6 +155,33 @@ public class BlueprintBuildGameTests {
 	}
 
 	@GameTest(template = "empty_large")
+	public static void aBuildNeverWallsInAMobOrAnotherPlayer(GameTestHelper helper) throws BlueprintException {
+		RecordedBlueprint recorded = recordedTestEngine(helper);
+		BlockPos cell = helper.absolutePos(SITE.offset(TestEngine.CYLINDER.subtract(TestEngine.PRIMARY)));
+		net.minecraft.world.entity.animal.Cow cow = net.minecraft.world.entity.EntityType.COW.create(helper.getLevel());
+		cow.setNoAi(true);
+		cow.setPos(cell.getX() + 0.5, cell.getY(), cell.getZ() + 0.5);
+		helper.getLevel()
+			.addFreshEntity(cow);
+		Player player = helper.makeMockPlayer(net.minecraft.world.level.GameType.CREATIVE);
+		BlueprintBuilder.Result result = BlueprintBuilder.build(player, helper.getLevel(), helper.absolutePos(SITE), recorded);
+		if (result.status() != BlueprintBuilder.Status.BLOCKED || result.lines()
+			.isEmpty())
+			helper.fail("a cow where a block goes should block the build, naming the place: " + result);
+		if (blocksAt(helper, recorded) != 0)
+			helper.fail("a blocked build still placed blocks");
+		// Once it has gone the engine goes up, and an item lying on the ground is not in the way
+		cow.discard();
+		helper.getLevel()
+			.addFreshEntity(new net.minecraft.world.entity.item.ItemEntity(helper.getLevel(), cell.getX() + 0.5, cell.getY() + 0.5,
+				cell.getZ() + 0.5, new ItemStack(net.minecraft.world.item.Items.STONE)));
+		BlueprintBuilder.Result again = BlueprintBuilder.build(player, helper.getLevel(), helper.absolutePos(SITE), recorded);
+		if (again.status() != BlueprintBuilder.Status.BUILT)
+			helper.fail("with the mob gone (and only an item on the ground) it should build: " + again);
+		helper.succeed();
+	}
+
+	@GameTest(template = "empty_large")
 	public static void aProtectionModThatCancelsPlacingStopsTheBuild(GameTestHelper helper) throws BlueprintException {
 		RecordedBlueprint recorded = recordedTestEngine(helper);
 		Player player = helper.makeMockPlayer(net.minecraft.world.level.GameType.CREATIVE);
@@ -286,6 +313,16 @@ public class BlueprintBuildGameTests {
 		if (BlueprintImport.importInto(blank, "A".repeat(BlueprintImport.MAX_TEXT + 1))
 			.outcome() != BlueprintImport.Outcome.TOO_LONG)
 			helper.fail("an over-long string should be refused for its length");
+		// What the client may send: a string over the connection's byte limit would get the player disconnected, so it is held back
+		if (!BlueprintImport.fits(kept.text()) || BlueprintImport.fits("A".repeat(BlueprintImport.MAX_TEXT + 1))
+			|| BlueprintImport.fits("é".repeat(BlueprintImport.MAX_BYTES / 2 + 1)))
+			helper.fail("a string is sendable only inside both the character and the byte limit");
+		// A name dressed up as a game message is cleaned when the sheet is stored
+		BlueprintImport.Result dressed = BlueprintImport.importInto(new ItemStack(CEItems.BLUEPRINT.get()), BlueprintCodec.encode(
+			new Blueprint("§cDanger", "", List.of(new Blueprint.Part(0, 0, 0, "create_engines:crankshaft", Map.of("axis", "x"),
+				Map.of())))));
+		if (dressed.outcome() != BlueprintImport.Outcome.IMPORTED || !"cDanger".equals(dressed.name()))
+			helper.fail("the section sign should be gone from an imported name: " + dressed);
 		if (BlueprintImport.importInto(new ItemStack(net.minecraft.world.item.Items.PAPER), kept.text())
 			.outcome() != BlueprintImport.Outcome.NOT_HOLDING_ONE)
 			helper.fail("only a blueprint takes an import");

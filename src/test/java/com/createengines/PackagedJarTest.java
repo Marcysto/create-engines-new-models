@@ -223,7 +223,7 @@ class PackagedJarTest {
 				anyData |= name.startsWith("data/create_engines/recipe/");
 				anyModel |= name.startsWith("assets/create_engines/models/block/");
 				strayModelSource |= name.endsWith(".bbmodel");
-				cache |= name.contains("/.cache/");
+				cache |= name.startsWith(".cache/") || name.contains("/.cache/");
 			}
 			assertTrue(anyData, "no recipes in the jar");
 			assertTrue(anyModel, "no block models in the jar");

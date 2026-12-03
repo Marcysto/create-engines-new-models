@@ -52,7 +52,10 @@ GAMETEST_DIRS = {'runGameTestServer': 'run/gametest', 'smoke': 'run/gametest',
                  'runGameTestServerPollution': 'run/gametest-pollution', 'runGameTestServerSable': 'run/gametest-sable',
                  'runGameTestServerTfmg': 'run/gametest-tfmg', 'runGameTestServerPetrochem': 'run/gametest-petrochem',
                  'runGameTestServerEnergy': 'run/gametest-energy', 'runGameTestServerPocket': 'run/gametest-pocket',
-                 'runGameTestServerPowerGrid': 'run/gametest-powergrid'}
+                 'runGameTestServerPowerGrid': 'run/gametest-powergrid',
+                 'runGameTestServerElectroEnergetics': 'run/gametest-electroenergetics',
+                 'runGameTestServerAtmospherics': 'run/gametest-atmospherics',
+                 'runGameTestServerLowHeated': 'run/gametest-low-heated'}
 
 
 def clip(text, width=300):

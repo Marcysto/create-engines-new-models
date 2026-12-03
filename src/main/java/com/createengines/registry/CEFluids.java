@@ -36,6 +36,26 @@ public final class CEFluids {
 	private static final ResourceLocation THIN_FLOW = CreateEngines.asResource("block/fluid/thin_flow");
 	private static final ResourceLocation THICK_STILL = CreateEngines.asResource("block/fluid/thick_still");
 	private static final ResourceLocation THICK_FLOW = CreateEngines.asResource("block/fluid/thick_flow");
+	private static final ResourceLocation GASOLINE_STILL = CreateEngines.asResource("block/fluid/gasoline_still");
+	private static final ResourceLocation GASOLINE_FLOW = CreateEngines.asResource("block/fluid/gasoline_flow");
+	private static final ResourceLocation DIESEL_STILL = CreateEngines.asResource("block/fluid/diesel_still");
+	private static final ResourceLocation DIESEL_FLOW = CreateEngines.asResource("block/fluid/diesel_flow");
+	private static final ResourceLocation KEROSENE_STILL = CreateEngines.asResource("block/fluid/kerosene_still");
+	private static final ResourceLocation KEROSENE_FLOW = CreateEngines.asResource("block/fluid/kerosene_flow");
+	private static final ResourceLocation METHANOL_STILL = CreateEngines.asResource("block/fluid/methanol_still");
+	private static final ResourceLocation METHANOL_FLOW = CreateEngines.asResource("block/fluid/methanol_flow");
+	private static final ResourceLocation ETHANOL_STILL = CreateEngines.asResource("block/fluid/ethanol_still");
+	private static final ResourceLocation ETHANOL_FLOW = CreateEngines.asResource("block/fluid/ethanol_flow");
+	private static final ResourceLocation PLANT_OIL_STILL = CreateEngines.asResource("block/fluid/plant_oil_still");
+	private static final ResourceLocation PLANT_OIL_FLOW = CreateEngines.asResource("block/fluid/plant_oil_flow");
+	private static final ResourceLocation ENGINE_OIL_STILL = CreateEngines.asResource("block/fluid/engine_oil_still");
+	private static final ResourceLocation ENGINE_OIL_FLOW = CreateEngines.asResource("block/fluid/engine_oil_flow");
+	private static final ResourceLocation USED_OIL_STILL = CreateEngines.asResource("block/fluid/used_oil_still");
+	private static final ResourceLocation USED_OIL_FLOW = CreateEngines.asResource("block/fluid/used_oil_flow");
+	private static final ResourceLocation COOLANT_STILL = CreateEngines.asResource("block/fluid/coolant_still");
+	private static final ResourceLocation COOLANT_FLOW = CreateEngines.asResource("block/fluid/coolant_flow");
+	private static final ResourceLocation NITROUS_STILL = CreateEngines.asResource("block/fluid/nitrous_still");
+	private static final ResourceLocation NITROUS_FLOW = CreateEngines.asResource("block/fluid/nitrous_flow");
 
 	private static final int PLANT_OIL_COLOUR = 0xFF6E4A1A;
 	private static final int DIESEL_COLOUR = 0xFFC7A93B;
@@ -48,9 +68,11 @@ public final class CEFluids {
 	private static final int GLYCERIN_COLOUR = 0xFFE3D9A0;
 	private static final int USED_OIL_COLOUR = 0xFF7F7A74;
 	private static final int COOLANT_COLOUR = 0xFF6CE02E;
+	private static final int NITROUS_COLOUR = 0xFFDDF2FA;
+	private static final int NITRE_COLOUR = 0xFFE4E6A8;
 
 	public static final FluidEntry<BaseFlowingFluid.Flowing> PLANT_OIL =
-		REGISTRATE.fluid("plant_oil", THICK_STILL, THICK_FLOW, tinted(PLANT_OIL_COLOUR))
+		REGISTRATE.fluid("plant_oil", PLANT_OIL_STILL, PLANT_OIL_FLOW, tinted(PLANT_OIL_COLOUR))
 			.lang("Plant Oil")
 			.properties(b -> b.viscosity(1500)
 				.density(920))
@@ -68,7 +90,7 @@ public final class CEFluids {
 			.register();
 
 	public static final FluidEntry<BaseFlowingFluid.Flowing> DIESEL =
-		REGISTRATE.fluid("diesel", THIN_STILL, THIN_FLOW, tinted(DIESEL_COLOUR))
+		REGISTRATE.fluid("diesel", DIESEL_STILL, DIESEL_FLOW, tinted(DIESEL_COLOUR))
 			.lang("Diesel")
 			.properties(b -> b.viscosity(1200)
 				.density(840))
@@ -87,7 +109,7 @@ public final class CEFluids {
 
 	/** Too hard to light by compression alone: it burns only in an engine with spark plugs. */
 	public static final FluidEntry<BaseFlowingFluid.Flowing> GASOLINE =
-		REGISTRATE.fluid("gasoline", THIN_STILL, THIN_FLOW, tinted(GASOLINE_COLOUR))
+		REGISTRATE.fluid("gasoline", GASOLINE_STILL, GASOLINE_FLOW, tinted(GASOLINE_COLOUR))
 			.lang("Gasoline")
 			.properties(b -> b.viscosity(600)
 				.density(740))
@@ -106,7 +128,7 @@ public final class CEFluids {
 
 	/** Lubricates an engine's moving parts: a thick, dark oil, made from plant oil. Not a fuel. */
 	public static final FluidEntry<BaseFlowingFluid.Flowing> ENGINE_OIL =
-		REGISTRATE.fluid("engine_oil", THICK_STILL, THICK_FLOW, tinted(ENGINE_OIL_COLOUR))
+		REGISTRATE.fluid("engine_oil", ENGINE_OIL_STILL, ENGINE_OIL_FLOW, tinted(ENGINE_OIL_COLOUR))
 			.lang("Engine Oil")
 			.properties(b -> b.viscosity(2500)
 				.density(880))
@@ -144,7 +166,7 @@ public final class CEFluids {
 
 	/** The cut between diesel and gasoline: a spark fuel with more energy than diesel, that holds out against boost better than gasoline. */
 	public static final FluidEntry<BaseFlowingFluid.Flowing> KEROSENE =
-		REGISTRATE.fluid("kerosene", THIN_STILL, THIN_FLOW, tinted(KEROSENE_COLOUR))
+		REGISTRATE.fluid("kerosene", KEROSENE_STILL, KEROSENE_FLOW, tinted(KEROSENE_COLOUR))
 			.lang("Kerosene")
 			.properties(b -> b.viscosity(700)
 				.density(800))
@@ -163,7 +185,7 @@ public final class CEFluids {
 
 	/** Wood spirit: a spark fuel with little energy in the bucket that boost will hardly light early. Made from logs and water. */
 	public static final FluidEntry<BaseFlowingFluid.Flowing> METHANOL =
-		REGISTRATE.fluid("methanol", THIN_STILL, THIN_FLOW, tinted(METHANOL_COLOUR))
+		REGISTRATE.fluid("methanol", METHANOL_STILL, METHANOL_FLOW, tinted(METHANOL_COLOUR))
 			.lang("Methanol")
 			.properties(b -> b.viscosity(600)
 				.density(790))
@@ -182,7 +204,7 @@ public final class CEFluids {
 
 	/** Distilled from mash. Too hard to light by compression, so it burns only with a spark plug, and boost will not light it early. */
 	public static final FluidEntry<BaseFlowingFluid.Flowing> ETHANOL =
-		REGISTRATE.fluid("ethanol", THIN_STILL, THIN_FLOW, tinted(ETHANOL_COLOUR))
+		REGISTRATE.fluid("ethanol", ETHANOL_STILL, ETHANOL_FLOW, tinted(ETHANOL_COLOUR))
 			.lang("Ethanol")
 			.properties(b -> b.viscosity(500)
 				.density(790))
@@ -223,7 +245,7 @@ public final class CEFluids {
 	 * in, and it has to go somewhere: burned as a poor fuel, refined back into oil, coked into charcoal, or let go.
 	 */
 	public static final FluidEntry<BaseFlowingFluid.Flowing> USED_OIL =
-		REGISTRATE.fluid("used_oil", THICK_STILL, THICK_FLOW, tinted(USED_OIL_COLOUR))
+		REGISTRATE.fluid("used_oil", USED_OIL_STILL, USED_OIL_FLOW, tinted(USED_OIL_COLOUR))
 			.lang("Used Oil")
 			.properties(b -> b.viscosity(3000)
 				.density(900))
@@ -242,7 +264,7 @@ public final class CEFluids {
 
 	/** Water thickened with glycerin so it carries more heat before it boils. Cools an engine; not a fuel. */
 	public static final FluidEntry<BaseFlowingFluid.Flowing> COOLANT =
-		REGISTRATE.fluid("coolant", THIN_STILL, THIN_FLOW, tinted(COOLANT_COLOUR))
+		REGISTRATE.fluid("coolant", COOLANT_STILL, COOLANT_FLOW, tinted(COOLANT_COLOUR))
 			.lang("Engine Coolant")
 			.properties(b -> b.viscosity(1100)
 				.density(1030))
@@ -261,6 +283,53 @@ public final class CEFluids {
 			.build()
 			.register();
 
+	/**
+	 * Nitrous oxide condensed to a liquid; it boils at about -89 C, so it is drawn as a clear, pale liquid that boils: a restless
+	 * surface with small bubbles rising. It carries oxygen and nothing in it burns, so it is no fuel, lubricant or coolant and
+	 * its block is inert (no {@link FuelLiquidBlock}): spilled or stored it adds no fire.
+	 */
+	public static final FluidEntry<BaseFlowingFluid.Flowing> NITROUS_OXIDE =
+		REGISTRATE.fluid("nitrous_oxide", NITROUS_STILL, NITROUS_FLOW, tinted(NITROUS_COLOUR, true))
+			.lang("Liquid Nitrous Oxide")
+			.properties(b -> b.viscosity(400)
+				.density(1220)
+				.temperature(184))
+			.fluidProperties(p -> p.levelDecreasePerBlock(2)
+				.tickRate(8)
+				.slopeFindDistance(4)
+				.explosionResistance(100f))
+			.source(BaseFlowingFluid.Source::new)
+			.block()
+			.properties(p -> p.mapColor(MapColor.ICE))
+			.lang("Liquid Nitrous Oxide")
+			.build()
+			.bucket()
+			.lang("Liquid Nitrous Oxide Bucket")
+			.model(CEFluids::bucketModel)
+			.build()
+			.register();
+
+	/** Nitre dissolved in water: the feed of the route that makes liquid nitrous oxide. Inert, and no fuel, oil or coolant. */
+	public static final FluidEntry<BaseFlowingFluid.Flowing> NITRE_SOLUTION =
+		REGISTRATE.fluid("nitre_solution", THIN_STILL, THIN_FLOW, tinted(NITRE_COLOUR))
+			.lang("Nitre Solution")
+			.properties(b -> b.viscosity(1100)
+				.density(1100))
+			.fluidProperties(p -> p.levelDecreasePerBlock(2)
+				.tickRate(10)
+				.slopeFindDistance(4)
+				.explosionResistance(100f))
+			.source(BaseFlowingFluid.Source::new)
+			.block()
+			.properties(p -> p.mapColor(MapColor.COLOR_YELLOW))
+			.lang("Nitre Solution")
+			.build()
+			.bucket()
+			.lang("Nitre Solution Bucket")
+			.model(CEFluids::bucketModel)
+			.build()
+			.register();
+
 	/** How well water carries heat compared with a proper coolant. */
 	public static final double WATER_COOLING = 0.5;
 
@@ -268,6 +337,12 @@ public final class CEFluids {
 	}
 
 	public static void register() {
+	}
+
+	/** Whether a fluid is liquid nitrous oxide. */
+	public static boolean isNitrous(FluidStack stack) {
+		return stack != null && !stack.isEmpty() && stack.getFluid()
+			.isSame(NITROUS_OXIDE.get());
 	}
 
 	public static boolean isEngineOil(FluidStack stack) {
@@ -341,12 +416,56 @@ public final class CEFluids {
 			.fluid(context.get().content);
 	}
 
+	/** A billow of cold vapour over a block, for a dispenser's spill that nobody's client drew. */
+	private static void vapourCloud(net.minecraft.server.level.ServerLevel level, BlockPos pos) {
+		level.sendParticles(net.minecraft.core.particles.ParticleTypes.CLOUD, pos.getX() + 0.5, pos.getY() + 0.4, pos.getZ() + 0.5,
+			30, 0.4, 0.3, 0.4, 0.08);
+		level.sendParticles(net.minecraft.core.particles.ParticleTypes.POOF, pos.getX() + 0.5, pos.getY() + 0.4, pos.getZ() + 0.5,
+			10, 0.4, 0.3, 0.4, 0.05);
+	}
+
 	/** The mod's greyscale fluid textures, tinted to a fixed colour. */
 	private static FluidBuilder.FluidTypeFactory tinted(int argb) {
+		return tinted(argb, false);
+	}
+
+	/**
+	 * As {@link #tinted(int)}; a fluid that {@code boils} cannot be poured out in the open (a bucket, a dispenser): it flashes
+	 * to a vapour cloud, as water does in the Nether, only bigger.
+	 */
+	private static FluidBuilder.FluidTypeFactory tinted(int argb, boolean boils) {
 		// A fluid type has no sounds of its own, and a bucket poured into a tank or scooped from one is silent without them
 		return (properties, still, flow) -> new FluidType(properties
 			.sound(SoundActions.BUCKET_FILL, SoundEvents.BUCKET_FILL)
 			.sound(SoundActions.BUCKET_EMPTY, SoundEvents.BUCKET_EMPTY)) {
+			@Override
+			public boolean isVaporizedOnPlacement(net.minecraft.world.level.Level level, BlockPos pos, FluidStack stack) {
+				return boils || super.isVaporizedOnPlacement(level, pos, stack);
+			}
+
+			@Override
+			public void onVaporize(net.minecraft.world.entity.player.Player player, net.minecraft.world.level.Level level,
+				BlockPos pos, FluidStack stack) {
+				if (!boils) {
+					super.onVaporize(player, level, pos, stack);
+					return;
+				}
+				level.playSound(player, pos, SoundEvents.FIRE_EXTINGUISH, net.minecraft.sounds.SoundSource.BLOCKS, 0.8f,
+					1.6f + (level.random.nextFloat() - level.random.nextFloat()) * 0.4f);
+				if (level instanceof net.minecraft.server.level.ServerLevel server) {
+					// The player's own client draws it for them; everyone else (and a dispenser) gets it from the server
+					if (player == null)
+						vapourCloud(server, pos);
+				} else {
+					for (int i = 0; i < 30; i++)
+						level.addAlwaysVisibleParticle(i % 3 == 0 ? net.minecraft.core.particles.ParticleTypes.POOF
+							: net.minecraft.core.particles.ParticleTypes.CLOUD, pos.getX() + level.random.nextDouble(),
+							pos.getY() + level.random.nextDouble() * 0.6, pos.getZ() + level.random.nextDouble(),
+							(level.random.nextDouble() - 0.5) * 0.12, 0.05 + level.random.nextDouble() * 0.1,
+							(level.random.nextDouble() - 0.5) * 0.12);
+				}
+			}
+
 			@Override
 			public void initializeClient(Consumer<IClientFluidTypeExtensions> consumer) {
 				consumer.accept(new IClientFluidTypeExtensions() {

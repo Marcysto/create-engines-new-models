@@ -20,6 +20,8 @@ balance:failureChance	1.0
 balance:gasketWear	1.0
 balance:intercooling	1.0
 balance:knockWear	1.0
+balance:nitrousGain	1.0
+balance:nitrousUse	1.0
 balance:oilAgeRate	1.0
 balance:oilDilutionRate	1.0
 balance:oilUse	1.0

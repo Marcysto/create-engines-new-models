@@ -248,6 +248,8 @@ public final class SmokeAudit {
 	/** Where each engine of the fleet stands, relative to the first. */
 	private static final List<BlockPos> FLEET = List.of(BlockPos.ZERO, new BlockPos(12, 0, 0), new BlockPos(24, 0, 0),
 		new BlockPos(36, 0, 0), new BlockPos(48, 0, 0), new BlockPos(60, 0, 0));
+	/** Where the supercharged engine's Nitrous Vaporiser stands, once the fleet is built. */
+	private static BlockPos vaporiser = BlockPos.ZERO;
 	private static final String[] FLEET_NAMES = {"diesel", "rich diesel", "flooded", "dry", "turbo diesel", "supercharged spark"};
 
 	private static int[] soundCounts() {
@@ -359,6 +361,11 @@ public final class SmokeAudit {
 
 	private static boolean fleet(int t) {
 		phaseName = "fleet";
+		// A Curios check holds the timeline until the change it judges has had time to arrive
+		if ((t == 810 || t == 818) && !IntegrationAudit.curiosSent(FRAMES.count())) {
+			phaseStart++;
+			return false;
+		}
 		var minecraft = Minecraft.getInstance();
 		auditTick = t;
 		if (t > 0)
@@ -388,12 +395,14 @@ public final class SmokeAudit {
 				BlockPos blown = origin.offset(FLEET.get(5));
 				TestEngine.buildSpark(level, blown, true);
 				VisualSmokeTest.addBlower(level, blown);
+				vaporiser = NitrousRig.add(level, blown);
 				buildRefinery(level);
 			});
 			measuring = true;
 		}
 		if (t == 40)
 			VisualSmokeTest.server(server -> feedRefinery(server.overworld()));
+		NitrousRig.schedule(t, vaporiser);
 		// The whistle only starts for a player within earshot (48 blocks), and the turbo engine is further than that from the camera's
 		// home: stand beside it while the wheel is up to speed, before the boost is dumped, or the whistle is never heard
 		if (t == 250)
@@ -491,7 +500,7 @@ public final class SmokeAudit {
 			HeadphonesAudit.checkRemoved(REPORT);
 		// Curios row only: the headphones in a Curios head slot, in steps a few ticks apart so the client sees each change
 		if (t == 801)
-			IntegrationAudit.curios(REPORT, 0);
+			IntegrationAudit.curios(REPORT, 0, FRAMES.count());
 		if (net.neoforged.fml.ModList.get()
 			.isLoaded("curios")) {
 			if (t == 802)
@@ -500,13 +509,13 @@ public final class SmokeAudit {
 				HeadphonesAudit.shoot("headphones_curios");
 		}
 		if (t == 810)
-			IntegrationAudit.curios(REPORT, 1);
+			IntegrationAudit.curios(REPORT, 1, FRAMES.count());
 		if (t == 812) {
-			IntegrationAudit.curios(REPORT, 2);
+			IntegrationAudit.curios(REPORT, 2, FRAMES.count());
 			HeadphonesAudit.frontView(false);
 		}
 		if (t == 818)
-			IntegrationAudit.curios(REPORT, 3);
+			IntegrationAudit.curios(REPORT, 3, FRAMES.count());
 		if (t == 800) {
 			checkEngines("before walking away");
 			// KubeJS and CC: Tweaked rows only: the other mod found this mod's plugin or peripheral and they work together

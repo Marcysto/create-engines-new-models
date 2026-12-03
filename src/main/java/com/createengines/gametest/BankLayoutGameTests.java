@@ -65,8 +65,9 @@ public class BankLayoutGameTests {
 		// The old layouts are as they were
 		helper.assertTrue(BankBuilderItem.faces(Layout.INLINE, Axis.X, Direction.UP)
 			.equals(List.of(Direction.UP)), "Inline");
-		helper.assertTrue(BankBuilderItem.faces(Layout.VEE, Axis.X, Direction.UP)
-			.equals(List.of(Direction.UP, Direction.UP.getClockWise(Axis.X))), "Vee");
+		helper.assertTrue(BankBuilderItem.seats(Layout.VEE, Axis.X, Direction.UP)
+			.equals(List.of(new BankBuilderItem.Seat(Direction.UP, Direction.UP.getClockWise(Axis.X)),
+				new BankBuilderItem.Seat(Direction.UP, Direction.UP.getCounterClockWise(Axis.X)))), "Vee");
 		helper.assertTrue(BankBuilderItem.faces(Layout.FLAT, Axis.X, Direction.UP)
 			.equals(List.of(Direction.UP, Direction.DOWN)), "Flat");
 		helper.succeed();
@@ -99,11 +100,10 @@ public class BankLayoutGameTests {
 				}
 			}
 		}
-		// The vee and flat lines have not moved
+		// A vee's line is between its banks; the flat lines have not moved
 		Direction beside = Direction.UP.getClockWise(Axis.X);
 		helper.assertTrue(BankBuilderItem.camOffsets(Layout.VEE, Axis.X, Direction.UP)
-			.equals(List.of(BlockPos.ZERO.above()
-				.relative(beside))), "Vee line");
+			.equals(List.of(BlockPos.ZERO.above())), "Vee line");
 		helper.assertTrue(BankBuilderItem.camOffsets(Layout.FLAT, Axis.X, Direction.UP)
 			.equals(List.of(BlockPos.ZERO.above()
 				.relative(beside), BlockPos.ZERO.below()

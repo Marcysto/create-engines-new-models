@@ -67,11 +67,20 @@ public final class FuelScenes {
 			.showText(150)
 			.attachKeyFrame()
 			.colored(PonderPalette.GREEN)
-			.text("Plant oil needs no refining and shrugs off the cold, but it carries little (30) and has the dirtiest exhaust. Diesel (36) is the dependable one. Biodiesel (33) gives up a little energy for half the soot and no sulfur.")
+			.text("The figure is the energy in each mB. Plant oil needs no refining and shrugs off the cold, but carries little (30) and has the dirtiest exhaust. Diesel (36) is the dependable one.")
 			.pointAt(util.vector()
 				.centerOf(2, 3, 3))
 			.placeNearTarget();
 		scene.idle(160);
+
+		scene.overlay()
+			.showText(110)
+			.colored(PonderPalette.GREEN)
+			.text("Biodiesel (33), from other mods such as Diesel Generators, gives up a little energy for half the soot and no sulfur. Diesel and plant oil light by compression, with no plug.")
+			.pointAt(util.vector()
+				.centerOf(2, 3, 3))
+			.placeNearTarget();
+		scene.idle(120);
 
 		scene.overlay()
 			.showText(150)
@@ -87,7 +96,7 @@ public final class FuelScenes {
 			.showText(140)
 			.attachKeyFrame()
 			.colored(PonderPalette.RED)
-			.text("Spilled fuel is not safe the same way. Gasoline and methanol catch at once and burn off in a quick wave. Diesel, biodiesel, kerosene and plant oil are slow to catch and slow to spread. Fuel in an engine's tank never burns this way.")
+			.text("Spilled fuel is not safe the same way. Gasoline and methanol catch at once and burn off in a quick wave, ethanol a little slower. Diesel, kerosene and plant oil are slow to catch and slow to spread. Fuel in an engine's tank never burns this way.")
 			.pointAt(util.vector()
 				.topOf(2, 3, 5))
 			.placeNearTarget();

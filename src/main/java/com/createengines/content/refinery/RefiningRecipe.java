@@ -46,7 +46,8 @@ import net.neoforged.neoforge.fluids.crafting.SizedFluidIngredient;
  * column runs. {@code feed} may name a fluid tag instead of a fluid. {@code heat} is {@code none}, {@code heated} or
  * {@code superheated}, and is optional (it defaults to {@code heated}), like {@code speed} (how fast this route runs
  * against the column's top rate, default 1). {@code catalyst} is optional: one item of it is used up for every
- * {@code feed_per_item} mB of feed.
+ * {@code feed_per_item} mB of feed. {@code compression} is optional too (default {@code false}): a route that makes its product by
+ * compressing a gas needs a Compression Condenser, turning on a shaft, set against the column.
  * <p>
  * The format joins the 1.x promise on the day it ships, so a field may be added but never changed or removed.
  */
@@ -80,7 +81,7 @@ public final class RefiningRecipe implements Recipe<RefiningRecipe.NoInput> {
 	private static final Codec<Heat> HEAT_CODEC = Codec.STRING.comapFlatMap(
 		name -> {
 			Heat heat = Heat.fromName(name);
-			return heat == null ? DataResult.error(() -> "Unknown heat '" + name + "', expected none, heated or superheated")
+			return heat == null || heat == Heat.LOW ? DataResult.error(() -> "Unknown heat '" + name + "', expected none, heated or superheated")
 				: DataResult.success(heat);
 		}, Heat::serializedName);
 	private static final StreamCodec<RegistryFriendlyByteBuf, Heat> HEAT_STREAM_CODEC =
@@ -92,8 +93,15 @@ public final class RefiningRecipe implements Recipe<RefiningRecipe.NoInput> {
 	private final double speed;
 	@Nullable
 	private final Catalyst catalyst;
+	private final boolean compression;
 
 	public RefiningRecipe(SizedFluidIngredient feed, FluidStack product, Heat heat, double speed, Optional<Catalyst> catalyst) {
+		this(feed, product, heat, speed, catalyst, false);
+	}
+
+	public RefiningRecipe(SizedFluidIngredient feed, FluidStack product, Heat heat, double speed, Optional<Catalyst> catalyst,
+						  boolean compression) {
+		this.compression = compression;
 		this.feed = feed;
 		this.product = product;
 		this.heat = heat;
@@ -120,6 +128,11 @@ public final class RefiningRecipe implements Recipe<RefiningRecipe.NoInput> {
 	@Nullable
 	public Catalyst catalyst() {
 		return catalyst;
+	}
+
+	/** Whether the route makes its product by compressing a gas, so it needs a running Compression Condenser against the column. */
+	public boolean compression() {
+		return compression;
 	}
 
 	/** The numbers the simulation runs on. */
@@ -219,7 +232,8 @@ public final class RefiningRecipe implements Recipe<RefiningRecipe.NoInput> {
 				FluidStack.CODEC.fieldOf("product").forGetter(RefiningRecipe::product),
 				HEAT_CODEC.optionalFieldOf("heat", Heat.HEATED).forGetter(RefiningRecipe::heat),
 				Codec.doubleRange(0.01, 100).optionalFieldOf("speed", 1.0).forGetter(RefiningRecipe::speed),
-				Catalyst.CODEC.optionalFieldOf("catalyst").forGetter(r -> Optional.ofNullable(r.catalyst)))
+				Catalyst.CODEC.optionalFieldOf("catalyst").forGetter(r -> Optional.ofNullable(r.catalyst)),
+				Codec.BOOL.optionalFieldOf("compression", false).forGetter(RefiningRecipe::compression))
 			.apply(i, RefiningRecipe::new));
 		private static final StreamCodec<RegistryFriendlyByteBuf, RefiningRecipe> STREAM_CODEC = StreamCodec.composite(
 			SizedFluidIngredient.STREAM_CODEC, RefiningRecipe::feed,
@@ -227,6 +241,7 @@ public final class RefiningRecipe implements Recipe<RefiningRecipe.NoInput> {
 			HEAT_STREAM_CODEC, RefiningRecipe::heat,
 			ByteBufCodecs.DOUBLE, RefiningRecipe::speed,
 			ByteBufCodecs.optional(Catalyst.STREAM_CODEC), r -> Optional.ofNullable(r.catalyst),
+			ByteBufCodecs.BOOL, RefiningRecipe::compression,
 			RefiningRecipe::new);
 
 		@Override

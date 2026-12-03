@@ -1,12 +1,14 @@
 package com.createengines.engine;
 
 import java.util.LinkedHashMap;
+import java.util.List;
 import java.util.Map;
 
 import com.createengines.content.airflow.HeatExchangerBlockEntity;
 import com.createengines.content.airflow.MafSensorBlockEntity;
 import com.createengines.content.airflow.PortKind;
 import com.createengines.content.airflow.ThrottleBlockEntity;
+import com.createengines.content.camshaft.CompressionBrakeBlock;
 import com.createengines.content.head.CylinderHeadBlockEntity;
 import com.createengines.content.governor.GovernorBlockEntity;
 import com.createengines.content.head.GalleryMember;
@@ -68,6 +70,20 @@ final class EngineInputs {
 	boolean mafReading;
 	boolean governing;
 	boolean commanded;
+	/** Whether a throttle, a fuel rack or a governed speed was asked to move since {@link #takeThrottleMoved} last asked. */
+	private boolean throttleMoved;
+	private double governedTarget = Double.MAX_VALUE;
+
+	/** Counts a signal that has moved towards the shaft being told of its speed sooner. */
+	void moved(boolean changed) {
+		throttleMoved |= changed;
+	}
+
+	boolean takeThrottleMoved() {
+		boolean moved = throttleMoved;
+		throttleMoved = false;
+		return moved;
+	}
 	/** Heat level of the hottest exhaust heat exchanger on the engine, {@code HeatRecovery.NONE} to {@code SEETHE}. */
 	int exchangerLevel;
 
@@ -84,7 +100,9 @@ final class EngineInputs {
 				.throttles())
 				if (LoadedBlocks.blockEntity(level, pos) instanceof ThrottleBlockEntity throttle)
 					narrowest = Math.min(narrowest, throttle.opening());
-			engine.portOpening[port] = narrowest == Double.POSITIVE_INFINITY ? 1 : narrowest;
+			double opening = narrowest == Double.POSITIVE_INFINITY ? 1 : narrowest;
+			throttleMoved |= opening != engine.portOpening[port];
+			engine.portOpening[port] = opening;
 		}
 		for (int i = 0; i < engine.models.size(); i++) {
 			CylinderModel model = engine.models.get(i);
@@ -159,21 +177,46 @@ final class EngineInputs {
 	static final java.util.function.Predicate<net.minecraft.world.level.block.state.BlockState> SENSOR_OUTPUT =
 		state -> state.getBlock() instanceof com.createengines.content.airflow.SensorBlock<?>;
 
-	/** Whether redstone has shut the fuel rack of this cylinder's camshaft line all the way. A rotor housing has no cam. */
+	/**
+	 * Whether redstone has shut the fuel rack of this cylinder's camshaft line all the way. A rotor housing has no cam: its
+	 * fuel is cut by an exhaust brake in its line.
+	 */
 	boolean fuelCut(Cylinder cylinder) {
+		if (engine.brakes.cuts(cylinder))
+			return true;
 		int line = cylinder.camLine();
 		return line >= 0 && line < engine.racks.length && engine.racks[line] <= 0;
 	}
 
-	void readFuelRacks(Level level) {
+	/**
+	 * The redstone on each camshaft line, onto its cylinders' racks. Read every tick, and so by index: no iterators to make.
+	 * A signal at a compression brake is the brake's own, and moves no rack.
+	 */
+	void readRackSignals(Level level) {
 		for (int i = 0; i < engine.racks.length; i++) {
 			int signal = 0;
-			for (BlockPos pos : engine.layout.camLines()
+			int brake = 0;
+			boolean braked = false;
+			List<BlockPos> segments = engine.layout.camLines()
 				.get(i)
-				.segments())
+				.segments();
+			for (int s = 0; s < segments.size(); s++) {
+				BlockPos segment = segments.get(s);
 				// A sensor's own reading is not a command: a MAF sensor beside the cam would otherwise close the rack it is trimming
-				signal = Math.max(signal, Signals.bestNeighbourIgnoring(level, pos, SENSOR_OUTPUT));
-			engine.racks[i] = 1 - signal / 15d;
+				int read = Signals.bestNeighbourIgnoring(level, segment, SENSOR_OUTPUT);
+				if (level.getBlockState(segment)
+					.getBlock() instanceof CompressionBrakeBlock) {
+					braked = true;
+					brake = Math.max(brake, read);
+				} else
+					signal = Math.max(signal, read);
+			}
+			throttleMoved |= brake != engine.brakes.lineSignal[i];
+			engine.brakes.lineSignal[i] = brake;
+			engine.brakes.lineBraked[i] = braked;
+			double rack = 1 - signal / 15d;
+			throttleMoved |= rack != engine.racks[i];
+			engine.racks[i] = rack;
 		}
 		for (int i = 0; i < engine.models.size(); i++) {
 			CylinderModel model = engine.models.get(i);
@@ -182,6 +225,14 @@ final class EngineInputs {
 				.camLine();
 			if (model != null && line >= 0)
 				model.rack = engine.racks[line];
+		}
+	}
+
+	/** The racks, and with them what changes only when a player sets it: each injector's metering and MAF target. */
+	void readFuelRacks(Level level) {
+		readRackSignals(level);
+		for (int i = 0; i < engine.models.size(); i++) {
+			CylinderModel model = engine.models.get(i);
 			BlockPos head = engine.layout.cylinders()
 				.get(i)
 				.head();
@@ -304,10 +355,14 @@ final class EngineInputs {
 		for (BlockPos pos : engine.layout.governors())
 			if (LoadedBlocks.blockEntity(level, pos) instanceof GovernorBlockEntity be) {
 				target = Math.min(target, be.governedSpeed());
-				setting = Math.min(setting, be.target());
+				setting = Math.min(setting, be.speedWithoutRedstone());
 				saved = Math.max(saved, be.savedPosition());
 			}
 		boolean fitted = target < Double.MAX_VALUE;
+		if (fitted) {
+			throttleMoved |= governedTarget != Double.MAX_VALUE && target != governedTarget;
+			governedTarget = target;
+		}
 		double position = 1;
 		// A governor is set and read in shaft speed
 		double shaftRpm = engine.sim.rpm() * EngineController.speedScale();

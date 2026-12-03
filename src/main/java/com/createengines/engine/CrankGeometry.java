@@ -65,6 +65,14 @@ public final class CrankGeometry {
 		return signedAngle(axis, restDirection(axis), boreVector) - throwAngle;
 	}
 
+	/**
+	 * As above for a cylinder that stands diagonal to its throw, where {@code bank} points from the crank to the
+	 * cylinder. Rounded to a hundredth of a degree, so that 45 degrees is exactly that and the timing steps meet it.
+	 */
+	public static double topDeadCentreAngle(Axis axis, double throwAngle, Vector3f bank) {
+		return Math.round(signedAngle(axis, restDirection(axis), bank) * 100) / 100d - throwAngle;
+	}
+
 	/** Create's own shaft angle convention: degrees turned at a given render time. */
 	public static float renderAngle(float renderTime, float speed) {
 		return (renderTime * speed * 3f / 10) % 360;

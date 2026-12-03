@@ -25,6 +25,9 @@ import com.createengines.content.cylinder.CylinderVisual;
 import com.createengines.content.head.CylinderHeadBlockEntity;
 import com.createengines.content.head.CylinderHeadVisual;
 import com.createengines.content.governor.GovernorBlockEntity;
+import com.createengines.content.governor.VariableGovernorBlockEntity;
+import com.createengines.content.camshaft.CompressionBrakeBlockEntity;
+import com.createengines.content.exhaust.ExhaustBrakeBlockEntity;
 import com.createengines.content.rotor.RotorHousingBlockEntity;
 import com.createengines.content.rotor.RotorHousingVisual;
 import com.createengines.content.starter.StarterBlockEntity;
@@ -32,6 +35,7 @@ import com.createengines.content.starter.StarterRenderer;
 import com.createengines.content.starter.StarterVisual;
 import com.createengines.content.refinery.ColumnPortBlockEntity;
 import com.createengines.content.radiator.RadiatorBlockEntity;
+import com.createengines.content.vaporiser.NitrousVaporiserBlockEntity;
 import com.createengines.content.sump.SumpBlockEntity;
 import com.createengines.content.supercharger.SuperchargerBlockEntity;
 import com.createengines.content.supercharger.SuperchargerVisual;
@@ -80,6 +84,18 @@ public final class CEBlockEntities {
 		.renderer(() -> EnginePartRenderers.Camshaft::new)
 		.register();
 
+	public static final BlockEntityEntry<CompressionBrakeBlockEntity> COMPRESSION_BRAKE = REGISTRATE
+		.blockEntity("compression_brake", CompressionBrakeBlockEntity::new)
+		.visual(() -> CamshaftVisual::new, false)
+		.validBlocks(CEControlBlocks.COMPRESSION_BRAKE)
+		.renderer(() -> EnginePartRenderers.Camshaft::new)
+		.register();
+
+	public static final BlockEntityEntry<ExhaustBrakeBlockEntity> EXHAUST_BRAKE = REGISTRATE
+		.blockEntity("exhaust_brake", ExhaustBrakeBlockEntity::new)
+		.validBlocks(CEControlBlocks.EXHAUST_BRAKE)
+		.register();
+
 	public static final BlockEntityEntry<CylinderBlockEntity> CYLINDER = REGISTRATE
 		.blockEntity("cylinder", CylinderBlockEntity::new)
 		.visual(() -> CylinderVisual::new)
@@ -112,6 +128,11 @@ public final class CEBlockEntities {
 	public static final BlockEntityEntry<GovernorBlockEntity> GOVERNOR = REGISTRATE
 		.blockEntity("governor", GovernorBlockEntity::new)
 		.validBlocks(CEBlocks.GOVERNOR)
+		.register();
+
+	public static final BlockEntityEntry<VariableGovernorBlockEntity> VARIABLE_GOVERNOR = REGISTRATE
+		.blockEntity("variable_governor", VariableGovernorBlockEntity::new)
+		.validBlocks(CEControlBlocks.VARIABLE_GOVERNOR)
 		.register();
 
 	public static final BlockEntityEntry<StarterBlockEntity> STARTER = REGISTRATE
@@ -170,6 +191,18 @@ public final class CEBlockEntities {
 	public static final BlockEntityEntry<SumpBlockEntity> SUMP = REGISTRATE
 		.blockEntity("sump", SumpBlockEntity::new)
 		.validBlocks(CEBlocks.SUMP)
+		.register();
+
+	public static final BlockEntityEntry<NitrousVaporiserBlockEntity> NITROUS_VAPORISER = REGISTRATE
+		.blockEntity("nitrous_vaporiser", NitrousVaporiserBlockEntity::new)
+		.validBlocks(CENitrousBlocks.NITROUS_VAPORISER)
+		.register();
+
+	public static final BlockEntityEntry<com.createengines.content.condenser.CompressionCondenserBlockEntity> COMPRESSION_CONDENSER = REGISTRATE
+		.blockEntity("compression_condenser", com.createengines.content.condenser.CompressionCondenserBlockEntity::new)
+		.visual(() -> ShaftVisual::new, false)
+		.validBlocks(CENitrousBlocks.COMPRESSION_CONDENSER)
+		.renderer(() -> ShaftRenderer::new)
 		.register();
 
 	public static final BlockEntityEntry<RadiatorBlockEntity> RADIATOR = REGISTRATE
@@ -270,6 +303,7 @@ public final class CEBlockEntities {
 			(be, side) -> be.fluidCapability());
 		event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, SUMP.get(), (be, side) -> be.fluidCapability());
 		event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, RADIATOR.get(), (be, side) -> be.fluidCapability());
+		event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, NITROUS_VAPORISER.get(), (be, side) -> be.fluidCapability(side));
 		event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, COLUMN_PORT.get(), (be, side) -> be.fluidCapability());
 		event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, COLUMN_PORT.get(), (be, side) -> be.itemCapability());
 		event.registerItem(Capabilities.FluidHandler.ITEM, (stack, context) -> JerryCanItem.handler(stack),

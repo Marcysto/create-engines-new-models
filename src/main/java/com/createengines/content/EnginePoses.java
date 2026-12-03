@@ -12,6 +12,7 @@ import com.createengines.content.crankshaft.CrankThrowBlock;
 import com.createengines.content.crankshaft.CrankshaftBlockEntity;
 import com.createengines.content.cylinder.CylinderBlock;
 import com.createengines.content.cylinder.CylinderBlockEntity;
+import com.createengines.content.cylinder.CylinderSeat;
 import com.createengines.content.head.CylinderHeadBlock;
 import com.createengines.content.head.CylinderHeadBlockEntity;
 import com.createengines.content.rotor.RotorHousingBlockEntity;
@@ -215,14 +216,32 @@ public final class EnginePoses {
 		} else
 			pin = new Vector3f(bore).mul(CrankGeometry.THROW_RADIUS);
 
-		float along = pin.dot(bore);
-		Vector3f across = new Vector3f(pin).sub(new Vector3f(bore).mul(along));
-		float rodLength = CrankGeometry.ROD_LENGTH;
-		float wristDistance = along + (float) Math.sqrt(rodLength * rodLength - across.lengthSquared());
-
-		Vector3f throwCentre = new Vector3f(0.5f).sub(bore);
+		// From the crank's block to this one, in blocks: the bore for a straight cylinder, diagonal for an offset one
+		Vector3f reach = new Vector3f(bore);
+		boolean offset = crank != null && CylinderSeat.offset(crank.getBlockPos(), cylinder.getBlockPos(), state.getValue(CylinderBlock.FACING));
+		if (offset) {
+			BlockPos away = cylinder.getBlockPos()
+				.subtract(crank.getBlockPos());
+			reach.set(away.getX(), away.getY(), away.getZ());
+		}
+		Vector3f throwCentre = new Vector3f(0.5f).sub(reach);
 		Vector3f pinPos = new Vector3f(throwCentre).add(pin);
-		Vector3f wrist = new Vector3f(throwCentre).add(new Vector3f(bore).mul(wristDistance));
+		float rodLength = CrankGeometry.ROD_LENGTH;
+		Vector3f wrist;
+		if (offset) {
+			// The piston moves in its upright bore as a straight cylinder's does, timed by how far the pin is round
+			// from the diagonal, which is where the simulation has top dead centre
+			Vector3f bank = new Vector3f(reach).normalize();
+			float along = pin.dot(bank);
+			float across = pin.lengthSquared() - along * along;
+			float travel = along + (float) Math.sqrt(rodLength * rodLength - across);
+			wrist = new Vector3f(0.5f).add(new Vector3f(bore).mul(travel - 1));
+		} else {
+			float along = pin.dot(bore);
+			Vector3f across = new Vector3f(pin).sub(new Vector3f(bore).mul(along));
+			float wristDistance = along + (float) Math.sqrt(rodLength * rodLength - across.lengthSquared());
+			wrist = new Vector3f(throwCentre).add(new Vector3f(bore).mul(wristDistance));
+		}
 		Vector3f rodDirection = new Vector3f(wrist).sub(pinPos)
 			.normalize();
 
@@ -230,8 +249,11 @@ public final class EnginePoses {
 			.rotate(new Quaternionf().rotationTo(UP, bore))
 			.translate(-0.5f, 0, -0.5f);
 		Matrix4f rod = new Matrix4f().translate(pinPos)
-			.rotate(new Quaternionf().rotationTo(UP, rodDirection))
-			.translate(-0.5f, 0, -0.5f);
+			.rotate(new Quaternionf().rotationTo(UP, rodDirection));
+		// An offset cylinder's rod reaches further than the rod model, which is drawn out to meet the piston
+		if (offset)
+			rod.scale(1, wrist.distance(pinPos) / rodLength, 1);
+		rod.translate(-0.5f, 0, -0.5f);
 		// A rough engine's pistons slap about across the bore, by how rough its rating says it is
 		if (connected && crank.engineSummary() != null && com.createengines.config.CEClientConfig.engineShake()) {
 			float[] stray = EngineRock.stray(crank.engineSummary()

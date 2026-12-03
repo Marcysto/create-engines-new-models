@@ -28,6 +28,8 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
       - name: Tests of the Python tools
         run: python3 -B -m unittest discover -s tools -p "test_*.py"
+      - name: Translations (the committed files, offline; never calls a translator)
+        run: python3 -B tools/translate.py --check
       - name: Unit tests and the coverage ratchet
         run: ./gradlew check
       - name: Keep the coverage report

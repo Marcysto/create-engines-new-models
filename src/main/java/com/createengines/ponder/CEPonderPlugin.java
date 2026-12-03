@@ -32,7 +32,7 @@ public class CEPonderPlugin implements PonderPlugin {
 		scenes.forComponents(CEItems.FUEL_INJECTOR)
 			.addStoryBoard("mixture", AirFuelScenes::mixture);
 		scenes.forComponents(CEBlocks.CYLINDER, CEBlocks.CYLINDER_HEAD, CEItems.PISTON, CEItems.CONNECTING_ROD,
-				CEItems.FUEL_INJECTOR)
+				CEItems.LIGHT_CONNECTING_ROD, CEItems.HEAVY_CONNECTING_ROD, CEItems.FUEL_INJECTOR)
 			.addStoryBoard("cylinder", CrankScenes::cylinder);
 		scenes.forComponents(CEBlocks.CAMSHAFT, CEBlocks.CAM_LOBE)
 			.addStoryBoard("camshaft", CrankScenes::camshaft);
@@ -51,6 +51,16 @@ public class CEPonderPlugin implements PonderPlugin {
 			.addStoryBoard("maf_sensor", AirFuelScenes::mafSensor);
 		scenes.forComponents(CEBlocks.GOVERNOR)
 			.addStoryBoard("governor", DrivelineScenes::governor);
+		scenes.forComponents(com.createengines.registry.CEControlBlocks.VARIABLE_GOVERNOR)
+			.addStoryBoard("governor", ControlScenes::variableGovernor);
+		scenes.forComponents(com.createengines.registry.CEControlBlocks.COMPRESSION_BRAKE)
+			.addStoryBoard("governor", ControlScenes::compressionBrake);
+		helper.forComponents(com.createengines.CreateEngines.asResource("brake_rocker"))
+			.addStoryBoard("governor", ControlScenes::compressionBrake);
+		scenes.forComponents(com.createengines.registry.CEControlBlocks.EXHAUST_BRAKE)
+			.addStoryBoard("rotor", ControlScenes::exhaustBrake);
+		helper.forComponents(com.createengines.CreateEngines.asResource("butterfly_valve"))
+			.addStoryBoard("rotor", ControlScenes::exhaustBrake);
 		scenes.forComponents(CEItems.TIMING_TOOL)
 			.addStoryBoard("timing_tool", ToolScenes::timingTool);
 		scenes.forComponents(CEBlocks.PRECISION_CYLINDER, CEBlocks.PRECISION_CYLINDER_HEAD, CEItems.FORGED_PISTON,
@@ -58,7 +68,7 @@ public class CEPonderPlugin implements PonderPlugin {
 			.addStoryBoard("precision_parts", ToolScenes::precisionParts);
 		scenes.forComponents(CEItems.HIGH_COMPRESSION_PISTON, CEItems.LOW_COMPRESSION_PISTON, CEItems.PISTON_RING,
 				CEItems.HIGH_COMPRESSION_ROTOR, CEItems.LOW_COMPRESSION_ROTOR, CEItems.LIGHTWEIGHT_ROTOR, CEItems.PRECISION_ROTOR,
-				CEItems.FORGED_PISTON, CEItems.ROTOR)
+				CEItems.FORGED_PISTON, CEItems.ROTOR, CEItems.PISTON)
 			.addStoryBoard("precision_parts", PistonScenes::compressionAndRings);
 		scenes.forComponents(CEBlocks.CYLINDER_HEAD)
 			.addStoryBoard("mixture", AirFuelScenes::mixture);
@@ -86,14 +96,29 @@ public class CEPonderPlugin implements PonderPlugin {
 			.addStoryBoard("supercharger", InductionScenes::supercharger);
 		scenes.forComponents(CEBlocks.TURBOCHARGER)
 			.addStoryBoard("supercharger", InductionScenes::supercharger);
+		scenes.forComponents(com.createengines.registry.CENitrousBlocks.NITROUS_VAPORISER)
+			.addStoryBoard("airflow", NitrousScenes::vaporiser)
+			.addStoryBoard("refinery", NitrousScenes::chain);
+		scenes.forComponents(com.createengines.registry.CENitrousBlocks.COMPRESSION_CONDENSER, CEItems.NITRE, CEItems.COMPOST_CAKE)
+			.addStoryBoard("refinery", NitrousScenes::chain)
+			.addStoryBoard("airflow", NitrousScenes::vaporiser);
+		for (String fluid : new String[] {"nitrous_oxide", "nitre_solution"})
+			helper.forComponents(CreateEngines.asResource(fluid + "_bucket"))
+				.addStoryBoard("refinery", NitrousScenes::chain)
+				.addStoryBoard("airflow", NitrousScenes::vaporiser);
 		scenes.forComponents(CEBlocks.TRANSMISSION)
 			.addStoryBoard("transmission", DrivelineScenes::transmission);
-		scenes.forComponents(CEBlocks.ROTOR_HOUSING, CEItems.ROTOR)
+		scenes.forComponents(CEBlocks.ROTOR_HOUSING, CEItems.ROTOR, CEItems.APEX_SEALS)
 			.addStoryBoard("rotor", DrivelineScenes::rotor);
 		scenes.forComponents(CEBlocks.RADIATOR)
 			.addStoryBoard("radiator", InductionScenes::radiator);
+		helper.forComponents(CreateEngines.asResource("coolant_bucket"))
+			.addStoryBoard("radiator", InductionScenes::radiator);
 		scenes.forComponents(CEBlocks.SUMP, CEItems.OIL_FILTER)
 			.addStoryBoard("sump", StartingOilScenes::sump);
+		// The Radiator page is also the page on engine temperature, so the sump that takes coolant points to it after its own
+		scenes.forComponents(CEBlocks.SUMP)
+			.addStoryBoard("radiator", InductionScenes::radiator);
 		scenes.forComponents(CEBlocks.CAST_FLYWHEEL, CEBlocks.DUAL_MASS_FLYWHEEL)
 			.addStoryBoard("flywheel", DrivelineScenes::flywheel);
 		scenes.forComponents(CEItems.BANK_BUILDER)

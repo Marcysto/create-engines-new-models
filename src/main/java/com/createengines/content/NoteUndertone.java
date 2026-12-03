@@ -22,6 +22,8 @@ final class NoteUndertone {
 	private static final double THUMP_SECONDS = 0.036;
 	private static final float THUMP_FALL = (float) Math.exp(-1 / (THUMP_SECONDS * RATE));
 	private static final float THUMP_WEIGHT = 0.35f;
+	/** How far up its drop a held thump stays. */
+	private static final float HELD_AT = 0.3f;
 	/** The thump swells over a few thousandths of a second: its wave is wherever it happens to be when a firing lands. */
 	private static final float THUMP_SWELL = (float) (1 - Math.exp(-1 / (0.004 * RATE)));
 	/** The mechanical bed: dull noise that swells twice a turn of the crank, quiet under everything else. */
@@ -69,6 +71,13 @@ final class NoteUndertone {
 		thumpFall = (float) Math.exp(-1 / (THUMP_SECONDS * times * RATE));
 	}
 
+	/** How far the thump holds one pitch instead of falling, 0 to 1 ({@link NoteSlam}). */
+	private float held;
+
+	void hold(float share) {
+		held = share;
+	}
+
 	/** A lit firing restarts the thump's drop, at {@code pitch} times its usual pitch. */
 	void thump(float pitch) {
 		thumpSweep = 1;
@@ -93,7 +102,7 @@ final class NoteUndertone {
 			pulse = 0;
 		// Every firing restarts the thump's drop; its phase carries on, so the pitch jumps but the wave never does
 		thumpSweep = Denormals.flush(thumpSweep * THUMP_SWEEP_FALL);
-		thumpPhase += 2 * Math.PI * (THUMP_LOW + THUMP_DROP * thumpSweep) * thumpPitch / RATE;
+		thumpPhase += 2 * Math.PI * (THUMP_LOW + THUMP_DROP * (thumpSweep + (HELD_AT - thumpSweep) * held)) * thumpPitch / RATE;
 		if (thumpPhase > 2 * Math.PI)
 			thumpPhase -= 2 * Math.PI;
 		thumpEnvelope = thumpEnvelope * thumpFall + (float) (pulse * PULSE_GAIN);

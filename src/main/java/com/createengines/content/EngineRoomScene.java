@@ -49,6 +49,7 @@ final class EngineRoomScene {
 		EngineNoteDrive drive;
 		long seenAt;
 		float level;
+		float open;
 		double distance;
 		double reportedPhase = Double.NaN;
 		long reportedAt;
@@ -65,7 +66,9 @@ final class EngineRoomScene {
 		heard.seenAt = now;
 		heard.distance = EngineNoteSound.distance(source(crank.getBlockPos()));
 		float share = summary.cylinders() > 0 ? summary.firing() / (float) summary.cylinders() : 1;
-		float settled = heard.settle.update(Math.abs(summary.rpm()), EngineNoteSound.load(summary), share, 0.05f);
+		float settle = heard.settle.update(Math.abs(summary.rpm()), EngineNoteSound.load(summary), share, 0.05f);
+		heard.open = EngineNoteSound.openness(summary);
+		float settled = OpenExhaust.settled(settle, heard.open);
 		heard.level = EngineChorus.reach(heard.distance) * settled * EngineNoteSound.buildVolume(summary);
 	}
 
@@ -131,7 +134,7 @@ final class EngineRoomScene {
 	/** The share an engine with its own note is played at: its settling and the ceiling over the scene. */
 	static float share(BlockPos at) {
 		Heard heard = HEARD.get(at);
-		return heard == null ? 1 : heard.settle.gain() * ceiling;
+		return heard == null ? 1 : OpenExhaust.settled(heard.settle.gain(), heard.open) * ceiling;
 	}
 
 	/** Whether the shared voice is playing the engine at {@code at} now, so a note it gets takes over from there. */
@@ -235,7 +238,9 @@ final class EngineRoomScene {
 			BlockPos at = heard.crank.getBlockPos();
 			float handover = EngineNoteSound.isPlayingFor(at) ? EngineNoteSound.roomShare(at) : 1;
 			// The heard level counts the mufflers, which the note already has in it
-			float level = fading ? 0 : heard.level / Muffling.volume(summary.muffling()) * ceiling * fill * handover;
+			// The room's source plays at a muffled note's volume, so an open engine makes up the rest here
+			float lift = EngineNoteSound.sourceVolume(summary) / OpenExhaust.MUFFLED_VOLUME;
+			float level = fading ? 0 : heard.level / Muffling.volume(summary.muffling()) * ceiling * fill * handover * lift;
 			room.mix.set(s, heard.synth, level);
 			room.mix.setAir(s, NoteAir.cutoff(heard.distance));
 			// An engine on a moving structure is kept far from where it is, so the middle is taken of where they all really are

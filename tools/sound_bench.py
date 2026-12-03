@@ -39,7 +39,12 @@ class BenchRecorder(SoundRecorder):
     sleeping, without looking again: a thread woken late pads over audio that is waiting, and the recording grows. Here it
     is only handed over to the library once audio is waiting, or after half a second of none. The recorder's hiss keeps audio
     coming. It reaches into the library, so the audit still looks for padded holes.
+
+    Its hiss is 1e-4 of full scale (-80 dB), not the trailer's 1e-6: the speakers the bench ran on in 2.6 round the quieter one
+    to nothing, deliver no audio while the game is silent, and the recorder then pads the gaps (90 holes, 106 s in a run).
     """
+
+    HISS = 1e-4
 
     def __init__(self):
         # Half a second of buffer: with the library's 10 ms, a busy machine loses audio

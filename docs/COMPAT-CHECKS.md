@@ -136,6 +136,22 @@ No known gap.
 | ✅ | It puts nothing of its own among the fuels, oils and coolants this mod's engines take |  |
 | ✅ | An engine runs on this mod's fuel beside it |  |
 
+## Create: Low-Heated
+
+No known gap.
+
+| | Check | Why not |
+|---|---|---|
+| ✅ | A refining column over a lit Basic Burner makes diesel on low heat |  |
+| ✅ | That column passes half the feed of one over a kindled Blaze Burner |  |
+| ✅ | A route that needs superheat stays held back over a Basic Burner |  |
+| ✅ | A column goes cold when its Basic Burner burns out, and picks up when it is lit again |  |
+| ✅ | A column over a kindled or seething Blaze Burner reads heated or superheated |  |
+| ✅ | A basin and a column read the heat exchanger and Radiator as they do without it |  |
+| ✅ | All of this mod's recipes load beside it |  |
+| ✅ | All of its recipes load beside this mod |  |
+| ✅ | None of its recipes makes an item or fluid of this mod's |  |
+
 ## CC: Tweaked
 
 1 known gap.
@@ -224,6 +240,35 @@ No known gap.
 | ❌ | An engine pocketed while running and set down on another plot keeps its drive train | Pocket Sized keeps Create's rotation links to the old plot, so a turning drive train comes apart (plain Create shafts do too) (no automated test) |
 | ❌ | An engine shrunk to the smallest size and left to gravity stays on the ground | it fell below the world in 6 of 6 tries (rows of plain shafts in 3 of 6) (no automated test) |
 | ❔ | A pocketed engine survives a server restart | not tried |
+
+## Create: Electro Energetics
+
+No known gap.
+
+| | Check | Why not |
+|---|---|---|
+| ✅ | Its source Converter takes Forge Energy from a running Alternator |  |
+| ✅ | Its source Converter takes Forge Energy from a charged Battery |  |
+| ✅ | Its sink Converter charges a Battery over two of its wires |  |
+| ✅ | The second Battery gains no more than the first lost |  |
+| ✅ | A battery its Alternator is charging takes nothing back from the circuit |  |
+| ✅ | All of this mod's recipes load beside it |  |
+| ✅ | All of its recipes load beside this mod |  |
+| ✅ | None of its recipes makes this mod's things |  |
+
+## Create: Atmospherics
+
+No known gap.
+
+| | Check | Why not |
+|---|---|---|
+| ✅ | An engine sealed in a hull below the water keeps running, dried by the mod itself |  |
+| ✅ | Its Ballast Valve floods the space and the engine reports it is underwater |  |
+| ✅ | With the space emptied again the engine runs |  |
+| ✅ | An exhaust that opens outside the hull stays flooded |  |
+| ✅ | All of this mod's recipes load beside it |  |
+| ✅ | All of its recipes load beside this mod |  |
+| ✅ | None of its recipes makes this mod's things |  |
 
 ## Create: Power Grid
 

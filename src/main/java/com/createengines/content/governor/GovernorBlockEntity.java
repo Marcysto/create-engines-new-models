@@ -12,12 +12,10 @@ import com.simibubi.create.foundation.blockEntity.SmartBlockEntity;
 import com.simibubi.create.foundation.blockEntity.behaviour.BehaviourType;
 import com.simibubi.create.foundation.blockEntity.behaviour.BlockEntityBehaviour;
 import com.simibubi.create.foundation.blockEntity.behaviour.ValueBoxTransform;
-import com.simibubi.create.foundation.blockEntity.behaviour.ValueSettingsBehaviour.ValueSettings;
-import com.simibubi.create.foundation.blockEntity.behaviour.ValueSettingsBoard;
-import com.simibubi.create.foundation.blockEntity.behaviour.ValueSettingsFormatter;
 import com.simibubi.create.foundation.blockEntity.behaviour.scrollValue.ScrollValueBehaviour;
 import com.simibubi.create.infrastructure.config.AllConfigs;
 
+import net.createmod.catnip.lang.LangBuilder;
 import net.createmod.catnip.math.VecHelper;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
@@ -26,10 +24,8 @@ import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.util.Mth;
-import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 
 /**
@@ -42,7 +38,7 @@ public class GovernorBlockEntity extends SmartBlockEntity implements IHaveGoggle
 
 	/**
 	 * The target is stored as an exact speed in RPM. Above {@link #EXACT_MAX} the value panel sets it in these steps, or in
-	 * wider ones when the top is too far off for them (see {@code coarseStep}).
+	 * wider ones when the top is too far off for them (see {@link GovernedSpeedBehaviour}).
 	 */
 	public static final int COARSE_STEP = 5;
 	/** The highest speed the value panel's exact row reaches: Create's default RPM limit. */
@@ -73,55 +69,23 @@ public class GovernorBlockEntity extends SmartBlockEntity implements IHaveGoggle
 
 	@Override
 	public void addBehaviours(List<BlockEntityBehaviour> behaviours) {
-		target = new ScrollValueBehaviour(CELang.translate("value.governed_speed")
-			.component(), this, new ValueBox()) {
-			@Override
-			public BehaviourType<?> getType() {
-				return TARGET_TYPE;
-			}
-
-			/** Two rows: any exact speed up to a standard engine's limit, and coarse steps for a raised one. */
-			@Override
-			public ValueSettingsBoard createBoard(Player player, BlockHitResult hitResult) {
-				return new ValueSettingsBoard(label, EXACT_MAX, 16,
-					List.of(CELang.translate("value.governed_speed.exact")
-						.component(),
-						coarseLabel()),
-					new ValueSettingsFormatter(
-						settings -> Component.literal(Math.min(rpmOf(settings), maxTarget()) + " RPM")));
-			}
-
-			@Override
-			public ValueSettings getValueSettings() {
-				int rpm = getValue();
-				return rpm <= EXACT_MAX ? new ValueSettings(0, rpm) : new ValueSettings(1, rpm / coarseStep());
-			}
-
-			@Override
-			public void setValueSettings(Player player, ValueSettings settings, boolean ctrlDown) {
-				int rpm = Mth.clamp(rpmOf(settings), MIN_TARGET, maxTarget());
-				if (rpm == getValue())
-					return;
-				setValue(rpm);
-				playFeedbackSound(this);
-			}
-
-			/** The top is read on every change: Create's limit is a server setting and can change while the world runs. */
-			@Override
-			public void setValue(int value) {
-				between(MIN_TARGET, maxTarget());
-				super.setValue(value);
-			}
-		};
-		target.between(MIN_TARGET, MAX_TARGET);
-		target.value = DEFAULT_TARGET;
-		target.withFormatter(v -> v + " RPM");
+		target = new GovernedSpeedBehaviour(CELang.translate(targetLabel())
+			.component(), this, targetBox(), TARGET_TYPE, defaultTarget());
 		behaviours.add(target);
 	}
 
-	/** The speed a value panel selection stands for: exact in the first row, in steps of 5 in the second. */
-	private static int rpmOf(ValueSettings settings) {
-		return settings.row() == 0 ? settings.value() : settings.value() * coarseStep();
+	/** The lang key of the speed dial's name. */
+	protected String targetLabel() {
+		return "value.governed_speed";
+	}
+
+	/** Where the speed dial sits on the block. */
+	protected ValueBoxTransform targetBox() {
+		return new ValueBox(5);
+	}
+
+	protected int defaultTarget() {
+		return DEFAULT_TARGET;
 	}
 
 	/**
@@ -130,19 +94,6 @@ public class GovernorBlockEntity extends SmartBlockEntity implements IHaveGoggle
 	 */
 	public static int maxTarget() {
 		return Math.max(MAX_TARGET, AllConfigs.server().kinetics.maxRotationSpeed.get());
-	}
-
-	/** The speed between neighbours in the coarse row: {@link #COARSE_STEP}, wider if that would not reach the top. */
-	private static int coarseStep() {
-		return Math.max(COARSE_STEP, Mth.positiveCeilDiv(maxTarget(), EXACT_MAX));
-	}
-
-	private static Component coarseLabel() {
-		int step = coarseStep();
-		return step == COARSE_STEP ? CELang.translate("value.governed_speed.coarse")
-			.component()
-			: CELang.translate("value.governed_speed.steps", step)
-				.component();
 	}
 
 	/** The speed the governor holds, RPM. */
@@ -158,6 +109,14 @@ public class GovernorBlockEntity extends SmartBlockEntity implements IHaveGoggle
 	/** The speed it holds right now: the setting, turned down by whatever redstone signal reaches it. */
 	public double governedSpeed() {
 		return Governor.commanded(target(), command());
+	}
+
+	/**
+	 * The speed this block would have the engine held at if redstone did nothing to it, so that a signal that is turning
+	 * the speed down can be told apart.
+	 */
+	public double speedWithoutRedstone() {
+		return target();
 	}
 
 	/** The redstone strength being put out for comparators: how far open the rack is held, 15 wide open. */
@@ -191,6 +150,11 @@ public class GovernorBlockEntity extends SmartBlockEntity implements IHaveGoggle
 		position = 1;
 		held = 0;
 		updateSignal(0);
+		unsent = true;
+	}
+
+	/** Has the client told of a change a subclass keeps, with the next sync. */
+	protected final void resend() {
 		unsent = true;
 	}
 
@@ -243,7 +207,7 @@ public class GovernorBlockEntity extends SmartBlockEntity implements IHaveGoggle
 
 	@Override
 	public boolean addToGoggleTooltip(List<Component> tooltip, boolean isPlayerSneaking) {
-		CELang.translate("goggles.governor")
+		CELang.translate(title())
 			.forGoggles(tooltip);
 		if (!onEngine)
 			GoggleLines.add(CELang.translate("goggles.governor.no_engine")
@@ -255,25 +219,45 @@ public class GovernorBlockEntity extends SmartBlockEntity implements IHaveGoggle
 			GoggleLines.add(CELang.translate(rack >= 99 ? "goggles.governor.open" : "goggles.governor.rack", rack)
 				.style(rack >= 99 ? ChatFormatting.GOLD : ChatFormatting.GRAY), tooltip, 1);
 		}
-		GoggleLines.add(CELang.translate("goggles.governor.target", Math.round(target()))
-			.style(ChatFormatting.DARK_AQUA), tooltip, 1);
-		if (onEngine && held < target() - 0.5)
-			GoggleLines.add(CELang.translate("goggles.governor.commanded", Math.round(held))
-				.style(ChatFormatting.GREEN), tooltip, 1);
+		settingLines(tooltip, onEngine ? held : -1);
 		GoggleLines.add(CELang.translate("goggles.sensor.signal", signal)
 			.style(ChatFormatting.DARK_GRAY), tooltip, 1);
 		if (isPlayerSneaking)
-			GoggleLines.add(CELang.translate("goggles.governor.hint", Math.round(Governor.BAND * 100))
-				.style(ChatFormatting.DARK_GRAY), tooltip, 2);
+			GoggleLines.add(hint().style(ChatFormatting.DARK_GRAY), tooltip, 2);
 		return true;
 	}
 
-	/** A value box on any side face of the casing. */
-	private static class ValueBox extends ValueBoxTransform.Sided {
+	/** The lang key of the goggle heading. */
+	protected String title() {
+		return "goggles.governor";
+	}
+
+	/** What the goggles say of the setting; {@code held} is the speed the engine was last holding, or -1 off an engine. */
+	protected void settingLines(List<Component> tooltip, float held) {
+		GoggleLines.add(CELang.translate("goggles.governor.target", Math.round(target()))
+			.style(ChatFormatting.DARK_AQUA), tooltip, 1);
+		if (held >= 0 && held < target() - 0.5)
+			GoggleLines.add(CELang.translate("goggles.governor.commanded", Math.round(held))
+				.style(ChatFormatting.GREEN), tooltip, 1);
+	}
+
+	/** The longer explanation shown while sneaking. */
+	protected LangBuilder hint() {
+		return CELang.translate("goggles.governor.hint", Math.round(Governor.BAND * 100));
+	}
+
+	/** A value box on any side face of the casing, {@code height} pixels up. */
+	protected static class ValueBox extends ValueBoxTransform.Sided {
+
+		private final double height;
+
+		protected ValueBox(double height) {
+			this.height = height;
+		}
 
 		@Override
 		protected Vec3 getSouthLocation() {
-			return VecHelper.voxelSpace(8, 5, 15);
+			return VecHelper.voxelSpace(8, height, 15);
 		}
 
 		@Override

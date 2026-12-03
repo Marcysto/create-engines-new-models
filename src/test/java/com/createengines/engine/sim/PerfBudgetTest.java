@@ -57,13 +57,17 @@ class PerfBudgetTest {
 		return engine;
 	}
 
-	/** The best of several timed runs, which is what the code costs once the machine's noise is out of it. */
+	/**
+	 * The best of many timed runs, which is what the code costs once the machine's noise is out of it. A shared CI machine
+	 * can be slow for a whole second at a time (one run measured 0.67 ms a tick where the machine here takes 0.18), so the
+	 * runs are many and spread over several seconds, after a warm-up long enough for the JIT. The budgets did not move.
+	 */
 	private static double bestMillisPerTick(EngineSimulation engine, double rpm) {
 		double omega = EngineSimulation.rpmToOmega(rpm);
-		for (int i = 0; i < 300; i++)
+		for (int i = 0; i < 2000; i++)
 			engine.tickDriven(omega, 1);
 		double best = Double.MAX_VALUE;
-		for (int round = 0; round < 7; round++) {
+		for (int round = 0; round < 30; round++) {
 			int ticks = 200;
 			long start = System.nanoTime();
 			for (int i = 0; i < ticks; i++)

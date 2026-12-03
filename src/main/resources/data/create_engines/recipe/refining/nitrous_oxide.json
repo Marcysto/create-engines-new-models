@@ -1,0 +1,8 @@
+{
+  "type": "create_engines:refining",
+  "feed": { "fluid": "create_engines:nitre_solution", "amount": 1000 },
+  "product": { "id": "create_engines:nitrous_oxide", "amount": 250 },
+  "heat": "heated",
+  "speed": 0.5,
+  "compression": true
+}

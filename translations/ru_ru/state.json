@@ -1,0 +1,1999 @@
+{
+  "human_seen": {},
+  "machine": {
+    "advancement.create_engines.builder.bank_builder": {
+      "h": "a1798fa3a044",
+      "t": "Конвейерная сборка"
+    },
+    "advancement.create_engines.builder.bank_builder.desc": {
+      "h": "b3b9ddac5167",
+      "t": "Используйте конструктор ряда цилиндров на коленчатом валу, чтобы разместить его цилиндры и головки в один клик."
+    },
+    "advancement.create_engines.builder.camshaft": {
+      "h": "589e6e45b04c",
+      "t": "Время решает всё"
+    },
+    "advancement.create_engines.builder.camshaft.desc": {
+      "h": "3078e3e939ac",
+      "t": "Запустите двигатель, клапаны которого открываются распределительным валом, соединённым передачей на половине скорости коленчатого вала."
+    },
+    "advancement.create_engines.builder.coupled_cranks": {
+      "h": "3b8bf648c47a",
+      "t": "Нога в ногу"
+    },
+    "advancement.create_engines.builder.coupled_cranks.desc": {
+      "h": "63bcaa7863cd",
+      "t": "Запустите двигатель из четырёх или более цилиндров, коленчатые валы которых соединены передачей один к одному, чтобы они вращались как единое целое."
+    },
+    "advancement.create_engines.builder.eight_cylinders": {
+      "h": "95e825c115c9",
+      "t": "Восемь — в самый раз"
+    },
+    "advancement.create_engines.builder.eight_cylinders.desc": {
+      "h": "80977627a719",
+      "t": "Запустите двигатель с восемью работающими цилиндрами."
+    },
+    "advancement.create_engines.builder.engine_casing": {
+      "h": "a4e9adeec68f",
+      "t": "Под капотом"
+    },
+    "advancement.create_engines.builder.engine_casing.desc": {
+      "h": "7919a0e2afab",
+      "t": "Запустите двигатель с четырьмя или более блоками кожуха двигателя, установленными вокруг его цилиндров."
+    },
+    "advancement.create_engines.builder.flat_engine": {
+      "h": "27bee26a273d",
+      "t": "Оппозитное движение"
+    },
+    "advancement.create_engines.builder.flat_engine.desc": {
+      "h": "19beb4bf8749",
+      "t": "Запустите двигатель из четырёх или более цилиндров с противоположными рядами цилиндров на одних и тех же коленах коленчатого вала."
+    },
+    "advancement.create_engines.builder.four_cylinders": {
+      "h": "fc56eb7c597a",
+      "t": "Четыре на полу"
+    },
+    "advancement.create_engines.builder.four_cylinders.desc": {
+      "h": "06ff11e39b01",
+      "t": "Запустите двигатель с четырьмя работающими цилиндрами."
+    },
+    "advancement.create_engines.builder.master_builder": {
+      "h": "4ef8cd18cc94",
+      "t": "Мастер-конструктор"
+    },
+    "advancement.create_engines.builder.master_builder.desc": {
+      "h": "438ee4469457",
+      "t": "Завершите ветку конструктора: двенадцатицилиндровый двигатель с жёстким коленчатым валом, соединёнными валами, V-образный, оппозитный, с равномерными вспышками, кулачком в развале и роторным двигателем Ванкеля."
+    },
+    "advancement.create_engines.builder.pipework": {
+      "h": "b399a4dc3c86",
+      "t": "Свободный вдох"
+    },
+    "advancement.create_engines.builder.pipework.desc": {
+      "h": "5d4251989fc2",
+      "t": "Запустите двигатель, который впускает воздух и выводит выхлоп через подключённые коллекторы."
+    },
+    "advancement.create_engines.builder.rotary_engine": {
+      "h": "5813eccbed38",
+      "t": "Клапан? Какой клапан?"
+    },
+    "advancement.create_engines.builder.rotary_engine.desc": {
+      "h": "58e1f29e7608",
+      "t": "Запустите двигатель на роторе двигателя, который вращается на своём эксцентрике на треть скорости вала и не имеет ни клапанов, ни распределительного вала. Ему требуется свеча зажигания."
+    },
+    "advancement.create_engines.builder.sixteen_cylinders": {
+      "h": "533f441434ee",
+      "t": "Деньги на гиперкар"
+    },
+    "advancement.create_engines.builder.sixteen_cylinders.desc": {
+      "h": "9ca73487cf1c",
+      "t": "Запустите двигатель с шестнадцатью работающими цилиндрами."
+    },
+    "advancement.create_engines.builder.twelve_cylinders.desc": {
+      "h": "19752324254a",
+      "t": "Запустите двигатель с двенадцатью работающими цилиндрами."
+    },
+    "advancement.create_engines.builder.valley_cam": {
+      "h": "67ce973c870a",
+      "t": "Кулачок в развале"
+    },
+    "advancement.create_engines.builder.valley_cam.desc": {
+      "h": "948860e1d3eb",
+      "t": "Запустите двигатель, в котором один кулачок управляет цилиндрами из разных рядов на одном и том же колене коленчатого вала."
+    },
+    "advancement.create_engines.builder.vee_engine": {
+      "h": "c909329616ac",
+      "t": "V — значит победа"
+    },
+    "advancement.create_engines.builder.vee_engine.desc": {
+      "h": "2eac749dec06",
+      "t": "Запустите двигатель из четырёх или более цилиндров с двумя рядами на одних и тех же коленах коленчатого вала, расположенными под углом в четверть оборота."
+    },
+    "advancement.create_engines.chief_engineer": {
+      "h": "a6548c898b82",
+      "t": "Главный инженер"
+    },
+    "advancement.create_engines.chief_engineer.desc": {
+      "h": "b297e99aa54d",
+      "t": "Завершите каждую ветку: конструктора, мощности, настройки, трансмиссии, топлива и обслуживания."
+    },
+    "advancement.create_engines.driveline.alternator": {
+      "h": "eb13105aa8ac",
+      "t": "Да будет свет"
+    },
+    "advancement.create_engines.driveline.alternator.desc": {
+      "h": "1e012a2c730f",
+      "t": "Проверните вал генератора, чтобы вернуть заряд в аккумулятор."
+    },
+    "advancement.create_engines.driveline.every_gear": {
+      "h": "2c09104cfcee",
+      "t": "Автофанат"
+    },
+    "advancement.create_engines.driveline.every_gear.desc": {
+      "h": "5332914dba8d",
+      "t": "Переключите нагруженную трансмиссию через все тринадцать передач и задний ход."
+    },
+    "advancement.create_engines.driveline.flywheel": {
+      "h": "2f1e2a22db4d",
+      "t": "На инерции"
+    },
+    "advancement.create_engines.driveline.flywheel.desc": {
+      "h": "16e994cd56d2",
+      "t": "Запустите двигатель с маховиком на линии его коленчатого вала, который вращается достаточно плавно, чтобы сохранять полную мощность."
+    },
+    "advancement.create_engines.driveline.full_driveline": {
+      "h": "2531d256893d",
+      "t": "Полная трансмиссия"
+    },
+    "advancement.create_engines.driveline.full_driveline.desc": {
+      "h": "5b6cd9bb1dbc",
+      "t": "Завершите ветку трансмиссии: каждая передача, заряженный аккумулятор, маховик для сглаживания работы двигателя и регулятор под сигналом редстоуна."
+    },
+    "advancement.create_engines.driveline.transmission": {
+      "h": "0b7df8f356f3",
+      "t": "Повышение передачи"
+    },
+    "advancement.create_engines.driveline.transmission.desc": {
+      "h": "7635834a8a9a",
+      "t": "Переключите передачу на трансмиссии, передающей крутящий момент."
+    },
+    "advancement.create_engines.first_light.alive": {
+      "h": "508d8e17842a",
+      "t": "Оно живое!"
+    },
+    "advancement.create_engines.first_light.alive.desc": {
+      "h": "dc9b3e0ed396",
+      "t": "Заставьте двигатель работать на собственной мощности."
+    },
+    "advancement.create_engines.first_light.crankshaft": {
+      "h": "6b40594d2db3",
+      "t": "Низ блока"
+    },
+    "advancement.create_engines.first_light.crankshaft.desc": {
+      "h": "8003206db28c",
+      "t": "Создайте коленчатый вал — основу, на которой строится каждый двигатель."
+    },
+    "advancement.create_engines.first_light.cylinder": {
+      "h": "5d7877453709",
+      "t": "Расточка цилиндра"
+    },
+    "advancement.create_engines.first_light.cylinder.desc": {
+      "h": "0f606ba2ee0d",
+      "t": "Создайте цилиндр, затем добавьте поршень и шатун."
+    },
+    "advancement.create_engines.first_light.flooded": {
+      "h": "8e4701e4e952",
+      "t": "Это не воздух"
+    },
+    "advancement.create_engines.first_light.flooded.desc": {
+      "h": "5a3542daff89",
+      "t": "Проверните двигатель, находящийся под водой или открывающий там свой впуск воздуха или выхлопную трубу. Под водой ничего не горит."
+    },
+    "advancement.create_engines.first_light.stalled": {
+      "h": "233f380004f8",
+      "t": "Заглох"
+    },
+    "advancement.create_engines.first_light.stalled.desc": {
+      "h": "02f401ac2f9a",
+      "t": "Дайте работающему двигателю заглохнуть."
+    },
+    "advancement.create_engines.first_light.starter": {
+      "h": "9cd02781940f",
+      "t": "Поворот ключа"
+    },
+    "advancement.create_engines.first_light.starter.desc": {
+      "h": "5b9ad998b7d6",
+      "t": "Проверните двигатель с помощью стартера."
+    },
+    "advancement.create_engines.first_light.sump": {
+      "h": "99361b04cd95",
+      "t": "Масляный поддон"
+    },
+    "advancement.create_engines.first_light.sump.desc": {
+      "h": "0a7d962662c5",
+      "t": "Запустите двигатель, смазываемый из поддона, установленного у его коленчатого вала или головки."
+    },
+    "advancement.create_engines.first_light.warmed_up": {
+      "h": "f4d73cf13c63",
+      "t": "Рабочая температура"
+    },
+    "advancement.create_engines.first_light.warmed_up.desc": {
+      "h": "9f40d5eb936f",
+      "t": "Запустите двигатель и дайте его блоку полностью прогреться. Холодный двигатель создает сопротивление, пока не прогреется."
+    },
+    "advancement.create_engines.fuel.closed_loop": {
+      "h": "e3f5ddc38dd3",
+      "t": "Замкнутый цикл"
+    },
+    "advancement.create_engines.fuel.closed_loop.desc": {
+      "h": "713a70da9da2",
+      "t": "Завершите ветку топлива: сжигайте бензин, этанол и отработанное масло, используйте супернагрев от выхлопа и запустите двухтопливный двигатель."
+    },
+    "advancement.create_engines.fuel.combined_cycle": {
+      "h": "c672fcf7f3a3",
+      "t": "Комбинированный цикл"
+    },
+    "advancement.create_engines.fuel.combined_cycle.desc": {
+      "h": "7f034e1ca898",
+      "t": "Нагревайте котел выхлопными газами двигателя: установите жидкостный бак над горячим теплообменником выхлопных газов и запустите от него Паровой двигатель из Create."
+    },
+    "advancement.create_engines.fuel.diesel": {
+      "h": "10f7fcaa7c70",
+      "t": "Рецепт Рудольфа"
+    },
+    "advancement.create_engines.fuel.diesel.desc": {
+      "h": "b3ea9651fb67",
+      "t": "Запустите двигатель на дизельном топливе, которое легко воспламеняется от сжатия."
+    },
+    "advancement.create_engines.fuel.dual_fuel": {
+      "h": "1996b7140f8e",
+      "t": "Зажигание-запальник"
+    },
+    "advancement.create_engines.fuel.dual_fuel.desc": {
+      "h": "a32c4b8bd281",
+      "t": "Подайте дизельное топливо в бак запальника масляного поддона и воспламените бензин или этанол в двигателе без свечи зажигания."
+    },
+    "advancement.create_engines.fuel.ethanol": {
+      "h": "72947a4fab66",
+      "t": "Домашнее варево"
+    },
+    "advancement.create_engines.fuel.ethanol.desc": {
+      "h": "555dbb3859a2",
+      "t": "Запустите искровой двигатель на этаноле, сброженном из урожая и дистиллированном в нагретой чаше. Его температура самовоспламенения настолько высока, что наддув не вызовет преждевременного воспламенения."
+    },
+    "advancement.create_engines.fuel.ethanol_boost": {
+      "h": "e1015bb4e792",
+      "t": "Хладнокровие под давлением"
+    },
+    "advancement.create_engines.fuel.ethanol_boost.desc": {
+      "h": "f248d6277ad4",
+      "t": "Запустите двигатель с наддувом на этаноле, сжав смесь сильнее той температуры, при которой бензин воспламенился бы сам и потерял мощность. Этанол ждет искры, а его испарение охлаждает смесь."
+    },
+    "advancement.create_engines.fuel.fouled_plug": {
+      "h": "50c655dceb19",
+      "t": "Загаженная свеча"
+    },
+    "advancement.create_engines.fuel.fouled_plug.desc": {
+      "h": "cb55484c1e3e",
+      "t": "Запустите искровой двигатель на настолько богатой смеси, чтобы на свече зажигания образовалась сажа."
+    },
+    "advancement.create_engines.fuel.gasoline": {
+      "h": "1d4dc2224e8a",
+      "t": "Изысканный вкус"
+    },
+    "advancement.create_engines.fuel.gasoline.desc": {
+      "h": "891078f256b5",
+      "t": "Запустите двигатель на бензине. Он не воспламеняется от сжатия, поэтому ему нужна свеча зажигания."
+    },
+    "advancement.create_engines.fuel.heat_exchanger": {
+      "h": "6dc07745aff4",
+      "t": "Ничего впустую"
+    },
+    "advancement.create_engines.fuel.heat_exchanger.desc": {
+      "h": "a252ec5b7e34",
+      "t": "Запустите двигатель, выхлоп которого проходит через Теплообменник выхлопных газов, достаточно горячий для рецептов нагретой чаши, установив чашу сверху."
+    },
+    "advancement.create_engines.fuel.smoke_signals": {
+      "h": "2d512bbba0c2",
+      "t": "Дымовые сигналы"
+    },
+    "advancement.create_engines.fuel.smoke_signals.desc": {
+      "h": "2247cba2b817",
+      "t": "Работайте на настолько богатой смеси, чтобы несгоревшее топливо вырывалось из выхлопа в виде черного дыма."
+    },
+    "advancement.create_engines.fuel.spark_plug": {
+      "h": "a7e72e6c246c",
+      "t": "Искра гениальности"
+    },
+    "advancement.create_engines.fuel.spark_plug.desc": {
+      "h": "11fe5f76fec4",
+      "t": "Запустите двигатель, топливо в котором воспламеняется от свечи зажигания, используя аккумулятор для подачи искры."
+    },
+    "advancement.create_engines.fuel.thinned_oil": {
+      "h": "48f0ba23457d",
+      "t": "Топливо в масле"
+    },
+    "advancement.create_engines.fuel.thinned_oil.desc": {
+      "h": "00997e822d8b",
+      "t": "Работайте на богатой смеси так долго, чтобы несгоревшее топливо разжижило моторное масло."
+    },
+    "advancement.create_engines.power.anti_lag": {
+      "h": "6df7f8ca612a",
+      "t": "Банг-банг"
+    },
+    "advancement.create_engines.power.anti_lag.desc": {
+      "h": "2a6eb4f07afc",
+      "t": "Настройте антилаг турбонагнетателя и поддерживайте его обороты при отпущенном дросселе за счет сжигания топлива в выхлопе."
+    },
+    "advancement.create_engines.power.big_boost": {
+      "h": "360708c67f47",
+      "t": "Большой наддув"
+    },
+    "advancement.create_engines.power.big_boost.desc": {
+      "h": "9a7d924f4210",
+      "t": "Раскрутите турбонагнетатель до полного бара наддува."
+    },
+    "advancement.create_engines.power.blow_off": {
+      "h": "3035f942d7f0",
+      "t": "Пссшт"
+    },
+    "advancement.create_engines.power.blow_off.desc": {
+      "h": "edf72904b379",
+      "t": "Сбросьте наддув турбонагнетателя сигналом редстоуна."
+    },
+    "advancement.create_engines.power.heavy_duty": {
+      "h": "c30a45605d61",
+      "t": "Тяжелая работа"
+    },
+    "advancement.create_engines.power.heavy_duty.desc": {
+      "h": "30b49fad3eee",
+      "t": "Запустите двигатель с номинальной мощностью 16384 SU или более: столько же, сколько дает Паровой двигатель из Create."
+    },
+    "advancement.create_engines.power.overloaded": {
+      "h": "e0e104cbf1f0",
+      "t": "Перегрузка"
+    },
+    "advancement.create_engines.power.overloaded.desc": {
+      "h": "254c3e4bf45a",
+      "t": "Потребуйте от двигателя больший крутящий момент, чем тот, на который он рассчитан."
+    },
+    "advancement.create_engines.power.power_plant": {
+      "h": "96d21700ecc1",
+      "t": "Энергокомплекс"
+    },
+    "advancement.create_engines.power.power_plant.desc": {
+      "h": "d6d4d24b71e4",
+      "t": "Завершите ветку мощности: эквивалент восьми паровых двигателей, красная зона, большой наддув, двойной наддув, прецизионные детали, антилаг и нагнетатель с переменным приводом на предельном режиме."
+    },
+    "advancement.create_engines.power.precision_engine": {
+      "h": "6479f1272faa",
+      "t": "По чертежам"
+    },
+    "advancement.create_engines.power.precision_engine.desc": {
+      "h": "dca18ae9e93f",
+      "t": "Запустите двигатель с четырьмя или более цилиндрами, полностью собранный из прецизионных деталей."
+    },
+    "advancement.create_engines.power.redline": {
+      "h": "4cdc68082e02",
+      "t": "Красная зона"
+    },
+    "advancement.create_engines.power.redline.desc": {
+      "h": "0197d8293a17",
+      "t": "Раскрутите работающий двигатель быстрее 240 RPM — близко к пределу, разрешенному Create."
+    },
+    "advancement.create_engines.power.steam_beater": {
+      "h": "e5094a78f856",
+      "t": "Пар — для чайников"
+    },
+    "advancement.create_engines.power.steam_beater.desc": {
+      "h": "14b688a722e9",
+      "t": "Запустите двигатель с номинальной мощностью 65536 SU или более: эквивалент четырех паровых двигателей Create с одного коленчатого вала."
+    },
+    "advancement.create_engines.power.steam_titan": {
+      "h": "6b07aeb52f16",
+      "t": "Титан индустрии"
+    },
+    "advancement.create_engines.power.steam_titan.desc": {
+      "h": "15d0eaf17827",
+      "t": "Рассчитайте двигатель на такую нагрузку, которую дают шестнадцать паровых двигателей Create."
+    },
+    "advancement.create_engines.power.supercharger": {
+      "h": "8ed4425a3fde",
+      "t": "Полным ходом"
+    },
+    "advancement.create_engines.power.supercharger.desc": {
+      "h": "52574452420e",
+      "t": "Запустите нагнетатель на 0.3 bar наддува на работающем двигателе: подведите привод к его валу и установите его на впуск для наддува без задержки."
+    },
+    "advancement.create_engines.power.turbocharger": {
+      "h": "0ad69b2b0957",
+      "t": "Принудительный наддув"
+    },
+    "advancement.create_engines.power.turbocharger.desc": {
+      "h": "87e3e63ec54f",
+      "t": "Раскрутите турбонагнетатель до 0.3 bar наддува. Подключите его как к выхлопу, так и ко впуску."
+    },
+    "advancement.create_engines.power.twin_turbo": {
+      "h": "1c38096d12d9",
+      "t": "Два легких"
+    },
+    "advancement.create_engines.power.twin_turbo.desc": {
+      "h": "4fcdc7bd35f7",
+      "t": "Запустите два турбонагнетателя параллельно на одних и тех же цилиндрах, каждый из которых выдает не менее 0.2 bar, чтобы они делили воздух."
+    },
+    "advancement.create_engines.power.twincharged": {
+      "h": "5437e271078d",
+      "t": "Двойной наддув"
+    },
+    "advancement.create_engines.power.twincharged.desc": {
+      "h": "ecd7f4a8d717",
+      "t": "Запустите турбонагнетатель и нагнетатель на одних и тех же цилиндрах, чтобы каждый выдавал не менее 0.2 bar."
+    },
+    "advancement.create_engines.root": {
+      "h": "a8ba83051549",
+      "t": "Create: Engine Engineer"
+    },
+    "advancement.create_engines.root.desc": {
+      "h": "8ee212305d21",
+      "t": "Снамеренно сжигайте топливо и пустите крутящий момент в дело."
+    },
+    "advancement.create_engines.service.cool_running": {
+      "h": "ee55eeb5e0f8",
+      "t": "Холодный ход"
+    },
+    "advancement.create_engines.service.cool_running.desc": {
+      "h": "bfa5e2a501c4",
+      "t": "Запустите двигатель на скорости, достаточно низкой для получения полного бонуса за охлаждение."
+    },
+    "advancement.create_engines.service.oil_kept_fresh": {
+      "h": "bf21296f99b3",
+      "t": "Всегда свежее"
+    },
+    "advancement.create_engines.service.oil_kept_fresh.desc": {
+      "h": "1409217c41ee",
+      "t": "Запустите двигатель на скорости, пока замена масла поддерживает моторное масло почти новым."
+    },
+    "advancement.create_engines.service.preheated": {
+      "h": "a0d31a51e4fd",
+      "t": "Подогреватель блока"
+    },
+    "advancement.create_engines.service.preheated.desc": {
+      "h": "4c308f8d974d",
+      "t": "Запустите двигатель, блок которого уже нагрет источником тепла: приставьте Горелку всполоха к его теплообменнику и подождите немного."
+    },
+    "advancement.create_engines.service.service_record": {
+      "h": "41a6fe9444a5",
+      "t": "Сервисная книжка"
+    },
+    "advancement.create_engines.service.service_record.desc": {
+      "h": "bf1b511e1619",
+      "t": "Пройдите ветку обслуживания: масляный поддон сохраняет масло свежим, фильтр, тёплый блок, холодная работа двигателя, подогреватель блока и холодный запуск на медленном топливе."
+    },
+    "advancement.create_engines.tuning.dialed_in": {
+      "h": "228ce168cf09",
+      "t": "Идеальная настройка"
+    },
+    "advancement.create_engines.tuning.dialed_in.desc": {
+      "h": "1bde9bbb5729",
+      "t": "Запустите двигатель на скорости выше 100 RPM, где каждый работающий цилиндр получает сбалансированную топливовоздушную смесь."
+    },
+    "advancement.create_engines.tuning.dyno_run": {
+      "h": "e56c524af51f",
+      "t": "На стенде"
+    },
+    "advancement.create_engines.tuning.dyno_run.desc": {
+      "h": "ac305a98793c",
+      "t": "Снимите показатели крутящего момента и мощности работающего двигателя с помощью установленного рядом динамометра."
+    },
+    "advancement.create_engines.tuning.engine_display": {
+      "h": "6fd9c50e37af",
+      "t": "Приборная панель"
+    },
+    "advancement.create_engines.tuning.engine_display.desc": {
+      "h": "98246932f264",
+      "t": "Направьте Передатчик информации на коленчатый вал работающего двигателя и выведите его показатели на Механическое табло или газоразрядные индикаторы."
+    },
+    "advancement.create_engines.tuning.fine_tuner": {
+      "h": "81029f38d4fc",
+      "t": "Мастер точной настройки"
+    },
+    "advancement.create_engines.tuning.fine_tuner.desc": {
+      "h": "4c8c336d94bd",
+      "t": "Пройдите ветку настройки: сбалансированная смесь, подстройка MAF и обогащение, регулятор, удерживающий скорость, настройка топлива и отрегулированный по времени двигатель."
+    },
+    "advancement.create_engines.tuning.governed": {
+      "h": "86b14712ca5a",
+      "t": "Круиз-контроль"
+    },
+    "advancement.create_engines.tuning.governed.desc": {
+      "h": "cf6f7cbc7488",
+      "t": "Позвольте Регулятору удерживать нагруженный двигатель на заданной настройке в течение десяти секунд."
+    },
+    "advancement.create_engines.tuning.stampede": {
+      "h": "08d676e5b85e",
+      "t": "Табун лошадей"
+    },
+    "advancement.create_engines.tuning.stampede.desc": {
+      "h": "7b0ff0841bf6",
+      "t": "Выведите на Передатчик информации показатели двигателя, выдающего 1600 лошадиных сил или более."
+    },
+    "block.create_engines.air_filter": {
+      "h": "a4d85899b047",
+      "t": "Воздушный фильтр"
+    },
+    "block.create_engines.air_intake": {
+      "h": "14c631272b52",
+      "t": "Впуск воздуха"
+    },
+    "block.create_engines.alternator": {
+      "h": "7d559d572d9e",
+      "t": "Генератор"
+    },
+    "block.create_engines.battery": {
+      "h": "dfcb7c1619d5",
+      "t": "Аккумулятор"
+    },
+    "block.create_engines.black_box": {
+      "h": "c73f7473e1e4",
+      "t": "Чёрный ящик"
+    },
+    "block.create_engines.cam_lobe": {
+      "h": "10d6359c9711",
+      "t": "Кулачок"
+    },
+    "block.create_engines.camshaft": {
+      "h": "6606eca6093f",
+      "t": "Распределительный вал"
+    },
+    "block.create_engines.cast_flywheel": {
+      "h": "a0ebcd9a8f9e",
+      "t": "Литой маховик"
+    },
+    "block.create_engines.column_section": {
+      "h": "d61092d57616",
+      "t": "Секция колонны"
+    },
+    "block.create_engines.compression_brake": {
+      "h": "144905a5379b",
+      "t": "Компрессионный тормоз"
+    },
+    "block.create_engines.condenser": {
+      "h": "5b257270f1d7",
+      "t": "Конденсатор"
+    },
+    "block.create_engines.coolant": {
+      "h": "46115858c93d",
+      "t": "Охлаждающая жидкость"
+    },
+    "block.create_engines.crank_throw": {
+      "h": "04fdea7b0a93",
+      "t": "Колено коленчатого вала"
+    },
+    "block.create_engines.crankshaft": {
+      "h": "78fd63879acf",
+      "t": "Коленчатый вал"
+    },
+    "block.create_engines.cylinder": {
+      "h": "4a103f5fd80c",
+      "t": "Цилиндр"
+    },
+    "block.create_engines.cylinder_head": {
+      "h": "e94582cff8ae",
+      "t": "Головка цилиндра"
+    },
+    "block.create_engines.diesel": {
+      "h": "0a3408c47c37",
+      "t": "Дизельное топливо"
+    },
+    "block.create_engines.dry_cell": {
+      "h": "2d227dacf36f",
+      "t": "Сухой элемент"
+    },
+    "block.create_engines.dual_mass_flywheel": {
+      "h": "3353e8255056",
+      "t": "Двухмассовый маховик"
+    },
+    "block.create_engines.dyno": {
+      "h": "3a3e57f9f6ae",
+      "t": "Динамометр"
+    },
+    "block.create_engines.engine_cased_cogwheel": {
+      "h": "a735abd4b76a",
+      "t": "Шестерня в кожухе двигателя"
+    },
+    "block.create_engines.engine_cased_large_cogwheel": {
+      "h": "ad787a6a1515",
+      "t": "Большая шестерня в кожухе двигателя"
+    },
+    "block.create_engines.engine_cased_shaft": {
+      "h": "9469d1247fdc",
+      "t": "Вал в кожухе двигателя"
+    },
+    "block.create_engines.engine_casing": {
+      "h": "f1f8e6154a5e",
+      "t": "Кожух двигателя"
+    },
+    "block.create_engines.engine_louvred_cased_cogwheel": {
+      "h": "39f98ff1fdab",
+      "t": "Шестерня в жалюзийном кожухе двигателя"
+    },
+    "block.create_engines.engine_louvred_cased_large_cogwheel": {
+      "h": "caaac797b965",
+      "t": "Большая шестерня в жалюзийном кожухе двигателя"
+    },
+    "block.create_engines.engine_louvred_cased_shaft": {
+      "h": "9462eaf5929d",
+      "t": "Вал в жалюзийном кожухе двигателя"
+    },
+    "block.create_engines.engine_louvred_casing": {
+      "h": "f8cd510ca1f6",
+      "t": "Жалюзийный кожух двигателя"
+    },
+    "block.create_engines.engine_oil": {
+      "h": "3db8b5bd360a",
+      "t": "Моторное масло"
+    },
+    "block.create_engines.engine_riveted_cased_cogwheel": {
+      "h": "d5ef0975695a",
+      "t": "Шестерня в клёпаном кожухе двигателя"
+    },
+    "block.create_engines.engine_riveted_cased_large_cogwheel": {
+      "h": "094124480b7b",
+      "t": "Большая шестерня в клёпаном кожухе двигателя"
+    },
+    "block.create_engines.engine_riveted_cased_shaft": {
+      "h": "9b15c83fc636",
+      "t": "Вал в клёпаном кожухе двигателя"
+    },
+    "block.create_engines.engine_riveted_casing": {
+      "h": "561fe2f60c8f",
+      "t": "Клёпаный кожух двигателя"
+    },
+    "block.create_engines.engine_window_cased_cogwheel": {
+      "h": "f877613aa0ff",
+      "t": "Шестерня в кожухе двигателя со стеклом"
+    },
+    "block.create_engines.engine_window_cased_large_cogwheel": {
+      "h": "4634ac91836b",
+      "t": "Большая шестерня в кожухе двигателя со стеклом"
+    },
+    "block.create_engines.engine_window_cased_shaft": {
+      "h": "a939a4574891",
+      "t": "Вал в кожухе двигателя со стеклом"
+    },
+    "block.create_engines.engine_window_casing": {
+      "h": "53e22e9eafee",
+      "t": "Кожух двигателя со стеклом"
+    },
+    "block.create_engines.ethanol": {
+      "h": "cc7cf711a7d6",
+      "t": "Этанол"
+    },
+    "block.create_engines.exhaust_brake": {
+      "h": "01fe92377205",
+      "t": "Выхлопной тормоз"
+    },
+    "block.create_engines.exhaust_manifold": {
+      "h": "7052024ee500",
+      "t": "Выхлопной коллектор"
+    },
+    "block.create_engines.exhaust_outlet": {
+      "h": "3a432cbc6311",
+      "t": "Выхлопная труба"
+    },
+    "block.create_engines.flare_stack": {
+      "h": "0a0bc977473f",
+      "t": "Факельная вышка"
+    },
+    "block.create_engines.framed_blueprint": {
+      "h": "974cce73cb46",
+      "t": "Чертеж в рамке"
+    },
+    "block.create_engines.gasoline": {
+      "h": "3023b176e3ba",
+      "t": "Бензин"
+    },
+    "block.create_engines.glycerin": {
+      "h": "ab5c27fb9075",
+      "t": "Глицерин"
+    },
+    "block.create_engines.governor": {
+      "h": "061a401b2dc9",
+      "t": "Регулятор"
+    },
+    "block.create_engines.heat_exchanger": {
+      "h": "080c2d491fce",
+      "t": "Теплообменник выхлопных газов"
+    },
+    "block.create_engines.heavy_crank_throw": {
+      "h": "d3e47f5de9d1",
+      "t": "Тяжёлое колено коленчатого вала"
+    },
+    "block.create_engines.heavy_starter": {
+      "h": "b8d4a886d152",
+      "t": "Мощный стартер"
+    },
+    "block.create_engines.intake_manifold": {
+      "h": "fbf6ed4849a7",
+      "t": "Впускной коллектор"
+    },
+    "block.create_engines.intercooler": {
+      "h": "3ca10d94f52a",
+      "t": "Интеркулер"
+    },
+    "block.create_engines.kerosene": {
+      "h": "1d58e770b71c",
+      "t": "Керосин"
+    },
+    "block.create_engines.large_battery": {
+      "h": "5c2cf4fff400",
+      "t": "Большой аккумулятор"
+    },
+    "block.create_engines.light_crank_throw": {
+      "h": "269aa49a3701",
+      "t": "Лёгкое колено коленчатого вала"
+    },
+    "block.create_engines.maf_sensor": {
+      "h": "58b978fb12f2",
+      "t": "MAF-датчик"
+    },
+    "block.create_engines.maker_plate": {
+      "h": "4e9eaf1b033a",
+      "t": "Табличка изготовителя"
+    },
+    "block.create_engines.methanol": {
+      "h": "a090ced204c5",
+      "t": "Метанол"
+    },
+    "block.create_engines.muffler": {
+      "h": "91666d6d2091",
+      "t": "Глушитель"
+    },
+    "block.create_engines.nitrous_oxide": {
+      "h": "11370debc073",
+      "t": "Жидкая закись азота"
+    },
+    "block.create_engines.nitrous_vaporiser": {
+      "h": "e75f468e6ad4",
+      "t": "Испаритель закиси азота"
+    },
+    "block.create_engines.plant_oil": {
+      "h": "950a80e214a2",
+      "t": "Растительное масло"
+    },
+    "block.create_engines.precision_cylinder": {
+      "h": "51db395eadae",
+      "t": "Прецизионный цилиндр"
+    },
+    "block.create_engines.precision_cylinder_head": {
+      "h": "0fc5eb28ca82",
+      "t": "Прецизионная головка цилиндра"
+    },
+    "block.create_engines.radiator": {
+      "h": "e15f88dcd76f",
+      "t": "Радиатор"
+    },
+    "block.create_engines.rain_cap": {
+      "h": "f1a6dee9c108",
+      "t": "Защитный колпачок"
+    },
+    "block.create_engines.reboiler": {
+      "h": "d1552785fdce",
+      "t": "Кипятильник"
+    },
+    "block.create_engines.rotor_housing": {
+      "h": "d9fdbc4214e6",
+      "t": "Корпус ротора"
+    },
+    "block.create_engines.soot_trap": {
+      "h": "dd1be083b5e5",
+      "t": "Сажеуловитель"
+    },
+    "block.create_engines.starter": {
+      "h": "262b4ff6afdd",
+      "t": "Стартер"
+    },
+    "block.create_engines.sugar_mash": {
+      "h": "9365c2e7b0ab",
+      "t": "Сахарная заторная смесь"
+    },
+    "block.create_engines.sump": {
+      "h": "ce491dd5f5a9",
+      "t": "Поддон"
+    },
+    "block.create_engines.supercharger": {
+      "h": "6e21ba6f0b35",
+      "t": "Нагнетатель"
+    },
+    "block.create_engines.throttle": {
+      "h": "289e3f2205c8",
+      "t": "Дроссель"
+    },
+    "block.create_engines.transmission": {
+      "h": "3e10134259ab",
+      "t": "Трансмиссия"
+    },
+    "block.create_engines.turbocharger": {
+      "h": "5e690061db96",
+      "t": "Турбонагнетатель"
+    },
+    "block.create_engines.used_oil": {
+      "h": "9ad272fc46ad",
+      "t": "Отработанное масло"
+    },
+    "block.create_engines.variable_governor": {
+      "h": "d846e585815c",
+      "t": "Настраиваемый регулятор"
+    },
+    "block.create_engines.variable_supercharger": {
+      "h": "7f52e555bef6",
+      "t": "Нагнетатель с переменным приводом"
+    },
+    "block.create_engines.variable_turbocharger": {
+      "h": "1198d0ce5247",
+      "t": "Настраиваемый турбонагнетатель"
+    },
+    "config.jade.plugin_create_engines.engine": {
+      "h": "b904dfe9d475",
+      "t": "Состояние двигателя"
+    },
+    "create_engines.battery.reserve.off": {
+      "h": "a8cf481feace",
+      "t": "Резерв выкл: этот аккумулятор питает всё подряд"
+    },
+    "create_engines.battery.reserve.on": {
+      "h": "96985f1a858e",
+      "t": "Резерв вкл: этот аккумулятор зарезервирован для стартера и свечей"
+    },
+    "create_engines.blueprint.already_set": {
+      "h": "d19b918683fe",
+      "t": "Все циферблаты уже настроены согласно чертежу"
+    },
+    "create_engines.blueprint.applied": {
+      "h": "eeb6ed1a4964",
+      "t": "Настроено циферблатов по чертежу: %1$s"
+    },
+    "create_engines.blueprint.build.blocked": {
+      "h": "ff9206f3532d",
+      "t": "Что-то мешает установке %1$s в точке:"
+    },
+    "create_engines.blueprint.build.missing": {
+      "h": "78b1600c85ba",
+      "t": "Вам не хватает деталей для %1$s:"
+    },
+    "create_engines.blueprint.build.protected": {
+      "h": "e069e112fef3",
+      "t": "Здесь нельзя строить:"
+    },
+    "create_engines.blueprint.build.unbuildable": {
+      "h": "cc0ad502fe71",
+      "t": "Блок %1$s нельзя построить вручную: установите его самостоятельно"
+    },
+    "create_engines.blueprint.build.unloaded": {
+      "h": "19338f8e3ce2",
+      "t": "Часть площадки не загружена или находится за пределами мира"
+    },
+    "create_engines.blueprint.built": {
+      "h": "85a20a79e3f8",
+      "t": "Построено деталей: %1$s. Валы и шестерни из Create не входят в чертеж: добавьте их самостоятельно"
+    },
+    "create_engines.blueprint.copied": {
+      "h": "150f90878e9c",
+      "t": "Чертеж скопирован в планшет"
+    },
+    "create_engines.blueprint.different": {
+      "h": "8588ada708ce",
+      "t": "Этот двигатель отличается по сборке от %1$s. Ничего не изменено"
+    },
+    "create_engines.blueprint.export.failed": {
+      "h": "580279d1710f",
+      "t": "Не удалось записать схематику"
+    },
+    "create_engines.blueprint.exported": {
+      "h": "f5ea2eb1323d",
+      "t": "Записана схематика %1$s"
+    },
+    "create_engines.blueprint.frame.full": {
+      "h": "926900ffd263",
+      "t": "В рамке уже есть чертеж: крадитесь с пустой рукой, чтобы вынуть его"
+    },
+    "create_engines.blueprint.import.button": {
+      "h": "2cff9baabf56",
+      "t": "Импорт"
+    },
+    "create_engines.blueprint.import.cancel": {
+      "h": "19766ed6ccb2",
+      "t": "Отмена"
+    },
+    "create_engines.blueprint.import.hint": {
+      "h": "acc6e1b8a486",
+      "t": "Вставьте текст с помощью Ctrl+V, затем нажмите «Импорт»"
+    },
+    "create_engines.blueprint.import.not_holding": {
+      "h": "2195c4f34fe2",
+      "t": "Держите чертеж, в который хотите вставить данные, в главной руке"
+    },
+    "create_engines.blueprint.import.refused": {
+      "h": "55be0b6eec82",
+      "t": "Этот чертеж был отклонён: %1$s"
+    },
+    "create_engines.blueprint.import.title": {
+      "h": "5d69c87509c8",
+      "t": "Вставить чертеж"
+    },
+    "create_engines.blueprint.import.too_long": {
+      "h": "ccb235f363df",
+      "t": "Слишком длинный текст для импорта: не более %1$s символов"
+    },
+    "create_engines.blueprint.imported": {
+      "h": "7390528949e8",
+      "t": "Импортировано %1$s: деталей — %2$s"
+    },
+    "create_engines.blueprint.incomplete": {
+      "h": "0a3567e6074c",
+      "t": "Часть этого двигателя находится в незагруженном чанке"
+    },
+    "create_engines.blueprint.mismatch.block": {
+      "h": "6d8cc5f1d1f1",
+      "t": "Другой блок в точке %2$s: в чертеже указан %1$s, а у этого двигателя — %3$s"
+    },
+    "create_engines.blueprint.mismatch.extra": {
+      "h": "12d18484a1fe",
+      "t": "Отсутствует в чертеже: %1$s в точке %2$s"
+    },
+    "create_engines.blueprint.mismatch.missing": {
+      "h": "deabe8b771af",
+      "t": "Не хватает: %1$s в точке %2$s (относительно коленчатого вала)"
+    },
+    "create_engines.blueprint.mismatch.state": {
+      "h": "0c2884a599b4",
+      "t": "Блок %1$s в точке %2$s отличается: %3$s"
+    },
+    "create_engines.blueprint.no_engine": {
+      "h": "567d837dd889",
+      "t": "Это не является частью построенного двигателя"
+    },
+    "create_engines.blueprint.recorded": {
+      "h": "ec44a14336a0",
+      "t": "Записано деталей: %1$s"
+    },
+    "create_engines.blueprint.refusal.bad_dial": {
+      "h": "602eb7696a14",
+      "t": "значение шкалы выходит за допустимые пределы"
+    },
+    "create_engines.blueprint.refusal.bad_id": {
+      "h": "dc445dc3f0ab",
+      "t": "указан блок или настройка, которых не может быть"
+    },
+    "create_engines.blueprint.refusal.bad_name": {
+      "h": "ea7fafafae71",
+      "t": "использование такого имени не допускается"
+    },
+    "create_engines.blueprint.refusal.corrupt": {
+      "h": "51f4ab85436d",
+      "t": "текст повреждён или оборван"
+    },
+    "create_engines.blueprint.refusal.duplicate_position": {
+      "h": "9b7e815546d4",
+      "t": "два блока находятся в одном и том же месте"
+    },
+    "create_engines.blueprint.refusal.empty": {
+      "h": "de385d003cbd",
+      "t": "он не содержит блоков"
+    },
+    "create_engines.blueprint.refusal.foreign_block": {
+      "h": "da322d1e62fa",
+      "t": "он содержит блок, не относящийся к этому моду или Create"
+    },
+    "create_engines.blueprint.refusal.newer_format": {
+      "h": "c34f6dc1b8da",
+      "t": "он был создан в более новой версии мода"
+    },
+    "create_engines.blueprint.refusal.not_a_blueprint": {
+      "h": "c98dd9201dde",
+      "t": "это не чертеж"
+    },
+    "create_engines.blueprint.refusal.out_of_range": {
+      "h": "ecc6e92204a4",
+      "t": "блок находится слишком далеко от коленчатого вала"
+    },
+    "create_engines.blueprint.refusal.too_large": {
+      "h": "3108cabba8ce",
+      "t": "он слишком большого размера"
+    },
+    "create_engines.blueprint.refusal.unknown_state": {
+      "h": "e6e6ec0a150b",
+      "t": "у блока указана настройка, которой у него нет"
+    },
+    "create_engines.blueprint.refused": {
+      "h": "36617ebbe95d",
+      "t": "Этот чертеж повреждён или не принадлежит этой версии"
+    },
+    "create_engines.blueprint.sheet.damaged": {
+      "h": "230f22242e38",
+      "t": "Этот чертеж поврежден, и его нельзя прочитать"
+    },
+    "create_engines.blueprint.sheet.more": {
+      "h": "be493ec73f14",
+      "t": "и ещё %1$s видов"
+    },
+    "create_engines.blueprint.sheet.no_plate": {
+      "h": "f8038b533c24",
+      "t": "Данные Таблички изготовителя не записаны"
+    },
+    "create_engines.blueprint.sheet.parts": {
+      "h": "c9700b480761",
+      "t": "Детали: %1$s"
+    },
+    "create_engines.blueprint.sheet.plan": {
+      "h": "f67bb8a918ba",
+      "t": "Вид сверху"
+    },
+    "create_engines.blueprint.skipped": {
+      "h": "4a62b3313a3a",
+      "t": "Блоки из других модов (%1$s шт.) были пропущены"
+    },
+    "create_engines.blueprint.too_big": {
+      "h": "3b95088b0ae2",
+      "t": "Этот двигатель слишком велик для чертежа"
+    },
+    "create_engines.blueprint.unsupported": {
+      "h": "bd5d5ad0f913",
+      "t": "Чертеж не может описать %1$s"
+    },
+    "create_engines.column.catalyst.refused": {
+      "h": "a954f9970b61",
+      "t": "Слот катализатора заполнен или содержит другой катализатор"
+    },
+    "create_engines.display.engine.boost": {
+      "h": "4978a8b35908",
+      "t": "Наддув +%1$s бар"
+    },
+    "create_engines.display.engine.fault.build": {
+      "h": "837444e2fff4",
+      "t": "Отсутствует деталь"
+    },
+    "create_engines.display.engine.fault.cold": {
+      "h": "da257e53b0aa",
+      "t": "Холодный блок"
+    },
+    "create_engines.display.engine.fault.dry_oil": {
+      "h": "a5fa20a343e2",
+      "t": "Сухое масло"
+    },
+    "create_engines.display.engine.fault.fouled": {
+      "h": "b8f0e04e4490",
+      "t": "Загрязнённая свеча"
+    },
+    "create_engines.display.engine.fault.no_air": {
+      "h": "44fa7a4ee3f6",
+      "t": "Нет воздуха"
+    },
+    "create_engines.display.engine.fault.no_cam": {
+      "h": "e5d709af8117",
+      "t": "Нет кулачка"
+    },
+    "create_engines.display.engine.fault.no_exhaust": {
+      "h": "a37679af9d69",
+      "t": "Нет выхлопа"
+    },
+    "create_engines.display.engine.fault.no_fuel": {
+      "h": "6d4c7562606a",
+      "t": "Нет топлива"
+    },
+    "create_engines.display.engine.fault.no_ignition": {
+      "h": "642c39499d6f",
+      "t": "Нет зажигания"
+    },
+    "create_engines.display.engine.fault.no_plug": {
+      "h": "3549ff8e9813",
+      "t": "Нет свечи"
+    },
+    "create_engines.display.engine.fault.no_spark": {
+      "h": "8d678ff4b890",
+      "t": "Нет искры"
+    },
+    "create_engines.display.engine.fault.none": {
+      "h": "a381da6360f7",
+      "t": "Нет неисправностей"
+    },
+    "create_engines.display.engine.fault.too_lean": {
+      "h": "d440d2999c69",
+      "t": "Слишком бедная"
+    },
+    "create_engines.display.engine.fault.too_rich": {
+      "h": "bd88e89ccbd9",
+      "t": "Слишком богатая"
+    },
+    "create_engines.display.engine.fault.uneven": {
+      "h": "e500179a0793",
+      "t": "Неравномерное воспламенение"
+    },
+    "create_engines.display.engine.fault.water": {
+      "h": "33f26cec3c3c",
+      "t": "Под водой"
+    },
+    "create_engines.display.engine.load": {
+      "h": "e88d28173c56",
+      "t": "Нагрузка %1$s%%"
+    },
+    "create_engines.display.engine.none": {
+      "h": "5a908beca718",
+      "t": "Нет двигателя"
+    },
+    "create_engines.display.engine.oil": {
+      "h": "cf68626bb83e",
+      "t": "Масло %1$s%%"
+    },
+    "create_engines.display.engine.power": {
+      "h": "5957dff0dd5c",
+      "t": "%1$s л. с."
+    },
+    "create_engines.display.engine.speed": {
+      "h": "87d7dd45c359",
+      "t": "%1$s RPM"
+    },
+    "create_engines.display.engine.state.coasting": {
+      "h": "709324890acc",
+      "t": "Движение по инерции: нет воспламенения"
+    },
+    "create_engines.display.engine.state.cranking": {
+      "h": "0184a73f6556",
+      "t": "Прокрутка стартером"
+    },
+    "create_engines.display.engine.state.overloaded": {
+      "h": "b991604729c6",
+      "t": "Перегружено"
+    },
+    "create_engines.display.engine.state.running": {
+      "h": "f4ccae29e1bb",
+      "t": "Работает"
+    },
+    "create_engines.display.engine.state.stalled": {
+      "h": "2b8cbe0b6084",
+      "t": "Заглох"
+    },
+    "create_engines.display.engine.temperature": {
+      "h": "671efbd2fecd",
+      "t": "Темп. %1$s°C"
+    },
+    "create_engines.display.engine.torque": {
+      "h": "9f81742d2299",
+      "t": "%1$s SU/RPM"
+    },
+    "create_engines.display.sump.coolant": {
+      "h": "c0b1571afcfe",
+      "t": "Охлаждающая жидкость: %1$s mB"
+    },
+    "create_engines.display.sump.oil": {
+      "h": "bc78f4eab980",
+      "t": "Масло: %1$s mB"
+    },
+    "create_engines.display.sump.pilot": {
+      "h": "bfd364a74de2",
+      "t": "Пусковое топливо: %1$s mB"
+    },
+    "create_engines.display.sump.used": {
+      "h": "3a242320c3ff",
+      "t": "Использовано: %1$s mB"
+    },
+    "create_engines.display.transmission.auto": {
+      "h": "3bf9784c8534",
+      "t": " (авто)"
+    },
+    "create_engines.display.transmission.gear": {
+      "h": "b92e61e639d6",
+      "t": "Передача %1$s"
+    },
+    "create_engines.display.transmission.neutral": {
+      "h": "1c6ac69f1e5d",
+      "t": "Нейтраль"
+    },
+    "create_engines.display.transmission.none": {
+      "h": "23922f3fd404",
+      "t": "Нет трансмиссии"
+    },
+    "create_engines.display.transmission.reverse": {
+      "h": "fae1c6f105d6",
+      "t": "Задний ход"
+    },
+    "create_engines.display_source.battery_charge": {
+      "h": "5eb00cd9949d",
+      "t": "Заряд аккумулятора"
+    },
+    "create_engines.display_source.engine_boost": {
+      "h": "60a5fb5b8c2a",
+      "t": "Наддув двигателя"
+    },
+    "create_engines.display_source.engine_fault": {
+      "h": "62cf9f84f511",
+      "t": "Неисправность двигателя"
+    },
+    "create_engines.display_source.engine_load": {
+      "h": "1657b38ccd7e",
+      "t": "Нагрузка двигателя"
+    },
+    "create_engines.display_source.engine_oil": {
+      "h": "4dccfecada8c",
+      "t": "Состояние моторного масла"
+    },
+    "create_engines.display_source.engine_power": {
+      "h": "79b8e44db33f",
+      "t": "Мощность двигателя"
+    },
+    "create_engines.display_source.engine_smoothness": {
+      "h": "d4301b9c7c25",
+      "t": "Плавность работы двигателя"
+    },
+    "create_engines.display_source.engine_speed": {
+      "h": "5b8546da487e",
+      "t": "Скорость двигателя"
+    },
+    "create_engines.display_source.engine_status": {
+      "h": "d2978f1fd663",
+      "t": "Состояние двигателя"
+    },
+    "create_engines.display_source.engine_temperature": {
+      "h": "ce02ddb4d867",
+      "t": "Температура двигателя"
+    },
+    "create_engines.display_source.engine_torque": {
+      "h": "4528d255f071",
+      "t": "Номинальный крутящий момент двигателя"
+    },
+    "create_engines.display_source.engine_wear": {
+      "h": "684f3536ca77",
+      "t": "Износ двигателя"
+    },
+    "create_engines.display_source.sump_levels": {
+      "h": "ef34864d089b",
+      "t": "Уровень в масляном поддоне"
+    },
+    "create_engines.display_source.transmission_gear": {
+      "h": "5e2338e8b624",
+      "t": "Передача трансмиссии"
+    },
+    "create_engines.goggles.alternator": {
+      "h": "7d559d572d9e",
+      "t": "Генератор"
+    },
+    "create_engines.goggles.alternator.charging": {
+      "h": "e9b2c51f43db",
+      "t": "Заряжает аккумуляторы от своего вала"
+    },
+    "create_engines.goggles.alternator.energy": {
+      "h": "0c9e99645544",
+      "t": "До %1$s FE за такт"
+    },
+    "create_engines.goggles.alternator.fellows": {
+      "h": "a466d152936a",
+      "t": "Генераторов на этом двигателе: %1$s; этот дает %2$s%% заряда"
+    },
+    "create_engines.goggles.alternator.idle": {
+      "h": "c8e89a8a4eb0",
+      "t": "Холостой ход: нужен вращающийся вал и не полностью заряженный аккумулятор"
+    },
+    "create_engines.goggles.alternator.limited": {
+      "h": "e7c3e7501095",
+      "t": "Установлен на %1$s%% мощности: меньшая нагрузка для меньшего заряда"
+    },
+    "create_engines.goggles.alternator.no_battery": {
+      "h": "9abf6bcd3b75",
+      "t": "Ни один аккумулятор не касается его или его двигателя для зарядки"
+    },
+    "create_engines.goggles.alternator.rate": {
+      "h": "5b6607035b79",
+      "t": "Заряжает аккумуляторы со скоростью %1$s FE за такт"
+    },
+    "create_engines.goggles.alternator.share": {
+      "h": "16b5c84fef71",
+      "t": "Потребляет %1$s%% номинального крутящего момента двигателя"
+    },
+    "create_engines.goggles.alternator.supplying": {
+      "h": "7de8b85c7e58",
+      "t": "Поставляет Forge Energy от своего вала"
+    },
+    "create_engines.goggles.available_torque": {
+      "h": "6df2690b2a9f",
+      "t": "Номинальный крутящий момент:"
+    },
+    "create_engines.goggles.basin.column": {
+      "h": "83ecf96afaa3",
+      "t": "Ректификационная колонна производила бы на %1$s%% больше %2$s из этого"
+    },
+    "create_engines.goggles.battery": {
+      "h": "dfcb7c1619d5",
+      "t": "Аккумулятор"
+    },
+    "create_engines.goggles.battery.charge": {
+      "h": "69d07f1dd15d",
+      "t": "Заряд: %1$s%%"
+    },
+    "create_engines.goggles.battery.charging": {
+      "h": "92b67d8bfdf5",
+      "t": "Зарядка %1$s FE за такт: полный заряд примерно через %2$s"
+    },
+    "create_engines.goggles.battery.cold": {
+      "h": "fa164a519265",
+      "t": "Холодный: может выдать только %1$s%% своей емкости"
+    },
+    "create_engines.goggles.battery.cold_hint": {
+      "h": "6de5cca3dc09",
+      "t": "Источник тепла рядом, например горелка всполоха, согревает его и возвращает остальное."
+    },
+    "create_engines.goggles.battery.draining": {
+      "h": "81a4d1008eae",
+      "t": "Разрядка %1$s FE за такт: осталось примерно %2$s"
+    },
+    "create_engines.goggles.battery.flat": {
+      "h": "ba6c49416a94",
+      "t": "Разряжен: генератор должен зарядить его"
+    },
+    "create_engines.goggles.battery.no_engine": {
+      "h": "3b9718486c81",
+      "t": "Не касается коленчатого вала или головки цилиндра двигателя"
+    },
+    "create_engines.goggles.battery.reserve": {
+      "h": "24d6493e3bc6",
+      "t": "Резерв: вкл. Сохраняется для стартера и свечей зажигания"
+    },
+    "create_engines.goggles.battery.reserve_hint": {
+      "h": "b935924a887e",
+      "t": "Используйте гаечный ключ на аккумуляторе, чтобы переключить его резерв. Резерв расходуется последним и первым восполняется генератором"
+    },
+    "create_engines.goggles.battery.reserve_split": {
+      "h": "55a11ce32170",
+      "t": "%1$s из %2$s аккумуляторов в этом ряду цилиндров находятся в резерве, содержа %3$s FE; %4$s FE доступны для усилителей форсунок и проводов других модов"
+    },
+    "create_engines.goggles.battery.size": {
+      "h": "57425750720b",
+      "t": "Этот содержит %1$s FE"
+    },
+    "create_engines.goggles.brake.braking": {
+      "h": "ac7f52e61b41",
+      "t": "Торможение на %1$s%%"
+    },
+    "create_engines.goggles.brake.coasting": {
+      "h": "d0d3bcaaa9bb",
+      "t": "Нет нагрузки на сеть: ничто другое не вращает коленчатый вал, или в сети нет излишка"
+    },
+    "create_engines.goggles.brake.off": {
+      "h": "80b23f3e3bb5",
+      "t": "Выкл: нет сигнала редстоуна"
+    },
+    "create_engines.goggles.brake.stress": {
+      "h": "1c26d64f405d",
+      "t": "Двигатель потребляет %1$s SU из сети"
+    },
+    "create_engines.goggles.broken.hint": {
+      "h": "c3eed9c326ff",
+      "t": "Коленчатый вал должен состоять из непрерывной линии блоков коленчатого вала и колена коленчатого вала. Замените вал между ними на блоки коленчатого вала"
+    },
+    "create_engines.goggles.cam": {
+      "h": "6606eca6093f",
+      "t": "Распределительный вал"
+    },
+    "create_engines.goggles.cam_ratio": {
+      "h": "5b23b1d67e55",
+      "t": "Передаточное отношение к коленчатому валу: %1$s"
+    },
+    "create_engines.goggles.cam_ratio.correct": {
+      "h": "a7bfa4a42da1",
+      "t": "Передаточное число 1:2 для четырехтактного режима"
+    },
+    "create_engines.goggles.cam_ratio.wrong": {
+      "h": "06e6c98201e3",
+      "t": "Должен вращаться вдвое медленнее коленчатого вала"
+    },
+    "create_engines.goggles.cause.build": {
+      "h": "7c8ee458b660",
+      "t": "У цилиндра отсутствует деталь или он не установлен на колено коленчатого вала: проверьте через очки"
+    },
+    "create_engines.goggles.cause.cold": {
+      "h": "d0a9a148beca",
+      "t": "Блок не прогрелся, поэтому он сопротивляется вращению и плохо сжигает топливо: дайте ему прогреться"
+    },
+    "create_engines.goggles.cause.dry_oil": {
+      "h": "d416325ac54d",
+      "t": "Подшипники работают насухую: держите масляный поддон полным"
+    },
+    "create_engines.goggles.cause.fouled": {
+      "h": "3fc9bb61553b",
+      "t": "Сажа на свече зажигания из-за богатой смеси: обедните смесь, пока она не выгорит"
+    },
+    "create_engines.goggles.cause.no_air": {
+      "h": "d4777e1651d1",
+      "t": "Воздух не может поступить: впуск отсутствует, перекрыт или находится под водой"
+    },
+    "create_engines.goggles.cause.no_cam": {
+      "h": "93186303da99",
+      "t": "Кулачок не открывает клапаны: прислоните один к головке и сохраняйте распределительный вал целым"
+    },
+    "create_engines.goggles.cause.no_exhaust": {
+      "h": "710b90c5fec6",
+      "t": "Отработанный газ не может выйти: выхлоп отсутствует, перекрыт или находится под водой"
+    },
+    "create_engines.goggles.cause.no_fuel": {
+      "h": "37ddcae8a0d9",
+      "t": "Топливо не поступает в цилиндр: проверьте форсунку, подачу топлива и рейку"
+    },
+    "create_engines.goggles.cause.no_ignition": {
+      "h": "f09a688d86e1",
+      "t": "Заряд недостаточно горячий для воспламенения: используйте свечу зажигания, пусковое топливо или большую степень сжатия"
+    },
+    "create_engines.goggles.cause.no_plug": {
+      "h": "5cb6eb4301b0",
+      "t": "Корпусу ротора нужна свеча зажигания для воспламенения смеси"
+    },
+    "create_engines.goggles.cause.no_spark": {
+      "h": "06691ea40535",
+      "t": "Свеча зажигания не дает искру: поместите заряженный аккумулятор вплотную к двигателю"
+    },
+    "create_engines.goggles.cause.none": {
+      "h": "b664abc46c6c",
+      "t": "Все в порядке"
+    },
+    "create_engines.goggles.cause.too_lean": {
+      "h": "538869ef264e",
+      "t": "Слишком мало топлива для сгорания с воздухом: увеличьте дозировку форсунки"
+    },
+    "create_engines.goggles.cause.too_rich": {
+      "h": "3bda727037ef",
+      "t": "Слишком много топлива для сгорания с воздухом: уменьшите дозировку или впустите больше воздуха"
+    },
+    "create_engines.goggles.cause.uneven": {
+      "h": "7c21b84727be",
+      "t": "Цилиндры срабатывают неравномерно, поэтому скорость скачет: добавьте цилиндры, выровняйте порядок работы или установите маховик"
+    },
+    "create_engines.goggles.cause.water": {
+      "h": "d409425f5eed",
+      "t": "Часть двигателя находится под водой, и там ничто не горит: поднимите его впуск, выхлоп и блок из воды"
+    },
+    "create_engines.goggles.column.catalyst": {
+      "h": "e7df83014be4",
+      "t": "Катализатор: %1$s x %2$s"
+    },
+    "create_engines.goggles.column.catalyst.none": {
+      "h": "a5c4ee136437",
+      "t": "Катализатор не загружен"
+    },
+    "create_engines.goggles.column.condenser": {
+      "h": "5b257270f1d7",
+      "t": "Конденсатор"
+    },
+    "create_engines.goggles.column.fault.base": {
+      "h": "2ef3a1a67cda",
+      "t": "Кипятильники не образуют квадрат шириной от 1 до 3 блоков"
+    },
+    "create_engines.goggles.column.fault.lean_blocked": {
+      "h": "23dd3aa4f75a",
+      "t": "Колонна здесь наклоняется, и ей требуется место для соединений: %1$s в %2$s мешает"
+    },
+    "create_engines.goggles.column.fault.no_condenser": {
+      "h": "67a5ca6e4eb2",
+      "t": "Сверху нет конденсатора"
+    },
+    "create_engines.goggles.column.fault.no_section": {
+      "h": "8d1900cfc206",
+      "t": "Нет секций колонны между кипятильниками и конденсатором"
+    },
+    "create_engines.goggles.column.fault.none": {
+      "h": "58a39f52626d",
+      "t": "Сформировано"
+    },
+    "create_engines.goggles.column.fault.ragged": {
+      "h": "35ef499dcd38",
+      "t": "В слое отсутствует блок или установлен не тот элемент"
+    },
+    "create_engines.goggles.column.fault.too_tall": {
+      "h": "7e2ddb237bfe",
+      "t": "Слишком высоко: максимум 32 секции"
+    },
+    "create_engines.goggles.column.heat.heated": {
+      "h": "5128a9a9d934",
+      "t": "Нагретое основание"
+    },
+    "create_engines.goggles.column.heat.low": {
+      "h": "692bb0b55782",
+      "t": "Слабо нагретое основание: нагретые маршруты работают медленнее"
+    },
+    "create_engines.goggles.column.limit.none": {
+      "h": "f4ccae29e1bb",
+      "t": "Работает"
+    },
+    "create_engines.goggles.column.reboiler": {
+      "h": "d1552785fdce",
+      "t": "Кипятильник"
+    },
+    "create_engines.goggles.compression_brake": {
+      "h": "144905a5379b",
+      "t": "Компрессионный тормоз"
+    },
+    "create_engines.goggles.cylinder": {
+      "h": "4a103f5fd80c",
+      "t": "Цилиндр"
+    },
+    "create_engines.goggles.dyno.delta_band": {
+      "h": "f6bef9bd9428",
+      "t": "Диапазон мощности шириной %1$s RPM"
+    },
+    "create_engines.goggles.dyno.delta_peak": {
+      "h": "80ec00fb5b7c",
+      "t": "Пик мощности %1$s RPM"
+    },
+    "create_engines.goggles.dyno.delta_power": {
+      "h": "4670a08053cf",
+      "t": "Пик мощности %1$s%% (%2$s SU)"
+    },
+    "create_engines.goggles.dyno.delta_same": {
+      "h": "8bed06d959cf",
+      "t": "Так же, как при прошлом замере"
+    },
+    "create_engines.goggles.dyno.delta_torque": {
+      "h": "3c87dfad9005",
+      "t": "Пик крутящего момента %1$s%% (%2$s SU на RPM)"
+    },
+    "create_engines.goggles.dyno.hint": {
+      "h": "b7b2dd617b3b",
+      "t": "Это то, на что рассчитан двигатель на каждой скорости: с учётом его топлива, смеси, наддува и плавности работы. Сигнал редстоуна растёт по мере приближения его скорости к скорости пика мощности"
+    },
+    "create_engines.goggles.dyno.measuring": {
+      "h": "8ad51b95d443",
+      "t": "Всё ещё измеряется характеристика двигателя"
+    },
+    "create_engines.goggles.dyno.no_engine": {
+      "h": "7d2671a6033f",
+      "t": "Не подключено к двигателю: установите напротив коленчатого вала, цилиндра или головки"
+    },
+    "create_engines.goggles.dyno.now": {
+      "h": "431c9357650a",
+      "t": "Двигатель сейчас: %1$s RPM"
+    },
+    "create_engines.goggles.dyno.peak_power": {
+      "h": "238107d5aa7e",
+      "t": "Пик мощности: %1$s SU (%3$s л. с.) при %2$s RPM"
+    },
+    "create_engines.goggles.dyno.peak_torque": {
+      "h": "5029059e9ba5",
+      "t": "Пик крутящего момента: %1$s SU на RPM при %2$s RPM"
+    },
+    "create_engines.goggles.dyno.power": {
+      "h": "f13240e5809f",
+      "t": "Мощность %1$s"
+    },
+    "create_engines.goggles.dyno.powerband": {
+      "h": "938c6175b195",
+      "t": "Диапазон мощности: от %1$s до %2$s RPM, в пределах десятой доли пиковой мощности"
+    },
+    "create_engines.goggles.dyno.previous": {
+      "h": "add05d2df9c4",
+      "t": "Сравнение с прошлым замером:"
+    },
+    "create_engines.goggles.dyno.range": {
+      "h": "ca47359cb2c2",
+      "t": "от %1$s RPM до %2$s RPM"
+    },
+    "create_engines.goggles.dyno.rated": {
+      "h": "d583491cb3d9",
+      "t": "Номинал сейчас: %1$s SU на RPM, %2$s SU (%3$s л. с.) на этой скорости"
+    },
+    "create_engines.goggles.dyno.torque": {
+      "h": "df316a4a03be",
+      "t": "Крутящий момент %1$s"
+    },
+    "create_engines.goggles.exhaust_brake": {
+      "h": "01fe92377205",
+      "t": "Выхлопной тормоз"
+    },
+    "create_engines.goggles.governor": {
+      "h": "061a401b2dc9",
+      "t": "Регулятор"
+    },
+    "create_engines.goggles.head": {
+      "h": "e94582cff8ae",
+      "t": "Головка цилиндра"
+    },
+    "create_engines.goggles.heat_exchanger": {
+      "h": "080c2d491fce",
+      "t": "Теплообменник выхлопных газов"
+    },
+    "create_engines.goggles.maf": {
+      "h": "58b978fb12f2",
+      "t": "MAF-датчик"
+    },
+    "create_engines.goggles.nitrous_vaporiser": {
+      "h": "e75f468e6ad4",
+      "t": "Испаритель закиси азота"
+    },
+    "create_engines.goggles.plate": {
+      "h": "4e9eaf1b033a",
+      "t": "Табличка изготовителя"
+    },
+    "create_engines.goggles.plate.power": {
+      "h": "238107d5aa7e",
+      "t": "Пик мощности: %1$s SU (%3$s л. с.) при %2$s RPM"
+    },
+    "create_engines.goggles.plate.torque": {
+      "h": "5029059e9ba5",
+      "t": "Пик крутящего момента: %1$s SU на RPM при %2$s RPM"
+    },
+    "create_engines.goggles.radiator": {
+      "h": "e15f88dcd76f",
+      "t": "Радиатор"
+    },
+    "create_engines.goggles.recorder.no_engine": {
+      "h": "7d2671a6033f",
+      "t": "Не подключено к двигателю: установите напротив коленчатого вала, цилиндра или головки"
+    },
+    "create_engines.goggles.rotor": {
+      "h": "d9fdbc4214e6",
+      "t": "Корпус ротора"
+    },
+    "create_engines.goggles.rpm": {
+      "h": "87d7dd45c359",
+      "t": "%1$s RPM"
+    },
+    "create_engines.goggles.soot_trap": {
+      "h": "dd1be083b5e5",
+      "t": "Сажеуловитель"
+    },
+    "create_engines.goggles.starter": {
+      "h": "262b4ff6afdd",
+      "t": "Стартер"
+    },
+    "create_engines.goggles.state.coasting": {
+      "h": "709324890acc",
+      "t": "Движение по инерции: нет воспламенения"
+    },
+    "create_engines.goggles.state.cranking": {
+      "h": "0184a73f6556",
+      "t": "Прокрутка стартером"
+    },
+    "create_engines.goggles.state.overloaded": {
+      "h": "b991604729c6",
+      "t": "Перегружено"
+    },
+    "create_engines.goggles.state.running": {
+      "h": "f4ccae29e1bb",
+      "t": "Работает"
+    },
+    "create_engines.goggles.state.stalled": {
+      "h": "2b8cbe0b6084",
+      "t": "Заглох"
+    },
+    "create_engines.goggles.su_per_rpm": {
+      "h": "9f81742d2299",
+      "t": "%1$s SU/RPM"
+    },
+    "create_engines.goggles.sump.no_engine": {
+      "h": "3b9718486c81",
+      "t": "Не касается коленчатого вала или головки цилиндра двигателя"
+    },
+    "create_engines.goggles.supercharger": {
+      "h": "6e21ba6f0b35",
+      "t": "Нагнетатель"
+    },
+    "create_engines.goggles.transmission": {
+      "h": "3e10134259ab",
+      "t": "Трансмиссия"
+    },
+    "create_engines.goggles.turbo": {
+      "h": "5e690061db96",
+      "t": "Турбонагнетатель"
+    },
+    "create_engines.goggles.variable_governor": {
+      "h": "d846e585815c",
+      "t": "Настраиваемый регулятор"
+    },
+    "create_engines.ponder.nitrous_vaporiser.header": {
+      "h": "e75f468e6ad4",
+      "t": "Испаритель закиси азота"
+    },
+    "create_engines.ponder.turbocharger.header": {
+      "h": "0ad69b2b0957",
+      "t": "Принудительный наддув"
+    },
+    "create_engines.value.sump_signal.0": {
+      "h": "3db8b5bd360a",
+      "t": "Моторное масло"
+    },
+    "create_engines.value.sump_signal.1": {
+      "h": "9ad272fc46ad",
+      "t": "Отработанное масло"
+    },
+    "fluid.create_engines.coolant": {
+      "h": "46115858c93d",
+      "t": "Охлаждающая жидкость"
+    },
+    "fluid.create_engines.diesel": {
+      "h": "0a3408c47c37",
+      "t": "Дизельное топливо"
+    },
+    "fluid.create_engines.engine_oil": {
+      "h": "3db8b5bd360a",
+      "t": "Моторное масло"
+    },
+    "fluid.create_engines.ethanol": {
+      "h": "cc7cf711a7d6",
+      "t": "Этанол"
+    },
+    "fluid.create_engines.gasoline": {
+      "h": "3023b176e3ba",
+      "t": "Бензин"
+    },
+    "fluid.create_engines.glycerin": {
+      "h": "ab5c27fb9075",
+      "t": "Глицерин"
+    },
+    "fluid.create_engines.kerosene": {
+      "h": "1d58e770b71c",
+      "t": "Керосин"
+    },
+    "fluid.create_engines.methanol": {
+      "h": "a090ced204c5",
+      "t": "Метанол"
+    },
+    "fluid.create_engines.nitrous_oxide": {
+      "h": "11370debc073",
+      "t": "Жидкая закись азота"
+    },
+    "fluid.create_engines.plant_oil": {
+      "h": "950a80e214a2",
+      "t": "Растительное масло"
+    },
+    "fluid.create_engines.sugar_mash": {
+      "h": "9365c2e7b0ab",
+      "t": "Сахарная заторная смесь"
+    },
+    "fluid.create_engines.used_oil": {
+      "h": "9ad272fc46ad",
+      "t": "Отработанное масло"
+    },
+    "item.create_engines.apex_seals": {
+      "h": "29a44fab7592",
+      "t": "Апексовые уплотнения"
+    },
+    "item.create_engines.bank_builder": {
+      "h": "a5535a0401de",
+      "t": "Конструктор ряда цилиндров"
+    },
+    "item.create_engines.blueprint": {
+      "h": "696f52e5d179",
+      "t": "Чертеж"
+    },
+    "item.create_engines.brake_rocker": {
+      "h": "f8860a7371f2",
+      "t": "Тормозное коромысло"
+    },
+    "item.create_engines.butterfly_valve": {
+      "h": "78e55b3d252f",
+      "t": "Дроссельная заслонка"
+    },
+    "item.create_engines.cardboard_gasket": {
+      "h": "ee528a8aaeb2",
+      "t": "Картонная прокладка"
+    },
+    "item.create_engines.connecting_rod": {
+      "h": "825036c34987",
+      "t": "Шатун"
+    },
+    "item.create_engines.coolant_bucket": {
+      "h": "0ef35bda431a",
+      "t": "Ведро охлаждающей жидкости"
+    },
+    "item.create_engines.copper_gasket": {
+      "h": "3bf989b09da7",
+      "t": "Медная прокладка"
+    },
+    "item.create_engines.creative_service_kit": {
+      "h": "7b8051ad47a2",
+      "t": "Творческий ремонтный комплект"
+    },
+    "item.create_engines.diesel_bucket": {
+      "h": "96a3b328c09e",
+      "t": "Ведро дизельного топлива"
+    },
+    "item.create_engines.engine_oil_bucket": {
+      "h": "eaf1b29e8466",
+      "t": "Ведро моторного масла"
+    },
+    "item.create_engines.ethanol_bucket": {
+      "h": "4eb28809a377",
+      "t": "Ведро этанола"
+    },
+    "item.create_engines.forged_piston": {
+      "h": "d5dd8cc7e52b",
+      "t": "Кованый поршень"
+    },
+    "item.create_engines.fuel_injector": {
+      "h": "b47a7a9e8e84",
+      "t": "Форсунка"
+    },
+    "item.create_engines.gasoline_bucket": {
+      "h": "f610c86f8d23",
+      "t": "Ведро бензина"
+    },
+    "item.create_engines.glycerin_bucket": {
+      "h": "61d7cf52b546",
+      "t": "Ведро глицерина"
+    },
+    "item.create_engines.headphones": {
+      "h": "c3dcca903695",
+      "t": "Шумоподавляющие наушники"
+    },
+    "item.create_engines.heavy_connecting_rod": {
+      "h": "5c8513f13fbc",
+      "t": "Тяжелый шатун"
+    },
+    "item.create_engines.high_compression_piston": {
+      "h": "ae401052484f",
+      "t": "Поршень с высокой степенью сжатия"
+    },
+    "item.create_engines.high_compression_rotor": {
+      "h": "362c6c658d03",
+      "t": "Ротор с высокой степенью сжатия"
+    },
+    "item.create_engines.ignition_coil": {
+      "h": "3eefd80d543a",
+      "t": "Катушка зажигания"
+    },
+    "item.create_engines.incomplete_copper_gasket": {
+      "h": "8a4f52f2ecc5",
+      "t": "Незаконченная медная прокладка"
+    },
+    "item.create_engines.injector_assist": {
+      "h": "27289665d134",
+      "t": "Усилитель форсунки"
+    },
+    "item.create_engines.jerry_can": {
+      "h": "3a6a3c4eb6c7",
+      "t": "Канистра"
+    },
+    "item.create_engines.kerosene_bucket": {
+      "h": "a56727c91d89",
+      "t": "Ведро керосина"
+    },
+    "item.create_engines.light_connecting_rod": {
+      "h": "bcbe8e56fbe5",
+      "t": "Легкий шатун"
+    },
+    "item.create_engines.lightweight_rotor": {
+      "h": "7b5223c0c11c",
+      "t": "Облегченный ротор"
+    },
+    "item.create_engines.low_compression_piston": {
+      "h": "32acc5297f6a",
+      "t": "Поршень с низкой степенью сжатия"
+    },
+    "item.create_engines.low_compression_rotor": {
+      "h": "ebaa0fdef7ac",
+      "t": "Ротор с низкой степенью сжатия"
+    },
+    "item.create_engines.methanol_bucket": {
+      "h": "65a6b0c9d19c",
+      "t": "Ведро метанола"
+    },
+    "item.create_engines.nitrous_oxide_bucket": {
+      "h": "94e2ff4155b1",
+      "t": "Ведро жидкой закиси азота"
+    },
+    "item.create_engines.oil_filter": {
+      "h": "7e2d4fc05157",
+      "t": "Масляный фильтр"
+    },
+    "item.create_engines.piston": {
+      "h": "39f013ebe2c0",
+      "t": "Поршень"
+    },
+    "item.create_engines.plant_oil_bucket": {
+      "h": "9a88ac34d13c",
+      "t": "Ведро растительного масла"
+    },
+    "item.create_engines.precision_injector": {
+      "h": "7625dacbd2f6",
+      "t": "Прецизионная форсунка"
+    },
+    "item.create_engines.precision_rotor": {
+      "h": "43926b97861a",
+      "t": "Прецизионный ротор"
+    },
+    "item.create_engines.rotor": {
+      "h": "a70a491eb877",
+      "t": "Ротор"
+    },
+    "item.create_engines.rubber_gasket": {
+      "h": "7d7d65b39847",
+      "t": "Резиновая прокладка"
+    },
+    "item.create_engines.service_kit": {
+      "h": "9809f15bd1bd",
+      "t": "Ремонтный комплект"
+    },
+    "item.create_engines.soot": {
+      "h": "6dba225c5c1e",
+      "t": "Сажа"
+    },
+    "item.create_engines.spark_plug": {
+      "h": "6275a5bdd70c",
+      "t": "Свеча зажигания"
+    },
+    "item.create_engines.stock_gasket": {
+      "h": "ab8de951a07c",
+      "t": "Стандартная прокладка"
+    },
+    "item.create_engines.sugar_mash_bucket": {
+      "h": "faa36f836aed",
+      "t": "Ведро сахарной заторной смеси"
+    },
+    "item.create_engines.timing_tool": {
+      "h": "9b0aa8cc1dee",
+      "t": "Инструмент настройки фаз"
+    },
+    "item.create_engines.used_oil_bucket": {
+      "h": "1962eb5a64e6",
+      "t": "Ведро отработанного масла"
+    },
+    "itemGroup.create_engines.main": {
+      "h": "a8ba83051549",
+      "t": "Create: Engine Engineer"
+    },
+    "plugin_create_engines": {
+      "h": "a8ba83051549",
+      "t": "Create: Engine Engineer"
+    },
+    "tag.fluid.c.diesel": {
+      "h": "0a3408c47c37",
+      "t": "Дизельное топливо"
+    },
+    "tag.fluid.c.ethanol": {
+      "h": "cc7cf711a7d6",
+      "t": "Этанол"
+    },
+    "tag.fluid.c.gasoline": {
+      "h": "3023b176e3ba",
+      "t": "Бензин"
+    },
+    "tag.fluid.c.kerosene": {
+      "h": "1d58e770b71c",
+      "t": "Керосин"
+    },
+    "tag.fluid.c.methanol": {
+      "h": "a090ced204c5",
+      "t": "Метанол"
+    },
+    "tag.fluid.c.plantoil": {
+      "h": "950a80e214a2",
+      "t": "Растительное масло"
+    }
+  },
+  "rejected": {
+    "advancement.create_engines.builder.twelve_cylinders": {
+      "h": "8ed335d21578",
+      "t": "Двенадцать разгневанных поршней",
+      "why": [
+        "uses another word for \"piston\" (the glossary says \"поршень\")"
+      ]
+    },
+    "create_engines.goggles.battery.bank": {
+      "h": "7d7ba23cc4dc",
+      "t": "Блок из %1$s аккумуляторов: %2$s из %3$s FE",
+      "why": [
+        "uses another word for \"bank\" (the glossary says \"ряд цилиндров\")"
+      ]
+    },
+    "create_engines.goggles.battery.reserve_off": {
+      "h": "de3513ac7d3a",
+      "t": "Резерв: выкл. Отдает энергию всему, что потребляет из блока",
+      "why": [
+        "uses another word for \"bank\" (the glossary says \"ряд цилиндров\")"
+      ]
+    },
+    "item.create_engines.piston_ring": {
+      "h": "92db1d8a080f",
+      "t": "Поршневое кольцо",
+      "why": [
+        "uses another word for \"piston\" (the glossary says \"поршень\")"
+      ]
+    }
+  }
+}

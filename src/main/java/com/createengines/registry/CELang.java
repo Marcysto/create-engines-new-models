@@ -76,7 +76,7 @@ public final class CELang {
 		raw("tool.bank_builder.grade.precision", "precision parts");
 		raw("tool.bank_builder.upgraded", "Swapped %1$s standard part(s) for precision ones; the old parts are back in your inventory");
 		raw("tool.bank_builder.layout.inline", "Inline (the face you click)");
-		raw("tool.bank_builder.layout.vee", "Vee (that face and the next, a quarter turn round)");
+		raw("tool.bank_builder.layout.vee", "Vee (two banks, diagonal either side of that face)");
 		raw("tool.bank_builder.layout.flat", "Flat (that face and the one opposite)");
 		raw("tool.bank_builder.layout.w", "W (that face and the two either side)");
 		raw("tool.bank_builder.layout.x", "X (all four faces)");
@@ -396,6 +396,7 @@ public final class CELang {
 		raw("goggles.starter.overrun", "Engaged, engine outrunning it");
 		raw("goggles.starter.warming", "Cranking and choking a cold engine");
 		raw("goggles.starter.no_engine", "Not touching a crankshaft");
+		raw("goggles.starter.unfed", "Input driven only by its own engine, or by engines not running: it needs another drive");
 		raw("goggles.starter.drawing", "Spending battery charge to turn the engine over");
 		raw("goggles.starter.weak", "Batteries nearly flat: charge them, or an alternator on the crank line will as it turns");
 
@@ -449,6 +450,21 @@ public final class CELang {
 		raw("goggles.radiator.basin", "Warm enough to heat a basin or a boiler on top of it");
 		raw("goggles.radiator.hint",
 			"A closed loop: it uses up no coolant unless the engine is critically hot");
+
+		raw("goggles.compression_condenser", "Compression Condenser");
+		raw("goggles.compression_condenser.working", "Compressing: the column's gas is being made liquid");
+		raw("goggles.compression_condenser.idle", "Turning, with no gas to condense");
+		raw("goggles.compression_condenser.slow", "Not turning fast enough to compress");
+		raw("goggles.compression_condenser.hint",
+			"Set against a refining column running nitre solution. It puts stress on its shaft only while it compresses");
+
+		raw("goggles.nitrous_vaporiser", "Nitrous Vaporiser");
+		raw("goggles.nitrous_vaporiser.empty", "Empty: pipe Liquid Nitrous Oxide into a side face");
+		raw("goggles.nitrous_vaporiser.on", "Switched on by redstone");
+		raw("goggles.nitrous_vaporiser.off", "Switched off: a redstone signal turns it on");
+		raw("goggles.nitrous_vaporiser.lasts", "Enough liquid for about %1$s firings");
+		raw("goggles.nitrous_vaporiser.hint",
+			"Sits in an intake run. The air goes through its two ends; the liquid goes in on a side. While it is on, the cylinders on its intake draw a denser, colder charge, and a high compression engine may pre-ignite sooner. It uses liquid only while they burn");
 
 		raw("goggles.sump", "Oil Sump");
 		raw("tooltip.jerry_can.empty", "Empty: holds %1$s mB of one fluid");
@@ -522,6 +538,7 @@ public final class CELang {
 		raw("goggles.column.heat.none", "Cold base");
 		raw("goggles.column.heat.heated", "Heated base");
 		raw("goggles.column.heat.superheated", "Superheated base");
+		raw("goggles.column.heat.low", "Low heat base: heated routes run slower");
 		// Recipe viewer pages (JEI and EMI) for the column's routes. EMI names a category by its own key.
 		raw("recipe.fuels.title", "Engine Fuels");
 		raw("recipe.parts.title", "Engine Parts");
@@ -566,6 +583,7 @@ public final class CELang {
 		raw("goggles.column.limit.wrong_catalyst", "Held back: the catalyst loaded is not for this feed");
 		raw("column.catalyst.refused", "The catalyst slot is full, or holds a different catalyst");
 		raw("goggles.column.limit.product_full", "Held back: the product tank is full");
+		raw("goggles.column.limit.no_compression", "Held back: no Compression Condenser is turning against the column");
 		raw("goggles.column.catalyst", "Catalyst: %1$s x %2$s");
 		raw("goggles.column.catalyst.none", "No catalyst loaded");
 		raw("goggles.column.hint", "A column is a square of Reboilers (1 to 3 blocks wide), Column Sections of the same square on them, and Condensers of that square on top");
@@ -747,6 +765,7 @@ public final class CELang {
 		raw("jade.engine.boost", "Boost: %1$s");
 		REGISTRATE.addRawLang("config.jade.plugin_create_engines.engine", "Engine state");
 		REGISTRATE.addRawLang("plugin_create_engines", "Create: Engine Engineer");
+		CEControlLang.register();
 	}
 
 	private static void raw(String key, String value) {

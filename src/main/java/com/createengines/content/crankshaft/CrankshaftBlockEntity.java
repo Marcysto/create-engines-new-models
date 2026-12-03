@@ -72,6 +72,8 @@ public class CrankshaftBlockEntity extends GeneratingKineticBlockEntity implemen
 
 	private float publishedSpeed;
 	private float publishedCapacity;
+	/** See {@link #publishBrake}; not saved, the engine says it again. */
+	private float brakeImpact;
 	private @Nullable BlockPos primaryPos;
 	/** +1 if gearing turns this crank the way the engine's primary turns, -1 if the other way. */
 	private int sense = 1;
@@ -270,6 +272,7 @@ public class CrankshaftBlockEntity extends GeneratingKineticBlockEntity implemen
 	private void stopGenerating() {
 		if (controller != null)
 			return;
+		publishBrake(0);
 		publishCapacity(0);
 		publishSpeed(0);
 	}
@@ -300,6 +303,25 @@ public class CrankshaftBlockEntity extends GeneratingKineticBlockEntity implemen
 		return publishedCapacity;
 	}
 
+	/** Puts a braking engine's load on the network, stress per RPM, as an Alternator puts its own. */
+	public void publishBrake(float impact) {
+		if (impact == 0 && brakeImpact == 0 && lastStressApplied == 0)
+			return;
+		brakeImpact = impact;
+		if (hasNetwork())
+			getOrCreateNetwork().updateStressFor(this, calculateStressApplied());
+	}
+
+	/** The load a brake is putting on this crank's network, stress per RPM. */
+	public float brakeImpact() {
+		return brakeImpact;
+	}
+
+	/** Total capacity (SU) of the kinetic network this crank is in. */
+	public float networkCapacity() {
+		return capacity;
+	}
+
 	/** Total stress (SU) the kinetic network this crank is in is asking for. */
 	public float networkStress() {
 		return stress;
@@ -318,8 +340,8 @@ public class CrankshaftBlockEntity extends GeneratingKineticBlockEntity implemen
 
 	@Override
 	public float calculateStressApplied() {
-		lastStressApplied = 0;
-		return 0;
+		lastStressApplied = brakeImpact;
+		return brakeImpact;
 	}
 
 	/**

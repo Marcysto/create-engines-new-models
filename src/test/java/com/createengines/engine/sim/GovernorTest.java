@@ -187,6 +187,60 @@ class GovernorTest {
 		assertTrue(range[1] - range[0] < 8, "steady: " + range[0] + " to " + range[1]);
 	}
 
+	/** A ranged governor asks for its low idle with no signal, its high idle at 15 and a straight line between. */
+	@Test
+	void aRangedGovernorFollowsTheSignalBetweenItsTwoSpeeds() {
+		assertEquals(60, Governor.ranged(60, 180, 0), 1e-9);
+		assertEquals(100, Governor.ranged(60, 180, 5), 1e-9);
+		assertEquals(140, Governor.ranged(60, 180, 10), 1e-9);
+		assertEquals(180, Governor.ranged(60, 180, 15), 1e-9);
+	}
+
+	@Test
+	void aLowIdleAboveTheHighOneCountsAsTheHighOne() {
+		for (int signal = 0; signal <= 15; signal++)
+			assertEquals(100, Governor.ranged(200, 100, signal), 1e-9);
+		assertEquals(90, Governor.ranged(90, 90, 7), 1e-9);
+	}
+
+	@Test
+	void aRangedGovernorStaysInRangeWhateverItIsGiven() {
+		assertEquals(60, Governor.ranged(60, 180, -4), 1e-9);
+		assertEquals(180, Governor.ranged(60, 180, 99), 1e-9);
+		double[] odd = {Double.NaN, Double.POSITIVE_INFINITY, Double.NEGATIVE_INFINITY, -5, 0, 1e12};
+		for (double low : odd)
+			for (double high : odd)
+				for (int signal : new int[] {Integer.MIN_VALUE, 0, 8, 15, Integer.MAX_VALUE}) {
+					double asked = Governor.ranged(low, high, signal);
+					assertTrue(Double.isFinite(asked) && asked >= Governor.MIN_COMMANDED && asked <= 1e12,
+						low + " " + high + " " + signal + " gave " + asked);
+				}
+	}
+
+	/**
+	 * The hand throttle dropped from the shipped high idle to the shipped low idle all at once: the rack shuts while the
+	 * engine coasts down, and it must open again in time. Diesel and spark, with and without a load. An unloaded one takes
+	 * a long while to coast down, so it is watched for two minutes.
+	 */
+	@Test
+	void aDropFromHighIdleToLowIdleDoesNotStall() {
+		for (boolean spark : new boolean[] {false, true})
+			for (int cylinders : new int[] {1, 4, 8})
+				for (double load : new double[] {0, 0.3}) {
+					EngineSimulation sim = engine(cylinders, spark ? FuelSpec.GASOLINE : FuelSpec.DIESEL, spark);
+					Governor governor = new Governor();
+					run(sim, governor, Governor.ranged(60, 160, 15), load, 20, null);
+					double slowest = Double.MAX_VALUE;
+					for (int t = 0; t < 2400; t++) {
+						run(sim, governor, Governor.ranged(60, 160, 0), load, EngineSimulation.TICK, null);
+						slowest = Math.min(slowest, sim.rpm());
+					}
+					String which = (spark ? "spark " : "diesel ") + cylinders + " cylinders, load " + load;
+					assertTrue(slowest > 30, which + " dipped to " + slowest);
+					assertEquals(60, sim.rpm(), 8, which + " settles on its low idle");
+				}
+	}
+
 	/** Picking up from a saved rack position carries on from it rather than throwing the rack open. */
 	@Test
 	void aSeededGovernorContinuesFromItsSavedRack() {

@@ -94,6 +94,22 @@ public final class Governor {
 		return Math.min(setting, Math.max(MIN_COMMANDED, asked));
 	}
 
+	/**
+	 * The speed a governor with two settings holds for a redstone signal: the low one with none, the high one at 15, and in
+	 * a straight line between. A low setting above the high one counts as the high one, and neither counts as less than
+	 * {@link #MIN_COMMANDED}.
+	 *
+	 * @param low    the low idle, RPM
+	 * @param high   the high idle, RPM
+	 * @param signal the redstone strength at the governor
+	 */
+	public static double ranged(double low, double high, int signal) {
+		double top = Double.isFinite(high) ? Math.max(MIN_COMMANDED, high) : MIN_COMMANDED;
+		double bottom = Double.isFinite(low) ? Math.max(MIN_COMMANDED, Math.min(low, top)) : MIN_COMMANDED;
+		int asked = Math.max(0, Math.min(signal, Throttle.FULL_SIGNAL));
+		return bottom + (top - bottom) * asked / Throttle.FULL_SIGNAL;
+	}
+
 	/** The throttle opening a governed spark engine is held at for a rack position. */
 	public static double opening(double position) {
 		return MIN_OPENING + (1 - MIN_OPENING) * Math.max(0, Math.min(1, position));

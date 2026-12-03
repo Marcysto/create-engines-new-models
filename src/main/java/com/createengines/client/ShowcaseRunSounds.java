@@ -18,8 +18,6 @@ import com.createengines.engine.topology.FiringPlanner;
 import com.createengines.registry.CEBlocks;
 
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.Direction;
-import net.minecraft.core.Direction.Axis;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.level.block.Blocks;
@@ -54,14 +52,11 @@ final class ShowcaseRunSounds {
 	/** Ends every bank's exhaust in a bare pipe and its opening, in place of the Muffler the Bank Builder's engine has. */
 	private static void bare(ServerLevel level) {
 		BlockPos at = pad(V8_BAY);
-		for (Direction bore : BankBuilderItem.faces(BankBuilderItem.Layout.VEE, Axis.X, Direction.UP)) {
-			Direction exhaust = ShowcaseRunBuild.intakeSide(bore)
-				.getOpposite();
+		for (ShowcaseRunBuild.Bank bank : ShowcaseRunBuild.banks(BankBuilderItem.Layout.VEE)) {
 			List<BlockPos> row = new ArrayList<>();
 			for (int x = 2; x <= V8_THROWS + 2; x++)
-				row.add(at.offset(x, CY, CZ)
-					.relative(bore, 2)
-					.relative(exhaust));
+				row.add(bank.head(at.offset(x, CY, CZ))
+					.relative(bank.exhaust()));
 			ShowcaseRunBuild.pipe(level, row.get(row.size() - 1), (ManifoldBlock) CEBlocks.EXHAUST_MANIFOLD.get());
 			// Each pipe joins up again to whatever is beside it now
 			for (BlockPos pos : row)

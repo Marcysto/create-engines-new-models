@@ -46,6 +46,9 @@ public final class PartShapes {
 	public static final VoxelShape[] ALTERNATOR = axial(PartBoxes.ALTERNATOR);
 	public static final VoxelShape BLACK_BOX = union(PartBoxes.BLACK_BOX);
 	public static final VoxelShape GOVERNOR = union(PartBoxes.GOVERNOR);
+	public static final VoxelShape VARIABLE_GOVERNOR = union(PartBoxes.VARIABLE_GOVERNOR);
+	public static final VoxelShape[] COMPRESSION_BRAKE = axial(PartBoxes.COMPRESSION_BRAKE);
+	public static final VoxelShape EXHAUST_BRAKE_BODY = union(PartBoxes.EXHAUST_BRAKE);
 	public static final VoxelShape FLARE_STACK = union(PartBoxes.FLARE_STACK);
 	public static final VoxelShape[] STARTER = directional(PartBoxes.STARTER);
 	public static final VoxelShape[] AIR_INTAKE = directional(PartBoxes.AIR_INTAKE);
@@ -55,6 +58,8 @@ public final class PartShapes {
 	public static final VoxelShape[] SUPERCHARGER = axial(PartBoxes.SUPERCHARGER);
 	public static final VoxelShape[] VARIABLE_SUPERCHARGER = axial(PartBoxes.VARIABLE_SUPERCHARGER);
 	public static final VoxelShape[] AIR_FILTER = axial(PartBoxes.AIR_FILTER);
+	public static final VoxelShape[] NITROUS_VAPORISER = axial(PartBoxes.NITROUS_VAPORISER);
+	public static final VoxelShape[] COMPRESSION_CONDENSER = axial(PartBoxes.COMPRESSION_CONDENSER);
 	public static final VoxelShape[] INTERCOOLER = axial(PartBoxes.INTERCOOLER);
 	public static final VoxelShape[] EXHAUST_CANISTER = axial(PartBoxes.EXHAUST_CANISTER);
 	public static final VoxelShape[] CAM_LOBE = axial(PartBoxes.CAM_LOBE);

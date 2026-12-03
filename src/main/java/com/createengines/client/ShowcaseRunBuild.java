@@ -5,7 +5,9 @@ import static com.createengines.client.ShowcaseRunWorks.*;
 import static com.createengines.client.ShowcaseRunRover.*;
 
 import java.util.ArrayList;
+import java.util.LinkedHashSet;
 import java.util.List;
+import java.util.Set;
 
 import com.createengines.CreateEngines;
 import com.createengines.content.airflow.ManifoldBlock;
@@ -143,10 +145,11 @@ final class ShowcaseRunBuild {
 	/**
 	 * A banked engine laid out by the Bank Builder: a crank along X with {@code count} throws side by side, a cam line
 	 * driven from the crank's far end at half its speed, an intake pipe on one side of each bank and an exhaust pipe on
-	 * the other, a flywheel on the end, and a starter underneath. The {@link Kit} says what else it wears: a turbo on the
+	 * the other (a vee's two banks share the intake pipe between them), a flywheel on the end, and a starter underneath. The {@link Kit} says what else it wears: a turbo on the
 	 * exhaust's east end (its compressor breathing from the east, its air coming back along the near side), a
 	 * motor-driven blower with its intercooler and air intake at the intake's west end, or a plain throttle, muffler and
-	 * outlet; and the instruments that go on a test-bed engine.
+	 * outlet; and the instruments that go on a test-bed engine. A vee's shared intake breathes through a throttle at each
+	 * end, or through its turbos; it takes no blower and no instruments, which would stand where its own parts are.
 	 */
 	static void bank(ServerLevel level, ServerPlayer player, BlockPos at, BankBuilderItem.Layout layout, int count,
 		Kit kit) {
@@ -164,7 +167,13 @@ final class ShowcaseRunBuild {
 		Kit kit, int stages, boolean precision) {
 		Fuel fuel = kit.fuel();
 		boolean spark = fuel == Fuel.GASOLINE;
+		boolean vee = layout == BankBuilderItem.Layout.VEE;
+		if (vee && (kit.blowers() > 0 || kit.instruments()))
+			throw new IllegalArgumentException("A staged vee takes no blower and no instruments");
 		int lastThrow = count + 1;
+		// The small cog that drives the cam. A vee's cam is straight above the crank, so its drive goes round by two idlers
+		// and starts a block earlier, to end where the others' does
+		int crankCog = vee ? lastThrow + 2 : lastThrow + 3;
 		if ((stages & STAGE_STRUCTURE) != 0) {
 		dais(level, at, lastThrow + 5);
 		// Engine casing legs under the far journal, to match the starter and motor under the near one
@@ -176,8 +185,8 @@ final class ShowcaseRunBuild {
 		for (int x = 2; x <= lastThrow; x++)
 			set(level, at, x, CY, CZ, axisX(CEBlocks.CRANK_THROW.getDefaultState()));
 		set(level, at, lastThrow + 1, CY, CZ, axisX(CEBlocks.CRANKSHAFT.getDefaultState()));
-		set(level, at, lastThrow + 2, CY, CZ, axisX(AllBlocks.SHAFT.getDefaultState()));
-		set(level, at, lastThrow + 3, CY, CZ, axisX(AllBlocks.COGWHEEL.getDefaultState()));
+		for (int x = lastThrow + 2; x <= lastThrow + 3; x++)
+			set(level, at, x, CY, CZ, axisX(x == crankCog ? AllBlocks.COGWHEEL.getDefaultState() : AllBlocks.SHAFT.getDefaultState()));
 		set(level, at, lastThrow + 4, CY, CZ, axisX(CEBlocks.CAST_FLYWHEEL.getDefaultState()));
 
 		// A starter under the first journal, a motor under that, a redstone block to engage it
@@ -208,23 +217,30 @@ final class ShowcaseRunBuild {
 				set(level, at, x, y, z, axisX(CEBlocks.CAMSHAFT.getDefaultState()));
 			set(level, at, lastThrow + 3, y, z, axisX(AllBlocks.LARGE_COGWHEEL.getDefaultState()));
 		}
+		// A vee's idlers: one beside the crank's cog, and one on its shaft that meshes the cam's large cog
+		if (vee)
+			for (int x = crankCog; x <= crankCog + 1; x++)
+				set(level, at, x, CY, CZ + 1, axisX(AllBlocks.COGWHEEL.getDefaultState()));
 		}
 
 		if ((stages & STAGE_FITTINGS) == 0)
 			return;
 		// Pipes and fittings on each bank
 		int bankIndex = 0;
-		for (Direction bore : BankBuilderItem.faces(layout, Axis.X, Direction.UP)) {
+		// Laid after every bank's fittings: a vee's two banks share the row between them
+		Set<BlockPos> intakes = new LinkedHashSet<>();
+		for (Bank bank : banks(layout)) {
 			boolean turbo = kit.turbos() == 2 || (kit.turbos() == 1 && bankIndex == 0);
 			boolean blower = kit.blowers() == 2 || (kit.blowers() == 1 && bankIndex == 0);
 			bankIndex++;
-			Direction intake = intakeSide(bore);
-			Direction exhaust = intake.getOpposite();
+			Direction bore = bank.seat()
+				.bore();
+			Direction intake = bank.intake();
+			Direction exhaust = bank.exhaust();
 			List<BlockPos> intakeRow = new ArrayList<>();
 			List<BlockPos> exhaustRow = new ArrayList<>();
 			for (int x = 2; x <= lastThrow; x++) {
-				BlockPos head = at.offset(x, CY, CZ)
-					.relative(bore, 2);
+				BlockPos head = bank.head(at.offset(x, CY, CZ));
 				register(head, fuel);
 				// Two blowers over-lean the default shot until nothing lights, so every head runs a rich one
 				if (kit.blowers() == 2 && level.getBlockEntity(head) instanceof CylinderHeadBlockEntity be)
@@ -253,7 +269,9 @@ final class ShowcaseRunBuild {
 						.setValue(com.createengines.content.intercooler.IntercoolerBlock.AXIS, intake.getAxis()), Block.UPDATE_ALL);
 				else
 					level.setBlock(feed, throttleState(exhaust, intake), Block.UPDATE_ALL);
-				pipe(level, feed.relative(intake), CEBlocks.INTAKE_MANIFOLD.get());
+				// An intercooled vee packs in more air than the default shot can light, so a MAF sensor in the shared row sets it
+				pipe(level, feed.relative(intake), vee && kit.intercooler() ? (ManifoldBlock) CEBlocks.MAF_SENSOR.get()
+					: CEBlocks.INTAKE_MANIFOLD.get());
 			} else {
 				// Gas out through a muffler and an outlet at the east end
 				BlockPos muffler = exhaustLast.east();
@@ -282,17 +300,19 @@ final class ShowcaseRunBuild {
 				level.setBlock(next, CEBlocks.AIR_INTAKE.getDefaultState()
 					.setValue(PortOpeningBlock.FACING, intake), Block.UPDATE_ALL);
 			} else if (!turbo) {
-				// Air in through a throttle at the west end
-				BlockPos throttle = intakeFirst.west();
+				// Air in through a throttle at the west end; a vee's second bank breathes at the east end of the shared row
+				Direction end = vee && bankIndex == 2 ? Direction.EAST : Direction.WEST;
+				BlockPos throttle = (end == Direction.EAST ? intakeRow.get(intakeRow.size() - 1) : intakeFirst).relative(end);
 				level.setBlock(throttle, throttleState(Direction.EAST, Direction.WEST), Block.UPDATE_ALL);
-				level.setBlock(throttle.west(), CEBlocks.AIR_INTAKE.getDefaultState()
-					.setValue(PortOpeningBlock.FACING, Direction.WEST), Block.UPDATE_ALL);
+				level.setBlock(throttle.relative(end), CEBlocks.AIR_INTAKE.getDefaultState()
+					.setValue(PortOpeningBlock.FACING, end), Block.UPDATE_ALL);
 			}
-			for (BlockPos pos : intakeRow)
-				pipe(level, pos, CEBlocks.INTAKE_MANIFOLD.get());
+			intakes.addAll(intakeRow);
 			for (BlockPos pos : exhaustRow)
 				pipe(level, pos, CEBlocks.EXHAUST_MANIFOLD.get());
 		}
+		for (BlockPos pos : intakes)
+			pipe(level, pos, CEBlocks.INTAKE_MANIFOLD.get());
 
 		if (kit.instruments()) {
 			// A second flywheel on the near end, a dynamometer on the first journal, a governor on the last, a black box
@@ -313,8 +333,29 @@ final class ShowcaseRunBuild {
 		}
 	}
 
-	/** The side of a bank's heads that takes the intake pipe: the other is exhaust. */
-	static Direction intakeSide(Direction bore) {
+	/** One row of cylinders: where the Bank Builder seats it, and the sides of its heads that take the two pipes. */
+	record Bank(BankBuilderItem.Seat seat, Direction intake, Direction exhaust) {
+		/** The head over the throw at {@code crankThrow}. */
+		BlockPos head(BlockPos crankThrow) {
+			return seat.cylinder(crankThrow)
+				.relative(seat.bore());
+		}
+	}
+
+	/** The banks of a layout on a crank along X. A vee's take their air from between them and exhaust outwards. */
+	static List<Bank> banks(BankBuilderItem.Layout layout) {
+		return BankBuilderItem.seats(layout, Axis.X, Direction.UP)
+			.stream()
+			.map(seat -> {
+				Direction intake = seat.lean() != null ? seat.lean()
+					.getOpposite() : intakeSide(seat.bore());
+				return new Bank(seat, intake, intake.getOpposite());
+			})
+			.toList();
+	}
+
+	/** The side of an upright or flat bank's heads that takes the intake pipe: the other is exhaust. */
+	private static Direction intakeSide(Direction bore) {
 		for (Direction side : new Direction[] {Direction.NORTH, Direction.UP, Direction.SOUTH, Direction.DOWN})
 			if (side.getAxis() != bore.getAxis())
 				return side;

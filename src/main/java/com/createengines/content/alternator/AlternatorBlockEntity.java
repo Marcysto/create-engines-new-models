@@ -95,6 +95,8 @@ public class AlternatorBlockEntity extends KineticBlockEntity implements EngineM
 	private List<BlockPos> engineAlternators = List.of();
 	/** Charge actually put into batteries a tick, smoothed over about a second: worked out on the server, sent to the client. */
 	private float chargeRate;
+	/** See {@link #setBatteryCranked}. Not saved: the engine says it again every tick. */
+	private boolean batteryCranked;
 	/** Its stress as a share of the engine's rated torque, 0 to 1. */
 	private float engineShare;
 	/** How many alternators the engine has charging, and the charge they make together a tick. */
@@ -199,6 +201,15 @@ public class AlternatorBlockEntity extends KineticBlockEntity implements EngineM
 		return chargeRate;
 	}
 
+	/**
+	 * Said by the engine each tick: its crank is being turned by a starter on the batteries alone, with nothing burning. An alternator
+	 * then makes nothing, for what it made out of the batteries' own charge turned a dry engine for ever (it made about three times
+	 * what the starter drew).
+	 */
+	public void setBatteryCranked(boolean batteryCranked) {
+		this.batteryCranked = batteryCranked;
+	}
+
 	/** Called by the engine: see {@link #gearing}. */
 	public void setGearing(double gearing) {
 		if (this.gearing == gearing)
@@ -222,6 +233,7 @@ public class AlternatorBlockEntity extends KineticBlockEntity implements EngineM
 	@Override
 	public void detachFromEngine() {
 		setGearing(1);
+		batteryCranked = false;
 		primaryPos = null;
 		engineBatteries = List.of();
 		engineAlternators = List.of();
@@ -237,6 +249,8 @@ public class AlternatorBlockEntity extends KineticBlockEntity implements EngineM
 		lastStressApplied = charging || supplying ? loadPerRpm() : 0;
 		return lastStressApplied;
 	}
+
+	private final TouchingBatteries beside = new TouchingBatteries();
 
 	private BlockPos[] touching() {
 		if (touching == null) {
@@ -257,16 +271,18 @@ public class AlternatorBlockEntity extends KineticBlockEntity implements EngineM
 		if (!turning)
 			return found;
 		List<BatteryBlockEntity> last = null;
-		for (BlockPos pos : touching())
-			last = addBank(pos, last);
+		for (int side = 0; side < SIDES.length; side++)
+			last = addBank(beside.at(level, touching()[side], side), last);
 		for (int i = 0; i < engineBatteries.size(); i++)
-			last = addBank(engineBatteries.get(i), last);
+			last = addBank(LoadedBlocks.blockEntity(level, engineBatteries.get(i)) instanceof BatteryBlockEntity battery
+				? battery
+				: null, last);
 		return found;
 	}
 
-	/** Adds the bank of the battery at {@code pos}, if there is one, and returns the last bank added. */
-	private List<BatteryBlockEntity> addBank(BlockPos pos, List<BatteryBlockEntity> last) {
-		if (!(LoadedBlocks.blockEntity(level, pos) instanceof BatteryBlockEntity battery))
+	/** Adds the bank of {@code battery}, if there is one, and returns the last bank added. */
+	private List<BatteryBlockEntity> addBank(@Nullable BatteryBlockEntity battery, List<BatteryBlockEntity> last) {
+		if (battery == null)
 			return last;
 		List<BatteryBlockEntity> bank = battery.bank();
 		// The members of a bank share one list, so a second battery of it brings nothing new
@@ -285,7 +301,7 @@ public class AlternatorBlockEntity extends KineticBlockEntity implements EngineM
 		ghost.tick(this);
 		boolean turning = getSpeed() != 0 && !isOverStressed();
 		List<BatteryBlockEntity> batteries = batteries(turning);
-		float budget = turning ? (float) (gearedSpeed() * CHARGE_PER_RPM * outputShare() * Balance.alternatorCharge) : 0;
+		float budget = turning && !batteryCranked ? (float) (gearedSpeed() * CHARGE_PER_RPM * outputShare() * Balance.alternatorCharge) : 0;
 		// A bank this alternator feeds takes nothing from a wire, full or not
 		for (BatteryBlockEntity battery : batteries)
 			battery.feedByAlternator();
@@ -363,7 +379,7 @@ public class AlternatorBlockEntity extends KineticBlockEntity implements EngineM
 
 	/** Forge Energy made each tick for every RPM of the shaft, as the server's setting and the dial allow. */
 	private double energyPerRpm() {
-		return CEConfig.ALTERNATOR_ENERGY.get() * outputShare();
+		return batteryCranked ? 0 : CEConfig.ALTERNATOR_ENERGY.get() * outputShare();
 	}
 
 	/**
@@ -382,7 +398,7 @@ public class AlternatorBlockEntity extends KineticBlockEntity implements EngineM
 			if (output.energy <= 0)
 				break;
 			// A battery is charged in sparks (see tick): pushing energy into it as well would charge it twice for the same stress
-			if (LoadedBlocks.blockEntity(level, touching()[side]) instanceof BatteryBlockEntity)
+			if (beside.at(level, touching()[side], side) != null)
 				continue;
 			IEnergyStorage neighbour = takerAt(side);
 			if (neighbour == null || !neighbour.canReceive())

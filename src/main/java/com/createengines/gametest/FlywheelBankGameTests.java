@@ -257,12 +257,18 @@ public class FlywheelBankGameTests {
 			BankBuilderItem.Layout.FLAT, player, true);
 		helper.assertTrue(again.cylinders() == 0 && again.heads() == 0, "Nothing new to place: " + again);
 
-		// A vee puts the second bank a quarter turn round
+		// A vee stands its two banks diagonal to the throw, one to each side of the clicked face
 		var vee = BankBuilderItem.build(helper.getLevel(), helper.absolutePos(new BlockPos(2, 3, 3)), Direction.NORTH,
 			BankBuilderItem.Layout.VEE, player, true);
-		helper.assertTrue(vee.cylinders() >= 2, "Vee placed its new cylinders: " + vee);
-		BlockPos second = new BlockPos(2, 3, 3).relative(Direction.NORTH.getClockWise(Axis.X));
-		helper.assertBlockState(second, s -> s.getBlock() instanceof CylinderBlock, () -> "Vee second bank at " + second);
+		helper.assertTrue(vee.cylinders() == 4 && vee.heads() == 4, "Vee placed its cylinders: " + vee);
+		for (Direction lean : new Direction[] {Direction.UP, Direction.DOWN}) {
+			BlockPos bank = new BlockPos(2, 3, 3).relative(Direction.NORTH)
+				.relative(lean);
+			helper.assertBlockState(bank, s -> s.getBlock() instanceof CylinderBlock
+				&& s.getValue(CylinderBlock.FACING) == Direction.NORTH, () -> "Vee bank at " + bank);
+			helper.assertTrue(com.createengines.content.cylinder.CylinderSeat.offset(helper.absolutePos(new BlockPos(2, 3, 3)),
+				helper.absolutePos(bank), Direction.NORTH), "Vee bank is diagonal to the throw at " + bank);
+		}
 		helper.succeed();
 	}
 
@@ -364,7 +370,7 @@ public class FlywheelBankGameTests {
 		helper.succeed();
 	}
 
-	/** A vee has its one lobe in the valley, which touches the cylinder block of both banks. */
+	/** A vee has its one lobe between the banks, which touches the cylinder block of both. */
 	@GameTest(template = "empty")
 	public static void theBankBuilderPutsAVeesLobeInItsValley(GameTestHelper helper) {
 		for (int x = 1; x <= 5; x++)
@@ -381,12 +387,11 @@ public class FlywheelBankGameTests {
 			BankBuilderItem.Layout.VEE, creative, true);
 		helper.assertTrue(vee.cylinders() == 4 && vee.camBlocks() == 3, "Two banks and one cam line: " + vee);
 		for (int x : new int[] {2, 4}) {
-			BlockPos valley = new BlockPos(x, 3, 3).relative(Direction.UP)
-				.relative(beside);
+			BlockPos valley = new BlockPos(x, 4, 3);
 			helper.assertBlockState(valley, s -> s.getBlock() == CEBlocks.CAM_LOBE.get(), () -> "A lobe in the valley at x=" + x);
-			helper.assertBlockState(new BlockPos(x, 3, 3).relative(Direction.UP), s -> s.getBlock() instanceof CylinderBlock,
+			helper.assertBlockState(valley.relative(beside), s -> s.getBlock() instanceof CylinderBlock,
 				() -> "It touches the first bank at x=" + x);
-			helper.assertBlockState(new BlockPos(x, 3, 3).relative(beside), s -> s.getBlock() instanceof CylinderBlock,
+			helper.assertBlockState(valley.relative(beside.getOpposite()), s -> s.getBlock() instanceof CylinderBlock,
 				() -> "And the second at x=" + x);
 		}
 		helper.succeed();

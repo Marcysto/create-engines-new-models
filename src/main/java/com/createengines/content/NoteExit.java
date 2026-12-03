@@ -2,8 +2,8 @@ package com.createengines.content;
 
 /**
  * The last stage of an engine note, between what leaves its pipes and the ear: a fast engine is held as loud as a slow one,
- * what goes through mufflers is filtered and turned down, the whole is held under full scale, and casing and distance dull
- * it. Pure Java; the sound thread alone uses it.
+ * an open exhaust barks ({@link NoteStraight}), what goes through mufflers is filtered and turned down, the whole is held
+ * under full scale, and casing and distance dull it. Pure Java; the sound thread alone uses it.
  */
 final class NoteExit {
 
@@ -25,6 +25,7 @@ final class NoteExit {
 	private static final float CLAD_HZ = 640;
 	private static final float FAR_HZ = 1200;
 
+	private final NoteStraight straight = new NoteStraight();
 	private float power = TARGET_POWER;
 	private float muffledOne;
 	private float muffledTwo;
@@ -51,6 +52,11 @@ final class NoteExit {
 		dullAmount = hz >= OPEN_HZ - 1 ? 1 : amount(hz);
 	}
 
+	/** How much bark the open exhaust has and how dense the engine is, each 0 to 1 ({@link NoteStraight}). */
+	void barks(float bark, float dense) {
+		straight.follow(bark, dense);
+	}
+
 	/** One sample out, from an engine that is not dense. */
 	float next(float open, float shut, float follow, boolean muffled) {
 		return next(open, shut, follow, muffled, 1);
@@ -75,10 +81,10 @@ final class NoteExit {
 			float piped = NoteMath.tanh(shut * levelled);
 			muffledOne = Denormals.flush(muffledOne + MUFFLE_AMOUNT * (piped - muffledOne));
 			muffledTwo = Denormals.flush(muffledTwo + MUFFLE_AMOUNT * (muffledOne - muffledTwo));
-			float clear = NoteMath.tanh(open * levelled * lift);
+			float clear = NoteMath.tanh(straight.next(open * levelled * lift));
 			out = EngineRoomMix.limit(clear + muffledTwo * MUFFLED_LEVEL);
 		} else {
-			out = NoteMath.tanh(mix * levelled * lift);
+			out = NoteMath.tanh(straight.next(mix * levelled * lift));
 			muffledOne = muffledTwo = 0;
 		}
 		if (dullAmount < 1) {
@@ -92,5 +98,6 @@ final class NoteExit {
 	void clear() {
 		power = TARGET_POWER;
 		muffledOne = muffledTwo = dull = 0;
+		straight.clear();
 	}
 }

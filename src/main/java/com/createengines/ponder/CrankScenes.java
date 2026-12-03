@@ -78,7 +78,7 @@ public final class CrankScenes {
 		scene.world()
 			.setKineticSpeed(crank, 32);
 		scene.overlay()
-			.showText(90)
+			.showText(130)
 			.attachKeyFrame()
 			.colored(PonderPalette.BLUE)
 			.text("A throw's angle can be changed with its value panel. Here the second throw is turned 180°, so its piston peaks half a turn after the first. Spreading the throws like this is how firings are spaced out; see Firing Order and Smooth Running.")
@@ -92,15 +92,15 @@ public final class CrankScenes {
 			.fromTo(4, 1, 1, 4, 1, 2);
 		scene.world()
 			.showSection(sideBank, Direction.SOUTH);
-		scene.idle(15);
+		scene.idle(55);
 		scene.overlay()
-			.showText(90)
+			.showText(130)
 			.attachKeyFrame()
-			.text("Cylinders on different faces of one throw share its pin. This makes a V layout: you never pick an engine type, you build it.")
+			.text("Cylinders on different faces of one throw share its pin. This makes a V layout: you never pick an engine type, you build it. A cylinder can also stand diagonal to the throw, upright: sneak and click near the edge of the throw's face.")
 			.pointAt(util.vector()
 				.topOf(4, 1, 2))
 			.placeNearTarget();
-		scene.idle(100);
+		scene.idle(140);
 
 		scene.overlay()
 			.showText(90)
@@ -109,6 +109,27 @@ public final class CrankScenes {
 				.topOf(6, 1, 3))
 			.placeNearTarget();
 		scene.idle(100);
+
+		scene.overlay()
+			.showText(110)
+			.attachKeyFrame()
+			.colored(PonderPalette.BLUE)
+			.text("The plain Crank Throw is the all-rounder, at its best on a line of six to eight. A Light Crank Throw, cut by a Mechanical Saw, revs soonest with the least friction, but flexes past five throws.")
+			.pointAt(util.vector()
+				.blockSurface(util.grid()
+					.at(2, 1, 3), Direction.NORTH))
+			.placeNearTarget();
+		scene.idle(120);
+
+		scene.overlay()
+			.showText(110)
+			.colored(PonderPalette.BLUE)
+			.text("A Heavy Crank Throw, a block of iron deployed onto one, smooths one or two cylinders on a slow network and stays stiff to sixteen throws, but drags more and is slow to rev.")
+			.pointAt(util.vector()
+				.blockSurface(util.grid()
+					.at(4, 1, 3), Direction.NORTH))
+			.placeNearTarget();
+		scene.idle(120);
 		scene.markAsFinished();
 	}
 
@@ -175,6 +196,15 @@ public final class CrankScenes {
 				.blockSurface(cylinder, Direction.NORTH))
 			.placeNearTarget();
 		scene.idle(90);
+
+		scene.overlay()
+			.showText(110)
+			.colored(PonderPalette.BLUE)
+			.text("A Light Connecting Rod has less friction at speed and revs quicker, but runs rougher; a Heavy one runs smoother but revs slower. Pistons have their own page: Choosing a Piston.")
+			.pointAt(util.vector()
+				.blockSurface(cylinder, Direction.NORTH))
+			.placeNearTarget();
+		scene.idle(120);
 
 		scene.world()
 			.showSection(util.select()
@@ -248,7 +278,7 @@ public final class CrankScenes {
 		scene.overlay()
 			.showText(90)
 			.attachKeyFrame()
-			.text("To stop the engine, put a redstone signal on its camshaft to cut the fuel. The Camshaft page shows how.")
+			.text("To stop the engine, put a redstone signal on its camshaft to cut the fuel: see Timing an Engine with Camshafts.")
 			.pointAt(util.vector()
 				.topOf(2, 4, 2))
 			.placeNearTarget();
@@ -287,7 +317,7 @@ public final class CrankScenes {
 			.showSection(lobe, Direction.NORTH);
 		scene.idle(10);
 		scene.overlay()
-			.showText(110)
+			.showText(130)
 			.attachKeyFrame()
 			.text("A Cam Lobe touching a cylinder head, or the cylinder block below it, opens its valves and fires its injector as the camshaft turns. Keep the camshaft unbroken: a plain Shaft between its blocks leaves the lobes cut off from it with no cam.")
 			.pointAt(util.vector()
@@ -301,7 +331,7 @@ public final class CrankScenes {
 		scene.idle(10);
 		scene.world()
 			.showSection(gearing, Direction.DOWN);
-		scene.idle(15);
+		scene.idle(35);
 		scene.overlay()
 			.showText(100)
 			.attachKeyFrame()
@@ -338,8 +368,8 @@ public final class CrankScenes {
 		scene.world()
 			.setKineticSpeed(camTrain, -16);
 		scene.overlay()
-			.showText(100)
-			.text("The camshaft turns at half speed, so a lobe angle counts double. Two angles 180° apart both time the valves, but one fires the cylinder a whole crank turn after the other. That choice is how firing order is set; the next page shows how.")
+			.showText(140)
+			.text("The camshaft turns at half speed, so a lobe angle counts double. Two angles 180° apart both time the valves, but one fires the cylinder a whole crank turn after the other. That choice is how firing order is set: see Firing Order and Smooth Running.")
 			.pointAt(util.vector()
 				.blockSurface(util.grid()
 					.at(2, 3, 3), Direction.UP))
@@ -357,12 +387,12 @@ public final class CrankScenes {
 		scene.world()
 			.showSection(util.select()
 				.position(lever), Direction.NORTH);
-		scene.idle(10);
+		scene.idle(50);
 		scene.overlay()
 			.showText(90)
 			.attachKeyFrame()
 			.colored(PonderPalette.RED)
-			.text("Shutting the engine down: put a redstone signal, such as a lever, on any block of the camshaft line.")
+			.text("Shutting the engine down: put a redstone signal, such as a lever, on any block of the camshaft line but a Compression Brake, whose signal is its own.")
 			.pointAt(util.vector()
 				.centerOf(lever))
 			.placeNearTarget();
@@ -500,10 +530,20 @@ public final class CrankScenes {
 
 		// The two dials: throw angle and lobe angle
 		scene.overlay()
-			.showText(150)
+			.showText(90)
 			.attachKeyFrame()
 			.colored(PonderPalette.BLUE)
-			.text("Two angles set when each cylinder fires. A crank throw's angle sets where in one turn its piston peaks: turn a throw, and its piston peaks that much sooner or later. Throws 2 and 3 here are turned 180°, so their pistons peak half a turn after 1 and 4.")
+			.text("Two angles set when each cylinder fires. A crank throw's angle sets where in one turn its piston peaks: turn a throw, and its piston peaks that much sooner or later.")
+			.pointAt(util.vector()
+				.blockSurface(util.grid()
+					.at(3, 1, 3), Direction.NORTH))
+			.placeNearTarget();
+		scene.idle(100);
+
+		scene.overlay()
+			.showText(150)
+			.colored(PonderPalette.BLUE)
+			.text("Throws 2 and 3 here are turned 180°, so their pistons peak half a turn after 1 and 4.")
 			.pointAt(util.vector()
 				.blockSurface(util.grid()
 					.at(3, 1, 3), Direction.NORTH))
@@ -553,10 +593,19 @@ public final class CrankScenes {
 			.showSection(flywheel, Direction.WEST);
 		scene.idle(15);
 		scene.overlay()
-			.showText(170)
+			.showText(100)
 			.attachKeyFrame()
 			.colored(PonderPalette.WHITE)
-			.text("Mass smooths the rest. A Create Flywheel on the crankshaft's axis adds rotating inertia, so each power stroke changes the speed less and the engine carries through its compression strokes. Even spacing and enough inertia together give a low speed ripple.")
+			.text("Mass smooths the rest. A Create Flywheel on the crankshaft's axis adds rotating inertia, so each power stroke changes the speed less and the engine carries through its compression strokes.")
+			.pointAt(util.vector()
+				.topOf(7, 1, 3))
+			.placeNearTarget();
+		scene.idle(110);
+
+		scene.overlay()
+			.showText(170)
+			.colored(PonderPalette.WHITE)
+			.text("Even spacing and enough inertia together give a low speed ripple: see Flywheels and Rough Running.")
 			.pointAt(util.vector()
 				.topOf(7, 1, 3))
 			.placeNearTarget();
@@ -566,9 +615,17 @@ public final class CrankScenes {
 
 		// Planning by hand
 		scene.overlay()
-			.showText(190)
+			.showText(90)
 			.attachKeyFrame()
-			.text("To plan one by hand, read each piston's top dead centre angle from goggles. Its firing point in the 720° cycle is that angle, plus 360° if its lobe is on the second turn, and the lobe angle is half the firing point. Choose them so the points fall 720° ÷ cylinders apart. A Timing Tool does all of this for you.")
+			.text("To plan one by hand, read each piston's top dead centre angle from goggles. Its firing point in the 720° cycle is that angle, plus 360° if its lobe is on the second turn.")
+			.pointAt(util.vector()
+				.topOf(5, 4, 3))
+			.placeNearTarget();
+		scene.idle(100);
+
+		scene.overlay()
+			.showText(190)
+			.text("The lobe angle is half the firing point. Choose them so the points fall 720° ÷ cylinders apart. A Timing Tool does all of this for you.")
 			.pointAt(util.vector()
 				.topOf(5, 4, 3))
 			.placeNearTarget();
@@ -678,10 +735,19 @@ public final class CrankScenes {
 		scene.idle(110);
 
 		scene.overlay()
-			.showText(150)
+			.showText(100)
 			.attachKeyFrame()
 			.colored(PonderPalette.GREEN)
-			.text("It is also how a big engine stays stiff. A long crank twists under load: past eight throws on one crankshaft it costs rating, about 2.5 percent a throw. A V12 has six throws and loses nothing, where a straight twelve has twelve. Cranks geared together one to one count as separate lines.")
+			.text("It is also how a big engine stays stiff. A long crank twists under load: past eight plain throws on one crankshaft (five Light, sixteen Heavy) it costs rating, about 2.5 percent a throw.")
+			.pointAt(util.vector()
+				.topOf(3, 4, 3))
+			.placeNearTarget();
+		scene.idle(110);
+
+		scene.overlay()
+			.showText(150)
+			.colored(PonderPalette.GREEN)
+			.text("A V12 has six throws and loses nothing, where a straight twelve has twelve. Cranks geared together one to one count as separate lines.")
 			.pointAt(util.vector()
 				.topOf(3, 4, 3))
 			.placeNearTarget();

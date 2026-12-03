@@ -12,7 +12,7 @@ from scipy import ndimage, signal
 import sound_audit
 from sound_dsp import SR
 
-LOOPS = {"starter_whir", "turbo_whistle", "supercharger_whine", "engine_clatter", "bearing_squeal", "intake_roar"}
+LOOPS = {"starter_whir", "turbo_whistle", "supercharger_whine", "engine_clatter", "bearing_squeal", "intake_roar", "nitrous_flow"}
 
 TARGETS = {
     # Heard in place of, or over, the note
@@ -24,7 +24,7 @@ TARGETS = {
     "head_warp": -11.0, "seize_warning": -9.3,
     # The rest, each at about what it was
     "turbo_blowoff": -15.5, "preignition_knock": -18.0, "metal_tick": -21.0, "soot_catch": -21.0,
-    "flare_whoosh": -15.5,
+    "flare_whoosh": -15.5, "nitrous_spray": -14.0, "nitrous_cutoff": -20.0, "starter_engage": -17.0, "starter_release": -20.0,
 }
 
 # A little under full scale: the encoder overshoots

@@ -188,6 +188,10 @@ public record EngineSummary(EngineState state, float rpm, float availableTorque,
 			tag.putFloat("SoundPrecision", sound.precision());
 			tag.putFloat("SoundEnclosure", sound.enclosure());
 			tag.putIntArray("SoundMuffles", sound.muffleHundredths());
+			if (sound.brake() > 0)
+				tag.putFloat("SoundBrake", sound.brake());
+			if (sound.chokes().length > 0)
+				tag.putIntArray("SoundChoke", sound.chokeHundredths());
 			if (sound.rotary())
 				tag.putBoolean("SoundRotary", true);
 		}
@@ -233,7 +237,9 @@ public record EngineSummary(EngineState state, float rpm, float availableTorque,
 			return EngineSound.NONE;
 		return EngineSound.held(tag.getIntArray("SoundOutlets"), tag.getIntArray("SoundPipes"), tag.getBoolean("SoundCompression"),
 			tag.getFloat("SoundPrecision"), tag.getFloat("SoundEnclosure"),
-			tag.getIntArray("SoundMuffles")).asRotary(tag.getBoolean("SoundRotary"));
+			tag.getIntArray("SoundMuffles")).asRotary(tag.getBoolean("SoundRotary"))
+			.braking(tag.getFloat("SoundBrake"))
+			.chokedHundredths(tag.getIntArray("SoundChoke"));
 	}
 
 	private static List<StatusLine> readSourceLines(CompoundTag tag) {

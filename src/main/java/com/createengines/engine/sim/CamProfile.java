@@ -80,7 +80,8 @@ public record CamProfile(double intakeOpen, double intakeClose, double exhaustOp
 		return lift(cycleDegrees, exhaustOpen, exhaustClose);
 	}
 
-	private static double lift(double angle, double open, double close) {
+	/** A half sine from {@code open} to {@code close}, in cycle degrees: the shape of every valve's lift. */
+	static double lift(double angle, double open, double close) {
 		double duration = SimMath.wrap(close - open);
 		double into = SimMath.wrap(angle - open);
 		if (into >= duration)

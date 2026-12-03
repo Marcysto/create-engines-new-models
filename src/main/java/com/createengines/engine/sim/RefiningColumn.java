@@ -25,7 +25,9 @@ public final class RefiningColumn {
 		/** The catalyst has run out. */
 		NO_CATALYST,
 		/** The product tank is full. */
-		PRODUCT_FULL
+		PRODUCT_FULL,
+		/** The route needs a Compression Condenser and none is turning against the column. */
+		NO_COMPRESSION
 	}
 
 	/**
@@ -98,7 +100,7 @@ public final class RefiningColumn {
 			}
 		}
 
-		double rate = carry + ratePerTick(width, height) * route.speed();
+		double rate = carry + ratePerTick(width, height) * route.speed() * heat.speedFor(route.heat());
 		long wanted = (long) Math.floor(rate);
 		long feed = wanted;
 		Limit limit = Limit.NONE;

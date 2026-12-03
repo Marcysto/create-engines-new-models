@@ -64,9 +64,17 @@ public final class TroubleshootingScenes {
 		scene.idle(20);
 
 		scene.overlay()
-			.showText(110)
+			.showText(70)
 			.attachKeyFrame()
-			.text("An engine that will not start is missing one of four things: air, fuel, a spark or something turning it. Look at a Cylinder through Engineer's Goggles first. It says what stopped its last cycle, and the crankshaft says what is wrong with the engine as a whole.")
+			.text("An engine that will not start is missing one of four things: air, fuel, a spark or something turning it.")
+			.pointAt(util.vector()
+				.topOf(cylinder))
+			.placeNearTarget();
+		scene.idle(80);
+
+		scene.overlay()
+			.showText(110)
+			.text("Look at a Cylinder through Engineer's Goggles first: it says what stopped its last cycle. The crankshaft says what is wrong with the engine as a whole.")
 			.pointAt(util.vector()
 				.topOf(cylinder))
 			.placeNearTarget();
@@ -111,7 +119,7 @@ public final class TroubleshootingScenes {
 			.showText(100)
 			.attachKeyFrame()
 			.colored(PonderPalette.RED)
-			.text("No spark: gasoline and ethanol will not light by compression alone. A Spark Plug needs a charged Battery touching the engine. Goggles say \"The spark plug is not firing\".")
+			.text("No spark: gasoline, kerosene, ethanol and methanol will not light by compression alone. A Spark Plug needs a charged Battery touching the engine. Goggles say \"The spark plug is not firing\".")
 			.pointAt(util.vector()
 				.topOf(1, 2, 3))
 			.placeNearTarget();
@@ -121,24 +129,24 @@ public final class TroubleshootingScenes {
 		scene.idle(15);
 
 		scene.overlay()
-			.showText(100)
+			.showText(120)
 			.attachKeyFrame()
 			.colored(PonderPalette.BLUE)
 			.text("Nothing turning it: a dead engine has to be cranked, by a Starter or a Hand Crank on its crankshaft, fast enough for the charge to heat and the cam to open the valves. A pilot shot of diesel stands in for a plug.")
 			.pointAt(util.vector()
 				.topOf(3, 1, 3))
 			.placeNearTarget();
-		scene.idle(110);
+		scene.idle(130);
 
 		scene.overlay()
-			.showText(110)
+			.showText(120)
 			.attachKeyFrame()
 			.colored(PonderPalette.GREEN)
 			.text("Cold: a cold block drags and burns weakly, ethanol and pressed oil worst of all, gasoline best. Give it a little throttle and a minute, or park a Blaze Burner against its Heat Exchanger so it is already warm when it is started.")
 			.pointAt(util.vector()
 				.topOf(cylinder))
 			.placeNearTarget();
-		scene.idle(120);
+		scene.idle(130);
 
 		scene.overlay()
 			.showText(100)
@@ -221,14 +229,14 @@ public final class TroubleshootingScenes {
 		scene.idle(120);
 
 		scene.overlay()
-			.showText(110)
+			.showText(130)
 			.attachKeyFrame()
 			.colored(PonderPalette.GREEN)
 			.text("After a stop the block cools: the metal ticks, the head shimmers and an exhaust turbine glows red until it has given up its heat. Goggles call it Cooling down. A hot engine is never harmed, but a restart before it cools is easier.")
 			.pointAt(util.vector()
 				.topOf(cylinder))
 			.placeNearTarget();
-		scene.idle(120);
+		scene.idle(140);
 		scene.markAsFinished();
 	}
 }

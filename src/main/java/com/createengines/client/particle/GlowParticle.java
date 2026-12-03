@@ -1,11 +1,6 @@
 package com.createengines.client.particle;
 
 import com.createengines.content.effects.GlowParticleOptions;
-import com.mojang.blaze3d.systems.RenderSystem;
-import com.mojang.blaze3d.vertex.BufferBuilder;
-import com.mojang.blaze3d.vertex.DefaultVertexFormat;
-import com.mojang.blaze3d.vertex.Tesselator;
-import com.mojang.blaze3d.vertex.VertexFormat;
 
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.particle.Particle;
@@ -13,10 +8,7 @@ import net.minecraft.client.particle.ParticleProvider;
 import net.minecraft.client.particle.ParticleRenderType;
 import net.minecraft.client.particle.SpriteSet;
 import net.minecraft.client.particle.TextureSheetParticle;
-import net.minecraft.client.renderer.GameRenderer;
 import net.minecraft.client.renderer.LightTexture;
-import net.minecraft.client.renderer.texture.TextureAtlas;
-import net.minecraft.client.renderer.texture.TextureManager;
 import net.minecraft.util.Mth;
 
 /**
@@ -25,20 +17,6 @@ import net.minecraft.util.Mth;
  * as brightly as fire whatever the light. The other kind is plain haze.
  */
 public class GlowParticle extends TextureSheetParticle {
-
-	/** Blobs added to what is behind them, so crowds of them brighten instead of covering each other. */
-	private static final ParticleRenderType ADDITIVE = new ParticleRenderType() {
-		@Override
-		public BufferBuilder begin(Tesselator tesselator, TextureManager textures) {
-			RenderSystem.depthMask(false);
-			RenderSystem.setShader(GameRenderer::getParticleShader);
-			RenderSystem.setShaderTexture(0, TextureAtlas.LOCATION_PARTICLES);
-			RenderSystem.enableBlend();
-			RenderSystem.blendFunc(com.mojang.blaze3d.platform.GlStateManager.SourceFactor.SRC_ALPHA,
-				com.mojang.blaze3d.platform.GlStateManager.DestFactor.ONE);
-			return tesselator.begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.PARTICLE);
-		}
-	};
 
 	private final GlowParticleOptions options;
 
@@ -50,7 +28,8 @@ public class GlowParticle extends TextureSheetParticle {
 		yd = ySpeed;
 		zd = zSpeed;
 		friction = 0.88f;
-		gravity = 0;
+		// A heavy vapour settles; nothing else weighs anything
+		gravity = options.weight() > 0 ? 0.07f * Mth.clamp(options.weight(), 0, 1) : 0;
 		hasPhysics = false;
 		quadSize = options.size() * (0.8f + random.nextFloat() * 0.4f);
 		lifetime = Math.max(2, Math.round(options.lifetime() * (0.8f + random.nextFloat() * 0.4f)));
@@ -67,7 +46,7 @@ public class GlowParticle extends TextureSheetParticle {
 
 	@Override
 	public ParticleRenderType getRenderType() {
-		return options.additive() ? ADDITIVE : ParticleRenderType.PARTICLE_SHEET_TRANSLUCENT;
+		return options.additive() ? ParticleLayer.GLOW : ParticleRenderType.PARTICLE_SHEET_TRANSLUCENT;
 	}
 
 	@Override
@@ -86,9 +65,10 @@ public class GlowParticle extends TextureSheetParticle {
 		// Swirling turbulence: a smooth flow field that is nearly the same for neighbouring blobs, so a crowd of them
 		// moves as one eddying cloud instead of a spray of unrelated dots
 		double t = age * 0.35;
-		double push = 0.006 + quadSize * 0.05;
+		double push = (0.006 + quadSize * 0.05) * (1 - 0.85 * Mth.clamp(options.weight(), 0, 1));
 		xd += Math.sin(y * 19 + t + z * 7) * push;
-		yd += Math.sin(z * 17 + t * 1.3 + x * 5) * push;
+		// A weighty vapour is not lifted: it only sways sideways as it sinks
+		yd += Math.sin(z * 17 + t * 1.3 + x * 5) * push * (options.weight() > 0 ? 0.2 : 1);
 		zd += Math.sin(x * 21 + t * 0.8 + y * 6) * push;
 		oRoll = roll;
 		roll += 0.04f * (random.nextFloat() - 0.3f);

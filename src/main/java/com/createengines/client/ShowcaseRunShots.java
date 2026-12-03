@@ -66,7 +66,7 @@ final class ShowcaseRunShots {
 	 */
 	static void define(List<Shot> shots, boolean aero) {
 		// The subjects, in blocks from each pad's corner
-		ShowcaseRunFraming.Box v8 = box(0.5, 1, 2.5, 10, 7.5, 7.5);
+		ShowcaseRunFraming.Box v8 = box(0.5, 1, 3, 10, 7.5, 8);
 		afterDark(shots, v8);
 		newLooks(shots);
 		newParts(shots);
@@ -78,7 +78,7 @@ final class ShowcaseRunShots {
 	/** The title lies over the night V8 spitting flame; then close on the openings, and a rev heard as pitch. */
 	private static void afterDark(List<Shot> shots, ShowcaseRunFraming.Box v8) {
 		shots.add(new Shot("title_sequence", "night", v8, 150, 120, 6, 11, 0.94, 1.08, 0, 6, NIGHTFALL));
-		shots.add(new Shot("antilag_flames", "night", box(5, 4, 3, 9, 8, 7), 108, 130, 4, 1, 0.9, 1.16, 0, 6, NO_TIME));
+		shots.add(new Shot("antilag_flames", "night", box(5, 4, 3, 9, 8, 8), 108, 130, 4, 1, 0.9, 1.16, 0, 6, NO_TIME));
 		shots.add(new Shot("night_rev", "night", v8, 58, 102, 15, 9, 0.9, 1.06, 0, 9, NO_TIME));
 	}
 
@@ -109,13 +109,13 @@ final class ShowcaseRunShots {
 			NO_TIME));
 		shots.add(new Shot("fe_goggles", "electric", box(1, 5, 5, 2, 6, 6), -56, -48, 8, 8, 1, 1, 0, 6, NO_TIME));
 		// High over the open V8: one intake and one exhaust opening on each bank of four heads
-		shots.add(new Shot("breathing", "open_v8", box(0, 1, 2.5, 10, 7, 7.5), -12, 30, 48, 37, 0.96, 1.08, 0, 6, NO_TIME));
+		shots.add(new Shot("breathing", "open_v8", box(0, 1, 3, 10, 7, 8), -12, 30, 48, 37, 0.96, 1.08, 0, 6, NO_TIME));
 	}
 
 	/** Three kinds of engine, each with its own voice, and a gasket letting go with its re-made sound. */
 	private static void newVoices(List<Shot> shots) {
 		shots.add(new Shot("voice_flat6", "flat6", box(0.5, 1, 3, 9.5, 5.2, 8), -62, -28, 21, 15, 0.94, 1.08, 0, 6, NO_TIME));
-		shots.add(new Shot("voice_v8", "open_v8", box(0.5, 1.5, 2.5, 9, 6.8, 7.5), -74, -28, 8, 15, 0.94, 1.12, 0, 6, NO_TIME));
+		shots.add(new Shot("voice_v8", "open_v8", box(0.5, 1.5, 3, 9, 6.8, 8), -74, -28, 8, 15, 0.94, 1.12, 0, 6, NO_TIME));
 		shots.add(new Shot("voice_rotary", "rotary", box(1, 1.8, 1.2, 7, 4.6, 3.8), 148, 204, 18, 18, 0.96, 1.1, 0, 6, NO_TIME));
 		shots.add(new Shot("wear_gasket_blown", "wear", box(1, 2.5, 3.8, 7, 6.8, 6.2), 40, 18, 23, 17, 0.92, 1.04, 0, 6, NO_TIME));
 	}
@@ -123,7 +123,7 @@ final class ShowcaseRunShots {
 	/** What earlier versions added, a beat and a half each in the cut. */
 	private static void montage(List<Shot> shots, boolean aero) {
 		// Gameplay: first person, standing still, the Bank Builder in hand: one cylinder grown into a boosted precision V16
-		shots.add(new Shot("grow_engine", "grow", box(0, 1, 2.5, 14.5, 7, 7), -22, -22, 14, 14, 1.17, 1.17, 0, 15, NO_TIME));
+		shots.add(new Shot("grow_engine", "grow", box(0, 1, 3, 14.5, 7, 8), -22, -22, 14, 14, 1.17, 1.17, 0, 15, NO_TIME));
 		shots.add(new Shot("instruments_dyno", "instruments_i4", box(-0.5, 2, 3.5, 4.5, 6.2, 6.5), -40, -64, 19, 14, 1.12, 1, 0, 3,
 			NO_TIME));
 		shots.add(new Shot("instruments_governor", "instruments_i4", box(4.5, 2, 3.8, 9, 5.8, 7), 150, 126, 18, 13, 1.02, 0.9, 0, 3,

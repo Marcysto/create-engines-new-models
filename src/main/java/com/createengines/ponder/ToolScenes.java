@@ -95,7 +95,7 @@ public final class ToolScenes {
 			.showText(130)
 			.attachKeyFrame()
 			.colored(PonderPalette.BLUE)
-			.text("Sneak-use it to change what it may set: any throw angle (smooth), quarter turns (cross-plane V8), half turns (flat-plane), or cams only, which leaves the crank as built and just times the lobes.")
+			.text("Sneak-use it to change what it may set: any throw angle (smooth), quarter turns (cross-plane V8), half turns (flat-plane), or cams only, which leaves the crank as built. One more press sets it to tune.")
 			.pointAt(util.vector()
 				.topOf(2, 4, 3))
 			.placeNearTarget();
@@ -109,6 +109,25 @@ public final class ToolScenes {
 				.topOf(5, 4, 3))
 			.placeNearTarget();
 		scene.idle(130);
+
+		scene.overlay()
+			.showText(130)
+			.attachKeyFrame()
+			.colored(PonderPalette.GREEN)
+			.text("Set to tune, it times nothing. Used on a running engine, it sets every injector's Fuel Metering to a balanced mixture at the speed the engine is turning, so run it at its working speed and load first.")
+			.pointAt(util.vector()
+				.topOf(2, 4, 3))
+			.placeNearTarget();
+		scene.idle(140);
+
+		scene.overlay()
+			.showText(100)
+			.colored(PonderPalette.GREEN)
+			.text("Heads whose fuel a MAF Sensor or a closed fuel rack already holds are left alone. Above the tuned speed the mixture drifts rich again.")
+			.pointAt(util.vector()
+				.topOf(2, 4, 3))
+			.placeNearTarget();
+		scene.idle(110);
 		scene.markAsFinished();
 	}
 
@@ -211,10 +230,19 @@ public final class ToolScenes {
 			.fromTo(2, 1, 3, 2, 2, 3)
 			.add(util.select()
 				.fromTo(4, 1, 3, 4, 2, 3));
-		Selection vee = util.select()
+		Selection north = util.select()
 			.fromTo(2, 3, 1, 2, 3, 2)
 			.add(util.select()
 				.fromTo(4, 3, 1, 4, 3, 2));
+		// The two upright banks of a vee, diagonal to the throws
+		Selection vee = util.select()
+			.fromTo(2, 4, 2, 2, 5, 2)
+			.add(util.select()
+				.fromTo(4, 4, 2, 4, 5, 2))
+			.add(util.select()
+				.fromTo(2, 4, 4, 2, 5, 4))
+			.add(util.select()
+				.fromTo(4, 4, 4, 4, 5, 4));
 		BlockPos throwPos = util.grid()
 			.at(2, 3, 3);
 
@@ -239,44 +267,88 @@ public final class ToolScenes {
 		scene.world()
 			.showSection(up, Direction.DOWN);
 		scene.overlay()
-			.showText(110)
+			.showText(120)
 			.attachKeyFrame()
 			.text("Use it on a throw: the cylinder and head go on the face you click, on every throw of the crankshaft. It takes blocks, pistons, rods and injectors from your pockets, and spark plugs too if you carry any: a diesel needs none.")
 			.pointAt(util.vector()
 				.topOf(2, 5, 3))
 			.placeNearTarget();
-		scene.idle(120);
+		scene.idle(130);
 
 		scene.overlay()
-			.showText(100)
+			.showText(120)
 			.attachKeyFrame()
 			.colored(PonderPalette.BLUE)
-			.text("Sneak-use changes the layout, and then between standard and precision parts, which it also swaps in for the standard ones on the throws. Flat builds the opposite face too, for a boxer.")
+			.text("Sneak-use steps through its layouts, inline, vee, flat, W and X, and each time round swaps between standard and precision parts. Set to precision, it also upgrades the standard parts already on the throws.")
+			.pointAt(util.vector()
+				.topOf(throwPos))
+			.placeNearTarget();
+		scene.idle(130);
+
+		scene.overlay()
+			.showText(80)
+			.colored(PonderPalette.BLUE)
+			.text("Flat builds the opposite face as well, for a boxer.")
 			.pointAt(util.vector()
 				.blockSurface(throwPos, Direction.DOWN))
 			.placeNearTarget();
 		scene.idle(20);
 		scene.world()
 			.showSection(down, Direction.UP);
-		scene.idle(90);
+		scene.idle(70);
 
+		scene.world()
+			.hideSection(up, Direction.UP);
+		scene.world()
+			.hideSection(down, Direction.DOWN);
+		scene.idle(20);
 		scene.overlay()
-			.showText(110)
+			.showText(70)
 			.colored(PonderPalette.GREEN)
-			.text("Vee builds the face a quarter turn round instead, for a 90 degree V. Carry a Camshaft and Cam Lobes and it lays the cam line too: beside each cylinder block, or in the valley of a vee, where one lobe times both banks. Gear it to half the crank's speed, add pipes and fuel, and let the Timing Tool set the firing order.")
+			.text("Vee builds two upright banks diagonal to the throw, one to each side, for a 90 degree V.")
 			.pointAt(util.vector()
-				.blockSurface(throwPos, Direction.NORTH))
+				.topOf(throwPos))
 			.placeNearTarget();
 		scene.idle(20);
 		scene.world()
-			.showSection(vee, Direction.SOUTH);
-		scene.idle(120);
+			.showSection(vee, Direction.DOWN);
+		scene.idle(60);
+
+		scene.overlay()
+			.showText(130)
+			.attachKeyFrame()
+			.colored(PonderPalette.GREEN)
+			.text("Carry a Camshaft and Cam Lobes and it lays the cam line too: beside each cylinder block, or in a vee's valley, where one lobe times both. Gear it to half the crank's speed, add pipes and fuel, and let the Timing Tool set the firing order.")
+			.pointAt(util.vector()
+				.topOf(throwPos))
+			.placeNearTarget();
+		scene.idle(140);
+		scene.world()
+			.hideSection(vee, Direction.UP);
+		scene.idle(20);
+		scene.world()
+			.showSection(up, Direction.DOWN);
+		scene.world()
+			.showSection(down, Direction.UP);
+		scene.world()
+			.showSection(north, Direction.SOUTH);
+		scene.idle(15);
+
+		scene.overlay()
+			.showText(130)
+			.attachKeyFrame()
+			.colored(PonderPalette.WHITE)
+			.text("W builds three banks, the face you click and both beside it, as here, with a cam line in each valley. X builds all four. Not every W fires evenly: eight throws of three cannot, nine with a bank left off three can, and so can six throws of an X.")
+			.pointAt(util.vector()
+				.blockSurface(throwPos, Direction.NORTH))
+			.placeNearTarget();
+		scene.idle(140);
 
 		scene.overlay()
 			.showText(120)
 			.attachKeyFrame()
-			.colored(PonderPalette.WHITE)
-			.text("W builds three banks, the face you click and both beside it, as here, with a cam line in each valley. X builds all four. Not every W fires evenly: eight throws of three cannot, but leave a bank off three throws of nine and they can. Six throws of an X can.")
+			.colored(PonderPalette.BLUE)
+			.text("With a recorded Blueprint in the other hand it builds that whole engine instead, crankshaft first, from the parts you carry. An outline shows where it will go: see Recording an Engine.")
 			.pointAt(util.vector()
 				.blockSurface(throwPos, Direction.NORTH))
 			.placeNearTarget();
@@ -334,7 +406,17 @@ public final class ToolScenes {
 		scene.overlay()
 			.showText(110)
 			.colored(PonderPalette.BLUE)
-			.text("It shows what the engine is rated for: after its fuel, mixture, boost and how roughly it runs. Change a part and watch the curve move.")
+			.text("It shows what the engine is rated for, in SU and horsepower: after its fuel, mixture, boost and how roughly it runs.")
+			.pointAt(util.vector()
+				.blockSurface(dynoPos, Direction.UP))
+			.placeNearTarget();
+		scene.idle(120);
+
+		scene.overlay()
+			.showText(110)
+			.attachKeyFrame()
+			.colored(PonderPalette.BLUE)
+			.text("Change a part and it measures again. Goggles then set the new run against the last one: its peak power, peak torque and powerband, each up or down.")
 			.pointAt(util.vector()
 				.blockSurface(dynoPos, Direction.UP))
 			.placeNearTarget();
@@ -495,6 +577,15 @@ public final class ToolScenes {
 		scene.idle(130);
 
 		scene.overlay()
+			.showText(110)
+			.colored(PonderPalette.RED)
+			.text("With the wear mode on it logs a part that fails, such as a warped head or a dead turbocharger, and shows how fast the whole build is wearing: see Wear and Tear.")
+			.pointAt(util.vector()
+				.blockSurface(boxPos, Direction.EAST))
+			.placeNearTarget();
+		scene.idle(120);
+
+		scene.overlay()
 			.showText(90)
 			.colored(PonderPalette.GREEN)
 			.text("The tape is kept in the block, so it is still there after the world is saved and loaded.")
@@ -506,7 +597,7 @@ public final class ToolScenes {
 		scene.overlay()
 			.showText(130)
 			.colored(PonderPalette.BLUE)
-			.text("Turn the Replay dial on its side to step back along the tape. Goggles then show what the engine was doing at that moment and what it blamed, and the moment holds still while the tape runs on.")
+			.text("Turn the Replay dial, the value panel on its side, to step back along the tape. Goggles then show what the engine was doing at that moment and what it blamed, and the moment holds still while the tape runs on.")
 			.pointAt(util.vector()
 				.blockSurface(boxPos, Direction.WEST))
 			.placeNearTarget();
@@ -568,14 +659,32 @@ public final class ToolScenes {
 		scene.idle(140);
 
 		scene.overlay()
-			.showText(190)
+			.showText(130)
 			.attachKeyFrame()
 			.colored(PonderPalette.BLUE)
-			.text("Engine Speed gives the RPM for a nixie tube. Engine Load and Oil Condition each give a percentage or a progress bar, and Temperature gives degrees or a bar that is full when the block is warm. Load is how much of its rating the network asks of it. Engine Boost, Engine Rated Torque and Battery Charge are there too, Engine Fault names what is wrong with it, and against a Transmission, Transmission Gear gives the gear.")
+			.text("Engine Speed gives the RPM for a nixie tube, and Engine Horsepower its power. Engine Load, Oil Condition, Smoothness and Wear each give a percentage or a progress bar.")
 			.pointAt(util.vector()
 				.blockSurface(crankPos, Direction.UP))
 			.placeNearTarget();
-		scene.idle(200);
+		scene.idle(140);
+
+		scene.overlay()
+			.showText(120)
+			.colored(PonderPalette.BLUE)
+			.text("Load is how much of its rating the network asks of it. Temperature gives degrees, or a bar that is full when the block is warm. Engine Boost and Engine Rated Torque are there too, and Engine Fault names what is wrong.")
+			.pointAt(util.vector()
+				.blockSurface(crankPos, Direction.UP))
+			.placeNearTarget();
+		scene.idle(130);
+
+		scene.overlay()
+			.showText(100)
+			.colored(PonderPalette.BLUE)
+			.text("Against a battery, Battery Charge shows its bank's charge, and against a Transmission, Transmission Gear shows the gear it is in.")
+			.pointAt(util.vector()
+				.blockSurface(crankPos, Direction.UP))
+			.placeNearTarget();
+		scene.idle(110);
 
 		scene.world()
 			.showSection(sump, Direction.UP);

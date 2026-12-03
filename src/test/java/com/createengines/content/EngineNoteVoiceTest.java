@@ -142,9 +142,9 @@ class EngineNoteVoiceTest {
 
 	@Test
 	void aLongerPipeAndABiggerCylinderRingLower() {
-		assertTrue(EngineNoteSynth.pitch(0.5f, 1) < EngineNoteSynth.pitch(0.5f, 0));
-		assertTrue(EngineNoteSynth.pitch(1, 0.5f) < EngineNoteSynth.pitch(0, 0.5f));
-		assertEquals(1, EngineNoteSynth.pitch(0.5f, 0.5f), 1e-9, "The middling pipe rings where the note always did");
+		assertTrue(NotePitch.pitch(0.5f, 1) < NotePitch.pitch(0.5f, 0));
+		assertTrue(NotePitch.pitch(1, 0.5f) < NotePitch.pitch(0, 0.5f));
+		assertEquals(1, NotePitch.pitch(0.5f, 0.5f), 1e-9, "The middling pipe rings where the note always did");
 		float[] longRun = render(engine(900, even(4), 0.8f, 0.5f, 0,
 			voice(new int[0], new float[] {1}, Ignition.SPARK, 1)), 3);
 		float[] stub = render(engine(900, even(4), 0.8f, 0.5f, 0,
@@ -164,12 +164,12 @@ class EngineNoteVoiceTest {
 	/** Taken lower, a long run's boom dropped under what is heard and the note sounded crushed (the author, 2026-11-26). */
 	@Test
 	void aLongRunStaysHighEnoughToHear() {
-		assertTrue(EngineNoteSynth.pitch(0.5f, 1) >= 0.7, "A long run on a middling cylinder: " + EngineNoteSynth.pitch(0.5f, 1));
+		assertTrue(NotePitch.pitch(0.5f, 1) >= 0.7, "A long run on a middling cylinder: " + NotePitch.pitch(0.5f, 1));
 	}
 
 	private static double semitonesBetween(int shorter, int longer) {
-		return 12 * Math.log(EngineNoteSynth.pitch(0.5f, com.createengines.engine.EngineSound.pipeLength(shorter))
-			/ EngineNoteSynth.pitch(0.5f, com.createengines.engine.EngineSound.pipeLength(longer))) / Math.log(2);
+		return 12 * Math.log(NotePitch.pitch(0.5f, com.createengines.engine.EngineSound.pipeLength(shorter))
+			/ NotePitch.pitch(0.5f, com.createengines.engine.EngineSound.pipeLength(longer))) / Math.log(2);
 	}
 
 	@Test

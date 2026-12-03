@@ -1,5 +1,5 @@
-# Names and data a saved world or a built factory depends on. See CompatManifestTest.
 # Append only. Removing or editing a line breaks old worlds: major releases only.
+# Names and data a saved world or a built factory depends on. See CompatManifestTest.
 data:data/c/tags/fluid/biodiesel.json
 data:data/c/tags/fluid/diesel.json
 data:data/c/tags/fluid/ethanol.json
@@ -19,6 +19,8 @@ data:data/create_engines/loot_table/blocks/cam_lobe.json	a0eca0540c90bd7c82c9b97
 data:data/create_engines/loot_table/blocks/camshaft.json	0a79f51aa0546d69eff349a3032bdd735119d717
 data:data/create_engines/loot_table/blocks/cast_flywheel.json	ccce2b517b9fb7756614fdd89c501bb95d8b8e55
 data:data/create_engines/loot_table/blocks/column_section.json	c739b559bfe6f3d98102dca1a31cd5ab9f35e9a3
+data:data/create_engines/loot_table/blocks/compression_brake.json	84f6bac8200239579c561e07ebc20d2a04cb306a
+data:data/create_engines/loot_table/blocks/compression_condenser.json	e91743ff91a4aeed3a638ba4fd622d8a1da06812
 data:data/create_engines/loot_table/blocks/condenser.json	27e7d6fb0a7eb139a7871a075d564752d3eef40a
 data:data/create_engines/loot_table/blocks/crank_throw.json	afbb397028cc69ded3b7e2aa067b455a83a5525b
 data:data/create_engines/loot_table/blocks/crankshaft.json	7113e84eaceec514032b21086eb941bf38ecdea0
@@ -43,6 +45,7 @@ data:data/create_engines/loot_table/blocks/engine_window_cased_cogwheel.json	d78
 data:data/create_engines/loot_table/blocks/engine_window_cased_large_cogwheel.json	5d1222d908dd07b28a812de01b051efa22354e5b
 data:data/create_engines/loot_table/blocks/engine_window_cased_shaft.json	46fbcf03e5c58f432e7d4b7fe09ee979655d0e1b
 data:data/create_engines/loot_table/blocks/engine_window_casing.json	bf745d0a101f8dd609036468b681808e924a73db
+data:data/create_engines/loot_table/blocks/exhaust_brake.json	ab31ed00e863c6d9a0635904c91e003524734f22
 data:data/create_engines/loot_table/blocks/exhaust_manifold.json	d18d2f821c6c674637f6dcfa793c3c846d84d3ef
 data:data/create_engines/loot_table/blocks/exhaust_outlet.json	c97cf6eafc27d6912fe43a51cc13751fc1e4a78c
 data:data/create_engines/loot_table/blocks/flare_stack.json	51ef82edad0f2b6fdbd0daa450a9d104eef04a63
@@ -58,6 +61,7 @@ data:data/create_engines/loot_table/blocks/light_crank_throw.json	e6a9bc4f358d72
 data:data/create_engines/loot_table/blocks/maf_sensor.json	a987ca9024d0a1d4b8b78f4fe2017a5e160e6746
 data:data/create_engines/loot_table/blocks/maker_plate.json	e9f250566c609adbba83e7eac8716e2a45262eb9
 data:data/create_engines/loot_table/blocks/muffler.json	200c1c89d2c4aa040e8749b66a3dad5759bc4d64
+data:data/create_engines/loot_table/blocks/nitrous_vaporiser.json	392655478c7325ce01ea10cb3bb6af1819b20228
 data:data/create_engines/loot_table/blocks/precision_cylinder.json	0a0c4e53304a78d08c8c74397fb279cdeab54b85
 data:data/create_engines/loot_table/blocks/precision_cylinder_head.json	8ca861870ed73ac27189d2571e077e4c3084a2ac
 data:data/create_engines/loot_table/blocks/radiator.json	e241a4884a4cf75216a76f17bfc412ccf89cf2fa
@@ -71,6 +75,7 @@ data:data/create_engines/loot_table/blocks/supercharger.json	6630755f1d9d68e4fcd
 data:data/create_engines/loot_table/blocks/throttle.json	e7a2fb093ffc311a228010c43c7ecc703014db3f
 data:data/create_engines/loot_table/blocks/transmission.json	ed74f9d95ae4903430c1c2bc17e6f9d20911655e
 data:data/create_engines/loot_table/blocks/turbocharger.json	3d764cd42c104547a72bad757bfa69de991b0802
+data:data/create_engines/loot_table/blocks/variable_governor.json	04b91e251dd1e46ecd5dd737fc1462cabe7b2d2c
 data:data/create_engines/loot_table/blocks/variable_supercharger.json	de4319833874cad7a1903bd2d06b524ab9909d5d
 data:data/create_engines/loot_table/blocks/variable_turbocharger.json	ba7ff302e818bf9744a82ae1b7ec829b09187bcb
 data:data/create_engines/recipe/air_filter.json	369e9d9dd3e101fbe789db2d0ecd145197e4d979
@@ -82,6 +87,8 @@ data:data/create_engines/recipe/battery.json	ab6c5fa8ada875e62424f2d3e2fa1a19ecb
 data:data/create_engines/recipe/black_box.json	6717900f2417a4598709110a4198fd06a3b7dada
 data:data/create_engines/recipe/black_dye_from_soot.json	4ba80ea31d6b360979f7909261119b451f826fc9
 data:data/create_engines/recipe/blueprint.json	7a5d217ebe6610280931d52b074f411a8b18cfaf
+data:data/create_engines/recipe/brake_rocker.json	272497aa62316364cb133933ce52dd06d6fc3d8a
+data:data/create_engines/recipe/butterfly_valve.json	1b05eab470ef680309bf98d34ae3b9f01cdcc3b7
 data:data/create_engines/recipe/cam_lobe.json	e72c7abebe2e0936ba530ad40b407d4132b99919
 data:data/create_engines/recipe/camshaft.json	4940d592647424d85913bb57af49f7b22b29869d
 data:data/create_engines/recipe/cardboard_gasket.json	b4e48124b35db694684342fa3c1a49195bc020bf
@@ -96,6 +103,8 @@ data:data/create_engines/recipe/compacting/plant_oil_sunflowers.json	93e772ef030
 data:data/create_engines/recipe/compacting/sugar_mash_beetroot.json	1a6d8ad8f1f67c642c5a8e37b5fd9354ec812433
 data:data/create_engines/recipe/compacting/sugar_mash_cane.json	562e80900c6051d18cfb964749bccd7b30bda6ee
 data:data/create_engines/recipe/compacting/sugar_mash_potato.json	7c2a4b50347b50b16371f10b658ef06ce9aa2c09
+data:data/create_engines/recipe/compression_brake.json	ad08d8c6446c4aa4ec80421e16d3d12443392b66
+data:data/create_engines/recipe/compression_condenser.json	c2e0b592eb9a2de64bd8407cacbf5f3f045dfe7a
 data:data/create_engines/recipe/condenser.json	04fa6f737060eb8dfd32290aa0404b615f62af91
 data:data/create_engines/recipe/connecting_rod.json	70877361c899d8110f3a79337af5a0c244e37954
 data:data/create_engines/recipe/copper_gasket.json	8012ae17221a43f7364f26375ada4cb7cb166954
@@ -110,6 +119,7 @@ data:data/create_engines/recipe/engine_casing.json	4bf77b6431038e430a96dd23a5730
 data:data/create_engines/recipe/engine_louvred_casing.json	710a9a6f844cfd5535814c61edb0ed3f822a125c
 data:data/create_engines/recipe/engine_riveted_casing.json	8cd5796595d8555c3b9d12b9fa46ebb6f51b0b47
 data:data/create_engines/recipe/engine_window_casing.json	3c4b463f314f845ca241159c30b73d0bd69132d2
+data:data/create_engines/recipe/exhaust_brake.json	0b95ebef916c27167a9efab1aa2d057f6d39fee9
 data:data/create_engines/recipe/exhaust_manifold.json	31cf412c551515f9485a094a8f2ad235933524af
 data:data/create_engines/recipe/exhaust_outlet.json	7a40e5a0d017e12aef4307f4a353336f835d757f
 data:data/create_engines/recipe/flare_stack.json	5894db84be718d0487925cca15e1eee21abc223f
@@ -139,6 +149,7 @@ data:data/create_engines/recipe/low_compression_rotor.json	8de2f9fca675ff51cc418
 data:data/create_engines/recipe/maf_sensor.json	8eae49b79a9f798037a0079678e818863569641a
 data:data/create_engines/recipe/maker_plate.json	78527074be9b6971f2d1f17d2dfcdbe167fcb6ff
 data:data/create_engines/recipe/mixing/biodiesel.json	c82cf8bed2a888b6c2502bb532606d1363ed2028
+data:data/create_engines/recipe/mixing/compost_cake.json	09809ad3957ec7edc0c31549a80401d9cfd3e4d3
 data:data/create_engines/recipe/mixing/coolant.json	66b2bd7199c573cbacbca5b957905eafd23a49be
 data:data/create_engines/recipe/mixing/diesel.json	ffa061c416ca73af16fac2a0ad903eba277266f6
 data:data/create_engines/recipe/mixing/engine_oil.json	86e9f64988ec630f0eff53ade07f3b0af9321bac
@@ -153,8 +164,10 @@ data:data/create_engines/recipe/mixing/gasoline.json	bce6670745b16a7fe3d489cc012
 data:data/create_engines/recipe/mixing/gunpowder_from_soot.json	2c15a43be9f8e2a35afcc089bad39cacf51a57a8
 data:data/create_engines/recipe/mixing/kerosene.json	bf3070e6fedcb0d35497de5cca0f5f8e85629354
 data:data/create_engines/recipe/mixing/methanol.json	b9b3a8e24e055d9b4d9ec46c78fb1fa8c2078a90
+data:data/create_engines/recipe/mixing/nitre_solution.json	a8116eb76384ff99a46f4939814ad9f273ee7d0a
 data:data/create_engines/recipe/mixing/used_oil_coking.json	99828c0102226fcafe8b7600386e421d4b0b77a7
 data:data/create_engines/recipe/muffler.json	864a395480f07c166f4a706285ed9600367c2c09
+data:data/create_engines/recipe/nitrous_vaporiser.json	b5df80b8fae60c4de355f716b417790837132a56
 data:data/create_engines/recipe/oil_filter.json	62c44a4d17bea6ba52f6a9c9a42859641b9e487f
 data:data/create_engines/recipe/piston.json	61ec10f0ff3fc780f65c89e50d6993d5120d3631
 data:data/create_engines/recipe/piston_ring.json	e4e9002a96bd092e2da44133c1444c277aa6891a
@@ -171,12 +184,14 @@ data:data/create_engines/recipe/refining/ethanol_superheated.json	a68d901592ac4e
 data:data/create_engines/recipe/refining/gasoline.json	511ec16d5d59c66c585d83576ef276dacf472daa
 data:data/create_engines/recipe/refining/kerosene.json	0c43d682c07d87ad0ba6e05254d1fd69bf61042f
 data:data/create_engines/recipe/refining/methanol.json	5042e780e85e42f9fe3380ef69e8f4e857794c62
+data:data/create_engines/recipe/refining/nitrous_oxide.json	7e149e3d22d4d84045a02e4ba316c8d442ed5b30
 data:data/create_engines/recipe/rotor.json	bee80aa4d15f8ca51240133b1027badac7a49988
 data:data/create_engines/recipe/rotor_housing.json	732d9f6aa816024908b517c83ebd642a341ef764
 data:data/create_engines/recipe/rubber_gasket.json	c7d48b8c9d28c596a6b1bef4c133be0800ab0c54
 data:data/create_engines/recipe/service_kit.json	3d8732e7837cca45263eeb88da114c9f863eb983
 data:data/create_engines/recipe/soot_trap.json	67b41c2da2baf9b530e6f9167b5fb2e3596b94d2
 data:data/create_engines/recipe/spark_plug.json	7094217cda0ec6985913935375ca6614ed445b75
+data:data/create_engines/recipe/splashing/nitre.json	de2f67bcf6c2c029d43321a56bbde766d3dd132a
 data:data/create_engines/recipe/starter.json	01c323ef686cfdeebfb4578d55d86c643872cd37
 data:data/create_engines/recipe/stock_gasket.json	c308b8b3f0a3be2d0b44ef255b5dbbca6c6d3048
 data:data/create_engines/recipe/sump.json	778a923465949b69a5c44140f23f96d5765d9cb9
@@ -185,6 +200,7 @@ data:data/create_engines/recipe/throttle.json	3e7d878b761ce2f7db1f8f2df47ce9642a
 data:data/create_engines/recipe/timing_tool.json	9a38a6f273181e624966d20eb045c469d39efec6
 data:data/create_engines/recipe/transmission.json	70740f27dc53ed3dfb41e02b9aa224b494408515
 data:data/create_engines/recipe/turbocharger.json	a3afd0032c177ee755e99fc91d07ec6f06e6faca
+data:data/create_engines/recipe/variable_governor.json	915d8cbcff302239b5ff0100a8e4c812f80197c9
 data:data/create_engines/recipe/variable_supercharger.json	c6cb4cef88276cb23e7ad2d328b15891aaa97f8c
 data:data/create_engines/recipe/variable_turbocharger.json	f0c5c0e0e569cbdd3066f679f655fdbd4cf3e11a
 data:data/create_engines/tags/block/weight/flywheel.json
@@ -278,6 +294,9 @@ nbt:BlueprintSchematic:palette
 nbt:BlueprintSchematic:pos
 nbt:BlueprintSchematic:size
 nbt:BlueprintSchematic:state
+nbt:BrakeReport:BrakeSignal
+nbt:BrakeReport:BrakeStrength
+nbt:BrakeReport:BrakeStress
 nbt:CamshaftBlockEntity:Actuated
 nbt:CamshaftBlockEntity:Locked
 nbt:CamshaftBlockEntity:Primary
@@ -301,6 +320,8 @@ nbt:ColumnPortBlockEntity:Rate
 nbt:ColumnPortBlockEntity:Size
 nbt:ColumnPortBlockEntity:Width
 nbt:ColumnPortBlockEntity:WrongCatalyst
+nbt:CompressionBrakeBlockEntity:BrakeCut
+nbt:CompressionCondenserBlockEntity:Working
 nbt:CrankshaftBlockEntity:Angle
 nbt:CrankshaftBlockEntity:Condition
 nbt:CrankshaftBlockEntity:Dilution
@@ -371,6 +392,7 @@ nbt:EngineSummary:Flex
 nbt:EngineSummary:Fuel
 nbt:EngineSummary:Health
 nbt:EngineSummary:Inertia
+nbt:EngineSummary:IntakeCelsius
 nbt:EngineSummary:IntakeDirt
 nbt:EngineSummary:Key
 nbt:EngineSummary:Lines
@@ -383,6 +405,8 @@ nbt:EngineSummary:Pilot
 nbt:EngineSummary:Ripple
 nbt:EngineSummary:Roughness
 nbt:EngineSummary:Rpm
+nbt:EngineSummary:SoundBrake
+nbt:EngineSummary:SoundChoke
 nbt:EngineSummary:SoundCompression
 nbt:EngineSummary:SoundEnclosure
 nbt:EngineSummary:SoundMuffles
@@ -405,6 +429,8 @@ nbt:EngineTooltip:Health
 nbt:EngineTooltip:Oil
 nbt:EngineTooltip:Rpm
 nbt:EngineTooltip:Status
+nbt:ExhaustBrakeBlockEntity:BrakeOnEngine
+nbt:ExhaustBrakeBlockEntity:BrakeRotors
 nbt:FramedBlueprintBlockEntity:Plan
 nbt:FramedBlueprintBlockEntity:Turn
 nbt:GovernorBlockEntity:Held
@@ -501,12 +527,14 @@ nbt:StarterBlockEntity:DrawingCharge
 nbt:StarterBlockEntity:ElectricReady
 nbt:StarterBlockEntity:Primary
 nbt:StarterBlockEntity:Turning
+nbt:StarterBlockEntity:Unfed
 nbt:StressGameTests:Force
 nbt:SumpBlockEntity:Filtered
 nbt:SumpBlockEntity:Primary
 nbt:SuperchargerBlockEntity:Boost
 nbt:SuperchargerBlockEntity:Bypass
 nbt:SuperchargerBlockEntity:Drag
+nbt:SuperchargerBlockEntity:Gearing
 nbt:SuperchargerBlockEntity:Primary
 nbt:SuperchargerBlockEntity:Served
 nbt:TransmissionBlockEntity:AutoGear
@@ -533,6 +561,7 @@ nbt:TurbochargerBlockEntity:ScrollValue
 nbt:TurbochargerBlockEntity:Status
 nbt:TurbochargerBlockEntity:Wear
 nbt:TurbochargerBlockEntity:WearFailed
+nbt:VariableGovernorBlockEntity:Command
 nbt:WearBatteryRotaryGameTests:ApexFailed
 nbt:WearBatteryRotaryGameTests:ApexWear
 nbt:WearBatteryRotaryGameTests:Charge
@@ -610,11 +639,16 @@ reg:CESounds:gasket_blow
 reg:CESounds:head_warp
 reg:CESounds:intake_roar
 reg:CESounds:metal_tick
+reg:CESounds:nitrous_cutoff
+reg:CESounds:nitrous_flow
+reg:CESounds:nitrous_spray
 reg:CESounds:piston_seize
 reg:CESounds:preignition_knock
 reg:CESounds:rod_thrown
 reg:CESounds:seize_warning
 reg:CESounds:soot_catch
+reg:CESounds:starter_engage
+reg:CESounds:starter_release
 reg:CESounds:starter_whir
 reg:CESounds:supercharger_whine
 reg:CESounds:turbo_blowoff
@@ -630,6 +664,8 @@ reg:block:cam_lobe
 reg:block:camshaft
 reg:block:cast_flywheel
 reg:block:column_section
+reg:block:compression_brake
+reg:block:compression_condenser
 reg:block:condenser
 reg:block:crank_throw
 reg:block:crankshaft
@@ -645,6 +681,7 @@ reg:block:engine_casing
 reg:block:engine_louvred_casing
 reg:block:engine_riveted_casing
 reg:block:engine_window_casing
+reg:block:exhaust_brake
 reg:block:exhaust_manifold
 reg:block:exhaust_outlet
 reg:block:flare_stack
@@ -660,6 +697,7 @@ reg:block:light_crank_throw
 reg:block:maf_sensor
 reg:block:maker_plate
 reg:block:muffler
+reg:block:nitrous_vaporiser
 reg:block:precision_cylinder
 reg:block:precision_cylinder_head
 reg:block:radiator
@@ -673,6 +711,7 @@ reg:block:supercharger
 reg:block:throttle
 reg:block:transmission
 reg:block:turbocharger
+reg:block:variable_governor
 reg:block:variable_supercharger
 reg:block:variable_turbocharger
 reg:blockEntity:alternator
@@ -681,6 +720,8 @@ reg:blockEntity:black_box
 reg:blockEntity:camshaft
 reg:blockEntity:cast_flywheel
 reg:blockEntity:column_port
+reg:blockEntity:compression_brake
+reg:blockEntity:compression_condenser
 reg:blockEntity:crankshaft
 reg:blockEntity:cylinder
 reg:blockEntity:cylinder_head
@@ -690,12 +731,14 @@ reg:blockEntity:dyno
 reg:blockEntity:engine_cased_cogwheel
 reg:blockEntity:engine_cased_large_cogwheel
 reg:blockEntity:engine_cased_shaft
+reg:blockEntity:exhaust_brake
 reg:blockEntity:framed_blueprint
 reg:blockEntity:governor
 reg:blockEntity:heat_exchanger
 reg:blockEntity:maf_sensor
 reg:blockEntity:maker_plate
 reg:blockEntity:manifold
+reg:blockEntity:nitrous_vaporiser
 reg:blockEntity:radiator
 reg:blockEntity:rain_cap
 reg:blockEntity:rotor_housing
@@ -706,6 +749,7 @@ reg:blockEntity:supercharger
 reg:blockEntity:throttle
 reg:blockEntity:transmission
 reg:blockEntity:turbocharger
+reg:blockEntity:variable_governor
 reg:displaySource:battery_charge
 reg:displaySource:engine_boost
 reg:displaySource:engine_fault
@@ -728,13 +772,18 @@ reg:fluid:gasoline
 reg:fluid:glycerin
 reg:fluid:kerosene
 reg:fluid:methanol
+reg:fluid:nitre_solution
+reg:fluid:nitrous_oxide
 reg:fluid:plant_oil
 reg:fluid:sugar_mash
 reg:fluid:used_oil
 reg:item:apex_seals
 reg:item:bank_builder
 reg:item:blueprint
+reg:item:brake_rocker
+reg:item:butterfly_valve
 reg:item:cardboard_gasket
+reg:item:compost_cake
 reg:item:connecting_rod
 reg:item:copper_gasket
 reg:item:creative_service_kit
@@ -752,6 +801,7 @@ reg:item:light_connecting_rod
 reg:item:lightweight_rotor
 reg:item:low_compression_piston
 reg:item:low_compression_rotor
+reg:item:nitre
 reg:item:oil_filter
 reg:item:piston
 reg:item:piston_ring

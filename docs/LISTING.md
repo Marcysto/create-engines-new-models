@@ -14,7 +14,7 @@ Copy-paste material for the project pages. Not shipped in the jar.
 | Categories | Technology, plus the Create addon tag where the site offers one |
 | Game version | 1.21.1 |
 | Loader | NeoForge |
-| Dependencies | Create 6.0.10 (required). Pollution of the Realms (optional; list it as an optional dependency where the site has one). JEI, EMI, KubeJS, CC: Tweaked, Create Aeronautics, Create Ultimate Factory and Create: The Factory Must Grow are integrations, not dependencies |
+| Dependencies | Create 6.0.10 (required). Pollution of the Realms (optional; list it as an optional dependency where the site has one). JEI, EMI, KubeJS, CC: Tweaked, Create Aeronautics, Create Ultimate Factory, Create: The Factory Must Grow and Create: Low-Heated are integrations, not dependencies |
 | Environment | Client and server (required on both) |
 | License | MIT |
 | Source | https://github.com/R-unic/create-engines |
@@ -30,6 +30,12 @@ view after converting it, or retype the headings and lists. Modrinth takes the M
 
 ```markdown
 # Create: Engine Engineer
+
+[![Verify](https://github.com/R-unic/create-engines/actions/workflows/verify.yml/badge.svg?branch=master)](https://github.com/R-unic/create-engines/actions/workflows/verify.yml?query=branch%3Amaster)
+[![Latest release](https://img.shields.io/github/v/release/R-unic/create-engines)](https://github.com/R-unic/create-engines/releases/latest)
+[![CurseForge downloads](https://img.shields.io/curseforge/dt/1780905?logo=curseforge&label=CurseForge)](https://www.curseforge.com/minecraft/mc-mods/create-engine-engineer)
+[![License](https://img.shields.io/github/license/R-unic/create-engines)](https://github.com/R-unic/create-engines/blob/master/LICENSE)
+[![Discord](https://img.shields.io/badge/Discord-join-5865F2?logo=discord&logoColor=white)](https://discord.gg/QYVpy2dqGE)
 
 ### Build a V8 one part at a time, then hear it fire.
 
@@ -124,7 +130,10 @@ and valves yourself, pipe in air and fuel, and the engine you built fires in ord
 - **Flywheels that matter:** a rough engine is rated for less, and rotating mass smooths it out
 - **A 13-gear transmission** with an Auto mode that shifts to suit the engine
 - **Dynamometer:** draws an engine's torque and power curves, and compares a new run with the last
-- **Governors and MAF sensors** for the late game
+- **Governors and MAF sensors** for the late game, and a **Variable Governor** that takes redstone as a hand throttle
+  between a low and a high idle you set
+- **Brakes:** a **Compression Brake** for pistons and an **Exhaust Brake** for rotaries, graded by redstone. They stop an
+  engine sooner and hold back a network that something else is turning
 - **Black Box:** a flight recorder that keeps ten minutes of speed, load and temperature and says why an engine stalled
 - **Engine temperature:** a cold engine drags until it warms through, and a cooled one breathes better. Water or coolant
   goes into the same sump
@@ -136,6 +145,8 @@ and valves yourself, pipe in air and fuel, and the engine you built fires in ord
 - A turbo whistle that climbs with the wheel, a blow-off flutter when redstone dumps the boost or the throttle lifts,
   anti-lag crackle, and a supercharger whine that rises with its shaft
 - A squeal when an engine runs dry. Nothing runs underwater
+- **Slow engines bang:** where each firing is heard by itself, as on a single, it hits harder, with a growl and a steady thud
+- **Straight pipes bark:** an open exhaust is louder and raspier, a piped one most of all, and it never settles quieter
 - **Muffler:** quiets the note, the bangs and the pops, and dulls the note, without costing any power
 - **Engine Casing:** joins into one plate and clads cylinders, pipes, cams, and Create's own shafts and cogwheels to
   hide the sprawl, in plain, riveted, louvred and window styles, and any dye
@@ -205,10 +216,13 @@ covers only what its checks try, not every way of playing the two together.
 | Create: The Factory Must Grow | [![TFMG 1.3.3a](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FR-unic%2Fcreate-engines%2Fbadges%2Fcompat%2Ftfmg-1.3.3a.json)](https://github.com/R-unic/create-engines/blob/badges/compat/tfmg-1.3.3a.md) |
 | Create: Petrochem | [![Petrochem 1.3.3](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FR-unic%2Fcreate-engines%2Fbadges%2Fcompat%2Fpetrochem-1.3.3.json)](https://github.com/R-unic/create-engines/blob/badges/compat/petrochem-1.3.3.md) |
 | Create: Pocket Sized | [![Pocket Sized 0.32.0](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FR-unic%2Fcreate-engines%2Fbadges%2Fcompat%2Fpocket-0.32.0.json)](https://github.com/R-unic/create-engines/blob/badges/compat/pocket-0.32.0.md) |
+| Create: Electro Energetics | [![Electro Energetics 1.1.4](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FR-unic%2Fcreate-engines%2Fbadges%2Fcompat%2Felectroenergetics-1.1.4.json)](https://github.com/R-unic/create-engines/blob/badges/compat/electroenergetics-1.1.4.md) |
+| Create: Atmospherics | [![Atmospherics 2.1.0](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FR-unic%2Fcreate-engines%2Fbadges%2Fcompat%2Fatmospherics-2.1.0.json)](https://github.com/R-unic/create-engines/blob/badges/compat/atmospherics-2.1.0.md) |
 | Create: Power Grid | [![Power Grid 0.6.2](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FR-unic%2Fcreate-engines%2Fbadges%2Fcompat%2Fpowergrid-0.6.2.json)](https://github.com/R-unic/create-engines/blob/badges/compat/powergrid-0.6.2.md) |
 | Create Crafts & Additions | [![Crafts & Additions 1.6.0](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FR-unic%2Fcreate-engines%2Fbadges%2Fcompat%2Fcreateaddition-1.6.0.json)](https://github.com/R-unic/create-engines/blob/badges/compat/createaddition-1.6.0.md) |
 | Create: Diesel Generators | [![Diesel Generators 1.3.16](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FR-unic%2Fcreate-engines%2Fbadges%2Fcompat%2Fcreatedieselgenerators-1.3.16.json)](https://github.com/R-unic/create-engines/blob/badges/compat/createdieselgenerators-1.3.16.md) |
 | Create Ultimate Factory | [![Ultimate Factory 2.2.4](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FR-unic%2Fcreate-engines%2Fbadges%2Fcompat%2Ffactory-2.2.4.json)](https://github.com/R-unic/create-engines/blob/badges/compat/factory-2.2.4.md) |
+| Create: Low-Heated | [![Low-Heated 6.0.10-4](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FR-unic%2Fcreate-engines%2Fbadges%2Fcompat%2Flowheated-6.0.10-4.json)](https://github.com/R-unic/create-engines/blob/badges/compat/lowheated-6.0.10-4.md) |
 | KubeJS | [![KubeJS 2101.7.2](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FR-unic%2Fcreate-engines%2Fbadges%2Fcompat%2Fkubejs-2101.7.2.json)](https://github.com/R-unic/create-engines/blob/badges/compat/kubejs-2101.7.2.md) |
 | CC: Tweaked | [![CC: Tweaked 1.120.2](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FR-unic%2Fcreate-engines%2Fbadges%2Fcompat%2Fcc-tweaked-1.120.2.json)](https://github.com/R-unic/create-engines/blob/badges/compat/cc-tweaked-1.120.2.md) |
 | JEI | [![JEI 19.70.0.469](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FR-unic%2Fcreate-engines%2Fbadges%2Fcompat%2Fjei-19.70.0.469.json)](https://github.com/R-unic/create-engines/blob/badges/compat/jei-19.70.0.469.md) |
@@ -245,15 +259,144 @@ that changes how an existing engine behaves says so in its changelog. More on
 - [Design notes](https://github.com/R-unic/create-engines/blob/master/docs/DESIGN.md), how the simulation works
 ```
 
+## Changelog for 2.7.0
+
+- Change (existing builds are affected, looks only), **each fuel, oil and coolant has a fluid sprite of its own**: gasoline, diesel, kerosene, methanol, ethanol, plant oil,
+  engine oil, used oil and coolant no longer share two greyscale sprites tinted in different colours. Gasoline ripples fast with flaring glints, diesel runs in slow bands with a
+  sheen across it, kerosene in long smooth waves, methanol in rising wisps, ethanol in a slow web of light, plant oil is thick with
+  impurities drifting in it, engine oil is glossy with a sheen gliding over it, used oil is gritty sludge, and coolant is a lively current with
+  bubbles rising in it. Tanks, buckets and flowing fluid show them; colours, IDs and every number are unchanged. Glycerin, sugar mash
+  and nitre solution keep the shared sprites.
+- Change (existing builds are affected, creative tab only), **the creative tab is grouped by use**: engine blocks (crank, cylinders,
+  heads, cams, flywheels), parts fitted into them (pistons, rods, rotors, gaskets, plugs, injectors), casings, intake and forced
+  induction, exhaust and engine brakes, cooling and oil, control and instruments, batteries, fuel (containers, refinery, buckets),
+  then Blueprints and service kits. It was in the order the items were registered. No ID, recipe or saved data changes.
+- Change (Ponder text only), **the Ponder pages are reworked to cover everything their items do, in shorter steps**: every text
+  box now fits in 250 characters and stays up long enough to read (the longest said 474 characters in under ten seconds), and a page
+  that sends you elsewhere names the page ("see Choosing a Fuel"). Added where the page left them out: the alternator's 25 to 100%
+  rate panel; a battery bank's FE for other mods, its Threshold Switch reading and its wear; the Timing Tool's tune mode; the Bank
+  Builder building from a Blueprint, and its layout cycle explained; the Dynamometer comparing a run with the last; the Engine
+  Horsepower, Smoothness and Wear readouts; Light and Heavy Crank Throws; Light and Heavy Connecting Rods; the plain and Forged
+  Piston and every rotor; casing styles, cladding, dye and washing; soot's uses (dyes, coal, gunpowder); pouring a Jerry Can; every
+  refining catalyst; plant oil from sunflowers, cocoa and kelp; Engine Oil from magma cream, clay and other mods' lubricants; the
+  Creative Service Kit; a Blaze Burner preheating a cold engine through a Heat Exchanger; and stopping a rotary with the Exhaust
+  Brake. Fixed where a page was wrong: the basin page's ethanol and used-oil recipes (the sugar and the clay go in the heated
+  recipes, and over superheat they must be left out), biodiesel (it comes from other mods), soot (it is crafted into dye, not
+  ground), the readouts page (Battery Charge reads a battery, not the crankshaft) and the thin-air step (with Sable it follows
+  Sable's air pressure). The Spark page is now about spark plugs, batteries and the alternator, with Fuel Metering left to its
+  own page; the Radiator page is now Engine Temperature and the Radiator, and the Sump and coolant bucket open it too.
+
+- Change (existing builds are affected, display only), **horsepower readouts are recalibrated**: one horsepower is now 350 SU
+  where it was 1,140, so every engine reads about 3.3 times the hp it did (goggles, Display Link, Dynamometer, Maker Plate and
+  Blueprint). It is scaled to real engines at half a litre a cylinder: a precision twin-turbo diesel V6 (3.0 L) reads about 350 hp
+  where it read 110, and a boosted methanol W24 (12 L) about 2,800. Nothing an engine delivers changes, only the number shown.
+  The Stampede advancement keeps its place: it asks for 1,600 hp (560,000 SU) where it asked for 500 hp (570,000 SU).
+- Fix (existing builds are affected), **a starter looped onto its own engine's crank no longer runs away**: with a spark engine
+  and a charged battery bank, a Starter geared back onto the crank turned the engine for ever, and the stress on the line climbed
+  without end (tens of digits in a long run). The engine counted its own starter's drag as a load, so the drag asked for more
+  effort, which was a bigger load again. It no longer does, and the stress holds at the starter's own drag.
+- Fix (existing builds are affected), **a dry or stalled engine that something else turns lends the right amount of capacity**:
+  it was lent as a stress where a network reads a capacity per RPM, so it came out as many times too big as the engine turned
+  RPM. It is now twice what the network asks for.
+- Fix (existing builds are affected), **a starter with nothing on its input stops on a flat bank**: it drew less and less as
+  the bank ran down but never stopped. Under 1% of the bank's charge it no longer turns the engine over. A weak bank (under 10%)
+  still cranks.
+- Change (existing builds are affected), **a blueprint build is refused while a mob or another player stands where a solid block
+  would go**, naming the place, as for any block you lay by hand. It used to wall them in. You do not count, and an item on the
+  ground does not.
+- Change (existing builds are affected), **a blueprint's name and builder lose section signs, invisible and direction-changing
+  characters** when read (a pasted name could dress up as a game message). Letters of every script and emoji stay.
+- Change (existing builds are affected), **one blueprint import a second for each player**: a flood of pastes from a client was
+  answered in full each time, a full check and re-pack on the server thread. Pasting by hand never notices.
+- Fix, **writing a blueprint as a schematic** refuses a player name that is not a plain folder name (a server that lets in names
+  on its own authority could have one with a slash, which picked the folder).
+- Fix, **the paste box says when the text is too long** instead of cutting it short (so it read as damaged), and no longer
+  sends a long non-English paste that is over the connection's byte limit, which got the player disconnected.
+- Fix, **the Bank Builder's outline preview** draws the 1,500 cells nearest the crankshaft on a huge blueprint, as it was
+  documented to (it drew the first 1,500 by height).
+- Change (existing builds are affected, sound only), **the starter sounds like a car's turning over**: every compression stroke
+  of the engine it cranks drags the motor, so its whine sags and strains in time with the engine's own cylinders and speed, deeper
+  on a diesel, with a buzz and a chuff of air at the top of each stroke so the rhythm is heard on any speaker at the slow speed
+  a starter turns, not only the whir. The pinion is heard clunking in as it takes hold and clacking out as it lets go, with the
+  motor winding down.
+- Faster, no change in what is shown: recording a big engine, applying a blueprint to a different engine, and the drawing on the
+  drafting sheet and in a Framed Blueprint (only the top block of each column is painted, and the box is measured once).
+- New, **nitrous oxide**: a short, strong burst of power for any engine. Make soot and bone meal and rotten flesh into Compost
+  Cakes (2 soot, 1 bone meal, 1 rotten flesh in a basin make 2), wash a cake in a fan for Nitre (2, and a quarter of a chance of a
+  third), make Nitre Solution from 4 nitre and a bucket of water, and refine it in a column over a heated base (half speed, no
+  catalyst) with a Compression Condenser turning against the column, which puts 4 SU per RPM on its shaft only while it works.
+  The column's sight windows glow the solution's pale yellow and the liquid's pale blue.
+  1000 mB of solution makes 250 mB of Liquid Nitrous Oxide, so a bucket of it is 16 nitre. Pipe the liquid into the side of a
+  Nitrous Vaporiser set in an intake run and switch it on with redstone: every cylinder on that intake draws a denser, colder
+  charge (about 30% more power on the dyno), a high compression engine may pre-ignite sooner, and the liquid is used 2 mB for
+  each firing (both settings, `induction.nitrousGain` and `induction.nitrousUse`, are in the server config), so a V8 at 128 RPM uses about 17 mB a second and a full vaporiser (1000 mB) lasts about a minute. It opens with a
+  hiss of cold gas, keeps hissing while the engine draws on it, and shuts with a click; its cold vapour sinks and spreads
+  like dry ice. The liquid frosts the tanks and pipes that hold it. Poured out in the open (a bucket or a
+  dispenser) it boils off at once, as water does in the Nether but in a bigger cloud of white vapour, so keep it in tanks and pipes.
+  The Vaporiser and the Condenser have
+  crafting recipes, and two Ponder pages (Nitrous Vaporiser, Making Nitrous Oxide) explain it. Nothing else changes: an engine with
+  no vaporiser runs as before. The chain's figures were approved by the
+  author on 2026-12-02; the gas's own (13% more charge, 5% colder, 2 mB a firing) are proposals not yet approved, and none of it
+  has been tuned in play.
+
 ## Changelog for 2.6.0
 
+2.6 "Stop and Go".
+
+- **New block, the Variable Governor:** a Governor that redstone works as a hand throttle. It has two value panels, Low
+  Idle and High Idle (60 and 160 RPM as placed, any speed the Governor's panel takes). With no signal it holds the low
+  idle, at 15 the high idle, and between them in a straight line; under load it settles back on the speed asked. Beside
+  other governors the lowest speed asked governs. Crafted from a lever, a Governor and a brass sheet; it has a Ponder page.
+  The Governor works as before.
+- **New block, the Compression Brake:** a length of camshaft. With the camshaft's fuel cut (a signal of 15 on the rest of
+  the line), redstone on the brake opens the exhaust valves as each piston reaches the top of compression, 1 to 15 for how
+  hard. The engine stops sooner, its exhaust rattling with a hard, raspy bark at each release, which a Muffler quiets.
+  While something else turns the crank it takes stress from that network, rising with speed and never more than the
+  network has to spare; an engine turning only itself is never charged. Bigger, higher-compression and boosted engines
+  brake harder. Rotors ignore it. Made from a Brake Rocker (new item) and an andesite casing; it has a Ponder page.
+- **New block, the Exhaust Brake:** a butterfly valve piped into an exhaust, for rotaries. Any redstone signal cuts the
+  fuel of the rotors on that exhaust, and a higher one brakes them harder; it loads a driven network the same way.
+  Pistons on the same exhaust are left alone. Its valve claps shut, the exhaust chokes down behind it and rushes past with
+  each pulse, and letting go releases the pressure in one breath; a Muffler quiets it. Made from a Butterfly Valve (new
+  item) and an andesite casing; it has a Ponder page.
+- **Bangs hit harder:** where firings are heard apart, as on a single, each has more growl and low end, without the
+  bubbly falling thump. Muffled and many-cylindered engines at speed sound as they did.
+- Fixed, with some other mods installed the Alternator made a little garbage every tick looking for the batteries beside it.
+  It now keeps the ones it has found. How it charges is unchanged.
+- Tested, **Create: Electro Energetics 1.1.4**: its Converter takes Forge Energy from the Alternator and from a Battery into
+  its circuit, and charges a Battery out of it; a bank its Alternator is charging takes nothing back. Tried on a test server,
+  not yet in a world.
+- **Changed, throttle response (existing builds are affected):** an engine's shaft now answers a throttle, fuel rack or governor
+  signal sooner. Redstone on a camshaft is read every tick (before, every half second), and for 3 seconds after any of these
+  signals changes, the shaft, goggles and sound follow smaller changes of speed with less lag. On a one-cylinder test engine
+  the shaft started to climb after about 1 to 2 seconds where it took 2.5 to 3.5. Engines do not climb faster, and their torque,
+  stress capacity and steady speed are unchanged. At all other times speeds are sent as before.
+- New (existing builds are affected), **Create: Low-Heated under a Refining Column**: its Basic Burner, and anything else it
+  counts as low heat, now runs a column's heated routes at half speed. Superheated routes still need a seething Blaze
+  Burner or a hot enough heat exchanger. Goggles say "Low heat base". Before, a column over one stayed cold.
+- Fix (existing builds are affected), **no perpetual motion through a starter**: an engine with its output geared back into
+  its own Starter or Heavy Starter turned for ever with no fuel and carried whatever was on its network. Two dry engines
+  driving each other's starters could do the same. A starter now cranks only from a drive outside its own engine: another
+  source, or another engine that is running. Its goggles say when its input doesn't count.
+- Changed, **the V layout**: the Bank Builder's Vee now stands two upright banks diagonal to the crank, one block out and one
+  to each side, with the cam lobes straight out from the throw between them. It was an L: one bank on the clicked face and one
+  a quarter turn round. L-shaped engines already built run as before. A cylinder with nothing behind it that stands diagonal to
+  exactly one crankshaft now joins that crank's engine, where it used to join nothing.
+- New, **diagonal cylinders**: sneak and click near the side edge of a Crank Throw's face to place a cylinder diagonally by hand. A
+  camshaft between the banks is geared from a small cogwheel beside the crank to a large one on the camshaft.
 - Fix, **pipes break in their own colour**: breaking a bare Intake Manifold or any other pipe part threw Engine Casing
   particles instead of the pipe's (copper for the intake). A pipe under casing throws its casing's, riveted and louvred
   included.
 - Sound (existing builds are affected), **a quieter intake roar**: about 4 dB lower at every speed and load.
+- Sound (existing builds are affected), **a harder open exhaust**: an engine with no Muffler is a little louder and clearly
+  raspier, a straight pipe of three blocks or more most of all. In the world it is also played louder: about 4 dB at a
+  steady speed, where it used to settle quieter, and about 1 dB while its speed or load changes. Muffled engines sound as
+  before.
 - Look (existing builds are affected), **rockers work visible valves**: a cylinder head whose cam is beside the block or in a
   valley now shows its two valve stems over the rockers, each pushed in by a short finger on its rocker's end. Before, only a
   head with a cam lobe against it showed valves.
+- Look (existing builds are affected), **exhaust flame over smoke**: a flame now shows over the mod's smoke, steam and air
+  puffs, even ones nearer to you. Before, a puff could cover it or cut it off.
 - Look, **the Piston Rings item redrawn**: one thick ring lying at an angle and split at the front, in
   the steel of Create's own parts. Rings fitted to a piston look as before. Resource packs that retexture the item will
   show differences.
@@ -1217,8 +1360,8 @@ into used oil, and a refining column keeps and reports its catalyst better. Ever
   make a crank run the other way is built mirrored across the crank, which is the same engine. With an Empty Schematic in the other hand, using the blueprint in the air writes a Create
   schematic of the engine's blocks (dials are not in a schematic; apply the blueprint after).
 - Share: a blank blueprint used in the air opens a box to paste a string into; the server decodes it, checks every rule
-  (this mod's blocks only, every state and dial real and in range, at most 4096 parts, 30,000 characters) and refuses bad
-  ones with a reason. Sneak and use a recorded one in the air copies its string. The string carries a format version, so a
+  (this mod's blocks only, every state and dial real and in range, at most 4096 parts, 30,000 characters, one import a second
+  for each player) and refuses bad ones with a reason. Sneak and use a recorded one in the air copies its string. The string carries a format version, so a
   later release reads this one.
 - Framed Blueprint (block `framed_blueprint`, iron nuggets round paper): hang a recorded blueprint on any wall, floor or
   ceiling; it draws the plan and the plate figures on the paper. Frames that touch edge to edge and make a full
