@@ -301,7 +301,7 @@ Every composition keeps viewers through its first and last seconds, each form in
 
 The composition now in the harness is 2.7.0's (Laughing Gas, a working title), which follows both rules. No trailer was
 published for 2.5 or 2.6, so it shows what those added too, briefly: a feature gets a shot when it can be seen or heard, not
-for every tuning change. Its vertical cut (46.5 s) opens on a V8 under "In Create: real engines", then nitrous, and ends on an
+for every tuning change. Its vertical cut (46.5 s) opens on a V8 under "In Create, build real engines", then nitrous, and ends on an
 arrow down to the Short's related video. It was recorded on 2026-12-03; what changed after the author watched that take (the
 parts display, the flames by day, spark engines for diesels, the night V8's anti-lag off for its last two shots) is not yet
 recorded.
@@ -488,7 +488,7 @@ python tools/trailer/record.py --post-only  # cuts the last recordings again (ne
 - **A vertical cut,** when a version has one: its own edit, `tools/trailer/vertical.txt` (its header says what each option
   does), cut for a feed where a
   viewer decides in the first second: no title card and no 16:9 band at the start, but full-frame fast machinery (2.4's
-  pulled back from a barking exhaust mouth; 2.7's opens on a running V8 under "In Create: real engines", which says what the
+  pulled back from a barking exhaust mouth; 2.7's opens on a running V8 under "In Create, build real engines", which says what the
   mod is, and is on nitrous three seconds later), with big words on the first frame, every piece
   at least three seconds and the whole cut at most ninety, the words clear of the bottom fifth and the right edge where the app draws its own buttons. A `fit` piece
   shows the whole 16:9 picture in a band on a blurred copy of itself (`zoom=` for a small subject), the others a 9:16 window

@@ -35,7 +35,7 @@
 # 2.7, Laughing Gas: it opens on a V8 running, saying what the mod is, then goes straight to nitrous, and runs through what 2.5
 # to 2.7 added a piece at a time, to the anti-lag V8 after dark, which the end lies over.
 
-voice_v8            3     at=1.5   engine                         | In Create: / real engines
+voice_v8            3     at=1.5   engine                         | In Create, build / real engines
 nitrous_vapour      3     at=1.0   engine punch                   | Now with / nitrous
 nitrous_frost       3     at=1.5   fit zoom=1.3                   | It frosts / the tank
 governor_lever      4.5   at=3.0   fit zoom=1.1 engine punch      | Redstone / sets the speed
