@@ -279,6 +279,10 @@ that changes how an existing engine behaves says so in its changelog. More on
   water washes both back to brass. A glow ink sac makes the text glow and an ink sac puts it out. The text is picked to
   stand out on the paint. A stamped plate now also shows its peak torque, taking turns with peak power every three seconds.
   A plate with no paint looks and saves as before.
+- Fix, **a crash in the sound engine** (`ConcurrentModificationException` in `SoundEngine.tickNonPaused`): the shared voice
+  that plays the farther engines could start a fresh copy of itself from inside its own sound tick, which changed the sound
+  engine's list of ticking sounds while it was being walked. It was likeliest with a short render distance, where no
+  running engine is ticking to start the voice first. It now waits for the start of the sound engine's next tick.
 
 ## Changelog for 2.7.0
 
