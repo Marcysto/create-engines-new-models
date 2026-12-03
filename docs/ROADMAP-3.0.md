@@ -40,7 +40,7 @@ question, not an obstacle ([CLAUDE.md](../CLAUDE.md)).
 | 2.5 | Open Garage (was 2.4 until 2026-11-25) | Reach: a new API minor (**fuel supply, a shared combustion model and animation for addon engines**, author, 2026-11-26), energy and probe mods, the next Create, a second example addon; **Create: Petrochem and Create: Pocket Sized support** (author, 2026-11-27; planned); **piston rings**, **polluted intake air**, **high- and low-compression piston variants**, **rotor variants (a precision rotor among them) with an exhaust niche**, (author, 2026-11-23), a **W layout for the Bank Builder** (author, 2026-11-24), **light, standard and heavy-duty crank types** (author, 2026-11-27; proposed), then **look, sound and performance** only where the 2.0.x pass found something (all of it was 2.3 until the author moved it, 2026-11-24; its sound went to 2.4's sound rework, 2026-11-25); **displacement noise in the engine note** (author, 2026-11-27; a first version is in); **a texture rework, with some new models, so the mod looks like part of Create** (author, 2026-11-25, from player complaints; moved from 2.4 on 2026-11-26); **Doppler on moving engines** and **a very subtle close-range rumble** (author, 2026-11-29; built, not heard or seen in game) | Medium to large |
 | 2.6 | Stop and Go (working title) | A **compression brake** that lets an engine hold a network back, and **intake air from the biome** as an option, off by default (author, 2026-11-29); a **Create: Power Grid test row** (author, 2026-11-29); **engines in the dry hulls of Create: Atmospherics** (author, 2026-11-29) (biome air, Power Grid and the dry hulls moved to 2.5.1 and built, author, 2026-11-30); a **Variable Governor** that redstone moves between a low and a high idle (author, 2026-11-30); **a throttle that takes hold sooner** (author, 2026-11-30); an **Exhaust Brake** that stops and brakes rotaries (author, 2026-11-30); a **Create: Electro Energetics test row** and a **Create: Atmospherics test row** (author, 2026-11-30); a **Create: Low-Heated test row** (author, 2026-12-01; built, as is the reboiler support); the brakes, the governor and the throttle are built too; the baseline translations moved to 2.7 (author, 2026-12-01) | Medium to large |
 | 2.7 | Laughing Gas (working title; was Many Tongues until 2026-12-02) | **The baseline translations** (author, 2026-11-29; moved here from 2.6 on 2026-12-01, below) and **a translation harness** that translates all new and changed text by machine (author, 2026-11-29; placed here rather than in 3.0 by choice, as the author left it open); **nitrous oxide**: a liquid, a vaporiser and a gas in the intake manifolds (author, 2026-11-23; moved from 2.6 on 2026-12-01); built so far: the liquid itself (2026-12-02) | Medium to large |
-| 2.8 | Breathing Room (working title) | **A hi-flow exhaust manifold**: a new block that flows better and takes more heat, with the standard manifold unchanged (author, 2026-12-02; proposed); **a dyeable, deeper Maker's Plate**: dye for the face and rim, glow ink, torque on the plate, a stale-stamp note and a performance rating and class from D to X, scored from power and torque (author, 2026-12-02; built 2026-12-03); **shafts and cogwheels geared one to one are part of the engine** for flywheels and alternators, not starters (author, 2026-12-03; built) | Small to medium |
+| 2.8 | Breathing Room (working title) | **A hi-flow exhaust manifold**: a new block that flows better and takes more heat, with the standard manifold unchanged (author, 2026-12-02; proposed); **a dyeable, deeper Maker's Plate**: dye for the face and rim, glow ink, torque on the plate, a stale-stamp note and a performance rating and class from D to X, scored from power and torque (author, 2026-12-02; built 2026-12-03); **shafts and cogwheels geared one to one are part of the engine** for flywheels and alternators, not starters (author, 2026-12-03; built); **differentials**: two engines summed onto one shaft, or one engine split across two loads, open, limited-slip or locked (author, 2026-12-03; proposed) | Medium |
 | 3.0 | Clean Slate | The second breaking cleanup: drop 1.x migrations, regenerate baselines, API 2.0 | Large |
 
 **Shipped so far (tags):** 2.0.0 (2026-11-21), 2.0.1 and 2.0.2 (2026-11-22), 2.1.0 (2026-11-23), 2.2.0 (2026-11-24), 2.3.0 (2026-11-25), 2.4.0 (2026-11-27), 2.5.0 (2026-11-29) and 2.5.1 (2026-11-30). 2.6 is in progress and
@@ -2865,6 +2865,60 @@ of the Realms blocks like the Air Filter, which the author wants but not for 2.7
 aspirated engines; exhaust gas recirculation; and an intake-side counterpart, which the author found too basic as a
 bigger-pipe upgrade (tuned runner length, plenum size, individual throttle bodies and a variable-length intake were the
 alternatives). None is a commitment.
+
+### Differentials: two engines on one shaft, one engine on two loads (author, 2026-12-03; proposed)
+
+The author asked what a differential could add, and placed it in 2.8 with the rest of the driveline work. Nothing is built,
+and nothing about it is decided beyond what is below. A differential is a new block (or blocks), so no existing build
+changes ([COMPATIBILITY.md](COMPATIBILITY.md)).
+
+**What it adds.**
+
+- **Summing: two engines into one output, without making them one engine.** Today two cranks geared one to one are one
+  engine (`EngineDriveline`), and two engines geared any other way fight over one Create network. A summing differential
+  takes two engines on its two inputs and turns its output at their average speed, each engine keeping its own simulation,
+  governor and figures. A diesel and a spark engine, or a big engine and a small helper, can share a load without being
+  matched. This is the part nothing in the mod does today, and the main reason to build it.
+- **Splitting: one engine into two loads.** The real open differential's catch comes with it: both sides get the same torque,
+  so when one side's load drops it spins up and the other side starves (the one wheel on ice). That gives a ladder:
+  - **Open** (andesite, early): cheap, and it misbehaves.
+  - **Limited-slip** (brass): a clutch pack bounds how far the sides can differ. In wear mode the pack wears while it slips.
+  - **Locked** by a redstone signal: both sides at one speed, like a plain shaft.
+- **A speed comparator.** The comparator output reads the difference between the two sides, for keeping two engines in
+  step; it pairs with the Variable Governor.
+- **Moving builds (Aeronautics, Sable).** Steering by slowing one side, and counter-rotating propellers.
+
+**How it might look.** A chunky andesite or brass casing in Create's style, the input entering at right angles and the two
+outputs leaving from opposite faces, as on an axle. A window shows the ring gear turning with the input and the spider gears
+inside, which turn on their own axes only while the sides differ, so slip is something you can see. Goggles: each side's speed,
+the torque split, the lock or bias setting and, in wear mode, the clutch pack. A gear whine that rises with speed, and clutch
+chatter on the limited-slip one. A Ponder scene where one side loses its load and spins up.
+
+**How it could work in Create (to be settled before building).** A Create network has fixed speed ratios and no momentum
+(see "How Create can take a brake's load" above), so two sides at independent speeds cannot be one network. The Transmission
+does not show the way: it is a split shaft that changes a ratio within one network (`TransmissionBlockEntity`). The candidates:
+
+- **Each side its own network**, the differential a source on each. One block entity belongs to one network, so this needs
+  a block per side (a small multiblock) or a side block linked to the body.
+- **Summing reads the engines, not the networks.** For the summing form the inputs can be our own engines' crankshafts,
+  read directly through the driveline, so only the output is a Create network and the differential is its source. This is
+  the simplest form and probably the first to build.
+- **Equal torque has to be defined in our simulation.** Create counts stress as impact times speed, so a side's "torque" is
+  its stress impact per RPM. The split is computed in `engine/sim` and unit-tested there, not in the block entity.
+
+**Rules it must keep.**
+
+- **No flicker.** A side's speed moves with its load, and every speed change re-propagates its network; it goes through
+  `FlickerBudget`, so speeds wait above 90 as the rest of the mod's do.
+- **Never overstress a network only one engine drives** (the brakes' rule): a starved side slows, it never stops the network
+  dead, and the stress charged is capped at the capacity to spare.
+- **Stress disabled** in Create's config: the split still has to give sensible speeds with no loads to read.
+
+**Open for the author:** whether summing or splitting comes first (summing is the new capability; splitting is the
+famous behaviour), the tiers and recipes, whether limited-slip bias is a value box or fixed per tier, and whether the
+comparator reads the difference or the lock. **When built:** unit tests of the split in `engine/sim`, GameTests for summing
+two engines, a side losing its load, locking and save and reload, a pitest pass on the new sim code, a Ponder scene, goggle
+lines, a hitbox fit for the model, a trailer entry and a changelog line.
 
 ## Known bug, not placed: a dry engine lends capacity while driven (found 2026-12-01)
 
