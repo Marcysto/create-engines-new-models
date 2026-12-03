@@ -13,8 +13,8 @@
 # short_shots            the shots of the teaser, in order, three seconds each
 # short_caption <shot>   the few big words over each of those
 # thumbnail              the shot (or thumbnail still) the thumbnail is taken from (the middle of it, or thumbnail_at seconds in)
-# thumbnail_title        the version's own 16:9 layout: two lines split by | in big letters on a dark band at the right, with
-#                        thumbnail_badge on a copper plate under the mod's name; thumbnail_zoom, _x and _y push in and place
+# thumbnail_title        the version's own 16:9 layout: lines split by | on a dark band at the right (the first big and gold,
+#                        the rest white), the wordmark under them and thumbnail_badge on a copper plate; thumbnail_zoom, _x and _y push in and place
 #                        the frame. Without it, the older layout (the wordmark at the lower left). Make each version's look
 #                        different: YouTube treats look-alike thumbnails as the same video
 # vertical_*             only for a version that has a vertical cut (tools/trailer/vertical.txt):
@@ -110,18 +110,18 @@ short_caption new_pistons: New pistons
 short_caption antilag_flames: More flame
 
 thumbnail: thumb_nitrous
-thumbnail_title: ENGINES ON|NITROUS
+thumbnail_title: NITROUS|FOR ENGINES
 thumbnail_badge: Update 2.7
 thumbnail_zoom: 1.4
 thumbnail_x: 0.88
 thumbnail_y: 0.3
 
 vertical_description: Real combustion engines for Create: nitrous oxide, engine brakes, new pistons, and every engine its own sound. Filmed with the server setting rpmScale at 3.
-vertical_thumbnail: thumb_nitrous
+vertical_thumbnail: thumb_tank
 vertical_thumbnail_at: 1.5
-vertical_thumbnail_zoom: 1.0
-vertical_thumbnail_x: 0.44
-vertical_thumbnail_y: 0.5
-vertical_title: NITROUS|ENGINES
-vertical_sub: for Create
+vertical_thumbnail_zoom: 1.1
+vertical_thumbnail_x: 0.5
+vertical_thumbnail_y: 0.3
+vertical_title: NITROUS|FOR ENGINES
+vertical_sub: in Create
 vertical_badge: Update 2.7

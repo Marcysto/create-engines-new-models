@@ -82,11 +82,13 @@ final class ShowcaseRunShots {
 	}
 
 	/**
-	 * The thumbnails' own scene, at golden hour: close on the nitrous V8's vaporiser, open, with its lever and the frosted
-	 * tank beside it. Both thumbnails are taken from it (the Shorts one a 9:16 window of it).
+	 * The thumbnails' own scenes, at golden hour: close on the nitrous V8's vaporiser, open, with its lever and the frosted
+	 * tank beside it (the 16:9 thumbnail), and the frosted tank itself standing tall (the Shorts one).
 	 */
 	private static void thumbnails(List<Shot> shots) {
 		shots.add(still("thumb_nitrous", "nitrous", box(-1, 3.5, 4, 1, 6.5, 6), -128, 14, 1.2, GOLDEN_HOUR));
+		// Low by the frosted tank from the west, standing tall in the frame with the pipe to the vaporiser at its top: the Shorts one
+		shots.add(still("thumb_tank", "nitrous", box(-0.6, 1, 1.4, 0.6, 6.6, 5.6), -100, 4, 1.1, NO_TIME));
 	}
 
 	/**

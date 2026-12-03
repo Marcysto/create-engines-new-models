@@ -126,9 +126,10 @@ def thumbnail(ffmpeg, words, shots, work, path):
 
 
 def _headline_thumbnail(frame, words, path):
-    """The headline layout: the frame warmed and sharpened, a dark band down the right with the version's title in big
-    outlined letters (`thumbnail_title`, two lines split by |, the second gold), the mod's name under a copper rule, the
-    `thumbnail_badge` on a copper plate, and the logo at the top right."""
+    """The headline layout: the frame warmed and sharpened, a dark band down the right with the version's title in outlined
+    letters (`thumbnail_title`, lines split by |: the first gold and as big as fits, the rest white and smaller), under a
+    copper rule the mod's CREATE lettering and wordmark, the `thumbnail_badge` on a copper plate, and the logo at the top
+    left."""
     image = ImageEnhance.Color(frame.convert("RGB")).enhance(1.3)
     image = ImageEnhance.Contrast(image).enhance(1.1)
     image = image.filter(ImageFilter.UnsharpMask(radius=2, percent=60, threshold=2)).convert("RGBA")
@@ -142,33 +143,45 @@ def _headline_thumbnail(frame, words, path):
         draw.line((x, 0, x, height), fill=(6, 4, 10, int(alpha)))
     image.alpha_composite(shade)
     middle = width - panel // 2 - 20
-    lines = words["thumbnail_title"].upper().split("|")
     room = panel - 40
-    scale = 1
-    while scale < 16 and all(mcfont.width(line) * (scale + 1) <= room for line in lines):
-        scale += 1
-    reach = max(3, scale // 5)
-    arts = [outlined(line, scale, color, INK, reach=reach, drop=reach) for line, color in zip(lines, (WHITE, GOLD))]
-    sub = outlined("CREATE: ENGINE ENGINEER", 4, WHITE, INK, reach=3, drop=3)
+
+    def fitted(line, color, top):  # one line as big as fits the band, up to `top`
+        scale = 1
+        while scale < top and mcfont.width(line) * (scale + 1) <= room:
+            scale += 1
+        reach = max(3, scale // 5)
+        return outlined(line, scale, color, INK, reach=reach, drop=reach), reach
+
+    # The title: its first line gold and as big as it goes, the second white and smaller
+    lines = words["thumbnail_title"].upper().split("|")
+    arts = [fitted(line, GOLD if i == 0 else WHITE, 11 if i == 0 else 7) for i, line in enumerate(lines)]
+    lettering_width = 230
+    mark = wordmark(room - 40)
     badge = words.get("thumbnail_badge")
     badge_art = mcfont.render(badge.upper(), 5, WHITE) if badge else None
-    block = sum(a.height - reach for a in arts) + 18 + sub.height + (badge_art.height + 60 if badge_art else 0)
-    y = (height - block) // 2 + 20
-    for art in arts:
+    block = (sum(art.height - reach for art, reach in arts) + 30 + create_lettering.height(lettering_width) + 6 + mark.height
+             + (badge_art.height + 50 if badge_art else 0))
+    y = (height - block) // 2 + 10
+    for art, reach in arts:
         image.alpha_composite(art, (middle - art.width // 2, y))
         y += art.height - reach
-    image.alpha_composite(Image.new("RGBA", (min(room, sub.width + 40), 8), COPPER), (middle - min(room, sub.width + 40) // 2, y + 8))
-    image.alpha_composite(sub, (middle - sub.width // 2, y + 26))
+    # Under a copper rule, the mod's own CREATE lettering and wordmark
+    image.alpha_composite(Image.new("RGBA", (room - 60, 8), COPPER), (middle - (room - 60) // 2, y + 10))
+    y += 30
+    create_lettering.place(image, lettering_width, y, middle - lettering_width // 2)
+    y += create_lettering.height(lettering_width) + 6
+    image.alpha_composite(mark, (middle - mark.width // 2, y))
+    y += mark.height
     if badge_art:
-        top = y + 26 + sub.height + 24
+        top = y + 18
         left = middle - badge_art.width // 2
         ImageDraw.Draw(image).rectangle((left - 22, top, left + badge_art.width + 21, top + badge_art.height + 26),
                                         fill=COPPER, outline=INK, width=4)
         image.alpha_composite(badge_art, (left, top + 13))
-    ring = Image.new("RGBA", (146, 146), (0, 0, 0, 0))
-    ImageDraw.Draw(ring).ellipse((0, 0, 145, 145), fill=(255, 255, 255, 255))
-    image.alpha_composite(ring, (width - 146 - 28, 28))
-    image.alpha_composite(logo(130), (width - 130 - 36, 36))
+    ring = Image.new("RGBA", (130, 130), (0, 0, 0, 0))
+    ImageDraw.Draw(ring).ellipse((0, 0, 129, 129), fill=(255, 255, 255, 255))
+    image.alpha_composite(ring, (28, 28))
+    image.alpha_composite(logo(114), (36, 36))
     _save(image, path)
 
 
