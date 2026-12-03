@@ -557,23 +557,95 @@ def compost_cake():
     return drawn(CAKE_ART, CAKE_COLOURS)
 
 
-def frost():
-    """Frost on the outside of a cold tank: a pale rime with a few brighter crystals and clear gaps, translucent so the tank
-    shows through. It tiles (the noise repeats every 4 cells), so a big tank's faces carry it without a seam."""
-    rows = []
-    for j in range(SIZE):
-        row = []
-        for i in range(SIZE):
-            n = periodic_noise(i / 2, j / 2, 8, 8, 21)
-            fine = hashed(i, j, 22)
-            if n < 0.3:
-                row.append((235, 247, 255, 0 if fine < 0.5 else 70))
-            elif fine > 0.92:
-                row.append((255, 255, 255, 235))
-            else:
-                row.append((225, 242, 252, 110 + int(n * 90)))
-        rows.append(row)
-    return rows
+# A frost tile is finer than a block texture, so the crystals are fine needles rather than blobs
+FROST_SIZE = 32
+# The frost strip's tiles, side by side (FrostTexture in the mod must match): the haze, then the crystal glints
+FROST_LAYERS = 2
+
+
+def frost_needles():
+    """Where the crystal needles are, 0 (heart of a crystal) to 1 (far from any). Crystals sit at seeds on a jittered grid
+    and grow as six thin needles; the field repeats every tile."""
+    size, grid = FROST_SIZE, 5
+    seeds = []
+    for gy in range(grid):
+        for gx in range(grid):
+            sx = (gx + 0.15 + 0.7 * hashed(gx, gy, 71)) * size / grid
+            sy = (gy + 0.15 + 0.7 * hashed(gx, gy, 72)) * size / grid
+            seeds.append((sx, sy, math.tau * hashed(gx, gy, 74), 1.5 + 2.5 * hashed(gx, gy, 75)))
+    field = {}
+    for j in range(size):
+        for i in range(size):
+            best = 1.0
+            for sx, sy, turn, reach in seeds:
+                for ox in (-size, 0, size):
+                    for oy in (-size, 0, size):
+                        dx, dy = i + 0.5 - sx - ox, j + 0.5 - sy - oy
+                        r = math.hypot(dx, dy)
+                        if r > 3 * reach:
+                            continue
+                        off = (math.atan2(dy, dx) - turn) % (math.pi / 3)
+                        off = min(off, math.pi / 3 - off)
+                        best = min(best, (r * math.cos(off) + 5 * r * math.sin(off)) / (3 * reach))
+            field[(i, j)] = best
+    return field
+
+
+# How far from a crystal's heart its needles reach, in the needle field's units (smaller is finer and fewer)
+GLINT_REACH = 0.19
+
+
+def frost_maps():
+    """The frost strip, drawn see-through over a cold tank or pipe. The first tile is the rime itself: a soft, uneven
+    white haze, thicker in clumps and thinner between, that dulls the metal under it without hiding it. The second is
+    the crystal glints that sit a hair above the haze: fine, sparse needles where the rime is thick, clear between. Beside it, LabPBR
+    maps a shader pack reads: a normal map (the needles and clumps stand proud) and a specular map (the haze matte, the
+    needles glossy like ice, with subsurface scattering like snow)."""
+    size = FROST_SIZE
+    needles = frost_needles()
+    albedo, normal, specular = [], [], []
+
+    def clump(i, j):
+        # Small soft clumps, an eighth of a block across, with a finer grain over them
+        return 0.6 * periodic_noise(i / 4, j / 4, size // 4, size // 4, 81) + 0.4 * periodic_noise(i / 2, j / 2, size // 2, size // 2, 82)
+
+    def glint(i, j):
+        return needles[(i, j)] < GLINT_REACH and clump(i, j) > 0.36
+
+    def height(i, j):
+        i, j = i % size, j % size
+        return 0.6 * clump(i, j) + 0.4 * (1 - needles[(i, j)])
+
+    for j in range(size):
+        rows = ([], [], [])
+        for i in range(size):
+            c = clump(i, j)
+            grain = hashed(i, j, 83)
+            # A fine, fairly even film of rime, as frost builds up on cold metal, gently mottled: the thicker patches are
+            # still see-through, and a fine grain of crystals over it all
+            patch = min(1.0, max(0.0, (c - 0.3) / 0.5))
+            patch = patch * patch * (3 - 2 * patch)
+            shade = round(228 + 18 * patch + 8 * grain)
+            # A cold blue-white, so it reads as ice rather than white paint
+            rows[0].append((shade - 12, shade - 4, min(255, shade + 4), round(255 * (0.24 + 0.3 * patch + 0.06 * grain))))
+        for i in range(size):
+            # Fine needles, only where the rime is thick enough to grow them, soft at their tips
+            n = needles[(i, j)]
+            on = glint(i, j)
+            bright = round(242 + 13 * (1 - n / GLINT_REACH)) if on else 255
+            rows[0].append((bright - 8, bright - 3, bright, round(255 * (0.8 - 2.5 * n)) if on else 0))
+        for layer in range(FROST_LAYERS):
+            for i in range(size):
+                nx = (height(i + 1, j) - height(i - 1, j)) * 3
+                ny = (height(i, j + 1) - height(i, j - 1)) * 3
+                scale = 1 / math.sqrt(1 + nx * nx + ny * ny)
+                rows[1].append((round((0.5 - 0.5 * nx * scale) * 255), round((0.5 - 0.5 * ny * scale) * 255), 255,
+                                max(1, round(height(i, j) * 255))))
+                glossy = layer == 1 and glint(i, j)
+                rows[2].append((230 if glossy else 90, 5, 200, 255))
+        for target, row in zip((albedo, normal, specular), rows):
+            target.append(row)
+    return albedo, normal, specular
 
 
 def heat(name, colours, seed):
@@ -842,7 +914,8 @@ def main():
     fluid("thin_flow", thin_flow, 32, 32, 2, THIN_LEVELS)
     fluid("thick_still", thick_still, 16, 32, 5, THICK_LEVELS)
     fluid("thick_flow", thick_flow, 32, 32, 4, THICK_LEVELS)
-    write_png("block/frost", frost())
+    for suffix, rows in zip(("", "_n", "_s"), frost_maps()):
+        write_png("block/frost" + suffix, rows)
     fluid("nitrous_still", nitrous_still, 16, 32, 2, NITROUS_LEVELS)
     fluid("nitrous_flow", nitrous_flow, 32, 32, 2, NITROUS_LEVELS)
     import fuel_textures

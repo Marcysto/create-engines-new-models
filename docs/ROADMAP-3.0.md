@@ -2609,6 +2609,20 @@ It reads them and changes nothing; no mixin. Encased pipes, pumps and valves get
 seconds to full, 5 to melt (tuned by eye later). The frost climbs from the bottom as it builds (`FrostLevel.creep`, a soft front, so it grows up and melts back down), a tank is frosted over its whole height, strongest at the liquid and fading out above it (`FrostLevel.reach`, no hard edge; the fade is one block, `FrostLevel.fade`), and that liquid line eases instead of jumping once a second, and a second finer layer drifts and twinkles over the first (`FrostLevel.glint`). Not done: the particles and crackle, a look in Flywheel, Sodium and on a
 moving contraption, and a client profile on a large tank bank.
 
+**Frost reworked (2026-12-03, asked for by the author: "more realistic, prettier, and especially looking good in shaders";
+it should look like frost building up on a cold metal tank).** Tried and turned down on the way: solid, cut-out crystals in
+stacked shells ("way too chunky and opaque"), then the same finer ("still opaque, and the gradient sucks"), then a
+see-through haze in clumps ("a bit too patchy"). Built: `block/frost` is a strip of two 32-pixel tiles (`FrostTexture`,
+drawn by `tools/generate_textures.py`): a fairly even, see-through rime film in a cold blue-white with gentle mottling
+(about 37% opaque on average, never solid), and fine crystal needles that grow only where the rime is thick, drawn a tenth
+of a pixel above it. Each block's tile is mirrored its own way, so a long pipe does not repeat. The opacity is set at every
+eighth of a block and blends between, so the frost climbs from the bottom and fades out above a tank's liquid with no step;
+the glints come in after the haze. LabPBR `frost_n` and `frost_s` sit beside it. It is drawn with the solid world
+(`AFTER_BLOCK_ENTITIES`, `entityTranslucentCull`): in the translucent pass, where the first cut drew it, Complementary
+Reimagined drew the haze nearly solid white; in the solid pass it looks under the shader pack as it does without one, lit
+and shadowed with the scene. The build and melt times and how far it reaches on a tank are unchanged. `-PshowcaseSet=frost`
+(with `runShowcase` or `runShowcaseShaders`) builds a pumped nitrous rig and photographs it.
+
 **The Nitrous Vaporiser block (2026-12-02, never seen in game, no recipe):** `create_engines:nitrous_vaporiser`, an intake
 core like the intercooler (air through its two ends), a drum with a brass liquid inlet drawn by `generate_models.py`. It holds
 1000 mB, takes only liquid nitrous oxide and only on a side face, shows a comparator level, and is switched on by a redstone

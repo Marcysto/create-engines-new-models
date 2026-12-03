@@ -131,6 +131,10 @@ public final class ShowcaseRun {
 			return;
 		CreateEngines.LOGGER.info("Showcase run enabled");
 		NeoForge.EVENT_BUS.addListener(ShowcaseRun::onClientTick);
+		if (ShowcaseRunFrost.SET) {
+			ShowcaseRunFrost.schedule();
+			return;
+		}
 		if (TRAILER && aero())
 			ShowcaseRunAero.listen();
 		if (TRAILER)

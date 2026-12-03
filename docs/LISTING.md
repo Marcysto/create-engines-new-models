@@ -284,6 +284,12 @@ that changes how an existing engine behaves says so in its changelog. More on
   turns it, it now offers its network nothing. Before, it lent up to twice the stress its network asked of it with no fuel
   behind it, so one weak source with a dry engine on it could carry almost any load. A build that leaned on that now reads
   overstressed until a real source carries the load.
+- Change (looks only), **frost on tanks and pipes holding liquid nitrous oxide is redrawn**: a cold, see-through film of
+  rime that builds up from the bottom, with fine ice crystals where it is thick, instead of a white film with a twinkling
+  layer. It fades smoothly above a tank's liquid, and each block's frost is laid differently, so a long pipe does not
+  repeat. Shader packs now light and shadow it like the metal under it (one drew the old frost nearly solid white), and it
+  has normal and specular maps for packs that read them. How fast it builds and melts, and where it reaches on a tank, are
+  unchanged.
 - New, **the Maker's Plate can be dyed**: a dye colours the face, a dye used while sneaking colours the rim, and a bucket of
   water washes both back to brass. A glow ink sac makes the text glow and an ink sac puts it out. The text is picked to
   stand out on the paint. A stamped plate now also shows its peak torque, taking turns with peak power every three seconds.
