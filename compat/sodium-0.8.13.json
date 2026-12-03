@@ -1,1 +1,6 @@
-{"schemaVersion":1,"label":"Sodium 0.8.13","message":"93.3% (14/15)","color":"yellow"}
+{
+  "schemaVersion": 1,
+  "label": "Sodium 0.8.13",
+  "message": "did not run",
+  "color": "red"
+}

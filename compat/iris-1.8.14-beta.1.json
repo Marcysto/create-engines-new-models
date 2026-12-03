@@ -1,1 +1,6 @@
-{"schemaVersion":1,"label":"Iris 1.8.14-beta.1","message":"93.3% (14/15), 1 untested","color":"yellow"}
+{
+  "schemaVersion": 1,
+  "label": "Iris 1.8.14-beta.1",
+  "message": "did not run",
+  "color": "red"
+}
