@@ -87,7 +87,49 @@ final class ShowcaseRunShots {
 		newVoices(shots);
 		montage(shots);
 		afterDark(shots);
+		forTheShort(shots);
 		thumbnails(shots);
+	}
+
+	/**
+	 * The vertical cut's own shots (named in tools/trailer/vertical.txt and in no other edit), framed for the 9:16 window it
+	 * crops out of the middle of the frame ({@link ShowcaseRunFraming.Safe#TALL}), so it shows them full height with no band:
+	 * shots framed for 16:9 lost their subject in that window, and the Short was mostly a band over a blur.
+	 */
+	static final java.util.Set<String> TALL = new java.util.HashSet<>();
+
+	private static void tall(List<Shot> shots, String name, String scene, ShowcaseRunFraming.Box subject, float yaw0, float yaw1,
+		float pitch0, float pitch1, double fill0, double fill1, double travelX, double seconds, int time) {
+		TALL.add(name);
+		shots.add(new Shot(name, scene, subject, yaw0, yaw1, pitch0, pitch1, fill0, fill1, travelX, seconds, time));
+	}
+
+	/**
+	 * The Short's own shots, each showing something happen, for someone who has never seen the mod: the anti-lag V8 spitting
+	 * flame (its hook and its end), a V16 laid down a bank at a time by the Bank Builder, the nitrous vaporiser switched on by
+	 * its frosted tank, a glide past the new parts, a gasket letting go, and the refinery's column at golden hour. Filmed after
+	 * the full cut, by day and then after dark.
+	 */
+	private static void forTheShort(List<Shot> shots) {
+		// From the west on a wide lens, framed on the first throws, as the engine grows away from the camera, bank behind bank:
+		// one cylinder to a boosted precision V16
+		tall(shots, "short_grow", "grow", box(0, 1, 3, 6, 7, 8), -64, -76, 14, 12, 0.92, 1, 0, 13, DAY);
+		lens("short_grow", 74, 70);
+		// The frosted tank standing tall with the vaporiser on top of the intake beside it, from the west
+		tall(shots, "short_nitrous", "nitrous", box(-1.5, 1, 1.5, 1.5, 6.6, 6), -96, -110, 4, 10, 0.92, 1, 0, 6, NO_TIME);
+		lens("short_nitrous", 78, 72);
+		// A dolly along the turning parts from the north, one at a time across the window: pistons, then the rotors face on
+		tall(shots, "short_parts", "new_parts", box(1.4, 1.8, 4.8, 2.6, 4.2, 6.2), 0, 0, 6, 8, 1, 1, 16, 6, NO_TIME);
+		lens("short_parts", 40, 40);
+		// Close on the wear engine's second head as its gasket lets go
+		tall(shots, "short_gasket", "wear", box(1, 3, 4, 3.5, 7.5, 6.5), 24, 40, 12, 16, 0.94, 1.04, 0, 6, NO_TIME);
+		lens("short_gasket", 56, 50);
+		// Up the refinery's column from low, at golden hour: a tall subject for a tall frame
+		tall(shots, "short_column", "refinery", box(5, 0, 2, 10, 9.5, 6), -30, -44, 4, 10, 0.96, 1.04, 0, 6, GOLDEN_HOUR);
+		lens("short_column", 64, 58);
+		// The anti-lag V8's openings after dark, lifted off again and again so it spits flame: the hook and the end
+		tall(shots, "short_flames", "night", box(5.5, 5, 4, 8.5, 8.5, 7), 124, 110, 4, 8, 0.94, 1.04, 0, 9, NIGHTFALL);
+		lens("short_flames", 58, 54);
 	}
 
 	/**

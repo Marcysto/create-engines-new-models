@@ -21,12 +21,17 @@ class TrailerFramingTest {
 
 	/** The box's reach in the frame: {least x, most x, least y, most y}, where 1 is the edge of the screen. */
 	private static double[] reach(Box box, Placing placing) {
+		return reach(box, placing, ShowcaseRunFraming.FOV);
+	}
+
+	/** {@link #reach(Box, Placing)} through a lens of {@code fov} degrees. */
+	private static double[] reach(Box box, Placing placing, double fov) {
 		double[] f = { placing.aimX() - placing.eyeX(), placing.aimY() - placing.eyeY(), placing.aimZ() - placing.eyeZ() };
 		normalise(f);
 		double[] r = { -f[2], 0, f[0] };
 		normalise(r);
 		double[] u = { r[1] * f[2] - r[2] * f[1], r[2] * f[0] - r[0] * f[2], r[0] * f[1] - r[1] * f[0] };
-		double tanUp = Math.tan(Math.toRadians(ShowcaseRunFraming.FOV / 2));
+		double tanUp = Math.tan(Math.toRadians(fov / 2));
 		double[] out = { 9, -9, 9, -9 };
 		for (int corner = 0; corner < 8; corner++) {
 			double[] q = { ((corner & 1) == 0 ? box.x0() : box.x1()) - placing.eyeX(),
@@ -63,6 +68,26 @@ class TrailerFramingTest {
 					assertTrue(got[2] >= low - EPSILON && got[3] <= high + EPSILON, "cropped top or bottom: " + where);
 					assertTrue(got[0] <= -wide + EPSILON || got[1] >= wide - EPSILON || got[2] <= low + EPSILON
 						|| got[3] >= high - EPSILON, "stands further back than it needs to: " + where);
+				}
+	}
+
+	/** The vertical cut's own shots lie inside the 9:16 window it crops from the middle of the frame, above its words. */
+	@Test
+	void aTallShotFitsTheVerticalCutsWindow() {
+		ShowcaseRunFraming.Safe tall = ShowcaseRunFraming.Safe.TALL;
+		// post.py crops 608 of 1920 pixels across: 0.317 of the half width; the words start about 60% of the way down
+		assertTrue(tall.halfWidth() < 608.0 / 1920);
+		assertTrue(tall.raise() - tall.halfHeight() > 1 - 2 * 0.6);
+		for (Box box : BOXES)
+			for (int yaw = -180; yaw < 180; yaw += 30)
+				for (int pitch = -10; pitch <= 40; pitch += 10) {
+					double fov = 56;
+					double[] got = reach(box, ShowcaseRunFraming.place(box, yaw, pitch, 1, fov, tall), fov);
+					String where = box + " from yaw " + yaw + " pitch " + pitch;
+					assertTrue(got[0] >= -tall.halfWidth() - EPSILON && got[1] <= tall.halfWidth() + EPSILON,
+						"out of the tall window at a side: " + where);
+					assertTrue(got[2] >= tall.raise() - tall.halfHeight() - EPSILON && got[3] <= tall.raise() + tall.halfHeight() + EPSILON,
+						"out of the tall window top or bottom: " + where);
 				}
 	}
 

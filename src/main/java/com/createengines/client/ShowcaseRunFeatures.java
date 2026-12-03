@@ -231,6 +231,9 @@ final class ShowcaseRunFeatures {
 		lifts(cue, "antilag_flames", 1.2, 2.4);
 		// For the end the anti-lag is switched off, so the note is heard clean under it, with no lift
 		cue.accept("finale_night", new Cued(0, level -> antiLag(level, false)));
+		// The Short's: anti-lag on again and lifted off over and over, a flame from the openings every second and a half
+		cue.accept("short_flames", new Cued(0, level -> wakeNight(level, true)));
+		lifts(cue, "short_flames", 0.3, 1.1, 1.8, 2.6, 3.3, 4.1, 4.8, 5.6, 6.3, 7.1, 7.8, 8.6);
 	}
 
 	/** Warms the night engine, gives it its stock crank (once: {@link ShowcaseRunStaging#light}), opens its throttles and sets its anti-lag. */

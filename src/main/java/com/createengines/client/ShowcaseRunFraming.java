@@ -21,6 +21,22 @@ public final class ShowcaseRunFraming {
 	public static final double SAFE_HALF_HEIGHT = 0.62;
 	public static final double SAFE_RAISE = 0.08;
 
+	/**
+	 * Where in the 16:9 frame a subject may lie, in the frame's own units (1 is the edge of the screen): half the area's width
+	 * and height, and how far its middle is above the frame's.
+	 */
+	public record Safe(double halfWidth, double halfHeight, double raise) {
+
+		/** The 16:9 cuts: inside the letterbox, clear of the caption. */
+		public static final Safe WIDE = new Safe(SAFE_HALF_WIDTH, SAFE_HALF_HEIGHT, SAFE_RAISE);
+		/**
+		 * The vertical cut's own shots, which it crops to a 9:16 window in the middle of the frame (608 of 1920 pixels across,
+		 * 0.317 of the half width; a little inside that): the subject stands in the window's upper part, from 8% to 58% of the
+		 * way down, above the big words (from about 60%) and the app's description (from 72%).
+		 */
+		public static final Safe TALL = new Safe(0.29, 0.5, 0.34);
+	}
+
 	/** A box round a subject, in blocks. */
 	public record Box(double x0, double y0, double z0, double x1, double y1, double z1) {
 	}
@@ -49,19 +65,29 @@ public final class ShowcaseRunFraming {
 		return at(box, yaw, pitch, distance(box, yaw, pitch, fill, fov), fov);
 	}
 
+	/** Places the camera through a lens of {@code fov} degrees for a frame whose subject must lie in {@code safe}. */
+	public static Placing place(Box box, double yaw, double pitch, double fill, double fov, Safe safe) {
+		return at(box, yaw, pitch, distance(box, yaw, pitch, fill, fov, safe), fov, safe);
+	}
+
 	/**
 	 * How far from the box's middle the camera stands for the box to take up {@code fill} of the safe area through a lens of
 	 * {@code fov} degrees: the nearest distance at which no corner of it leaves the safe area.
 	 */
 	public static double distance(Box box, double yaw, double pitch, double fill, double fov) {
+		return distance(box, yaw, pitch, fill, fov, Safe.WIDE);
+	}
+
+	/** {@link #distance(Box, double, double, double, double)} for a frame whose subject must lie in {@code safe}. */
+	public static double distance(Box box, double yaw, double pitch, double fill, double fov, Safe safe) {
 		double[][] axes = axes(yaw, pitch);
 		double[] back = axes[0];
 		double[] right = axes[1];
 		double[] up = axes[2];
 		double tanUp = Math.tan(Math.toRadians(fov / 2));
 		double tanAcross = tanUp * ASPECT;
-		double halfWidth = SAFE_HALF_WIDTH * fill;
-		double halfHeight = SAFE_HALF_HEIGHT * fill;
+		double halfWidth = safe.halfWidth() * fill;
+		double halfHeight = safe.halfHeight() * fill;
 		double cx = (box.x0() + box.x1()) / 2;
 		double cy = (box.y0() + box.y1()) / 2;
 		double cz = (box.z0() + box.z1()) / 2;
@@ -75,8 +101,8 @@ public final class ShowcaseRunFraming {
 			double deeper = -dot(q, back);
 			distance = Math.max(distance, Math.abs(across) / (halfWidth * tanAcross) - deeper);
 			// The camera is dropped by SAFE_RAISE of the half frame at the subject's distance, which lifts the subject in it
-			distance = Math.max(distance, (high / tanUp - (SAFE_RAISE + halfHeight) * deeper) / halfHeight);
-			distance = Math.max(distance, (-high / tanUp + (SAFE_RAISE - halfHeight) * deeper) / halfHeight);
+			distance = Math.max(distance, (high / tanUp - (safe.raise() + halfHeight) * deeper) / halfHeight);
+			distance = Math.max(distance, (-high / tanUp + (safe.raise() - halfHeight) * deeper) / halfHeight);
 		}
 		return distance;
 	}
@@ -86,10 +112,15 @@ public final class ShowcaseRunFraming {
 	 * so the box sits in the safe area's middle, which is above the frame's.
 	 */
 	public static Placing at(Box box, double yaw, double pitch, double distance, double fov) {
+		return at(box, yaw, pitch, distance, fov, Safe.WIDE);
+	}
+
+	/** {@link #at(Box, double, double, double, double)} for a frame whose subject lies in {@code safe}. */
+	public static Placing at(Box box, double yaw, double pitch, double distance, double fov, Safe safe) {
 		double[][] axes = axes(yaw, pitch);
 		double[] back = axes[0];
 		double[] up = axes[2];
-		double drop = SAFE_RAISE * distance * Math.tan(Math.toRadians(fov / 2));
+		double drop = safe.raise() * distance * Math.tan(Math.toRadians(fov / 2));
 		double ax = (box.x0() + box.x1()) / 2 - up[0] * drop;
 		double ay = (box.y0() + box.y1()) / 2 - up[1] * drop;
 		double az = (box.z0() + box.z1()) / 2 - up[2] * drop;

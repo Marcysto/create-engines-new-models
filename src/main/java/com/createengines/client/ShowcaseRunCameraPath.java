@@ -31,10 +31,12 @@ public final class ShowcaseRunCameraPath {
 	 * What a shot asks of its camera: the box it frames (and the box it moves to, {@code to}, reached by {@code over} of the
 	 * shot, or null), the heading, height, fill and lens at its start and its end, how far the camera travels along the crank's
 	 * line, a set distance for a shot read through goggles ({@code reach}, 0 for none), how long it is, where the camera may
-	 * stand, and how far it drifts, in degrees.
+	 * stand, how far it drifts, in degrees, and where in the frame the subject must lie ({@code safe}: the 16:9 cuts', or
+	 * the vertical cut's tall window).
 	 */
 	public record Spec(Box subject, Box to, double over, double yaw0, double yaw1, double pitch0, double pitch1, double fill0,
-		double fill1, double fov0, double fov1, double travelX, double reach, double seconds, Room room, double drift) {
+		double fill1, double fov0, double fov1, double travelX, double reach, double seconds, Room room, double drift,
+		ShowcaseRunFraming.Safe safe) {
 	}
 
 	/** Where the camera is, in blocks from the pad's corner, where it looks, its lens, and how far a wall held it in. */
@@ -60,7 +62,7 @@ public final class ShowcaseRunCameraPath {
 			double e = ease(t);
 			distances[i] = spec.reach() > 0 ? spec.reach()
 				: ShowcaseRunFraming.distance(subject(t), mix(spec.yaw0(), spec.yaw1(), e), mix(spec.pitch0(), spec.pitch1(), e),
-					mix(spec.fill0(), spec.fill1(), e), mix(spec.fov0(), spec.fov1(), e));
+					mix(spec.fill0(), spec.fill1(), e), mix(spec.fov0(), spec.fov1(), e), spec.safe());
 		}
 		// The smooth curve has to keep the box in the frame wherever the measured distance bulges above it
 		double most = 1;
@@ -88,7 +90,7 @@ public final class ShowcaseRunCameraPath {
 		double pitch = mix(spec.pitch0(), spec.pitch1(), e);
 		double fov = mix(spec.fov0(), spec.fov1(), e);
 		double distance = distance(t, e);
-		Placing placing = ShowcaseRunFraming.at(subject(t), yaw, pitch, distance, fov);
+		Placing placing = ShowcaseRunFraming.at(subject(t), yaw, pitch, distance, fov, spec.safe());
 		double shift = spec.travelX() * (e - 0.5);
 		double ax = placing.aimX() + shift;
 		double ay = placing.aimY();

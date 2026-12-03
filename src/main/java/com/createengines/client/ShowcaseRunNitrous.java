@@ -225,6 +225,10 @@ final class ShowcaseRunNitrous {
 		cue.accept("nitrous_vapour", new Cued(3.0, level -> ShowcaseRunStaging.log(level, NITROUS_BAY, "on nitrous")));
 		// Shut with its click as the camera moves to the frosted tank; the frost stays
 		cue.accept("nitrous_vapour", new Cued(5.5, level -> vaporiser(level, false)));
+		// The Short: on again from the start of its shot, off at its end
+		cue.accept("short_nitrous", new Cued(0, level -> ShowcaseRunStaging.light(level, NITROUS_BAY)));
+		cue.accept("short_nitrous", new Cued(0.3, level -> vaporiser(level, true)));
+		cue.accept("short_nitrous", new Cued(5.7, level -> vaporiser(level, false)));
 		// Open again for the thumbnails' stills, after dark
 		cue.accept("thumb_nitrous", new Cued(0, level -> vaporiser(level, true)));
 	}

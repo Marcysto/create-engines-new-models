@@ -305,8 +305,10 @@ for every tuning change. Its full cut runs 90 s: the author's YouTube figures (2
 earlier long trailer leaving at about a minute whatever its length, so 2.7's and 2.6's best shots come before 0:30, and the
 quick shots of everything else run a beat and a half each under captions that carry on over several. Its teaser (16.5 s)
 has no card at either end: the 19 s teaser of 2.4 lost a sixth of its viewers in the second its still end card came in, and
-most of its views came from loops. Its vertical cut (46.5 s) opens on a V8 under "In Create, build real engines", then
-nitrous, and ends on an arrow down to the Short's related video. It was recorded on 2026-12-03 and recorded again the same
+most of its views came from loops. Its vertical cut (28.5 s) is made of shots of its own, framed for its tall window: it
+opens on the anti-lag V8 spitting flame under "In Create, build real engines", lays a V16 down in seconds, boosts it with
+nitrous, glides past the new parts, blows a gasket and rises up the refinery, and ends back on the flames with an arrow down
+to the Short's related video. It was recorded on 2026-12-03 and recorded again the same
 day after the author watched that take, with the parts display, the flames by day, spark engines for diesels, the camera's
 paths and lenses, the 90 s cut and the teaser without cards.
 
@@ -503,18 +505,22 @@ python tools/trailer/record.py --post-only  # cuts the last recordings again (ne
 - **A vertical cut,** when a version has one: its own edit, `tools/trailer/vertical.txt` (its header says what each option
   does), cut for a feed where a
   viewer decides in the first second: no title card and no 16:9 band at the start, but full-frame fast machinery (2.4's
-  pulled back from a barking exhaust mouth; 2.7's opens on a running V8 under "In Create, build real engines", which says what the
-  mod is, and is on nitrous three seconds later), with big words on the first frame, every piece
+  pulled back from a barking exhaust mouth; 2.7's opens on the anti-lag V8 spitting flame under "In Create, build real
+  engines", which says what the mod is), with big words on the first frame, each piece showing something happen, every piece
   at least three seconds and the whole cut at most ninety, the words clear of the bottom fifth and the right edge where the app draws its own buttons. A `fit` piece
   shows the whole 16:9 picture in a band on a blurred copy of itself (`zoom=` for a small subject), the others a 9:16 window
-  (`x=` moves it). The AI notice is on the end piece only, with nothing in a corner before it (author, 2026-11-27):
+  (`x=` moves it). A shot framed for 16:9 loses its subject in that window, and a Short of bands over a blur was one the
+  author would scroll past (2026-12-03), so 2.7's vertical cut has shots of its own (`tall(...)` in `ShowcaseRunShots`,
+  framed by `ShowcaseRunFraming.Safe.TALL` so the subject fills the window above the words, filmed after the full cut's last
+  shot and used in no other edit), and its pieces need neither `fit` nor `x=`. The AI notice is on the end piece only, with nothing in a corner before it (author, 2026-11-27):
   the full `outro_notice` with `ai_docs` under it, pointing to [AI.md](AI.md). In place of "Links in the description" the end
   piece has a gold arrow, low on the left and bobbing, pointing down at the Short's related video with the words of
   `vertical_pointer:` ("Watch the / full trailer"): set the full trailer as the Short's related video when uploading. The end
   piece lies over footage and does not fade, so the Short loops cleanly. It writes `run/trailer/description_vertical.txt` too, with the AI
   notice and the address of AI.md (`ai_docs_url`) in its first lines; the full description carries that address as well.
-  `TrailerCoverageTest` checks the edit names real shots on the beat, has words on every piece and ends on the end piece, and
-  that the AI lines are there and AI.md exists.
+  `TrailerCoverageTest` checks the edit names real shots on the beat, has words on every piece and ends on the end piece,
+  that every shot filmed for it is in it and in no other edit, and that the AI lines are there and AI.md exists;
+  `TrailerFramingTest` holds a tall shot to the window.
 - **The gameplay clips.** The first-person shots keep the player's hand and the item in it; the recorder hides the hotbar, the
   crosshair and the picked item's name (`ShowcaseRunHooks.onRenderGuiLayer`).
 - **The video description.** Every full cut also writes `run/trailer/description.txt` (`export.py`, so `--post-only` too): the pitch, the links, chapters from the `chapter <shot>` lines (a chapter under ten seconds long is dropped, as YouTube would ignore it), the version line and the AI notice with the address of [AI.md](AI.md). The words, links and chapters are in `captions.txt`; the Modrinth and CurseForge addresses are not there yet (`export.py` does not guess them).

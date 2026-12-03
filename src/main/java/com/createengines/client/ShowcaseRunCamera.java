@@ -204,7 +204,8 @@ final class ShowcaseRunCamera {
 				PAD_Z0 + 1.6, PAD_Z1 - 0.6, FLOOR_CLEARANCE, WALL - 1.5));
 		return new ShowcaseRunCameraPath(new ShowcaseRunCameraPath.Spec(shot.subject(), move == null ? null : move.to(),
 			move == null ? 1 : move.over(), shot.yaw0(), shot.yaw1(), shot.pitch0(), shot.pitch1(), shot.fill0(), shot.fill1(),
-			lens.fov0(), lens.fov1(), shot.travelX(), reach == null ? 0 : reach, shot.seconds(), room, drift), shot.name()
+			lens.fov0(), lens.fov1(), shot.travelX(), reach == null ? 0 : reach, shot.seconds(), room, drift,
+			ShowcaseRunShots.TALL.contains(shot.name()) ? ShowcaseRunFraming.Safe.TALL : ShowcaseRunFraming.Safe.WIDE), shot.name()
 				.hashCode());
 	}
 
@@ -359,6 +360,11 @@ final class ShowcaseRunCamera {
 		CUES.add(new Cue("grow_engine", 0.2 + 2.0 * (stages.length - 1) + 2.5, () -> withPlayer((level, player) ->
 			level.removeBlock(pad(10).offset(0, CY - 1, CZ), false))));
 		CUES.add(new Cue("grow_engine", 14.5, () -> shot("trailer_grow_end")));
+		// The Short's own growth, from one cylinder again, seen from a spectator's camera
+		for (int i = 0; i < stages.length; i++)
+			layStage("short_grow", 0.2 + 2.0 * i, stages[i], i == stages.length - 1);
+		CUES.add(new Cue("short_grow", 0.2 + 2.0 * (stages.length - 1) + 0.6, () -> withPlayer((level, player) ->
+			level.removeBlock(pad(10).offset(0, CY - 1, CZ), false))));
 		// More stills, of what a shot's middle does not show, to check it without watching
 		for (var still : java.util.List.of(java.util.Map.entry("title_sequence", 2.1), java.util.Map.entry("title_sequence", 4.5),
 			java.util.Map.entry("nitrous_vapour", 5.0), java.util.Map.entry("governor_lever", 1.0),

@@ -26,7 +26,7 @@ class TrailerCameraPathTest {
 
 	/** A swing round a long engine, pushing in from 0.9 of the safe area to all of it (a fill over 1 overflows it on purpose). */
 	private static Spec orbit(Room room, double fov0, double fov1, double drift) {
-		return new Spec(ENGINE, null, 1, -28, -74, 15, 8, 0.9, 1, fov0, fov1, 0, 0, 6, room, drift);
+		return new Spec(ENGINE, null, 1, -28, -74, 15, 8, 0.9, 1, fov0, fov1, 0, 0, 6, room, drift, ShowcaseRunFraming.Safe.WIDE);
 	}
 
 	@Test
@@ -50,7 +50,7 @@ class TrailerCameraPathTest {
 	@Test
 	void theDistanceFollowsOneSmoothCurve() {
 		ShowcaseRunCameraPath path = new ShowcaseRunCameraPath(
-			new Spec(ENGINE, null, 1, -90, 90, 12, 12, 1, 1, 60, 60, 0, 0, 6, Room.open(-100), 0), 1);
+			new Spec(ENGINE, null, 1, -90, 90, 12, 12, 1, 1, 60, 60, 0, 0, 6, Room.open(-100), 0, ShowcaseRunFraming.Safe.WIDE), 1);
 		double[] distance = new double[361];
 		for (int i = 0; i <= 360; i++)
 			distance[i] = distance(path.at(i / 360.0), ENGINE);
@@ -120,7 +120,7 @@ class TrailerCameraPathTest {
 		Box from = new Box(5, 4, 3, 9, 8, 8);
 		Box to = new Box(-1, 0, 1, 11, 8, 9);
 		ShowcaseRunCameraPath path = new ShowcaseRunCameraPath(
-			new Spec(from, to, 0.75, 70, 30, 4, 9, 0.95, 1, 46, 52, 0, 0, 9, Room.open(-100), 0), 2);
+			new Spec(from, to, 0.75, 70, 30, 4, 9, 0.95, 1, 46, 52, 0, 0, 9, Room.open(-100), 0, ShowcaseRunFraming.Safe.WIDE), 2);
 		ShowcaseRunFraming.Placing start = ShowcaseRunFraming.place(from, 70, 4, 0.95, 46);
 		assertEquals(start.eyeX(), path.at(0)
 			.x(), 1e-6);

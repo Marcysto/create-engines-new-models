@@ -41,6 +41,11 @@ class TrailerCoverageTest {
 	private static final Pattern SHOT = Pattern.compile("new Shot\\(\"([a-z0-9_]+)\"");
 	/** A thumbnail still: filmed after the last shot for a thumbnail only, never in a cut, so it needs no caption or edit line. */
 	private static final Pattern STILL = Pattern.compile("still\\(\"([a-z0-9_]+)\"");
+	/**
+	 * A shot of the vertical cut's own, framed for its tall window: in vertical.txt and in no other edit, so it needs no
+	 * caption or edit.txt line.
+	 */
+	private static final Pattern TALL = Pattern.compile("tall\\(shots, \"([a-z0-9_]+)\"");
 	private static final Pattern STATUS = Pattern.compile("(skip|later) - \\S.*");
 
 	private static Set<String> registeredParts() throws IOException {
@@ -78,6 +83,7 @@ class TrailerCoverageTest {
 	void everyPieceFitsInsideTheShotItIsCutFrom() throws IOException {
 		Map<String, Double> seconds = shotSeconds();
 		assertEquals(shots(), seconds.keySet(), "The length of every shot must be readable from the shot list");
+		seconds.putAll(tallShots());
 		List<String> over = new ArrayList<>();
 		for (Path edit : Files.exists(VERTICAL) ? List.of(EDIT, VERTICAL) : List.of(EDIT))
 			for (String line : Files.readAllLines(edit, StandardCharsets.UTF_8)) {
@@ -257,6 +263,7 @@ class TrailerCoverageTest {
 	void theVerticalCutNamesRealShotsAndKeepsTheBeat() throws IOException {
 		assumeTrue(Files.exists(VERTICAL), "this version has no vertical cut");
 		Set<String> shots = shots();
+		shots.addAll(tallShots().keySet());
 		List<String> pieces = new ArrayList<>();
 		for (String line : Files.readAllLines(VERTICAL, StandardCharsets.UTF_8)) {
 			String text = line.split("#", 2)[0].trim();
@@ -284,6 +291,51 @@ class TrailerCoverageTest {
 			assertTrue(end || words, "A piece of vertical.txt has no words: " + piece);
 		}
 		assertTrue(total <= 90, "The vertical cut runs " + total + " s, past the 90 s it must stay within");
+	}
+
+	/** The vertical cut's own shots (see {@link #TALL}), with how long each is filmed for. */
+	private static Map<String, Double> tallShots() throws IOException {
+		Map<String, Double> out = new TreeMap<>();
+		Matcher m = Pattern.compile("tall\\(shots, \"([a-z0-9_]+)\"(.*?)\\);", Pattern.DOTALL)
+			.matcher(Files.readString(SHOWCASE, StandardCharsets.UTF_8));
+		while (m.find()) {
+			String[] values = m.group(2)
+				.split(",");
+			out.put(m.group(1), Double.parseDouble(values[values.length - 2].trim()));
+		}
+		Matcher names = TALL.matcher(Files.readString(SHOWCASE, StandardCharsets.UTF_8));
+		while (names.find())
+			assertTrue(out.containsKey(names.group(1)), "The length of the vertical cut's shot " + names.group(1) + " is not readable");
+		return out;
+	}
+
+	/** Every shot filmed for the vertical cut alone is in it, and in no other edit; none has the name of a shot of the full cut. */
+	@Test
+	void theVerticalCutUsesEveryShotFilmedForItAndNoOtherEditDoes() throws IOException {
+		Set<String> tall = tallShots().keySet();
+		if (tall.isEmpty())
+			return;
+		assertTrue(Files.exists(VERTICAL), "Shots are filmed for a vertical cut, but there is no tools/trailer/vertical.txt: " + tall);
+		Set<String> inVertical = new TreeSet<>();
+		for (String line : Files.readAllLines(VERTICAL, StandardCharsets.UTF_8)) {
+			String text = line.split("#", 2)[0].split("\\|", 2)[0].trim();
+			if (!text.isEmpty())
+				inVertical.add(text.split("\\s+")[0]);
+		}
+		Set<String> unused = new TreeSet<>(tall);
+		unused.removeAll(inVertical);
+		assertTrue(unused.isEmpty(), "Shots filmed for the vertical cut that it never uses: " + unused);
+		Set<String> inEdit = new TreeSet<>();
+		for (String line : Files.readAllLines(EDIT, StandardCharsets.UTF_8)) {
+			String text = line.split("#", 2)[0].trim();
+			if (!text.isEmpty())
+				inEdit.add(text.split("\\s+")[0]);
+		}
+		inEdit.retainAll(tall);
+		assertTrue(inEdit.isEmpty(), "edit.txt uses shots framed for the vertical cut's tall window: " + inEdit);
+		Set<String> both = new TreeSet<>(tall);
+		both.retainAll(shots());
+		assertTrue(both.isEmpty(), "A vertical cut's shot has the name of a shot of the full cut: " + both);
 	}
 
 	/** The thumbnail stills of the shot list (see {@link #STILL}). */

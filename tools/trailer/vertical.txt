@@ -32,18 +32,17 @@
 #
 # A shot may be used more than once (a long shot split so its words can change half-way). A shot that is not in this run
 # (the Aeronautics shots without Sable) is left out.
-# 2.7, Laughing Gas: it opens on a V8 running, saying what the mod is, then goes straight to nitrous, and runs through what 2.5
-# to 2.7 added a piece at a time, to the anti-lag V8 after dark, which the end lies over.
+# 2.7, Laughing Gas: every piece is one of the Short's own shots (ShowcaseRunShots.forTheShort), framed for the tall window, so
+# none needs a `fit` band, and each shows something happen that a newcomer can follow without the full trailer: flames and
+# bangs with what the mod is on the first frame, a V16 laid down in seconds, nitrous, the new parts gliding past, a gasket
+# letting go, the refinery, and back to the flames, which the end lies over and which loop into the start. (2.7's first Short
+# was mostly 16:9 shots in a band, and its "Redstone sets the speed" showed neither the redstone nor the speed: author,
+# 2026-12-03.)
 
-voice_v8            3     at=1.5   engine                         | In Create, build / real engines
-nitrous_vapour      3     at=1.0   engine punch                   | Now with / nitrous
-nitrous_frost       3     at=1.5   fit zoom=1.3                   | It frosts / the tank
-governor_lever      4.5   at=3.0   fit zoom=1.1 engine punch      | Redstone / sets the speed
-compression_brake   4.5   at=5.0   engine punch                   | Brake it / down
-vee_front           3     at=1.5                                  | A new / V layout
-new_pistons         3     at=1.5   fit zoom=1.2 punch             | New / pistons
-crank_throws        3     at=1.5   fit zoom=1.2                   | New / crank throws
-flames_day          3     at=0.5   fit zoom=1.2 engine            | Redrawn / flames
-voice_rotary        4.5   at=0.75  engine punch                   | Every engine / sounds its own
-antilag_flames      4.5   at=0.75  lift=0.5 engine punch          | Anti-lag / flames
-finale_night        7.5   at=0     lift=0.5 fit engine end
+short_flames        3     at=0.2   engine punch                   | In Create, build / real engines
+short_grow          6     at=0.0   speed=2 engine                 | Lay a V16 / in seconds
+short_nitrous       4.5   at=0.6   engine punch                   | Boost it / with nitrous
+short_parts         4.5   at=0.75                                 | Tune it / part by part
+short_gasket        3     at=1.0   engine punch                   | Turn wear on / and parts fail
+short_column        3     at=1.5                                  | Refine / your own fuel
+short_flames        4.5   at=4.2   engine end
