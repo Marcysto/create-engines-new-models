@@ -20,11 +20,13 @@
 # vertical_*             only for a version that has a vertical cut (tools/trailer/vertical.txt):
 #                        vertical_description (the first line of its description), vertical_thumbnail (the shot its 9:16
 #                        thumbnail is taken from, vertical_thumbnail_at seconds into it; _zoom, _x and _y place the window),
-#                        vertical_title (two big lines split by |), vertical_sub and vertical_badge (small lines)
+#                        vertical_title (two big lines split by |), vertical_sub and vertical_badge (small lines), and
+#                        vertical_pointer (the two lines, split by |, of the end piece's arrow down to the Short's related video:
+#                        set the full trailer as that video when uploading)
 # description            the pitch at the top of the video description (post.py writes run/trailer/description.txt with every full cut)
 # link <name>            a line of the description's Links list: "link GitHub: https://..." (add the Modrinth and CurseForge pages here
 #                        once their addresses are fixed; post.py never guesses them)
-# chapter <shot>         a chapter: the gold line over its captions, a flash and a hit where it starts in the cut, and a chapter of the description starting at that shot (a shot a run lacks is skipped; chapters under ten seconds are folded into the one before)
+# chapter <shot>         a chapter: the gold line over its captions, a punch-in and a hit where it starts in the cut, and a chapter of the description starting at that shot (a shot a run lacks is skipped; chapters under ten seconds are folded into the one before)
 # Keep captions to one line (about 60 characters at 1080p), plain ASCII (the font's own characters), and true: say only what
 # the mod does.
 
@@ -47,7 +49,7 @@ link Discord: https://discord.gg/QYVpy2dqGE
 chapter title_sequence: Laughing Gas
 chapter governor_lever: Stop and Go
 chapter new_pistons: New parts
-chapter electric_heads: A new look
+chapter flames_day: A new look
 chapter voice_flat6: New voices
 chapter grow_engine: Still here
 chapter antilag_flames: After dark
@@ -61,13 +63,16 @@ caption governor_lever: A Variable Governor: redstone sets the speed.
 caption compression_brake: A Compression Brake slows an engine with a hard bark.
 caption exhaust_brake: Rotaries stop on an Exhaust Brake.
 caption vee_front: V engines now stand as two diagonal banks.
-caption new_pistons: High and low compression pistons, and four new rotors.
+caption new_pistons: High and low compression pistons, either side of a forged one.
+caption new_rotors: Four new rotors: high and low compression, light and precision.
+caption new_rods: Light connecting rods rev quicker, heavy ones run smoother.
 caption new_rings: Piston rings, and a Service Kit for creative.
 caption crank_throws: Light crank throws rev sooner. Heavy ones suit long lines.
 caption breathing: One opening now feeds four heads.
 caption fe_goggles: Batteries read in FE, and cables can charge them.
-caption electric_heads: Heads are redrawn, their rockers working valves you can see.
-caption inline6_turbo: So are the intake and exhaust parts,
+caption flames_day: Exhaust flames and sparks are redrawn.
+caption electric_heads: Ignition coils and injector assists are simpler,
+caption inline6_turbo: and so are the intake and exhaust parts,
 caption flat6_pipes: mufflers, throttles and openings,
 caption blown_i6_blower: intercoolers,
 caption tuning_maf: and the airflow sensor.
@@ -99,7 +104,7 @@ caption factory_gearbox: The gearbox has thirteen gears.
 caption rover_departs: With Create Aeronautics you can drive it around.
 caption refinery_column: You can refine your own fuel.
 caption refinery_flare: The column makes four fuels.
-caption antilag_flames: After dark, anti-lag spits flame from the exhaust.
+caption antilag_flames: Off the throttle, anti-lag burns fuel to keep the turbos spinning.
 caption night_rev: Revving is heard as pitch.
 caption finale_night: Now build one of your own.
 
@@ -125,3 +130,4 @@ vertical_thumbnail_y: 0.3
 vertical_title: NITROUS|FOR ENGINES
 vertical_sub: in Create
 vertical_badge: Update 2.7
+vertical_pointer: Watch the|full trailer

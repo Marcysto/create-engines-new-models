@@ -212,7 +212,10 @@ public final class ShowcaseRun {
 				return;
 			}
 			firstEngine(level, pad(0));
-			bank(level, player, pad(1), BankBuilderItem.Layout.INLINE, 6, new Kit(Fuel.DIESEL, 1, false, 0, false, false, false));
+			// The trailer's engines are spark engines, an intercooler on the boosted ones: a diesel's knock and a hot charge's
+			// spits made a take sound rough (docs/SMOKE.md, "Clean sound")
+			bank(level, player, pad(1), BankBuilderItem.Layout.INLINE, 6, new Kit(TRAILER ? Fuel.GASOLINE : Fuel.DIESEL, 1, false, 0,
+				false, TRAILER, false));
 			bank(level, player, pad(2), BankBuilderItem.Layout.VEE, 4, Kit.plain(Fuel.GASOLINE));
 			bank(level, player, pad(3), BankBuilderItem.Layout.FLAT, 3, Kit.plain(Fuel.GASOLINE));
 			rotary(level, pad(4));
@@ -221,7 +224,7 @@ public final class ShowcaseRun {
 				bank(level, player, pad(6), BankBuilderItem.Layout.INLINE, 6,
 					new Kit(Fuel.GASOLINE, 0, false, 1, true, true, false));
 				bank(level, player, pad(7), BankBuilderItem.Layout.INLINE, 4,
-					new Kit(Fuel.DIESEL, 0, false, 0, false, false, true));
+					new Kit(Fuel.GASOLINE, 0, false, 0, false, false, true));
 				// The later pads (a pad that cannot be built is logged, and the others still stand)
 					try {
 						casing(level, pad(CASING_BAY));
@@ -719,6 +722,10 @@ public final class ShowcaseRun {
 			server(server -> teleport(server, pose));
 		if (TRAILER && ticksInWorld % 10 == 0)
 			sweepSounds();
+		if (TRAILER && ticksInWorld % ShowcaseRunTurntable.TURN_TICKS == 0) {
+			int tick = ticksInWorld;
+			server(server -> ShowcaseRunTurntable.turn(server, tick));
+		}
 		for (Step step : STEPS)
 			if (step.tick() == ticksInWorld)
 				step.action()

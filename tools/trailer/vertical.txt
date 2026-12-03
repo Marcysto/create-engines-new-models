@@ -2,18 +2,19 @@
 # shot it names exists, that every piece is a whole number of half bars, that every piece but the last has words, and that
 # the last is the end piece. It is cut for a feed, where a viewer decides in the first second whether to stay:
 #
-# - no title card at the start: it opens full frame (no `fit` band) in the middle of fast machinery, with words on the
-#   first frame;
+# - no title card at the start: it opens full frame (no `fit` band) on an engine running, with words on the first frame that
+#   say what the mod is, and moves on within three seconds: a cold open that explains nothing is scrolled past;
 # - every piece on screen at least 3 s, long enough to read its words and see what it shows, and the whole cut at most 90 s,
 #   inside the length limit of Shorts and TikTok;
 # - the engines heard, not only seen (`engine`), as most viewers have the sound on in a feed but many do not, so the words
 #   carry the story alone too;
 # - every word, the end piece's too, kept above the bottom 28% (y 1380 of 1920) and off the right edge, where the apps
 #   draw their description and buttons;
-# - the end piece lays the title, the links and the AI notice over moving footage, and the cut ends there with no fade, so
-#   it loops cleanly back into the opening.
+# - the end piece lays the title and the AI notice over moving footage, with an arrow (captions.txt `vertical_pointer`)
+#   pointing down at the Short's related video, which is to be set to the full trailer on upload; the cut ends there with no
+#   fade, so it loops cleanly back into the opening.
 #
-#   <shot> <seconds> [at=<s>] [speed=<x>] [lift=<0..1>] [x=<0..1>] [fit] [zoom=<1..3>] [flash] [engine] [cold] [end] | <WORDS>
+#   <shot> <seconds> [at=<s>] [speed=<x>] [lift=<0..1>] [x=<0..1>] [fit] [zoom=<1..3>] [punch] [engine] [cold] [end] | <WORDS>
 #
 # seconds   how long the piece runs, a multiple of 1.5 (half a bar at 80 beats a minute), so every cut falls on the beat
 # at=       where in the shot the piece starts, in seconds of the shot (default: the middle of the shot)
@@ -22,29 +23,27 @@
 # x=        where across the 16:9 shot the 9:16 window sits, 0 the left edge, 1 the right (default 0.5, the middle)
 # fit       the whole 16:9 picture in a band across the middle, on a blurred copy of itself, for a subject too wide to crop
 # zoom=     with fit: takes a window that much smaller into the band (a little above the middle), for a small subject
-# flash     a white flash at the cut
+# punch     the shot comes in pushed in and settles, on a hit
 # engine    the music drops and the game's sound comes up
 # cold      game sound only, no music
-# end       the end piece: the title, the links and the AI notice over the footage. Last, and only once.
+# end       the end piece: the title, the AI notice and the pointer to the related video over the footage. Last, and only once.
 # WORDS     the few big words over the piece, on two lines: a small white one, then a big gold one. A `/` says where the
 #           gold line starts; without one it is the last word
 #
 # A shot may be used more than once (a long shot split so its words can change half-way). A shot that is not in this run
 # (the Aeronautics shots without Sable) is left out.
-# 2.7, Laughing Gas: it opens already on nitrous, the V8 running with the cold vapour pouring off it, and runs through what
-# 2.5 to 2.7 added a piece at a time, to the anti-lag V8 after dark, which the end lies over.
+# 2.7, Laughing Gas: it opens on a V8 running, saying what the mod is, then goes straight to nitrous, and runs through what 2.5
+# to 2.7 added a piece at a time, to the anti-lag V8 after dark, which the end lies over.
 
-nitrous_vapour      4.5   at=0     engine                         | Nitrous / oxide
+voice_v8            3     at=1.5   engine                         | In Create: / real engines
+nitrous_vapour      3     at=1.0   engine punch                   | Now with / nitrous
 nitrous_frost       3     at=1.5   fit zoom=1.3                   | It frosts / the tank
-nitrous_column      3     at=1.5   fit zoom=1.4                   | Refined / from nitre
-governor_lever      4.5   at=3.0   fit zoom=1.1 engine flash      | Redstone / sets the speed
-compression_brake   4.5   at=5.0   engine flash                   | Brake it / down
-exhaust_brake       3     at=0.75  fit engine                     | Rotaries / too
+governor_lever      4.5   at=3.0   fit zoom=1.1 engine punch      | Redstone / sets the speed
+compression_brake   4.5   at=5.0   engine punch                   | Brake it / down
 vee_front           3     at=1.5                                  | A new / V layout
-new_pistons         3     at=1.5   fit zoom=1.2 flash             | New / pistons
+new_pistons         3     at=1.5   fit zoom=1.2 punch             | New / pistons
 crank_throws        3     at=1.5   fit zoom=1.2                   | New / crank throws
-voice_v8            4.5   at=0.75  engine flash                   | Every engine / sounds its own
-heavy_starter       3     at=0.5   fit engine                     | Cranks like / a car
-fluid_tanks         3     at=1.5   fit                            | Every fuel / its own look
-antilag_flames      4.5   at=0.75  lift=0.5 engine flash          | After / dark
+flames_day          3     at=0.5   fit zoom=1.2 engine            | Redrawn / flames
+voice_rotary        4.5   at=0.75  engine punch                   | Every engine / sounds its own
+antilag_flames      4.5   at=0.75  lift=0.5 engine punch          | Anti-lag / flames
 finale_night        7.5   at=0     lift=0.5 fit engine end

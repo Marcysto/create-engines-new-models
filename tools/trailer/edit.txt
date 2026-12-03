@@ -15,7 +15,7 @@
 #           caption has had its time. Last, and only once. There is no end card after it.
 #
 # A shot that is not in this run (the Aeronautics shot without Sable) is left out of the cut. A chapter (captions.txt
-# `chapter <shot>:`) starts with a flash and a hit, and its name is the small gold line over the captions in it.
+# `chapter <shot>:`) starts with a punch-in and a hit, and its name is the small gold line over the captions in it.
 
 # 2.7, Laughing Gas, the first trailer since 2.4, so it shows 2.5 and 2.6 as well: by day, nitrous first; then 2.6's
 # governor and brakes, 2.5's parts, look and voices, a montage of what came before, and after dark the anti-lag V8 that the
@@ -34,13 +34,16 @@ governor_lever        9     at=1.5  engine
 compression_brake     10.5  at=1.0  engine
 exhaust_brake         4.5   at=0.75 engine
 vee_front             4.5   at=0.75
-# New parts
+# New parts, standing big and turning, then the throws turning on their line
 new_pistons           4.5   at=0.75
+new_rotors            4.5   at=0.75
+new_rods              3     at=1.5
+crank_throws          4.5   at=0.75
 new_rings             3     at=1.5
-crank_throws          3     at=1.5
 breathing             4.5   at=0.75
 fe_goggles            4.5   at=0.75
-# A new look: one family of parts at a time
+# A new look: the flames by day, then one family of parts at a time
+flames_day            4.5   at=0     engine
 electric_heads        3     at=1.5
 inline6_turbo         3     at=1.5
 flat6_pipes           1.5   at=2.25 quiet

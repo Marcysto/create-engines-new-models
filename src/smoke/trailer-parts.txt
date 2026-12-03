@@ -25,10 +25,10 @@ compression_condenser: nitrous_column
 coolant: skip - fluid
 column_section: refinery_column
 condenser: refinery_column
-connecting_rod: skip - inside the cylinder
+connecting_rod: new_rods
 exhaust_brake: exhaust_brake
-light_connecting_rod: rods_light_heavy
-heavy_connecting_rod: rods_light_heavy
+light_connecting_rod: new_rods
+heavy_connecting_rod: new_rods
 crank_throw: inline6_pass
 crankshaft: first_rises
 cylinder: first_rises
@@ -118,11 +118,11 @@ creative_service_kit: new_rings
 apex_seals: wear_parts
 high_compression_piston: new_pistons
 low_compression_piston: new_pistons
-high_compression_rotor: new_pistons
-low_compression_rotor: new_pistons
+high_compression_rotor: new_rotors
+low_compression_rotor: new_rotors
 piston_ring: new_rings
 air_filter: skip - only in packs with Pollution of the Realms, which the trailer is not shot with
-lightweight_rotor: new_pistons
-precision_rotor: new_pistons
+lightweight_rotor: new_rotors
+precision_rotor: new_rotors
 light_crank_throw: crank_throws
 heavy_crank_throw: crank_throws

@@ -117,19 +117,29 @@ final class ShowcaseRunShots {
 		shots.add(new Shot("vee_front", "open_v8", box(-1, 1, 2, 2.5, 7, 8), -104, -76, 8, 14, 0.9, 1.02, 0, 6, NO_TIME));
 	}
 
-	/** 2.5: the new pistons, rotors, rings and the creative kit on depots, the crank throws turning, the sparse openings, FE in the goggles. */
+	/**
+	 * 2.4 and 2.5's parts: the pistons, rotors, rods, rings and creative kit standing big on the parts pad and turning (see
+	 * {@link ShowcaseRunTurntable}), low and close, a group a shot; then a glide along the turning line of light, standard and heavy
+	 * crank throws, the sparse openings, FE in the goggles.
+	 */
 	private static void newParts(List<Shot> shots) {
-		shots.add(new Shot("new_pistons", "new_parts", box(1, 0.8, 4.5, 10, 2.4, 5.5), 14, -18, 39, 34, 1, 1.12, 0, 6, NO_TIME));
-		shots.add(new Shot("new_rings", "new_parts", box(10.6, 0.8, 4.4, 13.4, 2.4, 5.6), -8, 22, 33, 38, 0.9, 1.04, 0, 6, NO_TIME));
-		shots.add(new Shot("crank_throws", "throws", box(1.5, 1.4, 4.4, 10.5, 3.6, 5.6), -12, -34, 14, 20, 1.02, 1.16, 0, 6,
-			NO_TIME));
+		shots.add(new Shot("new_pistons", "new_parts", box(0.2, 1.4, 4, 6.2, 4, 6), 20, -10, 16, 10, 1, 1.14, 0, 6, NO_TIME));
+		shots.add(new Shot("new_rotors", "new_parts", box(7.8, 1.4, 4, 18.2, 4, 6), -16, 12, 14, 10, 0.96, 1.08, 0, 6, NO_TIME));
+		shots.add(new Shot("new_rods", "new_parts", box(19.8, 1.4, 4, 25.8, 4, 6), 16, -8, 10, 16, 1, 1.12, 0, 6, NO_TIME));
+		// A dolly along the line, close enough that each kind of throw fills the frame as it passes
+		shots.add(new Shot("crank_throws", "throws", box(1.2, 1.4, 4.4, 4.8, 3.6, 5.6), -12, -22, 12, 16, 1, 1, 5.5, 6, NO_TIME));
+		shots.add(new Shot("new_rings", "new_parts", box(27.4, 1.4, 4, 31.2, 4, 6), -10, 18, 18, 22, 0.94, 1.06, 0, 6, NO_TIME));
 		// High over the open V8: one intake and one exhaust opening on each bank of four heads
 		shots.add(new Shot("breathing", "open_v8", box(0, 1, 3, 10, 7, 8), 30, -12, 37, 48, 0.96, 1.08, 0, 6, NO_TIME));
 		shots.add(new Shot("fe_goggles", "electric", box(1, 5, 5, 2, 6, 6), -56, -48, 8, 8, 1, 1, 0, 6, NO_TIME));
 	}
 
-	/** 2.5's redrawn parts, one family at a time (the flywheel's six sides are 2.6's). */
+	/**
+	 * 2.5's redrawn effects and parts, one family at a time (the flywheel's six sides are 2.6's): first the exhaust flames by day,
+	 * thrown by the night V8's anti-lag on a lift (see the cues), then the parts.
+	 */
 	private static void newLooks(List<Shot> shots) {
+		shots.add(new Shot("flames_day", "night", box(5, 4, 3, 9, 8, 8), 152, 128, 10, 6, 1, 1.14, 0, 6, NO_TIME));
 		shots.add(new Shot("electric_heads", "electric", box(2, 4.3, 4.4, 6, 6.4, 5.8), -46, -18, 22, 30, 0.9, 1.1, 0, 6, NO_TIME));
 		shots.add(new Shot("inline6_turbo", "inline6", box(5.5, 3.5, 3.8, 10.5, 7.2, 7), -188, -150, 31, 24, 0.95, 1.1, 0, 6,
 			NO_TIME));

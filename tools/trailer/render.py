@@ -1,6 +1,6 @@
 """Renders one piece of a cut to a file of its own, with no sound: its stretch of the recording (sped up, brightened and graded
-as asked, cut or fitted to the frame) or its card, then in this order the flash, letterbox, title, caption, big words, end card
-and fades.
+as asked, cut or fitted to the frame) or its card, then in this order the punch-in, letterbox, title, caption, big words, end card,
+the pointer to the related video and fades.
 """
 import subprocess
 import sys
@@ -70,12 +70,22 @@ def _footage(graph, layout, piece):
         graph.chains.append(f"{timed},{crop},{GRADE},format=yuv420p[v0]")
 
 
-def _flash(graph, layout, piece):
+# The cut into a new chapter or beat: the shot comes in pushed in, and settles back to its own framing with a fast ease out, on
+# the hit, in place of the white flash used up to 2.7
+PUNCH_ZOOM, PUNCH_SECONDS = 0.12, 0.4
+
+
+def _punch(graph, layout, piece):
     width, height = LAYOUTS[layout].size
-    source = graph.add_input("-f", "lavfi", "-t", "0.6", "-i", f"color=c=white:s={width}x{height}:r={FPS}")
-    strength = 0.9 if piece.title else 0.6
-    graph.chains.append(f"[{source}:v]format=rgba,colorchannelmixer=aa={strength},fade=t=out:st=0.04:d=0.45:alpha=1[flash]")
-    graph.then("v1", "[flash]overlay=0:0:eof_action=pass")
+    zoom = PUNCH_ZOOM * (1.4 if piece.title else 1.0)
+    grow = f"(1+{zoom:.3f}*pow(max(0,1-t/{PUNCH_SECONDS}),3))"
+    graph.chains.append(f"[{graph.picture}]split[still][moving]")
+    # Scaled up by its own size each frame and laid over itself, centred; past the punch it is the picture as it was
+    graph.chains.append(f"[moving]scale=w='trunc({width}*{grow}/2)*2':h='trunc({height}*{grow}/2)*2':eval=frame:"
+                        f"flags=bicubic[pushed]")
+    graph.chains.append(f"[still][pushed]overlay=x='(W-w)/2':y='(H-h)/2':eval=frame:"
+                        f"enable='lt(t,{PUNCH_SECONDS + 0.05})'[v1]")
+    graph.picture = "v1"
 
 
 def _letterbox(graph, bar):
@@ -143,6 +153,23 @@ def _end_card(graph, piece, card):
     graph.then("v7", "[endcard]overlay=0:0")
 
 
+# The pointer to the related video: in a little after the end card, low on the left, bobbing down at the link
+POINTER_X, POINTER_IN, POINTER_BOB, POINTER_BEAT = 36, 0.8, 16, 0.75
+
+
+def _pointer(graph, piece, png):
+    from PIL import Image
+    with Image.open(png) as picture:
+        height = picture.height
+    source = graph.add_still(png, piece.dur)
+    s = (piece.end_at or 0) + POINTER_IN
+    graph.chains.append(f"[{source}:v]format=rgba,fade=t=in:st={s:.2f}:d=0.2:alpha=1[pointer]")
+    # Its shadow may reach a little past SAFE_BOTTOM, as the big words' does; the arrow's tip stays above it at the bottom of a bob
+    base = SAFE_BOTTOM + 20 - height
+    y = f"{base - POINTER_BOB}+{POINTER_BOB}*abs(sin(PI*t/{POINTER_BEAT}))"
+    graph.then("v8", f"[pointer]overlay=x={POINTER_X}:y='{y}':eval=frame:enable='gte(t,{s:.2f})'")
+
+
 def render_piece(ffmpeg, layout, piece, index, work, cards):
     """One piece of the cut to its own file in `work`, at full quality, with no sound; `cards` are the cards' paths by name."""
     out = work / f"piece_{index:03d}.mp4"
@@ -152,8 +179,8 @@ def render_piece(ffmpeg, layout, piece, index, work, cards):
         graph.chains.append(f"[0:v]fps={FPS},format=yuv420p[v0]")
     else:
         _footage(graph, layout, piece)
-    if piece.flash:
-        _flash(graph, layout, piece)
+    if piece.punch:
+        _punch(graph, layout, piece)
     if LAYOUTS[layout].letterbox and piece.kind == "shot":
         _letterbox(graph, LAYOUTS[layout].letterbox)
     if piece.title:
@@ -164,6 +191,8 @@ def render_piece(ffmpeg, layout, piece, index, work, cards):
         _big(graph, layout, piece, work / f"big_{index:03d}.png")
     if piece.end:
         _end_card(graph, piece, cards["end"])
+    if piece.pointer:
+        _pointer(graph, piece, cards["pointer"])
     fades = []
     if piece.fade_in:
         fades.append(f"fade=t=in:st=0:d={piece.fade_in}")

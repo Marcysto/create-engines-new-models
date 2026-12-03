@@ -105,11 +105,15 @@ final class ShowcaseRunBuild {
 				level.setBlock(at.offset(x, 0, z), stone, Block.UPDATE_CLIENTS);
 	}
 
-	/** The crude single-cylinder diesel with a flywheel on its free end. */
+	/** The crude single-cylinder engine with a flywheel on its free end: a diesel, or in the trailer a spark engine. */
 	static void firstEngine(ServerLevel level, BlockPos at) {
-		TestEngine.build(level, at, false);
+		// In the trailer a spark single with its battery, which is heard as a clean thump rather than a diesel's knock
+		if (ShowcaseRun.TRAILER)
+			TestEngine.buildSpark(level, at, true);
+		else
+			TestEngine.build(level, at, false);
 		set(level, at, 0, 2, 2, axisX(CEBlocks.CAST_FLYWHEEL.getDefaultState()));
-		register(at.offset(TestEngine.HEAD), Fuel.DIESEL);
+		register(at.offset(TestEngine.HEAD), ShowcaseRun.TRAILER ? Fuel.GASOLINE : Fuel.DIESEL);
 	}
 
 	/** A twin-rotor engine on gasoline. */

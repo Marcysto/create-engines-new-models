@@ -70,6 +70,11 @@ final class ShowcaseRunHooks {
 			if (path.contains("blowoff") && !SHOTS.isEmpty())
 				CreateEngines.LOGGER.info("Showcase blow-off heard in {}: at {} {} {}", shotName(), (int) Math.floor(sound.getX()),
 					(int) Math.floor(sound.getY()), (int) Math.floor(sound.getZ()));
+			// And each pop, spit and ping played as a sound of its own (those an engine's note plays are counted by ShowcaseRunEars)
+			else if ((path.contains("backfire") || path.contains("spit") || path.contains("knock") || path.contains("afterfire"))
+				&& !SHOTS.isEmpty())
+				CreateEngines.LOGGER.info("Showcase pop heard in {}: {} at {} {} {}", shotName(), path, (int) Math.floor(sound.getX()),
+					(int) Math.floor(sound.getY()), (int) Math.floor(sound.getZ()));
 		}
 	}
 
@@ -143,6 +148,7 @@ final class ShowcaseRunHooks {
 			if (!trailerStill && t >= 0.5) {
 				trailerStill = true;
 				shot(String.format(Locale.ROOT, "trailer_%02d_%s", i + 1, shot.name()));
+				ShowcaseRunEars.check(shot.name(), shot.scene());
 			}
 			return;
 		}
