@@ -32,9 +32,13 @@ look good; it says nothing is broken in ways a machine can name.
 
 The audit's `threads` phase (`ThreadChurnAudit`) is for what no unit test reaches: the real sound engine and its thread,
 and the render thread working while the integrated server ticks on its own. Beside running engines the client reloads the
-sound engine, stops and pauses its sounds, reloads the resource packs and throws away what it has drawn, while the server
-thread breaks and rebuilds two of the engines and runs `/reload`. An engine note has to come back within 100 ticks of each
-sound break, every sound reload has to go through the fix for Minecraft's sound stop race (`SoundStopRaceMixin`), and the engines, both threads,
+sound engine, stops and pauses its sounds, reloads the resource packs, stalls its own thread for half a second and throws
+away what it has drawn, while the server thread breaks and rebuilds two of the engines and runs `/reload`. An engine note
+has to come back within 100 ticks of each sound break, counted in ticks the game ran: the resource reload's loading screen
+pauses a singleplayer game, so no engine ticks under it, and on a busy machine it can outlast a break's whole window (which
+is what made this check flaky before 2.8.0). Through the stall the heard engine has to keep the very note it had, played on
+by `StarvedStreamMixin` after its queue ran dry, not one started in its place. Every sound reload has to go through the fix
+for Minecraft's sound stop race (`SoundStopRaceMixin`), and the engines, both threads,
 the voice counts and direct memory have to be sound afterwards. An exception on
 any thread fails the log check. A pass does not prove there is no race: it gives one many chances to happen. Nothing is
 judged by ear.

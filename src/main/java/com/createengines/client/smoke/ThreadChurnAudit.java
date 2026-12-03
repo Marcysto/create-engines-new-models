@@ -8,6 +8,7 @@ import java.util.regex.Pattern;
 
 import com.createengines.CreateEngines;
 import com.createengines.client.SoundStopRace;
+import com.createengines.client.StarvedStreams;
 import com.createengines.client.VisualSmokeTest;
 import com.createengines.content.EngineNoteSound;
 import com.createengines.content.crankshaft.CrankshaftBlockEntity;
@@ -36,12 +37,22 @@ final class ThreadChurnAudit {
 	/** Ticks of disruption, then ticks left alone before the verdict. */
 	private static final int CHURN = 900;
 	private static final int END = CHURN + 300;
-	/** A voice is given 20 ticks to start and its owner rests 40 after one ends, so this is time enough to be heard again. */
+	/**
+	 * A voice is given 20 ticks to start and its owner rests 40 after one ends, so this is time enough to be heard again.
+	 * Counted in ticks the game ran: while it is paused (as it is under the loading screen of a resource reload, which can
+	 * outlast a break's window on a busy machine) no engine ticks, so none can start its note, by design.
+	 */
 	private static final int RECOVERY = 100;
-	/** The ticks the sound engine is disrupted at; each is judged {@link #RECOVERY} ticks later. */
-	private static final int[] SOUND_BREAKS = {120, 240, 360, 600, 720};
+	/** The ticks the sound engine is disrupted at; each is judged after {@link #RECOVERY} running ticks. */
+	private static final int[] SOUND_BREAKS = {120, 240, 360, 600, 720, 820};
 	private static final String[] SOUND_BREAK_NAMES = {"the sound engine reloaded", "every sound was stopped",
-		"the sound engine reloaded twice in two ticks", "sound paused, resumed and reloaded", "the sound engine reloaded again"};
+		"the sound engine reloaded twice in two ticks", "sound paused, resumed and reloaded", "the sound engine reloaded again",
+		"the client hitched for half a second"};
+	/** The last break: the client thread stalls long enough to run every streamed voice's queue dry. */
+	private static final int HITCH = SOUND_BREAKS.length - 1;
+	private static final long HITCH_MILLIS = 500;
+	/** Running ticks after the hitch at which the heard engine's voice must be the one it had before. */
+	private static final int HITCH_JUDGED = 30;
 	/** Resource packs reload here (F3+T): models, textures and the sound engine, under the running engines. */
 	private static final int RESOURCE_RELOAD = 460;
 	private static final Pattern VOICES = Pattern.compile("(\\d+)/(\\d+) \\+ (\\d+)/(\\d+)");
@@ -56,8 +67,15 @@ final class ThreadChurnAudit {
 	private final AtomicInteger rebuilds = new AtomicInteger();
 	private final AtomicInteger dataReloads = new AtomicInteger();
 	private CompletableFuture<Void> resources;
-	/** Ticks after each sound break at which a note was first heard again, or -1. */
-	private final int[] cameBackAfter = {-1, -1, -1, -1, -1};
+	/** Running ticks after each sound break at which a note was first heard again, or -1. */
+	private final int[] cameBackAfter = {-1, -1, -1, -1, -1, -1};
+	/** The tick each break happened at, or -1 before it; ticks the game ran since it, and ticks it was paused. */
+	private final int[] brokeAt = {-1, -1, -1, -1, -1, -1};
+	private final int[] ranSince = new int[SOUND_BREAKS.length];
+	private final int[] pausedSince = new int[SOUND_BREAKS.length];
+	/** The heard engine's voice when the client hitched, and how many starved voices had been played on before it. */
+	private Object voiceBeforeHitch;
+	private int starvedBefore;
 	private int serverStart;
 	private int serverTicks = -1;
 	private int frames;
@@ -102,17 +120,34 @@ final class ThreadChurnAudit {
 		}
 		// Looked for on every tick of the window, not just its last: when the server stalls, the client's game time (which the
 		// voices rest by) is set back, and a note that came back can be resting again. The first tick is left out, as a reload
-		// asked for twice is not over until it.
+		// asked for twice is not over until it. Only ticks the game ran count (see RECOVERY).
+		boolean paused = minecraft.isPaused();
 		for (int i = 0; i < SOUND_BREAKS.length; i++) {
-			int since = t - SOUND_BREAKS[i];
-			if (since > 1 && since <= RECOVERY && cameBackAfter[i] < 0 && noteCount() > 0)
+			if (brokeAt[i] < 0 || t <= brokeAt[i] || ranSince[i] >= RECOVERY)
+				continue;
+			if (paused) {
+				pausedSince[i]++;
+				continue;
+			}
+			int since = ++ranSince[i];
+			if (since > 1 && cameBackAfter[i] < 0 && noteCount() > 0)
 				cameBackAfter[i] = since;
+			if (i == HITCH && since == HITCH_JUDGED)
+				judgeHitch();
 			if (since == RECOVERY) {
 				report.metric("thread churn: ticks until a note was back, break " + (i + 1), cameBackAfter[i], "");
+				report.metric("thread churn: ticks paused in the window, break " + (i + 1), pausedSince[i], "");
 				report.check("threads", "an engine note comes back after " + SOUND_BREAK_NAMES[i], cameBackAfter[i] >= 0,
-					"no engine note was playing at any time in the " + RECOVERY + " ticks after");
+					"no engine note was playing at any time in the " + RECOVERY + " ticks the game ran after");
 			}
 		}
+		for (int i = 0; i < HITCH; i++)
+			if (t == SOUND_BREAKS[i])
+				brokeAt[i] = t;
+		// Held until the game runs and the heard engine has its note, as a paused game has paused its voices and a hitch
+		// with nothing playing would prove nothing
+		if (brokeAt[HITCH] < 0 && t >= SOUND_BREAKS[HITCH] && t < CHURN && !paused && EngineNoteSound.voiceFor(primary(HEARD)) != null)
+			hitch(t);
 		var sounds = minecraft.getSoundManager();
 		if (t == SOUND_BREAKS[0] || t == SOUND_BREAKS[4])
 			sounds.reload();
@@ -176,7 +211,7 @@ final class ThreadChurnAudit {
 		if (t == CHURN + 100)
 			serverTicks = minecraft.getSingleplayerServer()
 				.getTickCount() - serverStart;
-		if (t < END || resources != null && !resources.isDone() && t < END + 600)
+		if (t < END || (resources != null && !resources.isDone() || !allJudged()) && t < END + 600)
 			return false;
 		conclude(t);
 		NeoForge.EVENT_BUS.unregister(frameCounter);
@@ -207,9 +242,15 @@ final class ThreadChurnAudit {
 		}
 		// The error that race leaves in the log is too rare to show by its absence that the fix still applies
 		report.check("threads", "every sound reload went through the stop race fix",
-			SoundStopRace.count() - racesBefore >= SOUND_BREAKS.length,
+			SoundStopRace.count() - racesBefore >= HITCH,
 			"the mixin on SoundEngine.stopAll ran " + (SoundStopRace.count() - racesBefore) + " times");
 		report.check("threads", "an engine note is playing after the churn", noteCount() > 0, "none after " + t + " ticks");
+		report.check("threads", "the client hitched under a playing note", brokeAt[HITCH] >= 0,
+			"the heard engine had no note on any running tick from " + SOUND_BREAKS[HITCH] + " to " + CHURN);
+		for (int i = 0; i < SOUND_BREAKS.length; i++)
+			if (brokeAt[i] >= 0 && ranSince[i] < RECOVERY)
+				report.check("threads", "the window after " + SOUND_BREAK_NAMES[i] + " ran out", false,
+					"only " + ranSince[i] + " running ticks of " + RECOVERY + " by tick " + t);
 		// Three engine notes, and the music and weather streams the game may have going
 		report.check("threads", "streaming voices stayed bounded through the churn", streamingPeak <= 8, "peaked at " + streamingPeak);
 		report.check("threads", "static voices stayed below the channel limit through the churn", staticPeak < 240,
@@ -219,6 +260,37 @@ final class ThreadChurnAudit {
 		// A leak of a stream buffer per replaced voice or per reload shows here; the limit is the fleet run's
 		report.check("threads", "direct memory did not climb through the churn", grown < 16, "grew " + grown + " MB");
 		CreateEngines.LOGGER.info("Thread churn done: {} breaks, {} server ticks, {} frames", breaks.get(), serverTicks, frames);
+	}
+
+	/** Stalls the client thread, which tops up the sound engine's streams, for longer than their queues last. */
+	private void hitch(int t) {
+		brokeAt[HITCH] = t;
+		voiceBeforeHitch = EngineNoteSound.voiceFor(primary(HEARD));
+		starvedBefore = StarvedStreams.count();
+		try {
+			Thread.sleep(HITCH_MILLIS);
+		} catch (InterruptedException e) {
+			Thread.currentThread()
+				.interrupt();
+		}
+	}
+
+	/** The heard engine's note ran dry in the hitch and played on: the same voice, not one started in its place. */
+	private void judgeHitch() {
+		int starved = StarvedStreams.count() - starvedBefore;
+		report.metric("thread churn: voices that ran dry in the hitch and played on", starved, "");
+		report.check("threads", "a voice that ran dry in a hitch plays on", starved > 0,
+			"no stream was played on after a " + HITCH_MILLIS + " ms hitch: the starved-stream mixin did not apply");
+		Object after = EngineNoteSound.voiceFor(primary(HEARD));
+		report.check("threads", "the heard engine keeps its note through a hitch", after != null && after == voiceBeforeHitch,
+			after == null ? "it has no note " + HITCH_JUDGED + " ticks after" : "its note was replaced, so it was dropped");
+	}
+
+	private boolean allJudged() {
+		for (int i = 0; i < SOUND_BREAKS.length; i++)
+			if (brokeAt[i] >= 0 && ranSince[i] < RECOVERY)
+				return false;
+		return true;
 	}
 
 	private BlockPos primary(int engine) {

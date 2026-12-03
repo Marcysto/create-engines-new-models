@@ -8,6 +8,7 @@
   },
   "client": [
     "GoggleOverlayMixin",
-    "SoundStopRaceMixin"
+    "SoundStopRaceMixin",
+    "StarvedStreamMixin"
   ]
 }
