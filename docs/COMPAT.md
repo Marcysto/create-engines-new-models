@@ -100,6 +100,10 @@ log says so. That is Registrate's check, made only in a development environment,
 does, now and then) adds a callback while Create registers: a player's game does not make the check, so it cannot happen there.
 Any other failure, and a second crash, count as they are.
 
+Before its runs, a row downloads what it needs and compiles. A download that fails (a maven answering 404 or timing out for a
+moment) is tried twice more, after 30 and 90 seconds, so one bad minute at a maven does not leave a row "did not run"; a
+compile error is not retried. JEI comes from BlameJared, with modmaven.dev as a mirror (`build.gradle`).
+
 CI runs on Linux with a virtual display, software rendering and no sound device. It installs `libflite1`, without which
 the game's narrator logs an error in every client audit. A check that fails only because of how CI runs
 still counts against the score: the score is what that run measured, and the run's logs and report are kept with it. Rows

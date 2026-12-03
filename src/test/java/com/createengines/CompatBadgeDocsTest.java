@@ -244,4 +244,14 @@ class CompatBadgeDocsTest {
 		assertTrue(script.contains("com.createengines.smoke.CompatScore"));
 		assertTrue(script.contains("--catalog src/smoke/compat-checks.txt") && script.contains("\"--checks\""));
 	}
+
+	/** 2026-12-03: a 404 from BlameJared for the JEI jars left seven rows "did not run"; downloads are retried first. */
+	@Test
+	void aFailedDownloadIsTriedAgainBeforeTheRuns() throws IOException {
+		String script = read("scripts/compat-row.sh");
+		int fetch = script.indexOf("./gradlew compileJava");
+		assertTrue(fetch > 0 && fetch < script.indexOf("while read -r task"), "the row should compile, with retries, before its runs");
+		assertTrue(script.contains("fetch_errors=") && script.contains("for wait in 30 90 0"));
+		assertTrue(read("build.gradle").contains("url = 'https://modmaven.dev/'"), "JEI should have a mirror");
+	}
 }
