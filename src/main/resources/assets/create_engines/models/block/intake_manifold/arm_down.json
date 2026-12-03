@@ -24,10 +24,10 @@
 			"to": [13, 2, 13],
 			"rotation": {"angle": 0, "axis": "y", "origin": [-0.5, 0, -0.5]},
 			"faces": {
-				"north": {"uv": [3, 14, 13, 16], "texture": "#bead"},
-				"east": {"uv": [3, 14, 13, 16], "texture": "#bead"},
-				"south": {"uv": [3, 14, 13, 16], "texture": "#bead"},
-				"west": {"uv": [3, 14, 13, 16], "texture": "#bead"},
+				"north": {"uv": [3, 12, 13, 14], "texture": "#bead"},
+				"east": {"uv": [3, 12, 13, 14], "texture": "#bead"},
+				"south": {"uv": [3, 12, 13, 14], "texture": "#bead"},
+				"west": {"uv": [3, 12, 13, 14], "texture": "#bead"},
 				"up": {"uv": [3, 3, 13, 13], "texture": "#bead"},
 				"down": {"uv": [3, 3, 13, 13], "texture": "#bead"}
 			}

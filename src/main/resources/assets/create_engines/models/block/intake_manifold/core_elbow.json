@@ -3,13 +3,13 @@
 	"credit": "Made with Blockbench",
 	"parent": "block/block",
 	"textures": {
-		"particle": "create_engines:block/copper_panel",
-		"bead": "create_engines:block/copper"
+		"bead": "create_engines:block/copper",
+		"particle": "create_engines:block/copper_panel"
 	},
 	"elements": [
 		{
 			"from": [4, 4, 4],
-			"to": [12, 12, 12],
+			"to": [12.001, 12.001, 12.001],
 			"rotation": {"angle": 0, "axis": "y", "origin": [-0.25, -0.25, -0.25]},
 			"faces": {
 				"north": {"uv": [4, 4, 12, 12], "texture": "#bead"},

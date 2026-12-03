@@ -4,3 +4,6 @@
 #   models/block/cylinder/piston.json
 #   models/block/turbocharger/*
 #   textures/block/piston_steel.png
+models/block/air_intake/*
+models/block/intake_manifold/*
+textures/block/intake_core.png
