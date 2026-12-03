@@ -389,7 +389,8 @@ python tools/trailer/record.py --post-only  # cuts the last recordings again (ne
   and lets them go. Bay 21: a gasoline V8 at part throttle (an idle stop of 30%) whose shared intake breathes at its west end
   through a Nitrous Vaporiser, fed into its north face by a pump from a tank of liquid nitrous oxide as tall as the engine
   (the tank and pipe frost); a one-block refining column (a kindled Heat Exchanger, a Reboiler, two sections and a Condenser)
-  with a Compression Condenser turned by a motor; and along the north wall a tank of each fuel, oil and coolant. A redstone
+  with a Compression Condenser turned by a motor. A tank of each fuel, oil and coolant stands along bay 18's north wall, behind
+  the camera in that pad's other shots and in no background. A redstone
   block under the vaporiser switches it on during `title_sequence` and off near the end of `nitrous_vapour`. The harness keeps
   the vaporiser, the nitrous tank and the column's nitre solution topped up and draws the liquid off the column's top, so it
   never stops full. Each engine gets the mod's own crank inertia back for its shots, so the changes of speed show. The
@@ -450,7 +451,9 @@ python tools/trailer/record.py --post-only  # cuts the last recordings again (ne
   synthesises (original, so nothing to license; a placeholder for a real track; 80 beats a minute, a bar of three seconds).
 - **The cuts.** The full trailer, a teaser (a title card, four three-second shots named by `short_shots` in `captions.txt` with a
   few big words each, and the end card) and, for a version with a `tools/trailer/vertical.txt` (2.7 has one), a vertical cut
-  for Shorts, each with a `.srt` of its captions, a thumbnail from the shot `thumbnail:` names, and for the vertical cut a 9:16
+  for Shorts, each with a `.srt` of its captions, a thumbnail from the shot `thumbnail:` names (or a thumbnail still: a scene
+  staged and filmed after the cut's last shot for the thumbnails only, made by `still(...)` in `ShowcaseRunShots`, in no edit
+  and with no caption; 2.7's is `thumb_nitrous`), and for the vertical cut a 9:16
   thumbnail from the shot `vertical_thumbnail:` names
   (`vertical_thumbnail_at:` seconds in, with `vertical_title:` and `vertical_sub:` for its words;
   `vertical_thumbnail_zoom:`, `_x:` and `_y:` size and place its 9:16 window). Each version's trailer gets a Shorts thumbnail

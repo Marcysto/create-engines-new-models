@@ -41,9 +41,9 @@ import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 
 /**
  * The 2.7 trailer's nitrous pad (see {@link ShowcaseRun}): a gasoline V8 breathing through a Nitrous Vaporiser at the west end
- * of its intake, fed by a pump from a tall tank of liquid nitrous oxide (which frosts), a small refining column making more
- * from nitre solution with a Compression Condenser turning against it (its sight windows glow), and a row of tanks holding
- * each of the mod's fuels, oils and coolant, for their own sprites. The engine, the vaporiser's vapour and sound, the frost
+ * of its intake, fed by a pump from a tall tank of liquid nitrous oxide (which frosts), and a small refining column making more
+ * from nitre solution with a Compression Condenser turning against it (its sight windows glow). The row of tanks holding
+ * each of the mod's fuels, oils and coolant ({@link #fluidRow}) stands on the Stop and Go pad. The engine, the vaporiser's vapour and sound, the frost
  * and the column are the mod's own. What is staged: the stock in the tanks, the column's feed and the vaporiser are topped up
  * by the harness and the column's product is drawn off (see {@link #stock}), the vaporiser is switched on by a redstone block
  * a cue switches on a lever on a casing on top of it, and the V8 gets the mod's own crank inertia back for its shots ({@link ShowcaseRunStaging#light}).
@@ -73,7 +73,6 @@ final class ShowcaseRunNitrous {
 	static void build(ServerLevel level, ServerPlayer player) {
 		ShowcaseRun.attempt("the nitrous V8", () -> engine(level, player, pad(NITROUS_BAY)));
 		ShowcaseRun.attempt("the nitrous column", () -> column(level, pad(NITROUS_BAY)));
-		ShowcaseRun.attempt("the row of fluids", () -> fluidRow(level, pad(NITROUS_BAY)));
 	}
 
 	/**
@@ -141,8 +140,12 @@ final class ShowcaseRunNitrous {
 			level.setBlock(motor.atY(at.getY() + y), AllBlocks.ANDESITE_CASING.getDefaultState(), Block.UPDATE_ALL);
 	}
 
-	/** Each of the mod's fuels, oils and coolant in a Create tank of its own, in a row along the north wall. */
-	private static void fluidRow(ServerLevel level, BlockPos at) {
+	/**
+	 * Each of the mod's fuels, oils and coolant in a Create tank of its own, in a row along the north wall of the pad at
+	 * {@code at}. Built on the Stop and Go pad, whose shots all look away from that wall, so the row is in no other shot's
+	 * background.
+	 */
+	static void fluidRow(ServerLevel level, BlockPos at) {
 		List<Fluid> fluids = new ArrayList<>(List.of(CEFluids.GASOLINE.get()
 			.getSource(),
 			CEFluids.DIESEL.get()
@@ -222,5 +225,7 @@ final class ShowcaseRunNitrous {
 		cue.accept("nitrous_vapour", new Cued(3.0, level -> ShowcaseRunStaging.log(level, NITROUS_BAY, "on nitrous")));
 		// Shut with its click as the camera moves to the frosted tank; the frost stays
 		cue.accept("nitrous_vapour", new Cued(5.5, level -> vaporiser(level, false)));
+		// Open again for the thumbnails' stills, after dark
+		cue.accept("thumb_nitrous", new Cued(0, level -> vaporiser(level, true)));
 	}
 }

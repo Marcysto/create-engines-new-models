@@ -87,6 +87,8 @@ final class ShowcaseRunStopGo {
 	static void build(ServerLevel level, ServerPlayer player) {
 		ShowcaseRun.attempt("the governed four", () -> four(level, player, pad(STOP_GO_BAY)));
 		ShowcaseRun.attempt("the braked rotary", () -> rotary(level, pad(STOP_GO_BAY).offset(ROTARY)));
+		// Along the north wall, behind the camera in all of this pad's shots
+		ShowcaseRun.attempt("the row of fluids", () -> ShowcaseRunNitrous.fluidRow(level, pad(STOP_GO_BAY)));
 	}
 
 	private static void four(ServerLevel level, ServerPlayer player, BlockPos at) {

@@ -105,14 +105,14 @@ short_caption compression_brake: Engine brakes
 short_caption new_pistons: New pistons
 short_caption antilag_flames: More flame
 
-thumbnail: nitrous_vapour
+thumbnail: thumb_nitrous
 
 vertical_description: Real combustion engines for Create: nitrous oxide, engine brakes, new pistons, and every engine its own sound. Filmed with the server setting rpmScale at 3.
-vertical_thumbnail: nitrous_vapour
-vertical_thumbnail_at: 3.0
-vertical_thumbnail_zoom: 1.3
-vertical_thumbnail_x: 0.5
-vertical_thumbnail_y: 0.08
+vertical_thumbnail: thumb_nitrous
+vertical_thumbnail_at: 1.5
+vertical_thumbnail_zoom: 1.0
+vertical_thumbnail_x: 0.44
+vertical_thumbnail_y: 0.5
 vertical_title: ADD|NITROUS
 vertical_sub: for Create
 vertical_badge: Update 2.7

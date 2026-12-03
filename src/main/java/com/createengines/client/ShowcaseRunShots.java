@@ -69,6 +69,24 @@ final class ShowcaseRunShots {
 		newVoices(shots);
 		montage(shots, aero);
 		afterDark(shots);
+		thumbnails(shots);
+	}
+
+	/**
+	 * A thumbnail still: a shot filmed after the last one of the cut, for a thumbnail only (captions.txt, `thumbnail:` and
+	 * `vertical_thumbnail:`). The camera holds still. It is in no edit and has no caption ({@code TrailerCoverageTest}).
+	 */
+	private static Shot still(String name, String scene, ShowcaseRunFraming.Box subject, float yaw, float pitch, double fill,
+		int time) {
+		return new Shot(name, scene, subject, yaw, yaw, pitch, pitch, fill, fill, 0, 3, time);
+	}
+
+	/**
+	 * The thumbnails' own scene, at golden hour: close on the nitrous V8's vaporiser, open, with its lever and the frosted
+	 * tank beside it. Both thumbnails are taken from it (the Shorts one a 9:16 window of it).
+	 */
+	private static void thumbnails(List<Shot> shots) {
+		shots.add(still("thumb_nitrous", "nitrous", box(-1, 3.5, 4, 1, 6.5, 6), -128, 14, 1.2, GOLDEN_HOUR));
 	}
 
 	/**
@@ -81,9 +99,9 @@ final class ShowcaseRunShots {
 		shots.add(new Shot("nitrous_vapour", "nitrous", box(-1.5, 3, 4, 1.5, 6.2, 6), -118, -146, 20, 26, 0.9, 1.05, 0, 6, NO_TIME));
 		shots.add(new Shot("nitrous_frost", "nitrous", box(-1.5, 1, 1.5, 1.5, 6.5, 4.5), -20, -58, 6, 16, 0.95, 1.1, 0, 6, NO_TIME));
 		shots.add(new Shot("nitrous_column", "nitrous", box(13.5, 0, 4, 16, 5, 7), -28, -60, 5, 14, 0.94, 1.08, 0, 6, NO_TIME));
-		// A dolly along the row by the north wall, from the south
+		// A dolly along the row by the Stop and Go pad's north wall, from the south
 		int z = ShowcaseRunNitrous.TANK_ROW_Z;
-		shots.add(new Shot("fluid_tanks", "nitrous", box(5.5, 1, z - 0.5, 10.5, 3, z + 0.5), 192, 168, 10, 14, 0.8, 0.8, 11, 6,
+		shots.add(new Shot("fluid_tanks", "stop_go", box(5.5, 1, z - 0.5, 10.5, 3, z + 0.5), 192, 168, 10, 14, 0.8, 0.8, 11, 6,
 			NO_TIME));
 	}
 

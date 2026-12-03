@@ -39,6 +39,8 @@ class TrailerCoverageTest {
 
 	private static final Pattern PART_KEY = Pattern.compile("\"(?:block|item)\\.create_engines\\.([a-z0-9_]+)\"");
 	private static final Pattern SHOT = Pattern.compile("new Shot\\(\"([a-z0-9_]+)\"");
+	/** A thumbnail still: filmed after the last shot for a thumbnail only, never in a cut, so it needs no caption or edit line. */
+	private static final Pattern STILL = Pattern.compile("still\\(\"([a-z0-9_]+)\"");
 	private static final Pattern STATUS = Pattern.compile("(skip|later) - \\S.*");
 
 	private static Set<String> registeredParts() throws IOException {
@@ -281,9 +283,20 @@ class TrailerCoverageTest {
 		assertTrue(total <= 90, "The vertical cut runs " + total + " s, past the 90 s it must stay within");
 	}
 
+	/** The thumbnail stills of the shot list (see {@link #STILL}). */
+	private static Set<String> stills() throws IOException {
+		Set<String> out = new TreeSet<>();
+		Matcher m = STILL.matcher(Files.readString(SHOWCASE, StandardCharsets.UTF_8));
+		while (m.find())
+			out.add(m.group(1));
+		return out;
+	}
+
 	@Test
 	void theTeaserAndTheThumbnailNameRealShotsAndTheTeaserHasItsWords() throws IOException {
 		Set<String> shots = shots();
+		Set<String> framable = new TreeSet<>(shots);
+		framable.addAll(stills());
 		Set<String> teaser = new TreeSet<>();
 		Set<String> teaserWords = new TreeSet<>();
 		String thumbnail = null;
@@ -306,9 +319,9 @@ class TrailerCoverageTest {
 		assertTrue(!teaser.isEmpty(), "tools/trailer/captions.txt has no short_shots: line");
 		assertTrue(shots.containsAll(teaser), "short_shots names a shot that does not exist: " + teaser + " of " + shots);
 		assertEquals(teaser, teaserWords, "Every short shot needs a short_caption, and no short_caption may be left over");
-		assertTrue(thumbnail != null && shots.contains(thumbnail), "thumbnail: must name a shot: " + thumbnail);
+		assertTrue(thumbnail != null && framable.contains(thumbnail), "thumbnail: must name a shot or a still: " + thumbnail);
 		if (Files.exists(VERTICAL))
-			assertTrue(verticalThumbnail != null && shots.contains(verticalThumbnail),
-				"vertical_thumbnail: must name a shot: " + verticalThumbnail);
+			assertTrue(verticalThumbnail != null && framable.contains(verticalThumbnail),
+				"vertical_thumbnail: must name a shot or a still: " + verticalThumbnail);
 	}
 }
