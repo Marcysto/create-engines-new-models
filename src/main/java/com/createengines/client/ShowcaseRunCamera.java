@@ -367,8 +367,10 @@ final class ShowcaseRunCamera {
 		for (int i = 0; i < stages.length; i++) {
 			double at = 0.2 + 2.0 * i;
 			layStage("short_grow", at, stages[i], i == stages.length - 1);
-			CUES.add(new Cue("short_grow", at, () -> withPlayer((level, player) ->
-				level.removeBlock(pad(10).offset(0, CY - 1, CZ), false))));
+			CUES.add(new Cue("short_grow", at, () -> withPlayer((level, player) -> {
+				level.removeBlock(pad(10).offset(0, CY - 1, CZ), false);
+				unmuffle(level);
+			})));
 			for (double after : new double[] { 0.1, 0.25, 0.5 })
 				CUES.add(new Cue("short_grow", at + after, () -> withPlayer((level, player) -> {
 					if (ShowcaseRunStaging.simulation(level, 10) != null && ShowcaseRunStaging.simulation(level, 10)
@@ -411,6 +413,18 @@ final class ShowcaseRunCamera {
 		ShowcaseRunWear.defineCues(cue);
 		ShowcaseRunStopGo.defineCues(cue);
 		ShowcaseRunNitrous.defineCues(cue);
+	}
+
+	/**
+	 * Swaps every muffler on the growing engine's pad for a plain exhaust pipe, so the Short hears each stage bare: muffled,
+	 * the plain stages were all but silent under the music.
+	 */
+	static void unmuffle(ServerLevel level) {
+		BlockPos at = pad(10);
+		for (BlockPos pos : BlockPos.betweenClosed(at.offset(-1, 0, CZ - 7), at.offset(19, CY + 7, CZ + 7)))
+			if (level.getBlockState(pos)
+				.is(CEBlocks.MUFFLER.get()))
+				ShowcaseRunBuild.pipe(level, pos.immutable(), CEBlocks.EXHAUST_MANIFOLD.get());
 	}
 
 	/** The speed each stage of the Short's growing engine is set turning at, so it fires at once: a fast idle. */
