@@ -298,6 +298,12 @@ public final class CELang {
 		raw("goggles.mixture.lean", "%1$s× lean");
 		raw("goggles.mixture.rich", "%1$s× rich");
 		raw("goggles.mixture.balanced", "balanced");
+		raw("goggles.injector_limit.precision_or_assist", "The injector is at its limit: a Precision Injector or an Injector Assist passes more fuel");
+		raw("goggles.injector_limit.assist", "The injector is at its limit: an Injector Assist passes half again as much fuel");
+		raw("goggles.injector_limit.precision", "The injector is at its limit: a Precision Injector passes more fuel");
+		raw("goggles.injector_limit.assist_charge", "The injector is at its limit and its assist has no charge: power the assist to pass more fuel");
+		raw("goggles.injector_limit.full", "The injector is at its limit with every upgrade working: ease the boost");
+		raw("goggles.injector_limit.metering_top", "Metering is at its top: a MAF Sensor lets a Precision Injector or an Injector Assist pass more fuel");
 		raw("goggles.mixture.suggest", "Try about %1$s%% fuel metering at this speed, or tune it with a Timing Tool");
 		raw("goggles.ignition.spark", "Spark ignition");
 		raw("goggles.compression", "Charge temperature: %1$s°C (fuel ignites at %2$s°C)");

@@ -302,7 +302,7 @@ final class EngineReadouts {
 				last == null || last.equivalence <= 0 ? Float.NaN : (float) last.equivalence, cylinder.sparkPlug(),
 				model == null ? 0 : (float) model.fouling(), model == null ? 0 : (float) model.lobeShift(),
 				engine.exhaust.openings(cylinder.intake()), last == null ? 0 : (float) last.preignition, engine.inputs.fuelCut(cylinder),
-				engine.exhaust.muffled(cylinder.exhaust())));
+				engine.exhaust.muffled(cylinder.exhaust()), InjectorHint.of(model)));
 		}
 
 		for (BlockPos pos : engine.layout.batteries())
@@ -385,7 +385,7 @@ final class EngineReadouts {
 			fuel == null ? Float.NaN : (float) fuel.autoignitionTemp(), null, outlets, last != null && last.lean(),
 			last == null || last.equivalence <= 0 ? Float.NaN : (float) last.equivalence, cylinder.sparkPlug(),
 			model == null ? 0 : (float) model.fouling(), 0, engine.exhaust.openings(cylinder.intake()),
-			last == null ? 0 : (float) last.preignition, false, engine.exhaust.muffled(cylinder.exhaust()));
+			last == null ? 0 : (float) last.preignition, false, engine.exhaust.muffled(cylinder.exhaust()), InjectorHint.of(model));
 	}
 
 	void syncSuperchargers(Level level) {

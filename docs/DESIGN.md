@@ -169,7 +169,11 @@ mix, not a better piston engine.
   *Tune fuel*). Used on a running engine it sets every injector (`EngineController.tuneFuel`) from the mixture each head
   last burned, aiming a little lean (`TUNE_MIXTURE` 0.9) because a cleaner burn speeds the engine up and it breathes
   less. Heads held by a MAF sensor or a closed rack are left alone. Goggles on a cylinder or rotor housing whose
-  mixture is off also suggest a metering figure (`GalleryMember.balancedMetering`).
+  mixture is off also suggest a metering figure (`GalleryMember.balancedMetering`), unless the injector is what limits
+  the shot: then they name what would pass more (`InjectorHint`). With a MAF sensor that is a shot the injector held back
+  by 5% or more (`CycleStats.injectorCapped`), and the hint is a Precision Injector, an Injector Assist, charge for an
+  assist that has none, or, with all of them working, less boost. Without one it is a lean shot at the top metering
+  setting with the rack open, where only a MAF sensor lets those parts pass more.
 - **Roughness costs rating.** `EngineSimulation.trackSwing` measures, in the dynamometer's driven runs, how far the crank's
   energy swings over a cycle, and `predictedRipple` turns that into a speed ripple for the engine's real inertia. The
   rated torque is the best of `torque * Roughness.smoothness(ripple)` over the speeds at or below the current one
