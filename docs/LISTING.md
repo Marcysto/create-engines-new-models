@@ -283,6 +283,12 @@ that changes how an existing engine behaves says so in its changelog. More on
   that plays the farther engines could start a fresh copy of itself from inside its own sound tick, which changed the sound
   engine's list of ticking sounds while it was being walked. It was likeliest with a short render distance, where no
   running engine is ticking to start the voice first. It now waits for the start of the sound engine's next tick.
+- Fix, **gearboxes, transmissions and shafts no longer break from Create's flicker limit** in a line that is stopped by more
+  than one thing, such as two transmissions in a row or a transmission shifting behind a revving engine.
+  Each new engine speed stops and starts the whole line, which by itself only just drained; anything on top climbed until
+  Create broke a block. A new engine speed, and a transmission's shift, now waits while any block of the network is close to
+  the limit (before, a shift looked only at the blocks beside its own box). A line where that happens answers a throttle or
+  a shift a little later; any other line is answered as before.
 
 ## Changelog for 2.7.0
 

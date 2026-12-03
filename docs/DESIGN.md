@@ -1637,6 +1637,11 @@ change, which re-propagates the whole network. The internal ω is continuous, bu
 **The 10 ticks must not be shortened, even in a short burst.** Each speed increase detaches and reattaches the network, which
 adds to Create's flicker count on every block; the count drains one a tick and a block past 128 is broken. Tried at 3 ticks
 (2026-11-30), a quick climb broke a crank throw within three seconds (`ThrottleResponseGameTests`).
+Ten ticks only just drains: a new speed adds 10 to every block (5 to stop, 5 to start) and ten ticks take 10 off, so
+anything else that stops the line on top of it (a transmission's shift, a second box in a row, a second engine on the
+network) used to climb until a block broke. Since 2.8, a new speed, and a transmission's shift, waits while any block of the
+network is above 90 (`FlickerBudget`); starting and stopping never wait. A line that nothing else stops never gets near 90,
+so it is answered as before.
 Also tried: letting one speed go early after a throttle change and making the next wait as much longer, so the average
 stayed one in 10 ticks. It was taken out: on the test engines the falling speed arrived no sooner (at some timings 2 ticks
 later), and the governed engine answered in 31 ticks where it had taken 21.
