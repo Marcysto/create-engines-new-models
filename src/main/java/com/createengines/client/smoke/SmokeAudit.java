@@ -248,7 +248,7 @@ public final class SmokeAudit {
 	/** Where each engine of the fleet stands, relative to the first. */
 	private static final List<BlockPos> FLEET = List.of(BlockPos.ZERO, new BlockPos(12, 0, 0), new BlockPos(24, 0, 0),
 		new BlockPos(36, 0, 0), new BlockPos(48, 0, 0), new BlockPos(60, 0, 0));
-	/** Where the first engine's Nitrous Vaporiser stands, once the fleet is built. */
+	/** Where the supercharged engine's Nitrous Vaporiser stands, once the fleet is built. */
 	private static BlockPos vaporiser = BlockPos.ZERO;
 	private static final String[] FLEET_NAMES = {"diesel", "rich diesel", "flooded", "dry", "turbo diesel", "supercharged spark"};
 
@@ -376,7 +376,6 @@ public final class SmokeAudit {
 			VisualSmokeTest.server(server -> {
 				var level = server.overworld();
 				TestEngine.build(level, origin, true);
-				vaporiser = NitrousRig.add(level, origin);
 				BlockPos rich = origin.offset(FLEET.get(1));
 				TestEngine.build(level, rich, true);
 				if (level.getBlockEntity(rich.offset(TestEngine.HEAD)) instanceof com.createengines.content.head.CylinderHeadBlockEntity head)
@@ -396,6 +395,7 @@ public final class SmokeAudit {
 				BlockPos blown = origin.offset(FLEET.get(5));
 				TestEngine.buildSpark(level, blown, true);
 				VisualSmokeTest.addBlower(level, blown);
+				vaporiser = NitrousRig.add(level, blown);
 				buildRefinery(level);
 			});
 			measuring = true;

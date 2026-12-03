@@ -17,7 +17,7 @@ import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction;
 
 /**
- * A Nitrous Vaporiser in the audit fleet's first engine, so the spray, the cut-off and the flow loop are played and judged like every
+ * A Nitrous Vaporiser in the audit fleet's supercharged engine, so the spray, the cut-off and the flow loop are played and judged like every
  * other sound: nothing else in the fleet makes them.
  */
 final class NitrousRig {
@@ -25,11 +25,13 @@ final class NitrousRig {
 	private NitrousRig() {
 	}
 
-	/** Puts a vaporiser in the engine's intake run, east of its head, filled and with no signal yet; returns its position. */
+	/**
+	 * Puts a vaporiser in the supercharged engine's intake run, between its blower and its air intake, filled and with no signal yet;
+	 * returns its position. The engine is one the thread-churn audit leaves alone, so what it does is not judged against its notes.
+	 */
 	static BlockPos add(Level level, BlockPos origin) {
 		BlockPos vaporiser = origin.offset(TestEngine.HEAD)
-			.east();
-		level.setBlock(origin.offset(TestEngine.AIR_INTAKE), Blocks.AIR.defaultBlockState(), 3);
+			.east(2);
 		level.setBlock(vaporiser.east(), CEBlocks.AIR_INTAKE.getDefaultState()
 			.setValue(PortOpeningBlock.FACING, Direction.EAST), 3);
 		level.setBlock(vaporiser, CENitrousBlocks.NITROUS_VAPORISER.getDefaultState()
@@ -47,16 +49,18 @@ final class NitrousRig {
 	}
 
 	/**
-	 * What the fleet does with it at tick {@code t}: switched on once the client has seen it off (the spray is heard on the change, never
-	 * for a world just loaded), kept filled while it feeds (the flow loop), and shut again so the cut-off is heard too.
+	 * What the fleet does with it at tick {@code t}, while the camera is beside that engine (a spray and a flow are heard only within
+	 * earshot): switched on once the client has seen it off (the spray is heard on the change, never for a world just loaded), kept
+	 * filled while it feeds (the flow loop), and shut again so the cut-off is heard too.
 	 */
 	static void schedule(int t, BlockPos vaporiser) {
-		if (t == 60)
-			VisualSmokeTest.server(server -> server.overworld()
-				.setBlock(vaporiser.above(), Blocks.REDSTONE_BLOCK.defaultBlockState(), 3));
-		if (t >= 100 && t < 900 && t % 100 == 0)
-			VisualSmokeTest.server(server -> fill(server.overworld(), vaporiser));
-		if (t == 700)
+		if (t == 742)
+			VisualSmokeTest.server(server -> {
+				fill(server.overworld(), vaporiser);
+				server.overworld()
+					.setBlock(vaporiser.above(), Blocks.REDSTONE_BLOCK.defaultBlockState(), 3);
+			});
+		if (t == 790)
 			VisualSmokeTest.server(server -> server.overworld()
 				.removeBlock(vaporiser.above(), false));
 	}
