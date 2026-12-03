@@ -8,7 +8,10 @@ package com.createengines.client;
  */
 public final class ShowcaseRunFraming {
 
-	/** The vertical field of view the trailer is filmed with, in degrees (the run fixes it, so the sums here hold). */
+	/**
+	 * The vertical field of view the trailer is filmed with unless a shot names its own lens ({@code ShowcaseRunShots.LENSES}), in
+	 * degrees (the run fixes it, so the sums here hold).
+	 */
 	public static final double FOV = 60;
 	/** The frame's shape. */
 	public static final double ASPECT = 16.0 / 9.0;
@@ -30,7 +33,7 @@ public final class ShowcaseRunFraming {
 	}
 
 	/**
-	 * Places the camera.
+	 * Places the camera, through the trailer's usual lens.
 	 *
 	 * @param box   what must be in the frame
 	 * @param yaw   the side it is seen from, in degrees: 0 is from the north, 90 from the east
@@ -38,15 +41,24 @@ public final class ShowcaseRunFraming {
 	 * @param fill  how much of the safe area the box takes up: 1 touches its edge, less stands further back
 	 */
 	public static Placing place(Box box, double yaw, double pitch, double fill) {
-		double a = Math.toRadians(yaw);
-		double p = Math.toRadians(pitch);
-		double sin = Math.sin(a);
-		double cos = Math.cos(a);
-		// From the subject to the camera, and the camera's own right and up
-		double[] back = { sin * Math.cos(p), Math.sin(p), -cos * Math.cos(p) };
-		double[] right = { -cos, 0, -sin };
-		double[] up = { -sin * Math.sin(p), Math.cos(p), cos * Math.sin(p) };
-		double tanUp = Math.tan(Math.toRadians(FOV / 2));
+		return place(box, yaw, pitch, fill, FOV);
+	}
+
+	/** Places the camera through a lens of {@code fov} degrees, measured top to bottom. */
+	public static Placing place(Box box, double yaw, double pitch, double fill, double fov) {
+		return at(box, yaw, pitch, distance(box, yaw, pitch, fill, fov), fov);
+	}
+
+	/**
+	 * How far from the box's middle the camera stands for the box to take up {@code fill} of the safe area through a lens of
+	 * {@code fov} degrees: the nearest distance at which no corner of it leaves the safe area.
+	 */
+	public static double distance(Box box, double yaw, double pitch, double fill, double fov) {
+		double[][] axes = axes(yaw, pitch);
+		double[] back = axes[0];
+		double[] right = axes[1];
+		double[] up = axes[2];
+		double tanUp = Math.tan(Math.toRadians(fov / 2));
 		double tanAcross = tanUp * ASPECT;
 		double halfWidth = SAFE_HALF_WIDTH * fill;
 		double halfHeight = SAFE_HALF_HEIGHT * fill;
@@ -66,11 +78,32 @@ public final class ShowcaseRunFraming {
 			distance = Math.max(distance, (high / tanUp - (SAFE_RAISE + halfHeight) * deeper) / halfHeight);
 			distance = Math.max(distance, (-high / tanUp + (SAFE_RAISE - halfHeight) * deeper) / halfHeight);
 		}
-		double drop = SAFE_RAISE * distance * tanUp;
-		double ax = cx - up[0] * drop;
-		double ay = cy - up[1] * drop;
-		double az = cz - up[2] * drop;
+		return distance;
+	}
+
+	/**
+	 * The camera {@code distance} from the box's middle, seen from {@code yaw} and {@code pitch}, aimed a little below the middle
+	 * so the box sits in the safe area's middle, which is above the frame's.
+	 */
+	public static Placing at(Box box, double yaw, double pitch, double distance, double fov) {
+		double[][] axes = axes(yaw, pitch);
+		double[] back = axes[0];
+		double[] up = axes[2];
+		double drop = SAFE_RAISE * distance * Math.tan(Math.toRadians(fov / 2));
+		double ax = (box.x0() + box.x1()) / 2 - up[0] * drop;
+		double ay = (box.y0() + box.y1()) / 2 - up[1] * drop;
+		double az = (box.z0() + box.z1()) / 2 - up[2] * drop;
 		return new Placing(ax + back[0] * distance, ay + back[1] * distance, az + back[2] * distance, ax, ay, az);
+	}
+
+	/** From the subject to the camera, and the camera's own right and up. */
+	private static double[][] axes(double yaw, double pitch) {
+		double a = Math.toRadians(yaw);
+		double p = Math.toRadians(pitch);
+		double sin = Math.sin(a);
+		double cos = Math.cos(a);
+		return new double[][] { { sin * Math.cos(p), Math.sin(p), -cos * Math.cos(p) }, { -cos, 0, -sin },
+			{ -sin * Math.sin(p), Math.cos(p), cos * Math.sin(p) } };
 	}
 
 	/** The box {@code t} of the way (0 to 1) from one box to another, corner by corner. */

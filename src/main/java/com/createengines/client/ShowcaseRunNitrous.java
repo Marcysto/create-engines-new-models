@@ -43,7 +43,7 @@ import net.neoforged.neoforge.fluids.capability.IFluidHandler;
  * The 2.7 trailer's nitrous pad (see {@link ShowcaseRun}): a gasoline V8 breathing through a Nitrous Vaporiser at the west end
  * of its intake, fed by a pump from a tall tank of liquid nitrous oxide (which frosts), and a small refining column making more
  * from nitre solution with a Compression Condenser turning against it (its sight windows glow). The row of tanks holding
- * each of the mod's fuels, oils and coolant ({@link #fluidRow}) stands on the Stop and Go pad. The engine, the vaporiser's vapour and sound, the frost
+ * each of the mod's fuels, oils and coolant ({@link #fluidRow}) stands on the crank throws' pad. The engine, the vaporiser's vapour and sound, the frost
  * and the column are the mod's own. What is staged: the stock in the tanks, the column's feed and the vaporiser are topped up
  * by the harness and the column's product is drawn off (see {@link #stock}), the vaporiser is switched on by a redstone block
  * a cue switches on a lever on a casing on top of it, and the V8 gets the mod's own crank inertia back for its shots ({@link ShowcaseRunStaging#light}).
@@ -142,8 +142,8 @@ final class ShowcaseRunNitrous {
 
 	/**
 	 * Each of the mod's fuels, oils and coolant in a Create tank of its own, in a row along the north wall of the pad at
-	 * {@code at}. Built on the Stop and Go pad, whose shots all look away from that wall, so the row is in no other shot's
-	 * background.
+	 * {@code at}. Built on the crank throws' pad, whose one other shot looks south, away from that wall, so the row is in no
+	 * other shot's background (on the Stop and Go pad it stood beside the governed four).
 	 */
 	static void fluidRow(ServerLevel level, BlockPos at) {
 		List<Fluid> fluids = new ArrayList<>(List.of(CEFluids.GASOLINE.get()

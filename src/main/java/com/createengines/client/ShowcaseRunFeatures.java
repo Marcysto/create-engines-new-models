@@ -91,6 +91,8 @@ final class ShowcaseRunFeatures {
 		ShowcaseRun.attempt("the night engine", () -> night(level, player, pad(NIGHT_BAY)));
 		ShowcaseRun.attempt("the new parts", () -> ShowcaseRunTurntable.build(level, pad(NEW_PARTS_BAY)));
 		ShowcaseRun.attempt("the crank throws", () -> crankThrows(level, pad(THROWS_BAY)));
+		// Along the north wall, behind the camera in the throws' shot, which looks south
+		ShowcaseRun.attempt("the row of fluids", () -> ShowcaseRunNitrous.fluidRow(level, pad(THROWS_BAY)));
 	}
 
 	/**

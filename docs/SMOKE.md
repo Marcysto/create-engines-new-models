@@ -336,10 +336,19 @@ python tools/trailer/record.py --post-only  # cuts the last recordings again (ne
   The one exception to the sums is a shot read through Create's goggles (`REACH`: `fe_goggles`), which only reach so far, so
   it stands a set distance off with the block under the crosshair (the trailer's options set the GUI scale to 3, so the whole
   goggle readout fits). `client/ShowcaseRunFraming` works out where the camera stands so the whole box lies inside the safe
-  area: clear of the letterbox and the caption, a little above the middle (`TrailerFramingTest`). The run films with one 60
-  degree lens, whatever the game's setting is. A shot whose camera a courtyard wall pulls more than 0.75 of a block off its
-  framing logs a warning (`held inside the walls`): look at its still. A shot may set the time of day it cuts to. The open
-  V8's pad (and the car's) has no walls.
+  area: clear of the letterbox and the caption, a little above the middle (`TrailerFramingTest`). Each shot names its own
+  lens (`LENSES`, vertical field of view at its start and end, so a shot can zoom; 60 degrees for one that names none),
+  whatever the game's setting is: long lenses flatten a subject against its background, wide ones stand close and make the
+  near part loom. The camera's path through a shot is worked out once (`client/ShowcaseRunCameraPath`, held to it by
+  `TrailerCameraPathTest`): the distance follows one smooth curve that keeps the box in frame all the way, rather than being
+  placed afresh each frame, which breathed in and out; a wall, the wall tops or the floor in the way shortens it softly along
+  the line of sight, so the camera eases in rather than stopping dead and turning; and a slow drift of a third of a degree
+  keeps a moving shot from looking locked off (none in the stills, the goggle shot or the first-person ones). A shot whose
+  camera a wall holds more than 0.75 of a block nearer than its framing logs a warning (`held inside the walls`): look at its
+  still. The camera's eye stays under the wall tops, so a high angle over a big subject in a courtyard comes in closer; the
+  open V8's pad (and the car's) has no walls, and its shots look down on a long lens so the floor is all there is behind.
+  An empty hand is never drawn (the goggle shot is first person with nothing held). A shot may set the time of day it cuts
+  to.
 - **The wheeled car.** With Create Aeronautics (its Offroad wheels) and Sable in the run, pad 11 has a turbocharged precision diesel
   inline eight with one driven Offroad wheel (the crank line runs out of the east end through a gearbox, a shaft down and a second
   gearbox into a wheel mount), three more wheels that roll free on a casing frame, and no walls. The pad's blocks are lifted into a
@@ -379,9 +388,11 @@ python tools/trailer/record.py --post-only  # cuts the last recordings again (ne
   redstone on its camshaft (its anti-lag is on for `flames_day` and `antilag_flames` and off for `night_rev` and
   `finale_night`, whose note is heard clean, the finale with no lift at all); the parts pad (`client/ShowcaseRunTurntable`):
   the three pistons, five rotors, three connecting rods, the Piston Ring and the Creative Service Kit as the game's item
-  display entities, each twice an item frame's size above a casing plinth and turning a full turn in ten seconds (the
-  displays smooth their own turn between two angles set half a second apart, so the harness draws nothing); and, on bay 26, a
-  bare crank line turned by a motor with a pair of each crank throw. As its first shot begins the harness
+  display entities, each three times an item frame's size above a casing plinth, two blocks apart and all inside the walls,
+  turning a full turn in ten seconds (the displays smooth their own turn between two angles set half a second apart, so the
+  harness draws nothing); the rotors, whose item models lie flat, stand upright and spin about their own north-south axis,
+  face on to the camera; and, on bay 26, a bare crank line turned by a motor with a pair of each crank throw, and a tank of
+  each fuel, oil and coolant along the north wall, behind the camera in the throws' shot. As its first shot begins the harness
   warms the V8 and, by reflection, gives it the mod's own crank inertia back in place of the recorder's five times (see
   "A steady crank" below), or it would be too sluggish to be seen revving.
 - **The other pads** (bays 25 and 27 to 29; `client/ShowcaseRunWear` and `client/ShowcaseRunSounds`): a turbocharged
@@ -390,14 +401,13 @@ python tools/trailer/record.py --post-only  # cuts the last recordings again (ne
   and an open-air V8 with a bare exhaust on each bank and no flywheel, timed crossplane, for `breathing` and `voice_v8`.
 - **The 2.7 pads** (bays 18 and 21; `client/ShowcaseRunStopGo` and `client/ShowcaseRunNitrous`). Bay 18: a gasoline inline
   four with no flywheel, so its speed answers within a shot, with a Variable Governor on its far journal (low idle 120, high
-  idle 360 shaft RPM, 40 to 120 at the engine with the trailer's rpmScale of 3), a Compression Brake in its cam line and a Create speedometer where the flywheel would be, and east of it a twin-rotor rotary whose two exhausts each go out through an Exhaust
-  Brake. Their redstone is target blocks set to a strength, as in the GameTests: `governor_lever` turns the governor's signal
+  idle 360 shaft RPM, 40 to 120 at the engine with the trailer's rpmScale of 3), a Compression Brake in its cam line and a Create speedometer where the flywheel would be, and east of it, behind a wall across the pad, a twin-rotor rotary whose two exhausts each go out through an Exhaust
+  Brake (each engine's shots keep the camera in its own room, `ShowcaseRunStopGo.room`). Their redstone is target blocks set to a strength, as in the GameTests: `governor_lever` turns the governor's signal
   to full (the four takes some seconds to climb after it), `compression_brake` cuts the cam line's fuel and puts 15 on the brake, `exhaust_brake` shuts both valves
   and lets them go. Bay 21: a gasoline V8 at part throttle (an idle stop of 30%) whose shared intake breathes at its west end
   through a Nitrous Vaporiser, fed into its north face by a pump from a tank of liquid nitrous oxide as tall as the engine
   (the tank and pipe frost); a one-block refining column (a kindled Heat Exchanger, a Reboiler, two sections and a Condenser)
-  with a Compression Condenser turned by a motor. A tank of each fuel, oil and coolant stands along bay 18's north wall, behind
-  the camera in that pad's other shots and in no background. A lever
+  with a Compression Condenser turned by a motor. A lever
   on a casing on top of the vaporiser switches it on during `title_sequence` and off near the end of `nitrous_vapour`. The harness keeps
   the vaporiser, the nitrous tank and the column's nitre solution topped up and draws the liquid off the column's top, so it
   never stops full. Each engine gets the mod's own crank inertia back for its shots, so the changes of speed show. The

@@ -36,8 +36,8 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 /**
  * The 2.7 trailer's pad for 2.6's Stop and Go blocks (see {@link ShowcaseRun}): a gasoline inline four with no flywheel, with
  * a Variable Governor on its far journal, a Compression Brake in its cam line and a Create speedometer on the end of its
- * crank line; and east of it
- * a twin-rotor rotary whose two exhausts each go out through an Exhaust Brake. The speeds, the barks and the valve are the
+ * crank line; and east of it, behind a wall of its own, a twin-rotor rotary whose two exhausts each go out through an Exhaust
+ * Brake. The speeds, the barks and the valve are the
  * mod's own. What is staged: the redstone, which cues set (target blocks set to a strength, as the GameTests do), and the
  * mod's own crank inertia given back to each engine for its shot ({@link ShowcaseRunStaging#light}), as the recorder's heavy
  * crank would slow every change down.
@@ -87,8 +87,22 @@ final class ShowcaseRunStopGo {
 	static void build(ServerLevel level, ServerPlayer player) {
 		ShowcaseRun.attempt("the governed four", () -> four(level, player, pad(STOP_GO_BAY)));
 		ShowcaseRun.attempt("the braked rotary", () -> rotary(level, pad(STOP_GO_BAY).offset(ROTARY)));
-		// Along the north wall, behind the camera in all of this pad's shots
-		ShowcaseRun.attempt("the row of fluids", () -> ShowcaseRunNitrous.fluidRow(level, pad(STOP_GO_BAY)));
+		// A wall between the two, so the rotary does not stand behind the four in its shots, nor the four behind the rotary
+		ShowcaseRun.attempt("the wall between", () -> ShowcaseRunBuild.crossWall(level, pad(STOP_GO_BAY), (int) SPLIT_X));
+	}
+
+	/**
+	 * Where a shot's camera may stand: on this pad, the room of the engine it frames, west or east of the wall between them
+	 * ({@link #build}); anywhere else, {@code courtyard}.
+	 */
+	static ShowcaseRunCameraPath.Room room(String shot, int bay, ShowcaseRunCameraPath.Room courtyard) {
+		if (bay != STOP_GO_BAY)
+			return courtyard;
+		if (ROTARY_SHOTS.contains(shot))
+			return new ShowcaseRunCameraPath.Room(SPLIT_X + 1.6, courtyard.x1(), courtyard.z0(), courtyard.z1(), courtyard.y0(),
+				courtyard.y1());
+		return new ShowcaseRunCameraPath.Room(courtyard.x0(), SPLIT_X - 0.6, courtyard.z0(), courtyard.z1(), courtyard.y0(),
+			courtyard.y1());
 	}
 
 	private static void four(ServerLevel level, ServerPlayer player, BlockPos at) {

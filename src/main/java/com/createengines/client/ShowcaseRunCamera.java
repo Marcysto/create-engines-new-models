@@ -148,58 +148,64 @@ final class ShowcaseRunCamera {
 		}));
 	}
 
-	/** Where the camera is, as {x, eyeY, z, yaw, pitch}, {@code t} of the way (0 to 1) through the shot. */
+	/** Each shot's camera path, worked out the first time the shot is filmed. */
+	static final java.util.Map<String, ShowcaseRunCameraPath> PATHS = new java.util.HashMap<>();
+
+	/**
+	 * How far a camera drifts, in degrees, in a shot that does not hold still: enough that the frame is not locked off, too
+	 * little to read as a shake.
+	 */
+	static final double DRIFT = 0.35;
+
+	/** Where the camera is, as {x, eyeY, z, yaw, pitch, fov}, {@code t} of the way (0 to 1) through the shot. */
 	static double[] pose(Shot shot, double t) {
 		Scene scene = SCENES.stream()
 			.filter(s -> s.name().equals(shot.scene()))
 			.findFirst()
 			.orElseThrow();
 		BlockPos pad = pad(scene.bay());
-		// Half linear and half eased: the shot starts and ends gently without crawling in the middle
-		double e = 0.5 * t + 0.5 * t * t * (3 - 2 * t);
-		double yaw = shot.yaw0() + (shot.yaw1() - shot.yaw0()) * e;
-		double pitch = shot.pitch0() + (shot.pitch1() - shot.pitch0()) * e;
-		double fill = shot.fill0() + (shot.fill1() - shot.fill0()) * e;
-		ShowcaseRunFraming.Box subject = shot.subject();
-		ShowcaseRunShots.Move move = ShowcaseRunShots.MOVES.get(shot.name());
-		if (move != null)
-			subject = ShowcaseRunFraming.between(subject, move.to(), move.along(t));
-		Double reach = ShowcaseRunShots.REACH.get(shot.name());
-		ShowcaseRunFraming.Placing placing = reach == null ? ShowcaseRunFraming.place(subject, yaw, pitch, fill)
-			: ShowcaseRunFraming.atDistance(subject, yaw, pitch, reach);
-		double tx = pad.getX() + placing.aimX() + shot.travelX() * (e - 0.5);
-		double ty = pad.getY() + placing.aimY();
-		double tz = pad.getZ() + placing.aimZ();
-		double x = pad.getX() + placing.eyeX() + shot.travelX() * (e - 0.5);
-		double y = Math.max(pad.getY() + placing.eyeY(), pad.getY() + 1.8);
-		double z = pad.getZ() + placing.eyeZ();
+		ShowcaseRunCameraPath path = PATHS.computeIfAbsent(shot.name(), name -> path(shot, scene));
+		ShowcaseRunCameraPath.Pose at = path.at(t);
+		double x = pad.getX() + at.x();
+		double y = pad.getY() + at.y();
+		double z = pad.getZ() + at.z();
 		if (scene.bay() == AERO_BAY) {
 			// Open ground, no walls to stay inside: the camera follows the craft by however far it has moved since it left its pad
 			double[] moved = followedMove();
-			tx += moved[0];
-			ty += moved[1];
-			tz += moved[2];
 			x += moved[0];
 			y = Math.max(y + moved[1], pad.getY() + 1.8);
 			z += moved[2];
-		} else if (scene.bay() != ShowcaseRunSounds.V8_BAY) {
-			// Stay inside the courtyard: a wall is a block thick and the camera must not come out of it or look through it
-			double inX = Math.max(pad.getX() + PAD_X0 + 1.6, Math.min(pad.getX() + PAD_X1 - 0.6, x));
-			double inZ = Math.max(pad.getZ() + PAD_Z0 + 1.6, Math.min(pad.getZ() + PAD_Z1 - 0.6, z));
-			double inY = Math.min(y, pad.getY() + WALL - 1.5);
-			// A camera held in by a wall stands nearer than the framing asked, so say so: the shot's angle wants changing
-			if (Math.abs(inX - x) + Math.abs(inY - y) + Math.abs(inZ - z) > 0.75 && CLAMPED.add(shot.name()))
-				CreateEngines.LOGGER.warn("Showcase trailer shot {}: held inside the walls, {} blocks from its framing", shot.name(),
-					String.format(Locale.ROOT, "%.1f", Math.abs(inX - x) + Math.abs(inY - y) + Math.abs(inZ - z)));
-			x = inX;
-			y = inY;
-			z = inZ;
 		}
-		// Look at the aim from where the camera ended up, so the clamps do not turn it away
-		double lookPitch = Math.toDegrees(Math.atan2(y - ty, Math.hypot(x - tx, z - tz)));
-		double lookYaw = Math.hypot(x - tx, z - tz) < 0.01 ? yaw : Math.toDegrees(Math.atan2(x - tx, tz - z));
-		return new double[] { x, y, z, lookYaw, lookPitch };
+		// A camera held in by a wall stands nearer than the framing asked, so say so: the shot's angle wants changing
+		if (at.held() > 0.75 && CLAMPED.add(shot.name()))
+			CreateEngines.LOGGER.warn("Showcase trailer shot {}: held inside the walls, {} blocks from its framing", shot.name(),
+				String.format(Locale.ROOT, "%.1f", at.held()));
+		return new double[] { x, y, z, at.yaw(), at.pitch(), at.fov() };
 	}
+
+	/** A shot's path: its framing, its lens and the room its camera may stand in. */
+	static ShowcaseRunCameraPath path(Shot shot, Scene scene) {
+		ShowcaseRunShots.Move move = ShowcaseRunShots.MOVES.get(shot.name());
+		ShowcaseRunShots.Lens lens = ShowcaseRunShots.LENSES.getOrDefault(shot.name(), ShowcaseRunShots.Lens.USUAL);
+		Double reach = ShowcaseRunShots.REACH.get(shot.name());
+		boolean still = shot.yaw0() == shot.yaw1() && shot.pitch0() == shot.pitch1() && shot.fill0() == shot.fill1()
+			&& shot.travelX() == 0 && move == null;
+		double drift = still || reach != null || FIRST_PERSON.containsKey(shot.name()) ? 0 : DRIFT;
+		ShowcaseRunCameraPath.Room room;
+		if (scene.bay() == AERO_BAY || scene.bay() == ShowcaseRunSounds.V8_BAY)
+			room = ShowcaseRunCameraPath.Room.open(FLOOR_CLEARANCE);
+		else
+			// Inside the courtyard: a wall is a block thick and the camera must not come out of it or look through it
+			room = ShowcaseRunStopGo.room(shot.name(), scene.bay(), new ShowcaseRunCameraPath.Room(PAD_X0 + 1.6, PAD_X1 - 0.6,
+				PAD_Z0 + 1.6, PAD_Z1 - 0.6, FLOOR_CLEARANCE, WALL - 1.5));
+		return new ShowcaseRunCameraPath(new ShowcaseRunCameraPath.Spec(shot.subject(), move == null ? null : move.to(),
+			move == null ? 1 : move.over(), shot.yaw0(), shot.yaw1(), shot.pitch0(), shot.pitch1(), shot.fill0(), shot.fill1(),
+			lens.fov0(), lens.fov1(), shot.travelX(), reach == null ? 0 : reach, shot.seconds(), room, drift), shot.name()
+				.hashCode());
+	}
+
+	/** How low the camera's eye may go, in blocks above the floor: low enough for a shot from the ground, clear of the tiles. */
+	static final double FLOOR_CLEARANCE = 0.9;
 
 	/** The shots already reported as held in by a wall, so each is said once. */
 	static final java.util.Set<String> CLAMPED = new java.util.HashSet<>();

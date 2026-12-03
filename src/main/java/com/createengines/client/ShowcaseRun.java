@@ -134,13 +134,7 @@ public final class ShowcaseRun {
 		if (TRAILER && aero())
 			ShowcaseRunAero.listen();
 		if (TRAILER)
-		{
-			NeoForge.EVENT_BUS.addListener(ShowcaseRunHooks::onRenderFrame);
-			NeoForge.EVENT_BUS.addListener(ShowcaseRunHooks::onPlaySound);
-			com.createengines.content.EngineNoteSound.hearOnly(ShowcaseRunCamera::engineInShot);
-			NeoForge.EVENT_BUS.addListener(ShowcaseRunHooks::onRenderGuiLayer);
-			NeoForge.EVENT_BUS.addListener(ShowcaseRunHooks::onFov);
-		}
+			ShowcaseRunHooks.listen();
 		schedule();
 	}
 
