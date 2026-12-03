@@ -318,6 +318,12 @@ public final class EngineNoteSound extends AbstractTickableSoundInstance {
 			.getSoundManager(), note);
 	}
 
+	/** The note playing for the engine whose primary crankshaft is at {@code at}, or null: for the client audit, to tell one
+	 * that played on from one started in its place. */
+	public static @Nullable Object voiceFor(BlockPos at) {
+		return isPlayingFor(at) ? PLAYING.get(at) : null;
+	}
+
 	/**
 	 * Whether the engine whose primary crankshaft is at {@code at} is heard through the notes: its own, or the shared voice it
 	 * is mixed into or makes fuller. Its recorded bangs then give way, as the note has them. False with the
@@ -631,7 +637,7 @@ public final class EngineNoteSound extends AbstractTickableSoundInstance {
 	}
 
 	/** The synthesizer as the sound engine reads it: mono, 16 bit, a chunk ({@link EngineNotePcm#CHUNK}) at a time. */
-	static final class Stream implements AudioStream {
+	public static final class Stream implements AudioStream {
 
 		private static final AudioFormat FORMAT = new AudioFormat(EngineNoteSynth.SAMPLE_RATE, 16, 1, true, false);
 

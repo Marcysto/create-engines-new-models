@@ -1466,6 +1466,13 @@ streamed sound clicks when the filter goes on mid-sound is still to be listened 
   `Channel::stop` on the sound thread for every playing sound, then deletes the same sources itself without waiting, so a queued stop can reach a deleted
   source (`OpenAlUtil: Stop: Invalid name parameter`). The mixin empties `instanceToChannel` as `stopAll` begins, so nothing is queued;
   `channelAccess.clear()` still stops and deletes every source. It fails soft (`defaultRequire` 0), and the client audit's thread churn fails if it did not run.
+- **Starved engine voices** (`client.mixin.StarvedStreamMixin`, 2026-12-03, for 2.8.0, not part of the headphones). The sound engine keeps a stream four
+  reads ahead (a fifth of a second for an engine note) and tops it up once a client tick, so a longer hitch plays the queue out and OpenAL stops the
+  source; `ChannelAccess.scheduleTick` then lets go of any stopped source as a finished sound. Every engine note and the shared voice ended together on
+  such a hitch, and a hitch every second or so (a busy machine) kept them silent most of the time. The mixin, at the end of `Channel.updateStream`,
+  plays on a source of `EngineNoteSound.Stream` that is stopped with audio queued and was not stopped by `Channel.stop` (`StarvedStreams.resume`, tested in
+  `StarvedStreamsTest`). Vanilla and other mods' streams, which end by running out, are left alone. It fails soft (`defaultRequire` 0), and the client
+  audit's thread churn stalls the client half a second and fails if the heard engine's note was not played on.
 - **Not done, on purpose.** No config option (the numbers are constants until someone has heard them); no advancement (the tab is crowded); no
   cosmetic variants; the tooltip's filter line is only known after the first muffled sound has played.
 - **Tests.** `MuffleTest` (7); GameTests `HeadphonesGameTests` (5: worn only on the head, equippable in the head slot, in `curios:head`, craftable, and
