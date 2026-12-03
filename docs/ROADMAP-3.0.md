@@ -2789,6 +2789,25 @@ flywheels there add their mass and alternators touching any of it join the engin
 builds that already have such gearing, so it is a 2.8.0 exception (approved by the author in the request), to be listed in
 the 2.8.0 release record. GameTests in `DrivelineGameTests`. Not yet seen in a real world.
 
+### Stacked turbos: the wastegate reads the charge, and a ceiling (author, 2026-12-03; built)
+
+Turbos stacked in series compounded without limit: each wastegate read only its own wheel, so eight in a column gave over
+2000 atm, the pressure alone turned the crank, and a driven dynamometer rated a twelve-cylinder diesel at 89 million SU; in
+game a one-cylinder engine with eight, held on its starter, lent 580,000 SU (58 times one turbo). The author approved two
+fixes, both built: each wastegate reads the charge from every turbo on its cylinders, so a stack holds the highest limit set
+on it, and turbos in series never give more than `Turbocharger.MAX_STACK_BOOST` (2.5 bar) together. A lone turbo is
+unchanged. It moves existing stacked builds, so it is a 2.8.0 exception (approved by the author), to be listed in the 2.8.0
+release record: 66 three-turbo entries of `compat/behaviour.txt` (peak torque 24% lower to 31% higher, median 2% lower) and 7
+seeded trajectories. `ProgressionBalanceTest` builds its heavy boost as two turbos at 1.5 bar, and its stacked-economy bound
+moved from 0.75 to 0.76 (author). Tests: `TurboStackTest`, `TurboStackGameTests`. Not seen in a real world by hand.
+
+- **Dropped: a held engine lends no more than it makes.** A third fix, capping what an engine lends while a starter or drive
+  holds its crank at what it really makes (its rating is measured with the crank driven), was tried three ways (carry
+  only while cranked, a cap at three times its live torque, and at three times its recent peak). Each changed ordinary
+  engines left on their starters (the gasket GameTests, the publish budget), and with the two fixes in no build was found
+  whose rating runs far past what it makes, so nothing could show it helping. The author dropped it on 2026-12-03. An idea
+  only, for a day a build shows the gap again.
+
 ### The Maker's Plate, deeper and dyeable (author, 2026-12-02; dye, glow ink and torque built 2026-12-03)
 
 **Built (2026-12-03):** face and rim dye, water wash, glow ink and the torque line, in `PlateFinish` and the renderer, tested in

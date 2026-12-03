@@ -261,6 +261,15 @@ that changes how an existing engine behaves says so in its changelog. More on
 
 ## Changelog for 2.8.0
 
+- Change (existing builds can be affected, approved by the author), **a turbo's wastegate reads the charge, and stacked turbos
+  have a ceiling**: each turbocharger's wastegate now holds the boost the cylinders get from every turbo on them, as a real one
+  reads the manifold, not its own wheel's boost, so turbos stacked in series hold the highest limit set on any of them, and
+  together they never give the cylinders more than 2.5 bar, what one turbo reaches at most. Before, every stage's ratio
+  multiplied: two turbos at 0.6 bar gave 1.56 bar, four reached 49 bar on one cylinder, and eight 193 bar, which drove the
+  pistons on the pressure alone and rated a twelve-cylinder diesel at about 89 million SU. A single turbo, a bank side by side
+  and a turbo with a supercharger run as before. Stacked builds now give about one turbo's boost at the strongest limit set,
+  sooner: three-stage builds' peak torque moved between 24 percent lower and 31 percent higher (median 2 percent lower; crude
+  stacks that choked on their own back-pressure gain). For more boost than 0.6 bar, raise the limit on the turbo.
 - Change (existing builds can be affected, approved by the author), **plain shafts and cogwheels geared to the crank one to
   one are part of the engine**: a Create Flywheel, Cast Flywheel, Dual-Mass Flywheel or a pack's own flywheel on a Create
   shaft or cogwheel (bare or encased) that turns at exactly the crank's speed, either way, now adds its mass, and an alternator

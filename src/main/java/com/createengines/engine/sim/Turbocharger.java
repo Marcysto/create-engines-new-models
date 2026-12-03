@@ -18,9 +18,13 @@ import java.util.Map;
  * <p>
  * Turbos in series on the same intake run compound: the air passes through each compressor in turn, so their pressure
  * ratios multiply and their temperature rises multiply, and every turbine in series on an exhaust run adds its own
- * back-pressure; what that buys is a higher boost than one turbo can make, at the price of back-pressure and lag. Turbos
- * side by side (the air can go round either) share the flow instead: the cylinder gets their average pressure, each
- * turbine splits the exhaust heat, and each wheel is a smaller one, so the pair makes about one turbo's boost sooner.
+ * back-pressure. Turbos side by side (the air can go round either) share the flow instead: the cylinder gets their
+ * average pressure, each turbine splits the exhaust heat, and each wheel is a smaller one, so the pair makes about one
+ * turbo's boost sooner.
+ * <p>
+ * The wastegate reads the charge the cylinders get, as a real one reads the manifold, not its own wheel's boost: so a stack
+ * of turbos holds the highest limit set on any of them, and what the extra stages buy is boost sooner. However many are
+ * stacked, together they never give the cylinders more than {@link #MAX_STACK_BOOST}, what one turbo can reach at the most.
  * <p>
  * A variable-geometry turbo has a ring of vanes in front of its turbine. They close when the exhaust is thin, which
  * speeds the gas up onto the wheel so it spools sooner and catches more of the heat (at the price of a more restrictive
@@ -47,6 +51,11 @@ public final class Turbocharger {
 	private static final double WASTEGATE_BAND = 0.1;
 	/** How far above its limit the boost may climb before the wheel is held, atmospheres: only a runaway gets this far. */
 	private static final double RUNAWAY_MARGIN = 1;
+	/**
+	 * The most gauge boost turbos stacked in series give a cylinder together, atmospheres: what one turbo reaches at the most,
+	 * a runaway at the strongest limit. Without it each stage's ratio multiplied, and eight made thousands of atmospheres.
+	 */
+	public static final double MAX_STACK_BOOST = MAX_LIMIT + RUNAWAY_MARGIN;
 	/** Share of the isentropic temperature rise that the compressor actually puts into the air. */
 	private static final double COMPRESSOR_EFFICIENCY = 0.7;
 	private static final double HEAT_EXPONENT = 0.3 / 1.3;
@@ -105,6 +114,12 @@ public final class Turbocharger {
 	 * wheel's mass falls faster than its capacity), so the bank reaches the same boost as one turbo but spools sooner.
 	 */
 	public double flow = 1;
+
+	/**
+	 * What the other turbos on the same cylinders do to the charge, as a ratio, set by the engine before each tick: the
+	 * wastegate reads this turbo's own boost times it. 1 for a turbo with no others on its cylinders.
+	 */
+	double alongside = 1;
 
 	/** Package-visible so the ceiling on it can be tested at an exact value. */
 	double energy;
@@ -169,6 +184,15 @@ public final class Turbocharger {
 		return FULL_BOOST * spool * spool * output;
 	}
 
+	/**
+	 * The gauge boost the wastegate reads: the charge the cylinders get from this turbo and every other on them, which is this
+	 * turbo's own boost when it is the only one.
+	 */
+	public double chargeBoost() {
+		// Exactly its own boost when alone, not a rounding off it: a lone turbo's gate is what it always was
+		return alongside == 1 ? boost() : (1 + boost()) * alongside - 1;
+	}
+
 	/** Share of the exhaust the wastegate is sending round the turbine, 0 (shut) to 1 (open). */
 	public double wastegate() {
 		return bypass;
@@ -229,7 +253,7 @@ public final class Turbocharger {
 				power += ANTI_LAG_HEAT * antiLag * burned / wanted;
 			}
 		}
-		bypass = dump ? 1 : Math.max(0, Math.min(1, (boost() - limit) / WASTEGATE_BAND));
+		bypass = dump ? 1 : Math.max(0, Math.min(1, (chargeBoost() - limit) / WASTEGATE_BAND));
 		double spool = spool();
 		double drain = flow * (COMPRESSOR_POWER * spool * spool * spool + BEARING_DRAG * spool);
 		energy = Math.max(0, energy + (power * (1 - bypass) - drain) * dt);

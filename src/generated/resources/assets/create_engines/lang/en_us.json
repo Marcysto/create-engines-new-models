@@ -1108,7 +1108,7 @@
   "create_engines.ponder.supercharger.text_5": "A Variable-Drive Supercharger, made from a Supercharger and a Precision Mechanism, overspeeds its rotors while the shaft is slow, so it boosts sooner, takes less power to turn and leaves the air cooler.",
   "create_engines.ponder.supercharger.text_6": "Squeezing air heats it, whichever compressor does it. An Intercooler in the run, after the compressors, takes 60 percent of that heat back out.",
   "create_engines.ponder.supercharger.text_7": "Cooler air is denser, so the same boost packs in more of it, and a charge that starts cooler is further from lighting before the spark. The core costs about 4 percent of the boost in pressure.",
-  "create_engines.ponder.supercharger.text_8": "Stages in series compound. When all the air has to pass through two compressors in turn, their pressures multiply, and each turbine in the exhaust adds its back-pressure.",
+  "create_engines.ponder.supercharger.text_8": "Stages in series compound: the air passes through each compressor in turn, so their pressures multiply, and each turbine adds its back-pressure. A turbo's wastegate reads that charge, so stacked turbos hold the highest limit set on any of them.",
   "create_engines.ponder.supercharger.text_9": "Stages side by side, with a branch the air can take round either, share the flow: the cylinders get their average pressure, and the smaller wheels spool sooner.",
   "create_engines.ponder.throttle.header": "Throttling an Engine",
   "create_engines.ponder.throttle.text_1": "A Throttle Body is a length of intake pipe with a valve in it. Close it and every cylinder behind it draws less air.",

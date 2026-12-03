@@ -350,14 +350,14 @@ public final class InductionScenes {
 		scene.idle(130);
 
 		scene.overlay()
-			.showText(90)
+			.showText(130)
 			.attachKeyFrame()
 			.colored(PonderPalette.BLUE)
-			.text("Stages in series compound. When all the air has to pass through two compressors in turn, their pressures multiply, and each turbine in the exhaust adds its back-pressure.")
+			.text("Stages in series compound: the air passes through each compressor in turn, so their pressures multiply, and each turbine adds its back-pressure. A turbo's wastegate reads that charge, so stacked turbos hold the highest limit set on any of them.")
 			.pointAt(util.vector()
 				.topOf(blowerPos))
 			.placeNearTarget();
-		scene.idle(100);
+		scene.idle(140);
 
 		scene.overlay()
 			.showText(130)

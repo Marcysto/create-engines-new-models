@@ -1,9 +1,11 @@
 package com.createengines.engine.sim;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.IdentityHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 
 /**
  * The forced induction of one engine: its turbochargers, superchargers and intercoolers, and how together they set the
@@ -23,8 +25,16 @@ final class Induction {
 	 */
 	final List<Breather> attached = new ArrayList<>();
 	/** Kept and emptied each tick rather than made new: this runs for every engine every tick. */
-	private final Parallel intake = new Parallel();
-	private final Parallel exhaust = new Parallel();
+	private final Parallel intake = new Parallel(false);
+	private final Parallel exhaust = new Parallel(false);
+	/** Turbos in series on a cylinder that shares them with another, multiplied together so the whole stack can be held under its ceiling. */
+	private final Parallel stacked = new Parallel(true);
+	/**
+	 * For each turbo, the other turbos that compress air for any of the same cylinders: what its wastegate reads besides its
+	 * own wheel. Worked out again whenever the list of turbos changes size, which is when an engine is built.
+	 */
+	private Turbocharger[][] peers = new Turbocharger[0][];
+	private int peersFound = -1;
 	/** Ambient air density, 1 at sea level: what every cylinder's intake pressure starts from. */
 	double density = 1;
 	/** The temperature of the air at the intakes as a share of ambient, 1 in temperate air (see {@link BiomeAir}). */
@@ -40,10 +50,13 @@ final class Induction {
 	 * @param cool     the engine's {@link Thermal#chargeFactor()}: a cool engine draws a denser charge
 	 */
 	void tick(double crankRpm, List<CylinderModel> cylinders, double cool) {
-		for (int turboI = 0, turboN = turbos.size(); turboI < turboN; turboI++) {
-			Turbocharger turbo = turbos.get(turboI);
-			turbo.tick(EngineSimulation.TICK);
-		}
+		int turboN = turbos.size();
+		findPeers();
+		// Every wastegate reads the charge as the tick starts, before any wheel has moved, so the order they tick in does not matter
+		for (int turboI = 0; turboI < turboN; turboI++)
+			turbos.get(turboI).alongside = alongside(turboI);
+		for (int turboI = 0; turboI < turboN; turboI++)
+			turbos.get(turboI).tick(EngineSimulation.TICK);
 		for (int blowerI = 0, blowerN = superchargers.size(); blowerI < blowerN; blowerI++) {
 			Supercharger blower = superchargers.get(blowerI);
 			if (blower.followsCrank())
@@ -53,6 +66,63 @@ final class Induction {
 		for (int nitrousI = 0, nitrousN = nitrous.size(); nitrousI < nitrousN; nitrousI++)
 			nitrous.get(nitrousI).tick(EngineSimulation.TICK);
 		apply(cylinders, cool);
+	}
+
+	/**
+	 * What the other turbos on a turbo's cylinders do to the charge, as a ratio: those in series multiply it, and those side by
+	 * side with it share the flow, so the cylinder gets their average with this one's. 1 for a turbo with none: its wastegate
+	 * then reads its own boost, as it always has.
+	 */
+	private double alongside(int index) {
+		Turbocharger turbo = turbos.get(index);
+		Turbocharger[] others = peers[index];
+		if (others.length == 0)
+			return 1;
+		double own = 1 + turbo.boost();
+		double series = 1;
+		double shared = turbo.parallelCompressor ? own : 0;
+		int sharing = turbo.parallelCompressor ? 1 : 0;
+		for (Turbocharger other : others) {
+			double ratio = 1 + other.boost();
+			if (other.parallelCompressor) {
+				shared += ratio;
+				sharing++;
+			} else
+				series *= ratio;
+		}
+		double charge = (turbo.parallelCompressor ? 1 : own) * series * (sharing > 0 ? shared / sharing : 1);
+		return charge / own;
+	}
+
+	/** Finds each turbo's {@link #peers}, if the list of turbos has changed size since they were last found. */
+	private void findPeers() {
+		int count = turbos.size();
+		if (count == peersFound)
+			return;
+		peersFound = count;
+		List<Set<Breather>> fed = new ArrayList<>(count);
+		for (Turbocharger turbo : turbos) {
+			Set<Breather> cylinders = Collections.newSetFromMap(new IdentityHashMap<>());
+			cylinders.addAll(turbo.compressor());
+			fed.add(cylinders);
+		}
+		peers = new Turbocharger[count][];
+		for (int i = 0; i < count; i++) {
+			List<Turbocharger> found = new ArrayList<>();
+			for (int j = 0; j < count; j++)
+				if (i != j && !Collections.disjoint(fed.get(i), turbos.get(j)
+					.compressor()))
+					found.add(turbos.get(j));
+			peers[i] = found.toArray(new Turbocharger[0]);
+		}
+	}
+
+	/** Whether another turbo in series compresses air for some of the same cylinders as turbo {@code index}. */
+	private boolean stackedInSeries(int index) {
+		for (Turbocharger other : peers[index])
+			if (!other.parallelCompressor)
+				return true;
+		return false;
 	}
 
 	/**
@@ -101,6 +171,7 @@ final class Induction {
 		// air, so the cylinder gets their average, whatever the number of them
 		intake.clear();
 		exhaust.clear();
+		stacked.clear();
 		// The server can scale boost, or switch forced induction off, in which case the turbines add no back-pressure either
 		double strength = Tuning.forcedInduction ? Tuning.boostStrength : 0;
 		double turbine = Tuning.forcedInduction ? 1 : 0;
@@ -108,10 +179,13 @@ final class Induction {
 			Turbocharger turbo = turbos.get(turboI);
 			double pressure = 1 + turbo.boost() * strength;
 			double temperature = Tuning.blend(turbo.chargeTemperature(), strength);
+			boolean inStack = !turbo.parallelCompressor && stackedInSeries(turboI);
 			for (int cylinderI = 0, cylinderN = turbo.compressor().size(); cylinderI < cylinderN; cylinderI++) {
 				Breather cylinder = turbo.compressor().get(cylinderI);
 				if (turbo.parallelCompressor)
 					intake.add(cylinder, pressure, temperature);
+				else if (inStack)
+					stacked.add(cylinder, pressure, temperature);
 				else {
 					cylinder.setIntakePressure(cylinder.intakePressure() * pressure);
 					cylinder.setIntakeTemperature(cylinder.intakeTemperature() * temperature);
@@ -126,6 +200,12 @@ final class Induction {
 					cylinder.setExhaustPressure(cylinder.exhaustPressure() + back);
 			}
 		}
+		// However many turbos are stacked in series, together they never make more than one can at the most
+		double ceiling = 1 + Turbocharger.MAX_STACK_BOOST * strength;
+		stacked.forEach((cylinder, pressure, temperature) -> {
+			cylinder.setIntakePressure(cylinder.intakePressure() * Math.min(pressure, ceiling));
+			cylinder.setIntakeTemperature(cylinder.intakeTemperature() * temperature);
+		});
 		for (int blowerI = 0, blowerN = superchargers.size(); blowerI < blowerN; blowerI++) {
 			Supercharger blower = superchargers.get(blowerI);
 			double pressure = 1 + blower.boost() * strength;
@@ -199,7 +279,7 @@ final class Induction {
 	}
 
 	/**
-	 * Running averages of what several parallel stages make for each cylinder they serve. The slots are kept from tick to
+	 * Running averages (or, made with {@code product}, running products) of what several stages make for each cylinder they serve. The slots are kept from tick to
 	 * tick and only their sums are zeroed: an engine with stages side by side builds this every tick, and a map and an
 	 * array per cylinder made new each time was over a kilobyte of garbage per engine per tick.
 	 */
@@ -208,6 +288,12 @@ final class Induction {
 		private Map<Breather, Slot> slots;
 		/** The slots added to since the last {@link #clear}, in the order they were first added to. */
 		private final List<Slot> active = new ArrayList<>();
+		/** Multiplies what is added rather than averaging it. */
+		private final boolean product;
+
+		Parallel(boolean product) {
+			this.product = product;
+		}
 
 		void clear() {
 			for (int i = 0, n = active.size(); i < n; i++)
@@ -224,19 +310,25 @@ final class Induction {
 				slots.put(cylinder, slot);
 			}
 			if (slot.count == 0) {
-				slot.first = 0;
-				slot.second = 0;
+				slot.first = product ? 1 : 0;
+				slot.second = product ? 1 : 0;
 				active.add(slot);
 			}
-			slot.first += first;
-			slot.second += second;
+			if (product) {
+				slot.first *= first;
+				slot.second *= second;
+			} else {
+				slot.first += first;
+				slot.second += second;
+			}
 			slot.count++;
 		}
 
 		void forEach(Average average) {
 			for (int i = 0, n = active.size(); i < n; i++) {
 				Slot slot = active.get(i);
-				average.accept(slot.cylinder, slot.first / slot.count, slot.second / slot.count);
+				int divisor = product ? 1 : slot.count;
+				average.accept(slot.cylinder, slot.first / divisor, slot.second / divisor);
 			}
 		}
 
