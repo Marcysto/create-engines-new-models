@@ -2850,7 +2850,7 @@ shown only in goggles and on the blueprint frame. Dyeing is a new, optional beha
   changes, and a Ponder line, a goggle line, a trailer entry and a changelog line. The class thresholds are written in
   one table that the docs read, so they cannot drift.
 
-Ideas discussed on 2026-12-02 and not placed: headers (tuned primary lengths); catalytic converters and DPFs as Pollution
+Ideas discussed on 2026-12-02 and not placed: catalytic converters and DPFs as Pollution
 of the Realms blocks like the Air Filter, which the author wants but not for 2.7; a cold-air intake for naturally
 aspirated engines; exhaust gas recirculation; and an intake-side counterpart, which the author found too basic as a
 bigger-pipe upgrade (tuned runner length, plenum size, individual throttle bodies and a variable-length intake were the
