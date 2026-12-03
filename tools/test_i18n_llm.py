@@ -125,20 +125,22 @@ class Llm(unittest.TestCase):
 
         def opener(request, timeout):
             calls.append(1)
-            if len(calls) < 4:
+            if len(calls) < 3:
                 raise urllib.error.HTTPError(request.full_url, 503, 'busy', {}, io.BytesIO(said))
             return io.BytesIO(json.dumps({'choices': [{'message': {'content': '["x"]'}}]}).encode())
         self.assertEqual(LlmTranslator(model='m', opener=opener, pause=waits.append).translate(['a'], RU, NONE), ['x'])
-        self.assertEqual(waits, [15, 30, 45])
+        self.assertEqual(waits, [60, 120])
 
-    def test_a_model_overloaded_for_long_stops_the_run_and_keeps_the_work(self):
-        waits = []
+    def test_a_model_overloaded_for_long_stops_after_three_requests_not_the_days_allowance(self):
+        calls, waits = [], []
 
         def opener(request, timeout):
+            calls.append(1)
             raise urllib.error.HTTPError(request.full_url, 503, 'busy', {}, io.BytesIO(b'{"error": {"message": "high demand"}}'))
         with self.assertRaisesRegex(TranslatorError, r'still overloaded \(HTTP 503.*high demand'):
             LlmTranslator(model='m', opener=opener, pause=waits.append).translate(['a'], RU, NONE)
-        self.assertEqual(waits, [15, 30, 45, 60, 75, 90])
+        self.assertEqual(waits, [60, 120])
+        self.assertEqual(len(calls), 3)
 
     def test_a_refused_request_says_why_the_server_refused_it(self):
         def opener(request, timeout):

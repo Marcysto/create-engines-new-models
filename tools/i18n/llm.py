@@ -133,13 +133,15 @@ class LlmTranslator(Translator):
                     raise TranslatorError('the model server says the free allowance is used up (HTTP 429, still after %d waits); '
                                           'run again later, finished lines are kept' % RATE_WAITS)
                 if e.code == 503:
-                    # an overloaded hosted model ("high demand") clears in minutes, not seconds: wait as for a per-minute limit
-                    if busy < RATE_WAITS:
+                    # an overloaded hosted model ("high demand") clears in minutes, not seconds; but on Gemini's free tier each
+                    # refused request still counts against the day's 20, so wait twice, long, then stop rather than spend the day
+                    if busy < OVERLOAD_WAITS:
                         busy += 1
-                        self.pause(_retry_after(e) or 15 * busy)
+                        self.pause(_retry_after(e) or 60 * busy)
                         continue
-                    raise TranslatorError('the model server is still overloaded (HTTP 503, after %d waits)%s; '
-                                          'run again later, finished lines are kept' % (RATE_WAITS, _reason(e)))
+                    raise TranslatorError('the model server is still overloaded (HTTP 503, after %d waits)%s; each refused request '
+                                          'counts against a free tier\'s daily allowance, so run again later, finished lines are kept'
+                                          % (OVERLOAD_WAITS, _reason(e)))
                 if e.code >= 500 and attempt - busy < 2:
                     self.pause(2 ** attempt * 2)
                     continue
@@ -152,6 +154,7 @@ class LlmTranslator(Translator):
         raise TranslatorError('the model server did not answer')
 
 
+OVERLOAD_WAITS = 2  # waits of 60 and 120 seconds for an overloaded model (HTTP 503)
 RATE_WAITS = 6     # waits of 15, 30 ... 90 seconds: about five minutes in all, past any per-minute limit
 
 

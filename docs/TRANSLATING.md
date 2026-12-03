@@ -130,7 +130,9 @@ small model's prompt stays short. A model that thinks before answering is slow (
 trial), so prefer one that answers directly.
 
 A hosted free tier works the same way. A busy answer (HTTP 429) is waited out, as the server asks or for 15, 30 ... 90
-seconds, which outlasts a per-minute limit, and so is an overloaded model (HTTP 503, Gemini's "high demand"); one still there after that is the day's allowance, and the run stops and keeps
+seconds, which outlasts a per-minute limit. An overloaded model (HTTP 503, Gemini's "high demand") is waited out only twice, 60
+and 120 seconds, because each refused request still counts against the free tier's daily 20 (measured December 2026: a
+morning of 503s used up the day with nothing translated); one still there after that is the day's allowance, and the run stops and keeps
 what was finished. `CE_LLM_BATCH` sends more lines per request (a big model keeps count of 400), so a language costs fewer of
 the day's requests (and the lines a batch gets refused for are sent back together, one request for all of them), and `CE_LLM_REASONING` sets how much a model that thinks may think (Gemini models get `minimal`, the
 least they allow; a model that refuses that level is asked again without one). For Google's free Gemini tier, with a key from AI Studio (no card; free-tier content may be used to
