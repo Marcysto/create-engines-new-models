@@ -2901,8 +2901,8 @@ does not show the way: it is a split shaft that changes a ratio within one netwo
 - **Each side its own network**, the differential a source on each. One block entity belongs to one network, so this needs
   a block per side (a small multiblock) or a side block linked to the body.
 - **Summing reads the engines, not the networks.** For the summing form the inputs can be our own engines' crankshafts,
-  read directly through the driveline, so only the output is a Create network and the differential is its source. This is
-  the simplest form and probably the first to build.
+  read directly through the driveline, so only the output is a Create network and the differential is its source. It is
+  the simpler form, but splitting comes first (below).
 - **Equal torque has to be defined in our simulation.** Create counts stress as impact times speed, so a side's "torque" is
   its stress impact per RPM. The split is computed in `engine/sim` and unit-tested there, not in the block entity.
 
@@ -2914,8 +2914,10 @@ does not show the way: it is a split shaft that changes a ratio within one netwo
   dead, and the stress charged is capped at the capacity to spare.
 - **Stress disabled** in Create's config: the split still has to give sensible speeds with no loads to read.
 
-**Open for the author:** whether summing or splitting comes first (summing is the new capability; splitting is the
-famous behaviour), the tiers and recipes, whether limited-slip bias is a value box or fixed per tier, and whether the
+**Decided (author, 2026-12-03): splitting comes first**, one engine into two loads with the open, limited-slip and locked
+tiers; summing follows. So the "each side its own network" question above is the one to settle first.
+
+**Open for the author:** the tiers and recipes, whether limited-slip bias is a value box or fixed per tier, and whether the
 comparator reads the difference or the lock. **When built:** unit tests of the split in `engine/sim`, GameTests for summing
 two engines, a side losing its load, locking and save and reload, a pitest pass on the new sim code, a Ponder scene, goggle
 lines, a hitbox fit for the model, a trailer entry and a changelog line.
