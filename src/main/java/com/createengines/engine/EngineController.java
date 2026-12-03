@@ -593,7 +593,8 @@ public final class EngineController {
 				alternator.setBatteryCranked(batteryCranked);
 
 		boolean sent = shaft.publish(ticks);
-		ratings.publishCapacity(torqueScale);
+		// Turned by a drive, a starter or another firing engine, the engine coasts on that and has nothing of its own to lend
+		ratings.publishCapacity(torqueScale, floor > 0 || brakes.somethingElseDrives(), starters.ownStress(primary));
 		// After the capacity: what the network has to spare for a brake is what is left without this engine's
 		brakes.apply(level, torqueScale);
 		if (ticks % SYNC_INTERVAL == 0)

@@ -119,19 +119,35 @@ final class EngineRating {
 
 	/** Whether the capacity was last held at nothing for a brake that something else was driving. */
 	private boolean wasBraking;
+	/** Whether a carry was last held back because something else turned the engine. */
+	private boolean wasHeld;
 
+	/** As {@link #publishCapacity(double, boolean)} for an engine nothing else turns: a split or broken one. */
 	void publishCapacity(double torqueScale) {
+		publishCapacity(torqueScale, false, 0);
+	}
+
+	/**
+	 * Offers the network the engine's rated capacity, or, for an engine turning with no torque of its own, a carry.
+	 *
+	 * @param held      whether something else turns the engine this tick: a drive, a starter or another firing engine
+	 * @param ownStress the stress, SU, of the engine's own starters on its own network: its own effort coming back round, which
+	 *                  it still carries while held, or a starter looped onto its crank would overstress the loop
+	 */
+	void publishCapacity(double torqueScale, boolean held, double ownStress) {
 		boolean braking = engine.brakes.driven();
 		// A braking engine that something else turns gives the network nothing: it is a load on it
 		double target = braking ? 0 : ratedTorque() * torqueScale;
 		// A turning engine with no torque of its own (dry, stalled) still carries what its network asks of it, as a flywheel
 		// does: offering none while publishing a speed overstresses the line and stops it each time a drive lets go
 		// Capacity is published per RPM of the shaft, as a stress is not: the network multiplies it by the speed. Lent as a
-		// stress it came out that many times too big
-		if (target == 0 && !braking && !engine.sim.isStopped()) {
+		// stress it came out that many times too big. Only while it coasts: lent while something else turns it, the carry had
+		// no fuel behind it, and one weak source with a dry engine on it carried any load
+		boolean carry = target == 0 && !braking && !engine.sim.isStopped();
+		if (carry) {
 			double speed = Math.abs(engine.primary.getTheoreticalSpeed());
-			target = speed == 0 ? 0
-				: CARRY_HEADROOM * Math.max(0, engine.primary.networkStress() - engine.brakes.stress()) / speed;
+			double carried = held ? ownStress : engine.primary.networkStress() - engine.brakes.stress();
+			target = speed == 0 ? 0 : CARRY_HEADROOM * Math.max(0, carried) / speed;
 		}
 		float current = engine.primary.publishedCapacity();
 		ticksSinceCapacity++;
@@ -140,9 +156,10 @@ final class EngineRating {
 		// A change too small to be worth a network update is still published once things have been steady a while, so what
 		// the network offers never sits a few percent off what the dynamometer rates the engine at
 		boolean drifted = Math.abs(target - current) > 0.5 && ticksSinceCapacity >= SETTLE_INTERVAL;
-		// The drive that took a brake's capacity to nothing has let go: the line must not wait to be carried again
-		boolean released = !braking && wasBraking && target > current;
+		// The drive that took a brake's capacity, or a carry, to nothing has let go: the line must not wait to be carried again
+		boolean released = target > current && (!braking && wasBraking || carry && !held && wasHeld);
 		wasBraking = braking;
+		wasHeld = carry && held;
 		if (dropped || released || significant && ticksSinceCapacity >= CAPACITY_INTERVAL || drifted) {
 			engine.primary.publishCapacity((float) target);
 			ticksSinceCapacity = 0;

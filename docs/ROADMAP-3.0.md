@@ -2833,6 +2833,13 @@ input stops once its bank is flat (under 1%). **Also fixed (2026-12-03, author s
 it) while something else turns it; that is the part the "possible fix" below would remove. Found while fixing the starter self-loop (`a1f1008`); the author asked for it
 to be written down for later.
 
+**Fixed (2026-12-03, for 2.8.0; the author asked for the fix to be worked on).** The carry is lent only while the engine
+coasts: while a drive, a starter or another firing engine turns it, it lends only what its own starters put on its own network
+(their drag is its own effort coming back round, counted at the theoretical speed; without that a starter looped onto its crank
+overstressed the loop). When the hold lets go, the carry is published at once, as for a brake. Tests: `DryCarryGameTests` (red before the fix: 32 SU per RPM lent
+against 512 SU; the line still carried once the drive lets go). It changes existing builds that leaned on the borrowed capacity, so
+it is a 2.8.0 exception, to be listed in the release record. Not seen in a real world.
+
 - **What happens.** A turning engine with no torque of its own (dry or stalled) publishes stress capacity equal to whatever
   its network asks for (`EngineRating.publishCapacity`). It does so even while another source is what turns it, so it adds
   capacity with no fuel behind it.

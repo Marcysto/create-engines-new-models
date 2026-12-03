@@ -259,6 +259,15 @@ that changes how an existing engine behaves says so in its changelog. More on
 - [Design notes](https://github.com/R-unic/create-engines/blob/master/docs/DESIGN.md), how the simulation works
 ```
 
+## Changelog for 2.8.0
+
+- Change (existing builds can be affected, approved by the author), **a dry engine lends capacity only while it coasts**: a
+  turning engine with no torque of its own (dry or stalled) still carries its line when nothing else turns it, so a coasting
+  engine's line is not overstressed when its drive lets go, but while a motor, a wheel, a starter or another firing engine
+  turns it, it now offers its network nothing. Before, it lent up to twice the stress its network asked of it with no fuel
+  behind it, so one weak source with a dry engine on it could carry almost any load. A build that leaned on that now reads
+  overstressed until a real source carries the load.
+
 ## Changelog for 2.7.0
 
 - Change (existing builds are affected, looks only), **each fuel, oil and coolant has a fluid sprite of its own**: gasoline, diesel, kerosene, methanol, ethanol, plant oil,
