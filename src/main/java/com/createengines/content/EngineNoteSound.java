@@ -552,13 +552,24 @@ public final class EngineNoteSound extends AbstractTickableSoundInstance {
 			startedAt = VoiceClock.now();
 		}
 
+		/**
+		 * True while a room voice's own tick runs. The sound engine is walking its list of ticking sounds then, and
+		 * {@code play} adds to that list: a voice started from inside would crash the game with a
+		 * ConcurrentModificationException. Client thread only.
+		 */
+		private static boolean ticking;
+
 		/** Starts the shared voice, or returns null if the sound engine would not take it. */
 		static @Nullable Room start() {
 			Room room = new Room();
 			try {
-				Minecraft.getInstance()
-					.getSoundManager()
-					.play(room);
+				SoundManager sounds = Minecraft.getInstance()
+					.getSoundManager();
+				// From inside a sound's tick, queued: the sound engine plays it at the start of its next tick, before its loop
+				if (ticking)
+					sounds.queueTickingSound(room);
+				else
+					sounds.play(room);
 			} catch (RuntimeException e) {
 				LOGGER.warn("The shared engine voice could not start", e);
 				return null;
@@ -600,8 +611,14 @@ public final class EngineNoteSound extends AbstractTickableSoundInstance {
 		@Override
 		public void tick() {
 			// With no engine left calling in, nothing else would work the scene out and empty the slots
-			if (Minecraft.getInstance().level != null)
-				EngineRoomScene.update(Minecraft.getInstance().level.getGameTime());
+			if (Minecraft.getInstance().level != null) {
+				ticking = true;
+				try {
+					EngineRoomScene.update(Minecraft.getInstance().level.getGameTime());
+				} finally {
+					ticking = false;
+				}
+			}
 			volume = LOUDEST * CEClientConfig.engineNoteVolume();
 			SoundProbe.level("room", this, volume, pitch);
 			idle = mix.isSilent() ? idle + 1 : 0;

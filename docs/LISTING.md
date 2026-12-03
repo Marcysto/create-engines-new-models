@@ -259,6 +259,13 @@ that changes how an existing engine behaves says so in its changelog. More on
 - [Design notes](https://github.com/R-unic/create-engines/blob/master/docs/DESIGN.md), how the simulation works
 ```
 
+## Changelog for 2.7.1
+
+- Fix, **a crash in the sound engine** (`ConcurrentModificationException` in `SoundEngine.tickNonPaused`): the shared voice
+  that plays the farther engines could start a fresh copy of itself from inside its own sound tick, which changed the sound
+  engine's list of ticking sounds while it was being walked. It was likeliest with a short render distance, where no
+  running engine is ticking to start the voice first. It now waits for the start of the sound engine's next tick.
+
 ## Changelog for 2.7.0
 
 - Change (existing builds are affected, looks only), **each fuel, oil and coolant has a fluid sprite of its own**: gasoline, diesel, kerosene, methanol, ethanol, plant oil,
