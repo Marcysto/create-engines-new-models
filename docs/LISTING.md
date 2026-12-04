@@ -349,6 +349,13 @@ that changes how an existing engine behaves says so in its changelog. More on
   exhaust rings deeper, and the intake roar from a wide mouth is fuller and lower. Made by sequenced assembly from the
   standard manifold: a Brass Sheet deployed on, pressed, then polished with Sand Paper; the exhaust is then coated with
   50 mB of lava. More air needs more fuel: where goggles name the injector, fit an Injector Assist or a MAF Sensor.
+- New, in progress, **the Differential**: a gearbox with no straight output. Drive goes in at its single shaft and out of
+  the two faces either side, both turning the same way, each at its own share of the input. Open, both sides get the same
+  torque, so a side that loses its load spins up to twice the input and the loaded one creeps; a dial from 0 to 100% blends
+  that towards locked, and any redstone signal locks it. A comparator reads how far the sides would differ unlocked, so one
+  wired back into the lock holds steady. Outputs geared back round to each other keep it locked. Driven through a side, it
+  passes nothing. Not craftable yet (creative menu only), it borrows Create's gearbox look for now, and summing two engines
+  onto one shaft is still to come.
 - Change (looks only, approved by the author 2026-12-04), **an exhaust run hotter than its pipes take glows faintly at
   the flange seams**: when the exhaust heat on a run passes 4 heat units a second for each head it serves (a naturally
   aspirated cylinder at speed makes about 3, so mostly boosted, nitrous or hot-fuel engines), its Exhaust Manifolds glow

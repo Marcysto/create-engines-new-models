@@ -34,6 +34,7 @@ crankshaft: first_rises
 cylinder: first_rises
 cylinder_head: first_rises
 diesel: skip - fluid
+differential: later - a shot in the 2.8 trailer, which is composed afresh: one side loses its load and spins up
 dry_cell: electric_battery
 dual_mass_flywheel: factory_flywheel
 dyno: instruments_dyno

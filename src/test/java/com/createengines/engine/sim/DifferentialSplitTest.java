@@ -101,4 +101,62 @@ class DifferentialSplitTest {
 		assertEquals(DifferentialSplit.CREEP, DifferentialSplit.ceiling(100_000, 256));
 		assertEquals(DifferentialSplit.ceiling(-200, 256), ceiling);
 	}
+
+	@Test
+	void theComparatorIsZeroOnlyWhileTheSidesTurnTogether() {
+		assertEquals(0, DifferentialSplit.signal(0));
+		assertEquals(0, DifferentialSplit.signal(-1));
+		assertEquals(0, DifferentialSplit.signal(Double.NaN));
+		assertEquals(1, DifferentialSplit.signal(DifferentialSplit.STEP));
+		assertEquals(1, DifferentialSplit.signal(2 * DifferentialSplit.STEP));
+		assertEquals(2, DifferentialSplit.signal(3 * DifferentialSplit.STEP));
+		assertEquals(8, DifferentialSplit.signal(0.5));
+		assertEquals(14, DifferentialSplit.signal(0.9));
+		assertEquals(15, DifferentialSplit.signal(1));
+		assertEquals(15, DifferentialSplit.signal(2));
+		// Not a slip anything can have; read as none rather than trusted
+		assertEquals(0, DifferentialSplit.signal(Double.POSITIVE_INFINITY));
+	}
+
+	@Test
+	void theComparatorRisesWithTheSlip() {
+		int last = 0;
+		for (int steps = 0; steps <= 64; steps++) {
+			int signal = DifferentialSplit.signal(steps * DifferentialSplit.STEP);
+			assertTrue(signal >= last, "fell at " + steps + " steps");
+			last = signal;
+		}
+	}
+
+	@Test
+	void aOneStepWobbleDoesNotMoveTheShares() {
+		DifferentialSplit.Split current = new DifferentialSplit.Split(1.25, 0.75);
+		double step = DifferentialSplit.STEP;
+		assertEquals(current, DifferentialSplit.settle(current, new DifferentialSplit.Split(1.25 + step, 0.75 - step)));
+		assertEquals(current, DifferentialSplit.settle(current, new DifferentialSplit.Split(1.25 - step, 0.75)));
+		assertEquals(current, DifferentialSplit.settle(current, new DifferentialSplit.Split(1.25, 0.75 + step)));
+		DifferentialSplit.Split far = new DifferentialSplit.Split(1.25 + 2 * step, 0.75 - 2 * step);
+		assertEquals(far, DifferentialSplit.settle(current, far));
+		// One side far is enough
+		DifferentialSplit.Split oneFar = new DifferentialSplit.Split(1.25, 0.75 - 2 * step);
+		assertEquals(oneFar, DifferentialSplit.settle(current, oneFar));
+	}
+
+	@Test
+	void evenIsTakenAtOnceSoALockLocks() {
+		DifferentialSplit.Split current = new DifferentialSplit.Split(1 + DifferentialSplit.STEP, 1 - DifferentialSplit.STEP);
+		assertEquals(DifferentialSplit.Split.EVEN, DifferentialSplit.settle(current, DifferentialSplit.Split.EVEN));
+		// And a split near even does not leave it
+		assertEquals(DifferentialSplit.Split.EVEN, DifferentialSplit.settle(DifferentialSplit.Split.EVEN, current));
+		assertEquals(current, DifferentialSplit.settle(null, current));
+	}
+
+	@Test
+	void theCapHoldsBothSidesUnderTheSpeedLimit() {
+		DifferentialSplit.Split s = DifferentialSplit.capped(new DifferentialSplit.Split(2, DifferentialSplit.CREEP), 1.5);
+		assertEquals(1.5, s.left());
+		assertEquals(DifferentialSplit.CREEP, s.right());
+		assertEquals(new DifferentialSplit.Split(2, 1), DifferentialSplit.capped(new DifferentialSplit.Split(2, 1), Double.NaN));
+		assertEquals(DifferentialSplit.CREEP, DifferentialSplit.capped(new DifferentialSplit.Split(1, 1), 0).left());
+	}
 }

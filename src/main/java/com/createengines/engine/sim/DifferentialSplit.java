@@ -71,6 +71,42 @@ public final class DifferentialSplit {
 		return Math.max(CREEP, Math.min(MOST, Math.floor(maxRpm / input / STEP) * STEP));
 	}
 
+	/** Comparator strength per unit of slip: full (15) at a slip of 1, one side at half the input again, the other at half. */
+	public static final double SIGNAL_PER_SLIP = 15;
+
+	/**
+	 * The comparator's reading for a slip: 0 only while the sides turn together, at least 1 for any slip at all, so a
+	 * build can tell slipping from not, and 15 from a slip of 1 up (see {@link #SIGNAL_PER_SLIP}).
+	 */
+	public static int signal(double slip) {
+		if (!Double.isFinite(slip))
+			return 0;
+		return (int) Math.max(0, Math.min(15, Math.ceil(slip * SIGNAL_PER_SLIP)));
+	}
+
+	/**
+	 * The split to turn at, given the one in use and the one the loads ask for. A load that sits on the edge between two
+	 * steps would flip the shares back and forth, each flip re-propagating the network, so a side moves only when it is
+	 * asked to move by more than one step. A locked split is always taken at once: a lock that waited a step would not
+	 * lock.
+	 */
+	public static Split settle(Split current, Split wanted) {
+		if (wanted.equals(Split.EVEN) || current == null)
+			return wanted;
+		return steps(current.left(), wanted.left()) <= 1 && steps(current.right(), wanted.right()) <= 1 ? current : wanted;
+	}
+
+	/** How many whole steps apart two shares are. */
+	private static long steps(double a, double b) {
+		return Math.round(Math.abs(a - b) / STEP);
+	}
+
+	/** Both shares held to {@code most}, from {@link #ceiling}. */
+	public static Split capped(Split split, double most) {
+		double cap = Double.isFinite(most) ? Math.max(CREEP, Math.min(MOST, most)) : MOST;
+		return new Split(Math.min(cap, split.left()), Math.min(cap, split.right()));
+	}
+
 	/** Rounded to the nearest step, between {@link #CREEP} and {@link #MOST}. */
 	public static double share(double share) {
 		if (!Double.isFinite(share))

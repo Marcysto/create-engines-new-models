@@ -259,6 +259,12 @@ public final class CEBlockEntities {
 		.renderer(() -> SplitShaftRenderer::new)
 		.register();
 
+	public static final BlockEntityEntry<com.createengines.content.differential.DifferentialBlockEntity> DIFFERENTIAL = REGISTRATE
+		.blockEntity("differential", com.createengines.content.differential.DifferentialBlockEntity::new)
+		.validBlocks(CEDrivelineBlocks.DIFFERENTIAL)
+		.renderer(() -> com.createengines.client.DifferentialRenderer::new)
+		.register();
+
 	/** The blocks Create puts in its own casings, as ours: a shaft or cog clad in Engine Casing. */
 	public static final BlockEntityEntry<com.createengines.content.PaintedShaftBlockEntity> ENCASED_SHAFT = REGISTRATE
 		.blockEntity("engine_cased_shaft", com.createengines.content.PaintedShaftBlockEntity::new)

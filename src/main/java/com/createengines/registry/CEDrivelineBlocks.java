@@ -1,0 +1,39 @@
+package com.createengines.registry;
+
+import static com.createengines.CreateEngines.REGISTRATE;
+import static com.createengines.registry.CEBlockstates.part;
+
+import com.createengines.content.differential.DifferentialBlock;
+import com.simibubi.create.foundation.data.AssetLookup;
+import com.simibubi.create.foundation.data.BlockStateGen;
+import com.simibubi.create.foundation.data.ModelGen;
+import com.simibubi.create.foundation.data.SharedProperties;
+import com.simibubi.create.foundation.data.TagGen;
+import com.tterrag.registrate.util.entry.BlockEntry;
+
+import net.minecraft.world.level.material.MapColor;
+
+/** The blocks that carry an engine's drive to its loads: the Differential. */
+public final class CEDrivelineBlocks {
+
+	static {
+		REGISTRATE.setCreativeTab(CECreativeTabs.MAIN);
+	}
+
+	public static final BlockEntry<DifferentialBlock> DIFFERENTIAL =
+		REGISTRATE.block("differential", DifferentialBlock::new)
+			.initialProperties(SharedProperties::stone)
+			.properties(p -> part(p)
+				.mapColor(MapColor.PODZOL))
+			.transform(TagGen.pickaxeOnly())
+			.blockstate((c, p) -> BlockStateGen.directionalAxisBlock(c, p, (s, vertical) -> AssetLookup.partialBaseModel(c, p)))
+			.item()
+			.transform(ModelGen.customItemModel())
+			.register();
+
+	public static void register() {
+	}
+
+	private CEDrivelineBlocks() {
+	}
+}
