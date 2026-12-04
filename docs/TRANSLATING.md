@@ -194,6 +194,38 @@ The 35 terms in `glossary.json` for `ru_ru` and `zh_cn` were **seeded by Claude 
 are the plainest engine words, but a wrong one forces its word everywhere, so a player's correction to one is the fix: change it
 in `terms` and run `--keys` over the lines that use it.
 
+### The audit
+
+The checks above catch what a program can see. They cannot see a wrong sense ("Air Intake" as a valve), a pun translated word
+for word or a wrong grammatical case. The audit adds a second reader, Claude, that reads every shipped line next to its
+English, what the mod says about the thing, the glossary terms, Create's own names and what the mod's other lines call the same
+part. The harness never calls Claude itself: it needs no key and no allowance, and a person can read what was said before it
+lands.
+
+```powershell
+python tools/translate.py --audit export --lang ru_ru                      # batches of 60 lines into build/audit/ (ignored by Git)
+# a Claude session or subagent reads each build/audit/ru_ru-NNN.json and writes ru_ru-NNN.verdict.json beside it
+python tools/translate.py --audit ingest --lang ru_ru --audit-files build/audit/*.verdict.json --audit-by claude
+python tools/translate.py --audit apply --lang ru_ru                       # put the fixes in; add --audit-severity major,critical to take only some
+python tools/translate.py --audit report                                   # judged right, fixed, open, not yet audited
+```
+
+A batch file carries its own instructions. The reader answers `{"language", "ok": [keys], "issues": [{"key", "severity",
+"why", "fix"}]}`, where severity is `critical` (wrong or misleading meaning), `major` (wrong term, case or an unnatural phrase a
+player would notice) or `minor` (polish), and `fix` is the whole corrected line.
+
+- `translations/<code>/audit.json` is the record, committed. Each entry holds the hash of the English and of the translation it
+  judged, so a line that changed since is exported again; a line judged right is never sent twice.
+- A suggested line goes through the same checks as the translator's (arguments, glossary words, script, length). One that fails
+  stays a finding with its problems listed and is never applied.
+- `apply` writes a fix into the machine's text and rebuilds the shipped file. **A person's line is judged and reported, never
+  rewritten**: change `human.json` yourself. A finding for a line that changed since it was judged is skipped.
+- `--check` warns of open findings; `--check --strict` (the release gate) makes an open critical or major one a problem. Lines
+  never audited are not reported there; `--audit report` counts them. Do not run `apply` while a translation run is writing
+  the same language's state.
+- The audit is only as good as its reader: a wrong fix is the same as a wrong translation, so read `git diff` of the shipped
+  file before committing, and a native speaker's correction in `human.json` still wins over everything.
+
 ### The checks
 
 Nobody reviews the machine's work, so each line must pass these before it is written. A line that fails is **left in English and

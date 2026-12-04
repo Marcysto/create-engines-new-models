@@ -6,6 +6,7 @@
     python tools/translate.py --keys 'create_engines.goggles.dyno.*' --lang ru_ru    redo only those lines
     python tools/translate.py --build                 rebuild the shipped files from the sources; no translator, no cost
     python tools/translate.py --check [--strict]      the offline check the release gate and CI run
+    python tools/translate.py --audit export --lang zh_cn    batches for Claude to audit; then --audit ingest, apply, report
     python tools/translate.py --export zh_cn          a sheet of key, English and translation to fix in a spreadsheet
 
 Never part of the Gradle build. The default engine asks a model server you run (Ollama): set CE_LLM_MODEL, and optionally
@@ -34,6 +35,13 @@ def parse(argv):
                    help='keep lines typed straight into a shipped lang file as your own (in human.json), then rebuild it')
     p.add_argument('--vocabulary', action='store_true',
                    help="read Create's own names for shared terms from its jar into translations/<code>/create_terms.json")
+    p.add_argument('--audit', choices=('export', 'ingest', 'apply', 'report'),
+                   help='check the translations with a second reader (Claude): export batches, ingest its verdict files, apply '
+                        'its fixes, or report where the audit stands; see docs/TRANSLATING.md')
+    p.add_argument('--audit-files', nargs='*', default=[], help='with --audit ingest: the verdict files to take in')
+    p.add_argument('--audit-size', type=int, default=60, help='with --audit export: lines per batch (default 60)')
+    p.add_argument('--audit-severity', default='minor,major,critical', help='with --audit apply: which findings to apply')
+    p.add_argument('--audit-by', default='', help='with --audit ingest: the name of the reader, recorded with each verdict')
     p.add_argument('--export', metavar='LANG', help='print a tab separated sheet for one language')
     return p.parse_args(argv)
 
