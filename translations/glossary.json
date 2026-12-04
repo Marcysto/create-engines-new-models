@@ -28,7 +28,13 @@
     "redstone": "Redstone is Minecraft's own signal material: use the official Minecraft translation of the word.",
     "casing": "A casing is a cover block built round a machine, like Create's Andesite Casing; it is not luggage.",
     "vee": "A vee engine has its cylinders in two banks set in a V shape.",
-    "SU": "SU is Create's stress unit, a measure of how much load a shaft carries."
+    "SU": "SU is Create's stress unit, a measure of how much load a shaft carries.",
+    "stress": "Stress is Create's load on a shaft (how hard a part is to turn, in SU); it is not strain, tension, voltage or anxiety.",
+    "dial": "A dial is one adjustable setting on a part's value panel; it is not a clock face.",
+    "used oil": "Used Oil is this mod's fluid made when engine oil wears out; keep its name translated, never in English or in quotes.",
+    "engine coolant": "Engine Coolant is a fluid for the sump and radiator; it is not a refrigerant.",
+    "slime ball": "Use Minecraft's own name for a vanilla item (a Slime Ball is slime, Blaze Powder is powdered blaze rod, a Hopper is the block that moves items).",
+    "goes into": "On a part's recipe tooltip 'Goes into:' lists the blocks the part is installed in; it does not mean refined or processed."
   },
   "terms": {
     "torque": {"ru_ru": "крутящий момент", "zh_cn": "扭矩"},
@@ -65,7 +71,9 @@
     "sump": {"ru_ru": "поддон", "zh_cn": "油底壳"},
     "alternator": {"ru_ru": "генератор", "zh_cn": "发电机"},
     "engine oil": {"ru_ru": "моторное масло", "zh_cn": "机油"},
-    "mixture": {"ru_ru": "смесь", "zh_cn": "混合气"}
+    "mixture": {"ru_ru": "смесь", "zh_cn": "混合气"},
+    "used oil": {"ru_ru": "отработанное масло", "zh_cn": "废机油"},
+    "engine coolant": {"ru_ru": "охлаждающая жидкость", "zh_cn": "发动机冷却液"}
   },
   "skip": {
     "bank": [

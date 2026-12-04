@@ -40,7 +40,10 @@ RUBRIC = (
 OUTPUT = (
     'Write a JSON file: {"language": "<code>", "ok": [keys that are right], "issues": [{"key": "...", "severity": '
     '"minor|major|critical", "why": "one plain sentence in English", "fix": "the whole corrected line"}]}. Every key in the batch '
-    'goes in "ok" or in "issues"; a key in neither stays unaudited.'
+    'goes in "ok" or in "issues"; a key in neither stays unaudited. When the same fault shows in several lines, or a word has two '
+    'meanings in this mod, also add "lessons": [{"word": "the English word", "note": "one sentence on what it means in this mod", '
+    '"term": "the word this language should always use for it (optional)", "skip": ["key prefixes where that term does not '
+    'apply (optional)"]}], so the translator and the checks learn it.'
 )
 
 
@@ -161,10 +164,11 @@ def apply(layout, language, english, glossary, severities=SEVERITIES):
         elif checks.check(key, english[key], entry['fix'], language, glossary):
             skipped[key] = 'the suggested line fails the checks: ' + '; '.join(checks.check(key, english[key], entry['fix'], language, glossary))
         else:
+            was = r.out[key]
             r.state.entries[key] = {'h': english_hash(english[key]), 't': entry['fix']}
             r.out[key] = entry['fix']
             record[key] = {'h': entry['h'], 't': english_hash(entry['fix']), 'verdict': 'fixed',
-                           'severity': entry['severity'], 'why': entry['why']}
+                           'severity': entry['severity'], 'why': entry['why'], 'was': was, 'fix': entry['fix']}
             applied.append(key)
     return applied, skipped, r, record
 

@@ -246,6 +246,22 @@ def run_audit(args, layout, languages, english, glossary, out):
             print('%s: applied %d fix(es), left %d alone' % (code, len(applied), len(skipped)), file=out)
             for key, why in skipped.items():
                 print('  %s: %s' % (key, why), file=out)
+        elif args.audit == 'learn':
+            from .learn import learn, failing
+            lessons = []
+            for name in args.audit_files:
+                path = Path(name)
+                data = json.loads(path.read_text(encoding='utf-8')) if path.exists() else {}
+                if data.get('language') == code:
+                    lessons += data.get('lessons', [])
+            done, conflicts = learn(layout, code, lessons)
+            print('%s: %d lesson(s) read, glossary gained: %s' % (code, len(lessons), '; '.join(done) or 'nothing'), file=out)
+            for c in conflicts:
+                print('  not changed: ' + c, file=out)
+            if done:
+                bad = failing(layout, language)
+                if bad:
+                    print('  %d shipped line(s) now fail the checks (audit or retranslate them): %s' % (len(bad), _few(bad)), file=out)
         else:
             c = audit.standing(layout, language, english, glossary)
             opened = {s: len(k) for s, k in c['open'].items()}

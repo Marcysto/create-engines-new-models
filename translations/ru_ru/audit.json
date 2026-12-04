@@ -18,10 +18,12 @@
     "verdict": "ok"
   },
   "advancement.create_engines.builder.camshaft.desc": {
+    "fix": "Запустите двигатель, клапаны которого открывает распределительный вал, вращающийся вдвое медленнее коленчатого.",
     "h": "3078e3e939ac",
     "severity": "minor",
     "t": "76f20be52193",
     "verdict": "fixed",
+    "was": "Запустите двигатель, клапаны которого открываются распределительным валом, соединённым передачей на половине скорости коленчатого вала.",
     "why": "\"Соединённым передачей на половине скорости\" is clumsy and unclear."
   },
   "advancement.create_engines.builder.coupled_cranks": {
@@ -91,10 +93,12 @@
     "verdict": "ok"
   },
   "advancement.create_engines.builder.master_builder.desc": {
+    "fix": "Завершите ветку конструктора: двенадцатицилиндровый двигатель с жёстким коленчатым валом, соединённые валы, V-образный и оппозитный двигатели, равномерные вспышки, кулачок в развале и роторный двигатель.",
     "h": "438ee4469457",
     "severity": "major",
     "t": "9533104e00fc",
     "verdict": "fixed",
+    "was": "Завершите ветку конструктора: двенадцатицилиндровый двигатель с жёстким коленчатым валом, соединёнными валами, V-образный, оппозитный, с равномерными вспышками, кулачком в развале и роторным двигателем Ванкеля.",
     "why": "Broken grammar: the list mixes cases (\"... двигателе\"), has no final full stop and reads as one engine."
   },
   "advancement.create_engines.builder.pipework": {
@@ -116,10 +120,12 @@
     "verdict": "ok"
   },
   "advancement.create_engines.builder.rotary_engine.desc": {
+    "fix": "Запустите двигатель на роторе двигателя, который вращается на своём эксцентрике со скоростью в треть скорости вала и не имеет ни клапанов, ни распределительного вала. Ему требуется свеча зажигания.",
     "h": "58e1f29e7608",
     "severity": "minor",
     "t": "32e351e16e95",
     "verdict": "fixed",
+    "was": "Запустите двигатель на роторе двигателя, который вращается на своём эксцентрике на треть скорости вала и не имеет ни клапанов, ни распределительного вала. Ему требуется свеча зажигания.",
     "why": "\"На треть скорости\" could be read as \"a third slower\"."
   },
   "advancement.create_engines.builder.sixteen_cylinders": {
@@ -369,10 +375,12 @@
     "verdict": "ok"
   },
   "advancement.create_engines.fuel.dual_fuel": {
+    "fix": "Запальная доза",
     "h": "1996b7140f8e",
     "severity": "minor",
     "t": "22a579eea01e",
     "verdict": "fixed",
+    "was": "Зажигание-запальник",
     "why": "\"Зажигание-запальник\" is a clumsy rendering of the pilot-injection idea."
   },
   "advancement.create_engines.fuel.dual_fuel.desc": {
@@ -400,10 +408,12 @@
     "verdict": "ok"
   },
   "advancement.create_engines.fuel.ethanol_boost.desc": {
+    "fix": "Запустите двигатель с наддувом на этаноле, нагрев смесь сжатием выше порога, при котором бензин воспламенился бы сам и потерял мощность. Этанол ждёт искры, а его испарение охлаждает смесь.",
     "h": "f248d6277ad4",
     "severity": "major",
     "t": "30a28214f62b",
     "verdict": "fixed",
+    "was": "Запустите двигатель с наддувом на этаноле, сжав смесь сильнее той температуры, при которой бензин воспламенился бы сам и потерял мощность. Этанол ждет искры, а его испарение охлаждает смесь.",
     "why": "\"Сжав смесь сильнее той температуры\" compares pressure to temperature; the sense is compressing the charge past the heat where gasoline self-ignites."
   },
   "advancement.create_engines.fuel.fouled_plug": {
@@ -641,10 +651,12 @@
     "verdict": "ok"
   },
   "advancement.create_engines.power.twincharged.desc": {
+    "fix": "Запустите турбонагнетатель и нагнетатель на одних и тех же цилиндрах, каждый из которых выдаёт не менее 0.2 bar.",
     "h": "ecd7f4a8d717",
     "severity": "minor",
     "t": "22ab1a04c799",
     "verdict": "fixed",
+    "was": "Запустите турбонагнетатель и нагнетатель на одних и тех же цилиндрах, чтобы каждый выдавал не менее 0.2 bar.",
     "why": "The purpose clause \"чтобы каждый выдавал\" turns a description into a goal; it should say each makes at least 0.2 bar."
   },
   "advancement.create_engines.root": {
@@ -654,10 +666,12 @@
     "verdict": "ok"
   },
   "advancement.create_engines.root.desc": {
+    "fix": "Намеренно сжигайте топливо и пустите крутящий момент в дело.",
     "h": "8ee212305d21",
     "severity": "major",
     "t": "ea4907f07df7",
     "verdict": "fixed",
+    "was": "Снамеренно сжигайте топливо и пустите крутящий момент в дело.",
     "why": "Typo \"Снамеренно\" for \"Намеренно\"."
   },
   "advancement.create_engines.service.cool_running": {
@@ -1195,10 +1209,12 @@
     "verdict": "ok"
   },
   "block.create_engines.rain_cap": {
+    "fix": "Колпак от дождя",
     "h": "f1a6dee9c108",
     "severity": "minor",
     "t": "b1fa4f373f5c",
     "verdict": "fixed",
+    "was": "Защитный колпачок",
     "why": "\"Rain Cap\" loses the rain; the Russian name names only a generic protective cap."
   },
   "block.create_engines.reboiler": {
@@ -1226,10 +1242,12 @@
     "verdict": "ok"
   },
   "block.create_engines.sugar_mash": {
+    "fix": "Сахарное сусло",
     "h": "9365c2e7b0ab",
     "severity": "minor",
     "t": "487285c3005f",
     "verdict": "fixed",
+    "was": "Сахарная заторная смесь",
     "why": "\"Mash\" in brewing is \"сусло\"/\"затор\", and \"заторная смесь\" is clumsy."
   },
   "block.create_engines.summing_differential": {
@@ -1311,17 +1329,21 @@
     "verdict": "ok"
   },
   "create_engines.blueprint.already_set": {
+    "fix": "Все параметры уже заданы, как в чертеже",
     "h": "d19b918683fe",
     "severity": "minor",
     "t": "c07fcd11a347",
     "verdict": "fixed",
+    "was": "Все циферблаты уже настроены согласно чертежу",
     "why": "\"Циферблаты\" (clock faces) is the wrong sense for settings/dials on parts."
   },
   "create_engines.blueprint.applied": {
+    "fix": "Задано параметров по чертежу: %1$s",
     "h": "eeb6ed1a4964",
     "severity": "minor",
     "t": "4ad545c2a262",
     "verdict": "fixed",
+    "was": "Настроено циферблатов по чертежу: %1$s",
     "why": "\"Циферблатов\" is the wrong sense for settings on parts; keep the %1$s argument."
   },
   "create_engines.blueprint.build.blocked": {
@@ -1361,10 +1383,12 @@
     "verdict": "ok"
   },
   "create_engines.blueprint.copied": {
+    "fix": "Чертеж скопирован в буфер обмена",
     "h": "150f90878e9c",
     "severity": "major",
     "t": "562b1ef9a2d7",
     "verdict": "fixed",
+    "was": "Чертеж скопирован в планшет",
     "why": "\"Планшет\" is a tablet, not the clipboard."
   },
   "create_engines.blueprint.different": {
@@ -1566,10 +1590,12 @@
     "verdict": "ok"
   },
   "create_engines.blueprint.sheet.more": {
+    "fix": "Ещё видов: %1$s",
     "h": "be493ec73f14",
     "severity": "minor",
     "t": "1f5eb6d8cd6c",
     "verdict": "fixed",
+    "was": "и ещё %1$s видов",
     "why": "'ещё %1$s видов' is wrong for counts like 2 to 4 or 21."
   },
   "create_engines.blueprint.sheet.no_plate": {
@@ -1693,17 +1719,21 @@
     "verdict": "ok"
   },
   "create_engines.display.engine.fault.too_lean": {
+    "fix": "Слишком бедная смесь",
     "h": "d440d2999c69",
     "severity": "minor",
     "t": "41cf5e9b06ff",
     "verdict": "fixed",
+    "was": "Слишком бедная",
     "why": "The bare adjective has no noun to agree with."
   },
   "create_engines.display.engine.fault.too_rich": {
+    "fix": "Слишком богатая смесь",
     "h": "bd88e89ccbd9",
     "severity": "minor",
     "t": "179031e304ad",
     "verdict": "fixed",
+    "was": "Слишком богатая",
     "why": "The bare adjective has no noun to agree with."
   },
   "create_engines.display.engine.fault.uneven": {
@@ -1761,10 +1791,12 @@
     "verdict": "ok"
   },
   "create_engines.display.engine.state.overloaded": {
+    "fix": "Перегружен",
     "h": "b991604729c6",
     "severity": "minor",
     "t": "52f179af09e2",
     "verdict": "fixed",
+    "was": "Перегружено",
     "why": "The engine is masculine, so the state should agree."
   },
   "create_engines.display.engine.state.running": {
@@ -1954,10 +1986,12 @@
     "verdict": "ok"
   },
   "create_engines.goggles.alternator.idle": {
+    "fix": "Простаивает: нужен вращающийся вал и не полностью заряженный аккумулятор",
     "h": "c8e89a8a4eb0",
     "severity": "major",
     "t": "a58e87edb565",
     "verdict": "fixed",
+    "was": "Холостой ход: нужен вращающийся вал и не полностью заряженный аккумулятор",
     "why": "Idle here means inactive, not the engine term 'холостой ход'."
   },
   "create_engines.goggles.alternator.limited": {
@@ -1967,10 +2001,12 @@
     "verdict": "ok"
   },
   "create_engines.goggles.alternator.no_battery": {
+    "fix": "Нет аккумулятора, который касался бы его или его двигателя, чтобы заряжать",
     "h": "9abf6bcd3b75",
     "severity": "minor",
     "t": "652f90a986d1",
     "verdict": "fixed",
+    "was": "Ни один аккумулятор не касается его или его двигателя для зарядки",
     "why": "Awkward and hard to parse."
   },
   "create_engines.goggles.alternator.rate": {
@@ -2064,10 +2100,12 @@
     "verdict": "ok"
   },
   "create_engines.goggles.battery.reserve_split": {
+    "fix": "%1$s из %2$s аккумуляторов в этой группе находятся в резерве, содержа %3$s FE; %4$s FE доступны для усилителей форсунок и проводов других модов",
     "h": "55a11ce32170",
     "severity": "major",
     "t": "bc7f21ca940f",
     "verdict": "fixed",
+    "was": "%1$s из %2$s аккумуляторов в этом ряду цилиндров находятся в резерве, содержа %3$s FE; %4$s FE доступны для усилителей форсунок и проводов других модов",
     "why": "'Bank' here is a group of batteries, not a row of cylinders."
   },
   "create_engines.goggles.battery.size": {
@@ -2251,10 +2289,12 @@
     "verdict": "ok"
   },
   "create_engines.goggles.column.fault.lean_blocked": {
+    "fix": "Колонна здесь наклоняется, и ей требуется место для соединений: %1$s в точке %2$s мешает",
     "h": "23dd3aa4f75a",
     "severity": "minor",
     "t": "f8c3ba0444d7",
     "verdict": "fixed",
+    "was": "Колонна здесь наклоняется, и ей требуется место для соединений: %1$s в %2$s мешает",
     "why": "Position needs 'в точке' as elsewhere."
   },
   "create_engines.goggles.column.fault.no_condenser": {
@@ -2336,10 +2376,12 @@
     "verdict": "ok"
   },
   "create_engines.goggles.column.limit.no_feed": {
+    "fix": "Простой: нет подачи",
     "h": "945ae2b2c1d9",
     "severity": "major",
     "t": "ce668842b205",
     "verdict": "fixed",
+    "was": "Холостой ход: нет подачи",
     "why": "Idle here means the column is doing nothing, not the engine term 'холостой ход'."
   },
   "create_engines.goggles.column.limit.none": {
@@ -2391,10 +2433,12 @@
     "verdict": "ok"
   },
   "create_engines.goggles.compression_brake.fuelled": {
+    "fix": "Простаивает: подача топлива на распределительном валу не перекрыта. Подайте сигнал редстоуна 15 на остальную часть распределительного вала",
     "h": "1e9013fece88",
     "severity": "major",
     "t": "865f53a7783f",
     "verdict": "fixed",
+    "was": "Холостой ход: подача топлива на распределительном валу не перекрыта. Подайте сигнал редстоуна 15 на остальную часть распределительного вала",
     "why": "Idle here means inactive, not the engine term 'холостой ход'."
   },
   "create_engines.goggles.compression_brake.hint": {
@@ -2434,10 +2478,12 @@
     "verdict": "ok"
   },
   "create_engines.goggles.coolant_use": {
+    "fix": "Расход охлаждающей жидкости: %1$s mB в секунду",
     "h": "ae7280cd71f7",
     "severity": "minor",
     "t": "4d820712c7a0",
     "verdict": "fixed",
+    "was": "Расход хладагента: %1$s mB в секунду",
     "why": "Coolant is called 'охлаждающая жидкость' elsewhere, not 'хладагент'."
   },
   "create_engines.goggles.coupled": {
@@ -2753,10 +2799,12 @@
     "verdict": "ok"
   },
   "create_engines.goggles.fault.no_battery": {
+    "fix": "У свечи зажигания нет аккумулятора, касающегося двигателя",
     "h": "8d49535dfe5f",
     "severity": "major",
     "t": "e2994578bfd4",
     "verdict": "fixed",
+    "was": "К двигателю со свечой зажигания не прикасается Аккумулятор",
     "why": "Mid-sentence capital 'Аккумулятор' and clumsy word order."
   },
   "create_engines.goggles.fault.no_cam": {
@@ -2958,10 +3006,12 @@
     "verdict": "ok"
   },
   "create_engines.goggles.governor.speed": {
+    "fix": "Скорость коленчатого вала: %1$s RPM",
     "h": "48aa98d8939d",
     "severity": "minor",
     "t": "33791122d896",
     "verdict": "fixed",
+    "was": "Скорость коленвала: %1$s RPM",
     "why": "Use the glossary term 'коленчатый вал', not slang."
   },
   "create_engines.goggles.governor.target": {
@@ -3049,10 +3099,12 @@
     "verdict": "ok"
   },
   "create_engines.goggles.health.failing": {
+    "fix": "Выходит из строя",
     "h": "3903780c0e10",
     "severity": "minor",
     "t": "903dc9ca0b39",
     "verdict": "fixed",
+    "was": "Изношен",
     "why": "'Изношен' reads as wear, not failing."
   },
   "create_engines.goggles.health.healthy": {
@@ -3104,10 +3156,12 @@
     "verdict": "ok"
   },
   "create_engines.goggles.heat_exchanger.hint": {
+    "fix": "Установите Чашу поверх него. Примерно два цилиндра на скорости нагревают Чашу для обычных рецептов с нагревом, а около семи — супернагревают её, что удваивает выработку Этанола из Сахарной заторной смеси и увеличивает выход переработанного Моторного масла. Теплообменники на одной выхлопной магистрали делят её тепло. Сигнал редстоуна показывает степень нагрева: 15 — при удвоенном тепле от супернагрева",
     "h": "18e4f54fce2a",
     "severity": "minor",
     "t": "49d338b24492",
     "verdict": "fixed",
+    "was": "Установите Чашу поверх него. Примерно два цилиндра на скорости нагревают Чашу для обычных рецептов с нагревом, а около семи — супернагревают её, что раздваивает выработку Этанола из Сахарной заторной смеси и увеличивает выход переработанного Моторного масла. Теплообменники на одной выхлопной магистрали делят её тепло. Сигнал редстоуна показывает степень нагрева: 15 — при удвоенном тепле от супернагрева.",
     "why": "'раздваивает' should be 'удваивает', and the English has no final full stop."
   },
   "create_engines.goggles.heat_exchanger.superheated": {
@@ -3267,10 +3321,12 @@
     "verdict": "ok"
   },
   "create_engines.goggles.lobe_shared": {
+    "fix": "Задаёт фазы первому под своим углом; остальные следуют своим углам коленвала",
     "h": "9708f7c53723",
     "severity": "major",
     "t": "53522808db35",
     "verdict": "fixed",
+    "was": "Задаёт такт первому под своим углом; остальные следуют своим углам коленвала",
     "why": "\"Такт\" means stroke; the English \"times\" means sets the valve timing (фазы)."
   },
   "create_engines.goggles.lubrication": {
@@ -3394,10 +3450,12 @@
     "verdict": "ok"
   },
   "create_engines.goggles.nitrous_vaporiser.hint": {
+    "fix": "Устанавливается в тракт впуска. Воздух проходит через два торца, а жидкость поступает сбоку. При включении цилиндры на этом впуске забирают более плотный и холодный заряд, из-за чего двигатель с высокой степенью сжатия может раньше давать преждевременное воспламенение. Жидкость расходуется только во время сгорания",
     "h": "2cb625fcb463",
     "severity": "major",
     "t": "1a27cadd5639",
     "verdict": "fixed",
+    "was": "Устанавливается в тракт впуска. Воздух проходит через два торца, а жидкость поступает сбоку. При включении цилиндры на этом впуске забирают более плотный и холодный заряд, из-за чего двигатель с высокой степенью сжатия может детонировать раньше. Жидкость расходуется только во время сгорания",
     "why": "Pre-ignite is premature ignition, not detonation (knock) as the translation says."
   },
   "create_engines.goggles.nitrous_vaporiser.lasts": {
@@ -3467,10 +3525,12 @@
     "verdict": "ok"
   },
   "create_engines.goggles.piston.high": {
+    "fix": "Поршень высокой степени сжатия: сопротивляется на низких оборотах, мощнее на высоких, меньше запаса под наддув на топливе для искрового зажигания",
     "h": "07305ecfd3da",
     "severity": "minor",
     "t": "975ab5a765a7",
     "verdict": "fixed",
+    "was": "Поршень высокой степени сжатия: сопротивляется на низких оборотах, мощнее на высоких, меньше запаса под наддув на топливе со свечой",
     "why": "\"на топливе со свечой\" is an odd way to say spark-ignition fuel."
   },
   "create_engines.goggles.piston.low": {
@@ -3492,10 +3552,12 @@
     "verdict": "ok"
   },
   "create_engines.goggles.plate.blank": {
+    "fix": "Ещё не отпечатано: используйте пустой рукой на двигателе, для которого сняты показатели",
     "h": "a53171df4fb8",
     "severity": "minor",
     "t": "8b0c1650eed5",
     "verdict": "fixed",
+    "was": "Ещё не отпечатано: используйте пустой рукой на замеряемом двигателе",
     "why": "\"используйте пустой рукой на замеряемом двигателе\" is clumsy and \"measured engine\" means an engine already measured."
   },
   "create_engines.goggles.plate.builder": {
@@ -3559,17 +3621,21 @@
     "verdict": "ok"
   },
   "create_engines.goggles.radiator.air.fan": {
+    "fix": "Обдув вентилятором: охлаждение ×%1$s от охлаждения в стоячем воздухе",
     "h": "a13f5fc486fb",
     "severity": "minor",
     "t": "a8d73e21950f",
     "verdict": "fixed",
+    "was": "Обдув вентилятором: охлаждение в %1$s-кратно выше, чем в стоячем воздухе",
     "why": "\"%1$s-кратно\" does not work with a decimal multiplier."
   },
   "create_engines.goggles.radiator.air.ram": {
+    "fix": "Набегающий поток: охлаждение ×%1$s от охлаждения в стоячем воздухе",
     "h": "bb5888f9fe18",
     "severity": "minor",
     "t": "f71d7597c383",
     "verdict": "fixed",
+    "was": "Набегающий поток: охлаждение в %1$s-кратно выше, чем в стоячем воздухе",
     "why": "\"%1$s-кратно\" does not work with a decimal multiplier."
   },
   "create_engines.goggles.radiator.air.still": {
@@ -3663,10 +3729,12 @@
     "verdict": "ok"
   },
   "create_engines.goggles.recorder.cause.rod_thrown": {
+    "fix": "оборвался шатун",
     "h": "e3ff4025d9b7",
     "severity": "major",
     "t": "2dd47e8577c0",
     "verdict": "fixed",
+    "was": "оботрался шатун",
     "why": "\"оботрался\" means wore off; a thrown rod is \"оборвался\" (as used elsewhere)."
   },
   "create_engines.goggles.recorder.cause.turbo_failed": {
@@ -3772,10 +3840,12 @@
     "verdict": "ok"
   },
   "create_engines.goggles.recorder.state.broken": {
+    "fix": "разорван",
     "h": "ec4a6a444a4b",
     "severity": "major",
     "t": "c55ac873a3f6",
     "verdict": "fixed",
+    "was": "разобран",
     "why": "\"разобран\" means taken apart; the state is a broken (split) engine."
   },
   "create_engines.goggles.recorder.state.coasting": {
@@ -3869,10 +3939,12 @@
     "verdict": "ok"
   },
   "create_engines.goggles.rotor.high": {
+    "fix": "Высококомпрессионный ротор: больше мощности без наддува, меньше запаса для наддува",
     "h": "15cf1845f8d0",
     "severity": "major",
     "t": "d64fb44442fd",
     "verdict": "fixed",
+    "was": "Высококомпрессионный ротор: больше мощности без наддува, меньше запас для наддува",
     "why": "After \"меньше\" the noun must be genitive: \"меньше запаса\"."
   },
   "create_engines.goggles.rotor.lightweight": {
@@ -3882,10 +3954,12 @@
     "verdict": "ok"
   },
   "create_engines.goggles.rotor.low": {
+    "fix": "Низкокомпрессионный ротор: меньше мощности без наддува, больше запаса для наддува на бензине",
     "h": "d4dbe41b113f",
     "severity": "major",
     "t": "fba5e5cfb537",
     "verdict": "fixed",
+    "was": "Низкокомпрессионный ротор: меньше мощности без наддува, больше запас для наддува на бензине",
     "why": "After \"больше\" the noun must be genitive: \"больше запаса\"."
   },
   "create_engines.goggles.rotor.precision": {
@@ -3931,10 +4005,12 @@
     "verdict": "ok"
   },
   "create_engines.goggles.soot_trap.hint": {
+    "fix": "Улавливает сажу, которую двигатель на богатой смеси выбрасывал бы в трубу. Опустошайте вручную, воронкой или загрузочной воронкой",
     "h": "8910b7e52d95",
     "severity": "major",
     "t": "6106b4bfb105",
     "verdict": "fixed",
+    "was": "Улавливает сажу, которую выдувает богатящий двигатель. Опустошайте вручную, воронкой или загрузочной воронкой",
     "why": "\"богатящий двигатель\" is not natural Russian."
   },
   "create_engines.goggles.soot_trap.stored": {
@@ -3998,10 +4074,12 @@
     "verdict": "ok"
   },
   "create_engines.goggles.starter.idle": {
+    "fix": "Бездействует: нужен сигнал редстоуна и вращение на входе, если его не крутит аккумулятор (только для свечных двигателей)",
     "h": "6eba12d1f328",
     "severity": "major",
     "t": "7a093b313138",
     "verdict": "fixed",
+    "was": "Холостой ход: нужен сигнал редстоуна и вращение на входе, если его не крутит аккумулятор (только для свечных двигателей)",
     "why": "\"Холостой ход\" is engine idle; here the starter is simply idle/inactive."
   },
   "create_engines.goggles.starter.no_engine": {
@@ -4023,10 +4101,12 @@
     "verdict": "ok"
   },
   "create_engines.goggles.starter.warming": {
+    "fix": "Прокрутка стартером и обогащение смеси холодного двигателя",
     "h": "ab791eac550a",
     "severity": "minor",
     "t": "7ef4cabca113",
     "verdict": "fixed",
+    "was": "Прокрутка стартером и прикрытие дросселя холодного двигателя",
     "why": "\"Choking\" is a choke (enrichment), not closing the throttle."
   },
   "create_engines.goggles.starter.weak": {
@@ -4114,10 +4194,12 @@
     "verdict": "ok"
   },
   "create_engines.goggles.sump.empty": {
+    "fix": "Пуст: заправьте его моторным маслом из ведра или по трубе",
     "h": "88dfc2d6f9e2",
     "severity": "major",
     "t": "957610d02ba6",
     "verdict": "fixed",
+    "was": "Пуст: заправьте Моторное масло ведром или по трубе",
     "why": "\"Заправьте\" needs the instrumental: \"моторным маслом\"."
   },
   "create_engines.goggles.sump.exchange": {
@@ -4127,10 +4209,12 @@
     "verdict": "ok"
   },
   "create_engines.goggles.sump.exchange.hint": {
+    "fix": "Выработанное масло выходит с любой грани как отработанное масло, по трубе или ведром, а свежее масло, поданное по трубе, занимает его место. Отработанное масло можно сжечь, переработать, коксовать или слить",
     "h": "761a34b179ce",
     "severity": "major",
     "t": "2af255ac4158",
     "verdict": "fixed",
+    "was": "Отработанное масло сливается в виде Отработанное масло с любой грани по трубе или ведром, а свежее масло поступает ему на замену. Отработанное масло можно сжечь, переработать, коксовать или слить",
     "why": "\"в виде Отработанное масло\" is the wrong case, and the sentence is garbled."
   },
   "create_engines.goggles.sump.filter": {
@@ -4152,17 +4236,21 @@
     "verdict": "ok"
   },
   "create_engines.goggles.sump.signal": {
+    "fix": "Компаратор считывает бак (%1$s): 0 — пуст, 15 — полон",
     "h": "53be5ec6c6cc",
     "severity": "minor",
     "t": "2c5814ab21a0",
     "verdict": "fixed",
+    "was": "Компаратор считывает бак: 0 — пуст, 15 — полон (%1$s)",
     "why": "The tank name argument is moved out of its place and detached from \"бак\"."
   },
   "create_engines.goggles.sump.used_full": {
+    "fix": "Бак отработанного масла полон: откачайте его по трубе, иначе обмен остановится",
     "h": "5bcf7d438719",
     "severity": "major",
     "t": "9e9a228765e1",
     "verdict": "fixed",
+    "was": "Бак для Отработанное масло полон: откачайте его по трубе, иначе обмен остановится",
     "why": "\"Бак для Отработанное масло\" is the wrong case."
   },
   "create_engines.goggles.supercharger": {
@@ -4262,10 +4350,12 @@
     "verdict": "ok"
   },
   "create_engines.goggles.temperature.hint": {
+    "fix": "Охлаждающая жидкость или вода, подаваемая в масляный поддон по трубе, охладит его, а охлаждённый двигатель получает прирост мощности. Горячий двигатель никогда не повреждается",
     "h": "038eda657b57",
     "severity": "minor",
     "t": "5dbe26fedd98",
     "verdict": "fixed",
+    "was": "Охлаждающая жидкость или вода, подаваемая в масляный поддон по трубе, охладит его, а охлаждённый двигатель получает прирост мощности. Перегретый двигатель никогда не повреждается",
     "why": "\"Hot\" is not \"overheated\"; the line says a merely hot engine is never harmed."
   },
   "create_engines.goggles.temperature.hot": {
@@ -4365,10 +4455,12 @@
     "verdict": "ok"
   },
   "create_engines.goggles.transmission.neutral": {
+    "fix": "Нейтраль: привод на выход не передаётся",
     "h": "ac07244adbcd",
     "severity": "major",
     "t": "ab336fd860a1",
     "verdict": "fixed",
+    "was": "Нейтраль: припод на выход не передаётся",
     "why": "Typo: \"припод\" should be \"привод\"."
   },
   "create_engines.goggles.transmission.profile": {
@@ -4414,10 +4506,12 @@
     "verdict": "ok"
   },
   "create_engines.goggles.turbo.charge": {
+    "fix": "Наддув впуска, всех ступеней: +%1$s bar",
     "h": "1c03bda551ed",
     "severity": "major",
     "t": "8607d925eb18",
     "verdict": "fixed",
+    "was": "Наддув впуска, все ступеней: +%1$s bar",
     "why": "\"все ступеней\" is the wrong case: \"всех ступеней\"."
   },
   "create_engines.goggles.turbo.dumping": {
@@ -4427,10 +4521,12 @@
     "verdict": "ok"
   },
   "create_engines.goggles.turbo.hint": {
+    "fix": "Приводится в движение теплом выхлопных газов, поэтому запаздывает и ослабевает вместе с топливом. Наддув нагнетает больше воздуха, что требует большей дозировки топлива, и нагревает заряд. Редстоун полностью открывает перепускной клапан. Турбонагнетатель с изменяемой геометрией прикрывает лопатки при слабом выхлопе, поэтому раньше раскручивается и меньше дросселирует выхлоп при полном потоке. Антилаг сжигает топливо перед турбиной при сброшенном дросселе, чтобы наддув был готов, когда дроссель откроется снова. Последовательные турбины на одном впуске работают как составные, и их давления перемножаются, а параллельные турбины (воздух может идти через любую из них) делят поток и усредняют давление, при этом их крыльчатки мельче и раскручиваются быстрее",
     "h": "14fd4ad75105",
     "severity": "major",
     "t": "a576d9fe0e16",
     "verdict": "fixed",
+    "was": "Приводится в движение теплом выхлопных газов, поэтому имеет задержку и теряет обороты вместе с прекращением подачи топлива. Наддув нагнетает больше воздуха, что требует большей дозировки топлива и нагревает заряд. Редстоун полностью открывает перепускной клапан. Турбонагнетатель с изменяемой геометрией прикрывает лопатки при слабом выхлопе, поэтому быстрее выходит на буст и меньше создает противодавление при полном потоке. Антилаг сжигает топливо перед турбиной при сброшенном дросселе, удерживая наддув готовности к открытию. Последовательные турбины на одном впуске работают как составные, их давление перемножается, а параллельные турбины (воздух может идти через любую из них) делят поток и усредняют давление, использую более мелкие крыльчатки для быстрого выхода на буст",
     "why": "Garbled: \"наддув готовности к открытию\", \"использую\" typo, \"буст\" against the term \"наддув\"."
   },
   "create_engines.goggles.turbo.limit": {
@@ -4524,24 +4620,30 @@
     "verdict": "ok"
   },
   "create_engines.goggles.wear.gasket.cardboard": {
+    "fix": "Картонная",
     "h": "4c5895c2638f",
     "severity": "minor",
     "t": "bc7ec283363f",
     "verdict": "fixed",
+    "was": "Картон",
     "why": "Used as an adjective of \"прокладка\", so it should agree like \"Стандартная\"."
   },
   "create_engines.goggles.wear.gasket.copper": {
+    "fix": "Медная",
     "h": "d35b0efe2128",
     "severity": "minor",
     "t": "bc6a423e51bd",
     "verdict": "fixed",
+    "was": "Медь",
     "why": "Used as an adjective of \"прокладка\", so it should agree like \"Стандартная\"."
   },
   "create_engines.goggles.wear.gasket.rubber": {
+    "fix": "Резиновая",
     "h": "a60f7b0cee08",
     "severity": "minor",
     "t": "d91e2e54250f",
     "verdict": "fixed",
+    "was": "Резина",
     "why": "Used as an adjective of \"прокладка\", so it should agree like \"Стандартная\"."
   },
   "create_engines.goggles.wear.gasket.stock": {
@@ -4587,10 +4689,12 @@
     "verdict": "ok"
   },
   "create_engines.goggles.wear.heavy_turbo": {
+    "fix": "Сильный износ: исправит только новый турбонагнетатель, изношенный узел может выйти из строя",
     "h": "83dd4f5fbbb7",
     "severity": "minor",
     "t": "721383aae7a7",
     "verdict": "fixed",
+    "was": "Сильный износ: исправит только новый турбонагнетатель, изношенный узёл может выйти из строя",
     "why": "Typo \"узёл\"."
   },
   "create_engines.goggles.wear.knock": {
@@ -4642,10 +4746,12 @@
     "verdict": "ok"
   },
   "create_engines.goggles.wear.thrown": {
+    "fix": "Обломки оборванного шатуна остались в цилиндре: очистите их с помощью Ремонтного комплекта",
     "h": "5e55a8230e44",
     "severity": "major",
     "t": "df55339d1793",
     "verdict": "fixed",
+    "was": "Осколки оборванного шатуна находятся в цилиндре: очистите их с помощью Ремонтный комплект",
     "why": "\"с помощью Ремонтный комплект\" is the wrong case, and the wreck is \"обломки\" left in the cylinder."
   },
   "create_engines.goggles.wear.turbo": {
@@ -4703,10 +4809,12 @@
     "verdict": "ok"
   },
   "create_engines.message.wear.seals_fitted": {
+    "fix": "Установлены новые апексовые уплотнения",
     "h": "14f643f1ee2c",
     "severity": "minor",
     "t": "c5938583014a",
     "verdict": "fixed",
+    "was": "Установлены новые Апексовые уплотнения",
     "why": "Common noun capitalised mid-sentence."
   },
   "create_engines.message.wear.seized_piston_out": {
@@ -4764,10 +4872,12 @@
     "verdict": "ok"
   },
   "create_engines.plate.stamped": {
+    "fix": "Отпечатано: %1$s SU при %2$s RPM",
     "h": "4703e196a102",
     "severity": "minor",
     "t": "989b87f8bdfe",
     "verdict": "fixed",
+    "was": "Выпрессовано: %1$s SU при %2$s RPM",
     "why": "\"Выпрессовано\" is inconsistent with \"Отпечаток/Отпечатайте\" used for the stamp elsewhere."
   },
   "create_engines.ponder.air_filter.header": {
@@ -4789,10 +4899,12 @@
     "verdict": "ok"
   },
   "create_engines.ponder.air_filter.text_3": {
+    "fix": "Очки инженера на коленчатом валу показывают потери от грязного воздуха. Фильтр никогда не изнашивается, а если загрязнение впускного воздуха отключено, он работает как обычный отрезок трубы.",
     "h": "b990a33e0356",
     "severity": "major",
     "t": "6fb0ff725137",
     "verdict": "fixed",
+    "was": "Очки инженера на коленчатом валу показывают потери от грязного воздуха. Фильтр никогда не изнашивается, а при отключённом загрязненном впускном воздухе он работает как обычный отрезок трубы.",
     "why": "\"при отключённом загрязненном впускном воздухе\" is ungrammatical and unclear."
   },
   "create_engines.ponder.airflow.header": {
@@ -4808,17 +4920,21 @@
     "verdict": "ok"
   },
   "create_engines.ponder.airflow.text_2": {
+    "fix": "Впускные коллекторы — это трубы. Они соединяются с головками, соседними трубами и отверстиями, и идут от головок к впуску воздуха.",
     "h": "32c43712eb0f",
     "severity": "major",
     "t": "ab34b7c7224e",
     "verdict": "fixed",
+    "was": "Впускные коллекторы — это трубы. Они соединяются с головками, соседними трубами и отверстиями, и идут от головок к Впуск воздуха.",
     "why": "Block name \"Впуск воздуха\" is left in the nominative after \"к\"."
   },
   "create_engines.ponder.airflow.text_3": {
+    "fix": "Выхлопные коллекторы делают то же самое для выхлопной трубы. Трубы могут изгибаться и соединяться, как настоящий выхлоп.",
     "h": "5d6142ee7875",
     "severity": "major",
     "t": "42e046e9aaef",
     "verdict": "fixed",
+    "was": "Выхлопные коллекторы делают то же самое для Выхлопная труба. Трубы могут изгибаться и соединяться, как настоящий выхлоп.",
     "why": "Block name \"Выхлопная труба\" is left in the nominative after \"для\"."
   },
   "create_engines.ponder.airflow.text_4": {
@@ -4840,10 +4956,12 @@
     "verdict": "ok"
   },
   "create_engines.ponder.airflow.text_7": {
+    "fix": "Дым из трубы идёт после каждой вспышки. Чёрный дым означает избыток топлива относительно воздуха: двигатель работает на богатой смеси. Уменьшите Дозировку топлива на его головках цилиндров.",
     "h": "4bd5ae75451c",
     "severity": "major",
     "t": "5369009b7bbf",
     "verdict": "fixed",
+    "was": "Дым из трубы идет после каждого вспышки. Чёрный дым означает избыток топлива относительно воздуха: двигатель работает на богатой смеси. Уменьшите Дозировку топлива на его головках цилиндров.",
     "why": "Gender error: \"каждого вспышки\" should be \"каждой вспышки\"."
   },
   "create_engines.ponder.bank_builder.header": {
@@ -4877,10 +4995,12 @@
     "verdict": "ok"
   },
   "create_engines.ponder.bank_builder.text_5": {
+    "fix": "V-образный вариант строит два вертикальных ряда цилиндров по диагонали к колену, по одному с каждой стороны, под углом 90 градусов.",
     "h": "5ed800e91abf",
     "severity": "minor",
     "t": "8e2d0138395a",
     "verdict": "fixed",
+    "was": "V-образный вариант строит два поднятых ряда цилиндров по диагонали к колену, по одному с каждой стороны, под углом 90 градусов.",
     "why": "\"поднятых\" is not \"upright\"; it should be vertical."
   },
   "create_engines.ponder.bank_builder.text_6": {
@@ -4992,10 +5112,12 @@
     "verdict": "ok"
   },
   "create_engines.ponder.black_box.text_5": {
+    "fix": "При включённом режиме износа он фиксирует выходящие из строя детали, такие как деформированная головка или сломавшийся турбонагнетатель, и показывает скорость износа всей сборки: см. «Износ и поломки».",
     "h": "fb715b99c42b",
     "severity": "minor",
     "t": "8b5d8d7cfbe0",
     "verdict": "fixed",
+    "was": "При включённом режиме износа он фиксирует выходящие из строя детали, такие как поведенная головка или сломавшийся турбонагнетатель, и показывает скорость износа всей сборки: см. «Износ и поломки».",
     "why": "\"поведенная\" is not a natural adjective for a warped head; the recorder uses \"деформировалась\"."
   },
   "create_engines.ponder.black_box.text_6": {
@@ -5029,17 +5151,21 @@
     "verdict": "ok"
   },
   "create_engines.ponder.blueprint.text_3": {
+    "fix": "Используйте записанный Чертёж на двигателе той же конструкции, и все настройки будут скопированы. Если что-то построено иначе, ничего не изменится, а первые различия будут названы.",
     "h": "c4f3ddac0dcf",
     "severity": "minor",
     "t": "660a969f8235",
     "verdict": "fixed",
+    "was": "Используйте записанный Чертеж на аналогичном двигателе, и все настройки будут скопированы. Если в конструкции есть различия, ничего не изменится, а на первые из них будет указано.",
     "why": "\"на первые из них будет указано\" is clumsy."
   },
   "create_engines.ponder.blueprint.text_4": {
+    "fix": "Записываются только блоки этого мода, валы и шестерни Create не учитываются. Используйте записанный Чертёж в режиме скрытности на двигателе, чтобы перезаписать его.",
     "h": "121d6dc4eec2",
     "severity": "minor",
     "t": "96ac77f3eef1",
     "verdict": "fixed",
+    "was": "Записываются только блоки этого модификатора, валы и шестерни Create не учитываются. Используйте записанный Чертеж в режиме скрытности на двигателе, чтобы перезаписать его.",
     "why": "\"модификатор\" is not the word for a mod."
   },
   "create_engines.ponder.blueprint.text_5": {
@@ -5049,10 +5175,12 @@
     "verdict": "ok"
   },
   "create_engines.ponder.blueprint.text_6": {
+    "fix": "Используйте записанный Чертёж в режиме скрытности в воздухе, чтобы скопировать его как текст. Пустой чертёж при использовании в воздухе предложит вставить чертёж, которым с вами поделились; сервер проверит каждый блок и настройку перед сохранением.",
     "h": "904962cc5bdb",
     "severity": "minor",
     "t": "72141ebe8eb8",
     "verdict": "fixed",
+    "was": "Используйте записанный Чертеж в режиме скрытности в воздухе, чтобы скопировать его как текст. Пустой чертёж при использовании в воздухе предложит вставить сохранённый чертеж; сервер проверит каждый блок и настройку перед сохранением.",
     "why": "\"сохранённый чертеж\" changes \"someone shared\" to \"saved\"."
   },
   "create_engines.ponder.blueprint.text_7": {
@@ -5074,17 +5202,21 @@
     "verdict": "ok"
   },
   "create_engines.ponder.camshaft.text_1": {
+    "fix": "Кулачок, касающийся головки цилиндра или блока цилиндров под ней, открывает её клапаны и производит впрыск форсунки при вращении распределительного вала. Не прерывайте вал: обычный Вал между блоками отрежет кулачки от распределительного вала.",
     "h": "a007d4be0aa0",
     "severity": "minor",
     "t": "df2fcb4ccff3",
     "verdict": "fixed",
+    "was": "Кулачок, касающийся головки цилиндра или блока цилиндров под ней, открывает её клапаны и производит впрыск форсунки при вращении распределительного вала. Не прерывайте вал: обычный Вал между блоками отделит кулачки от линии.",
     "why": "\"отделит кулачки от линии\" loses that the lobes are cut off from the camshaft and get no cam."
   },
   "create_engines.ponder.camshaft.text_2": {
+    "fix": "В четырёхтактном двигателе распределительный вал должен вращаться ровно вдвое медленнее коленчатого вала. Соедините их передачей, например, малой шестерней, приводящей большую.",
     "h": "cbbce3fa24f1",
     "severity": "major",
     "t": "2ddac73172bc",
     "verdict": "fixed",
+    "was": "В четырёхтактном двигателе распределительный вал должен вращаться ровно вдвое медленнее коленчатого вала. Настройте передачу от колена, например, с помощью малого и большого колес.",
     "why": "'Gear it from the crank' is rendered with 'колено' (crank throw) instead of the crankshaft, and cogwheels are called 'колеса' instead of 'шестерни'."
   },
   "create_engines.ponder.camshaft.text_3": {
@@ -5190,10 +5322,12 @@
     "verdict": "ok"
   },
   "create_engines.ponder.compact_v.text_6": {
+    "fix": "Это также способ сохранить жёсткость большого двигателя. Длинный коленчатый вал скручивается под нагрузкой: при длине более восьми обычных колен на одном валу (пяти лёгких, шестнадцати тяжёлых) теряется мощность — около 2.5 процента за каждое колено.",
     "h": "80ffc3cf8ef7",
     "severity": "major",
     "t": "ad90d30703e1",
     "verdict": "fixed",
+    "was": "Это также способ сохранить жесткость большого двигателя. Длинное колено скручивается под нагрузкой: при длине более восьми обычных колен на одном коленчатом валу (пяти легких, шестнадцати тяжелых) теряется мощность — около 2.5 процента за каждое колено.",
     "why": "'A long crank' means a long crankshaft, not a long 'колено' (throw)."
   },
   "create_engines.ponder.compact_v.text_7": {
@@ -5209,10 +5343,12 @@
     "verdict": "ok"
   },
   "create_engines.ponder.compression.text_1": {
+    "fix": "Поршень — это базовый вариант. Кованый поршень, создаваемый с помощью Механизма точности, легче и создаёт меньше трения, а в режиме износа служит гораздо дольше. Два поршня ниже изготавливаются из него.",
     "h": "ca141faf8717",
     "severity": "major",
     "t": "d9e892f8ae21",
     "verdict": "fixed",
+    "was": "Поршень — это базовый вариант. Кованый поршень, создаваемый с помощью Механизма точности, легче и создает меньше трения, а в режиме износа служат гораздо дольше. Два поршня ниже изготавливаются из него.",
     "why": "Plural verb 'служат' does not agree with singular 'Кованый поршень'."
   },
   "create_engines.ponder.compression.text_2": {
@@ -5240,10 +5376,12 @@
     "verdict": "ok"
   },
   "create_engines.ponder.compression.text_6": {
+    "fix": "Нажмите ПКМ по установленному поршню, удерживая до трёх Поршневых колец. Каждое кольцо улучшает уплотнение для небольшой прибавки к мощности. Они не изнашиваются. Сняв шатун, нажмите ПКМ в режиме скрытности пустой рукой, чтобы снять их.",
     "h": "c0c162f3b14f",
     "severity": "major",
     "t": "67de59b89755",
     "verdict": "fixed",
+    "was": "Нажмите ПКМ по установленном поршню, удерживая до трёх Поршневых колец. Каждое кольцо улучшает уплотнение для небольшой прибавки к мощности. Они не изнашиваются. Сняв шатун, нажмите ПКМ в режиме скрытности пустой рукой, чтобы снять их.",
     "why": "Wrong case: 'по установленном поршню' must be dative."
   },
   "create_engines.ponder.compression_brake.header": {
@@ -5265,10 +5403,12 @@
     "verdict": "ok"
   },
   "create_engines.ponder.compression_brake.text_3": {
+    "fix": "Сигнал на самом тормозе задает интенсивность торможения (до 15) и не двигает топливную рейку. Двигатель останавливается быстрее, с резким звуком выхлопа.",
     "h": "8d29c05fb08b",
     "severity": "major",
     "t": "b1affc6bba90",
     "verdict": "fixed",
+    "was": "Сигнал на самом тормозе задает интенсивность торможения (до 15) и не двигает топливную рейку. Двигатель останавливается быстрее, со громким звуком выхлопа.",
     "why": "Typo/grammar: 'со громким' is not valid Russian."
   },
   "create_engines.ponder.compression_brake.text_4": {
@@ -5302,24 +5442,30 @@
     "verdict": "ok"
   },
   "create_engines.ponder.coupled_cranks.text_3": {
+    "fix": "Две сцепленные шестерни вращают второй вал в противоположную сторону; двигатель учитывает это. Угол каждого колена по-прежнему задает положение своего поршня в цикле, а Инструмент настройки фаз настраивает колена и кулачки на всех линиях одновременно.",
     "h": "13f2d3068551",
     "severity": "major",
     "t": "c8fe5b7e1ce6",
     "verdict": "fixed",
+    "was": "Два соединенных колеса вращают второй вал в противоположную сторону; двигатель учитывает это. Угол каждого колена по-прежнему задает положение своего поршня в цикле, а Инструмент настройки фаз настраивает колена и кулачки на всех линиях одновременно.",
     "why": "Cogwheels are called 'колеса' instead of the Create term 'шестерни'."
   },
   "create_engines.ponder.coupled_cranks.text_4": {
+    "fix": "Топливо, масло, аккумуляторы, датчики и каждый цилиндр на любом из валов принадлежат одному двигателю. Его расчет мощности и порядок работы едины, поэтому широкие компоновки W, H и X, а также больше цилиндров, чем вмещает один вал, — это просто дополнительные линии.",
     "h": "b46d6edb7e5f",
     "severity": "minor",
     "t": "afce06729278",
     "verdict": "fixed",
+    "was": "Топливо, масло, аккумуляторы, датчики и каждый цилиндр на любом из валов принадлежат одному двигателю. Его расчет мощности и порядок работы едины, поэтому широкие компоновки W, H и X, а также длинные валы — это просто дополнительные линии.",
     "why": "'more cylinders than one crank can carry' became just 'long shafts', losing the meaning."
   },
   "create_engines.ponder.coupled_cranks.text_5": {
+    "fix": "Сопряжение происходит только при точном соотношении 1:1. Валы с передаточным отношением 2:1 остаются отдельными двигателями в одной сети, и побеждает более быстрый. Инженерные очки покажут число коленчатых валов в двигателе.",
     "h": "bb63022714c0",
     "severity": "minor",
     "t": "b40c7a3e26da",
     "verdict": "fixed",
+    "was": "Сопряжение происходит только при точном соотношении 1:1. Валы с передаточным отношением 2:1 остаются отдельными двигателями в одной сети, и более быстрый берет нагрузку на себя. Инженерные очки покажут число коленчатых валов в двигателе.",
     "why": "'the faster one wins' is rendered as 'takes the load', which adds a meaning the English does not have."
   },
   "create_engines.ponder.crankshaft.header": {
@@ -5545,10 +5691,12 @@
     "verdict": "ok"
   },
   "create_engines.ponder.electric_parts.text_5": {
+    "fix": "Оба блока берут энергию только из аккумуляторов, не находящихся в резерве, поэтому использование Гаечного ключа на аккумуляторе сохраняет его заряд для стартера и свечей. Инженерные очки на головке покажут, что установлено; Динамометр учитывает их характеристики только пока в батарейном блоке есть свободный заряд.",
     "h": "8ff20b1f412e",
     "severity": "major",
     "t": "2ab85fc5abbc",
     "verdict": "fixed",
+    "was": "Оба блока берут энергию только из аккумуляторов, не находящихся в резерве, поэтому использование Гаечного ключа на аккумуляторе сохраняет его заряд для стартера и свечей. Инженерные очки на головке покажут, что установлено; Динамометр учитывает их характеристики только пока в ряду цилиндров есть свободный заряд.",
     "why": "'bank' here is the battery bank, but 'ряд цилиндров' means a row of cylinders."
   },
   "create_engines.ponder.engine_casing.header": {
@@ -5558,17 +5706,21 @@
     "verdict": "ok"
   },
   "create_engines.ponder.engine_casing.text_1": {
+    "fix": "Ряд цилиндров с трубопроводами состоит из множества отдельных деталей.",
     "h": "7b7cacc5b0a8",
     "severity": "major",
     "t": "0dd8be52107d",
     "verdict": "fixed",
+    "was": "Ряд цилиндров с трубопроводами состояит из множества отдельных деталей.",
     "why": "Spelling error 'состояит'."
   },
   "create_engines.ponder.engine_casing.text_2": {
+    "fix": "Кожух двигателя — это панели для создания капота или обшивки вокруг двигателя. Он никак не влияет на работу мотора. Соседние панели объединяются в единую, так что вы можете обшивать мотор как угодно.",
     "h": "e9c0a783daed",
     "severity": "minor",
     "t": "4ef34eee7117",
     "verdict": "fixed",
+    "was": "Кожух двигателя — это панели для создания капота или обшивки вокруг двигателя. Он никак не влияет на работу мотора. Соседние панели объединяются в единый щит, так что вы можете обшивать мотор как угодно.",
     "why": "'plate' is called 'панели' and then 'щит' in the same line."
   },
   "create_engines.ponder.engine_casing.text_3": {
@@ -5668,10 +5820,12 @@
     "verdict": "ok"
   },
   "create_engines.ponder.firing_order.text_1": {
+    "fix": "Четырёхтактный цилиндр совершает один рабочий ход раз в два оборота коленчатого вала: 720°. Всё остальное время он лишь создаёт сопротивление на коленчатом валу, поэтому одиночный цилиндр заставляет двигатель дёргаться при каждом ходе и замедляться между ними. Эта пульсация и есть пульсация скорости.",
     "h": "75e09c63f217",
     "severity": "major",
     "t": "7215777a4434",
     "verdict": "fixed",
+    "was": "Четырехтактный цилиндр совершает один рабочий ход раз в два оборота колена: 720°. Все остальное время он лишь создает сопротивление на коленчатом валу, поэтому одиночный цилиндр заставляет двигатель дергаться при каждом ходе и замедляться между ними. Эта пульсация и есть пульсация скорости.",
     "why": "'turns of the crank' means crankshaft revolutions, not the crank throw ('колено')."
   },
   "create_engines.ponder.firing_order.text_10": {
@@ -5681,10 +5835,12 @@
     "verdict": "ok"
   },
   "create_engines.ponder.firing_order.text_11": {
+    "fix": "Инженерные очки на коленчатом валу показывают интервалы воспламенения и пульсацию скорости (Speed ripple), которая становится золотой при неровной работе двигателя. Инженерные очки на цилиндре показывают угол колена, при котором поршень достигает верхней точки.",
     "h": "0e7d654f7ea6",
     "severity": "minor",
     "t": "39da25f6c24a",
     "verdict": "fixed",
+    "was": "Инженерные очки на коленчатом валу показывают интервалы воспламенения и пульсацию скорости (Speed ripple), которая становится золотой при неровной работе двигателя. Инженерные очки на цилиндре показывают угол колена, при котором достигается пик поршня.",
     "why": "'достигается пик поршня' is unnatural for 'the crank angle its piston peaks at'."
   },
   "create_engines.ponder.firing_order.text_12": {
@@ -5754,10 +5910,12 @@
     "verdict": "ok"
   },
   "create_engines.ponder.firing_order.text_9": {
+    "fix": "Угол кулачка определяет, на каком обороте происходит рабочий ход. Распределительный вал вращается вдвое медленнее, поэтому угол кулачка удваивается: кулачок, повернутый на 180° дальше, управляет своим цилиндром так же хорошо, но воспламеняет смесь на целый оборот коленчатого вала позже. Цилиндры 3 и 4 перенесены на второй оборот.",
     "h": "bccae77f75c9",
     "severity": "minor",
     "t": "ee10017f9ebb",
     "verdict": "fixed",
+    "was": "Угол кулачка определяет, на каком обороте происходит рабочий ход. Распределительный вал вращается вдвое медленнее, поэтому угол кулачка считается вдвойне: кулачок, повернутый на 180° дальше, управляет своим цилиндром так же хорошо, но воспламеняет смесь на целый оборот колена позже. Цилиндры 3 и 4 перенесены на второй оборот.",
     "why": "'считается вдвойне' is awkward and 'оборот колена' should be a crankshaft turn."
   },
   "create_engines.ponder.flywheel.header": {
@@ -5815,10 +5973,12 @@
     "verdict": "ok"
   },
   "create_engines.ponder.fuels.text_1": {
+    "fix": "В Чаше можно получить любое топливо; Ректификационная колонна делает то же самое быстрее и с меньшим расходом сырья. Из шести прессованных семян получается 100 mB Растительного масла, а из двух саженцев, подсолнухов, четырех какао-бобов или шести сушеных ламинарий — 50 mB.",
     "h": "08c341ee47b9",
     "severity": "major",
     "t": "6b1d9c6fcf60",
     "verdict": "fixed",
+    "was": "В Чаше можно получить любое топливо; Ректификационная колона делает то же самое быстрее и с меньшим расходом сырья. Из шести прессованных семян получается 100 mB Растительного масла, а из двух саженцев, подсолнухов, четырех какао-бобов или шести сушеных ламинарий — 50 mB.",
     "why": "Typo: 'Ректификационная колона' should be 'колонна'."
   },
   "create_engines.ponder.fuels.text_2": {
@@ -5828,10 +5988,12 @@
     "verdict": "ok"
   },
   "create_engines.ponder.fuels.text_3": {
+    "fix": "При нагреве над Горелкой всполоха или Теплообменником выхлопных газов Чаша варит Растительное масло с углем, превращая его в Дизельное топливо. Дизель затем расщепляется с порошком всполоха в Бензин или со светящейся пылью в Керосин.",
     "h": "831112928f78",
     "severity": "major",
     "t": "b0c09bf9749c",
     "verdict": "fixed",
+    "was": "При нагреве над Горелкой всполоха или Теплообменником выхлопных газов Чаша варит Растительное масло с углем, превращая его в Дизельное топливо. Дизель затем расщепляется со стержнем ифрита в Бензин, или со светопылью в Керосин.",
     "why": "'blaze powder' is rendered as a blaze rod ('стержень ифрита'), and glowstone dust is 'светящаяся пыль' in Minecraft."
   },
   "create_engines.ponder.fuels.text_4": {
@@ -5841,10 +6003,12 @@
     "verdict": "ok"
   },
   "create_engines.ponder.fuels.text_5": {
+    "fix": "При сильном нагреве (как над Теплообменником выхлопных газов крупного двигателя) та же смесь не требует сахара и дает 70 mB. Не добавляйте сахар: с ним чаша выполнит рецепт для обычного нагрева.",
     "h": "fa5b194703d8",
     "severity": "major",
     "t": "57927928ceb3",
     "verdict": "fixed",
+    "was": "При сильном нагреве (как над Теплообменником выхлопных газов крупного двигателя) та же смесь не требует сахара и дает 70 mB. Не добавляйте сахар: с ним чаша переключится на обычный heated-рецепт.",
     "why": "Untranslated English 'heated-рецепт' left in the Russian line."
   },
   "create_engines.ponder.fuels.text_6": {
@@ -5974,17 +6138,21 @@
     "verdict": "ok"
   },
   "create_engines.ponder.heat_exchanger.text_3": {
+    "fix": "Примерно от двух цилиндров, работающих на оборотах, нагрев считается обычным: этого достаточно для всех рецептов с нагревом из раздела «Производство топлива в чаше».",
     "h": "8c295cc4ba89",
     "severity": "minor",
     "t": "5fad1d50e75f",
     "verdict": "fixed",
+    "was": "Примерно от двух цилиндров, работающих на оборотах, нагрев считается обычным (heated): этого достаточно для всех базовых рецептов из раздела «Производство топлива в чаше».",
     "why": "Untranslated English 'heated' in parentheses, and 'every heated recipe' became 'базовых рецептов', changing the meaning."
   },
   "create_engines.ponder.heat_exchanger.text_4": {
+    "fix": "Примерно от семи цилиндров нагрев становится сильным, как у горелки всполоха с тортом всполоха: этого хватает для двойного выхода Этанола, получения Метанола и переработки Отработанного масла в Моторное масло.",
     "h": "aeea3f858807",
     "severity": "minor",
     "t": "1610c214a6af",
     "verdict": "fixed",
+    "was": "Примерно от семи цилиндров нагрев становится сильным (superheated), аналогично горелке с тортом всполоха: этого хватает для двойного выхода Этанола, получения Метанола и переработки Отработанного масла в Моторное масло.",
     "why": "Untranslated English 'superheated' left in parentheses."
   },
   "create_engines.ponder.heat_exchanger.text_5": {
@@ -6030,10 +6198,12 @@
     "verdict": "ok"
   },
   "create_engines.ponder.heavy_starter.text_2": {
+    "fix": "Он принимает на себя в 2.5 раза больше нагрузки, чем обычный Стартер, поэтому создает во столько же раз меньшую нагрузку на собственном входе. Большой двигатель, способный остановить слабый источник, может быть проворочен таким стартером.",
     "h": "779cd1b212c0",
     "severity": "minor",
     "t": "d828a35561fd",
     "verdict": "fixed",
+    "was": "Он принимает на себя в 2.5 раза больше нагрузки, чем обычный Стартер, поэтому создает во столько же раз меньше стресса на собственном входе. Большой двигатель, способный заглушить слабый источник, может быть проворочен таким стартером.",
     "why": "'stress' is calqued as 'стресса' instead of load, and 'stall' as 'заглушить'."
   },
   "create_engines.ponder.heavy_starter.text_3": {
@@ -6043,10 +6213,12 @@
     "verdict": "ok"
   },
   "create_engines.ponder.heavy_starter.text_4": {
+    "fix": "Он также прикрывает воздушную заслонку холодного мотора при прокрутке, чтобы холод не мешал запуску. Заслонка остается прикрытой еще несколько секунд после отпускания, давая мотору стабилизироваться.",
     "h": "30e704c2355f",
     "severity": "major",
     "t": "5a9e3b6f7e62",
     "verdict": "fixed",
+    "was": "Он также прикрывает воздушную заслонку холодного мотора при прокрутке, чтобы холод не мешал запуск. Заслонка остается прикрытой еще несколько секунд после отпускания, давая мотору стабилизироваться.",
     "why": "Wrong case: 'не мешал запуск' must be 'не мешал запуску'."
   },
   "create_engines.ponder.heavy_starter.text_5": {
@@ -6056,10 +6228,12 @@
     "verdict": "ok"
   },
   "create_engines.ponder.heavy_starter.text_6": {
+    "fix": "Он также может прокручивать двигатель с искровым зажиганием от своего Аккумулятора без внешнего привода, но двигателю с воспламенением от сжатия всегда требуется вращение.",
     "h": "77dc4028af4e",
     "severity": "major",
     "t": "4779a8b1eae4",
     "verdict": "fixed",
+    "was": "Он также может прокручивать бензиновый двигатель от своего Аккумулятора без внешнего привода, но дизельному мотору всегда требуется вращение.",
     "why": "'spark engine' and 'compression engine' are narrowed to petrol and diesel, which is not what the English says."
   },
   "create_engines.ponder.hi_flow.header": {
@@ -6075,10 +6249,12 @@
     "verdict": "ok"
   },
   "create_engines.ponder.hi_flow.text_2": {
+    "fix": "Широкий тракт позволяет цилиндрам лучше наполняться на высоких оборотах — примерно на четверть лучше на полных оборотах и широких коллекторах с обеих сторон. На малых оборотах воздух движется медленнее и хуже наполняет цилиндр, поэтому ниже ~64 RPM теряется пара процентов.",
     "h": "55526550ad2d",
     "severity": "minor",
     "t": "46aa3db11cec",
     "verdict": "fixed",
+    "was": "Широкий тракт позволяет цилиндрам лучше наполняться на высоких оборотах — примерно на четверть лучше при полном газе и широких коллекторах с обеих сторон. На малых оборотах воздух движется медленнее и хуже наполняет гильзу, поэтому ниже ~64 RPM теряется пара процентов.",
     "why": "'гильзу' is the wrong word for what air fills, and 'full speed' is rendered as 'полном газе' (throttle)."
   },
   "create_engines.ponder.hi_flow.text_3": {
@@ -6178,10 +6354,12 @@
     "verdict": "ok"
   },
   "create_engines.ponder.lubrication.text_7": {
+    "fix": "Моторное масло получается смешиванием Растительного масла в нагреваемой Чаше со Сгустком слизи, Сгустком магмы, двумя комьями глины или, для наилучшего выхода, Глицерином. Смазочное масло из The Factory Must Grow и смазка из Petrochem также подойдут.",
     "h": "d656a81bd543",
     "severity": "major",
     "t": "455fe19c467a",
     "verdict": "fixed",
+    "was": "Моторное масло получается смешиванием Растительного масла в нагреваемой Чаше со Сгустком слива, Сгустком магмы, двумя Комочками глины или, для наилучшего выхода, Глицерином. Смазочное масло из The Factory Must Grow и смазка из Petrochem также подойдут.",
     "why": "'Slime Ball' is mistranslated as 'Сгусток слива' (plum); it is slime."
   },
   "create_engines.ponder.maf_sensor.header": {
@@ -6191,10 +6369,12 @@
     "verdict": "ok"
   },
   "create_engines.ponder.maf_sensor.text_1": {
+    "fix": "Форсунка подаёт строго заданную порцию топлива, независимо от того, сколько воздуха вдохнул цилиндр. Наполнение воздухом падает с ростом оборотов, поэтому порция, подходящая для малых оборотов, становится обогащённой на высокой скорости.",
     "h": "2d60b4591a5b",
     "severity": "major",
     "t": "1fb5a27f3e9f",
     "verdict": "fixed",
+    "was": "Форсунка подаёт строго заданную порцию топлива, независимо от того, сколько воздуха вдожнул цилиндр. Наполнение воздухом падает с ростом оборотов, поэтому порция, подходящая для малых оборотов, становится обогащённой на высокой скорости.",
     "why": "Spelling error 'вдожнул' (should be 'вдохнул')."
   },
   "create_engines.ponder.maf_sensor.text_2": {
@@ -6258,10 +6438,12 @@
     "verdict": "ok"
   },
   "create_engines.ponder.maker_plate.text_5": {
+    "fix": "Краситель окрашивает её лицевую сторону (или рамку при приседании), а ведро воды отмывает её обратно до латуни. Светящийся чернильный мешок заставляет текст светиться, а обычный чернильный мешок гасит свечение.",
     "h": "fc426c6d04fa",
     "severity": "major",
     "t": "84cdb4712806",
     "verdict": "fixed",
+    "was": "Краситель окрашивает её лицевую сторону (или рамку при приседании), а ведро воды отмывает её обратно до латуни. Светящийся щиток заставляет текст светиться, а обычный чернильный мешок гасит свечение.",
     "why": "'glow ink sac' is rendered as 'Светящийся щиток', a different item; it is the glow ink sac."
   },
   "create_engines.ponder.maker_plate.text_6": {
@@ -6307,10 +6489,12 @@
     "verdict": "ok"
   },
   "create_engines.ponder.mixture.text_4": {
+    "fix": "Слишком мало топлива ничем не лучше. Бедный цилиндр слаб, а двигатель с искровым зажиганием не может воспламенить слишком бедную или слишком богатую смесь.",
     "h": "90133db3be4f",
     "severity": "major",
     "t": "794601256d0b",
     "verdict": "fixed",
+    "was": "Слишком мало топлива ничем не лучше. Бедный цилиндр слаб, а бензиновый двигатель со свечой зажигания не может воспламенить слишком бедную или слишком богатую смесь.",
     "why": "'spark engine' is narrowed to a petrol engine."
   },
   "create_engines.ponder.mixture.text_5": {
@@ -6350,10 +6534,12 @@
     "verdict": "ok"
   },
   "create_engines.ponder.moving_engine.text_1": {
+    "fix": "Create Aeronautics перемещает блоки как единую движущуюся структуру. Двигатель, встроенный в неё, остаётся двигателем: он обнаруживается и работает точно так же, как на земле, и передаёт свою мощность валам, которые вращает.",
     "h": "244eea6d27b1",
     "severity": "major",
     "t": "ea80727f390e",
     "verdict": "fixed",
+    "was": "Create Aeronautics перемещает блоки как единую движущуюся структуру. Двигатель, встроенный в неё, остаётся двигателем: он обнаруживается и работает точно так же, как на земле, и передаёт своё напряжение на валы, которые вращает.",
     "why": "'stress' is rendered as 'напряжение' (voltage), which is a wrong sense in a Create context."
   },
   "create_engines.ponder.moving_engine.text_2": {
@@ -6381,17 +6567,21 @@
     "verdict": "ok"
   },
   "create_engines.ponder.muffler.text_1": {
+    "fix": "Каждая вспышка — это хлопок, и выхлоп большого двигателя слышен очень далеко.",
     "h": "6d2b70bee5f8",
     "severity": "major",
     "t": "9b24a16c6a7b",
     "verdict": "fixed",
+    "was": "Каждый вспышка — это хлопок, и выхлоп большого двигателя слышен очень далеко.",
     "why": "Gender error: 'Каждый вспышка' must be 'Каждая вспышка'."
   },
   "create_engines.ponder.muffler.text_2": {
+    "fix": "Глушитель, установленный в выхлопной магистрали, убирает резкий звук. Рычание двигателя, его хлопки и щелчки становятся тише.",
     "h": "f480581dac8c",
     "severity": "minor",
     "t": "5d7c7fe0a939",
     "verdict": "fixed",
+    "was": "Глушитель, установленный в выхлопной магистрали, убирает резкий звук. Рычание двигателя, его хлопки и вспышки становятся тише.",
     "why": "'pops' is not 'вспышки' (flashes)."
   },
   "create_engines.ponder.muffler.text_3": {
@@ -6467,10 +6657,12 @@
     "verdict": "ok"
   },
   "create_engines.ponder.nitrous_vaporiser.text_4": {
+    "fix": "Заряд сжимается так же, как при наддуве, поэтому двигатель с высокой степенью сжатия может воспламеняться преждевременно раньше, а двигатель с нехваткой топлива получит малый прирост. Откуда берется жидкость, см. «Производство закиси азота».",
     "h": "80e3b2a3ffac",
     "severity": "minor",
     "t": "e7f77d77788c",
     "verdict": "fixed",
+    "was": "Заряд сжимается так же, как при наддуве, поэтому двигатель с высокой степенью сжатия может детонировать раньше, а двигатель с нехваткой топлива получит малый прирост. Откуда берется жидкость, см. «Производство закиси азота».",
     "why": "'pre-ignite' means premature ignition, not detonation."
   },
   "create_engines.ponder.precision_parts.header": {
@@ -6486,10 +6678,12 @@
     "verdict": "ok"
   },
   "create_engines.ponder.precision_parts.text_2": {
+    "fix": "Прецизионная головка цилиндра имеет четыре клапана и шатровую камеру сгорания. Она дышит примерно в полтора раза свободнее, что наиболее важно на скорости, и быстрее воспламеняет заряд.",
     "h": "b97772f2a2ae",
     "severity": "major",
     "t": "07f8d17d3efd",
     "verdict": "fixed",
+    "was": "Прецизионная головка цилиндра имеет четыре клапана и шатрообразную камеру сгорания. Она вдыхает примерно в полтора раза freer, что наиболее важно на скорости, и быстрее воспламеняет заряд.",
     "why": "Untranslated English word 'freer' left in the Russian sentence."
   },
   "create_engines.ponder.precision_parts.text_3": {
@@ -6523,10 +6717,12 @@
     "verdict": "ok"
   },
   "create_engines.ponder.radiator.text_3": {
+    "fix": "Более холодный двигатель лучше дышит. Вода или Охлаждающая жидкость в Поддоне уносит тепло и расходуется при этом; Радиатор же сохраняет свою жидкость.",
     "h": "3395e5eadb48",
     "severity": "minor",
     "t": "89c402ddfc9a",
     "verdict": "fixed",
+    "was": "Более холодный двигатель лучше дышит. Вода или Охлаждающая жидкость в Поддоне уносит тепло и расходуется при этом; Радиатор же сохраняет свой хладагент.",
     "why": "The coolant is called 'Охлаждающая жидкость' and then 'хладагент' in the same line."
   },
   "create_engines.ponder.radiator.text_4": {
@@ -6548,10 +6744,12 @@
     "verdict": "ok"
   },
   "create_engines.ponder.radiator.text_7": {
+    "fix": "Чаша или котел сверху используют избыточное тепло: пока радиатор отводит достаточно тепла, он считается источником нагрева. Сильного нагрева он никогда не даёт.",
     "h": "f9ef941fb471",
     "severity": "major",
     "t": "049a1a1fddf4",
     "verdict": "fixed",
+    "was": "Чаша или котел сверху используют избыточное тепло: пока радиатор отводит достаточно тепла, он считается источником нагрева. Он никогда не перегревается до наивысшей температуры.",
     "why": "'It never superheats' means the radiator never counts as a superheated heat source, not that it never overheats."
   },
   "create_engines.ponder.radiator.text_8": {
@@ -6573,10 +6771,12 @@
     "verdict": "ok"
   },
   "create_engines.ponder.rain_cap.text_2": {
+    "fix": "Защитный колпачок надевается на открытый конец выхлопной трубы: используйте его на том конце, откуда выходит выхлоп. Он подходит только туда и никуда больше.",
     "h": "7f10348e079a",
     "severity": "major",
     "t": "397d62ca3932",
     "verdict": "fixed",
+    "was": "Защитный колпачок надевается на открытый зева выхлопной трубы: используйте его на том конце, откуда выходит выхлоп. Он подходит только туда и никуда больше.",
     "why": "Ungrammatical 'на открытый зева' (wrong case, wrong word for the pipe's open mouth)."
   },
   "create_engines.ponder.rain_cap.text_3": {
@@ -6604,10 +6804,12 @@
     "verdict": "ok"
   },
   "create_engines.ponder.refinery.text_1": {
+    "fix": "Ректификационная колонна производит топливо из сырья за один проход. Основание представляет собой квадрат из Кипятильников шириной от одного до трёх блоков, установленный на Горелку всполоха или другой источник тепла.",
     "h": "b5c6c2ccf602",
     "severity": "minor",
     "t": "13d0e5d53c58",
     "verdict": "fixed",
+    "was": "Перегонная колонна производит топливо из сырья за один проход. Основание представляет собой квадрат из Кипятильников шириной от одного до трёх блоков, установленный на Горелку всполоха или другой источник тепла.",
     "why": "The part is called 'Перегонная колонна' here but 'Ректификационная колонна' everywhere else in the mod."
   },
   "create_engines.ponder.refinery.text_2": {
@@ -6623,10 +6825,12 @@
     "verdict": "ok"
   },
   "create_engines.ponder.refinery.text_4": {
+    "fix": "Каждая цепочка расходует катализатор: уголь для дизельного топлива, порошок всполоха для бензина, светящуюся пыль для керосина, адский нарост для этанола и бревно для метанола. Передайте его в Кипятильник вручную или позвольте подавать его воронке Create или обычной воронке.",
     "h": "69d6353ae97a",
     "severity": "major",
     "t": "4d5803b08ea4",
     "verdict": "fixed",
+    "was": "Каждая цепочка расходует катализатор: уголь для дизельного топлива, порошок всполоха для бензина, светопыль для керосина, адский нарост для этанола и древесину для метанола. Передайте его в Кипятильник вручную или позвольте воронке или жёлобу подавать его.",
     "why": "'hopper' is rendered as 'жёлоб' (a chute), and 'a log' as 'древесину'; 'светопыль' is not the Minecraft name for glowstone dust."
   },
   "create_engines.ponder.refinery.text_5": {
@@ -6678,10 +6882,12 @@
     "verdict": "ok"
   },
   "create_engines.ponder.rotor.text_1": {
+    "fix": "Корпус ротора — это звено коленчатого вала, которое объединяет в себе цилиндр и головку. Внутри него треугольный ротор вращается на эксцентрике вала со скоростью, составляющей треть от скорости вала.",
     "h": "2cc63efb6831",
     "severity": "major",
     "t": "63c45d6190d6",
     "verdict": "fixed",
+    "was": "Корпус ротора — это звено коленчатого вала, которое объединяет в себе цилиндр и головку. Внутри него треугольный ротор вращается на эксцентрик-валу со скоростью, составляющей треть от скорости вала.",
     "why": "'эксцентрик-валу' is ungrammatical and unnatural for 'the shaft's eccentric'."
   },
   "create_engines.ponder.rotor.text_2": {
@@ -6781,10 +6987,12 @@
     "verdict": "ok"
   },
   "create_engines.ponder.spark.text_3": {
+    "fix": "Аккумулятор сам по себе не вырабатывает заряд. Генератор заряжает примыкающие к нему аккумуляторы, а также аккумуляторы двигателя, с которым соприкасается, пока его вал вращается, создавая небольшую нагрузку на сеть.",
     "h": "06cb0917a062",
     "severity": "major",
     "t": "68b15d2220b1",
     "verdict": "fixed",
+    "was": "Аккумулятор сам по себе не вырабатывает заряд. Генератор заряжает примыкающие к нему аккумуляторы, а также аккумуляторы двигателя, с которым соприкасается, пока его вал вращается, потребляя немного напряжение сети.",
     "why": "Broken grammar 'потребляя немного напряжение сети'; stress is load, not voltage."
   },
   "create_engines.ponder.spark.text_4": {
@@ -6794,24 +7002,30 @@
     "verdict": "ok"
   },
   "create_engines.ponder.spark.text_5": {
+    "fix": "На линии вала самого коленчатого вала или на валу, соединённом с ним 1:1, прокрутка заряжает аккумулятор, а работающий двигатель поддерживает его полный заряд.",
     "h": "c13431efa37a",
     "severity": "major",
     "t": "b9d92af6ce06",
     "verdict": "fixed",
+    "was": "При вращении вала (или вала, соединённого с ним 1:1) прокрутка стартером заряжает аккумулятор, а работающий двигатель поддерживает его полный заряд.",
     "why": "The condition 'on the crank's own shaft line, or a shaft geared to it one to one' is garbled and 'by a starter' is added."
   },
   "create_engines.ponder.spark.text_6": {
+    "fix": "Холод снижает эффективную ёмкость: холодный двигатель требует больше энергии на каждую искру, а холодный аккумулятор отдаёт лишь часть своего заряда. В статье «Аккумуляторы: три размера» описаны блоки аккумуляторов, резервы и способы их обогрева.",
     "h": "b09b876395b8",
     "severity": "major",
     "t": "fc9b15d8de5a",
     "verdict": "fixed",
+    "was": "Холод снижает эффективную ёмкость: холодный двигатель требует больше энергии на каждую искру, а холодный аккумулятор отдаёт лишь часть своего заряда. В статье «Аккумуляторы: три размера» описаны ряды цилиндров, резервы и способы их обогрева.",
     "why": "'banks' (battery banks) is rendered as 'ряды цилиндров', the wrong sense."
   },
   "create_engines.ponder.spark.text_7": {
+    "fix": "Стартер, прокручивающий двигатель с искровым зажиганием, также расходует энергию аккумуляторов. При наличии вращения на входе он крутит на полной скорости; без него — двигатель прокручивается только от аккумуляторов (а при разряженном блоке аккумуляторов вращение прекратится).",
     "h": "883753557208",
     "severity": "major",
     "t": "60e21a3d4249",
     "verdict": "fixed",
+    "was": "Стартер, прокручивающий бензиновый двигатель, также расходует энергию аккумуляторов. При наличии вращения на входе он крутит на полной скорости; без него — двигатель прокручивается только от аккумуляторов (а при разряженном ряде цилиндров вращение прекратится).",
     "why": "'flat bank' is rendered as 'ряд цилиндров', and 'spark engine' is narrowed to a petrol engine."
   },
   "create_engines.ponder.spark.text_8": {
@@ -6845,10 +7059,12 @@
     "verdict": "ok"
   },
   "create_engines.ponder.starter.text_3": {
+    "fix": "Он сцепляется с валом при подаче сигнала редстоуна. Прокрутка остановленного двигателя требует усилий, что создаёт нагрузку на входе стартера.",
     "h": "ba77b0a2be2c",
     "severity": "major",
     "t": "d6241209f9d9",
     "verdict": "fixed",
+    "was": "Он сцепляется с валом при подаче сигнала редстоуна. Прокрутка остановленного двигателя требует усилий, что создаёт напряжение сети на входе стартера.",
     "why": "Stress is rendered as 'напряжение сети' (voltage), a wrong sense; it is load on the input."
   },
   "create_engines.ponder.starter.text_4": {
@@ -6864,17 +7080,21 @@
     "verdict": "ok"
   },
   "create_engines.ponder.starter.text_6": {
+    "fix": "Как только двигатель запустится и раскрутится быстрее стартера, обгонная муфта расцепит их. Снимите сигнал, и двигатель продолжит работать самостоятельно.",
     "h": "00889019b1a4",
     "severity": "major",
     "t": "1198ee59c23b",
     "verdict": "fixed",
+    "was": "Как только двигатель заведомо запустится и раскрутится быстрее стартера, обгонная муфта расцепит их. Снимите сигнал, и двигатель продолжит работать самостоятельно.",
     "why": "'заведомо' means 'knowingly', not what the line says."
   },
   "create_engines.ponder.starter.text_7": {
+    "fix": "Рукоятка на коленчатом валу также подходит для запуска небольших двигателей. Рукоятка, вращающая вал самого стартера, задействует его вообще без сигнала редстоуна, так что севший аккумулятор — не тупик. Для больших двигателей нужен мощный стартер.",
     "h": "2dd511219f08",
     "severity": "major",
     "t": "5cb1dc6b574d",
     "verdict": "fixed",
+    "was": "Рукоятка на коленчатом валу также подходить для запуска небольших двигателей. Рукоятка, вращающая вал самого стартера, задействует его вообще без сигнала редстоуна, так что севший аккумулятор — не тупик. Для больших двигателей нужен мощный стартер.",
     "why": "Grammar error 'Рукоятка ... также подходить' (infinitive instead of 'подходит')."
   },
   "create_engines.ponder.summing_differential.header": {
@@ -6964,17 +7184,21 @@
     "verdict": "ok"
   },
   "create_engines.ponder.sump.text_6": {
+    "fix": "Масло деградирует в процессе работы, и отработанное масло создаёт дополнительное трение. Включите замену масла на панели значений поддона: отработанное масло выводится как «Отработанное масло», а подаваемое свежее масло занимает его место.",
     "h": "e02fd150eb2e",
     "severity": "major",
     "t": "5640d691aafb",
     "verdict": "fixed",
+    "was": "Масло деградирует в процессе работы, и отработанное масло создаёт дополнительное трение. Включите замену масла на панели значений поддона: отработанное масло выводится как «Used Oil», а подаваемое свежее масло занимает его место.",
     "why": "Used Oil is left in English in quotes instead of the glossary name Отработанное масло."
   },
   "create_engines.ponder.sump.text_7": {
+    "fix": "Отработанное масло необходимо отводить по трубам, иначе замена остановится. Сжигайте его как низкосортное топливо, перерабатывайте обратно в масло, коксуйте в древесный уголь или избавляйтесь от него: см. «Производство топлива в чаше».",
     "h": "9ba8509b2e2d",
     "severity": "major",
     "t": "61daf5939505",
     "verdict": "fixed",
+    "was": "Отработанное масло необходимо отводить по трубам, иначе замена остановится. Сжигайте его как низкосортное топливо, перерабатывайте обратно в масло, сжигайте в древесный уголь или утилизируйте: см. «Производство топлива в чаше».",
     "why": "\"Coke it into charcoal\" is translated as \"burn\" (сжигайте), which is the wrong sense and duplicates the first option."
   },
   "create_engines.ponder.sump.text_8": {
@@ -6984,10 +7208,12 @@
     "verdict": "ok"
   },
   "create_engines.ponder.sump.text_9": {
+    "fix": "Тот же поддон принимает охлаждающую жидкость с любой грани: воду или охлаждающую жидкость двигателя, которая работает эффективнее. Она расходуется на отвод тепла. Влияние температуры на двигатель описано в статьях «Температура двигателя» и «Радиатор».",
     "h": "b871a4aab30d",
     "severity": "major",
     "t": "7f62301ea8a0",
     "verdict": "fixed",
+    "was": "Тот же поддон принимает охлаждающую жидкость с любой грани: воду или моторную охлаждающую жидкость, которая работает эффективнее. Она расходуется на отвод тепла. Влияние температуры на двигатель описано в статьях «Температура двигателя» и «Радиатор».",
     "why": "Engine Coolant is called \"моторная охлаждающая жидкость\" instead of the glossary name Охлаждающая жидкость."
   },
   "create_engines.ponder.supercharger.header": {
@@ -7027,10 +7253,12 @@
     "verdict": "ok"
   },
   "create_engines.ponder.supercharger.text_14": {
+    "fix": "За вычетом этой нагрузки он создаёт примерно такой же наддув, что и турбонагнетатель на том же пределе, а нагнетатель с переменным приводом — как турбонагнетатель с изменяемой геометрией: выбирайте по характеру использования двигателя, а не по принципу «что лучше».",
     "h": "dd9d950fe446",
     "severity": "major",
     "t": "0a6d08e4cba2",
     "verdict": "fixed",
+    "was": "За вычетом этой нагрузки он выдаёт примерно ту же мощность, что и турбонагнетатель на том же пределе, а нагнетатель с переменным приводом — как турбонагнетатель с изменяемой геометрией: выбирайте по характеру использования двигателя, а не по принципу «что лучше».",
     "why": "The English says the two compare in boost, but the translation says \"power\" (мощность)."
   },
   "create_engines.ponder.supercharger.text_2": {
@@ -7040,17 +7268,21 @@
     "verdict": "ok"
   },
   "create_engines.ponder.supercharger.text_3": {
+    "fix": "Платой становится нагрузка на вал. Вращение воздуходувки нагружает вал пропорционально числу обслуживаемых цилиндров и создаваемому наддуву, поэтому при приводе от вала самого двигателя эта мощность отбирается у его отдачи.",
     "h": "0ef2aa7345ac",
     "severity": "major",
     "t": "22548633f75d",
     "verdict": "fixed",
+    "was": "Платой является нагрузка (stress). Вращение воздуходувки нагружает вал пропорционально количеству питаемых цилиндров и создаваемому наддуву, поэтому при приводе от коленчатого вала эта мощность отбирается из общей отдачи двигателя.",
     "why": "English word \"(stress)\" left in the Russian text and \"питаемых цилиндров\" is unnatural."
   },
   "create_engines.ponder.supercharger.text_4": {
+    "fix": "Перепускной клапан удерживает наддув на пределе, заданном на панели значений; подберите передаточное отношение вала под нужные обороты. Сигнал редстоуна полностью открывает перепуск и сбрасывает наддув.",
     "h": "70c62f12e8a1",
     "severity": "minor",
     "t": "1d29855d38de",
     "verdict": "fixed",
+    "was": "Перепускной клапан удерживает наддув на пределе, заданном на панели значений; подберите передаточное отношение вала под нужные обороты. Сигнал редстоуна полностью открывает байпас и сбрасывает наддув.",
     "why": "The bypass is called \"Перепускной клапан\" and then \"байпас\" in the same line."
   },
   "create_engines.ponder.supercharger.text_5": {
@@ -7078,10 +7310,12 @@
     "verdict": "ok"
   },
   "create_engines.ponder.supercharger.text_9": {
+    "fix": "Параллельные ступени с разветвлением потока делят поток воздуха: цилиндры получают среднее давление, а колёса меньшего размера быстрее раскручиваются.",
     "h": "9f77eb8b2d84",
     "severity": "minor",
     "t": "76a6b83bbbc8",
     "verdict": "fixed",
+    "was": "Параллельные ступени с разветвлением потока делят поток воздуха: цилиндры получают среднее давление, а колеса меньшего размера быстрее выходят на буст.",
     "why": "\"Буст\" is not the glossary word for boost and \"spool sooner\" is better said as раскручиваются."
   },
   "create_engines.ponder.throttle.header": {
@@ -7121,17 +7355,21 @@
     "verdict": "ok"
   },
   "create_engines.ponder.throttle.text_5": {
+    "fix": "Степень открытия растёт линейно с силой сигнала. При упоре холостого хода 20%% сила 0 даёт 20%%, сила 8 — около 63%%, а сила 15 — 100%%. Инженерные очки на заслонке показывают её текущее открытие.",
     "h": "ea752554fa09",
     "severity": "minor",
     "t": "012fb96fd98a",
     "verdict": "fixed",
+    "was": "Степень открытия растёт линейно с силой сигнала. При упоре холостого хода 20%% сила 0 даёт 20%%, сила 8 — около 63%%, а сила 15 — 100%%. Инженерные очки на клапане показывают его текущее открытие.",
     "why": "The throttle valve is \"заслонка\" elsewhere but \"клапан\" here."
   },
   "create_engines.ponder.throttle.text_6": {
+    "fix": "Вторая панель значений, «Полный проход», задаёт открытие при максимальном сигнале: 100%% соответствует стандартному впуску, а значения до 150%% увеличивают сечение, позволяя высокооборотным двигателям дышать свободнее, чем даёт один впуск. Без сигнала параметр ни на что не влияет.",
     "h": "9660b8926116",
     "severity": "minor",
     "t": "406511d2a5d4",
     "verdict": "fixed",
+    "was": "Вторая панель значений (полный проход) задаёт открытие при максимальном сигнале: 100%% соответствует стандартному впуску, а значения до 150%% увеличивают сечение, позволяя высокооборотным двигателям дышать свободнее, чем даёт один впуск. Без сигнала параметр ни на что не влияет.",
     "why": "The panel name is \"Полный проход\" in the value list, and this line should say it the same way."
   },
   "create_engines.ponder.throttle.text_7": {
@@ -7147,24 +7385,30 @@
     "verdict": "ok"
   },
   "create_engines.ponder.throttle.text_9": {
+    "fix": "Его привод регулирует подачу топлива через форсунки пропорционально воздуху, поэтому закрытие дросселя не приведёт к переливу топлива. Дозировка топлива при этом всё равно настраивается под рабочие обороты двигателя.",
     "h": "02c7b4488834",
     "severity": "minor",
     "t": "f286d4038485",
     "verdict": "fixed",
+    "was": "Его привод регулирует подачу топлива через форсунки пропорционально воздуху, поэтому закрытие дросселя не приведёт к переливу топлива. Дозирование топлива при этом всё равно настраивается под рабочие обороты двигателя.",
     "why": "Fuel Metering is called \"Дозировка топлива\" in the value list, but \"Дозирование\" here."
   },
   "create_engines.ponder.timing_tool.header": {
+    "fix": "Настройка порядка работы цилиндров",
     "h": "d720b219fe4f",
     "severity": "minor",
     "t": "c823013e479f",
     "verdict": "fixed",
+    "was": "Порядок работы цилиндров",
     "why": "The title drops \"Setting\" (the action of setting the order)."
   },
   "create_engines.ponder.timing_tool.text_1": {
+    "fix": "При ручной настройке каждое колено коленчатого вала и каждый кулачок требуют расчёта. Если собрать двигатель так, цилиндры срабатывают парами, и он работает неравномерно.",
     "h": "839307fe1836",
     "severity": "major",
     "t": "70a8a0b3f3fe",
     "verdict": "fixed",
+    "was": "При ручной настройке каждое колено коленчатого вала и каждый кулачок требуют расчёта. Без этого цилиндры будут срабатывать парами, и двигатель будет работать неравномерно.",
     "why": "\"Built like this\" is rendered as \"Без этого\" (without this), which reverses the meaning."
   },
   "create_engines.ponder.timing_tool.text_2": {
@@ -7174,10 +7418,12 @@
     "verdict": "ok"
   },
   "create_engines.ponder.timing_tool.text_3": {
+    "fix": "Используйте его с зажатым Shift, чтобы изменить режим настройки: любой угол (плавный), четверть оборота (крестообразный коленвал, V8), пол-оборота (плоский коленвал) или только кулачки (коленвал останется без изменений). Ещё одно нажатие переводит инструмент в режим точной настройки.",
     "h": "9a7b087811a5",
     "severity": "minor",
     "t": "dadf6a8dce30",
     "verdict": "fixed",
+    "was": "Используйте его с зажатым Shift, чтобы изменить режим настройки: любой угол (гладкий), четверть оборота (cross-plane V8), пол-оборота (flat-plane) или только кулачки (коленвал останется без изменений). Ещё одно нажатие переводит инструмент в режим точной настройки.",
     "why": "Cross-plane and flat-plane are left in English although the tool menu names them in Russian (крестообразный, плоский)."
   },
   "create_engines.ponder.timing_tool.text_4": {
@@ -7187,10 +7433,12 @@
     "verdict": "ok"
   },
   "create_engines.ponder.timing_tool.text_5": {
+    "fix": "В режиме точной настройки он не меняет фазы. При использовании на работающем двигателе он настраивает дозирование топлива каждой форсунки на сбалансированную смесь при текущих оборотах, поэтому предварительно выведите двигатель на рабочую скорость и нагрузку.",
     "h": "8d0134677ac0",
     "severity": "minor",
     "t": "18fb396a06ac",
     "verdict": "fixed",
+    "was": "В режиме точной настройки фаз он не меняет углы. При использовании на работающем двигателе он настраивает дозирование топлива каждой форсунки на сбалансированную смесь при текущих оборотах, поэтому предварительно выведите двигатель на рабочую скорость и нагрузку.",
     "why": "\"Set to tune, it times nothing\" is rendered as \"точной настройки фаз\", which contradicts \"does not change angles\"."
   },
   "create_engines.ponder.timing_tool.text_6": {
@@ -7212,10 +7460,12 @@
     "verdict": "ok"
   },
   "create_engines.ponder.transmission.text_10": {
+    "fix": "Вторая панель на грани задаёт режим работы «Auto». «Обычный» — стандартное поведение. «Эко» переключается на повышенную передачу раньше и держит высокую передачу, нагружая двигатель на низких оборотах. «Спорт» переключается на пониженную передачу раньше и держит низкую, поддерживая высокие обороты с запасом крутящего момента.",
     "h": "c966c96482d5",
     "severity": "minor",
     "t": "60784245d9b0",
     "verdict": "fixed",
+    "was": "Вторая панель на грани задаёт режим работы «Auto». Normal — стандартное поведение. Economy переключается раньше вверх и держит высокую передачу, нагружая двигатель на низких оборотах. Sport переключается раньше вниз и держит низкую передачу, поддерживая высокие обороты с запасом крутящего момента.",
     "why": "The profile names Economy, Normal and Sport are left in English although the value panel shows Эко, Обычный, Спорт."
   },
   "create_engines.ponder.transmission.text_2": {
@@ -7261,10 +7511,12 @@
     "verdict": "ok"
   },
   "create_engines.ponder.transmission.text_9": {
+    "fix": "Она повышает передачу по одной за раз, пока есть запас, и сразу сбрасывает её до подходящей, когда нагрузка становится слишком высокой.",
     "h": "84ba2e4df85a",
     "severity": "major",
     "t": "a2aa99feb122",
     "verdict": "fixed",
+    "was": "Он повышает передачу по одной за раз, пока есть запас, и сбрасывает её сразу на подходящую, когда нагрузка становится слишком высокой.",
     "why": "Wrong gender: Трансмиссия is feminine, but the line says \"Он\"."
   },
   "create_engines.ponder.troubleshooting_running.header": {
@@ -7406,10 +7658,12 @@
     "verdict": "ok"
   },
   "create_engines.ponder.turbo_tuning.text_5": {
+    "fix": "Турбонагнетатель с изменяемой геометрией изготавливается из турбонагнетателя и механизма точности. Версия этого улучшения для нагнетателя — нагнетатель с переменным приводом: см. «Нагнетатели, интеркулеры и ступенчатый наддув».",
     "h": "f2d74f92698e",
     "severity": "major",
     "t": "f5fccce6cbc6",
     "verdict": "fixed",
+    "was": "Турбонагнетатель с изменяемой геометрией крафтится из турбонагнетателя и механизма точности. Версия этого улучшения для нагнетателя — нагнетатель с переменным приводом: см. «Нагнетатели, интеркулеры и составной наддув».",
     "why": "The cross-reference title says \"составной наддув\" but the page is titled \"ступенчатый наддув\"; \"крафтится\" is slang."
   },
   "create_engines.ponder.turbocharger.header": {
@@ -7479,17 +7733,21 @@
     "verdict": "ok"
   },
   "create_engines.ponder.turbocharger.text_8": {
+    "fix": "Сигнал редстоуна на турбонагнетателе полностью открывает перепускной клапан и сбрасывает наддув, подобно клапану сброса наддува. Сброс дросселя при наличии наддува в трубе делает то же самое.",
     "h": "98da1dd39a34",
     "severity": "minor",
     "t": "3054a4e1653e",
     "verdict": "fixed",
+    "was": "Сигнал редстоуна на турбонагнетателе полностью открывает перепускной клапан и сбрасывает наддув, подобно перепускному клапану blow-off. Сброс дросселя при наличии наддува в трубе делает то же самое.",
     "why": "\"blow-off\" is left in English and reuses the wastegate name for a different valve."
   },
   "create_engines.ponder.turbocharger.text_9": {
+    "fix": "Сброшенный воздух выходит рывком, а затем ослабевающей струёй (тем длиннее, чем больше был наддув), а перепускной клапан выпускает небольшое серое облачко со стороны турбины.",
     "h": "1d6a75124f14",
     "severity": "minor",
     "t": "ce4c76204327",
     "verdict": "fixed",
+    "was": "Сброшенный воздух выходит вспышкой, а затем утончающейся струёй (тем длиннее, чем больше был наддув), а перепускной клапан даёт небольшой серый пых со стороны турбины.",
     "why": "\"утончающейся струёй\" and \"пых\" are awkward or slangy for a thinning jet and a puff."
   },
   "create_engines.ponder.variable_governor.header": {
@@ -7559,10 +7817,12 @@
     "verdict": "ok"
   },
   "create_engines.ponder.wear_and_tear.text_13": {
+    "fix": "Поработав без масла несколько минут, поршень заклинивает (кованый — значительно позже): цилиндр блокируется и создаёт сопротивление коленвалу, а поршень остаётся сильно изношенным. Ремонтный комплект позволяет его извлечь.",
     "h": "596623e6ca9c",
     "severity": "minor",
     "t": "77592ccae340",
     "verdict": "fixed",
+    "was": "Поработав без масла несколько минут, поршень заклинивает (кованный — значительно позже): цилиндр блокируется и создаёт сопротивление коленвалу, а поршень остаётся сильно изношенным. Ремонтный комплект позволяет его извлечь.",
     "why": "Spelling: \"кованный\" should be \"кованый\"."
   },
   "create_engines.ponder.wear_and_tear.text_14": {
@@ -7578,17 +7838,21 @@
     "verdict": "ok"
   },
   "create_engines.ponder.wear_and_tear.text_3": {
+    "fix": "Свечи зажигания изнашиваются с каждой искрой, быстрее с катушкой или сажей, а сильно изношенная свеча даёт пропуски. Турбонагнетатели изнашиваются под наддувом и дают меньше наддува. Апексные уплотнения ротора (устанавливаемые ПКМ по корпусу) и аккумуляторы также изнашиваются.",
     "h": "e22592c30fca",
     "severity": "minor",
     "t": "7651c4999277",
     "verdict": "fixed",
+    "was": "Свечи зажигания изнашиваются с каждой искрой, быстрее с катушкой или сажей, а сильно изношенная свеча даёт пропуски. Турбонагнетатели изнашиваются под наддувом и дают меньше наддува. Апексовые уплотнения ротора (устанавливаемые ПКМ по корпусу) и аккумуляторы также изнашиваются.",
     "why": "\"Апексовые\" is not the usual Russian term; \"апексные\" is."
   },
   "create_engines.ponder.wear_and_tear.text_4": {
+    "fix": "Нажмите ПКМ по головке прокладкой, чтобы установить её. Установленная прокладка даёт немного мощности даже при отключённом износе: стандартная 1%%, картонная 2,5%%, резиновая 4%%, медная 6%%. Головка без прокладки работает как обычно.",
     "h": "a71d1c23b1b9",
     "severity": "minor",
     "t": "85fdaa233dec",
     "verdict": "fixed",
+    "was": "Нажмите ПКМ по головке прокладкой, чтобы установить её. Установленная прокладка дает немного мощности даже при отключённом износе: стандартная 1%%, картонная 2.5%%, резиновая 4%%, медная 6%%. Головка без прокладки работает как обычно.",
     "why": "Decimal separator: Russian uses a comma (2,5), as the rest of the translation does."
   },
   "create_engines.ponder.wear_and_tear.text_5": {
@@ -7604,10 +7868,12 @@
     "verdict": "ok"
   },
   "create_engines.ponder.wear_and_tear.text_7": {
+    "fix": "Ремонтный комплект снижает небольшой износ до одной десятой — на детали в двигателе или удерживаемой в другой руке. Комплект рассчитан на 24 использования. Сильный износ требует новой детали.",
     "h": "ea88f3f020d7",
     "severity": "minor",
     "t": "d31a4e85ecc2",
     "verdict": "fixed",
+    "was": "Ремонтный комплект снижает небольшой износ до одной десятой — на детали в двигателе или удерживаемой в другой руке. Комплект имеет 24 использования. Сильный износ требует новой детали.",
     "why": "\"Комплект имеет 24 использования\" is a calque; natural phrasing is \"рассчитан на\"."
   },
   "create_engines.ponder.wear_and_tear.text_8": {
@@ -7641,10 +7907,12 @@
     "verdict": "ok"
   },
   "create_engines.recipe.part.fits": {
+    "fix": "Устанавливается в:",
     "h": "addce89dff2e",
     "severity": "major",
     "t": "853914f8b302",
     "verdict": "fixed",
+    "was": "Перерабатывается в:",
     "why": "\"Goes into:\" means the part is installed in a block, not \"is refined into\"."
   },
   "create_engines.recipe.part.install": {
@@ -7708,10 +7976,12 @@
     "verdict": "ok"
   },
   "create_engines.tool.bank_builder.cams": {
+    "fix": "Размещено блоков распредвала: %1$s шт. рядом с блоком цилиндров. Установите передачу так, чтобы линия вращалась вдвое медленнее коленвала, затем настройте фазы кулачков инструментом настройки фаз",
     "h": "94fb27537e92",
     "severity": "major",
     "t": "d6a61c7da1e8",
     "verdict": "fixed",
+    "was": "Размещено блоков распредвала (%1$s шт.) рядом с рядом цилиндров. Соедините передачу на половину скорости коленвала, затем настройте фазы кулачков инструментом настройки фаз",
     "why": "\"Gear the line to half the crank's speed\" is mistranslated (Соедините передачу на половину) and \"рядом с рядом\" is awkward."
   },
   "create_engines.tool.bank_builder.grade.precision": {
@@ -7727,10 +7997,12 @@
     "verdict": "ok"
   },
   "create_engines.tool.bank_builder.hint": {
+    "fix": "Используйте на колене коленчатого вала, чтобы установить цилиндр и головку на эту грань каждого колена вала из имеющихся у вас поршней, шатунов, форсунок и свечей зажигания, а также линию распредвала рядом с блоком, если у вас есть распределительные валы и кулачки. Зажмите Shift при использовании, чтобы сменить компоновку, а затем тип деталей (стандартные или точности): сборка из деталей точности заменяет и стандартные детали на детали точности",
     "h": "a88e3c37a69c",
     "severity": "major",
     "t": "c2f9c70b3fce",
     "verdict": "fixed",
+    "was": "Используйте на колене коленчатого вала, чтобы установить цилиндр и головку на эту грань каждого колена вала, используя имеющиеся у вас поршни, шатуны, форсунки и свечи зажигания, а также линию распредвала рядом с рядом цилиндров, если у вас есть распределительные валы и кулачки. Зажмите Shift при использовании, чтобы изменить компоновку, а затем переключиться между стандартными деталями и деталями точности: сборка точности также заменяет стандартные детали на детали точности",
     "why": "Grammar breaks mid-sentence (imperative then infinitive \"переключиться\"), and \"рядом с рядом цилиндров\" is awkward."
   },
   "create_engines.tool.bank_builder.layout": {
@@ -7806,10 +8078,12 @@
     "verdict": "ok"
   },
   "create_engines.tool.timing_tool.hint": {
+    "fix": "Используйте на двигателе, чтобы настроить его колена и кулачки, или чтобы настроить топливо в режиме «Настройка топлива». Зажмите Shift при использовании, чтобы сменить режим",
     "h": "cbfe1f3aba3f",
     "severity": "minor",
     "t": "50bbc8bce501",
     "verdict": "fixed",
+    "was": "Используйте на двигателе, чтобы настроить его колена и кулачки, или для настройки топлива в режиме регулировки. Зажмите Shift при использовании, чтобы сменить режим",
     "why": "\"tune mode\" is called \"режим регулировки\" here but \"Настройка топлива\" in the mode list."
   },
   "create_engines.tool.timing_tool.no_cylinders": {
@@ -7903,10 +8177,12 @@
     "verdict": "ok"
   },
   "create_engines.tool.timing_tool.tune.skipped": {
+    "fix": "Пропущено цилиндров (%1$s шт.): нет порции топлива для считывания, MAF-датчик или закрытая рейка",
     "h": "452d9dacf6c5",
     "severity": "minor",
     "t": "e3115ea552e3",
     "verdict": "fixed",
+    "was": "Пропущено цилиндров (%1$s шт.): нет порции для чтения, MAF-датчик или закрытая рейка",
     "why": "\"нет порции для чтения\" is a literal, unclear rendering of \"no shot to read\"."
   },
   "create_engines.tool.timing_tool.tune.stopped": {
@@ -7934,10 +8210,12 @@
     "verdict": "ok"
   },
   "create_engines.tooltip.blueprint.blank": {
+    "fix": "Пусто. Используйте на двигателе, чтобы записать его компоновку и все настройки",
     "h": "63941f839cd1",
     "severity": "major",
     "t": "fe758cef360f",
     "verdict": "fixed",
+    "was": "Пусто. Используйте на двигателе, чтобы записать его компоновку и все циферблаты",
     "why": "\"dial\" means a setting here, not a clock face (циферблаты)."
   },
   "create_engines.tooltip.blueprint.copy": {
@@ -7953,10 +8231,12 @@
     "verdict": "ok"
   },
   "create_engines.tooltip.blueprint.paste": {
+    "fix": "Используйте в воздухе, чтобы вставить чертёж, которым кто-то поделился",
     "h": "0f9b7f0548f4",
     "severity": "minor",
     "t": "c5693aa60e17",
     "verdict": "fixed",
+    "was": "Используйте в воздухе, чтобы вставить чертеж, которым кто-то поделился",
     "why": "\"чертеж\" lacks ё, unlike \"чертёж\" in the neighbouring lines."
   },
   "create_engines.tooltip.blueprint.read": {
@@ -8080,10 +8360,12 @@
     "verdict": "ok"
   },
   "create_engines.tooltip.fuel.thin": {
+    "fix": "Малокалорийное: форсункам требуется порция в %1$s раз больше обычной",
     "h": "a38717abcb54",
     "severity": "minor",
     "t": "3390425ea763",
     "verdict": "fixed",
+    "was": "Жидкое: форсункам требуется порция в %1$s раз больше обычной",
     "why": "\"Thin\" fuel means low energy per mB, but \"Жидкое\" (liquid) is misleading for a fluid fuel."
   },
   "create_engines.tooltip.gasket.seals": {
@@ -8159,17 +8441,21 @@
     "verdict": "ok"
   },
   "create_engines.tooltip.part.high_compression_piston": {
+    "fix": "Трудно провернуть, силён на высокой скорости. Бензин под наддувом воспламеняется раньше времени уже при меньшем наддуве",
     "h": "7a9b352fec50",
     "severity": "minor",
     "t": "48153c932f00",
     "verdict": "fixed",
+    "was": "Трудно провернуть, силён на высокой скорости. Бензин под наддувом воспламеняется раньше времени еще быстрее",
     "why": "\"Lights early sooner\" means it lights early at lower boost, not faster in time."
   },
   "create_engines.tooltip.part.high_compression_rotor": {
+    "fix": "Больше мощности без наддува. Бензин под наддувом воспламеняется раньше времени уже при меньшем наддуве. Больше питает турбину или теплообменник",
     "h": "a7ef73c4ec35",
     "severity": "minor",
     "t": "5d8c2c662ef9",
     "verdict": "fixed",
+    "was": "Больше мощности без наддува. Бензин под наддувом воспламеняется раньше времени еще быстрее. Больше питает турбину или теплообменник",
     "why": "\"Lights early sooner\" means it lights early at lower boost, not faster in time."
   },
   "create_engines.tooltip.part.light_crank_throw": {
@@ -8197,10 +8483,12 @@
     "verdict": "ok"
   },
   "create_engines.tooltip.part.piston_ring": {
+    "fix": "Надевается на установленный поршень, до %1$s шт. Каждое добавляет немного мощности и не изнашивается",
     "h": "343946601e6e",
     "severity": "minor",
     "t": "13743e384b09",
     "verdict": "fixed",
+    "was": "Устанавливается на установленный поршень, до %1$s шт. Каждый добавляет немного мощности и не изнашивается",
     "why": "\"Устанавливается на установленный поршень\" is a tautology."
   },
   "create_engines.tooltip.part.precision_rotor": {
@@ -8444,10 +8732,12 @@
     "verdict": "ok"
   },
   "create_engines.value.throttle_wide": {
+    "fix": "Полный проход",
     "h": "63a9a2d4b1aa",
     "severity": "minor",
     "t": "4f1dffcfd20b",
     "verdict": "fixed",
+    "was": "Полностью открытый канал",
     "why": "The setting is called \"полный проход\" in the Ponder text but \"Полностью открытый канал\" here; one name should be used."
   },
   "create_engines.value.throw_angle": {
@@ -8541,10 +8831,12 @@
     "verdict": "ok"
   },
   "fluid.create_engines.sugar_mash": {
+    "fix": "Сахарное сусло",
     "h": "9365c2e7b0ab",
     "severity": "minor",
     "t": "487285c3005f",
     "verdict": "fixed",
+    "was": "Сахарная заторная смесь",
     "why": "Same as the block: \"заторная смесь\" is clumsy; use the brewing word."
   },
   "fluid.create_engines.used_oil": {
@@ -8668,10 +8960,12 @@
     "verdict": "ok"
   },
   "item.create_engines.heavy_connecting_rod": {
+    "fix": "Тяжёлый шатун",
     "h": "5c8513f13fbc",
     "severity": "minor",
     "t": "b2c846bd7915",
     "verdict": "fixed",
+    "was": "Тяжелый шатун",
     "why": "Missing ё, inconsistent with \"Тяжёлое колено коленчатого вала\"."
   },
   "item.create_engines.high_compression_piston": {
@@ -8729,17 +9023,21 @@
     "verdict": "ok"
   },
   "item.create_engines.light_connecting_rod": {
+    "fix": "Лёгкий шатун",
     "h": "bcbe8e56fbe5",
     "severity": "minor",
     "t": "b9b689800113",
     "verdict": "fixed",
+    "was": "Легкий шатун",
     "why": "Missing ё, inconsistent with \"Лёгкое колено коленчатого вала\"."
   },
   "item.create_engines.lightweight_rotor": {
+    "fix": "Облегчённый ротор",
     "h": "7b5223c0c11c",
     "severity": "minor",
     "t": "38e75a008030",
     "verdict": "fixed",
+    "was": "Облегченный ротор",
     "why": "Missing ё in \"облегчённый\"."
   },
   "item.create_engines.low_compression_piston": {
@@ -8845,10 +9143,12 @@
     "verdict": "ok"
   },
   "item.create_engines.sugar_mash_bucket": {
+    "fix": "Ведро сахарного сусла",
     "h": "faa36f836aed",
     "severity": "minor",
     "t": "64ee52adcd5d",
     "verdict": "fixed",
+    "was": "Ведро сахарной заторной смеси",
     "why": "Follows the sugar mash name: \"заторная смесь\" is clumsy."
   },
   "item.create_engines.timing_tool": {

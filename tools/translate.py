@@ -35,10 +35,10 @@ def parse(argv):
                    help='keep lines typed straight into a shipped lang file as your own (in human.json), then rebuild it')
     p.add_argument('--vocabulary', action='store_true',
                    help="read Create's own names for shared terms from its jar into translations/<code>/create_terms.json")
-    p.add_argument('--audit', choices=('export', 'ingest', 'apply', 'report'),
+    p.add_argument('--audit', choices=('export', 'ingest', 'learn', 'apply', 'report'),
                    help='check the translations with a second reader (Claude): export batches, ingest its verdict files, apply '
                         'its fixes, or report where the audit stands; see docs/TRANSLATING.md')
-    p.add_argument('--audit-files', nargs='*', default=[], help='with --audit ingest: the verdict files to take in')
+    p.add_argument('--audit-files', nargs='*', default=[], help='with --audit ingest or learn: the verdict files to read')
     p.add_argument('--audit-size', type=int, default=60, help='with --audit export: lines per batch (default 60)')
     p.add_argument('--audit-severity', default='minor,major,critical', help='with --audit apply: which findings to apply')
     p.add_argument('--audit-by', default='', help='with --audit ingest: the name of the reader, recorded with each verdict')

@@ -206,6 +206,18 @@ def used_in(terms, texts):
     return {t: v for t, v in terms.items() if any(re.search(term_pattern(t), x, re.IGNORECASE) for x in texts)}
 
 
+FIXES = 4
+
+
+def corrections_for(rows, texts, glossary):
+    """The audit's corrections whose English shares a glossary word (a term or a note) with the batch, a few of the shortest."""
+    words = {w for w in list(glossary.terms) + list(glossary.notes) if any(re.search(term_pattern(w), x, re.IGNORECASE) for x in texts)}
+    if not words:
+        return []
+    hits = [r for r in rows if any(re.search(term_pattern(w), r['english'], re.IGNORECASE) for w in words)]
+    return sorted(hits, key=lambda r: len(r['english']))[:FIXES]
+
+
 def system_prompt(language, glossary, texts=()):
     lines = [
         'You translate text for a Minecraft mod about engines, an addon to the Create mod, from English into %s.'
@@ -231,6 +243,10 @@ def system_prompt(language, glossary, texts=()):
     if names:
         lines.append("This mod's own parts, already translated: call them exactly this (changing only the grammatical form): "
                      + '; '.join('%s = %s' % (k, v) for k, v in names.items()) + '.')
+    fixes = corrections_for(glossary.fixes.get(language.code, ()), texts, glossary) if texts else []
+    if fixes:
+        lines.append('A reviewer corrected these before; do not repeat the mistake (English | wrong | right): '
+                     + ' ## '.join('%s | %s | %s' % (f['english'], f['was'], f['right']) for f in fixes) + '.')
     hints = used_in(glossary.soft_for_language(language.code), texts) if texts else {}
     if hints:
         lines.append("These are Create's own names for the same things in its %s translation; use them, in whatever grammatical "

@@ -207,6 +207,7 @@ python tools/translate.py --audit export --lang ru_ru                      # bat
 # a Claude session or subagent reads each build/audit/ru_ru-NNN.json and writes ru_ru-NNN.verdict.json beside it
 python tools/translate.py --audit ingest --lang ru_ru --audit-files build/audit/*.verdict.json --audit-by claude
 python tools/translate.py --audit apply --lang ru_ru                       # put the fixes in; add --audit-severity major,critical to take only some
+python tools/translate.py --audit learn --lang ru_ru --audit-files build/audit/*.verdict.json   # lessons into the glossary
 python tools/translate.py --audit report                                   # judged right, fixed, open, not yet audited
 ```
 
@@ -223,6 +224,16 @@ player would notice) or `minor` (polish), and `fix` is the whole corrected line.
 - `--check` warns of open findings; `--check --strict` (the release gate) makes an open critical or major one a problem. Lines
   never audited are not reported there; `--audit report` counts them. Do not run `apply` while a translation run is writing
   the same language's state.
+- **The audit teaches the harness.** A reader that sees the same fault in several lines, or a word with two meanings, adds
+  `"lessons": [{"word", "note", "term", "skip"}]` to its verdict file, and
+  `python tools/translate.py --audit learn --lang ru_ru --audit-files build/audit/*.verdict.json` puts them in
+  `translations/glossary.json`: a `note` (told to the model whenever a line uses the word), a `term` (the word the checks then
+  insist on) and `skip` key prefixes (where a two-meaning word is not insisted on). It only adds: a note or term the glossary
+  already has is never changed, and the command names the disagreement instead. The file is edited line by line, so its layout
+  survives. A new term can make shipped lines fail the checks; the command lists them, and the next audit or a `--keys` run fixes
+  them. Every line `apply` corrects also keeps what it replaced (`was`, `fix`, `why` in `audit.json`), and the translator is shown
+  up to four of those corrections, whichever share a glossary word with the batch, as "mistakes not to repeat" in its prompt, so
+  a retranslation does not make the same fault again.
 - The audit is only as good as its reader: a wrong fix is the same as a wrong translation, so read `git diff` of the shipped
   file before committing, and a native speaker's correction in `human.json` still wins over everything.
 

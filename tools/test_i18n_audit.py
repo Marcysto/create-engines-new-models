@@ -117,3 +117,66 @@ class AuditTest(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class AuditTeachesTheHarness(AuditTest):
+    """Lessons become glossary entries, and corrected lines become warnings to the translator."""
+
+    def glossary_text(self, text):
+        self.layout.glossary_file.write_text(text, encoding='utf-8', newline='')
+
+    START = ('{\n  "keep": [\n    "RPM"\n  ],\n  "notes": {\n    "torque": "Torque is turning force."\n  },\n'
+             '  "terms": {\n    "torque": {"ru_ru": "крутящий момент"}\n  },\n  "skip": {\n    "bank": [\n      "a."\n    ]\n  }\n}\n')
+
+    def learn(self, lessons):
+        from i18n.learn import learn
+        return learn(self.layout, 'ru_ru', lessons)
+
+    def test_a_lesson_adds_a_note_a_term_and_skips_in_place(self):
+        self.glossary_text(self.START)
+        done, conflicts = self.learn([{'word': 'stress', 'note': 'Stress is load.', 'term': 'нагрузка', 'skip': ['k.']},
+                                      {'word': 'bank', 'skip': ['a.', 'b.']}])
+        self.assertEqual(conflicts, [])
+        text = self.layout.glossary_file.read_text(encoding='utf-8')
+        data = json.loads(text)
+        self.assertEqual(data['notes']['stress'], 'Stress is load.')
+        self.assertEqual(data['terms']['stress'], {'ru_ru': 'нагрузка'})
+        self.assertEqual(data['skip'], {'bank': ['a.', 'b.'], 'stress': ['k.']})
+        self.assertIn('"torque": "Torque is turning force.",\n    "stress"', text)    # the old lines are untouched
+        self.assertEqual(len(done), 4)
+
+    def test_an_existing_note_or_term_is_never_changed_only_reported(self):
+        self.glossary_text(self.START)
+        done, conflicts = self.learn([{'word': 'torque', 'note': 'Different.', 'term': 'момент'}])
+        self.assertEqual(done, [])
+        self.assertEqual(len(conflicts), 2)
+        self.assertEqual(json.loads(self.layout.glossary_file.read_text(encoding='utf-8'))['notes']['torque'], 'Torque is turning force.')
+
+    def test_windows_line_endings_survive(self):
+        self.glossary_text(self.START.replace('\n', '\r\n'))
+        self.learn([{'word': 'dial', 'note': 'A dial is a setting.'}])
+        raw = self.layout.glossary_file.read_bytes()
+        self.assertNotIn(b'\n', raw.replace(b'\r\n', b''))
+        self.assertEqual(json.loads(raw)['notes']['dial'], 'A dial is a setting.')
+
+    def test_apply_keeps_what_it_replaced_and_the_translator_is_told(self):
+        from i18n.llm import system_prompt
+        from i18n.languages import load_glossary
+        self.ingest({'issues': [{'key': TORQUE, 'severity': 'critical', 'why': 'torque is not power', 'fix': 'Крутящий момент %1$s SU'}]})
+        audit.apply(self.layout, RU, ENGLISH, GLOSSARY)
+        runner.run(args(audit='apply', lang='ru_ru', audit_severity='critical', audit_files=[], fake=False), self.layout, out=io.StringIO())
+        entry = audit.load(self.layout, 'ru_ru')[TORQUE]
+        self.assertEqual((entry['was'], entry['fix']), ('Мощность %1$s SU', 'Крутящий момент %1$s SU'))
+        glossary = load_glossary(self.layout)
+        prompt = system_prompt(RU, glossary, ['Peak torque'])
+        self.assertIn('Мощность %1$s SU', prompt)
+        self.assertIn('Крутящий момент %1$s SU', prompt)
+        self.assertNotIn('Мощность %1$s SU', system_prompt(RU, glossary, ['A piston']))      # only a batch that shares a word
+
+    def test_learn_through_the_command_line(self):
+        self.glossary_text(self.START)
+        verdicts = Path(self._tmp.name) / 'v.json'
+        verdicts.write_text(json.dumps({'language': 'ru_ru', 'lessons': [{'word': 'dial', 'note': 'A setting.'}]}), encoding='utf-8')
+        out = io.StringIO()
+        runner.run(args(audit='learn', lang='ru_ru', audit_files=[str(verdicts)], fake=False), self.layout, out=out)
+        self.assertIn('note for "dial"', out.getvalue())
