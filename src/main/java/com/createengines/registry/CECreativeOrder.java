@@ -45,7 +45,7 @@ public final class CECreativeOrder {
 		"radiator", "heat_exchanger", "sump", "oil_filter",
 
 		// Control, power out and instruments
-		"starter", "heavy_starter", "governor", "variable_governor", "transmission", "differential", "alternator", "dyno", "black_box",
+		"starter", "heavy_starter", "governor", "variable_governor", "transmission", "differential", "summing_differential", "alternator", "dyno", "black_box",
 		"timing_tool", "headphones",
 
 		// Batteries

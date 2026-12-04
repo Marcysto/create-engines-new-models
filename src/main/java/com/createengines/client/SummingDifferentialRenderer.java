@@ -1,0 +1,39 @@
+package com.createengines.client;
+
+import com.createengines.content.differential.SummingDifferentialBlockEntity;
+import com.mojang.blaze3d.vertex.PoseStack;
+import com.simibubi.create.AllPartialModels;
+import com.simibubi.create.content.kinetics.base.KineticBlockEntityRenderer;
+import com.simibubi.create.foundation.blockEntity.renderer.SafeBlockEntityRenderer;
+
+import net.createmod.catnip.animation.AnimationTickHolder;
+import net.createmod.catnip.render.CachedBuffers;
+import net.createmod.catnip.render.SuperByteBuffer;
+import net.minecraft.client.renderer.MultiBufferSource;
+import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.world.level.block.state.BlockState;
+
+/** The summing differential's one shaft half, on its output face, turning at the output's speed. */
+public class SummingDifferentialRenderer extends SafeBlockEntityRenderer<SummingDifferentialBlockEntity> {
+
+	public SummingDifferentialRenderer(BlockEntityRendererProvider.Context context) {
+	}
+
+	@Override
+	protected void renderSafe(SummingDifferentialBlockEntity be, float partialTicks, PoseStack ms, MultiBufferSource buffer,
+							  int light, int overlay) {
+		BlockState state = be.getBlockState();
+		BlockPos pos = be.getBlockPos();
+		float time = AnimationTickHolder.getRenderTime(be.getLevel());
+		Direction face = be.output();
+		Direction.Axis axis = face.getAxis();
+		float offset = KineticBlockEntityRenderer.getRotationOffsetForPosition(be, pos, axis);
+		float angle = ((time * be.getSpeed() * 3f / 10) % 360 + offset) / 180 * (float) Math.PI;
+		SuperByteBuffer half = CachedBuffers.partialFacing(AllPartialModels.SHAFT_HALF, state, face);
+		KineticBlockEntityRenderer.kineticRotationTransform(half, be, axis, angle, light);
+		half.renderInto(ms, buffer.getBuffer(RenderType.solid()));
+	}
+}

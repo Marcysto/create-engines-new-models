@@ -3045,6 +3045,17 @@ renderer of the three shaft halves, and `DifferentialGameTests`. Placeholders: C
 Ponder, no wear on the clutch pack, no sound. The dial stands in for the open and limited-slip tiers until the author picks
 them; the comparator's full-scale slip of 1 is a pick, not a decision.
 
+**Summing built (2026-12-04, unseen in game).** A second block, `SummingDifferentialBlock` (`content/differential`), because
+a split shaft cannot sum: both its input faces would join the engines' networks into one. Only the output face carries a
+shaft; the two side faces take the ends of two crankshafts, which it reads without connecting. Its block entity is a
+`GeneratingKineticBlockEntity` on the output network: speed the mean of the two crank speeds, capacity twice the weaker
+crank's per-RPM capacity (`engine/sim/DifferentialSum`, unit-tested). What its network asks is handed back as a load on each
+crank, half the output's torque per RPM, through `CrankshaftBlockEntity.publishOutsideLoad`, a new stress next to the brake's
+that the engine counts as load it carries (a brake's own load is subtracted). Taken away, both cranks are let go. Decisions
+that are mine, not the author's: output always turns one way; a stopped engine gives half the other's speed and carries no
+load; no stall protection beyond the capacity cap. Placeholders as for the splitting block; `SummingDifferentialGameTests`
+use bare cranks with speeds set by hand, so a run with real engines is still owed.
+
 **Open for the author:** the tiers and recipes, and the dial's range and default. **When built:** unit tests of the split in `engine/sim`, GameTests for summing
 two engines, a side losing its load, locking and save and reload, a pitest pass on the new sim code, a Ponder scene, goggle
 lines, a hitbox fit for the model, a trailer entry and a changelog line.

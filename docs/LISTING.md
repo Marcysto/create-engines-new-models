@@ -367,10 +367,16 @@ that changes how an existing engine behaves says so in its changelog. More on
   torque, so a side that loses its load spins up to twice the input and the loaded one creeps; a dial from 0 to 100% blends
   that towards locked, and any redstone signal locks it. A comparator reads how far the sides would differ unlocked, so one
   wired back into the lock holds steady. Outputs geared back round to each other keep it locked. Driven through a side, it
-  passes nothing. Not craftable yet (creative menu only), it borrows Create's gearbox look for now, and summing two engines
-  onto one shaft is still to come.
-- Change (looks only, approved by the author 2026-12-04), **an exhaust run hotter than its pipes take glows faintly at
-  the flange seams**: when the exhaust heat on a run passes 4 heat units a second for each head it serves (a naturally
+  passes nothing. Not craftable yet (creative menu only), and it borrows Create's gearbox look for now.
+- New, in progress, **the Summing Differential**: two engines onto one load without making them one engine. Put the end of
+  a crankshaft against each of its two side faces; its single shaft is the output. The output turns at the mean of the two
+  engines' speeds and each engine carries half the output's torque, so each keeps its own simulation, throttle and governor
+  (a diesel and a spark engine, or a big one and a small helper, can share a load). It offers twice what the weaker engine
+  can carry, so a weak engine caps it; one engine stopped gives half the other's speed. Its side faces carry no shaft, so
+  the engines stay in networks of their own. Not craftable yet (creative menu only), it borrows Create's gearbox look for
+  now.
+- Change (looks only, approved by the author 2026-12-04), **an exhaust run hotter than its pipes take glows faintly along
+  its flanges and wrapping**: when the exhaust heat on a run passes 4 heat units a second for each head it serves (a naturally
   aspirated cylinder at speed makes about 3, so mostly boosted, nitrous or hot-fuel engines), its Exhaust Manifolds glow
   dimly, a hot rim on each flange and two hot bands on the wrapped pipe behind it, until it cools below 85% of that. A Hi-flow Exhaust Manifold takes half as much again. Nothing an
   engine makes or does changes. The Exhaust Manifold block gains a `hot` blockstate property; an old world reads it as

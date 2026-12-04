@@ -1,0 +1,123 @@
+package com.createengines.gametest;
+
+import com.createengines.CreateEngines;
+import com.createengines.content.crankshaft.CrankshaftBlock;
+import com.createengines.content.crankshaft.CrankshaftBlockEntity;
+import com.createengines.content.differential.SummingDifferentialBlockEntity;
+import com.createengines.registry.CEBlocks;
+import com.createengines.registry.CEDrivelineBlocks;
+import com.simibubi.create.AllBlocks;
+import com.simibubi.create.content.kinetics.base.DirectionalAxisKineticBlock;
+import com.simibubi.create.content.kinetics.base.KineticBlockEntity;
+
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.core.Direction.Axis;
+import net.minecraft.gametest.framework.GameTest;
+import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.neoforged.neoforge.gametest.GameTestHolder;
+import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
+
+/**
+ * Two bare crankshafts, their speeds and capacities set by hand, end against a summing differential whose output shaft
+ * drives a press. The law is unit-tested ({@code DifferentialSumTest}); these check the block turns its output at the mean,
+ * puts half the load on each crank, keeps the two cranks in networks of their own, and lets go when it is taken away.
+ */
+@GameTestHolder(CreateEngines.MOD_ID)
+@PrefixGameTestTemplate(false)
+public class SummingDifferentialGameTests {
+
+	private static final BlockPos DIFF = new BlockPos(3, 1, 3);
+	private static final BlockPos A = DIFF.west();
+	private static final BlockPos B = DIFF.east();
+	private static final BlockPos OUT = DIFF.north();
+	private static final BlockPos PRESS = OUT.north();
+
+	@GameTest(template = "empty", timeoutTicks = 300)
+	public static void outputTurnsAtTheMeanAndEachEngineCarriesHalf(GameTestHelper helper) {
+		build(helper, 40, 80, 10, 10);
+		helper.runAtTickTime(150, () -> {
+			KineticBlockEntity out = helper.getBlockEntity(OUT);
+			CrankshaftBlockEntity ca = helper.getBlockEntity(A);
+			CrankshaftBlockEntity cb = helper.getBlockEntity(B);
+			SummingDifferentialBlockEntity d = helper.getBlockEntity(DIFF);
+			helper.assertTrue(Math.abs(out.getSpeed()) == 60, "The mean of 40 and 80: " + out.getSpeed() + " [A theo " + ca.getTheoreticalSpeed()
+				+ " gen " + ca.getGeneratedSpeed() + " cap " + ca.publishedCapacity() + "; B theo " + cb.getTheoreticalSpeed() + " cap "
+				+ cb.publishedCapacity() + "; diff gen " + d.getGeneratedSpeed() + " cap " + d.calculateAddedStressCapacity() + " theo "
+				+ d.getTheoreticalSpeed() + "]");
+			helper.assertTrue(!out.isOverStressed(), "Carried, not overstressed");
+			CrankshaftBlockEntity a = helper.getBlockEntity(A);
+			CrankshaftBlockEntity b = helper.getBlockEntity(B);
+			helper.assertTrue(a.outsideLoad() > 0 && a.outsideLoad() == b.outsideLoad(),
+				"Equal torque on each: " + a.outsideLoad() + " and " + b.outsideLoad());
+			helper.assertTrue(a.getTheoreticalSpeed() == 40 && b.getTheoreticalSpeed() == 80,
+				"The engines keep their own speeds: " + a.getTheoreticalSpeed() + " and " + b.getTheoreticalSpeed());
+			helper.assertTrue(Math.abs(a.networkStress() - a.outsideLoad() * 40) < 1,
+				"Each crank's network carries only its own half, at its own speed: " + a.networkStress());
+			helper.succeed();
+		});
+	}
+
+	@GameTest(template = "empty", timeoutTicks = 300)
+	public static void theWeakerEngineSetsWhatTheOutputCanCarry(GameTestHelper helper) {
+		build(helper, 60, 60, 10, 2);
+		helper.runAtTickTime(150, () -> {
+			SummingDifferentialBlockEntity diff = helper.getBlockEntity(DIFF);
+			helper.assertTrue(diff.calculateAddedStressCapacity() == 4, "Twice the weaker's capacity: " + diff.calculateAddedStressCapacity());
+			CrankshaftBlockEntity b = helper.getBlockEntity(B);
+			helper.assertTrue(b.outsideLoad() <= 2, "Never asked past what it offers: " + b.outsideLoad());
+			helper.succeed();
+		});
+	}
+
+	@GameTest(template = "empty", timeoutTicks = 300)
+	public static void takingTheBlockAwayLetsBothEnginesGo(GameTestHelper helper) {
+		build(helper, 40, 80, 10, 10);
+		helper.runAtTickTime(100, () -> {
+			CrankshaftBlockEntity a = helper.getBlockEntity(A);
+			helper.assertTrue(a.outsideLoad() > 0, "Loaded while it is there");
+			helper.setBlock(DIFF, Blocks.AIR.defaultBlockState());
+		});
+		helper.runAtTickTime(110, () -> {
+			CrankshaftBlockEntity a = helper.getBlockEntity(A);
+			CrankshaftBlockEntity b = helper.getBlockEntity(B);
+			helper.assertTrue(a.outsideLoad() == 0 && b.outsideLoad() == 0, "Both let go: " + a.outsideLoad() + ", " + b.outsideLoad());
+			helper.succeed();
+		});
+	}
+
+	@GameTest(template = "empty", timeoutTicks = 300)
+	public static void aStoppedEngineHalvesTheOutput(GameTestHelper helper) {
+		build(helper, 0, 80, 10, 10);
+		helper.runAtTickTime(150, () -> {
+			KineticBlockEntity out = helper.getBlockEntity(OUT);
+			helper.assertTrue(Math.abs(out.getSpeed()) == 40, "Half of 80: " + out.getSpeed());
+			helper.succeed();
+		});
+	}
+
+	private static void build(GameTestHelper helper, float speedA, float speedB, float capacityA, float capacityB) {
+		helper.setBlock(DIFF, CEDrivelineBlocks.SUMMING_DIFFERENTIAL.getDefaultState()
+			.setValue(DirectionalAxisKineticBlock.FACING, Direction.NORTH)
+			.setValue(DirectionalAxisKineticBlock.AXIS_ALONG_FIRST_COORDINATE, true));
+		helper.setBlock(A, crank());
+		helper.setBlock(B, crank());
+		helper.setBlock(OUT, AllBlocks.SHAFT.getDefaultState()
+			.setValue(BlockStateProperties.AXIS, Axis.Z));
+		helper.setBlock(PRESS, AllBlocks.MECHANICAL_PRESS.getDefaultState()
+			.setValue(BlockStateProperties.HORIZONTAL_FACING, Direction.NORTH));
+		CrankshaftBlockEntity a = helper.getBlockEntity(A);
+		CrankshaftBlockEntity b = helper.getBlockEntity(B);
+		// A lone crank's engine controller would send it to a stop every tick, so the cranks are held at these figures
+		a.holdForTests(speedA, capacityA);
+		b.holdForTests(speedB, capacityB);
+	}
+
+	private static BlockState crank() {
+		return CEBlocks.CRANKSHAFT.getDefaultState()
+			.setValue(CrankshaftBlock.AXIS, Axis.X);
+	}
+}

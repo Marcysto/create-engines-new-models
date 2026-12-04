@@ -19,6 +19,10 @@ final class CEDrivelineLang {
 		raw("goggles.differential.tied", "Held locked: its two outputs are geared back together");
 		raw("goggles.differential.hint",
 			"Drive goes in at the face with the single shaft and out of the two faces on either side of it, both turning the same way. Open, the sides share the same torque, so a lighter side spins up and the heavier one slows. The dial blends that towards locked. Any redstone signal locks it. A comparator reads how far the sides would differ unlocked");
+		raw("goggles.summing_differential", "Summing Differential");
+		raw("goggles.summing_differential.loads", "Load on the two engines: %1$s and %2$s stress per RPM");
+		raw("goggles.summing_differential.hint",
+			"Put the end of a crankshaft against each of the two side faces; the single shaft is the output. The output turns at the mean of the two engines' speeds and each engine carries half of its torque. The engines stay separate, each with its own throttle and governor");
 	}
 
 	private static void raw(String key, String value) {

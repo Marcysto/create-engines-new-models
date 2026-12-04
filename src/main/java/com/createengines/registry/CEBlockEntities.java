@@ -265,6 +265,12 @@ public final class CEBlockEntities {
 		.renderer(() -> com.createengines.client.DifferentialRenderer::new)
 		.register();
 
+	public static final BlockEntityEntry<com.createengines.content.differential.SummingDifferentialBlockEntity> SUMMING_DIFFERENTIAL = REGISTRATE
+		.blockEntity("summing_differential", com.createengines.content.differential.SummingDifferentialBlockEntity::new)
+		.validBlocks(CEDrivelineBlocks.SUMMING_DIFFERENTIAL)
+		.renderer(() -> com.createengines.client.SummingDifferentialRenderer::new)
+		.register();
+
 	/** The blocks Create puts in its own casings, as ours: a shaft or cog clad in Engine Casing. */
 	public static final BlockEntityEntry<com.createengines.content.PaintedShaftBlockEntity> ENCASED_SHAFT = REGISTRATE
 		.blockEntity("engine_cased_shaft", com.createengines.content.PaintedShaftBlockEntity::new)

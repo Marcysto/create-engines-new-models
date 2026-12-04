@@ -4,6 +4,7 @@ import static com.createengines.CreateEngines.REGISTRATE;
 import static com.createengines.registry.CEBlockstates.part;
 
 import com.createengines.content.differential.DifferentialBlock;
+import com.createengines.content.differential.SummingDifferentialBlock;
 import com.simibubi.create.foundation.data.AssetLookup;
 import com.simibubi.create.foundation.data.BlockStateGen;
 import com.simibubi.create.foundation.data.ModelGen;
@@ -22,6 +23,17 @@ public final class CEDrivelineBlocks {
 
 	public static final BlockEntry<DifferentialBlock> DIFFERENTIAL =
 		REGISTRATE.block("differential", DifferentialBlock::new)
+			.initialProperties(SharedProperties::stone)
+			.properties(p -> part(p)
+				.mapColor(MapColor.PODZOL))
+			.transform(TagGen.pickaxeOnly())
+			.blockstate((c, p) -> BlockStateGen.directionalAxisBlock(c, p, (s, vertical) -> AssetLookup.partialBaseModel(c, p)))
+			.item()
+			.transform(ModelGen.customItemModel())
+			.register();
+
+	public static final BlockEntry<SummingDifferentialBlock> SUMMING_DIFFERENTIAL =
+		REGISTRATE.block("summing_differential", SummingDifferentialBlock::new)
 			.initialProperties(SharedProperties::stone)
 			.properties(p -> part(p)
 				.mapColor(MapColor.PODZOL))
