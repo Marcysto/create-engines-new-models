@@ -304,6 +304,10 @@ that changes how an existing engine behaves says so in its changelog. More on
   turning, in place of a banded box with pipe flanges and corner studs. The variable's drive is a copper drum set into its
   top. Their selection outline is now the whole block. Intake pipes join the same faces, and nothing an engine makes or
   does changes. A resource pack that retextured the old models will look wrong on the new shapes.
+- Change (looks only, asked for by the author 2026-12-04), **the Timing Tool and Bank Builder are redrawn** in the slim
+  style of Create's own tools: the Timing Tool is a ratchet (a brass head with a steel socket on a dark handle) and is held
+  like Create's Wrench, and the Bank Builder is a clipboard with the bank's blueprint on it, held face on. What they do is
+  unchanged. A resource pack that retextured the old models will look wrong on the new shapes.
 - New, **the Maker's Plate can be dyed**: a dye colours the face, a dye used while sneaking colours the rim, and a bucket of
   water washes both back to brass. A glow ink sac makes the text glow and an ink sac puts it out. The text is picked to
   stand out on the paint. A stamped plate now also shows its peak torque, taking turns with peak power every three seconds.
