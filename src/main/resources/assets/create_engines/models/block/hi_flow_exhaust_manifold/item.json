@@ -1,21 +1,22 @@
 {
   "parent": "block/block",
   "textures": {
-    "pipe": "create_engines:block/ceramic",
-    "flange": "create_engines:block/steel",
-    "particle": "create_engines:block/ceramic"
+    "pipe": "create_engines:block/black_oxide",
+    "flange": "create_engines:block/brass",
+    "wrap": "create_engines:block/heat_wrap",
+    "particle": "create_engines:block/black_oxide"
   },
   "elements": [
     {
       "from": [
         4,
-        4,
-        4
+        4.5,
+        4.5
       ],
       "to": [
         12,
-        12,
-        12
+        11.5,
+        11.5
       ],
       "faces": {
         "north": {
@@ -104,6 +105,38 @@
     },
     {
       "from": [
+        12.25,
+        4,
+        4
+      ],
+      "to": [
+        13.75,
+        12,
+        12
+      ],
+      "faces": {
+        "north": {
+          "texture": "#wrap"
+        },
+        "south": {
+          "texture": "#wrap"
+        },
+        "east": {
+          "texture": "#wrap"
+        },
+        "west": {
+          "texture": "#wrap"
+        },
+        "up": {
+          "texture": "#wrap"
+        },
+        "down": {
+          "texture": "#wrap"
+        }
+      }
+    },
+    {
+      "from": [
         2,
         4.5,
         4.5
@@ -163,6 +196,38 @@
         },
         "down": {
           "texture": "#flange"
+        }
+      }
+    },
+    {
+      "from": [
+        2.25,
+        4,
+        4
+      ],
+      "to": [
+        3.75,
+        12,
+        12
+      ],
+      "faces": {
+        "north": {
+          "texture": "#wrap"
+        },
+        "south": {
+          "texture": "#wrap"
+        },
+        "east": {
+          "texture": "#wrap"
+        },
+        "west": {
+          "texture": "#wrap"
+        },
+        "up": {
+          "texture": "#wrap"
+        },
+        "down": {
+          "texture": "#wrap"
         }
       }
     }

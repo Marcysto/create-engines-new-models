@@ -1,9 +1,10 @@
 {
   "parent": "block/block",
   "textures": {
-    "pipe": "create_engines:block/ceramic",
-    "flange": "create_engines:block/steel",
-    "particle": "create_engines:block/ceramic"
+    "pipe": "create_engines:block/black_oxide",
+    "flange": "create_engines:block/brass",
+    "wrap": "create_engines:block/heat_wrap",
+    "particle": "create_engines:block/black_oxide"
   },
   "elements": [
     {
@@ -67,6 +68,38 @@
         },
         "down": {
           "texture": "#flange"
+        }
+      }
+    },
+    {
+      "from": [
+        4,
+        4,
+        12.25
+      ],
+      "to": [
+        12,
+        12,
+        13.75
+      ],
+      "faces": {
+        "north": {
+          "texture": "#wrap"
+        },
+        "south": {
+          "texture": "#wrap"
+        },
+        "east": {
+          "texture": "#wrap"
+        },
+        "west": {
+          "texture": "#wrap"
+        },
+        "up": {
+          "texture": "#wrap"
+        },
+        "down": {
+          "texture": "#wrap"
         }
       }
     }

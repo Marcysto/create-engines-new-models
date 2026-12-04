@@ -1,9 +1,10 @@
 {
   "parent": "block/block",
   "textures": {
-    "pipe": "create_engines:block/brass",
-    "flange": "create_engines:block/copper",
-    "particle": "create_engines:block/brass"
+    "pipe": "create_engines:block/intake_pipe",
+    "flange": "create_engines:block/intake_flange",
+    "band": "create_engines:block/brass",
+    "particle": "create_engines:block/copper"
   },
   "elements": [
     {
@@ -19,22 +20,60 @@
       ],
       "faces": {
         "north": {
-          "texture": "#pipe"
+          "texture": "#pipe",
+          "uv": [
+            0,
+            6,
+            7,
+            13
+          ]
         },
         "south": {
-          "texture": "#pipe"
+          "texture": "#pipe",
+          "uv": [
+            0,
+            6,
+            7,
+            13
+          ]
         },
         "east": {
-          "texture": "#pipe"
+          "texture": "#pipe",
+          "uv": [
+            0,
+            0,
+            2,
+            6
+          ]
         },
         "west": {
-          "texture": "#pipe"
+          "texture": "#pipe",
+          "uv": [
+            0,
+            0,
+            2,
+            6
+          ]
         },
         "up": {
-          "texture": "#pipe"
+          "texture": "#pipe",
+          "uv": [
+            0,
+            0,
+            2,
+            6
+          ],
+          "rotation": 90
         },
         "down": {
-          "texture": "#pipe"
+          "texture": "#pipe",
+          "uv": [
+            0,
+            0,
+            2,
+            6
+          ],
+          "rotation": 90
         }
       }
     },
@@ -51,22 +90,130 @@
       ],
       "faces": {
         "north": {
-          "texture": "#flange"
+          "texture": "#flange",
+          "uv": [
+            0,
+            0,
+            9,
+            9
+          ]
         },
         "south": {
-          "texture": "#flange"
+          "texture": "#flange",
+          "uv": [
+            0,
+            0,
+            9,
+            9
+          ]
         },
         "east": {
-          "texture": "#flange"
+          "texture": "#flange",
+          "uv": [
+            0,
+            9,
+            9,
+            11
+          ],
+          "rotation": 90
         },
         "west": {
-          "texture": "#flange"
+          "texture": "#flange",
+          "uv": [
+            0,
+            9,
+            9,
+            11
+          ],
+          "rotation": 90
         },
         "up": {
-          "texture": "#flange"
+          "texture": "#flange",
+          "uv": [
+            0,
+            9,
+            9,
+            11
+          ]
         },
         "down": {
-          "texture": "#flange"
+          "texture": "#flange",
+          "uv": [
+            0,
+            9,
+            9,
+            11
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        4.1,
+        4.1,
+        12.8
+      ],
+      "to": [
+        11.9,
+        11.9,
+        13.6
+      ],
+      "faces": {
+        "north": {
+          "texture": "#band",
+          "uv": [
+            0,
+            6,
+            7,
+            13
+          ]
+        },
+        "south": {
+          "texture": "#band",
+          "uv": [
+            0,
+            6,
+            7,
+            13
+          ]
+        },
+        "east": {
+          "texture": "#band",
+          "uv": [
+            0,
+            0,
+            0.7999999999999989,
+            6
+          ]
+        },
+        "west": {
+          "texture": "#band",
+          "uv": [
+            0,
+            0,
+            0.7999999999999989,
+            6
+          ]
+        },
+        "up": {
+          "texture": "#band",
+          "uv": [
+            0,
+            0,
+            0.7999999999999989,
+            6
+          ],
+          "rotation": 90
+        },
+        "down": {
+          "texture": "#band",
+          "uv": [
+            0,
+            0,
+            0.7999999999999989,
+            6
+          ],
+          "rotation": 90
         }
       }
     }

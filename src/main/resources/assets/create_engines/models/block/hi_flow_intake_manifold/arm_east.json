@@ -1,9 +1,10 @@
 {
   "parent": "block/block",
   "textures": {
-    "pipe": "create_engines:block/brass",
-    "flange": "create_engines:block/copper",
-    "particle": "create_engines:block/brass"
+    "pipe": "create_engines:block/intake_pipe",
+    "flange": "create_engines:block/intake_flange",
+    "band": "create_engines:block/brass",
+    "particle": "create_engines:block/copper"
   },
   "elements": [
     {
@@ -19,22 +20,58 @@
       ],
       "faces": {
         "north": {
-          "texture": "#pipe"
+          "texture": "#pipe",
+          "uv": [
+            0,
+            0,
+            2,
+            6
+          ]
         },
         "south": {
-          "texture": "#pipe"
+          "texture": "#pipe",
+          "uv": [
+            0,
+            0,
+            2,
+            6
+          ]
         },
         "east": {
-          "texture": "#pipe"
+          "texture": "#pipe",
+          "uv": [
+            0,
+            6,
+            7,
+            13
+          ]
         },
         "west": {
-          "texture": "#pipe"
+          "texture": "#pipe",
+          "uv": [
+            0,
+            6,
+            7,
+            13
+          ]
         },
         "up": {
-          "texture": "#pipe"
+          "texture": "#pipe",
+          "uv": [
+            0,
+            0,
+            2,
+            6
+          ]
         },
         "down": {
-          "texture": "#pipe"
+          "texture": "#pipe",
+          "uv": [
+            0,
+            0,
+            2,
+            6
+          ]
         }
       }
     },
@@ -51,22 +88,130 @@
       ],
       "faces": {
         "north": {
-          "texture": "#flange"
+          "texture": "#flange",
+          "uv": [
+            0,
+            9,
+            9,
+            11
+          ],
+          "rotation": 90
         },
         "south": {
-          "texture": "#flange"
+          "texture": "#flange",
+          "uv": [
+            0,
+            9,
+            9,
+            11
+          ],
+          "rotation": 90
         },
         "east": {
-          "texture": "#flange"
+          "texture": "#flange",
+          "uv": [
+            0,
+            0,
+            9,
+            9
+          ]
         },
         "west": {
-          "texture": "#flange"
+          "texture": "#flange",
+          "uv": [
+            0,
+            0,
+            9,
+            9
+          ]
         },
         "up": {
-          "texture": "#flange"
+          "texture": "#flange",
+          "uv": [
+            0,
+            9,
+            9,
+            11
+          ],
+          "rotation": 90
         },
         "down": {
-          "texture": "#flange"
+          "texture": "#flange",
+          "uv": [
+            0,
+            9,
+            9,
+            11
+          ],
+          "rotation": 90
+        }
+      }
+    },
+    {
+      "from": [
+        12.8,
+        4.1,
+        4.1
+      ],
+      "to": [
+        13.6,
+        11.9,
+        11.9
+      ],
+      "faces": {
+        "north": {
+          "texture": "#band",
+          "uv": [
+            0,
+            0,
+            0.7999999999999989,
+            6
+          ]
+        },
+        "south": {
+          "texture": "#band",
+          "uv": [
+            0,
+            0,
+            0.7999999999999989,
+            6
+          ]
+        },
+        "east": {
+          "texture": "#band",
+          "uv": [
+            0,
+            6,
+            7,
+            13
+          ]
+        },
+        "west": {
+          "texture": "#band",
+          "uv": [
+            0,
+            6,
+            7,
+            13
+          ]
+        },
+        "up": {
+          "texture": "#band",
+          "uv": [
+            0,
+            0,
+            0.7999999999999989,
+            6
+          ]
+        },
+        "down": {
+          "texture": "#band",
+          "uv": [
+            0,
+            0,
+            0.7999999999999989,
+            6
+          ]
         }
       }
     }

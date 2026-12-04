@@ -2,7 +2,7 @@
 
 from models.core import (
     BLACK, BRASS, BRASS_CASING, COPPER, COPPER_CASING, DARK, INTAKE_BELL, INTAKE_FLANGE, INTAKE_PIPE,
-    IRON, IRON_BLOCK, LAVA, MAGMA, QUARTZ, RED, SMOOTH, box, write)
+    IRON, IRON_BLOCK, LAVA, MAGMA, RED, SMOOTH, box, write)
 
 
 # --- airflow -------------------------------------------------------------------------------------------------------
@@ -161,12 +161,21 @@ def oriented(element, direction):
 
 def arm(style):
     """The elements of one pipe arm in the north frame: the tube and one thick flange, wrapped behind it on exhaust. A
-    Hi-flow (wide) arm is a fatter tube and a broader flange, with no wrap: its exhaust is coated instead. Its boxes are
-    PartBoxes.WIDE_PIPE_ARM, held to it by HitboxFitTest."""
-    if style == "wide":
+    Hi-flow (wide) arm is a fatter tube and a broader flange: the intake banded in brass, the exhaust wrapped on brass flanges. Its boxes are
+    PartBoxes.WIDE_INTAKE_ARM and WIDE_EXHAUST_ARM, held to it by HitboxFitTest."""
+    if style == "wide_intake":
+        # The standard copper pipe made fatter, with a thin brass band to tell it apart (author's pick, 2026-12-04)
         return [
             box((4.5, 4.5, 2), (11.5, 11.5, 4), "pipe"),
             box((3, 3, 0), (13, 13, 2), "flange"),
+            box((4.1, 4.1, 2.4), (11.9, 11.9, 3.2), "band"),
+        ]
+    if style == "wide_exhaust":
+        # The standard wrapped exhaust made fatter, on brass flanges (author's pick, 2026-12-04)
+        return [
+            box((4.5, 4.5, 2), (11.5, 11.5, 4), "pipe"),
+            box((3, 3, 0), (13, 13, 2), "flange"),
+            box((4, 4, 2.25), (12, 12, 3.75), "wrap"),
         ]
     elements = [
         box((5, 5, 2), (11, 11, 5), "pipe"),
@@ -231,7 +240,7 @@ def heat_glow():
 # The two axes of the block each face shows across and down its texture
 FACE_AXES = {"north": (0, 1), "south": (0, 1), "east": (2, 1), "west": (2, 1), "up": (0, 2), "down": (0, 2)}
 # The styles whose arms are the intake's cast copper
-INTAKE_STYLES = ("intake", "throttle", "maf")
+INTAKE_STYLES = ("intake", "throttle", "maf", "wide_intake")
 
 
 def skinned(element, axis):
@@ -266,8 +275,9 @@ PIPE_STYLES = {
                                    "bolt": BRASS, "particle": COPPER}),
     "exhaust_manifold": ("exhaust", {"pipe": DARK, "bead": IRON, "flange": IRON, "gasket": DARK, "wrap": SMOOTH,
                                      "bolt": BRASS, "particle": DARK}),
-    "hi_flow_intake_manifold": ("wide_intake", {"pipe": BRASS, "flange": COPPER, "particle": BRASS}),
-    "hi_flow_exhaust_manifold": ("wide_exhaust", {"pipe": QUARTZ, "flange": IRON_BLOCK, "particle": QUARTZ}),
+    "hi_flow_intake_manifold": ("wide_intake", {"pipe": INTAKE_PIPE, "flange": INTAKE_FLANGE, "band": BRASS,
+                                                "particle": COPPER}),
+    "hi_flow_exhaust_manifold": ("wide_exhaust", {"pipe": DARK, "flange": BRASS, "wrap": SMOOTH, "particle": DARK}),
     "throttle": ("throttle", {"pipe": INTAKE_PIPE, "bead": COPPER, "flange": INTAKE_FLANGE, "gasket": DARK,
                               "body": IRON_BLOCK,
                               "dark": DARK, "bolt": BRASS, "grip": RED,
@@ -285,9 +295,11 @@ PIPE_STYLES = {
 def pipes():
     for name, (style, textures) in PIPE_STYLES.items():
         wide = style.startswith("wide_")
-        arm_style = "wide" if wide else "exhaust" if style in ("exhaust", "heat", "brake") else "intake"
+        arm_style = style if wide else "exhaust" if style in ("exhaust", "heat", "brake") else "intake"
+        # The intake's copper is hand drawn patches laid along the pipe, the Hi-flow intake's too
+        skin = style in ("intake", "wide_intake")
         core_elements = core(style)
-        if style == "intake":
+        if skin:
             core_elements = [skinned(e, None) for e in core_elements]
         write(name + "/core", textures, core_elements)
         if style == "heat":
@@ -297,7 +309,7 @@ def pipes():
         if name.endswith("_manifold"):
             # Fittings for the shapes a run takes, drawn along z (the north-south axis) and turned for the others
             elbow = box((4, 4, 4), (12, 12, 12), "pipe") if wide else box((4.5, 4.5, 4.5), (11.5, 11.5, 11.5), "pipe")
-            write(name + "/core_elbow", textures, [skinned(elbow, None) if style == "intake" else elbow])
+            write(name + "/core_elbow", textures, [skinned(elbow, None) if skin else elbow])
             for axis, direction in (("x", "east"), ("y", "up"), ("z", "north")):
                 if wide:
                     straight = [box((4.5, 4.5, 4), (11.5, 11.5, 12), "pipe")]
@@ -307,7 +319,7 @@ def pipes():
                     tee = [box((5, 5, 4.5), (11, 11, 11.5), "pipe"), box((4, 4, 6), (12, 12, 10), "flange")]
                 for shape, pieces in (("straight", straight), ("tee", tee)):
                     pieces = [oriented(e, direction) for e in pieces]
-                    if style == "intake":
+                    if skin:
                         pieces = [skinned(e, "xyz".index(axis)) for e in pieces]
                     write(name + "/core_" + shape + "_" + axis, textures, pieces)
         arms = {}
@@ -320,5 +332,9 @@ def pipes():
             if name in ("exhaust_manifold", "hi_flow_exhaust_manifold"):
                 write(name + "/glow_" + direction, {"glow": MAGMA, "particle": MAGMA},
                       [oriented(e, direction) for e in seam_glow(wide)])
-        # The item shows a straight length of pipe
+        # The item shows a straight length of pipe (a Hi-flow one its straight coupling, not the bulged node)
+        if wide:
+            core_elements = [oriented(box((4.5, 4.5, 4), (11.5, 11.5, 12), "pipe"), "east")]
+            if skin:
+                core_elements = [skinned(e, 0) for e in core_elements]
         write(name + "/item", textures, core_elements + arms["east"] + arms["west"])

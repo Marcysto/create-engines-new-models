@@ -30,7 +30,8 @@ import net.minecraft.world.phys.shapes.VoxelShape;
  */
 public class PlainManifoldBlock extends ManifoldBlock implements EntityBlock {
 
-	private static final VoxelShape[] WIDE_SHAPES = new VoxelShape[1 << 6];
+	/** A Hi-flow pipe's shapes by open ends (the two kinds' arms differ, so each block keeps its own). */
+	private final VoxelShape[] wideShapes = new VoxelShape[1 << 6];
 
 	private final boolean wide;
 
@@ -52,13 +53,14 @@ public class PlainManifoldBlock extends ManifoldBlock implements EntityBlock {
 	protected VoxelShape pipeShape(int mask) {
 		if (!wide)
 			return super.pipeShape(mask);
-		VoxelShape shape = WIDE_SHAPES[mask];
+		VoxelShape shape = wideShapes[mask];
 		if (shape == null) {
+			VoxelShape[] arms = kind() == PortKind.INTAKE ? PartShapes.WIDE_INTAKE_ARM : PartShapes.WIDE_EXHAUST_ARM;
 			shape = PartShapes.WIDE_PIPE_CORE;
 			for (Direction direction : Direction.values())
 				if ((mask & 1 << direction.ordinal()) != 0)
-					shape = Shapes.or(shape, PartShapes.WIDE_PIPE_ARM[direction.ordinal()]);
-			WIDE_SHAPES[mask] = shape = shape.optimize();
+					shape = Shapes.or(shape, arms[direction.ordinal()]);
+			wideShapes[mask] = shape = shape.optimize();
 		}
 		return shape;
 	}

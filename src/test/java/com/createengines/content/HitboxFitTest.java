@@ -169,10 +169,13 @@ class HitboxFitTest {
 	/** A Hi-flow pipe is fatter than a standard one, so it has shapes of its own (2.8). */
 	@Test
 	void hiFlowPipesFitTheirModels() throws IOException {
-		for (String pipe : new String[] {"hi_flow_intake_manifold", "hi_flow_exhaust_manifold"}) {
+		String[] pipes = {"hi_flow_intake_manifold", "hi_flow_exhaust_manifold"};
+		double[][][] arms = {PartBoxes.WIDE_INTAKE_ARM, PartBoxes.WIDE_EXHAUST_ARM};
+		for (int i = 0; i < pipes.length; i++) {
+			String pipe = pipes[i];
 			fit(pipe + " core", PartBoxes.WIDE_PIPE_CORE, pipe + "/core", pipe + "/core_elbow");
-			fit(pipe + " north arm", PartBoxes.directional(PartBoxes.NORTH, PartBoxes.WIDE_PIPE_ARM), pipe + "/arm_north");
-			fit(pipe + " up arm", PartBoxes.directional(PartBoxes.UP, PartBoxes.WIDE_PIPE_ARM), pipe + "/arm_up");
+			fit(pipe + " north arm", PartBoxes.directional(PartBoxes.NORTH, arms[i]), pipe + "/arm_north");
+			fit(pipe + " up arm", PartBoxes.directional(PartBoxes.UP, arms[i]), pipe + "/arm_up");
 		}
 	}
 
