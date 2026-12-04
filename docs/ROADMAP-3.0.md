@@ -1954,6 +1954,12 @@ not seen in game. Every piston has a crown with two ring grooves over a skirt cu
 rings now sit higher, in the crown. The rotors have painted end faces (side seal land, ring gear and bore), unframed flanks,
 thin dark apex seals and no hub box; the compression rotors carry one flank band each.
 
+**Supercharger and Variable-Drive Supercharger redrawn 2026-12-04** (author's request that day; release record v2.8.0, E8),
+from preview renders; not seen in game. A casing frame, flush with the block, with a square window on each side onto a dark
+chamber where the rotor turns, and no hoops, flanges or studs. The variable is in brass casing with a copper drive drum set
+a pixel into its top; two drafts with the copper meeting the brass flush were refused (no transition between the
+materials). The outline is the whole block.
+
 **Oil Filter redrawn 2026-11-28** (author's request that day), approved by the author that day from a preview render; not seen
 in game. A spin-on canister: painted red with a cream label, a base plate with its gasket and inlet holes painted on, and no
 brass band.

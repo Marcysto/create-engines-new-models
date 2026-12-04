@@ -290,6 +290,11 @@ that changes how an existing engine behaves says so in its changelog. More on
   repeat. Shader packs now light and shadow it like the metal under it (one drew the old frost nearly solid white), and it
   has normal and specular maps for packs that read them. How fast it builds and melts, and where it reaches on a tank, are
   unchanged.
+- Change (looks only, asked for by the author 2026-12-04), **the Supercharger and Variable-Drive Supercharger are
+  redrawn**: each is now a casing frame, andesite or brass, with a square window on every side where the rotor shows
+  turning, in place of a banded box with pipe flanges and corner studs. The variable's drive is a copper drum set into its
+  top. Their selection outline is now the whole block. Intake pipes join the same faces, and nothing an engine makes or
+  does changes. A resource pack that retextured the old models will look wrong on the new shapes.
 - New, **the Maker's Plate can be dyed**: a dye colours the face, a dye used while sneaking colours the rim, and a bucket of
   water washes both back to brass. A glow ink sac makes the text glow and an ink sac puts it out. The text is picked to
   stand out on the paint. A stamped plate now also shows its peak torque, taking turns with peak power every three seconds.

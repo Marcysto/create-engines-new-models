@@ -88,18 +88,13 @@ public final class PartBoxes {
 		{1, 10, 1, 15, 16, 15},
 		{13.5, 1.5, 6, 16, 4.5, 10}};
 
-	/** Supercharger: the case, and the pipe flange on each of the four faces round the shaft. Shaft along Y. */
+	/** Supercharger: a full casing frame, with the rotor behind a window on each face round the shaft. Shaft along Y. */
 	public static final double[][] SUPERCHARGER = {
-		{1, 0, 1, 15, 16, 15},
-		{6, 4, 0, 10, 12, 16},
-		{0, 4, 6, 16, 12, 10}};
+		{0, 0, 0, 16, 16, 16}};
 
-	/** Variable supercharger: the supercharger, with its drive actuator beside one flange. */
+	/** Variable supercharger: the same frame, with its drive drum set into the top cap. */
 	public static final double[][] VARIABLE_SUPERCHARGER = {
-		{1, 0, 1, 15, 16, 15},
-		{6, 4, 0, 10, 12, 16},
-		{0, 4, 6, 16, 12, 10},
-		{1, 6.5, 14.5, 4.5, 9.5, 16}};
+		{0, 0, 0, 16, 16, 16}};
 
 	/** Air filter: the two end plates and the drum between them. Pipes along Y. */
 	public static final double[][] AIR_FILTER = {
