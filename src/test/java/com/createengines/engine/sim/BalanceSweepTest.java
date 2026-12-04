@@ -9,10 +9,14 @@ import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.LinkedHashMap;
 import java.util.List;
-import java.util.Map;
 import java.util.Locale;
+import java.util.Map;
+import java.util.Set;
+import java.util.TreeMap;
+import java.util.TreeSet;
 
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
@@ -23,9 +27,10 @@ import org.junit.jupiter.api.Test;
 import com.createengines.engine.EngineMilestones;
 
 /**
- * Writes docs/BALANCE-SWEEP.md: every fuel, cylinder build and induction setup of one six-cylinder in-line engine run on the
- * dynamometer, so tier and balance questions are settled with the whole table in front of the author. Read-only: it measures the
- * real simulation and changes nothing in it. The test compares what the code gives with the committed file; with
+ * Writes docs/BALANCE-SWEEP.md: every fuel, cylinder build, induction setup and ignition mode of one six-cylinder in-line engine run on
+ * the dynamometer, with what a bucket of each fuel costs, the diesel a pilot shot burns, and what the battery-fed injector assist and
+ * ignition coil buy and draw, so tier and balance questions are settled with the whole table in front of the author. Read-only: it
+ * measures the real simulation and changes nothing in it. The test compares what the code gives with the committed file; with
  * {@code BALANCE_SWEEP_REGEN=1} in the environment it writes the file instead, and the diff of the file is the review.
  */
 class BalanceSweepTest {
@@ -51,8 +56,38 @@ class BalanceSweepTest {
 	private record Induction(String name, int turbos, boolean blower, boolean intercooler) {
 	}
 
-	/** One measured engine. {@code power} is SU at the best speed; zero means it would not run. */
-	private record Row(Fuel fuel, boolean spark, Build build, Induction induction, double power, double rpm, double fuelRate) {
+	/** How the charge is lit: a spark plug, compression alone, or compression helped by a pilot shot of diesel (no plug). */
+	private enum Mode {
+		SPARK("spark"), COMPRESSION("compression"), PILOT("pilot shot");
+
+		final String label;
+
+		Mode(String label) {
+			this.label = label;
+		}
+	}
+
+	/** The battery-fed bonuses an engine can carry; both are measured with all the charge they want. */
+	private enum Upgrade {
+		NONE(false, false, "none"), ASSIST(true, false, "injector assist"), COIL(false, true, "ignition coil"), BOTH(true, true, "both");
+
+		final boolean assist;
+		final boolean coil;
+		final String label;
+
+		Upgrade(boolean assist, boolean coil, String label) {
+			this.assist = assist;
+			this.coil = coil;
+			this.label = label;
+		}
+	}
+
+	/**
+	 * One measured engine. {@code power} is SU at the best speed; zero means it would not run. {@code pilotRatio} is the diesel the pilot
+	 * shots draw for each mB of the main fuel, and {@code chargeRatio} the sparks of charge the assist and coil draw for each mB of it.
+	 */
+	private record Row(Fuel fuel, Mode mode, Upgrade upgrade, Build build, Induction induction, double power, double rpm, double fuelRate,
+					   double pilotRatio, double chargeRatio) {
 
 		double steamEngines() {
 			return power / STEAM;
@@ -67,8 +102,18 @@ class BalanceSweepTest {
 			return power > 0 && fuelRate > 0;
 		}
 
+		/** Diesel the pilot shots burn, mB per second. */
+		double pilotRate() {
+			return pilotRatio * fuelRate;
+		}
+
+		/** What the assist and coil draw from the battery, FE per second. */
+		double chargeFePerSecond() {
+			return chargeRatio * fuelRate * BatteryEnergy.FE_PER_SPARK;
+		}
+
 		String group() {
-			return build.name + " / " + induction.name + " / " + (spark ? "spark" : "compression");
+			return build.name + " / " + induction.name + " / " + mode.label;
 		}
 	}
 
@@ -84,6 +129,9 @@ class BalanceSweepTest {
 	private static final List<Induction> INDUCTIONS = List.of(new Induction("Naturally aspirated", 0, false, false),
 		new Induction("1 turbo", 1, false, false), new Induction("2 turbos", 2, false, false),
 		new Induction("Supercharger", 0, true, false), new Induction("Turbo + intercooler", 1, false, true));
+
+	/** The pilot tank's fuel: what the pilot injection takes from an oil pan's pilot tank. */
+	private static final Fuel PILOT_FUEL = FUELS.get(2);
 
 	private static final Path RECIPES = Path.of("src/main/resources/data/create_engines/recipe/refining");
 
@@ -134,7 +182,8 @@ class BalanceSweepTest {
 	 * the middle, blaze powder the high; sugar mash is dearer than water, and plant oil and sugar mash are about equal. The numbers
 	 * are a first pass that respects that ordering, for the author to tune. Glowstone dust (a nether item, so mid like wart) and
 	 * burnable logs (cheap, so lowest like coal) were not ranked by the author. Fluids are per bucket (1000 mB), items per item.
-	 * An unlisted catalyst or feed stops the sweep, so a new one has to be priced.
+	 * An unlisted catalyst or feed stops the sweep, so a new one has to be priced. Electricity and the assist and coil items are not
+	 * priced: their charge draw is shown as it is.
 	 */
 	private static final Map<String, Double> PRICE = Map.of("#coals", 1.0, "#logs_that_burn", 1.0, "nether_wart", 3.0, "glowstone_dust", 3.0,
 		"blaze_powder", 10.0, "water", 0.5, "plant_oil", 4.0, "sugar_mash", 4.0);
@@ -154,16 +203,22 @@ class BalanceSweepTest {
 		return total;
 	}
 
-	/** SU of work for each unit of cost: a bucket's energy (economy, SU per mB/s, over 1000 mB) over what the bucket costs. */
+	/**
+	 * SU of work for each unit of cost: a bucket's energy (economy, SU per mB/s, over 1000 mB) over what the bucket costs, with the
+	 * diesel its pilot shots burn added to the bucket's cost.
+	 */
 	private static double workPerCost(Row row) {
 		Cost cost = costOf(row.fuel);
-		return cost == null || !row.runs() ? 0 : row.economy() * 1000 / bucketCost(cost);
+		if (cost == null || !row.runs())
+			return 0;
+		double bucket = bucketCost(cost) + row.pilotRatio * bucketCost(costOf(PILOT_FUEL));
+		return row.economy() * 1000 / bucket;
 	}
 
 	private static String prices() {
 		List<String> parts = new ArrayList<>();
-		new java.util.TreeMap<>(PRICE).forEach((name, value) -> parts.add(name.replace("#", "").replace('_', ' ') + " " + f(value, 1)
-			+ (java.util.Set.of("water", "plant_oil", "sugar_mash").contains(name) ? " per bucket" : "")));
+		new TreeMap<>(PRICE).forEach((name, value) -> parts.add(name.replace("#", "").replace('_', ' ') + " " + f(value, 1)
+			+ (Set.of("water", "plant_oil", "sugar_mash").contains(name) ? " per bucket" : "")));
 		return String.join(", ", parts);
 	}
 
@@ -175,17 +230,84 @@ class BalanceSweepTest {
 		return String.join(", ", parts);
 	}
 
-	private static Row run(Fuel fuel, boolean spark, Build build, Induction induction) {
+	/** A fuel supply with no end that adds up what is drawn from it in {@code counter[slot]}. */
+	private static FuelSupply counting(FuelSpec spec, double[] counter, int slot) {
+		FuelSupply inner = MixtureTest.unlimited(spec);
+		return new FuelSupply() {
+			@Override
+			public double draw(double mb) {
+				double drawn = inner.draw(mb);
+				counter[slot] += drawn;
+				return drawn;
+			}
+
+			@Override
+			public FuelSpec fuel() {
+				return inner.fuel();
+			}
+		};
+	}
+
+	/** An injector assist with all the charge it wants that adds up the sparks it takes in {@code counter[2]}. */
+	private static InjectorAssist countingAssist(double[] counter) {
+		return new InjectorAssist() {
+			@Override
+			public boolean installed() {
+				return true;
+			}
+
+			@Override
+			public boolean powered() {
+				return true;
+			}
+
+			@Override
+			public boolean fire() {
+				counter[2] += InjectorAssist.COST;
+				return true;
+			}
+		};
+	}
+
+	/** An ignition coil with all the charge it wants that adds up the sparks it takes in {@code counter[2]}. */
+	private static IgnitionCoil countingCoil(double[] counter) {
+		return new IgnitionCoil() {
+			@Override
+			public boolean installed() {
+				return true;
+			}
+
+			@Override
+			public boolean powered() {
+				return true;
+			}
+
+			@Override
+			public boolean fire() {
+				counter[2] += IgnitionCoil.COST;
+				return true;
+			}
+		};
+	}
+
+	private static Row run(Fuel fuel, Mode mode, Build build, Induction induction, Upgrade upgrade) {
+		double[] counter = new double[3];
 		Camshaft cam = new Camshaft();
 		List<CylinderModel> models = new ArrayList<>();
 		double step = 720d / CYLINDERS;
 		for (int i = 0; i < CYLINDERS; i++) {
 			double fire = i * step;
 			CylinderModel model = new CylinderModel(build.spec, CamProfile.BASIC, fire % 360, cam, fire / 2);
-			model.fuelSupply = MixtureTest.unlimited(fuel.spec);
+			model.fuelSupply = counting(fuel.spec, counter, 0);
 			model.metering = 2;
 			model.airMatch = 1;
-			model.ignition = spark ? IgnitionSource.UNLIMITED : IgnitionSource.NONE;
+			model.ignition = mode == Mode.SPARK ? IgnitionSource.UNLIMITED : IgnitionSource.NONE;
+			if (mode == Mode.PILOT)
+				model.pilotSupply = counting(PILOT_FUEL.spec, counter, 1);
+			if (upgrade.assist)
+				model.assist = countingAssist(counter);
+			if (upgrade.coil)
+				model.coil = countingCoil(counter);
 			models.add(model);
 		}
 		EngineSimulation sim = new EngineSimulation(models, CYLINDERS * 0.35 + 1, (CYLINDERS * 2 + 1) * 0.01);
@@ -211,47 +333,80 @@ class BalanceSweepTest {
 			}
 		}
 		if (best <= 0)
-			return new Row(fuel, spark, build, induction, 0, 0, 0);
+			return new Row(fuel, mode, upgrade, build, induction, 0, 0, 0, 0, 0);
 		for (CylinderModel c : sim.cylinders())
 			c.resetGas(c.pistonAngle(0, 1));
+		counter[0] = counter[1] = counter[2] = 0;
 		for (int t = 0; t < 600; t++)
 			sim.tickDriven(EngineSimulation.rpmToOmega(bestRpm), 1);
-		return new Row(fuel, spark, build, induction, best, bestRpm, sim.fuelRate());
+		double main = counter[0];
+		return new Row(fuel, mode, upgrade, build, induction, best, bestRpm, sim.fuelRate(), main > 0 ? counter[1] / main : 0,
+			main > 0 ? counter[2] / main : 0);
 	}
 
-	private static List<Row> sweep() {
-		List<Row> rows = new ArrayList<>();
-		for (Build build : BUILDS)
+	private static List<Row> cached;
+
+	/**
+	 * Every build, induction and mode with no bonus, then the precision build with each bonus (crude parts do not take the electric
+	 * ones in play, and the upgrades are what a player adds to a built engine). Run once and kept, because it is the slow part.
+	 */
+	private static synchronized List<Row> sweep() {
+		if (cached == null) {
+			List<Row> rows = new ArrayList<>();
+			for (Build build : BUILDS)
+				for (Induction induction : INDUCTIONS)
+					for (Mode mode : Mode.values())
+						for (Fuel fuel : FUELS)
+							rows.add(run(fuel, mode, build, induction, Upgrade.NONE));
+			Build precision = BUILDS.get(1);
 			for (Induction induction : INDUCTIONS)
-				for (boolean spark : new boolean[] {true, false})
+				for (Mode mode : Mode.values())
 					for (Fuel fuel : FUELS)
-						rows.add(run(fuel, spark, build, induction));
-		return rows;
+						for (Upgrade upgrade : new Upgrade[] {Upgrade.ASSIST, Upgrade.COIL, Upgrade.BOTH})
+							rows.add(run(fuel, mode, precision, induction, upgrade));
+			cached = rows;
+		}
+		return cached;
+	}
+
+	private static List<Row> base(List<Row> rows) {
+		return rows.stream().filter(r -> r.upgrade == Upgrade.NONE).toList();
 	}
 
 	private static String f(double value, int decimals) {
 		return String.format(Locale.ROOT, "%." + decimals + "f", value);
 	}
 
+	private static String change(double from, double to) {
+		if (from <= 0)
+			return "—";
+		double percent = (to / from - 1) * 100;
+		return (percent >= 0 ? "+" : "") + f(percent, 1) + "%";
+	}
+
 	static String table() {
-		List<Row> rows = sweep();
+		List<Row> all = sweep();
+		List<Row> rows = base(all);
 		StringBuilder out = new StringBuilder();
 		out.append("# Balance sweep\n\n");
-		out.append("Every fuel, cylinder build and induction setup of one " + CYLINDERS + "-cylinder in-line engine, run on the dynamometer with unlimited fuel, an\n");
-		out.append("air-matched shot and Create's usual 256 RPM limit. Power is SU at the best speed; a steam engine is " + f(STEAM, 0) + " SU. Economy is SU of power for\n");
-		out.append("each mB per second of fuel. A dash means the engine does not run in that ignition mode. This file is written by `BalanceSweepTest` from the\n");
-		out.append("real simulation and the test fails if it no longer matches: after a change you meant, run the test with `BALANCE_SWEEP_REGEN=1` and the diff of\n");
-		out.append("this file is the review. It only measures. The limits that hold the tiers are in `ProgressionBalanceTest` and `CombustionOutputTest`.\n\n");
+		out.append("Every fuel, cylinder build, induction setup and ignition mode of one " + CYLINDERS + "-cylinder in-line engine, run on the dynamometer with\n");
+		out.append("unlimited fuel, an air-matched shot and Create's usual 256 RPM limit. Power is SU at the best speed; a steam engine is " + f(STEAM, 0) + " SU. Economy is SU\n");
+		out.append("of power for each mB per second of fuel. The ignition modes are a spark plug, compression alone, and a pilot shot (no plug: the main fuel is lit by a\n");
+		out.append("small shot of diesel from a pilot tank, which costs diesel as well as the main fuel). A dash means the engine does not run in that mode. This file is\n");
+		out.append("written by `BalanceSweepTest` from the real simulation and the test fails if it no longer matches: after a change you meant, run the test with\n");
+		out.append("`BALANCE_SWEEP_REGEN=1` and the diff of this file is the review. It only measures. The limits that hold the tiers are in\n");
+		out.append("`ProgressionBalanceTest` and `CombustionOutputTest`.\n\n");
 
 		out.append("## What a bucket costs\n\n");
 		out.append("A bucket (1000 mB) of each fuel through the shipped column recipes in `data/create_engines/recipe/refining/`, walked back to the raw feed:\n");
 		out.append("gasoline and kerosene are made from diesel, which is made from plant oil. Read from the recipe files, so it moves when they do. Catalyst\n");
 		out.append("items are added up with the prices below, which are the author's ordering and first-pass numbers. Biodiesel and naphtha have no\n");
 		out.append("column recipe here (biodiesel is made in a basin, naphtha comes from other mods) and have no cost in this sweep. Costs do not count heat, speed or\n");
-		out.append("the cost of building the column.\n\n");
+		out.append("the cost of building the column. A pilot-shot engine's work per cost adds the diesel its pilot shots burn, at diesel's own cost.\n\n");
 		out.append("Prices, in units where a coal is 1: " + prices() + ". Coal is the lowest tier of catalyst, nether wart the middle, blaze powder the high; sugar mash\n");
 		out.append("costs more than water, and plant oil and sugar mash cost about the same (the author's ordering). Glowstone dust and burnable logs were not\n");
-		out.append("ranked by the author: glowstone is priced as wart (a nether item) and logs as coal. Change `PRICE` in `BalanceSweepTest` and regenerate to retune.\n\n");
+		out.append("ranked by the author: glowstone is priced as wart (a nether item) and logs as coal. Change `PRICE` in `BalanceSweepTest` and regenerate to retune.\n");
+		out.append("Electricity is not priced: the injector assist and ignition coil show the charge they draw (below).\n\n");
 		out.append("| Fuel | Raw feed per bucket (mB) | Catalyst items per bucket | Cost per bucket |\n| --- | ---: | --- | ---: |\n");
 		for (Fuel fuel : FUELS) {
 			Cost c = costOf(fuel);
@@ -266,16 +421,19 @@ class BalanceSweepTest {
 
 		String group = "";
 		for (Row row : rows) {
+			boolean pilot = row.mode == Mode.PILOT;
 			if (!row.group().equals(group)) {
 				group = row.group();
-				out.append("\n## " + group + "\n\n| Fuel | Power (SU) | Steam engines | Best RPM | Fuel (mB/s) | Economy | Work per cost |\n| --- | ---: | ---: | ---: | ---: | ---: | ---: |\n");
+				out.append("\n## " + group + "\n\n| Fuel | Power (SU) | Steam engines | Best RPM | Fuel (mB/s) | " + (pilot ? "Pilot diesel (mB/s) | " : "")
+					+ "Economy | Work per cost |\n| --- | ---: | ---: | ---: | ---: | " + (pilot ? "---: | " : "") + "---: | ---: |\n");
 			}
 			double perCost = workPerCost(row);
 			if (!row.runs())
-				out.append("| " + row.fuel.name + " | — | — | — | — | — | — |\n");
+				out.append("| " + row.fuel.name + " | — | — | — | — | " + (pilot ? "— | " : "") + "— | — |\n");
 			else
 				out.append("| " + row.fuel.name + " | " + f(row.power, 0) + " | " + f(row.steamEngines(), 2) + " | " + f(row.rpm, 0) + " | "
-					+ f(row.fuelRate, 2) + " | " + f(row.economy(), 0) + " | " + (perCost > 0 ? f(perCost, 0) : "—") + " |\n");
+					+ f(row.fuelRate, 2) + " | " + (pilot ? f(row.pilotRate(), 2) + " | " : "") + f(row.economy(), 0) + " | "
+					+ (perCost > 0 ? f(perCost, 0) : "—") + " |\n");
 		}
 
 		out.append("\n## Who leads each group\n\n");
@@ -283,25 +441,50 @@ class BalanceSweepTest {
 		out.append("above) in each group, then any fuel that leads nowhere. A fuel that is never best is either a cheap early fuel by design or a question for\n");
 		out.append("the author. Biodiesel and naphtha have no cost, so they cannot lead on it.\n\n");
 		out.append("| Group | Most power | Best economy | Most work per cost |\n| --- | --- | --- | --- |\n");
-		java.util.Set<String> leaders = new java.util.TreeSet<>();
+		Set<String> leaders = new TreeSet<>();
 		for (String g : rows.stream().map(Row::group).distinct().toList()) {
 			List<Row> running = rows.stream().filter(r -> r.group().equals(g) && r.runs()).toList();
 			if (running.isEmpty())
 				continue;
-			Row power = running.stream().max(java.util.Comparator.comparingDouble((Row r) -> r.power)).orElseThrow();
-			Row economy = running.stream().max(java.util.Comparator.comparingDouble(Row::economy)).orElseThrow();
-			Row oil = running.stream().filter(r -> workPerCost(r) > 0)
-				.max(java.util.Comparator.comparingDouble(BalanceSweepTest::workPerCost)).orElse(null);
+			Row power = running.stream().max(Comparator.comparingDouble((Row r) -> r.power)).orElseThrow();
+			Row economy = running.stream().max(Comparator.comparingDouble(Row::economy)).orElseThrow();
+			Row worth = running.stream().filter(r -> workPerCost(r) > 0).max(Comparator.comparingDouble(BalanceSweepTest::workPerCost)).orElse(null);
 			leaders.add(power.fuel.name);
 			leaders.add(economy.fuel.name);
-			if (oil != null)
-				leaders.add(oil.fuel.name);
-			out.append("| " + g + " | " + power.fuel.name + " | " + economy.fuel.name + " | " + (oil == null ? "—" : oil.fuel.name) + " |\n");
+			if (worth != null)
+				leaders.add(worth.fuel.name);
+			out.append("| " + g + " | " + power.fuel.name + " | " + economy.fuel.name + " | " + (worth == null ? "—" : worth.fuel.name) + " |\n");
 		}
 		List<String> never = FUELS.stream().map(Fuel::name).filter(n -> !leaders.contains(n)).toList();
 		out.append("\nLeads nowhere: " + (never.isEmpty() ? "none" : String.join(", ", never)) + ".\n");
 
-		out.append("\n## Steps between neighbours\n\n");
+		out.append("\n## What the injector assist and ignition coil buy\n\n");
+		out.append("The precision build with each bonus fitted to every cylinder and all the charge it wants, against the same engine without. Both draw from a\n");
+		out.append("battery bank: " + f(InjectorAssist.COST, 1) + " sparks for each assisted shot, " + f(IgnitionCoil.COST, 1) + " for each coiled spark (" + BatteryEnergy.FE_PER_SPARK
+			+ " FE a spark), and a shot they could not draw charge for is a plain one, so this is the best case. The coil only acts on a spark plug, so it does\n");
+		out.append("nothing in the compression and pilot-shot modes. Charge is for both fitted, FE per second at the engine's best speed. Economy is mB per second\n");
+		out.append("of main fuel for the same power, so a positive change is a better engine. **What this does not show:** the sweep gives every engine unlimited\n");
+		out.append("fuel and an air-matched shot, so it never meets an injector's flow limit, and raising that limit on a boosted engine with a MAF sensor ("
+			+ f(InjectorAssist.FLOW, 1) + " times) is the injector assist's main job. The gains here are only the faster, earlier burn, so they understate\n");
+		out.append("the assist on a boosted, limited engine; that case needs a metered rig this sweep does not have yet.\n\n");
+		for (Induction induction : INDUCTIONS)
+			for (Mode mode : Mode.values()) {
+				List<Row> bases = rows.stream().filter(r -> r.build == BUILDS.get(1) && r.induction == induction && r.mode == mode && r.runs()).toList();
+				if (bases.isEmpty())
+					continue;
+				out.append("### Precision / " + induction.name + " / " + mode.label + "\n\n");
+				out.append("| Fuel | Power (SU) | Assist | Coil | Both | Economy with both | Charge with both (FE/s) |\n| --- | ---: | ---: | ---: | ---: | ---: | ---: |\n");
+				for (Row b : bases) {
+					Row assist = find(all, b, Upgrade.ASSIST);
+					Row coil = find(all, b, Upgrade.COIL);
+					Row both = find(all, b, Upgrade.BOTH);
+					out.append("| " + b.fuel.name + " | " + f(b.power, 0) + " | " + change(b.power, assist.power) + " | " + change(b.power, coil.power) + " | "
+						+ change(b.power, both.power) + " | " + change(b.economy(), both.economy()) + " | " + f(both.chargeFePerSecond(), 0) + " |\n");
+				}
+				out.append("\n");
+			}
+
+		out.append("## Steps between neighbours\n\n");
 		out.append("What each step up buys on gasoline with spark ignition, so a step that buys little or nothing is easy to see.\n\n");
 		out.append("| Step | Power before | Power after | Change |\n| --- | ---: | ---: | ---: |\n");
 		Row crude = pick(rows, "Crude", "Naturally aspirated", "Gasoline");
@@ -309,17 +492,24 @@ class BalanceSweepTest {
 		step(out, "Crude to precision parts", crude, precise);
 		for (String name : new String[] {"1 turbo", "2 turbos", "Supercharger", "Turbo + intercooler"})
 			step(out, "Precision: naturally aspirated to " + name.toLowerCase(Locale.ROOT), precise, pick(rows, "Precision", name, "Gasoline"));
+		step(out, "Precision: add an injector assist", precise, find(all, precise, Upgrade.ASSIST));
+		step(out, "Precision: add an ignition coil", precise, find(all, precise, Upgrade.COIL));
 		return out.toString();
 	}
 
+	/** The row for the same fuel, build, induction and mode with {@code upgrade} fitted. */
+	private static Row find(List<Row> rows, Row like, Upgrade upgrade) {
+		return rows.stream().filter(r -> r.fuel == like.fuel && r.mode == like.mode && r.build == like.build && r.induction == like.induction
+			&& r.upgrade == upgrade).findFirst().orElseThrow();
+	}
+
 	private static Row pick(List<Row> rows, String build, String induction, String fuel) {
-		return rows.stream().filter(r -> r.spark && r.build.name.equals(build) && r.induction.name.equals(induction) && r.fuel.name.equals(fuel))
-			.findFirst().orElseThrow();
+		return rows.stream().filter(r -> r.mode == Mode.SPARK && r.upgrade == Upgrade.NONE && r.build.name.equals(build)
+			&& r.induction.name.equals(induction) && r.fuel.name.equals(fuel)).findFirst().orElseThrow();
 	}
 
 	private static void step(StringBuilder out, String label, Row from, Row to) {
-		double change = from.power > 0 ? (to.power / from.power - 1) * 100 : 0;
-		out.append("| " + label + " | " + f(from.power, 0) + " | " + f(to.power, 0) + " | " + (change >= 0 ? "+" : "") + f(change, 1) + "% |\n");
+		out.append("| " + label + " | " + f(from.power, 0) + " | " + f(to.power, 0) + " | " + change(from.power, to.power) + " |\n");
 	}
 
 	/** The author's ordering of what things are worth (2026-12-04): the prices must keep it. */
@@ -334,19 +524,42 @@ class BalanceSweepTest {
 
 	@Test
 	void sweepIsDeterministic() {
-		Row first = run(FUELS.get(5), true, BUILDS.get(0), INDUCTIONS.get(0));
-		Row second = run(FUELS.get(5), true, BUILDS.get(0), INDUCTIONS.get(0));
+		Row first = run(FUELS.get(5), Mode.SPARK, BUILDS.get(0), INDUCTIONS.get(0), Upgrade.NONE);
+		Row second = run(FUELS.get(5), Mode.SPARK, BUILDS.get(0), INDUCTIONS.get(0), Upgrade.NONE);
 		assertEquals(first, second);
 		assertTrue(first.runs(), "gasoline on a crude spark engine must run");
 	}
 
 	@Test
 	void everyUpgradeStepOnGasolineIsAStepUp() {
-		List<Row> rows = sweep();
+		List<Row> rows = base(sweep());
 		Row precise = pick(rows, "Precision", "Naturally aspirated", "Gasoline");
 		assertTrue(precise.power > pick(rows, "Crude", "Naturally aspirated", "Gasoline").power, "precision parts beat crude");
 		for (String name : new String[] {"1 turbo", "Supercharger"})
 			assertTrue(pick(rows, "Precision", name, "Gasoline").power > precise.power, name + " beats naturally aspirated");
+	}
+
+	@Test
+	void aPilotShotLightsASparkFuelWithNoPlugAndBurnsAboutItsShareOfDiesel() {
+		Row piloted = run(FUELS.get(5), Mode.PILOT, BUILDS.get(1), INDUCTIONS.get(0), Upgrade.NONE);
+		assertTrue(piloted.runs(), "gasoline with a pilot shot and no plug must run");
+		assertEquals(CylinderModel.PILOT_SHARE, piloted.pilotRatio, 0.03, "diesel drawn for each mB of gasoline");
+		Row unlit = run(FUELS.get(5), Mode.COMPRESSION, BUILDS.get(1), INDUCTIONS.get(0), Upgrade.NONE);
+		assertTrue(!unlit.runs(), "gasoline with no plug and no pilot does not run");
+	}
+
+	@Test
+	void anUpgradeNeverCostsPowerAndTheCoilDrawsNothingWithoutAPlug() {
+		List<Row> all = sweep();
+		for (Row b : base(all)) {
+			if (b.build != BUILDS.get(1) || !b.runs())
+				continue;
+			for (Upgrade upgrade : new Upgrade[] {Upgrade.ASSIST, Upgrade.COIL, Upgrade.BOTH})
+				assertTrue(find(all, b, upgrade).power >= b.power * 0.999,
+					upgrade.label + " lost power on " + b.fuel.name + " / " + b.group() + ": " + b.power + " to " + find(all, b, upgrade).power);
+			if (b.mode != Mode.SPARK)
+				assertEquals(0, find(all, b, Upgrade.COIL).chargeRatio, 0, "a coil needs a plug to draw: " + b.group());
+		}
 	}
 
 	@Test

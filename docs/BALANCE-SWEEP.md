@@ -1,10 +1,12 @@
 # Balance sweep
 
-Every fuel, cylinder build and induction setup of one 6-cylinder in-line engine, run on the dynamometer with unlimited fuel, an
-air-matched shot and Create's usual 256 RPM limit. Power is SU at the best speed; a steam engine is 16384 SU. Economy is SU of power for
-each mB per second of fuel. A dash means the engine does not run in that ignition mode. This file is written by `BalanceSweepTest` from the
-real simulation and the test fails if it no longer matches: after a change you meant, run the test with `BALANCE_SWEEP_REGEN=1` and the diff of
-this file is the review. It only measures. The limits that hold the tiers are in `ProgressionBalanceTest` and `CombustionOutputTest`.
+Every fuel, cylinder build, induction setup and ignition mode of one 6-cylinder in-line engine, run on the dynamometer with
+unlimited fuel, an air-matched shot and Create's usual 256 RPM limit. Power is SU at the best speed; a steam engine is 16384 SU. Economy is SU
+of power for each mB per second of fuel. The ignition modes are a spark plug, compression alone, and a pilot shot (no plug: the main fuel is lit by a
+small shot of diesel from a pilot tank, which costs diesel as well as the main fuel). A dash means the engine does not run in that mode. This file is
+written by `BalanceSweepTest` from the real simulation and the test fails if it no longer matches: after a change you meant, run the test with
+`BALANCE_SWEEP_REGEN=1` and the diff of this file is the review. It only measures. The limits that hold the tiers are in
+`ProgressionBalanceTest` and `CombustionOutputTest`.
 
 ## What a bucket costs
 
@@ -12,11 +14,12 @@ A bucket (1000 mB) of each fuel through the shipped column recipes in `data/crea
 gasoline and kerosene are made from diesel, which is made from plant oil. Read from the recipe files, so it moves when they do. Catalyst
 items are added up with the prices below, which are the author's ordering and first-pass numbers. Biodiesel and naphtha have no
 column recipe here (biodiesel is made in a basin, naphtha comes from other mods) and have no cost in this sweep. Costs do not count heat, speed or
-the cost of building the column.
+the cost of building the column. A pilot-shot engine's work per cost adds the diesel its pilot shots burn, at diesel's own cost.
 
 Prices, in units where a coal is 1: coals 1.0, logs that burn 1.0, blaze powder 10.0, glowstone dust 3.0, nether wart 3.0, plant oil 4.0 per bucket, sugar mash 4.0 per bucket, water 0.5 per bucket. Coal is the lowest tier of catalyst, nether wart the middle, blaze powder the high; sugar mash
 costs more than water, and plant oil and sugar mash cost about the same (the author's ordering). Glowstone dust and burnable logs were not
 ranked by the author: glowstone is priced as wart (a nether item) and logs as coal. Change `PRICE` in `BalanceSweepTest` and regenerate to retune.
+Electricity is not priced: the injector assist and ignition coil show the charge they draw (below).
 
 | Fuel | Raw feed per bucket (mB) | Catalyst items per bucket | Cost per bucket |
 | --- | ---: | --- | ---: |
@@ -56,6 +59,19 @@ ranked by the author: glowstone is priced as wart (a nether item) and logs as co
 | Ethanol | — | — | — | — | — | — |
 | Methanol | — | — | — | — | — | — |
 
+## Crude / Naturally aspirated / pilot shot
+
+| Fuel | Power (SU) | Steam engines | Best RPM | Fuel (mB/s) | Pilot diesel (mB/s) | Economy | Work per cost |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Plant oil | 18057 | 1.10 | 80 | 1.98 | 0.00 | 9143 | 2285675 |
+| Biodiesel | 19330 | 1.18 | 80 | 1.86 | 0.00 | 10394 | — |
+| Diesel | 22022 | 1.34 | 96 | 2.09 | 0.00 | 10552 | 2321412 |
+| Kerosene | 25776 | 1.57 | 96 | 2.29 | 0.18 | 11248 | 1557166 |
+| Naphtha | 26694 | 1.63 | 96 | 2.45 | 0.20 | 10895 | — |
+| Gasoline | 28702 | 1.75 | 96 | 2.37 | 0.19 | 12113 | 891559 |
+| Ethanol | 27289 | 1.67 | 96 | 3.86 | 0.31 | 7064 | 170055 |
+| Methanol | 28123 | 1.72 | 96 | 5.35 | 0.43 | 5252 | 301698 |
+
 ## Crude / 1 turbo / spark
 
 | Fuel | Power (SU) | Steam engines | Best RPM | Fuel (mB/s) | Economy | Work per cost |
@@ -81,6 +97,19 @@ ranked by the author: glowstone is priced as wart (a nether item) and logs as co
 | Gasoline | — | — | — | — | — | — |
 | Ethanol | — | — | — | — | — | — |
 | Methanol | — | — | — | — | — | — |
+
+## Crude / 1 turbo / pilot shot
+
+| Fuel | Power (SU) | Steam engines | Best RPM | Fuel (mB/s) | Pilot diesel (mB/s) | Economy | Work per cost |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Plant oil | 32009 | 1.95 | 112 | 3.59 | 0.00 | 8917 | 2229293 |
+| Biodiesel | 34378 | 2.10 | 112 | 3.39 | 0.00 | 10155 | — |
+| Diesel | 38930 | 2.38 | 112 | 3.40 | 0.00 | 11461 | 2521338 |
+| Kerosene | 44834 | 2.74 | 112 | 3.74 | 0.30 | 11978 | 1658286 |
+| Naphtha | 46262 | 2.82 | 112 | 4.00 | 0.32 | 11553 | — |
+| Gasoline | 49575 | 3.03 | 112 | 3.88 | 0.31 | 12788 | 941234 |
+| Ethanol | 47623 | 2.91 | 112 | 6.23 | 0.50 | 7643 | 183994 |
+| Methanol | 47313 | 2.89 | 128 | 9.14 | 0.73 | 5177 | 297354 |
 
 ## Crude / 2 turbos / spark
 
@@ -108,6 +137,19 @@ ranked by the author: glowstone is priced as wart (a nether item) and logs as co
 | Ethanol | — | — | — | — | — | — |
 | Methanol | — | — | — | — | — | — |
 
+## Crude / 2 turbos / pilot shot
+
+| Fuel | Power (SU) | Steam engines | Best RPM | Fuel (mB/s) | Pilot diesel (mB/s) | Economy | Work per cost |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Plant oil | 34310 | 2.09 | 112 | 3.72 | 0.00 | 9221 | 2305357 |
+| Biodiesel | 36688 | 2.24 | 112 | 3.51 | 0.00 | 10467 | — |
+| Diesel | 41260 | 2.52 | 112 | 3.51 | 0.00 | 11754 | 2585887 |
+| Kerosene | 47167 | 2.88 | 112 | 3.86 | 0.31 | 12223 | 1692147 |
+| Naphtha | 48600 | 2.97 | 112 | 4.13 | 0.33 | 11777 | — |
+| Gasoline | 51939 | 3.17 | 112 | 3.99 | 0.32 | 13011 | 957612 |
+| Ethanol | 49933 | 3.05 | 112 | 6.42 | 0.51 | 7782 | 187329 |
+| Methanol | 49495 | 3.02 | 128 | 9.38 | 0.75 | 5275 | 302981 |
+
 ## Crude / Supercharger / spark
 
 | Fuel | Power (SU) | Steam engines | Best RPM | Fuel (mB/s) | Economy | Work per cost |
@@ -133,6 +175,19 @@ ranked by the author: glowstone is priced as wart (a nether item) and logs as co
 | Gasoline | — | — | — | — | — | — |
 | Ethanol | — | — | — | — | — | — |
 | Methanol | — | — | — | — | — | — |
+
+## Crude / Supercharger / pilot shot
+
+| Fuel | Power (SU) | Steam engines | Best RPM | Fuel (mB/s) | Pilot diesel (mB/s) | Economy | Work per cost |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Plant oil | 31239 | 1.91 | 112 | 3.51 | 0.00 | 8892 | 2222976 |
+| Biodiesel | 33400 | 2.04 | 112 | 3.31 | 0.00 | 10101 | — |
+| Diesel | 37588 | 2.29 | 112 | 3.31 | 0.00 | 11369 | 2501093 |
+| Kerosene | 43002 | 2.62 | 112 | 3.63 | 0.29 | 11862 | 1642194 |
+| Naphtha | 44348 | 2.71 | 112 | 3.87 | 0.31 | 11445 | — |
+| Gasoline | 47402 | 2.89 | 112 | 3.75 | 0.30 | 12657 | 931559 |
+| Ethanol | 44540 | 2.72 | 112 | 6.04 | 0.48 | 7377 | 177598 |
+| Methanol | 44982 | 2.75 | 112 | 8.23 | 0.66 | 5465 | 313906 |
 
 ## Crude / Turbo + intercooler / spark
 
@@ -160,6 +215,19 @@ ranked by the author: glowstone is priced as wart (a nether item) and logs as co
 | Ethanol | — | — | — | — | — | — |
 | Methanol | — | — | — | — | — | — |
 
+## Crude / Turbo + intercooler / pilot shot
+
+| Fuel | Power (SU) | Steam engines | Best RPM | Fuel (mB/s) | Pilot diesel (mB/s) | Economy | Work per cost |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Plant oil | 35593 | 2.17 | 112 | 3.88 | 0.00 | 9183 | 2295634 |
+| Biodiesel | 38158 | 2.33 | 112 | 3.66 | 0.00 | 10437 | — |
+| Diesel | 43083 | 2.63 | 112 | 3.67 | 0.00 | 11740 | 2582817 |
+| Kerosene | 49471 | 3.02 | 112 | 4.05 | 0.32 | 12229 | 1693099 |
+| Naphtha | 51014 | 3.11 | 112 | 4.33 | 0.35 | 11788 | — |
+| Gasoline | 54597 | 3.33 | 112 | 4.19 | 0.34 | 13030 | 959007 |
+| Ethanol | 50858 | 3.10 | 128 | 7.30 | 0.58 | 6963 | 167631 |
+| Methanol | 50664 | 3.09 | 144 | 10.58 | 0.85 | 4790 | 275145 |
+
 ## Precision / Naturally aspirated / spark
 
 | Fuel | Power (SU) | Steam engines | Best RPM | Fuel (mB/s) | Economy | Work per cost |
@@ -185,6 +253,19 @@ ranked by the author: glowstone is priced as wart (a nether item) and logs as co
 | Gasoline | — | — | — | — | — | — |
 | Ethanol | — | — | — | — | — | — |
 | Methanol | — | — | — | — | — | — |
+
+## Precision / Naturally aspirated / pilot shot
+
+| Fuel | Power (SU) | Steam engines | Best RPM | Fuel (mB/s) | Pilot diesel (mB/s) | Economy | Work per cost |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Plant oil | 31423 | 1.92 | 128 | 3.07 | 0.00 | 10226 | 2556578 |
+| Biodiesel | 33577 | 2.05 | 144 | 3.12 | 0.00 | 10748 | — |
+| Diesel | 37865 | 2.31 | 144 | 3.13 | 0.00 | 12110 | 2664205 |
+| Kerosene | 43659 | 2.66 | 160 | 3.66 | 0.29 | 11932 | 1651923 |
+| Naphtha | 45132 | 2.75 | 160 | 3.91 | 0.31 | 11537 | — |
+| Gasoline | 48388 | 2.95 | 160 | 3.78 | 0.30 | 12791 | 941419 |
+| Ethanol | 46017 | 2.81 | 160 | 6.17 | 0.49 | 7461 | 179609 |
+| Methanol | 47319 | 2.89 | 160 | 8.55 | 0.68 | 5535 | 317954 |
 
 ## Precision / 1 turbo / spark
 
@@ -212,6 +293,19 @@ ranked by the author: glowstone is priced as wart (a nether item) and logs as co
 | Ethanol | — | — | — | — | — | — |
 | Methanol | — | — | — | — | — | — |
 
+## Precision / 1 turbo / pilot shot
+
+| Fuel | Power (SU) | Steam engines | Best RPM | Fuel (mB/s) | Pilot diesel (mB/s) | Economy | Work per cost |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Plant oil | 56468 | 3.45 | 176 | 5.60 | 0.00 | 10081 | 2520320 |
+| Biodiesel | 60267 | 3.68 | 176 | 5.28 | 0.00 | 11415 | — |
+| Diesel | 67533 | 4.12 | 176 | 5.29 | 0.00 | 12760 | 2807214 |
+| Kerosene | 76527 | 4.67 | 176 | 5.82 | 0.47 | 13139 | 1818992 |
+| Naphtha | 78772 | 4.81 | 176 | 6.23 | 0.50 | 12645 | — |
+| Gasoline | 84050 | 5.13 | 176 | 6.03 | 0.48 | 13944 | 1026306 |
+| Ethanol | 80774 | 4.93 | 176 | 9.69 | 0.78 | 8336 | 200672 |
+| Methanol | 83732 | 5.11 | 176 | 13.19 | 1.06 | 6347 | 364597 |
+
 ## Precision / 2 turbos / spark
 
 | Fuel | Power (SU) | Steam engines | Best RPM | Fuel (mB/s) | Economy | Work per cost |
@@ -237,6 +331,19 @@ ranked by the author: glowstone is priced as wart (a nether item) and logs as co
 | Gasoline | — | — | — | — | — | — |
 | Ethanol | — | — | — | — | — | — |
 | Methanol | — | — | — | — | — | — |
+
+## Precision / 2 turbos / pilot shot
+
+| Fuel | Power (SU) | Steam engines | Best RPM | Fuel (mB/s) | Pilot diesel (mB/s) | Economy | Work per cost |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Plant oil | 59063 | 3.60 | 176 | 5.74 | 0.00 | 10295 | 2573732 |
+| Biodiesel | 62835 | 3.84 | 176 | 5.42 | 0.00 | 11583 | — |
+| Diesel | 70137 | 4.28 | 176 | 5.43 | 0.00 | 12926 | 2843672 |
+| Kerosene | 79006 | 4.82 | 176 | 5.94 | 0.48 | 13306 | 1842107 |
+| Naphtha | 81278 | 4.96 | 176 | 6.37 | 0.51 | 12767 | — |
+| Gasoline | 86457 | 5.28 | 176 | 6.14 | 0.49 | 14086 | 1036726 |
+| Ethanol | 83368 | 5.09 | 176 | 9.90 | 0.79 | 8425 | 202812 |
+| Methanol | 86291 | 5.27 | 176 | 13.49 | 1.08 | 6398 | 367516 |
 
 ## Precision / Supercharger / spark
 
@@ -264,6 +371,19 @@ ranked by the author: glowstone is priced as wart (a nether item) and logs as co
 | Ethanol | — | — | — | — | — | — |
 | Methanol | — | — | — | — | — | — |
 
+## Precision / Supercharger / pilot shot
+
+| Fuel | Power (SU) | Steam engines | Best RPM | Fuel (mB/s) | Pilot diesel (mB/s) | Economy | Work per cost |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Plant oil | 53033 | 3.24 | 176 | 5.38 | 0.00 | 9854 | 2463477 |
+| Biodiesel | 56476 | 3.45 | 176 | 5.07 | 0.00 | 11150 | — |
+| Diesel | 63119 | 3.85 | 176 | 5.06 | 0.00 | 12463 | 2741803 |
+| Kerosene | 71407 | 4.36 | 176 | 5.55 | 0.44 | 12860 | 1780443 |
+| Naphtha | 73516 | 4.49 | 176 | 5.93 | 0.47 | 12387 | — |
+| Gasoline | 78353 | 4.78 | 176 | 5.74 | 0.46 | 13661 | 1005443 |
+| Ethanol | 73734 | 4.50 | 176 | 9.25 | 0.74 | 7974 | 191967 |
+| Methanol | 74385 | 4.54 | 176 | 12.61 | 1.01 | 5897 | 338709 |
+
 ## Precision / Turbo + intercooler / spark
 
 | Fuel | Power (SU) | Steam engines | Best RPM | Fuel (mB/s) | Economy | Work per cost |
@@ -290,6 +410,19 @@ ranked by the author: glowstone is priced as wart (a nether item) and logs as co
 | Ethanol | — | — | — | — | — | — |
 | Methanol | — | — | — | — | — | — |
 
+## Precision / Turbo + intercooler / pilot shot
+
+| Fuel | Power (SU) | Steam engines | Best RPM | Fuel (mB/s) | Pilot diesel (mB/s) | Economy | Work per cost |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Plant oil | 62356 | 3.81 | 176 | 6.05 | 0.00 | 10299 | 2574684 |
+| Biodiesel | 66472 | 4.06 | 176 | 5.71 | 0.00 | 11646 | — |
+| Diesel | 74338 | 4.54 | 176 | 5.72 | 0.00 | 12989 | 2857679 |
+| Kerosene | 84076 | 5.13 | 176 | 6.30 | 0.50 | 13346 | 1847622 |
+| Naphtha | 86503 | 5.28 | 176 | 6.74 | 0.54 | 12838 | — |
+| Gasoline | 92215 | 5.63 | 176 | 6.52 | 0.52 | 14143 | 1040948 |
+| Ethanol | 89438 | 5.46 | 176 | 10.56 | 0.84 | 8470 | 203902 |
+| Methanol | 93728 | 5.72 | 176 | 14.52 | 1.16 | 6456 | 370857 |
+
 ## Who leads each group
 
 The fuel with the most power, the fuel with the best economy, and the fuel that gives the most work for what a bucket costs (the prices
@@ -300,26 +433,215 @@ the author. Biodiesel and naphtha have no cost, so they cannot lead on it.
 | --- | --- | --- | --- |
 | Crude / Naturally aspirated / spark | Gasoline | Gasoline | Diesel |
 | Crude / Naturally aspirated / compression | Diesel | Diesel | Diesel |
+| Crude / Naturally aspirated / pilot shot | Gasoline | Gasoline | Diesel |
 | Crude / 1 turbo / spark | Methanol | Gasoline | Kerosene |
 | Crude / 1 turbo / compression | Diesel | Diesel | Diesel |
+| Crude / 1 turbo / pilot shot | Gasoline | Gasoline | Diesel |
 | Crude / 2 turbos / spark | Methanol | Gasoline | Kerosene |
 | Crude / 2 turbos / compression | Diesel | Diesel | Diesel |
+| Crude / 2 turbos / pilot shot | Gasoline | Gasoline | Diesel |
 | Crude / Supercharger / spark | Gasoline | Gasoline | Diesel |
 | Crude / Supercharger / compression | Diesel | Diesel | Diesel |
+| Crude / Supercharger / pilot shot | Gasoline | Gasoline | Diesel |
 | Crude / Turbo + intercooler / spark | Methanol | Gasoline | Kerosene |
 | Crude / Turbo + intercooler / compression | Diesel | Diesel | Diesel |
+| Crude / Turbo + intercooler / pilot shot | Gasoline | Gasoline | Diesel |
 | Precision / Naturally aspirated / spark | Gasoline | Gasoline | Diesel |
 | Precision / Naturally aspirated / compression | Diesel | Diesel | Diesel |
+| Precision / Naturally aspirated / pilot shot | Gasoline | Gasoline | Diesel |
 | Precision / 1 turbo / spark | Methanol | Gasoline | Kerosene |
 | Precision / 1 turbo / compression | Diesel | Diesel | Diesel |
+| Precision / 1 turbo / pilot shot | Gasoline | Gasoline | Diesel |
 | Precision / 2 turbos / spark | Methanol | Gasoline | Kerosene |
 | Precision / 2 turbos / compression | Diesel | Diesel | Diesel |
+| Precision / 2 turbos / pilot shot | Gasoline | Gasoline | Diesel |
 | Precision / Supercharger / spark | Gasoline | Gasoline | Kerosene |
 | Precision / Supercharger / compression | Diesel | Diesel | Diesel |
+| Precision / Supercharger / pilot shot | Gasoline | Gasoline | Diesel |
 | Precision / Turbo + intercooler / spark | Methanol | Gasoline | Kerosene |
 | Precision / Turbo + intercooler / compression | Diesel | Diesel | Diesel |
+| Precision / Turbo + intercooler / pilot shot | Methanol | Gasoline | Diesel |
 
 Leads nowhere: Plant oil, Biodiesel, Naphtha, Ethanol.
+
+## What the injector assist and ignition coil buy
+
+The precision build with each bonus fitted to every cylinder and all the charge it wants, against the same engine without. Both draw from a
+battery bank: 0.5 sparks for each assisted shot, 0.5 for each coiled spark (200 FE a spark), and a shot they could not draw charge for is a plain one, so this is the best case. The coil only acts on a spark plug, so it does
+nothing in the compression and pilot-shot modes. Charge is for both fitted, FE per second at the engine's best speed. Economy is mB per second
+of main fuel for the same power, so a positive change is a better engine. **What this does not show:** the sweep gives every engine unlimited
+fuel and an air-matched shot, so it never meets an injector's flow limit, and raising that limit on a boosted engine with a MAF sensor (1.5 times) is the injector assist's main job. The gains here are only the faster, earlier burn, so they understate
+the assist on a boosted, limited engine; that case needs a metered rig this sweep does not have yet.
+
+### Precision / Naturally aspirated / spark
+
+| Fuel | Power (SU) | Assist | Coil | Both | Economy with both | Charge with both (FE/s) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Plant oil | 31988 | +3.5% | +1.5% | +5.1% | -1.4% | 1267 |
+| Biodiesel | 34202 | +3.3% | +1.6% | +5.1% | -1.4% | 1267 |
+| Diesel | 38755 | +3.0% | +1.5% | +5.0% | +5.0% | 1267 |
+| Kerosene | 46139 | +3.1% | +1.5% | +5.0% | +5.0% | 1267 |
+| Naphtha | 47713 | +3.2% | +1.5% | +5.1% | +5.1% | 1267 |
+| Gasoline | 51087 | +3.4% | +1.5% | +4.9% | +4.9% | 1267 |
+| Ethanol | 48896 | +3.8% | +1.7% | +6.2% | +6.2% | 1269 |
+| Methanol | 50449 | +4.2% | +1.8% | +7.0% | +7.0% | 1271 |
+
+### Precision / Naturally aspirated / compression
+
+| Fuel | Power (SU) | Assist | Coil | Both | Economy with both | Charge with both (FE/s) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Plant oil | 31423 | +5.4% | +0.0% | +5.4% | -2.4% | 570 |
+| Biodiesel | 33577 | +5.3% | +0.0% | +5.3% | +5.3% | 570 |
+| Diesel | 37865 | +5.1% | +0.0% | +5.1% | +5.1% | 570 |
+
+### Precision / Naturally aspirated / pilot shot
+
+| Fuel | Power (SU) | Assist | Coil | Both | Economy with both | Charge with both (FE/s) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Plant oil | 31423 | +5.4% | +0.0% | +5.4% | -2.4% | 570 |
+| Biodiesel | 33577 | +5.3% | +0.0% | +5.3% | +5.3% | 570 |
+| Diesel | 37865 | +5.1% | +0.0% | +5.1% | +5.1% | 570 |
+| Kerosene | 43659 | +5.6% | +0.0% | +5.6% | +12.5% | 570 |
+| Naphtha | 45132 | +5.5% | +0.0% | +5.5% | +12.5% | 570 |
+| Gasoline | 48388 | +5.1% | +0.0% | +5.1% | +12.0% | 570 |
+| Ethanol | 46017 | +6.3% | +0.0% | +6.3% | +13.2% | 571 |
+| Methanol | 47319 | +6.7% | +0.0% | +6.7% | +13.7% | 572 |
+
+### Precision / 1 turbo / spark
+
+| Fuel | Power (SU) | Assist | Coil | Both | Economy with both | Charge with both (FE/s) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Plant oil | 30448 | +3.9% | +1.6% | +5.2% | -7.7% | 1400 |
+| Biodiesel | 32718 | +4.5% | +2.0% | +5.7% | -7.2% | 1399 |
+| Diesel | 37447 | +4.6% | +2.2% | +5.7% | +5.8% | 1399 |
+| Kerosene | 80248 | +4.0% | +2.2% | +5.7% | +5.7% | 1527 |
+| Naphtha | 82691 | +4.0% | +2.2% | +5.8% | +5.9% | 1527 |
+| Gasoline | 88305 | +3.9% | +2.2% | +5.7% | +5.7% | 1527 |
+| Ethanol | 85119 | +4.7% | +2.5% | +6.7% | +6.8% | 1528 |
+| Methanol | 88490 | +5.2% | +2.7% | +7.4% | +7.4% | 1530 |
+
+### Precision / 1 turbo / compression
+
+| Fuel | Power (SU) | Assist | Coil | Both | Economy with both | Charge with both (FE/s) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Plant oil | 56468 | +4.7% | +0.0% | +4.7% | +4.8% | 701 |
+| Biodiesel | 60267 | +4.6% | +0.0% | +4.6% | +4.6% | 701 |
+| Diesel | 67533 | +4.5% | +0.0% | +4.5% | +4.5% | 701 |
+
+### Precision / 1 turbo / pilot shot
+
+| Fuel | Power (SU) | Assist | Coil | Both | Economy with both | Charge with both (FE/s) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Plant oil | 56468 | +4.7% | +0.0% | +4.7% | +4.8% | 701 |
+| Biodiesel | 60267 | +4.6% | +0.0% | +4.6% | +4.6% | 701 |
+| Diesel | 67533 | +4.5% | +0.0% | +4.5% | +4.5% | 701 |
+| Kerosene | 76527 | +5.4% | +0.0% | +5.4% | +5.5% | 701 |
+| Naphtha | 78772 | +5.5% | +0.0% | +5.5% | +5.6% | 700 |
+| Gasoline | 84050 | +5.4% | +0.0% | +5.4% | +5.4% | 700 |
+| Ethanol | 80774 | +6.3% | +0.0% | +6.3% | +6.3% | 701 |
+| Methanol | 83732 | +6.8% | +0.0% | +6.8% | +6.8% | 702 |
+
+### Precision / 2 turbos / spark
+
+| Fuel | Power (SU) | Assist | Coil | Both | Economy with both | Charge with both (FE/s) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Plant oil | 33070 | +4.6% | +2.1% | +5.8% | -7.1% | 1397 |
+| Biodiesel | 35473 | +4.6% | +2.3% | +5.8% | +5.8% | 1397 |
+| Diesel | 40241 | +4.5% | +2.2% | +5.6% | +5.6% | 1396 |
+| Kerosene | 83053 | +4.1% | +2.3% | +5.7% | -2.7% | 1645 |
+| Naphtha | 86178 | +3.8% | +1.3% | +5.9% | +5.6% | 1528 |
+| Gasoline | 90755 | +4.8% | +2.3% | +6.5% | +2.7% | 1652 |
+| Ethanol | 87912 | +4.6% | +2.3% | +6.6% | -2.0% | 1651 |
+| Methanol | 91259 | +5.3% | +2.9% | +7.3% | +7.3% | 1533 |
+
+### Precision / 2 turbos / compression
+
+| Fuel | Power (SU) | Assist | Coil | Both | Economy with both | Charge with both (FE/s) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Plant oil | 59063 | +5.1% | +0.0% | +5.1% | +4.8% | 700 |
+| Biodiesel | 62835 | +4.3% | +0.0% | +4.3% | +4.4% | 701 |
+| Diesel | 70137 | +4.3% | +0.0% | +4.3% | +4.8% | 697 |
+
+### Precision / 2 turbos / pilot shot
+
+| Fuel | Power (SU) | Assist | Coil | Both | Economy with both | Charge with both (FE/s) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Plant oil | 59063 | +5.1% | +0.0% | +5.1% | +4.8% | 700 |
+| Biodiesel | 62835 | +4.3% | +0.0% | +4.3% | +4.4% | 701 |
+| Diesel | 70137 | +4.3% | +0.0% | +4.3% | +4.8% | 697 |
+| Kerosene | 79006 | +5.8% | +0.0% | +5.8% | +5.8% | 698 |
+| Naphtha | 81278 | +5.9% | +0.0% | +5.9% | +5.9% | 699 |
+| Gasoline | 86457 | +6.0% | +0.0% | +6.0% | +5.8% | 699 |
+| Ethanol | 83368 | +6.2% | +0.0% | +6.2% | +6.3% | 699 |
+| Methanol | 86291 | +6.7% | +0.0% | +6.7% | +7.1% | 700 |
+
+### Precision / Supercharger / spark
+
+| Fuel | Power (SU) | Assist | Coil | Both | Economy with both | Charge with both (FE/s) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Plant oil | 30108 | +3.5% | +1.5% | +5.2% | -2.0% | 1268 |
+| Biodiesel | 32222 | +3.2% | +1.6% | +5.2% | +5.2% | 1268 |
+| Diesel | 36475 | +3.0% | +1.5% | +5.0% | +5.0% | 1268 |
+| Kerosene | 75088 | +4.0% | +2.1% | +5.8% | +5.8% | 1518 |
+| Naphtha | 77394 | +4.0% | +2.2% | +5.9% | +5.9% | 1518 |
+| Gasoline | 82542 | +3.9% | +2.1% | +5.7% | +5.7% | 1518 |
+| Ethanol | 77943 | +4.6% | +2.4% | +6.8% | +6.8% | 1520 |
+| Methanol | 78865 | +5.2% | +2.6% | +7.4% | +7.4% | 1522 |
+
+### Precision / Supercharger / compression
+
+| Fuel | Power (SU) | Assist | Coil | Both | Economy with both | Charge with both (FE/s) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Plant oil | 53033 | +4.8% | +0.0% | +4.8% | +4.8% | 696 |
+| Biodiesel | 56476 | +4.6% | +0.0% | +4.6% | +4.6% | 696 |
+| Diesel | 63119 | +4.5% | +0.0% | +4.5% | +4.5% | 696 |
+
+### Precision / Supercharger / pilot shot
+
+| Fuel | Power (SU) | Assist | Coil | Both | Economy with both | Charge with both (FE/s) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Plant oil | 53033 | +4.8% | +0.0% | +4.8% | +4.8% | 696 |
+| Biodiesel | 56476 | +4.6% | +0.0% | +4.6% | +4.6% | 696 |
+| Diesel | 63119 | +4.5% | +0.0% | +4.5% | +4.5% | 696 |
+| Kerosene | 71407 | +5.3% | +0.0% | +5.3% | +5.3% | 696 |
+| Naphtha | 73516 | +5.4% | +0.0% | +5.4% | +5.4% | 696 |
+| Gasoline | 78353 | +5.3% | +0.0% | +5.3% | +5.3% | 696 |
+| Ethanol | 73734 | +6.1% | +0.0% | +6.1% | +6.1% | 697 |
+| Methanol | 74385 | +6.6% | +0.0% | +6.6% | +6.6% | 698 |
+
+### Precision / Turbo + intercooler / spark
+
+| Fuel | Power (SU) | Assist | Coil | Both | Economy with both | Charge with both (FE/s) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Plant oil | 33814 | +4.8% | +2.3% | +6.0% | +0.4% | 1402 |
+| Biodiesel | 36520 | +4.6% | +2.2% | +5.8% | +5.9% | 1401 |
+| Diesel | 41752 | +4.4% | +2.2% | +5.6% | +5.6% | 1401 |
+| Kerosene | 88294 | +3.9% | +2.1% | +5.6% | +5.6% | 1529 |
+| Naphtha | 90937 | +3.9% | +2.2% | +5.7% | +5.8% | 1528 |
+| Gasoline | 97020 | +3.9% | +2.1% | +5.7% | +2.3% | 1649 |
+| Ethanol | 94384 | +4.4% | +2.4% | +6.6% | +6.7% | 1530 |
+| Methanol | 99199 | +4.9% | +2.6% | +7.2% | +7.3% | 1531 |
+
+### Precision / Turbo + intercooler / compression
+
+| Fuel | Power (SU) | Assist | Coil | Both | Economy with both | Charge with both (FE/s) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Plant oil | 62356 | +4.6% | +0.0% | +4.6% | +4.7% | 702 |
+| Biodiesel | 66472 | +4.5% | +0.0% | +4.5% | +4.5% | 702 |
+| Diesel | 74338 | +4.4% | +0.0% | +4.4% | +4.4% | 702 |
+
+### Precision / Turbo + intercooler / pilot shot
+
+| Fuel | Power (SU) | Assist | Coil | Both | Economy with both | Charge with both (FE/s) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Plant oil | 62356 | +4.6% | +0.0% | +4.6% | +4.7% | 702 |
+| Biodiesel | 66472 | +4.5% | +0.0% | +4.5% | +4.5% | 702 |
+| Diesel | 74338 | +4.4% | +0.0% | +4.4% | +4.4% | 702 |
+| Kerosene | 84076 | +5.3% | +0.0% | +5.3% | +5.4% | 701 |
+| Naphtha | 86503 | +5.4% | +0.0% | +5.4% | +5.5% | 701 |
+| Gasoline | 92215 | +5.3% | +0.0% | +5.3% | +5.4% | 701 |
+| Ethanol | 89438 | +6.2% | +0.0% | +6.2% | +6.2% | 702 |
+| Methanol | 93728 | +6.7% | +0.0% | +6.7% | +6.7% | 703 |
 
 ## Steps between neighbours
 
@@ -332,3 +654,5 @@ What each step up buys on gasoline with spark ignition, so a step that buys litt
 | Precision: naturally aspirated to 2 turbos | 51087 | 90755 | +77.6% |
 | Precision: naturally aspirated to supercharger | 51087 | 82542 | +61.6% |
 | Precision: naturally aspirated to turbo + intercooler | 51087 | 97020 | +89.9% |
+| Precision: add an injector assist | 51087 | 52801 | +3.4% |
+| Precision: add an ignition coil | 51087 | 51849 | +1.5% |
