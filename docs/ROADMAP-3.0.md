@@ -2980,6 +2980,17 @@ per RPM. Consequences:
 - **Both outputs tied back together** (geared into one line) cannot turn at different speeds; Create would break a block on
   the clash. Such a differential is held locked. A block added later that closes the loop while the sides differ is broken
   by Create as any mismatched gear loop is.
+- **Offroad wheel brakes steer through it (author, 2026-12-04: "I definitely want that"; to build after summing).** Offroad
+  (in the Aeronautics bundle) brakes a wheel mount with a redstone signal above it, but a braked wheel only pushes less: its
+  shaft turns on and asks the network the same stress (as read from Offroad 1.3.2's `WheelMountBlockEntity` by another
+  session; not checked here, Offroad is not on this build's classpath). So the differential would see two equal sides and
+  send nothing to the unbraked one. The compat: while tracing a side's members, a wheel mount with a signal on its brake
+  counts as extra load on that side, more for a stronger signal, so braking the left wheels (a Linked Controller's A key
+  through a redstone link) also sends the left side's speed to the right, as a real steering differential does. The mount
+  is found by its class name and the signal read from the world as Offroad reads it, so there is no hard dependency and no
+  reflection into its fields. Open for the author: how much load a full signal adds (enough that a braked side creeps is
+  the natural pick). When built: check the brake signal's position in Offroad's source, a GameTest in the Aeronautics row
+  (braked side slows, other speeds up, release evens out), and a COMPAT.md line.
 - **Redstone (author asked, 2026-12-04).** Three faces stay free of shafts, and shafts neither carry nor block redstone. A
   signal on the block locks it. A comparator reads one value per block (vanilla), the speed difference, as decided above.
   Each side's own speed is read with a Create Speedometer on that output shaft and a comparator on the gauge. Not chosen:
