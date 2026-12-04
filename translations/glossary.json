@@ -34,7 +34,8 @@
     "used oil": "Used Oil is this mod's fluid made when engine oil wears out; keep its name translated, never in English or in quotes.",
     "engine coolant": "Engine Coolant is a fluid for the sump and radiator; it is not a refrigerant.",
     "slime ball": "Use Minecraft's own name for a vanilla item (a Slime Ball is slime, Blaze Powder is powdered blaze rod, a Hopper is the block that moves items).",
-    "goes into": "On a part's recipe tooltip 'Goes into:' lists the blocks the part is installed in; it does not mean refined or processed."
+    "goes into": "On a part's recipe tooltip 'Goes into:' lists the blocks the part is installed in; it does not mean refined or processed.",
+    "percent": "Write a percent out in words (Chinese 百分之四十, Russian 'сорок процентов'); never type a % sign unless the English has one, since a bare % shows as Format error in game."
   },
   "terms": {
     "torque": {"ru_ru": "крутящий момент", "zh_cn": "扭矩"},
@@ -83,13 +84,18 @@
       "create_engines.ponder.starter.text_5",
       "create_engines.ponder.electric_parts.text_5",
       "create_engines.ponder.spark.text_6",
-      "create_engines.ponder.spark.text_7"
+      "create_engines.ponder.spark.text_7",
+      "create_engines.ponder.spark.text_2"
     ],
     "idle": [
       "create_engines.goggles.alternator.idle",
       "create_engines.goggles.column.limit.no_feed",
       "create_engines.goggles.compression_brake.fuelled",
       "create_engines.goggles.starter.idle"
+    ],
+    "head": [
+      "create_engines.ponder.headphones.",
+      "create_engines.tooltip.headphones."
     ]
   }
 }
