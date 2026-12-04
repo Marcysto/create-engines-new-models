@@ -1,0 +1,203 @@
+package com.createengines.ponder;
+
+import com.simibubi.create.foundation.ponder.CreateSceneBuilder;
+
+import net.createmod.ponder.api.PonderPalette;
+import net.createmod.ponder.api.scene.SceneBuilder;
+import net.createmod.ponder.api.scene.SceneBuildingUtil;
+import net.createmod.ponder.api.scene.Selection;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+
+/** The Differential and the Summing Differential (2.8). Text here is the English source; datagen writes it to the lang file. */
+public final class DifferentialScenes {
+
+	private DifferentialScenes() {
+	}
+
+	public static void differential(SceneBuilder builder, SceneBuildingUtil util) {
+		CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+		scene.title("differential", "Splitting Drive with a Differential");
+		scene.configureBasePlate(0, 0, 7);
+		scene.world()
+			.showSection(util.select()
+				.layer(0), Direction.UP);
+
+		Selection input = util.select()
+			.fromTo(3, 1, 0, 3, 1, 1);
+		Selection box = util.select()
+			.position(3, 1, 2);
+		Selection west = util.select()
+			.fromTo(0, 1, 2, 2, 1, 2);
+		Selection east = util.select()
+			.fromTo(4, 1, 2, 6, 1, 2);
+		Selection lever = util.select()
+			.position(3, 2, 2);
+		BlockPos boxPos = util.grid()
+			.at(3, 1, 2);
+
+		scene.world()
+			.showSection(input, Direction.DOWN);
+		scene.world()
+			.setKineticSpeed(input, 32);
+		scene.idle(10);
+		scene.world()
+			.showSection(box, Direction.DOWN);
+		scene.world()
+			.showSection(west, Direction.EAST);
+		scene.world()
+			.showSection(east, Direction.WEST);
+		scene.world()
+			.setKineticSpeed(box, 32);
+		scene.world()
+			.setKineticSpeed(west, 32);
+		scene.world()
+			.setKineticSpeed(east, 32);
+		scene.idle(15);
+		scene.overlay()
+			.showText(110)
+			.attachKeyFrame()
+			.text("A Differential is a gearbox with no straight output. Drive goes in at its single shaft and comes out of the two faces either side, both turning the same way.")
+			.pointAt(util.vector()
+				.topOf(boxPos))
+			.placeNearTarget();
+		scene.idle(120);
+
+		scene.world()
+			.setKineticSpeed(west, 62);
+		scene.world()
+			.setKineticSpeed(east, 2);
+		scene.overlay()
+			.showText(130)
+			.attachKeyFrame()
+			.colored(PonderPalette.GREEN)
+			.text("Open, both sides get the same torque. A side that loses its load spins up, to twice the input at most, and the loaded side creeps. This is what lets a car's wheels turn at different speeds in a bend.")
+			.pointAt(util.vector()
+				.topOf(1, 1, 2))
+			.placeNearTarget();
+		scene.idle(140);
+
+		scene.world()
+			.showSection(lever, Direction.DOWN);
+		scene.idle(10);
+		scene.world()
+			.setKineticSpeed(west, 32);
+		scene.world()
+			.setKineticSpeed(east, 32);
+		scene.overlay()
+			.showText(110)
+			.attachKeyFrame()
+			.colored(PonderPalette.RED)
+			.text("Any redstone signal locks it, so both sides turn at the input speed whatever their loads.")
+			.pointAt(util.vector()
+				.topOf(3, 2, 2))
+			.placeNearTarget();
+		scene.idle(120);
+
+		scene.overlay()
+			.showText(120)
+			.colored(PonderPalette.BLUE)
+			.text("The value panel sets a lock from 0 to 100 percent, blending the open differential towards a locked one. A comparator beside it reads how far the sides would differ unlocked, so one wired back into the lock holds the two sides steady.")
+			.pointAt(util.vector()
+				.blockSurface(boxPos, Direction.NORTH))
+			.placeNearTarget();
+		scene.idle(130);
+
+		scene.overlay()
+			.showText(90)
+			.text("Driven through a side it passes nothing, and outputs geared back round to each other keep it locked.")
+			.pointAt(util.vector()
+				.topOf(5, 1, 2))
+			.placeNearTarget();
+		scene.idle(100);
+		scene.overlay()
+			.showText(110)
+			.text("With Create Aeronautics' Offroad wheels on the outputs, a brake with a redstone signal above it counts as extra load on its side, which steers a vehicle.")
+			.pointAt(util.vector()
+				.topOf(5, 1, 2))
+			.placeNearTarget();
+		scene.idle(120);
+		scene.markAsFinished();
+	}
+
+	public static void summing(SceneBuilder builder, SceneBuildingUtil util) {
+		CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+		scene.title("summing_differential", "Two Engines on One Load");
+		scene.configureBasePlate(0, 0, 7);
+		scene.world()
+			.showSection(util.select()
+				.layer(0), Direction.UP);
+
+		Selection left = util.select()
+			.fromTo(1, 1, 2, 2, 1, 2);
+		Selection right = util.select()
+			.fromTo(4, 1, 2, 5, 1, 2);
+		Selection box = util.select()
+			.position(3, 1, 2);
+		Selection output = util.select()
+			.fromTo(3, 1, 3, 3, 1, 4);
+		BlockPos boxPos = util.grid()
+			.at(3, 1, 2);
+
+		scene.world()
+			.showSection(left, Direction.EAST);
+		scene.world()
+			.showSection(right, Direction.WEST);
+		scene.idle(10);
+		scene.world()
+			.showSection(box, Direction.DOWN);
+		scene.world()
+			.showSection(output, Direction.NORTH);
+		scene.world()
+			.setKineticSpeed(left, 48);
+		scene.world()
+			.setKineticSpeed(right, 16);
+		scene.world()
+			.setKineticSpeed(box, 32);
+		scene.world()
+			.setKineticSpeed(output, 32);
+		scene.idle(15);
+		scene.overlay()
+			.showText(120)
+			.attachKeyFrame()
+			.text("A Summing Differential puts two engines onto one load without making them one engine. Put the end of a crankshaft against each side face. Its single shaft is the output.")
+			.pointAt(util.vector()
+				.topOf(boxPos))
+			.placeNearTarget();
+		scene.idle(130);
+
+		scene.overlay()
+			.showText(130)
+			.attachKeyFrame()
+			.colored(PonderPalette.GREEN)
+			.text("The output turns at the mean of the two engines' speeds, and each engine carries half the output's torque. Each keeps its own simulation, throttle and governor, so a diesel and a spark engine, or a big engine and a small helper, can share a load.")
+			.pointAt(util.vector()
+				.topOf(3, 1, 4))
+			.placeNearTarget();
+		scene.idle(140);
+
+		scene.world()
+			.setKineticSpeed(right, 0);
+		scene.world()
+			.setKineticSpeed(box, 24);
+		scene.world()
+			.setKineticSpeed(output, 24);
+		scene.overlay()
+			.showText(110)
+			.colored(PonderPalette.RED)
+			.text("It offers twice what the weaker engine can carry, so a weak engine caps it. With one engine stopped the output turns at half the other's speed.")
+			.pointAt(util.vector()
+				.topOf(5, 1, 2))
+			.placeNearTarget();
+		scene.idle(120);
+
+		scene.overlay()
+			.showText(90)
+			.text("Its side faces carry no shaft, so the engines stay in networks of their own.")
+			.pointAt(util.vector()
+				.topOf(boxPos))
+			.placeNearTarget();
+		scene.idle(100);
+		scene.markAsFinished();
+	}
+}

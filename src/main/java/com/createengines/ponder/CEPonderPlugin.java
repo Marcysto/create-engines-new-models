@@ -48,6 +48,10 @@ public class CEPonderPlugin implements PonderPlugin {
 		scenes.forComponents(com.createengines.registry.CEAirflowBlocks.HI_FLOW_INTAKE_MANIFOLD,
 				com.createengines.registry.CEAirflowBlocks.HI_FLOW_EXHAUST_MANIFOLD)
 			.addStoryBoard("airflow", HiFlowScenes::hiFlow);
+		scenes.forComponents(com.createengines.registry.CEDrivelineBlocks.DIFFERENTIAL)
+			.addStoryBoard("differential", DifferentialScenes::differential);
+		scenes.forComponents(com.createengines.registry.CEDrivelineBlocks.SUMMING_DIFFERENTIAL)
+			.addStoryBoard("summing_differential", DifferentialScenes::summing);
 		scenes.forComponents(CEBlocks.THROTTLE)
 			.addStoryBoard("throttle", AirFuelScenes::throttle);
 		scenes.forComponents(CEBlocks.MAF_SENSOR)

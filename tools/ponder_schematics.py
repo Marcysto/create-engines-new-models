@@ -288,6 +288,32 @@ write_schematic("transmission", (8, 4, 5), [
     (2, 1, 3, "minecraft:lever", {"face": "floor", "facing": "north", "powered": "false"}),
 ])
 
+write_schematic("differential", (7, 3, 5), [
+    # Drive comes in at the north face; the two outputs run east and west along the block's axis
+    (3, 1, 0, "create:creative_motor", facing("south")),
+    (3, 1, 1, "create:shaft", {"axis": "z", "waterlogged": "false"}),
+    (3, 1, 2, ce("differential"), {"facing": "north", "axis_along_first_coordinate": "true"}),
+    (2, 1, 2, "create:shaft", {"axis": "x", "waterlogged": "false"}),
+    (1, 1, 2, "create:shaft", {"axis": "x", "waterlogged": "false"}),
+    (4, 1, 2, "create:shaft", {"axis": "x", "waterlogged": "false"}),
+    (5, 1, 2, "create:shaft", {"axis": "x", "waterlogged": "false"}),
+    (0, 1, 2, "create:flywheel", {"axis": "x", "waterlogged": "false"}),
+    (6, 1, 2, "create:flywheel", {"axis": "x", "waterlogged": "false"}),
+    # A lever on top locks it
+    (3, 2, 2, "minecraft:lever", {"face": "floor", "facing": "north", "powered": "false"}),
+])
+
+write_schematic("summing_differential", (7, 3, 5), [
+    # Two engines (crankshaft ends) against the side faces; the single shaft on the south face is the output
+    (1, 1, 2, ce("crankshaft"), axis("x")),
+    (2, 1, 2, ce("crankshaft"), axis("x")),
+    (3, 1, 2, ce("summing_differential"), {"facing": "south", "axis_along_first_coordinate": "true"}),
+    (4, 1, 2, ce("crankshaft"), axis("x")),
+    (5, 1, 2, ce("crankshaft"), axis("x")),
+    (3, 1, 3, "create:shaft", {"axis": "z", "waterlogged": "false"}),
+    (3, 1, 4, "create:flywheel", {"axis": "z", "waterlogged": "false"}),
+])
+
 write_schematic("radiator", (6, 6, 6), [
     (1, 1, 3, ce("crankshaft"), axis("x")),
     (2, 1, 3, ce("crank_throw"), axis("x")),
