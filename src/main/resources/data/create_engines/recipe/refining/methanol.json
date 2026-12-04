@@ -4,5 +4,5 @@
   "product": { "id": "create_engines:methanol", "amount": 264 },
   "heat": "superheated",
   "speed": 0.5,
-  "catalyst": { "ingredient": { "tag": "minecraft:logs_that_burn" }, "feed_per_item": 250 }
+  "catalyst": { "ingredient": { "tag": "minecraft:logs_that_burn" }, "feed_per_item": 40 }
 }

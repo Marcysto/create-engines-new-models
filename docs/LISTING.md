@@ -263,6 +263,15 @@ that changes how an existing engine behaves says so in its changelog. More on
 
 ## Changelog for 2.8.0
 
+- New, **levers, buttons and pressure plates can be placed on a throttle**: every face of the throttle now holds one, so a
+  lever on its side or a plate on top works as the pedal the throttle already reads. The throttle's outline and collision are
+  unchanged, and nothing existing moves.
+- Change (existing builds can be affected, approved by the author), **methanol takes about six times the logs**: a log now covers
+  40 mB of water in a refining column (was 250) and makes 10 mB with 250 mB of water in a basin (was 60). The column still gives
+  264 mB from 1000 mB of water, now with about 25 logs in place of 4. Before, a bucket of methanol cost less than half a bucket of
+  ethanol (a log is cheap with a tree farm) and methanol matched or beat it on power as well, so there was no reason to burn
+  ethanol. A bucket now costs a little over what ethanol's does, and ethanol is still the one that burns less to the second.
+  Engines, their ratings and methanol's figures do not change, and methanol already in tanks or buckets is as it was.
 - Change (existing builds can be affected, approved by the author), **a turbo's wastegate reads the charge, and stacked turbos
   have a ceiling**: each turbocharger's wastegate now holds the boost the cylinders get from every turbo on them, as a real one
   reads the manifold, not its own wheel's boost, so turbos stacked in series hold the highest limit set on any of them, and
@@ -292,6 +301,10 @@ that changes how an existing engine behaves says so in its changelog. More on
   repeat. Shader packs now light and shadow it like the metal under it (one drew the old frost nearly solid white), and it
   has normal and specular maps for packs that read them. How fast it builds and melts, and where it reaches on a tank, are
   unchanged.
+- Change (looks only, asked for by the author 2026-12-04), **liquid nitrous oxide boils in tanks**: small see-through 3D
+  bubbles start on the floor of a Create fluid tank that holds it, rise with a little wobble, swell, and pop at the
+  surface, seen through the tank's window. More liquid and a wider tank make more bubbles (at most 40 a tank, and at most
+  the 12 nearest tanks are drawn). Looks only; a tank with another fluid, or no window, shows none.
 - Change (looks only, asked for by the author 2026-12-04), **exhaust leaves the pipe at real speed, and air drawn into an
   intake is drawn as faint streaks**: exhaust puffs now leave at about 5 m/s at idle to 25 m/s flat out (before, 1 to 3 m/s)
   and the air outside stops them within a block or two, a lone puff sooner than the steady jet of an engine firing many

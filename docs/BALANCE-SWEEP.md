@@ -16,9 +16,9 @@ items are added up with the prices below, which are the author's ordering and fi
 column recipe here (biodiesel is made in a basin, naphtha comes from other mods) and have no cost in this sweep. Costs do not count heat, speed or
 the cost of building the column. A pilot-shot engine's work per cost adds the diesel its pilot shots burn, at diesel's own cost.
 
-Prices, in units where a coal is 1: coals 1.0, logs that burn 1.0, blaze powder 10.0, glowstone dust 3.0, nether wart 3.0, plant oil 4.0 per bucket, sugar mash 4.0 per bucket, water 0.5 per bucket. Coal is the lowest tier of catalyst, nether wart the middle, blaze powder the high; sugar mash
+Prices, in units where a coal is 1: coals 1.0, logs that burn 0.5, blaze powder 10.0, glowstone dust 3.0, nether wart 3.0, plant oil 4.0 per bucket, sugar mash 4.0 per bucket, water 0.5 per bucket. Coal is the lowest tier of catalyst, nether wart the middle, blaze powder the high; sugar mash
 costs more than water, and plant oil and sugar mash cost about the same (the author's ordering). Glowstone dust and burnable logs were not
-ranked by the author: glowstone is priced as wart (a nether item) and logs as coal. Change `PRICE` in `BalanceSweepTest` and regenerate to retune.
+ranked by the author: glowstone is priced as wart (a nether item) and logs at half a coal (a coal is one extra step on a log, the author's figure). Change `PRICE` in `BalanceSweepTest` and regenerate to retune.
 Electricity is not priced: the injector assist and ignition coil show the charge they draw (below).
 
 | Fuel | Raw feed per bucket (mB) | Catalyst items per bucket | Cost per bucket |
@@ -30,7 +30,7 @@ Electricity is not priced: the injector assist and ignition coil show the charge
 | Naphtha | no column recipe | — | — |
 | Gasoline | 826 plant oil | 0.91 blaze_powder, 0.83 #coals | 13.2 |
 | Ethanol | 5882 sugar mash | 5.88 nether_wart | 41.2 |
-| Methanol | 3788 water | 15.15 #logs_that_burn | 17.0 |
+| Methanol | 3788 water | 94.70 #logs_that_burn | 49.2 |
 | Ethanol, superheated | 2941 sugar mash | 2.94 nether_wart | 20.6 |
 
 ## Crude / Naturally aspirated / spark
@@ -44,7 +44,7 @@ Electricity is not priced: the injector assist and ignition coil show the charge
 | Naphtha | 27858 | 1.70 | 96 | 2.45 | 11371 | — |
 | Gasoline | 29916 | 1.83 | 96 | 2.37 | 12627 | 954918 |
 | Ethanol | 28627 | 1.75 | 96 | 3.86 | 7411 | 179987 |
-| Methanol | 29609 | 1.81 | 96 | 5.35 | 5530 | 324439 |
+| Methanol | 29609 | 1.81 | 96 | 5.35 | 5530 | 112306 |
 
 ## Crude / Naturally aspirated / compression
 
@@ -70,7 +70,7 @@ Electricity is not priced: the injector assist and ignition coil show the charge
 | Naphtha | 26694 | 1.63 | 96 | 2.45 | 0.20 | 10895 | — |
 | Gasoline | 28702 | 1.75 | 96 | 2.37 | 0.19 | 12113 | 891559 |
 | Ethanol | 27289 | 1.67 | 96 | 3.86 | 0.31 | 7064 | 170055 |
-| Methanol | 28123 | 1.72 | 96 | 5.35 | 0.43 | 5252 | 301698 |
+| Methanol | 28123 | 1.72 | 96 | 5.35 | 0.43 | 5252 | 105880 |
 
 ## Crude / 1 turbo / spark
 
@@ -83,7 +83,7 @@ Electricity is not priced: the injector assist and ignition coil show the charge
 | Naphtha | 48829 | 2.98 | 128 | 4.31 | 11330 | — |
 | Gasoline | 52413 | 3.20 | 128 | 4.17 | 12566 | 950277 |
 | Ethanol | 50428 | 3.08 | 128 | 6.70 | 7521 | 182658 |
-| Methanol | 52613 | 3.21 | 128 | 9.13 | 5763 | 338103 |
+| Methanol | 52613 | 3.21 | 128 | 9.13 | 5763 | 117036 |
 
 ## Crude / 1 turbo / compression
 
@@ -109,7 +109,7 @@ Electricity is not priced: the injector assist and ignition coil show the charge
 | Naphtha | 46262 | 2.82 | 112 | 4.00 | 0.32 | 11553 | — |
 | Gasoline | 49575 | 3.03 | 112 | 3.88 | 0.31 | 12788 | 941234 |
 | Ethanol | 47623 | 2.91 | 112 | 6.23 | 0.50 | 7643 | 183994 |
-| Methanol | 47313 | 2.89 | 128 | 9.14 | 0.73 | 5177 | 297354 |
+| Methanol | 47313 | 2.89 | 128 | 9.14 | 0.73 | 5177 | 104356 |
 
 ## Crude / 2 turbos / spark
 
@@ -122,7 +122,7 @@ Electricity is not priced: the injector assist and ignition coil show the charge
 | Naphtha | 51194 | 3.12 | 128 | 4.44 | 11533 | — |
 | Gasoline | 54822 | 3.35 | 128 | 4.29 | 12764 | 965303 |
 | Ethanol | 52781 | 3.22 | 112 | 6.41 | 8229 | 199853 |
-| Methanol | 54960 | 3.35 | 128 | 9.37 | 5864 | 344033 |
+| Methanol | 54960 | 3.35 | 128 | 9.37 | 5864 | 119088 |
 
 ## Crude / 2 turbos / compression
 
@@ -148,7 +148,7 @@ Electricity is not priced: the injector assist and ignition coil show the charge
 | Naphtha | 48600 | 2.97 | 112 | 4.13 | 0.33 | 11777 | — |
 | Gasoline | 51939 | 3.17 | 112 | 3.99 | 0.32 | 13011 | 957612 |
 | Ethanol | 49933 | 3.05 | 112 | 6.42 | 0.51 | 7782 | 187329 |
-| Methanol | 49495 | 3.02 | 128 | 9.38 | 0.75 | 5275 | 302981 |
+| Methanol | 49495 | 3.02 | 128 | 9.38 | 0.75 | 5275 | 106330 |
 
 ## Crude / Supercharger / spark
 
@@ -161,7 +161,7 @@ Electricity is not priced: the injector assist and ignition coil show the charge
 | Naphtha | 47387 | 2.89 | 128 | 4.16 | 11391 | — |
 | Gasoline | 50729 | 3.10 | 128 | 4.02 | 12622 | 954524 |
 | Ethanol | 47773 | 2.92 | 128 | 6.48 | 7372 | 179042 |
-| Methanol | 48378 | 2.95 | 128 | 8.84 | 5473 | 321099 |
+| Methanol | 48378 | 2.95 | 128 | 8.84 | 5473 | 111150 |
 
 ## Crude / Supercharger / compression
 
@@ -187,7 +187,7 @@ Electricity is not priced: the injector assist and ignition coil show the charge
 | Naphtha | 44348 | 2.71 | 112 | 3.87 | 0.31 | 11445 | — |
 | Gasoline | 47402 | 2.89 | 112 | 3.75 | 0.30 | 12657 | 931559 |
 | Ethanol | 44540 | 2.72 | 112 | 6.04 | 0.48 | 7377 | 177598 |
-| Methanol | 44982 | 2.75 | 112 | 8.23 | 0.66 | 5465 | 313906 |
+| Methanol | 44982 | 2.75 | 112 | 8.23 | 0.66 | 5465 | 110164 |
 
 ## Crude / Turbo + intercooler / spark
 
@@ -200,7 +200,7 @@ Electricity is not priced: the injector assist and ignition coil show the charge
 | Naphtha | 53974 | 3.29 | 128 | 4.65 | 11596 | — |
 | Gasoline | 57845 | 3.53 | 128 | 4.51 | 12840 | 971029 |
 | Ethanol | 56216 | 3.43 | 128 | 7.29 | 7707 | 187161 |
-| Methanol | 58246 | 3.56 | 144 | 10.57 | 5510 | 323281 |
+| Methanol | 58246 | 3.56 | 144 | 10.57 | 5510 | 111905 |
 
 ## Crude / Turbo + intercooler / compression
 
@@ -226,7 +226,7 @@ Electricity is not priced: the injector assist and ignition coil show the charge
 | Naphtha | 51014 | 3.11 | 112 | 4.33 | 0.35 | 11788 | — |
 | Gasoline | 54597 | 3.33 | 112 | 4.19 | 0.34 | 13030 | 959007 |
 | Ethanol | 50858 | 3.10 | 128 | 7.30 | 0.58 | 6963 | 167631 |
-| Methanol | 50664 | 3.09 | 144 | 10.58 | 0.85 | 4790 | 275145 |
+| Methanol | 50664 | 3.09 | 144 | 10.58 | 0.85 | 4790 | 96561 |
 
 ## Precision / Naturally aspirated / spark
 
@@ -239,7 +239,7 @@ Electricity is not priced: the injector assist and ignition coil show the charge
 | Naphtha | 47713 | 2.91 | 160 | 3.91 | 12199 | — |
 | Gasoline | 51087 | 3.12 | 160 | 3.78 | 13507 | 1021479 |
 | Ethanol | 48896 | 2.98 | 160 | 6.17 | 7930 | 192575 |
-| Methanol | 50449 | 3.08 | 160 | 8.55 | 5903 | 346287 |
+| Methanol | 50449 | 3.08 | 160 | 8.55 | 5903 | 119868 |
 
 ## Precision / Naturally aspirated / compression
 
@@ -265,7 +265,7 @@ Electricity is not priced: the injector assist and ignition coil show the charge
 | Naphtha | 45132 | 2.75 | 160 | 3.91 | 0.31 | 11537 | — |
 | Gasoline | 48388 | 2.95 | 160 | 3.78 | 0.30 | 12791 | 941419 |
 | Ethanol | 46017 | 2.81 | 160 | 6.17 | 0.49 | 7461 | 179609 |
-| Methanol | 47319 | 2.89 | 160 | 8.55 | 0.68 | 5535 | 317954 |
+| Methanol | 47319 | 2.89 | 160 | 8.55 | 0.68 | 5535 | 111585 |
 
 ## Precision / 1 turbo / spark
 
@@ -278,7 +278,7 @@ Electricity is not priced: the injector assist and ignition coil show the charge
 | Naphtha | 82691 | 5.05 | 192 | 6.53 | 12656 | — |
 | Gasoline | 88305 | 5.39 | 192 | 6.32 | 13969 | 1056389 |
 | Ethanol | 85119 | 5.20 | 192 | 10.16 | 8376 | 203414 |
-| Methanol | 88490 | 5.40 | 192 | 13.83 | 6397 | 375280 |
+| Methanol | 88490 | 5.40 | 192 | 13.83 | 6397 | 129905 |
 
 ## Precision / 1 turbo / compression
 
@@ -304,7 +304,7 @@ Electricity is not priced: the injector assist and ignition coil show the charge
 | Naphtha | 78772 | 4.81 | 176 | 6.23 | 0.50 | 12645 | — |
 | Gasoline | 84050 | 5.13 | 176 | 6.03 | 0.48 | 13944 | 1026306 |
 | Ethanol | 80774 | 4.93 | 176 | 9.69 | 0.78 | 8336 | 200672 |
-| Methanol | 83732 | 5.11 | 176 | 13.19 | 1.06 | 6347 | 364597 |
+| Methanol | 83732 | 5.11 | 176 | 13.19 | 1.06 | 6347 | 127954 |
 
 ## Precision / 2 turbos / spark
 
@@ -317,7 +317,7 @@ Electricity is not priced: the injector assist and ignition coil show the charge
 | Naphtha | 86178 | 5.26 | 192 | 6.67 | 12917 | — |
 | Gasoline | 90755 | 5.54 | 192 | 6.47 | 14024 | 1060554 |
 | Ethanol | 87912 | 5.37 | 176 | 9.90 | 8882 | 215710 |
-| Methanol | 91259 | 5.57 | 192 | 14.16 | 6447 | 378202 |
+| Methanol | 91259 | 5.57 | 192 | 14.16 | 6447 | 130916 |
 
 ## Precision / 2 turbos / compression
 
@@ -343,7 +343,7 @@ Electricity is not priced: the injector assist and ignition coil show the charge
 | Naphtha | 81278 | 4.96 | 176 | 6.37 | 0.51 | 12767 | — |
 | Gasoline | 86457 | 5.28 | 176 | 6.14 | 0.49 | 14086 | 1036726 |
 | Ethanol | 83368 | 5.09 | 176 | 9.90 | 0.79 | 8425 | 202812 |
-| Methanol | 86291 | 5.27 | 176 | 13.49 | 1.08 | 6398 | 367516 |
+| Methanol | 86291 | 5.27 | 176 | 13.49 | 1.08 | 6398 | 128979 |
 
 ## Precision / Supercharger / spark
 
@@ -356,7 +356,7 @@ Electricity is not priced: the injector assist and ignition coil show the charge
 | Naphtha | 77394 | 4.72 | 192 | 6.22 | 12443 | — |
 | Gasoline | 82542 | 5.04 | 192 | 6.01 | 13735 | 1038703 |
 | Ethanol | 77943 | 4.76 | 192 | 9.69 | 8044 | 195365 |
-| Methanol | 78865 | 4.81 | 192 | 13.22 | 5967 | 350073 |
+| Methanol | 78865 | 4.81 | 192 | 13.22 | 5967 | 121179 |
 
 ## Precision / Supercharger / compression
 
@@ -382,7 +382,7 @@ Electricity is not priced: the injector assist and ignition coil show the charge
 | Naphtha | 73516 | 4.49 | 176 | 5.93 | 0.47 | 12387 | — |
 | Gasoline | 78353 | 4.78 | 176 | 5.74 | 0.46 | 13661 | 1005443 |
 | Ethanol | 73734 | 4.50 | 176 | 9.25 | 0.74 | 7974 | 191967 |
-| Methanol | 74385 | 4.54 | 176 | 12.61 | 1.01 | 5897 | 338709 |
+| Methanol | 74385 | 4.54 | 176 | 12.61 | 1.01 | 5897 | 118869 |
 
 ## Precision / Turbo + intercooler / spark
 
@@ -395,7 +395,7 @@ Electricity is not priced: the injector assist and ignition coil show the charge
 | Naphtha | 90937 | 5.55 | 192 | 7.06 | 12876 | — |
 | Gasoline | 97020 | 5.92 | 192 | 6.83 | 14197 | 1073635 |
 | Ethanol | 94384 | 5.76 | 192 | 11.07 | 8529 | 207125 |
-| Methanol | 99199 | 6.05 | 192 | 15.21 | 6521 | 382560 |
+| Methanol | 99199 | 6.05 | 192 | 15.21 | 6521 | 132425 |
 
 ## Precision / Turbo + intercooler / compression
 
@@ -421,7 +421,7 @@ Electricity is not priced: the injector assist and ignition coil show the charge
 | Naphtha | 86503 | 5.28 | 176 | 6.74 | 0.54 | 12838 | — |
 | Gasoline | 92215 | 5.63 | 176 | 6.52 | 0.52 | 14143 | 1040948 |
 | Ethanol | 89438 | 5.46 | 176 | 10.56 | 0.84 | 8470 | 203902 |
-| Methanol | 93728 | 5.72 | 176 | 14.52 | 1.16 | 6456 | 370857 |
+| Methanol | 93728 | 5.72 | 176 | 14.52 | 1.16 | 6456 | 130151 |
 
 ## Who leads each group
 

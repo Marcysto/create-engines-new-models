@@ -187,11 +187,11 @@ class BalanceSweepTest {
 	 * What things are worth, in one unit where a coal is 1. The author's ordering: coal is the lowest tier of catalyst, nether wart
 	 * the middle, blaze powder the high; sugar mash is dearer than water, and plant oil and sugar mash are about equal. The numbers
 	 * are a first pass that respects that ordering, for the author to tune. Glowstone dust (a nether item, so mid like wart) and
-	 * burnable logs (cheap, so lowest like coal) were not ranked by the author. Fluids are per bucket (1000 mB), items per item.
+	 * burnable logs (half a coal: a coal is one extra step on a log, and a tree farm makes logs cheaply; the author's figure) were not ranked in the tiers. Fluids are per bucket (1000 mB), items per item.
 	 * An unlisted catalyst or feed stops the sweep, so a new one has to be priced. Electricity and the assist and coil items are not
 	 * priced: their charge draw is shown as it is.
 	 */
-	private static final Map<String, Double> PRICE = Map.of("#coals", 1.0, "#logs_that_burn", 1.0, "nether_wart", 3.0, "glowstone_dust", 3.0,
+	private static final Map<String, Double> PRICE = Map.of("#coals", 1.0, "#logs_that_burn", 0.5, "nether_wart", 3.0, "glowstone_dust", 3.0,
 		"blaze_powder", 10.0, "water", 0.5, "plant_oil", 4.0, "sugar_mash", 4.0);
 
 	private static double price(String name) {
@@ -442,7 +442,7 @@ class BalanceSweepTest {
 		out.append("the cost of building the column. A pilot-shot engine's work per cost adds the diesel its pilot shots burn, at diesel's own cost.\n\n");
 		out.append("Prices, in units where a coal is 1: " + prices() + ". Coal is the lowest tier of catalyst, nether wart the middle, blaze powder the high; sugar mash\n");
 		out.append("costs more than water, and plant oil and sugar mash cost about the same (the author's ordering). Glowstone dust and burnable logs were not\n");
-		out.append("ranked by the author: glowstone is priced as wart (a nether item) and logs as coal. Change `PRICE` in `BalanceSweepTest` and regenerate to retune.\n");
+		out.append("ranked by the author: glowstone is priced as wart (a nether item) and logs at half a coal (a coal is one extra step on a log, the author's figure). Change `PRICE` in `BalanceSweepTest` and regenerate to retune.\n");
 		out.append("Electricity is not priced: the injector assist and ignition coil show the charge they draw (below).\n\n");
 		out.append("| Fuel | Raw feed per bucket (mB) | Catalyst items per bucket | Cost per bucket |\n| --- | ---: | --- | ---: |\n");
 		for (Fuel fuel : FUELS) {

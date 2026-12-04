@@ -954,7 +954,7 @@
   "create_engines.ponder.fuels.text_3": "Heated, over a Blaze Burner or an Exhaust Heat Exchanger, a Basin cooks Plant Oil with coal into Diesel. Diesel then cracks with blaze powder into Gasoline, or with glowstone dust into Kerosene.",
   "create_engines.ponder.fuels.text_4": "Sugar Mash with a sugar and an apple or any mushroom ferments into 35 mB of Ethanol. Plant Oil with a little Ethanol and bone meal makes more Diesel than the oil it took, with Glycerin on the side.",
   "create_engines.ponder.fuels.text_5": "Superheated, as over a big engine's Exhaust Heat Exchanger, the same mash needs no sugar and gives 70 mB. Leave the sugar out: with it, the basin runs the heated recipe instead.",
-  "create_engines.ponder.fuels.text_6": "Superheated too, logs and water make Methanol: 60 mB to the log.",
+  "create_engines.ponder.fuels.text_6": "Superheated too, logs and water make Methanol: 10 mB to the log.",
   "create_engines.ponder.fuels.text_7": "Nothing is wasted. Glycerin with water makes Engine Coolant, and with Plant Oil a better Engine Oil. Used Oil from an oil exchange, heated on its own, cokes into charcoal for the next Diesel.",
   "create_engines.ponder.fuels.text_8": "Or cook it back into oil: 400 mB of Used Oil with charcoal and a clay ball makes 250 mB of Engine Oil, and superheated with charcoal alone 400 mB. Again, leave the clay out over superheat.",
   "create_engines.ponder.fuels.text_9": "What each fuel is good for, and which need a spark plug, is on Choosing a Fuel.",
