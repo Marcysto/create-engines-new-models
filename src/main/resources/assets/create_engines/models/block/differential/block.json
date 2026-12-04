@@ -1,4306 +1,1132 @@
 {
   "parent": "block/block",
   "textures": {
-    "carrier": "create_engines:block/cast_iron",
-    "gear": "create_engines:block/brass",
-    "pin": "create_engines:block/steel",
-    "hub": "create_engines:block/black_oxide",
+    "casing": "create:block/andesite_casing",
+    "band": "create_engines:block/brass",
+    "flange": "create_engines:block/cast_iron",
+    "bolt": "create_engines:block/steel",
     "particle": "create:block/andesite_casing"
   },
   "elements": [
     {
-      "name": "Carrier ring",
+      "name": "Left wall",
       "from": [
-        6.92,
-        13.0,
-        6.616
+        2,
+        1,
+        1
       ],
       "to": [
-        9.1,
-        14.4,
-        9.384
+        3,
+        15,
+        15
       ],
       "faces": {
         "north": {
-          "texture": "#carrier"
+          "texture": "#casing"
         },
         "south": {
-          "texture": "#carrier"
+          "texture": "#casing"
         },
         "east": {
-          "texture": "#carrier"
+          "texture": "#casing"
         },
         "west": {
-          "texture": "#carrier"
+          "texture": "#casing"
         },
         "up": {
-          "texture": "#carrier"
+          "texture": "#casing"
         },
         "down": {
-          "texture": "#carrier"
+          "texture": "#casing"
         }
       }
     },
     {
-      "name": "Carrier ring",
+      "name": "Right wall",
       "from": [
-        6.94,
-        12.566,
-        8.797
+        13,
+        1,
+        1
       ],
       "to": [
-        9.1,
-        13.966,
-        11.565
+        14,
+        15,
+        15
       ],
       "faces": {
         "north": {
-          "texture": "#carrier"
+          "texture": "#casing"
         },
         "south": {
-          "texture": "#carrier"
+          "texture": "#casing"
         },
         "east": {
-          "texture": "#carrier"
+          "texture": "#casing"
         },
         "west": {
-          "texture": "#carrier"
+          "texture": "#casing"
         },
         "up": {
-          "texture": "#carrier"
+          "texture": "#casing"
         },
         "down": {
-          "texture": "#carrier"
+          "texture": "#casing"
         }
-      },
-      "rotation": {
-        "origin": [
-          8,
-          13.266113335314333,
-          10.181295564481012
-        ],
-        "axis": "x",
-        "angle": 22.5
       }
     },
     {
-      "name": "Carrier ring",
+      "name": "Wall top W",
       "from": [
-        6.9,
-        10.647,
-        11.331
+        3,
+        13.8,
+        1
       ],
       "to": [
-        9.1,
-        13.414,
-        12.731
+        4.5,
+        15,
+        15
       ],
       "faces": {
         "north": {
-          "texture": "#carrier"
+          "texture": "#casing"
         },
         "south": {
-          "texture": "#carrier"
+          "texture": "#casing"
         },
         "east": {
-          "texture": "#carrier"
+          "texture": "#casing"
         },
         "west": {
-          "texture": "#carrier"
+          "texture": "#casing"
         },
         "up": {
-          "texture": "#carrier"
+          "texture": "#casing"
         },
         "down": {
-          "texture": "#carrier"
+          "texture": "#casing"
         }
-      },
-      "rotation": {
-        "origin": [
-          8,
-          12.03050865276332,
-          12.03050865276332
-        ],
-        "axis": "x",
-        "angle": -45.0
       }
     },
     {
-      "name": "Carrier ring",
+      "name": "Wall top E",
       "from": [
-        6.92,
-        3.269,
-        10.647
+        11.5,
+        13.8,
+        1
       ],
       "to": [
-        9.1,
-        4.669,
-        13.414
+        13,
+        15,
+        15
       ],
       "faces": {
         "north": {
-          "texture": "#carrier"
+          "texture": "#casing"
         },
         "south": {
-          "texture": "#carrier"
+          "texture": "#casing"
         },
         "east": {
-          "texture": "#carrier"
+          "texture": "#casing"
         },
         "west": {
-          "texture": "#carrier"
+          "texture": "#casing"
         },
         "up": {
-          "texture": "#carrier"
+          "texture": "#casing"
         },
         "down": {
-          "texture": "#carrier"
+          "texture": "#casing"
         }
-      },
-      "rotation": {
-        "origin": [
-          8,
-          3.969491347236679,
-          12.03050865276332
-        ],
-        "axis": "x",
-        "angle": -45.0
       }
     },
     {
-      "name": "Carrier ring",
+      "name": "Wall top N",
       "from": [
-        6.94,
-        2.034,
-        8.797
+        4.5,
+        13.8,
+        1
       ],
       "to": [
-        9.1,
-        3.434,
-        11.565
+        11.5,
+        15,
+        4.5
       ],
       "faces": {
         "north": {
-          "texture": "#carrier"
+          "texture": "#casing"
         },
         "south": {
-          "texture": "#carrier"
+          "texture": "#casing"
         },
         "east": {
-          "texture": "#carrier"
+          "texture": "#casing"
         },
         "west": {
-          "texture": "#carrier"
+          "texture": "#casing"
         },
         "up": {
-          "texture": "#carrier"
+          "texture": "#casing"
         },
         "down": {
-          "texture": "#carrier"
+          "texture": "#casing"
         }
-      },
-      "rotation": {
-        "origin": [
-          8,
-          2.7338866646856657,
-          10.181295564481012
-        ],
-        "axis": "x",
-        "angle": -22.5
       }
     },
     {
-      "name": "Carrier ring",
+      "name": "Wall top S",
       "from": [
-        6.9,
-        1.6,
-        6.616
+        4.5,
+        13.8,
+        11.5
       ],
       "to": [
-        9.1,
-        3.0,
-        9.384
+        11.5,
+        15,
+        15
       ],
       "faces": {
         "north": {
-          "texture": "#carrier"
+          "texture": "#casing"
         },
         "south": {
-          "texture": "#carrier"
+          "texture": "#casing"
         },
         "east": {
-          "texture": "#carrier"
+          "texture": "#casing"
         },
         "west": {
-          "texture": "#carrier"
+          "texture": "#casing"
         },
         "up": {
-          "texture": "#carrier"
+          "texture": "#casing"
         },
         "down": {
-          "texture": "#carrier"
+          "texture": "#casing"
         }
       }
     },
     {
-      "name": "Carrier ring",
+      "name": "Wall bottom W",
       "from": [
-        6.92,
-        2.034,
-        4.435
+        3,
+        1,
+        1
       ],
       "to": [
-        9.1,
-        3.434,
-        7.203
+        4.5,
+        2.2,
+        15
       ],
       "faces": {
         "north": {
-          "texture": "#carrier"
+          "texture": "#casing"
         },
         "south": {
-          "texture": "#carrier"
+          "texture": "#casing"
         },
         "east": {
-          "texture": "#carrier"
+          "texture": "#casing"
         },
         "west": {
-          "texture": "#carrier"
+          "texture": "#casing"
         },
         "up": {
-          "texture": "#carrier"
+          "texture": "#casing"
         },
         "down": {
-          "texture": "#carrier"
+          "texture": "#casing"
         }
-      },
-      "rotation": {
-        "origin": [
-          8,
-          2.7338866646856648,
-          5.818704435518988
-        ],
-        "axis": "x",
-        "angle": 22.5
       }
     },
     {
-      "name": "Carrier ring",
+      "name": "Wall bottom E",
       "from": [
-        6.94,
-        2.586,
-        3.269
+        11.5,
+        1,
+        1
       ],
       "to": [
-        9.1,
-        5.353,
-        4.669
+        13,
+        2.2,
+        15
       ],
       "faces": {
         "north": {
-          "texture": "#carrier"
+          "texture": "#casing"
         },
         "south": {
-          "texture": "#carrier"
+          "texture": "#casing"
         },
         "east": {
-          "texture": "#carrier"
+          "texture": "#casing"
         },
         "west": {
-          "texture": "#carrier"
+          "texture": "#casing"
         },
         "up": {
-          "texture": "#carrier"
+          "texture": "#casing"
         },
         "down": {
-          "texture": "#carrier"
+          "texture": "#casing"
         }
-      },
-      "rotation": {
-        "origin": [
-          8,
-          3.969491347236678,
-          3.969491347236679
-        ],
-        "axis": "x",
-        "angle": -45.0
       }
     },
     {
-      "name": "Carrier ring",
+      "name": "Wall bottom N",
       "from": [
-        6.9,
-        4.435,
-        2.034
+        4.5,
+        1,
+        1
       ],
       "to": [
-        9.1,
-        7.203,
-        3.434
+        11.5,
+        2.2,
+        4.5
       ],
       "faces": {
         "north": {
-          "texture": "#carrier"
+          "texture": "#casing"
         },
         "south": {
-          "texture": "#carrier"
+          "texture": "#casing"
         },
         "east": {
-          "texture": "#carrier"
+          "texture": "#casing"
         },
         "west": {
-          "texture": "#carrier"
+          "texture": "#casing"
         },
         "up": {
-          "texture": "#carrier"
+          "texture": "#casing"
         },
         "down": {
-          "texture": "#carrier"
+          "texture": "#casing"
         }
-      },
-      "rotation": {
-        "origin": [
-          8,
-          5.81870443551899,
-          2.7338866646856648
-        ],
-        "axis": "x",
-        "angle": -22.5
       }
     },
     {
-      "name": "Carrier ring",
+      "name": "Wall bottom S",
       "from": [
-        6.92,
-        6.616,
-        1.6
+        4.5,
+        1,
+        11.5
       ],
       "to": [
-        9.1,
-        9.384,
-        3.0
+        11.5,
+        2.2,
+        15
       ],
       "faces": {
         "north": {
-          "texture": "#carrier"
+          "texture": "#casing"
         },
         "south": {
-          "texture": "#carrier"
+          "texture": "#casing"
         },
         "east": {
-          "texture": "#carrier"
+          "texture": "#casing"
         },
         "west": {
-          "texture": "#carrier"
+          "texture": "#casing"
         },
         "up": {
-          "texture": "#carrier"
+          "texture": "#casing"
         },
         "down": {
-          "texture": "#carrier"
+          "texture": "#casing"
         }
       }
     },
     {
-      "name": "Carrier ring",
+      "name": "Back W",
       "from": [
-        6.94,
-        8.797,
-        2.034
+        3,
+        2.2,
+        1
       ],
       "to": [
-        9.1,
-        11.565,
-        3.434
+        4.5,
+        13.8,
+        2.2
       ],
       "faces": {
         "north": {
-          "texture": "#carrier"
+          "texture": "#casing"
         },
         "south": {
-          "texture": "#carrier"
+          "texture": "#casing"
         },
         "east": {
-          "texture": "#carrier"
+          "texture": "#casing"
         },
         "west": {
-          "texture": "#carrier"
+          "texture": "#casing"
         },
         "up": {
-          "texture": "#carrier"
+          "texture": "#casing"
         },
         "down": {
-          "texture": "#carrier"
+          "texture": "#casing"
         }
-      },
-      "rotation": {
-        "origin": [
-          8,
-          10.181295564481013,
-          2.7338866646856657
-        ],
-        "axis": "x",
-        "angle": 22.5
       }
     },
     {
-      "name": "Carrier ring",
+      "name": "Back E",
       "from": [
-        6.9,
-        11.331,
-        2.586
+        11.5,
+        2.2,
+        1
       ],
       "to": [
-        9.1,
-        12.731,
-        5.353
+        13,
+        13.8,
+        2.2
       ],
       "faces": {
         "north": {
-          "texture": "#carrier"
+          "texture": "#casing"
         },
         "south": {
-          "texture": "#carrier"
+          "texture": "#casing"
         },
         "east": {
-          "texture": "#carrier"
+          "texture": "#casing"
         },
         "west": {
-          "texture": "#carrier"
+          "texture": "#casing"
         },
         "up": {
-          "texture": "#carrier"
+          "texture": "#casing"
         },
         "down": {
-          "texture": "#carrier"
+          "texture": "#casing"
         }
-      },
-      "rotation": {
-        "origin": [
-          8,
-          12.03050865276332,
-          3.969491347236678
-        ],
-        "axis": "x",
-        "angle": -45.0
       }
     },
     {
-      "name": "Carrier ring",
+      "name": "Back N",
       "from": [
-        6.92,
-        12.566,
-        4.435
+        4.5,
+        2.2,
+        1
       ],
       "to": [
-        9.1,
-        13.966,
-        7.203
+        11.5,
+        4.5,
+        2.2
       ],
       "faces": {
         "north": {
-          "texture": "#carrier"
+          "texture": "#casing"
         },
         "south": {
-          "texture": "#carrier"
+          "texture": "#casing"
         },
         "east": {
-          "texture": "#carrier"
+          "texture": "#casing"
         },
         "west": {
-          "texture": "#carrier"
+          "texture": "#casing"
         },
         "up": {
-          "texture": "#carrier"
+          "texture": "#casing"
         },
         "down": {
-          "texture": "#carrier"
+          "texture": "#casing"
         }
-      },
-      "rotation": {
-        "origin": [
-          8,
-          13.266113335314335,
-          5.81870443551899
-        ],
-        "axis": "x",
-        "angle": -22.5
       }
     },
     {
-      "name": "Carrier ring tooth",
+      "name": "Back S",
       "from": [
-        7.14,
-        14.3,
-        7.35
+        4.5,
+        11.5,
+        1
       ],
       "to": [
-        8.9,
-        15.5,
-        8.65
+        11.5,
+        13.8,
+        2.2
       ],
       "faces": {
         "north": {
-          "texture": "#gear"
+          "texture": "#casing"
         },
         "south": {
-          "texture": "#gear"
+          "texture": "#casing"
         },
         "east": {
-          "texture": "#gear"
+          "texture": "#casing"
         },
         "west": {
-          "texture": "#gear"
+          "texture": "#casing"
         },
         "up": {
-          "texture": "#gear"
+          "texture": "#casing"
         },
         "down": {
-          "texture": "#gear"
+          "texture": "#casing"
         }
       }
     },
     {
-      "name": "Carrier ring tooth",
+      "name": "Front wall",
       "from": [
-        7.1,
-        13.775,
-        9.991
-      ],
-      "to": [
-        8.9,
-        14.975,
-        11.291
-      ],
-      "faces": {
-        "north": {
-          "texture": "#gear"
-        },
-        "south": {
-          "texture": "#gear"
-        },
-        "east": {
-          "texture": "#gear"
-        },
-        "west": {
-          "texture": "#gear"
-        },
-        "up": {
-          "texture": "#gear"
-        },
-        "down": {
-          "texture": "#gear"
-        }
-      },
-      "rotation": {
-        "origin": [
-          8,
-          14.37476877432788,
-          10.64051568331912
-        ],
-        "axis": "x",
-        "angle": 22.5
-      }
-    },
-    {
-      "name": "Carrier ring tooth",
-      "from": [
-        7.12,
-        12.229,
-        12.279
-      ],
-      "to": [
-        8.9,
-        13.529,
-        13.479
-      ],
-      "faces": {
-        "north": {
-          "texture": "#gear"
-        },
-        "south": {
-          "texture": "#gear"
-        },
-        "east": {
-          "texture": "#gear"
-        },
-        "west": {
-          "texture": "#gear"
-        },
-        "up": {
-          "texture": "#gear"
-        },
-        "down": {
-          "texture": "#gear"
-        }
-      },
-      "rotation": {
-        "origin": [
-          8,
-          12.879036790187179,
-          12.879036790187179
-        ],
-        "axis": "x",
-        "angle": -45.0
-      }
-    },
-    {
-      "name": "Carrier ring tooth",
-      "from": [
-        7.14,
-        2.521,
-        12.229
-      ],
-      "to": [
-        8.9,
-        3.721,
-        13.529
-      ],
-      "faces": {
-        "north": {
-          "texture": "#gear"
-        },
-        "south": {
-          "texture": "#gear"
-        },
-        "east": {
-          "texture": "#gear"
-        },
-        "west": {
-          "texture": "#gear"
-        },
-        "up": {
-          "texture": "#gear"
-        },
-        "down": {
-          "texture": "#gear"
-        }
-      },
-      "rotation": {
-        "origin": [
-          8,
-          3.120963209812822,
-          12.879036790187179
-        ],
-        "axis": "x",
-        "angle": -45.0
-      }
-    },
-    {
-      "name": "Carrier ring tooth",
-      "from": [
-        7.1,
-        1.025,
-        9.991
-      ],
-      "to": [
-        8.9,
-        2.225,
-        11.291
-      ],
-      "faces": {
-        "north": {
-          "texture": "#gear"
-        },
-        "south": {
-          "texture": "#gear"
-        },
-        "east": {
-          "texture": "#gear"
-        },
-        "west": {
-          "texture": "#gear"
-        },
-        "up": {
-          "texture": "#gear"
-        },
-        "down": {
-          "texture": "#gear"
-        }
-      },
-      "rotation": {
-        "origin": [
-          8,
-          1.6252312256721213,
-          10.640515683319121
-        ],
-        "axis": "x",
-        "angle": -22.5
-      }
-    },
-    {
-      "name": "Carrier ring tooth",
-      "from": [
-        7.12,
-        0.5,
-        7.35
-      ],
-      "to": [
-        8.9,
-        1.7,
-        8.65
-      ],
-      "faces": {
-        "north": {
-          "texture": "#gear"
-        },
-        "south": {
-          "texture": "#gear"
-        },
-        "east": {
-          "texture": "#gear"
-        },
-        "west": {
-          "texture": "#gear"
-        },
-        "up": {
-          "texture": "#gear"
-        },
-        "down": {
-          "texture": "#gear"
-        }
-      }
-    },
-    {
-      "name": "Carrier ring tooth",
-      "from": [
-        7.14,
-        1.025,
-        4.709
-      ],
-      "to": [
-        8.9,
-        2.225,
-        6.009
-      ],
-      "faces": {
-        "north": {
-          "texture": "#gear"
-        },
-        "south": {
-          "texture": "#gear"
-        },
-        "east": {
-          "texture": "#gear"
-        },
-        "west": {
-          "texture": "#gear"
-        },
-        "up": {
-          "texture": "#gear"
-        },
-        "down": {
-          "texture": "#gear"
-        }
-      },
-      "rotation": {
-        "origin": [
-          8,
-          1.6252312256721204,
-          5.359484316680881
-        ],
-        "axis": "x",
-        "angle": 22.5
-      }
-    },
-    {
-      "name": "Carrier ring tooth",
-      "from": [
-        7.1,
-        2.471,
-        2.521
-      ],
-      "to": [
-        8.9,
-        3.771,
-        3.721
-      ],
-      "faces": {
-        "north": {
-          "texture": "#gear"
-        },
-        "south": {
-          "texture": "#gear"
-        },
-        "east": {
-          "texture": "#gear"
-        },
-        "west": {
-          "texture": "#gear"
-        },
-        "up": {
-          "texture": "#gear"
-        },
-        "down": {
-          "texture": "#gear"
-        }
-      },
-      "rotation": {
-        "origin": [
-          8,
-          3.120963209812821,
-          3.120963209812822
-        ],
-        "axis": "x",
-        "angle": -45.0
-      }
-    },
-    {
-      "name": "Carrier ring tooth",
-      "from": [
-        7.12,
-        4.709,
-        1.025
-      ],
-      "to": [
-        8.9,
-        6.009,
-        2.225
-      ],
-      "faces": {
-        "north": {
-          "texture": "#gear"
-        },
-        "south": {
-          "texture": "#gear"
-        },
-        "east": {
-          "texture": "#gear"
-        },
-        "west": {
-          "texture": "#gear"
-        },
-        "up": {
-          "texture": "#gear"
-        },
-        "down": {
-          "texture": "#gear"
-        }
-      },
-      "rotation": {
-        "origin": [
-          8,
-          5.3594843166808825,
-          1.6252312256721204
-        ],
-        "axis": "x",
-        "angle": -22.5
-      }
-    },
-    {
-      "name": "Carrier ring tooth",
-      "from": [
-        7.14,
-        7.35,
-        0.5
-      ],
-      "to": [
-        8.9,
-        8.65,
-        1.7
-      ],
-      "faces": {
-        "north": {
-          "texture": "#gear"
-        },
-        "south": {
-          "texture": "#gear"
-        },
-        "east": {
-          "texture": "#gear"
-        },
-        "west": {
-          "texture": "#gear"
-        },
-        "up": {
-          "texture": "#gear"
-        },
-        "down": {
-          "texture": "#gear"
-        }
-      }
-    },
-    {
-      "name": "Carrier ring tooth",
-      "from": [
-        7.1,
-        9.991,
-        1.025
-      ],
-      "to": [
-        8.9,
-        11.291,
-        2.225
-      ],
-      "faces": {
-        "north": {
-          "texture": "#gear"
-        },
-        "south": {
-          "texture": "#gear"
-        },
-        "east": {
-          "texture": "#gear"
-        },
-        "west": {
-          "texture": "#gear"
-        },
-        "up": {
-          "texture": "#gear"
-        },
-        "down": {
-          "texture": "#gear"
-        }
-      },
-      "rotation": {
-        "origin": [
-          8,
-          10.640515683319121,
-          1.6252312256721222
-        ],
-        "axis": "x",
-        "angle": 22.5
-      }
-    },
-    {
-      "name": "Carrier ring tooth",
-      "from": [
-        7.12,
-        12.279,
-        2.471
-      ],
-      "to": [
-        8.9,
-        13.479,
-        3.771
-      ],
-      "faces": {
-        "north": {
-          "texture": "#gear"
-        },
-        "south": {
-          "texture": "#gear"
-        },
-        "east": {
-          "texture": "#gear"
-        },
-        "west": {
-          "texture": "#gear"
-        },
-        "up": {
-          "texture": "#gear"
-        },
-        "down": {
-          "texture": "#gear"
-        }
-      },
-      "rotation": {
-        "origin": [
-          8,
-          12.879036790187177,
-          3.120963209812821
-        ],
-        "axis": "x",
-        "angle": -45.0
-      }
-    },
-    {
-      "name": "Carrier ring tooth",
-      "from": [
-        7.14,
-        13.775,
-        4.709
-      ],
-      "to": [
-        8.9,
-        14.975,
-        6.009
-      ],
-      "faces": {
-        "north": {
-          "texture": "#gear"
-        },
-        "south": {
-          "texture": "#gear"
-        },
-        "east": {
-          "texture": "#gear"
-        },
-        "west": {
-          "texture": "#gear"
-        },
-        "up": {
-          "texture": "#gear"
-        },
-        "down": {
-          "texture": "#gear"
-        }
-      },
-      "rotation": {
-        "origin": [
-          8,
-          14.37476877432788,
-          5.3594843166808825
-        ],
-        "axis": "x",
-        "angle": -22.5
-      }
-    },
-    {
-      "name": "Spider pin",
-      "from": [
-        7.2,
-        1.4,
-        7.2
-      ],
-      "to": [
-        8.8,
-        14.6,
-        8.8
-      ],
-      "faces": {
-        "north": {
-          "texture": "#pin"
-        },
-        "south": {
-          "texture": "#pin"
-        },
-        "east": {
-          "texture": "#pin"
-        },
-        "west": {
-          "texture": "#pin"
-        },
-        "up": {
-          "texture": "#pin"
-        },
-        "down": {
-          "texture": "#pin"
-        }
-      }
-    },
-    {
-      "name": "Pin cap low",
-      "from": [
-        6.6,
-        0.9,
-        6.6
-      ],
-      "to": [
-        9.4,
-        1.6,
-        9.4
-      ],
-      "faces": {
-        "north": {
-          "texture": "#hub"
-        },
-        "south": {
-          "texture": "#hub"
-        },
-        "east": {
-          "texture": "#hub"
-        },
-        "west": {
-          "texture": "#hub"
-        },
-        "up": {
-          "texture": "#hub"
-        },
-        "down": {
-          "texture": "#hub"
-        }
-      }
-    },
-    {
-      "name": "Pin cap high",
-      "from": [
-        6.6,
-        14.4,
-        6.6
-      ],
-      "to": [
-        9.4,
-        15.1,
-        9.4
-      ],
-      "faces": {
-        "north": {
-          "texture": "#hub"
-        },
-        "south": {
-          "texture": "#hub"
-        },
-        "east": {
-          "texture": "#hub"
-        },
-        "west": {
-          "texture": "#hub"
-        },
-        "up": {
-          "texture": "#hub"
-        },
-        "down": {
-          "texture": "#hub"
-        }
-      }
-    },
-    {
-      "name": "Planet 0",
-      "from": [
-        6.3,
-        3.5,
-        6.3
-      ],
-      "to": [
-        9.7,
-        5.7,
-        9.7
-      ],
-      "faces": {
-        "north": {
-          "texture": "#gear"
-        },
-        "south": {
-          "texture": "#gear"
-        },
-        "east": {
-          "texture": "#gear"
-        },
-        "west": {
-          "texture": "#gear"
-        },
-        "up": {
-          "texture": "#gear"
-        },
-        "down": {
-          "texture": "#gear"
-        }
-      }
-    },
-    {
-      "name": "Planet 0 teeth",
-      "from": [
-        6.6,
-        3.9,
-        5.9
-      ],
-      "to": [
-        9.4,
-        5.3,
-        10.1
-      ],
-      "faces": {
-        "north": {
-          "texture": "#gear"
-        },
-        "south": {
-          "texture": "#gear"
-        },
-        "east": {
-          "texture": "#gear"
-        },
-        "west": {
-          "texture": "#gear"
-        },
-        "up": {
-          "texture": "#gear"
-        },
-        "down": {
-          "texture": "#gear"
-        }
-      }
-    },
-    {
-      "name": "Planet 1",
-      "from": [
-        6.3,
-        10.3,
-        6.3
-      ],
-      "to": [
-        9.7,
-        12.5,
-        9.7
-      ],
-      "faces": {
-        "north": {
-          "texture": "#gear"
-        },
-        "south": {
-          "texture": "#gear"
-        },
-        "east": {
-          "texture": "#gear"
-        },
-        "west": {
-          "texture": "#gear"
-        },
-        "up": {
-          "texture": "#gear"
-        },
-        "down": {
-          "texture": "#gear"
-        }
-      }
-    },
-    {
-      "name": "Planet 1 teeth",
-      "from": [
-        6.6,
-        10.7,
-        5.9
-      ],
-      "to": [
-        9.4,
-        12.1,
-        10.1
-      ],
-      "faces": {
-        "north": {
-          "texture": "#gear"
-        },
-        "south": {
-          "texture": "#gear"
-        },
-        "east": {
-          "texture": "#gear"
-        },
-        "west": {
-          "texture": "#gear"
-        },
-        "up": {
-          "texture": "#gear"
-        },
-        "down": {
-          "texture": "#gear"
-        }
-      }
-    },
-    {
-      "name": "Left side gear",
-      "from": [
-        2.6,
-        10.0,
-        7.153
-      ],
-      "to": [
-        4.6,
-        12.0,
-        8.847
-      ],
-      "faces": {
-        "north": {
-          "texture": "#gear"
-        },
-        "south": {
-          "texture": "#gear"
-        },
-        "east": {
-          "texture": "#gear"
-        },
-        "west": {
-          "texture": "#gear"
-        },
-        "up": {
-          "texture": "#gear"
-        },
-        "down": {
-          "texture": "#gear"
-        }
-      }
-    },
-    {
-      "name": "Left side gear",
-      "from": [
-        2.62,
-        9.772,
-        8.301
-      ],
-      "to": [
-        4.6,
-        11.772,
-        9.995
-      ],
-      "faces": {
-        "north": {
-          "texture": "#gear"
-        },
-        "south": {
-          "texture": "#gear"
-        },
-        "east": {
-          "texture": "#gear"
-        },
-        "west": {
-          "texture": "#gear"
-        },
-        "up": {
-          "texture": "#gear"
-        },
-        "down": {
-          "texture": "#gear"
-        }
-      },
-      "rotation": {
-        "origin": [
-          8,
-          10.77163859753386,
-          9.148050297095269
-        ],
-        "axis": "x",
-        "angle": 22.5
-      }
-    },
-    {
-      "name": "Left side gear",
-      "from": [
-        2.64,
-        9.275,
-        9.121
-      ],
-      "to": [
-        4.6,
-        10.968,
-        11.121
-      ],
-      "faces": {
-        "north": {
-          "texture": "#gear"
-        },
-        "south": {
-          "texture": "#gear"
-        },
-        "east": {
-          "texture": "#gear"
-        },
-        "west": {
-          "texture": "#gear"
-        },
-        "up": {
-          "texture": "#gear"
-        },
-        "down": {
-          "texture": "#gear"
-        }
-      },
-      "rotation": {
-        "origin": [
-          8,
-          10.121320343559642,
-          10.121320343559642
-        ],
-        "axis": "x",
-        "angle": -45.0
-      }
-    },
-    {
-      "name": "Left side gear",
-      "from": [
-        2.6,
-        8.301,
-        9.772
-      ],
-      "to": [
-        4.6,
-        9.995,
-        11.772
-      ],
-      "faces": {
-        "north": {
-          "texture": "#gear"
-        },
-        "south": {
-          "texture": "#gear"
-        },
-        "east": {
-          "texture": "#gear"
-        },
-        "west": {
-          "texture": "#gear"
-        },
-        "up": {
-          "texture": "#gear"
-        },
-        "down": {
-          "texture": "#gear"
-        }
-      },
-      "rotation": {
-        "origin": [
-          8,
-          9.148050297095269,
-          10.77163859753386
-        ],
-        "axis": "x",
-        "angle": -22.5
-      }
-    },
-    {
-      "name": "Left side gear",
-      "from": [
-        2.62,
-        7.153,
-        10.0
-      ],
-      "to": [
-        4.6,
-        8.847,
-        12.0
-      ],
-      "faces": {
-        "north": {
-          "texture": "#gear"
-        },
-        "south": {
-          "texture": "#gear"
-        },
-        "east": {
-          "texture": "#gear"
-        },
-        "west": {
-          "texture": "#gear"
-        },
-        "up": {
-          "texture": "#gear"
-        },
-        "down": {
-          "texture": "#gear"
-        }
-      }
-    },
-    {
-      "name": "Left side gear",
-      "from": [
-        2.64,
-        6.005,
-        9.772
-      ],
-      "to": [
-        4.6,
-        7.699,
-        11.772
-      ],
-      "faces": {
-        "north": {
-          "texture": "#gear"
-        },
-        "south": {
-          "texture": "#gear"
-        },
-        "east": {
-          "texture": "#gear"
-        },
-        "west": {
-          "texture": "#gear"
-        },
-        "up": {
-          "texture": "#gear"
-        },
-        "down": {
-          "texture": "#gear"
-        }
-      },
-      "rotation": {
-        "origin": [
-          8,
-          6.851949702904731,
-          10.77163859753386
-        ],
-        "axis": "x",
-        "angle": 22.5
-      }
-    },
-    {
-      "name": "Left side gear",
-      "from": [
-        2.6,
-        4.879,
-        9.275
-      ],
-      "to": [
-        4.6,
-        6.879,
-        10.968
-      ],
-      "faces": {
-        "north": {
-          "texture": "#gear"
-        },
-        "south": {
-          "texture": "#gear"
-        },
-        "east": {
-          "texture": "#gear"
-        },
-        "west": {
-          "texture": "#gear"
-        },
-        "up": {
-          "texture": "#gear"
-        },
-        "down": {
-          "texture": "#gear"
-        }
-      },
-      "rotation": {
-        "origin": [
-          8,
-          5.878679656440358,
-          10.121320343559642
-        ],
-        "axis": "x",
-        "angle": -45.0
-      }
-    },
-    {
-      "name": "Left side gear",
-      "from": [
-        2.62,
-        4.228,
-        8.301
-      ],
-      "to": [
-        4.6,
-        6.228,
-        9.995
-      ],
-      "faces": {
-        "north": {
-          "texture": "#gear"
-        },
-        "south": {
-          "texture": "#gear"
-        },
-        "east": {
-          "texture": "#gear"
-        },
-        "west": {
-          "texture": "#gear"
-        },
-        "up": {
-          "texture": "#gear"
-        },
-        "down": {
-          "texture": "#gear"
-        }
-      },
-      "rotation": {
-        "origin": [
-          8,
-          5.22836140246614,
-          9.14805029709527
-        ],
-        "axis": "x",
-        "angle": -22.5
-      }
-    },
-    {
-      "name": "Left side gear",
-      "from": [
-        2.64,
-        4.0,
-        7.153
-      ],
-      "to": [
-        4.6,
-        6.0,
-        8.847
-      ],
-      "faces": {
-        "north": {
-          "texture": "#gear"
-        },
-        "south": {
-          "texture": "#gear"
-        },
-        "east": {
-          "texture": "#gear"
-        },
-        "west": {
-          "texture": "#gear"
-        },
-        "up": {
-          "texture": "#gear"
-        },
-        "down": {
-          "texture": "#gear"
-        }
-      }
-    },
-    {
-      "name": "Left side gear",
-      "from": [
-        2.6,
-        4.228,
-        6.005
-      ],
-      "to": [
-        4.6,
-        6.228,
-        7.699
-      ],
-      "faces": {
-        "north": {
-          "texture": "#gear"
-        },
-        "south": {
-          "texture": "#gear"
-        },
-        "east": {
-          "texture": "#gear"
-        },
-        "west": {
-          "texture": "#gear"
-        },
-        "up": {
-          "texture": "#gear"
-        },
-        "down": {
-          "texture": "#gear"
-        }
-      },
-      "rotation": {
-        "origin": [
-          8,
-          5.22836140246614,
-          6.851949702904731
-        ],
-        "axis": "x",
-        "angle": 22.5
-      }
-    },
-    {
-      "name": "Left side gear",
-      "from": [
-        2.62,
-        5.032,
-        4.879
-      ],
-      "to": [
-        4.6,
-        6.725,
-        6.879
-      ],
-      "faces": {
-        "north": {
-          "texture": "#gear"
-        },
-        "south": {
-          "texture": "#gear"
-        },
-        "east": {
-          "texture": "#gear"
-        },
-        "west": {
-          "texture": "#gear"
-        },
-        "up": {
-          "texture": "#gear"
-        },
-        "down": {
-          "texture": "#gear"
-        }
-      },
-      "rotation": {
-        "origin": [
-          8,
-          5.878679656440357,
-          5.878679656440358
-        ],
-        "axis": "x",
-        "angle": -45.0
-      }
-    },
-    {
-      "name": "Left side gear",
-      "from": [
-        2.64,
-        6.005,
-        4.228
-      ],
-      "to": [
-        4.6,
-        7.699,
-        6.228
-      ],
-      "faces": {
-        "north": {
-          "texture": "#gear"
-        },
-        "south": {
-          "texture": "#gear"
-        },
-        "east": {
-          "texture": "#gear"
-        },
-        "west": {
-          "texture": "#gear"
-        },
-        "up": {
-          "texture": "#gear"
-        },
-        "down": {
-          "texture": "#gear"
-        }
-      },
-      "rotation": {
-        "origin": [
-          8,
-          6.851949702904731,
-          5.22836140246614
-        ],
-        "axis": "x",
-        "angle": -22.5
-      }
-    },
-    {
-      "name": "Left side gear",
-      "from": [
-        2.6,
-        7.153,
-        4.0
-      ],
-      "to": [
-        4.6,
-        8.847,
-        6.0
-      ],
-      "faces": {
-        "north": {
-          "texture": "#gear"
-        },
-        "south": {
-          "texture": "#gear"
-        },
-        "east": {
-          "texture": "#gear"
-        },
-        "west": {
-          "texture": "#gear"
-        },
-        "up": {
-          "texture": "#gear"
-        },
-        "down": {
-          "texture": "#gear"
-        }
-      }
-    },
-    {
-      "name": "Left side gear",
-      "from": [
-        2.62,
-        8.301,
-        4.228
-      ],
-      "to": [
-        4.6,
-        9.995,
-        6.228
-      ],
-      "faces": {
-        "north": {
-          "texture": "#gear"
-        },
-        "south": {
-          "texture": "#gear"
-        },
-        "east": {
-          "texture": "#gear"
-        },
-        "west": {
-          "texture": "#gear"
-        },
-        "up": {
-          "texture": "#gear"
-        },
-        "down": {
-          "texture": "#gear"
-        }
-      },
-      "rotation": {
-        "origin": [
-          8,
-          9.14805029709527,
-          5.22836140246614
-        ],
-        "axis": "x",
-        "angle": 22.5
-      }
-    },
-    {
-      "name": "Left side gear",
-      "from": [
-        2.64,
-        9.121,
-        5.032
-      ],
-      "to": [
-        4.6,
-        11.121,
-        6.725
-      ],
-      "faces": {
-        "north": {
-          "texture": "#gear"
-        },
-        "south": {
-          "texture": "#gear"
-        },
-        "east": {
-          "texture": "#gear"
-        },
-        "west": {
-          "texture": "#gear"
-        },
-        "up": {
-          "texture": "#gear"
-        },
-        "down": {
-          "texture": "#gear"
-        }
-      },
-      "rotation": {
-        "origin": [
-          8,
-          10.121320343559642,
-          5.878679656440357
-        ],
-        "axis": "x",
-        "angle": -45.0
-      }
-    },
-    {
-      "name": "Left side gear",
-      "from": [
-        2.6,
-        9.772,
-        6.005
-      ],
-      "to": [
-        4.6,
-        11.772,
-        7.699
-      ],
-      "faces": {
-        "north": {
-          "texture": "#gear"
-        },
-        "south": {
-          "texture": "#gear"
-        },
-        "east": {
-          "texture": "#gear"
-        },
-        "west": {
-          "texture": "#gear"
-        },
-        "up": {
-          "texture": "#gear"
-        },
-        "down": {
-          "texture": "#gear"
-        }
-      },
-      "rotation": {
-        "origin": [
-          8,
-          10.77163859753386,
-          6.851949702904731
-        ],
-        "axis": "x",
-        "angle": -22.5
-      }
-    },
-    {
-      "name": "Left side gear tooth",
-      "from": [
-        2.82,
-        11.9,
-        7.35
-      ],
-      "to": [
-        4.4,
-        12.9,
-        8.65
-      ],
-      "faces": {
-        "north": {
-          "texture": "#gear"
-        },
-        "south": {
-          "texture": "#gear"
-        },
-        "east": {
-          "texture": "#gear"
-        },
-        "west": {
-          "texture": "#gear"
-        },
-        "up": {
-          "texture": "#gear"
-        },
-        "down": {
-          "texture": "#gear"
-        }
-      }
-    },
-    {
-      "name": "Left side gear tooth",
-      "from": [
-        2.84,
-        11.565,
-        9.034
-      ],
-      "to": [
-        4.4,
-        12.565,
-        10.334
-      ],
-      "faces": {
-        "north": {
-          "texture": "#gear"
-        },
-        "south": {
-          "texture": "#gear"
-        },
-        "east": {
-          "texture": "#gear"
-        },
-        "west": {
-          "texture": "#gear"
-        },
-        "up": {
-          "texture": "#gear"
-        },
-        "down": {
-          "texture": "#gear"
-        }
-      },
-      "rotation": {
-        "origin": [
-          8,
-          12.06506994304966,
-          9.683807102406394
-        ],
-        "axis": "x",
-        "angle": 22.5
-      }
-    },
-    {
-      "name": "Left side gear tooth",
-      "from": [
-        2.8,
-        10.461,
-        10.611
-      ],
-      "to": [
-        4.4,
-        11.761,
-        11.611
-      ],
-      "faces": {
-        "north": {
-          "texture": "#gear"
-        },
-        "south": {
-          "texture": "#gear"
-        },
-        "east": {
-          "texture": "#gear"
-        },
-        "west": {
-          "texture": "#gear"
-        },
-        "up": {
-          "texture": "#gear"
-        },
-        "down": {
-          "texture": "#gear"
-        }
-      },
-      "rotation": {
-        "origin": [
-          8,
-          11.11126983722081,
-          11.11126983722081
-        ],
-        "axis": "x",
-        "angle": -45.0
-      }
-    },
-    {
-      "name": "Left side gear tooth",
-      "from": [
-        2.82,
-        9.034,
-        11.565
-      ],
-      "to": [
-        4.4,
-        10.334,
-        12.565
-      ],
-      "faces": {
-        "north": {
-          "texture": "#gear"
-        },
-        "south": {
-          "texture": "#gear"
-        },
-        "east": {
-          "texture": "#gear"
-        },
-        "west": {
-          "texture": "#gear"
-        },
-        "up": {
-          "texture": "#gear"
-        },
-        "down": {
-          "texture": "#gear"
-        }
-      },
-      "rotation": {
-        "origin": [
-          8,
-          9.683807102406396,
-          12.06506994304966
-        ],
-        "axis": "x",
-        "angle": -22.5
-      }
-    },
-    {
-      "name": "Left side gear tooth",
-      "from": [
-        2.84,
-        7.35,
-        11.9
-      ],
-      "to": [
-        4.4,
-        8.65,
-        12.9
-      ],
-      "faces": {
-        "north": {
-          "texture": "#gear"
-        },
-        "south": {
-          "texture": "#gear"
-        },
-        "east": {
-          "texture": "#gear"
-        },
-        "west": {
-          "texture": "#gear"
-        },
-        "up": {
-          "texture": "#gear"
-        },
-        "down": {
-          "texture": "#gear"
-        }
-      }
-    },
-    {
-      "name": "Left side gear tooth",
-      "from": [
-        2.8,
-        5.666,
-        11.565
-      ],
-      "to": [
-        4.4,
-        6.966,
-        12.565
-      ],
-      "faces": {
-        "north": {
-          "texture": "#gear"
-        },
-        "south": {
-          "texture": "#gear"
-        },
-        "east": {
-          "texture": "#gear"
-        },
-        "west": {
-          "texture": "#gear"
-        },
-        "up": {
-          "texture": "#gear"
-        },
-        "down": {
-          "texture": "#gear"
-        }
-      },
-      "rotation": {
-        "origin": [
-          8,
-          6.316192897593605,
-          12.06506994304966
-        ],
-        "axis": "x",
-        "angle": 22.5
-      }
-    },
-    {
-      "name": "Left side gear tooth",
-      "from": [
-        2.82,
-        4.389,
-        10.461
-      ],
-      "to": [
-        4.4,
-        5.389,
-        11.761
-      ],
-      "faces": {
-        "north": {
-          "texture": "#gear"
-        },
-        "south": {
-          "texture": "#gear"
-        },
-        "east": {
-          "texture": "#gear"
-        },
-        "west": {
-          "texture": "#gear"
-        },
-        "up": {
-          "texture": "#gear"
-        },
-        "down": {
-          "texture": "#gear"
-        }
-      },
-      "rotation": {
-        "origin": [
-          8,
-          4.888730162779191,
-          11.11126983722081
-        ],
-        "axis": "x",
-        "angle": -45.0
-      }
-    },
-    {
-      "name": "Left side gear tooth",
-      "from": [
-        2.84,
-        3.435,
-        9.034
-      ],
-      "to": [
-        4.4,
-        4.435,
-        10.334
-      ],
-      "faces": {
-        "north": {
-          "texture": "#gear"
-        },
-        "south": {
-          "texture": "#gear"
-        },
-        "east": {
-          "texture": "#gear"
-        },
-        "west": {
-          "texture": "#gear"
-        },
-        "up": {
-          "texture": "#gear"
-        },
-        "down": {
-          "texture": "#gear"
-        }
-      },
-      "rotation": {
-        "origin": [
-          8,
-          3.9349300569503383,
-          9.683807102406396
-        ],
-        "axis": "x",
-        "angle": -22.5
-      }
-    },
-    {
-      "name": "Left side gear tooth",
-      "from": [
-        2.8,
-        3.1,
-        7.35
-      ],
-      "to": [
-        4.4,
-        4.1,
-        8.65
-      ],
-      "faces": {
-        "north": {
-          "texture": "#gear"
-        },
-        "south": {
-          "texture": "#gear"
-        },
-        "east": {
-          "texture": "#gear"
-        },
-        "west": {
-          "texture": "#gear"
-        },
-        "up": {
-          "texture": "#gear"
-        },
-        "down": {
-          "texture": "#gear"
-        }
-      }
-    },
-    {
-      "name": "Left side gear tooth",
-      "from": [
-        2.82,
-        3.435,
-        5.666
-      ],
-      "to": [
-        4.4,
-        4.435,
-        6.966
-      ],
-      "faces": {
-        "north": {
-          "texture": "#gear"
-        },
-        "south": {
-          "texture": "#gear"
-        },
-        "east": {
-          "texture": "#gear"
-        },
-        "west": {
-          "texture": "#gear"
-        },
-        "up": {
-          "texture": "#gear"
-        },
-        "down": {
-          "texture": "#gear"
-        }
-      },
-      "rotation": {
-        "origin": [
-          8,
-          3.9349300569503374,
-          6.316192897593606
-        ],
-        "axis": "x",
-        "angle": 22.5
-      }
-    },
-    {
-      "name": "Left side gear tooth",
-      "from": [
-        2.84,
-        4.239,
-        4.389
-      ],
-      "to": [
-        4.4,
-        5.539,
-        5.389
-      ],
-      "faces": {
-        "north": {
-          "texture": "#gear"
-        },
-        "south": {
-          "texture": "#gear"
-        },
-        "east": {
-          "texture": "#gear"
-        },
-        "west": {
-          "texture": "#gear"
-        },
-        "up": {
-          "texture": "#gear"
-        },
-        "down": {
-          "texture": "#gear"
-        }
-      },
-      "rotation": {
-        "origin": [
-          8,
-          4.88873016277919,
-          4.888730162779191
-        ],
-        "axis": "x",
-        "angle": -45.0
-      }
-    },
-    {
-      "name": "Left side gear tooth",
-      "from": [
-        2.8,
-        5.666,
-        3.435
-      ],
-      "to": [
-        4.4,
-        6.966,
-        4.435
-      ],
-      "faces": {
-        "north": {
-          "texture": "#gear"
-        },
-        "south": {
-          "texture": "#gear"
-        },
-        "east": {
-          "texture": "#gear"
-        },
-        "west": {
-          "texture": "#gear"
-        },
-        "up": {
-          "texture": "#gear"
-        },
-        "down": {
-          "texture": "#gear"
-        }
-      },
-      "rotation": {
-        "origin": [
-          8,
-          6.316192897593606,
-          3.9349300569503374
-        ],
-        "axis": "x",
-        "angle": -22.5
-      }
-    },
-    {
-      "name": "Left side gear tooth",
-      "from": [
-        2.82,
-        7.35,
-        3.1
-      ],
-      "to": [
-        4.4,
-        8.65,
-        4.1
-      ],
-      "faces": {
-        "north": {
-          "texture": "#gear"
-        },
-        "south": {
-          "texture": "#gear"
-        },
-        "east": {
-          "texture": "#gear"
-        },
-        "west": {
-          "texture": "#gear"
-        },
-        "up": {
-          "texture": "#gear"
-        },
-        "down": {
-          "texture": "#gear"
-        }
-      }
-    },
-    {
-      "name": "Left side gear tooth",
-      "from": [
-        2.84,
-        9.034,
-        3.435
-      ],
-      "to": [
-        4.4,
-        10.334,
-        4.435
-      ],
-      "faces": {
-        "north": {
-          "texture": "#gear"
-        },
-        "south": {
-          "texture": "#gear"
-        },
-        "east": {
-          "texture": "#gear"
-        },
-        "west": {
-          "texture": "#gear"
-        },
-        "up": {
-          "texture": "#gear"
-        },
-        "down": {
-          "texture": "#gear"
-        }
-      },
-      "rotation": {
-        "origin": [
-          8,
-          9.683807102406396,
-          3.9349300569503383
-        ],
-        "axis": "x",
-        "angle": 22.5
-      }
-    },
-    {
-      "name": "Left side gear tooth",
-      "from": [
-        2.8,
-        10.611,
-        4.239
-      ],
-      "to": [
-        4.4,
-        11.611,
-        5.539
-      ],
-      "faces": {
-        "north": {
-          "texture": "#gear"
-        },
-        "south": {
-          "texture": "#gear"
-        },
-        "east": {
-          "texture": "#gear"
-        },
-        "west": {
-          "texture": "#gear"
-        },
-        "up": {
-          "texture": "#gear"
-        },
-        "down": {
-          "texture": "#gear"
-        }
-      },
-      "rotation": {
-        "origin": [
-          8,
-          11.111269837220808,
-          4.88873016277919
-        ],
-        "axis": "x",
-        "angle": -45.0
-      }
-    },
-    {
-      "name": "Left side gear tooth",
-      "from": [
-        2.82,
-        11.565,
-        5.666
-      ],
-      "to": [
-        4.4,
-        12.565,
-        6.966
-      ],
-      "faces": {
-        "north": {
-          "texture": "#gear"
-        },
-        "south": {
-          "texture": "#gear"
-        },
-        "east": {
-          "texture": "#gear"
-        },
-        "west": {
-          "texture": "#gear"
-        },
-        "up": {
-          "texture": "#gear"
-        },
-        "down": {
-          "texture": "#gear"
-        }
-      },
-      "rotation": {
-        "origin": [
-          8,
-          12.065069943049663,
-          6.316192897593606
-        ],
-        "axis": "x",
-        "angle": -22.5
-      }
-    },
-    {
-      "name": "Left side gear web",
-      "from": [
-        3.14,
-        5.8,
-        6.35
-      ],
-      "to": [
-        4.1,
-        10.2,
-        9.65
-      ],
-      "faces": {
-        "north": {
-          "texture": "#gear"
-        },
-        "south": {
-          "texture": "#gear"
-        },
-        "east": {
-          "texture": "#gear"
-        },
-        "west": {
-          "texture": "#gear"
-        },
-        "up": {
-          "texture": "#gear"
-        },
-        "down": {
-          "texture": "#gear"
-        }
-      }
-    },
-    {
-      "name": "Left side gear web",
-      "from": [
-        3.1,
-        5.8,
-        6.35
-      ],
-      "to": [
-        4.1,
-        10.2,
-        9.65
-      ],
-      "faces": {
-        "north": {
-          "texture": "#gear"
-        },
-        "south": {
-          "texture": "#gear"
-        },
-        "east": {
-          "texture": "#gear"
-        },
-        "west": {
-          "texture": "#gear"
-        },
-        "up": {
-          "texture": "#gear"
-        },
-        "down": {
-          "texture": "#gear"
-        }
-      },
-      "rotation": {
-        "origin": [
-          8,
-          8,
-          8
-        ],
-        "axis": "x",
-        "angle": 22.5
-      }
-    },
-    {
-      "name": "Left side gear web",
-      "from": [
-        3.12,
-        6.35,
-        5.8
-      ],
-      "to": [
-        4.1,
-        9.65,
-        10.2
-      ],
-      "faces": {
-        "north": {
-          "texture": "#gear"
-        },
-        "south": {
-          "texture": "#gear"
-        },
-        "east": {
-          "texture": "#gear"
-        },
-        "west": {
-          "texture": "#gear"
-        },
-        "up": {
-          "texture": "#gear"
-        },
-        "down": {
-          "texture": "#gear"
-        }
-      },
-      "rotation": {
-        "origin": [
-          8,
-          8,
-          8
-        ],
-        "axis": "x",
-        "angle": -45
-      }
-    },
-    {
-      "name": "Left side gear web",
-      "from": [
-        3.14,
-        6.35,
-        5.8
-      ],
-      "to": [
-        4.1,
-        9.65,
-        10.2
-      ],
-      "faces": {
-        "north": {
-          "texture": "#gear"
-        },
-        "south": {
-          "texture": "#gear"
-        },
-        "east": {
-          "texture": "#gear"
-        },
-        "west": {
-          "texture": "#gear"
-        },
-        "up": {
-          "texture": "#gear"
-        },
-        "down": {
-          "texture": "#gear"
-        }
-      },
-      "rotation": {
-        "origin": [
-          8,
-          8,
-          8
-        ],
-        "axis": "x",
-        "angle": -22.5
-      }
-    },
-    {
-      "name": "Left hub",
-      "from": [
-        1.6,
-        5.5,
-        5.5
-      ],
-      "to": [
-        3.0,
-        10.5,
-        10.5
-      ],
-      "faces": {
-        "north": {
-          "texture": "#hub"
-        },
-        "south": {
-          "texture": "#hub"
-        },
-        "east": {
-          "texture": "#hub"
-        },
-        "west": {
-          "texture": "#hub"
-        },
-        "up": {
-          "texture": "#hub"
-        },
-        "down": {
-          "texture": "#hub"
-        }
-      }
-    },
-    {
-      "name": "Right side gear",
-      "from": [
-        11.4,
-        10.0,
-        7.153
-      ],
-      "to": [
-        13.4,
-        12.0,
-        8.847
-      ],
-      "faces": {
-        "north": {
-          "texture": "#gear"
-        },
-        "south": {
-          "texture": "#gear"
-        },
-        "east": {
-          "texture": "#gear"
-        },
-        "west": {
-          "texture": "#gear"
-        },
-        "up": {
-          "texture": "#gear"
-        },
-        "down": {
-          "texture": "#gear"
-        }
-      }
-    },
-    {
-      "name": "Right side gear",
-      "from": [
-        11.42,
-        9.772,
-        8.301
-      ],
-      "to": [
-        13.4,
-        11.772,
-        9.995
-      ],
-      "faces": {
-        "north": {
-          "texture": "#gear"
-        },
-        "south": {
-          "texture": "#gear"
-        },
-        "east": {
-          "texture": "#gear"
-        },
-        "west": {
-          "texture": "#gear"
-        },
-        "up": {
-          "texture": "#gear"
-        },
-        "down": {
-          "texture": "#gear"
-        }
-      },
-      "rotation": {
-        "origin": [
-          8,
-          10.77163859753386,
-          9.148050297095269
-        ],
-        "axis": "x",
-        "angle": 22.5
-      }
-    },
-    {
-      "name": "Right side gear",
-      "from": [
-        11.44,
-        9.275,
-        9.121
-      ],
-      "to": [
-        13.4,
-        10.968,
-        11.121
-      ],
-      "faces": {
-        "north": {
-          "texture": "#gear"
-        },
-        "south": {
-          "texture": "#gear"
-        },
-        "east": {
-          "texture": "#gear"
-        },
-        "west": {
-          "texture": "#gear"
-        },
-        "up": {
-          "texture": "#gear"
-        },
-        "down": {
-          "texture": "#gear"
-        }
-      },
-      "rotation": {
-        "origin": [
-          8,
-          10.121320343559642,
-          10.121320343559642
-        ],
-        "axis": "x",
-        "angle": -45.0
-      }
-    },
-    {
-      "name": "Right side gear",
-      "from": [
-        11.4,
-        8.301,
-        9.772
-      ],
-      "to": [
-        13.4,
-        9.995,
-        11.772
-      ],
-      "faces": {
-        "north": {
-          "texture": "#gear"
-        },
-        "south": {
-          "texture": "#gear"
-        },
-        "east": {
-          "texture": "#gear"
-        },
-        "west": {
-          "texture": "#gear"
-        },
-        "up": {
-          "texture": "#gear"
-        },
-        "down": {
-          "texture": "#gear"
-        }
-      },
-      "rotation": {
-        "origin": [
-          8,
-          9.148050297095269,
-          10.77163859753386
-        ],
-        "axis": "x",
-        "angle": -22.5
-      }
-    },
-    {
-      "name": "Right side gear",
-      "from": [
-        11.42,
-        7.153,
-        10.0
-      ],
-      "to": [
-        13.4,
-        8.847,
-        12.0
-      ],
-      "faces": {
-        "north": {
-          "texture": "#gear"
-        },
-        "south": {
-          "texture": "#gear"
-        },
-        "east": {
-          "texture": "#gear"
-        },
-        "west": {
-          "texture": "#gear"
-        },
-        "up": {
-          "texture": "#gear"
-        },
-        "down": {
-          "texture": "#gear"
-        }
-      }
-    },
-    {
-      "name": "Right side gear",
-      "from": [
-        11.44,
-        6.005,
-        9.772
-      ],
-      "to": [
-        13.4,
-        7.699,
-        11.772
-      ],
-      "faces": {
-        "north": {
-          "texture": "#gear"
-        },
-        "south": {
-          "texture": "#gear"
-        },
-        "east": {
-          "texture": "#gear"
-        },
-        "west": {
-          "texture": "#gear"
-        },
-        "up": {
-          "texture": "#gear"
-        },
-        "down": {
-          "texture": "#gear"
-        }
-      },
-      "rotation": {
-        "origin": [
-          8,
-          6.851949702904731,
-          10.77163859753386
-        ],
-        "axis": "x",
-        "angle": 22.5
-      }
-    },
-    {
-      "name": "Right side gear",
-      "from": [
-        11.4,
-        4.879,
-        9.275
-      ],
-      "to": [
-        13.4,
-        6.879,
-        10.968
-      ],
-      "faces": {
-        "north": {
-          "texture": "#gear"
-        },
-        "south": {
-          "texture": "#gear"
-        },
-        "east": {
-          "texture": "#gear"
-        },
-        "west": {
-          "texture": "#gear"
-        },
-        "up": {
-          "texture": "#gear"
-        },
-        "down": {
-          "texture": "#gear"
-        }
-      },
-      "rotation": {
-        "origin": [
-          8,
-          5.878679656440358,
-          10.121320343559642
-        ],
-        "axis": "x",
-        "angle": -45.0
-      }
-    },
-    {
-      "name": "Right side gear",
-      "from": [
-        11.42,
-        4.228,
-        8.301
-      ],
-      "to": [
-        13.4,
-        6.228,
-        9.995
-      ],
-      "faces": {
-        "north": {
-          "texture": "#gear"
-        },
-        "south": {
-          "texture": "#gear"
-        },
-        "east": {
-          "texture": "#gear"
-        },
-        "west": {
-          "texture": "#gear"
-        },
-        "up": {
-          "texture": "#gear"
-        },
-        "down": {
-          "texture": "#gear"
-        }
-      },
-      "rotation": {
-        "origin": [
-          8,
-          5.22836140246614,
-          9.14805029709527
-        ],
-        "axis": "x",
-        "angle": -22.5
-      }
-    },
-    {
-      "name": "Right side gear",
-      "from": [
-        11.44,
-        4.0,
-        7.153
-      ],
-      "to": [
-        13.4,
-        6.0,
-        8.847
-      ],
-      "faces": {
-        "north": {
-          "texture": "#gear"
-        },
-        "south": {
-          "texture": "#gear"
-        },
-        "east": {
-          "texture": "#gear"
-        },
-        "west": {
-          "texture": "#gear"
-        },
-        "up": {
-          "texture": "#gear"
-        },
-        "down": {
-          "texture": "#gear"
-        }
-      }
-    },
-    {
-      "name": "Right side gear",
-      "from": [
-        11.4,
-        4.228,
-        6.005
-      ],
-      "to": [
-        13.4,
-        6.228,
-        7.699
-      ],
-      "faces": {
-        "north": {
-          "texture": "#gear"
-        },
-        "south": {
-          "texture": "#gear"
-        },
-        "east": {
-          "texture": "#gear"
-        },
-        "west": {
-          "texture": "#gear"
-        },
-        "up": {
-          "texture": "#gear"
-        },
-        "down": {
-          "texture": "#gear"
-        }
-      },
-      "rotation": {
-        "origin": [
-          8,
-          5.22836140246614,
-          6.851949702904731
-        ],
-        "axis": "x",
-        "angle": 22.5
-      }
-    },
-    {
-      "name": "Right side gear",
-      "from": [
-        11.42,
-        5.032,
-        4.879
-      ],
-      "to": [
-        13.4,
-        6.725,
-        6.879
-      ],
-      "faces": {
-        "north": {
-          "texture": "#gear"
-        },
-        "south": {
-          "texture": "#gear"
-        },
-        "east": {
-          "texture": "#gear"
-        },
-        "west": {
-          "texture": "#gear"
-        },
-        "up": {
-          "texture": "#gear"
-        },
-        "down": {
-          "texture": "#gear"
-        }
-      },
-      "rotation": {
-        "origin": [
-          8,
-          5.878679656440357,
-          5.878679656440358
-        ],
-        "axis": "x",
-        "angle": -45.0
-      }
-    },
-    {
-      "name": "Right side gear",
-      "from": [
-        11.44,
-        6.005,
-        4.228
-      ],
-      "to": [
-        13.4,
-        7.699,
-        6.228
-      ],
-      "faces": {
-        "north": {
-          "texture": "#gear"
-        },
-        "south": {
-          "texture": "#gear"
-        },
-        "east": {
-          "texture": "#gear"
-        },
-        "west": {
-          "texture": "#gear"
-        },
-        "up": {
-          "texture": "#gear"
-        },
-        "down": {
-          "texture": "#gear"
-        }
-      },
-      "rotation": {
-        "origin": [
-          8,
-          6.851949702904731,
-          5.22836140246614
-        ],
-        "axis": "x",
-        "angle": -22.5
-      }
-    },
-    {
-      "name": "Right side gear",
-      "from": [
-        11.4,
-        7.153,
-        4.0
-      ],
-      "to": [
-        13.4,
-        8.847,
-        6.0
-      ],
-      "faces": {
-        "north": {
-          "texture": "#gear"
-        },
-        "south": {
-          "texture": "#gear"
-        },
-        "east": {
-          "texture": "#gear"
-        },
-        "west": {
-          "texture": "#gear"
-        },
-        "up": {
-          "texture": "#gear"
-        },
-        "down": {
-          "texture": "#gear"
-        }
-      }
-    },
-    {
-      "name": "Right side gear",
-      "from": [
-        11.42,
-        8.301,
-        4.228
-      ],
-      "to": [
-        13.4,
-        9.995,
-        6.228
-      ],
-      "faces": {
-        "north": {
-          "texture": "#gear"
-        },
-        "south": {
-          "texture": "#gear"
-        },
-        "east": {
-          "texture": "#gear"
-        },
-        "west": {
-          "texture": "#gear"
-        },
-        "up": {
-          "texture": "#gear"
-        },
-        "down": {
-          "texture": "#gear"
-        }
-      },
-      "rotation": {
-        "origin": [
-          8,
-          9.14805029709527,
-          5.22836140246614
-        ],
-        "axis": "x",
-        "angle": 22.5
-      }
-    },
-    {
-      "name": "Right side gear",
-      "from": [
-        11.44,
-        9.121,
-        5.032
-      ],
-      "to": [
-        13.4,
-        11.121,
-        6.725
-      ],
-      "faces": {
-        "north": {
-          "texture": "#gear"
-        },
-        "south": {
-          "texture": "#gear"
-        },
-        "east": {
-          "texture": "#gear"
-        },
-        "west": {
-          "texture": "#gear"
-        },
-        "up": {
-          "texture": "#gear"
-        },
-        "down": {
-          "texture": "#gear"
-        }
-      },
-      "rotation": {
-        "origin": [
-          8,
-          10.121320343559642,
-          5.878679656440357
-        ],
-        "axis": "x",
-        "angle": -45.0
-      }
-    },
-    {
-      "name": "Right side gear",
-      "from": [
-        11.4,
-        9.772,
-        6.005
-      ],
-      "to": [
-        13.4,
-        11.772,
-        7.699
-      ],
-      "faces": {
-        "north": {
-          "texture": "#gear"
-        },
-        "south": {
-          "texture": "#gear"
-        },
-        "east": {
-          "texture": "#gear"
-        },
-        "west": {
-          "texture": "#gear"
-        },
-        "up": {
-          "texture": "#gear"
-        },
-        "down": {
-          "texture": "#gear"
-        }
-      },
-      "rotation": {
-        "origin": [
-          8,
-          10.77163859753386,
-          6.851949702904731
-        ],
-        "axis": "x",
-        "angle": -22.5
-      }
-    },
-    {
-      "name": "Right side gear tooth",
-      "from": [
-        11.62,
-        11.9,
-        7.35
-      ],
-      "to": [
-        13.2,
-        12.9,
-        8.65
-      ],
-      "faces": {
-        "north": {
-          "texture": "#gear"
-        },
-        "south": {
-          "texture": "#gear"
-        },
-        "east": {
-          "texture": "#gear"
-        },
-        "west": {
-          "texture": "#gear"
-        },
-        "up": {
-          "texture": "#gear"
-        },
-        "down": {
-          "texture": "#gear"
-        }
-      }
-    },
-    {
-      "name": "Right side gear tooth",
-      "from": [
-        11.64,
-        11.565,
-        9.034
-      ],
-      "to": [
-        13.2,
-        12.565,
-        10.334
-      ],
-      "faces": {
-        "north": {
-          "texture": "#gear"
-        },
-        "south": {
-          "texture": "#gear"
-        },
-        "east": {
-          "texture": "#gear"
-        },
-        "west": {
-          "texture": "#gear"
-        },
-        "up": {
-          "texture": "#gear"
-        },
-        "down": {
-          "texture": "#gear"
-        }
-      },
-      "rotation": {
-        "origin": [
-          8,
-          12.06506994304966,
-          9.683807102406394
-        ],
-        "axis": "x",
-        "angle": 22.5
-      }
-    },
-    {
-      "name": "Right side gear tooth",
-      "from": [
-        11.6,
-        10.461,
-        10.611
-      ],
-      "to": [
-        13.2,
-        11.761,
-        11.611
-      ],
-      "faces": {
-        "north": {
-          "texture": "#gear"
-        },
-        "south": {
-          "texture": "#gear"
-        },
-        "east": {
-          "texture": "#gear"
-        },
-        "west": {
-          "texture": "#gear"
-        },
-        "up": {
-          "texture": "#gear"
-        },
-        "down": {
-          "texture": "#gear"
-        }
-      },
-      "rotation": {
-        "origin": [
-          8,
-          11.11126983722081,
-          11.11126983722081
-        ],
-        "axis": "x",
-        "angle": -45.0
-      }
-    },
-    {
-      "name": "Right side gear tooth",
-      "from": [
-        11.62,
-        9.034,
-        11.565
-      ],
-      "to": [
-        13.2,
-        10.334,
-        12.565
-      ],
-      "faces": {
-        "north": {
-          "texture": "#gear"
-        },
-        "south": {
-          "texture": "#gear"
-        },
-        "east": {
-          "texture": "#gear"
-        },
-        "west": {
-          "texture": "#gear"
-        },
-        "up": {
-          "texture": "#gear"
-        },
-        "down": {
-          "texture": "#gear"
-        }
-      },
-      "rotation": {
-        "origin": [
-          8,
-          9.683807102406396,
-          12.06506994304966
-        ],
-        "axis": "x",
-        "angle": -22.5
-      }
-    },
-    {
-      "name": "Right side gear tooth",
-      "from": [
-        11.64,
-        7.35,
-        11.9
-      ],
-      "to": [
-        13.2,
-        8.65,
-        12.9
-      ],
-      "faces": {
-        "north": {
-          "texture": "#gear"
-        },
-        "south": {
-          "texture": "#gear"
-        },
-        "east": {
-          "texture": "#gear"
-        },
-        "west": {
-          "texture": "#gear"
-        },
-        "up": {
-          "texture": "#gear"
-        },
-        "down": {
-          "texture": "#gear"
-        }
-      }
-    },
-    {
-      "name": "Right side gear tooth",
-      "from": [
-        11.6,
-        5.666,
-        11.565
-      ],
-      "to": [
-        13.2,
-        6.966,
-        12.565
-      ],
-      "faces": {
-        "north": {
-          "texture": "#gear"
-        },
-        "south": {
-          "texture": "#gear"
-        },
-        "east": {
-          "texture": "#gear"
-        },
-        "west": {
-          "texture": "#gear"
-        },
-        "up": {
-          "texture": "#gear"
-        },
-        "down": {
-          "texture": "#gear"
-        }
-      },
-      "rotation": {
-        "origin": [
-          8,
-          6.316192897593605,
-          12.06506994304966
-        ],
-        "axis": "x",
-        "angle": 22.5
-      }
-    },
-    {
-      "name": "Right side gear tooth",
-      "from": [
-        11.62,
-        4.389,
-        10.461
-      ],
-      "to": [
-        13.2,
-        5.389,
-        11.761
-      ],
-      "faces": {
-        "north": {
-          "texture": "#gear"
-        },
-        "south": {
-          "texture": "#gear"
-        },
-        "east": {
-          "texture": "#gear"
-        },
-        "west": {
-          "texture": "#gear"
-        },
-        "up": {
-          "texture": "#gear"
-        },
-        "down": {
-          "texture": "#gear"
-        }
-      },
-      "rotation": {
-        "origin": [
-          8,
-          4.888730162779191,
-          11.11126983722081
-        ],
-        "axis": "x",
-        "angle": -45.0
-      }
-    },
-    {
-      "name": "Right side gear tooth",
-      "from": [
-        11.64,
-        3.435,
-        9.034
-      ],
-      "to": [
-        13.2,
-        4.435,
-        10.334
-      ],
-      "faces": {
-        "north": {
-          "texture": "#gear"
-        },
-        "south": {
-          "texture": "#gear"
-        },
-        "east": {
-          "texture": "#gear"
-        },
-        "west": {
-          "texture": "#gear"
-        },
-        "up": {
-          "texture": "#gear"
-        },
-        "down": {
-          "texture": "#gear"
-        }
-      },
-      "rotation": {
-        "origin": [
-          8,
-          3.9349300569503383,
-          9.683807102406396
-        ],
-        "axis": "x",
-        "angle": -22.5
-      }
-    },
-    {
-      "name": "Right side gear tooth",
-      "from": [
-        11.6,
-        3.1,
-        7.35
-      ],
-      "to": [
-        13.2,
-        4.1,
-        8.65
-      ],
-      "faces": {
-        "north": {
-          "texture": "#gear"
-        },
-        "south": {
-          "texture": "#gear"
-        },
-        "east": {
-          "texture": "#gear"
-        },
-        "west": {
-          "texture": "#gear"
-        },
-        "up": {
-          "texture": "#gear"
-        },
-        "down": {
-          "texture": "#gear"
-        }
-      }
-    },
-    {
-      "name": "Right side gear tooth",
-      "from": [
-        11.62,
-        3.435,
-        5.666
-      ],
-      "to": [
-        13.2,
-        4.435,
-        6.966
-      ],
-      "faces": {
-        "north": {
-          "texture": "#gear"
-        },
-        "south": {
-          "texture": "#gear"
-        },
-        "east": {
-          "texture": "#gear"
-        },
-        "west": {
-          "texture": "#gear"
-        },
-        "up": {
-          "texture": "#gear"
-        },
-        "down": {
-          "texture": "#gear"
-        }
-      },
-      "rotation": {
-        "origin": [
-          8,
-          3.9349300569503374,
-          6.316192897593606
-        ],
-        "axis": "x",
-        "angle": 22.5
-      }
-    },
-    {
-      "name": "Right side gear tooth",
-      "from": [
-        11.64,
-        4.239,
-        4.389
-      ],
-      "to": [
-        13.2,
-        5.539,
-        5.389
-      ],
-      "faces": {
-        "north": {
-          "texture": "#gear"
-        },
-        "south": {
-          "texture": "#gear"
-        },
-        "east": {
-          "texture": "#gear"
-        },
-        "west": {
-          "texture": "#gear"
-        },
-        "up": {
-          "texture": "#gear"
-        },
-        "down": {
-          "texture": "#gear"
-        }
-      },
-      "rotation": {
-        "origin": [
-          8,
-          4.88873016277919,
-          4.888730162779191
-        ],
-        "axis": "x",
-        "angle": -45.0
-      }
-    },
-    {
-      "name": "Right side gear tooth",
-      "from": [
-        11.6,
-        5.666,
-        3.435
-      ],
-      "to": [
-        13.2,
-        6.966,
-        4.435
-      ],
-      "faces": {
-        "north": {
-          "texture": "#gear"
-        },
-        "south": {
-          "texture": "#gear"
-        },
-        "east": {
-          "texture": "#gear"
-        },
-        "west": {
-          "texture": "#gear"
-        },
-        "up": {
-          "texture": "#gear"
-        },
-        "down": {
-          "texture": "#gear"
-        }
-      },
-      "rotation": {
-        "origin": [
-          8,
-          6.316192897593606,
-          3.9349300569503374
-        ],
-        "axis": "x",
-        "angle": -22.5
-      }
-    },
-    {
-      "name": "Right side gear tooth",
-      "from": [
-        11.62,
-        7.35,
-        3.1
-      ],
-      "to": [
-        13.2,
-        8.65,
-        4.1
-      ],
-      "faces": {
-        "north": {
-          "texture": "#gear"
-        },
-        "south": {
-          "texture": "#gear"
-        },
-        "east": {
-          "texture": "#gear"
-        },
-        "west": {
-          "texture": "#gear"
-        },
-        "up": {
-          "texture": "#gear"
-        },
-        "down": {
-          "texture": "#gear"
-        }
-      }
-    },
-    {
-      "name": "Right side gear tooth",
-      "from": [
-        11.64,
-        9.034,
-        3.435
-      ],
-      "to": [
-        13.2,
-        10.334,
-        4.435
-      ],
-      "faces": {
-        "north": {
-          "texture": "#gear"
-        },
-        "south": {
-          "texture": "#gear"
-        },
-        "east": {
-          "texture": "#gear"
-        },
-        "west": {
-          "texture": "#gear"
-        },
-        "up": {
-          "texture": "#gear"
-        },
-        "down": {
-          "texture": "#gear"
-        }
-      },
-      "rotation": {
-        "origin": [
-          8,
-          9.683807102406396,
-          3.9349300569503383
-        ],
-        "axis": "x",
-        "angle": 22.5
-      }
-    },
-    {
-      "name": "Right side gear tooth",
-      "from": [
-        11.6,
-        10.611,
-        4.239
-      ],
-      "to": [
-        13.2,
-        11.611,
-        5.539
-      ],
-      "faces": {
-        "north": {
-          "texture": "#gear"
-        },
-        "south": {
-          "texture": "#gear"
-        },
-        "east": {
-          "texture": "#gear"
-        },
-        "west": {
-          "texture": "#gear"
-        },
-        "up": {
-          "texture": "#gear"
-        },
-        "down": {
-          "texture": "#gear"
-        }
-      },
-      "rotation": {
-        "origin": [
-          8,
-          11.111269837220808,
-          4.88873016277919
-        ],
-        "axis": "x",
-        "angle": -45.0
-      }
-    },
-    {
-      "name": "Right side gear tooth",
-      "from": [
-        11.62,
-        11.565,
-        5.666
-      ],
-      "to": [
-        13.2,
-        12.565,
-        6.966
-      ],
-      "faces": {
-        "north": {
-          "texture": "#gear"
-        },
-        "south": {
-          "texture": "#gear"
-        },
-        "east": {
-          "texture": "#gear"
-        },
-        "west": {
-          "texture": "#gear"
-        },
-        "up": {
-          "texture": "#gear"
-        },
-        "down": {
-          "texture": "#gear"
-        }
-      },
-      "rotation": {
-        "origin": [
-          8,
-          12.065069943049663,
-          6.316192897593606
-        ],
-        "axis": "x",
-        "angle": -22.5
-      }
-    },
-    {
-      "name": "Right side gear web",
-      "from": [
-        11.94,
-        5.8,
-        6.35
-      ],
-      "to": [
-        12.9,
-        10.2,
-        9.65
-      ],
-      "faces": {
-        "north": {
-          "texture": "#gear"
-        },
-        "south": {
-          "texture": "#gear"
-        },
-        "east": {
-          "texture": "#gear"
-        },
-        "west": {
-          "texture": "#gear"
-        },
-        "up": {
-          "texture": "#gear"
-        },
-        "down": {
-          "texture": "#gear"
-        }
-      }
-    },
-    {
-      "name": "Right side gear web",
-      "from": [
-        11.9,
-        5.8,
-        6.35
-      ],
-      "to": [
-        12.9,
-        10.2,
-        9.65
-      ],
-      "faces": {
-        "north": {
-          "texture": "#gear"
-        },
-        "south": {
-          "texture": "#gear"
-        },
-        "east": {
-          "texture": "#gear"
-        },
-        "west": {
-          "texture": "#gear"
-        },
-        "up": {
-          "texture": "#gear"
-        },
-        "down": {
-          "texture": "#gear"
-        }
-      },
-      "rotation": {
-        "origin": [
-          8,
-          8,
-          8
-        ],
-        "axis": "x",
-        "angle": 22.5
-      }
-    },
-    {
-      "name": "Right side gear web",
-      "from": [
-        11.92,
-        6.35,
-        5.8
-      ],
-      "to": [
-        12.9,
-        9.65,
-        10.2
-      ],
-      "faces": {
-        "north": {
-          "texture": "#gear"
-        },
-        "south": {
-          "texture": "#gear"
-        },
-        "east": {
-          "texture": "#gear"
-        },
-        "west": {
-          "texture": "#gear"
-        },
-        "up": {
-          "texture": "#gear"
-        },
-        "down": {
-          "texture": "#gear"
-        }
-      },
-      "rotation": {
-        "origin": [
-          8,
-          8,
-          8
-        ],
-        "axis": "x",
-        "angle": -45
-      }
-    },
-    {
-      "name": "Right side gear web",
-      "from": [
-        11.94,
-        6.35,
-        5.8
-      ],
-      "to": [
-        12.9,
-        9.65,
-        10.2
-      ],
-      "faces": {
-        "north": {
-          "texture": "#gear"
-        },
-        "south": {
-          "texture": "#gear"
-        },
-        "east": {
-          "texture": "#gear"
-        },
-        "west": {
-          "texture": "#gear"
-        },
-        "up": {
-          "texture": "#gear"
-        },
-        "down": {
-          "texture": "#gear"
-        }
-      },
-      "rotation": {
-        "origin": [
-          8,
-          8,
-          8
-        ],
-        "axis": "x",
-        "angle": -22.5
-      }
-    },
-    {
-      "name": "Right hub",
-      "from": [
-        13.0,
-        5.5,
-        5.5
-      ],
-      "to": [
-        14.4,
-        10.5,
-        10.5
-      ],
-      "faces": {
-        "north": {
-          "texture": "#hub"
-        },
-        "south": {
-          "texture": "#hub"
-        },
-        "east": {
-          "texture": "#hub"
-        },
-        "west": {
-          "texture": "#hub"
-        },
-        "up": {
-          "texture": "#hub"
-        },
-        "down": {
-          "texture": "#hub"
-        }
-      }
-    },
-    {
-      "name": "Input housing",
-      "from": [
-        5.4,
-        5.4,
-        12.2
-      ],
-      "to": [
-        10.6,
-        10.6,
+        3,
+        2.2,
         14.2
       ],
+      "to": [
+        13,
+        13.8,
+        15
+      ],
       "faces": {
         "north": {
-          "texture": "#hub"
+          "texture": "#casing"
         },
         "south": {
-          "texture": "#hub"
+          "texture": "#casing"
         },
         "east": {
-          "texture": "#hub"
+          "texture": "#casing"
         },
         "west": {
-          "texture": "#hub"
+          "texture": "#casing"
         },
         "up": {
-          "texture": "#hub"
+          "texture": "#casing"
         },
         "down": {
-          "texture": "#hub"
+          "texture": "#casing"
         }
       }
     },
     {
-      "name": "Input pinion",
+      "name": "Input boss",
       "from": [
-        6.0,
-        6.0,
-        10.6
+        5.5,
+        5.5,
+        15
       ],
       "to": [
-        10.0,
-        10.0,
-        12.2
+        10.5,
+        10.5,
+        15.6
       ],
       "faces": {
         "north": {
-          "texture": "#gear"
+          "texture": "#flange"
         },
         "south": {
-          "texture": "#gear"
+          "texture": "#flange"
         },
         "east": {
-          "texture": "#gear"
+          "texture": "#flange"
         },
         "west": {
-          "texture": "#gear"
+          "texture": "#flange"
         },
         "up": {
-          "texture": "#gear"
+          "texture": "#flange"
         },
         "down": {
-          "texture": "#gear"
+          "texture": "#flange"
         }
       }
     },
     {
-      "name": "Input pinion rim",
+      "name": "Left flange",
       "from": [
-        6.4,
-        6.4,
-        9.8
+        1,
+        3,
+        3
       ],
       "to": [
-        9.6,
-        9.6,
-        10.6
+        2,
+        13,
+        13
       ],
       "faces": {
         "north": {
-          "texture": "#gear"
+          "texture": "#flange"
         },
         "south": {
-          "texture": "#gear"
+          "texture": "#flange"
         },
         "east": {
-          "texture": "#gear"
+          "texture": "#flange"
         },
         "west": {
-          "texture": "#gear"
+          "texture": "#flange"
         },
         "up": {
-          "texture": "#gear"
+          "texture": "#flange"
         },
         "down": {
-          "texture": "#gear"
+          "texture": "#flange"
+        }
+      }
+    },
+    {
+      "name": "Left bolt",
+      "from": [
+        0.5,
+        4,
+        4
+      ],
+      "to": [
+        1,
+        5,
+        5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#bolt"
+        },
+        "south": {
+          "texture": "#bolt"
+        },
+        "east": {
+          "texture": "#bolt"
+        },
+        "west": {
+          "texture": "#bolt"
+        },
+        "up": {
+          "texture": "#bolt"
+        },
+        "down": {
+          "texture": "#bolt"
+        }
+      }
+    },
+    {
+      "name": "Left bolt",
+      "from": [
+        0.5,
+        4,
+        11
+      ],
+      "to": [
+        1,
+        5,
+        12
+      ],
+      "faces": {
+        "north": {
+          "texture": "#bolt"
+        },
+        "south": {
+          "texture": "#bolt"
+        },
+        "east": {
+          "texture": "#bolt"
+        },
+        "west": {
+          "texture": "#bolt"
+        },
+        "up": {
+          "texture": "#bolt"
+        },
+        "down": {
+          "texture": "#bolt"
+        }
+      }
+    },
+    {
+      "name": "Left bolt",
+      "from": [
+        0.5,
+        11,
+        4
+      ],
+      "to": [
+        1,
+        12,
+        5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#bolt"
+        },
+        "south": {
+          "texture": "#bolt"
+        },
+        "east": {
+          "texture": "#bolt"
+        },
+        "west": {
+          "texture": "#bolt"
+        },
+        "up": {
+          "texture": "#bolt"
+        },
+        "down": {
+          "texture": "#bolt"
+        }
+      }
+    },
+    {
+      "name": "Left bolt",
+      "from": [
+        0.5,
+        11,
+        11
+      ],
+      "to": [
+        1,
+        12,
+        12
+      ],
+      "faces": {
+        "north": {
+          "texture": "#bolt"
+        },
+        "south": {
+          "texture": "#bolt"
+        },
+        "east": {
+          "texture": "#bolt"
+        },
+        "west": {
+          "texture": "#bolt"
+        },
+        "up": {
+          "texture": "#bolt"
+        },
+        "down": {
+          "texture": "#bolt"
+        }
+      }
+    },
+    {
+      "name": "Right flange",
+      "from": [
+        14,
+        3,
+        3
+      ],
+      "to": [
+        15,
+        13,
+        13
+      ],
+      "faces": {
+        "north": {
+          "texture": "#flange"
+        },
+        "south": {
+          "texture": "#flange"
+        },
+        "east": {
+          "texture": "#flange"
+        },
+        "west": {
+          "texture": "#flange"
+        },
+        "up": {
+          "texture": "#flange"
+        },
+        "down": {
+          "texture": "#flange"
+        }
+      }
+    },
+    {
+      "name": "Right bolt",
+      "from": [
+        15,
+        4,
+        4
+      ],
+      "to": [
+        15.5,
+        5,
+        5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#bolt"
+        },
+        "south": {
+          "texture": "#bolt"
+        },
+        "east": {
+          "texture": "#bolt"
+        },
+        "west": {
+          "texture": "#bolt"
+        },
+        "up": {
+          "texture": "#bolt"
+        },
+        "down": {
+          "texture": "#bolt"
+        }
+      }
+    },
+    {
+      "name": "Right bolt",
+      "from": [
+        15,
+        4,
+        11
+      ],
+      "to": [
+        15.5,
+        5,
+        12
+      ],
+      "faces": {
+        "north": {
+          "texture": "#bolt"
+        },
+        "south": {
+          "texture": "#bolt"
+        },
+        "east": {
+          "texture": "#bolt"
+        },
+        "west": {
+          "texture": "#bolt"
+        },
+        "up": {
+          "texture": "#bolt"
+        },
+        "down": {
+          "texture": "#bolt"
+        }
+      }
+    },
+    {
+      "name": "Right bolt",
+      "from": [
+        15,
+        11,
+        4
+      ],
+      "to": [
+        15.5,
+        12,
+        5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#bolt"
+        },
+        "south": {
+          "texture": "#bolt"
+        },
+        "east": {
+          "texture": "#bolt"
+        },
+        "west": {
+          "texture": "#bolt"
+        },
+        "up": {
+          "texture": "#bolt"
+        },
+        "down": {
+          "texture": "#bolt"
+        }
+      }
+    },
+    {
+      "name": "Right bolt",
+      "from": [
+        15,
+        11,
+        11
+      ],
+      "to": [
+        15.5,
+        12,
+        12
+      ],
+      "faces": {
+        "north": {
+          "texture": "#bolt"
+        },
+        "south": {
+          "texture": "#bolt"
+        },
+        "east": {
+          "texture": "#bolt"
+        },
+        "west": {
+          "texture": "#bolt"
+        },
+        "up": {
+          "texture": "#bolt"
+        },
+        "down": {
+          "texture": "#bolt"
+        }
+      }
+    },
+    {
+      "name": "Rim top W",
+      "from": [
+        4,
+        15,
+        4
+      ],
+      "to": [
+        4.5,
+        15.3,
+        12
+      ],
+      "faces": {
+        "north": {
+          "texture": "#band"
+        },
+        "south": {
+          "texture": "#band"
+        },
+        "east": {
+          "texture": "#band"
+        },
+        "west": {
+          "texture": "#band"
+        },
+        "up": {
+          "texture": "#band"
+        },
+        "down": {
+          "texture": "#band"
+        }
+      }
+    },
+    {
+      "name": "Rim top E",
+      "from": [
+        11.5,
+        15,
+        4
+      ],
+      "to": [
+        12,
+        15.3,
+        12
+      ],
+      "faces": {
+        "north": {
+          "texture": "#band"
+        },
+        "south": {
+          "texture": "#band"
+        },
+        "east": {
+          "texture": "#band"
+        },
+        "west": {
+          "texture": "#band"
+        },
+        "up": {
+          "texture": "#band"
+        },
+        "down": {
+          "texture": "#band"
+        }
+      }
+    },
+    {
+      "name": "Rim top N",
+      "from": [
+        4.5,
+        15,
+        4
+      ],
+      "to": [
+        11.5,
+        15.3,
+        4.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#band"
+        },
+        "south": {
+          "texture": "#band"
+        },
+        "east": {
+          "texture": "#band"
+        },
+        "west": {
+          "texture": "#band"
+        },
+        "up": {
+          "texture": "#band"
+        },
+        "down": {
+          "texture": "#band"
+        }
+      }
+    },
+    {
+      "name": "Rim top S",
+      "from": [
+        4.5,
+        15,
+        11.5
+      ],
+      "to": [
+        11.5,
+        15.3,
+        12
+      ],
+      "faces": {
+        "north": {
+          "texture": "#band"
+        },
+        "south": {
+          "texture": "#band"
+        },
+        "east": {
+          "texture": "#band"
+        },
+        "west": {
+          "texture": "#band"
+        },
+        "up": {
+          "texture": "#band"
+        },
+        "down": {
+          "texture": "#band"
+        }
+      }
+    },
+    {
+      "name": "Rim bottom W",
+      "from": [
+        4,
+        0.7,
+        4
+      ],
+      "to": [
+        4.5,
+        1,
+        12
+      ],
+      "faces": {
+        "north": {
+          "texture": "#band"
+        },
+        "south": {
+          "texture": "#band"
+        },
+        "east": {
+          "texture": "#band"
+        },
+        "west": {
+          "texture": "#band"
+        },
+        "up": {
+          "texture": "#band"
+        },
+        "down": {
+          "texture": "#band"
+        }
+      }
+    },
+    {
+      "name": "Rim bottom E",
+      "from": [
+        11.5,
+        0.7,
+        4
+      ],
+      "to": [
+        12,
+        1,
+        12
+      ],
+      "faces": {
+        "north": {
+          "texture": "#band"
+        },
+        "south": {
+          "texture": "#band"
+        },
+        "east": {
+          "texture": "#band"
+        },
+        "west": {
+          "texture": "#band"
+        },
+        "up": {
+          "texture": "#band"
+        },
+        "down": {
+          "texture": "#band"
+        }
+      }
+    },
+    {
+      "name": "Rim bottom N",
+      "from": [
+        4.5,
+        0.7,
+        4
+      ],
+      "to": [
+        11.5,
+        1,
+        4.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#band"
+        },
+        "south": {
+          "texture": "#band"
+        },
+        "east": {
+          "texture": "#band"
+        },
+        "west": {
+          "texture": "#band"
+        },
+        "up": {
+          "texture": "#band"
+        },
+        "down": {
+          "texture": "#band"
+        }
+      }
+    },
+    {
+      "name": "Rim bottom S",
+      "from": [
+        4.5,
+        0.7,
+        11.5
+      ],
+      "to": [
+        11.5,
+        1,
+        12
+      ],
+      "faces": {
+        "north": {
+          "texture": "#band"
+        },
+        "south": {
+          "texture": "#band"
+        },
+        "east": {
+          "texture": "#band"
+        },
+        "west": {
+          "texture": "#band"
+        },
+        "up": {
+          "texture": "#band"
+        },
+        "down": {
+          "texture": "#band"
         }
       }
     }

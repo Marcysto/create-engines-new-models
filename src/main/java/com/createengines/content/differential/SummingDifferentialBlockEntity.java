@@ -67,6 +67,12 @@ public class SummingDifferentialBlockEntity extends GeneratingKineticBlockEntity
 		return null;
 	}
 
+	/** The speed of the crank at one input face as shown (signed), 0 with none: what the side gear there turns at. */
+	public float sideSpeed(Direction.AxisDirection sign) {
+		CrankshaftBlockEntity crank = crankAt(Direction.get(sign, inputs()));
+		return crank == null ? 0 : crank.getSpeed();
+	}
+
 	@Override
 	public void tick() {
 		super.tick();

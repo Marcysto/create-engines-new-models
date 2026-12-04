@@ -35,5 +35,14 @@ public class SummingDifferentialRenderer extends SafeBlockEntityRenderer<Summing
 		SuperByteBuffer half = CachedBuffers.partialFacing(AllPartialModels.SHAFT_HALF, state, face);
 		KineticBlockEntityRenderer.kineticRotationTransform(half, be, axis, angle, light);
 		half.renderInto(ms, buffer.getBuffer(RenderType.solid()));
+		Direction.Axis inputs = be.inputs();
+		new DifferentialGears(ms, buffer.getBuffer(RenderType.solid()), state, light, inputs, face).draw(
+			turn(time, be.sideSpeed(Direction.AxisDirection.NEGATIVE)),
+			turn(time, be.sideSpeed(Direction.AxisDirection.POSITIVE)), angle);
+	}
+
+	/** Radians a gear at `speed` rpm has turned at render time `time`. */
+	private static float turn(float time, float speed) {
+		return (float) Math.toRadians((time * speed * 3f / 10) % 360);
 	}
 }
