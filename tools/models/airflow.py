@@ -189,13 +189,12 @@ def arm(style):
 
 
 def seam_glow(wide):
-    """The faint glow of a run hotter than the pipe takes (2.8), in the north frame: a hot rim standing clear of the
-    flange's edge, and two hot bands round the wrapped pipe behind it, so the heat reads as glowing metal along the arm and
-    not as one hairline on the flange."""
-    flange, wrap, bands = (2.2, 3.2, ((2.45, 2.85), (3.0, 3.4))) if wide else (3.2, 4.2, ((2.5, 3.0), (3.7, 4.2)))
-    pieces = [box((flange, flange, 0.4), (16 - flange, 16 - flange, 1.6), "glow")]
-    pieces += [box((wrap, wrap, lo), (16 - wrap, 16 - wrap, hi), "glow") for lo, hi in bands]
-    return [dict(piece, neoforge_data={"block_light": 11, "sky_light": 11}) for piece in pieces]
+    """The faint glow of a run hotter than the pipe takes (2.8), in the north frame: a dull ember rim just clear of the
+    flange's edge and one band round the wrapped pipe behind it. Dim on purpose (author: "a faint glow, nothing crazy")."""
+    flange, wrap, band = (2.3, 3.3, (2.5, 3.1)) if wide else (3.3, 4.3, (2.9, 3.6))
+    pieces = [box((flange, flange, 0.5), (16 - flange, 16 - flange, 1.5), "glow"),
+              box((wrap, wrap, band[0]), (16 - wrap, 16 - wrap, band[1]), "glow")]
+    return [dict(piece, neoforge_data={"block_light": 6, "sky_light": 6}) for piece in pieces]
 
 
 def core(style):
@@ -300,6 +299,10 @@ PIPE_STYLES = {
 }
 
 
+# The dull ember a hot exhaust pipe glows with (tools/generate_ember.py)
+EMBER = "create_engines:block/exhaust_ember"
+
+
 def pipes():
     for name, (style, textures) in PIPE_STYLES.items():
         wide = style.startswith("wide_")
@@ -339,7 +342,7 @@ def pipes():
                 arms[direction] = [skinned(e, along) for e in arms[direction]]
             write(name + "/arm_" + direction, textures, arms[direction])
             if name in ("exhaust_manifold", "hi_flow_exhaust_manifold"):
-                write(name + "/glow_" + direction, {"glow": MAGMA, "particle": MAGMA},
+                write(name + "/glow_" + direction, {"glow": EMBER, "particle": EMBER},
                       [oriented(e, direction) for e in seam_glow(wide)])
         # The item shows a straight length of pipe (a Hi-flow one its straight coupling, not the bulged node)
         if wide:

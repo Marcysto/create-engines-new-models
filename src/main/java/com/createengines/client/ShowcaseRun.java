@@ -139,7 +139,7 @@ public final class ShowcaseRun {
 			ShowcaseRunPonder.schedule();
 			return;
 		}
-		if (ShowcaseRunAirflow.SET) {
+		if (ShowcaseRunAirflow.SET || ShowcaseRunHotPipes.SET) {
 			ShowcaseRunAirflow.schedule();
 			return;
 		}

@@ -378,7 +378,7 @@ that changes how an existing engine behaves says so in its changelog. More on
 - Change (looks only, approved by the author 2026-12-04), **an exhaust run hotter than its pipes take glows faintly along
   its flanges and wrapping**: when the exhaust heat on a run passes 4 heat units a second for each head it serves (a naturally
   aspirated cylinder at speed makes about 3, so mostly boosted, nitrous or hot-fuel engines), its Exhaust Manifolds glow
-  dimly, a hot rim on each flange and two hot bands on the wrapped pipe behind it, until it cools below 85% of that. A Hi-flow Exhaust Manifold takes half as much again. Nothing an
+  dimly red, an ember rim on each flange and one band on the wrapped pipe behind it, until it cools below 85% of that. A Hi-flow Exhaust Manifold takes half as much again. Nothing an
   engine makes or does changes. The Exhaust Manifold block gains a `hot` blockstate property; an old world reads it as
   not glowing.
 - Fix, **a crash in the sound engine** (`ConcurrentModificationException` in `SoundEngine.tickNonPaused`): the shared voice

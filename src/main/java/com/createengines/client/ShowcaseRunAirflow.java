@@ -34,6 +34,10 @@ final class ShowcaseRunAirflow {
 	}
 
 	static void schedule() {
+		if (ShowcaseRunHotPipes.SET) {
+			ShowcaseRunHotPipes.schedule();
+			return;
+		}
 		STEPS.add(new ShowcaseRun.Step(40, () -> {
 			Minecraft.getInstance().options.hideGui = true;
 			server(server -> {
