@@ -21,9 +21,9 @@ import net.minecraft.util.Mth;
 public class DraughtParticle extends StreakParticle {
 
 	/** Half its width, in blocks, once grown. */
-	private static final float WIDTH = 0.026f;
+	private static final float WIDTH = 0.014f;
 	/** How solid it is, kept above the least a shader pack still draws. */
-	private static final float SOLID = 0.5f;
+	private static final float SOLID = 0.32f;
 	/** Shares of its way over which it grows from a line, and over which it narrows into the mouth. */
 	private static final float GROWING = 0.35f;
 	private static final float NARROWING = 0.85f;
@@ -47,7 +47,7 @@ public class DraughtParticle extends StreakParticle {
 		gravity = 0;
 		quadSize = WIDTH * (0.8f + random.nextFloat() * 0.4f);
 		// Pale, a little cool, never quite the same grey twice
-		float shade = 0.74f + random.nextFloat() * 0.1f;
+		float shade = 0.68f + random.nextFloat() * 0.1f;
 		rCol = shade;
 		gCol = shade + 0.03f;
 		bCol = shade + 0.07f;
@@ -55,8 +55,8 @@ public class DraughtParticle extends StreakParticle {
 	}
 
 	/** Half its length at the least, as a share of a block, and the most; in between, three ticks of its travel. */
-	private static final double SHORTEST = 0.08;
-	private static final double LONGEST = 0.3;
+	private static final double SHORTEST = 0.05;
+	private static final double LONGEST = 0.16;
 
 	/**
 	 * A line of the flow rather than a picture of one tick: even creeping in it is a short dash along the way it goes, and
@@ -64,7 +64,7 @@ public class DraughtParticle extends StreakParticle {
 	 */
 	@Override
 	protected double halfLength(double width, double speed) {
-		return Math.max(Math.max(width, SHORTEST), Math.min(LONGEST, speed * 3));
+		return Math.max(Math.max(width, SHORTEST), Math.min(LONGEST, speed * 2));
 	}
 
 	@Override
