@@ -1299,8 +1299,8 @@ list of IDs are in each release's record (`docs/releases/`) and changelog (`docs
   the builder and four figures (`engine.sim.PlateFigures`: peak torque and peak power, each with its speed) taken from the
   finished dyno curve. It does not keep the curve, so 1.4's blueprint reads the curve from the engine or a Dynamometer.
   Since 2.8 it also keeps an optional enamel (`PlateFinish`): a dye for the face, one for the rim (a sneaking dye, let through
-  to the block by a `RightClickBlock` listener) and glowing text, written to the save only when set. The renderer lays tinted
-  steel over the painted face and rim, so the model and outline are unchanged. The lettering (`PlateLettering`) is the
+  to the block by a `RightClickBlock` listener, or a click on the rim, bolts or edge) and glowing text, written to the save only when set. The renderer lays the dye over
+  the seamless `maker_plate_enamel` tile on the painted face and rim, so the model and outline are unchanged. The lettering (`PlateLettering`) is the
   name, "Built by" the builder, then a figures line that takes turns between power and torque, then the class badge, each
   left out when empty and the block centred on the face; the face and rim are seamless tiles (`maker_plate`,
   `maker_plate_rim`) so a joined plate shows no seams. The class badge

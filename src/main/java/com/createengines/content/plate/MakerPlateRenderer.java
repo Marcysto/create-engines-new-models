@@ -44,8 +44,8 @@ public class MakerPlateRenderer extends SafeBlockEntityRenderer<MakerPlateBlockE
 	private static final float FACE = 1.5f / 16 + 0.002f;
 	private static final float SCALE = 0.0085f;
 
-	/** The enamel's surface: plain steel, which the dye tints, as on dyed Engine Casing. */
-	private static final ResourceLocation ENAMEL = ResourceLocation.fromNamespaceAndPath(CreateEngines.MOD_ID, "block/steel");
+	/** The enamel's surface: a seamless pale tile with no frame, which the dye tints, so joined dyed plates read as one sheet. */
+	private static final ResourceLocation ENAMEL = ResourceLocation.fromNamespaceAndPath(CreateEngines.MOD_ID, "block/maker_plate_enamel");
 	/** Ticks each of the power and torque lines is shown before the other takes its turn. */
 	static final int LINE_TICKS = 60;
 
@@ -152,7 +152,7 @@ public class MakerPlateRenderer extends SafeBlockEntityRenderer<MakerPlateBlockE
 			quad(out, pose, sprite, PlateOutline.face(mask), face.tint(), light);
 		if (rim != CasingPaint.NONE)
 			for (float[] area : PlateOutline.rims(mask))
-				quad(out, pose, sprite, area, rim.tint(), light);
+				quad(out, pose, sprite, area, PlateFinish.rimShade(rim.tint()), light);
 		ms.popPose();
 	}
 

@@ -181,6 +181,17 @@ public class MakerPlateBlockEntity extends BlockEntity implements IHaveGoggleInf
 		changed();
 	}
 
+	/** A bare plate joined to a finished one takes that one's enamel and glow, as a plate added to a dyed sheet should. */
+	public void adoptFinish() {
+		if (face != CasingPaint.NONE || rim != CasingPaint.NONE || glow)
+			return;
+		for (MakerPlateBlockEntity other : sheetPlates())
+			if (other != this && (other.face != CasingPaint.NONE || other.rim != CasingPaint.NONE || other.glow)) {
+				finish(other.face, other.rim, other.glow);
+				return;
+			}
+	}
+
 	public void setNameAndBuilder(String name, String builder) {
 		this.name = PlateFigures.cleanName(name, NAME_LIMIT);
 		this.builder = PlateFigures.cleanName(builder, NAME_LIMIT);

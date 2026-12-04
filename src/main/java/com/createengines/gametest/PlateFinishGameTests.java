@@ -137,8 +137,8 @@ public class PlateFinishGameTests {
 		for (CasingPaint paint : CasingPaint.values()) {
 			if (paint == CasingPaint.NONE)
 				continue;
-			double gap = Math.abs(brightness(PlateFinish.textColour(paint)) - brightness(paint.tint()));
-			helper.assertTrue(gap > 60, paint + " leaves the text too close to it: " + gap);
+			double ratio = PlateFinish.contrast(PlateFinish.textColour(paint), PlateFinish.shown(paint.tint()));
+			helper.assertTrue(ratio >= 4.5, paint + " leaves the text too close to it: contrast " + ratio);
 		}
 		helper.succeed();
 	}

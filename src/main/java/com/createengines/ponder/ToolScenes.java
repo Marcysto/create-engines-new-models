@@ -531,7 +531,7 @@ public final class ToolScenes {
 		scene.overlay()
 			.showText(130)
 			.attachKeyFrame()
-			.text("A dye colours its face, or its rim when sneaking, and a bucket of water washes it back to brass. A glow ink sac makes the text glow; an ink sac puts it out.")
+			.text("A dye colours its face, or its rim when sneaking or when you click the rim itself, and a bucket of water washes it back to brass. A glow ink sac makes the text glow; an ink sac puts it out.")
 			.pointAt(util.vector()
 				.blockSurface(platePos, Direction.SOUTH))
 			.placeNearTarget();

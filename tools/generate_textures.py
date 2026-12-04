@@ -68,6 +68,7 @@ def ramp(*codes):
 BRASS = ramp("592424", "724731", "9e6947", "af794f", "bf8e55", "c79758", "cea05a", "d7aa5e", "e4b763", "eec168", "f7cb6c", "fbdc7d", "ffeb8c")
 COPPER = ramp("3d161e", "5b2924", "793b2b", "904931", "9a5038", "a75a40", "b26247", "c26b4c", "c87456", "d67b5b", "e3826c", "f0a184", "f7bf9f")
 STEEL = ramp("353b39", "404543", "494c4a", "505351", "585b58", "60635f", "686c68", "707570", "797e7b", "828784", "8f9691", "9aa49d", "a8b3ab", "b4c1b8")
+ENAMEL = ramp("c9c9c9", "d0d0d0", "d6d6d6", "dcdcdc", "e2e2e2", "e8e8e8", "eeeeee")
 IRON = ramp("2b2b2e", "353438", "3f3e42", "444444", "494848", "4f4f4f", "595858", "676161", "757171", "8d8b8b", "989797")
 OXIDE = ramp("1b1a1d", "1f1e20", "252426", "29282a", "2f2e31", "353437", "3b3a3d", "43414f", "4f4e5a", "565660")
 RED = ramp("3d161e", "592424", "7a2a2d", "93333a", "a93f4b", "b84e55", "c8625f", "dc8676", "efb79c")
@@ -170,6 +171,12 @@ def maker_plate():
 def maker_plate_rim():
     """The raised rim round a Maker's Plate: darker brass, so the edge of the plate reads against its face."""
     return brushed(BRASS, 4.2, 0.9, 8.7)
+
+
+def maker_plate_enamel():
+    """What a dye tints on a Maker's Plate: a pale neutral brushed tile with no frame, so dyed plates side by side stay one
+    sheet, and the dye shows as itself."""
+    return brushed(ENAMEL, 3.0, 1.4, 9.3)
 
 
 def copper():
@@ -927,7 +934,7 @@ def engine_casing(name="engine_casing", kind="plain"):
 def main():
     for index in range(GLOWS):
         write_png("particle/glow_%d" % index, glow(17 + 11 * index))
-    for name, painter in (("brass", brass), ("maker_plate", maker_plate), ("maker_plate_rim", maker_plate_rim), ("copper", copper), ("copper_panel", copper_panel), ("steel", steel),
+    for name, painter in (("brass", brass), ("maker_plate", maker_plate), ("maker_plate_rim", maker_plate_rim), ("maker_plate_enamel", maker_plate_enamel), ("copper", copper), ("copper_panel", copper_panel), ("steel", steel),
                           ("intake_flange", intake_flange), ("intake_pipe", intake_pipe), ("intake_bell", intake_bell),
                           ("cast_iron", cast_iron), ("black_oxide", black_oxide), ("rivet_plate", rivet_plate),
                           ("enamel_red", enamel_red), ("enamel_blue", enamel_blue), ("flywheel_steel", flywheel_steel), ("flywheel_oxide", flywheel_oxide), ("flywheel_coil", flywheel_coil),

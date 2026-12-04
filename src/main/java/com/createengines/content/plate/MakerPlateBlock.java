@@ -119,6 +119,9 @@ public class MakerPlateBlock extends DirectionalBlock implements IWrenchable, IB
 	@Override
 	protected void tick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
 		WallSheetJoins.settleGroup(level, pos, MakerPlateBlock.class);
+		// A plate added to a dyed one takes its enamel and ink, so a sheet is one colour
+		if (level.getBlockEntity(pos) instanceof MakerPlateBlockEntity plate)
+			plate.adoptFinish();
 	}
 
 	@Override
@@ -137,7 +140,8 @@ public class MakerPlateBlock extends DirectionalBlock implements IWrenchable, IB
 											  InteractionHand hand, BlockHitResult hit) {
 		if (!(level.getBlockEntity(pos) instanceof MakerPlateBlockEntity plate))
 			return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
-		ItemInteractionResult result = PlateFinish.apply(stack, plate, level, pos, player);
+		ItemInteractionResult result = PlateFinish.apply(stack, plate, level, pos, player,
+			PlateFinish.onRim(hit, pos, state.getValue(FACING)));
 		// A joined plate is one plate: its enamel and glow go on every part of it
 		if (!level.isClientSide && result.consumesAction())
 			for (MakerPlateBlockEntity other : plate.sheetPlates())

@@ -101,8 +101,10 @@ public class PlateJoinGameTests {
 			BlockPos abs = helper.absolutePos(a);
 			BlockState state = helper.getLevel()
 				.getBlockState(abs);
+			// On the flat face: the plate faces north, so its back is the block's south side and its face 1.2 pixels in
 			state.useItemOn(dye, helper.getLevel(), player, InteractionHand.MAIN_HAND,
-				new BlockHitResult(Vec3.atCenterOf(abs), Direction.NORTH, abs, false));
+				new BlockHitResult(new Vec3(abs.getX() + 0.5, abs.getY() + 0.5, abs.getZ() + 1 - 1.2 / 16), Direction.NORTH, abs,
+					false));
 			helper.assertTrue(be(helper, a).facePaint() == CasingPaint.LIME && be(helper, b).facePaint() == CasingPaint.LIME,
 				"both parts lime: " + be(helper, a).facePaint() + ", " + be(helper, b).facePaint());
 			helper.assertTrue(dye.isEmpty(), "one dye for the whole plate");
@@ -134,5 +136,37 @@ public class PlateJoinGameTests {
 		double e = 1e-4;
 		return Math.abs(a.minX - b.minX) < e && Math.abs(a.minY - b.minY) < e && Math.abs(a.minZ - b.minZ) < e
 			&& Math.abs(a.maxX - b.maxX) < e && Math.abs(a.maxY - b.maxY) < e && Math.abs(a.maxZ - b.maxZ) < e;
+	}
+
+	/** A plate put up against a dyed one takes its enamel, so extending a dyed plate keeps one colour. */
+	@GameTest(template = "empty")
+	public static void aPlateAddedToADyedOneTakesItsEnamel(GameTestHelper helper) {
+		BlockPos a = plate(helper, 2, 1);
+		be(helper, a).finish(CasingPaint.CYAN, CasingPaint.BLACK, true);
+		BlockPos b = plate(helper, 3, 1);
+		helper.runAfterDelay(5, () -> {
+			MakerPlateBlockEntity added = be(helper, b);
+			helper.assertTrue(added.facePaint() == CasingPaint.CYAN && added.rimPaint() == CasingPaint.BLACK && added.glows(),
+				"the new part has the enamel: " + added.facePaint() + ", " + added.rimPaint());
+			helper.succeed();
+		});
+	}
+
+	/** A dye clicked on the rim goes on the rim, not the face. */
+	@GameTest(template = "empty")
+	public static void aDyeClickedOnTheRimColoursTheRim(GameTestHelper helper) {
+		BlockPos a = plate(helper, 2, 1);
+		helper.runAfterDelay(3, () -> {
+			Player player = helper.makeMockPlayer(GameType.SURVIVAL);
+			BlockPos abs = helper.absolutePos(a);
+			BlockState state = helper.getLevel()
+				.getBlockState(abs);
+			state.useItemOn(new ItemStack(Items.RED_DYE), helper.getLevel(), player, InteractionHand.MAIN_HAND,
+				new BlockHitResult(new Vec3(abs.getX() + 0.5, abs.getY() + 0.5, abs.getZ() + 1 - 1.4 / 16), Direction.NORTH, abs,
+					false));
+			helper.assertTrue(be(helper, a).rimPaint() == CasingPaint.RED && be(helper, a).facePaint() == CasingPaint.NONE,
+				"rim red, face bare: " + be(helper, a).rimPaint() + ", " + be(helper, a).facePaint());
+			helper.succeed();
+		});
 	}
 }
