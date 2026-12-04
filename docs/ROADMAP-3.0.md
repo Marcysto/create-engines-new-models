@@ -2957,7 +2957,34 @@ does not show the way: it is a split shaft that changes a ratio within one netwo
 - **Stress disabled** in Create's config: the split still has to give sensible speeds with no loads to read.
 
 **Decided (author, 2026-12-03): splitting comes first**, one engine into two loads with the open, limited-slip and locked
-tiers; summing follows. So the "each side its own network" question above is the one to settle first.
+tiers; summing follows. So the "each side its own network" question above is the one to settle first. **Summing comes
+straight after splitting (author, 2026-12-04)**, not later: in a fixed build it is where most of the use is, two unmatched
+engines on one load.
+
+**Decided (author, 2026-12-04): one block, one network.** The author asked for "a gearbox with no straight output, only side
+outputs, that turn the side outputs the same direction at different speeds", and that settles the question above without a
+multiblock. The differential is a split shaft, as the Transmission is (`SplitShaftBlockEntity`): the input on one face, the
+two outputs on the two faces beside it (on one axis), no output straight through, and each output face's ratio moved as the
+loads move. Both sides stay in the input's network, so the engine feels each side's load at that side's speed as it does
+through a gearbox; nothing has to be lent or charged by hand, and Create's own overstress applies as for any gearbox. Each
+side's load is read by following every network member's rotation source back to the face it came through, and is its stress
+per RPM. Consequences:
+
+- **The split law** is `engine/sim/DifferentialSplit` (built 2026-12-04, unit-tested, not yet in a block): open shares twice
+  the input in inverse proportion to the loads (equal torque), limited-slip blends that towards locked by the dial's bias,
+  locked turns both at the input. Shares come in steps of 1/32 (no re-propagation for a load that wavers), a side never
+  goes under one step (a side at no speed would leave the network and its load could not be read), never over twice the
+  input, and never past Create's speed limit (which breaks a block).
+- **A share change re-propagates the network**, as a shift does, so it goes through `FlickerBudget` and the Transmission's
+  remove-then-re-add tick.
+- **Both outputs tied back together** (geared into one line) cannot turn at different speeds; Create would break a block on
+  the clash. Such a differential is held locked. A block added later that closes the loop while the sides differ is broken
+  by Create as any mismatched gear loop is.
+- **Redstone (author asked, 2026-12-04).** Three faces stay free of shafts, and shafts neither carry nor block redstone. A
+  signal on the block locks it. A comparator reads one value per block (vanilla), the speed difference, as decided above.
+  Each side's own speed is read with a Create Speedometer on that output shaft and a comparator on the gauge. Not chosen:
+  the block giving a different signal out of each free face (one face per side), which works but is not discoverable.
+
 
 **Open for the author:** the tiers and recipes, and the dial's range and default. **When built:** unit tests of the split in `engine/sim`, GameTests for summing
 two engines, a side losing its load, locking and save and reload, a pitest pass on the new sim code, a Ponder scene, goggle
