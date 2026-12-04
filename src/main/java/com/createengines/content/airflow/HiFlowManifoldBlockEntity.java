@@ -121,10 +121,6 @@ public class HiFlowManifoldBlockEntity extends ManifoldBlockEntity implements IH
 			};
 			GoggleLines.add(CELang.translate(side)
 				.style(reading.side == BALANCED ? ChatFormatting.GREEN : ChatFormatting.GOLD), tooltip, 1);
-			if (reading.heat >= 0)
-				GoggleLines.add(CELang.translate(reading.heat > 100 ? "goggles.hi_flow.heat.over" : "goggles.hi_flow.heat",
-					reading.heat)
-					.style(reading.heat > 100 ? ChatFormatting.RED : ChatFormatting.GRAY), tooltip, 1);
 		}
 		if (isPlayerSneaking)
 			GoggleLines.add(CELang.translate("goggles.hi_flow.hint")

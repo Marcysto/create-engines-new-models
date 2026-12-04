@@ -520,8 +520,6 @@
   "create_engines.goggles.heat_exchanger.warm": "Warm: too little heat to cook anything yet",
   "create_engines.goggles.hi_flow.exhaust": "Hi-flow Exhaust Manifold",
   "create_engines.goggles.hi_flow.gain": "This run breathes %1$s%% more at high speed",
-  "create_engines.goggles.hi_flow.heat": "Exhaust heat: %1$s%% of what this pipe takes",
-  "create_engines.goggles.hi_flow.heat.over": "Exhaust heat: %1$s%% of what this pipe takes. It glows, and nothing else changes",
   "create_engines.goggles.hi_flow.hint": "A run breathes by its share of Hi-flow pipe. Wide all through carries the most at high speed and loses a little when slow. A wide body behind a standard mouth (the pipes against the opening) is a restrictive inlet: some of the gain. A wide mouth on a standard body is a flared mouth: a smaller gain and no loss when slow. Fit both sides, or the other one holds the engine back",
   "create_engines.goggles.hi_flow.intake": "Hi-flow Intake Manifold",
   "create_engines.goggles.hi_flow.limit.balanced": "Intake and exhaust are even",

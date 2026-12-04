@@ -23,8 +23,6 @@ final class CEAirflowLang {
 		raw("goggles.hi_flow.limit.intake", "The intake side holds these cylinders back");
 		raw("goggles.hi_flow.limit.exhaust", "The exhaust side holds these cylinders back");
 		raw("goggles.hi_flow.limit.balanced", "Intake and exhaust are even");
-		raw("goggles.hi_flow.heat", "Exhaust heat: %1$s%% of what this pipe takes");
-		raw("goggles.hi_flow.heat.over", "Exhaust heat: %1$s%% of what this pipe takes. It glows, and nothing else changes");
 		raw("goggles.hi_flow.hint",
 			"A run breathes by its share of Hi-flow pipe. Wide all through carries the most at high speed and loses a little when slow. A wide body behind a standard mouth (the pipes against the opening) is a restrictive inlet: some of the gain. A wide mouth on a standard body is a flared mouth: a smaller gain and no loss when slow. Fit both sides, or the other one holds the engine back");
 	}
