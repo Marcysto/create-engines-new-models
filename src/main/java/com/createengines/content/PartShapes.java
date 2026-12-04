@@ -43,6 +43,9 @@ public final class PartShapes {
 		return shapes;
 	}
 
+	public static final VoxelShape WIDE_PIPE_CORE = union(PartBoxes.WIDE_PIPE_CORE);
+	/** A Hi-flow pipe's arm towards each side, by {@link Direction#ordinal()}. */
+	public static final VoxelShape[] WIDE_PIPE_ARM = directional(PartBoxes.WIDE_PIPE_ARM);
 	public static final VoxelShape[] ALTERNATOR = axial(PartBoxes.ALTERNATOR);
 	public static final VoxelShape BLACK_BOX = union(PartBoxes.BLACK_BOX);
 	public static final VoxelShape GOVERNOR = union(PartBoxes.GOVERNOR);

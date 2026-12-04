@@ -2,7 +2,7 @@
 
 from models.core import (
     BLACK, BRASS, BRASS_CASING, COPPER, COPPER_CASING, DARK, INTAKE_BELL, INTAKE_FLANGE, INTAKE_PIPE,
-    IRON, IRON_BLOCK, LAVA, MAGMA, RED, SMOOTH, box, write)
+    IRON, IRON_BLOCK, LAVA, MAGMA, QUARTZ, RED, SMOOTH, box, write)
 
 
 # --- airflow -------------------------------------------------------------------------------------------------------
@@ -72,7 +72,9 @@ def maker_plate():
     per set of joined sides (bit 0 north, 1 east, 2 south, 3 west, in the model's own frame), as the framed blueprint has:
     a joined side has no rim or bolts and the plate runs out to the block's edge, so plates side by side read as one.
     The boxes are PlateOutline's (held to these models by PlateOutlineTest). Model c0 is the lone plate, as before."""
-    textures = {"plate": BRASS, "rim": BRASS_CASING, "bolt": IRON, "particle": BRASS}
+    # Seamless tiles with no frame, so a joined plate shows no line where its parts meet
+    textures = {"plate": "create_engines:block/maker_plate", "rim": "create_engines:block/maker_plate_rim", "bolt": IRON,
+                "particle": BRASS}
     for mask in range(16):
         n, e, s, w = (bool(mask & 1), bool(mask & 2), bool(mask & 4), bool(mask & 8))
         x0, x1 = (0 if w else 2), (16 if e else 14)
@@ -158,7 +160,14 @@ def oriented(element, direction):
 
 
 def arm(style):
-    """The elements of one pipe arm in the north frame: the tube and one thick flange, wrapped behind it on exhaust."""
+    """The elements of one pipe arm in the north frame: the tube and one thick flange, wrapped behind it on exhaust. A
+    Hi-flow (wide) arm is a fatter tube and a broader flange, with no wrap: its exhaust is coated instead. Its boxes are
+    PartBoxes.WIDE_PIPE_ARM, held to it by HitboxFitTest."""
+    if style == "wide":
+        return [
+            box((4.5, 4.5, 2), (11.5, 11.5, 4), "pipe"),
+            box((3, 3, 0), (13, 13, 2), "flange"),
+        ]
     elements = [
         box((5, 5, 2), (11, 11, 5), "pipe"),
         box((3.5, 3.5, 0), (12.5, 12.5, 2), "flange"),
@@ -168,8 +177,19 @@ def arm(style):
     return elements
 
 
+def seam_glow(wide):
+    """A thin hot band round the middle of an exhaust arm's flange, in the north frame: the faint glow of a run hotter than
+    the pipe takes (2.8). Just proud of the flange, so it reads as the seam and not as a new part."""
+    edge = 2.9 if wide else 3.4
+    return [dict(box((edge, edge, 0.8), (16 - edge, 16 - edge, 1.2), "glow"),
+                 neoforge_data={"block_light": 9, "sky_light": 9})]
+
+
 def core(style):
     """The junction at the middle of a pipe: one block that every arm runs into, with what a fitting carries on top."""
+    if style in ("wide_intake", "wide_exhaust"):
+        # PartBoxes.WIDE_PIPE_CORE
+        return [box((4, 4, 4), (12, 12, 12), "pipe")]
     if style == "throttle":
         return [box((4, 4, 4), (12, 12, 12), "body"),
                 # the spindle, the pedal lever and the position sensor
@@ -246,6 +266,8 @@ PIPE_STYLES = {
                                    "bolt": BRASS, "particle": COPPER}),
     "exhaust_manifold": ("exhaust", {"pipe": DARK, "bead": IRON, "flange": IRON, "gasket": DARK, "wrap": SMOOTH,
                                      "bolt": BRASS, "particle": DARK}),
+    "hi_flow_intake_manifold": ("wide_intake", {"pipe": BRASS, "flange": COPPER, "particle": BRASS}),
+    "hi_flow_exhaust_manifold": ("wide_exhaust", {"pipe": QUARTZ, "flange": IRON_BLOCK, "particle": QUARTZ}),
     "throttle": ("throttle", {"pipe": INTAKE_PIPE, "bead": COPPER, "flange": INTAKE_FLANGE, "gasket": DARK,
                               "body": IRON_BLOCK,
                               "dark": DARK, "bolt": BRASS, "grip": RED,
@@ -262,7 +284,8 @@ PIPE_STYLES = {
 
 def pipes():
     for name, (style, textures) in PIPE_STYLES.items():
-        arm_style = "exhaust" if style in ("exhaust", "heat", "brake") else "intake"
+        wide = style.startswith("wide_")
+        arm_style = "wide" if wide else "exhaust" if style in ("exhaust", "heat", "brake") else "intake"
         core_elements = core(style)
         if style == "intake":
             core_elements = [skinned(e, None) for e in core_elements]
@@ -273,11 +296,15 @@ def pipes():
                 write(name + "/glow_" + level, {"glow": glow, "particle": glow}, elements)
         if name.endswith("_manifold"):
             # Fittings for the shapes a run takes, drawn along z (the north-south axis) and turned for the others
-            elbow = box((4.5, 4.5, 4.5), (11.5, 11.5, 11.5), "pipe")
+            elbow = box((4, 4, 4), (12, 12, 12), "pipe") if wide else box((4.5, 4.5, 4.5), (11.5, 11.5, 11.5), "pipe")
             write(name + "/core_elbow", textures, [skinned(elbow, None) if style == "intake" else elbow])
             for axis, direction in (("x", "east"), ("y", "up"), ("z", "north")):
-                straight = [box((5, 5, 4.5), (11, 11, 11.5), "pipe")]
-                tee = [box((5, 5, 4.5), (11, 11, 11.5), "pipe"), box((4, 4, 6), (12, 12, 10), "flange")]
+                if wide:
+                    straight = [box((4.5, 4.5, 4), (11.5, 11.5, 12), "pipe")]
+                    tee = [box((4.5, 4.5, 4), (11.5, 11.5, 12), "pipe"), box((3.5, 3.5, 6.5), (12.5, 12.5, 9.5), "flange")]
+                else:
+                    straight = [box((5, 5, 4.5), (11, 11, 11.5), "pipe")]
+                    tee = [box((5, 5, 4.5), (11, 11, 11.5), "pipe"), box((4, 4, 6), (12, 12, 10), "flange")]
                 for shape, pieces in (("straight", straight), ("tee", tee)):
                     pieces = [oriented(e, direction) for e in pieces]
                     if style == "intake":
@@ -290,5 +317,8 @@ def pipes():
                 along = {"east": 0, "west": 0, "up": 1, "down": 1, "north": 2, "south": 2}[direction]
                 arms[direction] = [skinned(e, along) for e in arms[direction]]
             write(name + "/arm_" + direction, textures, arms[direction])
+            if name in ("exhaust_manifold", "hi_flow_exhaust_manifold"):
+                write(name + "/glow_" + direction, {"glow": MAGMA, "particle": MAGMA},
+                      [oriented(e, direction) for e in seam_glow(wide)])
         # The item shows a straight length of pipe
         write(name + "/item", textures, core_elements + arms["east"] + arms["west"])

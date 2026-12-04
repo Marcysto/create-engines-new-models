@@ -166,6 +166,16 @@ class HitboxFitTest {
 		fit("heat_exchanger", PartBoxes.EXCHANGER_BODY, "heat_exchanger/core");
 	}
 
+	/** A Hi-flow pipe is fatter than a standard one, so it has shapes of its own (2.8). */
+	@Test
+	void hiFlowPipesFitTheirModels() throws IOException {
+		for (String pipe : new String[] {"hi_flow_intake_manifold", "hi_flow_exhaust_manifold"}) {
+			fit(pipe + " core", PartBoxes.WIDE_PIPE_CORE, pipe + "/core", pipe + "/core_elbow");
+			fit(pipe + " north arm", PartBoxes.directional(PartBoxes.NORTH, PartBoxes.WIDE_PIPE_ARM), pipe + "/arm_north");
+			fit(pipe + " up arm", PartBoxes.directional(PartBoxes.UP, PartBoxes.WIDE_PIPE_ARM), pipe + "/arm_up");
+		}
+	}
+
 	/** A turning part is drawn at rest, so only the first check applies: the swept shape must hold the lobes and the web. */
 	@Test
 	void turningPartsHoldTheirModelAtRest() throws IOException {

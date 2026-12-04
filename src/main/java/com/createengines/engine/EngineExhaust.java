@@ -74,7 +74,8 @@ final class EngineExhaust {
 				.exhaust();
 			EngineLayout.PortNetwork network = port < 0 ? null : engine.layout.ports()
 				.get(port);
-			runLength[i] = network == null ? Float.NaN : EngineSound.pipeLength(network.run());
+			runLength[i] = network == null ? Float.NaN : EngineSound.pipeLength(network.run(), (network.bore()
+				.capacity() - 1) / com.createengines.engine.sim.PipeBore.GAIN);
 			runMuffle[i] = network == null ? Float.NaN : muffled(network);
 		}
 		float[] pipes = EngineSound.perOutlet(outlets.outletOf(), runLength, outlets.runs().length);

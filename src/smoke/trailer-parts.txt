@@ -126,3 +126,7 @@ lightweight_rotor: new_pistons
 precision_rotor: new_pistons
 light_crank_throw: crank_throws
 heavy_crank_throw: crank_throws
+hi_flow_intake_manifold: later - a shot in the 2.8 trailer, which is composed afresh: an engine swapped onto Hi-flow pipe pulling harder at the top
+hi_flow_exhaust_manifold: later - a shot in the 2.8 trailer, which is composed afresh, beside the Hi-flow intake
+incomplete_hi_flow_intake_manifold: skip - the half-made Hi-flow Intake Manifold of its sequenced assembly, an intermediate, not a part
+incomplete_hi_flow_exhaust_manifold: skip - the half-made Hi-flow Exhaust Manifold of its sequenced assembly, an intermediate, not a part

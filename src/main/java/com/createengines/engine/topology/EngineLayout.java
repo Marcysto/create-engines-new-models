@@ -8,6 +8,7 @@ import org.jetbrains.annotations.Nullable;
 import com.createengines.engine.sim.CrankType;
 import com.createengines.content.airflow.PortKind;
 import com.createengines.engine.sim.IntakeAir;
+import com.createengines.engine.sim.PipeBore;
 import com.createengines.engine.sim.PortFlow;
 
 import net.minecraft.core.BlockPos;
@@ -157,12 +158,25 @@ public record EngineLayout(BlockPos primary, Axis axis, List<Segment> segments, 
 	 * @param vaporisers    nitrous vaporisers in an intake line, which boil liquid nitrous oxide into its air
 	 * @param run           how many blocks the gas goes through from a head to the nearest opening, the opening included,
 	 *                      averaged over the heads: how long a run it is, which sets how its exhaust rings (only the sound)
+	 * @param bore          how much of the line's pipe is Hi-flow, at its mouth and through its body ({@link PipeBore})
+	 * @param pipes         the plain pipes in the line, thin and Hi-flow: an exhaust one glows when the line runs hot, and a
+	 *                      Hi-flow one shows on goggles what the line is doing
 	 */
 	public record PortNetwork(PortKind kind, int openings, int flooded, int heads, List<BlockPos> outlets,
 							  List<BlockPos> throttles, List<BlockPos> sensors, List<BlockPos> turbos,
 							  List<BlockPos> superchargers, List<BlockPos> intercoolers, Set<BlockPos> parallel,
 							  List<BlockPos> mufflers, List<BlockPos> traps, int run, List<BlockPos> airFilters,
-							  List<BlockPos> exhaustBrakes, List<BlockPos> vaporisers) {
+							  List<BlockPos> exhaustBrakes, List<BlockPos> vaporisers, PipeBore bore, List<BlockPos> pipes) {
+
+		/** A line of standard pipe only. */
+		public PortNetwork(PortKind kind, int openings, int flooded, int heads, List<BlockPos> outlets,
+						   List<BlockPos> throttles, List<BlockPos> sensors, List<BlockPos> turbos,
+						   List<BlockPos> superchargers, List<BlockPos> intercoolers, Set<BlockPos> parallel,
+						   List<BlockPos> mufflers, List<BlockPos> traps, int run, List<BlockPos> airFilters,
+						   List<BlockPos> exhaustBrakes, List<BlockPos> vaporisers) {
+			this(kind, openings, flooded, heads, outlets, throttles, sensors, turbos, superchargers, intercoolers, parallel, mufflers,
+				traps, run, airFilters, exhaustBrakes, vaporisers, PipeBore.THIN, List.of());
+		}
 
 		/** A line with no nitrous vaporiser in it. */
 		public PortNetwork(PortKind kind, int openings, int flooded, int heads, List<BlockPos> outlets,
@@ -206,6 +220,11 @@ public record EngineLayout(BlockPos primary, Axis axis, List<Segment> segments, 
 						   List<BlockPos> mufflers, List<BlockPos> traps) {
 			this(kind, openings, flooded, heads, outlets, throttles, sensors, turbos, superchargers, intercoolers, parallel, mufflers,
 				traps, Math.max(1, outlets.size()));
+		}
+
+		/** How well the line breathes: {@link #flowFactor()} times how much more its pipe carries ({@link PipeBore}); above 1 only with Hi-flow pipe. */
+		public double breathing() {
+			return flowFactor() * bore.capacity();
 		}
 
 		/** Share of full breathing each head gets: diminishing returns per opening, crowded openings worth half ({@link PortFlow}). */

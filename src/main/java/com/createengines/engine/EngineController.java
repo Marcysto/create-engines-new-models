@@ -84,6 +84,7 @@ public final class EngineController {
 	final EngineRating ratings = new EngineRating(this);
 	final EngineExhaust exhaust = new EngineExhaust(this);
 	final EngineReadouts readouts = new EngineReadouts(this);
+	final ManifoldReadings manifolds = new ManifoldReadings(this);
 	final EngineMilestoneReporter reporter = new EngineMilestoneReporter(this);
 	final EngineBrakes brakes;
 
@@ -230,6 +231,8 @@ public final class EngineController {
 			boolean submerged = CylinderFault.SUBMERGED.in(cylinder.faults());
 			model.intakeFactor = submerged ? 0 : flow(cylinder.intake());
 			model.exhaustFactor = submerged ? 0 : flow(cylinder.exhaust());
+			model.intakeLowSpeedLoss = submerged ? 0 : lowSpeedLoss(cylinder.intake());
+			model.exhaustLowSpeedLoss = submerged ? 0 : lowSpeedLoss(cylinder.exhaust());
 			if (!Double.isNaN(cylinder.lobeLeaderTdc()))
 				model.shareLobe(cylinder.lobeLeaderTdc());
 			models.add(model);
@@ -438,8 +441,10 @@ public final class EngineController {
 	double flow(int port) {
 		return port < 0 ? 0 : layout.ports()
 			.get(port)
-			.flowFactor();
+			.breathing();
 	}
+
+	private double lowSpeedLoss(int port) { return port < 0 ? 0 : layout.ports().get(port).bore().lowSpeedLoss(); }
 
 	public EngineLayout layout() {
 		return layout;
@@ -579,6 +584,7 @@ public final class EngineController {
 		if (drawsBattery && cranking && activeStarter != null)
 			ignitionSupply.drawCranking();
 		inputs.readSensors(level);
+		manifolds.read(level);
 
 		// The starter feels the effort of turning the engine as stress on its own input shaft
 		// (the starter's own input is not geared by rpmScale, so its stress is not either)

@@ -139,6 +139,14 @@ public final class PartBoxes {
 	/** Crank throw's swinging web as the disc it sweeps (the block adds the shaft through it). */
 	public static final double[][] CRANK_THROW = {{1, 3, 1, 15, 13, 15}};
 
+	/** A Hi-flow pipe's junction: the wide node every arm runs into. */
+	public static final double[][] WIDE_PIPE_CORE = {{4, 4, 4, 12, 12, 12}};
+
+	/** One arm of a Hi-flow pipe, drawn running up: the wide tube and the broad flange at the block's face. */
+	public static final double[][] WIDE_PIPE_ARM = {
+		{4.5, 12, 4.5, 11.5, 14, 11.5},
+		{3, 14, 3, 13, 16, 13}};
+
 	/** Throttle body, stood on the manifold's core: the butterfly housing and the linkage above it. */
 	public static final double[][] THROTTLE_BODY = {
 		{4, 4, 4, 12, 12, 12},

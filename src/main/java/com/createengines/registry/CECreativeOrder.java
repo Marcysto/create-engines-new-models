@@ -33,12 +33,13 @@ public final class CECreativeOrder {
 		"engine_window_cased_shaft", "engine_window_cased_cogwheel", "engine_window_cased_large_cogwheel",
 
 		// Air in: intake and forced induction
-		"air_intake", "air_filter", "intake_manifold", "throttle", "maf_sensor", "turbocharger", "variable_turbocharger",
+		"air_intake", "air_filter", "intake_manifold", "hi_flow_intake_manifold", "throttle", "maf_sensor", "turbocharger",
+		"variable_turbocharger",
 		"supercharger", "variable_supercharger", "intercooler",
 
 		// Exhaust out and engine brakes
-		"exhaust_manifold", "exhaust_outlet", "muffler", "soot_trap", "rain_cap", "flare_stack", "compression_brake",
-		"exhaust_brake",
+		"exhaust_manifold", "hi_flow_exhaust_manifold", "exhaust_outlet", "muffler", "soot_trap", "rain_cap", "flare_stack",
+		"compression_brake", "exhaust_brake",
 
 		// Cooling and oil
 		"radiator", "heat_exchanger", "sump", "oil_filter",

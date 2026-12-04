@@ -40,7 +40,7 @@ question, not an obstacle ([CLAUDE.md](../CLAUDE.md)).
 | 2.5 | Open Garage (was 2.4 until 2026-11-25) | Reach: a new API minor (**fuel supply, a shared combustion model and animation for addon engines**, author, 2026-11-26), energy and probe mods, the next Create, a second example addon; **Create: Petrochem and Create: Pocket Sized support** (author, 2026-11-27; planned); **piston rings**, **polluted intake air**, **high- and low-compression piston variants**, **rotor variants (a precision rotor among them) with an exhaust niche**, (author, 2026-11-23), a **W layout for the Bank Builder** (author, 2026-11-24), **light, standard and heavy-duty crank types** (author, 2026-11-27; proposed), then **look, sound and performance** only where the 2.0.x pass found something (all of it was 2.3 until the author moved it, 2026-11-24; its sound went to 2.4's sound rework, 2026-11-25); **displacement noise in the engine note** (author, 2026-11-27; a first version is in); **a texture rework, with some new models, so the mod looks like part of Create** (author, 2026-11-25, from player complaints; moved from 2.4 on 2026-11-26); **Doppler on moving engines** and **a very subtle close-range rumble** (author, 2026-11-29; built, not heard or seen in game) | Medium to large |
 | 2.6 | Stop and Go (working title) | A **compression brake** that lets an engine hold a network back, and **intake air from the biome** as an option, off by default (author, 2026-11-29); a **Create: Power Grid test row** (author, 2026-11-29); **engines in the dry hulls of Create: Atmospherics** (author, 2026-11-29) (biome air, Power Grid and the dry hulls moved to 2.5.1 and built, author, 2026-11-30); a **Variable Governor** that redstone moves between a low and a high idle (author, 2026-11-30); **a throttle that takes hold sooner** (author, 2026-11-30); an **Exhaust Brake** that stops and brakes rotaries (author, 2026-11-30); a **Create: Electro Energetics test row** and a **Create: Atmospherics test row** (author, 2026-11-30); a **Create: Low-Heated test row** (author, 2026-12-01; built, as is the reboiler support); the brakes, the governor and the throttle are built too; the baseline translations moved to 2.7 (author, 2026-12-01) | Medium to large |
 | 2.7 | Laughing Gas (working title; was Many Tongues until 2026-12-02) | **The baseline translations** (author, 2026-11-29; moved here from 2.6 on 2026-12-01, below) and **a translation harness** that translates all new and changed text by machine (author, 2026-11-29; placed here rather than in 3.0 by choice, as the author left it open); **nitrous oxide**: a liquid, a vaporiser and a gas in the intake manifolds (author, 2026-11-23; moved from 2.6 on 2026-12-01); built so far: the liquid itself (2026-12-02) | Medium to large |
-| 2.8 | Breathing Room (working title) | **a hi-flow intake and exhaust manifold pair**: drop-in blocks that breathe more at high flow, with the standard manifolds unchanged (author, 2026-12-02, made a pair 2026-12-03; proposed); **a dyeable, deeper Maker's Plate**: dye for the face and rim, glow ink, torque on the plate, a stale-stamp note and a performance rating and class from D to X, scored from power and torque (author, 2026-12-02; built 2026-12-03), and plates that join into bigger plates (author, 2026-12-04; built); **shafts and cogwheels geared one to one are part of the engine** for flywheels and alternators, not starters (author, 2026-12-03; built); **differentials**: two engines summed onto one shaft, or one engine split across two loads, open, limited-slip or locked (author, 2026-12-03; proposed) | Medium |
+| 2.8 | Breathing Room (working title) | **a hi-flow intake and exhaust manifold pair**: drop-in blocks that breathe more at high flow, with the standard manifolds unchanged (author, 2026-12-02, made a pair 2026-12-03; built 2026-12-04); **a dyeable, deeper Maker's Plate**: dye for the face and rim, glow ink, torque on the plate, a stale-stamp note and a performance rating and class from D to X, scored from power and torque (author, 2026-12-02; built 2026-12-03), and plates that join into bigger plates (author, 2026-12-04; built); **shafts and cogwheels geared one to one are part of the engine** for flywheels and alternators, not starters (author, 2026-12-03; built); **differentials**: two engines summed onto one shaft, or one engine split across two loads, open, limited-slip or locked (author, 2026-12-03; proposed) | Medium |
 | 3.0 | Clean Slate | The second breaking cleanup: drop 1.x migrations, regenerate baselines, API 2.0 | Large |
 
 **Shipped so far (tags):** 2.0.0 (2026-11-21), 2.0.1 and 2.0.2 (2026-11-22), 2.1.0 (2026-11-23), 2.2.0 (2026-11-24), 2.3.0 (2026-11-25), 2.4.0 (2026-11-27), 2.5.0 (2026-11-29) and 2.5.1 (2026-11-30). 2.6 is in progress and
@@ -2791,7 +2791,8 @@ re-run, since `engine/sim` changes. The fluid joins `compat/manifest.txt` when i
 
 The author picked one idea from a talk about adding depth to the exhaust (2026-12-02): a hi-flow exhaust manifold. On
 2026-12-03 the author made it a pair, since a freer exhaust alone cannot fill a cylinder faster than its intake lets air in,
-and set how deep it should go: more than "a better manifold", without big trade-offs. Not built; the goggle hint below is.
+and set how deep it should go: more than "a better manifold", without big trade-offs. Built 2026-12-04 (below the list:
+what the author set and what was built); the list is the plan as it stood.
 
 - **Two drop-in blocks.** A Hi-flow Intake Manifold and a Hi-flow Exhaust Manifold, each a swap for the standard one: same
   runs, same connections, so nothing in a saved world moves. The standard manifolds keep every number they have
@@ -2820,6 +2821,20 @@ and set how deep it should go: more than "a better manifold", without big trade-
 - **When built:** unit tests that the gain is nil at low speed and grows with speed and boost, a GameTest that a swapped block
   keeps its run and an old world loads unchanged, `compat/behaviour.txt` untouched for standard manifolds, a Ponder page,
   goggle lines and a trailer entry for each block, and pitest after the `engine/sim` change.
+
+**Built 2026-12-04.** The author set the figures: a factor of 1.15 for a side that is Hi-flow all through; a run part wide
+gets part of it by its share of wide pipe, modelled on real pipes (a thin pipe favours low speed, a wide one high speed; a
+thin opening on a wide body is a restrictive inlet into a chamber, a wide opening on a thin body a velocity stack); every
+extra built (the limiting-side readout, the sound, the heat margin); heat stress is a faint glow and a goggle line only,
+"nothing crazy"; and a recipe about a brass sheet's price, "but more creative". What was built (`PipeBore`, `ManifoldHeat`,
+`ManifoldReadings`; [DESIGN.md](DESIGN.md), "Hi-flow pipes"): a slow wide run rams a little less in (3% of the intake push,
+fading out by 128 RPM), so unlike the plan above a wide run loses a few percent when slow; a V8 wide both sides makes 3.6%
+less at 16 RPM, the same at about 64, 6% more at 128 and 24% more at 256. The limiting side is read from the two sides'
+breathing (openings times width), not from how full the cylinder got. The heat margin is 4 heat a second per head for a
+standard exhaust, half as much again for Hi-flow, and the glow shows on standard exhaust pipes too (exception E7 in
+[v2.8.0](releases/v2.8.0.md)). The recipe is a sequenced assembly from the standard manifold: brass sheet, press, sand
+paper, and 50 mB of lava for the exhaust's coating. Still open: a trailer shot (the 2.8 trailer is composed afresh), the
+glow and sounds unseen and unheard in game, and pitest.
 
 ### Geared flywheels and alternators (author, 2026-12-03; built)
 

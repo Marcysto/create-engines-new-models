@@ -302,6 +302,18 @@ final class CEBlockstates {
 				.condition(ManifoldBlock.CONNECTIONS.get(direction), true)
 				.condition(Encasing.ENCASED, false)
 				.end();
+		// An exhaust pipe on a run hotter than it takes glows faintly at its flange seams (2.8)
+		if (context.get()
+			.defaultBlockState()
+			.hasProperty(com.createengines.content.airflow.ExhaustManifoldBlock.HOT))
+			for (Direction direction : Direction.values())
+				builder.part()
+					.modelFile(pipeModel(provider, name, "glow_" + direction.getName()))
+					.addModel()
+					.condition(ManifoldBlock.CONNECTIONS.get(direction), true)
+					.condition(com.createengines.content.airflow.ExhaustManifoldBlock.HOT, true)
+					.condition(Encasing.ENCASED, false)
+					.end();
 		// Last, so the pipe is first: a multipart breaks in its first part's particles (SharedCasingModels gives a cased state
 		// the casing's)
 		for (CasingStyle style : new CasingStyle[] {CasingStyle.PLAIN, CasingStyle.RIVETED, CasingStyle.LOUVRED})

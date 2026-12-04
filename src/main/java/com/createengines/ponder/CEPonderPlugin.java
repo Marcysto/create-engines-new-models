@@ -45,6 +45,9 @@ public class CEPonderPlugin implements PonderPlugin {
 			.addStoryBoard("airflow", AirFuelScenes::airflow);
 		scenes.forComponents(CEBlocks.AIR_FILTER)
 			.addStoryBoard("airflow", AirFilterScenes::airFilter);
+		scenes.forComponents(com.createengines.registry.CEAirflowBlocks.HI_FLOW_INTAKE_MANIFOLD,
+				com.createengines.registry.CEAirflowBlocks.HI_FLOW_EXHAUST_MANIFOLD)
+			.addStoryBoard("airflow", HiFlowScenes::hiFlow);
 		scenes.forComponents(CEBlocks.THROTTLE)
 			.addStoryBoard("throttle", AirFuelScenes::throttle);
 		scenes.forComponents(CEBlocks.MAF_SENSOR)

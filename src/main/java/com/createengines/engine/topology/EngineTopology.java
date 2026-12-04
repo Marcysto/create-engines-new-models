@@ -255,6 +255,7 @@ public final class EngineTopology {
 				if (enginesByMember.containsKey(member))
 					continue;
 				EngineGlow.set(level, member, false);
+				com.createengines.content.airflow.ExhaustManifoldBlock.setHot(level, member, false);
 				if (level.isLoaded(member) && level.getBlockEntity(member) instanceof EngineMember engineMember)
 					engineMember.detachFromEngine();
 			}

@@ -38,6 +38,9 @@ final class RatingKey {
 			key.add(model.pilotSupply.fuel());
 			key.add(step(model.metering, 20));
 			key.add(step(model.intakeFactor, 20));
+			key.add(step(model.exhaustFactor, 20));
+			key.add(step(model.intakeLowSpeedLoss, 1000));
+			key.add(step(model.exhaustLowSpeedLoss, 1000));
 			key.add(step(model.fuelTrim, 20));
 			key.add(step(model.airMatch, 20));
 			key.add(model.ignition.installed() && model.ignition.powered());
@@ -73,6 +76,9 @@ final class RatingKey {
 			key.add(model.pilotSupply.fuel());
 			key.add(step(model.metering, 20));
 			key.add(step(model.intakeFactor, 20));
+			key.add(step(model.exhaustFactor, 20));
+			key.add(step(model.intakeLowSpeedLoss, 1000));
+			key.add(step(model.exhaustLowSpeedLoss, 1000));
 			key.add(step(model.fuelTrim, 20));
 			key.add(step(model.airMatch, 20));
 			key.add(model.ignition.installed());

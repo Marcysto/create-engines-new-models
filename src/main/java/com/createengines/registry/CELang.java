@@ -774,6 +774,7 @@ public final class CELang {
 		REGISTRATE.addRawLang("config.jade.plugin_create_engines.engine", "Engine state");
 		REGISTRATE.addRawLang("plugin_create_engines", "Create: Engine Engineer");
 		CEControlLang.register();
+		CEAirflowLang.register();
 	}
 
 	private static void raw(String key, String value) {

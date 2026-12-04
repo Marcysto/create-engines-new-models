@@ -247,8 +247,8 @@ public final class CEBlocks {
 			.transform(ModelGen.customItemModel())
 			.register();
 
-	public static final BlockEntry<com.createengines.content.airflow.PlainManifoldBlock> EXHAUST_MANIFOLD =
-		REGISTRATE.block("exhaust_manifold", p -> new com.createengines.content.airflow.PlainManifoldBlock(p, PortKind.EXHAUST))
+	public static final BlockEntry<com.createengines.content.airflow.ExhaustManifoldBlock> EXHAUST_MANIFOLD =
+		REGISTRATE.block("exhaust_manifold", p -> new com.createengines.content.airflow.ExhaustManifoldBlock(p, false))
 				.transform(CEBlockstates::casedPart)
 			.initialProperties(SharedProperties::softMetal)
 			.properties(p -> part(p)

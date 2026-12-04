@@ -362,6 +362,8 @@ final class EngineReadouts {
 		for (EngineLayout.Inline blower : engine.layout.superchargers())
 			if (LoadedBlocks.blockEntity(level, blower.pos()) instanceof SuperchargerBlockEntity be)
 				be.detachFromEngine();
+		// An exhaust run that is no longer being worked puts its glow out
+		engine.manifolds.cool(level);
 	}
 
 	/** Gives the heads and rotor housings of a burning engine their faint glow, and takes it away when the burning stops. */

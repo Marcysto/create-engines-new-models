@@ -85,8 +85,19 @@ public record EngineSound(int[] outlets, float[] pipes, boolean compression, flo
 	 * most.
 	 */
 	public static float pipeLength(int blocks) {
+		return pipeLength(blocks, 0);
+	}
+
+	/** How much longer a run that is Hi-flow all through sounds than its length: a wide pipe rings deeper (2.8). */
+	public static final float WIDE_RING = 0.2f;
+
+	/**
+	 * How long a run of {@code blocks} blocks sounds, {@code wide} of it (0 to 1, by what its wide pipe carries) Hi-flow. A
+	 * standard run ({@code wide} 0) sounds as it always did.
+	 */
+	public static float pipeLength(int blocks, double wide) {
 		// In hundredths, as it is synced, so the server and the client hold the same number
-		double length = Math.log(Math.max(1, blocks)) / Math.log(LONG_RUN);
+		double length = Math.log(Math.max(1, blocks)) / Math.log(LONG_RUN) + WIDE_RING * Math.max(0, Math.min(1, wide));
 		return Math.round(Math.min(1, length) * 100) / 100f;
 	}
 

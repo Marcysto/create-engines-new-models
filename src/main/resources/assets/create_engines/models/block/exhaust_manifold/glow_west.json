@@ -1,0 +1,45 @@
+{
+  "parent": "block/block",
+  "textures": {
+    "glow": "create_engines:block/heat_kindled",
+    "particle": "create_engines:block/heat_kindled"
+  },
+  "elements": [
+    {
+      "from": [
+        0.8,
+        3.4,
+        3.4
+      ],
+      "to": [
+        1.2,
+        12.6,
+        12.6
+      ],
+      "faces": {
+        "north": {
+          "texture": "#glow"
+        },
+        "south": {
+          "texture": "#glow"
+        },
+        "east": {
+          "texture": "#glow"
+        },
+        "west": {
+          "texture": "#glow"
+        },
+        "up": {
+          "texture": "#glow"
+        },
+        "down": {
+          "texture": "#glow"
+        }
+      },
+      "neoforge_data": {
+        "block_light": 9,
+        "sky_light": 9
+      }
+    }
+  ]
+}

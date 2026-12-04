@@ -122,6 +122,8 @@ and valves yourself, pipe in air and fuel, and the engine you built fires in ord
 - **Forced induction:** stacked, twin and variable-geometry turbochargers (with anti-lag), plain and variable-drive
   superchargers, and intercoolers
 - **Precision parts:** precision cylinders, heads, pistons and injectors
+- **Hi-flow manifolds:** wider intake and exhaust pipes that drop in for the standard ones and pull harder the faster the
+  engine turns
 - **Compression:** high compression pistons and rotors for more power without boost (the piston hardest to crank and
   strongest at speed), low compression ones for far more boost on gasoline, and up to three piston rings on each piston
 - **Thin air:** above y 128 the air thins, so a naturally aspirated engine loses power as it climbs and a turbo or
@@ -321,6 +323,24 @@ that changes how an existing engine behaves says so in its changelog. More on
   names what would pass more: a Precision Injector, an Injector Assist, charge for an assist that has none, or, with all of
   them working, less boost. A head without a MAF Sensor that runs lean at its top metering is told that a MAF Sensor lets
   those parts pass more. Only what goggles say changes; no engine runs differently.
+- New, **Hi-flow Intake and Exhaust Manifolds**: wider pipes that drop in where an Intake or Exhaust Manifold was and join
+  the same heads, pipes and openings. A wide run lets a cylinder fill further at high speed, and its slower air rams a
+  little less in when slow. On a V8 with both sides wide all through: 3.6% less torque at 16 RPM, even at about 64 RPM,
+  6% more at 128 and 24% more at 256. One side alone gains less (the intake alone about 10% at 256), since the other side
+  then holds the engine back. A run partly wide breathes by its share of wide pipe and by where it is: a wide body behind
+  a standard mouth (the pipes against the opening) is a restrictive inlet, with some of the gain; a wide mouth on a
+  standard body is a flared mouth (a velocity stack, or a megaphone on an exhaust), with a smaller gain and nothing lost
+  when slow. Throttles, sensors and other fittings on a run do not count either way. Goggles on a Hi-flow pipe show the
+  run's gain, its loss when slow, which side holds the cylinders back, and on an exhaust how hot the run is. The wide
+  exhaust rings deeper, and the intake roar from a wide mouth is fuller and lower. Made by sequenced assembly from the
+  standard manifold: a Brass Sheet deployed on, pressed, then polished with Sand Paper; the exhaust is then coated with
+  50 mB of lava. More air needs more fuel: where goggles name the injector, fit an Injector Assist or a MAF Sensor.
+- Change (looks only, approved by the author 2026-12-04), **an exhaust run hotter than its pipes take glows faintly at
+  the flange seams**: when the exhaust heat on a run passes 4 heat units a second for each head it serves (a naturally
+  aspirated cylinder at speed makes about 3, so mostly boosted, nitrous or hot-fuel engines), its Exhaust Manifolds glow
+  dimly at the flanges until it cools below 85% of that. A Hi-flow Exhaust Manifold takes half as much again. Nothing an
+  engine makes or does changes. The Exhaust Manifold block gains a `hot` blockstate property; an old world reads it as
+  not glowing.
 - Fix, **a crash in the sound engine** (`ConcurrentModificationException` in `SoundEngine.tickNonPaused`): the shared voice
   that plays the farther engines could start a fresh copy of itself from inside its own sound tick, which changed the sound
   engine's list of ticking sounds while it was being walked. It was likeliest with a short render distance, where no

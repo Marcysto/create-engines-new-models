@@ -24,6 +24,18 @@ class EngineSoundTest {
 		assertEquals(0, EngineSound.pipeLength(0));
 	}
 
+	/** A Hi-flow exhaust rings deeper, as a longer pipe; a standard run sounds exactly as it did (2.8). */
+	@Test
+	void aWideRunRingsDeeperAndAStandardOneAsItDid() {
+		for (int blocks = 0; blocks <= 14; blocks++)
+			assertEquals(EngineSound.pipeLength(blocks), EngineSound.pipeLength(blocks, 0), "a standard run of " + blocks);
+		assertEquals(EngineSound.WIDE_RING, EngineSound.pipeLength(1, 1), 1e-6);
+		assertTrue(EngineSound.pipeLength(4, 0.5) > EngineSound.pipeLength(4));
+		assertTrue(EngineSound.pipeLength(4, 1) > EngineSound.pipeLength(4, 0.5));
+		assertEquals(1, EngineSound.pipeLength(13, 1), "still no longer than a long run");
+		assertEquals(EngineSound.pipeLength(4), EngineSound.pipeLength(4, -2), "a share below none is none");
+	}
+
 	@Test
 	void eachExhaustRunGetsAnOutletInTheOrderTheCylindersMeetThem() {
 		// A vee: its cylinders alternate between two runs, numbered as the scan happened to find them
