@@ -26,6 +26,7 @@ data:data/create_engines/loot_table/blocks/crank_throw.json	afbb397028cc69ded3b7
 data:data/create_engines/loot_table/blocks/crankshaft.json	7113e84eaceec514032b21086eb941bf38ecdea0
 data:data/create_engines/loot_table/blocks/cylinder.json	7d4bc75cd3554f072a5b895a4f08deed40a915c7
 data:data/create_engines/loot_table/blocks/cylinder_head.json	d753781ba40e8dfced4b13b75d2f402adffd2451
+data:data/create_engines/loot_table/blocks/differential.json	8d1be2298b440203efa52ec5562618a4f9ec5bb4
 data:data/create_engines/loot_table/blocks/dry_cell.json	91f77fa152099f44a065cc544a6b0ab9e193ff12
 data:data/create_engines/loot_table/blocks/dual_mass_flywheel.json	f5c88f47e31a8638059e18e8831c66f80b721085
 data:data/create_engines/loot_table/blocks/dyno.json	90d6bd48b115bd5aab5f04229b2571f38a639cc8
@@ -54,6 +55,8 @@ data:data/create_engines/loot_table/blocks/governor.json	51f870f396385db054fde9b
 data:data/create_engines/loot_table/blocks/heat_exchanger.json	5bd16a70b9f44bf37a0fe63b7b0d76b80a7a2940
 data:data/create_engines/loot_table/blocks/heavy_crank_throw.json	e51f5006de0c672b71f0c8e028a27b77328e58ec
 data:data/create_engines/loot_table/blocks/heavy_starter.json	205c33942a04e8e1b6779f98a210a8d1bddc3906
+data:data/create_engines/loot_table/blocks/hi_flow_exhaust_manifold.json	2b8a28f6de84efe515a31a8b8044e257b3b9a2b5
+data:data/create_engines/loot_table/blocks/hi_flow_intake_manifold.json	4c4a6173b93e3a4347c4092e2b0cdd0fe0ee1aaa
 data:data/create_engines/loot_table/blocks/intake_manifold.json	ca901293ed17f24b76bd7bd164614a94ff21aef2
 data:data/create_engines/loot_table/blocks/intercooler.json	eb140f399ac429e74c4cbcc583cbe763f2f19229
 data:data/create_engines/loot_table/blocks/large_battery.json	fa592fc6e418eb72245c2624385bc6f5aa04f4bb
@@ -70,6 +73,7 @@ data:data/create_engines/loot_table/blocks/reboiler.json	805be9dbc0a8b9226bdcefe
 data:data/create_engines/loot_table/blocks/rotor_housing.json	acd6b71989a52affb5980315dbf393f071c020fa
 data:data/create_engines/loot_table/blocks/soot_trap.json	31b1af67c1806bc2b255e53544cf4c5e28d9ed32
 data:data/create_engines/loot_table/blocks/starter.json	aac3c9cf95e6c78dc04080928cefdded766ce31a
+data:data/create_engines/loot_table/blocks/summing_differential.json	0f3bcf7670d5587d0cc77a8d21a4f0924227a682
 data:data/create_engines/loot_table/blocks/sump.json	ccf66570cf2db58e474fac90301787fe0d03a1df
 data:data/create_engines/loot_table/blocks/supercharger.json	6630755f1d9d68e4fcdfcb4b69de0e9684d75f6e
 data:data/create_engines/loot_table/blocks/throttle.json	e7a2fb093ffc311a228010c43c7ecc703014db3f
@@ -112,6 +116,7 @@ data:data/create_engines/recipe/crank_throw.json	5f6597aeba82b34293b2fae5aac820a
 data:data/create_engines/recipe/crankshaft.json	14988c9b3e974c984cd4654b742dc6876e494a2b
 data:data/create_engines/recipe/cylinder.json	c718b97df68b2e599ed14be956e1d88852193208
 data:data/create_engines/recipe/cylinder_head.json	5fd1937693bf1fb5de787505c019605d8f105fa0
+data:data/create_engines/recipe/differential.json	9159092984cc69b6a14ca4f3b5f58577c0cfde95
 data:data/create_engines/recipe/dry_cell.json	59abc8a47be89b8b71098f0320a31de55a94ab80
 data:data/create_engines/recipe/dual_mass_flywheel.json	5957ab54d86adfbe1a5c48f3fc780ff2ab768245
 data:data/create_engines/recipe/dyno.json	8823e350300928b89d5d8617385fc8c0d276f713
@@ -133,6 +138,8 @@ data:data/create_engines/recipe/heat_exchanger.json	804cf6ffb809adb2c0a29a0fd011
 data:data/create_engines/recipe/heavy_connecting_rod.json	fe487d327fbc56322ed6454ecbe37405f21c8883
 data:data/create_engines/recipe/heavy_crank_throw.json	96e6159a05b92956584607c8b0ec433efdd41c65
 data:data/create_engines/recipe/heavy_starter.json	ccc4d22ab03e041add5c8e9e2f78ffdb677af937
+data:data/create_engines/recipe/hi_flow_exhaust_manifold.json	2924c3b4d5d309b2dbdce6f54b8a44be8fa54b32
+data:data/create_engines/recipe/hi_flow_intake_manifold.json	69c0d0cb182e6cbdc70053fc4c15a60a27f033d5
 data:data/create_engines/recipe/high_compression_piston.json	81b3cec179fb3e7ae6f56e3218db70123a748f35
 data:data/create_engines/recipe/high_compression_rotor.json	ba2c795ef6aca68d24a612c7a9d427e830eb0d1a
 data:data/create_engines/recipe/ignition_coil.json	84e50d9597a6f88fa14518e3cf60ba4494964c71
@@ -194,6 +201,7 @@ data:data/create_engines/recipe/spark_plug.json	7094217cda0ec6985913935375ca6614
 data:data/create_engines/recipe/splashing/nitre.json	de2f67bcf6c2c029d43321a56bbde766d3dd132a
 data:data/create_engines/recipe/starter.json	01c323ef686cfdeebfb4578d55d86c643872cd37
 data:data/create_engines/recipe/stock_gasket.json	c308b8b3f0a3be2d0b44ef255b5dbbca6c6d3048
+data:data/create_engines/recipe/summing_differential.json	ae150a65b47de13f680224e5bf402c862178b031
 data:data/create_engines/recipe/sump.json	778a923465949b69a5c44140f23f96d5765d9cb9
 data:data/create_engines/recipe/supercharger.json	0c5321784f7d3ba6a940965e4b14f481a7a73768
 data:data/create_engines/recipe/throttle.json	3e7d878b761ce2f7db1f8f2df47ce9642a2604fa
@@ -320,6 +328,16 @@ nbt:ColumnPortBlockEntity:Rate
 nbt:ColumnPortBlockEntity:Size
 nbt:ColumnPortBlockEntity:Width
 nbt:ColumnPortBlockEntity:WrongCatalyst
+nbt:CompatComputer:ComputerId
+nbt:CompatComputer:On
+nbt:CompatComputer:battery
+nbt:CompatComputer:done
+nbt:CompatComputer:engine
+nbt:CompatComputer:sump
+nbt:CompatComputer:transmission
+nbt:CompatJade:load
+nbt:CompatJade:oil
+nbt:CompatJade:temperature
 nbt:CompressionBrakeBlockEntity:BrakeCut
 nbt:CompressionCondenserBlockEntity:Working
 nbt:CrankshaftBlockEntity:Angle
@@ -354,6 +372,7 @@ nbt:CylinderStatus:Faults
 nbt:CylinderStatus:Fouling
 nbt:CylinderStatus:FuelCut
 nbt:CylinderStatus:Ignition
+nbt:CylinderStatus:InjectorHint
 nbt:CylinderStatus:Inlets
 nbt:CylinderStatus:Lean
 nbt:CylinderStatus:Lobe
@@ -367,6 +386,13 @@ nbt:CylinderStatus:Result
 nbt:CylinderStatus:Rich
 nbt:CylinderStatus:Tdc
 nbt:CylinderStatus:Timing
+nbt:DifferentialBlockEntity:LeftShare
+nbt:DifferentialBlockEntity:RightShare
+nbt:DifferentialBlockEntity:Signal
+nbt:DifferentialBlockEntity:SignalLocked
+nbt:DifferentialBlockEntity:Tied
+nbt:DifferentialGameTests:LeftShare
+nbt:DifferentialGameTests:RightShare
 nbt:DynoBlockEntity:Complete
 nbt:DynoBlockEntity:Current
 nbt:DynoBlockEntity:Previous
@@ -376,8 +402,11 @@ nbt:DynoBlockEntity:Rpm
 nbt:DynoBlockEntity:Torque
 nbt:EngineGameTests:OilExchange
 nbt:EngineGameTests:ScrollValue
+nbt:EngineGameTests:SoundEnclosure
 nbt:EngineGameTests:State
 nbt:EngineGameTests:SumpSignal
+nbt:EngineReloadGameTests:Motion
+nbt:EngineReloadGameTests:Omega
 nbt:EngineSummary:Args
 nbt:EngineSummary:Boost
 nbt:EngineSummary:Cause
@@ -444,6 +473,7 @@ nbt:GovernorSettingGameTests:ScrollValue
 nbt:HeatExchangerBlockEntity:Heat
 nbt:HeatExchangerBlockEntity:HeatLevel
 nbt:HeatExchangerBlockEntity:OnEngine
+nbt:HiFlowManifoldBlockEntity:HiFlow
 nbt:HostileSaves:TankContent
 nbt:HostileSaves:id
 nbt:IntegrationAudit:cylinders
@@ -464,8 +494,15 @@ nbt:MafSensorBlockEntity:Charge
 nbt:MafSensorBlockEntity:Cut
 nbt:MafSensorBlockEntity:OnEngine
 nbt:MakerPlateBlockEntity:Builder
+nbt:MakerPlateBlockEntity:Face
 nbt:MakerPlateBlockEntity:Figures
+nbt:MakerPlateBlockEntity:Glow
 nbt:MakerPlateBlockEntity:Name
+nbt:MakerPlateBlockEntity:Reference
+nbt:MakerPlateBlockEntity:Rim
+nbt:MakerPlateBlockEntity:Stale
+nbt:MovedBlockDropGameTests:Plan
+nbt:NitrousVaporiserBlockEntity:Feeding
 nbt:Operators:Entries
 nbt:Operators:Player
 nbt:Operators:Pos
@@ -500,6 +537,16 @@ nbt:PartDepthGameTests:ChargeRateSetting
 nbt:PartDepthGameTests:ScrollValue
 nbt:PartDepthGameTests:ShiftProfile
 nbt:PartDepthGameTests:SignalSetting
+nbt:PlateFinishGameTests:Face
+nbt:PlateFinishGameTests:Glow
+nbt:PlateFinishGameTests:Rim
+nbt:PlateStampGameTests:Reference
+nbt:PlateStampGameTests:Stale
+nbt:PocketCompatGameTests:Force
+nbt:PocketCompatGameTests:Level
+nbt:PocketPlaceGameTests:x
+nbt:PocketPlaceGameTests:y
+nbt:PocketPlaceGameTests:z
 nbt:RadiatorBlockEntity:AirSpeed
 nbt:RadiatorBlockEntity:Boiling
 nbt:RadiatorBlockEntity:FanRpm
@@ -520,6 +567,10 @@ nbt:SootAndCanGameTests:Gathered
 nbt:SootAndCanGameTests:Stored
 nbt:SootTrapBlockEntity:Gathered
 nbt:SootTrapBlockEntity:Stored
+nbt:SoundSyncGameTests:Engine
+nbt:SoundSyncGameTests:ExhaustMuffle
+nbt:SoundSyncGameTests:Outlets
+nbt:SpeedScaleGameTests:Gearing
 nbt:StarterBlockEntity:BatteryWeak
 nbt:StarterBlockEntity:Cranking
 nbt:StarterBlockEntity:Drag
@@ -529,6 +580,10 @@ nbt:StarterBlockEntity:Primary
 nbt:StarterBlockEntity:Turning
 nbt:StarterBlockEntity:Unfed
 nbt:StressGameTests:Force
+nbt:SummingDifferentialBlockEntity:Capacity
+nbt:SummingDifferentialBlockEntity:LoadA
+nbt:SummingDifferentialBlockEntity:LoadB
+nbt:SummingDifferentialBlockEntity:Speed
 nbt:SumpBlockEntity:Filtered
 nbt:SumpBlockEntity:Primary
 nbt:SuperchargerBlockEntity:Boost
@@ -562,11 +617,15 @@ nbt:TurbochargerBlockEntity:Status
 nbt:TurbochargerBlockEntity:Wear
 nbt:TurbochargerBlockEntity:WearFailed
 nbt:VariableGovernorBlockEntity:Command
+nbt:VariableGovernorGameTests:idle_target
+nbt:VariableGovernorGameTests:target
 nbt:WearBatteryRotaryGameTests:ApexFailed
 nbt:WearBatteryRotaryGameTests:ApexWear
 nbt:WearBatteryRotaryGameTests:Charge
 nbt:WearBatteryRotaryGameTests:Wear
 nbt:WearBreakGameTests:Wear
+nbt:WearCreativeKitGameTests:Wear
+nbt:WearCreativeKitGameTests:WearFailed
 nbt:WearGameTests:Blown
 nbt:WearGameTests:Broken
 nbt:WearGameTests:Gasket
@@ -597,6 +656,7 @@ prop:Encasing:casing_style
 prop:Encasing:encased
 prop:Encasing:windowed
 prop:EngineCasingBlock:paint
+prop:ExhaustManifoldBlock:hot
 prop:FlareStackBlock:lit
 prop:FramedBlueprintBlock:join_down
 prop:FramedBlueprintBlock:join_left
@@ -614,6 +674,7 @@ reg:CEComponents:can_fluid
 reg:CEComponents:failed
 reg:CEComponents:wear
 reg:CECreativeTabs:main
+reg:CEParticles:draught
 reg:CEParticles:exhaust_flame
 reg:CEParticles:gas
 reg:CEParticles:glow
@@ -671,6 +732,7 @@ reg:block:crank_throw
 reg:block:crankshaft
 reg:block:cylinder
 reg:block:cylinder_head
+reg:block:differential
 reg:block:dry_cell
 reg:block:dual_mass_flywheel
 reg:block:dyno
@@ -690,6 +752,8 @@ reg:block:governor
 reg:block:heat_exchanger
 reg:block:heavy_crank_throw
 reg:block:heavy_starter
+reg:block:hi_flow_exhaust_manifold
+reg:block:hi_flow_intake_manifold
 reg:block:intake_manifold
 reg:block:intercooler
 reg:block:large_battery
@@ -706,6 +770,7 @@ reg:block:reboiler
 reg:block:rotor_housing
 reg:block:soot_trap
 reg:block:starter
+reg:block:summing_differential
 reg:block:sump
 reg:block:supercharger
 reg:block:throttle
@@ -726,6 +791,7 @@ reg:blockEntity:crankshaft
 reg:blockEntity:cylinder
 reg:blockEntity:cylinder_head
 reg:blockEntity:data_flywheel
+reg:blockEntity:differential
 reg:blockEntity:dual_mass_flywheel
 reg:blockEntity:dyno
 reg:blockEntity:engine_cased_cogwheel
@@ -735,6 +801,7 @@ reg:blockEntity:exhaust_brake
 reg:blockEntity:framed_blueprint
 reg:blockEntity:governor
 reg:blockEntity:heat_exchanger
+reg:blockEntity:hi_flow_manifold
 reg:blockEntity:maf_sensor
 reg:blockEntity:maker_plate
 reg:blockEntity:manifold
@@ -744,6 +811,7 @@ reg:blockEntity:rain_cap
 reg:blockEntity:rotor_housing
 reg:blockEntity:soot_trap
 reg:blockEntity:starter
+reg:blockEntity:summing_differential
 reg:blockEntity:sump
 reg:blockEntity:supercharger
 reg:blockEntity:throttle
@@ -795,6 +863,8 @@ reg:item:high_compression_piston
 reg:item:high_compression_rotor
 reg:item:ignition_coil
 reg:item:incomplete_copper_gasket
+reg:item:incomplete_hi_flow_exhaust_manifold
+reg:item:incomplete_hi_flow_intake_manifold
 reg:item:injector_assist
 reg:item:jerry_can
 reg:item:light_connecting_rod

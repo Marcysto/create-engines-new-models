@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": {
+      "item": "create:brass_sheet"
+    },
+    "C": {
+      "item": "create:cogwheel"
+    },
+    "G": {
+      "item": "create:large_cogwheel"
+    },
+    "K": {
+      "item": "create:brass_casing"
+    },
+    "S": {
+      "item": "create:shaft"
+    }
+  },
+  "pattern": [
+    "BGB",
+    "CKC",
+    " S "
+  ],
+  "result": {
+    "count": 1,
+    "id": "create_engines:differential"
+  }
+}

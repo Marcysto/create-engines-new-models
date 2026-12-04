@@ -3001,7 +3001,7 @@ per RPM. Consequences:
 - **Both outputs tied back together** (geared into one line) cannot turn at different speeds; Create would break a block on
   the clash. Such a differential is held locked. A block added later that closes the loop while the sides differ is broken
   by Create as any mismatched gear loop is.
-- **Offroad wheel brakes steer through it (author, 2026-12-04: "I definitely want that"; to build after summing).** Offroad
+- **Offroad wheel brakes steer through it (author, 2026-12-04: "I definitely want that"; built 2026-12-04, see below).** Offroad
   (in the Aeronautics bundle) brakes a wheel mount with a redstone signal above it, but a braked wheel only pushes less: its
   shaft turns on and asks the network the same stress (as read from Offroad 1.3.2's `WheelMountBlockEntity` by another
   session; not checked here, Offroad is not on this build's classpath). So the differential would see two equal sides and
@@ -3045,6 +3045,14 @@ renderer of the three shaft halves, and `DifferentialGameTests`. Placeholders: C
 Ponder, no wear on the clutch pack, no sound. The dial stands in for the open and limited-slip tiers until the author picks
 them; the comparator's full-scale slip of 1 is a pick, not a decision.
 
+**Offroad brake compat built (2026-12-04).** Read from Offroad 1.3.2's `WheelMountBlockEntity` bytecode: a mount's brake is
+`level.getSignal(pos.above(), Direction.UP)` over 15, as the roadmap line above said. In `DifferentialLoads` any network member
+whose class is (or extends) that one, found by name, adds `DifferentialSplit.brakeStress(signal, rpm)` to its side's stress:
+`BRAKE_TORQUE` 8 stress per RPM at a full signal, a mechanical press's worth, scaled by the signal. Those 8 are my pick, not the
+author's (open question above); the added stress only steers the split, it is never charged to the network. Unit-tested
+(`DifferentialSplitTest`) and in `OffroadDifferentialGameTests` (the `runGameTestServerSable` row: braked side slows, the other
+speeds up, release evens out; passes at once without Offroad). Not seen on a real wheeled build.
+
 **Summing built (2026-12-04, unseen in game).** A second block, `SummingDifferentialBlock` (`content/differential`), because
 a split shaft cannot sum: both its input faces would join the engines' networks into one. Only the output face carries a
 shaft; the two side faces take the ends of two crankshafts, which it reads without connecting. Its block entity is a
@@ -3056,7 +3064,9 @@ that are mine, not the author's: output always turns one way; a stopped engine g
 load; no stall protection beyond the capacity cap. Placeholders as for the splitting block; `SummingDifferentialGameTests`
 use bare cranks with speeds set by hand, so a run with real engines is still owed.
 
-**Open for the author:** the tiers and recipes, and the dial's range and default. **When built:** unit tests of the split in `engine/sim`, GameTests for summing
+**Recipes (author approved, 2026-12-04):** the Differential is a brass casing, a large cogwheel, two cogwheels, two brass
+sheets and a shaft; the Summing Differential is a Differential, a precision mechanism, a brass casing and two shafts
+(`DifferentialRecipesTest`). **Open for the author:** whether limited-slip becomes its own upgrade item, and the dial's range and default. **When built:** unit tests of the split in `engine/sim`, GameTests for summing
 two engines, a side losing its load, locking and save and reload, a pitest pass on the new sim code, a Ponder scene, goggle
 lines, a hitbox fit for the model, a trailer entry and a changelog line.
 

@@ -367,14 +367,15 @@ that changes how an existing engine behaves says so in its changelog. More on
   torque, so a side that loses its load spins up to twice the input and the loaded one creeps; a dial from 0 to 100% blends
   that towards locked, and any redstone signal locks it. A comparator reads how far the sides would differ unlocked, so one
   wired back into the lock holds steady. Outputs geared back round to each other keep it locked. Driven through a side, it
-  passes nothing. Not craftable yet (creative menu only), and it borrows Create's gearbox look for now.
+  passes nothing. Crafted from a brass casing, a large cogwheel, two cogwheels, two brass sheets and a shaft; it borrows
+  Create's gearbox look for now.
 - New, in progress, **the Summing Differential**: two engines onto one load without making them one engine. Put the end of
   a crankshaft against each of its two side faces; its single shaft is the output. The output turns at the mean of the two
   engines' speeds and each engine carries half the output's torque, so each keeps its own simulation, throttle and governor
   (a diesel and a spark engine, or a big one and a small helper, can share a load). It offers twice what the weaker engine
   can carry, so a weak engine caps it; one engine stopped gives half the other's speed. Its side faces carry no shaft, so
-  the engines stay in networks of their own. Not craftable yet (creative menu only), it borrows Create's gearbox look for
-  now.
+  the engines stay in networks of their own. Crafted from a Differential, a precision mechanism, a brass casing and two shafts; it borrows Create's gearbox look
+  for now.
 - Change (looks only, approved by the author 2026-12-04), **an exhaust run hotter than its pipes take glows faintly along
   its flanges and wrapping**: when the exhaust heat on a run passes 4 heat units a second for each head it serves (a naturally
   aspirated cylinder at speed makes about 3, so mostly boosted, nitrous or hot-fuel engines), its Exhaust Manifolds glow
