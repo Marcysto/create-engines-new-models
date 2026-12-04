@@ -4,12 +4,18 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.io.IOException;
+import java.io.Reader;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Locale;
+
+import com.google.gson.JsonObject;
+import com.google.gson.JsonParser;
 
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Test;
@@ -35,7 +41,8 @@ class BalanceSweepTest {
 		Tuning.reset();
 	}
 
-	private record Fuel(String name, FuelSpec spec) {
+	/** {@code route} names the refining recipe that makes the fuel in a column ({@code null}: raw, or not made by this mod). */
+	private record Fuel(String name, FuelSpec spec, String route) {
 	}
 
 	private record Build(String name, CylinderSpec spec) {
@@ -65,9 +72,11 @@ class BalanceSweepTest {
 		}
 	}
 
-	private static final List<Fuel> FUELS = List.of(new Fuel("Plant oil", FuelSpec.PLANT_OIL), new Fuel("Biodiesel", FuelSpec.BIODIESEL),
-		new Fuel("Diesel", FuelSpec.DIESEL), new Fuel("Kerosene", FuelSpec.KEROSENE), new Fuel("Naphtha", FuelSpec.NAPHTHA),
-		new Fuel("Gasoline", FuelSpec.GASOLINE), new Fuel("Ethanol", FuelSpec.ETHANOL), new Fuel("Methanol", FuelSpec.METHANOL));
+	private static final List<Fuel> FUELS = List.of(new Fuel("Plant oil", FuelSpec.PLANT_OIL, null),
+		new Fuel("Biodiesel", FuelSpec.BIODIESEL, null), new Fuel("Diesel", FuelSpec.DIESEL, "diesel"),
+		new Fuel("Kerosene", FuelSpec.KEROSENE, "kerosene"), new Fuel("Naphtha", FuelSpec.NAPHTHA, null),
+		new Fuel("Gasoline", FuelSpec.GASOLINE, "gasoline"), new Fuel("Ethanol", FuelSpec.ETHANOL, "ethanol"),
+		new Fuel("Methanol", FuelSpec.METHANOL, "methanol"));
 
 	private static final List<Build> BUILDS = List.of(new Build("Crude", CylinderSpec.CRUDE),
 		new Build("Precision", CylinderSpec.build(true, true, true, true)));
@@ -75,6 +84,64 @@ class BalanceSweepTest {
 	private static final List<Induction> INDUCTIONS = List.of(new Induction("Naturally aspirated", 0, false, false),
 		new Induction("1 turbo", 1, false, false), new Induction("2 turbos", 2, false, false),
 		new Induction("Supercharger", 0, true, false), new Induction("Turbo + intercooler", 1, false, true));
+
+	private static final Path RECIPES = Path.of("src/main/resources/data/create_engines/recipe/refining");
+
+	/** What one mB of a fuel takes through the column recipes: the raw feed it comes from and the catalyst items used on the way. */
+	private record Cost(String root, double rootMb, Map<String, Double> items) {
+	}
+
+	/**
+	 * Walks the column recipe for {@code route} back to a feed no recipe makes (gasoline to diesel to plant oil), so the cost is in
+	 * raw feed and catalysts, per mB of the final fuel. {@code null} for a fuel with no column recipe here.
+	 */
+	private static Cost cost(String route) {
+		if (route == null)
+			return null;
+		double need = 1;
+		Map<String, Double> items = new LinkedHashMap<>();
+		String file = route;
+		while (true) {
+			JsonObject json;
+			try (Reader in = Files.newBufferedReader(RECIPES.resolve(file + ".json"))) {
+				json = JsonParser.parseReader(in).getAsJsonObject();
+			} catch (IOException e) {
+				throw new java.io.UncheckedIOException(e);
+			}
+			JsonObject feed = json.getAsJsonObject("feed");
+			need *= feed.get("amount").getAsDouble() / json.getAsJsonObject("product").get("amount").getAsDouble();
+			if (json.has("catalyst")) {
+				JsonObject catalyst = json.getAsJsonObject("catalyst");
+				JsonObject ingredient = catalyst.getAsJsonObject("ingredient");
+				String name = ingredient.has("item") ? ingredient.get("item").getAsString() : "#" + ingredient.get("tag").getAsString();
+				items.merge(name.replace("minecraft:", ""), need / catalyst.get("feed_per_item").getAsDouble(), Double::sum);
+			}
+			String fluid = feed.get("fluid").getAsString();
+			String next = fluid.substring(fluid.indexOf(':') + 1);
+			if (!Files.exists(RECIPES.resolve(next + ".json")))
+				return new Cost(next, need, items);
+			file = next;
+		}
+	}
+
+	/** A bucket of this fuel's cost in raw feed, as the cost walk gives it; plant oil is its own raw feed. */
+	private static Cost costOf(Fuel fuel) {
+		return fuel.spec == FuelSpec.PLANT_OIL ? new Cost("plant_oil", 1, Map.of()) : cost(fuel.route);
+	}
+
+	/** SU of work for each bucket of raw feed: economy (SU per mB/s) over the raw mB each product mB takes. */
+	private static double perRawBucket(Row row) {
+		Cost cost = costOf(row.fuel);
+		return cost == null || !row.runs() ? 0 : row.economy() * 1000 / cost.rootMb;
+	}
+
+	private static String items(Cost cost) {
+		if (cost.items.isEmpty())
+			return "none";
+		List<String> parts = new ArrayList<>();
+		cost.items.forEach((name, perMb) -> parts.add(f(perMb * 1000, 2) + " " + name));
+		return String.join(", ", parts);
+	}
 
 	private static Row run(Fuel fuel, boolean spark, Build build, Induction induction) {
 		Camshaft cam = new Camshaft();
@@ -144,23 +211,42 @@ class BalanceSweepTest {
 		out.append("real simulation and the test fails if it no longer matches: after a change you meant, run the test with `BALANCE_SWEEP_REGEN=1` and the diff of\n");
 		out.append("this file is the review. It only measures. The limits that hold the tiers are in `ProgressionBalanceTest` and `CombustionOutputTest`.\n\n");
 
+		out.append("## What a bucket costs\n\n");
+		out.append("A bucket (1000 mB) of each fuel through the shipped column recipes in `data/create_engines/recipe/refining/`, walked back to the raw feed:\n");
+		out.append("gasoline and kerosene are made from diesel, which is made from plant oil. Read from the recipe files, so it moves when they do. Catalyst\n");
+		out.append("items are different things (coal, blaze powder, glowstone, nether wart, logs), so they are listed, not added up. Biodiesel and naphtha have no\n");
+		out.append("column recipe here (biodiesel is made in a basin, naphtha comes from other mods) and have no cost in this sweep. Costs do not count heat, speed or\n");
+		out.append("the cost of building the column. Compare fuels only within one raw feed.\n\n");
+		out.append("| Fuel | Raw feed per bucket (mB) | Catalyst items per bucket |\n| --- | ---: | --- |\n");
+		for (Fuel fuel : FUELS) {
+			Cost c = costOf(fuel);
+			if (c == null)
+				out.append("| " + fuel.name + " | no column recipe | — |\n");
+			else
+				out.append("| " + fuel.name + " | " + f(c.rootMb * 1000, 0) + " " + c.root.replace('_', ' ') + " | " + items(c) + " |\n");
+		}
+		Cost superheated = cost("ethanol_superheated");
+		out.append("| Ethanol, superheated | " + f(superheated.rootMb * 1000, 0) + " " + superheated.root.replace('_', ' ') + " | " + items(superheated) + " |\n");
+
 		String group = "";
 		for (Row row : rows) {
 			if (!row.group().equals(group)) {
 				group = row.group();
-				out.append("\n## " + group + "\n\n| Fuel | Power (SU) | Steam engines | Best RPM | Fuel (mB/s) | Economy |\n| --- | ---: | ---: | ---: | ---: | ---: |\n");
+				out.append("\n## " + group + "\n\n| Fuel | Power (SU) | Steam engines | Best RPM | Fuel (mB/s) | Economy | SU·s per bucket of raw feed |\n| --- | ---: | ---: | ---: | ---: | ---: | ---: |\n");
 			}
+			double perRaw = perRawBucket(row);
 			if (!row.runs())
-				out.append("| " + row.fuel.name + " | — | — | — | — | — |\n");
+				out.append("| " + row.fuel.name + " | — | — | — | — | — | — |\n");
 			else
 				out.append("| " + row.fuel.name + " | " + f(row.power, 0) + " | " + f(row.steamEngines(), 2) + " | " + f(row.rpm, 0) + " | "
-					+ f(row.fuelRate, 2) + " | " + f(row.economy(), 0) + " |\n");
+					+ f(row.fuelRate, 2) + " | " + f(row.economy(), 0) + " | " + (perRaw > 0 ? f(perRaw, 0) : "—") + " |\n");
 		}
 
 		out.append("\n## Who leads each group\n\n");
-		out.append("The fuel with the most power and the fuel with the best economy in each group, then any fuel that leads nowhere: a fuel that is\n");
-		out.append("never best is either a cheap early fuel by design or a question for the author. Fuel costs differ in the refinery, which this does not see.\n\n");
-		out.append("| Group | Most power | Best economy |\n| --- | --- | --- |\n");
+		out.append("The fuel with the most power, the fuel with the best economy, and the fuel that gives the most work for a bucket of plant oil (the\n");
+		out.append("diesel family: plant oil, diesel, gasoline, kerosene) in each group, then any fuel that leads nowhere. A fuel that is never best is either a\n");
+		out.append("cheap early fuel by design or a question for the author. Ethanol and methanol come from other raw feeds, so they cannot lead per bucket of oil.\n\n");
+		out.append("| Group | Most power | Best economy | Most work per bucket of plant oil |\n| --- | --- | --- | --- |\n");
 		java.util.Set<String> leaders = new java.util.TreeSet<>();
 		for (String g : rows.stream().map(Row::group).distinct().toList()) {
 			List<Row> running = rows.stream().filter(r -> r.group().equals(g) && r.runs()).toList();
@@ -168,9 +254,15 @@ class BalanceSweepTest {
 				continue;
 			Row power = running.stream().max(java.util.Comparator.comparingDouble((Row r) -> r.power)).orElseThrow();
 			Row economy = running.stream().max(java.util.Comparator.comparingDouble(Row::economy)).orElseThrow();
+			Row oil = running.stream().filter(r -> {
+				Cost c = costOf(r.fuel);
+				return c != null && c.root.equals("plant_oil");
+			}).max(java.util.Comparator.comparingDouble(BalanceSweepTest::perRawBucket)).orElse(null);
 			leaders.add(power.fuel.name);
 			leaders.add(economy.fuel.name);
-			out.append("| " + g + " | " + power.fuel.name + " | " + economy.fuel.name + " |\n");
+			if (oil != null)
+				leaders.add(oil.fuel.name);
+			out.append("| " + g + " | " + power.fuel.name + " | " + economy.fuel.name + " | " + (oil == null ? "—" : oil.fuel.name) + " |\n");
 		}
 		List<String> never = FUELS.stream().map(Fuel::name).filter(n -> !leaders.contains(n)).toList();
 		out.append("\nLeads nowhere: " + (never.isEmpty() ? "none" : String.join(", ", never)) + ".\n");
