@@ -145,7 +145,7 @@ Minecraft 1.21.1 · NeoForge 21.1.219 or newer · Create 6.0.10 (build 257 or ne
 - **Hi-flow Intake and Exhaust Manifolds**: wider pipes that drop in where the standard ones were. A run that is wide all
   through breathes more the faster it turns (about a quarter more torque on a V8 at full speed with both sides wide) and
   gives back a few percent when slow. A wide body behind a standard mouth, or a wide mouth on a standard body, sits between.
-  Goggles on a Hi-flow pipe say which side holds the engine back, and the coated exhaust takes more heat before its seams glow
+  Goggles on a Hi-flow pipe say which side holds the engine back, and the coated exhaust takes more heat before it glows
 - **Thin air**: above y 128 the air thins (to about 0.85 of sea level at the build limit, and less beyond it), so a
   naturally aspirated engine loses power as it climbs and a turbocharger or supercharger earns its place. It matters most
   for engines on Create Aeronautics aircraft, where the air is Sable's own air pressure at the engine's height. Without Sable,

@@ -189,11 +189,13 @@ def arm(style):
 
 
 def seam_glow(wide):
-    """A thin hot band round the middle of an exhaust arm's flange, in the north frame: the faint glow of a run hotter than
-    the pipe takes (2.8). Just proud of the flange, so it reads as the seam and not as a new part."""
-    edge = 2.4 if wide else 3.4
-    return [dict(box((edge, edge, 0.8), (16 - edge, 16 - edge, 1.2), "glow"),
-                 neoforge_data={"block_light": 9, "sky_light": 9})]
+    """The faint glow of a run hotter than the pipe takes (2.8), in the north frame: a hot rim standing clear of the
+    flange's edge, and two hot bands round the wrapped pipe behind it, so the heat reads as glowing metal along the arm and
+    not as one hairline on the flange."""
+    flange, wrap, bands = (2.2, 3.2, ((2.45, 2.85), (3.0, 3.4))) if wide else (3.2, 4.2, ((2.5, 3.0), (3.7, 4.2)))
+    pieces = [box((flange, flange, 0.4), (16 - flange, 16 - flange, 1.6), "glow")]
+    pieces += [box((wrap, wrap, lo), (16 - wrap, 16 - wrap, hi), "glow") for lo, hi in bands]
+    return [dict(piece, neoforge_data={"block_light": 11, "sky_light": 11}) for piece in pieces]
 
 
 def core(style):

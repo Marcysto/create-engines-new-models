@@ -302,7 +302,7 @@ final class CEBlockstates {
 				.condition(ManifoldBlock.CONNECTIONS.get(direction), true)
 				.condition(Encasing.ENCASED, false)
 				.end();
-		// An exhaust pipe on a run hotter than it takes glows faintly at its flange seams (2.8)
+		// An exhaust pipe on a run hotter than it takes glows faintly along its flanges and wrapping (2.8)
 		if (context.get()
 			.defaultBlockState()
 			.hasProperty(com.createengines.content.airflow.ExhaustManifoldBlock.HOT))

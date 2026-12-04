@@ -1,7 +1,7 @@
 package com.createengines.engine.sim;
 
 /**
- * How much exhaust heat a pipe takes before it is stressed, and when its flange seams glow (2.8). Only a look and a
+ * How much exhaust heat a pipe takes before it is stressed, and when its flanges and wrapping glow (2.8). Only a look and a
  * goggle line: a stressed pipe changes nothing the engine makes or does (author, 2026-12-04).
  *
  * <p>Judged per head the run serves, since a run that serves more heads is that much more pipe: about 3 heat a second

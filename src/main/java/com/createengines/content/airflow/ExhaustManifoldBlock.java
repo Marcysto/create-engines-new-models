@@ -9,7 +9,7 @@ import net.minecraft.world.level.block.state.properties.BooleanProperty;
 
 /**
  * A plain exhaust pipe, thin or Hi-flow. 2.8: when its run carries more exhaust heat than it takes
- * ({@link com.createengines.engine.sim.ManifoldHeat}) its flange seams glow faintly. The glow is only a look: nothing the
+ * ({@link com.createengines.engine.sim.ManifoldHeat}) its flanges and wrapping glow faintly. The glow is only a look: nothing the
  * engine makes or does changes with it.
  */
 public class ExhaustManifoldBlock extends PlainManifoldBlock {

@@ -122,7 +122,7 @@ public final class HiFlowScenes {
 		scene.idle(120);
 		scene.overlay()
 			.showText(110)
-			.text("An exhaust run carrying more heat than its pipes take glows faintly at the flange seams. It is only a look. The coated Hi-flow exhaust takes half as much heat again before it glows.")
+			.text("An exhaust run carrying more heat than its pipes take glows faintly along its flanges and wrapping. It is only a look. The coated Hi-flow exhaust takes half as much heat again before it glows.")
 			.pointAt(util.vector()
 				.topOf(exhaustPipe))
 			.placeNearTarget();
