@@ -20,7 +20,7 @@ class FileSizeRatchetTest {
 
 	/** Path to the most lines it may have. Zero means the file was split up and is gone. */
 	private static final Map<String, Integer> CAPS = new TreeMap<>(Map.ofEntries(
-		Map.entry("src/main/java/com/createengines/client/ShowcaseRun.java", 755),
+		Map.entry("src/main/java/com/createengines/client/ShowcaseRun.java", 626),
 		Map.entry("src/main/java/com/createengines/client/VisualSmokeTest.java", 523),
 		Map.entry("src/main/java/com/createengines/content/cylinder/CylinderBlockEntity.java", 728),
 		Map.entry("src/main/java/com/createengines/engine/EngineController.java", 756),
