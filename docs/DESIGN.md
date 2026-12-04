@@ -1526,6 +1526,10 @@ streamed sound clicks when the filter goes on mid-sound is still to be listened 
   `Channel::stop` on the sound thread for every playing sound, then deletes the same sources itself without waiting, so a queued stop can reach a deleted
   source (`OpenAlUtil: Stop: Invalid name parameter`). The mixin empties `instanceToChannel` as `stopAll` begins, so nothing is queued;
   `channelAccess.clear()` still stops and deletes every source. It fails soft (`defaultRequire` 0), and the client audit's thread churn fails if it did not run.
+- **The sound tick guard** (`client.mixin.SoundTickGuardMixin`, 2026-12-04, for 2.8.0). `SoundEngine.tickNonPaused` loops over `tickingSounds` and `play`
+  adds a ticking sound to that list, so any mod playing a sound from inside a sound's tick ended the game with a ConcurrentModificationException
+  (seen on 2.7.1 beside Sable, with no frame of ours in the trace). The mixin sets `SoundTickGuard` after the engine clears its queue and unsets it at
+  the return; while set, `play` of a ticking sound goes to `queueTickingSound` instead. Fails soft (`defaultRequire` 0); not yet audited in a client run.
 - **Starved engine voices** (`client.mixin.StarvedStreamMixin`, 2026-12-03, for 2.8.0, not part of the headphones). The sound engine keeps a stream four
   reads ahead (a fifth of a second for an engine note) and tops it up once a client tick, so a longer hitch plays the queue out and OpenAL stops the
   source; `ChannelAccess.scheduleTick` then lets go of any stopped source as a finished sound. Every engine note and the shared voice ended together on
