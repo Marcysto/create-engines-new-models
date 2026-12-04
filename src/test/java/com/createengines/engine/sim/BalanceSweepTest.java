@@ -142,7 +142,7 @@ class BalanceSweepTest {
 	private static final Path RECIPES = Path.of("src/main/resources/data/create_engines/recipe/refining");
 
 	/** What one mB of a fuel takes through the column recipes: the raw feed it comes from and the catalyst items used on the way. */
-	private record Cost(String root, double rootMb, Map<String, Double> items) {
+	private record Cost(String root, double rootMb, Map<String, Double> items, double heat) {
 	}
 
 	/**
@@ -153,6 +153,7 @@ class BalanceSweepTest {
 		if (route == null)
 			return null;
 		double need = 1;
+		double heat = 0;
 		Map<String, Double> items = new LinkedHashMap<>();
 		String file = route;
 		while (true) {
@@ -164,6 +165,9 @@ class BalanceSweepTest {
 			}
 			JsonObject feed = json.getAsJsonObject("feed");
 			need *= feed.get("amount").getAsDouble() / json.getAsJsonObject("product").get("amount").getAsDouble();
+			String level = json.has("heat") ? json.get("heat").getAsString() : "heated";
+			double speed = json.has("speed") ? json.get("speed").getAsDouble() : 1.0;
+			heat += need * heatPrice(level) / speed;
 			if (json.has("catalyst")) {
 				JsonObject catalyst = json.getAsJsonObject("catalyst");
 				JsonObject ingredient = catalyst.getAsJsonObject("ingredient");
@@ -173,14 +177,14 @@ class BalanceSweepTest {
 			String fluid = feed.get("fluid").getAsString();
 			String next = fluid.substring(fluid.indexOf(':') + 1);
 			if (!Files.exists(RECIPES.resolve(next + ".json")))
-				return new Cost(next, need, items);
+				return new Cost(next, need, items, heat);
 			file = next;
 		}
 	}
 
 	/** A bucket of this fuel's cost in raw feed, as the cost walk gives it; plant oil is its own raw feed. */
 	private static Cost costOf(Fuel fuel) {
-		return fuel.spec == FuelSpec.PLANT_OIL ? new Cost("plant_oil", 1, Map.of()) : cost(fuel.route);
+		return fuel.spec == FuelSpec.PLANT_OIL ? new Cost("plant_oil", 1, Map.of(), 0) : cost(fuel.route);
 	}
 
 	/**
@@ -194,6 +198,20 @@ class BalanceSweepTest {
 	private static final Map<String, Double> PRICE = Map.of("#coals", 1.0, "#logs_that_burn", 0.5, "nether_wart", 3.0, "glowstone_dust", 3.0,
 		"blaze_powder", 10.0, "water", 0.5, "plant_oil", 4.0, "sugar_mash", 4.0);
 
+	/**
+	 * What a bucket of feed costs to run through one route, by the heat the route asks, before dividing by its speed (a slow route holds
+	 * the burner longer). A first pass for the author to tune: a kindled burner is cheap, a seething one needs the dearer fuel, and a route that
+	 * asks for no heat costs none. A superheated route is never priced as the same recipe at heated.
+	 */
+	private static final Map<String, Double> HEAT_PRICE = Map.of("none", 0.0, "heated", 1.0, "superheated", 3.0);
+
+	private static double heatPrice(String level) {
+		Double value = HEAT_PRICE.get(level);
+		if (value == null)
+			throw new IllegalStateException("BalanceSweepTest.HEAT_PRICE has no price for " + level);
+		return value;
+	}
+
 	private static double price(String name) {
 		Double value = PRICE.get(name);
 		if (value == null)
@@ -203,7 +221,7 @@ class BalanceSweepTest {
 
 	/** What a bucket of the fuel costs in {@link #PRICE} units: its raw feed and every catalyst item along the way. */
 	private static double bucketCost(Cost cost) {
-		double total = cost.rootMb * price(cost.root);
+		double total = cost.rootMb * price(cost.root) + cost.heat;
 		for (Map.Entry<String, Double> item : cost.items.entrySet())
 			total += item.getValue() * 1000 * price(item.getKey());
 		return total;
@@ -226,6 +244,10 @@ class BalanceSweepTest {
 		new TreeMap<>(PRICE).forEach((name, value) -> parts.add(name.replace("#", "").replace('_', ' ') + " " + f(value, 1)
 			+ (Set.of("water", "plant_oil", "sugar_mash").contains(name) ? " per bucket" : "")));
 		return String.join(", ", parts);
+	}
+
+	private static String heatPrices() {
+		return "no heat " + f(HEAT_PRICE.get("none"), 1) + ", heated " + f(HEAT_PRICE.get("heated"), 1) + ", superheated " + f(HEAT_PRICE.get("superheated"), 1);
 	}
 
 	private static String items(Cost cost) {
@@ -443,6 +465,8 @@ class BalanceSweepTest {
 		out.append("Prices, in units where a coal is 1: " + prices() + ". Coal is the lowest tier of catalyst, nether wart the middle, blaze powder the high; sugar mash\n");
 		out.append("costs more than water, and plant oil and sugar mash cost about the same (the author's ordering). Glowstone dust and burnable logs were not\n");
 		out.append("ranked by the author: glowstone is priced as wart (a nether item) and logs at half a coal (a coal is one extra step on a log, the author's figure). Change `PRICE` in `BalanceSweepTest` and regenerate to retune.\n");
+		out.append("Heat is priced per bucket of feed through a route, divided by the route's speed (a slow route holds the burner longer): " + heatPrices() + ". So the same recipe\n");
+		out.append("at a hotter heat costs more. These are first-pass figures for the author to tune (`HEAT_PRICE` in `BalanceSweepTest`).\n");
 		out.append("Electricity is not priced: the injector assist and ignition coil show the charge they draw (below).\n\n");
 		out.append("| Fuel | Raw feed per bucket (mB) | Catalyst items per bucket | Cost per bucket |\n| --- | ---: | --- | ---: |\n");
 		for (Fuel fuel : FUELS) {

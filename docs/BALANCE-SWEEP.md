@@ -19,19 +19,21 @@ the cost of building the column. A pilot-shot engine's work per cost adds the di
 Prices, in units where a coal is 1: coals 1.0, logs that burn 0.5, blaze powder 10.0, glowstone dust 3.0, nether wart 3.0, plant oil 4.0 per bucket, sugar mash 4.0 per bucket, water 0.5 per bucket. Coal is the lowest tier of catalyst, nether wart the middle, blaze powder the high; sugar mash
 costs more than water, and plant oil and sugar mash cost about the same (the author's ordering). Glowstone dust and burnable logs were not
 ranked by the author: glowstone is priced as wart (a nether item) and logs at half a coal (a coal is one extra step on a log, the author's figure). Change `PRICE` in `BalanceSweepTest` and regenerate to retune.
+Heat is priced per bucket of feed through a route, divided by the route's speed (a slow route holds the burner longer): no heat 0.0, heated 1.0, superheated 3.0. So the same recipe
+at a hotter heat costs more. These are first-pass figures for the author to tune (`HEAT_PRICE` in `BalanceSweepTest`).
 Electricity is not priced: the injector assist and ignition coil show the charge they draw (below).
 
 | Fuel | Raw feed per bucket (mB) | Catalyst items per bucket | Cost per bucket |
 | --- | ---: | --- | ---: |
 | Plant oil | 1000 plant oil | none | 4.0 |
 | Biodiesel | no column recipe | — | — |
-| Diesel | 909 plant oil | 0.91 #coals | 4.5 |
-| Kerosene | 826 plant oil | 0.91 glowstone_dust, 0.83 #coals | 6.9 |
+| Diesel | 909 plant oil | 0.91 #coals | 5.5 |
+| Kerosene | 826 plant oil | 0.91 glowstone_dust, 0.83 #coals | 8.8 |
 | Naphtha | no column recipe | — | — |
-| Gasoline | 826 plant oil | 0.91 blaze_powder, 0.83 #coals | 13.2 |
-| Ethanol | 5882 sugar mash | 5.88 nether_wart | 41.2 |
-| Methanol | 3788 water | 94.70 #logs_that_burn | 49.2 |
-| Ethanol, superheated | 2941 sugar mash | 2.94 nether_wart | 20.6 |
+| Gasoline | 826 plant oil | 0.91 blaze_powder, 0.83 #coals | 15.3 |
+| Ethanol | 5882 sugar mash | 5.88 nether_wart | 52.9 |
+| Methanol | 3788 water | 94.70 #logs_that_burn | 72.0 |
+| Ethanol, superheated | 2941 sugar mash | 2.94 nether_wart | 38.2 |
 
 ## Crude / Naturally aspirated / spark
 
@@ -39,12 +41,12 @@ Electricity is not priced: the injector assist and ignition coil show the charge
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | Plant oil | 18173 | 1.11 | 96 | 2.21 | 8207 | 2051739 |
 | Biodiesel | 19586 | 1.20 | 96 | 2.09 | 9393 | — |
-| Diesel | 22368 | 1.37 | 96 | 2.09 | 10718 | 2358055 |
-| Kerosene | 26888 | 1.64 | 96 | 2.29 | 11734 | 1710676 |
+| Diesel | 22368 | 1.37 | 96 | 2.09 | 10718 | 1965046 |
+| Kerosene | 26888 | 1.64 | 96 | 2.29 | 11734 | 1340236 |
 | Naphtha | 27858 | 1.70 | 96 | 2.45 | 11371 | — |
-| Gasoline | 29916 | 1.83 | 96 | 2.37 | 12627 | 954918 |
-| Ethanol | 28627 | 1.75 | 96 | 3.86 | 7411 | 179987 |
-| Methanol | 29609 | 1.81 | 96 | 5.35 | 5530 | 112306 |
+| Gasoline | 29916 | 1.83 | 96 | 2.37 | 12627 | 827366 |
+| Ethanol | 28627 | 1.75 | 96 | 3.86 | 7411 | 139990 |
+| Methanol | 29609 | 1.81 | 96 | 5.35 | 5530 | 76841 |
 
 ## Crude / Naturally aspirated / compression
 
@@ -52,7 +54,7 @@ Electricity is not priced: the injector assist and ignition coil show the charge
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | Plant oil | 18057 | 1.10 | 80 | 1.98 | 9143 | 2285675 |
 | Biodiesel | 19330 | 1.18 | 80 | 1.86 | 10394 | — |
-| Diesel | 22022 | 1.34 | 96 | 2.09 | 10552 | 2321412 |
+| Diesel | 22022 | 1.34 | 96 | 2.09 | 10552 | 1934510 |
 | Kerosene | — | — | — | — | — | — |
 | Naphtha | — | — | — | — | — | — |
 | Gasoline | — | — | — | — | — | — |
@@ -65,12 +67,12 @@ Electricity is not priced: the injector assist and ignition coil show the charge
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | Plant oil | 18057 | 1.10 | 80 | 1.98 | 0.00 | 9143 | 2285675 |
 | Biodiesel | 19330 | 1.18 | 80 | 1.86 | 0.00 | 10394 | — |
-| Diesel | 22022 | 1.34 | 96 | 2.09 | 0.00 | 10552 | 2321412 |
-| Kerosene | 25776 | 1.57 | 96 | 2.29 | 0.18 | 11248 | 1557166 |
+| Diesel | 22022 | 1.34 | 96 | 2.09 | 0.00 | 10552 | 1934510 |
+| Kerosene | 25776 | 1.57 | 96 | 2.29 | 0.18 | 11248 | 1223654 |
 | Naphtha | 26694 | 1.63 | 96 | 2.45 | 0.20 | 10895 | — |
-| Gasoline | 28702 | 1.75 | 96 | 2.37 | 0.19 | 12113 | 891559 |
-| Ethanol | 27289 | 1.67 | 96 | 3.86 | 0.31 | 7064 | 170055 |
-| Methanol | 28123 | 1.72 | 96 | 5.35 | 0.43 | 5252 | 105880 |
+| Gasoline | 28702 | 1.75 | 96 | 2.37 | 0.19 | 12113 | 771650 |
+| Ethanol | 27289 | 1.67 | 96 | 3.86 | 0.31 | 7064 | 132342 |
+| Methanol | 28123 | 1.72 | 96 | 5.35 | 0.43 | 5252 | 72539 |
 
 ## Crude / 1 turbo / spark
 
@@ -78,12 +80,12 @@ Electricity is not priced: the injector assist and ignition coil show the charge
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | Plant oil | 16440 | 1.00 | 96 | 3.16 | 5199 | 1299856 |
 | Biodiesel | 17892 | 1.09 | 96 | 2.98 | 5995 | — |
-| Diesel | 20722 | 1.26 | 96 | 3.00 | 6907 | 1519623 |
-| Kerosene | 47258 | 2.88 | 128 | 4.03 | 11729 | 1709894 |
+| Diesel | 20722 | 1.26 | 96 | 3.00 | 6907 | 1266353 |
+| Kerosene | 47258 | 2.88 | 128 | 4.03 | 11729 | 1339623 |
 | Naphtha | 48829 | 2.98 | 128 | 4.31 | 11330 | — |
-| Gasoline | 52413 | 3.20 | 128 | 4.17 | 12566 | 950277 |
-| Ethanol | 50428 | 3.08 | 128 | 6.70 | 7521 | 182658 |
-| Methanol | 52613 | 3.21 | 128 | 9.13 | 5763 | 117036 |
+| Gasoline | 52413 | 3.20 | 128 | 4.17 | 12566 | 823345 |
+| Ethanol | 50428 | 3.08 | 128 | 6.70 | 7521 | 142067 |
+| Methanol | 52613 | 3.21 | 128 | 9.13 | 5763 | 80077 |
 
 ## Crude / 1 turbo / compression
 
@@ -91,7 +93,7 @@ Electricity is not priced: the injector assist and ignition coil show the charge
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | Plant oil | 32009 | 1.95 | 112 | 3.59 | 8917 | 2229293 |
 | Biodiesel | 34378 | 2.10 | 112 | 3.39 | 10155 | — |
-| Diesel | 38930 | 2.38 | 112 | 3.40 | 11461 | 2521338 |
+| Diesel | 38930 | 2.38 | 112 | 3.40 | 11461 | 2101115 |
 | Kerosene | — | — | — | — | — | — |
 | Naphtha | — | — | — | — | — | — |
 | Gasoline | — | — | — | — | — | — |
@@ -104,12 +106,12 @@ Electricity is not priced: the injector assist and ignition coil show the charge
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | Plant oil | 32009 | 1.95 | 112 | 3.59 | 0.00 | 8917 | 2229293 |
 | Biodiesel | 34378 | 2.10 | 112 | 3.39 | 0.00 | 10155 | — |
-| Diesel | 38930 | 2.38 | 112 | 3.40 | 0.00 | 11461 | 2521338 |
-| Kerosene | 44834 | 2.74 | 112 | 3.74 | 0.30 | 11978 | 1658286 |
+| Diesel | 38930 | 2.38 | 112 | 3.40 | 0.00 | 11461 | 2101115 |
+| Kerosene | 44834 | 2.74 | 112 | 3.74 | 0.30 | 11978 | 1303117 |
 | Naphtha | 46262 | 2.82 | 112 | 4.00 | 0.32 | 11553 | — |
-| Gasoline | 49575 | 3.03 | 112 | 3.88 | 0.31 | 12788 | 941234 |
-| Ethanol | 47623 | 2.91 | 112 | 6.23 | 0.50 | 7643 | 183994 |
-| Methanol | 47313 | 2.89 | 128 | 9.14 | 0.73 | 5177 | 104356 |
+| Gasoline | 49575 | 3.03 | 112 | 3.88 | 0.31 | 12788 | 814644 |
+| Ethanol | 47623 | 2.91 | 112 | 6.23 | 0.50 | 7643 | 143190 |
+| Methanol | 47313 | 2.89 | 128 | 9.14 | 0.73 | 5177 | 71495 |
 
 ## Crude / 2 turbos / spark
 
@@ -117,12 +119,12 @@ Electricity is not priced: the injector assist and ignition coil show the charge
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | Plant oil | 18754 | 1.14 | 96 | 3.33 | 5631 | 1407683 |
 | Biodiesel | 20202 | 1.23 | 96 | 3.14 | 6437 | — |
-| Diesel | 23019 | 1.40 | 96 | 3.15 | 7319 | 1610231 |
-| Kerosene | 49626 | 3.03 | 128 | 4.15 | 11967 | 1744641 |
+| Diesel | 23019 | 1.40 | 96 | 3.15 | 7319 | 1341859 |
+| Kerosene | 49626 | 3.03 | 128 | 4.15 | 11967 | 1366845 |
 | Naphtha | 51194 | 3.12 | 128 | 4.44 | 11533 | — |
-| Gasoline | 54822 | 3.35 | 128 | 4.29 | 12764 | 965303 |
-| Ethanol | 52781 | 3.22 | 112 | 6.41 | 8229 | 199853 |
-| Methanol | 54960 | 3.35 | 128 | 9.37 | 5864 | 119088 |
+| Gasoline | 54822 | 3.35 | 128 | 4.29 | 12764 | 836364 |
+| Ethanol | 52781 | 3.22 | 112 | 6.41 | 8229 | 155441 |
+| Methanol | 54960 | 3.35 | 128 | 9.37 | 5864 | 81482 |
 
 ## Crude / 2 turbos / compression
 
@@ -130,7 +132,7 @@ Electricity is not priced: the injector assist and ignition coil show the charge
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | Plant oil | 34310 | 2.09 | 112 | 3.72 | 9221 | 2305357 |
 | Biodiesel | 36688 | 2.24 | 112 | 3.51 | 10467 | — |
-| Diesel | 41260 | 2.52 | 112 | 3.51 | 11754 | 2585887 |
+| Diesel | 41260 | 2.52 | 112 | 3.51 | 11754 | 2154906 |
 | Kerosene | — | — | — | — | — | — |
 | Naphtha | — | — | — | — | — | — |
 | Gasoline | — | — | — | — | — | — |
@@ -143,12 +145,12 @@ Electricity is not priced: the injector assist and ignition coil show the charge
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | Plant oil | 34310 | 2.09 | 112 | 3.72 | 0.00 | 9221 | 2305357 |
 | Biodiesel | 36688 | 2.24 | 112 | 3.51 | 0.00 | 10467 | — |
-| Diesel | 41260 | 2.52 | 112 | 3.51 | 0.00 | 11754 | 2585887 |
-| Kerosene | 47167 | 2.88 | 112 | 3.86 | 0.31 | 12223 | 1692147 |
+| Diesel | 41260 | 2.52 | 112 | 3.51 | 0.00 | 11754 | 2154906 |
+| Kerosene | 47167 | 2.88 | 112 | 3.86 | 0.31 | 12223 | 1329726 |
 | Naphtha | 48600 | 2.97 | 112 | 4.13 | 0.33 | 11777 | — |
-| Gasoline | 51939 | 3.17 | 112 | 3.99 | 0.32 | 13011 | 957612 |
-| Ethanol | 49933 | 3.05 | 112 | 6.42 | 0.51 | 7782 | 187329 |
-| Methanol | 49495 | 3.02 | 128 | 9.38 | 0.75 | 5275 | 106330 |
+| Gasoline | 51939 | 3.17 | 112 | 3.99 | 0.32 | 13011 | 828819 |
+| Ethanol | 49933 | 3.05 | 112 | 6.42 | 0.51 | 7782 | 145786 |
+| Methanol | 49495 | 3.02 | 128 | 9.38 | 0.75 | 5275 | 72848 |
 
 ## Crude / Supercharger / spark
 
@@ -156,12 +158,12 @@ Electricity is not priced: the injector assist and ignition coil show the charge
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | Plant oil | 17797 | 1.09 | 80 | 2.80 | 6349 | 1587171 |
 | Biodiesel | 18740 | 1.14 | 80 | 2.64 | 7101 | — |
-| Diesel | 21161 | 1.29 | 80 | 2.64 | 8016 | 1763540 |
-| Kerosene | 45878 | 2.80 | 128 | 3.89 | 11787 | 1718281 |
+| Diesel | 21161 | 1.29 | 80 | 2.64 | 8016 | 1469616 |
+| Kerosene | 45878 | 2.80 | 128 | 3.89 | 11787 | 1346193 |
 | Naphtha | 47387 | 2.89 | 128 | 4.16 | 11391 | — |
-| Gasoline | 50729 | 3.10 | 128 | 4.02 | 12622 | 954524 |
-| Ethanol | 47773 | 2.92 | 128 | 6.48 | 7372 | 179042 |
-| Methanol | 48378 | 2.95 | 128 | 8.84 | 5473 | 111150 |
+| Gasoline | 50729 | 3.10 | 128 | 4.02 | 12622 | 827025 |
+| Ethanol | 47773 | 2.92 | 128 | 6.48 | 7372 | 139255 |
+| Methanol | 48378 | 2.95 | 128 | 8.84 | 5473 | 76050 |
 
 ## Crude / Supercharger / compression
 
@@ -169,7 +171,7 @@ Electricity is not priced: the injector assist and ignition coil show the charge
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | Plant oil | 31239 | 1.91 | 112 | 3.51 | 8892 | 2222976 |
 | Biodiesel | 33400 | 2.04 | 112 | 3.31 | 10101 | — |
-| Diesel | 37588 | 2.29 | 112 | 3.31 | 11369 | 2501093 |
+| Diesel | 37588 | 2.29 | 112 | 3.31 | 11369 | 2084244 |
 | Kerosene | — | — | — | — | — | — |
 | Naphtha | — | — | — | — | — | — |
 | Gasoline | — | — | — | — | — | — |
@@ -182,12 +184,12 @@ Electricity is not priced: the injector assist and ignition coil show the charge
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | Plant oil | 31239 | 1.91 | 112 | 3.51 | 0.00 | 8892 | 2222976 |
 | Biodiesel | 33400 | 2.04 | 112 | 3.31 | 0.00 | 10101 | — |
-| Diesel | 37588 | 2.29 | 112 | 3.31 | 0.00 | 11369 | 2501093 |
-| Kerosene | 43002 | 2.62 | 112 | 3.63 | 0.29 | 11862 | 1642194 |
+| Diesel | 37588 | 2.29 | 112 | 3.31 | 0.00 | 11369 | 2084244 |
+| Kerosene | 43002 | 2.62 | 112 | 3.63 | 0.29 | 11862 | 1290471 |
 | Naphtha | 44348 | 2.71 | 112 | 3.87 | 0.31 | 11445 | — |
-| Gasoline | 47402 | 2.89 | 112 | 3.75 | 0.30 | 12657 | 931559 |
-| Ethanol | 44540 | 2.72 | 112 | 6.04 | 0.48 | 7377 | 177598 |
-| Methanol | 44982 | 2.75 | 112 | 8.23 | 0.66 | 5465 | 110164 |
+| Gasoline | 47402 | 2.89 | 112 | 3.75 | 0.30 | 12657 | 806270 |
+| Ethanol | 44540 | 2.72 | 112 | 6.04 | 0.48 | 7377 | 138212 |
+| Methanol | 44982 | 2.75 | 112 | 8.23 | 0.66 | 5465 | 75475 |
 
 ## Crude / Turbo + intercooler / spark
 
@@ -195,12 +197,12 @@ Electricity is not priced: the injector assist and ignition coil show the charge
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | Plant oil | 18493 | 1.13 | 96 | 3.40 | 5433 | 1358181 |
 | Biodiesel | 20066 | 1.22 | 96 | 3.21 | 6243 | — |
-| Diesel | 23134 | 1.41 | 96 | 3.23 | 7155 | 1574104 |
-| Kerosene | 52280 | 3.19 | 128 | 4.35 | 12015 | 1751530 |
+| Diesel | 23134 | 1.41 | 96 | 3.23 | 7155 | 1311753 |
+| Kerosene | 52280 | 3.19 | 128 | 4.35 | 12015 | 1372242 |
 | Naphtha | 53974 | 3.29 | 128 | 4.65 | 11596 | — |
-| Gasoline | 57845 | 3.53 | 128 | 4.51 | 12840 | 971029 |
-| Ethanol | 56216 | 3.43 | 128 | 7.29 | 7707 | 187161 |
-| Methanol | 58246 | 3.56 | 144 | 10.57 | 5510 | 111905 |
+| Gasoline | 57845 | 3.53 | 128 | 4.51 | 12840 | 841325 |
+| Ethanol | 56216 | 3.43 | 128 | 7.29 | 7707 | 145570 |
+| Methanol | 58246 | 3.56 | 144 | 10.57 | 5510 | 76567 |
 
 ## Crude / Turbo + intercooler / compression
 
@@ -208,7 +210,7 @@ Electricity is not priced: the injector assist and ignition coil show the charge
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | Plant oil | 35593 | 2.17 | 112 | 3.88 | 9183 | 2295634 |
 | Biodiesel | 38158 | 2.33 | 112 | 3.66 | 10437 | — |
-| Diesel | 43083 | 2.63 | 112 | 3.67 | 11740 | 2582817 |
+| Diesel | 43083 | 2.63 | 112 | 3.67 | 11740 | 2152348 |
 | Kerosene | — | — | — | — | — | — |
 | Naphtha | — | — | — | — | — | — |
 | Gasoline | — | — | — | — | — | — |
@@ -221,12 +223,12 @@ Electricity is not priced: the injector assist and ignition coil show the charge
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | Plant oil | 35593 | 2.17 | 112 | 3.88 | 0.00 | 9183 | 2295634 |
 | Biodiesel | 38158 | 2.33 | 112 | 3.66 | 0.00 | 10437 | — |
-| Diesel | 43083 | 2.63 | 112 | 3.67 | 0.00 | 11740 | 2582817 |
-| Kerosene | 49471 | 3.02 | 112 | 4.05 | 0.32 | 12229 | 1693099 |
+| Diesel | 43083 | 2.63 | 112 | 3.67 | 0.00 | 11740 | 2152348 |
+| Kerosene | 49471 | 3.02 | 112 | 4.05 | 0.32 | 12229 | 1330474 |
 | Naphtha | 51014 | 3.11 | 112 | 4.33 | 0.35 | 11788 | — |
-| Gasoline | 54597 | 3.33 | 112 | 4.19 | 0.34 | 13030 | 959007 |
-| Ethanol | 50858 | 3.10 | 128 | 7.30 | 0.58 | 6963 | 167631 |
-| Methanol | 50664 | 3.09 | 144 | 10.58 | 0.85 | 4790 | 96561 |
+| Gasoline | 54597 | 3.33 | 112 | 4.19 | 0.34 | 13030 | 830027 |
+| Ethanol | 50858 | 3.10 | 128 | 7.30 | 0.58 | 6963 | 130456 |
+| Methanol | 50664 | 3.09 | 144 | 10.58 | 0.85 | 4790 | 66155 |
 
 ## Precision / Naturally aspirated / spark
 
@@ -234,12 +236,12 @@ Electricity is not priced: the injector assist and ignition coil show the charge
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | Plant oil | 31988 | 1.95 | 144 | 3.32 | 9643 | 2410713 |
 | Biodiesel | 34202 | 2.09 | 144 | 3.12 | 10949 | — |
-| Diesel | 38755 | 2.37 | 160 | 3.33 | 11632 | 2558955 |
-| Kerosene | 46139 | 2.82 | 160 | 3.66 | 12613 | 1838714 |
+| Diesel | 38755 | 2.37 | 160 | 3.33 | 11632 | 2132462 |
+| Kerosene | 46139 | 2.82 | 160 | 3.66 | 12613 | 1440547 |
 | Naphtha | 47713 | 2.91 | 160 | 3.91 | 12199 | — |
-| Gasoline | 51087 | 3.12 | 160 | 3.78 | 13507 | 1021479 |
-| Ethanol | 48896 | 2.98 | 160 | 6.17 | 7930 | 192575 |
-| Methanol | 50449 | 3.08 | 160 | 8.55 | 5903 | 119868 |
+| Gasoline | 51087 | 3.12 | 160 | 3.78 | 13507 | 885036 |
+| Ethanol | 48896 | 2.98 | 160 | 6.17 | 7930 | 149781 |
+| Methanol | 50449 | 3.08 | 160 | 8.55 | 5903 | 82015 |
 
 ## Precision / Naturally aspirated / compression
 
@@ -247,7 +249,7 @@ Electricity is not priced: the injector assist and ignition coil show the charge
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | Plant oil | 31423 | 1.92 | 128 | 3.07 | 10226 | 2556578 |
 | Biodiesel | 33577 | 2.05 | 144 | 3.12 | 10748 | — |
-| Diesel | 37865 | 2.31 | 144 | 3.13 | 12110 | 2664205 |
+| Diesel | 37865 | 2.31 | 144 | 3.13 | 12110 | 2220171 |
 | Kerosene | — | — | — | — | — | — |
 | Naphtha | — | — | — | — | — | — |
 | Gasoline | — | — | — | — | — | — |
@@ -260,12 +262,12 @@ Electricity is not priced: the injector assist and ignition coil show the charge
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | Plant oil | 31423 | 1.92 | 128 | 3.07 | 0.00 | 10226 | 2556578 |
 | Biodiesel | 33577 | 2.05 | 144 | 3.12 | 0.00 | 10748 | — |
-| Diesel | 37865 | 2.31 | 144 | 3.13 | 0.00 | 12110 | 2664205 |
-| Kerosene | 43659 | 2.66 | 160 | 3.66 | 0.29 | 11932 | 1651923 |
+| Diesel | 37865 | 2.31 | 144 | 3.13 | 0.00 | 12110 | 2220171 |
+| Kerosene | 43659 | 2.66 | 160 | 3.66 | 0.29 | 11932 | 1298117 |
 | Naphtha | 45132 | 2.75 | 160 | 3.91 | 0.31 | 11537 | — |
-| Gasoline | 48388 | 2.95 | 160 | 3.78 | 0.30 | 12791 | 941419 |
-| Ethanol | 46017 | 2.81 | 160 | 6.17 | 0.49 | 7461 | 179609 |
-| Methanol | 47319 | 2.89 | 160 | 8.55 | 0.68 | 5535 | 111585 |
+| Gasoline | 48388 | 2.95 | 160 | 3.78 | 0.30 | 12791 | 814804 |
+| Ethanol | 46017 | 2.81 | 160 | 6.17 | 0.49 | 7461 | 139777 |
+| Methanol | 47319 | 2.89 | 160 | 8.55 | 0.68 | 5535 | 76448 |
 
 ## Precision / 1 turbo / spark
 
@@ -273,12 +275,12 @@ Electricity is not priced: the injector assist and ignition coil show the charge
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | Plant oil | 30448 | 1.86 | 144 | 4.83 | 6302 | 1575485 |
 | Biodiesel | 32718 | 2.00 | 144 | 4.56 | 7179 | — |
-| Diesel | 37447 | 2.29 | 176 | 5.21 | 7185 | 1580777 |
-| Kerosene | 80248 | 4.90 | 192 | 6.11 | 13135 | 1914909 |
+| Diesel | 37447 | 2.29 | 176 | 5.21 | 7185 | 1317314 |
+| Kerosene | 80248 | 4.90 | 192 | 6.11 | 13135 | 1500242 |
 | Naphtha | 82691 | 5.05 | 192 | 6.53 | 12656 | — |
-| Gasoline | 88305 | 5.39 | 192 | 6.32 | 13969 | 1056389 |
-| Ethanol | 85119 | 5.20 | 192 | 10.16 | 8376 | 203414 |
-| Methanol | 88490 | 5.40 | 192 | 13.83 | 6397 | 129905 |
+| Gasoline | 88305 | 5.39 | 192 | 6.32 | 13969 | 915282 |
+| Ethanol | 85119 | 5.20 | 192 | 10.16 | 8376 | 158211 |
+| Methanol | 88490 | 5.40 | 192 | 13.83 | 6397 | 88882 |
 
 ## Precision / 1 turbo / compression
 
@@ -286,7 +288,7 @@ Electricity is not priced: the injector assist and ignition coil show the charge
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | Plant oil | 56468 | 3.45 | 176 | 5.60 | 10081 | 2520320 |
 | Biodiesel | 60267 | 3.68 | 176 | 5.28 | 11415 | — |
-| Diesel | 67533 | 4.12 | 176 | 5.29 | 12760 | 2807214 |
+| Diesel | 67533 | 4.12 | 176 | 5.29 | 12760 | 2339345 |
 | Kerosene | — | — | — | — | — | — |
 | Naphtha | — | — | — | — | — | — |
 | Gasoline | — | — | — | — | — | — |
@@ -299,12 +301,12 @@ Electricity is not priced: the injector assist and ignition coil show the charge
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | Plant oil | 56468 | 3.45 | 176 | 5.60 | 0.00 | 10081 | 2520320 |
 | Biodiesel | 60267 | 3.68 | 176 | 5.28 | 0.00 | 11415 | — |
-| Diesel | 67533 | 4.12 | 176 | 5.29 | 0.00 | 12760 | 2807214 |
-| Kerosene | 76527 | 4.67 | 176 | 5.82 | 0.47 | 13139 | 1818992 |
+| Diesel | 67533 | 4.12 | 176 | 5.29 | 0.00 | 12760 | 2339345 |
+| Kerosene | 76527 | 4.67 | 176 | 5.82 | 0.47 | 13139 | 1429403 |
 | Naphtha | 78772 | 4.81 | 176 | 6.23 | 0.50 | 12645 | — |
-| Gasoline | 84050 | 5.13 | 176 | 6.03 | 0.48 | 13944 | 1026306 |
-| Ethanol | 80774 | 4.93 | 176 | 9.69 | 0.78 | 8336 | 200672 |
-| Methanol | 83732 | 5.11 | 176 | 13.19 | 1.06 | 6347 | 127954 |
+| Gasoline | 84050 | 5.13 | 176 | 6.03 | 0.48 | 13944 | 888274 |
+| Ethanol | 80774 | 4.93 | 176 | 9.69 | 0.78 | 8336 | 156169 |
+| Methanol | 83732 | 5.11 | 176 | 13.19 | 1.06 | 6347 | 87663 |
 
 ## Precision / 2 turbos / spark
 
@@ -312,12 +314,12 @@ Electricity is not priced: the injector assist and ignition coil show the charge
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | Plant oil | 33070 | 2.02 | 144 | 5.01 | 6604 | 1650998 |
 | Biodiesel | 35473 | 2.17 | 176 | 5.37 | 6601 | — |
-| Diesel | 40241 | 2.46 | 176 | 5.38 | 7481 | 1645718 |
-| Kerosene | 83053 | 5.07 | 176 | 5.95 | 13967 | 2036084 |
+| Diesel | 40241 | 2.46 | 176 | 5.38 | 7481 | 1371432 |
+| Kerosene | 83053 | 5.07 | 176 | 5.95 | 13967 | 1595178 |
 | Naphtha | 86178 | 5.26 | 192 | 6.67 | 12917 | — |
-| Gasoline | 90755 | 5.54 | 192 | 6.47 | 14024 | 1060554 |
-| Ethanol | 87912 | 5.37 | 176 | 9.90 | 8882 | 215710 |
-| Methanol | 91259 | 5.57 | 192 | 14.16 | 6447 | 130916 |
+| Gasoline | 90755 | 5.54 | 192 | 6.47 | 14024 | 918891 |
+| Ethanol | 87912 | 5.37 | 176 | 9.90 | 8882 | 167775 |
+| Methanol | 91259 | 5.57 | 192 | 14.16 | 6447 | 89574 |
 
 ## Precision / 2 turbos / compression
 
@@ -325,7 +327,7 @@ Electricity is not priced: the injector assist and ignition coil show the charge
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | Plant oil | 59063 | 3.60 | 176 | 5.74 | 10295 | 2573732 |
 | Biodiesel | 62835 | 3.84 | 176 | 5.42 | 11583 | — |
-| Diesel | 70137 | 4.28 | 176 | 5.43 | 12926 | 2843672 |
+| Diesel | 70137 | 4.28 | 176 | 5.43 | 12926 | 2369727 |
 | Kerosene | — | — | — | — | — | — |
 | Naphtha | — | — | — | — | — | — |
 | Gasoline | — | — | — | — | — | — |
@@ -338,12 +340,12 @@ Electricity is not priced: the injector assist and ignition coil show the charge
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | Plant oil | 59063 | 3.60 | 176 | 5.74 | 0.00 | 10295 | 2573732 |
 | Biodiesel | 62835 | 3.84 | 176 | 5.42 | 0.00 | 11583 | — |
-| Diesel | 70137 | 4.28 | 176 | 5.43 | 0.00 | 12926 | 2843672 |
-| Kerosene | 79006 | 4.82 | 176 | 5.94 | 0.48 | 13306 | 1842107 |
+| Diesel | 70137 | 4.28 | 176 | 5.43 | 0.00 | 12926 | 2369727 |
+| Kerosene | 79006 | 4.82 | 176 | 5.94 | 0.48 | 13306 | 1447568 |
 | Naphtha | 81278 | 4.96 | 176 | 6.37 | 0.51 | 12767 | — |
-| Gasoline | 86457 | 5.28 | 176 | 6.14 | 0.49 | 14086 | 1036726 |
-| Ethanol | 83368 | 5.09 | 176 | 9.90 | 0.79 | 8425 | 202812 |
-| Methanol | 86291 | 5.27 | 176 | 13.49 | 1.08 | 6398 | 128979 |
+| Gasoline | 86457 | 5.28 | 176 | 6.14 | 0.49 | 14086 | 897293 |
+| Ethanol | 83368 | 5.09 | 176 | 9.90 | 0.79 | 8425 | 157835 |
+| Methanol | 86291 | 5.27 | 176 | 13.49 | 1.08 | 6398 | 88365 |
 
 ## Precision / Supercharger / spark
 
@@ -351,12 +353,12 @@ Electricity is not priced: the injector assist and ignition coil show the charge
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | Plant oil | 30108 | 1.84 | 144 | 4.74 | 6346 | 1586621 |
 | Biodiesel | 32222 | 1.97 | 160 | 4.80 | 6716 | — |
-| Diesel | 36475 | 2.23 | 160 | 4.80 | 7599 | 1671840 |
-| Kerosene | 75088 | 4.58 | 192 | 5.82 | 12903 | 1881018 |
+| Diesel | 36475 | 2.23 | 160 | 4.80 | 7599 | 1393200 |
+| Kerosene | 75088 | 4.58 | 192 | 5.82 | 12903 | 1473690 |
 | Naphtha | 77394 | 4.72 | 192 | 6.22 | 12443 | — |
-| Gasoline | 82542 | 5.04 | 192 | 6.01 | 13735 | 1038703 |
-| Ethanol | 77943 | 4.76 | 192 | 9.69 | 8044 | 195365 |
-| Methanol | 78865 | 4.81 | 192 | 13.22 | 5967 | 121179 |
+| Gasoline | 82542 | 5.04 | 192 | 6.01 | 13735 | 899959 |
+| Ethanol | 77943 | 4.76 | 192 | 9.69 | 8044 | 151951 |
+| Methanol | 78865 | 4.81 | 192 | 13.22 | 5967 | 82912 |
 
 ## Precision / Supercharger / compression
 
@@ -364,7 +366,7 @@ Electricity is not priced: the injector assist and ignition coil show the charge
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | Plant oil | 53033 | 3.24 | 176 | 5.38 | 9854 | 2463477 |
 | Biodiesel | 56476 | 3.45 | 176 | 5.07 | 11150 | — |
-| Diesel | 63119 | 3.85 | 176 | 5.06 | 12463 | 2741803 |
+| Diesel | 63119 | 3.85 | 176 | 5.06 | 12463 | 2284835 |
 | Kerosene | — | — | — | — | — | — |
 | Naphtha | — | — | — | — | — | — |
 | Gasoline | — | — | — | — | — | — |
@@ -377,12 +379,12 @@ Electricity is not priced: the injector assist and ignition coil show the charge
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | Plant oil | 53033 | 3.24 | 176 | 5.38 | 0.00 | 9854 | 2463477 |
 | Biodiesel | 56476 | 3.45 | 176 | 5.07 | 0.00 | 11150 | — |
-| Diesel | 63119 | 3.85 | 176 | 5.06 | 0.00 | 12463 | 2741803 |
-| Kerosene | 71407 | 4.36 | 176 | 5.55 | 0.44 | 12860 | 1780443 |
+| Diesel | 63119 | 3.85 | 176 | 5.06 | 0.00 | 12463 | 2284835 |
+| Kerosene | 71407 | 4.36 | 176 | 5.55 | 0.44 | 12860 | 1399111 |
 | Naphtha | 73516 | 4.49 | 176 | 5.93 | 0.47 | 12387 | — |
-| Gasoline | 78353 | 4.78 | 176 | 5.74 | 0.46 | 13661 | 1005443 |
-| Ethanol | 73734 | 4.50 | 176 | 9.25 | 0.74 | 7974 | 191967 |
-| Methanol | 74385 | 4.54 | 176 | 12.61 | 1.01 | 5897 | 118869 |
+| Gasoline | 78353 | 4.78 | 176 | 5.74 | 0.46 | 13661 | 870217 |
+| Ethanol | 73734 | 4.50 | 176 | 9.25 | 0.74 | 7974 | 149395 |
+| Methanol | 74385 | 4.54 | 176 | 12.61 | 1.01 | 5897 | 81438 |
 
 ## Precision / Turbo + intercooler / spark
 
@@ -390,12 +392,12 @@ Electricity is not priced: the injector assist and ignition coil show the charge
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | Plant oil | 33814 | 2.06 | 160 | 5.62 | 6019 | 1504871 |
 | Biodiesel | 36520 | 2.23 | 176 | 5.60 | 6518 | — |
-| Diesel | 41752 | 2.55 | 176 | 5.63 | 7420 | 1632439 |
-| Kerosene | 88294 | 5.39 | 192 | 6.60 | 13370 | 1949177 |
+| Diesel | 41752 | 2.55 | 176 | 5.63 | 7420 | 1360366 |
+| Kerosene | 88294 | 5.39 | 192 | 6.60 | 13370 | 1527090 |
 | Naphtha | 90937 | 5.55 | 192 | 7.06 | 12876 | — |
-| Gasoline | 97020 | 5.92 | 192 | 6.83 | 14197 | 1073635 |
-| Ethanol | 94384 | 5.76 | 192 | 11.07 | 8529 | 207125 |
-| Methanol | 99199 | 6.05 | 192 | 15.21 | 6521 | 132425 |
+| Gasoline | 97020 | 5.92 | 192 | 6.83 | 14197 | 930225 |
+| Ethanol | 94384 | 5.76 | 192 | 11.07 | 8529 | 161097 |
+| Methanol | 99199 | 6.05 | 192 | 15.21 | 6521 | 90606 |
 
 ## Precision / Turbo + intercooler / compression
 
@@ -403,7 +405,7 @@ Electricity is not priced: the injector assist and ignition coil show the charge
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | Plant oil | 62356 | 3.81 | 176 | 6.05 | 10299 | 2574684 |
 | Biodiesel | 66472 | 4.06 | 176 | 5.71 | 11646 | — |
-| Diesel | 74338 | 4.54 | 176 | 5.72 | 12989 | 2857679 |
+| Diesel | 74338 | 4.54 | 176 | 5.72 | 12989 | 2381399 |
 | Kerosene | — | — | — | — | — | — |
 | Naphtha | — | — | — | — | — | — |
 | Gasoline | — | — | — | — | — | — |
@@ -416,12 +418,12 @@ Electricity is not priced: the injector assist and ignition coil show the charge
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | Plant oil | 62356 | 3.81 | 176 | 6.05 | 0.00 | 10299 | 2574684 |
 | Biodiesel | 66472 | 4.06 | 176 | 5.71 | 0.00 | 11646 | — |
-| Diesel | 74338 | 4.54 | 176 | 5.72 | 0.00 | 12989 | 2857679 |
-| Kerosene | 84076 | 5.13 | 176 | 6.30 | 0.50 | 13346 | 1847622 |
+| Diesel | 74338 | 4.54 | 176 | 5.72 | 0.00 | 12989 | 2381399 |
+| Kerosene | 84076 | 5.13 | 176 | 6.30 | 0.50 | 13346 | 1451901 |
 | Naphtha | 86503 | 5.28 | 176 | 6.74 | 0.54 | 12838 | — |
-| Gasoline | 92215 | 5.63 | 176 | 6.52 | 0.52 | 14143 | 1040948 |
-| Ethanol | 89438 | 5.46 | 176 | 10.56 | 0.84 | 8470 | 203902 |
-| Methanol | 93728 | 5.72 | 176 | 14.52 | 1.16 | 6456 | 130151 |
+| Gasoline | 92215 | 5.63 | 176 | 6.52 | 0.52 | 14143 | 900947 |
+| Ethanol | 89438 | 5.46 | 176 | 10.56 | 0.84 | 8470 | 158683 |
+| Methanol | 93728 | 5.72 | 176 | 14.52 | 1.16 | 6456 | 89168 |
 
 ## Who leads each group
 
@@ -431,38 +433,38 @@ the author. Biodiesel and naphtha have no cost, so they cannot lead on it.
 
 | Group | Most power | Best economy | Most work per cost |
 | --- | --- | --- | --- |
-| Crude / Naturally aspirated / spark | Gasoline | Gasoline | Diesel |
-| Crude / Naturally aspirated / compression | Diesel | Diesel | Diesel |
-| Crude / Naturally aspirated / pilot shot | Gasoline | Gasoline | Diesel |
+| Crude / Naturally aspirated / spark | Gasoline | Gasoline | Plant oil |
+| Crude / Naturally aspirated / compression | Diesel | Diesel | Plant oil |
+| Crude / Naturally aspirated / pilot shot | Gasoline | Gasoline | Plant oil |
 | Crude / 1 turbo / spark | Methanol | Gasoline | Kerosene |
-| Crude / 1 turbo / compression | Diesel | Diesel | Diesel |
-| Crude / 1 turbo / pilot shot | Gasoline | Gasoline | Diesel |
-| Crude / 2 turbos / spark | Methanol | Gasoline | Kerosene |
-| Crude / 2 turbos / compression | Diesel | Diesel | Diesel |
-| Crude / 2 turbos / pilot shot | Gasoline | Gasoline | Diesel |
-| Crude / Supercharger / spark | Gasoline | Gasoline | Diesel |
-| Crude / Supercharger / compression | Diesel | Diesel | Diesel |
-| Crude / Supercharger / pilot shot | Gasoline | Gasoline | Diesel |
+| Crude / 1 turbo / compression | Diesel | Diesel | Plant oil |
+| Crude / 1 turbo / pilot shot | Gasoline | Gasoline | Plant oil |
+| Crude / 2 turbos / spark | Methanol | Gasoline | Plant oil |
+| Crude / 2 turbos / compression | Diesel | Diesel | Plant oil |
+| Crude / 2 turbos / pilot shot | Gasoline | Gasoline | Plant oil |
+| Crude / Supercharger / spark | Gasoline | Gasoline | Plant oil |
+| Crude / Supercharger / compression | Diesel | Diesel | Plant oil |
+| Crude / Supercharger / pilot shot | Gasoline | Gasoline | Plant oil |
 | Crude / Turbo + intercooler / spark | Methanol | Gasoline | Kerosene |
-| Crude / Turbo + intercooler / compression | Diesel | Diesel | Diesel |
-| Crude / Turbo + intercooler / pilot shot | Gasoline | Gasoline | Diesel |
-| Precision / Naturally aspirated / spark | Gasoline | Gasoline | Diesel |
-| Precision / Naturally aspirated / compression | Diesel | Diesel | Diesel |
-| Precision / Naturally aspirated / pilot shot | Gasoline | Gasoline | Diesel |
-| Precision / 1 turbo / spark | Methanol | Gasoline | Kerosene |
-| Precision / 1 turbo / compression | Diesel | Diesel | Diesel |
-| Precision / 1 turbo / pilot shot | Gasoline | Gasoline | Diesel |
-| Precision / 2 turbos / spark | Methanol | Gasoline | Kerosene |
-| Precision / 2 turbos / compression | Diesel | Diesel | Diesel |
-| Precision / 2 turbos / pilot shot | Gasoline | Gasoline | Diesel |
-| Precision / Supercharger / spark | Gasoline | Gasoline | Kerosene |
-| Precision / Supercharger / compression | Diesel | Diesel | Diesel |
-| Precision / Supercharger / pilot shot | Gasoline | Gasoline | Diesel |
+| Crude / Turbo + intercooler / compression | Diesel | Diesel | Plant oil |
+| Crude / Turbo + intercooler / pilot shot | Gasoline | Gasoline | Plant oil |
+| Precision / Naturally aspirated / spark | Gasoline | Gasoline | Plant oil |
+| Precision / Naturally aspirated / compression | Diesel | Diesel | Plant oil |
+| Precision / Naturally aspirated / pilot shot | Gasoline | Gasoline | Plant oil |
+| Precision / 1 turbo / spark | Methanol | Gasoline | Plant oil |
+| Precision / 1 turbo / compression | Diesel | Diesel | Plant oil |
+| Precision / 1 turbo / pilot shot | Gasoline | Gasoline | Plant oil |
+| Precision / 2 turbos / spark | Methanol | Gasoline | Plant oil |
+| Precision / 2 turbos / compression | Diesel | Diesel | Plant oil |
+| Precision / 2 turbos / pilot shot | Gasoline | Gasoline | Plant oil |
+| Precision / Supercharger / spark | Gasoline | Gasoline | Plant oil |
+| Precision / Supercharger / compression | Diesel | Diesel | Plant oil |
+| Precision / Supercharger / pilot shot | Gasoline | Gasoline | Plant oil |
 | Precision / Turbo + intercooler / spark | Methanol | Gasoline | Kerosene |
-| Precision / Turbo + intercooler / compression | Diesel | Diesel | Diesel |
-| Precision / Turbo + intercooler / pilot shot | Methanol | Gasoline | Diesel |
+| Precision / Turbo + intercooler / compression | Diesel | Diesel | Plant oil |
+| Precision / Turbo + intercooler / pilot shot | Methanol | Gasoline | Plant oil |
 
-Leads nowhere: Plant oil, Biodiesel, Naphtha, Ethanol.
+Leads nowhere: Biodiesel, Naphtha, Ethanol.
 
 ## What the injector assist and ignition coil buy
 
