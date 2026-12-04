@@ -2984,7 +2984,24 @@ per RPM. Consequences:
   signal on the block locks it. A comparator reads one value per block (vanilla), the speed difference, as decided above.
   Each side's own speed is read with a Create Speedometer on that output shaft and a comparator on the gauge. Not chosen:
   the block giving a different signal out of each free face (one face per side), which works but is not discoverable.
+  **The comparator wired back into the lock must hold** (author, 2026-12-04, when the traction controller below was dropped):
+  any signal strength locks, the comparator scales 0 to 15 over a set range of difference, and on a locked differential it
+  reads the difference the sides would have open (the split law has it from the loads). Read as the real difference, a locked
+  one would read 0, unlock, part and lock again, each flip re-propagating the network. The Ponder scene shows the loop.
 
+**Dropped (author, 2026-12-04): a redstone traction controller.** The idea was a block reading the differential's two sides
+and giving one redstone output per side to hold back a side that slips. Looked into first, at the author's asking:
+
+- **Aeronautics cars have no slip for it to see.** In Offroad 1.3.2 (`WheelMountBlockEntity`) a wheel's push is its shaft's
+  speed times the ground's friction, less a brake from a redstone signal above the mount. A wheel on ice or in the air pushes
+  less, but its shaft turns at the same speed and its stress never changes, so to the differential two wheel mounts always
+  look alike: the split stays even and the comparator reads 0. Offroad already has a per-wheel brake and its own steering
+  signals. Making cars slip would mean the differential reading each wheel's grip from Offroad's private fields, a compat
+  feature of its own, not part of this.
+- **Where slip does happen** (a side whose load drops), the redstone plan above already corrects it without a new block: a
+  comparator on the differential wired back into it, through a repeater or a subtractor for the threshold, locks it while the
+  sides differ by more than that (an automatic locking differential, two or three blocks). A controller block would be no
+  smaller, and two per-side outputs would need a per-side input the plan does not have.
 
 **Open for the author:** the tiers and recipes, and the dial's range and default. **When built:** unit tests of the split in `engine/sim`, GameTests for summing
 two engines, a side losing its load, locking and save and reload, a pitest pass on the new sim code, a Ponder scene, goggle
