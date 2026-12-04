@@ -10,10 +10,76 @@
   },
   "elements": [
     {
-      "name": "Casing",
+      "name": "Core",
       "from": [
         2,
+        5,
+        2
+      ],
+      "to": [
+        14,
+        11,
+        14
+      ],
+      "faces": {
+        "north": {
+          "texture": "#casing"
+        },
+        "south": {
+          "texture": "#casing"
+        },
+        "east": {
+          "texture": "#casing"
+        },
+        "west": {
+          "texture": "#casing"
+        },
+        "up": {
+          "texture": "#casing"
+        },
+        "down": {
+          "texture": "#casing"
+        }
+      }
+    },
+    {
+      "name": "Window frame W",
+      "from": [
         2,
+        11,
+        2
+      ],
+      "to": [
+        4,
+        14,
+        14
+      ],
+      "faces": {
+        "north": {
+          "texture": "#casing"
+        },
+        "south": {
+          "texture": "#casing"
+        },
+        "east": {
+          "texture": "#casing"
+        },
+        "west": {
+          "texture": "#casing"
+        },
+        "up": {
+          "texture": "#casing"
+        },
+        "down": {
+          "texture": "#casing"
+        }
+      }
+    },
+    {
+      "name": "Window frame E",
+      "from": [
+        12,
+        11,
         2
       ],
       "to": [
@@ -43,180 +109,81 @@
       }
     },
     {
-      "name": "Left flange",
+      "name": "Window frame N",
       "from": [
-        0,
-        3,
-        3
+        4,
+        11,
+        2
       ],
       "to": [
-        2,
-        13,
-        13
-      ],
-      "faces": {
-        "north": {
-          "texture": "#flange"
-        },
-        "south": {
-          "texture": "#flange"
-        },
-        "east": {
-          "texture": "#flange"
-        },
-        "west": {
-          "texture": "#flange"
-        },
-        "up": {
-          "texture": "#flange"
-        },
-        "down": {
-          "texture": "#flange"
-        }
-      }
-    },
-    {
-      "name": "Right flange",
-      "from": [
+        12,
         14,
-        3,
-        3
-      ],
-      "to": [
-        16,
-        13,
-        13
+        4
       ],
       "faces": {
         "north": {
-          "texture": "#flange"
+          "texture": "#casing"
         },
         "south": {
-          "texture": "#flange"
+          "texture": "#casing"
         },
         "east": {
-          "texture": "#flange"
+          "texture": "#casing"
         },
         "west": {
-          "texture": "#flange"
+          "texture": "#casing"
         },
         "up": {
-          "texture": "#flange"
+          "texture": "#casing"
         },
         "down": {
-          "texture": "#flange"
+          "texture": "#casing"
         }
       }
     },
     {
-      "name": "Input boss",
+      "name": "Window frame S",
       "from": [
-        3,
-        3,
-        13
+        4,
+        11,
+        12
       ],
       "to": [
-        13,
-        13,
-        15
-      ],
-      "faces": {
-        "north": {
-          "texture": "#flange"
-        },
-        "south": {
-          "texture": "#flange"
-        },
-        "east": {
-          "texture": "#flange"
-        },
-        "west": {
-          "texture": "#flange"
-        },
-        "up": {
-          "texture": "#flange"
-        },
-        "down": {
-          "texture": "#flange"
-        }
-      }
-    },
-    {
-      "name": "Left band",
-      "from": [
-        2,
-        3,
-        3
-      ],
-      "to": [
-        3,
-        13,
-        13
-      ],
-      "faces": {
-        "north": {
-          "texture": "#band"
-        },
-        "south": {
-          "texture": "#band"
-        },
-        "east": {
-          "texture": "#band"
-        },
-        "west": {
-          "texture": "#band"
-        },
-        "up": {
-          "texture": "#band"
-        },
-        "down": {
-          "texture": "#band"
-        }
-      }
-    },
-    {
-      "name": "Right band",
-      "from": [
-        13,
-        3,
-        3
-      ],
-      "to": [
+        12,
         14,
-        13,
-        13
+        14
       ],
       "faces": {
         "north": {
-          "texture": "#band"
+          "texture": "#casing"
         },
         "south": {
-          "texture": "#band"
+          "texture": "#casing"
         },
         "east": {
-          "texture": "#band"
+          "texture": "#casing"
         },
         "west": {
-          "texture": "#band"
+          "texture": "#casing"
         },
         "up": {
-          "texture": "#band"
+          "texture": "#casing"
         },
         "down": {
-          "texture": "#band"
+          "texture": "#casing"
         }
       }
     },
     {
-      "name": "Ring gear window top",
+      "name": "Window floor",
       "from": [
-        5,
-        13.9,
+        4,
+        11,
         4
       ],
       "to": [
-        11,
-        14.1,
+        12,
+        11.3,
         12
       ],
       "faces": {
@@ -241,52 +208,745 @@
       }
     },
     {
-      "name": "Ring gear window back",
+      "name": "Ring W",
+      "from": [
+        4.5,
+        11.3,
+        4.5
+      ],
+      "to": [
+        5,
+        12.3,
+        11.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#flange"
+        },
+        "south": {
+          "texture": "#flange"
+        },
+        "east": {
+          "texture": "#flange"
+        },
+        "west": {
+          "texture": "#flange"
+        },
+        "up": {
+          "texture": "#flange"
+        },
+        "down": {
+          "texture": "#flange"
+        }
+      }
+    },
+    {
+      "name": "Ring E",
+      "from": [
+        11,
+        11.3,
+        4.5
+      ],
+      "to": [
+        11.5,
+        12.3,
+        11.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#flange"
+        },
+        "south": {
+          "texture": "#flange"
+        },
+        "east": {
+          "texture": "#flange"
+        },
+        "west": {
+          "texture": "#flange"
+        },
+        "up": {
+          "texture": "#flange"
+        },
+        "down": {
+          "texture": "#flange"
+        }
+      }
+    },
+    {
+      "name": "Ring N",
       "from": [
         5,
-        4,
-        1.9
+        11.3,
+        4.5
       ],
       "to": [
         11,
-        12,
-        2.1
+        12.3,
+        5
       ],
       "faces": {
         "north": {
-          "texture": "#window"
+          "texture": "#flange"
         },
         "south": {
-          "texture": "#window"
+          "texture": "#flange"
         },
         "east": {
-          "texture": "#window"
+          "texture": "#flange"
         },
         "west": {
-          "texture": "#window"
+          "texture": "#flange"
         },
         "up": {
-          "texture": "#window"
+          "texture": "#flange"
         },
         "down": {
-          "texture": "#window"
+          "texture": "#flange"
         }
       }
     },
     {
-      "name": "Bolt",
+      "name": "Ring S",
       "from": [
-        1,
-        12.5,
-        12.5
+        5,
+        11.3,
+        11
       ],
       "to": [
-        2.5,
-        14,
+        11,
+        12.3,
+        11.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#flange"
+        },
+        "south": {
+          "texture": "#flange"
+        },
+        "east": {
+          "texture": "#flange"
+        },
+        "west": {
+          "texture": "#flange"
+        },
+        "up": {
+          "texture": "#flange"
+        },
+        "down": {
+          "texture": "#flange"
+        }
+      }
+    },
+    {
+      "name": "Carrier X",
+      "from": [
+        5.5,
+        11.3,
+        7.6
+      ],
+      "to": [
+        10.5,
+        11.7,
+        8.4
+      ],
+      "faces": {
+        "north": {
+          "texture": "#band"
+        },
+        "south": {
+          "texture": "#band"
+        },
+        "east": {
+          "texture": "#band"
+        },
+        "west": {
+          "texture": "#band"
+        },
+        "up": {
+          "texture": "#band"
+        },
+        "down": {
+          "texture": "#band"
+        }
+      }
+    },
+    {
+      "name": "Carrier Z",
+      "from": [
+        7.6,
+        11.3,
+        5.5
+      ],
+      "to": [
+        8.4,
+        11.7,
+        10.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#band"
+        },
+        "south": {
+          "texture": "#band"
+        },
+        "east": {
+          "texture": "#band"
+        },
+        "west": {
+          "texture": "#band"
+        },
+        "up": {
+          "texture": "#band"
+        },
+        "down": {
+          "texture": "#band"
+        }
+      }
+    },
+    {
+      "name": "Planet 0",
+      "from": [
+        5.3,
+        11.3,
+        7.1
+      ],
+      "to": [
+        7.1000000000000005,
+        12.6,
+        8.9
+      ],
+      "faces": {
+        "north": {
+          "texture": "#bolt"
+        },
+        "south": {
+          "texture": "#bolt"
+        },
+        "east": {
+          "texture": "#bolt"
+        },
+        "west": {
+          "texture": "#bolt"
+        },
+        "up": {
+          "texture": "#bolt"
+        },
+        "down": {
+          "texture": "#bolt"
+        }
+      }
+    },
+    {
+      "name": "Planet 1",
+      "from": [
+        8.9,
+        11.3,
+        7.1
+      ],
+      "to": [
+        10.700000000000001,
+        12.6,
+        8.9
+      ],
+      "faces": {
+        "north": {
+          "texture": "#bolt"
+        },
+        "south": {
+          "texture": "#bolt"
+        },
+        "east": {
+          "texture": "#bolt"
+        },
+        "west": {
+          "texture": "#bolt"
+        },
+        "up": {
+          "texture": "#bolt"
+        },
+        "down": {
+          "texture": "#bolt"
+        }
+      }
+    },
+    {
+      "name": "Planet 2",
+      "from": [
+        7.1,
+        11.3,
+        5.3
+      ],
+      "to": [
+        8.9,
+        12.6,
+        7.1000000000000005
+      ],
+      "faces": {
+        "north": {
+          "texture": "#bolt"
+        },
+        "south": {
+          "texture": "#bolt"
+        },
+        "east": {
+          "texture": "#bolt"
+        },
+        "west": {
+          "texture": "#bolt"
+        },
+        "up": {
+          "texture": "#bolt"
+        },
+        "down": {
+          "texture": "#bolt"
+        }
+      }
+    },
+    {
+      "name": "Planet 3",
+      "from": [
+        7.1,
+        11.3,
+        8.9
+      ],
+      "to": [
+        8.9,
+        12.6,
+        10.700000000000001
+      ],
+      "faces": {
+        "north": {
+          "texture": "#bolt"
+        },
+        "south": {
+          "texture": "#bolt"
+        },
+        "east": {
+          "texture": "#bolt"
+        },
+        "west": {
+          "texture": "#bolt"
+        },
+        "up": {
+          "texture": "#bolt"
+        },
+        "down": {
+          "texture": "#bolt"
+        }
+      }
+    },
+    {
+      "name": "Sun",
+      "from": [
+        6.9,
+        11.3,
+        6.9
+      ],
+      "to": [
+        9.1,
+        12.9,
+        9.1
+      ],
+      "faces": {
+        "north": {
+          "texture": "#band"
+        },
+        "south": {
+          "texture": "#band"
+        },
+        "east": {
+          "texture": "#band"
+        },
+        "west": {
+          "texture": "#band"
+        },
+        "up": {
+          "texture": "#band"
+        },
+        "down": {
+          "texture": "#band"
+        }
+      }
+    },
+    {
+      "name": "Window frame W",
+      "from": [
+        2,
+        2,
+        2
+      ],
+      "to": [
+        4,
+        5,
         14
       ],
       "faces": {
         "north": {
+          "texture": "#casing"
+        },
+        "south": {
+          "texture": "#casing"
+        },
+        "east": {
+          "texture": "#casing"
+        },
+        "west": {
+          "texture": "#casing"
+        },
+        "up": {
+          "texture": "#casing"
+        },
+        "down": {
+          "texture": "#casing"
+        }
+      }
+    },
+    {
+      "name": "Window frame E",
+      "from": [
+        12,
+        2,
+        2
+      ],
+      "to": [
+        14,
+        5,
+        14
+      ],
+      "faces": {
+        "north": {
+          "texture": "#casing"
+        },
+        "south": {
+          "texture": "#casing"
+        },
+        "east": {
+          "texture": "#casing"
+        },
+        "west": {
+          "texture": "#casing"
+        },
+        "up": {
+          "texture": "#casing"
+        },
+        "down": {
+          "texture": "#casing"
+        }
+      }
+    },
+    {
+      "name": "Window frame N",
+      "from": [
+        4,
+        2,
+        2
+      ],
+      "to": [
+        12,
+        5,
+        4
+      ],
+      "faces": {
+        "north": {
+          "texture": "#casing"
+        },
+        "south": {
+          "texture": "#casing"
+        },
+        "east": {
+          "texture": "#casing"
+        },
+        "west": {
+          "texture": "#casing"
+        },
+        "up": {
+          "texture": "#casing"
+        },
+        "down": {
+          "texture": "#casing"
+        }
+      }
+    },
+    {
+      "name": "Window frame S",
+      "from": [
+        4,
+        2,
+        12
+      ],
+      "to": [
+        12,
+        5,
+        14
+      ],
+      "faces": {
+        "north": {
+          "texture": "#casing"
+        },
+        "south": {
+          "texture": "#casing"
+        },
+        "east": {
+          "texture": "#casing"
+        },
+        "west": {
+          "texture": "#casing"
+        },
+        "up": {
+          "texture": "#casing"
+        },
+        "down": {
+          "texture": "#casing"
+        }
+      }
+    },
+    {
+      "name": "Window floor",
+      "from": [
+        4,
+        4.699999999999999,
+        4
+      ],
+      "to": [
+        12,
+        5,
+        12
+      ],
+      "faces": {
+        "north": {
+          "texture": "#window"
+        },
+        "south": {
+          "texture": "#window"
+        },
+        "east": {
+          "texture": "#window"
+        },
+        "west": {
+          "texture": "#window"
+        },
+        "up": {
+          "texture": "#window"
+        },
+        "down": {
+          "texture": "#window"
+        }
+      }
+    },
+    {
+      "name": "Ring W",
+      "from": [
+        4.5,
+        3.6999999999999993,
+        4.5
+      ],
+      "to": [
+        5,
+        4.699999999999999,
+        11.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#flange"
+        },
+        "south": {
+          "texture": "#flange"
+        },
+        "east": {
+          "texture": "#flange"
+        },
+        "west": {
+          "texture": "#flange"
+        },
+        "up": {
+          "texture": "#flange"
+        },
+        "down": {
+          "texture": "#flange"
+        }
+      }
+    },
+    {
+      "name": "Ring E",
+      "from": [
+        11,
+        3.6999999999999993,
+        4.5
+      ],
+      "to": [
+        11.5,
+        4.699999999999999,
+        11.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#flange"
+        },
+        "south": {
+          "texture": "#flange"
+        },
+        "east": {
+          "texture": "#flange"
+        },
+        "west": {
+          "texture": "#flange"
+        },
+        "up": {
+          "texture": "#flange"
+        },
+        "down": {
+          "texture": "#flange"
+        }
+      }
+    },
+    {
+      "name": "Ring N",
+      "from": [
+        5,
+        3.6999999999999993,
+        4.5
+      ],
+      "to": [
+        11,
+        4.699999999999999,
+        5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#flange"
+        },
+        "south": {
+          "texture": "#flange"
+        },
+        "east": {
+          "texture": "#flange"
+        },
+        "west": {
+          "texture": "#flange"
+        },
+        "up": {
+          "texture": "#flange"
+        },
+        "down": {
+          "texture": "#flange"
+        }
+      }
+    },
+    {
+      "name": "Ring S",
+      "from": [
+        5,
+        3.6999999999999993,
+        11
+      ],
+      "to": [
+        11,
+        4.699999999999999,
+        11.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#flange"
+        },
+        "south": {
+          "texture": "#flange"
+        },
+        "east": {
+          "texture": "#flange"
+        },
+        "west": {
+          "texture": "#flange"
+        },
+        "up": {
+          "texture": "#flange"
+        },
+        "down": {
+          "texture": "#flange"
+        }
+      }
+    },
+    {
+      "name": "Carrier X",
+      "from": [
+        5.5,
+        4.300000000000001,
+        7.6
+      ],
+      "to": [
+        10.5,
+        4.699999999999999,
+        8.4
+      ],
+      "faces": {
+        "north": {
+          "texture": "#band"
+        },
+        "south": {
+          "texture": "#band"
+        },
+        "east": {
+          "texture": "#band"
+        },
+        "west": {
+          "texture": "#band"
+        },
+        "up": {
+          "texture": "#band"
+        },
+        "down": {
+          "texture": "#band"
+        }
+      }
+    },
+    {
+      "name": "Carrier Z",
+      "from": [
+        7.6,
+        4.300000000000001,
+        5.5
+      ],
+      "to": [
+        8.4,
+        4.699999999999999,
+        10.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#band"
+        },
+        "south": {
+          "texture": "#band"
+        },
+        "east": {
+          "texture": "#band"
+        },
+        "west": {
+          "texture": "#band"
+        },
+        "up": {
+          "texture": "#band"
+        },
+        "down": {
+          "texture": "#band"
+        }
+      }
+    },
+    {
+      "name": "Planet 0",
+      "from": [
+        5.3,
+        3.4000000000000004,
+        7.1
+      ],
+      "to": [
+        7.1000000000000005,
+        4.699999999999999,
+        8.9
+      ],
+      "faces": {
+        "north": {
           "texture": "#bolt"
         },
         "south": {
@@ -307,16 +967,874 @@
       }
     },
     {
-      "name": "Bolt",
+      "name": "Planet 1",
       "from": [
-        13.5,
-        12.5,
-        12.5
+        8.9,
+        3.4000000000000004,
+        7.1
+      ],
+      "to": [
+        10.700000000000001,
+        4.699999999999999,
+        8.9
+      ],
+      "faces": {
+        "north": {
+          "texture": "#bolt"
+        },
+        "south": {
+          "texture": "#bolt"
+        },
+        "east": {
+          "texture": "#bolt"
+        },
+        "west": {
+          "texture": "#bolt"
+        },
+        "up": {
+          "texture": "#bolt"
+        },
+        "down": {
+          "texture": "#bolt"
+        }
+      }
+    },
+    {
+      "name": "Planet 2",
+      "from": [
+        7.1,
+        3.4000000000000004,
+        5.3
+      ],
+      "to": [
+        8.9,
+        4.699999999999999,
+        7.1000000000000005
+      ],
+      "faces": {
+        "north": {
+          "texture": "#bolt"
+        },
+        "south": {
+          "texture": "#bolt"
+        },
+        "east": {
+          "texture": "#bolt"
+        },
+        "west": {
+          "texture": "#bolt"
+        },
+        "up": {
+          "texture": "#bolt"
+        },
+        "down": {
+          "texture": "#bolt"
+        }
+      }
+    },
+    {
+      "name": "Planet 3",
+      "from": [
+        7.1,
+        3.4000000000000004,
+        8.9
+      ],
+      "to": [
+        8.9,
+        4.699999999999999,
+        10.700000000000001
+      ],
+      "faces": {
+        "north": {
+          "texture": "#bolt"
+        },
+        "south": {
+          "texture": "#bolt"
+        },
+        "east": {
+          "texture": "#bolt"
+        },
+        "west": {
+          "texture": "#bolt"
+        },
+        "up": {
+          "texture": "#bolt"
+        },
+        "down": {
+          "texture": "#bolt"
+        }
+      }
+    },
+    {
+      "name": "Sun",
+      "from": [
+        6.9,
+        3.0999999999999996,
+        6.9
+      ],
+      "to": [
+        9.1,
+        4.699999999999999,
+        9.1
+      ],
+      "faces": {
+        "north": {
+          "texture": "#band"
+        },
+        "south": {
+          "texture": "#band"
+        },
+        "east": {
+          "texture": "#band"
+        },
+        "west": {
+          "texture": "#band"
+        },
+        "up": {
+          "texture": "#band"
+        },
+        "down": {
+          "texture": "#band"
+        }
+      }
+    },
+    {
+      "name": "Window frame W",
+      "from": [
+        2,
+        2,
+        2
+      ],
+      "to": [
+        4,
+        14,
+        5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#casing"
+        },
+        "south": {
+          "texture": "#casing"
+        },
+        "east": {
+          "texture": "#casing"
+        },
+        "west": {
+          "texture": "#casing"
+        },
+        "up": {
+          "texture": "#casing"
+        },
+        "down": {
+          "texture": "#casing"
+        }
+      }
+    },
+    {
+      "name": "Window frame E",
+      "from": [
+        12,
+        2,
+        2
+      ],
+      "to": [
+        14,
+        14,
+        5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#casing"
+        },
+        "south": {
+          "texture": "#casing"
+        },
+        "east": {
+          "texture": "#casing"
+        },
+        "west": {
+          "texture": "#casing"
+        },
+        "up": {
+          "texture": "#casing"
+        },
+        "down": {
+          "texture": "#casing"
+        }
+      }
+    },
+    {
+      "name": "Window frame N",
+      "from": [
+        4,
+        2,
+        2
+      ],
+      "to": [
+        12,
+        4,
+        5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#casing"
+        },
+        "south": {
+          "texture": "#casing"
+        },
+        "east": {
+          "texture": "#casing"
+        },
+        "west": {
+          "texture": "#casing"
+        },
+        "up": {
+          "texture": "#casing"
+        },
+        "down": {
+          "texture": "#casing"
+        }
+      }
+    },
+    {
+      "name": "Window frame S",
+      "from": [
+        4,
+        12,
+        2
+      ],
+      "to": [
+        12,
+        14,
+        5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#casing"
+        },
+        "south": {
+          "texture": "#casing"
+        },
+        "east": {
+          "texture": "#casing"
+        },
+        "west": {
+          "texture": "#casing"
+        },
+        "up": {
+          "texture": "#casing"
+        },
+        "down": {
+          "texture": "#casing"
+        }
+      }
+    },
+    {
+      "name": "Window floor",
+      "from": [
+        4,
+        4,
+        4.699999999999999
+      ],
+      "to": [
+        12,
+        12,
+        5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#window"
+        },
+        "south": {
+          "texture": "#window"
+        },
+        "east": {
+          "texture": "#window"
+        },
+        "west": {
+          "texture": "#window"
+        },
+        "up": {
+          "texture": "#window"
+        },
+        "down": {
+          "texture": "#window"
+        }
+      }
+    },
+    {
+      "name": "Ring W",
+      "from": [
+        4.5,
+        4.5,
+        3.6999999999999993
+      ],
+      "to": [
+        5,
+        11.5,
+        4.699999999999999
+      ],
+      "faces": {
+        "north": {
+          "texture": "#flange"
+        },
+        "south": {
+          "texture": "#flange"
+        },
+        "east": {
+          "texture": "#flange"
+        },
+        "west": {
+          "texture": "#flange"
+        },
+        "up": {
+          "texture": "#flange"
+        },
+        "down": {
+          "texture": "#flange"
+        }
+      }
+    },
+    {
+      "name": "Ring E",
+      "from": [
+        11,
+        4.5,
+        3.6999999999999993
+      ],
+      "to": [
+        11.5,
+        11.5,
+        4.699999999999999
+      ],
+      "faces": {
+        "north": {
+          "texture": "#flange"
+        },
+        "south": {
+          "texture": "#flange"
+        },
+        "east": {
+          "texture": "#flange"
+        },
+        "west": {
+          "texture": "#flange"
+        },
+        "up": {
+          "texture": "#flange"
+        },
+        "down": {
+          "texture": "#flange"
+        }
+      }
+    },
+    {
+      "name": "Ring N",
+      "from": [
+        5,
+        4.5,
+        3.6999999999999993
+      ],
+      "to": [
+        11,
+        5,
+        4.699999999999999
+      ],
+      "faces": {
+        "north": {
+          "texture": "#flange"
+        },
+        "south": {
+          "texture": "#flange"
+        },
+        "east": {
+          "texture": "#flange"
+        },
+        "west": {
+          "texture": "#flange"
+        },
+        "up": {
+          "texture": "#flange"
+        },
+        "down": {
+          "texture": "#flange"
+        }
+      }
+    },
+    {
+      "name": "Ring S",
+      "from": [
+        5,
+        11,
+        3.6999999999999993
+      ],
+      "to": [
+        11,
+        11.5,
+        4.699999999999999
+      ],
+      "faces": {
+        "north": {
+          "texture": "#flange"
+        },
+        "south": {
+          "texture": "#flange"
+        },
+        "east": {
+          "texture": "#flange"
+        },
+        "west": {
+          "texture": "#flange"
+        },
+        "up": {
+          "texture": "#flange"
+        },
+        "down": {
+          "texture": "#flange"
+        }
+      }
+    },
+    {
+      "name": "Carrier X",
+      "from": [
+        5.5,
+        7.6,
+        4.300000000000001
+      ],
+      "to": [
+        10.5,
+        8.4,
+        4.699999999999999
+      ],
+      "faces": {
+        "north": {
+          "texture": "#band"
+        },
+        "south": {
+          "texture": "#band"
+        },
+        "east": {
+          "texture": "#band"
+        },
+        "west": {
+          "texture": "#band"
+        },
+        "up": {
+          "texture": "#band"
+        },
+        "down": {
+          "texture": "#band"
+        }
+      }
+    },
+    {
+      "name": "Carrier Z",
+      "from": [
+        7.6,
+        5.5,
+        4.300000000000001
+      ],
+      "to": [
+        8.4,
+        10.5,
+        4.699999999999999
+      ],
+      "faces": {
+        "north": {
+          "texture": "#band"
+        },
+        "south": {
+          "texture": "#band"
+        },
+        "east": {
+          "texture": "#band"
+        },
+        "west": {
+          "texture": "#band"
+        },
+        "up": {
+          "texture": "#band"
+        },
+        "down": {
+          "texture": "#band"
+        }
+      }
+    },
+    {
+      "name": "Planet 0",
+      "from": [
+        5.3,
+        7.1,
+        3.4000000000000004
+      ],
+      "to": [
+        7.1000000000000005,
+        8.9,
+        4.699999999999999
+      ],
+      "faces": {
+        "north": {
+          "texture": "#bolt"
+        },
+        "south": {
+          "texture": "#bolt"
+        },
+        "east": {
+          "texture": "#bolt"
+        },
+        "west": {
+          "texture": "#bolt"
+        },
+        "up": {
+          "texture": "#bolt"
+        },
+        "down": {
+          "texture": "#bolt"
+        }
+      }
+    },
+    {
+      "name": "Planet 1",
+      "from": [
+        8.9,
+        7.1,
+        3.4000000000000004
+      ],
+      "to": [
+        10.700000000000001,
+        8.9,
+        4.699999999999999
+      ],
+      "faces": {
+        "north": {
+          "texture": "#bolt"
+        },
+        "south": {
+          "texture": "#bolt"
+        },
+        "east": {
+          "texture": "#bolt"
+        },
+        "west": {
+          "texture": "#bolt"
+        },
+        "up": {
+          "texture": "#bolt"
+        },
+        "down": {
+          "texture": "#bolt"
+        }
+      }
+    },
+    {
+      "name": "Planet 2",
+      "from": [
+        7.1,
+        5.3,
+        3.4000000000000004
+      ],
+      "to": [
+        8.9,
+        7.1000000000000005,
+        4.699999999999999
+      ],
+      "faces": {
+        "north": {
+          "texture": "#bolt"
+        },
+        "south": {
+          "texture": "#bolt"
+        },
+        "east": {
+          "texture": "#bolt"
+        },
+        "west": {
+          "texture": "#bolt"
+        },
+        "up": {
+          "texture": "#bolt"
+        },
+        "down": {
+          "texture": "#bolt"
+        }
+      }
+    },
+    {
+      "name": "Planet 3",
+      "from": [
+        7.1,
+        8.9,
+        3.4000000000000004
+      ],
+      "to": [
+        8.9,
+        10.700000000000001,
+        4.699999999999999
+      ],
+      "faces": {
+        "north": {
+          "texture": "#bolt"
+        },
+        "south": {
+          "texture": "#bolt"
+        },
+        "east": {
+          "texture": "#bolt"
+        },
+        "west": {
+          "texture": "#bolt"
+        },
+        "up": {
+          "texture": "#bolt"
+        },
+        "down": {
+          "texture": "#bolt"
+        }
+      }
+    },
+    {
+      "name": "Sun",
+      "from": [
+        6.9,
+        6.9,
+        3.0999999999999996
+      ],
+      "to": [
+        9.1,
+        9.1,
+        4.699999999999999
+      ],
+      "faces": {
+        "north": {
+          "texture": "#band"
+        },
+        "south": {
+          "texture": "#band"
+        },
+        "east": {
+          "texture": "#band"
+        },
+        "west": {
+          "texture": "#band"
+        },
+        "up": {
+          "texture": "#band"
+        },
+        "down": {
+          "texture": "#band"
+        }
+      }
+    },
+    {
+      "name": "Left flange",
+      "from": [
+        1,
+        3,
+        3
+      ],
+      "to": [
+        2,
+        13,
+        13
+      ],
+      "faces": {
+        "north": {
+          "texture": "#flange"
+        },
+        "south": {
+          "texture": "#flange"
+        },
+        "east": {
+          "texture": "#flange"
+        },
+        "west": {
+          "texture": "#flange"
+        },
+        "up": {
+          "texture": "#flange"
+        },
+        "down": {
+          "texture": "#flange"
+        }
+      }
+    },
+    {
+      "name": "Left bolt",
+      "from": [
+        0.5,
+        4,
+        4
+      ],
+      "to": [
+        1,
+        5,
+        5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#bolt"
+        },
+        "south": {
+          "texture": "#bolt"
+        },
+        "east": {
+          "texture": "#bolt"
+        },
+        "west": {
+          "texture": "#bolt"
+        },
+        "up": {
+          "texture": "#bolt"
+        },
+        "down": {
+          "texture": "#bolt"
+        }
+      }
+    },
+    {
+      "name": "Left bolt",
+      "from": [
+        0.5,
+        4,
+        11
+      ],
+      "to": [
+        1,
+        5,
+        12
+      ],
+      "faces": {
+        "north": {
+          "texture": "#bolt"
+        },
+        "south": {
+          "texture": "#bolt"
+        },
+        "east": {
+          "texture": "#bolt"
+        },
+        "west": {
+          "texture": "#bolt"
+        },
+        "up": {
+          "texture": "#bolt"
+        },
+        "down": {
+          "texture": "#bolt"
+        }
+      }
+    },
+    {
+      "name": "Left bolt",
+      "from": [
+        0.5,
+        11,
+        4
+      ],
+      "to": [
+        1,
+        12,
+        5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#bolt"
+        },
+        "south": {
+          "texture": "#bolt"
+        },
+        "east": {
+          "texture": "#bolt"
+        },
+        "west": {
+          "texture": "#bolt"
+        },
+        "up": {
+          "texture": "#bolt"
+        },
+        "down": {
+          "texture": "#bolt"
+        }
+      }
+    },
+    {
+      "name": "Left bolt",
+      "from": [
+        0.5,
+        11,
+        11
+      ],
+      "to": [
+        1,
+        12,
+        12
+      ],
+      "faces": {
+        "north": {
+          "texture": "#bolt"
+        },
+        "south": {
+          "texture": "#bolt"
+        },
+        "east": {
+          "texture": "#bolt"
+        },
+        "west": {
+          "texture": "#bolt"
+        },
+        "up": {
+          "texture": "#bolt"
+        },
+        "down": {
+          "texture": "#bolt"
+        }
+      }
+    },
+    {
+      "name": "Right flange",
+      "from": [
+        14,
+        3,
+        3
       ],
       "to": [
         15,
-        14,
-        14
+        13,
+        13
+      ],
+      "faces": {
+        "north": {
+          "texture": "#flange"
+        },
+        "south": {
+          "texture": "#flange"
+        },
+        "east": {
+          "texture": "#flange"
+        },
+        "west": {
+          "texture": "#flange"
+        },
+        "up": {
+          "texture": "#flange"
+        },
+        "down": {
+          "texture": "#flange"
+        }
+      }
+    },
+    {
+      "name": "Right bolt",
+      "from": [
+        15,
+        4,
+        4
+      ],
+      "to": [
+        15.5,
+        5,
+        5
       ],
       "faces": {
         "north": {
@@ -336,6 +1854,138 @@
         },
         "down": {
           "texture": "#bolt"
+        }
+      }
+    },
+    {
+      "name": "Right bolt",
+      "from": [
+        15,
+        4,
+        11
+      ],
+      "to": [
+        15.5,
+        5,
+        12
+      ],
+      "faces": {
+        "north": {
+          "texture": "#bolt"
+        },
+        "south": {
+          "texture": "#bolt"
+        },
+        "east": {
+          "texture": "#bolt"
+        },
+        "west": {
+          "texture": "#bolt"
+        },
+        "up": {
+          "texture": "#bolt"
+        },
+        "down": {
+          "texture": "#bolt"
+        }
+      }
+    },
+    {
+      "name": "Right bolt",
+      "from": [
+        15,
+        11,
+        4
+      ],
+      "to": [
+        15.5,
+        12,
+        5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#bolt"
+        },
+        "south": {
+          "texture": "#bolt"
+        },
+        "east": {
+          "texture": "#bolt"
+        },
+        "west": {
+          "texture": "#bolt"
+        },
+        "up": {
+          "texture": "#bolt"
+        },
+        "down": {
+          "texture": "#bolt"
+        }
+      }
+    },
+    {
+      "name": "Right bolt",
+      "from": [
+        15,
+        11,
+        11
+      ],
+      "to": [
+        15.5,
+        12,
+        12
+      ],
+      "faces": {
+        "north": {
+          "texture": "#bolt"
+        },
+        "south": {
+          "texture": "#bolt"
+        },
+        "east": {
+          "texture": "#bolt"
+        },
+        "west": {
+          "texture": "#bolt"
+        },
+        "up": {
+          "texture": "#bolt"
+        },
+        "down": {
+          "texture": "#bolt"
+        }
+      }
+    },
+    {
+      "name": "Input boss",
+      "from": [
+        3,
+        3,
+        14
+      ],
+      "to": [
+        13,
+        13,
+        15
+      ],
+      "faces": {
+        "north": {
+          "texture": "#flange"
+        },
+        "south": {
+          "texture": "#flange"
+        },
+        "east": {
+          "texture": "#flange"
+        },
+        "west": {
+          "texture": "#flange"
+        },
+        "up": {
+          "texture": "#flange"
+        },
+        "down": {
+          "texture": "#flange"
         }
       }
     }
