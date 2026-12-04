@@ -76,9 +76,12 @@ public class FlareStackBlock extends Block implements IWrenchable {
 	public void animateTick(BlockState state, Level level, BlockPos pos, RandomSource random) {
 		if (!state.getValue(LIT))
 			return;
-		if (random.nextInt(2) == 0)
-			level.addParticle(ParticleTypes.SMALL_FLAME, pos.getX() + 0.5 + (random.nextDouble() - 0.5) * 0.15,
-				pos.getY() + 1.0, pos.getZ() + 0.5 + (random.nextDouble() - 0.5) * 0.15, 0, 0.03, 0);
+		// The flame is only these particles (the model has none): a few sparks a tick, rising from the burner cup
+		for (int i = 0; i < 3; i++)
+			if (random.nextInt(2) == 0)
+				level.addParticle(ParticleTypes.SMALL_FLAME, pos.getX() + 0.5 + (random.nextDouble() - 0.5) * 0.3,
+					pos.getY() + 0.95 + random.nextDouble() * 0.1, pos.getZ() + 0.5 + (random.nextDouble() - 0.5) * 0.3,
+					0, 0.04, 0);
 		if (random.nextInt(20) == 0)
 			level.playLocalSound(pos.getX() + 0.5, pos.getY() + 1.0, pos.getZ() + 0.5,
 				com.createengines.registry.CESounds.FLARE_WHOOSH.get(), net.minecraft.sounds.SoundSource.BLOCKS,

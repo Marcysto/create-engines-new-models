@@ -45,10 +45,12 @@ public final class PartBoxes {
 		{5.05, 12, 5.05, 10.95, 15.95, 10.95},
 		{7, 2.5, 7, 9, 4, 9}};
 
-	/** Flare stack: the base plate and the stack, which is much narrower. */
+	/** Flare stack: the footing, the stack with its collar, and the burner cup, which is wider than the stack. */
 	public static final double[][] FLARE_STACK = {
-		{3, 0, 3, 13, 2, 13},
-		{5, 2, 5, 11, 16, 11}};
+		{3, 0, 3, 13, 3, 13},
+		{5.5, 3, 5.5, 10.5, 12, 10.5},
+		{5, 6.5, 5, 11, 8, 11},
+		{4, 12, 4, 12, 15, 12}};
 
 	/** Starter: the base and motor, the drive end flange, the pinion, and the solenoid on the side. Output up. */
 	public static final double[][] STARTER = {
