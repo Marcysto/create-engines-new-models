@@ -129,10 +129,42 @@ class BalanceSweepTest {
 		return fuel.spec == FuelSpec.PLANT_OIL ? new Cost("plant_oil", 1, Map.of()) : cost(fuel.route);
 	}
 
-	/** SU of work for each bucket of raw feed: economy (SU per mB/s) over the raw mB each product mB takes. */
-	private static double perRawBucket(Row row) {
+	/**
+	 * What things are worth, in one unit where a coal is 1. The author's ordering: coal is the lowest tier of catalyst, nether wart
+	 * the middle, blaze powder the high; sugar mash is dearer than water, and plant oil and sugar mash are about equal. The numbers
+	 * are a first pass that respects that ordering, for the author to tune. Glowstone dust (a nether item, so mid like wart) and
+	 * burnable logs (cheap, so lowest like coal) were not ranked by the author. Fluids are per bucket (1000 mB), items per item.
+	 * An unlisted catalyst or feed stops the sweep, so a new one has to be priced.
+	 */
+	private static final Map<String, Double> PRICE = Map.of("#coals", 1.0, "#logs_that_burn", 1.0, "nether_wart", 3.0, "glowstone_dust", 3.0,
+		"blaze_powder", 10.0, "water", 0.5, "plant_oil", 4.0, "sugar_mash", 4.0);
+
+	private static double price(String name) {
+		Double value = PRICE.get(name);
+		if (value == null)
+			throw new IllegalStateException("BalanceSweepTest.PRICE has no price for " + name);
+		return value;
+	}
+
+	/** What a bucket of the fuel costs in {@link #PRICE} units: its raw feed and every catalyst item along the way. */
+	private static double bucketCost(Cost cost) {
+		double total = cost.rootMb * price(cost.root);
+		for (Map.Entry<String, Double> item : cost.items.entrySet())
+			total += item.getValue() * 1000 * price(item.getKey());
+		return total;
+	}
+
+	/** SU of work for each unit of cost: a bucket's energy (economy, SU per mB/s, over 1000 mB) over what the bucket costs. */
+	private static double workPerCost(Row row) {
 		Cost cost = costOf(row.fuel);
-		return cost == null || !row.runs() ? 0 : row.economy() * 1000 / cost.rootMb;
+		return cost == null || !row.runs() ? 0 : row.economy() * 1000 / bucketCost(cost);
+	}
+
+	private static String prices() {
+		List<String> parts = new ArrayList<>();
+		new java.util.TreeMap<>(PRICE).forEach((name, value) -> parts.add(name.replace("#", "").replace('_', ' ') + " " + f(value, 1)
+			+ (java.util.Set.of("water", "plant_oil", "sugar_mash").contains(name) ? " per bucket" : "")));
+		return String.join(", ", parts);
 	}
 
 	private static String items(Cost cost) {
@@ -214,39 +246,43 @@ class BalanceSweepTest {
 		out.append("## What a bucket costs\n\n");
 		out.append("A bucket (1000 mB) of each fuel through the shipped column recipes in `data/create_engines/recipe/refining/`, walked back to the raw feed:\n");
 		out.append("gasoline and kerosene are made from diesel, which is made from plant oil. Read from the recipe files, so it moves when they do. Catalyst\n");
-		out.append("items are different things (coal, blaze powder, glowstone, nether wart, logs), so they are listed, not added up. Biodiesel and naphtha have no\n");
+		out.append("items are added up with the prices below, which are the author's ordering and first-pass numbers. Biodiesel and naphtha have no\n");
 		out.append("column recipe here (biodiesel is made in a basin, naphtha comes from other mods) and have no cost in this sweep. Costs do not count heat, speed or\n");
-		out.append("the cost of building the column. Compare fuels only within one raw feed.\n\n");
-		out.append("| Fuel | Raw feed per bucket (mB) | Catalyst items per bucket |\n| --- | ---: | --- |\n");
+		out.append("the cost of building the column.\n\n");
+		out.append("Prices, in units where a coal is 1: " + prices() + ". Coal is the lowest tier of catalyst, nether wart the middle, blaze powder the high; sugar mash\n");
+		out.append("costs more than water, and plant oil and sugar mash cost about the same (the author's ordering). Glowstone dust and burnable logs were not\n");
+		out.append("ranked by the author: glowstone is priced as wart (a nether item) and logs as coal. Change `PRICE` in `BalanceSweepTest` and regenerate to retune.\n\n");
+		out.append("| Fuel | Raw feed per bucket (mB) | Catalyst items per bucket | Cost per bucket |\n| --- | ---: | --- | ---: |\n");
 		for (Fuel fuel : FUELS) {
 			Cost c = costOf(fuel);
 			if (c == null)
-				out.append("| " + fuel.name + " | no column recipe | — |\n");
+				out.append("| " + fuel.name + " | no column recipe | — | — |\n");
 			else
-				out.append("| " + fuel.name + " | " + f(c.rootMb * 1000, 0) + " " + c.root.replace('_', ' ') + " | " + items(c) + " |\n");
+				out.append("| " + fuel.name + " | " + f(c.rootMb * 1000, 0) + " " + c.root.replace('_', ' ') + " | " + items(c) + " | " + f(bucketCost(c), 1) + " |\n");
 		}
 		Cost superheated = cost("ethanol_superheated");
-		out.append("| Ethanol, superheated | " + f(superheated.rootMb * 1000, 0) + " " + superheated.root.replace('_', ' ') + " | " + items(superheated) + " |\n");
+		out.append("| Ethanol, superheated | " + f(superheated.rootMb * 1000, 0) + " " + superheated.root.replace('_', ' ') + " | " + items(superheated) + " | "
+			+ f(bucketCost(superheated), 1) + " |\n");
 
 		String group = "";
 		for (Row row : rows) {
 			if (!row.group().equals(group)) {
 				group = row.group();
-				out.append("\n## " + group + "\n\n| Fuel | Power (SU) | Steam engines | Best RPM | Fuel (mB/s) | Economy | SU·s per bucket of raw feed |\n| --- | ---: | ---: | ---: | ---: | ---: | ---: |\n");
+				out.append("\n## " + group + "\n\n| Fuel | Power (SU) | Steam engines | Best RPM | Fuel (mB/s) | Economy | Work per cost |\n| --- | ---: | ---: | ---: | ---: | ---: | ---: |\n");
 			}
-			double perRaw = perRawBucket(row);
+			double perCost = workPerCost(row);
 			if (!row.runs())
 				out.append("| " + row.fuel.name + " | — | — | — | — | — | — |\n");
 			else
 				out.append("| " + row.fuel.name + " | " + f(row.power, 0) + " | " + f(row.steamEngines(), 2) + " | " + f(row.rpm, 0) + " | "
-					+ f(row.fuelRate, 2) + " | " + f(row.economy(), 0) + " | " + (perRaw > 0 ? f(perRaw, 0) : "—") + " |\n");
+					+ f(row.fuelRate, 2) + " | " + f(row.economy(), 0) + " | " + (perCost > 0 ? f(perCost, 0) : "—") + " |\n");
 		}
 
 		out.append("\n## Who leads each group\n\n");
-		out.append("The fuel with the most power, the fuel with the best economy, and the fuel that gives the most work for a bucket of plant oil (the\n");
-		out.append("diesel family: plant oil, diesel, gasoline, kerosene) in each group, then any fuel that leads nowhere. A fuel that is never best is either a\n");
-		out.append("cheap early fuel by design or a question for the author. Ethanol and methanol come from other raw feeds, so they cannot lead per bucket of oil.\n\n");
-		out.append("| Group | Most power | Best economy | Most work per bucket of plant oil |\n| --- | --- | --- | --- |\n");
+		out.append("The fuel with the most power, the fuel with the best economy, and the fuel that gives the most work for what a bucket costs (the prices\n");
+		out.append("above) in each group, then any fuel that leads nowhere. A fuel that is never best is either a cheap early fuel by design or a question for\n");
+		out.append("the author. Biodiesel and naphtha have no cost, so they cannot lead on it.\n\n");
+		out.append("| Group | Most power | Best economy | Most work per cost |\n| --- | --- | --- | --- |\n");
 		java.util.Set<String> leaders = new java.util.TreeSet<>();
 		for (String g : rows.stream().map(Row::group).distinct().toList()) {
 			List<Row> running = rows.stream().filter(r -> r.group().equals(g) && r.runs()).toList();
@@ -254,10 +290,8 @@ class BalanceSweepTest {
 				continue;
 			Row power = running.stream().max(java.util.Comparator.comparingDouble((Row r) -> r.power)).orElseThrow();
 			Row economy = running.stream().max(java.util.Comparator.comparingDouble(Row::economy)).orElseThrow();
-			Row oil = running.stream().filter(r -> {
-				Cost c = costOf(r.fuel);
-				return c != null && c.root.equals("plant_oil");
-			}).max(java.util.Comparator.comparingDouble(BalanceSweepTest::perRawBucket)).orElse(null);
+			Row oil = running.stream().filter(r -> workPerCost(r) > 0)
+				.max(java.util.Comparator.comparingDouble(BalanceSweepTest::workPerCost)).orElse(null);
 			leaders.add(power.fuel.name);
 			leaders.add(economy.fuel.name);
 			if (oil != null)
@@ -286,6 +320,16 @@ class BalanceSweepTest {
 	private static void step(StringBuilder out, String label, Row from, Row to) {
 		double change = from.power > 0 ? (to.power / from.power - 1) * 100 : 0;
 		out.append("| " + label + " | " + f(from.power, 0) + " | " + f(to.power, 0) + " | " + (change >= 0 ? "+" : "") + f(change, 1) + "% |\n");
+	}
+
+	/** The author's ordering of what things are worth (2026-12-04): the prices must keep it. */
+	@Test
+	void pricesKeepTheAuthorsOrdering() {
+		assertTrue(price("#coals") < price("nether_wart"), "coal is the lowest tier, wart the middle");
+		assertTrue(price("nether_wart") < price("blaze_powder"), "blaze powder is the high tier");
+		assertTrue(price("water") < price("sugar_mash"), "sugar mash costs more than water");
+		assertTrue(price("water") < price("plant_oil"), "plant oil costs more than water");
+		assertEquals(price("plant_oil"), price("sugar_mash"), 0.5, "plant oil and sugar mash cost about the same");
 	}
 
 	@Test
