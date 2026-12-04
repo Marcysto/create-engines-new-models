@@ -15,8 +15,8 @@ class ExhaustJetTest {
 	void leavesAtRealSpeeds() {
 		float idle = ExhaustJet.exitSpeed(0.1f, 0);
 		float flatOut = ExhaustJet.exitSpeed(1, 1);
-		assertTrue(idle * MS > 4 && idle * MS < 8, "idle: " + idle * MS + " m/s");
-		assertTrue(flatOut * MS > 20 && flatOut * MS < 30, "flat out: " + flatOut * MS + " m/s");
+		assertTrue(idle * MS > 2.5 && idle * MS < 5, "idle: " + idle * MS + " m/s");
+		assertTrue(flatOut * MS > 13 && flatOut * MS < 17, "flat out: " + flatOut * MS + " m/s");
 		assertTrue(ExhaustJet.exitSpeed(1, 0.5f) > ExhaustJet.exitSpeed(0.5f, 0.5f), "faster when turning faster");
 		assertTrue(ExhaustJet.exitSpeed(0.5f, 1) > ExhaustJet.exitSpeed(0.5f, 0), "faster when working harder");
 		assertEquals(ExhaustJet.exitSpeed(1, 1.1f), ExhaustJet.exitSpeed(5, 9), 1e-6f, "held to its range");

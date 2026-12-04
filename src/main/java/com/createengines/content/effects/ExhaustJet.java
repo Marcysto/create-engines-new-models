@@ -2,7 +2,7 @@ package com.createengines.content.effects;
 
 /**
  * How fast exhaust leaves a pipe and how quickly the air outside stops it, as numbers. A blocks-a-tick speed is twenty
- * metres a second, so the figures are a real engine's: about 5 m/s out of the pipe at idle, 25 m/s flat out. Gas that
+ * metres a second, so the figures are a real engine's, eased down so the puffs read on screen: about 3 m/s out of the pipe at idle, 15 m/s flat out. Gas that
  * fast does not go far. Within a few pipe widths it has mixed with the still air around it and lost its speed, and a
  * single puff loses it much sooner than a steady jet: the speed of a lone puff falls as the cube of the distance it has
  * gone, that of a steady jet only as the distance (the usual laws for a starting puff and a turbulent jet). An engine that
@@ -12,10 +12,10 @@ package com.createengines.content.effects;
  */
 public final class ExhaustJet {
 
-	/** Speed out of the pipe, blocks a tick, of an engine barely turning over and with nothing asked of it: 5 m/s. */
-	public static final float IDLE = 0.25f;
-	/** The most it adds, at full speed with the engine working flat out: 25 m/s in all. */
-	public static final float FULL_EXTRA = 1.0f;
+	/** Speed out of the pipe, blocks a tick, of an engine barely turning over and with nothing asked of it: 3 m/s. */
+	public static final float IDLE = 0.15f;
+	/** The most it adds, at full speed with the engine working flat out: 15 m/s in all. */
+	public static final float FULL_EXTRA = 0.6f;
 	/**
 	 * Blocks the gas keeps its speed for before mixing starts to slow it: the core of a jet, about six pipe bores for the
 	 * bore of an exhaust opening.

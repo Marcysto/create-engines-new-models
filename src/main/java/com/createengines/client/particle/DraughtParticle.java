@@ -23,7 +23,7 @@ public class DraughtParticle extends StreakParticle {
 	/** Half its width, in blocks, once grown. */
 	private static final float WIDTH = 0.014f;
 	/** How solid it is, kept above the least a shader pack still draws. */
-	private static final float SOLID = 0.32f;
+	private static final float SOLID = 0.24f;
 	/** Shares of its way over which it grows from a line, and over which it narrows into the mouth. */
 	private static final float GROWING = 0.35f;
 	private static final float NARROWING = 0.85f;

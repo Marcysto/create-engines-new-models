@@ -309,7 +309,7 @@ that changes how an existing engine behaves says so in its changelog. More on
   surface, seen through the tank's window. More liquid and a wider tank make more bubbles (at most 40 a tank, and at most
   the 12 nearest tanks are drawn). Looks only; a tank with another fluid, or no window, shows none.
 - Change (looks only, asked for by the author 2026-12-04), **exhaust leaves the pipe at real speed, and air drawn into an
-  intake is drawn as faint streaks**: exhaust puffs now leave at about 5 m/s at idle to 25 m/s flat out (before, 1 to 3 m/s)
+  intake is drawn as faint streaks**: exhaust puffs now leave at about 3 m/s at idle to 15 m/s flat out (before, 1 to 3 m/s) and are bigger
   and the air outside stops them within a block or two, a lone puff sooner than the steady jet of an engine firing many
   times a second, before they drift and rise as smoke. The air at an intake is no longer pale glowing blobs that swirled in
   but thin grey streaks from all round the front of the mouth, creeping in from a block out and rushing in over the last

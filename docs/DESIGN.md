@@ -1047,7 +1047,7 @@ spec instead was rejected: config screens look for a `ModConfigSpec`. The table 
   Each firing leaves by one outlet picked at random and throws fewer puffs past four cylinders, so particles do not
   multiply with outlets or grow in step with cylinders.
   The puffs leave as fast as a real engine blows them (`ExhaustJet`, pure and unit-tested; a block a tick is 20 m/s):
-  about 5 m/s at idle to 25 m/s flat out, by speed and work. The air outside stops them within a block or two. Past the
+  about 3 m/s at idle to 15 m/s flat out, by speed and work, in puffs half as big again as drifting gas. The air outside stops them within a block or two. Past the
   jet's core (0.3 blocks), a lone puff's speed falls as the cube of the distance it has gone and a steady jet's only as
   the distance. An engine firing fewer than two times a second per pipe blows puffs, one firing more than ten a jet,
   eased between. The gas particle follows the closed-form distance, so a fast puff never overshoots the core in its
@@ -1070,7 +1070,7 @@ spec instead was rejected: config screens look for a `ModConfigSpec`. The table 
   goes out in water and flickers at the end. `ExhaustFire` composes them: a lick of flame is a glow at the mouth,
   tongues at spread speeds and now and then an ember; a backfire is a flash, a cone of flame, three sparks
   and a dirty puff. The photosensitive setting drops all of it. Gas puffs sway more as they age.
-- **Around the engine** (`EngineEffects`). Three or four `draught` wisps drawn into an intake on each intake stroke,
+- **Around the engine** (`EngineEffects`). At most one `draught` wisp (40 to 70 percent of strokes) drawn into an intake on each intake stroke,
   from anywhere in front of its mouth that is not inside a block (2.8; before, pale glow blobs that swirled in); bubbles from any
   flooded mouth and off the wet faces of a submerged cylinder while the crank turns; rain boiling off a head above temperature 0.35, and a shimmer over a running one
   above 0.62 (so coolant shows); sparks off crank throws below 30 percent lubrication and off a starter's pinion; a

@@ -24,6 +24,8 @@ public class GasParticle extends TextureSheetParticle {
 
 	/** Half the width, in blocks, a puff of scale 1 swells to: three times a puff of vanilla smoke. */
 	private static final float FULL_SIZE = 0.3f;
+	/** How much bigger a puff blown by a jet is than drifting gas of the same scale. */
+	private static final float JET_SIZE = 1.5f;
 	/** Share of its full size a puff starts at. */
 	private static final float STARTING_SIZE = 0.45f;
 	/** The upside-down gravity of vanilla smoke, which a lift of 1 matches. */
@@ -66,7 +68,8 @@ public class GasParticle extends TextureSheetParticle {
 		bCol = Mth.clamp(options.color()
 			.z() * shade, 0, 1);
 		alpha = 0;
-		quadSize = FULL_SIZE * options.scale() * (0.85f + random.nextFloat() * 0.3f);
+		// Exhaust blown out of a pipe is bigger, so a puff is as wide as the jet that carries it
+		quadSize = FULL_SIZE * options.scale() * (0.85f + random.nextFloat() * 0.3f) * (jet > 0 ? JET_SIZE : 1);
 		lifetime = Math.max(2, Math.round(options.lifetime() * (0.8f + random.nextFloat() * 0.4f)));
 		pickSprite(sprites);
 	}

@@ -290,7 +290,8 @@ public final class EngineEffects {
 		float load = engine == null || engine.availableTorque() <= 0 ? 0.3f
 			: Mth.clamp(engine.loadTorque() / engine.availableTorque(), 0, 1);
 		float mouthSpeed = IntakeDraw.mouthSpeed(rev, 0.25f + 0.75f * load);
-		int wisps = rev > 0.5f ? 3 : 2;
+		// One wisp a stroke at most, now and then none, so the draught is a sparse few streaks and not a swarm
+		int wisps = random.nextFloat() < (rev > 0.5f ? 0.7f : 0.4f) ? 1 : 0;
 		for (int i = 0; i < wisps; i++) {
 			Vec3 out = frontOf(random, inlet.normal);
 			double from = 0.45 + random.nextDouble() * 0.55;
