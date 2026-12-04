@@ -1046,17 +1046,32 @@ spec instead was rejected: config screens look for a `ModConfigSpec`. The table 
   `preignition_knock` is only the wear mode's ping at a cylinder.
   Each firing leaves by one outlet picked at random and throws fewer puffs past four cylinders, so particles do not
   multiply with outlets or grow in step with cylinders.
+  The puffs leave as fast as a real engine blows them (`ExhaustJet`, pure and unit-tested; a block a tick is 20 m/s):
+  about 5 m/s at idle to 25 m/s flat out, by speed and work. The air outside stops them within a block or two. Past the
+  jet's core (0.3 blocks), a lone puff's speed falls as the cube of the distance it has gone and a steady jet's only as
+  the distance. An engine firing fewer than two times a second per pipe blows puffs, one firing more than ten a jet,
+  eased between. The gas particle follows the closed-form distance, so a fast puff never overshoots the core in its
+  first tick, and drifts and rises as smoke once the jet is spent or a block stops it.
 - **Particles** (`CEParticles`, `client.particle`). `gas` takes a colour, size, opacity, lift and lifetime, swells
   and fades, and is drawn from four white puffs made by `tools/generate_textures.py` in the manner of vanilla's
   campfire smoke (vanilla's own are grey, so they cannot be tinted white, and its small smoke set shrinks to a speck).
   The game's particle shader discards anything fainter than 0.1, so no look starts below about 0.25.
+  A `gas` particle with `jet` set (the decay, an optional codec field, 0 for drifting gas) is exhaust slowing as
+  `ExhaustJet` says. `draught` is a wisp of air drawn into an intake: a thin streak on the spark sprite, sent with the
+  whole way to the mouth as its speed and a time to get there (`DraughtParticleOptions`). It moves as air into a sink
+  does (`IntakeDraw`, pure and unit-tested): the cube of its distance shrinks evenly, so it creeps in from a block out
+  and rushes over the last stretch, and it is gone at the mouth. Its speed at the mouth is 0.4 of the same engine's
+  exhaust. It is lit by the world's light and a pale grey, never full-bright or white, so it does not glow at night or
+  catch a shader pack's bloom. It appears by growing from a line rather than fading in, because shader packs, like the
+  game, drop the faintest fragments of a see-through particle.
   `exhaust_flame` and `spark` are drawn along their velocity (`StreakParticle`; the arithmetic is `FlameMotion`, pure
   and unit-tested). A flame tongue is four frames of its own that cool from pale yellow to a sooty brown and break into
   rags, drawn out into a jet while fast; a spark is a streak as long as it is fast, which bounces and skids off blocks,
   goes out in water and flickers at the end. `ExhaustFire` composes them: a lick of flame is a glow at the mouth,
   tongues at spread speeds and now and then an ember; a backfire is a flash, a cone of flame, three sparks
   and a dirty puff. The photosensitive setting drops all of it. Gas puffs sway more as they age.
-- **Around the engine** (`EngineEffects`). A wisp of air drawn into an intake on each intake stroke; bubbles from any
+- **Around the engine** (`EngineEffects`). Three or four `draught` wisps drawn into an intake on each intake stroke,
+  from anywhere in front of its mouth that is not inside a block (2.8; before, pale glow blobs that swirled in); bubbles from any
   flooded mouth and off the wet faces of a submerged cylinder while the crank turns; rain boiling off a head above temperature 0.35, and a shimmer over a running one
   above 0.62 (so coolant shows); sparks off crank throws below 30 percent lubrication and off a starter's pinion; a
   burst of white air when a blow-off valve opens.

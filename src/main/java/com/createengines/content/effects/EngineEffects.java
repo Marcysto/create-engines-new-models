@@ -116,12 +116,19 @@ public final class EngineEffects {
 		int puffs = look.puffs();
 		if (engine != null && engine.cylinders() > SPARING_FROM)
 			puffs = Math.max(1, Math.round(puffs * (float) SPARING_FROM / engine.cylinders()));
+		// Blown out as fast as a real engine blows it and stopped by the air within a block or two: a few firings a second
+		// leave as separate puffs that stall quickly, many run together into a jet that carries further
+		GasParticleOptions blown = gas.blown(engine == null ? ExhaustJet.PUFF_DECAY
+			: ExhaustJet.decay(ExhaustJet.firingsPerSecond(engine.cylinders(), engine.rpm(), status.exhaustOutlets()
+				.size())));
 		for (int i = 0; i < puffs; i++) {
-			// Each puff of a firing leaves a little slower than the one before, so they string out along the way they go
-			Vec3 velocity = outlet.normal.scale(look.speed() * (1.3 - 0.75 * i / puffs + random.nextDouble() * 0.2))
-				.add(jitter(random, 0.02));
+			// Each puff of a firing leaves a little slower than the one before, so they string out along the way they go,
+			// and the jet spreads as it goes, about ten degrees either side
+			double speed = look.speed() * (1.15 - 0.5 * i / puffs + random.nextDouble() * 0.15);
+			Vec3 velocity = outlet.normal.scale(speed)
+				.add(jitter(random, 0.35 * speed));
 			Vec3 at = outlet.at.add(jitter(random, 0.2));
-			level.addParticle(gas, at.x, at.y, at.z, velocity.x, velocity.y, velocity.z);
+			level.addParticle(blown, at.x, at.y, at.z, velocity.x, velocity.y, velocity.z);
 		}
 
 		BlockPos primary = crank == null ? null : crank.primaryPos();
@@ -278,21 +285,33 @@ public final class EngineEffects {
 			}
 			return;
 		}
-		int wisps = rev > 0.5f ? 5 : 3;
+		// Wisps of the air in front of the mouth, drawn in from all round its front: creeping a block out, rushing over
+		// the last stretch, faster as the engine turns faster and works harder
+		float load = engine == null || engine.availableTorque() <= 0 ? 0.3f
+			: Mth.clamp(engine.loadTorque() / engine.availableTorque(), 0, 1);
+		float mouthSpeed = IntakeDraw.mouthSpeed(rev, 0.25f + 0.75f * load);
+		int wisps = rev > 0.5f ? 5 : 4;
 		for (int i = 0; i < wisps; i++) {
-			Vec3 at = inlet.at.add(inlet.normal.scale(0.3 + random.nextDouble() * 0.5))
-				.add(jitter(random, 0.6));
-			// Aimed at the middle of the mouth, so wisps from all round it converge as they are drawn in, and curling
-			// round the mouth's axis as a vortex does, tighter the nearer they get
+			Vec3 out = frontOf(random, inlet.normal);
+			double from = 0.45 + random.nextDouble() * 0.55;
+			Vec3 at = inlet.at.add(out.scale(from));
+			// Air inside a block is not drawn from: the wisp would come out of the wall
+			if (!level.getBlockState(BlockPos.containing(at))
+				.getCollisionShape(level, BlockPos.containing(at))
+				.isEmpty())
+				continue;
 			Vec3 toMouth = inlet.at.subtract(at);
-			Vec3 spin = inlet.normal.cross(toMouth.subtract(inlet.normal.scale(toMouth.dot(inlet.normal))));
-			Vec3 velocity = toMouth.normalize()
-				.scale(0.06 + 0.07 * rev)
-				.add(spin.scale(0.18));
-			// Cool and pale, brightening to white as it is drawn in and shrinking as the stream tightens
-			level.addParticle(GlowParticleOptions.mist(0xCFE8FF, 0xF4FAFF, 0.1f, 0.38f, 0.35f, 11), at.x, at.y, at.z,
-				velocity.x, velocity.y, velocity.z);
+			level.addParticle(new DraughtParticleOptions(IntakeDraw.ticksToMouth((float) from, mouthSpeed)), at.x, at.y,
+				at.z, toMouth.x, toMouth.y, toMouth.z);
 		}
+	}
+
+	/** A way out of a mouth facing {@code normal}, at random over the half of all ways in front of it, more often straight out. */
+	private static Vec3 frontOf(RandomSource random, Vec3 normal) {
+		Vec3 way = jitter(random, 2).add(normal.scale(0.6 + random.nextDouble()));
+		if (way.dot(normal) < 0.15)
+			way = way.add(normal.scale(0.15 - way.dot(normal)));
+		return way.normalize();
 	}
 
 	/**

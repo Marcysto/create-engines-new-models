@@ -151,6 +151,7 @@ public class CreateEnginesClient {
 		event.registerSpriteSet(CEParticles.EXHAUST_FLAME.get(), ExhaustFlameParticle.Provider::new);
 		event.registerSpriteSet(CEParticles.SPARK.get(), SparkParticle.Provider::new);
 		event.registerSpriteSet(CEParticles.GLOW.get(), com.createengines.client.particle.GlowParticle.Provider::new);
+		event.registerSpriteSet(CEParticles.DRAUGHT.get(), com.createengines.client.particle.DraughtParticle.Provider::new);
 	}
 
 	/**

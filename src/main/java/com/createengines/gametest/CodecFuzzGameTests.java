@@ -12,6 +12,7 @@ import org.joml.Vector3f;
 import com.createengines.CreateEngines;
 import com.createengines.content.blueprint.RecordedBlueprint;
 import com.createengines.advancement.AdvancementSting;
+import com.createengines.content.effects.ExhaustJet;
 import com.createengines.content.effects.GasParticleOptions;
 import com.createengines.content.effects.GlowParticleOptions;
 import com.createengines.content.refinery.RefiningRecipe;
@@ -89,6 +90,8 @@ public class CodecFuzzGameTests {
 		out.add(new GasParticleOptions(new Vector3f(), 0, 0, 0, 0));
 		out.add(new GasParticleOptions(new Vector3f(1, 1, 1), Float.MAX_VALUE, 1, Float.MIN_VALUE, Integer.MAX_VALUE));
 		out.add(new GasParticleOptions(new Vector3f(1, 1, 1), -Float.MAX_VALUE, -1, -3, Integer.MIN_VALUE));
+		out.add(new GasParticleOptions(new Vector3f(1, 1, 1), 1, 1, 1, 20, ExhaustJet.PUFF_DECAY));
+		out.add(new GasParticleOptions(new Vector3f(), 0, 0, 0, 0, -Float.MAX_VALUE));
 		return out;
 	}
 

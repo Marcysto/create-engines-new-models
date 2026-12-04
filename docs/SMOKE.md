@@ -528,6 +528,10 @@ puts the ones `tools/gallery_shots.txt` names in `run/gallery/pick` under the ga
 `docs/images`; the git diff of the images is the review. Every picture is kept under 2,000,000 bytes (the sites' 2 MB limit): `gallery.py` shrinks a bigger still (optimised PNG, then 256 colours, then smaller), and `GalleryImageSizeTest` fails a picture in `docs/images` that is over. It opens a real window, so do not run it while recording the trailer.
 Pictures from other runs (Ponder, goggles, management, coupled, new parts) are not in the table and are left alone.
 
+Two small sets check one look each, with and without the shader pack (`runShowcase` and `runShowcaseShaders`, in a private
+copy): `-PshowcaseSet=frost` photographs a pumped nitrous rig as its frost grows, and `-PshowcaseSet=airflow` the first engine
+running, close on its air intake and on its exhaust by day, at dusk and at night, four frames each (`airflow_*.png`).
+
 ## The log allowlist
 
 `src/smoke/log-allowlist.txt` lists log lines that are known harmless. **Every entry must say why.** A line you cannot

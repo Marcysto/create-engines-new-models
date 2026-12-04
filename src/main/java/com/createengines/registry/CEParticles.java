@@ -36,7 +36,7 @@ public final class CEParticles {
 				return GasParticleOptions.STREAM_CODEC;
 			}
 		});
-	/** A soft blob of light or haze that changes colour as it ages: flame and charge inside a cylinder, the draught. */
+	/** A soft blob of light or haze that changes colour as it ages: flame and charge inside a cylinder, frost vapour. */
 	public static final DeferredHolder<ParticleType<?>, ParticleType<com.createengines.content.effects.GlowParticleOptions>> GLOW =
 		PARTICLES.register("glow", () -> new ParticleType<>(false) {
 			@Override
@@ -47,6 +47,19 @@ public final class CEParticles {
 			@Override
 			public StreamCodec<? super RegistryFriendlyByteBuf, com.createengines.content.effects.GlowParticleOptions> streamCodec() {
 				return com.createengines.content.effects.GlowParticleOptions.STREAM_CODEC;
+			}
+		});
+	/** A wisp of air drawn into an intake, a faint streak that rushes in as it nears the mouth. */
+	public static final DeferredHolder<ParticleType<?>, ParticleType<com.createengines.content.effects.DraughtParticleOptions>> DRAUGHT =
+		PARTICLES.register("draught", () -> new ParticleType<>(false) {
+			@Override
+			public MapCodec<com.createengines.content.effects.DraughtParticleOptions> codec() {
+				return com.createengines.content.effects.DraughtParticleOptions.CODEC;
+			}
+
+			@Override
+			public StreamCodec<? super RegistryFriendlyByteBuf, com.createengines.content.effects.DraughtParticleOptions> streamCodec() {
+				return com.createengines.content.effects.DraughtParticleOptions.STREAM_CODEC;
 			}
 		});
 	/** A tongue of flame thrown from an exhaust, gone in a few ticks. */
