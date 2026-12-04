@@ -55,7 +55,7 @@ public final class CECreativeOrder {
 		"jerry_can", "reboiler", "column_section", "condenser", "compression_condenser", "nitrous_vaporiser",
 		"compost_cake", "nitre", "soot",
 		"gasoline_bucket", "diesel_bucket", "kerosene_bucket", "ethanol_bucket", "methanol_bucket",
-		"plant_oil_bucket", "glycerin_bucket", "sugar_mash_bucket", "nitre_solution_bucket", "nitrous_oxide_bucket",
+		"plant_oil_bucket", "glycerin_bucket", "sugar_mash_bucket", "nitre_solution_bucket", "nitrous_oxide_bucket", "wood_liquor_bucket",
 		"engine_oil_bucket", "used_oil_bucket", "coolant_bucket",
 
 		// Building and service
