@@ -53,7 +53,12 @@ class BalanceSweepTest {
 	private record Build(String name, CylinderSpec spec) {
 	}
 
-	private record Induction(String name, int turbos, boolean blower, boolean intercooler) {
+	/** {@code limit} is each turbocharger's boost limit, bar. */
+	private record Induction(String name, int turbos, boolean blower, boolean intercooler, double limit) {
+
+		Induction(String name, int turbos, boolean blower, boolean intercooler) {
+			this(name, turbos, blower, intercooler, Turbocharger.DEFAULT_LIMIT);
+		}
 	}
 
 	/** How the charge is lit: a spark plug, compression alone, or compression helped by a pilot shot of diesel (no plug). */
@@ -84,10 +89,11 @@ class BalanceSweepTest {
 
 	/**
 	 * One measured engine. {@code power} is SU at the best speed; zero means it would not run. {@code pilotRatio} is the diesel the pilot
-	 * shots draw for each mB of the main fuel, and {@code chargeRatio} the sparks of charge the assist and coil draw for each mB of it.
+	 * shots draw for each mB of the main fuel, and {@code chargeRatio} the sparks of charge the assist and coil draw for each mB of it. {@code capped} is the most of a shot the
+	 * injector held back from the MAF sensor's wish near the end of the run: 0 when the injector kept up.
 	 */
 	private record Row(Fuel fuel, Mode mode, Upgrade upgrade, Build build, Induction induction, double power, double rpm, double fuelRate,
-					   double pilotRatio, double chargeRatio) {
+					   double pilotRatio, double chargeRatio, double capped) {
 
 		double steamEngines() {
 			return power / STEAM;
@@ -290,6 +296,12 @@ class BalanceSweepTest {
 		};
 	}
 
+	private static Turbocharger turbo(List<CylinderModel> models, Induction induction) {
+		Turbocharger unit = new Turbocharger(models, models, 1);
+		unit.limit = induction.limit;
+		return unit;
+	}
+
 	private static Row run(Fuel fuel, Mode mode, Build build, Induction induction, Upgrade upgrade) {
 		double[] counter = new double[3];
 		Camshaft cam = new Camshaft();
@@ -314,7 +326,7 @@ class BalanceSweepTest {
 		for (CylinderModel model : models)
 			model.resetGas(0);
 		for (int t = 0; t < induction.turbos; t++)
-			sim.addTurbo(new Turbocharger(models, models, 1));
+			sim.addTurbo(turbo(models, induction));
 		if (induction.blower) {
 			Supercharger unit = new Supercharger(models);
 			unit.rpm = Supercharger.DESIGN_RPM;
@@ -333,15 +345,20 @@ class BalanceSweepTest {
 			}
 		}
 		if (best <= 0)
-			return new Row(fuel, mode, upgrade, build, induction, 0, 0, 0, 0, 0);
+			return new Row(fuel, mode, upgrade, build, induction, 0, 0, 0, 0, 0, 0);
 		for (CylinderModel c : sim.cylinders())
 			c.resetGas(c.pistonAngle(0, 1));
 		counter[0] = counter[1] = counter[2] = 0;
-		for (int t = 0; t < 600; t++)
+		double capped = 0;
+		for (int t = 0; t < 600; t++) {
 			sim.tickDriven(EngineSimulation.rpmToOmega(bestRpm), 1);
+			if (t >= 400)
+				for (CylinderModel c : sim.cylinders())
+					capped = Math.max(capped, c.lastCycle().injectorCapped);
+		}
 		double main = counter[0];
 		return new Row(fuel, mode, upgrade, build, induction, best, bestRpm, sim.fuelRate(), main > 0 ? counter[1] / main : 0,
-			main > 0 ? counter[2] / main : 0);
+			main > 0 ? counter[2] / main : 0, capped);
 	}
 
 	private static List<Row> cached;
@@ -367,6 +384,26 @@ class BalanceSweepTest {
 			cached = rows;
 		}
 		return cached;
+	}
+
+	/** Precision engines with a MAF sensor at high boost, where an injector's flow limit starts to bind. */
+	private static final List<Induction> BOOST_RIG = List.of(new Induction("1 turbo + intercooler at 0.6 bar", 1, false, true, 0.6),
+		new Induction("1 turbo + intercooler at 1.0 bar", 1, false, true, 1.0), new Induction("1 turbo + intercooler at 1.5 bar", 1, false, true, 1.5),
+		new Induction("2 turbos + intercooler at 1.5 bar", 2, false, true, 1.5));
+
+	private static List<Row> rigCached;
+
+	/** The boost rig: every fuel on spark ignition with no bonus and with the injector assist, kept like {@link #sweep()}. */
+	private static synchronized List<Row> rig() {
+		if (rigCached == null) {
+			List<Row> rows = new ArrayList<>();
+			for (Induction induction : BOOST_RIG)
+				for (Fuel fuel : FUELS)
+					for (Upgrade upgrade : new Upgrade[] {Upgrade.NONE, Upgrade.ASSIST})
+						rows.add(run(fuel, Mode.SPARK, BUILDS.get(1), induction, upgrade));
+			rigCached = rows;
+		}
+		return rigCached;
 	}
 
 	private static List<Row> base(List<Row> rows) {
@@ -463,10 +500,9 @@ class BalanceSweepTest {
 		out.append("battery bank: " + f(InjectorAssist.COST, 1) + " sparks for each assisted shot, " + f(IgnitionCoil.COST, 1) + " for each coiled spark (" + BatteryEnergy.FE_PER_SPARK
 			+ " FE a spark), and a shot they could not draw charge for is a plain one, so this is the best case. The coil only acts on a spark plug, so it does\n");
 		out.append("nothing in the compression and pilot-shot modes. Charge is for both fitted, FE per second at the engine's best speed. Economy is mB per second\n");
-		out.append("of main fuel for the same power, so a positive change is a better engine. **What this does not show:** the sweep gives every engine unlimited\n");
-		out.append("fuel and an air-matched shot, so it never meets an injector's flow limit, and raising that limit on a boosted engine with a MAF sensor ("
-			+ f(InjectorAssist.FLOW, 1) + " times) is the injector assist's main job. The gains here are only the faster, earlier burn, so they understate\n");
-		out.append("the assist on a boosted, limited engine; that case needs a metered rig this sweep does not have yet.\n\n");
+		out.append("of main fuel for the same power, so a positive change is a better engine. Every engine here has a MAF sensor, so the injector's flow limit\n");
+		out.append("applies, but at the turbochargers' default boost it seldom binds; the assist's main job is raising that limit (" + f(InjectorAssist.FLOW, 1)
+			+ " times) on a heavily boosted engine, which the next section measures.\n\n");
 		for (Induction induction : INDUCTIONS)
 			for (Mode mode : Mode.values()) {
 				List<Row> bases = rows.stream().filter(r -> r.build == BUILDS.get(1) && r.induction == induction && r.mode == mode && r.runs()).toList();
@@ -483,6 +519,26 @@ class BalanceSweepTest {
 				}
 				out.append("\n");
 			}
+
+		out.append("## Heavy boost and the injector limit\n\n");
+		out.append("The precision build on spark ignition with a MAF sensor, the turbochargers' boost limit raised, and the injector assist fitted or not. A MAF sensor\n");
+		out.append("asks for the fuel the air needs, and an injector can only deliver so much (`CylinderSpec.maxFuelPerShot` times the fuel's flow figure), so a fuel that\n");
+		out.append("needs a bigger shot (a thin one like methanol or ethanol) runs lean once the air outgrows it. \"Held back\" is the most of the MAF's shot the injector\n");
+		out.append("refused, in the last third of the run; the assist raises the limit " + f(InjectorAssist.FLOW, 1) + " times. Charge is what the assist draws, FE per second.\n\n");
+		for (Induction rigInduction : BOOST_RIG) {
+			out.append("### Precision / " + rigInduction.name + "\n\n");
+			out.append("| Fuel | Power (SU) | Held back | With assist (SU) | Held back | Gain | Assist charge (FE/s) |\n| --- | ---: | ---: | ---: | ---: | ---: | ---: |\n");
+			for (Row plain : rig().stream().filter(r -> r.induction == rigInduction && r.upgrade == Upgrade.NONE).toList()) {
+				if (!plain.runs()) {
+					out.append("| " + plain.fuel.name + " | — | — | — | — | — | — |\n");
+					continue;
+				}
+				Row assisted = find(rig(), plain, Upgrade.ASSIST);
+				out.append("| " + plain.fuel.name + " | " + f(plain.power, 0) + " | " + f(plain.capped * 100, 0) + "% | " + f(assisted.power, 0) + " | "
+					+ f(assisted.capped * 100, 0) + "% | " + change(plain.power, assisted.power) + " | " + f(assisted.chargeFePerSecond(), 0) + " |\n");
+			}
+			out.append("\n");
+		}
 
 		out.append("## Steps between neighbours\n\n");
 		out.append("What each step up buys on gasoline with spark ignition, so a step that buys little or nothing is easy to see.\n\n");
@@ -560,6 +616,26 @@ class BalanceSweepTest {
 			if (b.mode != Mode.SPARK)
 				assertEquals(0, find(all, b, Upgrade.COIL).chargeRatio, 0, "a coil needs a plug to draw: " + b.group());
 		}
+	}
+
+	@Test
+	void theInjectorLimitBindsOnlyAtHeavyBoostAndTheAssistLiftsIt() {
+		List<Row> rows = rig();
+		Induction light = BOOST_RIG.get(0);
+		Induction heavy = BOOST_RIG.get(3);
+		for (Row row : rows)
+			if (row.induction == light && row.runs())
+				assertEquals(0, row.capped, 0.005, "the injector keeps up at default boost: " + row.fuel.name);
+		for (Row plain : rows) {
+			if (plain.upgrade != Upgrade.NONE || !plain.runs())
+				continue;
+			Row assisted = find(rows, plain, Upgrade.ASSIST);
+			assertTrue(assisted.power >= plain.power * 0.999, "the assist never loses power: " + plain.fuel.name + " at " + plain.induction.name);
+			assertTrue(assisted.capped <= plain.capped + 1e-9, "the assist never holds more back: " + plain.fuel.name + " at " + plain.induction.name);
+		}
+		Row methanol = rows.stream().filter(r -> r.induction == heavy && r.upgrade == Upgrade.NONE && r.fuel.spec == FuelSpec.METHANOL).findFirst().orElseThrow();
+		assertTrue(methanol.capped > 0.1, "a thin fuel is held back at heavy boost: " + methanol.capped);
+		assertTrue(find(rows, methanol, Upgrade.ASSIST).power > methanol.power * 1.2, "the assist is worth well over a fifth to it there");
 	}
 
 	@Test

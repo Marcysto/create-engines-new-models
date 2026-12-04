@@ -469,9 +469,8 @@ Leads nowhere: Plant oil, Biodiesel, Naphtha, Ethanol.
 The precision build with each bonus fitted to every cylinder and all the charge it wants, against the same engine without. Both draw from a
 battery bank: 0.5 sparks for each assisted shot, 0.5 for each coiled spark (200 FE a spark), and a shot they could not draw charge for is a plain one, so this is the best case. The coil only acts on a spark plug, so it does
 nothing in the compression and pilot-shot modes. Charge is for both fitted, FE per second at the engine's best speed. Economy is mB per second
-of main fuel for the same power, so a positive change is a better engine. **What this does not show:** the sweep gives every engine unlimited
-fuel and an air-matched shot, so it never meets an injector's flow limit, and raising that limit on a boosted engine with a MAF sensor (1.5 times) is the injector assist's main job. The gains here are only the faster, earlier burn, so they understate
-the assist on a boosted, limited engine; that case needs a metered rig this sweep does not have yet.
+of main fuel for the same power, so a positive change is a better engine. Every engine here has a MAF sensor, so the injector's flow limit
+applies, but at the turbochargers' default boost it seldom binds; the assist's main job is raising that limit (1.5 times) on a heavily boosted engine, which the next section measures.
 
 ### Precision / Naturally aspirated / spark
 
@@ -642,6 +641,65 @@ the assist on a boosted, limited engine; that case needs a metered rig this swee
 | Gasoline | 92215 | +5.3% | +0.0% | +5.3% | +5.4% | 701 |
 | Ethanol | 89438 | +6.2% | +0.0% | +6.2% | +6.2% | 702 |
 | Methanol | 93728 | +6.7% | +0.0% | +6.7% | +6.7% | 703 |
+
+## Heavy boost and the injector limit
+
+The precision build on spark ignition with a MAF sensor, the turbochargers' boost limit raised, and the injector assist fitted or not. A MAF sensor
+asks for the fuel the air needs, and an injector can only deliver so much (`CylinderSpec.maxFuelPerShot` times the fuel's flow figure), so a fuel that
+needs a bigger shot (a thin one like methanol or ethanol) runs lean once the air outgrows it. "Held back" is the most of the MAF's shot the injector
+refused, in the last third of the run; the assist raises the limit 1.5 times. Charge is what the assist draws, FE per second.
+
+### Precision / 1 turbo + intercooler at 0.6 bar
+
+| Fuel | Power (SU) | Held back | With assist (SU) | Held back | Gain | Assist charge (FE/s) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Plant oil | 33814 | 0% | 35433 | 0% | +4.8% | 702 |
+| Biodiesel | 36520 | 0% | 38197 | 0% | +4.6% | 702 |
+| Diesel | 41752 | 0% | 43594 | 0% | +4.4% | 702 |
+| Kerosene | 88294 | 0% | 91723 | 0% | +3.9% | 766 |
+| Naphtha | 90937 | 0% | 94526 | 0% | +3.9% | 766 |
+| Gasoline | 97020 | 0% | 100807 | 0% | +3.9% | 826 |
+| Ethanol | 94384 | 0% | 98559 | 0% | +4.4% | 766 |
+| Methanol | 99199 | 0% | 104015 | 0% | +4.9% | 703 |
+
+### Precision / 1 turbo + intercooler at 1.0 bar
+
+| Fuel | Power (SU) | Held back | With assist (SU) | Held back | Gain | Assist charge (FE/s) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Plant oil | 41861 | 0% | 43747 | 0% | +4.5% | 708 |
+| Biodiesel | 45299 | 0% | 47241 | 0% | +4.3% | 708 |
+| Diesel | 51833 | 0% | 53988 | 0% | +4.2% | 707 |
+| Kerosene | 110641 | 0% | 114977 | 0% | +3.9% | 830 |
+| Naphtha | 113853 | 0% | 118477 | 0% | +4.1% | 830 |
+| Gasoline | 121267 | 0% | 126278 | 0% | +4.1% | 830 |
+| Ethanol | 117656 | 0% | 122954 | 0% | +4.5% | 830 |
+| Methanol | 122989 | 0% | 128893 | 0% | +4.8% | 831 |
+
+### Precision / 1 turbo + intercooler at 1.5 bar
+
+| Fuel | Power (SU) | Held back | With assist (SU) | Held back | Gain | Assist charge (FE/s) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Plant oil | 44314 | 0% | 46405 | 0% | +4.7% | 840 |
+| Biodiesel | 49237 | 0% | 51405 | 0% | +4.4% | 840 |
+| Diesel | 59163 | 0% | 61935 | 0% | +4.7% | 904 |
+| Kerosene | 136330 | 0% | 141177 | 0% | +3.6% | 836 |
+| Naphtha | 139371 | 0% | 145812 | 0% | +4.6% | 836 |
+| Gasoline | 149083 | 0% | 155399 | 0% | +4.2% | 834 |
+| Ethanol | 141041 | 1% | 150778 | 0% | +6.9% | 836 |
+| Methanol | 138637 | 3% | 157381 | 0% | +13.5% | 837 |
+
+### Precision / 2 turbos + intercooler at 1.5 bar
+
+| Fuel | Power (SU) | Held back | With assist (SU) | Held back | Gain | Assist charge (FE/s) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Plant oil | 64479 | 1% | 68056 | 0% | +5.5% | 835 |
+| Biodiesel | 68743 | 2% | 71847 | 0% | +4.5% | 830 |
+| Diesel | 77998 | 0% | 80803 | 0% | +3.6% | 836 |
+| Kerosene | 151808 | 12% | 165653 | 0% | +9.1% | 759 |
+| Naphtha | 151493 | 13% | 173175 | 0% | +14.3% | 1018 |
+| Gasoline | 160956 | 18% | 184231 | 0% | +14.5% | 851 |
+| Ethanol | 143478 | 19% | 175143 | 0% | +22.1% | 956 |
+| Methanol | 130870 | 21% | 179351 | 2% | +37.0% | 760 |
 
 ## Steps between neighbours
 
