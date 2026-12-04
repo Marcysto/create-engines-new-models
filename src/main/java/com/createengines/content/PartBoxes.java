@@ -139,8 +139,9 @@ public final class PartBoxes {
 	/** Crank throw's swinging web as the disc it sweeps (the block adds the shaft through it). */
 	public static final double[][] CRANK_THROW = {{1, 3, 1, 15, 13, 15}};
 
-	/** A Hi-flow pipe's junction: the wide node every arm runs into. */
-	public static final double[][] WIDE_PIPE_CORE = {{4, 4, 4, 12, 12, 12}};
+	/** A Hi-flow pipe's junction: the wide node every arm runs into. The exhaust's is thicker. */
+	public static final double[][] WIDE_INTAKE_CORE = {{4, 4, 4, 12, 12, 12}};
+	public static final double[][] WIDE_EXHAUST_CORE = {{3.5, 3.5, 3.5, 12.5, 12.5, 12.5}};
 
 	/** One arm of a Hi-flow Intake Manifold, drawn running up: the wide tube, its brass band and the broad flange at the block's face. */
 	public static final double[][] WIDE_INTAKE_ARM = {
@@ -148,11 +149,12 @@ public final class PartBoxes {
 		{4.1, 12.8, 4.1, 11.9, 13.6, 11.9},
 		{3, 14, 3, 13, 16, 13}};
 
-	/** One arm of a Hi-flow Exhaust Manifold, drawn running up: the wide tube, its heat wrap and the broad brass flange. */
+	/** One arm of a Hi-flow Exhaust Manifold, drawn running up: the thick tube, its heat wrap and brass band, and the broad flange. */
 	public static final double[][] WIDE_EXHAUST_ARM = {
-		{4.5, 12, 4.5, 11.5, 14, 11.5},
-		{4, 12.25, 4, 12, 13.75, 12},
-		{3, 14, 3, 13, 16, 13}};
+		{4, 12.5, 4, 12, 14, 12},
+		{3.5, 12.5, 3.5, 12.5, 13.75, 12.5},
+		{3.3, 12.9, 3.3, 12.7, 13.4, 12.7},
+		{2.5, 14, 2.5, 13.5, 16, 13.5}};
 
 	/** Throttle body, stood on the manifold's core: the butterfly housing and the linkage above it. */
 	public static final double[][] THROTTLE_BODY = {

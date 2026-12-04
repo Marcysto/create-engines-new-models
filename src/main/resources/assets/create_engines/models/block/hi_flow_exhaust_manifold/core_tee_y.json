@@ -2,21 +2,22 @@
   "parent": "block/block",
   "textures": {
     "pipe": "create_engines:block/black_oxide",
-    "flange": "create_engines:block/brass",
+    "flange": "create_engines:block/cast_iron",
     "wrap": "create_engines:block/heat_wrap",
+    "band": "create_engines:block/brass",
     "particle": "create_engines:block/black_oxide"
   },
   "elements": [
     {
       "from": [
-        4.5,
         4,
-        4.5
+        3.5,
+        4
       ],
       "to": [
-        11.5,
         12,
-        11.5
+        12.5,
+        12
       ],
       "faces": {
         "north": {
@@ -41,14 +42,14 @@
     },
     {
       "from": [
-        3.5,
+        3,
         6.5,
-        3.5
+        3
       ],
       "to": [
-        12.5,
+        13,
         9.5,
-        12.5
+        13
       ],
       "faces": {
         "north": {

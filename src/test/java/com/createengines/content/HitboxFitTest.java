@@ -171,9 +171,10 @@ class HitboxFitTest {
 	void hiFlowPipesFitTheirModels() throws IOException {
 		String[] pipes = {"hi_flow_intake_manifold", "hi_flow_exhaust_manifold"};
 		double[][][] arms = {PartBoxes.WIDE_INTAKE_ARM, PartBoxes.WIDE_EXHAUST_ARM};
+		double[][][] cores = {PartBoxes.WIDE_INTAKE_CORE, PartBoxes.WIDE_EXHAUST_CORE};
 		for (int i = 0; i < pipes.length; i++) {
 			String pipe = pipes[i];
-			fit(pipe + " core", PartBoxes.WIDE_PIPE_CORE, pipe + "/core", pipe + "/core_elbow");
+			fit(pipe + " core", cores[i], pipe + "/core", pipe + "/core_elbow");
 			fit(pipe + " north arm", PartBoxes.directional(PartBoxes.NORTH, arms[i]), pipe + "/arm_north");
 			fit(pipe + " up arm", PartBoxes.directional(PartBoxes.UP, arms[i]), pipe + "/arm_up");
 		}

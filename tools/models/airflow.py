@@ -161,7 +161,7 @@ def oriented(element, direction):
 
 def arm(style):
     """The elements of one pipe arm in the north frame: the tube and one thick flange, wrapped behind it on exhaust. A
-    Hi-flow (wide) arm is a fatter tube and a broader flange: the intake banded in brass, the exhaust wrapped on brass flanges. Its boxes are
+    Hi-flow (wide) arm is a fatter tube and a broader flange: the intake banded in brass, the exhaust thicker, wrapped and banded the same. Its boxes are
     PartBoxes.WIDE_INTAKE_ARM and WIDE_EXHAUST_ARM, held to it by HitboxFitTest."""
     if style == "wide_intake":
         # The standard copper pipe made fatter, with a thin brass band to tell it apart (author's pick, 2026-12-04)
@@ -171,11 +171,13 @@ def arm(style):
             box((4.1, 4.1, 2.4), (11.9, 11.9, 3.2), "band"),
         ]
     if style == "wide_exhaust":
-        # The standard wrapped exhaust made fatter, on brass flanges (author's pick, 2026-12-04)
+        # The standard wrapped exhaust, thicker than the intake, on its iron flanges with the same thin brass band
+        # (author, 2026-12-04: "a little more subtle", "probably thicker")
         return [
-            box((4.5, 4.5, 2), (11.5, 11.5, 4), "pipe"),
-            box((3, 3, 0), (13, 13, 2), "flange"),
-            box((4, 4, 2.25), (12, 12, 3.75), "wrap"),
+            box((4, 4, 2), (12, 12, 3.5), "pipe"),
+            box((2.5, 2.5, 0), (13.5, 13.5, 2), "flange"),
+            box((3.5, 3.5, 2.25), (12.5, 12.5, 3.5), "wrap"),
+            box((3.3, 3.3, 2.6), (12.7, 12.7, 3.1), "band"),
         ]
     elements = [
         box((5, 5, 2), (11, 11, 5), "pipe"),
@@ -189,16 +191,17 @@ def arm(style):
 def seam_glow(wide):
     """A thin hot band round the middle of an exhaust arm's flange, in the north frame: the faint glow of a run hotter than
     the pipe takes (2.8). Just proud of the flange, so it reads as the seam and not as a new part."""
-    edge = 2.9 if wide else 3.4
+    edge = 2.4 if wide else 3.4
     return [dict(box((edge, edge, 0.8), (16 - edge, 16 - edge, 1.2), "glow"),
                  neoforge_data={"block_light": 9, "sky_light": 9})]
 
 
 def core(style):
     """The junction at the middle of a pipe: one block that every arm runs into, with what a fitting carries on top."""
-    if style in ("wide_intake", "wide_exhaust"):
-        # PartBoxes.WIDE_PIPE_CORE
-        return [box((4, 4, 4), (12, 12, 12), "pipe")]
+    if style in WIDE:
+        # PartBoxes.WIDE_INTAKE_CORE and WIDE_EXHAUST_CORE
+        node = WIDE[style][1]
+        return [box((node, node, node), (16 - node, 16 - node, 16 - node), "pipe")]
     if style == "throttle":
         return [box((4, 4, 4), (12, 12, 12), "body"),
                 # the spindle, the pedal lever and the position sensor
@@ -241,6 +244,8 @@ def heat_glow():
 FACE_AXES = {"north": (0, 1), "south": (0, 1), "east": (2, 1), "west": (2, 1), "up": (0, 2), "down": (0, 2)}
 # The styles whose arms are the intake's cast copper
 INTAKE_STYLES = ("intake", "throttle", "maf", "wide_intake")
+# A Hi-flow pipe's tube, junction node and tee collar, each as its low edge in pixels (the high edge is 16 less it)
+WIDE = {"wide_intake": (4.5, 4, 3.5), "wide_exhaust": (4, 3.5, 3)}
 
 
 def skinned(element, axis):
@@ -277,7 +282,8 @@ PIPE_STYLES = {
                                      "bolt": BRASS, "particle": DARK}),
     "hi_flow_intake_manifold": ("wide_intake", {"pipe": INTAKE_PIPE, "flange": INTAKE_FLANGE, "band": BRASS,
                                                 "particle": COPPER}),
-    "hi_flow_exhaust_manifold": ("wide_exhaust", {"pipe": DARK, "flange": BRASS, "wrap": SMOOTH, "particle": DARK}),
+    "hi_flow_exhaust_manifold": ("wide_exhaust", {"pipe": DARK, "flange": IRON, "wrap": SMOOTH, "band": BRASS,
+                                                  "particle": DARK}),
     "throttle": ("throttle", {"pipe": INTAKE_PIPE, "bead": COPPER, "flange": INTAKE_FLANGE, "gasket": DARK,
                               "body": IRON_BLOCK,
                               "dark": DARK, "bolt": BRASS, "grip": RED,
@@ -308,12 +314,13 @@ def pipes():
                 write(name + "/glow_" + level, {"glow": glow, "particle": glow}, elements)
         if name.endswith("_manifold"):
             # Fittings for the shapes a run takes, drawn along z (the north-south axis) and turned for the others
-            elbow = box((4, 4, 4), (12, 12, 12), "pipe") if wide else box((4.5, 4.5, 4.5), (11.5, 11.5, 11.5), "pipe")
+            elbow = core(style)[0] if wide else box((4.5, 4.5, 4.5), (11.5, 11.5, 11.5), "pipe")
             write(name + "/core_elbow", textures, [skinned(elbow, None) if skin else elbow])
             for axis, direction in (("x", "east"), ("y", "up"), ("z", "north")):
                 if wide:
-                    straight = [box((4.5, 4.5, 4), (11.5, 11.5, 12), "pipe")]
-                    tee = [box((4.5, 4.5, 4), (11.5, 11.5, 12), "pipe"), box((3.5, 3.5, 6.5), (12.5, 12.5, 9.5), "flange")]
+                    tube, node, collar = WIDE[style]
+                    straight = [box((tube, tube, node), (16 - tube, 16 - tube, 16 - node), "pipe")]
+                    tee = straight + [box((collar, collar, 6.5), (16 - collar, 16 - collar, 9.5), "flange")]
                 else:
                     straight = [box((5, 5, 4.5), (11, 11, 11.5), "pipe")]
                     tee = [box((5, 5, 4.5), (11, 11, 11.5), "pipe"), box((4, 4, 6), (12, 12, 10), "flange")]
@@ -334,7 +341,8 @@ def pipes():
                       [oriented(e, direction) for e in seam_glow(wide)])
         # The item shows a straight length of pipe (a Hi-flow one its straight coupling, not the bulged node)
         if wide:
-            core_elements = [oriented(box((4.5, 4.5, 4), (11.5, 11.5, 12), "pipe"), "east")]
+            tube, node, _ = WIDE[style]
+            core_elements = [oriented(box((tube, tube, node), (16 - tube, 16 - tube, 16 - node), "pipe"), "east")]
             if skin:
                 core_elements = [skinned(e, 0) for e in core_elements]
         write(name + "/item", textures, core_elements + arms["east"] + arms["west"])

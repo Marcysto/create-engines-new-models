@@ -55,8 +55,9 @@ public class PlainManifoldBlock extends ManifoldBlock implements EntityBlock {
 			return super.pipeShape(mask);
 		VoxelShape shape = wideShapes[mask];
 		if (shape == null) {
-			VoxelShape[] arms = kind() == PortKind.INTAKE ? PartShapes.WIDE_INTAKE_ARM : PartShapes.WIDE_EXHAUST_ARM;
-			shape = PartShapes.WIDE_PIPE_CORE;
+			boolean intake = kind() == PortKind.INTAKE;
+			VoxelShape[] arms = intake ? PartShapes.WIDE_INTAKE_ARM : PartShapes.WIDE_EXHAUST_ARM;
+			shape = intake ? PartShapes.WIDE_INTAKE_CORE : PartShapes.WIDE_EXHAUST_CORE;
 			for (Direction direction : Direction.values())
 				if ((mask & 1 << direction.ordinal()) != 0)
 					shape = Shapes.or(shape, arms[direction.ordinal()]);
