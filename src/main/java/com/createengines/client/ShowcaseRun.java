@@ -135,6 +135,10 @@ public final class ShowcaseRun {
 			ShowcaseRunFrost.schedule();
 			return;
 		}
+		if (ShowcaseRunPonder.SET) {
+			ShowcaseRunPonder.schedule();
+			return;
+		}
 		if (ShowcaseRunAirflow.SET) {
 			ShowcaseRunAirflow.schedule();
 			return;

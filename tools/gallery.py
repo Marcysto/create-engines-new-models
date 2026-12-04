@@ -53,13 +53,18 @@ def sync():
         sys.exit(f"robocopy failed ({result.returncode})")
 
 
+# Sets that do not need the shader pack: Ponder's pages are drawn by the GUI, so they are photographed in the plain game
+PLAIN_SETS = {"ponder": ("runShowcase", Path("run") / "showcase")}
+
+
 def play(shot_set):
-    screenshots = PRIVATE / RUN_DIR / "screenshots"
+    task, run_dir = PLAIN_SETS.get(shot_set, ("runShowcaseShaders", RUN_DIR))
+    screenshots = PRIVATE / run_dir / "screenshots"
     shutil.rmtree(screenshots, ignore_errors=True)
-    result = subprocess.run([str(PRIVATE / "gradlew.bat"), "runShowcaseShaders", f"-PshowcaseSet={shot_set}", "--offline",
+    result = subprocess.run([str(PRIVATE / "gradlew.bat"), task, f"-PshowcaseSet={shot_set}", "--offline",
                              "--console=plain"], cwd=PRIVATE)
     if result.returncode != 0:
-        sys.exit(f"the {shot_set} run failed ({result.returncode}); see {PRIVATE / RUN_DIR / 'logs'}")
+        sys.exit(f"the {shot_set} run failed ({result.returncode}); see {PRIVATE / run_dir / 'logs'}")
     return sorted(screenshots.glob("showcase_*.png"))
 
 
@@ -78,7 +83,8 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--no-copy", action="store_true", help="run in the private copy as it is")
     parser.add_argument("--apply", action="store_true", help="replace the pictures in docs/images with the picks")
-    parser.add_argument("--sets", default="engines,accessories")
+    parser.add_argument("--sets", default="engines,accessories,ponder",
+                        help="showcase sets to play; ponder photographs every Ponder page (its index is run/showcase/ponder-shots.txt)")
     parser.add_argument("--picks-only", action="store_true", help="pick again from run/gallery/all without playing the game")
     args = parser.parse_args()
 
@@ -101,6 +107,9 @@ def main():
             for still in play(shot_set):
                 shutil.copy(still, everything / still.name)
                 stills[still.stem] = everything / still.name  # the copy: the next set clears the folder this one came from
+            index = PRIVATE / PLAIN_SETS.get(shot_set, ("", RUN_DIR))[1] / "ponder-shots.txt"
+            if shot_set == "ponder" and index.exists():
+                shutil.copy(index, OUT / "ponder-shots.txt")
     print(f"{len(stills)} stills in {everything}")
 
     missing = []

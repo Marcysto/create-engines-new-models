@@ -258,6 +258,8 @@ too big or a check is missing, and Claude says so.
 ### 4.1 Shipping
 
 - [ ] The author merges the PR (it is the author's merge, not an agent's).
+- [ ] `python tools/release_art.py --apply` run before the tag (docs/SMOKE.md, "The gallery pictures"): the gallery, Ponder and listing
+      pictures retaken, the diff of `docs/images` looked at and committed.
 - [ ] Tag `vX.Y.Z` on the merged commit. The tag runs `publish.yml` (Modrinth and CurseForge) and `gallery.yml`.
 - [ ] Confirm the workflow succeeded on **both** sites. **Do not rerun a partial success**: `fail-mode: skip` would upload
       twice to the site that worked.
