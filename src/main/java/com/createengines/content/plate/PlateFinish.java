@@ -80,19 +80,21 @@ public final class PlateFinish {
 	}
 
 	/**
-	 * The colour the text is stamped in: dark brown on bare brass, as it always was, and on paint whichever of dark or pale
-	 * reads better against it.
+	 * The colour the text is stamped in: near-black brown on bare brass, which is pale brushed brass so the two stand well
+	 * apart, and on paint whichever of dark or pale reads better against it.
 	 */
 	public static int textColour(CasingPaint face) {
 		if (face == CasingPaint.NONE)
-			return 0x2B1B05;
+			return BARE_TEXT;
 		int tint = face.tint();
 		double luminance = 0.2126 * (tint >> 16 & 0xFF) + 0.7152 * (tint >> 8 & 0xFF) + 0.0722 * (tint & 0xFF);
 		return luminance > 110 ? 0x1A1208 : 0xF2E8CF;
 	}
 
-	/** Bare brass, as the dimmed text fades towards it. */
-	static final int BRASS = 0xB8924A;
+	/** The text on bare brass. */
+	static final int BARE_TEXT = 0x170F04;
+	/** Bare brass, the average of the plate's face texture (textures/block/maker_plate.png), as the dimmed text fades towards it. */
+	public static final int BRASS = 0xE1B462;
 	/** How far a stale stamp's figures fade towards the plate they are on. */
 	static final double DIM = 0.55;
 

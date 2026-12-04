@@ -125,10 +125,11 @@ public class PlateFinishGameTests {
 		helper.succeed();
 	}
 
-	/** Bare brass keeps the old dark brown; on paint the text is whichever of dark or pale reads better. */
+	/** Near-black on bare brass, well apart from it; on paint the text is whichever of dark or pale reads better. */
 	@GameTest(template = "empty")
 	public static void theTextContrastsWithThePaint(GameTestHelper helper) {
-		helper.assertTrue(PlateFinish.textColour(CasingPaint.NONE) == 0x2B1B05, "bare brass keeps its text");
+		double bare = brightness(PlateFinish.BRASS) - brightness(PlateFinish.textColour(CasingPaint.NONE));
+		helper.assertTrue(bare > 150, "the text on bare brass stands well apart from it: " + bare);
 		int onWhite = PlateFinish.textColour(CasingPaint.WHITE);
 		int onBlack = PlateFinish.textColour(CasingPaint.BLACK);
 		helper.assertTrue(brightness(onWhite) < 100 && brightness(onBlack) > 150,

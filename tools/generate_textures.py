@@ -148,6 +148,30 @@ def brass():
     return rimmed(BRASS, diagonal(6.2, 1.5, 0.4))
 
 
+def brushed(colours, mid, swing, seed):
+    """A seamless tile with no frame: faint horizontal strokes in runs of four, so tiles laid side by side (a joined Maker's
+    Plate) read as one sheet with no line at the seams. Low contrast, so lettering over it stays easy to read."""
+    rows = []
+    for y in range(SIZE):
+        row = []
+        for x in range(SIZE):
+            stroke = hashed(0, y, seed) - 0.5
+            run = hashed(x // 4 + (y * 3) % 4, y, seed + 1) - 0.5
+            row.append(pick(colours, mid + stroke * swing + run * swing * 0.6))
+        rows.append(row)
+    return rows
+
+
+def maker_plate():
+    """The face of a Maker's Plate: pale brushed brass, for the dark stamped lettering to stand out on."""
+    return brushed(BRASS, 7.6, 1.0, 8.1)
+
+
+def maker_plate_rim():
+    """The raised rim round a Maker's Plate: darker brass, so the edge of the plate reads against its face."""
+    return brushed(BRASS, 4.2, 0.9, 8.7)
+
+
 def copper():
     return rimmed(COPPER, diagonal(6.5, 1.6, 2.1))
 
@@ -903,7 +927,7 @@ def engine_casing(name="engine_casing", kind="plain"):
 def main():
     for index in range(GLOWS):
         write_png("particle/glow_%d" % index, glow(17 + 11 * index))
-    for name, painter in (("brass", brass), ("copper", copper), ("copper_panel", copper_panel), ("steel", steel),
+    for name, painter in (("brass", brass), ("maker_plate", maker_plate), ("maker_plate_rim", maker_plate_rim), ("copper", copper), ("copper_panel", copper_panel), ("steel", steel),
                           ("intake_flange", intake_flange), ("intake_pipe", intake_pipe), ("intake_bell", intake_bell),
                           ("cast_iron", cast_iron), ("black_oxide", black_oxide), ("rivet_plate", rivet_plate),
                           ("enamel_red", enamel_red), ("enamel_blue", enamel_blue), ("flywheel_steel", flywheel_steel), ("flywheel_oxide", flywheel_oxide), ("flywheel_coil", flywheel_coil),

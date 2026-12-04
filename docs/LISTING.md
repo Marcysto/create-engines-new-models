@@ -318,6 +318,9 @@ that changes how an existing engine behaves says so in its changelog. More on
   stamps that one, a dye, glow ink or water on any part finishes every part, and goggles on any part read it. An L or a
   gap leaves each plate on its own. Plates already side by side in a world join when it loads. The outline of a joined
   plate runs out to the edges it joins on; a plate on its own keeps its outline.
+- Changed, **the Maker's Plate is easier to read**: its face is a paler brushed brass with near-black lettering, and the
+  face and rim no longer show a line where the parts of a joined plate meet. A plate with a name now also shows who built
+  it ("Built by" under the name), above its figures and class.
 - New, **goggles say when the injector is what runs an engine lean**: where they used to suggest more metering, a cylinder
   or rotor housing whose MAF Sensor asked for more fuel than the injector passes (by 5% or more, as hard boost does) now
   names what would pass more: a Precision Injector, an Injector Assist, charge for an assist that has none, or, with all of

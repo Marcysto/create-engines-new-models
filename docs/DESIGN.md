@@ -1285,8 +1285,11 @@ list of IDs are in each release's record (`docs/releases/`) and changelog (`docs
   finished dyno curve. It does not keep the curve, so 1.4's blueprint reads the curve from the engine or a Dynamometer.
   Since 2.8 it also keeps an optional enamel (`PlateFinish`): a dye for the face, one for the rim (a sneaking dye, let through
   to the block by a `RightClickBlock` listener) and glowing text, written to the save only when set. The renderer lays tinted
-  steel over the painted face and rim, so the model and outline are unchanged, and the second line takes turns between power
-  and torque. A third line is the class badge (`engine.sim.PlateClass`, the one owner of the rating's blend, its two pins
+  steel over the painted face and rim, so the model and outline are unchanged. The lettering (`PlateLettering`) is the
+  name, "Built by" the builder, then a figures line that takes turns between power and torque, then the class badge, each
+  left out when empty and the block centred on the face; the face and rim are seamless tiles (`maker_plate`,
+  `maker_plate_rim`) so a joined plate shows no seams. The class badge
+  (`engine.sim.PlateClass`, the one owner of the rating's blend, its two pins
   and the class table): read from the four figures with the torque taken back to `power.rpmScale` 1, so nothing new is saved
   for it. The stale stamp keeps, out of sight, the engine's figures as built and as new at the stamp (`Reference`, written
   only when there is one). Every 40 ticks the server asks the engine for them now (`EngineController.asNewFigures`, measured

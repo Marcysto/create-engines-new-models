@@ -1,5 +1,7 @@
 package com.createengines.content.plate;
 
+import java.util.List;
+
 import org.joml.Matrix3f;
 import org.joml.Matrix4f;
 
@@ -8,6 +10,7 @@ import com.createengines.content.CasingPaint;
 import com.createengines.content.WallSheetJoins;
 import com.createengines.engine.blueprint.FrameSheet;
 import com.createengines.engine.blueprint.PlateOutline;
+import com.createengines.registry.CELang;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.simibubi.create.foundation.blockEntity.renderer.SafeBlockEntityRenderer;
@@ -28,8 +31,10 @@ import net.minecraft.world.level.block.state.BlockState;
  * The name and the figures on the face of a plate. The text is laid out for a plate facing up, then turned onto the way
  * the plate faces exactly as the blockstate turns the model (the same turning as the rain cap's flap). A dyed plate's enamel
  * ({@link PlateFinish}) is drawn here too, as tinted steel laid over the brass face and rim, so the model and its outline stay
- * as they were. A stamped plate's second line takes turns between power and torque, and a third carries its class and rating
- * ({@link com.createengines.engine.sim.PlateClass}). When the engine has changed since the stamp, both fade into the plate.
+ * as they were. The lines are {@link PlateLettering}'s: the engine's name and its builder, both when both are known, then on
+ * a stamped plate a line that takes turns between power and torque and one with its class and rating
+ * ({@link com.createengines.engine.sim.PlateClass}). When the engine has changed since the stamp, the figures fade into the
+ * plate.
  * Plates joined into one bigger plate draw their enamel each on its own part, and the lettering of the part that shows
  * ({@link MakerPlateBlockEntity#sheet}) centred across all of them, larger on a plate two or more parts high.
  */
@@ -98,18 +103,21 @@ public class MakerPlateRenderer extends SafeBlockEntityRenderer<MakerPlateBlockE
 		ms.scale(textScale, textScale, 1f);
 		long time = be.getLevel() == null ? 0 : be.getLevel()
 			.getGameTime();
-		String line2 = stamped ? figuresLine(be, time) : be.builder();
-		String badge = stamped ? com.createengines.engine.sim.PlateClass.badge(be.rating()) : "";
+		String builtBy = be.builder()
+			.isEmpty() ? "" : CELang.translate("goggles.plate.builder", be.builder())
+				.component()
+				.getString();
+		List<PlateLettering.Line> lines = PlateLettering.lines(name, builtBy, stamped ? figuresLine(be, time) : "",
+			stamped ? com.createengines.engine.sim.PlateClass.badge(be.rating()) : "");
 		int colour = PlateFinish.textColour(face);
 		int figures = be.stale() ? PlateFinish.dimmed(colour, face) : colour;
 		int textLight = be.glows() ? LightTexture.FULL_BRIGHT : light;
-		// Three lines sit a little higher than two, so the block of text stays in the middle of the face
-		int top = badge.isEmpty() ? -9 : -15;
-		drawCentred(ms, buffer, name.isEmpty() ? be.builder() : name, top, colour, textLight, room);
-		if (!line2.isEmpty() && !name.isEmpty() || stamped)
-			drawCentred(ms, buffer, line2, top + 11, stamped ? figures : colour, textLight, room);
-		if (!badge.isEmpty())
-			drawCentred(ms, buffer, badge, top + 22, figures, textLight, room);
+		// The block of text stays in the middle of the face however many lines it has
+		float y = PlateLettering.top(lines.size());
+		for (PlateLettering.Line line : lines) {
+			drawCentred(ms, buffer, line.text(), y, line.figures() ? figures : colour, textLight, room);
+			y += PlateLettering.LINE_PITCH;
+		}
 		ms.popPose();
 	}
 
@@ -174,7 +182,7 @@ public class MakerPlateRenderer extends SafeBlockEntityRenderer<MakerPlateBlockE
 	 */
 	private static final float ROOM = 74f;
 
-	private void drawCentred(PoseStack ms, MultiBufferSource buffer, String text, int y, int colour, int light, float room) {
+	private void drawCentred(PoseStack ms, MultiBufferSource buffer, String text, float y, int colour, int light, float room) {
 		float width = font.width(text);
 		float fit = width > room ? room / width : 1f;
 		ms.pushPose();

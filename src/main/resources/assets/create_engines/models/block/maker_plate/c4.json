@@ -1,8 +1,8 @@
 {
   "parent": "block/block",
   "textures": {
-    "plate": "create_engines:block/brass",
-    "rim": "create:block/brass_casing",
+    "plate": "create_engines:block/maker_plate",
+    "rim": "create_engines:block/maker_plate_rim",
     "bolt": "create_engines:block/cast_iron",
     "particle": "create_engines:block/brass"
   },
