@@ -1,4 +1,4 @@
-"""Writes models/block/differential/block.json: a casing with windows onto the planetary gears (top, bottom, back).
+"""Writes models/block/differential/block.json and summing_differential/block.json: a casing with windows onto the planetary gears (top, bottom, back).
 
 The shaft halves Create draws end exactly on the block boundary, so nothing may end there (that was the z-fighting):
 flanges stop one pixel short and the shafts poke out of them.
@@ -65,19 +65,30 @@ window("y", True)
 els_before = len(els)
 window("z", True)
 # the back window's casing core must reach it: core covers z 2..14 already, y 5..11, so it meets the frame at z 5 -> 2..5 is inside the frame
-# Flanges one pixel in from the block edge, with bolts in front of them, so the shaft ends (x = 0 and 16) are alone.
-for side, (x0, x1, bx0, bx1) in {"Left": (1, 2, 0.5, 1), "Right": (14, 15, 15, 15.5)}.items():
-    box(side + " flange", [x0, 3, 3], [x1, 13, 13], "flange")
-    for y in (4, 11):
-        for z in (4, 11):
-            box(side + " bolt", [bx0, y, z], [bx1, y + 1, z + 1], "bolt")
-box("Input boss", [3, 3, 14], [13, 13, 15], "flange")
-els.append  # noqa
-model = {"parent": "block/block",
-         "textures": {"casing": "create:block/andesite_casing", "band": "create_engines:block/brass",
-                      "flange": "create_engines:block/cast_iron", "window": "create_engines:block/black_oxide",
-                      "bolt": "create_engines:block/steel", "particle": "create:block/andesite_casing"},
-         "elements": els}
-with open(OUT, "w", newline="\n") as f:
+import sys
+SUMMING = len(sys.argv) > 1 and sys.argv[1] == "summing"
+if SUMMING:
+    # Two crank sockets at the sides (no shaft drawn there), the output boss on the facing side.
+    box("Socket A", [0, 4, 4], [2, 12, 12], "flange")
+    box("Socket B", [14, 4, 4], [16, 12, 12], "flange")
+    box("Output boss", [3, 3, 13], [13, 13, 15], "flange")
+    textures = {"casing": "create:block/brass_casing", "band": "create_engines:block/steel",
+                "flange": "create_engines:block/cast_iron", "window": "create_engines:block/black_oxide",
+                "bolt": "create_engines:block/brass", "particle": "create:block/brass_casing"}
+    OUT = OUT.replace("/differential/", "/summing_differential/")
+else:
+    # Flanges one pixel in from the block edge, with bolts in front of them, so the shaft ends (x = 0 and 16) are alone.
+    for side, (x0, x1, bx0, bx1) in {"Left": (1, 2, 0.5, 1), "Right": (14, 15, 15, 15.5)}.items():
+        box(side + " flange", [x0, 3, 3], [x1, 13, 13], "flange")
+        for y in (4, 11):
+            for z in (4, 11):
+                box(side + " bolt", [bx0, y, z], [bx1, y + 1, z + 1], "bolt")
+    box("Input boss", [3, 3, 14], [13, 13, 15], "flange")
+    els.append  # noqa
+    textures = {"casing": "create:block/andesite_casing", "band": "create_engines:block/brass",
+                "flange": "create_engines:block/cast_iron", "window": "create_engines:block/black_oxide",
+                "bolt": "create_engines:block/steel", "particle": "create:block/andesite_casing"}
+model = {"parent": "block/block", "textures": textures, "elements": els}
+with open(OUT, "w", newline=chr(10)) as f:
     json.dump(model, f, indent=2)
-print(len(els), "elements")
+print(OUT, len(els), "elements")
