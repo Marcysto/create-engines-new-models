@@ -108,7 +108,7 @@ public class HeatExchangerBlockEntity extends SensorBlockEntity {
 			if (neighbour.getBlock() instanceof HeatExchangerBlock
 				|| neighbour.getBlock() instanceof com.createengines.content.radiator.RadiatorBlock)
 				continue;
-			best = Math.max(best, switch (BlazeBurnerBlock.getHeatLevelOf(neighbour)) {
+			best = Math.max(best, switch (com.simibubi.create.content.processing.basin.BasinBlockEntity.getHeatLevelOf(neighbour)) {
 				case SEETHING -> HeatRecovery.SEETHE;
 				case KINDLED, FADING -> HeatRecovery.KINDLE;
 				case SMOULDERING -> HeatRecovery.SMOULDER;
