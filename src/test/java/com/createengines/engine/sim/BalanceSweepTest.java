@@ -1,0 +1,226 @@
+package com.createengines.engine.sim;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
+import java.io.IOException;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Locale;
+
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.Test;
+
+import com.createengines.engine.EngineMilestones;
+
+/**
+ * Writes docs/BALANCE-SWEEP.md: every fuel, cylinder build and induction setup of one six-cylinder in-line engine run on the
+ * dynamometer, so tier and balance questions are settled with the whole table in front of the author. Read-only: it measures the
+ * real simulation and changes nothing in it. The test compares what the code gives with the committed file; with
+ * {@code BALANCE_SWEEP_REGEN=1} in the environment it writes the file instead, and the diff of the file is the review.
+ */
+class BalanceSweepTest {
+
+	private static final Path FILE = Path.of("docs/BALANCE-SWEEP.md");
+	private static final int CYLINDERS = 6;
+	private static final double SU_PER_TORQUE = 78.7;
+	private static final double STEAM = EngineMilestones.STEAM_ENGINE;
+
+	@AfterEach
+	void restore() {
+		Balance.reset();
+		Tuning.reset();
+	}
+
+	private record Fuel(String name, FuelSpec spec) {
+	}
+
+	private record Build(String name, CylinderSpec spec) {
+	}
+
+	private record Induction(String name, int turbos, boolean blower, boolean intercooler) {
+	}
+
+	/** One measured engine. {@code power} is SU at the best speed; zero means it would not run. */
+	private record Row(Fuel fuel, boolean spark, Build build, Induction induction, double power, double rpm, double fuelRate) {
+
+		double steamEngines() {
+			return power / STEAM;
+		}
+
+		/** SU of power for each mB per second of fuel. */
+		double economy() {
+			return fuelRate > 0 ? power / fuelRate : 0;
+		}
+
+		boolean runs() {
+			return power > 0 && fuelRate > 0;
+		}
+
+		String group() {
+			return build.name + " / " + induction.name + " / " + (spark ? "spark" : "compression");
+		}
+	}
+
+	private static final List<Fuel> FUELS = List.of(new Fuel("Plant oil", FuelSpec.PLANT_OIL), new Fuel("Biodiesel", FuelSpec.BIODIESEL),
+		new Fuel("Diesel", FuelSpec.DIESEL), new Fuel("Kerosene", FuelSpec.KEROSENE), new Fuel("Naphtha", FuelSpec.NAPHTHA),
+		new Fuel("Gasoline", FuelSpec.GASOLINE), new Fuel("Ethanol", FuelSpec.ETHANOL), new Fuel("Methanol", FuelSpec.METHANOL));
+
+	private static final List<Build> BUILDS = List.of(new Build("Crude", CylinderSpec.CRUDE),
+		new Build("Precision", CylinderSpec.build(true, true, true, true)));
+
+	private static final List<Induction> INDUCTIONS = List.of(new Induction("Naturally aspirated", 0, false, false),
+		new Induction("1 turbo", 1, false, false), new Induction("2 turbos", 2, false, false),
+		new Induction("Supercharger", 0, true, false), new Induction("Turbo + intercooler", 1, false, true));
+
+	private static Row run(Fuel fuel, boolean spark, Build build, Induction induction) {
+		Camshaft cam = new Camshaft();
+		List<CylinderModel> models = new ArrayList<>();
+		double step = 720d / CYLINDERS;
+		for (int i = 0; i < CYLINDERS; i++) {
+			double fire = i * step;
+			CylinderModel model = new CylinderModel(build.spec, CamProfile.BASIC, fire % 360, cam, fire / 2);
+			model.fuelSupply = MixtureTest.unlimited(fuel.spec);
+			model.metering = 2;
+			model.airMatch = 1;
+			model.ignition = spark ? IgnitionSource.UNLIMITED : IgnitionSource.NONE;
+			models.add(model);
+		}
+		EngineSimulation sim = new EngineSimulation(models, CYLINDERS * 0.35 + 1, (CYLINDERS * 2 + 1) * 0.01);
+		for (CylinderModel model : models)
+			model.resetGas(0);
+		for (int t = 0; t < induction.turbos; t++)
+			sim.addTurbo(new Turbocharger(models, models, 1));
+		if (induction.blower) {
+			Supercharger unit = new Supercharger(models);
+			unit.rpm = Supercharger.DESIGN_RPM;
+			sim.addSupercharger(unit);
+		}
+		if (induction.intercooler)
+			sim.addIntercooler(new Intercooler(models));
+		double[] curve = Dynamometer.torqueCurve(sim);
+		double best = 0;
+		double bestRpm = 0;
+		for (int i = 0; i < curve.length; i++) {
+			double power = curve[i] * Dynamometer.SPEEDS[i] * SU_PER_TORQUE;
+			if (power > best) {
+				best = power;
+				bestRpm = Dynamometer.SPEEDS[i];
+			}
+		}
+		if (best <= 0)
+			return new Row(fuel, spark, build, induction, 0, 0, 0);
+		for (CylinderModel c : sim.cylinders())
+			c.resetGas(c.pistonAngle(0, 1));
+		for (int t = 0; t < 600; t++)
+			sim.tickDriven(EngineSimulation.rpmToOmega(bestRpm), 1);
+		return new Row(fuel, spark, build, induction, best, bestRpm, sim.fuelRate());
+	}
+
+	private static List<Row> sweep() {
+		List<Row> rows = new ArrayList<>();
+		for (Build build : BUILDS)
+			for (Induction induction : INDUCTIONS)
+				for (boolean spark : new boolean[] {true, false})
+					for (Fuel fuel : FUELS)
+						rows.add(run(fuel, spark, build, induction));
+		return rows;
+	}
+
+	private static String f(double value, int decimals) {
+		return String.format(Locale.ROOT, "%." + decimals + "f", value);
+	}
+
+	static String table() {
+		List<Row> rows = sweep();
+		StringBuilder out = new StringBuilder();
+		out.append("# Balance sweep\n\n");
+		out.append("Every fuel, cylinder build and induction setup of one " + CYLINDERS + "-cylinder in-line engine, run on the dynamometer with unlimited fuel, an\n");
+		out.append("air-matched shot and Create's usual 256 RPM limit. Power is SU at the best speed; a steam engine is " + f(STEAM, 0) + " SU. Economy is SU of power for\n");
+		out.append("each mB per second of fuel. A dash means the engine does not run in that ignition mode. This file is written by `BalanceSweepTest` from the\n");
+		out.append("real simulation and the test fails if it no longer matches: after a change you meant, run the test with `BALANCE_SWEEP_REGEN=1` and the diff of\n");
+		out.append("this file is the review. It only measures. The limits that hold the tiers are in `ProgressionBalanceTest` and `CombustionOutputTest`.\n\n");
+
+		String group = "";
+		for (Row row : rows) {
+			if (!row.group().equals(group)) {
+				group = row.group();
+				out.append("\n## " + group + "\n\n| Fuel | Power (SU) | Steam engines | Best RPM | Fuel (mB/s) | Economy |\n| --- | ---: | ---: | ---: | ---: | ---: |\n");
+			}
+			if (!row.runs())
+				out.append("| " + row.fuel.name + " | — | — | — | — | — |\n");
+			else
+				out.append("| " + row.fuel.name + " | " + f(row.power, 0) + " | " + f(row.steamEngines(), 2) + " | " + f(row.rpm, 0) + " | "
+					+ f(row.fuelRate, 2) + " | " + f(row.economy(), 0) + " |\n");
+		}
+
+		out.append("\n## Who leads each group\n\n");
+		out.append("The fuel with the most power and the fuel with the best economy in each group, then any fuel that leads nowhere: a fuel that is\n");
+		out.append("never best is either a cheap early fuel by design or a question for the author. Fuel costs differ in the refinery, which this does not see.\n\n");
+		out.append("| Group | Most power | Best economy |\n| --- | --- | --- |\n");
+		java.util.Set<String> leaders = new java.util.TreeSet<>();
+		for (String g : rows.stream().map(Row::group).distinct().toList()) {
+			List<Row> running = rows.stream().filter(r -> r.group().equals(g) && r.runs()).toList();
+			if (running.isEmpty())
+				continue;
+			Row power = running.stream().max(java.util.Comparator.comparingDouble((Row r) -> r.power)).orElseThrow();
+			Row economy = running.stream().max(java.util.Comparator.comparingDouble(Row::economy)).orElseThrow();
+			leaders.add(power.fuel.name);
+			leaders.add(economy.fuel.name);
+			out.append("| " + g + " | " + power.fuel.name + " | " + economy.fuel.name + " |\n");
+		}
+		List<String> never = FUELS.stream().map(Fuel::name).filter(n -> !leaders.contains(n)).toList();
+		out.append("\nLeads nowhere: " + (never.isEmpty() ? "none" : String.join(", ", never)) + ".\n");
+
+		out.append("\n## Steps between neighbours\n\n");
+		out.append("What each step up buys on gasoline with spark ignition, so a step that buys little or nothing is easy to see.\n\n");
+		out.append("| Step | Power before | Power after | Change |\n| --- | ---: | ---: | ---: |\n");
+		Row crude = pick(rows, "Crude", "Naturally aspirated", "Gasoline");
+		Row precise = pick(rows, "Precision", "Naturally aspirated", "Gasoline");
+		step(out, "Crude to precision parts", crude, precise);
+		for (String name : new String[] {"1 turbo", "2 turbos", "Supercharger", "Turbo + intercooler"})
+			step(out, "Precision: naturally aspirated to " + name.toLowerCase(Locale.ROOT), precise, pick(rows, "Precision", name, "Gasoline"));
+		return out.toString();
+	}
+
+	private static Row pick(List<Row> rows, String build, String induction, String fuel) {
+		return rows.stream().filter(r -> r.spark && r.build.name.equals(build) && r.induction.name.equals(induction) && r.fuel.name.equals(fuel))
+			.findFirst().orElseThrow();
+	}
+
+	private static void step(StringBuilder out, String label, Row from, Row to) {
+		double change = from.power > 0 ? (to.power / from.power - 1) * 100 : 0;
+		out.append("| " + label + " | " + f(from.power, 0) + " | " + f(to.power, 0) + " | " + (change >= 0 ? "+" : "") + f(change, 1) + "% |\n");
+	}
+
+	@Test
+	void sweepIsDeterministic() {
+		Row first = run(FUELS.get(5), true, BUILDS.get(0), INDUCTIONS.get(0));
+		Row second = run(FUELS.get(5), true, BUILDS.get(0), INDUCTIONS.get(0));
+		assertEquals(first, second);
+		assertTrue(first.runs(), "gasoline on a crude spark engine must run");
+	}
+
+	@Test
+	void everyUpgradeStepOnGasolineIsAStepUp() {
+		List<Row> rows = sweep();
+		Row precise = pick(rows, "Precision", "Naturally aspirated", "Gasoline");
+		assertTrue(precise.power > pick(rows, "Crude", "Naturally aspirated", "Gasoline").power, "precision parts beat crude");
+		for (String name : new String[] {"1 turbo", "Supercharger"})
+			assertTrue(pick(rows, "Precision", name, "Gasoline").power > precise.power, name + " beats naturally aspirated");
+	}
+
+	@Test
+	void tableMatchesTheCommittedFile() throws IOException {
+		String expected = table();
+		if (System.getenv("BALANCE_SWEEP_REGEN") != null) {
+			Files.writeString(FILE, expected, StandardCharsets.UTF_8);
+			return;
+		}
+		String actual = Files.readString(FILE, StandardCharsets.UTF_8).replace("\r\n", "\n");
+		assertEquals(expected, actual, "docs/BALANCE-SWEEP.md is out of date: rerun BalanceSweepTest with BALANCE_SWEEP_REGEN=1");
+	}
+}
