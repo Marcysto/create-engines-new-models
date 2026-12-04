@@ -72,7 +72,16 @@
       "create_engines.goggles.battery.",
       "create_engines.ponder.battery_sizes.",
       "create_engines.ponder.engine_readouts.text_5",
-      "create_engines.ponder.starter.text_5"
+      "create_engines.ponder.starter.text_5",
+      "create_engines.ponder.electric_parts.text_5",
+      "create_engines.ponder.spark.text_6",
+      "create_engines.ponder.spark.text_7"
+    ],
+    "idle": [
+      "create_engines.goggles.alternator.idle",
+      "create_engines.goggles.column.limit.no_feed",
+      "create_engines.goggles.compression_brake.fuelled",
+      "create_engines.goggles.starter.idle"
     ]
   }
 }
