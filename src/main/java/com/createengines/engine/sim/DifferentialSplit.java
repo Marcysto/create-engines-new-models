@@ -114,6 +114,19 @@ public final class DifferentialSplit {
 		return Math.max(CREEP, Math.min(MOST, Math.round(share / STEP) * STEP));
 	}
 
+	/**
+	 * The torque (stress per RPM) a full redstone signal on a wheel mount's brake adds to its side: as much as a mechanical
+	 * press asks, enough that a braked side creeps while the other spins up. Offroad's own brake only makes a wheel push less,
+	 * and its shaft goes on turning and asking the same stress, so the differential would otherwise see two equal sides.
+	 */
+	public static final double BRAKE_TORQUE = 8;
+
+	/** The stress a brake at {@code signal} (0 to 15) adds on a mount turning at {@code rpm}. */
+	public static double brakeStress(int signal, double rpm) {
+		double speed = Double.isFinite(rpm) ? Math.abs(rpm) : 0;
+		return BRAKE_TORQUE * Math.max(0, Math.min(15, signal)) / 15d * speed;
+	}
+
 	private static double clean(double load) {
 		return Double.isFinite(load) ? Math.max(0, load) : 0;
 	}

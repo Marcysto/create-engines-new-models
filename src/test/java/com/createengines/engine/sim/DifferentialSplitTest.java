@@ -159,4 +159,20 @@ class DifferentialSplitTest {
 		assertEquals(new DifferentialSplit.Split(2, 1), DifferentialSplit.capped(new DifferentialSplit.Split(2, 1), Double.NaN));
 		assertEquals(DifferentialSplit.CREEP, DifferentialSplit.capped(new DifferentialSplit.Split(1, 1), 0).left());
 	}
+
+	@Test
+	void aFullBrakeAddsAPressesTorqueAndNoneAddsNothing() {
+		assertEquals(0, DifferentialSplit.brakeStress(0, 64), 1e-9);
+		assertEquals(8 * 64, DifferentialSplit.brakeStress(15, 64), 1e-9);
+		assertEquals(8 * 64 / 15d * 5, DifferentialSplit.brakeStress(5, -64), 1e-9);
+		assertEquals(0, DifferentialSplit.brakeStress(15, Double.NaN), 1e-9);
+		assertEquals(DifferentialSplit.brakeStress(15, 10), DifferentialSplit.brakeStress(99, 10), 1e-9);
+	}
+
+	@Test
+	void aBrakedSideCreepsAndTheOtherSpinsUp() {
+		// Two wheels each asking 4 per RPM; the left braked fully adds 8
+		DifferentialSplit.Split open = DifferentialSplit.split(4 + DifferentialSplit.BRAKE_TORQUE, 4, 0);
+		org.junit.jupiter.api.Assertions.assertTrue(open.left() < 1 && open.right() > 1, "braked left slows, right speeds: " + open);
+	}
 }
