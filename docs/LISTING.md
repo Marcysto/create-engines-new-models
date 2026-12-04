@@ -305,6 +305,12 @@ that changes how an existing engine behaves says so in its changelog. More on
   oil, the air or a flat battery: the plate compares the engine as built and as new. While a plate is on an engine, the
   engine measures that as-new curve as well, only when it is built differently and on ticks its own rating is not being
   measured, so an engine with no plate does no more work than before.
+- New, **Maker's Plates join into bigger plates**, as framed blueprints do: plates side by side on the same face, making a
+  full rectangle up to 8 by 8, become one plate with no rims or bolts between them. The first part with a name or a stamp,
+  reading from the top left, shows across all of it, its lettering larger on a plate two or more high; stamping any part
+  stamps that one, a dye, glow ink or water on any part finishes every part, and goggles on any part read it. An L or a
+  gap leaves each plate on its own. Plates already side by side in a world join when it loads. The outline of a joined
+  plate runs out to the edges it joins on; a plate on its own keeps its outline.
 - New, **goggles say when the injector is what runs an engine lean**: where they used to suggest more metering, a cylinder
   or rotor housing whose MAF Sensor asked for more fuel than the injector passes (by 5% or more, as hard boost does) now
   names what would pass more: a Precision Injector, an Injector Assist, charge for an assist that has none, or, with all of

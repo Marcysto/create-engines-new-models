@@ -1293,7 +1293,11 @@ list of IDs are in each release's record (`docs/releases/`) and changelog (`docs
   gasket and rod, a sound turbo, fitted plugs as powered, normal temperature, fresh oil and the standard air) and marks the
   stamp stale (`Stale`) when peak power or torque has moved more than 2%. The as-new curve is measured again only when
   `RatingKey.addBuild` changes, while a plate asked in the last 200 ticks, on ticks the engine's own rating is idle. A plate
-  saved with no reference takes the engine as it is the first time it can read it.
+  saved with no reference takes the engine as it is the first time it can read it. Plates side by side join into one plate as framed
+  blueprints do (`content.WallSheetJoins`, shared with the frame: the `join_*` blockstate properties, the turns and
+  `engine.blueprint.FrameSheet`'s rectangle rule); `engine.blueprint.PlateOutline` holds the boxes of the sixteen joined
+  models, which the outline and the enamel use too. Only the sheet's source part (first with a name or stamp) draws
+  lettering, across the sheet; a stamp goes to it and a finish is copied to every part.
   **Cost found in 1.3:** `casing_style` on the five pipe blocks triples their block states, each with the 64-way connection
   multipart, which added about 440 MB to settled heap at model load (`docs/releases/v1.3.0.md`, Exceptions). Cheaper pipe
   models are on the 1.4 list. The states of a block share one baked model (`client.SharedCasingModels`), one more for each

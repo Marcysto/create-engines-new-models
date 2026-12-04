@@ -558,6 +558,31 @@ public final class ToolScenes {
 				.blockSurface(platePos, Direction.SOUTH))
 			.placeNearTarget();
 		scene.idle(140);
+
+		// A second plate beside the first joins it into one wider plate (the Ponder world runs no block ticks, so the joins are set here)
+		BlockPos besidePos = util.grid()
+			.at(2, 2, 4);
+		scene.world()
+			.setBlock(besidePos, com.createengines.registry.CEBlocks.MAKER_PLATE.getDefaultState()
+				.setValue(com.createengines.content.plate.MakerPlateBlock.FACING, Direction.SOUTH)
+				.setValue(com.createengines.content.WallSheetJoins.JOIN_RIGHT, true), false);
+		scene.world()
+			.modifyBlock(platePos, s -> s.setValue(com.createengines.content.WallSheetJoins.JOIN_LEFT, true), false);
+		scene.world()
+			.modifyBlockEntity(besidePos, MakerPlateBlockEntity.class, be -> be.finish(com.createengines.content.CasingPaint.CYAN,
+				com.createengines.content.CasingPaint.BLACK, true));
+		scene.world()
+			.showSection(util.select()
+				.position(besidePos), Direction.NORTH);
+		scene.idle(20);
+		scene.overlay()
+			.showText(130)
+			.attachKeyFrame()
+			.text("Plates side by side join into one bigger plate, as framed blueprints do, up to 8 by 8 when they make a full rectangle. The name and figures stretch across it, and a dye on any part finishes all of it.")
+			.pointAt(util.vector()
+				.blockSurface(besidePos, Direction.SOUTH))
+			.placeNearTarget();
+		scene.idle(140);
 		scene.markAsFinished();
 	}
 

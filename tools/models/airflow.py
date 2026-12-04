@@ -68,20 +68,33 @@ def rain_cap():
 
 def maker_plate():
     """A maker's plate, modelled facing up: a brass plate with a raised rim and a bolt in each corner. The renderer
-    draws the name and the figures on its face (the face is 1.5 pixels up, see MakerPlateRenderer)."""
+    draws the name and the figures on its face (the face is 1.5 pixels up, see MakerPlateRenderer). Sixteen models, one
+    per set of joined sides (bit 0 north, 1 east, 2 south, 3 west, in the model's own frame), as the framed blueprint has:
+    a joined side has no rim or bolts and the plate runs out to the block's edge, so plates side by side read as one.
+    The boxes are PlateOutline's (held to these models by PlateOutlineTest). Model c0 is the lone plate, as before."""
     textures = {"plate": BRASS, "rim": BRASS_CASING, "bolt": IRON, "particle": BRASS}
-    elements = [
-        box((2, 0, 3.5), (14, 1.2, 12.5), "plate"),
-        box((2, 1.2, 3.5), (14, 1.5, 4.2), "rim"),
-        box((2, 1.2, 11.8), (14, 1.5, 12.5), "rim"),
-        box((2, 1.2, 4.2), (2.7, 1.5, 11.8), "rim"),
-        box((13.3, 1.2, 4.2), (14, 1.5, 11.8), "rim"),
-    ]
-    for x in (3.1, 12.1):
-        for z in (4.6, 10.6):
-            elements.append(box((x, 1.2, z), (x + 0.8, 1.7, z + 0.8), "bolt"))
-    write("maker_plate/block", textures, elements)
-    write("maker_plate/item", textures, elements)
+    for mask in range(16):
+        n, e, s, w = (bool(mask & 1), bool(mask & 2), bool(mask & 4), bool(mask & 8))
+        x0, x1 = (0 if w else 2), (16 if e else 14)
+        z0, z1 = (0 if n else 3.5), (16 if s else 12.5)
+        rz0, rz1 = (0 if n else 4.2), (16 if s else 11.8)
+        elements = [box((x0, 0, z0), (x1, 1.2, z1), "plate")]
+        if not n:
+            elements.append(box((x0, 1.2, 3.5), (x1, 1.5, 4.2), "rim"))
+        if not s:
+            elements.append(box((x0, 1.2, 11.8), (x1, 1.5, 12.5), "rim"))
+        if not w:
+            elements.append(box((2, 1.2, rz0), (2.7, 1.5, rz1), "rim"))
+        if not e:
+            elements.append(box((13.3, 1.2, rz0), (14, 1.5, rz1), "rim"))
+        for x, side in ((3.1, w), (12.1, e)):
+            for z, end in ((4.6, n), (10.6, s)):
+                if not side and not end:
+                    elements.append(box((x, 1.2, z), (x + 0.8, 1.7, z + 0.8), "bolt"))
+        write("maker_plate/c%d" % mask, textures, elements)
+        if mask == 0:
+            write("maker_plate/block", textures, elements)
+            write("maker_plate/item", textures, elements)
 
 
 def framed_blueprint():

@@ -1,11 +1,16 @@
 package com.createengines.content.plate;
 
+import java.util.ArrayList;
 import java.util.List;
+
+import org.jetbrains.annotations.Nullable;
 
 import com.createengines.content.CasingPaint;
 import com.createengines.content.GoggleLines;
+import com.createengines.content.WallSheetJoins;
 import com.createengines.content.display.EngineReadout;
 import com.createengines.engine.EngineController;
+import com.createengines.engine.blueprint.FrameSheet;
 import com.createengines.engine.sim.PlateClass;
 import com.createengines.engine.sim.PlateFigures;
 import com.createengines.registry.CELang;
@@ -13,12 +18,15 @@ import com.simibubi.create.api.equipment.goggles.IHaveGoggleInformation;
 
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.game.ClientGamePacketListener;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
 import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
@@ -49,9 +57,83 @@ public class MakerPlateBlockEntity extends BlockEntity implements IHaveGoggleInf
 	private PlateFigures reference = PlateFigures.NONE;
 	private boolean stale;
 	private int ticks;
+	/** Ticks between two looks at which plates round this one it is joined with (a client is not told when they change). */
+	private static final int SHEET_REFRESH_TICKS = 20;
+	private FrameSheet.Sheet sheet;
+	private long sheetAt;
 
 	public MakerPlateBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state) {
 		super(type, pos, state);
+	}
+
+	@Override
+	public void onLoad() {
+		super.onLoad();
+		// Plates saved before they could join, or loaded into a changed neighbourhood, settle a moment after they load
+		if (level instanceof ServerLevel server)
+			server.scheduleTick(worldPosition, getBlockState().getBlock(), 1);
+	}
+
+	/** Whether this plate has anything to show: a name or a stamp. Of a joined plate, the first part that has shows. */
+	public boolean hasContent() {
+		return !name.isEmpty() || figures.stamped();
+	}
+
+	/**
+	 * The plate this one is joined into, looked up again at most once a second. A plate on its own is a sheet of one; the
+	 * sheet's source is the part whose name and figures are shown across it.
+	 */
+	public FrameSheet.Sheet sheet() {
+		long now = level == null ? 0 : level.getGameTime();
+		if (sheet == null || now - sheetAt >= SHEET_REFRESH_TICKS || now < sheetAt)
+			refreshSheet();
+		return sheet;
+	}
+
+	/** Works the sheet out now from the plates round this one. */
+	public FrameSheet.Sheet refreshSheet() {
+		sheetAt = level == null ? 0 : level.getGameTime();
+		if (level == null) {
+			sheet = new FrameSheet.Sheet(0, 0, 1, 1, hasContent() ? new FrameSheet.Cell(0, 0) : null);
+			return sheet;
+		}
+		Level world = level;
+		sheet = WallSheetJoins.sheet(world, worldPosition, MakerPlateBlock.class,
+			at -> world.getBlockEntity(at) instanceof MakerPlateBlockEntity other && other.hasContent());
+		return sheet;
+	}
+
+	/** The part of this plate's sheet whose name and figures it shows, or null if no part has any. */
+	public @Nullable MakerPlateBlockEntity sheetSource() {
+		FrameSheet.Cell cell = refreshSheet().source();
+		return cell == null ? null : at(cell);
+	}
+
+	/** Where a stamp made on this plate goes: the part that shows, or this one if none shows anything yet. */
+	public MakerPlateBlockEntity stampTarget() {
+		MakerPlateBlockEntity source = sheetSource();
+		return source == null ? this : source;
+	}
+
+	/** Every part of this plate's sheet, this one included. */
+	public List<MakerPlateBlockEntity> sheetPlates() {
+		FrameSheet.Sheet now = refreshSheet();
+		List<MakerPlateBlockEntity> out = new ArrayList<>(now.width() * now.height());
+		for (int v = now.minV(); v < now.minV() + now.height(); v++)
+			for (int u = now.minU(); u < now.minU() + now.width(); u++) {
+				MakerPlateBlockEntity plate = at(new FrameSheet.Cell(u, v));
+				if (plate != null)
+					out.add(plate);
+			}
+		return out;
+	}
+
+	private @Nullable MakerPlateBlockEntity at(FrameSheet.Cell cell) {
+		if (level == null || !(getBlockState().getBlock() instanceof MakerPlateBlock))
+			return cell.u() == 0 && cell.v() == 0 ? this : null;
+		Direction facing = getBlockState().getValue(MakerPlateBlock.FACING);
+		BlockPos pos = WallSheetJoins.cell(worldPosition, WallSheetJoins.paperRight(facing), WallSheetJoins.paperDown(facing), cell);
+		return level.getBlockEntity(pos) instanceof MakerPlateBlockEntity plate ? plate : null;
 	}
 
 	public String name() {
@@ -197,6 +279,12 @@ public class MakerPlateBlockEntity extends BlockEntity implements IHaveGoggleInf
 
 	@Override
 	public boolean addToGoggleTooltip(List<Component> tooltip, boolean isPlayerSneaking) {
+		// Any part of a joined plate reads as the part that shows
+		MakerPlateBlockEntity shown = sheetSource();
+		return (shown == null ? this : shown).goggleLines(tooltip);
+	}
+
+	private boolean goggleLines(List<Component> tooltip) {
 		CELang.translate("goggles.plate")
 			.forGoggles(tooltip);
 		GoggleLines.add(CELang.translate("goggles.plate.name", name.isEmpty() ? CELang.translate("goggles.plate.unnamed")

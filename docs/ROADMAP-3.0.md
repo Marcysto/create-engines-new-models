@@ -40,7 +40,7 @@ question, not an obstacle ([CLAUDE.md](../CLAUDE.md)).
 | 2.5 | Open Garage (was 2.4 until 2026-11-25) | Reach: a new API minor (**fuel supply, a shared combustion model and animation for addon engines**, author, 2026-11-26), energy and probe mods, the next Create, a second example addon; **Create: Petrochem and Create: Pocket Sized support** (author, 2026-11-27; planned); **piston rings**, **polluted intake air**, **high- and low-compression piston variants**, **rotor variants (a precision rotor among them) with an exhaust niche**, (author, 2026-11-23), a **W layout for the Bank Builder** (author, 2026-11-24), **light, standard and heavy-duty crank types** (author, 2026-11-27; proposed), then **look, sound and performance** only where the 2.0.x pass found something (all of it was 2.3 until the author moved it, 2026-11-24; its sound went to 2.4's sound rework, 2026-11-25); **displacement noise in the engine note** (author, 2026-11-27; a first version is in); **a texture rework, with some new models, so the mod looks like part of Create** (author, 2026-11-25, from player complaints; moved from 2.4 on 2026-11-26); **Doppler on moving engines** and **a very subtle close-range rumble** (author, 2026-11-29; built, not heard or seen in game) | Medium to large |
 | 2.6 | Stop and Go (working title) | A **compression brake** that lets an engine hold a network back, and **intake air from the biome** as an option, off by default (author, 2026-11-29); a **Create: Power Grid test row** (author, 2026-11-29); **engines in the dry hulls of Create: Atmospherics** (author, 2026-11-29) (biome air, Power Grid and the dry hulls moved to 2.5.1 and built, author, 2026-11-30); a **Variable Governor** that redstone moves between a low and a high idle (author, 2026-11-30); **a throttle that takes hold sooner** (author, 2026-11-30); an **Exhaust Brake** that stops and brakes rotaries (author, 2026-11-30); a **Create: Electro Energetics test row** and a **Create: Atmospherics test row** (author, 2026-11-30); a **Create: Low-Heated test row** (author, 2026-12-01; built, as is the reboiler support); the brakes, the governor and the throttle are built too; the baseline translations moved to 2.7 (author, 2026-12-01) | Medium to large |
 | 2.7 | Laughing Gas (working title; was Many Tongues until 2026-12-02) | **The baseline translations** (author, 2026-11-29; moved here from 2.6 on 2026-12-01, below) and **a translation harness** that translates all new and changed text by machine (author, 2026-11-29; placed here rather than in 3.0 by choice, as the author left it open); **nitrous oxide**: a liquid, a vaporiser and a gas in the intake manifolds (author, 2026-11-23; moved from 2.6 on 2026-12-01); built so far: the liquid itself (2026-12-02) | Medium to large |
-| 2.8 | Breathing Room (working title) | **a hi-flow intake and exhaust manifold pair**: drop-in blocks that breathe more at high flow, with the standard manifolds unchanged (author, 2026-12-02, made a pair 2026-12-03; proposed); **a dyeable, deeper Maker's Plate**: dye for the face and rim, glow ink, torque on the plate, a stale-stamp note and a performance rating and class from D to X, scored from power and torque (author, 2026-12-02; built 2026-12-03); **shafts and cogwheels geared one to one are part of the engine** for flywheels and alternators, not starters (author, 2026-12-03; built); **differentials**: two engines summed onto one shaft, or one engine split across two loads, open, limited-slip or locked (author, 2026-12-03; proposed) | Medium |
+| 2.8 | Breathing Room (working title) | **a hi-flow intake and exhaust manifold pair**: drop-in blocks that breathe more at high flow, with the standard manifolds unchanged (author, 2026-12-02, made a pair 2026-12-03; proposed); **a dyeable, deeper Maker's Plate**: dye for the face and rim, glow ink, torque on the plate, a stale-stamp note and a performance rating and class from D to X, scored from power and torque (author, 2026-12-02; built 2026-12-03), and plates that join into bigger plates (author, 2026-12-04; built); **shafts and cogwheels geared one to one are part of the engine** for flywheels and alternators, not starters (author, 2026-12-03; built); **differentials**: two engines summed onto one shaft, or one engine split across two loads, open, limited-slip or locked (author, 2026-12-03; proposed) | Medium |
 | 3.0 | Clean Slate | The second breaking cleanup: drop 1.x migrations, regenerate baselines, API 2.0 | Large |
 
 **Shipped so far (tags):** 2.0.0 (2026-11-21), 2.0.1 and 2.0.2 (2026-11-22), 2.1.0 (2026-11-23), 2.2.0 (2026-11-24), 2.3.0 (2026-11-25), 2.4.0 (2026-11-27), 2.5.0 (2026-11-29) and 2.5.1 (2026-11-30). 2.6 is in progress and
@@ -2860,6 +2860,11 @@ Classes from D 100, C 250, B 400, A 550, S1 700, S2 850, X 999. **One departure 
 with wear, heat, oil and the air, so the stale check reads a second, as-new curve rather than the Dynamometer's, measured
 only for an engine a plate is on. Heat, oil, the air and a flat bank do not count either. Unseen in game.
 
+**Built (2026-12-04, asked for by the author):** plates join into bigger plates as framed blueprints do, a full rectangle up
+to 8 by 8 on one face; the first part with a name or stamp shows across all of it, a finish goes on every part. Shared
+joining in `WallSheetJoins`, geometry in `PlateOutline`, tested in `PlateOutlineTest` and `PlateJoinGameTests`, with a
+Ponder line; E6 in v2.8.0.md. Unseen in game.
+
 The author liked all the dye ideas and two of the depth ideas. Today the plate is a flat brass block with a name, a builder
 and one stamped run (peak power and the speed it comes at); its text is a fixed dark brown, and the torque figure is kept but
 shown only in goggles and on the blueprint frame. Dyeing is a new, optional behaviour on an existing block, so it fits
@@ -2959,30 +2964,6 @@ two engines, a side losing its load, locking and save and reload, a pitest pass 
 lines, a hitbox fit for the model, a trailer entry and a changelog line.
 
 ## Known bug, not placed: a dry engine lends capacity while driven (found 2026-12-01)
-**Decided (author, 2026-12-04): one block, one network.** The author asked for "a gearbox with no straight output, only side
-outputs, that turn the side outputs the same direction at different speeds", and that settles the question above without a
-multiblock. The differential is a split shaft, as the Transmission is (`SplitShaftBlockEntity`): the input on one face, the
-two outputs on the two faces beside it (on one axis), no output straight through, and each output face's ratio moved as the
-loads move. Both sides stay in the input's network, so the engine feels each side's load at that side's speed as it does
-through a gearbox; nothing has to be lent or charged by hand, and Create's own overstress applies as for any gearbox. Each
-side's load is read by following every network member's rotation source back to the face it came through, and is its stress
-per RPM. Consequences:
-
-- **The split law** is `engine/sim/DifferentialSplit` (built 2026-12-04, unit-tested, not yet in a block): open shares twice
-  the input in inverse proportion to the loads (equal torque), limited-slip blends that towards locked by the dial's bias,
-  locked turns both at the input. Shares come in steps of 1/32 (no re-propagation for a load that wavers), a side never
-  goes under one step (a side at no speed would leave the network and its load could not be read), never over twice the
-  input, and never past Create's speed limit (which breaks a block).
-- **A share change re-propagates the network**, as a shift does, so it goes through `FlickerBudget` and the Transmission's
-  remove-then-re-add tick.
-- **Both outputs tied back together** (geared into one line) cannot turn at different speeds; Create would break a block on
-  the clash. Such a differential is held locked. A block added later that closes the loop while the sides differ is broken
-  by Create as any mismatched gear loop is.
-- **Redstone (author asked, 2026-12-04).** Three faces stay free of shafts, and shafts neither carry nor block redstone. A
-  signal on the block locks it. A comparator reads one value per block (vanilla), the speed difference, as decided above.
-  Each side's own speed is read with a Create Speedometer on that output shaft and a comparator on the gauge. Not chosen:
-  the block giving a different signal out of each free face (one face per side), which works but is not discoverable.
-
 
 **Partly fixed (2026-12-02, author said "fix both", after a CurseForge report of a starter and crank that ran for ever with
 stress of 25 digits).** The units are mended: the capacity is lent per RPM, as a network reads it, with twice the stress asked

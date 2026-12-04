@@ -5,6 +5,9 @@ import org.joml.Matrix4f;
 
 import com.createengines.CreateEngines;
 import com.createengines.content.CasingPaint;
+import com.createengines.content.WallSheetJoins;
+import com.createengines.engine.blueprint.FrameSheet;
+import com.createengines.engine.blueprint.PlateOutline;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.simibubi.create.foundation.blockEntity.renderer.SafeBlockEntityRenderer;
@@ -19,6 +22,7 @@ import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.core.Direction;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.inventory.InventoryMenu;
+import net.minecraft.world.level.block.state.BlockState;
 
 /**
  * The name and the figures on the face of a plate. The text is laid out for a plate facing up, then turned onto the way
@@ -26,6 +30,8 @@ import net.minecraft.world.inventory.InventoryMenu;
  * ({@link PlateFinish}) is drawn here too, as tinted steel laid over the brass face and rim, so the model and its outline stay
  * as they were. A stamped plate's second line takes turns between power and torque, and a third carries its class and rating
  * ({@link com.createengines.engine.sim.PlateClass}). When the engine has changed since the stamp, both fade into the plate.
+ * Plates joined into one bigger plate draw their enamel each on its own part, and the lettering of the part that shows
+ * ({@link MakerPlateBlockEntity#sheet}) centred across all of them, larger on a plate two or more parts high.
  */
 public class MakerPlateRenderer extends SafeBlockEntityRenderer<MakerPlateBlockEntity> {
 
@@ -38,12 +44,6 @@ public class MakerPlateRenderer extends SafeBlockEntityRenderer<MakerPlateBlockE
 	/** Ticks each of the power and torque lines is shown before the other takes its turn. */
 	static final int LINE_TICKS = 60;
 
-	/** The plate's face inside the rim, and the rim's four strips, in modelled pixels: x from, x to, z from, z to. */
-	private static final float[] FACE_AREA = {2.7f, 13.3f, 4.2f, 11.8f};
-	private static final float[][] RIM_AREAS = {{2, 14, 3.5f, 4.2f}, {2, 14, 11.8f, 12.5f}, {2, 2.7f, 4.2f, 11.8f},
-		{13.3f, 14, 4.2f, 11.8f}};
-	private static final float FACE_TOP = 1.2f;
-	private static final float RIM_TOP = 1.5f;
 
 	private final Font font;
 
@@ -61,17 +61,22 @@ public class MakerPlateRenderer extends SafeBlockEntityRenderer<MakerPlateBlockE
 		CasingPaint rim = be.rimPaint();
 		if (name.isEmpty() && !stamped && face == CasingPaint.NONE && rim == CasingPaint.NONE)
 			return;
-		Direction facing = be.getBlockState()
-			.getValue(MakerPlateBlock.FACING);
-		int x = facing == Direction.UP ? 0 : facing == Direction.DOWN ? 180 : 90;
-		int y = facing.getAxis()
-			.isVertical() ? 0 : ((int) facing.toYRot() + 180) % 360;
+		BlockState state = be.getBlockState();
+		if (!(state.getBlock() instanceof MakerPlateBlock))
+			return;
+		Direction facing = state.getValue(MakerPlateBlock.FACING);
 		Matrix4f pose = new Matrix4f().translate(0.5f, 0.5f, 0.5f)
-			.rotateY((float) -Math.toRadians(y))
-			.rotateX((float) -Math.toRadians(x))
+			.rotateY((float) -Math.toRadians(WallSheetJoins.turnY(facing)))
+			.rotateX((float) -Math.toRadians(WallSheetJoins.turnX(facing)))
 			.translate(-0.5f, -0.5f, -0.5f);
 		if (face != CasingPaint.NONE || rim != CasingPaint.NONE)
-			enamel(ms, pose, buffer, face, rim, light);
+			enamel(ms, pose, buffer, face, rim, WallSheetJoins.mask(state), light);
+		// Of plates joined into one, only the part that shows draws the lettering, across all of it
+		FrameSheet.Sheet sheet = be.sheet();
+		if (sheet.source() == null || sheet.source()
+			.u() != 0 || sheet.source()
+				.v() != 0)
+			return;
 		pose
 			// Lay the text flat on the face, the right way up for someone reading it from the plate's south edge
 			.translate(0.5f, FACE, 0.5f)
@@ -85,6 +90,12 @@ public class MakerPlateRenderer extends SafeBlockEntityRenderer<MakerPlateBlockE
 		ms.last()
 			.normal()
 			.mul(new Matrix3f(pose).normal());
+		// One block is 1 / SCALE text pixels: the lettering is centred on the whole plate and grows with its shorter side
+		float pitch = 1f / SCALE;
+		float textScale = Math.max(1, Math.min(sheet.width(), sheet.height()));
+		float room = (ROOM + (sheet.width() - 1) * pitch) / textScale;
+		ms.translate((sheet.minU() + (sheet.width() - 1) / 2f) * pitch, (sheet.minV() + (sheet.height() - 1) / 2f) * pitch, 0);
+		ms.scale(textScale, textScale, 1f);
 		long time = be.getLevel() == null ? 0 : be.getLevel()
 			.getGameTime();
 		String line2 = stamped ? figuresLine(be, time) : be.builder();
@@ -94,11 +105,11 @@ public class MakerPlateRenderer extends SafeBlockEntityRenderer<MakerPlateBlockE
 		int textLight = be.glows() ? LightTexture.FULL_BRIGHT : light;
 		// Three lines sit a little higher than two, so the block of text stays in the middle of the face
 		int top = badge.isEmpty() ? -9 : -15;
-		drawCentred(ms, buffer, name.isEmpty() ? be.builder() : name, top, colour, textLight);
+		drawCentred(ms, buffer, name.isEmpty() ? be.builder() : name, top, colour, textLight, room);
 		if (!line2.isEmpty() && !name.isEmpty() || stamped)
-			drawCentred(ms, buffer, line2, top + 11, stamped ? figures : colour, textLight);
+			drawCentred(ms, buffer, line2, top + 11, stamped ? figures : colour, textLight, room);
 		if (!badge.isEmpty())
-			drawCentred(ms, buffer, badge, top + 22, figures, textLight);
+			drawCentred(ms, buffer, badge, top + 22, figures, textLight, room);
 		ms.popPose();
 	}
 
@@ -114,7 +125,8 @@ public class MakerPlateRenderer extends SafeBlockEntityRenderer<MakerPlateBlockE
 	}
 
 	/** Tinted steel laid just over the painted parts of the plate, in the plate's turned frame. */
-	private static void enamel(PoseStack ms, Matrix4f turn, MultiBufferSource buffer, CasingPaint face, CasingPaint rim, int light) {
+	private static void enamel(PoseStack ms, Matrix4f turn, MultiBufferSource buffer, CasingPaint face, CasingPaint rim, int mask,
+							   int light) {
 		TextureAtlasSprite sprite = Minecraft.getInstance()
 			.getTextureAtlas(InventoryMenu.BLOCK_ATLAS)
 			.apply(ENAMEL);
@@ -127,18 +139,19 @@ public class MakerPlateRenderer extends SafeBlockEntityRenderer<MakerPlateBlockE
 			.normal()
 			.mul(new Matrix3f(turn).normal());
 		PoseStack.Pose pose = ms.last();
+		// The same boxes the model of this part of the plate is made of, so a joined side has no rim to paint
 		if (face != CasingPaint.NONE)
-			quad(out, pose, sprite, FACE_AREA, FACE_TOP, face.tint(), light);
+			quad(out, pose, sprite, PlateOutline.face(mask), face.tint(), light);
 		if (rim != CasingPaint.NONE)
-			for (float[] area : RIM_AREAS)
-				quad(out, pose, sprite, area, RIM_TOP, rim.tint(), light);
+			for (float[] area : PlateOutline.rims(mask))
+				quad(out, pose, sprite, area, rim.tint(), light);
 		ms.popPose();
 	}
 
-	private static void quad(VertexConsumer out, PoseStack.Pose pose, TextureAtlasSprite sprite, float[] area, float top, int tint,
-							 int light) {
-		float y = top / 16 + 0.001f;
-		float x0 = area[0] / 16, x1 = area[1] / 16, z0 = area[2] / 16, z1 = area[3] / 16;
+	/** A box's top face, {x0, y0, z0, x1, y1, z1} in modelled pixels, laid just over it. */
+	private static void quad(VertexConsumer out, PoseStack.Pose pose, TextureAtlasSprite sprite, float[] box, int tint, int light) {
+		float y = box[4] / 16 + 0.001f;
+		float x0 = box[0] / 16, x1 = box[3] / 16, z0 = box[2] / 16, z1 = box[5] / 16;
 		int argb = 0xFF000000 | tint;
 		vertex(out, pose, sprite, x0, y, z0, argb, light);
 		vertex(out, pose, sprite, x0, y, z1, argb, light);
@@ -155,12 +168,15 @@ public class MakerPlateRenderer extends SafeBlockEntityRenderer<MakerPlateBlockE
 			.setNormal(pose, 0, 1, 0);
 	}
 
-	/** Widest a line may be on the plate, in text pixels: the width inside the rim; longer lines are shrunk to fit. */
+	/**
+	 * Widest a line may be on a plate on its own, in text pixels: the width inside the rim; longer lines are shrunk to fit. A
+	 * joined plate has a block's worth more for each part across.
+	 */
 	private static final float ROOM = 74f;
 
-	private void drawCentred(PoseStack ms, MultiBufferSource buffer, String text, int y, int colour, int light) {
+	private void drawCentred(PoseStack ms, MultiBufferSource buffer, String text, int y, int colour, int light, float room) {
 		float width = font.width(text);
-		float fit = width > ROOM ? ROOM / width : 1f;
+		float fit = width > room ? room / width : 1f;
 		ms.pushPose();
 		ms.scale(fit, fit, 1f);
 		font.drawInBatch(text, -width / 2f, y / fit, colour, false, ms.last()
