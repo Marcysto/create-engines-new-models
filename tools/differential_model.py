@@ -38,12 +38,21 @@ box("Back S", [O0, O1, 1], [O1, 13.8, 2.2], "casing")
 # Front wall and the input boss (the shaft leaves at z = 16).
 box("Front wall", [3, 2.2, 14.2], [13, 13.8, 15], "casing")
 box("Input boss", [5.5, 5.5, 15], [10.5, 10.5, 15.6], "flange")
-# Output flanges one pixel off the edge, with bolts in front of them.
-for side, (x0, x1, bx0, bx1) in {"Left": (1, 2, 0.5, 1), "Right": (14, 15, 15, 15.5)}.items():
-    box(side + " flange", [x0, 3, 3], [x1, 13, 13], "flange")
-    for y in (4, 11):
-        for z in (4, 11):
-            box(side + " bolt", [bx0, y, z], [bx1, y + 1, z + 1], "bolt")
+if SUMMING:
+    # Crank sockets: a collar round a dark port, one pixel off the edge; no shaft leaves here, the cranks plug in.
+    for side, (x0, x1, px) in {"Left": (1, 2, 1.4), "Right": (14, 15, 14.6)}.items():
+        box(side + " collar N", [x0, 3, 3], [x1, 13, 4.5], "flange")
+        box(side + " collar S", [x0, 3, 11.5], [x1, 13, 13], "flange")
+        box(side + " collar D", [x0, 3, 4.5], [x1, 4.5, 11.5], "flange")
+        box(side + " collar U", [x0, 11.5, 4.5], [x1, 13, 11.5], "flange")
+        box(side + " port", [px, 4.5, 4.5], [px + 0.01, 11.5, 11.5], "port")
+else:
+    # Output flanges one pixel off the edge, with bolts in front of them.
+    for side, (x0, x1, bx0, bx1) in {"Left": (1, 2, 0.5, 1), "Right": (14, 15, 15, 15.5)}.items():
+        box(side + " flange", [x0, 3, 3], [x1, 13, 13], "flange")
+        for y in (4, 11):
+            for z in (4, 11):
+                box(side + " bolt", [bx0, y, z], [bx1, y + 1, z + 1], "bolt")
 # Window rims: a thin steel lip round each opening.
 for tag, y0, y1 in (("top", 15, 15.3), ("bottom", 0.7, 1)):
     box("Rim %s W" % tag, [4, y0, 4], [O0, y1, 12], "band")
@@ -52,7 +61,7 @@ for tag, y0, y1 in (("top", 15, 15.3), ("bottom", 0.7, 1)):
     box("Rim %s S" % tag, [O0, y0, O1], [O1, y1, 12], "band")
 if SUMMING:
     textures = {"casing": "create:block/brass_casing", "band": "create_engines:block/steel",
-                "flange": "create_engines:block/cast_iron", "bolt": "create_engines:block/brass",
+                "flange": "create_engines:block/cast_iron", "bolt": "create_engines:block/brass", "port": "create_engines:block/black_oxide",
                 "particle": "create:block/brass_casing"}
 else:
     textures = {"casing": "create:block/andesite_casing", "band": "create_engines:block/brass",

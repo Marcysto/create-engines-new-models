@@ -21,6 +21,12 @@ final class DifferentialGears {
 	/** Create's small cogwheel is 18 px tip to tip, the large one 30 px. */
 	private static final float SMALL = 9f;
 	private static final float LARGE = 15f;
+	/** Tip radii in pixels of the block: crown gears and pinion, side gears, planets. */
+	private static final float CROWN = 4.6f;
+	private static final float SIDE = 3.5f;
+	private static final float PLANET = 2.2f;
+	/** How far from the middle the crown gears stand, along the output axis. */
+	private static final float CROWN_AT = 3.8f;
 
 	private final PoseStack ms;
 	private final VertexConsumer buffer;
@@ -50,21 +56,26 @@ final class DifferentialGears {
 	 * {@code right} are the two side gears (negative and positive end of the output axis), {@code pinion} the input.
 	 */
 	void draw(float left, float right, float pinion) {
+		// The sides sum to twice the input, so the carrier turns at the input's speed and the pinion and the two crown
+		// gears are the same size: they mesh one to one.
 		float carrier = (left + right) / 2;
-		float planet = (right - left) / 2;
-		// Side gears, on the output shafts either side of the middle
-		cog(AllPartialModels.SHAFTLESS_COGWHEEL, -1.6f, 0, 0, 2.7f / SMALL, outputDir.getAxis(), left, null, 0);
-		cog(AllPartialModels.SHAFTLESS_COGWHEEL, 1.6f, 0, 0, 2.7f / SMALL, outputDir.getAxis(), right, null, 0);
-		// Planets on the spider pin, turning with the carrier and on the pin
-		cog(AllPartialModels.SHAFTLESS_COGWHEEL, 0, 3.0f, 0, 2f / SMALL, pinDir.getAxis(), planet, outputDir, carrier);
-		cog(AllPartialModels.SHAFTLESS_COGWHEEL, 0, -3.0f, 0, 2f / SMALL, pinDir.getAxis(), -planet, outputDir, carrier);
-		// The carrier: the spider pin and the axle out to the crown gear
+		float planet = (left - right) / 2;
+		Direction.Axis out = outputDir.getAxis();
+		// Side gears on the output shafts, either side of the middle, small enough to clear the pinion
+		cog(AllPartialModels.SHAFTLESS_COGWHEEL, -1.6f, 0, 0, SIDE / SMALL, out, left, null, 0);
+		cog(AllPartialModels.SHAFTLESS_COGWHEEL, 1.6f, 0, 0, SIDE / SMALL, out, right, null, 0);
+		// Planets on the spider pin, carried round with the carrier and turning on the pin; opposite ends turn opposite ways
+		cog(AllPartialModels.SHAFTLESS_COGWHEEL, 0, SIDE, 0, PLANET / SMALL, pinDir.getAxis(), planet, outputDir, carrier);
+		cog(AllPartialModels.SHAFTLESS_COGWHEEL, 0, -SIDE, 0, PLANET / SMALL, pinDir.getAxis(), -planet, outputDir, carrier);
+		// The carrier: the spider pin and an axle through each side gear out to a crown gear on either side
 		rod(pinDir, 0.55f, carrier);
 		rod(pinDir.getOpposite(), 0.55f, carrier);
-		rod(outputDir, 0.45f, carrier);
-		cog(AllPartialModels.SHAFTLESS_LARGE_COGWHEEL, 3.6f, 0, 0, 5.4f / LARGE, outputDir.getAxis(), carrier, outputDir, carrier);
-		// The input pinion meets the crown's rim
-		cog(AllPartialModels.SHAFTLESS_COGWHEEL, 0, 0, 5.4f, 3.6f / SMALL, inputDir.getAxis(), pinion, null, 0);
+		rod(outputDir, 0.5f, carrier);
+		rod(outputDir.getOpposite(), 0.5f, carrier);
+		cog(AllPartialModels.SHAFTLESS_LARGE_COGWHEEL, CROWN_AT, 0, 0, CROWN / LARGE, out, carrier, outputDir, carrier);
+		cog(AllPartialModels.SHAFTLESS_LARGE_COGWHEEL, -CROWN_AT, 0, 0, CROWN / LARGE, out, carrier, outputDir, carrier);
+		// The input pinion meets both crown gears' rims
+		cog(AllPartialModels.SHAFTLESS_COGWHEEL, 0, 0, CROWN, CROWN / SMALL, inputDir.getAxis(), pinion, null, 0);
 	}
 
 	private void cog(PartialModel model, float u, float v, float w, float scale, Direction.Axis axis, float spin,
