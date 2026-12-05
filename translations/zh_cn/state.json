@@ -553,6 +553,10 @@
       "h": "a0ebcd9a8f9e",
       "t": "铸造飞轮"
     },
+    "block.create_engines.catalyst_section": {
+      "h": "7080c17e4331",
+      "t": "催化剂段"
+    },
     "block.create_engines.column_section": {
       "h": "d61092d57616",
       "t": "塔节"
@@ -1553,6 +1557,10 @@
       "h": "2738b25a7f7e",
       "t": "受阻：对于该原料，基底温度过低"
     },
+    "create_engines.goggles.column.limit.no_bed": {
+      "h": "008e5e85a429",
+      "t": "已受阻：塔内无可工作的催化剂段（请建造一个，或用锌重新装填耗尽的催化剂段）"
+    },
     "create_engines.goggles.column.limit.no_catalyst": {
       "h": "b95567ece1c9",
       "t": "受阻：催化剂已耗尽"
@@ -1710,8 +1718,8 @@
       "t": "保持锁止：其两个输出端通过齿轮联接在了一起"
     },
     "create_engines.goggles.dual_mass": {
-      "h": "bbb6d8d1cf53",
-      "t": "双质量飞轮隔离了其次级质量的 %1$s%%，实测波动为 %2$s%%"
+      "h": "cf41b44d8596",
+      "t": "双质量：隔振 %1$s%%，纹波 %2$s%%"
     },
     "create_engines.goggles.dyno": {
       "h": "413afa8d6d50",
@@ -1918,12 +1926,12 @@
       "t": "较长的曲轴在受载时会发生扭曲。一条完整的曲轴上超过 %1$s 个曲拐就会损耗额定输出。V 型或水平对置布局可让两个气缸共用一个曲拐，而通过 1:1 齿轮联接的曲轴属于独立轴线。轻型曲拐算作一个半，重型曲拐算作半个"
     },
     "create_engines.goggles.flywheel": {
-      "h": "06dc5306e677",
-      "t": "飞轮质量：波动 %1$s%%，无飞轮时为 %2$s%%"
+      "h": "6194c7427eaa",
+      "t": "飞轮：纹波 %1$s%%（未安装时为 %2$s%%）"
     },
     "create_engines.goggles.flywheel.keeps": {
-      "h": "a3b41ae43ece",
-      "t": "飞轮质量：波动 %1$s%%，无飞轮时为 %2$s%%，保持 %3$s%% 额定值"
+      "h": "d485da7ee9bc",
+      "t": "飞轮：纹波 %1$s%%（未安装时为 %2$s%%），保持 %3$s%% 的额定值"
     },
     "create_engines.goggles.fouling": {
       "h": "e9867222b0e0",
@@ -1986,20 +1994,20 @@
       "t": "气缸盖"
     },
     "create_engines.goggles.head.assist": {
-      "h": "7eb4d74a8d89",
-      "t": "已安装喷油器辅助器：每次喷油都会消耗电池电量以实现更细腻的雾化，使燃烧更快，并使喷油器极限喷油量提升一半"
+      "h": "a2b1ceeef12a",
+      "t": "已安装喷油器辅助器"
     },
     "create_engines.goggles.head.assist.hint": {
-      "h": "77b9df7a9ac6",
-      "t": "仅从非备用电池中取电。若无多余电量，喷油器的运作状态与未安装时完全相同"
+      "h": "712f1e11481e",
+      "t": "每次喷油都会消耗电池电量以进行更细致的雾化，使燃烧更快，并在喷油器极限下多通过一半的燃料。它仅从非备用电池中汲取电量；若无备用电量，喷油器将如未安装时一样工作"
     },
     "create_engines.goggles.head.coil": {
-      "h": "e8b5214cf1cc",
-      "t": "已安装点火线圈：每次点火时若有燃油需要引燃，都会消耗更多电池电量以产生更强的高温火花，从而加快混合气燃烧、点燃更稀的混合气并烧尽烟灰"
+      "h": "6998abf66c92",
+      "t": "已安装点火线圈"
     },
     "create_engines.goggles.head.coil.hint": {
-      "h": "9e83095187dd",
-      "t": "仅从非备用电池中取电。若无多余电量，火花塞的打火状态与未安装时完全相同"
+      "h": "9040b5f6318c",
+      "t": "每次点燃含有燃料的混合气时，都会消耗更多电池电量以产生更强烈的火花。这能加速燃烧、点燃更稀薄的混合气并烧尽烟灰。它仅从非备用电池中汲取电量；若无备用电量，火花塞将如未安装时一样工作"
     },
     "create_engines.goggles.head.metering": {
       "h": "0b997d78dbff",
@@ -2574,20 +2582,20 @@
       "t": "所有气室：%1$s"
     },
     "create_engines.goggles.rotor.high": {
-      "h": "15cf1845f8d0",
-      "t": "高压缩比转子：无增压时动力更高，增压空间较小"
+      "h": "5e6f6ee9ac9b",
+      "t": "高压缩比转子"
     },
     "create_engines.goggles.rotor.lightweight": {
-      "h": "1c3fe2d2ba0a",
-      "t": "轻量化转子：提速更快"
+      "h": "4e33f0da6034",
+      "t": "轻量化转子"
     },
     "create_engines.goggles.rotor.low": {
-      "h": "d4dbe41b113f",
-      "t": "低压缩比转子：无增压时动力较低，使用汽油时增压空间更大"
+      "h": "af010ba0da74",
+      "t": "低压缩比转子"
     },
     "create_engines.goggles.rotor.precision": {
-      "h": "928b9b6b1e1c",
-      "t": "精密转子：更轻，阻力更小"
+      "h": "3c0e487db576",
+      "t": "精密转子"
     },
     "create_engines.goggles.roughness": {
       "h": "0ec62c52d219",
@@ -3601,25 +3609,41 @@
       "h": "4d4ca316df89",
       "t": "差速器是一种没有直行输出轴的齿轮箱。动力从其单根轴输入，并从两侧的面输出，两端同向旋转。"
     },
+    "create_engines.ponder.differential.text_10": {
+      "h": "1f47e612ce4d",
+      "t": "当输出端连接了 Create Aeronautics 的越野车轮时，上方带有红石信号的制动器会为其所在侧施加负载，红石信号越强负载越大。制动左侧车轮，左侧会减速而右侧会加速：这就是转向。"
+    },
     "create_engines.ponder.differential.text_2": {
       "h": "8b594733d601",
       "t": "在开放状态下，两侧获得相同的扭矩。失去负载的一侧会加速空转（最高可达输入转速的两倍），而带载的一侧则会缓慢蠕行。这正是汽车车轮在转弯时能以不同速度旋转的原理。"
     },
     "create_engines.ponder.differential.text_3": {
-      "h": "d7c024c487ec",
-      "t": "任何红石信号都会将其锁定，此时无论两侧负载如何，均以输入转速旋转。"
+      "h": "62340256b557",
+      "t": "红石信号会将其锁死。在任意空置面上接收到来自拉杆、红石火炬或红石中继器的任意强度信号，都会使两侧无论负载如何都以输入速度旋转。断开信号即可重新解锁。"
     },
     "create_engines.ponder.differential.text_4": {
-      "h": "56fa1d4abbe2",
-      "t": "数值面板可将锁止程度设为百分之零到百分之一百，使开放式差速器逐渐向锁止状态过渡。旁边的比较器可读取未锁止时两侧预估的差异程度，因此将其连回锁止即可保持两侧平稳。"
+      "h": "c3e3d2da85a0",
+      "t": "红石信号是一种非黑即白的锁死方式。如需部分抓握，可以在数值面板上设置百分之零至百分之一百的锁定程度，从开启过渡至锁死。这就是限滑差速器：两侧转速仍有差异，但差异更小。"
     },
     "create_engines.ponder.differential.text_5": {
-      "h": "44abab3dc704",
-      "t": "从侧面输入动力时无法传递任何动力，而两侧输出若通过齿轮互相连通则会保持锁止状态。"
+      "h": "fb8ec37ad10f",
+      "t": "旁边的红石比较器可以读取若处于开启状态时两侧的转速差异：同速旋转时为 0，出现轻微滑移时为 1，差异达到一整个输入速度时为 15。锁定不会改变该读数。"
     },
     "create_engines.ponder.differential.text_6": {
-      "h": "d54892c7bec6",
-      "t": "在输出端配合 Create Aeronautics 的越野车轮使用时，上方带有红石信号的制动器会被算作该侧的额外负载，从而实现车辆转向。"
+      "h": "33fcf0a05b88",
+      "t": "将该比较器连接回差速器，在一侧发生滑移的瞬间它就会自动锁死，并在滑移持续期间保持锁死：这就是自动锁死差速器。"
+    },
+    "create_engines.ponder.differential.text_7": {
+      "h": "7e1d6b221dc5",
+      "t": "若要仅在大滑移时锁死，请将线路通过减法器（从读数中扣除设定数值）或红石中继器。这样小滑移就不会触发锁死。"
+    },
+    "create_engines.ponder.differential.text_8": {
+      "h": "1fee6b9fc5c4",
+      "t": "若要单独读取一侧的转速，请在该输出传动杆上放置转速表，并在仪表上放置红石比较器。任一读数都可以输出给时钟、显示屏或红石链路。"
+    },
+    "create_engines.ponder.differential.text_9": {
+      "h": "44abab3dc704",
+      "t": "从侧面输入动力时无法传递任何动力，而两侧输出若通过齿轮互相连通则会保持锁止状态。"
     },
     "create_engines.ponder.dyno.header": {
       "h": "be5549df186d",
@@ -3862,8 +3886,8 @@
       "t": "在处于超级加热状态时（例如置于大型发动机的排气热交换器之上），同样的醪液无需糖即可产出 70 mB。请勿放入糖：如果放入糖，工作盆则会转而执行普通加热配方。"
     },
     "create_engines.ponder.fuels.text_6": {
-      "h": "eeee94ff75bd",
-      "t": "同样在超级加热状态下，原木和水可以制成甲醇：每根原木产出 10 mB。"
+      "h": "57b894257ca0",
+      "t": "在超热状态下，原木和水也可以制成甲醇：每块原木产出 10 mB，这是粗制的方法。详见“复杂甲醇制法”。"
     },
     "create_engines.ponder.fuels.text_7": {
       "h": "8b1dd2956c5b",
@@ -3920,6 +3944,10 @@
     "create_engines.ponder.headphones.text_1": {
       "h": "598815333e05",
       "t": "消音器只能降低一台发动机的排气噪音。降噪耳机则能降低你听到的所有外界声音：发动机声、机器声、生物叫声、天气声等等。"
+    },
+    "create_engines.ponder.headphones.text_2": {
+      "h": "6c828dd79dd6",
+      "t": "可佩戴在头部，类似于机械动力中的工程师护目镜；若安装了 Curios 模组，也可放入 Curios 的饰品头部栏位。拿在手中使用即可戴上。"
     },
     "create_engines.ponder.headphones.text_3": {
       "h": "887d96e825fe",
@@ -4141,6 +4169,34 @@
       "h": "8c0474496053",
       "t": "并排摆放的铭牌会如同裱框蓝图一样合并为更大的铭牌，只要拼成完整矩形，最大可达 8×8 大小。名称和数据会跨越整个大铭牌显示，对任意部位染色即可为整块铭牌着色。"
     },
+    "create_engines.ponder.methanol_synthesis.header": {
+      "h": "b97583aaea33",
+      "t": "精炼甲醇"
+    },
+    "create_engines.ponder.methanol_synthesis.text_1": {
+      "h": "c622076ebd9b",
+      "t": "木酒精的生产始于干馏。在白炽烧炉上方的工作盆中放入 6 个原木且不加水，可制得 500 mB 的木液和 1 个木炭。虽然用原木加水依然能粗制甲醇，但成本要高得多。"
+    },
+    "create_engines.ponder.methanol_synthesis.text_2": {
+      "h": "ec2c4ac9fd5d",
+      "t": "将木液泵入位于白炽底座上的再沸器中：仅加热是不够的。该路线反应较慢，速率为正常的一半，且 1000 mB 的木液只能产出 280 mB 的甲醇。"
+    },
+    "create_engines.ponder.methanol_synthesis.text_3": {
+      "h": "e34a5ff7f655",
+      "t": "该路线需要使用催化剂塔节：即充填了铜锌催化剂的塔节，由 1 个塔节、2 个铜板和 2 个锌锭制成。它是塔身的一部分，因此可以像其他塔节一样堆叠并发出光芒。"
+    },
+    "create_engines.ponder.methanol_synthesis.text_4": {
+      "h": "e26838261fd6",
+      "t": "在开启磨损机制时，随着木液流过，催化剂会逐渐磨损：分为三个阶段，铜会先变绿然后再变灰。失效的塔节会导致路线停滞，护目镜上也会有相应提示。"
+    },
+    "create_engines.ponder.methanol_synthesis.text_5": {
+      "h": "ee213d4bd8b4",
+      "t": "手持锌锭对着已磨损的塔节右键充填，可消除一级磨损。若未开启磨损机制则永不磨损。"
+    },
+    "create_engines.ponder.methanol_synthesis.text_6": {
+      "h": "de8a50017ea3",
+      "t": "合成反应需要在压力下运行，因此必须让压缩冷凝器朝向分馏塔以至少 8 RPM 的转速旋转，这与一氧化二氮的生产类似。若没有旋转的冷凝器或可用的塔节，分馏塔将暂停工作并保留其木液。"
+    },
     "create_engines.ponder.mixture.header": {
       "h": "90a1e9e25001",
       "t": "调校空燃混合气"
@@ -4273,9 +4329,17 @@
       "h": "93b472fa3603",
       "t": "精密气缸拥有机械精加工缸套。它对混合气的压缩更紧凑且摩擦阻力更小，因此在消耗相同燃料的情况下每个冲程能做更多的功。"
     },
+    "create_engines.ponder.precision_parts.text_2": {
+      "h": "b97772f2a2ae",
+      "t": "精密气缸盖拥有四个气门和一个坡顶燃烧室。它的进排气顺畅度提升了约百分之五十，这在高速运转时尤为重要，并且能使混合气更早点火。"
+    },
     "create_engines.ponder.precision_parts.text_3": {
       "h": "a98c5cf5ad7d",
       "t": "有两个部件的安装方式与普通版本相同：锻造活塞，它更轻且摩擦阻力更小；精密喷油器，它能雾化燃料，使其更早点燃、燃烧更迅速。"
+    },
+    "create_engines.ponder.precision_parts.text_4": {
+      "h": "b6f9eab502be",
+      "t": "每个部件都能提升性能，且效果可以叠加。一台全精密发动机的性能比粗制发动机高出百分之五十以上，而涡轮增压器又能将其成倍放大。它们由精密构件制成。"
     },
     "create_engines.ponder.radiator.header": {
       "h": "4e7975f850ae",
@@ -4354,8 +4418,8 @@
       "t": "将原料泵入任意再沸器，并从任意冷凝器抽取产物。再沸器只进不出，冷凝器只出不进，因此管道绝不会导致逆流。"
     },
     "create_engines.ponder.refinery.text_4": {
-      "h": "69d6353ae97a",
-      "t": "每种工艺路线都会消耗催化剂：柴油需要煤炭，汽油需要烈焰粉，煤油需要荧石粉，乙醇需要下界疣，甲醇需要原木。可以手动递给再沸器，或者用 Create 的漏斗或原版漏斗进行供给。"
+      "h": "11e9d6ec661e",
+      "t": "每条路线都会消耗一种催化剂：柴油消耗煤炭，汽油消耗烈焰粉，煤油消耗萤石粉，乙醇消耗下界疣，粗制甲醇消耗原木。可直接手动交给再沸器，或通过漏斗/漏斗管道喂入。"
     },
     "create_engines.ponder.refinery.text_5": {
       "h": "f75adfb36988",
@@ -4453,6 +4517,10 @@
       "h": "dec99c6275c7",
       "t": "气缸盖中的火花塞通过电火花而非压缩点火来引燃燃料。汽油、煤油、乙醇和甲醇都需要火花塞；柴油和植物油则无需火花塞即可自燃。"
     },
+    "create_engines.ponder.spark.text_2": {
+      "h": "15c6cd450f4f",
+      "t": "火花塞由接触曲轴或气缸盖的电池供电。每次点火都会消耗少量电量，而电量耗尽的电池无法产生火花。"
+    },
     "create_engines.ponder.spark.text_3": {
       "h": "06cb0917a062",
       "t": "电池本身不会产生电能。在发电机传动杆旋转时，发电机只需消耗少许应力，即可为其接触的电池以及其所接触发动机的电池充电。"
@@ -4530,6 +4598,10 @@
       "t": "它能输出的最大承载能力为较弱发动机承受能力的两倍，因此较弱的发动机决定了上限。当其中一台发动机停机时，输出端以另一台发动机一半的转速旋转。"
     },
     "create_engines.ponder.summing_differential.text_4": {
+      "h": "a96b4ff374e4",
+      "t": "汇流差速器本身不具备红门信号交互能力：它既不输出信号，也不接收信号。红石信号改为作用于它所连接的发动机上。在每台发动机上安装可变调速器，即可接收红石信号作为手动节气门。"
+    },
+    "create_engines.ponder.summing_differential.text_5": {
       "h": "28f2caa351b2",
       "t": "其侧面不伸出传动轴，因此两台发动机始终保留在各自独立的动力网络中。"
     },
@@ -4613,6 +4685,10 @@
       "h": "dd9d950fe446",
       "t": "扣除应力消耗后，它在相同上限下的表现与涡轮增压器大致相当，而可变驱动机械增压器则与可变截面涡轮增压器相当：请根据发动机的用途来选择，而非盲目比较孰优孰劣。"
     },
+    "create_engines.ponder.supercharger.text_2": {
+      "h": "0a1efc7956af",
+      "t": "它不需要排气系统，且没有迟滞。其增压值随传动杆转速的 1.25 次方增长：在 128 RPM 时达到 0.9 bar，即便转速减半仍有其百分之四十的增压值。"
+    },
     "create_engines.ponder.supercharger.text_3": {
       "h": "0ef2aa7345ac",
       "t": "它的代价是应力。驱动鼓风机会使其传动杆承受与供给气缸数量及产生的增压成正比的负载，因此如果直接从曲轴自身的传动轴系取力驱动，这部分消耗将直接扣除发动机的输出动力。"
@@ -4624,6 +4700,14 @@
     "create_engines.ponder.supercharger.text_5": {
       "h": "217d4193a0b3",
       "t": "可变驱动机械增压器由机械增压器和精密构件制成，在传动杆低速时能提高转子转速，从而更快建立增压、消耗更少的驱动动力，并保持更低的空气温度。"
+    },
+    "create_engines.ponder.supercharger.text_6": {
+      "h": "28a5d8eafefc",
+      "t": "压缩空气会使其升温，无论使用哪种压缩机都是如此。在压缩机之后的管路中安装中冷器，可以将这部分热量带走百分之六十。"
+    },
+    "create_engines.ponder.supercharger.text_7": {
+      "h": "925c1b27a1d8",
+      "t": "冷却后的空气密度更高，因此在相同增压值下能装入更多空气，且初始温度较低的混合气在点火前更不易自燃。中冷器芯体会造成约百分之四的增压压力损失。"
     },
     "create_engines.ponder.supercharger.text_8": {
       "h": "26fe775cc586",
@@ -4885,6 +4969,10 @@
       "h": "fe4da92cd4ce",
       "t": "压缩空气会导致升温，且涡轮会阻碍排气，使气缸需要克服背压做功。在高增压下，火花塞点火式发动机中的汽油可能会在火花塞点火前提前自燃。"
     },
+    "create_engines.ponder.turbocharger.text_7": {
+      "h": "ee87b4d0664c",
+      "t": "其废气旁通阀会将废气绕过涡轮排出，从而将增压值限制在其数值面板设定的上限内。护目镜会显示其工作负荷占该上限的百分比，达到或超过百分之九十五时显示为金色，因此可以根据读数来设定上限。"
+    },
     "create_engines.ponder.turbocharger.text_8": {
       "h": "98da1dd39a34",
       "t": "对涡轮增压器施加红石信号会完全打开废气旁通阀并泄掉增压，效果类似于泄压阀。在进气管有增压时松开节气门也会起到同样效果。"
@@ -5005,6 +5093,10 @@
       "h": "7ecc864c7263",
       "t": "发动机部件"
     },
+    "create_engines.recipe.refining.bed.tooltip": {
+      "h": "75c8da71dd5d",
+      "t": "安装在塔身上的催化剂塔节。它不会被消耗，但在开启磨损机制时会磨损；充填锌锭可消除一级磨损"
+    },
     "create_engines.recipe.refining.catalyst": {
       "h": "c6fa87f54ca7",
       "t": "每%1$s mB原料消耗1个"
@@ -5012,6 +5104,22 @@
     "create_engines.recipe.refining.catalyst.tooltip": {
       "h": "ded040ae7529",
       "t": "催化剂：每消耗%1$s mB原料耗损1个"
+    },
+    "create_engines.recipe.refining.compression.tooltip": {
+      "h": "2b33119856b3",
+      "t": "将压缩冷凝器对着分馏塔放置，并使其传动杆以 8 RPM 或更高的转速旋转；它不会被消耗"
+    },
+    "create_engines.recipe.refining.needs": {
+      "h": "d10f58d3ff54",
+      "t": "需要：%1$s"
+    },
+    "create_engines.recipe.refining.needs.bed": {
+      "h": "7080c17e4331",
+      "t": "催化剂段"
+    },
+    "create_engines.recipe.refining.needs.compression": {
+      "h": "f493b641befc",
+      "t": "旋转的压缩冷凝器"
     },
     "create_engines.recipe.refining.ratio": {
       "h": "b5057c30fcd1",
@@ -5296,6 +5404,10 @@
     "create_engines.tooltip.headphones.no_filter": {
       "h": "be20b7a5064f",
       "t": "该音频设备无法过滤声音，因此仅限制世界声音的最大响度"
+    },
+    "create_engines.tooltip.headphones.worn": {
+      "h": "4cdf6d1f70cf",
+      "t": "可佩戴在头部，或放入 Curios 的饰品头部栏位"
     },
     "create_engines.tooltip.hi_flow_exhaust_manifold": {
       "h": "e72ed66386c4",
