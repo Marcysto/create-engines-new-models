@@ -34,7 +34,8 @@ final class OffroadWheel {
 		try {
 			Field extension = mount.getDeclaredField(EXTENSION);
 			extension.setAccessible(true);
-			return extension.getDouble(be) >= HANGING;
+			// Exactly: a wheel on the ground can sit at or above this reach too (it follows the ground up to a quarter block past it)
+			return Math.abs(extension.getDouble(be) - HANGING) < 1e-9;
 		} catch (ReflectiveOperationException | RuntimeException unreadable) {
 			return false;
 		}
