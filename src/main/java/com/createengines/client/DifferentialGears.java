@@ -59,7 +59,9 @@ final class DifferentialGears {
 		// The sides sum to twice the input, so the carrier turns at the input's speed and the pinion and the two crown
 		// gears are the same size: they mesh one to one.
 		float carrier = (left + right) / 2;
-		float planet = (left - right) / 2;
+		// Turning on their pins by the sides' difference, as in a real differential, and by the carrier's turn as well: with the
+		// sides at one speed a real planet only rides round, but the planets are the part to watch work, so they always turn
+		float planet = (left - right) / 2 + carrier;
 		Direction.Axis out = outputDir.getAxis();
 		// Side gears on the output shafts, either side of the middle, small enough to clear the pinion
 		cog(AllPartialModels.SHAFTLESS_COGWHEEL, -1.6f, 0, 0, SIDE / SMALL, out, left, null, 0);
