@@ -18,6 +18,7 @@ data:data/create_engines/loot_table/blocks/black_box.json	b8eacbf2315f3b5d94408a
 data:data/create_engines/loot_table/blocks/cam_lobe.json	a0eca0540c90bd7c82c9b97958727e49ba48c38d
 data:data/create_engines/loot_table/blocks/camshaft.json	0a79f51aa0546d69eff349a3032bdd735119d717
 data:data/create_engines/loot_table/blocks/cast_flywheel.json	ccce2b517b9fb7756614fdd89c501bb95d8b8e55
+data:data/create_engines/loot_table/blocks/catalyst_section.json	37632c84209a8b317fac0b73b4b6dcd7a5c6d049
 data:data/create_engines/loot_table/blocks/column_section.json	c739b559bfe6f3d98102dca1a31cd5ab9f35e9a3
 data:data/create_engines/loot_table/blocks/compression_brake.json	84f6bac8200239579c561e07ebc20d2a04cb306a
 data:data/create_engines/loot_table/blocks/compression_condenser.json	e91743ff91a4aeed3a638ba4fd622d8a1da06812
@@ -97,6 +98,7 @@ data:data/create_engines/recipe/cam_lobe.json	e72c7abebe2e0936ba530ad40b407d4132
 data:data/create_engines/recipe/camshaft.json	4940d592647424d85913bb57af49f7b22b29869d
 data:data/create_engines/recipe/cardboard_gasket.json	b4e48124b35db694684342fa3c1a49195bc020bf
 data:data/create_engines/recipe/cast_flywheel.json	f49f07bfa9672c97930bfeab844a183426144b10
+data:data/create_engines/recipe/catalyst_section.json	5f8236ba917a8cda7e596432fa5a097be195c2af
 data:data/create_engines/recipe/column_section.json	c3112054ef74f1d4a6bda7338ffa5404a69d9552
 data:data/create_engines/recipe/compacting/coal_from_soot.json	2e9d7c9c9151e13267d1ee08efce7c7ab4a7e53e
 data:data/create_engines/recipe/compacting/plant_oil.json	785e55877eab02fc0a7afec351d3e59a816ff8f5
@@ -174,6 +176,7 @@ data:data/create_engines/recipe/mixing/kerosene.json	bf3070e6fedcb0d35497de5cca0
 data:data/create_engines/recipe/mixing/methanol.json	65c47d1040d458deab53046c84d3cc1ac251aea1
 data:data/create_engines/recipe/mixing/nitre_solution.json	a8116eb76384ff99a46f4939814ad9f273ee7d0a
 data:data/create_engines/recipe/mixing/used_oil_coking.json	99828c0102226fcafe8b7600386e421d4b0b77a7
+data:data/create_engines/recipe/mixing/wood_liquor.json	c073784e8f3a84aad38fa5bda73b91c19da355a0
 data:data/create_engines/recipe/muffler.json	864a395480f07c166f4a706285ed9600367c2c09
 data:data/create_engines/recipe/nitrous_vaporiser.json	b5df80b8fae60c4de355f716b417790837132a56
 data:data/create_engines/recipe/oil_filter.json	62c44a4d17bea6ba52f6a9c9a42859641b9e487f
@@ -192,6 +195,7 @@ data:data/create_engines/recipe/refining/ethanol_superheated.json	a68d901592ac4e
 data:data/create_engines/recipe/refining/gasoline.json	511ec16d5d59c66c585d83576ef276dacf472daa
 data:data/create_engines/recipe/refining/kerosene.json	0c43d682c07d87ad0ba6e05254d1fd69bf61042f
 data:data/create_engines/recipe/refining/methanol.json	6673e7254d6abef53f247b6128f9860b15ca1691
+data:data/create_engines/recipe/refining/methanol_synthesis.json	212413619635024f75cf7b464b09e2fbfa6a8595
 data:data/create_engines/recipe/refining/nitrous_oxide.json	7e149e3d22d4d84045a02e4ba316c8d442ed5b30
 data:data/create_engines/recipe/rotor.json	bee80aa4d15f8ca51240133b1027badac7a49988
 data:data/create_engines/recipe/rotor_housing.json	732d9f6aa816024908b517c83ebd642a341ef764
@@ -639,6 +643,7 @@ nbt:WearGameTests:Thrown
 nbt:WearGameTests:Wear
 nbt:WearHandEdgeGameTests:Wear
 prop:BatteryBlock:charge
+prop:CatalystSectionBlock:wear
 prop:ColumnSectionBlock:active
 prop:ColumnSectionBlock:lean_down
 prop:ColumnSectionBlock:lean_up
@@ -663,6 +668,7 @@ prop:FramedBlueprintBlock:join_down
 prop:FramedBlueprintBlock:join_left
 prop:FramedBlueprintBlock:join_right
 prop:FramedBlueprintBlock:join_up
+prop:RotorHousingBlock:assist
 prop:RotorHousingBlock:coil
 prop:RotorHousingBlock:compression
 prop:RotorHousingBlock:fine_injector
@@ -726,6 +732,7 @@ reg:block:black_box
 reg:block:cam_lobe
 reg:block:camshaft
 reg:block:cast_flywheel
+reg:block:catalyst_section
 reg:block:column_section
 reg:block:compression_brake
 reg:block:compression_condenser
@@ -847,6 +854,7 @@ reg:fluid:nitrous_oxide
 reg:fluid:plant_oil
 reg:fluid:sugar_mash
 reg:fluid:used_oil
+reg:fluid:wood_liquor
 reg:item:apex_seals
 reg:item:bank_builder
 reg:item:blueprint

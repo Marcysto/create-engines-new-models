@@ -266,12 +266,8 @@ public final class ShowcaseRun {
 					CreateEngines.LOGGER.error("Showcase: the refinery pad failed to build", e);
 				}
 				ShowcaseRunFeatures.build(level, player);
-				if (TRAILER) {
-					ShowcaseRunSounds.build(level, player);
-					ShowcaseRunWear.build(level, player);
-					ShowcaseRunStopGo.build(level, player);
-					ShowcaseRunNitrous.build(level, player);
-				}
+				if (TRAILER)
+					ShowcaseRunStaging.trailerPads(level, player);
 				if (aero())
 					try {
 						rover(level, player, pad(AERO_BAY));
@@ -597,10 +593,7 @@ public final class ShowcaseRun {
 			server(server -> teleport(server, pose));
 		if (TRAILER && ticksInWorld % 10 == 0)
 			sweepSounds();
-		if (TRAILER && ticksInWorld % ShowcaseRunTurntable.TURN_TICKS == 0) {
-			int tick = ticksInWorld;
-			server(server -> ShowcaseRunTurntable.turn(server, tick));
-		}
+		ShowcaseRunTurntable.tick(ticksInWorld);
 		for (Step step : STEPS)
 			if (step.tick() == ticksInWorld)
 				step.action()

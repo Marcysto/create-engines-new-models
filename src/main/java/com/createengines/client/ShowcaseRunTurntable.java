@@ -85,6 +85,12 @@ final class ShowcaseRunTurntable {
 		}
 	}
 
+	/** Called every client tick of a trailer run: turns the displays every {@link #TURN_TICKS}. */
+	static void tick(int ticksInWorld) {
+		if (ShowcaseRun.TRAILER && ticksInWorld % TURN_TICKS == 0)
+			ShowcaseRun.server(server -> turn(server, ticksInWorld));
+	}
+
 	/**
 	 * Turns every display on to the angle for {@code tick}, smoothed over the {@link #TURN_TICKS} until the next call: the client
 	 * moves it there at an even pace, so a turn every {@code TURN_TICKS} reads as a steady spin.

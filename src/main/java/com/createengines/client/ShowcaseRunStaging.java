@@ -21,6 +21,7 @@ import com.createengines.engine.sim.TorqueSource;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.level.block.entity.BlockEntity;
 
 /**
@@ -161,5 +162,13 @@ final class ShowcaseRunStaging {
 	static void log(ServerLevel level, int bay, String what) {
 		if (level.getBlockEntity(pad(bay).offset(1, CY, CZ)) instanceof CrankshaftBlockEntity crank)
 			CreateEngines.LOGGER.info("Showcase bay {}, {}: {}", bay, what, crank.summary());
+	}
+
+	/** The pads only the trailer builds: the sound and wear bays, 2.6's governor and brakes, and the nitrous V8. */
+	static void trailerPads(ServerLevel level, ServerPlayer player) {
+		ShowcaseRunSounds.build(level, player);
+		ShowcaseRunWear.build(level, player);
+		ShowcaseRunStopGo.build(level, player);
+		ShowcaseRunNitrous.build(level, player);
 	}
 }
