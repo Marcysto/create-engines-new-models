@@ -183,4 +183,15 @@ class DifferentialSplitTest {
 		org.junit.jupiter.api.Assertions.assertTrue(split.left() < 0.5, "the hanging side creeps: " + split);
 		org.junit.jupiter.api.Assertions.assertTrue(split.right() > 1.5, "the gripping side drives: " + split);
 	}
+
+	@Test
+	void aHangingWheelThatReportsNoMoreThanAGroundedOneStillCounts() {
+		// Seen in game: both mounts reported the same stress, so a plain multiple left the sides level (16.00 and 16.00)
+		double rpm = 32;
+		double grounded = 16 * rpm;
+		double hanging = DifferentialSplit.airborneStress(1 * rpm, rpm);
+		org.junit.jupiter.api.Assertions.assertTrue(hanging > grounded * 4, "the hanging wheel outweighs the grounded one: " + hanging);
+		var split = DifferentialSplit.split(hanging / rpm, grounded / rpm, 0.25);
+		org.junit.jupiter.api.Assertions.assertTrue(split.left() < 0.5 && split.right() > 1.5, "hanging creeps, grounded drives: " + split);
+	}
 }

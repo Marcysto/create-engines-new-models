@@ -79,7 +79,7 @@ final class DifferentialLoads {
 				wheels[side]++;
 				if (OffroadWheel.airborne(be)) {
 					air[side]++;
-					stress *= DifferentialSplit.AIRBORNE_FACTOR;
+					stress = DifferentialSplit.airborneStress(stress, be.getTheoreticalSpeed());
 				}
 				stress += DifferentialSplit.brakeStress(
 					be.getLevel().getSignal(be.getBlockPos().above(), Direction.UP), be.getTheoreticalSpeed());

@@ -406,7 +406,7 @@ that changes how an existing engine behaves says so in its changelog. More on
   battery draw, goggles line and hints, and a can drawn on the housing's injector. Housings and engines without one run as before.
 - Changed, **a differential holds back an Offroad wheel that is in the air**: a wheel mount with nothing under its wheel asks
   nothing, but its shaft reported a grounded wheel's stress, so a spinning wheel in the air and one gripping the ground looked
-  alike and both sides stayed at 100%. An airborne mount now counts as sixteen times the load it asks: it creeps and the speed goes to the
+  alike and both sides stayed at 100%. An airborne mount now counts as sixteen times the load it asks, and never less than a fixed heavy load (256 per RPM), because an airborne mount can report no more than a grounded one: it creeps and the speed goes to the
   wheel that grips. Only wheel mounts of Create Aeronautics' Offroad are read, by name, so nothing changes without it.
 - New, **goggles say when the injector is what runs an engine lean**: where they used to suggest more metering, a cylinder
   or rotor housing whose MAF Sensor asked for more fuel than the injector passes (by 5% or more, as hard boost does) now

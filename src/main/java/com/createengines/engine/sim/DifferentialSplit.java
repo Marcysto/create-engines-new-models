@@ -128,6 +128,19 @@ public final class DifferentialSplit {
 	 */
 	public static final double AIRBORNE_FACTOR = 16;
 
+	/**
+	 * The least torque (stress per RPM) a hanging wheel counts as whatever its mount reports: a mount in the air can report
+	 * as little as a grounded one, so a multiple of that is no more than the grounded wheel's own figure (seen in game as both sides
+	 * at 16.00). Well above any one mount's torque, so the grounded side always reads lighter.
+	 */
+	public static final double AIRBORNE_TORQUE = 256;
+
+	/** The stress a hanging wheel counts as, given what its mount reports and the speed it turns at. */
+	public static double airborneStress(double reported, double rpm) {
+		double speed = Double.isFinite(rpm) ? Math.abs(rpm) : 0;
+		return Math.max(reported * AIRBORNE_FACTOR, AIRBORNE_TORQUE * speed);
+	}
+
 	/** The stress a brake at {@code signal} (0 to 15) adds on a mount turning at {@code rpm}. */
 	public static double brakeStress(int signal, double rpm) {
 		double speed = Double.isFinite(rpm) ? Math.abs(rpm) : 0;
