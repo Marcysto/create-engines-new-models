@@ -273,6 +273,9 @@ that changes how an existing engine behaves says so in its changelog. More on
 - New, **levers, buttons and pressure plates can be placed on a throttle**: every face of the throttle now holds one, so a
   lever on its side or a plate on top works as the pedal the throttle already reads. The throttle's outline and collision are
   unchanged, and nothing existing moves.
+- Change (existing builds sound different), **engines sound livelier**: each firing now drifts a little in strength over a few
+  tenths of a second, so a smooth multi-cylinder engine held at one speed breathes instead of holding one level, and the
+  thump under each firing gains its octave so small speakers play it. Slow engines, which already varied, are as they were.
 - Change (existing builds can be affected, approved by the author), **methanol takes about six times the logs**: a log now covers
   40 mB of water in a refining column (was 250) and makes 10 mB with 250 mB of water in a basin (was 60). The column still gives
   264 mB from 1000 mB of water, now with about 25 logs in place of 4. Before, a bucket of methanol cost less than half a bucket of

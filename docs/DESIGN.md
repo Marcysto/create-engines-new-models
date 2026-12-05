@@ -835,6 +835,20 @@ spec instead was rejected: config screens look for a `ModConfigSpec`. The table 
     a note; the in-game sound bench and soak have not been run on it. The author judged offline renders round by round;
     none of it has been heard in game.
   - Tests: `NoteSystemTest`; the earlier note tests as they were, none changed.
+- **Life in the note (2026-12-04).** The author found the engines a little bland: too alike, too smooth and steady, and
+  thin at the bottom. Two changes, both measured offline against the ten reference builds (`TuneRender`). *Wander*
+  (`NoteWander`): each lit firing's strength is multiplied by a slow drift (two filtered random walks, one over about 0.45 s
+  and one over 0.1 s, mixed 3 to 1) of 20% of its strength (35% at idle, more on a rough or crude engine), clamped to 30%
+  either way. It is a drift, not a scatter: neighbouring firings differ by about half the spread, so it is heard as the
+  engine breathing, not as the roughness the dense-engine work took out. It fades in from 6 to 20 firings a second (slow
+  engines already scatter their firings in strength and timing, and the continuity guard fell at 256 RPM with the full
+  drift), and out above 200, and a dense engine keeps half of what steadies its scatter. It has its own random stream, so
+  no other draw of the note moves, and it does not touch the brake, a valve. Measured as the level's standard deviation
+  over a tenth of a second at mid revs: V12 0.26 to 0.57 dB, inline six 0.61 to 0.86, crossplane V8 1.07 to 1.19, diesel
+  0.57 to 1.06; the slow engines were already livelier and are as they were. *Thump octave* (`NoteUndertone`): the
+  thump's sine, which sweeps down to 46 Hz, gets its octave at half strength beside it, so a speaker that cannot play the
+  bottom of it still plays the thump. Not done: making the kinds of engine more alike or unlike each other (the closest
+  pairs are two to three dB apart); waiting on the author's listening.
 - **Revs heard as pitch (2026-11-27).** The author asked for revving to sound like revving, without sounding like one
   recording sped up. Engines mostly turn at 256 RPM at the most, so a four fires about 9 times a second there and a V12
   26: a rhythm, not a note. The pitch heard was that of the pipes and resonances, which stood still. Between idle and

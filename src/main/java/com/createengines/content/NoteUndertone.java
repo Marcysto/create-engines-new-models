@@ -22,6 +22,8 @@ final class NoteUndertone {
 	private static final double THUMP_SECONDS = 0.036;
 	private static final float THUMP_FALL = (float) Math.exp(-1 / (THUMP_SECONDS * RATE));
 	private static final float THUMP_WEIGHT = 0.35f;
+	/** How much of the thump's octave is heard with it: the lowest of the sweep is under what most speakers play. */
+	private static final float THUMP_OCTAVE = 0.5f;
 	/** How far up its drop a held thump stays. */
 	private static final float HELD_AT = 0.3f;
 	/** The thump swells over a few thousandths of a second: its wave is wherever it happens to be when a firing lands. */
@@ -110,7 +112,9 @@ final class NoteUndertone {
 		if (thumpEnvelope < Denormals.FLOOR && thumpSwelled < Denormals.FLOOR)
 			thumpEnvelope = thumpSwelled = 0;
 		// Thumps that overlap pile up, so a fast engine's are thinned until it hums instead of roaring
-		float thump = NoteMath.sin(thumpPhase) * thumpSwelled * THUMP_WEIGHT * pileUp;
+		// With its octave over it, so a small speaker that cannot play a thump's 46 Hz still plays one
+		float thump = (NoteMath.sin(thumpPhase) + THUMP_OCTAVE * NoteMath.sin(2 * thumpPhase)) * thumpSwelled * THUMP_WEIGHT
+			* pileUp;
 
 		bedNoise = BED_POLE * bedNoise + (1 - BED_POLE) * noise;
 		bedLow = BED_POLE * bedLow + (1 - BED_POLE) * bedNoise;
