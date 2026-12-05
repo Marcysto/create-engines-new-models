@@ -17,16 +17,16 @@ final class NoteWander {
 	/** A white value, -1 to 1, has this standard deviation; the drifts are made unit strength with it. */
 	private static final float UNIT = (float) Math.sqrt(3);
 	/** The firings a second at which the drift is down to a fifth: much faster, it is too fine to hear as a drift. */
-	private static final float FADES_AT = 200;
+	private static final float FADES_AT = 450;
 	/**
 	 * Firings a second under which each firing is heard by itself, and already scatters in strength ({@link EngineNoteSynth}),
 	 * and from which the drift is whole; below, it keeps this share.
 	 */
-	private static final float ALONE_BELOW = 6;
-	private static final float TOGETHER_FROM = 20;
-	private static final float ALONE_KEEPS = 0.3f;
+	private static final float ALONE_BELOW = 8;
+	private static final float TOGETHER_FROM = 30;
+	private static final float ALONE_KEEPS = 0.1f;
 	/** The most a firing is turned up or down. */
-	private static final float MOST = 0.3f;
+	private static final float MOST = 0.4f;
 
 	private float slow;
 	private float quick;

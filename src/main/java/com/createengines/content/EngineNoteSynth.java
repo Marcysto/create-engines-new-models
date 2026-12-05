@@ -748,12 +748,12 @@ public final class EngineNoteSynth {
 	private static final float BREATHS_COVERED_AT = 80;
 
 	/** How far a firing's strength drifts from the last few: always, more at idle, on a rough engine and with crude parts. */
-	private static final float WANDER = 0.2f;
-	private static final float WANDER_IDLE = 0.15f;
+	private static final float WANDER = 0.32f;
+	private static final float WANDER_IDLE = 0.1f;
 	private static final float WANDER_ROUGH = 0.15f;
 	private static final float WANDER_CRUDE = 0.05f;
 	/** Dense engines lose this share of what steadies their scatter from the drift: it is smooth, not the roughness they lose. */
-	private static final float DENSE_STILLS = 0.5f;
+	private static final float DENSE_STILLS = 0.8f;
 
 	/** How far apart in time, in seconds, even a smooth engine's firings fall from where the cam puts them. */
 	private static final float SCATTER = 0.0007f;

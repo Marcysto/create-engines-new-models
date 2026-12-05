@@ -39,16 +39,16 @@ class NoteWanderTest {
 
 	@Test
 	void driftsAboutOneAndByAboutTheDepth() {
-		double[] values = run(11, 20, 0.2f, 20000);
+		double[] values = run(11, 40, 0.2f, 20000);
 		assertEquals(1.0, mean(values), 0.03);
 		// Two drifts at unit strength, mixed 3 to 1: about 0.77 of the depth, less where it is clamped
-		assertEquals(0.2 * 0.77, spread(values), 0.04);
+		assertEquals(0.2 * 0.77 * 0.97, spread(values), 0.04);
 	}
 
 	@Test
 	void neverStraysFarther() {
-		for (double v : run(3, 6, 5f, 20000)) {
-			assertTrue(v >= 0.7 - 1e-6 && v <= 1.3 + 1e-6, "strayed to " + v);
+		for (double v : run(3, 40, 5f, 20000)) {
+			assertTrue(v >= 0.6 - 1e-6 && v <= 1.4 + 1e-6, "strayed to " + v);
 		}
 	}
 
@@ -65,7 +65,12 @@ class NoteWanderTest {
 
 	@Test
 	void veryFastFiringsDriftLess() {
-		assertTrue(spread(run(4, 400, 0.2f, 20000)) < 0.4 * spread(run(4, 20, 0.2f, 20000)));
+		assertTrue(spread(run(4, 2000, 0.2f, 20000)) < 0.4 * spread(run(4, 40, 0.2f, 20000)));
+	}
+
+	@Test
+	void slowEnginesKeepLittleOfIt() {
+		assertTrue(spread(run(4, 4, 0.2f, 20000)) < 0.3 * spread(run(4, 40, 0.2f, 20000)));
 	}
 
 	@Test
