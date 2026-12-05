@@ -125,6 +125,16 @@ class MethanolFuelTest {
 	}
 
 	@Test
+	void theTwoNewFiguresCanBeSetAloneAndLeaveEveryOtherFigureAsItWas() {
+		FuelSpec corroding = FuelSpec.GASOLINE.withCorrosion(0.3);
+		assertEquals(0.3, corroding.corrosion(), 0);
+		assertEquals(FuelSpec.GASOLINE, corroding.withCorrosion(0));
+		FuelSpec cool = FuelSpec.GASOLINE.withExhaustFactor(0.5);
+		assertEquals(0.5, cool.exhaustFactor(), 0);
+		assertEquals(FuelSpec.GASOLINE, cool.withExhaustFactor(1));
+	}
+
+	@Test
 	void gasketsWearAFewPercentFasterOnMethanolAndAsUsualOnEverythingElse() {
 		assertEquals(1.15, Wear.gasketFuelFactor(FuelSpec.METHANOL), 1e-12);
 		assertEquals(1, Wear.gasketFuelFactor(FuelSpec.ETHANOL), 0);
