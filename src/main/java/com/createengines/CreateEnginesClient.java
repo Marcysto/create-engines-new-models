@@ -1,6 +1,5 @@
 package com.createengines;
 
-import java.util.List;
 
 import com.createengines.client.FuelTooltips;
 import com.createengines.client.particle.ExhaustFlameParticle;
@@ -10,10 +9,8 @@ import com.createengines.config.CEClientConfig;
 import com.createengines.content.EngineCasingBlock;
 import com.createengines.registry.CEBlocks;
 import com.createengines.ponder.CEPonderPlugin;
-import com.createengines.registry.CEFluids;
 import com.createengines.registry.CEParticles;
 import com.createengines.registry.CEPartialModels;
-import com.tterrag.registrate.util.entry.FluidEntry;
 
 import net.createmod.ponder.foundation.PonderIndex;
 import net.neoforged.api.distmarker.Dist;
@@ -167,9 +164,9 @@ public class CreateEnginesClient {
 	 * asks for it; without one every bucket's fluid is the grey of the water texture it is drawn from.
 	 */
 	private static void registerBucketColours(RegisterColorHandlersEvent.Item event) {
-		for (FluidEntry<?> fluid : List.of(CEFluids.PLANT_OIL, CEFluids.DIESEL, CEFluids.GASOLINE, CEFluids.ENGINE_OIL, CEFluids.SUGAR_MASH,
-			CEFluids.ETHANOL, CEFluids.GLYCERIN, CEFluids.USED_OIL, CEFluids.COOLANT, CEFluids.KEROSENE, CEFluids.METHANOL, CEFluids.NITROUS_OXIDE))
-			fluid.getBucket()
-				.ifPresent(bucket -> event.register(new DynamicFluidContainerModel.Colors(), bucket));
+		// Every bucket the mod registers, so a new fluid cannot be left out and drawn white
+		for (var entry : CreateEngines.REGISTRATE.getAll(net.minecraft.core.registries.Registries.ITEM))
+			if (entry.get() instanceof net.minecraft.world.item.BucketItem bucket)
+				event.register(new DynamicFluidContainerModel.Colors(), bucket);
 	}
 }
