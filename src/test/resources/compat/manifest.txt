@@ -156,6 +156,7 @@ data:data/create_engines/recipe/low_compression_rotor.json	8de2f9fca675ff51cc418
 data:data/create_engines/recipe/maf_sensor.json	8eae49b79a9f798037a0079678e818863569641a
 data:data/create_engines/recipe/maker_plate.json	78527074be9b6971f2d1f17d2dfcdbe167fcb6ff
 data:data/create_engines/recipe/mixing/biodiesel.json	c82cf8bed2a888b6c2502bb532606d1363ed2028
+data:data/create_engines/recipe/mixing/biodiesel_methanol.json	335b7be17175d8cf20a19f203aaa05722ec8e0c8
 data:data/create_engines/recipe/mixing/compost_cake.json	09809ad3957ec7edc0c31549a80401d9cfd3e4d3
 data:data/create_engines/recipe/mixing/coolant.json	66b2bd7199c573cbacbca5b957905eafd23a49be
 data:data/create_engines/recipe/mixing/diesel.json	ffa061c416ca73af16fac2a0ad903eba277266f6
@@ -676,6 +677,7 @@ reg:CEComponents:wear
 reg:CECreativeTabs:main
 reg:CEParticles:draught
 reg:CEParticles:exhaust_flame
+reg:CEParticles:fuel_flame
 reg:CEParticles:gas
 reg:CEParticles:glow
 reg:CEParticles:spark

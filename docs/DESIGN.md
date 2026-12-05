@@ -2300,7 +2300,7 @@ bigger injector. Asked for by the author ("rather than just 'methanol is the bet
   kit replaces is the whole cost. `Wear.gasketWear` itself and `WEAR.md` are untouched.
 - **A look of its own for each fuel's fire (`content/effects/FlameKind`).** Worked out from the fuel (clean and cooling: an alcohol, the more
   cooling the more methanol; sooty with no spark: diesel; a hard-to-light spark fuel: kerosene; the rest: gasoline), carried to the client as the
-  cylinder status's `Flame` key (only written when it is not the usual one) and used by `ExhaustFire.flames` and `backfire`: the colour ramp of
+  high byte of the cylinder status's `Result` int (gasoline 0, so old statuses read as the usual flame and a packet costs no more) and used by `ExhaustFire.flames` and `backfire`: the colour ramp of
   the tongues (the new `fuel_flame` particle, drawn like `exhaust_flame`), the glows, how far a tongue reaches, how many sparks and how
   dirty the puff after a backfire is. Gasoline is the old numbers exactly, so an unknown fuel and every old status look as they did. The
   turbo's own flames and the starter's sparks still use the usual look.

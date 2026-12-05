@@ -65,6 +65,19 @@ public final class CEParticles {
 	/** A tongue of flame thrown from an exhaust, gone in a few ticks. */
 	public static final DeferredHolder<ParticleType<?>, SimpleParticleType> EXHAUST_FLAME =
 		PARTICLES.register("exhaust_flame", () -> new SimpleParticleType(false));
+	/** A tongue of flame in the colours of the fuel that is burning (alcohol blue, diesel red, kerosene white), drawn like the usual one. */
+	public static final DeferredHolder<ParticleType<?>, ParticleType<com.createengines.content.effects.FlameParticleOptions>> FUEL_FLAME =
+		PARTICLES.register("fuel_flame", () -> new ParticleType<>(false) {
+			@Override
+			public MapCodec<com.createengines.content.effects.FlameParticleOptions> codec() {
+				return com.createengines.content.effects.FlameParticleOptions.CODEC;
+			}
+
+			@Override
+			public StreamCodec<? super RegistryFriendlyByteBuf, com.createengines.content.effects.FlameParticleOptions> streamCodec() {
+				return com.createengines.content.effects.FlameParticleOptions.STREAM_CODEC;
+			}
+		});
 	/** A spark of hot metal that falls and cools. */
 	public static final DeferredHolder<ParticleType<?>, SimpleParticleType> SPARK =
 		PARTICLES.register("spark", () -> new SimpleParticleType(false));

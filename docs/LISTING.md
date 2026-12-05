@@ -299,7 +299,6 @@ that changes how an existing engine behaves says so in its changelog. More on
   ethanol (a log is cheap with a tree farm) and methanol matched or beat it on power as well, so there was no reason to burn
   ethanol. A bucket now costs a little over what ethanol's does, and ethanol is still the one that burns less to the second.
   Engines, their ratings and methanol's figures do not change, and methanol already in tanks or buckets is as it was.
-  Engines, their ratings and methanol's figures do not change, and methanol already in tanks or buckets is as it was.
 - New, **JEI and EMI show what a refining route needs besides fluids**: a route that compresses a gas or needs a catalyst bed shows the Compression
   Condenser and the Catalyst Section as catalyst slots (not used up) and a "Needs" line. Seen in neither viewer running.
 - New, **methanol by synthesis, a longer and cheaper-in-logs way to make it**: six logs (and no water) in a superheated basin are

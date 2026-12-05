@@ -17,6 +17,7 @@ import com.createengines.content.rotor.RotorHousingBlockEntity;
 import com.createengines.content.sump.SumpBlockEntity;
 import com.createengines.content.supercharger.SuperchargerBlockEntity;
 import com.createengines.content.turbo.TurbochargerBlockEntity;
+import com.createengines.content.effects.FlameKind;
 import com.createengines.engine.sim.Camshaft;
 import com.createengines.engine.sim.CycleResult;
 import com.createengines.engine.sim.CycleStats;
@@ -302,7 +303,7 @@ final class EngineReadouts {
 				last == null || last.equivalence <= 0 ? Float.NaN : (float) last.equivalence, cylinder.sparkPlug(),
 				model == null ? 0 : (float) model.fouling(), model == null ? 0 : (float) model.lobeShift(),
 				engine.exhaust.openings(cylinder.intake()), last == null ? 0 : (float) last.preignition, engine.inputs.fuelCut(cylinder),
-				engine.exhaust.muffled(cylinder.exhaust()), InjectorHint.of(model)));
+				engine.exhaust.muffled(cylinder.exhaust()), InjectorHint.of(model), FlameKind.of(fuel)));
 		}
 
 		for (BlockPos pos : engine.layout.batteries())
@@ -387,7 +388,8 @@ final class EngineReadouts {
 			fuel == null ? Float.NaN : (float) fuel.autoignitionTemp(), null, outlets, last != null && last.lean(),
 			last == null || last.equivalence <= 0 ? Float.NaN : (float) last.equivalence, cylinder.sparkPlug(),
 			model == null ? 0 : (float) model.fouling(), 0, engine.exhaust.openings(cylinder.intake()),
-			last == null ? 0 : (float) last.preignition, false, engine.exhaust.muffled(cylinder.exhaust()), InjectorHint.of(model));
+			last == null ? 0 : (float) last.preignition, false, engine.exhaust.muffled(cylinder.exhaust()), InjectorHint.of(model),
+			FlameKind.of(fuel));
 	}
 
 	void syncSuperchargers(Level level) {

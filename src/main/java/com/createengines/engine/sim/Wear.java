@@ -389,6 +389,14 @@ public final class Wear {
 	}
 
 	/**
+	 * How much faster a fuel wears a head gasket than the usual: 1 for every fuel but methanol, which is corrosive and takes up
+	 * water. Wear mode only, since nothing wears without it; a fuel that is not known wears as usual.
+	 */
+	public static double gasketFuelFactor(@org.jetbrains.annotations.Nullable FuelSpec fuel) {
+		return fuel == null ? 1 : 1 + Math.max(0, fuel.corrosion());
+	}
+
+	/**
 	 * How far a cylinder has run dry, after {@code dt} more seconds at this oil film and speed, counted in seconds at the reference speed on a
 	 * standard piston. Running below {@link #SEIZE_FILM} adds to it, faster the faster the crank turns (between {@link #SEIZE_SLOWEST} and
 	 * {@link #SEIZE_FASTEST} times), and {@link #PRECISION_LIFE} times as slowly on a forged precision piston; oil takes it off

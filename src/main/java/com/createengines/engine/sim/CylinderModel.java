@@ -409,7 +409,9 @@ public final class CylinderModel implements Breather {
 	/** Heat this cylinder put into its exhaust during the last whole tick. */
 	@Override
 	public double exhaustHeatLastTick() {
-		return ports.exhaustHeatLastTick() * exhaustEnergy;
+		// The fuel being burned, not the supply's: asking a supply what it has is not free of side effects for every supply
+		FuelSpec fuel = combustion.burningFuel();
+		return ports.exhaustHeatLastTick() * exhaustEnergy * (fuel == null ? 1 : fuel.exhaustFactor());
 	}
 
 	// --- TorqueSource: what the crank asks of a cylinder ---

@@ -145,15 +145,16 @@ public final class EngineEffects {
 						SoundSource.BLOCKS, 0.3f * volume, pitch, false);
 			}
 			Opening from = outlet;
-			withBang(cue, () -> ExhaustFire.flames(level, from.at, from.normal, 3, 0.2));
+			withBang(cue, () -> ExhaustFire.flames(level, from.at, from.normal, 3, 0.2, status.flame()));
 		}
 
 		float roll = random.nextFloat();
 		if (roll < look.pop())
 			afterfire(level, primary, outlet.at, outlet.normal,
-				ExhaustLook.BACKFIRE_LOUDNESS * Muffling.volume(engine == null ? 0 : engine.muffling()), 1);
+				ExhaustLook.BACKFIRE_LOUDNESS * Muffling.volume(engine == null ? 0 : engine.muffling()), 1, () -> {
+				}, status.flame());
 		else if (roll < look.pop() + look.flame())
-			ExhaustFire.flames(level, outlet.at, outlet.normal, look.flame() > 0.4f ? 4 : 2, 0.13 + 0.1 * look.flame());
+			ExhaustFire.flames(level, outlet.at, outlet.normal, look.flame() > 0.4f ? 4 : 2, 0.13 + 0.1 * look.flame(), status.flame());
 	}
 
 	/** A slow single's firing, as a ring of puffs that travels out of the pipe and widens as it goes. */
@@ -192,6 +193,12 @@ public final class EngineEffects {
 	/** As above, with {@code alsoShown} run along with the flash, for fire the same bang shows somewhere else. */
 	public static void afterfire(Level level, @Nullable BlockPos primary, Vec3 at, Vec3 normal, float loudness,
 		float pitch, Runnable alsoShown) {
+		afterfire(level, primary, at, normal, loudness, pitch, alsoShown, FlameKind.GASOLINE);
+	}
+
+	/** As above, with the fire in the colours of the fuel that is burning. */
+	public static void afterfire(Level level, @Nullable BlockPos primary, Vec3 at, Vec3 normal, float loudness,
+		float pitch, Runnable alsoShown, FlameKind kind) {
 		RandomSource random = level.random;
 		float volume = CEClientConfig.bangVolume();
 		NoteCue cue = null;
@@ -205,7 +212,7 @@ public final class EngineEffects {
 		if (!CEClientConfig.particles())
 			return;
 		withBang(cue, () -> {
-			ExhaustFire.backfire(level, at, normal);
+			ExhaustFire.backfire(level, at, normal, kind);
 			alsoShown.run();
 		});
 	}

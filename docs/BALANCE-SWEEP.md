@@ -87,7 +87,7 @@ Electricity is not priced: the injector assist and ignition coil show the charge
 | Naphtha | 48829 | 2.98 | 128 | 4.31 | 11330 | — |
 | Gasoline | 52413 | 3.20 | 128 | 4.17 | 12566 | 823345 |
 | Ethanol | 50428 | 3.08 | 128 | 6.70 | 7521 | 142067 |
-| Methanol | 52613 | 3.21 | 128 | 9.13 | 5763 | 80077 |
+| Methanol | 52093 | 3.18 | 128 | 9.07 | 5740 | 79762 |
 
 ## Crude / 1 turbo / compression
 
@@ -113,7 +113,7 @@ Electricity is not priced: the injector assist and ignition coil show the charge
 | Naphtha | 46262 | 2.82 | 112 | 4.00 | 0.32 | 11553 | — |
 | Gasoline | 49575 | 3.03 | 112 | 3.88 | 0.31 | 12788 | 814644 |
 | Ethanol | 47623 | 2.91 | 112 | 6.23 | 0.50 | 7643 | 143190 |
-| Methanol | 47313 | 2.89 | 128 | 9.14 | 0.73 | 5177 | 71495 |
+| Methanol | 46847 | 2.86 | 128 | 9.09 | 0.73 | 5155 | 71192 |
 
 ## Crude / 2 turbos / spark
 
@@ -126,7 +126,7 @@ Electricity is not priced: the injector assist and ignition coil show the charge
 | Naphtha | 51194 | 3.12 | 128 | 4.44 | 11533 | — |
 | Gasoline | 54822 | 3.35 | 128 | 4.29 | 12764 | 836364 |
 | Ethanol | 52781 | 3.22 | 112 | 6.41 | 8229 | 155441 |
-| Methanol | 54960 | 3.35 | 128 | 9.37 | 5864 | 81482 |
+| Methanol | 54664 | 3.34 | 128 | 9.34 | 5851 | 81295 |
 
 ## Crude / 2 turbos / compression
 
@@ -152,7 +152,7 @@ Electricity is not priced: the injector assist and ignition coil show the charge
 | Naphtha | 48600 | 2.97 | 112 | 4.13 | 0.33 | 11777 | — |
 | Gasoline | 51939 | 3.17 | 112 | 3.99 | 0.32 | 13011 | 828819 |
 | Ethanol | 49933 | 3.05 | 112 | 6.42 | 0.51 | 7782 | 145786 |
-| Methanol | 49495 | 3.02 | 128 | 9.38 | 0.75 | 5275 | 72848 |
+| Methanol | 49188 | 3.00 | 128 | 9.35 | 0.75 | 5262 | 72680 |
 
 ## Crude / Supercharger / spark
 
@@ -204,7 +204,7 @@ Electricity is not priced: the injector assist and ignition coil show the charge
 | Naphtha | 53974 | 3.29 | 128 | 4.65 | 11596 | — |
 | Gasoline | 57845 | 3.53 | 128 | 4.51 | 12840 | 841325 |
 | Ethanol | 56216 | 3.43 | 128 | 7.29 | 7707 | 145570 |
-| Methanol | 58246 | 3.56 | 144 | 10.57 | 5510 | 76567 |
+| Methanol | 57650 | 3.52 | 144 | 10.50 | 5489 | 76271 |
 
 ## Crude / Turbo + intercooler / compression
 
@@ -230,7 +230,7 @@ Electricity is not priced: the injector assist and ignition coil show the charge
 | Naphtha | 51014 | 3.11 | 112 | 4.33 | 0.35 | 11788 | — |
 | Gasoline | 54597 | 3.33 | 112 | 4.19 | 0.34 | 13030 | 830027 |
 | Ethanol | 50858 | 3.10 | 128 | 7.30 | 0.58 | 6963 | 130456 |
-| Methanol | 50664 | 3.09 | 144 | 10.58 | 0.85 | 4790 | 66155 |
+| Methanol | 50147 | 3.06 | 144 | 10.51 | 0.84 | 4770 | 65875 |
 
 ## Precision / Naturally aspirated / spark
 
@@ -282,7 +282,7 @@ Electricity is not priced: the injector assist and ignition coil show the charge
 | Naphtha | 82691 | 5.05 | 192 | 6.53 | 12656 | — |
 | Gasoline | 88305 | 5.39 | 192 | 6.32 | 13969 | 915282 |
 | Ethanol | 85119 | 5.20 | 192 | 10.16 | 8376 | 158211 |
-| Methanol | 88490 | 5.40 | 192 | 13.83 | 6397 | 88882 |
+| Methanol | 87847 | 5.36 | 192 | 13.77 | 6380 | 88651 |
 
 ## Precision / 1 turbo / compression
 
@@ -308,7 +308,7 @@ Electricity is not priced: the injector assist and ignition coil show the charge
 | Naphtha | 78772 | 4.81 | 176 | 6.23 | 0.50 | 12645 | — |
 | Gasoline | 84050 | 5.13 | 176 | 6.03 | 0.48 | 13944 | 888274 |
 | Ethanol | 80774 | 4.93 | 176 | 9.69 | 0.78 | 8336 | 156169 |
-| Methanol | 83732 | 5.11 | 176 | 13.19 | 1.06 | 6347 | 87663 |
+| Methanol | 83170 | 5.08 | 176 | 13.13 | 1.05 | 6332 | 87452 |
 
 ## Precision / 2 turbos / spark
 
@@ -321,7 +321,7 @@ Electricity is not priced: the injector assist and ignition coil show the charge
 | Naphtha | 86178 | 5.26 | 192 | 6.67 | 12917 | — |
 | Gasoline | 90755 | 5.54 | 192 | 6.47 | 14024 | 918891 |
 | Ethanol | 87912 | 5.37 | 176 | 9.90 | 8882 | 167775 |
-| Methanol | 91259 | 5.57 | 192 | 14.16 | 6447 | 89574 |
+| Methanol | 91018 | 5.56 | 192 | 14.09 | 6458 | 89732 |
 
 ## Precision / 2 turbos / compression
 
@@ -347,7 +347,7 @@ Electricity is not priced: the injector assist and ignition coil show the charge
 | Naphtha | 81278 | 4.96 | 176 | 6.37 | 0.51 | 12767 | — |
 | Gasoline | 86457 | 5.28 | 176 | 6.14 | 0.49 | 14086 | 897293 |
 | Ethanol | 83368 | 5.09 | 176 | 9.90 | 0.79 | 8425 | 157835 |
-| Methanol | 86291 | 5.27 | 176 | 13.49 | 1.08 | 6398 | 88365 |
+| Methanol | 86108 | 5.26 | 176 | 13.38 | 1.07 | 6436 | 88882 |
 
 ## Precision / Supercharger / spark
 
@@ -399,7 +399,7 @@ Electricity is not priced: the injector assist and ignition coil show the charge
 | Naphtha | 90937 | 5.55 | 192 | 7.06 | 12876 | — |
 | Gasoline | 97020 | 5.92 | 192 | 6.83 | 14197 | 930225 |
 | Ethanol | 94384 | 5.76 | 192 | 11.07 | 8529 | 161097 |
-| Methanol | 99199 | 6.05 | 192 | 15.21 | 6521 | 90606 |
+| Methanol | 98451 | 6.01 | 192 | 15.14 | 6505 | 90381 |
 
 ## Precision / Turbo + intercooler / compression
 
@@ -425,7 +425,7 @@ Electricity is not priced: the injector assist and ignition coil show the charge
 | Naphtha | 86503 | 5.28 | 176 | 6.74 | 0.54 | 12838 | — |
 | Gasoline | 92215 | 5.63 | 176 | 6.52 | 0.52 | 14143 | 900947 |
 | Ethanol | 89438 | 5.46 | 176 | 10.56 | 0.84 | 8470 | 158683 |
-| Methanol | 93728 | 5.72 | 176 | 14.52 | 1.16 | 6456 | 89168 |
+| Methanol | 93090 | 5.68 | 176 | 14.45 | 1.16 | 6442 | 88975 |
 
 ## Who leads each group
 
@@ -438,22 +438,22 @@ the author. Biodiesel and naphtha have no cost, so they cannot lead on it.
 | Crude / Naturally aspirated / spark | Gasoline | Gasoline | Plant oil |
 | Crude / Naturally aspirated / compression | Diesel | Diesel | Plant oil |
 | Crude / Naturally aspirated / pilot shot | Gasoline | Gasoline | Plant oil |
-| Crude / 1 turbo / spark | Methanol | Gasoline | Kerosene |
+| Crude / 1 turbo / spark | Gasoline | Gasoline | Kerosene |
 | Crude / 1 turbo / compression | Diesel | Diesel | Plant oil |
 | Crude / 1 turbo / pilot shot | Gasoline | Gasoline | Plant oil |
-| Crude / 2 turbos / spark | Methanol | Gasoline | Plant oil |
+| Crude / 2 turbos / spark | Gasoline | Gasoline | Plant oil |
 | Crude / 2 turbos / compression | Diesel | Diesel | Plant oil |
 | Crude / 2 turbos / pilot shot | Gasoline | Gasoline | Plant oil |
 | Crude / Supercharger / spark | Gasoline | Gasoline | Plant oil |
 | Crude / Supercharger / compression | Diesel | Diesel | Plant oil |
 | Crude / Supercharger / pilot shot | Gasoline | Gasoline | Plant oil |
-| Crude / Turbo + intercooler / spark | Methanol | Gasoline | Kerosene |
+| Crude / Turbo + intercooler / spark | Gasoline | Gasoline | Kerosene |
 | Crude / Turbo + intercooler / compression | Diesel | Diesel | Plant oil |
 | Crude / Turbo + intercooler / pilot shot | Gasoline | Gasoline | Plant oil |
 | Precision / Naturally aspirated / spark | Gasoline | Gasoline | Plant oil |
 | Precision / Naturally aspirated / compression | Diesel | Diesel | Plant oil |
 | Precision / Naturally aspirated / pilot shot | Gasoline | Gasoline | Plant oil |
-| Precision / 1 turbo / spark | Methanol | Gasoline | Plant oil |
+| Precision / 1 turbo / spark | Gasoline | Gasoline | Plant oil |
 | Precision / 1 turbo / compression | Diesel | Diesel | Plant oil |
 | Precision / 1 turbo / pilot shot | Gasoline | Gasoline | Plant oil |
 | Precision / 2 turbos / spark | Methanol | Gasoline | Plant oil |
@@ -521,7 +521,7 @@ applies, but at the turbochargers' default boost it seldom binds; the assist's m
 | Naphtha | 82691 | +4.0% | +2.2% | +5.8% | +5.9% | 1527 |
 | Gasoline | 88305 | +3.9% | +2.2% | +5.7% | +5.7% | 1527 |
 | Ethanol | 85119 | +4.7% | +2.5% | +6.7% | +6.8% | 1528 |
-| Methanol | 88490 | +5.2% | +2.7% | +7.4% | +7.4% | 1530 |
+| Methanol | 87847 | +5.3% | +2.7% | +7.4% | +7.4% | 1530 |
 
 ### Precision / 1 turbo / compression
 
@@ -542,7 +542,7 @@ applies, but at the turbochargers' default boost it seldom binds; the assist's m
 | Naphtha | 78772 | +5.5% | +0.0% | +5.5% | +5.6% | 700 |
 | Gasoline | 84050 | +5.4% | +0.0% | +5.4% | +5.4% | 700 |
 | Ethanol | 80774 | +6.3% | +0.0% | +6.3% | +6.3% | 701 |
-| Methanol | 83732 | +6.8% | +0.0% | +6.8% | +6.8% | 702 |
+| Methanol | 83170 | +6.8% | +0.0% | +6.8% | +6.9% | 702 |
 
 ### Precision / 2 turbos / spark
 
@@ -555,7 +555,7 @@ applies, but at the turbochargers' default boost it seldom binds; the assist's m
 | Naphtha | 86178 | +3.8% | +1.3% | +5.9% | +5.6% | 1528 |
 | Gasoline | 90755 | +4.8% | +2.3% | +6.5% | +2.7% | 1652 |
 | Ethanol | 87912 | +4.6% | +2.3% | +6.6% | -2.0% | 1651 |
-| Methanol | 91259 | +5.3% | +2.9% | +7.3% | +7.3% | 1533 |
+| Methanol | 91018 | +4.8% | +2.3% | +7.1% | +7.3% | 1528 |
 
 ### Precision / 2 turbos / compression
 
@@ -576,7 +576,7 @@ applies, but at the turbochargers' default boost it seldom binds; the assist's m
 | Naphtha | 81278 | +5.9% | +0.0% | +5.9% | +5.9% | 699 |
 | Gasoline | 86457 | +6.0% | +0.0% | +6.0% | +5.8% | 699 |
 | Ethanol | 83368 | +6.2% | +0.0% | +6.2% | +6.3% | 699 |
-| Methanol | 86291 | +6.7% | +0.0% | +6.7% | +7.1% | 700 |
+| Methanol | 86108 | +7.0% | +0.0% | +7.0% | +6.8% | 700 |
 
 ### Precision / Supercharger / spark
 
@@ -623,7 +623,7 @@ applies, but at the turbochargers' default boost it seldom binds; the assist's m
 | Naphtha | 90937 | +3.9% | +2.2% | +5.7% | +5.8% | 1528 |
 | Gasoline | 97020 | +3.9% | +2.1% | +5.7% | +2.3% | 1649 |
 | Ethanol | 94384 | +4.4% | +2.4% | +6.6% | +6.7% | 1530 |
-| Methanol | 99199 | +4.9% | +2.6% | +7.2% | +7.3% | 1531 |
+| Methanol | 98451 | +4.9% | +2.6% | +7.3% | +7.3% | 1532 |
 
 ### Precision / Turbo + intercooler / compression
 
@@ -644,7 +644,7 @@ applies, but at the turbochargers' default boost it seldom binds; the assist's m
 | Naphtha | 86503 | +5.4% | +0.0% | +5.4% | +5.5% | 701 |
 | Gasoline | 92215 | +5.3% | +0.0% | +5.3% | +5.4% | 701 |
 | Ethanol | 89438 | +6.2% | +0.0% | +6.2% | +6.2% | 702 |
-| Methanol | 93728 | +6.7% | +0.0% | +6.7% | +6.7% | 703 |
+| Methanol | 93090 | +6.7% | +0.0% | +6.7% | +6.7% | 703 |
 
 ## Heavy boost and the injector limit
 
@@ -664,7 +664,7 @@ refused, in the last third of the run; the assist raises the limit 1.5 times. Ch
 | Naphtha | 90937 | 0% | 94526 | 0% | +3.9% | 766 |
 | Gasoline | 97020 | 0% | 100807 | 0% | +3.9% | 826 |
 | Ethanol | 94384 | 0% | 98559 | 0% | +4.4% | 766 |
-| Methanol | 99199 | 0% | 104015 | 0% | +4.9% | 703 |
+| Methanol | 98451 | 0% | 103302 | 0% | +4.9% | 703 |
 
 ### Precision / 1 turbo + intercooler at 1.0 bar
 
@@ -677,7 +677,7 @@ refused, in the last third of the run; the assist raises the limit 1.5 times. Ch
 | Naphtha | 113853 | 0% | 118477 | 0% | +4.1% | 830 |
 | Gasoline | 121267 | 0% | 126278 | 0% | +4.1% | 830 |
 | Ethanol | 117656 | 0% | 122954 | 0% | +4.5% | 830 |
-| Methanol | 122989 | 0% | 128893 | 0% | +4.8% | 831 |
+| Methanol | 121678 | 0% | 127207 | 0% | +4.5% | 770 |
 
 ### Precision / 1 turbo + intercooler at 1.5 bar
 
@@ -690,7 +690,7 @@ refused, in the last third of the run; the assist raises the limit 1.5 times. Ch
 | Naphtha | 139371 | 0% | 145812 | 0% | +4.6% | 836 |
 | Gasoline | 149083 | 0% | 155399 | 0% | +4.2% | 834 |
 | Ethanol | 141041 | 1% | 150778 | 0% | +6.9% | 836 |
-| Methanol | 138637 | 3% | 157381 | 0% | +13.5% | 837 |
+| Methanol | 136167 | 0% | 153273 | 0% | +12.6% | 837 |
 
 ### Precision / 2 turbos + intercooler at 1.5 bar
 
@@ -703,7 +703,7 @@ refused, in the last third of the run; the assist raises the limit 1.5 times. Ch
 | Naphtha | 151493 | 13% | 173175 | 0% | +14.3% | 1018 |
 | Gasoline | 160956 | 18% | 184231 | 0% | +14.5% | 851 |
 | Ethanol | 143478 | 19% | 175143 | 0% | +22.1% | 956 |
-| Methanol | 130870 | 21% | 179351 | 2% | +37.0% | 760 |
+| Methanol | 135272 | 20% | 180269 | 0% | +33.3% | 838 |
 
 ## Steps between neighbours
 

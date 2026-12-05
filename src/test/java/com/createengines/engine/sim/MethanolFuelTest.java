@@ -101,4 +101,33 @@ class MethanolFuelTest {
 		assertEquals(WindowTint.KEROSENE.ordinal() + 1, WindowTint.METHANOL.ordinal(), "added after the older tints");
 		assertEquals(10, WindowTint.KEROSENE.ordinal());
 	}
+
+	@Test
+	void methanolBurnsCoolerThanEthanolAndEveryOtherFuelBurnsAsUsual() {
+		assertEquals(0.85, FuelSpec.METHANOL.exhaustFactor(), 0);
+		assertEquals(0.15, FuelSpec.METHANOL.corrosion(), 0);
+		for (FuelSpec other : new FuelSpec[] {FuelSpec.PLANT_OIL, FuelSpec.DIESEL, FuelSpec.BIODIESEL, FuelSpec.GASOLINE, FuelSpec.KEROSENE,
+			FuelSpec.ETHANOL, FuelSpec.NAPHTHA}) {
+			assertEquals(1, other.exhaustFactor(), 0, "no other fuel's exhaust moved");
+			assertEquals(0, other.corrosion(), 0, "no other fuel is corrosive");
+		}
+		assertEquals(1, new FuelSpec(30, 1.7, 1.6).exhaustFactor(), 0, "a pack's fuel carries the usual heat out");
+	}
+
+	@Test
+	void aCoolerExhaustKeepsMethanolsEdgeOverEthanolOnOneTurbo() {
+		// Measured 2026-12-04 on the same rig with the exhaust factor at 1 and 0.85: peak power on one turbo 108.7k and 108.1k,
+		// ethanol 104.3k. The cooler exhaust costs under 1 percent and the +2 to +8 percent band over ethanol still holds
+		double cool = peakPower(FuelSpec.METHANOL, true, true);
+		double usual = peakPower(FuelSpec.METHANOL.withExhaustFactor(1), true, true);
+		assertTrue(cool < usual, "a cooler exhaust spools the turbo a little less");
+		assertTrue(cool > usual * 0.98, "but only a little: " + cool + " against " + usual);
+	}
+
+	@Test
+	void gasketsWearAFewPercentFasterOnMethanolAndAsUsualOnEverythingElse() {
+		assertEquals(1.15, Wear.gasketFuelFactor(FuelSpec.METHANOL), 1e-12);
+		assertEquals(1, Wear.gasketFuelFactor(FuelSpec.ETHANOL), 0);
+		assertEquals(1, Wear.gasketFuelFactor(null), 0);
+	}
 }

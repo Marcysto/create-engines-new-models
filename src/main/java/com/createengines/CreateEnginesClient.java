@@ -156,6 +156,7 @@ public class CreateEnginesClient {
 	private static void registerParticles(RegisterParticleProvidersEvent event) {
 		event.registerSpriteSet(CEParticles.GAS.get(), GasParticle.Provider::new);
 		event.registerSpriteSet(CEParticles.EXHAUST_FLAME.get(), ExhaustFlameParticle.Provider::new);
+		event.registerSpriteSet(CEParticles.FUEL_FLAME.get(), ExhaustFlameParticle.KindProvider::new);
 		event.registerSpriteSet(CEParticles.SPARK.get(), SparkParticle.Provider::new);
 		event.registerSpriteSet(CEParticles.GLOW.get(), com.createengines.client.particle.GlowParticle.Provider::new);
 		event.registerSpriteSet(CEParticles.DRAUGHT.get(), com.createengines.client.particle.DraughtParticle.Provider::new);

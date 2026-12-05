@@ -83,7 +83,7 @@ public final class FlameMotion {
 		return out;
 	}
 
-	private static float[] ramp(float[][] stops, float life) {
+	static float[] ramp(float[][] stops, float life) {
 		float at = Math.max(0, Math.min(1, life)) * (stops.length - 1);
 		int from = Math.min(stops.length - 2, (int) at);
 		float share = at - from;
