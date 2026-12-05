@@ -15,7 +15,7 @@
     },
     "advancement.create_engines.builder.camshaft.desc": {
       "h": "3078e3e939ac",
-      "t": "Subapları krank hızının yarısına ayarlanmış bir Kam Şaftı ile açılan bir motoru çalıştırın."
+      "t": "Supapları bir Kam Şaftı tarafından krank hızının yarısında çalışan dişlilerle açılan bir motor çalıştır."
     },
     "advancement.create_engines.builder.coupled_cranks": {
       "h": "3b8bf648c47a",
@@ -27,7 +27,7 @@
     },
     "advancement.create_engines.builder.eight_cylinders": {
       "h": "95e825c115c9",
-      "t": "Sekiz Yeteneği"
+      "t": "Sekiz Yeter"
     },
     "advancement.create_engines.builder.eight_cylinders.desc": {
       "h": "80977627a719",
@@ -43,7 +43,7 @@
     },
     "advancement.create_engines.builder.flat_engine": {
       "h": "27bee26a273d",
-      "t": "Boksör İsyanı"
+      "t": "Boxer İsyanı"
     },
     "advancement.create_engines.builder.flat_engine.desc": {
       "h": "19beb4bf8749",
@@ -75,11 +75,11 @@
     },
     "advancement.create_engines.builder.rotary_engine": {
       "h": "5813eccbed38",
-      "t": "Subap mı? Ne Subapı?"
+      "t": "Supap mı? Ne Supapı?"
     },
     "advancement.create_engines.builder.rotary_engine.desc": {
       "h": "58e1f29e7608",
-      "t": "Eksantriği üzerinde şaft hızının üçte birinde dönen ve ne subapları ne de kam şaftı olan bir Motor Rotoru ile motor çalıştırın. Bir bujiye ihtiyacı vardır."
+      "t": "Şaft hızının üçte birinde eksantriği üzerinde dönen ve ne supapları ne de kam şaftı olan bir Motor Rotoru ile çalışan motor çalıştır. Bir bujiye ihtiyacı vardır."
     },
     "advancement.create_engines.builder.sixteen_cylinders": {
       "h": "533f441434ee",
@@ -159,7 +159,7 @@
     },
     "advancement.create_engines.driveline.transmission.desc": {
       "h": "7635834a8a9a",
-      "t": "Güç aktaran bir Şanzımanda vites değiştirin."
+      "t": "Tahrik taşırken bir Şanzımanın vitesini değiştir."
     },
     "advancement.create_engines.first_light.alive": {
       "h": "508d8e17842a",
@@ -223,7 +223,7 @@
     },
     "advancement.create_engines.first_light.warmed_up.desc": {
       "h": "9f40d5eb936f",
-      "t": "Bloğu tamamen ısınana kadar bir motoru çalıştırın. Soğuk bir motor ısınana kadar direnç gösterir."
+      "t": "Bir motoru bloğu iyice ısınana kadar çalıştır. Soğuk bir motor ısınana kadar sürtünme oluşturur."
     },
     "advancement.create_engines.fuel.closed_loop": {
       "h": "e3f5ddc38dd3",
@@ -239,7 +239,7 @@
     },
     "advancement.create_engines.fuel.combined_cycle.desc": {
       "h": "7f034e1ca898",
-      "t": "Bir motorun egzozundan bir kazanı ısıtın: sıcak bir Egzoz Isı Değiştiricisinin üzerine bir Akışkan Tankı yerleştirin ve bundan bir Create steam engine çalıştırın."
+      "t": "Bir motorun egzozundan bir kazanı ısıtın: sıcak bir Egzoz Isı Değiştiricisinin üzerine bir Akışkan Tankı yerleştirin ve bundan bir Create buhar motoru çalıştırın."
     },
     "advancement.create_engines.fuel.diesel": {
       "h": "10f7fcaa7c70",
@@ -271,7 +271,7 @@
     },
     "advancement.create_engines.fuel.ethanol_boost.desc": {
       "h": "f248d6277ad4",
-      "t": "Benzinin erkenden tutuşup güç kaybedeceği ısının ötesinde sıkıştırılmış Etanol ile takviyeli bir motor çalıştırın. Etanol bujiyi bekler ve kaynaması şarjı soğutur."
+      "t": "Şarjı, benzinin erkenden kendiliğinden tutuşup güç kaybedeceği sıcaklığın ötesinde sıkıştırılmış, Etanolle çalışan takviyeli bir motor çalıştırın. Etanol bujiyi bekler ve kaynaması şarjı soğutur."
     },
     "advancement.create_engines.fuel.fouled_plug": {
       "h": "50c655dceb19",
@@ -351,7 +351,7 @@
     },
     "advancement.create_engines.power.heavy_duty.desc": {
       "h": "30b49fad3eee",
-      "t": "16384 stress units veya daha fazla değere sahip bir motor çalıştırın: bir Create steam engine kadar."
+      "t": "16384 stres birimi veya daha fazla değere sahip bir motor çalıştırın: bir Create buhar motoru kadar."
     },
     "advancement.create_engines.power.overloaded": {
       "h": "e0e104cbf1f0",
@@ -359,7 +359,7 @@
     },
     "advancement.create_engines.power.overloaded.desc": {
       "h": "254c3e4bf45a",
-      "t": "Bir motordan tasarlandığı değerden daha fazla torque isteyin."
+      "t": "Bir motordan tasarlandığı değerden daha fazla tork isteyin."
     },
     "advancement.create_engines.power.power_plant": {
       "h": "96d21700ecc1",
@@ -367,7 +367,7 @@
     },
     "advancement.create_engines.power.power_plant.desc": {
       "h": "d6d4d24b71e4",
-      "t": "Güç yolunu tamamlayın: sekiz buhar motoru gücü, kırmızı çizgi, büyük takviye, çift takviye, hassas parçalar, anti-lag ve over-drive modunda değişken sürüşlü bir süperşarj."
+      "t": "Güç yolunu tamamlayın: sekiz buhar motoru gücü, kırmızı çizgi, büyük takviye, çift takviye, hassas parçalar, anti-lag ve overdrive konumunda değişken tahrikli bir süperşarj."
     },
     "advancement.create_engines.power.precision_engine": {
       "h": "6479f1272faa",
@@ -391,7 +391,7 @@
     },
     "advancement.create_engines.power.steam_beater.desc": {
       "h": "14b688a722e9",
-      "t": "65536 stress units veya daha fazla değere sahip bir motor çalıştırın: tek bir krank şaftından dört Create steam engine gücü."
+      "t": "65536 stres birimi veya daha fazla değere sahip bir motor çalıştırın: tek bir krank şaftından dört Create buhar motoru gücü."
     },
     "advancement.create_engines.power.steam_titan": {
       "h": "6b07aeb52f16",
@@ -399,7 +399,7 @@
     },
     "advancement.create_engines.power.steam_titan.desc": {
       "h": "15d0eaf17827",
-      "t": "Bir motoru on altı Create steam engine kadar strese dayanacak şekilde derecelendirin."
+      "t": "Bir motoru, on altı Create buhar motoru kadar stres taşıyacak şekilde derecelendirin."
     },
     "advancement.create_engines.power.supercharger": {
       "h": "8ed4425a3fde",
@@ -407,7 +407,7 @@
     },
     "advancement.create_engines.power.supercharger.desc": {
       "h": "52574452420e",
-      "t": "Çalışan bir motorda 0,3 bar takviye basıncında bir Süperşarj çalıştırın: şaftını sürün ve gecikmesiz takviye için hava giriş yoluna koyun."
+      "t": "Çalışan bir motorda 0,3 bar takviye ile bir Süperşarj çalıştır: şaftını tahrik et ve gecikmesiz takviye için hava giriş hattına koy."
     },
     "advancement.create_engines.power.turbocharger": {
       "h": "0ad69b2b0957",
@@ -439,7 +439,7 @@
     },
     "advancement.create_engines.root.desc": {
       "h": "8ee212305d21",
-      "t": "Bir şeyi bilerek yakın ve torque gücünü işe koşun."
+      "t": "Bir şeyi bilerek yakın ve torku işe koşun."
     },
     "advancement.create_engines.service.cool_running": {
       "h": "ee55eeb5e0f8",
@@ -487,7 +487,7 @@
     },
     "advancement.create_engines.tuning.dyno_run.desc": {
       "h": "ac305a98793c",
-      "t": "Karşısına yerleştirilmiş bir Dinamometre ile çalışan bir motorun torque ve güç eğrilerini okuyun."
+      "t": "Karşısına yerleştirilmiş bir Dinamometre ile çalışan bir motorun tork ve güç eğrilerini okuyun."
     },
     "advancement.create_engines.tuning.engine_display": {
       "h": "6fd9c50e37af",
@@ -859,7 +859,7 @@
     },
     "block.create_engines.variable_supercharger": {
       "h": "7f52e555bef6",
-      "t": "Değişken Sürüşlü Süperşarj"
+      "t": "Değişken Tahrikli Süperşarj"
     },
     "block.create_engines.variable_turbocharger": {
       "h": "1198d0ce5247",
@@ -907,7 +907,7 @@
     },
     "create_engines.blueprint.build.unloaded": {
       "h": "19338f8e3ce2",
-      "t": "Alan parçası yüklenmedi veya dünya dışında"
+      "t": "Alanın bir kısmı yüklenmemiş veya dünyanın dışında"
     },
     "create_engines.blueprint.built": {
       "h": "85a20a79e3f8",
@@ -923,15 +923,15 @@
     },
     "create_engines.blueprint.export.failed": {
       "h": "580279d1710f",
-      "t": "Tasarı yazılamadı"
+      "t": "Şematik yazılamadı"
     },
     "create_engines.blueprint.exported": {
       "h": "f5ea2eb1323d",
-      "t": "%1$s tasarısı yazıldı"
+      "t": "%1$s şematiği yazıldı"
     },
     "create_engines.blueprint.frame.full": {
       "h": "926900ffd263",
-      "t": "Çerçevede zaten bir tasarı var: çıkarmak için boş elle eğilin"
+      "t": "Çerçeve zaten bir tasarı tutuyor: çıkarmak için boş elle çömel"
     },
     "create_engines.blueprint.import.button": {
       "h": "2cff9baabf56",
@@ -959,7 +959,7 @@
     },
     "create_engines.blueprint.import.too_long": {
       "h": "ccb235f363df",
-      "t": "Bu içe aktarmak için çok uzun: en fazla %1$s karakter"
+      "t": "İçe aktarılamayacak kadar uzun: en fazla %1$s karakter"
     },
     "create_engines.blueprint.imported": {
       "h": "7390528949e8",
@@ -1095,7 +1095,7 @@
     },
     "create_engines.display.engine.fault.dry_oil": {
       "h": "a5fa20a343e2",
-      "t": "Susuz yağ"
+      "t": "Yağ yok"
     },
     "create_engines.display.engine.fault.fouled": {
       "h": "b8f0e04e4490",
@@ -1275,7 +1275,7 @@
     },
     "create_engines.display_source.engine_torque": {
       "h": "4528d255f071",
-      "t": "Motor Anma Torque Değeri"
+      "t": "Motor Anma Torku"
     },
     "create_engines.display_source.engine_wear": {
       "h": "684f3536ca77",
@@ -1303,11 +1303,11 @@
     },
     "create_engines.goggles.alternator.fellows": {
       "h": "a466d152936a",
-      "t": "Bu motorda %1$s alternatör var: bu alternatör şarjın %2$s%% kadarlarını üretiyor"
+      "t": "Bu motorda %1$s alternatör var: bu alternatör şarjın %2$s%% kadarını üretiyor"
     },
     "create_engines.goggles.alternator.idle": {
       "h": "c8e89a8a4eb0",
-      "t": "Rölanti: dönen bir şafta ve dolu olmayan bir bataryaya ihtiyaç duyar"
+      "t": "Boşta: dönen bir şafta ve dolu olmayan bir bataryaya ihtiyaç duyar"
     },
     "create_engines.goggles.alternator.limited": {
       "h": "e7c3e7501095",
@@ -1331,7 +1331,7 @@
     },
     "create_engines.goggles.available_torque": {
       "h": "6df2690b2a9f",
-      "t": "Anma torque değeri:"
+      "t": "Anma torku:"
     },
     "create_engines.goggles.basin.column": {
       "h": "83ecf96afaa3",
@@ -1399,11 +1399,11 @@
     },
     "create_engines.goggles.brake.coasting": {
       "h": "d0d3bcaaa9bb",
-      "t": "Ağda yük yok: şaftı döndüren başka bir şey yok veya ağın ayıracak gücü kalmamış"
+      "t": "Ağda yük yok: krankı döndüren başka bir şey yok veya ağın ayıracak gücü kalmamış"
     },
     "create_engines.goggles.brake.off": {
       "h": "80b23f3e3bb5",
-      "t": "Kapalı: Redstone sinyali yok"
+      "t": "Kapalı: Kızıltaş sinyali yok"
     },
     "create_engines.goggles.brake.stress": {
       "h": "1c26d64f405d",
@@ -1439,7 +1439,7 @@
     },
     "create_engines.goggles.cause.dry_oil": {
       "h": "d416325ac54d",
-      "t": "Rulmanlar susuz çalışıyor: yağ karterini dolu tutun"
+      "t": "Yataklar yağsız çalışıyor: yağ karterini dolu tutun"
     },
     "create_engines.goggles.cause.fouled": {
       "h": "3fc9bb61553b",
@@ -1451,7 +1451,7 @@
     },
     "create_engines.goggles.cause.no_cam": {
       "h": "93186303da99",
-      "t": "Bir kam çıkıntısı valfleri açmıyor: kapağa temas ettirin ve kam şaftını kesintisiz tutun"
+      "t": "Bir kam çıkıntısı supapları açmıyor: kapağa dokundurun ve kam şaftını kopmamış tutun"
     },
     "create_engines.goggles.cause.no_exhaust": {
       "h": "710b90c5fec6",
@@ -1571,7 +1571,7 @@
     },
     "create_engines.goggles.column.limit.no_feed": {
       "h": "945ae2b2c1d9",
-      "t": "Rölanti: besleme yok"
+      "t": "Boşta: besleme yok"
     },
     "create_engines.goggles.column.limit.none": {
       "h": "f4ccae29e1bb",
@@ -1607,11 +1607,11 @@
     },
     "create_engines.goggles.compression_brake.fuelled": {
       "h": "1e9013fece88",
-      "t": "Rölanti: kam şaftının yakıtı kesilmedi. Kam şaftının geri kalanına 15 şiddetinde bir sinyal verin"
+      "t": "Boşta: kam şaftının yakıtı kesilmedi. Kam şaftının geri kalanına 15 şiddetinde bir sinyal verin"
     },
     "create_engines.goggles.compression_brake.hint": {
       "h": "96fd5346dc42",
-      "t": "Yakıt kesildiğinde, her piston kompresyon strokunun tepe noktasına ulaştığında egzoz valflerini açar, böylece motor daha çabuk durur ve başka bir şey tarafından döndürülerek ağa yük bindirir. Rotorun valfleri yoktur: bir Egzoz Freni kullanın"
+      "t": "Yakıt kesildiğinde supapları her piston kompresyon strokunun tepesine ulaştıkça açar, böylece motor daha çabuk durur ve başka bir şey tarafından döndürüldüğünde ağa yük bindirir. Rotorun supapları yoktur: bir Egzoz Freni kullanın"
     },
     "create_engines.goggles.compression_condenser": {
       "h": "be66a144c9fa",
@@ -1635,7 +1635,7 @@
     },
     "create_engines.goggles.coolant_use": {
       "h": "ae7280cd71f7",
-      "t": "Motor Soğutucusu harcandı: saniyede %1$s mB"
+      "t": "Soğutucu harcandı: saniyede %1$s mB"
     },
     "create_engines.goggles.coupled": {
       "h": "fc92ec68022f",
@@ -1651,7 +1651,7 @@
     },
     "create_engines.goggles.cycle.lean": {
       "h": "f0785928b248",
-      "t": "Fakir çalışıyor: harcanabilir hava var"
+      "t": "Fakir çalışıyor: fazladan hava var"
     },
     "create_engines.goggles.cycle.no_air": {
       "h": "e7d507c319ac",
@@ -1699,7 +1699,7 @@
     },
     "create_engines.goggles.differential.hint": {
       "h": "c1d5192887bd",
-      "t": "Tahrik tek şaftlı yüzeyden girer ve her iki yanındaki iki yüzeyden çıkar, ikisi de aynı yöne döner. Açıkken, yanlar aynı torku paylaşır, böylece daha hafif olan taraf hızlanır ve daha ağır olan yavaşlar. Kadran bunu kilitlenmeye doğru harmanlar. Herhangi bir Redstone sinyali onu kilitler. Bir karşılaştırıcı, kilit açıldığında yanların ne kadar farklı olacağını okur"
+      "t": "Tahrik tek şaftlı yüzden girer ve iki yanındaki yüzlerden çıkar, ikisi de aynı yöne döner. Açıkken, yanlar aynı torku paylaşır, böylece daha hafif olan taraf hızlanır ve daha ağır olan yavaşlar. Ayar bunu kilitlenmeye doğru harmanlar. Herhangi bir Kızıltaş sinyali onu kilitler. Bir karşılaştırıcı, kilit açıkken yanların ne kadar farklı olacağını okur"
     },
     "create_engines.goggles.differential.lock": {
       "h": "eb4caf23d84b",
@@ -1707,7 +1707,7 @@
     },
     "create_engines.goggles.differential.locked": {
       "h": "634cbbe7bd0f",
-      "t": "Redstone ile kilitlendi: her iki taraf da giriş hızında"
+      "t": "Kızıltaş ile kilitlendi: her iki taraf da giriş hızında"
     },
     "create_engines.goggles.differential.shares": {
       "h": "319b628e8389",
@@ -1735,7 +1735,7 @@
     },
     "create_engines.goggles.dyno.delta_power": {
       "h": "4670a08053cf",
-      "t": "Maksimum güç %1$s%% (%2$s SU)"
+      "t": "Zirve güç %1$s%% (%2$s SU)"
     },
     "create_engines.goggles.dyno.delta_same": {
       "h": "8bed06d959cf",
@@ -1747,11 +1747,11 @@
     },
     "create_engines.goggles.dyno.hint": {
       "h": "b7b2dd617b3b",
-      "t": "Bu, motorun her hızda derecelendirilebileceği değerdir: yakıtı, karışımı, takviyesi ve ne kadar sarsıntılı çalıştığı hesaba katıldıktan sonra. Redstone, hızı zirve gücünün hızına tırmandıkça yükselir"
+      "t": "Bu, motorun her hızda derecelendirilebileceği değerdir: yakıtı, karışımı, takviyesi ve ne kadar sarsıntılı çalıştığı hesaba katıldıktan sonra. Kızıltaş sinyali, hız zirve gücün hızına tırmandıkça yükselir"
     },
     "create_engines.goggles.dyno.measuring": {
       "h": "8ad51b95d443",
-      "t": "Hala motorun eğrisi ölçülüyor"
+      "t": "Motorun eğrisi hâlâ ölçülüyor"
     },
     "create_engines.goggles.dyno.no_engine": {
       "h": "7d2671a6033f",
@@ -1783,11 +1783,11 @@
     },
     "create_engines.goggles.dyno.range": {
       "h": "ca47359cb2c2",
-      "t": "%1$s RPM seviyesinden %2$s RPM seviyesine"
+      "t": "%1$s RPM'den %2$s RPM'ye"
     },
     "create_engines.goggles.dyno.rated": {
       "h": "d583491cb3d9",
-      "t": "Şu anki değer: RPM başına %1$s SU, bu hızda %2$s SU (%3$s hp)"
+      "t": "Şu anki anma değeri: RPM başına %1$s SU, bu hızda %2$s SU (%3$s hp)"
     },
     "create_engines.goggles.dyno.torque": {
       "h": "df316a4a03be",
@@ -1803,7 +1803,7 @@
     },
     "create_engines.goggles.exhaust_brake.hint": {
       "h": "2e6b4366e920",
-      "t": "Herhangi bir sinyal bu egzozdaki rotorların yakıtını keser ve sinyal yükseldikçe valfi daha sert kapatır, böylece dururlar ve başka bir şey tarafından döndürülerek ağa yük bindirirler. Pistonlara dokunulmaz: bir Kompresyon Freni kullanın"
+      "t": "Herhangi bir sinyal bu egzozdaki rotorların yakıtını keser ve sinyal yükseldikçe supabı daha sert kapatır, böylece dururlar ve başka bir şey tarafından döndürüldüklerinde ağa yük bindirirler. Pistonlara dokunulmaz: bir Kompresyon Freni kullanın"
     },
     "create_engines.goggles.exhaust_brake.no_rotors": {
       "h": "ffd8325525e8",
@@ -1891,11 +1891,11 @@
     },
     "create_engines.goggles.fault.rotary_disabled": {
       "h": "e542651365ad",
-      "t": "Döner pistonlu motorlar bu sunucunun konfigürasyonunda kapatılmış"
+      "t": "Döner motorlar bu sunucunun yapılandırmasında kapatılmış"
     },
     "create_engines.goggles.fault.seized": {
       "h": "ba9fbade1c5e",
-      "t": "Piston susuz çalışmaktan kilitlendi: Bakım Kiti ile çıkarın, yağı düzeltin ve yeni bir piston takın"
+      "t": "Piston yağsız çalışmaktan kilitlendi: Bakım Kiti ile çıkarın, yağı düzeltin ve yeni bir piston takın"
     },
     "create_engines.goggles.fault.submerged": {
       "h": "f2c0ee70077a",
@@ -1923,7 +1923,7 @@
     },
     "create_engines.goggles.flex.hint": {
       "h": "c1836e0c1fc0",
-      "t": "Uzun bir krank yük altında burkulur. Tek bir kesintisiz krank şaftındaki %1$s kol geçildiğinde performans düşer. Bir V veya boksör motor bir kola iki silindir koyar ve bire bir dişliyle bağlanan kranklar ayrı hatlardır. Hafif bir kol bir buçuk, ağır hizmet tipi bir kol ise yarım sayılır"
+      "t": "Uzun bir krank yük altında burkulur. Tek bir kesintisiz krank şaftındaki %1$s kol geçildiğinde derecelendirme düşer. Bir V veya boksör motor bir kola iki silindir koyar ve bire bir dişliyle bağlanan kranklar ayrı hatlardır. Hafif bir kol bir buçuk, ağır hizmet tipi bir kol ise yarım sayılır"
     },
     "create_engines.goggles.flywheel": {
       "h": "6194c7427eaa",
@@ -1943,7 +1943,7 @@
     },
     "create_engines.goggles.fuel_cut": {
       "h": "350a01f11ea7",
-      "t": "Yakıt kesme: kam şaftında Redstone var"
+      "t": "Yakıt kesildi: kam şaftında Kızıltaş sinyali var"
     },
     "create_engines.goggles.fuel_rack": {
       "h": "ed038a3dc1c2",
@@ -1963,11 +1963,11 @@
     },
     "create_engines.goggles.governor.commanded": {
       "h": "b63b5095904f",
-      "t": "Redstone onu düşürdü: %1$s RPM tutuluyor"
+      "t": "Kızıltaş onu düşürdü: %1$s RPM tutuluyor"
     },
     "create_engines.goggles.governor.hint": {
       "h": "3dd72ce86329",
-      "t": "Yakıt (veya kıvılcımlı motorda Gaz Kelebeği), motor ayarı geçtikçe kesilir ve hızın yaklaşık %1$s%% kadarı boyunca düştükçe açılır. Bir motordaki en düşük ayar kontrolü elinde tutar. Bloktaki bir Redstone sinyali, motoru o ayar payında tutar; 15 tamamı olup asla 20 RPM altına düşmez. Redstone çıkışı çubuk konumudur (15 tam açık) ve yalnızca karşılaştırıcılara ulaşır"
+      "t": "Yakıt (veya kıvılcımlı motorda Gaz Kelebeği), motor ayarı geçtikçe kesilir ve hızın yaklaşık %1$s%% kadarı boyunca düştükçe açılır. Bir motordaki en düşük ayar kontrolü elinde tutar. Bloktaki bir Kızıltaş sinyali, motoru o ayar payında tutar; 15 tamamı olup asla 20 RPM altına düşmez. Kızıltaş çıkışı çubuk konumudur (15 tam açık) ve yalnızca karşılaştırıcılara ulaşır"
     },
     "create_engines.goggles.governor.no_engine": {
       "h": "c0423be03bc3",
@@ -2079,7 +2079,7 @@
     },
     "create_engines.goggles.heat_exchanger.hint": {
       "h": "18e4f54fce2a",
-      "t": "Üstüne bir hazne koyun. Çalışan yaklaşık iki silindir ısıtmalı tarifler için hazneyi ısıtır, yaklaşık yedi silindir ise aşırı ısıtır (süper ısıtma); bu da bir parti Şeker Lapasının distile ettiği Etanolü iki katına çıkarır ve geri dönüştürülmüş Motor Yağının daha uzun süre dayanmasını sağlar. Aynı egzozdaki eşanjörler ısısını paylaşır. Redstone çıkışı ne kadar sıcak çalıştığıdır, süper ısıtmanın gerektirdiği ısının iki katında 15 olur"
+      "t": "Üstüne bir hazne koyun. Çalışan yaklaşık iki silindir ısıtmalı tarifler için hazneyi ısıtır, yaklaşık yedi silindir ise aşırı ısıtır; bu da bir parti Şeker Lapasının distile ettiği Etanolü iki katına çıkarır ve geri dönüştürülmüş Motor Yağının daha uzun süre dayanmasını sağlar. Aynı egzozdaki Isı Değiştiriciler ısısını paylaşır. Kızıltaş çıkışı ne kadar sıcak çalıştığıdır, aşırı ısıtmanın gerektirdiği ısının iki katında 15 olur"
     },
     "create_engines.goggles.heat_exchanger.superheated": {
       "h": "eb4f2d23cfe6",
@@ -2095,7 +2095,7 @@
     },
     "create_engines.goggles.hi_flow.gain": {
       "h": "159a9856bb94",
-      "t": "Bu çalışma yüksek hızda %1$s%% daha fazla hava alıyor"
+      "t": "Bu hat yüksek hızda %1$s%% daha fazla hava alıyor"
     },
     "create_engines.goggles.hi_flow.hint": {
       "h": "8a80a0bff0c6",
@@ -2203,7 +2203,7 @@
     },
     "create_engines.goggles.lubrication.thinned.hint": {
       "h": "9c162b88fd73",
-      "t": "Havanın yakamadığı yakıt, ne kadar verilirse verilsin yağa karışır. Karışım temiz bir şekilde yanana kadar motoru yavaşlatır"
+      "t": "Havanın yakamadığı yakıt, ne kadar verilirse verilsin yağa karışır. Karışım temiz yanana kadar motorda sürtünme oluşturur"
     },
     "create_engines.goggles.maf": {
       "h": "58b978fb12f2",
@@ -2293,10 +2293,6 @@
       "h": "a3112480f1dc",
       "t": "Yağ durumu: %1$s%%"
     },
-    "create_engines.goggles.oil_condition.hint": {
-      "h": "a338b70a6b58",
-      "t": "Kullanılmış yağ motoru biraz yavaşlatır. Motor döndükçe değiştirmek için bir yağ karterinin Yağ Değişimini ayarlayın"
-    },
     "create_engines.goggles.oil_filtered": {
       "h": "69a6aa37337b",
       "t": "Yağ filtresi takılı"
@@ -2319,7 +2315,7 @@
     },
     "create_engines.goggles.piston.high": {
       "h": "07305ecfd3da",
-      "t": "Yüksek kompresyonlu piston: düşük hızda sürükler, yüksek hızda daha güçlüdür, kıvılcımlı yakıtta takviye için daha az alan bırakır"
+      "t": "Yüksek kompresyonlu piston: düşük hızda sürtünme yapar, yüksek hızda daha güçlüdür, bujili yakıtta takviye için daha az yer kalır"
     },
     "create_engines.goggles.piston.low": {
       "h": "ab448d769f15",
@@ -2363,7 +2359,7 @@
     },
     "create_engines.goggles.plate.unnamed": {
       "h": "96d5a5311a56",
-      "t": "Isimsiz motor"
+      "t": "İsimsiz motor"
     },
     "create_engines.goggles.preignition": {
       "h": "569eaa4b7363",
@@ -2479,7 +2475,7 @@
     },
     "create_engines.goggles.recorder.load": {
       "h": "75438b00e729",
-      "t": "Yük     %1$s  verebileceğinin %2$s%% kadarına kadar"
+      "t": "Yük     %1$s  verebileceğinin en fazla %2$s%% kadarı"
     },
     "create_engines.goggles.recorder.no_engine": {
       "h": "7d2671a6033f",
@@ -2559,7 +2555,7 @@
     },
     "create_engines.goggles.recorder.wear_rate": {
       "h": "7e5493acc8dc",
-      "t": "Ortalama aşınma: saatlik çalışma başına %1$s%%"
+      "t": "Ortalama aşınma: çalışma saati başına %1$s%%"
     },
     "create_engines.goggles.ripple": {
       "h": "7202fe518954",
@@ -2623,7 +2619,7 @@
     },
     "create_engines.goggles.soot_trap.hint": {
       "h": "8910b7e52d95",
-      "t": "Zengin bir motorun borudan dışarı göndereceği kurumu yakalar. Elle veya bir huni yardımıyla boşaltın"
+      "t": "Zengin bir motorun borudan dışarı göndereceği kurumu yakalar. Elle, bir huni veya Create hunisi ile boşaltın"
     },
     "create_engines.goggles.soot_trap.stored": {
       "h": "753f1bdca43d",
@@ -2699,7 +2695,7 @@
     },
     "create_engines.goggles.state.coasting": {
       "h": "709324890acc",
-      "t": "Serbest sürüş: hiçbir şey ateşlemiyor"
+      "t": "Serbest dönüş: hiçbir şey ateşlemiyor"
     },
     "create_engines.goggles.state.cranking": {
       "h": "0184a73f6556",
@@ -2781,10 +2777,6 @@
       "h": "acc13a59bfb4",
       "t": "Takviye: +%1$s bar"
     },
-    "create_engines.goggles.supercharger.bypass": {
-      "h": "6c2596aafc4b",
-      "t": "Bypass valfi takviyenin %1$s%% kadarını tahliye ediyor"
-    },
     "create_engines.goggles.supercharger.dumping": {
       "h": "c2384a83b20d",
       "t": "Redstone takviyeyi tahliye ediyor (bypass %1$s%%)"
@@ -2795,7 +2787,7 @@
     },
     "create_engines.goggles.supercharger.hint": {
       "h": "dd0dad3db2d2",
-      "t": "Takviye, şaft hızının 1,25 üssü ile orantılıdır, anındadır ve egzoza ihtiyaç duymaz: 128 RPM hızında 0,9 bar ve yarı hızda zaten bunun yüzde 40 kadarı. Onu döndürme işi şaft üzerinde strestir, bu yüzden istediğiniz takviyeye göre dişli ayarlayın. Redstone bypassı tamamen açar. Değişken Sürüşlü Süperşarj, şaft yavaşken rotorlarını aşırı hızlandırır, böylece daha erken takviye yapar, dönmek için daha az güç harcar ve daha soğuk çalışır"
+      "t": "Takviye, egzoza gerek kalmadan anında şaft hızının bir ve bir çeyrek kuvvetiyle gider: 128 RPM'de 0,9 bar ve yarım hızda zaten bunun yüzde 40'ı. Onu döndürme işi şaft üzerinde strestir, bu yüzden istediğiniz takviye için dişlisini ayarlayın. Redstone baypası tamamen açar. Değişken Tahrikli Süperşarj, şaft yavaşken rotorlarını aşırı hızlandırır, böylece daha erken takviye yapar, dönmek için daha az güç harcar ve daha soğuk çalışır"
     },
     "create_engines.goggles.supercharger.limit": {
       "h": "b745bfb2168e",
@@ -2804,10 +2796,6 @@
     "create_engines.goggles.supercharger.no_engine": {
       "h": "0dbf36dfc27f",
       "t": "Bir motorun emişinde değil: hiçbir şey takviye edilmiyor"
-    },
-    "create_engines.goggles.supercharger.overdrive": {
-      "h": "0767e55e6033",
-      "t": "Değişken sürüş rotorları %1$s%% oranında aşırı hızlandırıyor"
     },
     "create_engines.goggles.supercharger.speed": {
       "h": "204a5a271571",
@@ -2819,7 +2807,7 @@
     },
     "create_engines.goggles.temperature.cold": {
       "h": "f5c51adc7674",
-      "t": "%1$s°C  Soğuk: ısınana kadar yavaşlatır"
+      "t": "%1$s°C Soğuk: ısınana kadar sürtünme yapar"
     },
     "create_engines.goggles.temperature.cool": {
       "h": "d15b080f305c",
@@ -2831,7 +2819,7 @@
     },
     "create_engines.goggles.temperature.cooling.hint": {
       "h": "4f7cb493613d",
-      "t": "Soğuk bir motoru çalıştırmak yavaşlatır ve yakıtı zayıf yakar; preslenmiş yağ ve etanol bu konuda en kötüsüdür. Benzin en iyi başa çıkandır"
+      "t": "Soğuk bir motoru çalıştırmak sürtünme yapar ve yakıtı zayıf yakar; preslenmiş yağ ile etanol bu konuda en kötüleridir. Benzin en iyi başa çıkandır"
     },
     "create_engines.goggles.temperature.critical": {
       "h": "b06b2fdf751e",
@@ -2863,7 +2851,7 @@
     },
     "create_engines.goggles.throttle.hint": {
       "h": "d8744f108f2e",
-      "t": "Kızıltaş onu rölanti stobundan tam açıklığa kadar açar. Daha az hava daha az güç demektir ve mekanizması enjektörlerin yakıtını eşleşecek şekilde kırpar. Tam açık delik çapını 100%% üstüne ayarlayın; tam bir sinyal onu düz emişin ötesinde açar: dolamayan hızlı bir motor daha fazla hava alır, bu da daha hızlı dönmesini sağlar"
+      "t": "Redstone onu rölanti stopundan tam açıklığa kadar açar. Daha az hava daha az güç demektir ve bağlantısı enjektörlerin yakıtını buna göre kırpar. Tam açık delik çapını 100%%'ün üzerine ayarlayın; tam bir sinyal onu düz emişin ötesinde açar: kendini dolduramayan hızlı bir motor daha fazla hava alır, bu da daha hızlı dönmesini sağlar"
     },
     "create_engines.goggles.throttle.open": {
       "h": "0a5e7e006aff",
@@ -2871,7 +2859,7 @@
     },
     "create_engines.goggles.timing": {
       "h": "90d586e58330",
-      "t": "Valf zamanlaması: %1$s"
+      "t": "Supap zamanlaması: %1$s"
     },
     "create_engines.goggles.timing.early": {
       "h": "d7ba75539f0a",
@@ -2939,7 +2927,7 @@
     },
     "create_engines.goggles.turbo.charge": {
       "h": "1c03bda551ed",
-      "t": "Hava girişi takviyesi, tüm kademeler: +%1$s bar"
+      "t": "Emiş takviyesi, tüm kademeler: +%1$s bar"
     },
     "create_engines.goggles.turbo.dumping": {
       "h": "726438124083",
@@ -2991,7 +2979,7 @@
     },
     "create_engines.goggles.variable_governor.hint": {
       "h": "f9b573190e1a",
-      "t": "Bir el gazı: hiçbir Redstone sinyali düşük rölantiyi tutmaz, 15 yüksek rölantiyi tutar ve arasındaki sinyaller arasındaki hızları ister. High idle üzerinde ayarlanan bir low idle, high idle olarak sayılır. Bir motorda istenen en düşük hız kontrolü elinde tutar. Redstone çıkışı çubuk konumudur (15 tam açık) ve yalnızca karşılaştırıcılara ulaşır"
+      "t": "Bir el gazı: hiçbir Redstone sinyali düşük rölantiyi tutar, 15 yüksek rölantiyi tutar ve arasındaki sinyaller aradaki hızları ister. Yüksek rölantinin üzerinde ayarlanan bir düşük rölanti, yüksek rölanti sayılır. Bir motorda istenen en düşük hız kontrolü elinde tutar. Redstone çıkışı çubuk konumudur (15 tam açık) ve yalnızca karşılaştırıcılara ulaşır"
     },
     "create_engines.goggles.variable_governor.range": {
       "h": "053002ea34b3",
@@ -3003,7 +2991,7 @@
     },
     "create_engines.goggles.wear.battery": {
       "h": "1ca5d66865d9",
-      "t": "Batarya aşınması: %1$s%%, yeniyken yaptığının %2$s%% kadarını tutuyor"
+      "t": "Batarya aşınması: %1$s%%, yeniyken tuttuğunun %2$s%% kadarını tutuyor"
     },
     "create_engines.goggles.wear.gasket": {
       "h": "207564f477d0",
@@ -3071,19 +3059,19 @@
     },
     "create_engines.goggles.wear.rod": {
       "h": "9b8a1a8438ee",
-      "t": "Biyel Kolu aşınması: %1$s%%"
+      "t": "Biyel kolu aşınması: %1$s%%"
     },
     "create_engines.goggles.wear.rod.heavy": {
       "h": "35a4558b8bb0",
-      "t": "Ağır biyel kolu: daha sarsıntısız çalışır, daha yavaş devirlenir, daha fazla yavaşlatır"
+      "t": "Ağır biyel kolu: daha sarsıntısız çalışır, daha yavaş devirlenir, daha fazla sürtünme yapar"
     },
     "create_engines.goggles.wear.rod.light": {
       "h": "d69b0769d2d8",
-      "t": "Hafif biyel kolu: daha az yavaşlatma, daha çabuk devirlenir, daha sarsıntılı çalışır"
+      "t": "Hafif biyel kolu: daha az sürtünme, daha erken devirlenir, daha sarsıntılı çalışır"
     },
     "create_engines.goggles.wear.seized": {
       "h": "497e8dcd9a33",
-      "t": "Piston susuz çalışmaktan kilitlendi: bir Bakım Kiti onu kötü aşınmış şekilde çıkarır"
+      "t": "Piston yağsız çalışmaktan kilitlendi: bir Bakım Kiti onu kötü aşınmış şekilde çıkarır"
     },
     "create_engines.goggles.wear.thrown": {
       "h": "5e55a8230e44",
@@ -3199,7 +3187,7 @@
     },
     "create_engines.ponder.airflow.text_3": {
       "h": "5d6142ee7875",
-      "t": "Egzoz Manifoldları bir Egzoz Çıkışı için aynısını yapar. Borular gerçek bir egzoz gibi bükülebilir ve birleşebilir."
+      "t": "Egzoz Manifoldları bir Egzoz Çıkışı için aynı şeyi yapar. Borular, gerçek bir egzoz gibi bükülebilir ve bağlanabilir."
     },
     "create_engines.ponder.airflow.text_4": {
       "h": "a336c622a648",
@@ -3215,7 +3203,7 @@
     },
     "create_engines.ponder.airflow.text_7": {
       "h": "4bd5ae75451c",
-      "t": "Çıkıştan çıkan duman her ateşlemeyi takip eder. Siyah duman havadan daha fazla yakıt anlamına gelir: Motor zengin çalışıyordur. Silindir kapaklarındaki Yakıt Ölçümünü düşürün."
+      "t": "Çıkıştan çıkan duman her ateşlemeyi takip eder. Siyah duman havadan daha fazla yakıt anlamına gelir: Motor zengin çalışıyordur. Silindir kapaklarındaki Yakıt Dozajını düşürün."
     },
     "create_engines.ponder.bank_builder.header": {
       "h": "ea0995cdc032",
@@ -3223,15 +3211,15 @@
     },
     "create_engines.ponder.bank_builder.text_1": {
       "h": "1ca04975cb3b",
-      "t": "Her silindir bir blok, bir kapak, bir piston, bir biyeller ve bir enjektör ister. Sıra Kurucu tek bir tıklamayla tam bir sırayı yerleştirir."
+      "t": "Her silindir bir blok, bir kapak, bir piston, bir biyel kolu ve bir enjektör ister. Sıra Kurucu tek bir tıklamayla tam bir sırayı yerleştirir."
     },
     "create_engines.ponder.bank_builder.text_2": {
       "h": "a39114bcc442",
-      "t": "Bir krank kolu üzerinde kullanın: Silindir ve kapak tıkladığınız yüzde, krank şaftının her kolunda yer alır. Envanterinizden blokları, pistonları, biyel kollarını ve enjektörleri alır, yanınızda taşıyorsanız bujileri de alır: Bir dizelin bujiye ihtiyacı yoktur."
+      "t": "Bir krank kolu üzerinde kullanın: Silindir ve kapak tıkladığınız yüzeyde, krank şaftının her kolunda yer alır. Envanterinizden blokları, pistonları, biyel kollarını ve enjektörleri alır, yanınızda taşıyorsanız bujileri de alır: Bir dizelin bujiye ihtiyacı yoktur."
     },
     "create_engines.ponder.bank_builder.text_3": {
       "h": "61f32f2ce135",
-      "t": "Eğilerek kullanmak düzenleri arasında geçiş yapar: sıralı, V, boksör, W ve X ve her turda standart ve hassas parçalar arasında geçiş yapar. Hassas olarak ayarlandığında, krank kollarında bulunan standart parçaları da yükseltir."
+      "t": "Çömelerek kullanmak düzenleri arasında geçiş yapar: sıralı, V, boksör, W ve X. Her turda standart ve hassas parçalar arasında geçiş yapar. Hassas olarak ayarlandığında, krank kollarındaki standart parçaları da yükseltir."
     },
     "create_engines.ponder.bank_builder.text_4": {
       "h": "729631ca2694",
@@ -3259,7 +3247,7 @@
     },
     "create_engines.ponder.battery_sizes.text_1": {
       "h": "c411498a4c2d",
-      "t": "Batarya 40,000 FE tutar. Yanında iki boyut daha oturur: Küçük Kuru Hücre ve büyük Büyük Batarya. Üçü de aynı şekilde çalışır ve aynı bujilere ve marş motorlarına bakar."
+      "t": "Batarya 40,000 FE tutar. Yanında iki boyut daha oturur: Küçük Kuru Hücre ve büyük Büyük Batarya. Üçü de aynı şekilde çalışır ve aynı bujilere ve marş motorlarına enerji sağlar."
     },
     "create_engines.ponder.battery_sizes.text_2": {
       "h": "1675c5ad2e8a",
@@ -3275,11 +3263,11 @@
     },
     "create_engines.ponder.battery_sizes.text_5": {
       "h": "1c47850179cd",
-      "t": "Bir sıra diğer modlara FE konuşur: Jeneratörleri onu şarj edebilir ve makineleri ondan çekebilir. Bir Eşik Şalteri sıranın şarjını 0 ile 100%% arasında okur."
+      "t": "Bir sıra diğer modlarla FE üzerinden konuşur: Jeneratörleri onu şarj edebilir ve makineleri ondan çekebilir. Bir Eşik Şalteri sıranın şarjını 0 ile 100%% arasında okur."
     },
     "create_engines.ponder.battery_sizes.text_6": {
       "h": "43fe167431ef",
-      "t": "Bir bataryayı yedek yapmak için üzerinde Ayarlı Anahtar kullanın (eğilerek kullanmak bataryayı yine de toplar)."
+      "t": "Yedek yapmak için bir batarya üzerinde Ayarlı Anahtar kullanın (hala onunla çömelmek bataryayı toplar)."
     },
     "create_engines.ponder.battery_sizes.text_7": {
       "h": "0fcc275c29d7",
@@ -3291,7 +3279,7 @@
     },
     "create_engines.ponder.battery_sizes.text_9": {
       "h": "6d0f83e7b188",
-      "t": "Aşınma modu açıkken bir batarya ne kadar çok çekilirse o kadar yavaş şarj tutar, asla yarısının altına düşmez: bkz. Aşınma ve Yıpranma."
+      "t": "Aşınma modu açıkken bir batarya ne kadar çok çekilirse yavaş yavaş o kadar az şarj tutar, asla yarısının altına düşmez: bkz. Aşınma ve Yıpranma."
     },
     "create_engines.ponder.black_box.header": {
       "h": "e2a5d5020183",
@@ -3303,11 +3291,11 @@
     },
     "create_engines.ponder.black_box.text_2": {
       "h": "a237f58fa68c",
-      "t": "Tamamlanmış bir motorun herhangi bir bloğuna yerleştirin: Bir krank şaftı, bir silindir veya bir kapak. Saniyede bir kez motorun hızını, yükünü ve ne kadar sıcak olduğunu kaydeder ve son ten dakikayı tutar."
+      "t": "Tamamlanmış bir motorun herhangi bir bloğuna yerleştirin: Bir krank şaftı, bir silindir veya bir kapak. Saniyede bir kez motorun hızını, yükünü ve ne kadar sıcak olduğunu kaydeder ve son on dakikayı tutar."
     },
     "create_engines.ponder.black_box.text_3": {
       "h": "0810a3e10763",
-      "t": "Üzerindeki gözlükler kasedi en eskisi önce olmak üzere çubuk sıraları halinde okur ve motorun bulunduğu her durum için bir işaret koyar: Stop etmiş, marş basıyor, boşta dönüyor, çalışıyor veya aşırı yüklü."
+      "t": "Üzerindeki gözlükler kasedi en eskisi önce olmak üzere çubuk sıraları halinde okur ve motorun bulunduğu her durum için bir işaret koyar: Stop etmiş, marş basıyor, serbest dönüyor, çalışıyor veya aşırı yüklü."
     },
     "create_engines.ponder.black_box.text_4": {
       "h": "64f6cf04137b",
@@ -3331,7 +3319,7 @@
     },
     "create_engines.ponder.blueprint.text_1": {
       "h": "5b5e27997e71",
-      "t": "Boş bir Tasarı bir motoru kaydeder. İnşa edilmiş bir motorun herhangi bir bloğunda kullanın ve her bloğu, her birinin nasıl takıldığını ve her ayarı hatırlar: Krank kolu açıları, kam zamanlaması ve yakıt ölçümü."
+      "t": "Boş bir Tasarı bir motoru kaydeder. İnşa edilmiş bir motorun herhangi bir bloğunda kullanın ve her bloğu, her birinin nasıl takıldığını ve her ayarı hatırlar: Krank kolu açıları, kam zamanlaması ve yakıt dozajı."
     },
     "create_engines.ponder.blueprint.text_2": {
       "h": "72595ca3d25b",
@@ -3343,15 +3331,15 @@
     },
     "create_engines.ponder.blueprint.text_4": {
       "h": "121d6dc4eec2",
-      "t": "Yalnızca bu modun blokları kaydedilir, Create'in şaftları ve dişlileri asla kaydedilmez. Üzerine kaydetmek için eğilin ve bir motorda kayıtlı bir Tasarı kullanın."
+      "t": "Yalnızca bu modun blokları kaydedilir, Create'in şaftları ve dişlileri asla kaydedilmez. Üzerine kaydetmek için çömelin ve bir motorda kayıtlı bir Tasarı kullanın."
     },
     "create_engines.ponder.blueprint.text_5": {
       "h": "4ff4337a3b44",
-      "t": "Diğer elinizde kayıtlı bir Tasarı ile bir Sıra Kurucu tutun ve alan temizse ve orada inşa etmenize izin veriliyorsa taşıdığınız parçalardan önce krank şaftı olmak üzere tüm motoru döşer. Her parça orada olmadıkça hiçbir şey yerleştirilmez."
+      "t": "Diğer elinizde kayıtlı bir Tasarı ile bir Sıra Kurucu tutun; alan boşsa ve orada inşa etmenize izin veriliyorsa taşıdığınız parçalardan tüm motoru, önce krank şaftını koyarak döşer. Her parça yoksa hiçbir şey yerleştirilmez."
     },
     "create_engines.ponder.blueprint.text_6": {
       "h": "904962cc5bdb",
-      "t": "Metin olarak kopyalamak için havada kayıtlı bir Tasarıyı eğilerek kullanın. Havada kullanılan boş bir tasarı birinin paylaştığı tasarımı yapıştırmanızı ister; sunucu saklamadan önce her bloğu ve ayarı kontrol eder."
+      "t": "Metin olarak kopyalamak için havada kayıtlı bir Tasarıyı çömelerek kullanın. Havada kullanılan boş bir tasarı birinin paylaştığı tasarımı yapıştırmanızı ister; sunucu saklamadan önce her bloğu ve ayarı kontrol eder."
     },
     "create_engines.ponder.blueprint.text_7": {
       "h": "45c18a243967",
@@ -3359,7 +3347,7 @@
     },
     "create_engines.ponder.blueprint.text_8": {
       "h": "726b3ecb2c9f",
-      "t": "Çerçeveli Tasarı onu bir duvara çizim olarak asar. Çerçeve üzerinde kayıtlı bir Tasarı kullanın ve geri almak için boş bir elle eğilin."
+      "t": "Çerçeveli Tasarı onu bir duvara çizim olarak asar. Çerçeve üzerinde kayıtlı bir Tasarı kullanın ve geri almak için boş elle çömelin."
     },
     "create_engines.ponder.camshaft.header": {
       "h": "70f83b8a9025",
@@ -3367,7 +3355,7 @@
     },
     "create_engines.ponder.camshaft.text_1": {
       "h": "a007d4be0aa0",
-      "t": "Bir silindir kapağına veya altındaki silindir bloğuna temas eden bir Kam Çıkıntısı, kam şaftı döndükçe vanalarını açar ve enjektörünü ateşler. Kam şaftını kesintisiz tutun: Blokları arasındaki düz bir Şaft, çıkıntıları kam olmadan kesik bırakır."
+      "t": "Bir silindir kapağına veya altındaki silindir bloğuna temas eden bir Kam Çıkıntısı, kam şaftı döndükçe supaplarını açar ve enjektörünü ateşler. Kam şaftını kesintisiz tutun: Blokları arasındaki düz bir Şaft, çıkıntıları kam olmadan kesik bırakır."
     },
     "create_engines.ponder.camshaft.text_2": {
       "h": "cbbce3fa24f1",
@@ -3375,11 +3363,11 @@
     },
     "create_engines.ponder.camshaft.text_3": {
       "h": "d23e110cd2af",
-      "t": "Değer paneli ile ayarlanan Çıkıntı Açısı, vanaların pistona kıyasla ne zaman açılacağına karar verir. Gözlükler zamanında, erken mi yoksa geç mi olduğunu gösterir."
+      "t": "Değer paneli ile ayarlanan Çıkıntı Açısı, supapların pistona kıyasla ne zaman açılacağına karar verir. Gözlükler zamanında, erken mi yoksa geç mi olduğunu gösterir."
     },
     "create_engines.ponder.camshaft.text_4": {
       "h": "a97db66774f5",
-      "t": "Kam şaftı yarı hızda döner, bu nedenle bir çıkıntı açısı iki kat sayılır. 180° aralıklı iki açı da vanaları zamanlar, ancak biri silindiri diğerinden tam bir krank turu sonra ateşler. Bu seçim ateşleme sırasının nasıl ayarlandığıdır: bkz. Ateşleme Sırası ve Düzgün Çalışma."
+      "t": "Kam şaftı yarı hızda döner, bu nedenle bir çıkıntı açısı iki kat sayılır. 180° aralıklı iki açı da supapları zamanlar, ancak biri silindiri diğerinden tam bir krank turu sonra ateşler. Bu seçim ateşleme sırasının nasıl ayarlandığıdır: bkz. Ateşleme Sırası ve Düzgün Çalışma."
     },
     "create_engines.ponder.camshaft.text_5": {
       "h": "348262ba71b2",
@@ -3407,11 +3395,11 @@
     },
     "create_engines.ponder.choosing_a_fuel.text_3": {
       "h": "34656d091585",
-      "t": "Dizel Jeneratörler gibi diğer modlardan elde edilen Biyodizel (33), kurumun yarısı ve kükürtsüz olması için biraz enerjiden feragat eder. Dizel ve bitkisel yağ kompresyon ile yanar, bujisi yoktur."
+      "t": "Diesel Generators gibi diğer modlardan elde edilen Biyodizel (33), kurumun yarısı ve kükürtsüz olması için biraz enerjiden feragat eder. Dizel ve bitkisel yağ kompresyonla tutuşur, bujisi yoktur."
     },
     "create_engines.ponder.choosing_a_fuel.text_4": {
       "h": "9a4a72f8e391",
-      "t": "Benzin (40) ve gaz yağı (38) bir bujiye veya pilot püskürtmeye ihtiyaç duyar. Gaz yağı süperşarja benzinden daha iyi dayanır. Etanol (27) ve metanol (22) en az enerjiyi taşır ancak hava-yakıt karışımını soğutur ve temiz yanar, bu da süperşarjlı bir motorun istediği şeydir."
+      "t": "Benzin (40) ve gaz yağı (38) bir bujiye veya pilot püskürtmeye ihtiyaç duyar. Gaz yağı takviye basıncına benzinden daha iyi dayanır. Etanol (27) ve metanol (22) en az enerjiyi taşır ancak hava-yakıt karışımını soğutur ve temiz yanar, bu da yüksek takviye basınçlı bir motorun istediği şeydir."
     },
     "create_engines.ponder.choosing_a_fuel.text_5": {
       "h": "18404267f3e7",
@@ -3435,7 +3423,7 @@
     },
     "create_engines.ponder.compact_v.text_4": {
       "h": "b1676fc5ca34",
-      "t": "Bir çıkıntı her iki sıradaki silindirleri çalıştırır. Açısı ilkinin zamanlamasını ayarlar ve diğerleri kendi krank açılarını takip eder, bu nedenle bir V motorunun her krank kolu için ayarlanacak bir kam şaftına ve bir çıkıntıya ihtiyacı vardır. Gözlükler bir silindirin ne zaman tam zamanında olduğunu gösterir."
+      "t": "Bir çıkıntı her iki sıradaki silindirleri çalıştırır. Açısı ilkinin zamanlamasını ayarlar ve diğerleri kendi krank açılarını takip eder, bu nedenle bir V motorunun her krank kolu için ayarlanacak bir kam şaftına ve bir çıkıntıya ihtiyacı vardır. Gözlükler bir silindirin zamanında olup olmadığını gösterir."
     },
     "create_engines.ponder.compact_v.text_5": {
       "h": "8c5744d8bd1e",
@@ -3443,7 +3431,7 @@
     },
     "create_engines.ponder.compact_v.text_6": {
       "h": "80ffc3cf8ef7",
-      "t": "Büyük bir motorun sert kalması da bu sayededir. Uzun bir krank yük altında bükülür: Tek bir krank şaftı üzerindeki sekiz düz krank kolunu (beş Hafif, on altı Ağır) geçtikten sonra, krank kolu başına yaklaşık yüzde 2.5 güç değerine mal olur."
+      "t": "Büyük bir motorun sert kalması da bu sayededir. Uzun bir krank yük altında bükülür: Tek bir krank şaftı üzerindeki sekiz düz krank kolunu (beş Hafif, on altı Ağır) geçtikten sonra, krank kolu başına yaklaşık yüzde 2,5 güç değerine mal olur."
     },
     "create_engines.ponder.compact_v.text_7": {
       "h": "a6d6e0739352",
@@ -3455,15 +3443,15 @@
     },
     "create_engines.ponder.compression.text_1": {
       "h": "ca141faf8717",
-      "t": "Motor Pistonu düz olandır. Bir Hassas Mekanizma ile yapılan Dövme Piston daha hafiftir ve daha az sürüklenir ve aşınma modunda çok daha uzun ömürlüdür. Aşağıdaki ikisi ondan yapılmıştır."
+      "t": "Motor Pistonu düz olanıdır. Hassas Mekanizma ile yapılan Dövme Piston daha hafiftir, daha az sürtünme yapar ve aşınma modunda çok daha uzun ömürlüdür. Aşağıdaki ikisi bundan yapılmıştır."
     },
     "create_engines.ponder.compression.text_2": {
       "h": "4932758be095",
-      "t": "Yüksek Kompresyonlu Piston hava-yakıt karışımını daha sert sıkar: Döndürülmesi daha zordur ve düşük hızda daha zayıftır, ancak motor hızlı döndüğünde çok daha güçlüdür. Ağır süperşarj altında ona etanol veya metanol verin."
+      "t": "Yüksek Kompresyonlu Piston hava-yakıt karışımını daha sert sıkar: Döndürülmesi daha zordur ve düşük hızda daha zayıftır, ancak motor hızlı döndüğünde çok daha güçlüdür. Yüksek takviye basıncında ona etanol veya metanol verin."
     },
     "create_engines.ponder.compression.text_3": {
       "h": "b15c2b369c58",
-      "t": "Düşük Kompresyonlu Piston tam tersini yapar: Süperşarj olmadan daha az güç ve benzinde çok daha fazla süperşarj için yer. Bujisi olmayan bir dizel, Dövme Piston üzerinde olduğu kadar kolay yanar."
+      "t": "Düşük Kompresyonlu Piston tam tersini yapar: Takviye basıncı olmadan daha az güç ve benzinde çok daha fazla takviye basıncı için yer. Bujisi olmayan bir dizel, Dövme Piston üzerinde olduğu kadar kolay yanar."
     },
     "create_engines.ponder.compression.text_4": {
       "h": "2c516283ad41",
@@ -3471,11 +3459,11 @@
     },
     "create_engines.ponder.compression.text_5": {
       "h": "5a625c8e437c",
-      "t": "Rotor Yuvası, Yüksek ve Düşük Kompresyonlu Rotorları, hızı daha erken yakalayan Hafif bir Rotoru veya daha az sürükleme ile daha hafif olan Hassas bir Rotoru alır. Her biri bir turboya veya Isı Değiştiricisine daha fazla ısı gönderir."
+      "t": "Bir Rotor Yuvası, Yüksek ve Düşük Kompresyonlu Rotorları, hızı daha erken yakalayan Hafif bir Rotoru veya daha az sürtünmeyle daha hafif olan Hassas bir Rotoru kabul eder. Her biri bir turboya veya Isı Değiştiriciye daha fazla ısı gönderir."
     },
     "create_engines.ponder.compression.text_6": {
       "h": "c0c162f3b14f",
-      "t": "Takılmış bir pistona sağ tıklayarak üç adede kadar Piston Sekmanı takın. Her biri biraz daha fazla güç için karışımı biraz daha iyi sızdırmaz hale getirir. Asla aşınmazlar. Biyel kolu dışarıdayken, onları çıkarmak için boş bir elle eğilin."
+      "t": "En fazla üç Piston Sekmanı takılmış bir pistona sağ tıklayın. Her biri biraz daha fazla güç için dolguyu biraz daha iyi sızdırmaz hale getirir. Asla aşınmazlar. Biyel kolu dışarıdayken, çıkarmak için boş elle çömelin."
     },
     "create_engines.ponder.compression_brake.header": {
       "h": "e17dd6b7aa2a",
@@ -3483,11 +3471,11 @@
     },
     "create_engines.ponder.compression_brake.text_1": {
       "h": "2729107a55c2",
-      "t": "Kompresyon Freni bir kam şaftı uzunluğudur. Her piston kompresyon strokunun tepe noktasına ulaştığında egzoz vanalarını açar, böylece sıkıştırılmış hava pistonu tekrar aşağı itmek yerine kaçar."
+      "t": "Kompresyon Freni bir kam şaftı uzunluğudur. Her piston kompresyon strokunun tepe noktasına ulaştığında egzoz supaplarını açar, böylece sıkıştırılmış hava pistonu tekrar aşağı itmek yerine kaçar."
     },
     "create_engines.ponder.compression_brake.text_2": {
       "h": "e827068708f6",
-      "t": "Sadece yakıt kesildiğinde fren yapar: Kam şaftının geri kalanına 15'lik bir redstone sinyali verin, böylece fren asla çalışan bir motorla savaşamaz."
+      "t": "Sadece yakıt kesildiğinde fren yapar: Kam şaftının geri kalanına 15'lik bir redstone sinyali verin, böylece fren çalışan bir motorla asla çekişmez."
     },
     "create_engines.ponder.compression_brake.text_3": {
       "h": "8d29c05fb08b",
@@ -3499,7 +3487,7 @@
     },
     "create_engines.ponder.compression_brake.text_5": {
       "h": "3c9729cf9062",
-      "t": "Daha büyük bir motor, daha fazla kompresyon ve daha fazla süperşarj daha sert fren yapar. Bir rotorun vanası yoktur ve bunu görmezden gelir: Bir Egzoz Freni kullanın."
+      "t": "Daha büyük bir motor, daha yüksek kompresyon ve daha fazla takviye basıncı daha sert fren yapar. Bir rotorun supabı yoktur ve bunu görmezden gelir: Bir Egzoz Freni kullanın."
     },
     "create_engines.ponder.coupled_cranks.header": {
       "h": "4cd84d273a97",
@@ -3511,11 +3499,11 @@
     },
     "create_engines.ponder.coupled_cranks.text_2": {
       "h": "35d25e8e80c7",
-      "t": "Onları bire bir dişliyle birbirine bağlayın ve tek bir devir setini paylaşan tek bir motor haline gelirler. Herhangi bir Create dişli sistemi bunu yapar: Dişliler, zincir sürücüleri, şanzımanlar, kayışlar."
+      "t": "Onları bire bir oranında dişlilerle bağlayın, tek bir devir setini paylaşan tek bir motor haline gelsinler. Herhangi bir Create dişli sistemi bunu yapar: dişliler, zincir tahrikleri, şanzımanlar, kayışlar."
     },
     "create_engines.ponder.coupled_cranks.text_3": {
       "h": "13f2d3068551",
-      "t": "Geçmeli iki dişli ikinci krankı diğer yöne döndürür; motor buna izin verir. Her krank kolunun açısı yine de pistonunun döngüdeki yerini ayarlar ve Zamanlama Aleti her hattaki krank kollarını ve çıkıntıları aynı anda ayarlar."
+      "t": "Birbirine geçen iki dişli ikinci krankı diğer yöne döndürür; motor buna izin verir. Her krank kolunun açısı yine de pistonunun döngüdeki yerini ayarlar ve Zamanlama Aleti her hattaki krank kollarını ve çıkıntıları aynı anda ayarlar."
     },
     "create_engines.ponder.coupled_cranks.text_4": {
       "h": "b46d6edb7e5f",
@@ -3547,11 +3535,11 @@
     },
     "create_engines.ponder.crankshaft.text_5": {
       "h": "74dcca954010",
-      "t": "Bir krank kolunun farklı yüzlerindeki silindirler onun pinini paylaşır. Bu bir V düzeni oluşturur: Asla bir motor tipi seçmezsiniz, onu inşa edersiniz. Bir silindir krank koluna çapraz olarak da durabilir: Eğilin ve krank kolu yüzünün kenarına yakın bir yere tıklayın."
+      "t": "Bir krank kolunun farklı yüzlerindeki silindirler onun pinini paylaşır. Bu bir V düzeni oluşturur: Asla bir motor tipi seçmezsiniz, onu inşa edersiniz. Bir silindir krank koluna çapraz ve dik de durabilir: Çömelin ve krank kolu yüzünün kenarına yakın bir yere tıklayın."
     },
     "create_engines.ponder.crankshaft.text_6": {
       "h": "941d53fc27e7",
-      "t": "Bir krank şaftı bir motordur. Uçlarındaki şaftlar ve dişliler aracılığıyla kinetik ağı sürer."
+      "t": "Tek bir krank şaftı tek bir motordur. Uçlarındaki şaftlar ve dişliler aracılığıyla kinetik ağı tahrik eder."
     },
     "create_engines.ponder.crankshaft.text_7": {
       "h": "5b49942230d6",
@@ -3559,7 +3547,7 @@
     },
     "create_engines.ponder.crankshaft.text_8": {
       "h": "958e6add6145",
-      "t": "Üzerine bir demir bloğu yerleştirilmiş Ağır Krank Kolu, yavaş bir ağda bir veya iki silindiri yumuşatır ve on altı krank koluna kadar sert kalır, ancak daha fazla sürüklenir ve devirlenmesi yavaştır."
+      "t": "Bir Ağır Krank Kolu (üzerine yerleştirilmiş bir demir bloğu), yavaş bir ağdaki bir veya iki silindiri pürüzsüzleştirir ve on altı krank koluna kadar sert kalır, ancak daha fazla sürtünme yapar ve devirlenmesi yavaştır."
     },
     "create_engines.ponder.cylinder.header": {
       "h": "3df0d841707d",
@@ -3571,7 +3559,7 @@
     },
     "create_engines.ponder.cylinder.text_2": {
       "h": "a8fc7b211309",
-      "t": "Sağ tıklayarak bir Biyel Kolu ve bir Motor Pistonu takın. Onları çıkarmak için boş bir elle eğilip sağ tıklayın."
+      "t": "Sağ tıklayarak bir Biyel Kolu ve bir Motor Pistonu takın. Onları çıkarmak için boş elle çömelip sağ tıklayın."
     },
     "create_engines.ponder.cylinder.text_3": {
       "h": "8c8fce935436",
@@ -3579,11 +3567,11 @@
     },
     "create_engines.ponder.cylinder.text_4": {
       "h": "3a59641bbe56",
-      "t": "Silindir Kapağı deliği kapatır. Vanaları ve takılması gereken bir Yakıt Enjektörünü tutar."
+      "t": "Silindir Kapağı deliği kapatır. Supapları ve takılması gereken bir Yakıt Enjektörünü tutar."
     },
     "create_engines.ponder.cylinder.text_5": {
       "h": "77368e504661",
-      "t": "Kapağın diğer yüzleri onun bağlantılarıdır: Bir hava girişi ve bir egzoz. Kapağa veya altındaki silindire temas eden bir Kam Çıkıntısı vanaları ve enjektörü çalıştırır."
+      "t": "Kapağın diğer yüzleri onun bağlantılarıdır: Bir hava girişi ve bir egzoz. Kapağa veya altındaki silindire temas eden bir Kam Çıkıntısı supapları ve enjektörü çalıştırır."
     },
     "create_engines.ponder.cylinder.text_6": {
       "h": "584216664c82",
@@ -3603,11 +3591,11 @@
     },
     "create_engines.ponder.differential.header": {
       "h": "d78816d95cb1",
-      "t": "Diferansiyel ile Gücü Bölme"
+      "t": "Diferansiyel ile Tahriki Ayırma"
     },
     "create_engines.ponder.differential.text_1": {
       "h": "4d4ca316df89",
-      "t": "Diferansiyel, düz çıkışı olmayan bir şanzımandır. Güç tek şaftından girer ve her ikisi de aynı yöne dönen iki taraftan çıkar."
+      "t": "Diferansiyel, düz çıkışı olmayan bir şanzımandır. Tahrik tek şaftından girer ve her ikisi de aynı yöne dönen iki yan yüzeyden çıkar."
     },
     "create_engines.ponder.differential.text_10": {
       "h": "1f47e612ce4d",
@@ -3623,7 +3611,7 @@
     },
     "create_engines.ponder.differential.text_4": {
       "h": "c3e3d2da85a0",
-      "t": "Redstone ya hep ya hiç kilididir. Kısmi bir kavrama için değer paneli yüzde 0 ile 100 arasında bir kilit ayarlar ve açığı kilitliye doğru harmanlar. Bu kaymalı diferansiyeldir: Taraflar yine de farklılık gösterir, ancak daha az."
+      "t": "Redstone ya hep ya hiç kilididir. Kısmi bir kavrama için değer paneli yüzde 0 ile 100 arasında bir kilit ayarlar ve açığı kilitliye doğru harmanlar. Bu sınırlı kaymalı bir diferansiyeldir: Taraflar yine de farklılık gösterir, ancak daha az."
     },
     "create_engines.ponder.differential.text_5": {
       "h": "fb8ec37ad10f",
@@ -3659,11 +3647,11 @@
     },
     "create_engines.ponder.dyno.text_3": {
       "h": "ccacc6766887",
-      "t": "Motorun ne için derecelendirildiğini SU ve beygir gücü cinsinden gösterir: Yakıtı, karışımı, süperşarjı ve ne kadar pürüzlü çalıştığından sonra."
+      "t": "Motorun ne için derecelendirildiğini SU ve beygir gücü cinsinden gösterir: yakıtı, karışımı, takviye basıncı ve ne kadar pürüzlü çalıştığı hesaba katıldıktan sonra."
     },
     "create_engines.ponder.dyno.text_4": {
       "h": "5a9f059d0117",
-      "t": "Bir parçayı değiştirin ve tekrar ölçer. Gözlükler daha sonra yeni çalışmayı sonuncusuna göre ayarlar: Tepe gücü, tepe torku ve güç bandı, her biri yukarı veya aşağı."
+      "t": "Bir parçayı değiştirin ve tekrar ölçer. Gözlükler yeni ölçümü bir öncekiyle karşılaştırır: tepe gücü, tepe torku ve güç bandı, her biri artmış veya azalmış olarak."
     },
     "create_engines.ponder.dyno.text_5": {
       "h": "f2c3323e9105",
@@ -3691,7 +3679,7 @@
     },
     "create_engines.ponder.electric_parts.text_5": {
       "h": "8ff20b1f412e",
-      "t": "Her ikisi de yalnızca yedek olmayan bataryalardan çeker, bu nedenle bir batarya üzerindeki Ayarlı Anahtar şarjını marş motoru ve bujiler için tutar. Kapaktaki gözlükler neyin takılı olduğunu söyler; Dinamik onları yalnızca sıra şarjı ayırabildiğinde derecelendirir."
+      "t": "Her ikisi de yalnızca yedek olmayan bataryalardan çeker, bu nedenle bir batarya üzerindeki Ayarlı Anahtar şarjını marş motoru ve bujiler için tutar. Kapaktaki gözlükler neyin takılı olduğunu söyler; Dinamometre onları yalnızca batarya sırası şarjı ayırabildiğinde derecelendirir."
     },
     "create_engines.ponder.engine_casing.header": {
       "h": "3736ca80c202",
@@ -3700,10 +3688,6 @@
     "create_engines.ponder.engine_casing.text_1": {
       "h": "7b7cacc5b0a8",
       "t": "Boruları olan bir silindir sırası bakılacak çok sayıda gevşek parçadır."
-    },
-    "create_engines.ponder.engine_casing.text_2": {
-      "h": "e9c0a783daed",
-      "t": "Motor Kaplaması bir motorun etrafına bir kaput inşa etmek için kullanılan plakadır. Motorun nasıl çalıştığı hakkında hiçbir şeyi değiştirmez. Yan yana kaplama tek bir plakada birleşir, böylece istediğiniz gibi kaplayın."
     },
     "create_engines.ponder.engine_casing.text_3": {
       "h": "04613e5f64e9",
@@ -3719,7 +3703,7 @@
     },
     "create_engines.ponder.engine_casing.text_6": {
       "h": "8112b9ca83f1",
-      "t": "Boruların, sensörlerin, kam şaftının ve bir yağ karterinin kullandığı yüzleri açık bırakın: Kaplama hiçbir şeye katılmaz, bu yüzden onların yerini alamaz."
+      "t": "Boruların, sensörlerin, kam şaftının ve bir yağ karterinin kullandığı yüzleri açık bırakın: Kaplama hiçbir şeyi bağlamaz, bu yüzden onların yerini alamaz."
     },
     "create_engines.ponder.engine_readouts.header": {
       "h": "9c4c99489302",
@@ -3739,7 +3723,7 @@
     },
     "create_engines.ponder.engine_readouts.text_4": {
       "h": "e42d6c6d1f0f",
-      "t": "Yük, ağın derecelendirmesinden ne kadar istediğidir. Sıcaklık derece veya blok sıcak olduğunda dolu olan bir çubuk verir. Motor Süperşarjı ve Motor Derecelendirilmiş Torku da oradadır ve Motor Arızası neyin yanlış olduğunu adlandırır."
+      "t": "Yük, ağın derecelendirmesinden ne kadar istediğidir. Sıcaklık derece veya blok sıcak olduğunda dolu olan bir çubuk verir. Motor Takviye Basıncı ve Motor Derecelendirilmiş Torku da oradadır ve Motor Arızası neyin yanlış olduğunu adlandırır."
     },
     "create_engines.ponder.engine_readouts.text_5": {
       "h": "1640689ecc24",
@@ -3755,11 +3739,11 @@
     },
     "create_engines.ponder.exhaust_brake.text_1": {
       "h": "f0c33d66a121",
-      "t": "Rotor Yuvasının yakıtını kesecek kam şaftı yoktur. Egzozuna bağlanan kelebek vana olan Egzoz Freni onu durdurur ve frenler."
+      "t": "Rotor Yuvası'nın yakıtını kesecek kam şaftı yoktur. Egzozuna boruyla bağlanan kelebek supaplı bir Egzoz Freni onu durdurur ve frenler."
     },
     "create_engines.ponder.exhaust_brake.text_2": {
       "h": "86a80345c2bf",
-      "t": "Herhangi bir redstone sinyali o egzozdaki rotorların yakıtını keser. Sinyal ne kadar yüksek olursa vana o kadar kapanır ve o kadar sert fren yaparlar."
+      "t": "Herhangi bir redstone sinyali o egzozdaki rotorların yakıtını keser. Sinyal ne kadar yüksek olursa supap o kadar kapanır ve o kadar sert fren yaparlar."
     },
     "create_engines.ponder.exhaust_brake.text_3": {
       "h": "cc3f8db1d3cd",
@@ -3771,7 +3755,7 @@
     },
     "create_engines.ponder.firing_order.text_1": {
       "h": "75e09c63f217",
-      "t": "Dört zamanlı bir silindir, krankın her iki dönüşünde (720°) bir güç stroku verir. Sürenin geri kalanında yalnızca krank şaftını sürükler, bu nedenle tek bir silindir motorun her strokta dalgalanmasına ve aralarında yavaşlamasına neden olur. Bu dalgalanma hız dalgalanmasıdır."
+      "t": "Dört zamanlı bir silindir krankın her iki turunda bir güç stroku verir: 720°. Sürenin geri kalanında krank şaftında yalnızca sürtünme yapar, bu nedenle tek bir silindir motorun her strokta fırlamasına ve aralarında yavaşlamasına neden olur. Bu fırlama hız dalgalanmasıdır."
     },
     "create_engines.ponder.firing_order.text_10": {
       "h": "039ad3aa00ca",
@@ -3819,7 +3803,7 @@
     },
     "create_engines.ponder.firing_order.text_7": {
       "h": "59ea75fa2bfc",
-      "t": "İki açı her silindirin ne zaman ateşleyeceğini ayarlar. Krank kolunun açısı bir turda pistonunun nerede tepe yapacağını ayarlar: Bir krank kolunu döndürün ve pistonu o kadar erken veya geç tepe yapsın."
+      "t": "İki açı her silindirin ne zaman ateşleyeceğini ayarlar. Krank kolunun açısı pistonunun bir turun neresinde tepe noktasına ulaşacağını ayarlar: Bir krank kolunu döndürürseniz pistonu o kadar erken veya geç tepe noktasına ulaşır."
     },
     "create_engines.ponder.firing_order.text_8": {
       "h": "aba9f477b0e2",
@@ -3835,7 +3819,7 @@
     },
     "create_engines.ponder.flywheel.text_1": {
       "h": "4bad9f03290d",
-      "t": "Bir güç stroku krankı sertçe iter ve aradaki stroklar yalnızca sürükler. Hız her döngüde dalgalanır ve bir Create ağı darbeler değil, sabit bir tork ister."
+      "t": "Güç stroku krankı sertçe iter ve aradaki stroklar yalnızca sürtünme yapar. Hız her döngüde fırlama yapar ve Create ağı darbeler değil, kararlı bir tork ister."
     },
     "create_engines.ponder.flywheel.text_2": {
       "h": "ecd6ad1c7357",
@@ -3875,7 +3859,7 @@
     },
     "create_engines.ponder.fuels.text_3": {
       "h": "831112928f78",
-      "t": "Bir Blaze Ocağı veya Egzoz Isı Değiştiricisi üzerinde ısıtılan bir Hazne, Bitkisel Yağı kömürle pişirerek Dizel haline getirir. Dizel daha sonra blaze tozu ile Benzin haline veya ışık taşı tozu ile Gaz Yağı haline kırılır."
+      "t": "Bir Blaze Ocağı veya Egzoz Isı Değiştiricisi üzerinde ısıtılan bir Hazne, Bitkisel Yağı kömürle pişirerek Dizel haline getirir. Dizel daha sonra alev tozu ile Benzin haline veya parlak taş tozu ile Gaz Yağı haline kırılır."
     },
     "create_engines.ponder.fuels.text_4": {
       "h": "e58b38c2be64",
@@ -3907,7 +3891,7 @@
     },
     "create_engines.ponder.governor.text_1": {
       "h": "da51e04750bd",
-      "t": "Bir motorun hızı yüküne bağlıdır: Onu serbest bırakın yarışır, yükleyin yavaşlar. Sürdüğü her şey bu hız ne olursa olsun çalışır."
+      "t": "Bir motorun hızı yüküne bağlıdır: serbest bırakırsanız devirlenir, yük bindirirseniz yavaşlar. Tahrik ettiği her şey o anki hız ne olursa olsun çalışır."
     },
     "create_engines.ponder.governor.text_2": {
       "h": "dfdf7302ce01",
@@ -3935,7 +3919,7 @@
     },
     "create_engines.ponder.governor.text_8": {
       "h": "95296ab8bae7",
-      "t": "Ayrıca motor ne zaman yarışacak olsa yakıtı gevşetir, bu nedenle yüksüz yönetilen bir motor, yarışan bir motorun yaktığı yakıtın küçük bir kısmıyla rölantide çalışır."
+      "t": "Ayrıca motor aşırı devire çıkacak olduğunda yakıtı kısar, bu nedenle yüksüz yönetilen bir motor, aşırı devirde dönen bir motorun yaktığı yakıtın küçük bir kısmıyla rölantide çalışır."
     },
     "create_engines.ponder.headphones.header": {
       "h": "4af2474e38d5",
@@ -3955,7 +3939,7 @@
     },
     "create_engines.ponder.headphones.text_4": {
       "h": "440082a2536e",
-      "t": "Müzik, menü sesli ve sesli sohbet dünyadan gelmediği için oldukları gibi bırakılır."
+      "t": "Müzik, menü sesleri ve sesli sohbet dünyadan gelmediği için oldukları gibi bırakılır."
     },
     "create_engines.ponder.heat_exchanger.header": {
       "h": "dcd5a4f92b95",
@@ -3975,11 +3959,11 @@
     },
     "create_engines.ponder.heat_exchanger.text_4": {
       "h": "aeea3f858807",
-      "t": "Yaklaşık yediden itibaren Blaze Pasta beslenen bir Blaze Ocağı gibi aşırı ısıtılmış sayılır: İki kat Etanol, Metanol ve Kullanılmış Yağı daha fazla Motor Yağına dönüştürmek için yeterlidir."
+      "t": "Yaklaşık yediden itibaren, Blaze Pastasıyla beslenen bir Blaze Ocağı gibi aşırı ısıtılmış sayılır: İki kat Etanol, Metanol ve Kullanılmış Yağı daha fazla Motor Yağına dönüştürmek için yeterlidir."
     },
     "create_engines.ponder.heat_exchanger.text_5": {
       "h": "583ac42d8935",
-      "t": "Yaklaşık bir saniye içinde ısınır ve soğur ve motora hiçbir şeye mal olmaz. Isısı da bir redstone sinyali olarak çıkar ve gözlükler onu saniyede HU (ısı birimi) cinsinden okur."
+      "t": "Yaklaşık bir saniye içinde ısınır ve soğur, motora hiçbir maliyeti yoktur. Isısı da bir redstone sinyali olarak çıkar ve gözlükler onu saniyede HU (ısı birimi) cinsinden okur."
     },
     "create_engines.ponder.heat_exchanger.text_6": {
       "h": "01480dc77e87",
@@ -3991,7 +3975,7 @@
     },
     "create_engines.ponder.heat_exchanger.text_8": {
       "h": "9b07bf959fe7",
-      "t": "Yeri bir akışkan tankı aynı şekilde ısıtılan bir kazandır: Tutuşturulmuş bir kazan seviyesidir ve köpüren ikidir. Üzerine Create steam engines koyun ve güçleri motorunkine katılır: Bacadan çıkan ısıdan kombine bir döngü."
+      "t": "Yerine konan bir akışkan tankı aynı şekilde ısıtılan bir kazandır: Tutuşturulmuş durum bir kazan seviyesi, köpüren durum iki seviyedir. Üzerine Create buhar motorları koyun ve güçleri motorunkine eklenir: Bacadan çıkıp giden ısıdan elde edilen birleşik bir çevrim."
     },
     "create_engines.ponder.heat_exchanger.text_9": {
       "h": "36b679a6a480",
@@ -4031,19 +4015,19 @@
     },
     "create_engines.ponder.hi_flow.text_1": {
       "h": "eb19690a44ce",
-      "t": "Yüksek Akışlı Hava Manifold, bir Hava Manifoldunun bulunduğu yere düşen daha geniş bir borudur. Aynı kapaklara, borulara ve açıklıklara katılır."
+      "t": "Yüksek Akışlı Hava Manifoldu, bir Hava Manifoldunun bulunduğu yere takılan daha geniş bir borudur. Aynı kapaklara, borulara ve açıklıklara bağlanır."
     },
     "create_engines.ponder.hi_flow.text_2": {
       "h": "55526550ad2d",
-      "t": "Geniş bir hat silindirlerin yüksek hızda daha fazla dolmasını sağlar, her iki tarafı genişken tam hızda yaklaşık dörtte bir daha fazla. Yavaşken havası daha yavaş hareket eder ve biraz daha az koçbaşı yapar, böylece yaklaşık 64 RPM'nin altında yüzde bir kaç geri verir."
+      "t": "Geniş bir hat silindirlerin yüksek hızda daha fazla dolmasını sağlar: her iki taraf genişken tam hızda yaklaşık dörtte bir daha fazla. Yavaşken havası daha yavaş hareket eder ve silindire biraz daha az basınçla girer, böylece yaklaşık 64 RPM'nin altında yüzde birkaç geri verir."
     },
     "create_engines.ponder.hi_flow.text_3": {
       "h": "26eac406e379",
-      "t": "Bir silindir ancak egzozu onu boşalttığı kadar hızlı dolabilir. Yüksek Akışlı Egzoz Manifoldunu da takın yoksa egzoz motoru tutar. Yüksek Akışlı bir borunun üzerindeki gözlükler hangi tarafın olduğunu söyler."
+      "t": "Bir silindir ancak egzozunun onu boşalttığı kadar hızlı dolabilir. Yüksek Akışlı Egzoz Manifoldunu da takın, yoksa egzoz motoru geride tutar. Yüksek Akışlı bir borunun üzerindeki gözlükler hangi tarafın bunu yaptığını söyler."
     },
     "create_engines.ponder.hi_flow.text_4": {
       "h": "b6de1bb603c2",
-      "t": "Yalnızca kısmen geniş olan bir hat, geniş boru payı ve o borunun nerede olduğu ile solur."
+      "t": "Yalnızca kısmen geniş olan bir hat, geniş boru payına ve o borunun yerine göre solur."
     },
     "create_engines.ponder.hi_flow.text_5": {
       "h": "b9a1bb65f521",
@@ -4071,7 +4055,7 @@
     },
     "create_engines.ponder.jerry_can.text_3": {
       "h": "0bb3159a3788",
-      "t": "Bir kovanın yapacağı gibi bir kovalık miktarı dökmek için yerde eğilin ve kullanın."
+      "t": "Bir kovanın yapacağı gibi bir kovalık miktarı dökmek için yerde çömelip kullanın."
     },
     "create_engines.ponder.lubrication.header": {
       "h": "0d211c58dc72",
@@ -4083,7 +4067,7 @@
     },
     "create_engines.ponder.lubrication.text_2": {
       "h": "4cadb08633f9",
-      "t": "Yeni bir motor kurudur. Kuru parçalar sürüklenir: Yağı olmayan bir motor yine de çalışır, ancak hızının yaklaşık yarısında tepe yapar ve yedekte daha az torku vardır."
+      "t": "Yeni bir motor kurudur. Kuru parçalar sürtünür: Yağı olmayan bir motor yine de çalışır, ancak hızı yaklaşık yarıda takılır ve yedekte daha az torku vardır."
     },
     "create_engines.ponder.lubrication.text_3": {
       "h": "90ab323c295c",
@@ -4103,7 +4087,7 @@
     },
     "create_engines.ponder.lubrication.text_7": {
       "h": "d656a81bd543",
-      "t": "Motor Yağı, bir Slime Ball, Magma Kreması, iki Kil Topu veya en çok Gliserin ile ısıtılmış bir Haznede karıştırılmış Bitkisel Yağdır. The Factory Must Grow'un yağlama yağı ve Petrochem'in yağlayıcısı da çalışır."
+      "t": "Motor Yağı, bir Balçık Topu, Magma Kreması, iki Kil Topu veya en çok verim için Gliserin ile ısıtılmış bir Haznede karıştırılmış Bitkisel Yağdır. The Factory Must Grow'un yağlama yağı ve Petrochem'in yağlayıcısı da çalışır."
     },
     "create_engines.ponder.maf_sensor.header": {
       "h": "503c265d681b",
@@ -4123,7 +4107,7 @@
     },
     "create_engines.ponder.maf_sensor.text_4": {
       "h": "b8fa44e85605",
-      "t": "Yakıt Ölçümü artık önemli değildir ve enjektör en fazla alışılagelmiş püskürtmesinin iki katını verebilir."
+      "t": "Yakıt Dozajı artık önemli değildir ve enjektör en fazla mutat püskürtmesinin iki katını verebilir."
     },
     "create_engines.ponder.maf_sensor.text_5": {
       "h": "55aee87a93cd",
@@ -4155,7 +4139,7 @@
     },
     "create_engines.ponder.maker_plate.text_5": {
       "h": "c1f76222e299",
-      "t": "Bir boya yüzünü veya eğilirken veya kenarın kendisine tıkladığınızda kenarını renklendirir ve bir kova su onu tekrar pirinçe yıkar. Bir ışıyan mürekkep kesesi metni parlatır; bir mürekkep kesesi söndürür."
+      "t": "Bir boya yüzünü, çömelirken veya kenarın kendisine tıkladığınızda ise kenarını renklendirir ve bir kova su onu tekrar pirinç rengine yıkar. Parlayan mürekkep kesesi metni parlatır; sıradan bir mürekkep kesesi söndürür."
     },
     "create_engines.ponder.maker_plate.text_6": {
       "h": "ea6e5a7b41a7",
@@ -4164,10 +4148,6 @@
     "create_engines.ponder.maker_plate.text_7": {
       "h": "60a55dd935bc",
       "t": "Damgaladıktan sonra motoru değiştirin ve rakamlar solar: Damga tekrar damgalanana kadar güncelliğini yitirmiştir. Aşınma asla sayılmaz."
-    },
-    "create_engines.ponder.maker_plate.text_8": {
-      "h": "8c0474496053",
-      "t": "Yan yana duran plakalar, çerçeveli tasarıların yaptığı gibi, tam bir dikdörtgen oluşturduklarında 8'e 8'e kadar daha büyük tek bir plakada birleşir. İsim ve rakamlar boyunca uzanır ve herhangi bir parçadaki boya hepsini bitirir."
     },
     "create_engines.ponder.methanol_synthesis.header": {
       "h": "b97583aaea33",
@@ -4183,7 +4163,7 @@
     },
     "create_engines.ponder.methanol_synthesis.text_3": {
       "h": "e34a5ff7f655",
-      "t": "Rotanın bir Katalizör Bölmesine ihtiyacı vardır: Bir Kolon Bölmesi, iki demir levha ve iki çinko külçesinden yapılan bakır-çinko katalizörü ile paketlenmiş bir Kolon Bölmesi. Kolonun gövdesinin bir parçasıdır, bu nedenle geri kalanı gibi istiflenir ve parlar."
+      "t": "Rotanın bir Katalizör Bölmesine ihtiyacı vardır: bakır-çinko katalizörü ile paketlenmiş bir Kolon Bölmesi; bir Kolon Bölmesi, iki bakır levha ve iki çinko külçesinden yapılır. Kolonun gövdesinin bir parçasıdır, bu nedenle diğerleri gibi istiflenir ve parlar."
     },
     "create_engines.ponder.methanol_synthesis.text_4": {
       "h": "e26838261fd6",
@@ -4203,7 +4183,7 @@
     },
     "create_engines.ponder.mixture.text_1": {
       "h": "f1e66b67e015",
-      "t": "Yakıt Enjektörü, silindir ne kadar hava çekmiş olursa olsun aynı püskürtmeyi sağlar. Yakıt Ölçümü o püskürtmeyi alışılagelmiş olanın bir payı olarak ayarlar."
+      "t": "Bir Yakıt Enjektörü, silindir ne kadar hava çekerse çeksin aynı püskürtmeyi verir. Yakıt Dozajı, bu püskürtmeyi mutat olanın bir payı olarak ayarlar."
     },
     "create_engines.ponder.mixture.text_2": {
       "h": "943b548231fe",
@@ -4223,15 +4203,15 @@
     },
     "create_engines.ponder.mixture.text_6": {
       "h": "32519c7a9aae",
-      "t": "Okumaya göre Yakıt Ölçümünü ölçeklendirin: 2× zenginlikte yarıya indirin, 2× fakirlikte iki katına çıkarın. Bunu motor gerçekten çalışacağı hızda ve yükteyken yapın, sonra tekrar kontrol edin."
+      "t": "Yakıt Dozajını okunan değere göre ölçeklendirin: 2× zenginde yarıya indirin, 2× fakirde iki katına çıkarın. Bunu motor gerçekten çalışacağı hız ve yükteyken yapın, ardından tekrar kontrol edin."
     },
     "create_engines.ponder.mixture.text_7": {
       "h": "cd9617e3224a",
-      "t": "Gözlükler karışım kapalı olduğunda rakamı önerir. Ayarlamak için ayarlanan bir Zamanlama Aleti her enjektörü aynı anda motorun döndüğü hız için yapar: bkz. Ateşleme Sırasını Ayarlama."
+      "t": "Karışım yanlışken gözlükler rakamı önerir. Ayar moduna alınmış bir Zamanlama Aleti, motorun döndüğü hız için her enjektörü aynı anda ayarlar: bkz. Ateşleme Sırasını Ayarlama."
     },
     "create_engines.ponder.mixture.text_8": {
       "h": "bd7404bfde5c",
-      "t": "Havayı değiştiren her şey karışımı değiştirir. Turboşarj daha fazla hava paketler, bu nedenle eşleşmesi için ölçümü yükseltin. Gaz Kelebeği Gövdesi havayı keser ve püskürtmeyi onunla kısar."
+      "t": "Havayı değiştiren her şey karışımı değiştirir. Turboşarj daha fazla hava basar, bu nedenle uyum sağlamak için ölçümü yükseltin. Gaz Kelebeği Gövdesi havayı keser ve püskürtmeyi onunla kısar."
     },
     "create_engines.ponder.mixture.text_9": {
       "h": "7a1c972543bf",
@@ -4247,7 +4227,7 @@
     },
     "create_engines.ponder.moving_engine.text_2": {
       "h": "da14bd401959",
-      "t": "Tırmandıkça hava incelir: Motorun yüksekliğindeki Sable'ın kendi hava basıncı veya o olmadan 128 yüksekliğini geçtiğinde. İnce hava güce mal olur; bir turbo veya süperşarj bunu telafi eder. Yükseklik yapının gerçekten olduğu yerde okunur."
+      "t": "Tırmandıkça hava incelir: motorun yüksekliğindeki Sable'ın kendi hava basıncına göre, Sable yoksa 128 yüksekliğin üzerinde. İnce hava güce mal olur; bir turbo veya süperşarj bunu telafi eder. Yükseklik yapının gerçekten bulunduğu yerde okunur."
     },
     "create_engines.ponder.moving_engine.text_3": {
       "h": "cdf5869ada3e",
@@ -4275,7 +4255,7 @@
     },
     "create_engines.ponder.muffler.text_4": {
       "h": "820d75d507df",
-      "t": "İçinden geçen egzozu susturur. Bir sırası susturulmuş bir V motorda motor yarı yarıya daha sessizdir ve egzozun etrafından dolaşabileceği bir susturucu yarısı kadar iş yapar. Egzoz boruları iki ucunu birleştirir."
+      "t": "İçinden geçen egzozu sessizleştirir. Bir sırası susturulmuş bir V motorda motor yarı yarıya sessizdir ve egzozun etrafından dolaşabildiği bir susturucu yarı yarıya iş görür. Egzoz boruları iki ucuna bağlanır."
     },
     "create_engines.ponder.nitrous_chain.header": {
       "h": "1edd4d1e1d19",
@@ -4283,7 +4263,7 @@
     },
     "create_engines.ponder.nitrous_chain.text_1": {
       "h": "7feac02632f1",
-      "t": "Sıvı Azot Oksit güherçileden yapılır. Bir haznede 2 kurum, bir kemik unu ve bir çürük et 2 Kompost Keki yapar. Bir kekı bir fanda 2 güherçile için yıkayın ve üçte bir şansı bir çeyrektir."
+      "t": "Sıvı Azot Oksit güherçileden yapılır. Bir haznede 2 kurum, bir kemik unu ve bir çürük et 2 Kompost Keki yapar. Bir keki bir fanda yıkayın: 2 güherçile verir, dörtte bir ihtimalle üçüncüsünü de."
     },
     "create_engines.ponder.nitrous_chain.text_2": {
       "h": "7785c01681a5",
@@ -4311,7 +4291,7 @@
     },
     "create_engines.ponder.nitrous_vaporiser.text_2": {
       "h": "4b0b87fbc85b",
-      "t": "Bir Kızıltaş sinyali onu açar. Açıkken ve sıvı tutarken o hava girişindeki her silindir daha yoğun, daha soğuk bir şarj çeker: Dinamometrede yaklaşık 30%% daha fazla güç."
+      "t": "Bir redstone sinyali onu açar. Açıkken ve sıvı tutarken o hava girişindeki her silindir daha yoğun, daha soğuk bir şarj çeker: Dinamometrede yaklaşık 30%% daha fazla güç."
     },
     "create_engines.ponder.nitrous_vaporiser.text_3": {
       "h": "abc31578aa01",
@@ -4319,7 +4299,7 @@
     },
     "create_engines.ponder.nitrous_vaporiser.text_4": {
       "h": "80e3b2a3ffac",
-      "t": "Şarj süperşarj gibi sıkıştırılır, bu nedenle yüksek kompresyonlu bir motor daha erken ön ateşleme yapabilir ve yakıtı az olan bir motor az kazanır. Sıvının nereden geldiği için Azot Oksit Yapımı bölümüne bakın."
+      "t": "Şarj takviye basıncı gibi sıkıştırılır, bu nedenle yüksek kompresyonlu bir motor daha erken ön ateşleme yapabilir ve yakıtı az olan bir motor az kazanır. Sıvının nereden geldiği için Azot Oksit Yapımı bölümüne bakın."
     },
     "create_engines.ponder.precision_parts.header": {
       "h": "763aef8398dd",
@@ -4331,15 +4311,15 @@
     },
     "create_engines.ponder.precision_parts.text_2": {
       "h": "b97772f2a2ae",
-      "t": "Hassas Silindir Kapağı dört vanaya ve bir çatıya sahiptir. Yaklaşık yarısı kadar daha serbest solur, bu da en çok hızda önemlidir ve şarjı daha erken yakar."
+      "t": "Hassas Silindir Kapağı dört supaba ve eğimli çatı yanma odasına sahiptir. Yaklaşık yarısı kadar daha serbest solur, bu da en çok hızda önemlidir ve şarjı daha erken yakar."
     },
     "create_engines.ponder.precision_parts.text_3": {
       "h": "a98c5cf5ad7d",
-      "t": "İki parça sıradan versiyonları gibi takılır: Daha hafif olan ve daha az sürüklenen Dövme Piston ve yakıtı atomize ederek daha erken tutuşmasını ve daha hızlı yanmasını sağlayan Hassas Enjektör."
+      "t": "İki parça sıradan versiyonları gibi takılır: daha hafif olan ve daha az sürtünme yapan Dövme Piston ve yakıtı daha erken tutuşup daha hızlı yanması için zerreleştiren Hassas Enjektör."
     },
     "create_engines.ponder.precision_parts.text_4": {
       "h": "b6f9eab502be",
-      "t": "Her parça kendi başına yardımcı olur ve toplanırlar. Tamamen hassas bir motor işlenmemiş bir motordan yarısından fazla derecelendirilir ve bir turboşarj bunu katlar. Hassas Mekanizmalardan yapılırlar."
+      "t": "Her parça kendi başına yardımcı olur ve etkileri toplanır. Tamamen hassas bir motor, sade bir motordan yarısından fazla daha yüksek değer alır ve bir turboşarj bunu katlar. Hassas Mekanizmalardan yapılırlar."
     },
     "create_engines.ponder.radiator.header": {
       "h": "4e7975f850ae",
@@ -4347,7 +4327,7 @@
     },
     "create_engines.ponder.radiator.text_1": {
       "h": "358a16854153",
-      "t": "Motor çalıştıkça ısınır ve gözlükler bloğunu °C cinsinden okur. Soğuk bir motor ısınana kadar sürüklenir ve zayıf bir şekilde yanar ve o zaman yaptığı beyaz bulut sadece buhardır."
+      "t": "Motor çalıştıkça ısınır ve gözlükler bloğunu °C cinsinden okur. Soğuk bir motor iyice ısınana kadar sürtünme yapar ve zayıf yanar; çıkardığı beyaz bulut ise sadece buhardır."
     },
     "create_engines.ponder.radiator.text_2": {
       "h": "f16f3e05b98b",
@@ -4367,11 +4347,11 @@
     },
     "create_engines.ponder.radiator.text_6": {
       "h": "f75d72eb0519",
-      "t": "İçinden hava geçerken daha fazla döker. Ona iki blok hava uzaklığa kadar Muhafazalı Fan doğrultun veya motoru hareketli bir Aeronautics yapısında taşıyın."
+      "t": "İçinden hava geçerken daha fazla ısı atar. Ona iki blok hava uzaklığa kadar Muhafazalı Fan doğrultun veya motoru hareketli bir Aeronautics yapısında taşıyın."
     },
     "create_engines.ponder.radiator.text_7": {
       "h": "f9ef941fb471",
-      "t": "Üstteki bir hazne veya bir kazan atık ısıyı kullanır: Radyatör yeterince dökerken ısıtılmış bir kaynak olarak sayılır. Asla aşırı ısınmaz."
+      "t": "Üstteki bir hazne veya bir kazan atık ısıyı kullanır: Radyatör yeterince ısı atarken ısıtılmış bir kaynak olarak sayılır. Asla aşırı ısıtmaz."
     },
     "create_engines.ponder.radiator.text_8": {
       "h": "1d810e9f9215",
@@ -4419,7 +4399,7 @@
     },
     "create_engines.ponder.refinery.text_4": {
       "h": "11e9d6ec661e",
-      "t": "Her rota bir katalizör kullanır: Dizel için kömür, benzin için blaze tozu, gaz yağı için ışık taşı tozu, etanol için Nether Mantarı ve ham metanol için bir odun. Bir Yeniden Kaynatıcıya elle verin veya bir huninin veya oluğun onu beslemesine izin verin."
+      "t": "Her rota bir katalizör tüketir: Dizel için kömür, benzin için alev tozu, gaz yağı için parlak taş tozu, etanol için Nether Siğili ve ham metanol için bir odun. Bir Yeniden Kaynatıcıya elle verin veya bir huninin veya oluğun onu beslemesine izin verin."
     },
     "create_engines.ponder.refinery.text_5": {
       "h": "f75adfb36988",
@@ -4437,13 +4417,9 @@
       "h": "7daaa2b8bf9e",
       "t": "Bir kolonun düz durması gerekmez. İlk katmandan sonra her katman alttakinin bir blok yanına oturabilir."
     },
-    "create_engines.ponder.refinery_lean.text_2": {
-      "h": "fdb23acf5787",
-      "t": "Köşeden köşeye buluşan bölmeler Create oluklarının yaptığı gibi kendi başlarına birleşir. Yerleştirilecek birleşme bloğu yoktur."
-    },
     "create_engines.ponder.refinery_lean.text_3": {
       "h": "a2dfe5c4c6a7",
-      "t": "Aynı şekilde eğilmeye devam edebilir veya düz bir katmandan sonra diğer yöne adım atabilir. Düzgün bir şekilde hemen geri dönmek reddedilir."
+      "t": "Aynı yöne eğilmeye devam edebilir veya düz bir katmandan sonra diğer yöne adım atabilir. Hemen doğrudan geri dönmeye izin verilmez."
     },
     "create_engines.ponder.refinery_lean.text_4": {
       "h": "97f3374b75c4",
@@ -4459,7 +4435,7 @@
     },
     "create_engines.ponder.rotor.text_2": {
       "h": "6b3970a0f6c6",
-      "t": "Vana ve kam şaftı yoktur. Hava girişi ve egzoz yuva duvarındaki portlardır ve rotor yanından geçerken bunları açar ve kapatır. Onu bir silindir kapağı gibi bağlayın."
+      "t": "Supap ve kam şaftı yoktur. Hava girişi ve egzoz yuva duvarındaki portlardır ve rotor yanından geçerken bunları açar ve kapatır. Onu bir silindir kapağı gibi bağlayın."
     },
     "create_engines.ponder.rotor.text_3": {
       "h": "c14629a6308c",
@@ -4495,7 +4471,7 @@
     },
     "create_engines.ponder.soot_trap.text_2": {
       "h": "4efcc43faa52",
-      "t": "Egzoz hattına ayarlanan bir Kurum Kapanı onu yakalar: Her 50 mB yanmamış yakıt 64'e kadar bir Kurum yapar. Egzozu bir Susturucu gibi de susturur."
+      "t": "Egzoz hattına yerleştirilen bir Kurum Kapanı onu yakalar: Her 50 mB yanmamış yakıt bir Kurum yapar, en fazla 64'e kadar. Egzozu bir Susturucu gibi de susturur."
     },
     "create_engines.ponder.soot_trap.text_3": {
       "h": "24b179b542aa",
@@ -4523,7 +4499,7 @@
     },
     "create_engines.ponder.spark.text_3": {
       "h": "06cb0917a062",
-      "t": "Bir batarya kendisi şarj yapmaz. Bir Alternatör temas ettiği bataryaları ve temas ettiği motorunkileri şaftı dönerken biraz stres karşılığında şarj eder."
+      "t": "Bir batarya kendisi şarj üretmez. Bir Alternatör, şaftı dönerken, temas ettiği bataryaları ve temas ettiği motorun bataryalarını biraz stres karşılığında şarj eder."
     },
     "create_engines.ponder.spark.text_4": {
       "h": "284fe3f20f1a",
@@ -4539,11 +4515,11 @@
     },
     "create_engines.ponder.spark.text_7": {
       "h": "883753557208",
-      "t": "Şarjlı bir Bataryaya temas eden bujili bir motoru marşlayan Marş Motoru da bataryalardan çeker. Girişindeki dönüşle tam hızda döner; hiç yokken sadece bataryalar onu yavaşça döndürür ve boş bir sıra onu durdurur."
+      "t": "Bujili bir motoru marşlayan Marş Motoru da bataryalardan çeker. Girişinde dönüş varsa tam hızda döner; yoksa onu yalnızca bataryalar döndürür ve boş bir sıra onu durdurur."
     },
     "create_engines.ponder.spark.text_8": {
       "h": "369cb6ceaf44",
-      "t": "Bir kıvılcım yalnızca ne çok fakir ne de çok zengin olan bir karışımı yakar, bu nedenle her kapağın Yakıt Ölçümünü ayarlayın: bkz. Yakıt Karışımını Ayarlama."
+      "t": "Kıvılcım yalnızca ne çok fakir ne de çok zengin olan bir karışımı ateşler, bu nedenle her kapağın Yakıt Dozajını ayarlayın: Yakıt Karışımını Ayarlama bölümüne bakın."
     },
     "create_engines.ponder.spark.text_9": {
       "h": "64caf60eecd5",
@@ -4567,7 +4543,7 @@
     },
     "create_engines.ponder.starter.text_4": {
       "h": "6ed7b4838f2c",
-      "t": "Temas eden şarjlı bir Bataryaya sahip bujili bir motorun giriş dönüşüne hiç ihtiyacı yoktur: Marş motorunun şaftı dururken bir redstone sinyali motoru yavaşça döndürmek için şarj harcamasını sağlar."
+      "t": "Temas eden şarjlı bir Bataryaya sahip bujili bir motorun giriş dönüşüne hiç ihtiyacı yoktur: marş motorunun şaftı dururken bir redstone sinyali, şarj harcayarak motoru yavaşça döndürür."
     },
     "create_engines.ponder.starter.text_5": {
       "h": "ead2e77afb7e",
@@ -4579,7 +4555,7 @@
     },
     "create_engines.ponder.starter.text_7": {
       "h": "2dd511219f08",
-      "t": "Krank şaftı üzerindeki Döndürme Kolu da küçük motorlarda çalışır. Starter'ın kendi şaftını döndüren biri de iş görür; hiçbir redstone sinyali olmadan devreye girer, böylece boşalmış bir batarya asla çıkmaz sokak değildir. Büyük motorlar bir Ağır Marş Motoru ister."
+      "t": "Krank şaftı üzerindeki Döndürme Kolu da küçük motorlarda çalışır. Marş Motoru'nun kendi şaftını döndüren biri de iş görür; hiçbir redstone sinyali olmadan devreye girer, böylece boşalmış bir batarya asla çıkmaz sokak değildir. Büyük motorlar bir Ağır Marş Motoru ister."
     },
     "create_engines.ponder.summing_differential.header": {
       "h": "bea8be55d93f",
@@ -4599,7 +4575,7 @@
     },
     "create_engines.ponder.summing_differential.text_4": {
       "h": "a96b4ff374e4",
-      "t": "Toplayıcı Diferansiyel'in kendisine ait bir redstone'u yoktur: sinyal vermez ve almaz. Redstone bunun yerine birleştirdiği motorlarda çalışır. Her birindeki Değişken Regülatör, el gazı olarak redstone alır."
+      "t": "Toplayıcı Diferansiyel'in kendisine ait bir redstone'u yoktur: sinyal vermez ve almaz. Redstone bunun yerine bağladığı motorlar üzerinde çalışır. Her birindeki Değişken Regülatör, redstone'u el gazı olarak alır."
     },
     "create_engines.ponder.summing_differential.text_5": {
       "h": "28f2caa351b2",
@@ -4623,7 +4599,7 @@
     },
     "create_engines.ponder.sump.text_12": {
       "h": "96f13108fdc4",
-      "t": "Kartere karşı ayarlanmış bir Ekran Bağlantısı, bir tabela ekranında dört deponun da seviyelerini listeler."
+      "t": "Kartere karşı ayarlanmış bir Ekran Bağlantısı, bir Tabela Ekranında dört deponun da seviyelerini listeler."
     },
     "create_engines.ponder.sump.text_2": {
       "h": "45755ad3d548",
@@ -4639,15 +4615,15 @@
     },
     "create_engines.ponder.sump.text_5": {
       "h": "c9503c08af83",
-      "t": "Silindir kapakları da hâlâ yağ alır ve önce karterden çekilir. Karterdeki gözlükler ne kaldığını gösterir."
+      "t": "Silindir kapakları da hâlâ yağ alır ve önce karterden çekilir. Karteri gözlükle izlemek ne kaldığını gösterir."
     },
     "create_engines.ponder.sump.text_6": {
       "h": "e02fd150eb2e",
-      "t": "Yağ kullanıldıkça bozulur ve harcanmış bir şarj biraz daha fazla sürükler. Karter değer panelinde bir Yağ Değişimi ayarlayın: pompalanan taze yağ yerini alırken harcanmış yağ Kullanılmış Yağ olarak dışarı itilir."
+      "t": "Yağ kullanıldıkça bozulur ve yıpranmış yağ sürtünmeyi biraz artırır. Karterin değer panelinde bir Yağ Değişimi ayarlayın: yıpranmış yağ Kullanılmış Yağ olarak dışarı itilirken boruyla gelen taze yağ yerini alır."
     },
     "create_engines.ponder.sump.text_7": {
       "h": "9ba8509b2e2d",
-      "t": "Kullanılmış Yağ boruyla uzaklaştırılmalıdır yoksa değişim durur. Zayıf bir yakıt olarak yakın, pişirip tekrar yağa dönüştürün, kömürleştirip meşe odunu kömürü yapın veya bırakın gitsin: Haznede Yakıt Yapımı kısmına bakın."
+      "t": "Kullanılmış Yağ boruyla uzaklaştırılmalıdır yoksa değişim durur. Zayıf bir yakıt olarak yakın, pişirip tekrar yağa dönüştürün, kömürleştirip odun kömürü yapın veya bırakın gitsin: Haznede Yakıt Yapımı kısmına bakın."
     },
     "create_engines.ponder.sump.text_8": {
       "h": "8939b9f3783c",
@@ -4663,7 +4639,7 @@
     },
     "create_engines.ponder.supercharger.text_1": {
       "h": "26c9f1798dc2",
-      "t": "Süperşarj, şaft üzerindeki bir üfleyicidir. Hava giriş boruları şaftın etrafındaki yüzlere katılır, böylece hava girişi hattında oturur veya doğrudan kapağa civatalanır."
+      "t": "Süperşarj, şaft üzerindeki bir üfleyicidir. Hava giriş boruları şaftın etrafındaki yüzlere bağlanır, böylece hava girişi hattında oturur veya doğrudan kapağa civatalanır."
     },
     "create_engines.ponder.supercharger.text_10": {
       "h": "06a54239d55d",
@@ -4679,11 +4655,11 @@
     },
     "create_engines.ponder.supercharger.text_13": {
       "h": "64abc1bccf22",
-      "t": "Gözlükleri, bir Turboşarj'ınkiyle aynı şekilde, boost sınırının bir payı olarak ne kadar sert çalıştığını gösterir."
+      "t": "Gözlükle bakıldığında, tıpkı bir Turboşarj'da olduğu gibi, boost sınırının ne kadarıyla çalıştığı görünür."
     },
     "create_engines.ponder.supercharger.text_14": {
       "h": "dd9d950fe446",
-      "t": "Bu stresin neti, aynı sınırda bir Turboşarj'ın yaptığını yapar ve Değişken Sürüşlü Süperşarj da Değişken Geometrili Turboşarj'ın yaptığını yapar: hangisinin daha iyi olduğuna göre değil, motorun nasıl kullanıldığına göre seçin."
+      "t": "Net stresi, bir Turboşarjın aynı limitte yaptığı kadardır ve Değişken Tahrikli Süperşarj da Değişken Geometrili Turboşarjın yaptığı kadardır: hangisinin daha iyi olduğuna göre değil motorun nasıl kullanıldığına göre seçin."
     },
     "create_engines.ponder.supercharger.text_2": {
       "h": "0a1efc7956af",
@@ -4695,15 +4671,15 @@
     },
     "create_engines.ponder.supercharger.text_4": {
       "h": "70c62f12e8a1",
-      "t": "Bir bypass valfi, boost'u değer panelinde ayarlanan sınırda tutar; şaftı istediğiniz hız için vitesleyin. Redstone bypass'ı tamamen açar ve boost'u tahliye eder."
+      "t": "Bir baypas supabı, takviyeyi değer panelinde ayarlanan limitte tutar; şaftı istediğiniz hız için dişliyle ayarlayın. Redstone baypası tamamen açar ve takviyeyi boşaltır."
     },
     "create_engines.ponder.supercharger.text_5": {
       "h": "217d4193a0b3",
-      "t": "Süperşarj ve Hassas Mekanizma'dan yapılan bir Değişken Sürüşlü Süperşarj, şaft yavaşken rotorlarını aşırı hızlandırır, böylece daha erken boost yapar, dönmek için daha az güç alır ve havayı daha soğuk bırakır."
+      "t": "Bir Süperşarj ve bir Hassas Mekanizma'dan yapılan Değişken Tahrikli Süperşarj, şaft yavaşken rotorlarını aşırı hızlandırır, böylece daha erken takviye yapar, dönmek için daha az güç harcar ve havayı daha soğuk bırakır."
     },
     "create_engines.ponder.supercharger.text_6": {
       "h": "28a5d8eafefc",
-      "t": "Hayı sıkıştırmak, hangi kompresör yaparsa yapsın onu ısıtır. Kompresörlerden sonra hattaki bir Ara Soğutucu bu ısının yüzde altmışını geri alır."
+      "t": "Havayı sıkıştırmak, hangi kompresör yaparsa yapsın onu ısıtır. Kompresörlerden sonra hattaki bir Ara Soğutucu bu ısının yüzde altmışını geri alır."
     },
     "create_engines.ponder.supercharger.text_7": {
       "h": "925c1b27a1d8",
@@ -4719,47 +4695,39 @@
     },
     "create_engines.ponder.throttle.header": {
       "h": "2320334af28a",
-      "t": "Bir Motoru Kasmak"
+      "t": "Bir Motoru Kısmak"
     },
     "create_engines.ponder.throttle.text_1": {
       "h": "519d1c8a040c",
-      "t": "Gaz Kelebeği, içinde valf olan bir hava giriş borusu uzunluğudur. Onu kapatın ve arkasındaki her silindir daha az hava çeker."
+      "t": "Bir Gaz Kelebeği Gövdesi, içinde supap bulunan bir giriş borusu uzunluğudur. Onu kapatın ve arkasındaki her silindir daha az hava çeksin."
     },
     "create_engines.ponder.throttle.text_10": {
       "h": "e547c97268e8",
-      "t": "Tek bir emme hattındaki gaz kelebeği gövdeleri birlikte hareket eder: en kapalı olanı arkasındaki tüm silindirleri yönetir. %%100 üzerindeki bir delik genişliği, yalnızca hattaki her gövde o kadar geniş ayarlandığında işe yarar."
+      "t": "Tek bir hava giriş hattındaki gaz kelebeği gövdeleri birlikte hareket eder: en kapalı olanı arkasındaki tüm silindirleri yönetir. %%100 üzerindeki bir delik genişliği, yalnızca hattaki her gövde o kadar geniş ayarlandığında işe yarar."
     },
     "create_engines.ponder.throttle.text_2": {
       "h": "a3396a840d46",
-      "t": "Hava Girişi ile silindirler arasındaki hava giriş hattının bir parçasının yerini alır ve hava ondan herhangi bir manifold parçası gibi geçer. Valfi yalnızca arkasındaki silindirler hisseder."
-    },
-    "create_engines.ponder.throttle.text_3": {
-      "h": "1654b76fa367",
-      "t": "Değer paneli ile ayarlanan Rölanti Stopu, valfin sinyal yokken ne kadar açık kalacağını belirler: %%5 adımlarla %%5 ila %%100 arası ve başlangıçta %%20. Güçlü bir rölantide çalışması gereken bir motor için daha yüksek; zar zor çalışması gereken bir motor için daha düşük ayarlayın."
+      "t": "Hava Girişi ile silindirler arasındaki giriş hattının bir parçasının yerini alır ve hava, herhangi bir manifold parçası gibi içinden geçer. Supabı yalnızca arkasındaki silindirler hisseder."
     },
     "create_engines.ponder.throttle.text_4": {
       "h": "77d5069bb3db",
       "t": "Redstone onu açar, sinyal yokken rölanti stopundan tam güçte tamamen açığa kadar eşit şekilde. Bir kol, karşılaştırıcı veya pedal bir gaz pedalı gibi çalışır."
     },
-    "create_engines.ponder.throttle.text_5": {
-      "h": "ea752554fa09",
-      "t": "Açıklık, sinyal gücüyle doğru orantılı olarak artar. %%20 rölanti stopu ile, güç 0 iken %%20, güç 8 iken yaklaşık %%63 ve güç 15 iken %%100 açık olur. Valf üzerindeki Mühendis Gözlüğü anlık açıklığı gösterir."
-    },
     "create_engines.ponder.throttle.text_6": {
       "h": "9660b8926116",
-      "t": "İkinci bir değer paneli olan Tam Açık Delik, tam sinyalin valfi ne kadar açacağını belirler: %%100 standart emme hattıdır, %%150'ye kadar ise hızlı bir motorun tek başına emme hattından daha fazla hava almasını sağlayan daha geniş bir delik genişliğidir. Sinyal yokken hiçbir etki yapmaz."
+      "t": "İkinci bir değer paneli olan Tam Açık Delik, tam sinyalin valfi ne kadar açacağını belirler: %%100 standart hava girişidir, %%150'ye kadar ise hızlı bir motorun yalnızca hava girişinin verdiğinden daha fazla hava almasını sağlayan daha geniş bir delik genişliğidir. Sinyal yokken hiçbir etki yapmaz."
     },
     "create_engines.ponder.throttle.text_7": {
       "h": "a03b5af04f63",
-      "t": "Daha az hava daha az güç demektir: kısılmış bir motor daha yavaş çalışır ve harcayacak daha az torku vardır. Neredeyse kapalıyken, piston havayı valften çekmek için kazandığından daha fazlasını harcar."
+      "t": "Daha az hava daha az güç demektir: gazı kısılmış bir motor daha yavaş çalışır ve harcayacak daha az torku olur. Neredeyse kapalıyken piston, kazandığından fazlasını havalandırma supabından çekerek harcar."
     },
     "create_engines.ponder.throttle.text_8": {
       "h": "27d56cd33ed2",
-      "t": "Valf açıldıkça hava kazancı düzleşir, bu nedenle yolun ilk kısmı en çok önem taşır ve sonuncusu az şey ekler."
+      "t": "Supap açıldıkça hava kazancı düzleşir, bu nedenle yolculuğun ilk kısmı en çok önem taşıyan kısımdır ve son kısmı çok az şey ekler."
     },
     "create_engines.ponder.throttle.text_9": {
       "h": "02c7b4488834",
-      "t": "Bağlantısı, havanın yanı sıra her enjektörün yakıtını da kırpar, bu nedenle onu kapatmak motoru boğmaz. Yakıt Ölçümü hâlâ motorun çalıştığı hız için ayarlanmıştır."
+      "t": "Bağlantısı, havanın yanı sıra her enjektörün yakıtını da dengeler, böylece kapatılması motoru boğmaz. Yakıt Dozajı hâlâ motorun çalıştığı hız için ayarlanır."
     },
     "create_engines.ponder.timing_tool.header": {
       "h": "d720b219fe4f",
@@ -4775,15 +4743,15 @@
     },
     "create_engines.ponder.timing_tool.text_3": {
       "h": "9a7b087811a5",
-      "t": "Ayarlayabileceği şeyi değiştirmek için eğilerek kullanın: herhangi bir kol açısı (pürüzsüz), çeyrek dönüşler (çapraz düzlem V8), yarım dönüşler (düz düzlem) veya yalnızca kamlar, bu da krankı yapıldığı gibi bırakır. Bir kez daha basmak onu akort etmeye ayarlar."
+      "t": "Neyi ayarlayabileceğini değiştirmek için çömelerek kullanın: herhangi bir krank kolu açısı (pürüzsüz), çeyrek turlar (çapraz düzlem V8), yarım turlar (düz düzlem) veya yalnızca kamlar (krankı yapıldığı gibi bırakır). Bir kez daha basmak onu ayara getirir."
     },
     "create_engines.ponder.timing_tool.text_4": {
       "h": "67cf3ec09486",
-      "t": "90° V12 gibi bazı düzenler eşit ateşleyemez ve iki silindir tarafından paylaşılan bir kam çıkıntısı bunlardan yalnızca birini zamanlayabilir. Alet böyle söyler ve olabildiğince yaklaşır."
+      "t": "90° V12 gibi bazı düzenler eşit ateşleyemez ve iki silindir tarafından paylaşılan bir kam çıkıntısı bunlardan yalnızca birini zamanlayabilir. Alet bunu söyler ve olabildiğince yaklaşır."
     },
     "create_engines.ponder.timing_tool.text_5": {
       "h": "8d0134677ac0",
-      "t": "Akort etmeye ayarlandığında hiçbir şeyi zamanlamaz. Çalışan bir motorda kullanıldığında, her enjektörün Yakıt Ölçümünü motorun döndüğü hızda dengeli bir karışıma ayarlar, bu nedenle önce onu çalışma hızında ve yükünde çalıştırın."
+      "t": "Ayarlandığında hiçbir şeyi zamanlamaz. Çalışan bir motorda kullanıldığında, her enjektörün Yakıt Dozajını motorun döndüğü hızdaki dengeli bir karışıma ayarlar, bu nedenle önce çalışma hızında ve yükünde çalıştırın."
     },
     "create_engines.ponder.timing_tool.text_6": {
       "h": "ad12a0aa75b7",
@@ -4799,7 +4767,7 @@
     },
     "create_engines.ponder.transmission.text_10": {
       "h": "c966c96482d5",
-      "t": "Yüzdeki ikinci bir panel Auto'nun ne kadar istekli olduğunu ayarlar. Normal varsayılan davranıştır. Economy erken tırmanır ve yüksek bir viteste oturur, motoru düşük devirlerde daha sert çalıştırır. Sport erken düşer ve düşük bir vitesi tutar, devirleri tork elde tutulurken yüksek tutar."
+      "t": "Yüzdeki ikinci bir panel Otomatik'in ne kadar istekli olduğunu ayarlar. Normal varsayılan davranıştır. Ekonomi erken tırmanır ve yüksek bir viteste oturur, motoru düşük devirlerde daha sert çalıştırır. Spor erken düşer ve düşük bir vitesi tutar, tork elinde kalırken devirleri yüksek tutar."
     },
     "create_engines.ponder.transmission.text_2": {
       "h": "7451a91ef40b",
@@ -4811,7 +4779,7 @@
     },
     "create_engines.ponder.transmission.text_4": {
       "h": "cb8975f3046e",
-      "t": "...ve on üçüncü onu doğrudan sürer. En hızlı çıkış, ancak yük kranktan tam torkunu ister."
+      "t": "...ve on üçüncüsü onu doğrudan tahrik eder. En hızlı çıkıştır, ancak yük kranktan tam torkunu ister."
     },
     "create_engines.ponder.transmission.text_5": {
       "h": "8e5887e3f954",
@@ -4823,11 +4791,11 @@
     },
     "create_engines.ponder.transmission.text_7": {
       "h": "67bfd614f594",
-      "t": "Panel yerine bir redstone sinyali vitesi seçer: 1 ila 13 arası güç o vitestir, 14 geri vitestir ve 15 Auto'dur. Vites değiştirmek çıkışı kısa süreliğine keser."
+      "t": "Panel yerine bir redstone sinyali vitesi seçer: 1 ila 13 arası güç o vitestir, 14 geri vitestir ve 15 Otomatik'tir. Vites değiştirmek çıkışı kısa süreliğine keser."
     },
     "create_engines.ponder.transmission.text_8": {
       "h": "b64846bd1492",
-      "t": "Panelde geri vitesin ötesi Auto'dur. Şanzıman arkasındaki motoru izler ve aşırı yüklenmeden çekebileceği en yüksek vitesi tutar."
+      "t": "Panelde geri vitesin ötesi Otomatik'tir. Şanzıman arkasındaki motoru izler ve aşırı yüklenmeden çekebileceği en yüksek vitesi tutar."
     },
     "create_engines.ponder.transmission.text_9": {
       "h": "84ba2e4df85a",
@@ -4839,15 +4807,15 @@
     },
     "create_engines.ponder.troubleshooting_running.text_1": {
       "h": "279a839c2655",
-      "t": "Krank şaftının gözlükleri motoru Sağlıklı, Pürüzlü çalışıyor veya Başarısız olarak adlandırır ve altında en çok sorumlu olan tek nedeni gösterir. Önce onu düzeltin, sonra tekrar bakın: bir sonraki neden ortaya çıkar."
+      "t": "Krank şaftına gözlükle bakıldığında motor Sağlıklı, Pürüzlü çalışıyor veya Arızalanıyor olarak adlandırılır ve altında en çok sorumlu olan tek neden gösterilir. Önce onu düzeltin, sonra tekrar bakın: bir sonraki neden ortaya çıkar."
     },
     "create_engines.ponder.troubleshooting_running.text_2": {
       "h": "c58ed55563ba",
-      "t": "Tutuşturamama: bir buji yalnızca ne çok fakir ne de çok zengin olan bir karışımı ateşler. Silindir üzerindeki gözlükler karışımını gösterir ve bir ölçüm önerir. Zengin çalışmaktan kurumla kaplanmış bir buji, temizlenene kadar tutuşturamaz."
+      "t": "Tekleme: bir buji yalnızca ne çok fakir ne de çok zengin olan bir karışımı ateşler. Silindir üzerindeki gözlükler karışımını gösterir ve bir ölçüm önerir. Zengin çalışmaktan kurumla kaplanmış bir buji, temizlenene kadar teklemeye devam eder."
     },
     "create_engines.ponder.troubleshooting_running.text_3": {
       "h": "a4072b6f6858",
-      "t": "Duman da aynı hikayeyi anlatır. Siyah zengin demektir, soluk gri fakir demektir ve mavi bir döküm yakıtın yağı incelttiği anlamına gelir. Soğuk bir motordan gelen yoğun beyaz bir bulut sadece buhardır ve blok ısındıkça temizlenir."
+      "t": "Duman da aynı hikayeyi anlatır. Siyah zengin demektir, soluk gri fakir demektir ve mavimsi bir ton yakıtın yağı incelttiği anlamına gelir. Soğuk bir motordan gelen yoğun beyaz bir bulut sadece buhardır ve blok ısındıkça dağılır."
     },
     "create_engines.ponder.troubleshooting_running.text_4": {
       "h": "68c6cc5b52b4",
@@ -4855,7 +4823,7 @@
     },
     "create_engines.ponder.troubleshooting_running.text_5": {
       "h": "c367878dafc0",
-      "t": "Kuru yataklar ciyaklar ve sürüklenir ve boş bir yağ tavası kontrol edilecek ilk şeydir. Harcanmış yağ biraz daha fazla sürükler ve bir Yağ Filtresi ile yağ değişimi onu taze tutar."
+      "t": "Kuru yataklar çığlık atar ve sürtünmeyi artırır; boş bir yağ tavası kontrol edilecek ilk şeydir. Kullanılmış yağ sürtünmeyi biraz daha artırır; bir Yağ Filtresi ve yağ değişimi onu taze tutar."
     },
     "create_engines.ponder.troubleshooting_running.text_6": {
       "h": "64bfc264728f",
@@ -4863,7 +4831,7 @@
     },
     "create_engines.ponder.troubleshooting_running.text_7": {
       "h": "8c1dad04feb0",
-      "t": "Bir duruştan sonra blok soğur: metal tıkırdar, kapak ışıldar ve bir egzoz türbini ısısını verene kadar kırmızı renkte parlar. Gözlükler buna Soğuyor der. Sıcak bir motor asla zarar görmez, ancak soğumadan önce yeniden başlatmak daha kolaydır."
+      "t": "Bir duruştan sonra blok soğur: metal tıkırdar, kapak titrer ve bir egzoz türbini ısısını verene kadar kırmızı renkte parlar. Gözlükler buna Soğuyor der. Sıcak bir motor asla zarar görmez, ancak soğumadan önce yeniden başlatmak daha kolaydır."
     },
     "create_engines.ponder.troubleshooting_start.header": {
       "h": "258843b2a921",
@@ -4871,7 +4839,7 @@
     },
     "create_engines.ponder.troubleshooting_start.text_1": {
       "h": "4ed21c07f394",
-      "t": "Çalışmayan bir motor dört şeyden birini kaçırıyordur: hava, yakıt, buji veya onu döndüren bir şey."
+      "t": "Çalışmayan bir motorda dört şeyden biri eksiktir: hava, yakıt, kıvılcım veya onu döndüren bir şey."
     },
     "create_engines.ponder.troubleshooting_start.text_2": {
       "h": "7b140b00bbcf",
@@ -4895,11 +4863,11 @@
     },
     "create_engines.ponder.troubleshooting_start.text_7": {
       "h": "fcfbae02f2b3",
-      "t": "Onu döndüren bir şey yok: ölü bir motorun, bir Marş Motoru veya krank şaftındaki bir Döndürme Kolu ile, şarjın ısınması ve kamın valfleri açması için yeterince hızlı çevrilmesi gerekir. Küçük bir dizel atışı buji yerine geçer."
+      "t": "Onu döndüren hiçbir şey yok: ölü bir motorun, dolgunun ısınması ve kamın supapları açması için yeterince hızlı bir şekilde krank şaftındaki bir Marş Motoru veya Döndürme Kolu ile çalıştırılması gerekir. Bir dizel pilot püskürtmesi bujinin yerini alır."
     },
     "create_engines.ponder.troubleshooting_start.text_8": {
       "h": "b9b01eccfcf7",
-      "t": "Soğuk: soğuk bir blok sürükler ve zayıf bir şekilde yanar, en kötüsü etanol ve sıkılmış yağ, en iyisi benzin. Ona biraz gaz verin ve bir dakika bekleyin ya da Heat Exchanger'ının yanına bir Blaze Ocağı park edin, böylece çalıştırıldığında zaten sıcaktır."
+      "t": "Soğuk: soğuk bir blok sürtünme yaratır ve zayıf yanar, en kötüsü etanol ve sıkılmış yağ, en iyisi benzin. Ona biraz gaz verin ve bir dakika bekleyin ya da Egzoz Isı Değiştiricisinin yanına bir Blaze Ocağı yerleştirin, böylece çalıştırıldığında zaten sıcak olur."
     },
     "create_engines.ponder.troubleshooting_start.text_9": {
       "h": "74699322ba4c",
@@ -4927,7 +4895,7 @@
     },
     "create_engines.ponder.turbo_tuning.text_5": {
       "h": "f2d74f92698e",
-      "t": "Değişken Geometrili Turboşarj, bir Turboşarj ve bir Hassas Mekanizma'dan yapılır. Üfleyicinin bu yükseltmedeki sürümü Değişken Sürüşlü Süperşarj'dır: Süperşarjlar, Ara Soğutucular ve Üst Üste Boost kısmına bakın."
+      "t": "Değişken Geometrili Turboşarj, bir Turboşarj ve bir Hassas Mekanizma'dan yapılır. Kompresörün bu yükseltmedeki versiyonu Değişken Tahrikli Süperşarj'dır: Süperşarjlar, Ara Soğutucular ve Üst Üste Takviye bölümüne bakın."
     },
     "create_engines.ponder.turbocharger.header": {
       "h": "0ad69b2b0957",
@@ -4951,11 +4919,11 @@
     },
     "create_engines.ponder.turbocharger.text_2": {
       "h": "361ada3d6308",
-      "t": "Egzoz boruları türbin yüzüne ve yanlarına katılır. Burada kapağın egzozu doğrudan türbinin içine üfler ve bir Egzoz Çıkışı onu uzaklaştırır."
+      "t": "Egzoz boruları türbin yüzüne ve yanlarına bağlanır. Burada kapağın egzozu doğrudan türbinin içine üfler ve bir Egzoz Çıkışı onu uzaklaştırır."
     },
     "create_engines.ponder.turbocharger.text_3": {
       "h": "06771472bd1e",
-      "t": "Hava giriş boruları kompresör yüzüne ve yanlarına katılır. Hava önden girer ve kapağa giden bir boru ile ayrılır, böylece o hattaki her silindir boost alır."
+      "t": "Hava giriş boruları kompresör yüzüne ve yanlarına bağlanır. Hava önden girer ve kapağa giden bir boru ile ayrılır, böylece o hattaki her silindir boost alır."
     },
     "create_engines.ponder.turbocharger.text_4": {
       "h": "fe4e4b102dd9",
@@ -4963,7 +4931,7 @@
     },
     "create_engines.ponder.turbocharger.text_5": {
       "h": "e64282d19a7e",
-      "t": "Daha fazla hava ancak bunun için yakıt varsa yardımcı olur. Yakmak için kapağın Yakıt Ölçümünü artırın; yalnız bırakıldığında aynı atış sadece daha fakir çalışır."
+      "t": "Daha fazla hava ancak bunun için yakıt varsa işe yarar. Yakmak için kapağın Yakıt Dozajını açın; kendi haline bırakılırsa aynı püskürtme sadece daha fakir çalışır."
     },
     "create_engines.ponder.turbocharger.text_6": {
       "h": "fe4da92cd4ce",
@@ -4971,11 +4939,11 @@
     },
     "create_engines.ponder.turbocharger.text_7": {
       "h": "ee87b4d0664c",
-      "t": "Wastegate'i, boost'u değer panelinde ayarlanan sınırda tutmak için egzozu türbinin etrafından tahliye eder. Gözlükleri, bu sınırın bir payı olarak ne kadar sert çalıştığını gösterir, yüzde 95 ve üzerinde altındır, böylece sınır okunarak ayarlanabilir."
+      "t": "Wastegate'i, boost'u değer panelinde ayarlanan sınırda tutmak için egzozu türbinin etrafından tahliye eder. Gözlükle bakıldığında bu sınırın bir payı olarak ne kadar sert çalıştığı görünür, yüzde 95 ve üzerinde altın rengindedir, böylece sınır okunarak ayarlanabilir."
     },
     "create_engines.ponder.turbocharger.text_8": {
       "h": "98da1dd39a34",
-      "t": "Turboşarj üzerindeki bir redstone sinyali wastegate'i tamamen açar ve bir blöf valfi gibi boost'u tahliye eder. Boruda boost varken ayağınızı gazdan çekmek de aynı şeyi yapar."
+      "t": "Turboşarj üzerindeki bir redstone sinyali wastegate'i tamamen açar ve bir tahliye supabı gibi takviyeyi boşaltır. Boruda takviye varken gazı bırakmak da aynı şeyi yapar."
     },
     "create_engines.ponder.turbocharger.text_9": {
       "h": "1d6a75124f14",
@@ -4991,11 +4959,11 @@
     },
     "create_engines.ponder.variable_governor.text_2": {
       "h": "4f3a2d7e8bfe",
-      "t": "İki değer paneli vardır, Low Idle ve High Idle, her biri 20 RPM'den Regülatör'ün zirvesine kadar. Sinyal yokken düşük rölantiyi tutar."
+      "t": "İki değer paneli vardır, Düşük Rölanti ve Yüksek Rölanti, her biri 20 RPM'den Regülatör'ün üst sınırına kadar. Sinyal yokken düşük rölantiyi tutar."
     },
     "create_engines.ponder.variable_governor.text_3": {
       "h": "465e66383b62",
-      "t": "15'lik bir sinyal yüksek rölanti ister ve arasındaki sinyaller arasındaki hızlar için: 60 ve 180 RPM'ye ayarlandığında 5'lik bir sinyal 100 ve 10'luk bir sinyal 140 ister."
+      "t": "15'lik bir sinyal yüksek rölantiyi, aradaki sinyaller de aradaki hızları ister: 60 ve 180 RPM'ye ayarlandığında 5'lik bir sinyal 100'ü, 10'luk bir sinyal 140'ı ister."
     },
     "create_engines.ponder.variable_governor.text_4": {
       "h": "38072fc09ba8",
@@ -5015,19 +4983,19 @@
     },
     "create_engines.ponder.wear_and_tear.text_10": {
       "h": "bbfb7ce520de",
-      "t": "Kötü aşınmış bir kol fırlatılabilir: piston ve kol kaybolur ve kapak kırılır. Kapağı değiştirin, ardından yeni parçalar girmeden önce bir Bakım Kiti ile enkazı temizleyin. Aşınmış bir turboşarj da arızalanabilir."
+      "t": "Kötü aşınmış bir kol fırlayabilir: piston ve kol kaybolur ve kapak kırılır. Kapağı değiştirin, ardından yeni parçalar girmeden önce bir Bakım Kiti ile enkazı temizleyin. Aşınmış bir turboşarj da arızalanabilir."
     },
     "create_engines.ponder.wear_and_tear.text_11": {
       "h": "20ee5634495d",
-      "t": "Isı bir motordaki en sert şeydir. Çok sıcak bir blok pistonları, kolları ve contaları çok daha hızlı aşındırır ve aşınmış olanların arızalanma olasılığını artırır."
+      "t": "Isı bir motoru en çok zorlayan şeydir. Çok sıcak bir blok pistonları, kolları ve contaları çok daha hızlı aşındırır ve aşınmış olanların arızalanma olasılığını artırır."
     },
     "create_engines.ponder.wear_and_tear.text_12": {
       "h": "fb4a14b49b68",
-      "t": "Daha da sıcakken, sağlam bir conta patlayabilir, yağlanmış bir piston sıkışabilir ve orada bırakılan bir kapak eğrilir: kapağı değiştirilene kadar silindiri güç sızdırır."
+      "t": "Daha da sıcakken, sağlam bir conta patlayabilir, yağlanmış bir piston sıkışabilir ve orada bırakılan bir kapak eğrilir: kapak değiştirilene kadar o silindir güç kaybeder."
     },
     "create_engines.ponder.wear_and_tear.text_13": {
       "h": "596623e6ca9c",
-      "t": "Bir pistonu yağsız birkaç dakika çalıştırın ve sıkışır, dövme bir piston çok daha sonra: silindir kilitlenir ve krankı sürükler ve piston kötü bir şekilde aşınmış kalır. Bir Bakım Kiti onu çıkarır."
+      "t": "Bir pistonu yağsız birkaç dakika çalıştırın; kilitlenir, dövülmüş olanı çok daha sonra: silindir kilitlenir ve krankta sürtünme yapar ve piston ağır şekilde aşınmış kalır. Bir Bakım Kiti onu çıkarır."
     },
     "create_engines.ponder.wear_and_tear.text_14": {
       "h": "d312403c1f07",
@@ -5035,7 +5003,7 @@
     },
     "create_engines.ponder.wear_and_tear.text_2": {
       "h": "5cdd8fdcd658",
-      "t": "Pistonlar, kollar ve kapak contaları motor ne kadar hızlı dönerse, ne kadar sıcak çalışırsa ve ne kadar az yağı varsa o kadar hızlı aşınır ve contalar boost altında daha hızlı aşınır. Vuruntu, bir bujili motorun şarjını erkenden ateşleyen boost, pistonları daha da hızlı aşındırır."
+      "t": "Pistonlar, kollar ve kapak contaları motor ne kadar hızlı dönerse, ne kadar sıcak çalışırsa ve ne kadar az yağı varsa o kadar hızlı aşınır, contalar da boost altında daha hızlı aşınır. Vuruntu, yani boost yüzünden bir bujili motorun şarjının erken tutuşması, pistonları daha da hızlı aşındırır."
     },
     "create_engines.ponder.wear_and_tear.text_3": {
       "h": "e22592c30fca",
@@ -5043,11 +5011,11 @@
     },
     "create_engines.ponder.wear_and_tear.text_4": {
       "h": "a71d1c23b1b9",
-      "t": "Contayı takmak için contayla silindir kafasına sağ tıklayın. Takılmış bir conta, aşınma kapalı olsa bile bir miktar güç sağlar: standart %%1, Karton %%2.5, kauçuk %%4, bakır %%6. Conta takılmamış bir silindir kafası ise her zamanki gibi çalışır."
+      "t": "Contayı takmak için contayla silindir kapağına sağ tıklayın. Takılmış bir conta, aşınma kapalı olsa bile biraz güç sağlar: standart %%1, karton %%2.5, kauçuk %%4, bakır %%6. Conta takılmamış bir kapak her zamanki gibi çalışır."
     },
     "create_engines.ponder.wear_and_tear.text_5": {
       "h": "7507b577a6fc",
-      "t": "Aşınmış bir parça güce mal olur ve daha sert sürükler ve gözlükler her parçanın aşınmasını gösterir. Bir Kara Kutu veya bir Ekran Bağlantısı tüm yapı için tek bir rakam verir. Parçalar çıkarıldığında aşınmalarını korur."
+      "t": "Aşınmış bir parça güç kaybettirir ve daha çok sürtünme yaratır; gözlük her parçanın aşınmasını gösterir. Bir Kara Kutu veya bir Ekran Bağlantısı tüm yapı için tek bir rakam verir. Parçalar çıkarıldığında aşınmalarını korur."
     },
     "create_engines.ponder.wear_and_tear.text_6": {
       "h": "36c335389d4d",
@@ -5059,7 +5027,7 @@
     },
     "create_engines.ponder.wear_and_tear.text_8": {
       "h": "107eed918aa4",
-      "t": "Kit tutan bir Konuşlandırıcı kayıştaki, haznedeki veya tezgâhtaki parçalara bakım yapar. Contasını çıkarmak için bir kapak üzerinde kitle eğilin. Yaratıcı Bakım Kiti her şeyi, arızaları da onarır ve asla tükenmez."
+      "t": "Kit tutan bir Konuşlandırıcı; kayıştaki, haznedeki veya tezgâhtaki parçalara bakım yapar. Contasını çıkarmak için bir kapak üzerinde kitle çömelin. Yaratıcı Bakım Kiti arızalar da dahil her şeyi onarır ve asla tükenmez."
     },
     "create_engines.ponder.wear_and_tear.text_9": {
       "h": "dbaf5ebe06d2",
@@ -5067,11 +5035,11 @@
     },
     "create_engines.recipe.fuel.boost.limited": {
       "h": "c7fef7193a7b",
-      "t": "Şarj sıcaklığı %1$s°C üzerindeyken boost altında erken ateşler"
+      "t": "Boost altında erken tutuşur, %1$s°C şarj sıcaklığının üzerinde"
     },
     "create_engines.recipe.fuel.boost.takes": {
       "h": "a5aef2b471f4",
-      "t": "Sert boost alır: yalnızca %1$s°C şarj sıcaklığının üzerinde erken ateşler"
+      "t": "Sert boost'a dayanır: yalnızca %1$s°C şarj sıcaklığının üzerinde erken tutuşur"
     },
     "create_engines.recipe.fuels.title": {
       "h": "cd55a9e82486",
@@ -5083,7 +5051,7 @@
     },
     "create_engines.recipe.part.install": {
       "h": "9e1fd4e4047e",
-      "t": "Bloğun içine yerleştirmek için sağ tıklayın. Çıkarmak için boş elle eğilin"
+      "t": "Bloğun içine sağ tıklayın. Çıkarmak için boş elle çömelin"
     },
     "create_engines.recipe.part.precision": {
       "h": "3f13c2e6ded6",
@@ -5127,7 +5095,7 @@
     },
     "create_engines.recipe.refining.speed": {
       "h": "97df0217fc2c",
-      "t": "Hız: %% %1$s"
+      "t": "Hız: %%%1$s"
     },
     "create_engines.recipe.refining.title": {
       "h": "e5b8d606b450",
@@ -5155,7 +5123,7 @@
     },
     "create_engines.tool.bank_builder.hint": {
       "h": "a88e3c37a69c",
-      "t": "Taşıdığınız pistonlar, kollar, enjektörler ve bujilerle ve Kam Şaftı ve Kam Çıkıntısı taşıyorsanız sıranın yanında bir kam hattı ile krank şaftının her kolunun o yüzünde bir silindir ve kapak ayarlamak için bir krank kolunda kullanın. Düzeni değiştirmek için ve ardından standart ve hassas parçalar arasında geçiş yapmak için eğilerek kullanın: hassas bir yapı standart parçaların yerine hassas parçaları takar"
+      "t": "Krank şaftının her bir kolunun o yüzüne bir silindir ve kapak yerleştirmek için (taşıdığınız pistonlar, kollar, enjektörler ve bujilerle birlikte ve Kam Şaftı ile Kam Çıkıntısı taşıyorsanız sıranın yanında bir kam hattı ile) krank kolu üzerinde kullanın. Düzeni değiştirmek için ve ardından standart ile hassas parçalar arasında geçiş yapmak için çömelerek kullanın: hassas bir yapı standart olanlar yerine hassas parçaları da değiştirir"
     },
     "create_engines.tool.bank_builder.layout": {
       "h": "21ebf0b0d565",
@@ -5207,7 +5175,7 @@
     },
     "create_engines.tool.timing_tool.hint": {
       "h": "cbfe1f3aba3f",
-      "t": "Kollarını ve kam çıkıntılarını ayarlamak için bir motorda kullanın veya akort modunda yakıtını akort edin. Modu değiştirmek için eğilerek kullanın"
+      "t": "Krank kollarını ve kam çıkıntılarını ayarlamak veya ayar modunda yakıtını ayarlamak için bir motor üzerinde kullanın. Modu değiştirmek için çömelerek kullanın"
     },
     "create_engines.tool.timing_tool.no_cylinders": {
       "h": "2a65ec9010c7",
@@ -5287,7 +5255,7 @@
     },
     "create_engines.tooltip.blueprint.again": {
       "h": "43636be13ec0",
-      "t": "Akortu üzerine kopyalamak için aynı yapıda kullanın. Üzerine kaydetmek için eğilin ve bir motorda kullanın"
+      "t": "Ayarı üzerine kopyalamak için aynı yapı üzerinde kullanın. Üzerine kaydetmek için bir motor üzerinde çömelin ve kullanın"
     },
     "create_engines.tooltip.blueprint.blank": {
       "h": "63941f839cd1",
@@ -5295,7 +5263,7 @@
     },
     "create_engines.tooltip.blueprint.copy": {
       "h": "0d8dd04e3901",
-      "t": "Paylaşmak üzere metin olarak kopyalamak için havada eğilin ve kullanın"
+      "t": "Paylaşmak üzere metin olarak kopyalamak için havada çömelin ve kullanın"
     },
     "create_engines.tooltip.blueprint.export": {
       "h": "32482b5b5a5f",
@@ -5359,7 +5327,7 @@
     },
     "create_engines.tooltip.fuel.cooling": {
       "h": "17a58fe69335",
-      "t": "Şarjı soğutmak için yeterince ısı kaynatır: daha yoğun hava ve boost altında erken ateşlemez"
+      "t": "Kaynayarak şarjı soğutacak kadar ısı alır: daha yoğun hava ve boost altında erken ateşlemez"
     },
     "create_engines.tooltip.fuel.dirty": {
       "h": "8748c8e3c47e",
@@ -5391,7 +5359,7 @@
     },
     "create_engines.tooltip.gasket.seals": {
       "h": "ed8cb150a825",
-      "t": "Silindir kapağını sızdırmaz hale getirir: takılı olmayan bir kapağa göre aşınma modu olsun veya olmasın yaklaşık %% %1$s daha fazla güç"
+      "t": "Silindir kapağını sızdırmaz hale getirir: takılı olmayan bir kapağa göre aşınma modu olsun veya olmasın yaklaşık %%%1$s daha fazla güç"
     },
     "create_engines.tooltip.headphones.exempt": {
       "h": "690d9e5b6905",
@@ -5427,7 +5395,7 @@
     },
     "create_engines.tooltip.jerry_can.pour": {
       "h": "b7900e62894a",
-      "t": "Yere bir kova dökmek için eğilin ve bir blokta kullanın"
+      "t": "Bir kovasını yere dökmek için bir blok üzerinde çömelin ve kullanın"
     },
     "create_engines.tooltip.part.crank_throw": {
       "h": "99c4456b66dc",
@@ -5467,7 +5435,7 @@
     },
     "create_engines.tooltip.part.precision_rotor": {
       "h": "57d0553468df",
-      "t": "Daha az sürükleme ile daha hafif. Bir turboyu veya ısı değiştiriciyi daha fazla besler"
+      "t": "Daha hafif, daha az sürtünmeli. Bir turboyu veya ısı değiştiriciyi daha fazla besler"
     },
     "create_engines.tooltip.rod.heavy": {
       "h": "70baf55b1c37",
@@ -5479,7 +5447,7 @@
     },
     "create_engines.tooltip.wear": {
       "h": "c672d00b1c9e",
-      "t": "Aşınmış: %% %1$s"
+      "t": "Aşınmış: %%%1$s"
     },
     "create_engines.tooltip.wear.failed": {
       "h": "3bdb345f68b7",
@@ -5503,7 +5471,7 @@
     },
     "create_engines.value.fuel_metering": {
       "h": "49e9fb1ba8f9",
-      "t": "Yakıt Ölçümü"
+      "t": "Yakıt Dozajı"
     },
     "create_engines.value.governed_speed": {
       "h": "f39ac27ea4c4",
@@ -5547,7 +5515,7 @@
     },
     "create_engines.value.oil_exchange.1": {
       "h": "c47a76390e3c",
-      "t": "Sızıntı"
+      "t": "Damlama"
     },
     "create_engines.value.oil_exchange.2": {
       "h": "b3ee96c93ce5",
@@ -5719,7 +5687,7 @@
     },
     "item.create_engines.butterfly_valve": {
       "h": "78e55b3d252f",
-      "t": "Kelebek Vana"
+      "t": "Kelebek Supap"
     },
     "item.create_engines.cardboard_gasket": {
       "h": "ee528a8aaeb2",
@@ -5987,7 +5955,7 @@
     },
     "tag.item.curios.head": {
       "h": "9dff3aa63aa7",
-      "t": "Kapak Ziynetleri"
+      "t": "Kafa Curio'ları"
     }
   },
   "rejected": {}

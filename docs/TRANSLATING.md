@@ -256,10 +256,31 @@ The same checks run on a person's lines. The build has its own guard on the comm
 exist, nothing empty, arguments match) and `LangTemplateTest` (every `%` is valid), and the harness's tests are
 `tools/test_i18n.py`.
 
+## Where the languages stand
+
+Three languages ship, all machine translated with Gemini (`gemini-3.5-flash`) and then read line by line by Claude (the audit
+above). None has been read by a native speaker yet, so a line you fix in `human.json` is still the most valuable thing here.
+
+| Language | Shipped lines | Judged right | Corrected by the audit | Waiting |
+|---|---|---|---|---|
+| Russian (`ru_ru`) | 1497 | 1338 | 155 | 4 new lines not yet audited |
+| Simplified Chinese (`zh_cn`) | 1497 | 1273 | 224 | none |
+| Turkish (`tr_tr`) | 1489 of 1497 | 1257 | 164 | 8 lines still English (the daily allowance ran out), 68 not yet audited |
+
+The counts come from `python tools/translate.py --audit report`; run it for today's figures. To finish the Turkish lines, run
+`python tools/translate.py --retry` once the allowance returns (see "The translator" for the Gemini settings), then audit the
+new lines. `--check --strict`, the release gate, is not clean until they are done.
+
+What the audits taught the harness is in `translations/glossary.json` (for example Turkish "sneak" is always `çömel`, "drag" is
+`sürtünme`, "valve" is `supap`; Russian "Wood Liquor" is `щелок`; Chinese "Redstone Link" is `红石链接器`). The faults found most
+often were an engine word taken in the wrong sense (a "dry" oil translated as "without water") and Minecraft's own word for a
+thing left in English. A term in the glossary makes the checks insist on it, so adding one can make shipped lines fail: run
+`--keys` over the lines it names.
+
 ## Not built yet
 
-- The baseline translations themselves (the eight languages), the glossary's terms and the per-language smoke pass that
-  screenshots text for overflow. The roadmap (`docs/ROADMAP-3.0.md`, "Translations: the baseline") has the plan.
+- The other five languages (`languages.json` marks them as not machine translated), the review by native speakers, and the
+  per-language smoke pass that screenshots text for overflow. The roadmap (`docs/ROADMAP-3.0.md`, "Translations: the baseline") has the plan.
 - Credits for contributors, and a way to take a sheet back in (`--export` goes out only; for now someone pastes the lines into
   `human.json`).
 - Text built in code (the gasket tier name, the blueprint's messages, the "Chief Engineer" name) is not translatable yet.

@@ -36,7 +36,20 @@
     "slime ball": "Use Minecraft's own name for a vanilla item (a Slime Ball is slime, Blaze Powder is powdered blaze rod, a Hopper is the block that moves items).",
     "goes into": "On a part's recipe tooltip 'Goes into:' lists the blocks the part is installed in; it does not mean refined or processed.",
     "percent": "Write a percent out in words (Chinese 百分之四十, Russian 'сорок процентов'); never type a % sign unless the English has one, since a bare % shows as Format error in game.",
-    "anti-lag": "Anti-lag is the turbo system that burns fuel in the exhaust to hold boost; it is not a word for off-time ignition."
+    "anti-lag": "Anti-lag is the turbo system that burns fuel in the exhaust to hold boost; it is not a word for off-time ignition.",
+    "steam engine": "Create's steam engine block is the Buhar Motoru.",
+    "stress units": "Create's stress unit (SU) is the Stres Birimi.",
+    "drive": "In variable-drive, drive means mechanical drive (tahrik), not driving a vehicle.",
+    "fuel metering": "Fuel Metering is a setting everywhere called 'Yakıt Dozajı'.",
+    "sneak": "Minecraft's sneak key/action.",
+    "valve": "An engine valve (poppet valve), not a tap.",
+    "drag": "Drag in this mod is friction on the crank (extra load), not dragging or sliding.",
+    "goggles": "'Goggles on X' means looking at X wearing Engineer's Goggles, not goggles owned by X.",
+    "join": "Pipes join a face means they connect to it.",
+    "against (the column)": "Means touching or beside the column, not above it.",
+    "Wood Liquor": "The glossary spells it without ё.",
+    "Catalyst Section": "Always the same one name for the part, not a longer variant.",
+    "Redstone Link": "Create's Redstone Link block."
   },
   "terms": {
     "torque": {"ru_ru": "крутящий момент", "zh_cn": "扭矩"},
@@ -76,7 +89,20 @@
     "mixture": {"ru_ru": "смесь", "zh_cn": "混合气"},
     "used oil": {"ru_ru": "отработанное масло", "zh_cn": "废机油"},
     "engine coolant": {"ru_ru": "охлаждающая жидкость", "zh_cn": "发动机冷却液"},
-    "anti-lag": {"zh_cn": "防迟滞", "ru_ru": "антилаг"}
+    "anti-lag": {"zh_cn": "防迟滞", "ru_ru": "антилаг"},
+    "steam engine": {"tr_tr": "buhar motoru"},
+    "stress units": {"tr_tr": "stres birimi"},
+    "drive": {"tr_tr": "tahrik"},
+    "fuel metering": {"tr_tr": "Yakıt Dozajı"},
+    "sneak": {"tr_tr": "çömel"},
+    "valve": {"tr_tr": "supap"},
+    "drag": {"tr_tr": "sürtünme"},
+    "goggles": {"tr_tr": "gözlük"},
+    "join": {"tr_tr": "bağlanır"},
+    "against (the column)": {"ru_ru": "вплотную к / у"},
+    "Wood Liquor": {"ru_ru": "щелок"},
+    "Catalyst Section": {"zh_cn": "催化剂段"},
+    "Redstone Link": {"zh_cn": "红石链接器"}
   },
   "skip": {
     "bank": [

@@ -842,6 +842,12 @@
     "t": "8bec9561e792",
     "verdict": "ok"
   },
+  "block.create_engines.catalyst_section": {
+    "by": "claude",
+    "h": "7080c17e4331",
+    "t": "17d0e0249992",
+    "verdict": "ok"
+  },
   "block.create_engines.column_section": {
     "by": "claude",
     "h": "d61092d57616",
@@ -1308,6 +1314,12 @@
     "by": "claude",
     "h": "1198d0ce5247",
     "t": "75341078d209",
+    "verdict": "ok"
+  },
+  "block.create_engines.wood_liquor": {
+    "by": "claude",
+    "h": "d5d5ecec803a",
+    "t": "cb8c05373d68",
     "verdict": "ok"
   },
   "config.jade.plugin_create_engines.engine": {
@@ -2363,6 +2375,15 @@
     "t": "0bc9bfaae2a8",
     "verdict": "ok"
   },
+  "create_engines.goggles.column.limit.no_bed": {
+    "fix": "Приостановлено: в колонне нет рабочей каталитической секции (постройте её или заново заполните отработанную цинком)",
+    "h": "008e5e85a429",
+    "severity": "major",
+    "t": "2e214c19290b",
+    "verdict": "fixed",
+    "was": "Задержка: в колонне нет рабочей каталитической секции (постройте её или заново заполните отработанную цинком)",
+    "why": "\"Задержка\" means a delay, but the column is halted with no working section, not slowed."
+  },
   "create_engines.goggles.column.limit.no_catalyst": {
     "by": "claude",
     "h": "b95567ece1c9",
@@ -2608,8 +2629,8 @@
   },
   "create_engines.goggles.dual_mass": {
     "by": "claude",
-    "h": "bbb6d8d1cf53",
-    "t": "02f221966265",
+    "h": "cf41b44d8596",
+    "t": "2d9c02c12d26",
     "verdict": "ok"
   },
   "create_engines.goggles.dyno": {
@@ -2923,14 +2944,14 @@
   },
   "create_engines.goggles.flywheel": {
     "by": "claude",
-    "h": "06dc5306e677",
-    "t": "9a41532aab18",
+    "h": "6194c7427eaa",
+    "t": "cceea3b9558c",
     "verdict": "ok"
   },
   "create_engines.goggles.flywheel.keeps": {
     "by": "claude",
-    "h": "a3b41ae43ece",
-    "t": "6f280e861298",
+    "h": "d485da7ee9bc",
+    "t": "9b81dbe0b15f",
     "verdict": "ok"
   },
   "create_engines.goggles.fouling": {
@@ -3028,27 +3049,30 @@
   },
   "create_engines.goggles.head.assist": {
     "by": "claude",
-    "h": "7eb4d74a8d89",
-    "t": "ff17e5746772",
+    "h": "a2b1ceeef12a",
+    "t": "49ef58ca6dbc",
     "verdict": "ok"
   },
   "create_engines.goggles.head.assist.hint": {
     "by": "claude",
-    "h": "77b9df7a9ac6",
-    "t": "8bf1ca315c55",
+    "h": "712f1e11481e",
+    "t": "db9229cfc6e2",
     "verdict": "ok"
   },
   "create_engines.goggles.head.coil": {
     "by": "claude",
-    "h": "e8b5214cf1cc",
-    "t": "95f7be7677b2",
+    "h": "6998abf66c92",
+    "t": "13dd2f772105",
     "verdict": "ok"
   },
   "create_engines.goggles.head.coil.hint": {
-    "by": "claude",
-    "h": "9e83095187dd",
-    "t": "d34e17025cfd",
-    "verdict": "ok"
+    "fix": "Каждая искра, у которой есть топливо для воспламенения, расходует больше заряда аккумулятора на более горячую искру, которая ускоряет горение заряда, поджигает более бедную смесь и выжигает сажу. Расходует заряд только тех аккумуляторов, которые не находятся в резерве; если доступных нет, свеча искрит как обычно",
+    "h": "9040b5f6318c",
+    "severity": "major",
+    "t": "c0cc262a7b92",
+    "verdict": "fixed",
+    "was": "Каждая искра, имеющая топливо для воспламенения, расходует больше заряда аккумулятора на более горячую искру, которая быстрее воспламеняет заряд, поджигает более бедную смесь и выжигает сажу. Расходует заряд только тех аккумуляторов, которые не находятся в резерве; если доступных нет, свеча искрит как обычно",
+    "why": "\"burns the charge faster\" is rendered as the charge being lit faster, which is wrong and repeats the next clause."
   },
   "create_engines.goggles.head.metering": {
     "by": "claude",
@@ -3939,33 +3963,27 @@
     "verdict": "ok"
   },
   "create_engines.goggles.rotor.high": {
-    "fix": "Высококомпрессионный ротор: больше мощности без наддува, меньше запаса для наддува",
-    "h": "15cf1845f8d0",
-    "severity": "major",
-    "t": "d64fb44442fd",
-    "verdict": "fixed",
-    "was": "Высококомпрессионный ротор: больше мощности без наддува, меньше запас для наддува",
-    "why": "After \"меньше\" the noun must be genitive: \"меньше запаса\"."
+    "by": "claude",
+    "h": "5e6f6ee9ac9b",
+    "t": "07b8f4461b15",
+    "verdict": "ok"
   },
   "create_engines.goggles.rotor.lightweight": {
     "by": "claude",
-    "h": "1c3fe2d2ba0a",
-    "t": "b2c37de8085b",
+    "h": "4e33f0da6034",
+    "t": "38e75a008030",
     "verdict": "ok"
   },
   "create_engines.goggles.rotor.low": {
-    "fix": "Низкокомпрессионный ротор: меньше мощности без наддува, больше запаса для наддува на бензине",
-    "h": "d4dbe41b113f",
-    "severity": "major",
-    "t": "fba5e5cfb537",
-    "verdict": "fixed",
-    "was": "Низкокомпрессионный ротор: меньше мощности без наддува, больше запас для наддува на бензине",
-    "why": "After \"больше\" the noun must be genitive: \"больше запаса\"."
+    "by": "claude",
+    "h": "af010ba0da74",
+    "t": "7ae7fff09111",
+    "verdict": "ok"
   },
   "create_engines.goggles.rotor.precision": {
     "by": "claude",
-    "h": "928b9b6b1e1c",
-    "t": "fc90ad223981",
+    "h": "3c0e487db576",
+    "t": "63ad55f75e51",
     "verdict": "ok"
   },
   "create_engines.goggles.roughness": {
@@ -5594,6 +5612,12 @@
     "t": "1792c9f1d7df",
     "verdict": "ok"
   },
+  "create_engines.ponder.differential.text_10": {
+    "by": "claude",
+    "h": "1f47e612ce4d",
+    "t": "b772992669cf",
+    "verdict": "ok"
+  },
   "create_engines.ponder.differential.text_2": {
     "by": "claude",
     "h": "8b594733d601",
@@ -5602,26 +5626,47 @@
   },
   "create_engines.ponder.differential.text_3": {
     "by": "claude",
-    "h": "d7c024c487ec",
-    "t": "8a8ba529a4f6",
+    "h": "62340256b557",
+    "t": "7d39368105bc",
     "verdict": "ok"
   },
   "create_engines.ponder.differential.text_4": {
     "by": "claude",
-    "h": "56fa1d4abbe2",
-    "t": "7343fc32b023",
+    "h": "c3e3d2da85a0",
+    "t": "b3edc8e0536c",
     "verdict": "ok"
   },
   "create_engines.ponder.differential.text_5": {
     "by": "claude",
-    "h": "44abab3dc704",
-    "t": "b52aa088315f",
+    "h": "fb8ec37ad10f",
+    "t": "f90f59be4991",
     "verdict": "ok"
   },
   "create_engines.ponder.differential.text_6": {
     "by": "claude",
-    "h": "d54892c7bec6",
-    "t": "2680d574f412",
+    "h": "33fcf0a05b88",
+    "t": "62279e96551c",
+    "verdict": "ok"
+  },
+  "create_engines.ponder.differential.text_7": {
+    "by": "claude",
+    "h": "7e1d6b221dc5",
+    "t": "a9d8ed4160e9",
+    "verdict": "ok"
+  },
+  "create_engines.ponder.differential.text_8": {
+    "fix": "Чтобы считывать показания отдельной стороны, поставьте спидометр на её выходной вал и компаратор к шкале. Любое из показаний можно подать на часы, дисплей или передаватель редстоун-сигнала.",
+    "h": "1fee6b9fc5c4",
+    "severity": "minor",
+    "t": "3a2c93438c78",
+    "verdict": "fixed",
+    "was": "Чтобы считывать показания отдельной стороны, поставьте спидометр на её выходной вал и компаратор к шкале. Любые из показаний можно подать на часы, дисплей или передаватель редстоун-сигнала.",
+    "why": "\"Любые из показаний\" is ungrammatical for \"either reading\"."
+  },
+  "create_engines.ponder.differential.text_9": {
+    "by": "claude",
+    "h": "44abab3dc704",
+    "t": "b52aa088315f",
     "verdict": "ok"
   },
   "create_engines.ponder.dyno.header": {
@@ -6013,8 +6058,8 @@
   },
   "create_engines.ponder.fuels.text_6": {
     "by": "claude",
-    "h": "eeee94ff75bd",
-    "t": "38930c5c7ab7",
+    "h": "57b894257ca0",
+    "t": "aa8629807722",
     "verdict": "ok"
   },
   "create_engines.ponder.fuels.text_7": {
@@ -6438,13 +6483,10 @@
     "verdict": "ok"
   },
   "create_engines.ponder.maker_plate.text_5": {
-    "fix": "Краситель окрашивает её лицевую сторону (или рамку при приседании), а ведро воды отмывает её обратно до латуни. Светящийся чернильный мешок заставляет текст светиться, а обычный чернильный мешок гасит свечение.",
-    "h": "fc426c6d04fa",
-    "severity": "major",
-    "t": "84cdb4712806",
-    "verdict": "fixed",
-    "was": "Краситель окрашивает её лицевую сторону (или рамку при приседании), а ведро воды отмывает её обратно до латуни. Светящийся щиток заставляет текст светиться, а обычный чернильный мешок гасит свечение.",
-    "why": "'glow ink sac' is rendered as 'Светящийся щиток', a different item; it is the glow ink sac."
+    "by": "claude",
+    "h": "c1f76222e299",
+    "t": "d77ed7bcefd6",
+    "verdict": "ok"
   },
   "create_engines.ponder.maker_plate.text_6": {
     "by": "claude",
@@ -6463,6 +6505,57 @@
     "h": "8c0474496053",
     "t": "e5fe26bfcaa3",
     "verdict": "ok"
+  },
+  "create_engines.ponder.methanol_synthesis.header": {
+    "by": "claude",
+    "h": "b97583aaea33",
+    "t": "a705a0f59f5c",
+    "verdict": "ok"
+  },
+  "create_engines.ponder.methanol_synthesis.text_1": {
+    "fix": "Древесный спирт начинается с сухой перегонки. Шесть брёвен без воды в чаше над бурлящей горелкой дают 500 mB древесного щелока и древесный уголь. Брёвна с водой всё ещё дают метанол напрямую кустарным путём, но очень дорого.",
+    "h": "c622076ebd9b",
+    "severity": "minor",
+    "t": "4d4cbcb73f64",
+    "verdict": "fixed",
+    "was": "Древесный спирт начинается с сухой перегонки. Шесть брёвен без воды в чаше над бурлящей горелкой дают 500 mB древесного щёлока и древесный уголь. Брёвна с водой всё ещё дают метанол напрямую кустарным путём, но очень дорого.",
+    "why": "The glossary spells the fluid \"щелок\" without ё, but this line writes \"щёлока\"."
+  },
+  "create_engines.ponder.methanol_synthesis.text_2": {
+    "fix": "Закачивайте щелок в Кипятильник на бурлящем основании: простого нагрева недостаточно. Этот путь медленный, вдвое медленнее обычного, и 1000 mB щелока дают 280 mB метанола.",
+    "h": "ec2c4ac9fd5d",
+    "severity": "minor",
+    "t": "02e9c5fe44ae",
+    "verdict": "fixed",
+    "was": "Закачивайте щёлок в Кипятильник на бурлящем основании: простого нагрева недостаточно. Этот путь медленный, вдвое медленнее обычного, и 1000 mB щёлока дают 280 mB метанола.",
+    "why": "The glossary spells \"щелок\" without ё, but this line writes \"щёлок\" and \"щёлока\"."
+  },
+  "create_engines.ponder.methanol_synthesis.text_3": {
+    "by": "claude",
+    "h": "e34a5ff7f655",
+    "t": "ed26af74992d",
+    "verdict": "ok"
+  },
+  "create_engines.ponder.methanol_synthesis.text_4": {
+    "by": "claude",
+    "h": "e26838261fd6",
+    "t": "b3be521e02aa",
+    "verdict": "ok"
+  },
+  "create_engines.ponder.methanol_synthesis.text_5": {
+    "by": "claude",
+    "h": "ee213d4bd8b4",
+    "t": "c891458741bf",
+    "verdict": "ok"
+  },
+  "create_engines.ponder.methanol_synthesis.text_6": {
+    "fix": "Синтез идёт под давлением, поэтому Компрессионный конденсатор у колонны должен вращаться со скоростью не менее 8 RPM, как и для закиси азота. Без вращающегося конденсатора или рабочей секции колонна простаивает и сохраняет свой щелок.",
+    "h": "de8a50017ea3",
+    "severity": "major",
+    "t": "4437ab60ffc2",
+    "verdict": "fixed",
+    "was": "Синтез идёт под давлением, поэтому Компрессионный конденсатор должен вращаться над колонной со скоростью не менее 8 RPM, как и для закиси азота. Без вращающегося конденсатора или рабочей секции колонна удерживает сырьё и не отдаёт щёлок.",
+    "why": "\"against the column\" became \"над колонной\" (above it), and \"keeps its liquor\" became \"keeps the raw material and does not give back liquor\"."
   },
   "create_engines.ponder.mixture.header": {
     "by": "claude",
@@ -6825,13 +6918,10 @@
     "verdict": "ok"
   },
   "create_engines.ponder.refinery.text_4": {
-    "fix": "Каждая цепочка расходует катализатор: уголь для дизельного топлива, порошок всполоха для бензина, светящуюся пыль для керосина, адский нарост для этанола и бревно для метанола. Передайте его в Кипятильник вручную или позвольте подавать его воронке Create или обычной воронке.",
-    "h": "69d6353ae97a",
-    "severity": "major",
-    "t": "4d5803b08ea4",
-    "verdict": "fixed",
-    "was": "Каждая цепочка расходует катализатор: уголь для дизельного топлива, порошок всполоха для бензина, светопыль для керосина, адский нарост для этанола и древесину для метанола. Передайте его в Кипятильник вручную или позвольте воронке или жёлобу подавать его.",
-    "why": "'hopper' is rendered as 'жёлоб' (a chute), and 'a log' as 'древесину'; 'светопыль' is not the Minecraft name for glowstone dust."
+    "by": "claude",
+    "h": "11e9d6ec661e",
+    "t": "7090de446ddf",
+    "verdict": "ok"
   },
   "create_engines.ponder.refinery.text_5": {
     "by": "claude",
@@ -7124,6 +7214,12 @@
     "why": "Typo/grammar 'со половинной' should be 'с половинной'."
   },
   "create_engines.ponder.summing_differential.text_4": {
+    "by": "claude",
+    "h": "a96b4ff374e4",
+    "t": "4a2778777834",
+    "verdict": "ok"
+  },
+  "create_engines.ponder.summing_differential.text_5": {
     "by": "claude",
     "h": "28f2caa351b2",
     "t": "d5eee6c4f32b",
@@ -7933,6 +8029,12 @@
     "t": "1ec255473c81",
     "verdict": "ok"
   },
+  "create_engines.recipe.refining.bed.tooltip": {
+    "by": "claude",
+    "h": "75c8da71dd5d",
+    "t": "1cf88ce60dc6",
+    "verdict": "ok"
+  },
   "create_engines.recipe.refining.catalyst": {
     "by": "claude",
     "h": "c6fa87f54ca7",
@@ -7943,6 +8045,33 @@
     "by": "claude",
     "h": "ded040ae7529",
     "t": "86536992a5b6",
+    "verdict": "ok"
+  },
+  "create_engines.recipe.refining.compression.tooltip": {
+    "fix": "Поставьте Компрессионный конденсатор вплотную к колонне и вращайте его вал со скоростью не менее 8 RPM; он не расходуется",
+    "h": "2b33119856b3",
+    "severity": "major",
+    "t": "e088375c3a3a",
+    "verdict": "fixed",
+    "was": "Установите Компрессионный конденсатор над колонной и вращайте его вал со скоростью от 8 RPM; он не расходуется",
+    "why": "\"against the column\" became \"над колонной\" (above it)."
+  },
+  "create_engines.recipe.refining.needs": {
+    "by": "claude",
+    "h": "d10f58d3ff54",
+    "t": "1a284d823348",
+    "verdict": "ok"
+  },
+  "create_engines.recipe.refining.needs.bed": {
+    "by": "claude",
+    "h": "7080c17e4331",
+    "t": "17d0e0249992",
+    "verdict": "ok"
+  },
+  "create_engines.recipe.refining.needs.compression": {
+    "by": "claude",
+    "h": "f493b641befc",
+    "t": "af2f8e23c138",
     "verdict": "ok"
   },
   "create_engines.recipe.refining.ratio": {
@@ -8845,6 +8974,12 @@
     "t": "e22bce01656c",
     "verdict": "ok"
   },
+  "fluid.create_engines.wood_liquor": {
+    "by": "claude",
+    "h": "d5d5ecec803a",
+    "t": "cb8c05373d68",
+    "verdict": "ok"
+  },
   "item.create_engines.apex_seals": {
     "by": "claude",
     "h": "29a44fab7592",
@@ -9161,6 +9296,12 @@
     "by": "claude",
     "h": "1962eb5a64e6",
     "t": "dab867299ffc",
+    "verdict": "ok"
+  },
+  "item.create_engines.wood_liquor_bucket": {
+    "by": "claude",
+    "h": "bf9d99c2a864",
+    "t": "8b06c0334f75",
     "verdict": "ok"
   },
   "itemGroup.create_engines.main": {

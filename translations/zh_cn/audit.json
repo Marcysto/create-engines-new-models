@@ -971,6 +971,12 @@
     "t": "2822051ed0ef",
     "verdict": "ok"
   },
+  "block.create_engines.catalyst_section": {
+    "by": "claude",
+    "h": "7080c17e4331",
+    "t": "594a90088b03",
+    "verdict": "ok"
+  },
   "block.create_engines.column_section": {
     "by": "claude",
     "h": "d61092d57616",
@@ -2552,6 +2558,12 @@
     "t": "b0c1f6f66c41",
     "verdict": "ok"
   },
+  "create_engines.goggles.column.limit.no_bed": {
+    "by": "claude",
+    "h": "008e5e85a429",
+    "t": "8bf8be530a0a",
+    "verdict": "ok"
+  },
   "create_engines.goggles.column.limit.no_catalyst": {
     "by": "claude",
     "h": "b95567ece1c9",
@@ -2800,8 +2812,8 @@
   },
   "create_engines.goggles.dual_mass": {
     "by": "claude",
-    "h": "bbb6d8d1cf53",
-    "t": "6425523d9909",
+    "h": "cf41b44d8596",
+    "t": "92a0f94bfb2f",
     "verdict": "ok"
   },
   "create_engines.goggles.dyno": {
@@ -3115,14 +3127,14 @@
   },
   "create_engines.goggles.flywheel": {
     "by": "claude",
-    "h": "06dc5306e677",
-    "t": "a61038a27425",
+    "h": "6194c7427eaa",
+    "t": "28f54cd8d8f4",
     "verdict": "ok"
   },
   "create_engines.goggles.flywheel.keeps": {
     "by": "claude",
-    "h": "a3b41ae43ece",
-    "t": "c3f868864739",
+    "h": "d485da7ee9bc",
+    "t": "9be70d0a6988",
     "verdict": "ok"
   },
   "create_engines.goggles.fouling": {
@@ -3220,26 +3232,26 @@
   },
   "create_engines.goggles.head.assist": {
     "by": "claude",
-    "h": "7eb4d74a8d89",
-    "t": "50fb440bb3d6",
+    "h": "a2b1ceeef12a",
+    "t": "0e5182920d28",
     "verdict": "ok"
   },
   "create_engines.goggles.head.assist.hint": {
     "by": "claude",
-    "h": "77b9df7a9ac6",
-    "t": "ffa5941c2a61",
+    "h": "712f1e11481e",
+    "t": "f90cdc24d221",
     "verdict": "ok"
   },
   "create_engines.goggles.head.coil": {
     "by": "claude",
-    "h": "e8b5214cf1cc",
-    "t": "ad08ab453631",
+    "h": "6998abf66c92",
+    "t": "32f339d92ab2",
     "verdict": "ok"
   },
   "create_engines.goggles.head.coil.hint": {
     "by": "claude",
-    "h": "9e83095187dd",
-    "t": "09f765b31502",
+    "h": "9040b5f6318c",
+    "t": "f23d2d87890f",
     "verdict": "ok"
   },
   "create_engines.goggles.head.metering": {
@@ -4102,26 +4114,26 @@
   },
   "create_engines.goggles.rotor.high": {
     "by": "claude",
-    "h": "15cf1845f8d0",
-    "t": "410eeeb3db2d",
+    "h": "5e6f6ee9ac9b",
+    "t": "33a1d5738f9f",
     "verdict": "ok"
   },
   "create_engines.goggles.rotor.lightweight": {
     "by": "claude",
-    "h": "1c3fe2d2ba0a",
-    "t": "e8f04b4f6077",
+    "h": "4e33f0da6034",
+    "t": "0334da73c240",
     "verdict": "ok"
   },
   "create_engines.goggles.rotor.low": {
     "by": "claude",
-    "h": "d4dbe41b113f",
-    "t": "0e7a5d477456",
+    "h": "af010ba0da74",
+    "t": "fa49af9fc02f",
     "verdict": "ok"
   },
   "create_engines.goggles.rotor.precision": {
     "by": "claude",
-    "h": "928b9b6b1e1c",
-    "t": "668e6102ff8d",
+    "h": "3c0e487db576",
+    "t": "8374450bc6a5",
     "verdict": "ok"
   },
   "create_engines.goggles.roughness": {
@@ -5690,6 +5702,12 @@
     "t": "c88d58f863f3",
     "verdict": "ok"
   },
+  "create_engines.ponder.differential.text_10": {
+    "by": "claude",
+    "h": "1f47e612ce4d",
+    "t": "b54e413411d1",
+    "verdict": "ok"
+  },
   "create_engines.ponder.differential.text_2": {
     "by": "claude",
     "h": "8b594733d601",
@@ -5697,30 +5715,51 @@
     "verdict": "ok"
   },
   "create_engines.ponder.differential.text_3": {
-    "by": "claude",
-    "h": "d7c024c487ec",
-    "t": "c91343781a8a",
-    "verdict": "ok"
+    "fix": "红石信号会将其锁死。在任意空置面上接收到来自拉杆、红石火把或红石中继器的任意强度信号，都会使两侧无论负载如何都以输入速度旋转。断开信号即可重新解锁。",
+    "h": "62340256b557",
+    "severity": "major",
+    "t": "154ea2c49da6",
+    "verdict": "fixed",
+    "was": "红石信号会将其锁死。在任意空置面上接收到来自拉杆、红石火炬或红石中继器的任意强度信号，都会使两侧无论负载如何都以输入速度旋转。断开信号即可重新解锁。",
+    "why": "The redstone torch is called \"红石火炬\"; Minecraft's official name is \"红石火把\"."
   },
   "create_engines.ponder.differential.text_4": {
-    "fix": "数值面板可将锁止程度设为百分之零到百分之一百，使开放式差速器逐渐向锁止状态过渡。旁边的比较器可读取未锁止时两侧预估的差异程度，因此将其连回锁止即可保持两侧平稳。",
-    "h": "56fa1d4abbe2",
-    "severity": "minor",
-    "t": "a5d21e8a3f5b",
-    "verdict": "fixed",
-    "was": "数值面板可设置 0 到百分之 100 的锁止，在开放差速器向锁止差速器之间平滑过渡。旁边的比较器可读取未锁止时两侧预估的差异程度，因此将其连回锁止即可保持两侧平稳。",
-    "why": "\"0 到百分之 100\" mixes digits and words and the blend sentence is garbled."
+    "by": "claude",
+    "h": "c3e3d2da85a0",
+    "t": "7bac506e3579",
+    "verdict": "ok"
   },
   "create_engines.ponder.differential.text_5": {
     "by": "claude",
-    "h": "44abab3dc704",
-    "t": "9554cb95c10b",
+    "h": "fb8ec37ad10f",
+    "t": "c0494ca4d80e",
     "verdict": "ok"
   },
   "create_engines.ponder.differential.text_6": {
     "by": "claude",
-    "h": "d54892c7bec6",
-    "t": "43c063f1b47c",
+    "h": "33fcf0a05b88",
+    "t": "9a51a78d3023",
+    "verdict": "ok"
+  },
+  "create_engines.ponder.differential.text_7": {
+    "by": "claude",
+    "h": "7e1d6b221dc5",
+    "t": "c081bf4a6df7",
+    "verdict": "ok"
+  },
+  "create_engines.ponder.differential.text_8": {
+    "fix": "若要单独读取一侧的转速，请在该输出传动杆上放置转速表，并在仪表上放置红石比较器。任一读数都可以输出给时钟、显示屏或红石链接器。",
+    "h": "1fee6b9fc5c4",
+    "severity": "major",
+    "t": "3a1ef6adec6b",
+    "verdict": "fixed",
+    "was": "若要单独读取一侧的转速，请在该输出传动杆上放置转速表，并在仪表上放置红石比较器。任一读数都可以输出给时钟、显示屏或红石链路。",
+    "why": "Create's Redstone Link is \"红石链接器\", not \"红石链路\"."
+  },
+  "create_engines.ponder.differential.text_9": {
+    "by": "claude",
+    "h": "44abab3dc704",
+    "t": "9554cb95c10b",
     "verdict": "ok"
   },
   "create_engines.ponder.dyno.header": {
@@ -6093,10 +6132,13 @@
     "why": "引擎 is used for the engine while the part names and glossary use 发动机."
   },
   "create_engines.ponder.fuels.text_6": {
-    "by": "claude",
-    "h": "eeee94ff75bd",
-    "t": "74c070e84da0",
-    "verdict": "ok"
+    "fix": "在超热状态下，原木和水也可以制成甲醇：每块原木产出 10 mB，这是粗制的方法。详见“甲醇的漫长制法”。",
+    "h": "57b894257ca0",
+    "severity": "major",
+    "t": "925001b144c0",
+    "verdict": "fixed",
+    "was": "在超热状态下，原木和水也可以制成甲醇：每块原木产出 10 mB，这是粗制的方法。详见“复杂甲醇制法”。",
+    "why": "The cross-reference title does not match the Ponder title and misses the sense \"the long way\"."
   },
   "create_engines.ponder.fuels.text_7": {
     "by": "claude",
@@ -6211,6 +6253,12 @@
     "verdict": "fixed",
     "was": "消音器只能降低一台引擎的排气噪音。降噪耳机则能降低你听到的所有外界声音：引擎声、机器声、生物叫声、天气声等等。",
     "why": "引擎 is used for the engine while the part names and glossary use 发动机."
+  },
+  "create_engines.ponder.headphones.text_2": {
+    "by": "claude",
+    "h": "6c828dd79dd6",
+    "t": "50199cc62cd7",
+    "verdict": "ok"
   },
   "create_engines.ponder.headphones.text_3": {
     "by": "claude",
@@ -6614,6 +6662,54 @@
     "t": "80639241a537",
     "verdict": "ok"
   },
+  "create_engines.ponder.methanol_synthesis.header": {
+    "fix": "甲醇的漫长制法",
+    "h": "b97583aaea33",
+    "severity": "major",
+    "t": "670978872cd6",
+    "verdict": "fixed",
+    "was": "精炼甲醇",
+    "why": "\"精炼甲醇\" (refining methanol) loses \"the long way\" and mislabels the dry-distillation route."
+  },
+  "create_engines.ponder.methanol_synthesis.text_1": {
+    "by": "claude",
+    "h": "c622076ebd9b",
+    "t": "02df56de0e56",
+    "verdict": "ok"
+  },
+  "create_engines.ponder.methanol_synthesis.text_2": {
+    "by": "claude",
+    "h": "ec2c4ac9fd5d",
+    "t": "d4f6a22dcfd4",
+    "verdict": "ok"
+  },
+  "create_engines.ponder.methanol_synthesis.text_3": {
+    "fix": "该路线需要使用催化剂段：即充填了铜锌催化剂的塔节，由 1 个塔节、2 个铜板和 2 个锌锭制成。它是塔身的一部分，因此可以像其他塔节一样堆叠并发出光芒。",
+    "h": "e34a5ff7f655",
+    "severity": "major",
+    "t": "f3781828694c",
+    "verdict": "fixed",
+    "was": "该路线需要使用催化剂塔节：即充填了铜锌催化剂的塔节，由 1 个塔节、2 个铜板和 2 个锌锭制成。它是塔身的一部分，因此可以像其他塔节一样堆叠并发出光芒。",
+    "why": "Calls the Catalyst Section \"催化剂塔节\" while the glossary and block name are \"催化剂段\"."
+  },
+  "create_engines.ponder.methanol_synthesis.text_4": {
+    "by": "claude",
+    "h": "e26838261fd6",
+    "t": "16a951171727",
+    "verdict": "ok"
+  },
+  "create_engines.ponder.methanol_synthesis.text_5": {
+    "by": "claude",
+    "h": "ee213d4bd8b4",
+    "t": "6506eabf0ffb",
+    "verdict": "ok"
+  },
+  "create_engines.ponder.methanol_synthesis.text_6": {
+    "by": "claude",
+    "h": "de8a50017ea3",
+    "t": "f232a489fa10",
+    "verdict": "ok"
+  },
   "create_engines.ponder.mixture.header": {
     "by": "claude",
     "h": "90a1e9e25001",
@@ -6857,10 +6953,22 @@
     "t": "97dfc172d05a",
     "verdict": "ok"
   },
+  "create_engines.ponder.precision_parts.text_2": {
+    "by": "claude",
+    "h": "b97772f2a2ae",
+    "t": "3267b88004a9",
+    "verdict": "ok"
+  },
   "create_engines.ponder.precision_parts.text_3": {
     "by": "claude",
     "h": "a98c5cf5ad7d",
     "t": "d5e82dbc40d0",
+    "verdict": "ok"
+  },
+  "create_engines.ponder.precision_parts.text_4": {
+    "by": "claude",
+    "h": "b6f9eab502be",
+    "t": "ff3c9a2fdbb7",
     "verdict": "ok"
   },
   "create_engines.ponder.radiator.header": {
@@ -7017,13 +7125,13 @@
     "verdict": "ok"
   },
   "create_engines.ponder.refinery.text_4": {
-    "fix": "每种工艺路线都会消耗催化剂：柴油需要煤炭，汽油需要烈焰粉，煤油需要荧石粉，乙醇需要下界疣，甲醇需要原木。可以手动递给再沸器，或者用 Create 的漏斗或原版漏斗进行供给。",
-    "h": "69d6353ae97a",
+    "fix": "每条路线都会消耗一种催化剂：柴油消耗煤炭，汽油消耗烈焰粉，煤油消耗萤石粉，乙醇消耗下界疣，粗制甲醇消耗原木。可直接手动交给再沸器，或用漏斗喂入。",
+    "h": "11e9d6ec661e",
     "severity": "minor",
-    "t": "574bf117e66b",
+    "t": "537b6ec4f03a",
     "verdict": "fixed",
-    "was": "每种工艺路线都会消耗催化剂：柴油需要煤炭，汽油需要烈焰粉，煤油需要荧石粉，乙醇需要下界疣，甲醇需要原木。可以手动递给再沸器，或者用漏斗、漏斗管进行供给。",
-    "why": "\"漏斗管\" is not a real term for the funnel or hopper."
+    "was": "每条路线都会消耗一种催化剂：柴油消耗煤炭，汽油消耗烈焰粉，煤油消耗萤石粉，乙醇消耗下界疣，粗制甲醇消耗原木。可直接手动交给再沸器，或通过漏斗/漏斗管道喂入。",
+    "why": "\"漏斗/漏斗管道\" is not a real Create or Minecraft name; funnel and hopper are both \"漏斗\"."
   },
   "create_engines.ponder.refinery.text_5": {
     "by": "claude",
@@ -7199,6 +7307,12 @@
     "t": "f4bd1802dede",
     "verdict": "ok"
   },
+  "create_engines.ponder.spark.text_2": {
+    "by": "claude",
+    "h": "15c6cd450f4f",
+    "t": "179f5dcef220",
+    "verdict": "ok"
+  },
   "create_engines.ponder.spark.text_3": {
     "fix": "电池本身不会产生电能。在发电机传动杆旋转时，发电机只需消耗少许应力，即可为其接触的电池以及其所接触发动机的电池充电。",
     "h": "06cb0917a062",
@@ -7359,13 +7473,19 @@
     "why": "引擎 is used for the engine while the part names and glossary use 发动机."
   },
   "create_engines.ponder.summing_differential.text_4": {
-    "fix": "其侧面不伸出传动轴，因此两台发动机始终保留在各自独立的动力网络中。",
-    "h": "28f2caa351b2",
-    "severity": "minor",
-    "t": "c619824f6eb0",
+    "fix": "汇流差速器本身不具备红石信号交互能力：它既不输出信号，也不接收信号。红石信号改为作用于它所连接的发动机上。在每台发动机上安装可变调速器，即可接收红石信号作为手动节气门。",
+    "h": "a96b4ff374e4",
+    "severity": "critical",
+    "t": "b9528a9d6873",
     "verdict": "fixed",
-    "was": "其侧面不伸出传动轴，因此两台引擎始终保留在各自独立的动力网络中。",
-    "why": "引擎 is used for the engine while the part names and glossary use 发动机."
+    "was": "汇流差速器本身不具备红门信号交互能力：它既不输出信号，也不接收信号。红石信号改为作用于它所连接的发动机上。在每台发动机上安装可变调速器，即可接收红石信号作为手动节气门。",
+    "why": "\"红门信号交互能力\" is a typo that garbles the sentence; it should be redstone (红石)."
+  },
+  "create_engines.ponder.summing_differential.text_5": {
+    "by": "claude",
+    "h": "28f2caa351b2",
+    "t": "c619824f6eb0",
+    "verdict": "ok"
   },
   "create_engines.ponder.sump.header": {
     "by": "claude",
@@ -7493,6 +7613,12 @@
     "t": "95ec8320512e",
     "verdict": "ok"
   },
+  "create_engines.ponder.supercharger.text_2": {
+    "by": "claude",
+    "h": "0a1efc7956af",
+    "t": "3476bebfa86a",
+    "verdict": "ok"
+  },
   "create_engines.ponder.supercharger.text_3": {
     "by": "claude",
     "h": "0ef2aa7345ac",
@@ -7509,6 +7635,18 @@
     "by": "claude",
     "h": "217d4193a0b3",
     "t": "4f4a54bf1a4f",
+    "verdict": "ok"
+  },
+  "create_engines.ponder.supercharger.text_6": {
+    "by": "claude",
+    "h": "28a5d8eafefc",
+    "t": "5348d1315eee",
+    "verdict": "ok"
+  },
+  "create_engines.ponder.supercharger.text_7": {
+    "by": "claude",
+    "h": "925c1b27a1d8",
+    "t": "480faa971f19",
     "verdict": "ok"
   },
   "create_engines.ponder.supercharger.text_8": {
@@ -7931,6 +8069,12 @@
     "t": "586c218fb165",
     "verdict": "ok"
   },
+  "create_engines.ponder.turbocharger.text_7": {
+    "by": "claude",
+    "h": "ee87b4d0664c",
+    "t": "90f2989d05b7",
+    "verdict": "ok"
+  },
   "create_engines.ponder.turbocharger.text_8": {
     "by": "claude",
     "h": "98da1dd39a34",
@@ -8117,6 +8261,15 @@
     "t": "794ad48cc8e4",
     "verdict": "ok"
   },
+  "create_engines.recipe.refining.bed.tooltip": {
+    "fix": "安装在塔身上的催化剂段。它不会被消耗，但在开启磨损机制时会磨损；充填锌锭可消除一级磨损",
+    "h": "75c8da71dd5d",
+    "severity": "major",
+    "t": "453db6a800ce",
+    "verdict": "fixed",
+    "was": "安装在塔身上的催化剂塔节。它不会被消耗，但在开启磨损机制时会磨损；充填锌锭可消除一级磨损",
+    "why": "Calls the Catalyst Section \"催化剂塔节\" instead of the glossary name \"催化剂段\"."
+  },
   "create_engines.recipe.refining.catalyst": {
     "by": "claude",
     "h": "c6fa87f54ca7",
@@ -8127,6 +8280,30 @@
     "by": "claude",
     "h": "ded040ae7529",
     "t": "158bebfd5c00",
+    "verdict": "ok"
+  },
+  "create_engines.recipe.refining.compression.tooltip": {
+    "by": "claude",
+    "h": "2b33119856b3",
+    "t": "d7dafca62a4f",
+    "verdict": "ok"
+  },
+  "create_engines.recipe.refining.needs": {
+    "by": "claude",
+    "h": "d10f58d3ff54",
+    "t": "9808d3b95107",
+    "verdict": "ok"
+  },
+  "create_engines.recipe.refining.needs.bed": {
+    "by": "claude",
+    "h": "7080c17e4331",
+    "t": "594a90088b03",
+    "verdict": "ok"
+  },
+  "create_engines.recipe.refining.needs.compression": {
+    "by": "claude",
+    "h": "f493b641befc",
+    "t": "a92326ebe19e",
     "verdict": "ok"
   },
   "create_engines.recipe.refining.ratio": {
@@ -8568,6 +8745,12 @@
     "by": "claude",
     "h": "be20b7a5064f",
     "t": "18cc8134913f",
+    "verdict": "ok"
+  },
+  "create_engines.tooltip.headphones.worn": {
+    "by": "claude",
+    "h": "4cdf6d1f70cf",
+    "t": "e24fc73a0924",
     "verdict": "ok"
   },
   "create_engines.tooltip.hi_flow_exhaust_manifold": {

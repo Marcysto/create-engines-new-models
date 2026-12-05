@@ -3619,7 +3619,7 @@
     },
     "create_engines.ponder.differential.text_3": {
       "h": "62340256b557",
-      "t": "红石信号会将其锁死。在任意空置面上接收到来自拉杆、红石火炬或红石中继器的任意强度信号，都会使两侧无论负载如何都以输入速度旋转。断开信号即可重新解锁。"
+      "t": "红石信号会将其锁死。在任意空置面上接收到来自拉杆、红石火把或红石中继器的任意强度信号，都会使两侧无论负载如何都以输入速度旋转。断开信号即可重新解锁。"
     },
     "create_engines.ponder.differential.text_4": {
       "h": "c3e3d2da85a0",
@@ -3639,7 +3639,7 @@
     },
     "create_engines.ponder.differential.text_8": {
       "h": "1fee6b9fc5c4",
-      "t": "若要单独读取一侧的转速，请在该输出传动杆上放置转速表，并在仪表上放置红石比较器。任一读数都可以输出给时钟、显示屏或红石链路。"
+      "t": "若要单独读取一侧的转速，请在该输出传动杆上放置转速表，并在仪表上放置红石比较器。任一读数都可以输出给时钟、显示屏或红石链接器。"
     },
     "create_engines.ponder.differential.text_9": {
       "h": "44abab3dc704",
@@ -3887,7 +3887,7 @@
     },
     "create_engines.ponder.fuels.text_6": {
       "h": "57b894257ca0",
-      "t": "在超热状态下，原木和水也可以制成甲醇：每块原木产出 10 mB，这是粗制的方法。详见“复杂甲醇制法”。"
+      "t": "在超热状态下，原木和水也可以制成甲醇：每块原木产出 10 mB，这是粗制的方法。详见“甲醇的漫长制法”。"
     },
     "create_engines.ponder.fuels.text_7": {
       "h": "8b1dd2956c5b",
@@ -4171,7 +4171,7 @@
     },
     "create_engines.ponder.methanol_synthesis.header": {
       "h": "b97583aaea33",
-      "t": "精炼甲醇"
+      "t": "甲醇的漫长制法"
     },
     "create_engines.ponder.methanol_synthesis.text_1": {
       "h": "c622076ebd9b",
@@ -4183,7 +4183,7 @@
     },
     "create_engines.ponder.methanol_synthesis.text_3": {
       "h": "e34a5ff7f655",
-      "t": "该路线需要使用催化剂塔节：即充填了铜锌催化剂的塔节，由 1 个塔节、2 个铜板和 2 个锌锭制成。它是塔身的一部分，因此可以像其他塔节一样堆叠并发出光芒。"
+      "t": "该路线需要使用催化剂段：即充填了铜锌催化剂的塔节，由 1 个塔节、2 个铜板和 2 个锌锭制成。它是塔身的一部分，因此可以像其他塔节一样堆叠并发出光芒。"
     },
     "create_engines.ponder.methanol_synthesis.text_4": {
       "h": "e26838261fd6",
@@ -4419,7 +4419,7 @@
     },
     "create_engines.ponder.refinery.text_4": {
       "h": "11e9d6ec661e",
-      "t": "每条路线都会消耗一种催化剂：柴油消耗煤炭，汽油消耗烈焰粉，煤油消耗萤石粉，乙醇消耗下界疣，粗制甲醇消耗原木。可直接手动交给再沸器，或通过漏斗/漏斗管道喂入。"
+      "t": "每条路线都会消耗一种催化剂：柴油消耗煤炭，汽油消耗烈焰粉，煤油消耗萤石粉，乙醇消耗下界疣，粗制甲醇消耗原木。可直接手动交给再沸器，或用漏斗喂入。"
     },
     "create_engines.ponder.refinery.text_5": {
       "h": "f75adfb36988",
@@ -4599,7 +4599,7 @@
     },
     "create_engines.ponder.summing_differential.text_4": {
       "h": "a96b4ff374e4",
-      "t": "汇流差速器本身不具备红门信号交互能力：它既不输出信号，也不接收信号。红石信号改为作用于它所连接的发动机上。在每台发动机上安装可变调速器，即可接收红石信号作为手动节气门。"
+      "t": "汇流差速器本身不具备红石信号交互能力：它既不输出信号，也不接收信号。红石信号改为作用于它所连接的发动机上。在每台发动机上安装可变调速器，即可接收红石信号作为手动节气门。"
     },
     "create_engines.ponder.summing_differential.text_5": {
       "h": "28f2caa351b2",
@@ -5095,7 +5095,7 @@
     },
     "create_engines.recipe.refining.bed.tooltip": {
       "h": "75c8da71dd5d",
-      "t": "安装在塔身上的催化剂塔节。它不会被消耗，但在开启磨损机制时会磨损；充填锌锭可消除一级磨损"
+      "t": "安装在塔身上的催化剂段。它不会被消耗，但在开启磨损机制时会磨损；充填锌锭可消除一级磨损"
     },
     "create_engines.recipe.refining.catalyst": {
       "h": "c6fa87f54ca7",

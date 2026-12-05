@@ -263,6 +263,10 @@ that changes how an existing engine behaves says so in its changelog. More on
 
 ## Changelog for 2.8.0
 
+- New, **Russian, Simplified Chinese and Turkish**: every line of the mod (names, goggles, tooltips, advancements and the Ponder pages)
+  is translated, with Create's own words for shared terms. They are machine translated and then checked line by line, not yet read by
+  native speakers, so a few lines may read oddly: corrections are welcome (see docs/TRANSLATING.md). A few Turkish lines still show
+  English. English is unchanged and no ID or key moved.
 - Change (existing builds can be affected, approved by the author), **Auto no longer climbs on a timer alone**: an Auto Transmission used to step up a
   gear every second and a half while the next gear still looked light enough, whether or not the engine had finished answering the
   last shift. It now also waits until the engine's speed has stopped changing (within 2 percent between two looks, every half
