@@ -286,6 +286,9 @@ that changes how an existing engine behaves says so in its changelog. More on
 - Fix, **a crash when a sound starts during another sound's tick** (a ConcurrentModificationException in `SoundEngine.tickNonPaused`,
   reported on 2.7.1 with Sable and Aeronautics): a ticking sound played while the sound engine walks its list of them is now held for
   the engine's next tick instead of joining the list mid-walk, whichever mod starts it.
+- Fix, **the throttle's two dials were hard to hit with the cursor**: they floated on the block's face, four sixteenths off the
+  throttle's outline, so a cursor on the outline fell just outside both. They now sit on the housing itself (the idle dial a little
+  lower, so the two never overlap). Their values and what they do are unchanged.
 - New, **levers, buttons and pressure plates can be placed on a throttle**: every face of the throttle now holds one, so a
   lever on its side or a plate on top works as the pedal the throttle already reads. The throttle's outline and collision are
   unchanged, and nothing existing moves.

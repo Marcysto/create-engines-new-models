@@ -86,7 +86,7 @@ public class ThrottleBlockEntity extends SmartBlockEntity implements IHaveGoggle
 	@Override
 	public void addBehaviours(List<BlockEntityBehaviour> behaviours) {
 		idle = new ScrollValueBehaviour(CELang.translate("value.throttle_idle")
-			.component(), this, new ValueBox(5)) {
+			.component(), this, new ValueBox(ThrottleDials.IDLE_HEIGHT)) {
 			@Override
 			public BehaviourType<?> getType() {
 				return IDLE_TYPE;
@@ -98,7 +98,7 @@ public class ThrottleBlockEntity extends SmartBlockEntity implements IHaveGoggle
 		behaviours.add(idle);
 
 		wide = new ScrollValueBehaviour(CELang.translate("value.throttle_wide")
-			.component(), this, new ValueBox(11)) {
+			.component(), this, new ValueBox(ThrottleDials.WIDE_HEIGHT)) {
 			@Override
 			public BehaviourType<?> getType() {
 				return WIDE_TYPE;
@@ -163,7 +163,11 @@ public class ThrottleBlockEntity extends SmartBlockEntity implements IHaveGoggle
 		return true;
 	}
 
-	/** A value box on any face that no pipe leaves through. */
+	/**
+	 * A value box on any face that no pipe leaves through. It sits on the housing (12 sixteenths out, where the outline
+	 * is), not on the block's face 4 sixteenths beyond it: Create counts a hit by distance from the cursor to the box,
+	 * and a cursor on the outline was always 4 sixteenths short, so the dials could hardly be hit.
+	 */
 	private static class ValueBox extends ValueBoxTransform.Sided {
 
 		private final double height;
@@ -174,7 +178,7 @@ public class ThrottleBlockEntity extends SmartBlockEntity implements IHaveGoggle
 
 		@Override
 		protected Vec3 getSouthLocation() {
-			return VecHelper.voxelSpace(8, height, 16);
+			return VecHelper.voxelSpace(8, height, ThrottleDials.HOUSING);
 		}
 
 		@Override
