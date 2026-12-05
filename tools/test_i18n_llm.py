@@ -119,6 +119,29 @@ class Llm(unittest.TestCase):
             LlmTranslator(model='m', opener=opener, pause=waits.append).translate(['a'], RU, NONE)
         self.assertEqual(waits, [15, 30, 45, 60, 75, 90])
 
+    def test_an_overloaded_model_is_waited_out_for_minutes_not_seconds(self):
+        calls, waits = [], []
+        said = b'{"error": {"code": 503, "message": "This model is currently experiencing high demand."}}'
+
+        def opener(request, timeout):
+            calls.append(1)
+            if len(calls) < 3:
+                raise urllib.error.HTTPError(request.full_url, 503, 'busy', {}, io.BytesIO(said))
+            return io.BytesIO(json.dumps({'choices': [{'message': {'content': '["x"]'}}]}).encode())
+        self.assertEqual(LlmTranslator(model='m', opener=opener, pause=waits.append).translate(['a'], RU, NONE), ['x'])
+        self.assertEqual(waits, [60, 120])
+
+    def test_a_model_overloaded_for_long_stops_after_three_requests_not_the_days_allowance(self):
+        calls, waits = [], []
+
+        def opener(request, timeout):
+            calls.append(1)
+            raise urllib.error.HTTPError(request.full_url, 503, 'busy', {}, io.BytesIO(b'{"error": {"message": "high demand"}}'))
+        with self.assertRaisesRegex(TranslatorError, r'still overloaded \(HTTP 503.*high demand'):
+            LlmTranslator(model='m', opener=opener, pause=waits.append).translate(['a'], RU, NONE)
+        self.assertEqual(waits, [60, 120])
+        self.assertEqual(len(calls), 3)
+
     def test_a_refused_request_says_why_the_server_refused_it(self):
         def opener(request, timeout):
             raise urllib.error.HTTPError(request.full_url, 400, 'bad', {}, io.BytesIO(b'{"error": {"message": "model not found"}}'))

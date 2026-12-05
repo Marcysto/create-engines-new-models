@@ -12,7 +12,8 @@ import com.simibubi.create.infrastructure.config.AllConfigs;
  * <p>
  * The interval must not be shortened, even briefly. A faster speed has Create detach the network and attach it again, which
  * counts every block of it as flickering; the count drains one a tick, and a block that passes 128 is broken. At one speed
- * every three ticks a quick climb broke a crank throw within three seconds.
+ * every three ticks a quick climb broke a crank throw within three seconds. Even at ten, a speed only just drains, so one
+ * waits while any block of the network is close to the limit ({@link FlickerBudget}).
  */
 final class ShaftPublisher {
 
@@ -86,6 +87,10 @@ final class ShaftPublisher {
 		float driven = primary.getTheoreticalSpeed();
 		if (primary.hasSource() && driven != 0 && target != 0
 			&& (Math.signum(target) != Math.signum(driven) || Math.abs(target) > Math.abs(driven)))
+			return false;
+		// A line that something else keeps stopping (a shift, a second box, another engine) would climb to Create's flicker
+		// limit with a new speed every interval: the change waits while that drains. Starting and stopping never wait.
+		if (!startOrStop && FlickerBudget.busy(primary))
 			return false;
 		ahead = eager;
 		primary.publishSpeed(target);

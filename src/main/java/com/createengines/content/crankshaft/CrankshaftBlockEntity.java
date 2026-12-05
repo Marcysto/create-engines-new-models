@@ -74,6 +74,10 @@ public class CrankshaftBlockEntity extends GeneratingKineticBlockEntity implemen
 	private float publishedCapacity;
 	/** See {@link #publishBrake}; not saved, the engine says it again. */
 	private float brakeImpact;
+	/** A summing differential's load on this crank, stress per RPM: a draw on the engine, unlike a brake's own load. */
+	private float outsideLoad;
+	/** Set by {@link #holdForTests}: speed and capacity are fixed. */
+	private boolean held;
 	private @Nullable BlockPos primaryPos;
 	/** +1 if gearing turns this crank the way the engine's primary turns, -1 if the other way. */
 	private int sense = 1;
@@ -284,15 +288,26 @@ public class CrankshaftBlockEntity extends GeneratingKineticBlockEntity implemen
 		sendData();
 	}
 
+	/**
+	 * Holds this crank at a speed and a capacity whatever its engine says, so a test can stand in for an engine with nothing
+	 * built on it (a lone crank's controller would send it to a stop every tick). Never used outside tests.
+	 */
+	public void holdForTests(float speed, float capacity) {
+		held = false;
+		publishSpeed(speed);
+		publishCapacity(capacity);
+		held = true;
+	}
+
 	public void publishSpeed(float speed) {
-		if (speed == publishedSpeed)
+		if (held || speed == publishedSpeed)
 			return;
 		publishedSpeed = speed;
 		updateGeneratedRotation();
 	}
 
 	public void publishCapacity(float capacity) {
-		if (capacity == publishedCapacity)
+		if (held || capacity == publishedCapacity)
 			return;
 		publishedCapacity = capacity;
 		if (hasNetwork() && publishedSpeed != 0)
@@ -310,6 +325,22 @@ public class CrankshaftBlockEntity extends GeneratingKineticBlockEntity implemen
 		brakeImpact = impact;
 		if (hasNetwork())
 			getOrCreateNetwork().updateStressFor(this, calculateStressApplied());
+	}
+
+	/**
+	 * Puts a summing differential's share of its output on this crank's network, stress per RPM. The engine counts it as
+	 * load it carries (a brake's own load is not).
+	 */
+	public void publishOutsideLoad(float impact) {
+		if (impact == outsideLoad)
+			return;
+		outsideLoad = impact;
+		if (hasNetwork())
+			getOrCreateNetwork().updateStressFor(this, calculateStressApplied());
+	}
+
+	public float outsideLoad() {
+		return outsideLoad;
 	}
 
 	/** The load a brake is putting on this crank's network, stress per RPM. */
@@ -340,8 +371,8 @@ public class CrankshaftBlockEntity extends GeneratingKineticBlockEntity implemen
 
 	@Override
 	public float calculateStressApplied() {
-		lastStressApplied = brakeImpact;
-		return brakeImpact;
+		lastStressApplied = brakeImpact + outsideLoad;
+		return lastStressApplied;
 	}
 
 	/**
@@ -462,7 +493,7 @@ public class CrankshaftBlockEntity extends GeneratingKineticBlockEntity implemen
 			GoggleLines.add(CELang.translate("goggles.coupled", engine.lines())
 				.style(ChatFormatting.GRAY), tooltip, 1);
 		if (engine.state() != EngineState.INCOMPLETE) {
-			addHealth(tooltip, engine);
+			addHealth(tooltip, engine, isPlayerSneaking);
 			int oil = Math.round(engine.lubrication() * 100);
 			GoggleLines.add(CELang.translate("goggles.lubrication", oil)
 				.style(oil < 30 ? ChatFormatting.RED : oil < 70 ? ChatFormatting.GOLD : ChatFormatting.GREEN), tooltip, 1);
@@ -583,7 +614,7 @@ public class CrankshaftBlockEntity extends GeneratingKineticBlockEntity implemen
 	}
 
 	/** One line saying how the engine is running, and under it, when something is wrong, the one thing to look at. */
-	private static void addHealth(List<Component> tooltip, EngineSummary engine) {
+	private static void addHealth(List<Component> tooltip, EngineSummary engine, boolean isPlayerSneaking) {
 		ChatFormatting colour = switch (engine.health()) {
 			case HEALTHY -> ChatFormatting.GREEN;
 			case ROUGH -> ChatFormatting.GOLD;
@@ -593,7 +624,8 @@ public class CrankshaftBlockEntity extends GeneratingKineticBlockEntity implemen
 				.langKey())
 			.string())
 			.style(colour), tooltip, 1);
-		if (engine.cause() != Diagnosis.Cause.NONE)
+		// A failing engine says what to look at at once; a rough one waits for the sneak, so a healthy-ish engine's readout stays short
+		if (engine.cause() != Diagnosis.Cause.NONE && (engine.health() == Diagnosis.Health.FAILING || isPlayerSneaking))
 			GoggleLines.add(CELang.translate(engine.cause()
 					.langKey())
 				.style(ChatFormatting.GRAY), tooltip, 2);

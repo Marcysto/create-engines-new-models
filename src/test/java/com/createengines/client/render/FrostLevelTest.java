@@ -71,20 +71,13 @@ class FrostLevelTest {
 	}
 
 	@Test
-	void creepAndGlintStayInRangeForOddInput() {
+	void creepStaysInRangeForOddInput() {
 		float[] odd = {Float.NaN, Float.POSITIVE_INFINITY, Float.NEGATIVE_INFINITY, -5, 5, 0, 1, Float.MAX_VALUE};
 		for (float a : odd)
 			for (float b : odd) {
-				float c = FrostLevel.creep(a, b), g = FrostLevel.glint(a, b);
+				float c = FrostLevel.creep(a, b);
 				assertTrue(c >= 0 && c <= 1, a + " " + b);
-				assertTrue(g >= 0 && g <= 1, a + " " + b);
 			}
-	}
-
-	@Test
-	void glintMovesOverTimeAndDiffersBetweenBlocks() {
-		assertTrue(Math.abs(FrostLevel.glint(0, 0) - FrostLevel.glint(20, 0)) > 0.05f);
-		assertTrue(Math.abs(FrostLevel.glint(5, 0) - FrostLevel.glint(5, 2)) > 0.05f);
 	}
 
 	@Test

@@ -1,0 +1,81 @@
+{
+  "parent": "block/block",
+  "textures": {
+    "glow": "create_engines:block/exhaust_ember",
+    "particle": "create_engines:block/exhaust_ember"
+  },
+  "elements": [
+    {
+      "from": [
+        0.5,
+        2.3,
+        2.3
+      ],
+      "to": [
+        1.5,
+        13.7,
+        13.7
+      ],
+      "faces": {
+        "north": {
+          "texture": "#glow"
+        },
+        "south": {
+          "texture": "#glow"
+        },
+        "east": {
+          "texture": "#glow"
+        },
+        "west": {
+          "texture": "#glow"
+        },
+        "up": {
+          "texture": "#glow"
+        },
+        "down": {
+          "texture": "#glow"
+        }
+      },
+      "neoforge_data": {
+        "block_light": 6,
+        "sky_light": 6
+      }
+    },
+    {
+      "from": [
+        2.5,
+        3.2,
+        3.2
+      ],
+      "to": [
+        3.2,
+        12.8,
+        12.8
+      ],
+      "faces": {
+        "north": {
+          "texture": "#glow"
+        },
+        "south": {
+          "texture": "#glow"
+        },
+        "east": {
+          "texture": "#glow"
+        },
+        "west": {
+          "texture": "#glow"
+        },
+        "up": {
+          "texture": "#glow"
+        },
+        "down": {
+          "texture": "#glow"
+        }
+      },
+      "neoforge_data": {
+        "block_light": 6,
+        "sky_light": 6
+      }
+    }
+  ]
+}

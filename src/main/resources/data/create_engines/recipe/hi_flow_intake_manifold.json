@@ -1,0 +1,41 @@
+{
+  "type": "create:sequenced_assembly",
+  "ingredient": {"item": "create_engines:intake_manifold"},
+  "transitional_item": {"id": "create_engines:incomplete_hi_flow_intake_manifold"},
+  "loops": 1,
+  "results": [
+    {"id": "create_engines:hi_flow_intake_manifold"}
+  ],
+  "sequence": [
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {"item": "create_engines:incomplete_hi_flow_intake_manifold"},
+        {"item": "create:brass_sheet"}
+      ],
+      "results": [
+        {"id": "create_engines:incomplete_hi_flow_intake_manifold"}
+      ]
+    },
+    {
+      "type": "create:pressing",
+      "ingredients": [
+        {"item": "create_engines:incomplete_hi_flow_intake_manifold"}
+      ],
+      "results": [
+        {"id": "create_engines:incomplete_hi_flow_intake_manifold"}
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {"item": "create_engines:incomplete_hi_flow_intake_manifold"},
+        {"item": "create:sand_paper"}
+      ],
+      "results": [
+        {"id": "create_engines:incomplete_hi_flow_intake_manifold"}
+      ],
+      "keep_held_item": true
+    }
+  ]
+}

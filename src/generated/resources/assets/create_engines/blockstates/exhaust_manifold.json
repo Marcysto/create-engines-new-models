@@ -952,6 +952,66 @@
     },
     {
       "apply": {
+        "model": "create_engines:block/exhaust_manifold/glow_down"
+      },
+      "when": {
+        "down": "true",
+        "encased": "false",
+        "hot": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "create_engines:block/exhaust_manifold/glow_up"
+      },
+      "when": {
+        "encased": "false",
+        "hot": "true",
+        "up": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "create_engines:block/exhaust_manifold/glow_north"
+      },
+      "when": {
+        "encased": "false",
+        "hot": "true",
+        "north": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "create_engines:block/exhaust_manifold/glow_south"
+      },
+      "when": {
+        "encased": "false",
+        "hot": "true",
+        "south": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "create_engines:block/exhaust_manifold/glow_west"
+      },
+      "when": {
+        "encased": "false",
+        "hot": "true",
+        "west": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "create_engines:block/exhaust_manifold/glow_east"
+      },
+      "when": {
+        "east": "true",
+        "encased": "false",
+        "hot": "true"
+      }
+    },
+    {
+      "apply": {
         "model": "create_engines:block/engine_casing/block"
       },
       "when": {

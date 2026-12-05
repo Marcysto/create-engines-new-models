@@ -42,6 +42,40 @@ class RatingKeyTest {
 			RatingKey.add(key, sim);
 			return key;
 		}
+
+		List<Object> buildKey() {
+			List<Object> key = new ArrayList<>();
+			RatingKey.addBuild(key, sim);
+			return key;
+		}
+	}
+
+	@Test
+	void theBuildKeyIgnoresWearHeatOilAndAir() {
+		Engine engine = new Engine();
+		engine.cylinder.wear = Wear.withRod(Wear.of(0, Wear.Gasket.RUBBER, 0, true), Wear.Rod.LIGHT);
+		List<Object> before = engine.buildKey();
+		engine.cylinder.wear = Wear.warped(Wear.withPlug(Wear.withRod(Wear.of(0.8, Wear.Gasket.RUBBER, 0.9, true), Wear.Rod.LIGHT), 0.6));
+		engine.sim.thermal()
+			.setTemperature(Thermal.HOT);
+		engine.sim.setAmbientDensity(0.6);
+		engine.sim.lubrication()
+			.setCondition(0.2);
+		engine.turbo.output = 0.3;
+		assertEquals(before, engine.buildKey(), "the engine as new is the same engine");
+	}
+
+	@Test
+	void theBuildKeyCountsPartsAndFuel() {
+		Engine engine = new Engine();
+		List<Object> before = engine.buildKey();
+		engine.cylinder.wear = Wear.fitted(Wear.Gasket.COPPER);
+		assertNotEquals(before, engine.buildKey(), "a gasket fitted");
+		engine.cylinder.wear = Wear.withRod(Wear.NONE, Wear.Rod.HEAVY);
+		assertNotEquals(before, engine.buildKey(), "a heavy rod");
+		engine.cylinder.wear = Wear.NONE;
+		engine.cylinder.fuelSupply = supplying(FuelSpec.GASOLINE);
+		assertNotEquals(before, engine.buildKey(), "a fuel");
 	}
 
 	private static FuelSupply supplying(FuelSpec fuel) {

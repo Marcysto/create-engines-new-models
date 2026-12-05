@@ -37,4 +37,23 @@ class GoggleOverlayLayoutTest {
 		int h = 240, th = 215; // raised limit would be -31: off the top
 		assertEquals(Math.min(h / 2, h - th - 20), GoggleOverlayLayout.clampTop(h / 2, h - th - 20));
 	}
+
+	@Test
+	void aReadoutThatFitsIsNotShrunk() {
+		assertEquals(1f, GoggleOverlayLayout.fitScale(336, 10));
+	}
+
+	@Test
+	void aReadoutTallerThanTheScreenShrinksToFit() {
+		// 36 lines is 360 tall; a 336 high screen leaves 336 - 20 - 36 - 8 = 272
+		float scale = GoggleOverlayLayout.fitScale(336, 36);
+		assertEquals(272f / 360f, scale, 1e-6);
+		org.junit.jupiter.api.Assertions.assertTrue(GoggleOverlayLayout.heightOf(36) * scale <= 272.01f);
+	}
+
+	@Test
+	void aShrunkReadoutIsNeverSmallerThanTheFloor() {
+		assertEquals(GoggleOverlayLayout.MIN_SCALE, GoggleOverlayLayout.fitScale(336, 400));
+		assertEquals(1f, GoggleOverlayLayout.fitScale(30, 5));
+	}
 }

@@ -1,0 +1,388 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "create_engines:block/catalyst_section/block"
+      },
+      "when": {
+        "active": "false",
+        "wear": "0"
+      }
+    },
+    {
+      "apply": {
+        "model": "create_engines:block/catalyst_section/active"
+      },
+      "when": {
+        "active": "true",
+        "wear": "0"
+      }
+    },
+    {
+      "apply": {
+        "model": "create_engines:block/catalyst_section/wedge",
+        "y": 180
+      },
+      "when": {
+        "lean_up": "north",
+        "wear": "0"
+      }
+    },
+    {
+      "apply": {
+        "model": "create_engines:block/catalyst_section/brace"
+      },
+      "when": {
+        "lean_down": "north",
+        "wear": "0"
+      }
+    },
+    {
+      "apply": {
+        "model": "create_engines:block/catalyst_section/wedge",
+        "y": 270
+      },
+      "when": {
+        "lean_up": "east",
+        "wear": "0"
+      }
+    },
+    {
+      "apply": {
+        "model": "create_engines:block/catalyst_section/brace",
+        "y": 90
+      },
+      "when": {
+        "lean_down": "east",
+        "wear": "0"
+      }
+    },
+    {
+      "apply": {
+        "model": "create_engines:block/catalyst_section/wedge"
+      },
+      "when": {
+        "lean_up": "south",
+        "wear": "0"
+      }
+    },
+    {
+      "apply": {
+        "model": "create_engines:block/catalyst_section/brace",
+        "y": 180
+      },
+      "when": {
+        "lean_down": "south",
+        "wear": "0"
+      }
+    },
+    {
+      "apply": {
+        "model": "create_engines:block/catalyst_section/wedge",
+        "y": 90
+      },
+      "when": {
+        "lean_up": "west",
+        "wear": "0"
+      }
+    },
+    {
+      "apply": {
+        "model": "create_engines:block/catalyst_section/brace",
+        "y": 270
+      },
+      "when": {
+        "lean_down": "west",
+        "wear": "0"
+      }
+    },
+    {
+      "apply": {
+        "model": "create_engines:block/catalyst_section/block_w1"
+      },
+      "when": {
+        "active": "false",
+        "wear": "1"
+      }
+    },
+    {
+      "apply": {
+        "model": "create_engines:block/catalyst_section/active_w1"
+      },
+      "when": {
+        "active": "true",
+        "wear": "1"
+      }
+    },
+    {
+      "apply": {
+        "model": "create_engines:block/catalyst_section/wedge_w1",
+        "y": 180
+      },
+      "when": {
+        "lean_up": "north",
+        "wear": "1"
+      }
+    },
+    {
+      "apply": {
+        "model": "create_engines:block/catalyst_section/brace_w1"
+      },
+      "when": {
+        "lean_down": "north",
+        "wear": "1"
+      }
+    },
+    {
+      "apply": {
+        "model": "create_engines:block/catalyst_section/wedge_w1",
+        "y": 270
+      },
+      "when": {
+        "lean_up": "east",
+        "wear": "1"
+      }
+    },
+    {
+      "apply": {
+        "model": "create_engines:block/catalyst_section/brace_w1",
+        "y": 90
+      },
+      "when": {
+        "lean_down": "east",
+        "wear": "1"
+      }
+    },
+    {
+      "apply": {
+        "model": "create_engines:block/catalyst_section/wedge_w1"
+      },
+      "when": {
+        "lean_up": "south",
+        "wear": "1"
+      }
+    },
+    {
+      "apply": {
+        "model": "create_engines:block/catalyst_section/brace_w1",
+        "y": 180
+      },
+      "when": {
+        "lean_down": "south",
+        "wear": "1"
+      }
+    },
+    {
+      "apply": {
+        "model": "create_engines:block/catalyst_section/wedge_w1",
+        "y": 90
+      },
+      "when": {
+        "lean_up": "west",
+        "wear": "1"
+      }
+    },
+    {
+      "apply": {
+        "model": "create_engines:block/catalyst_section/brace_w1",
+        "y": 270
+      },
+      "when": {
+        "lean_down": "west",
+        "wear": "1"
+      }
+    },
+    {
+      "apply": {
+        "model": "create_engines:block/catalyst_section/block_w2"
+      },
+      "when": {
+        "active": "false",
+        "wear": "2"
+      }
+    },
+    {
+      "apply": {
+        "model": "create_engines:block/catalyst_section/active_w2"
+      },
+      "when": {
+        "active": "true",
+        "wear": "2"
+      }
+    },
+    {
+      "apply": {
+        "model": "create_engines:block/catalyst_section/wedge_w2",
+        "y": 180
+      },
+      "when": {
+        "lean_up": "north",
+        "wear": "2"
+      }
+    },
+    {
+      "apply": {
+        "model": "create_engines:block/catalyst_section/brace_w2"
+      },
+      "when": {
+        "lean_down": "north",
+        "wear": "2"
+      }
+    },
+    {
+      "apply": {
+        "model": "create_engines:block/catalyst_section/wedge_w2",
+        "y": 270
+      },
+      "when": {
+        "lean_up": "east",
+        "wear": "2"
+      }
+    },
+    {
+      "apply": {
+        "model": "create_engines:block/catalyst_section/brace_w2",
+        "y": 90
+      },
+      "when": {
+        "lean_down": "east",
+        "wear": "2"
+      }
+    },
+    {
+      "apply": {
+        "model": "create_engines:block/catalyst_section/wedge_w2"
+      },
+      "when": {
+        "lean_up": "south",
+        "wear": "2"
+      }
+    },
+    {
+      "apply": {
+        "model": "create_engines:block/catalyst_section/brace_w2",
+        "y": 180
+      },
+      "when": {
+        "lean_down": "south",
+        "wear": "2"
+      }
+    },
+    {
+      "apply": {
+        "model": "create_engines:block/catalyst_section/wedge_w2",
+        "y": 90
+      },
+      "when": {
+        "lean_up": "west",
+        "wear": "2"
+      }
+    },
+    {
+      "apply": {
+        "model": "create_engines:block/catalyst_section/brace_w2",
+        "y": 270
+      },
+      "when": {
+        "lean_down": "west",
+        "wear": "2"
+      }
+    },
+    {
+      "apply": {
+        "model": "create_engines:block/catalyst_section/block_w3"
+      },
+      "when": {
+        "active": "false",
+        "wear": "3"
+      }
+    },
+    {
+      "apply": {
+        "model": "create_engines:block/catalyst_section/active_w3"
+      },
+      "when": {
+        "active": "true",
+        "wear": "3"
+      }
+    },
+    {
+      "apply": {
+        "model": "create_engines:block/catalyst_section/wedge_w3",
+        "y": 180
+      },
+      "when": {
+        "lean_up": "north",
+        "wear": "3"
+      }
+    },
+    {
+      "apply": {
+        "model": "create_engines:block/catalyst_section/brace_w3"
+      },
+      "when": {
+        "lean_down": "north",
+        "wear": "3"
+      }
+    },
+    {
+      "apply": {
+        "model": "create_engines:block/catalyst_section/wedge_w3",
+        "y": 270
+      },
+      "when": {
+        "lean_up": "east",
+        "wear": "3"
+      }
+    },
+    {
+      "apply": {
+        "model": "create_engines:block/catalyst_section/brace_w3",
+        "y": 90
+      },
+      "when": {
+        "lean_down": "east",
+        "wear": "3"
+      }
+    },
+    {
+      "apply": {
+        "model": "create_engines:block/catalyst_section/wedge_w3"
+      },
+      "when": {
+        "lean_up": "south",
+        "wear": "3"
+      }
+    },
+    {
+      "apply": {
+        "model": "create_engines:block/catalyst_section/brace_w3",
+        "y": 180
+      },
+      "when": {
+        "lean_down": "south",
+        "wear": "3"
+      }
+    },
+    {
+      "apply": {
+        "model": "create_engines:block/catalyst_section/wedge_w3",
+        "y": 90
+      },
+      "when": {
+        "lean_up": "west",
+        "wear": "3"
+      }
+    },
+    {
+      "apply": {
+        "model": "create_engines:block/catalyst_section/brace_w3",
+        "y": 270
+      },
+      "when": {
+        "lean_down": "west",
+        "wear": "3"
+      }
+    }
+  ]
+}

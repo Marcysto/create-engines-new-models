@@ -52,9 +52,7 @@ import com.simibubi.create.foundation.data.SharedProperties;
 import com.simibubi.create.foundation.data.TagGen;
 import com.tterrag.registrate.util.entry.BlockEntry;
 
-import net.minecraft.core.Direction;
 import net.minecraft.world.level.material.MapColor;
-import net.neoforged.neoforge.client.model.generators.ConfiguredModel;
 
 public final class CEBlocks {
 
@@ -103,6 +101,10 @@ public final class CEBlocks {
 				boolean injector = s.getValue(RotorHousingBlock.HAS_INJECTOR);
 				boolean plug = s.getValue(RotorHousingBlock.HAS_SPARK_PLUG);
 				boolean coil = plug && s.getValue(RotorHousingBlock.HAS_COIL);
+				if (injector && s.getValue(RotorHousingBlock.HAS_ASSIST))
+					return plug ? (coil ? AssetLookup.partialBaseModel(c, p, "injector_assist", "plug", "coil")
+						: AssetLookup.partialBaseModel(c, p, "injector_assist", "plug"))
+						: AssetLookup.partialBaseModel(c, p, "injector_assist");
 				if (coil)
 					return injector ? AssetLookup.partialBaseModel(c, p, "injector", "plug", "coil")
 						: AssetLookup.partialBaseModel(c, p, "plug", "coil");
@@ -249,8 +251,8 @@ public final class CEBlocks {
 			.transform(ModelGen.customItemModel())
 			.register();
 
-	public static final BlockEntry<com.createengines.content.airflow.PlainManifoldBlock> EXHAUST_MANIFOLD =
-		REGISTRATE.block("exhaust_manifold", p -> new com.createengines.content.airflow.PlainManifoldBlock(p, PortKind.EXHAUST))
+	public static final BlockEntry<com.createengines.content.airflow.ExhaustManifoldBlock> EXHAUST_MANIFOLD =
+		REGISTRATE.block("exhaust_manifold", p -> new com.createengines.content.airflow.ExhaustManifoldBlock(p, false))
 				.transform(CEBlockstates::casedPart)
 			.initialProperties(SharedProperties::softMetal)
 			.properties(p -> part(p)
@@ -304,8 +306,7 @@ public final class CEBlocks {
 		.properties(p -> part(p)
 			.mapColor(MapColor.GOLD))
 		.transform(TagGen.pickaxeOnly())
-		.blockstate((c, p) -> BlockStateGen.directionalBlockIgnoresWaterlogged(c, p,
-			s -> AssetLookup.partialBaseModel(c, p)))
+		.blockstate((c, p) -> SheetBlockStates.joined(c, p, "maker_plate"))
 		.item()
 		.transform(ModelGen.customItemModel())
 		.register();
@@ -318,22 +319,7 @@ public final class CEBlocks {
 			.properties(p -> part(p)
 				.mapColor(MapColor.COLOR_BLUE))
 			.transform(TagGen.pickaxeOnly())
-				.blockstate((c, p) -> p.getVariantBuilder(c.get())
-					.forAllStates(s -> {
-						Direction facing = s.getValue(FramedBlueprintBlock.FACING);
-						int mask = (s.getValue(FramedBlueprintBlock.JOIN_DOWN) ? 1 : 0) | (s.getValue(FramedBlueprintBlock.JOIN_LEFT) ? 2 : 0)
-							| (s.getValue(FramedBlueprintBlock.JOIN_UP) ? 4 : 0) | (s.getValue(FramedBlueprintBlock.JOIN_RIGHT) ? 8 : 0);
-						// The same turns the frame has always had: x then y, for the face it hangs on
-						int x = facing == Direction.UP ? 0 : facing == Direction.DOWN ? 180 : 90;
-						int y = facing.getAxis()
-							.isVertical() ? 0 : ((int) facing.toYRot() + 180) % 360;
-						return ConfiguredModel.builder()
-							.modelFile(p.models()
-								.getExistingFile(p.modLoc("block/framed_blueprint/c" + mask)))
-							.rotationX(x)
-							.rotationY(y)
-							.build();
-					}))
+			.blockstate((c, p) -> SheetBlockStates.joined(c, p, "framed_blueprint"))
 			.item()
 			.transform(ModelGen.customItemModel())
 			.register();

@@ -20,6 +20,23 @@ if [ "$(field '.dropSlim // false')" = true ]; then
   sed -i 's/:slim")/")/' build.gradle
 fi
 
+# Download what the row needs and compile, before any run. A maven that fails a download for a moment (BlameJared once
+# answered 404 for the JEI jars, 2026-12-03, and seven rows "did not run") is tried again after a wait; only download
+# errors are retried, and a compile that still fails is left for the runs below to report.
+fetch_errors='Could not (find|GET|HEAD|resolve) |Read timed out|Connect(ion)? timed out|status code 5[0-9][0-9]'
+for wait in 30 90 0; do
+  log=$(mktemp)
+  ./gradlew compileJava "${gradle_args[@]}" --no-daemon </dev/null 2>&1 | tee "$log"
+  ok=${PIPESTATUS[0]}
+  if [ "$ok" -eq 0 ] || ! grep -qE "$fetch_errors" "$log" || [ "$wait" -eq 0 ]; then
+    rm -f "$log"
+    break
+  fi
+  rm -f "$log"
+  echo "::warning::a download failed while compiling the row: trying again in ${wait}s"
+  sleep "$wait"
+done
+
 # Registrate checks, in a development environment only, that no register callback is left over once the mods have
 # registered, and throws if one is. A mod that adds a callback while Create registers (Power Grid does, now and then, as
 # the game loads on parallel threads) makes the launch crash before a single test runs. A player's game is a production one

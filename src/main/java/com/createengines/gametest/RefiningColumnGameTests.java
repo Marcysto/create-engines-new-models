@@ -127,7 +127,7 @@ public class RefiningColumnGameTests {
 				helper.assertTrue(port(helper, reboiler).feedTank()
 					.getFluidAmount() < 500, "the water should be going down");
 				helper.assertTrue(port(helper, reboiler).catalystStack()
-					.getCount() < 4, "a log is used up for each 250 mB of water");
+					.getCount() < 4, "a log is used up for each 40 mB of water");
 			});
 		else
 			helper.runAfterDelay(300, () -> {

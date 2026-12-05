@@ -45,10 +45,12 @@ public final class PartBoxes {
 		{5.05, 12, 5.05, 10.95, 15.95, 10.95},
 		{7, 2.5, 7, 9, 4, 9}};
 
-	/** Flare stack: the base plate and the stack, which is much narrower. */
+	/** Flare stack: the footing, the stack with its collar, and the burner cup, which is wider than the stack. */
 	public static final double[][] FLARE_STACK = {
-		{3, 0, 3, 13, 2, 13},
-		{5, 2, 5, 11, 16, 11}};
+		{3, 0, 3, 13, 3, 13},
+		{5.5, 3, 5.5, 10.5, 12, 10.5},
+		{5, 6.5, 5, 11, 8, 11},
+		{4, 12, 4, 12, 15, 12}};
 
 	/** Starter: the base and motor, the drive end flange, the pinion, and the solenoid on the side. Output up. */
 	public static final double[][] STARTER = {
@@ -88,18 +90,13 @@ public final class PartBoxes {
 		{1, 10, 1, 15, 16, 15},
 		{13.5, 1.5, 6, 16, 4.5, 10}};
 
-	/** Supercharger: the case, and the pipe flange on each of the four faces round the shaft. Shaft along Y. */
+	/** Supercharger: a full casing frame, with the rotor behind a window on each face round the shaft. Shaft along Y. */
 	public static final double[][] SUPERCHARGER = {
-		{1, 0, 1, 15, 16, 15},
-		{6, 4, 0, 10, 12, 16},
-		{0, 4, 6, 16, 12, 10}};
+		{0, 0, 0, 16, 16, 16}};
 
-	/** Variable supercharger: the supercharger, with its drive actuator beside one flange. */
+	/** Variable supercharger: the same frame, with its drive drum set into the top cap. */
 	public static final double[][] VARIABLE_SUPERCHARGER = {
-		{1, 0, 1, 15, 16, 15},
-		{6, 4, 0, 10, 12, 16},
-		{0, 4, 6, 16, 12, 10},
-		{1, 6.5, 14.5, 4.5, 9.5, 16}};
+		{0, 0, 0, 16, 16, 16}};
 
 	/** Air filter: the two end plates and the drum between them. Pipes along Y. */
 	public static final double[][] AIR_FILTER = {
@@ -143,6 +140,23 @@ public final class PartBoxes {
 
 	/** Crank throw's swinging web as the disc it sweeps (the block adds the shaft through it). */
 	public static final double[][] CRANK_THROW = {{1, 3, 1, 15, 13, 15}};
+
+	/** A Hi-flow pipe's junction: the wide node every arm runs into. The exhaust's is thicker. */
+	public static final double[][] WIDE_INTAKE_CORE = {{4, 4, 4, 12, 12, 12}};
+	public static final double[][] WIDE_EXHAUST_CORE = {{3.5, 3.5, 3.5, 12.5, 12.5, 12.5}};
+
+	/** One arm of a Hi-flow Intake Manifold, drawn running up: the wide tube, its brass band and the broad flange at the block's face. */
+	public static final double[][] WIDE_INTAKE_ARM = {
+		{4.5, 12, 4.5, 11.5, 14, 11.5},
+		{4.1, 12.8, 4.1, 11.9, 13.6, 11.9},
+		{3, 14, 3, 13, 16, 13}};
+
+	/** One arm of a Hi-flow Exhaust Manifold, drawn running up: the thick tube, its heat wrap and brass band, and the broad flange. */
+	public static final double[][] WIDE_EXHAUST_ARM = {
+		{4, 12.5, 4, 12, 14, 12},
+		{3.5, 12.5, 3.5, 12.5, 13.75, 12.5},
+		{3.3, 12.9, 3.3, 12.7, 13.4, 12.7},
+		{2.5, 14, 2.5, 13.5, 16, 13.5}};
 
 	/** Throttle body, stood on the manifold's core: the butterfly housing and the linkage above it. */
 	public static final double[][] THROTTLE_BODY = {

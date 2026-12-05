@@ -33,7 +33,8 @@ final class PonderAudit {
 	 */
 	private static final java.util.Set<String> NO_PAGE_NEEDED = java.util.stream.Stream
 		.of("engine_cased_shaft", "engine_cased_cogwheel", "engine_cased_large_cogwheel", "engine_riveted_casing",
-			"engine_louvred_casing", "engine_window_casing", "incomplete_copper_gasket")
+			"engine_louvred_casing", "engine_window_casing", "incomplete_copper_gasket", "incomplete_hi_flow_intake_manifold",
+			"incomplete_hi_flow_exhaust_manifold")
 		.flatMap(name -> name.contains("_cased_") ? java.util.stream.Stream.concat(java.util.stream.Stream.of(name),
 			java.util.stream.Stream.of("riveted", "louvred", "window")
 				.map(plate -> name.replace("engine_", "engine_" + plate + "_"))) : java.util.stream.Stream.of(name))

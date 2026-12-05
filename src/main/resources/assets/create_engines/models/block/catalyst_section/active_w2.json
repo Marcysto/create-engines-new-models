@@ -1,0 +1,8 @@
+{
+  "parent": "create_engines:block/column_section/active",
+  "textures": {
+    "plate": "create_engines:block/catalyst_panel_2",
+    "band": "create_engines:block/copper",
+    "particle": "create_engines:block/catalyst_panel_2"
+  }
+}

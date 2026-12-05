@@ -234,9 +234,13 @@ public final class EngineNoteSynth {
 	private final NoteBed bed = new NoteBed();
 	private float firingsASecond;
 	private int random;
+	/** The slow drift in how hard the cylinders pull, and how far it strays ({@link NoteWander}). */
+	private final NoteWander wander;
+	private float wanderDepth;
 
 	public EngineNoteSynth(int seed) {
 		random = seed == 0 ? 0x2545F491 : seed;
+		wander = new NoteWander(seed);
 		for (int o = 0; o < MOST_OUTLETS; o++) {
 			pipes[o] = new ExhaustPipe();
 			blows[o] = new GrainBus();
@@ -723,6 +727,9 @@ public final class EngineNoteSynth {
 		jitterDegrees = Math.min(Math.min(0.3f * closestFirings, mostLate),
 			scatter + 1.5f * idle + 8 * p.roughness() + 2 * crude);
 		strengthSpread = Math.min(0.6f, 0.2f + 0.15f * idle + 0.35f * p.roughness() + 0.1f * crude) * dense.steady();
+		// A cold, idling or rough engine wanders most; a smooth one under load still never sits quite still
+		wanderDepth = (WANDER + WANDER_IDLE * idle + WANDER_ROUGH * p.roughness() + WANDER_CRUDE * crude)
+			* (1 - DENSE_STILLS * (1 - dense.steady()));
 		listening.follow(p.voice().muffle(), p.voice().choke(), outlets);
 		brakes.follow(p.voice().choke(), listening.lined, outlets, p.combustion() > 0 && p.rpm() > 1);
 		exit.barks(NoteStraight.bark(listening.asked, outlets, p.voice()), dense.share());
@@ -739,6 +746,14 @@ public final class EngineNoteSynth {
 	/** How much of a rush is heard with firings far apart, where it is bare, and about how often covers it. */
 	private static final float BARE_BREATH = 0.4f;
 	private static final float BREATHS_COVERED_AT = 80;
+
+	/** How far a firing's strength drifts from the last few: always, more at idle, on a rough engine and with crude parts. */
+	private static final float WANDER = 0.32f;
+	private static final float WANDER_IDLE = 0.1f;
+	private static final float WANDER_ROUGH = 0.15f;
+	private static final float WANDER_CRUDE = 0.05f;
+	/** Dense engines lose this share of what steadies their scatter from the drift: it is smooth, not the roughness they lose. */
+	private static final float DENSE_STILLS = 0.8f;
 
 	/** How far apart in time, in seconds, even a smooth engine's firings fall from where the cam puts them. */
 	private static final float SCATTER = 0.0007f;
@@ -820,6 +835,8 @@ public final class EngineNoteSynth {
 			brakes.release(firingOutlet, strength * brake, p.size, listening.muffled[firingOutlet], firingsASecond);
 		}
 		brakes.pushed(firingOutlet, strength);
+		// The brake is a valve, not a cylinder: only what burns drifts
+		strength *= wander.next(firingsASecond, wanderDepth);
 		boolean lit = (noise() + 1) * 0.5f < p.firingShare;
 		EngineNoteGesture playing = gesture;
 		if (playing != null) {

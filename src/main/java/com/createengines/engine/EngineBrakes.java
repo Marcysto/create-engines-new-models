@@ -122,7 +122,7 @@ final class EngineBrakes {
 	 * another engine that is firing. An engine that is itself coasting or braking drives nothing, or two of them would
 	 * each take the other for a drive.
 	 */
-	private boolean somethingElseDrives() {
+	boolean somethingElseDrives() {
 		if (!engine.primary.hasNetwork())
 			return false;
 		KineticNetwork network = engine.primary.getOrCreateNetwork();

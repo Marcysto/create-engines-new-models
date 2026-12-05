@@ -139,14 +139,7 @@ public class ManifoldBlock extends Block implements AirflowPort, IWrenchable {
 		for (Direction direction : Direction.values())
 			if (state.getValue(CONNECTIONS.get(direction)))
 				mask |= 1 << direction.ordinal();
-		VoxelShape shape = SHAPES[mask];
-		if (shape == null) {
-			shape = CORE;
-			for (Direction direction : Direction.values())
-				if ((mask & 1 << direction.ordinal()) != 0)
-					shape = Shapes.or(shape, ARMS.get(direction));
-			SHAPES[mask] = shape;
-		}
+		VoxelShape shape = pipeShape(mask);
 		VoxelShape body = body();
 		if (body != null) {
 			VoxelShape joined = withBody[mask];
@@ -156,6 +149,19 @@ public class ManifoldBlock extends Block implements AirflowPort, IWrenchable {
 			shape = joined;
 		}
 		return Encasing.shape(state, shape);
+	}
+
+	/** The bare pipe open on the sides in {@code mask} (bit per {@link Direction#ordinal()}): the core and its arms. */
+	protected VoxelShape pipeShape(int mask) {
+		VoxelShape shape = SHAPES[mask];
+		if (shape == null) {
+			shape = CORE;
+			for (Direction direction : Direction.values())
+				if ((mask & 1 << direction.ordinal()) != 0)
+					shape = Shapes.or(shape, ARMS.get(direction));
+			SHAPES[mask] = shape;
+		}
+		return shape;
 	}
 
 	/** What a throttle or a sensor has on the pipe beyond its core, or null for a plain pipe. */
@@ -191,9 +197,19 @@ public class ManifoldBlock extends Block implements AirflowPort, IWrenchable {
 		return state;
 	}
 
+	/**
+	 * Whether {@code state} and {@code other} differ in nothing but how the pipe looks (an exhaust pipe's heat glow).
+	 * Switching that must not make the engine be scanned again, or the scan would switch it again.
+	 */
+	protected boolean onlyLookChanged(BlockState state, BlockState other) {
+		return false;
+	}
+
 	@Override
 	protected void onPlace(BlockState state, Level level, BlockPos pos, BlockState oldState, boolean movedByPiston) {
 		super.onPlace(state, level, pos, oldState, movedByPiston);
+		if (onlyLookChanged(state, oldState))
+			return;
 		if (!level.isClientSide && !oldState.is(this))
 			for (Direction direction : Direction.values()) {
 				if (!state.getValue(CONNECTIONS.get(direction)))
@@ -211,7 +227,8 @@ public class ManifoldBlock extends Block implements AirflowPort, IWrenchable {
 	protected void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean movedByPiston) {
 		Encasing.dropOnRemove(state, level, pos, newState, movedByPiston);
 		super.onRemove(state, level, pos, newState, movedByPiston);
-		EngineTopology.markDirty(level, pos);
+		if (!onlyLookChanged(state, newState))
+			EngineTopology.markDirty(level, pos);
 	}
 
 	/** Cuts or restores the connection on whichever side of the pipe was clicked. */

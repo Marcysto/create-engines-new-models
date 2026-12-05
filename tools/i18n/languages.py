@@ -34,6 +34,8 @@ class Glossary:
     notes: dict = field(default_factory=dict)   # English word -> what it means in this mod, told to a model when a line uses it
     names: dict = field(default_factory=dict)   # this mod's own names already translated in the language being run, so every
                                                 # line that mentions a part calls it what its name line does
+    fixes: dict = field(default_factory=dict)   # language code -> lines the audit corrected: {english, was, right, why}; told to the
+                                                # translator as mistakes not to repeat
     skip: dict = field(default_factory=dict)    # English term -> key prefixes where the checks do not insist on it (a word with
                                                 # two meanings: a bank of batteries is not a bank of cylinders)
 
@@ -71,4 +73,7 @@ def load_glossary(layout):
         for folder in sorted(layout.translations.iterdir()):
             for term, wanted in read_json(folder / 'create_terms.json', {}).items() if folder.is_dir() else ():
                 soft.setdefault(term, {})[folder.name] = wanted
-    return Glossary(tuple(raw.get('keep', ())), dict(raw.get('terms', {})), soft, dict(raw.get('notes', {})), skip=dict(raw.get('skip', {})))
+    from .learn import corrections
+    from .layout import read_english
+    return Glossary(tuple(raw.get('keep', ())), dict(raw.get('terms', {})), soft, dict(raw.get('notes', {})),
+                    fixes=corrections(layout, read_english(layout)), skip=dict(raw.get('skip', {})))

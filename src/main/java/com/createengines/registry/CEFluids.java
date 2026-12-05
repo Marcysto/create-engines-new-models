@@ -69,7 +69,10 @@ public final class CEFluids {
 	private static final int USED_OIL_COLOUR = 0xFF7F7A74;
 	private static final int COOLANT_COLOUR = 0xFF6CE02E;
 	private static final int NITROUS_COLOUR = 0xFFDDF2FA;
-	private static final int NITRE_COLOUR = 0xFFE4E6A8;
+	/** Pale yellow, as the 2.7.0 changelog has always said (it shipped pale blue). */
+	private static final int NITRE_COLOUR = 0xFFF2E6A0;
+	/** A thin tea-amber; the low alpha lets the block and a tank's contents be seen through, not read as blood. */
+	private static final int WOOD_LIQUOR_COLOUR = 0x99B8783C;
 
 	public static final FluidEntry<BaseFlowingFluid.Flowing> PLANT_OIL =
 		REGISTRATE.fluid("plant_oil", PLANT_OIL_STILL, PLANT_OIL_FLOW, tinted(PLANT_OIL_COLOUR))
@@ -326,6 +329,27 @@ public final class CEFluids {
 			.build()
 			.bucket()
 			.lang("Nitre Solution Bucket")
+			.model(CEFluids::bucketModel)
+			.build()
+			.register();
+
+	/** What dry-distilled logs give off, condensed: the feed of the synthesis route that makes methanol. Inert, and no fuel, oil or coolant. */
+	public static final FluidEntry<BaseFlowingFluid.Flowing> WOOD_LIQUOR =
+		REGISTRATE.fluid("wood_liquor", THIN_STILL, THIN_FLOW, tinted(WOOD_LIQUOR_COLOUR))
+			.lang("Wood Liquor")
+			.properties(b -> b.viscosity(1200)
+				.density(1050))
+			.fluidProperties(p -> p.levelDecreasePerBlock(2)
+				.tickRate(10)
+				.slopeFindDistance(4)
+				.explosionResistance(100f))
+			.source(BaseFlowingFluid.Source::new)
+			.block()
+			.properties(p -> p.mapColor(MapColor.COLOR_BROWN))
+			.lang("Wood Liquor")
+			.build()
+			.bucket()
+			.lang("Wood Liquor Bucket")
 			.model(CEFluids::bucketModel)
 			.build()
 			.register();

@@ -16,7 +16,7 @@ import com.createengines.engine.sim.Thermal;
  * @param red      colour of the gas, each part 0 to 1
  * @param alpha    how solid a new puff is
  * @param scale    how big a puff gets (see {@link GasParticleOptions})
- * @param speed    how fast it leaves the pipe, blocks a tick
+ * @param speed    how fast it leaves the pipe, blocks a tick (see {@link ExhaustJet})
  * @param lift     how hard it rises once out (see {@link GasParticleOptions})
  * @param lifetime ticks a puff lasts
  * @param flame    chance, 0 to 1, that this puff comes with a lick of flame
@@ -136,7 +136,7 @@ public record ExhaustLook(int puffs, float red, float green, float blue, float a
 			puffs += 3;
 		}
 
-		return new ExhaustLook(puffs, red, green, blue, clamp(alpha, 0, 0.95f), scale, 0.05f + 0.07f * rev + 0.04f * work,
+		return new ExhaustLook(puffs, red, green, blue, clamp(alpha, 0, 0.95f), scale, ExhaustJet.exitSpeed(rev, work),
 			0.2f + 0.45f * warm, Math.round(30 + 14 * scale + 10 * chill), flame, pop);
 	}
 
@@ -145,8 +145,10 @@ public record ExhaustLook(int puffs, float red, float green, float blue, float a
 		float pop = hotPipe ? AFTERFIRE : 0;
 		// A plug caked with soot misses with a black puff: the soot it carries is what comes out with the fuel
 		if (e.result() == CycleResult.FOULED)
-			return new ExhaustLook(2, 0.07f, 0.07f, 0.07f, 0.85f, 1.2f, 0.05f + 0.05f * rev, 0.2f, 40, 0, pop);
-		return new ExhaustLook(2, 0.86f, 0.86f, 0.76f, 0.4f, 1, 0.04f + 0.05f * rev, 0.08f, 36, 0, pop);
+			return new ExhaustLook(2, 0.07f, 0.07f, 0.07f, 0.85f, 1.2f, ExhaustJet.exitSpeed(rev, 0), 0.2f, 40, 0,
+				pop);
+		// Nothing burned, so nothing swelled: the charge is pushed out as it came in, at the speed of an engine doing no work
+		return new ExhaustLook(2, 0.86f, 0.86f, 0.76f, 0.4f, 1, ExhaustJet.exitSpeed(rev, 0), 0.08f, 36, 0, pop);
 	}
 
 	/**

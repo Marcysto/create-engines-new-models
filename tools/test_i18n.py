@@ -321,6 +321,20 @@ class WholeRuns(Folder):
         self.assertEqual(sum(translator.calls, []), ['Sump'])
         self.assertEqual(list(self.shipped()), [SUMP])
 
+    def test_languages_are_translated_in_the_tables_order(self):
+        self.layout.languages_file.write_text(json.dumps({     # by hand: write_json sorts, and the order is the point
+            'zh_cn': {'azure': 'zh-Hans', 'script': 'han', 'machine': True},
+            'ru_ru': {'azure': 'ru', 'script': 'cyrillic', 'machine': True},
+        }), encoding='utf-8')
+        asked = []
+
+        def note(text, language):
+            asked.append(language.code)
+            return chinese(text, language) if language.code == 'zh_cn' else russian(text, language)
+
+        self.assertEqual(self.go(FakeTranslator(note)), 0)
+        self.assertEqual(list(dict.fromkeys(asked)), ['zh_cn', 'ru_ru'])
+
     def test_a_language_made_by_people_is_never_translated_but_is_built(self):
         write_json(self.layout.human('es_es'), {SUMP: 'Sumidero'})
         translator = FakeTranslator(russian)
@@ -479,6 +493,12 @@ class RealRepo(unittest.TestCase):
         for lang in load_languages(Layout()).values():
             if lang.machine:
                 self.assertTrue(lang.azure, lang.code)
+
+    def test_machine_languages_run_in_the_authors_priority(self):
+        # A day's free allowance runs out part way, so the table's order decides which language finishes first
+        # (author, 2026-12-03: Russian, then Chinese, then Turkish, everything else after).
+        machine = [c for c, lang in load_languages(Layout()).items() if lang.machine]
+        self.assertEqual(machine[:3], ['ru_ru', 'zh_cn', 'tr_tr'])
 
     def test_the_glossary_keeps_the_mods_name(self):
         self.assertIn('Create: Engine Engineer', load_glossary(Layout()).keep)

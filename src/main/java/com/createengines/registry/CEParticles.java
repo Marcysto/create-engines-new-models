@@ -36,7 +36,7 @@ public final class CEParticles {
 				return GasParticleOptions.STREAM_CODEC;
 			}
 		});
-	/** A soft blob of light or haze that changes colour as it ages: flame and charge inside a cylinder, the draught. */
+	/** A soft blob of light or haze that changes colour as it ages: flame and charge inside a cylinder, frost vapour. */
 	public static final DeferredHolder<ParticleType<?>, ParticleType<com.createengines.content.effects.GlowParticleOptions>> GLOW =
 		PARTICLES.register("glow", () -> new ParticleType<>(false) {
 			@Override
@@ -49,9 +49,35 @@ public final class CEParticles {
 				return com.createengines.content.effects.GlowParticleOptions.STREAM_CODEC;
 			}
 		});
+	/** A wisp of air drawn into an intake, a faint streak that rushes in as it nears the mouth. */
+	public static final DeferredHolder<ParticleType<?>, ParticleType<com.createengines.content.effects.DraughtParticleOptions>> DRAUGHT =
+		PARTICLES.register("draught", () -> new ParticleType<>(false) {
+			@Override
+			public MapCodec<com.createengines.content.effects.DraughtParticleOptions> codec() {
+				return com.createengines.content.effects.DraughtParticleOptions.CODEC;
+			}
+
+			@Override
+			public StreamCodec<? super RegistryFriendlyByteBuf, com.createengines.content.effects.DraughtParticleOptions> streamCodec() {
+				return com.createengines.content.effects.DraughtParticleOptions.STREAM_CODEC;
+			}
+		});
 	/** A tongue of flame thrown from an exhaust, gone in a few ticks. */
 	public static final DeferredHolder<ParticleType<?>, SimpleParticleType> EXHAUST_FLAME =
 		PARTICLES.register("exhaust_flame", () -> new SimpleParticleType(false));
+	/** A tongue of flame in the colours of the fuel that is burning (alcohol blue, diesel red, kerosene white), drawn like the usual one. */
+	public static final DeferredHolder<ParticleType<?>, ParticleType<com.createengines.content.effects.FlameParticleOptions>> FUEL_FLAME =
+		PARTICLES.register("fuel_flame", () -> new ParticleType<>(false) {
+			@Override
+			public MapCodec<com.createengines.content.effects.FlameParticleOptions> codec() {
+				return com.createengines.content.effects.FlameParticleOptions.CODEC;
+			}
+
+			@Override
+			public StreamCodec<? super RegistryFriendlyByteBuf, com.createengines.content.effects.FlameParticleOptions> streamCodec() {
+				return com.createengines.content.effects.FlameParticleOptions.STREAM_CODEC;
+			}
+		});
 	/** A spark of hot metal that falls and cools. */
 	public static final DeferredHolder<ParticleType<?>, SimpleParticleType> SPARK =
 		PARTICLES.register("spark", () -> new SimpleParticleType(false));

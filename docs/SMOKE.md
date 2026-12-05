@@ -32,9 +32,13 @@ look good; it says nothing is broken in ways a machine can name.
 
 The audit's `threads` phase (`ThreadChurnAudit`) is for what no unit test reaches: the real sound engine and its thread,
 and the render thread working while the integrated server ticks on its own. Beside running engines the client reloads the
-sound engine, stops and pauses its sounds, reloads the resource packs and throws away what it has drawn, while the server
-thread breaks and rebuilds two of the engines and runs `/reload`. An engine note has to come back within 100 ticks of each
-sound break, every sound reload has to go through the fix for Minecraft's sound stop race (`SoundStopRaceMixin`), and the engines, both threads,
+sound engine, stops and pauses its sounds, reloads the resource packs, stalls its own thread for half a second and throws
+away what it has drawn, while the server thread breaks and rebuilds two of the engines and runs `/reload`. An engine note
+has to come back within 100 ticks of each sound break, counted in ticks the game ran: the resource reload's loading screen
+pauses a singleplayer game, so no engine ticks under it, and on a busy machine it can outlast a break's whole window (which
+is what made this check flaky before 2.8.0). Through the stall the heard engine has to keep the very note it had, played on
+by `StarvedStreamMixin` after its queue ran dry, not one started in its place. Every sound reload has to go through the fix
+for Minecraft's sound stop race (`SoundStopRaceMixin`), and the engines, both threads,
 the voice counts and direct memory have to be sound afterwards. An exception on
 any thread fails the log check. A pass does not prove there is no race: it gives one many chances to happen. Nothing is
 judged by ear.
@@ -600,7 +604,25 @@ python tools/tutorial/record.py --post-only  # cuts the last recordings again (n
 for the `engines` and `accessories` sets in a private copy (`create-engines-gallery`), keeps every still in `run/gallery/all`, and
 puts the ones `tools/gallery_shots.txt` names in `run/gallery/pick` under the gallery's file names. `--apply` copies the picks over
 `docs/images`; the git diff of the images is the review. Every picture is kept under 2,000,000 bytes (the sites' 2 MB limit): `gallery.py` shrinks a bigger still (optimised PNG, then 256 colours, then smaller), and `GalleryImageSizeTest` fails a picture in `docs/images` that is over. It opens a real window, so do not run it while recording the trailer.
-Pictures from other runs (Ponder, goggles, management, coupled, new parts) are not in the table and are left alone.
+Pictures from other runs (goggles, management, coupled, new parts) are not in the table and are left alone.
+
+**Ponder pictures.** `--sets` also takes `ponder` (on by default): the game opens every Ponder page this mod registers, scene by
+scene, and photographs each one just before every keyframe and at its last frame, at most eight a scene
+(`client/ShowcaseRunPonder`, the tick choice in `PonderShotPlan`). The pages are read from the Ponder index, so a page added this
+release is photographed with no list to update. The stills are `showcase_ponder_<component>_<scene>_<step>_a.png` in
+`run/gallery/all`, and `run/gallery/ponder-shots.txt` lists each with its scene title and tick. To show one in the gallery or the
+README, add a line to `tools/gallery_shots.txt` (`<gallery file>` tab `ponder_<component>_<scene>_<step>`); the next run replaces it.
+It needs no shader pack and runs in the plain game (`runShowcase -PshowcaseSet=ponder`).
+
+**Every release.** `python tools/release_art.py --apply` does all of it: `gallery.py` for the engine and Ponder pictures,
+`listing_art.py` for the golden listing tile, then a check that each picture `docs/images/gallery.txt` lists exists and is under
+2 MB, and the list of what changed in `docs/images` (the git diff is the review). `--skip-game` redraws the tile and checks
+without opening a window. `GalleryTablesTest` keeps `gallery.txt` and `gallery_shots.txt` consistent with `docs/images`. Modrinth's
+gallery is uploaded by the tag (`gallery.yml`); CurseForge's is replaced by hand.
+
+Two small sets check one look each, with and without the shader pack (`runShowcase` and `runShowcaseShaders`, in a private
+copy): `-PshowcaseSet=frost` photographs a pumped nitrous rig as its frost grows, and `-PshowcaseSet=airflow` the first engine
+running, close on its air intake and on its exhaust by day, at dusk and at night, four frames each (`airflow_*.png`).
 
 ## The log allowlist
 

@@ -45,6 +45,15 @@ class Layout:
         """Written by the harness: the machine's work and the bookkeeping."""
         return self.translations / code / 'state.json'
 
+    def audit(self, code):
+        """What the audit judged, key by key (written by the harness from a reader's verdicts)."""
+        return self.translations / code / 'audit.json'
+
+    @property
+    def audit_dir(self):
+        """Scratch batches for the reader; never committed (build/ is ignored)."""
+        return self.root / 'build' / 'audit'
+
     def out(self, code):
         return self.out_dir / (code + '.json')
 

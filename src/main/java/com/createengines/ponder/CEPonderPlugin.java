@@ -45,6 +45,13 @@ public class CEPonderPlugin implements PonderPlugin {
 			.addStoryBoard("airflow", AirFuelScenes::airflow);
 		scenes.forComponents(CEBlocks.AIR_FILTER)
 			.addStoryBoard("airflow", AirFilterScenes::airFilter);
+		scenes.forComponents(com.createengines.registry.CEAirflowBlocks.HI_FLOW_INTAKE_MANIFOLD,
+				com.createengines.registry.CEAirflowBlocks.HI_FLOW_EXHAUST_MANIFOLD)
+			.addStoryBoard("airflow", HiFlowScenes::hiFlow);
+		scenes.forComponents(com.createengines.registry.CEDrivelineBlocks.DIFFERENTIAL)
+			.addStoryBoard("differential", DifferentialScenes::differential);
+		scenes.forComponents(com.createengines.registry.CEDrivelineBlocks.SUMMING_DIFFERENTIAL)
+			.addStoryBoard("summing_differential", DifferentialScenes::summing);
 		scenes.forComponents(CEBlocks.THROTTLE)
 			.addStoryBoard("throttle", AirFuelScenes::throttle);
 		scenes.forComponents(CEBlocks.MAF_SENSOR)
@@ -106,6 +113,12 @@ public class CEPonderPlugin implements PonderPlugin {
 			helper.forComponents(CreateEngines.asResource(fluid + "_bucket"))
 				.addStoryBoard("refinery", NitrousScenes::chain)
 				.addStoryBoard("airflow", NitrousScenes::vaporiser);
+		scenes.forComponents(com.createengines.registry.CERefineryBlocks.CATALYST_SECTION)
+			.addStoryBoard("refinery", MethanolScenes::synthesis)
+			.addStoryBoard("refinery", RefineryScenes::refinery);
+		for (String fluid : new String[] {"wood_liquor", "methanol"})
+			helper.forComponents(CreateEngines.asResource(fluid + "_bucket"))
+				.addStoryBoard("refinery", MethanolScenes::synthesis);
 		scenes.forComponents(CEBlocks.TRANSMISSION)
 			.addStoryBoard("transmission", DrivelineScenes::transmission);
 		scenes.forComponents(CEBlocks.ROTOR_HOUSING, CEItems.ROTOR, CEItems.APEX_SEALS)

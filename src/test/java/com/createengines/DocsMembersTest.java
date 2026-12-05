@@ -25,7 +25,7 @@ class DocsMembersTest {
 
 	private static final List<String> PAGES = List.of("README.md", "docs/DESIGN.md", "docs/SMOKE.md", "docs/STABILITY.md",
 		"docs/ADDONS.md", "docs/API.md", "docs/COMPAT.md", "docs/COMPATIBILITY.md", "docs/DATA.md", "docs/INTEGRATIONS.md",
-		"docs/PACKS.md", "docs/SOUND-FIT.md", "docs/WEAR.md", "docs/REFINING_BALANCE.md", "docs/HANDMADE-MODELS.md");
+		"docs/PACKS.md", "docs/SOUND-FIT.md", "docs/WEAR.md", "docs/BALANCE-SWEEP.md", "docs/REFINING_BALANCE.md", "docs/HANDMADE-MODELS.md");
 	private static final Pattern MEMBER = Pattern.compile("`([A-Z]\\w+)\\.(\\w+)(?:\\([^`]*\\))?`");
 
 	/** Every source file's text by its class name. Two files of one name are read as one. */

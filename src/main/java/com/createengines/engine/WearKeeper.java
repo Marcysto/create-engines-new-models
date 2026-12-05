@@ -361,7 +361,8 @@ public final class WearKeeper {
 			double early = rpm >= TURNING_FROM_RPM && last.result.fired() ? last.preignition : 0;
 			body.addWear(piston ? Wear.pistonWear(paced, temperature, film, span, forged) + Knock.pistonWear(early, paced, span, forged) : 0,
 				rod ? Wear.rodWear(body.rodKind(), paced, temperature, film, load, span) : 0);
-			head.addGasketWear(Wear.gasketWear(head.gasket(), paced, temperature, model.intakePressure, span));
+			head.addGasketWear(Wear.gasketWear(head.gasket(), paced, temperature, model.intakePressure, span)
+				* Wear.gasketFuelFactor(model.fuelSupply.fuel()));
 			if (head.getBlockState().getValue(CylinderHeadBlock.HAS_SPARK_PLUG))
 				head.addPlugWear(PlugWear.wear(paced, model.coil.installed(), model.fouling(), span));
 			model.wear = worn(body, head);

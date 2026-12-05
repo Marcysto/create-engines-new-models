@@ -1,0 +1,15 @@
+{
+  "type": "create_engines:refining",
+  "feed": {
+    "fluid": "create_engines:wood_liquor",
+    "amount": 1000
+  },
+  "product": {
+    "id": "create_engines:methanol",
+    "amount": 280
+  },
+  "heat": "superheated",
+  "speed": 0.5,
+  "compression": true,
+  "bed": true
+}

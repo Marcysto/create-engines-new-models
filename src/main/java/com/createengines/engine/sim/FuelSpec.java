@@ -23,10 +23,35 @@ package com.createengines.engine.sim;
  *                          Only {@code FuelLiquidBlock} reads it; nothing in the simulation does
  * @param heatFactor        how much heat burning it puts into the block, against the usual for the energy it releases: 1 for every
  *                          built-in fuel, above 1 runs an engine hotter and below 1 cooler. For pack makers
+ * @param exhaustFactor     how much of the burn's heat leaves through the exhaust valves, against the usual: 1 for every fuel but
+ *                          methanol. It is what drives a turbine, glows a manifold and warms a heat exchanger, so a fuel that
+ *                          burns cool (below 1) spools a turbo more slowly. Not a data map key: built-in fuels only
+ * @param corrosion         how much faster this fuel eats a head gasket, 0 for the usual wear. Only wear mode reads it, and only
+ *                          a little: methanol is the one built-in fuel with any. Not a data map key
  */
 public record FuelSpec(double energyPerMb, double autoignitionTemp, double airPerMb, double coldSensitivity,
 					   double chargeCooling, double sootFactor, double preignitionTemp, double sulfur, double flammability,
-					   double heatFactor) {
+					   double heatFactor, double exhaustFactor, double corrosion) {
+
+	/** A fuel whose exhaust carries the usual heat and that wears nothing faster, as every fuel did before those two figures. */
+	public FuelSpec(double energyPerMb, double autoignitionTemp, double airPerMb, double coldSensitivity,
+					double chargeCooling, double sootFactor, double preignitionTemp, double sulfur, double flammability,
+					double heatFactor) {
+		this(energyPerMb, autoignitionTemp, airPerMb, coldSensitivity, chargeCooling, sootFactor, preignitionTemp, sulfur, flammability,
+			heatFactor, 1, 0);
+	}
+
+	/** This fuel with a different share of its heat leaving through the exhaust; every other figure is the same. */
+	public FuelSpec withExhaustFactor(double exhaustFactor) {
+		return new FuelSpec(energyPerMb, autoignitionTemp, airPerMb, coldSensitivity, chargeCooling, sootFactor, preignitionTemp, sulfur,
+			flammability, heatFactor, exhaustFactor, corrosion);
+	}
+
+	/** This fuel with a different corrosion; every other figure is the same. */
+	public FuelSpec withCorrosion(double corrosion) {
+		return new FuelSpec(energyPerMb, autoignitionTemp, airPerMb, coldSensitivity, chargeCooling, sootFactor, preignitionTemp, sulfur,
+			flammability, heatFactor, exhaustFactor, corrosion);
+	}
 
 	/** A fuel that heats the block as every fuel does by default. */
 	public FuelSpec(double energyPerMb, double autoignitionTemp, double airPerMb, double coldSensitivity,
@@ -37,7 +62,7 @@ public record FuelSpec(double energyPerMb, double autoignitionTemp, double airPe
 	/** This fuel with a different {@code heatFactor}; every other figure is the same. */
 	public FuelSpec withHeatFactor(double heatFactor) {
 		return new FuelSpec(energyPerMb, autoignitionTemp, airPerMb, coldSensitivity, chargeCooling, sootFactor, preignitionTemp, sulfur,
-			flammability, heatFactor);
+			flammability, heatFactor, exhaustFactor, corrosion);
 	}
 
 	/** A fuel that burns in a spill like every fuel did before flammability existed. */
@@ -49,7 +74,7 @@ public record FuelSpec(double energyPerMb, double autoignitionTemp, double airPe
 	/** This fuel with a different flammability in a spill; every other figure is the same. */
 	public FuelSpec withFlammability(double flammability) {
 		return new FuelSpec(energyPerMb, autoignitionTemp, airPerMb, coldSensitivity, chargeCooling, sootFactor, preignitionTemp, sulfur,
-			flammability, heatFactor);
+			flammability, heatFactor, exhaustFactor, corrosion);
 	}
 
 	/** A fuel whose sulfur is its soot factor: how every fuel behaved before the field existed. */
@@ -124,7 +149,8 @@ public record FuelSpec(double energyPerMb, double autoignitionTemp, double airPe
 		double heat = Double.isFinite(heatFactor) ? Math.clamp(heatFactor, 0, MAX_HEAT_FACTOR) : 1;
 		if (energy == energyPerMb && air == airPerMb && cold == coldSensitivity && cooling == chargeCooling && heat == heatFactor)
 			return this;
-		return new FuelSpec(energy, autoignitionTemp, air, cold, cooling, sootFactor, preignitionTemp, sulfur, flammability, heat);
+		return new FuelSpec(energy, autoignitionTemp, air, cold, cooling, sootFactor, preignitionTemp, sulfur, flammability, heat,
+			exhaustFactor, corrosion);
 	}
 
 	/**
@@ -203,11 +229,21 @@ public record FuelSpec(double energyPerMb, double autoignitionTemp, double airPe
 	 */
 	public static final double METHANOL_PREIGNITION = 6.5;
 	/**
+	 * Share of methanol's burn heat that leaves through the exhaust: it burns cool (the charge it boils into is the coldest of any
+	 * fuel), so its exhaust drives a turbine, glows a manifold and warms the block a little less than ethanol's. Measured on the
+	 * crude 12-cylinder rig of {@code MethanolFuelTest}: peak power on one turbo moves under 1 percent, the heat in the exhaust
+	 * 15 percent. Ethanol, gasoline and the rest are 1.
+	 */
+	public static final double METHANOL_EXHAUST = 0.85;
+	/** How much faster methanol eats a head gasket in wear mode: corrosive and it takes up water. A little, not a new way to lose. */
+	public static final double METHANOL_CORROSION = 0.15;
+	/**
 	 * The boost fuel with the least in the bucket: well under ethanol's energy to the mB, so an injector has to deliver far more
 	 * of it for the same air, but the hardest of any fuel to light early, the one that cools the charge most, and clean (no soot, no
 	 * sulfur). It needs a spark like ethanol and is the worst of the lot in a cold block.
 	 */
-	public static final FuelSpec METHANOL = new FuelSpec(22, 3.8, 0.8, 1.9, 0.17, 0, METHANOL_PREIGNITION).withFlammability(VOLATILE);
+	public static final FuelSpec METHANOL = new FuelSpec(22, 3.8, 0.8, 1.9, 0.17, 0, METHANOL_PREIGNITION).withFlammability(VOLATILE)
+		.withExhaustFactor(METHANOL_EXHAUST).withCorrosion(METHANOL_CORROSION);
 
 	/**
 	 * The light cut other mods refine (Create: The Factory Must Grow's naphtha, anything in {@code c:naphtha}): a little less energy

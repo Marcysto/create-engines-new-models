@@ -104,9 +104,13 @@ switch ($Set) {
         $task = 'runSmokeAudit'
     }
     'threads' {
-        # A note the sound engine dropped is never forgotten: the dead ones hold all three voices, silent after a reload.
-        # (Only stopping an engine from replacing its own note is not enough: another engine's clean-up forgets it.)
+        # A note the sound engine dropped is never noticed: not by another engine's clean-up, which would forget it, nor by its
+        # own engine, which would start a new one in its place. Both are needed: with only the clean-up mutated, an engine
+        # replaces its own dead note, and the set was caught only while dead notes from earlier phases happened to hold all
+        # three voices. Those were notes run dry in hitches, which StarvedStreamMixin now plays on (2.7.1/2.8.0), and from
+        # then on the set went uncaught.
         Edit-File "$d\src\main\java\com\createengines\content\EngineNoteSound.java" 'boolean dropped = VoiceClock.settled(now, note.startedAt) && (note.isStopped() || !MachineLoopSound.stillPlaying(sounds, note));' 'boolean dropped = false;'
+        Edit-File "$d\src\main\java\com\createengines\content\EngineNoteSound.java" 'if (current != null && (!VoiceClock.settled(now, current.startedAt) || !current.isStopped() && MachineLoopSound.stillPlaying(sounds, current)))' 'if (current != null && (!VoiceClock.settled(now, current.startedAt) || !current.isStopped()))'
         $expect += 'EXPECT [threads] an engine note comes back after the sound engine reloaded'
         $task = 'runSmokeAudit'
     }

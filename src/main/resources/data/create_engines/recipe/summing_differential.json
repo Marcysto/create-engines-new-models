@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "D": {
+      "item": "create_engines:differential"
+    },
+    "K": {
+      "item": "create:brass_casing"
+    },
+    "M": {
+      "item": "create:precision_mechanism"
+    },
+    "S": {
+      "item": "create:shaft"
+    }
+  },
+  "pattern": [
+    " M ",
+    "SDS",
+    " K "
+  ],
+  "result": {
+    "count": 1,
+    "id": "create_engines:summing_differential"
+  }
+}

@@ -43,7 +43,7 @@ Measured engine thirst, mB per second, from the dynamometer harness in `Progress
 |---|---|---|---|---|
 | 6 cylinders, crude | 2.0 | 2.1 | 2.4 | 3.9 |
 | 12 cylinders, crude | 4.0 | 4.2 | 4.7 | 7.7 |
-| 12 cylinders, precision, two turbos, intercooler | | | 26.0 | 39.3 |
+| 12 cylinders, precision, two turbos at 1.5 bar, intercooler | | | 24.0 | 39.1 |
 
 Product per second from a column (feed rate times speed times yield):
 

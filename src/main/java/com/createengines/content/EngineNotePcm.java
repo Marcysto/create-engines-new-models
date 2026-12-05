@@ -17,7 +17,8 @@ public final class EngineNotePcm {
 
 	/**
 	 * A twentieth of a second of audio at a time, about one game tick: four are queued, so the note is at most about two
-	 * tenths behind. The queue is topped up once a tick, so a hitch longer than the three chunks waiting runs it dry, and the game drops the note.
+	 * tenths behind. The queue is topped up once a tick, so a hitch longer than the three chunks waiting runs it dry; the source is then played
+	 * on ({@link com.createengines.client.StarvedStreams}), where the game would have dropped the note.
 	 */
 	static final int CHUNK = (EngineNoteSynth.SAMPLE_RATE + 19) / 20;
 

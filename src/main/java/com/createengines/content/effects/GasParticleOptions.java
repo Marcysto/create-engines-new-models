@@ -23,8 +23,10 @@ import net.minecraft.util.ExtraCodecs;
  * @param alpha    how solid it is when new, 0 to 1
  * @param lift     how hard it rises: 1 climbs as fast as vanilla smoke, 0 hangs where its speed leaves it
  * @param lifetime ticks it lasts, give or take a fifth
+ * @param jet      0 for gas that only drifts once let go; otherwise it is exhaust blown out of a pipe, and its speed
+ *                 along the way it was sent falls off with distance as {@link ExhaustJet} says, this being the decay
  */
-public record GasParticleOptions(Vector3f color, float scale, float alpha, float lift, int lifetime)
+public record GasParticleOptions(Vector3f color, float scale, float alpha, float lift, int lifetime, float jet)
 	implements ParticleOptions {
 
 	public static final MapCodec<GasParticleOptions> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
@@ -37,16 +39,29 @@ public record GasParticleOptions(Vector3f color, float scale, float alpha, float
 			Codec.FLOAT.fieldOf("lift")
 				.forGetter(GasParticleOptions::lift),
 			Codec.INT.fieldOf("lifetime")
-				.forGetter(GasParticleOptions::lifetime))
+				.forGetter(GasParticleOptions::lifetime),
+			Codec.FLOAT.optionalFieldOf("jet", 0f)
+				.forGetter(GasParticleOptions::jet))
 		.apply(instance, GasParticleOptions::new));
 
 	public static final StreamCodec<RegistryFriendlyByteBuf, GasParticleOptions> STREAM_CODEC = StreamCodec.composite(
 		ByteBufCodecs.VECTOR3F, GasParticleOptions::color, ByteBufCodecs.FLOAT, GasParticleOptions::scale,
 		ByteBufCodecs.FLOAT, GasParticleOptions::alpha, ByteBufCodecs.FLOAT, GasParticleOptions::lift,
-		ByteBufCodecs.VAR_INT, GasParticleOptions::lifetime, GasParticleOptions::new);
+		ByteBufCodecs.VAR_INT, GasParticleOptions::lifetime, ByteBufCodecs.FLOAT, GasParticleOptions::jet,
+		GasParticleOptions::new);
+
+	/** Gas that only drifts, as every puff did before the jet. */
+	public GasParticleOptions(Vector3f color, float scale, float alpha, float lift, int lifetime) {
+		this(color, scale, alpha, lift, lifetime, 0);
+	}
 
 	public GasParticleOptions(float red, float green, float blue, float scale, float alpha, float lift, int lifetime) {
 		this(new Vector3f(red, green, blue), scale, alpha, lift, lifetime);
+	}
+
+	/** The same gas blown out of a pipe, slowing as a jet does that falls off with {@code decay} ({@link ExhaustJet}). */
+	public GasParticleOptions blown(float decay) {
+		return new GasParticleOptions(color, scale, alpha, lift, lifetime, decay);
 	}
 
 	@Override

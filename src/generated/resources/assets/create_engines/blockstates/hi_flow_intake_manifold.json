@@ -1,0 +1,981 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "create_engines:block/hi_flow_intake_manifold/core"
+      },
+      "when": {
+        "down": "false",
+        "east": "false",
+        "encased": "false",
+        "north": "false",
+        "south": "false",
+        "up": "false",
+        "west": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "create_engines:block/hi_flow_intake_manifold/core"
+      },
+      "when": {
+        "down": "true",
+        "east": "false",
+        "encased": "false",
+        "north": "false",
+        "south": "false",
+        "up": "false",
+        "west": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "create_engines:block/hi_flow_intake_manifold/core"
+      },
+      "when": {
+        "down": "false",
+        "east": "false",
+        "encased": "false",
+        "north": "false",
+        "south": "false",
+        "up": "true",
+        "west": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "create_engines:block/hi_flow_intake_manifold/core_straight_y"
+      },
+      "when": {
+        "down": "true",
+        "east": "false",
+        "encased": "false",
+        "north": "false",
+        "south": "false",
+        "up": "true",
+        "west": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "create_engines:block/hi_flow_intake_manifold/core"
+      },
+      "when": {
+        "down": "false",
+        "east": "false",
+        "encased": "false",
+        "north": "true",
+        "south": "false",
+        "up": "false",
+        "west": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "create_engines:block/hi_flow_intake_manifold/core_elbow"
+      },
+      "when": {
+        "down": "true",
+        "east": "false",
+        "encased": "false",
+        "north": "true",
+        "south": "false",
+        "up": "false",
+        "west": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "create_engines:block/hi_flow_intake_manifold/core_elbow"
+      },
+      "when": {
+        "down": "false",
+        "east": "false",
+        "encased": "false",
+        "north": "true",
+        "south": "false",
+        "up": "true",
+        "west": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "create_engines:block/hi_flow_intake_manifold/core_tee_y"
+      },
+      "when": {
+        "down": "true",
+        "east": "false",
+        "encased": "false",
+        "north": "true",
+        "south": "false",
+        "up": "true",
+        "west": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "create_engines:block/hi_flow_intake_manifold/core"
+      },
+      "when": {
+        "down": "false",
+        "east": "false",
+        "encased": "false",
+        "north": "false",
+        "south": "true",
+        "up": "false",
+        "west": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "create_engines:block/hi_flow_intake_manifold/core_elbow"
+      },
+      "when": {
+        "down": "true",
+        "east": "false",
+        "encased": "false",
+        "north": "false",
+        "south": "true",
+        "up": "false",
+        "west": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "create_engines:block/hi_flow_intake_manifold/core_elbow"
+      },
+      "when": {
+        "down": "false",
+        "east": "false",
+        "encased": "false",
+        "north": "false",
+        "south": "true",
+        "up": "true",
+        "west": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "create_engines:block/hi_flow_intake_manifold/core_tee_y"
+      },
+      "when": {
+        "down": "true",
+        "east": "false",
+        "encased": "false",
+        "north": "false",
+        "south": "true",
+        "up": "true",
+        "west": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "create_engines:block/hi_flow_intake_manifold/core_straight_z"
+      },
+      "when": {
+        "down": "false",
+        "east": "false",
+        "encased": "false",
+        "north": "true",
+        "south": "true",
+        "up": "false",
+        "west": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "create_engines:block/hi_flow_intake_manifold/core_tee_z"
+      },
+      "when": {
+        "down": "true",
+        "east": "false",
+        "encased": "false",
+        "north": "true",
+        "south": "true",
+        "up": "false",
+        "west": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "create_engines:block/hi_flow_intake_manifold/core_tee_z"
+      },
+      "when": {
+        "down": "false",
+        "east": "false",
+        "encased": "false",
+        "north": "true",
+        "south": "true",
+        "up": "true",
+        "west": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "create_engines:block/hi_flow_intake_manifold/core"
+      },
+      "when": {
+        "down": "true",
+        "east": "false",
+        "encased": "false",
+        "north": "true",
+        "south": "true",
+        "up": "true",
+        "west": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "create_engines:block/hi_flow_intake_manifold/core"
+      },
+      "when": {
+        "down": "false",
+        "east": "false",
+        "encased": "false",
+        "north": "false",
+        "south": "false",
+        "up": "false",
+        "west": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "create_engines:block/hi_flow_intake_manifold/core_elbow"
+      },
+      "when": {
+        "down": "true",
+        "east": "false",
+        "encased": "false",
+        "north": "false",
+        "south": "false",
+        "up": "false",
+        "west": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "create_engines:block/hi_flow_intake_manifold/core_elbow"
+      },
+      "when": {
+        "down": "false",
+        "east": "false",
+        "encased": "false",
+        "north": "false",
+        "south": "false",
+        "up": "true",
+        "west": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "create_engines:block/hi_flow_intake_manifold/core_tee_y"
+      },
+      "when": {
+        "down": "true",
+        "east": "false",
+        "encased": "false",
+        "north": "false",
+        "south": "false",
+        "up": "true",
+        "west": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "create_engines:block/hi_flow_intake_manifold/core_elbow"
+      },
+      "when": {
+        "down": "false",
+        "east": "false",
+        "encased": "false",
+        "north": "true",
+        "south": "false",
+        "up": "false",
+        "west": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "create_engines:block/hi_flow_intake_manifold/core"
+      },
+      "when": {
+        "down": "true",
+        "east": "false",
+        "encased": "false",
+        "north": "true",
+        "south": "false",
+        "up": "false",
+        "west": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "create_engines:block/hi_flow_intake_manifold/core"
+      },
+      "when": {
+        "down": "false",
+        "east": "false",
+        "encased": "false",
+        "north": "true",
+        "south": "false",
+        "up": "true",
+        "west": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "create_engines:block/hi_flow_intake_manifold/core"
+      },
+      "when": {
+        "down": "true",
+        "east": "false",
+        "encased": "false",
+        "north": "true",
+        "south": "false",
+        "up": "true",
+        "west": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "create_engines:block/hi_flow_intake_manifold/core_elbow"
+      },
+      "when": {
+        "down": "false",
+        "east": "false",
+        "encased": "false",
+        "north": "false",
+        "south": "true",
+        "up": "false",
+        "west": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "create_engines:block/hi_flow_intake_manifold/core"
+      },
+      "when": {
+        "down": "true",
+        "east": "false",
+        "encased": "false",
+        "north": "false",
+        "south": "true",
+        "up": "false",
+        "west": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "create_engines:block/hi_flow_intake_manifold/core"
+      },
+      "when": {
+        "down": "false",
+        "east": "false",
+        "encased": "false",
+        "north": "false",
+        "south": "true",
+        "up": "true",
+        "west": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "create_engines:block/hi_flow_intake_manifold/core"
+      },
+      "when": {
+        "down": "true",
+        "east": "false",
+        "encased": "false",
+        "north": "false",
+        "south": "true",
+        "up": "true",
+        "west": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "create_engines:block/hi_flow_intake_manifold/core_tee_z"
+      },
+      "when": {
+        "down": "false",
+        "east": "false",
+        "encased": "false",
+        "north": "true",
+        "south": "true",
+        "up": "false",
+        "west": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "create_engines:block/hi_flow_intake_manifold/core"
+      },
+      "when": {
+        "down": "true",
+        "east": "false",
+        "encased": "false",
+        "north": "true",
+        "south": "true",
+        "up": "false",
+        "west": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "create_engines:block/hi_flow_intake_manifold/core"
+      },
+      "when": {
+        "down": "false",
+        "east": "false",
+        "encased": "false",
+        "north": "true",
+        "south": "true",
+        "up": "true",
+        "west": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "create_engines:block/hi_flow_intake_manifold/core"
+      },
+      "when": {
+        "down": "true",
+        "east": "false",
+        "encased": "false",
+        "north": "true",
+        "south": "true",
+        "up": "true",
+        "west": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "create_engines:block/hi_flow_intake_manifold/core"
+      },
+      "when": {
+        "down": "false",
+        "east": "true",
+        "encased": "false",
+        "north": "false",
+        "south": "false",
+        "up": "false",
+        "west": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "create_engines:block/hi_flow_intake_manifold/core_elbow"
+      },
+      "when": {
+        "down": "true",
+        "east": "true",
+        "encased": "false",
+        "north": "false",
+        "south": "false",
+        "up": "false",
+        "west": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "create_engines:block/hi_flow_intake_manifold/core_elbow"
+      },
+      "when": {
+        "down": "false",
+        "east": "true",
+        "encased": "false",
+        "north": "false",
+        "south": "false",
+        "up": "true",
+        "west": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "create_engines:block/hi_flow_intake_manifold/core_tee_y"
+      },
+      "when": {
+        "down": "true",
+        "east": "true",
+        "encased": "false",
+        "north": "false",
+        "south": "false",
+        "up": "true",
+        "west": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "create_engines:block/hi_flow_intake_manifold/core_elbow"
+      },
+      "when": {
+        "down": "false",
+        "east": "true",
+        "encased": "false",
+        "north": "true",
+        "south": "false",
+        "up": "false",
+        "west": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "create_engines:block/hi_flow_intake_manifold/core"
+      },
+      "when": {
+        "down": "true",
+        "east": "true",
+        "encased": "false",
+        "north": "true",
+        "south": "false",
+        "up": "false",
+        "west": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "create_engines:block/hi_flow_intake_manifold/core"
+      },
+      "when": {
+        "down": "false",
+        "east": "true",
+        "encased": "false",
+        "north": "true",
+        "south": "false",
+        "up": "true",
+        "west": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "create_engines:block/hi_flow_intake_manifold/core"
+      },
+      "when": {
+        "down": "true",
+        "east": "true",
+        "encased": "false",
+        "north": "true",
+        "south": "false",
+        "up": "true",
+        "west": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "create_engines:block/hi_flow_intake_manifold/core_elbow"
+      },
+      "when": {
+        "down": "false",
+        "east": "true",
+        "encased": "false",
+        "north": "false",
+        "south": "true",
+        "up": "false",
+        "west": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "create_engines:block/hi_flow_intake_manifold/core"
+      },
+      "when": {
+        "down": "true",
+        "east": "true",
+        "encased": "false",
+        "north": "false",
+        "south": "true",
+        "up": "false",
+        "west": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "create_engines:block/hi_flow_intake_manifold/core"
+      },
+      "when": {
+        "down": "false",
+        "east": "true",
+        "encased": "false",
+        "north": "false",
+        "south": "true",
+        "up": "true",
+        "west": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "create_engines:block/hi_flow_intake_manifold/core"
+      },
+      "when": {
+        "down": "true",
+        "east": "true",
+        "encased": "false",
+        "north": "false",
+        "south": "true",
+        "up": "true",
+        "west": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "create_engines:block/hi_flow_intake_manifold/core_tee_z"
+      },
+      "when": {
+        "down": "false",
+        "east": "true",
+        "encased": "false",
+        "north": "true",
+        "south": "true",
+        "up": "false",
+        "west": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "create_engines:block/hi_flow_intake_manifold/core"
+      },
+      "when": {
+        "down": "true",
+        "east": "true",
+        "encased": "false",
+        "north": "true",
+        "south": "true",
+        "up": "false",
+        "west": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "create_engines:block/hi_flow_intake_manifold/core"
+      },
+      "when": {
+        "down": "false",
+        "east": "true",
+        "encased": "false",
+        "north": "true",
+        "south": "true",
+        "up": "true",
+        "west": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "create_engines:block/hi_flow_intake_manifold/core"
+      },
+      "when": {
+        "down": "true",
+        "east": "true",
+        "encased": "false",
+        "north": "true",
+        "south": "true",
+        "up": "true",
+        "west": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "create_engines:block/hi_flow_intake_manifold/core_straight_x"
+      },
+      "when": {
+        "down": "false",
+        "east": "true",
+        "encased": "false",
+        "north": "false",
+        "south": "false",
+        "up": "false",
+        "west": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "create_engines:block/hi_flow_intake_manifold/core_tee_x"
+      },
+      "when": {
+        "down": "true",
+        "east": "true",
+        "encased": "false",
+        "north": "false",
+        "south": "false",
+        "up": "false",
+        "west": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "create_engines:block/hi_flow_intake_manifold/core_tee_x"
+      },
+      "when": {
+        "down": "false",
+        "east": "true",
+        "encased": "false",
+        "north": "false",
+        "south": "false",
+        "up": "true",
+        "west": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "create_engines:block/hi_flow_intake_manifold/core"
+      },
+      "when": {
+        "down": "true",
+        "east": "true",
+        "encased": "false",
+        "north": "false",
+        "south": "false",
+        "up": "true",
+        "west": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "create_engines:block/hi_flow_intake_manifold/core_tee_x"
+      },
+      "when": {
+        "down": "false",
+        "east": "true",
+        "encased": "false",
+        "north": "true",
+        "south": "false",
+        "up": "false",
+        "west": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "create_engines:block/hi_flow_intake_manifold/core"
+      },
+      "when": {
+        "down": "true",
+        "east": "true",
+        "encased": "false",
+        "north": "true",
+        "south": "false",
+        "up": "false",
+        "west": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "create_engines:block/hi_flow_intake_manifold/core"
+      },
+      "when": {
+        "down": "false",
+        "east": "true",
+        "encased": "false",
+        "north": "true",
+        "south": "false",
+        "up": "true",
+        "west": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "create_engines:block/hi_flow_intake_manifold/core"
+      },
+      "when": {
+        "down": "true",
+        "east": "true",
+        "encased": "false",
+        "north": "true",
+        "south": "false",
+        "up": "true",
+        "west": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "create_engines:block/hi_flow_intake_manifold/core_tee_x"
+      },
+      "when": {
+        "down": "false",
+        "east": "true",
+        "encased": "false",
+        "north": "false",
+        "south": "true",
+        "up": "false",
+        "west": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "create_engines:block/hi_flow_intake_manifold/core"
+      },
+      "when": {
+        "down": "true",
+        "east": "true",
+        "encased": "false",
+        "north": "false",
+        "south": "true",
+        "up": "false",
+        "west": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "create_engines:block/hi_flow_intake_manifold/core"
+      },
+      "when": {
+        "down": "false",
+        "east": "true",
+        "encased": "false",
+        "north": "false",
+        "south": "true",
+        "up": "true",
+        "west": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "create_engines:block/hi_flow_intake_manifold/core"
+      },
+      "when": {
+        "down": "true",
+        "east": "true",
+        "encased": "false",
+        "north": "false",
+        "south": "true",
+        "up": "true",
+        "west": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "create_engines:block/hi_flow_intake_manifold/core"
+      },
+      "when": {
+        "down": "false",
+        "east": "true",
+        "encased": "false",
+        "north": "true",
+        "south": "true",
+        "up": "false",
+        "west": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "create_engines:block/hi_flow_intake_manifold/core"
+      },
+      "when": {
+        "down": "true",
+        "east": "true",
+        "encased": "false",
+        "north": "true",
+        "south": "true",
+        "up": "false",
+        "west": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "create_engines:block/hi_flow_intake_manifold/core"
+      },
+      "when": {
+        "down": "false",
+        "east": "true",
+        "encased": "false",
+        "north": "true",
+        "south": "true",
+        "up": "true",
+        "west": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "create_engines:block/hi_flow_intake_manifold/core"
+      },
+      "when": {
+        "down": "true",
+        "east": "true",
+        "encased": "false",
+        "north": "true",
+        "south": "true",
+        "up": "true",
+        "west": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "create_engines:block/hi_flow_intake_manifold/arm_down"
+      },
+      "when": {
+        "down": "true",
+        "encased": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "create_engines:block/hi_flow_intake_manifold/arm_up"
+      },
+      "when": {
+        "encased": "false",
+        "up": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "create_engines:block/hi_flow_intake_manifold/arm_north"
+      },
+      "when": {
+        "encased": "false",
+        "north": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "create_engines:block/hi_flow_intake_manifold/arm_south"
+      },
+      "when": {
+        "encased": "false",
+        "south": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "create_engines:block/hi_flow_intake_manifold/arm_west"
+      },
+      "when": {
+        "encased": "false",
+        "west": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "create_engines:block/hi_flow_intake_manifold/arm_east"
+      },
+      "when": {
+        "east": "true",
+        "encased": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "create_engines:block/engine_casing/block"
+      },
+      "when": {
+        "casing_style": "plain",
+        "encased": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "create_engines:block/engine_riveted_casing/block"
+      },
+      "when": {
+        "casing_style": "riveted",
+        "encased": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "create_engines:block/engine_louvred_casing/block"
+      },
+      "when": {
+        "casing_style": "louvred",
+        "encased": "true"
+      }
+    }
+  ]
+}

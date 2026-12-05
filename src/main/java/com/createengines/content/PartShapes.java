@@ -43,6 +43,11 @@ public final class PartShapes {
 		return shapes;
 	}
 
+	public static final VoxelShape WIDE_INTAKE_CORE = union(PartBoxes.WIDE_INTAKE_CORE);
+	public static final VoxelShape WIDE_EXHAUST_CORE = union(PartBoxes.WIDE_EXHAUST_CORE);
+	/** A Hi-flow pipe's arm towards each side, by {@link Direction#ordinal()}: the intake's banded, the exhaust's wrapped. */
+	public static final VoxelShape[] WIDE_INTAKE_ARM = directional(PartBoxes.WIDE_INTAKE_ARM);
+	public static final VoxelShape[] WIDE_EXHAUST_ARM = directional(PartBoxes.WIDE_EXHAUST_ARM);
 	public static final VoxelShape[] ALTERNATOR = axial(PartBoxes.ALTERNATOR);
 	public static final VoxelShape BLACK_BOX = union(PartBoxes.BLACK_BOX);
 	public static final VoxelShape GOVERNOR = union(PartBoxes.GOVERNOR);

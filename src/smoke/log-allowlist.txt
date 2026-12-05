@@ -16,6 +16,11 @@ Failed to load properties from file: server\.properties
 # Matches only this message with a negative value, so any other fluid-loading error still fails the run.
 Tried to load invalid fluid: 'Value must be positive: -\d+'
 
+# The same NeoForge FluidStack loader line, for another way the mangled-save stress test breaks a saved fluid: the amount is no longer
+# a number or a string at all. Same cause and same harmless result (an empty tank, which the test checks). First hit when the methanol
+# synthesis chain added a block and fluid and moved the seeded picks (2026-12-04, author approved). Matches only this exact message.
+Tried to load invalid fluid: 'Not a number; Not a string'
+
 # Only in the EMI compatibility row. EMI logs an ERROR for each tag it cannot find a name for. Four of the tags in the
 # game belong to Create, NeoForge and Curios, not to this mod (the chocolate and tea convention tags and curios:head), so
 # naming them is not ours to do; the message is a cosmetic notice and changes nothing in the game. This mod's own tags are

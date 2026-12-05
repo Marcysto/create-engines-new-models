@@ -1,6 +1,8 @@
 package com.createengines.client.particle;
 
+import com.createengines.content.effects.FlameKind;
 import com.createengines.content.effects.FlameMotion;
+import com.createengines.content.effects.FlameParticleOptions;
 
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.particle.Particle;
@@ -19,11 +21,18 @@ public class ExhaustFlameParticle extends StreakParticle {
 
 	private final SpriteSet sprites;
 	private final float width;
+	private final FlameKind kind;
 
 	protected ExhaustFlameParticle(ClientLevel level, double x, double y, double z, double xSpeed, double ySpeed,
 								   double zSpeed, SpriteSet sprites) {
+		this(level, x, y, z, xSpeed, ySpeed, zSpeed, sprites, FlameKind.GASOLINE);
+	}
+
+	protected ExhaustFlameParticle(ClientLevel level, double x, double y, double z, double xSpeed, double ySpeed,
+								   double zSpeed, SpriteSet sprites, FlameKind kind) {
 		super(level, x, y, z, xSpeed, ySpeed, zSpeed);
 		this.sprites = sprites;
+		this.kind = kind;
 		friction = 0.8f;
 		gravity = -0.25f;
 		hasPhysics = false;
@@ -65,11 +74,11 @@ public class ExhaustFlameParticle extends StreakParticle {
 	}
 
 	private void colour(float life) {
-		float[] colour = FlameMotion.flameColour(life);
+		float[] colour = kind.colour(life);
 		rCol = colour[0];
 		gCol = colour[1];
 		bCol = colour[2];
-		alpha = life < 0.6f ? 1 : 1 - (life - 0.6f) * 1.6f;
+		alpha = (life < 0.6f ? 1 : 1 - (life - 0.6f) * 1.6f) * kind.strength();
 	}
 
 	public static class Provider implements ParticleProvider<SimpleParticleType> {
@@ -84,6 +93,22 @@ public class ExhaustFlameParticle extends StreakParticle {
 		public Particle createParticle(SimpleParticleType type, ClientLevel level, double x, double y, double z,
 									   double xSpeed, double ySpeed, double zSpeed) {
 			return new ExhaustFlameParticle(level, x, y, z, xSpeed, ySpeed, zSpeed, sprites);
+		}
+	}
+
+	/** The flame of one fuel: the same tongue in that fuel's colours. */
+	public static class KindProvider implements ParticleProvider<FlameParticleOptions> {
+
+		private final SpriteSet sprites;
+
+		public KindProvider(SpriteSet sprites) {
+			this.sprites = sprites;
+		}
+
+		@Override
+		public Particle createParticle(FlameParticleOptions options, ClientLevel level, double x, double y, double z,
+									   double xSpeed, double ySpeed, double zSpeed) {
+			return new ExhaustFlameParticle(level, x, y, z, xSpeed, ySpeed, zSpeed, sprites, options.kind());
 		}
 	}
 }

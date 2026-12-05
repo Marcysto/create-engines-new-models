@@ -126,7 +126,7 @@ public final class RefineryScenes {
 		scene.overlay()
 			.showText(130)
 			.attachKeyFrame()
-			.text("Each route uses up a catalyst: coal for diesel, blaze powder for gasoline, glowstone dust for kerosene, Nether Wart for ethanol and a log for methanol. Hand it to a Reboiler, or let a funnel or hopper feed it.")
+			.text("Each route uses up a catalyst: coal for diesel, blaze powder for gasoline, glowstone dust for kerosene, Nether Wart for ethanol and a log for crude methanol. Hand it to a Reboiler, or let a funnel or hopper feed it.")
 			.pointAt(util.vector()
 				.topOf(3, 2, 3))
 			.placeNearTarget();

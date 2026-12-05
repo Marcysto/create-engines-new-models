@@ -66,6 +66,8 @@ public final class EngineAmbience {
 		Level level = crank.getLevel();
 		if (level == null)
 			return;
+		if (!mouth.equals(roar.mouth))
+			roar.wide = WideMouth.at(level, mouth);
 		roar.mouth = mouth;
 		roar.seenAt = level.getGameTime();
 	}
@@ -193,6 +195,8 @@ public final class EngineAmbience {
 	private final class Roar implements LoopSource {
 
 		private @Nullable Vec3 mouth;
+		/** The pipe behind the mouth is Hi-flow: a fuller, lower gulp (2.8). */
+		private boolean wide;
 		private long seenAt = Long.MIN_VALUE / 2;
 
 		@Override
@@ -209,7 +213,7 @@ public final class EngineAmbience {
 				|| summary.state() == EngineState.BROKEN)
 				return 0;
 			float load = summary.availableTorque() > 0 ? Mth.clamp(summary.loadTorque() / summary.availableTorque(), 0, 1.3f) : 0;
-			float roar = MechanicalNoise.intakeRoarLevel(summary.rpm(), load, summary.boost());
+			float roar = MechanicalNoise.intakeRoarLevel(summary.rpm(), load, summary.boost()) * (wide ? WideMouth.LOUDER : 1);
 			// An engine that is only turned over, or coasts, pumps air without a pull on it
 			return summary.state() == EngineState.COASTING || summary.state() == EngineState.CRANKING ? roar * 0.4f : roar;
 		}
@@ -217,7 +221,7 @@ public final class EngineAmbience {
 		@Override
 		public float loopPitch() {
 			EngineSummary summary = crank.summary();
-			return summary == null ? 1 : MechanicalNoise.intakeRoarPitch(summary.rpm(), summary.cylinders());
+			return summary == null ? 1 : MechanicalNoise.intakeRoarPitch(summary.rpm(), summary.cylinders()) * (wide ? WideMouth.LOWER : 1);
 		}
 
 		@Override

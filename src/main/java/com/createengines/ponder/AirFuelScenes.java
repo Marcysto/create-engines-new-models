@@ -208,7 +208,7 @@ public final class AirFuelScenes {
 
 		scene.overlay()
 			.showText(100)
-			.text("On the crank's own shaft line, cranking charges the battery and the running engine keeps it topped up.")
+			.text("On the crank's own shaft line, or a shaft geared to it one to one, cranking charges the battery and the running engine keeps it topped up.")
 			.pointAt(util.vector()
 				.topOf(1, 2, 3))
 			.placeNearTarget();
@@ -747,7 +747,7 @@ public final class AirFuelScenes {
 		scene.overlay()
 			.showText(90)
 			.colored(PonderPalette.RED)
-			.text("Superheated too, logs and water make Methanol: 60 mB to the log.")
+			.text("Superheated too, logs and water make Methanol: 10 mB to the log, the crude way. See Making Methanol the Long Way.")
 			.pointAt(util.vector()
 				.topOf(5, 2, 3))
 			.placeNearTarget();

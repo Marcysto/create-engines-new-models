@@ -259,6 +259,18 @@ public final class CEBlockEntities {
 		.renderer(() -> SplitShaftRenderer::new)
 		.register();
 
+	public static final BlockEntityEntry<com.createengines.content.differential.DifferentialBlockEntity> DIFFERENTIAL = REGISTRATE
+		.blockEntity("differential", com.createengines.content.differential.DifferentialBlockEntity::new)
+		.validBlocks(CEDrivelineBlocks.DIFFERENTIAL)
+		.renderer(() -> com.createengines.client.DifferentialRenderer::new)
+		.register();
+
+	public static final BlockEntityEntry<com.createengines.content.differential.SummingDifferentialBlockEntity> SUMMING_DIFFERENTIAL = REGISTRATE
+		.blockEntity("summing_differential", com.createengines.content.differential.SummingDifferentialBlockEntity::new)
+		.validBlocks(CEDrivelineBlocks.SUMMING_DIFFERENTIAL)
+		.renderer(() -> com.createengines.client.SummingDifferentialRenderer::new)
+		.register();
+
 	/** The blocks Create puts in its own casings, as ours: a shaft or cog clad in Engine Casing. */
 	public static final BlockEntityEntry<com.createengines.content.PaintedShaftBlockEntity> ENCASED_SHAFT = REGISTRATE
 		.blockEntity("engine_cased_shaft", com.createengines.content.PaintedShaftBlockEntity::new)
@@ -288,6 +300,12 @@ public final class CEBlockEntities {
 	public static final BlockEntityEntry<com.createengines.content.airflow.ManifoldBlockEntity> MANIFOLD = REGISTRATE
 		.blockEntity("manifold", com.createengines.content.airflow.ManifoldBlockEntity::new)
 		.validBlocks(CEBlocks.INTAKE_MANIFOLD, CEBlocks.EXHAUST_MANIFOLD)
+		.register();
+
+	/** A Hi-flow pipe: the dye of its casing and what its run is doing, for goggles (2.8). */
+	public static final BlockEntityEntry<com.createengines.content.airflow.HiFlowManifoldBlockEntity> HI_FLOW_MANIFOLD = REGISTRATE
+		.blockEntity("hi_flow_manifold", com.createengines.content.airflow.HiFlowManifoldBlockEntity::new)
+		.validBlocks(CEAirflowBlocks.HI_FLOW_INTAKE_MANIFOLD, CEAirflowBlocks.HI_FLOW_EXHAUST_MANIFOLD)
 		.register();
 
 	private CEBlockEntities() {

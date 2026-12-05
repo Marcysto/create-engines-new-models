@@ -54,6 +54,46 @@ record NoteTimbre(float lowHz, float lowGain, float highHz, float highGain, floa
 		new Kind(16, new NoteTimbre(580, 2f, 1300, 1.2f, 0.55f, 0.45f, 0.25f, 1.2f, 0.8f, 1450)),
 	};
 
+	/**
+	 * How many times further from the middle of the kinds each kind's tone is put than first tuned (in octaves of pitch and
+	 * in times of strength), so a four, a six and a V8 are heard to differ and not only to be faster or slower. The author
+	 * found them too alike (2026-12-04).
+	 */
+	private static final double APART = 2.1;
+	private static final NoteTimbre[] SET = spread();
+
+	private static NoteTimbre[] spread() {
+		// The dense kinds (twelve and up) and the low resonance are tuned against their own tests and the diesel's body
+		int n = 0;
+		for (Kind kind : BY_FIRINGS)
+			if (kind.firings < 12)
+				n++;
+		double[] mean = new double[8];
+		for (int k = 0; k < n; k++) {
+			double[] v = parts(BY_FIRINGS[k].timbre);
+			for (int i = 0; i < mean.length; i++)
+				mean[i] += Math.log(v[i]) / n;
+		}
+		NoteTimbre[] out = new NoteTimbre[BY_FIRINGS.length];
+		for (int k = 0; k < out.length; k++) {
+			NoteTimbre t = BY_FIRINGS[k].timbre;
+			if (k >= n) {
+				out[k] = t;
+				continue;
+			}
+			double[] v = parts(t);
+			for (int i = 1; i < mean.length; i++)
+				v[i] = Math.exp(mean[i] + APART * (Math.log(v[i]) - mean[i]));
+			out[k] = new NoteTimbre((float) v[0], (float) v[1], (float) v[2], (float) v[3], Math.min(1f, (float) v[4]),
+				(float) v[5], Math.min(1f, (float) v[6]), t.level, (float) v[7], t.topHz, t.burbles, t.thin);
+		}
+		return out;
+	}
+
+	private static double[] parts(NoteTimbre t) {
+		return new double[] {t.lowHz, t.lowGain, t.highHz, t.highGain, t.dry, t.flow, t.thump, t.roar};
+	}
+
 	/** Banks that fire unevenly burble: deep and thick, with the top off. */
 	private static final NoteTimbre BURBLE = new NoteTimbre(92, 1.9f, 420, 0.75f, 0.65f, 0.6f, 0.65f, 1f, 0.9f, 1700, true, 0);
 	/** A rotary buzzes and tears, with hardly any thump. */
@@ -135,10 +175,10 @@ record NoteTimbre(float lowHz, float lowGain, float highHz, float highGain, floa
 			if (strongest - weakest > BURBLES)
 				return BURBLE;
 		}
-		NoteTimbre found = BY_FIRINGS[0].timbre;
-		for (Kind kind : BY_FIRINGS)
-			if (lope.length >= kind.firings)
-				found = kind.timbre;
+		NoteTimbre found = SET[0];
+		for (int k = 0; k < BY_FIRINGS.length; k++)
+			if (lope.length >= BY_FIRINGS[k].firings)
+				found = SET[k];
 		return found;
 	}
 }
