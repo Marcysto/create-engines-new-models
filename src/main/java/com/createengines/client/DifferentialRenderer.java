@@ -44,6 +44,8 @@ public class DifferentialRenderer extends SafeBlockEntityRenderer<DifferentialBl
 			angle = (angle * modifier + offset) / 180 * (float) Math.PI;
 			angles[face.ordinal()] = angle;
 			SuperByteBuffer half = CachedBuffers.partialFacing(AllPartialModels.SHAFT_HALF, state, face);
+			// Outputs run in to their side gear's hub, the input to the pinion's: the middle stays open
+			DifferentialGears.trim(half, face, 8 - (face == in ? 3.4f : 6.4f), 8, 1);
 			KineticBlockEntityRenderer.kineticRotationTransform(half, be, axis, angle, light);
 			half.renderInto(ms, buffer.getBuffer(RenderType.solid()));
 		}		new DifferentialGears(ms, buffer.getBuffer(RenderType.solid()), state, light, outputs, in).draw(

@@ -33,6 +33,7 @@ public class SummingDifferentialRenderer extends SafeBlockEntityRenderer<Summing
 		float offset = KineticBlockEntityRenderer.getRotationOffsetForPosition(be, pos, axis);
 		float angle = ((time * be.getSpeed() * 3f / 10) % 360 + offset) / 180 * (float) Math.PI;
 		SuperByteBuffer half = CachedBuffers.partialFacing(AllPartialModels.SHAFT_HALF, state, face);
+		DifferentialGears.trim(half, face, 4.6f, 8, 1);
 		KineticBlockEntityRenderer.kineticRotationTransform(half, be, axis, angle, light);
 		half.renderInto(ms, buffer.getBuffer(RenderType.solid()));
 		Direction.Axis inputs = be.inputs();

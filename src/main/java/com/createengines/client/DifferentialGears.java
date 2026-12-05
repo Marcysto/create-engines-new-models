@@ -68,10 +68,11 @@ final class DifferentialGears {
 		cog(AllPartialModels.SHAFTLESS_COGWHEEL, 0, SIDE, 0, PLANET / SMALL, pinDir.getAxis(), planet, outputDir, carrier);
 		cog(AllPartialModels.SHAFTLESS_COGWHEEL, 0, -SIDE, 0, PLANET / SMALL, pinDir.getAxis(), -planet, outputDir, carrier);
 		// The carrier: the spider pin and an axle through each side gear out to a crown gear on either side
-		rod(pinDir, 0.55f, carrier);
-		rod(pinDir.getOpposite(), 0.55f, carrier);
-		rod(outputDir, 0.5f, carrier);
-		rod(outputDir.getOpposite(), 0.5f, carrier);
+		// (only the stretches between gears: the middle is left open to see the planets and side gears)
+		for (Direction pin : new Direction[] {pinDir, pinDir.getOpposite()})
+			rod(pin, 1.2f, 4.4f, 0.5f, carrier);
+		for (Direction axle : new Direction[] {outputDir, outputDir.getOpposite()})
+			rod(axle, 2.2f, CROWN_AT, 0.45f, carrier);
 		cog(AllPartialModels.SHAFTLESS_LARGE_COGWHEEL, CROWN_AT, 0, 0, CROWN / LARGE, out, carrier, outputDir, carrier);
 		cog(AllPartialModels.SHAFTLESS_LARGE_COGWHEEL, -CROWN_AT, 0, 0, CROWN / LARGE, out, carrier, outputDir, carrier);
 		// The input pinion meets both crown gears' rims
@@ -92,10 +93,24 @@ final class DifferentialGears {
 		buf.light(light).renderInto(ms, buffer);
 	}
 
-	private void rod(Direction face, float scale, float carrier) {
+	private void rod(Direction face, float from, float to, float thick, float carrier) {
 		SuperByteBuffer buf = CachedBuffers.partialFacing(AllPartialModels.SHAFT_HALF, state, face);
-		place(buf, 0, 0, 0, scale, outputDir, carrier);
+		buf.rotateCentered(carrier, outputDir);
+		trim(buf, face, from, to, thick);
 		buf.light(light).renderInto(ms, buffer);
+	}
+
+	/**
+	 * Cuts a shaft half (which runs from the middle to the block's face) down to the stretch {@code from} to {@code to}
+	 * pixels out from the middle along {@code face}, `thick` times as thick as it is. Call before any turn of the shaft.
+	 */
+	static void trim(SuperByteBuffer buf, Direction face, float from, float to, float thick) {
+		float along = (to - from) / 8f;
+		buf.translate(face.getStepX() * from / 16.0, face.getStepY() * from / 16.0, face.getStepZ() * from / 16.0);
+		buf.translate(0.5, 0.5, 0.5);
+		buf.scale(face.getStepX() != 0 ? along : thick, face.getStepY() != 0 ? along : thick,
+			face.getStepZ() != 0 ? along : thick);
+		buf.translate(-0.5, -0.5, -0.5);
 	}
 
 	/** Outermost first: the carrier's turn, the move to the gear's place, then the shrink about the gear's centre. */
