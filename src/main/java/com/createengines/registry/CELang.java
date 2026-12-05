@@ -592,6 +592,7 @@ public final class CELang {
 		raw("column.catalyst.refused", "The catalyst slot is full, or holds a different catalyst");
 		raw("goggles.column.limit.product_full", "Held back: the product tank is full");
 		raw("goggles.column.limit.no_compression", "Held back: no Compression Condenser is turning against the column");
+		raw("goggles.column.limit.no_bed", "Held back: no working Catalyst Section in the column (build one, or re-pack a spent one with zinc)");
 		raw("goggles.column.catalyst", "Catalyst: %1$s x %2$s");
 		raw("goggles.column.catalyst.none", "No catalyst loaded");
 		raw("goggles.column.hint", "A column is a square of Reboilers (1 to 3 blocks wide), Column Sections of the same square on them, and Condensers of that square on top");

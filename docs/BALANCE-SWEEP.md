@@ -33,6 +33,7 @@ Electricity is not priced: the injector assist and ignition coil show the charge
 | Gasoline | 826 plant oil | 0.91 blaze_powder, 0.83 #coals | 15.3 |
 | Ethanol | 5882 sugar mash | 5.88 nether_wart | 52.9 |
 | Methanol | 3788 water | 94.70 #logs_that_burn | 72.0 |
+| Methanol, synthesis | 3571 wood liquor | none | 57.1 |
 | Ethanol, superheated | 2941 sugar mash | 2.94 nether_wart | 38.2 |
 
 ## Crude / Naturally aspirated / spark

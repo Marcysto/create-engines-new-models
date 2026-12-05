@@ -2,7 +2,6 @@ package com.createengines.content.refinery;
 
 import org.jetbrains.annotations.Nullable;
 
-import com.createengines.registry.CEBlocks;
 import com.simibubi.create.content.equipment.wrench.IWrenchable;
 
 import net.minecraft.core.BlockPos;
@@ -81,7 +80,7 @@ public class ColumnSectionBlock extends Block implements IWrenchable {
 
 	private static boolean isSection(LevelAccessor level, BlockPos pos) {
 		return level.getBlockState(pos)
-			.is(CEBlocks.COLUMN_SECTION.get());
+			.getBlock() instanceof ColumnSectionBlock;
 	}
 
 	/** Whether this block is a part of a column that a section stacks straight on (so it needs no arm to reach it). */
@@ -146,7 +145,7 @@ public class ColumnSectionBlock extends Block implements IWrenchable {
 				if (!level.isLoaded(other))
 					continue;
 				BlockState have = level.getBlockState(other);
-				if (!have.is(CEBlocks.COLUMN_SECTION.get()))
+				if (!(have.getBlock() instanceof ColumnSectionBlock))
 					continue;
 				BlockState want = withArms(level, other, have);
 				if (want != have)

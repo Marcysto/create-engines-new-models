@@ -27,7 +27,9 @@ public final class RefiningColumn {
 		/** The product tank is full. */
 		PRODUCT_FULL,
 		/** The route needs a Compression Condenser and none is turning against the column. */
-		NO_COMPRESSION
+		NO_COMPRESSION,
+		/** The route needs a Catalyst Section in the column's body and none works (none built, or all spent). */
+		NO_BED
 	}
 
 	/**

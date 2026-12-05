@@ -282,6 +282,16 @@ that changes how an existing engine behaves says so in its changelog. More on
   ethanol (a log is cheap with a tree farm) and methanol matched or beat it on power as well, so there was no reason to burn
   ethanol. A bucket now costs a little over what ethanol's does, and ethanol is still the one that burns less to the second.
   Engines, their ratings and methanol's figures do not change, and methanol already in tanks or buckets is as it was.
+  Engines, their ratings and methanol's figures do not change, and methanol already in tanks or buckets is as it was.
+- New, **methanol by synthesis, a longer and cheaper-in-logs way to make it**: six logs (and no water) in a superheated basin are
+  dry-distilled into 500 mB of **Wood Liquor** (a new inert fluid with a bucket) and a charcoal. A refining column on a Seething base
+  turns 1000 mB of liquor into 280 mB of methanol at half speed, but only with a turning Compression Condenser against it and a
+  **Catalyst Section** in its body. The Catalyst Section is a Column Section packed with copper-zinc catalyst (a Column Section,
+  two copper sheets and two zinc ingots), and it stacks and glows like any section. In the wear mode it wears as feed passes through
+  (three steps, 16,000 mB of feed to a step), a spent one stops the route ("no working Catalyst Section" on the goggles), and a
+  zinc ingot packed in by hand takes a step off. A bucket costs about 57 in the balance sweep, a little over ethanol's 53, before
+  the condenser's stress, the zinc and the upkeep. The old water-and-logs recipes stay as they were, the crude way, at about 72.
+  New refining-recipe field `bed` (default false). Not seen in game.
 - Change (existing builds can be affected, approved by the author), **a turbo's wastegate reads the charge, and stacked turbos
   have a ceiling**: each turbocharger's wastegate now holds the boost the cylinders get from every turbo on them, as a real one
   reads the manifold, not its own wheel's boost, so turbos stacked in series hold the highest limit set on any of them, and

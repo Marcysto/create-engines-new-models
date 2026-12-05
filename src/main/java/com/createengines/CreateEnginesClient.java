@@ -139,7 +139,7 @@ public class CreateEnginesClient {
 			// Bright enough to read as lit even for a dark oil
 			int r = (colour >> 16 & 0xFF), g = (colour >> 8 & 0xFF), b = (colour & 0xFF);
 			return (r + (255 - r) / 4) << 16 | (g + (255 - g) / 4) << 8 | (b + (255 - b) / 4);
-		}, com.createengines.registry.CEBlocks.COLUMN_SECTION.get());
+		}, com.createengines.registry.CEBlocks.COLUMN_SECTION.get(), com.createengines.registry.CERefineryBlocks.CATALYST_SECTION.get());
 	}
 
 	/** The frame draws the blueprint hung in it. */

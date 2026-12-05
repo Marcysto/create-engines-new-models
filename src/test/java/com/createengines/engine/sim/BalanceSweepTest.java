@@ -212,7 +212,33 @@ class BalanceSweepTest {
 		return value;
 	}
 
+	/**
+	 * A bucket of wood liquor, from the basin recipe that makes it ({@code mixing/wood_liquor.json}): its logs at the log price and its heat,
+	 * less the charcoal it gives back at a coal each, over the bucket it yields. Read from the file so it moves when the recipe does.
+	 */
+	private static double woodLiquorPrice() {
+		try (Reader in = Files.newBufferedReader(Path.of("src/main/resources/data/create_engines/recipe/mixing/wood_liquor.json"))) {
+			JsonObject json = JsonParser.parseReader(in).getAsJsonObject();
+			double logs = json.getAsJsonArray("ingredients").size() * PRICE.get("#logs_that_burn");
+			double heat = heatPrice(json.get("heat_requirement").getAsString());
+			double back = 0;
+			double mb = 0;
+			for (var element : json.getAsJsonArray("results")) {
+				JsonObject out = element.getAsJsonObject();
+				if (out.get("id").getAsString().equals("minecraft:charcoal"))
+					back += out.has("count") ? out.get("count").getAsInt() * PRICE.get("#coals") : PRICE.get("#coals");
+				else
+					mb = out.get("amount").getAsDouble();
+			}
+			return (logs + heat - back) * 1000 / mb;
+		} catch (IOException e) {
+			throw new java.io.UncheckedIOException(e);
+		}
+	}
+
 	private static double price(String name) {
+		if (name.equals("wood_liquor"))
+			return woodLiquorPrice();
 		Double value = PRICE.get(name);
 		if (value == null)
 			throw new IllegalStateException("BalanceSweepTest.PRICE has no price for " + name);
@@ -476,6 +502,9 @@ class BalanceSweepTest {
 			else
 				out.append("| " + fuel.name + " | " + f(c.rootMb * 1000, 0) + " " + c.root.replace('_', ' ') + " | " + items(c) + " | " + f(bucketCost(c), 1) + " |\n");
 		}
+		Cost synthesis = cost("methanol_synthesis");
+		out.append("| Methanol, synthesis | " + f(synthesis.rootMb * 1000, 0) + " " + synthesis.root.replace('_', ' ') + " | " + items(synthesis) + " | "
+			+ f(bucketCost(synthesis), 1) + " |\n");
 		Cost superheated = cost("ethanol_superheated");
 		out.append("| Ethanol, superheated | " + f(superheated.rootMb * 1000, 0) + " " + superheated.root.replace('_', ' ') + " | " + items(superheated) + " | "
 			+ f(bucketCost(superheated), 1) + " |\n");

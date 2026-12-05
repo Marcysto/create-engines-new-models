@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "C": {
+      "item": "create:copper_sheet"
+    },
+    "Z": {
+      "item": "create:zinc_ingot"
+    },
+    "S": {
+      "item": "create_engines:column_section"
+    }
+  },
+  "pattern": [
+    " C ",
+    "ZSZ",
+    " C "
+  ],
+  "result": {
+    "count": 1,
+    "id": "create_engines:catalyst_section"
+  }
+}

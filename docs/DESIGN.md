@@ -2251,6 +2251,26 @@ dependent, and clearly not ethanol. No existing fuel, recipe or number changed.
   `aColumnOfWaterWithNoLogMakesNothingAndKeepsItsWater`, and methanol added to the tag, report, route, basin-hint and client-audit lists.
 - **Not seen:** the bucket and the fluid in a world, the sight windows, the Ponder text (the last line of the Fuels page), how a boosted build feels.
 
+### Methanol synthesis (2.8, 2026-12-04)
+
+Asked for by the author after the log price (E13) was found not enough on its own: "refine methanol production's recipes better towards real-life
+production", "maybe a catalyst block to the distillation chain", then that the bed be a part of the column, and that the water-and-logs recipes stay as a crude
+route. The real route is gasification, synthesis over a copper-zinc catalyst under pressure, then distillation; wood alcohol was first made by dry-distilling wood.
+
+- **Step 1, basin.** `mixing/wood_liquor.json`: six `#minecraft:logs_that_burn` and no water (so it never clashes with the water-and-logs methanol recipe), superheated,
+  500 mB of `wood_liquor` and a charcoal. `wood_liquor` is inert (no fuel, oil or coolant), tinted last in `WindowTint`.
+- **Step 2, column.** `refining/methanol_synthesis.json`: 1000 mB of liquor to 280 mB of methanol, superheated, speed 0.5, `"compression": true` and the new `"bed": true`.
+  The feed does not overlap the crude route (water), so `RefiningRecipe.find` is unaffected.
+- **The bed is a section.** `CatalystSectionBlock` extends `ColumnSectionBlock`, so everything that read "a section" (`RefiningColumns.partAt`, the lean arms, the
+  windows) now reads `instanceof ColumnSectionBlock`. Wear is a block state (`wear` 0 to 3), so there is no block entity. `BedLink` finds working beds in the body and, in the
+  wear mode only, takes a step of wear off the most worn working one for each 16,000 mB of feed. A zinc ingot used on a bed gives a step back. The column says `NO_BED`
+  (appended to `RefiningColumn.Limit`, so saved ordinals keep their meaning).
+- **Numbers.** The sweep prices wood liquor from the basin file (logs, heat, charcoal as a coal) and heat per route (`BalanceSweepTest.HEAT_PRICE`): synthesis comes to 57.1 a bucket, ethanol 52.9, the crude route 72.0.
+  The condenser's stress, zinc and bed upkeep are not in that number. Yield, wear pace and prices are first passes for the author.
+- **Tests.** `MethanolSynthesisRecipesTest`, GameTests in `MethanolSynthesisGameTests` (route found only superheated, a column with bed and condenser makes methanol,
+  without a bed it keeps its liquor and says `NO_BED`, wear only in the wear mode, zinc repacks).
+- **Not done:** Ponder pages, a trailer shot, the bed's own worn look (one model for all four wear steps), JEI and EMI showing the compression and bed needs.
+
 ### Offset cylinders (2026-12-01)
 
 - **The V's shape.** The author asked for a V whose cylinders are diagonal to the crank, not an L, and chose upright

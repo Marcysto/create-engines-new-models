@@ -68,6 +68,7 @@
     "create_engines:exhaust_brake",
     "create_engines:nitrous_vaporiser",
     "create_engines:compression_condenser",
+    "create_engines:catalyst_section",
     "create_engines:hi_flow_intake_manifold",
     "create_engines:hi_flow_exhaust_manifold",
     "create_engines:differential",
