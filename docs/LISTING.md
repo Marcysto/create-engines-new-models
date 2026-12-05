@@ -263,6 +263,9 @@ that changes how an existing engine behaves says so in its changelog. More on
 
 ## Changelog for 2.8.0
 
+- Fix, **refining column sections and catalyst sections broke into oil-coloured particles** (an oak-log brown): the tint that lights
+  a column's sight windows was also applied to its break particles. Only the windows take it now, so a section breaks into its own
+  plate. The lit windows are the same colour as before.
 - Fix, **clouds painting over exhaust smoke**: the mod's smoke, steam and air puffs now hide the clouds behind them as vanilla
   smoke does, in place of the clouds showing through in patches. A flame at the pipe mouth still shows over the puffs.
 - Change (existing builds can be affected, approved by the author), **a lit campfire, fire, lava or magma block counts as a heat
