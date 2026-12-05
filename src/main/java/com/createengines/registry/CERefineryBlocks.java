@@ -30,32 +30,39 @@ public final class CERefineryBlocks {
 				.noOcclusion())
 			.transform(TagGen.pickaxeOnly())
 			.blockstate((c, p) -> {
+				// The body lit or dark and an arm for each lean, in the plate of the bed's wear: fresh copper to a spent grey
 				var parts = p.getMultipartBuilder(c.get());
-				for (boolean active : new boolean[] {false, true})
-					parts.part()
-						.modelFile(p.models()
-							.getExistingFile(p.modLoc(active ? "block/catalyst_section/active" : "block/catalyst_section/block")))
-						.addModel()
-						.condition(ColumnSectionBlock.ACTIVE, active)
-						.end();
-				for (ColumnSectionBlock.Lean lean : ColumnSectionBlock.Lean.values()) {
-					if (lean.direction() == null)
-						continue;
-					parts.part()
-						.modelFile(p.models()
-							.getExistingFile(p.modLoc("block/catalyst_section/wedge")))
-						.rotationY(southTurn(lean.direction()))
-						.addModel()
-						.condition(ColumnSectionBlock.LEAN_UP, lean)
-						.end();
-					parts.part()
-						.modelFile(p.models()
-							.getExistingFile(p.modLoc("block/catalyst_section/brace")))
-						.rotationY(southTurn(lean.direction()
-							.getOpposite()))
-						.addModel()
-						.condition(ColumnSectionBlock.LEAN_DOWN, lean)
-						.end();
+				for (int wear = 0; wear <= CatalystSectionBlock.SPENT; wear++) {
+					String suffix = wear == 0 ? "" : "_w" + wear;
+					for (boolean active : new boolean[] {false, true})
+						parts.part()
+							.modelFile(p.models()
+								.getExistingFile(p.modLoc("block/catalyst_section/" + (active ? "active" : "block") + suffix)))
+							.addModel()
+							.condition(ColumnSectionBlock.ACTIVE, active)
+							.condition(CatalystSectionBlock.WEAR, wear)
+							.end();
+					for (ColumnSectionBlock.Lean lean : ColumnSectionBlock.Lean.values()) {
+						if (lean.direction() == null)
+							continue;
+						parts.part()
+							.modelFile(p.models()
+								.getExistingFile(p.modLoc("block/catalyst_section/wedge" + suffix)))
+							.rotationY(southTurn(lean.direction()))
+							.addModel()
+							.condition(ColumnSectionBlock.LEAN_UP, lean)
+							.condition(CatalystSectionBlock.WEAR, wear)
+							.end();
+						parts.part()
+							.modelFile(p.models()
+								.getExistingFile(p.modLoc("block/catalyst_section/brace" + suffix)))
+							.rotationY(southTurn(lean.direction()
+								.getOpposite()))
+							.addModel()
+							.condition(ColumnSectionBlock.LEAN_DOWN, lean)
+							.condition(CatalystSectionBlock.WEAR, wear)
+							.end();
+					}
 				}
 			})
 			.item()

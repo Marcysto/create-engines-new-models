@@ -13,28 +13,29 @@ written by `BalanceSweepTest` from the real simulation and the test fails if it 
 A bucket (1000 mB) of each fuel through the shipped column recipes in `data/create_engines/recipe/refining/`, walked back to the raw feed:
 gasoline and kerosene are made from diesel, which is made from plant oil. Read from the recipe files, so it moves when they do. Catalyst
 items are added up with the prices below, which are the author's ordering and first-pass numbers. Biodiesel and naphtha have no
-column recipe here (biodiesel is made in a basin, naphtha comes from other mods) and have no cost in this sweep. Costs do not count heat, speed or
+column recipe here (biodiesel is made in a basin, naphtha comes from other mods) and have no cost in this sweep. Costs count heat, a turning Compression Condenser and the zinc a Catalyst Section takes to keep (see below) but not
 the cost of building the column. A pilot-shot engine's work per cost adds the diesel its pilot shots burn, at diesel's own cost.
 
-Prices, in units where a coal is 1: coals 1.0, logs that burn 0.5, blaze powder 10.0, glowstone dust 3.0, nether wart 3.0, plant oil 4.0 per bucket, sugar mash 4.0 per bucket, water 0.5 per bucket. Coal is the lowest tier of catalyst, nether wart the middle, blaze powder the high; sugar mash
+Prices, in units where a coal is 1: coals 1.0, logs that burn 0.5, blaze powder 10.0, glowstone dust 3.0, nether wart 3.0, plant oil 4.0 per bucket, sugar mash 4.0 per bucket, water 0.5 per bucket, zinc ingot 2.0. Coal is the lowest tier of catalyst, nether wart the middle, blaze powder the high; sugar mash
 costs more than water, and plant oil and sugar mash cost about the same (the author's ordering). Glowstone dust and burnable logs were not
 ranked by the author: glowstone is priced as wart (a nether item) and logs at half a coal (a coal is one extra step on a log, the author's figure). Change `PRICE` in `BalanceSweepTest` and regenerate to retune.
 Heat is priced per bucket of feed through a route, divided by the route's speed (a slow route holds the burner longer): no heat 0.0, heated 1.0, superheated 3.0. So the same recipe
 at a hotter heat costs more. These are first-pass figures for the author to tune (`HEAT_PRICE` in `BalanceSweepTest`).
+A route that compresses a gas is priced 1.0 per bucket of feed, divided by its speed, for the condenser's load on its shaft. A route that needs a Catalyst Section adds the zinc that keeps it: a zinc ingot takes one step of wear off, one step is 16000 mB of feed, and a zinc ingot is priced at its entry above (the upkeep applies in the wear mode; out of it the bed never wears, and the section's one-off crafting cost is not counted).
 Electricity is not priced: the injector assist and ignition coil show the charge they draw (below).
 
-| Fuel | Raw feed per bucket (mB) | Catalyst items per bucket | Cost per bucket |
-| --- | ---: | --- | ---: |
-| Plant oil | 1000 plant oil | none | 4.0 |
-| Biodiesel | no column recipe | — | — |
-| Diesel | 909 plant oil | 0.91 #coals | 5.5 |
-| Kerosene | 826 plant oil | 0.91 glowstone_dust, 0.83 #coals | 8.8 |
-| Naphtha | no column recipe | — | — |
-| Gasoline | 826 plant oil | 0.91 blaze_powder, 0.83 #coals | 15.3 |
-| Ethanol | 5882 sugar mash | 5.88 nether_wart | 52.9 |
-| Methanol | 3788 water | 94.70 #logs_that_burn | 72.0 |
-| Methanol, synthesis | 3571 wood liquor | none | 57.1 |
-| Ethanol, superheated | 2941 sugar mash | 2.94 nether_wart | 38.2 |
+| Fuel | Raw feed per bucket (mB) | Catalyst items per bucket | What the column needs | Cost per bucket |
+| --- | ---: | --- | --- | ---: |
+| Plant oil | 1000 plant oil | none | none | 4.0 |
+| Biodiesel | no column recipe | — | — | — |
+| Diesel | 909 plant oil | 0.91 #coals | heated base | 5.5 |
+| Kerosene | 826 plant oil | 0.91 glowstone_dust, 0.83 #coals | heated base | 8.8 |
+| Naphtha | no column recipe | — | — | — |
+| Gasoline | 826 plant oil | 0.91 blaze_powder, 0.83 #coals | heated base | 15.3 |
+| Ethanol | 5882 sugar mash | 5.88 nether_wart | heated base | 52.9 |
+| Methanol | 3788 water | 94.70 #logs_that_burn | superheated base | 72.0 |
+| Methanol, synthesis | 3571 wood liquor | 0.22 zinc_ingot | superheated base, turning Compression Condenser, Catalyst Section | 64.7 |
+| Ethanol, superheated | 2941 sugar mash | 2.94 nether_wart | superheated base | 38.2 |
 
 ## Crude / Naturally aspirated / spark
 

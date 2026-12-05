@@ -2270,11 +2270,17 @@ route. The real route is gasification, synthesis over a copper-zinc catalyst und
   windows) now reads `instanceof ColumnSectionBlock`. Wear is a block state (`wear` 0 to 3), so there is no block entity. `BedLink` finds working beds in the body and, in the
   wear mode only, takes a step of wear off the most worn working one for each 16,000 mB of feed. A zinc ingot used on a bed gives a step back. The column says `NO_BED`
   (appended to `RefiningColumn.Limit`, so saved ordinals keep their meaning).
-- **Numbers.** The sweep prices wood liquor from the basin file (logs, heat, charcoal as a coal) and heat per route (`BalanceSweepTest.HEAT_PRICE`): synthesis comes to 57.1 a bucket, ethanol 52.9, the crude route 72.0.
-  The condenser's stress, zinc and bed upkeep are not in that number. Yield, wear pace and prices are first passes for the author.
+- **Numbers.** The sweep prices wood liquor from the basin file (logs, heat, charcoal as a coal) and heat per route (`BalanceSweepTest.HEAT_PRICE`): synthesis comes to 64.7 a bucket, ethanol 52.9, the crude route 72.0.
+  The sweep also prices what the column needs (a table column names it): a route with `compression` costs 1.0 a bucket of feed over its speed (`COMPRESSION_PRICE`), and a route with
+  `bed` costs the zinc that keeps it (one ingot, priced 2.0, for each `BedLink.FEED_PER_STEP` mB of feed, in the wear mode). The section's one-off crafting is not counted.
+  Yield, wear pace and prices are first passes for the author.
 - **Tests.** `MethanolSynthesisRecipesTest`, GameTests in `MethanolSynthesisGameTests` (route found only superheated, a column with bed and condenser makes methanol,
   without a bed it keeps its liquor and says `NO_BED`, wear only in the wear mode, zinc repacks).
-- **Not done:** Ponder pages, a trailer shot, the bed's own worn look (one model for all four wear steps), JEI and EMI showing the compression and bed needs.
+- **Worn look.** The bed has four plates, `copper_panel` and three derived by `tools/catalyst_textures.py` (darkened and spotted, verdigris, spent grey), each with its own
+  body, lit body, wedge and brace model (`catalyst_section/*_w1..3`); the blockstate picks them by `wear`. The outline and collision do not change.
+- **Ponder.** `MethanolScenes.synthesis` ("Making Methanol the Long Way") on the refinery schematic with a layer of beds: dry distillation, liquor to a Seething Reboiler, the bed and
+  its wear and zinc, the condenser. Opens from the Catalyst Section and the wood liquor and methanol buckets.
+- **Not done:** a trailer shot, JEI and EMI showing the compression and bed needs.
 
 ### Offset cylinders (2026-12-01)
 

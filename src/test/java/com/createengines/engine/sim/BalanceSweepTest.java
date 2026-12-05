@@ -3,6 +3,8 @@ package com.createengines.engine.sim;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import com.createengines.content.refinery.BedLink;
+
 import java.io.IOException;
 import java.io.Reader;
 import java.nio.charset.StandardCharsets;
@@ -142,7 +144,7 @@ class BalanceSweepTest {
 	private static final Path RECIPES = Path.of("src/main/resources/data/create_engines/recipe/refining");
 
 	/** What one mB of a fuel takes through the column recipes: the raw feed it comes from and the catalyst items used on the way. */
-	private record Cost(String root, double rootMb, Map<String, Double> items, double heat) {
+	private record Cost(String root, double rootMb, Map<String, Double> items, double heat, double machinery, java.util.Set<String> needs) {
 	}
 
 	/**
@@ -154,6 +156,8 @@ class BalanceSweepTest {
 			return null;
 		double need = 1;
 		double heat = 0;
+		double machinery = 0;
+		java.util.Set<String> needs = new java.util.LinkedHashSet<>();
 		Map<String, Double> items = new LinkedHashMap<>();
 		String file = route;
 		while (true) {
@@ -168,6 +172,16 @@ class BalanceSweepTest {
 			String level = json.has("heat") ? json.get("heat").getAsString() : "heated";
 			double speed = json.has("speed") ? json.get("speed").getAsDouble() : 1.0;
 			heat += need * heatPrice(level) / speed;
+			if (!level.equals("none"))
+				needs.add(level + " base");
+			if (json.has("compression") && json.get("compression").getAsBoolean()) {
+				machinery += need * COMPRESSION_PRICE / speed;
+				needs.add("turning Compression Condenser");
+			}
+			if (json.has("bed") && json.get("bed").getAsBoolean()) {
+				items.merge("zinc_ingot", need / BedLink.FEED_PER_STEP, Double::sum);
+				needs.add("Catalyst Section");
+			}
 			if (json.has("catalyst")) {
 				JsonObject catalyst = json.getAsJsonObject("catalyst");
 				JsonObject ingredient = catalyst.getAsJsonObject("ingredient");
@@ -177,14 +191,14 @@ class BalanceSweepTest {
 			String fluid = feed.get("fluid").getAsString();
 			String next = fluid.substring(fluid.indexOf(':') + 1);
 			if (!Files.exists(RECIPES.resolve(next + ".json")))
-				return new Cost(next, need, items, heat);
+				return new Cost(next, need, items, heat, machinery, needs);
 			file = next;
 		}
 	}
 
 	/** A bucket of this fuel's cost in raw feed, as the cost walk gives it; plant oil is its own raw feed. */
 	private static Cost costOf(Fuel fuel) {
-		return fuel.spec == FuelSpec.PLANT_OIL ? new Cost("plant_oil", 1, Map.of(), 0) : cost(fuel.route);
+		return fuel.spec == FuelSpec.PLANT_OIL ? new Cost("plant_oil", 1, Map.of(), 0, 0, java.util.Set.of()) : cost(fuel.route);
 	}
 
 	/**
@@ -196,7 +210,7 @@ class BalanceSweepTest {
 	 * priced: their charge draw is shown as it is.
 	 */
 	private static final Map<String, Double> PRICE = Map.of("#coals", 1.0, "#logs_that_burn", 0.5, "nether_wart", 3.0, "glowstone_dust", 3.0,
-		"blaze_powder", 10.0, "water", 0.5, "plant_oil", 4.0, "sugar_mash", 4.0);
+		"blaze_powder", 10.0, "water", 0.5, "plant_oil", 4.0, "sugar_mash", 4.0, "zinc_ingot", 2.0);
 
 	/**
 	 * What a bucket of feed costs to run through one route, by the heat the route asks, before dividing by its speed (a slow route holds
@@ -204,6 +218,13 @@ class BalanceSweepTest {
 	 * asks for no heat costs none. A superheated route is never priced as the same recipe at heated.
 	 */
 	private static final Map<String, Double> HEAT_PRICE = Map.of("none", 0.0, "heated", 1.0, "superheated", 3.0);
+
+	/**
+	 * What a bucket of feed costs to run through a route that needs a Compression Condenser, before dividing by the route's speed: the
+	 * condenser loads its shaft (4 SU per RPM) for as long as the route runs, so a slow route holds it longer. Stress is not priced in
+	 * coals anywhere else, so this is a first-pass figure for the author to tune, like the heat prices.
+	 */
+	private static final double COMPRESSION_PRICE = 1.0;
 
 	private static double heatPrice(String level) {
 		Double value = HEAT_PRICE.get(level);
@@ -247,7 +268,7 @@ class BalanceSweepTest {
 
 	/** What a bucket of the fuel costs in {@link #PRICE} units: its raw feed and every catalyst item along the way. */
 	private static double bucketCost(Cost cost) {
-		double total = cost.rootMb * price(cost.root) + cost.heat;
+		double total = cost.rootMb * price(cost.root) + cost.heat + cost.machinery;
 		for (Map.Entry<String, Double> item : cost.items.entrySet())
 			total += item.getValue() * 1000 * price(item.getKey());
 		return total;
@@ -270,6 +291,10 @@ class BalanceSweepTest {
 		new TreeMap<>(PRICE).forEach((name, value) -> parts.add(name.replace("#", "").replace('_', ' ') + " " + f(value, 1)
 			+ (Set.of("water", "plant_oil", "sugar_mash").contains(name) ? " per bucket" : "")));
 		return String.join(", ", parts);
+	}
+
+	private static String needs(Cost cost) {
+		return cost.needs.isEmpty() ? "none" : String.join(", ", cost.needs);
 	}
 
 	private static String heatPrices() {
@@ -486,27 +511,28 @@ class BalanceSweepTest {
 		out.append("A bucket (1000 mB) of each fuel through the shipped column recipes in `data/create_engines/recipe/refining/`, walked back to the raw feed:\n");
 		out.append("gasoline and kerosene are made from diesel, which is made from plant oil. Read from the recipe files, so it moves when they do. Catalyst\n");
 		out.append("items are added up with the prices below, which are the author's ordering and first-pass numbers. Biodiesel and naphtha have no\n");
-		out.append("column recipe here (biodiesel is made in a basin, naphtha comes from other mods) and have no cost in this sweep. Costs do not count heat, speed or\n");
+		out.append("column recipe here (biodiesel is made in a basin, naphtha comes from other mods) and have no cost in this sweep. Costs count heat, a turning Compression Condenser and the zinc a Catalyst Section takes to keep (see below) but not\n");
 		out.append("the cost of building the column. A pilot-shot engine's work per cost adds the diesel its pilot shots burn, at diesel's own cost.\n\n");
 		out.append("Prices, in units where a coal is 1: " + prices() + ". Coal is the lowest tier of catalyst, nether wart the middle, blaze powder the high; sugar mash\n");
 		out.append("costs more than water, and plant oil and sugar mash cost about the same (the author's ordering). Glowstone dust and burnable logs were not\n");
 		out.append("ranked by the author: glowstone is priced as wart (a nether item) and logs at half a coal (a coal is one extra step on a log, the author's figure). Change `PRICE` in `BalanceSweepTest` and regenerate to retune.\n");
 		out.append("Heat is priced per bucket of feed through a route, divided by the route's speed (a slow route holds the burner longer): " + heatPrices() + ". So the same recipe\n");
 		out.append("at a hotter heat costs more. These are first-pass figures for the author to tune (`HEAT_PRICE` in `BalanceSweepTest`).\n");
+		out.append("A route that compresses a gas is priced " + f(COMPRESSION_PRICE, 1) + " per bucket of feed, divided by its speed, for the condenser's load on its shaft. A route that needs a Catalyst Section adds the zinc that keeps it: a zinc ingot takes one step of wear off, one step is " + BedLink.FEED_PER_STEP + " mB of feed, and a zinc ingot is priced at its entry above (the upkeep applies in the wear mode; out of it the bed never wears, and the section's one-off crafting cost is not counted).\n");
 		out.append("Electricity is not priced: the injector assist and ignition coil show the charge they draw (below).\n\n");
-		out.append("| Fuel | Raw feed per bucket (mB) | Catalyst items per bucket | Cost per bucket |\n| --- | ---: | --- | ---: |\n");
+		out.append("| Fuel | Raw feed per bucket (mB) | Catalyst items per bucket | What the column needs | Cost per bucket |\n| --- | ---: | --- | --- | ---: |\n");
 		for (Fuel fuel : FUELS) {
 			Cost c = costOf(fuel);
 			if (c == null)
-				out.append("| " + fuel.name + " | no column recipe | — | — |\n");
+				out.append("| " + fuel.name + " | no column recipe | — | — | — |\n");
 			else
-				out.append("| " + fuel.name + " | " + f(c.rootMb * 1000, 0) + " " + c.root.replace('_', ' ') + " | " + items(c) + " | " + f(bucketCost(c), 1) + " |\n");
+				out.append("| " + fuel.name + " | " + f(c.rootMb * 1000, 0) + " " + c.root.replace('_', ' ') + " | " + items(c) + " | " + needs(c) + " | " + f(bucketCost(c), 1) + " |\n");
 		}
 		Cost synthesis = cost("methanol_synthesis");
-		out.append("| Methanol, synthesis | " + f(synthesis.rootMb * 1000, 0) + " " + synthesis.root.replace('_', ' ') + " | " + items(synthesis) + " | "
+		out.append("| Methanol, synthesis | " + f(synthesis.rootMb * 1000, 0) + " " + synthesis.root.replace('_', ' ') + " | " + items(synthesis) + " | " + needs(synthesis) + " | "
 			+ f(bucketCost(synthesis), 1) + " |\n");
 		Cost superheated = cost("ethanol_superheated");
-		out.append("| Ethanol, superheated | " + f(superheated.rootMb * 1000, 0) + " " + superheated.root.replace('_', ' ') + " | " + items(superheated) + " | "
+		out.append("| Ethanol, superheated | " + f(superheated.rootMb * 1000, 0) + " " + superheated.root.replace('_', ' ') + " | " + items(superheated) + " | " + needs(superheated) + " | "
 			+ f(bucketCost(superheated), 1) + " |\n");
 
 		String group = "";
@@ -619,6 +645,20 @@ class BalanceSweepTest {
 
 	private static void step(StringBuilder out, String label, Row from, Row to) {
 		out.append("| " + label + " | " + f(from.power, 0) + " | " + f(to.power, 0) + " | " + change(from.power, to.power) + " |\n");
+	}
+
+	/** A route that needs a condenser and a bed costs the machinery and the zinc on top of its heat, so it is never priced as its bare recipe. */
+	@Test
+	void aRouteThatNeedsACondenserAndABedPaysForThem() {
+		Cost synthesis = cost("methanol_synthesis");
+		assertTrue(synthesis.machinery > 0, "the condenser's load is priced");
+		assertTrue(synthesis.items.getOrDefault("zinc_ingot", 0.0) > 0, "the bed's zinc upkeep is priced");
+		assertTrue(synthesis.needs.contains("Catalyst Section") && synthesis.needs.contains("turning Compression Condenser"), "and both are named");
+		double bare = synthesis.rootMb * price(synthesis.root) + synthesis.heat;
+		assertTrue(bucketCost(synthesis) > bare, "the bucket costs more than feed and heat alone");
+		assertTrue(bucketCost(synthesis) > bucketCost(cost("ethanol")), "and a bucket of synthesised methanol is dearer than ethanol");
+		Cost crude = cost("methanol");
+		assertEquals(0, crude.machinery, 0, "the crude route needs neither");
 	}
 
 	/** The author's ordering of what things are worth (2026-12-04): the prices must keep it. */

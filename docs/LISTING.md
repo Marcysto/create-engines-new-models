@@ -295,9 +295,10 @@ that changes how an existing engine behaves says so in its changelog. More on
   **Catalyst Section** in its body. The Catalyst Section is a Column Section packed with copper-zinc catalyst (a Column Section,
   two copper sheets and two zinc ingots), and it stacks and glows like any section. In the wear mode it wears as feed passes through
   (three steps, 16,000 mB of feed to a step), a spent one stops the route ("no working Catalyst Section" on the goggles), and a
-  zinc ingot packed in by hand takes a step off. A bucket costs about 57 in the balance sweep, a little over ethanol's 53, before
-  the condenser's stress, the zinc and the upkeep. The old water-and-logs recipes stay as they were, the crude way, at about 72.
-  New refining-recipe field `bed` (default false). Not seen in game.
+  zinc ingot packed in by hand takes a step off. A bucket costs about 65 in the balance sweep, over ethanol's 53, with the heat,
+  the condenser's load and the zinc that keeps the section counted (the section's own crafting is not). The old water-and-logs recipes stay as they were, the crude way, at about 72.
+  The section's plate shows its wear (fresh copper, darkened, verdigris, then a spent grey), and a Ponder page, "Making Methanol the Long
+  Way", opens from the Catalyst Section and the Wood Liquor and Methanol buckets. New refining-recipe field `bed` (default false). Not seen in game.
 - Change (existing builds can be affected, approved by the author), **a turbo's wastegate reads the charge, and stacked turbos
   have a ceiling**: each turbocharger's wastegate now holds the boost the cylinders get from every turbo on them, as a real one
   reads the manifold, not its own wheel's boost, so turbos stacked in series hold the highest limit set on any of them, and

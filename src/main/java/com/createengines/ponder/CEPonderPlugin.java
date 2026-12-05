@@ -113,6 +113,12 @@ public class CEPonderPlugin implements PonderPlugin {
 			helper.forComponents(CreateEngines.asResource(fluid + "_bucket"))
 				.addStoryBoard("refinery", NitrousScenes::chain)
 				.addStoryBoard("airflow", NitrousScenes::vaporiser);
+		scenes.forComponents(com.createengines.registry.CERefineryBlocks.CATALYST_SECTION)
+			.addStoryBoard("refinery", MethanolScenes::synthesis)
+			.addStoryBoard("refinery", RefineryScenes::refinery);
+		for (String fluid : new String[] {"wood_liquor", "methanol"})
+			helper.forComponents(CreateEngines.asResource(fluid + "_bucket"))
+				.addStoryBoard("refinery", MethanolScenes::synthesis);
 		scenes.forComponents(CEBlocks.TRANSMISSION)
 			.addStoryBoard("transmission", DrivelineScenes::transmission);
 		scenes.forComponents(CEBlocks.ROTOR_HOUSING, CEItems.ROTOR, CEItems.APEX_SEALS)

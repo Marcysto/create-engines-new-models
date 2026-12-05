@@ -747,7 +747,7 @@ public final class AirFuelScenes {
 		scene.overlay()
 			.showText(90)
 			.colored(PonderPalette.RED)
-			.text("Superheated too, logs and water make Methanol: 10 mB to the log.")
+			.text("Superheated too, logs and water make Methanol: 10 mB to the log, the crude way. See Making Methanol the Long Way.")
 			.pointAt(util.vector()
 				.topOf(5, 2, 3))
 			.placeNearTarget();
