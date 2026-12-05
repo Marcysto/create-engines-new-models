@@ -3,6 +3,10 @@ package com.createengines.client.particle;
 import com.createengines.content.effects.ExhaustJet;
 import com.createengines.content.effects.GasParticleOptions;
 
+import com.createengines.content.effects.ParticleLayerOrder;
+import com.mojang.blaze3d.vertex.VertexConsumer;
+
+import net.minecraft.client.Camera;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.particle.Particle;
 import net.minecraft.client.particle.ParticleProvider;
@@ -11,6 +15,7 @@ import net.minecraft.client.particle.SpriteSet;
 import net.minecraft.client.particle.TextureSheetParticle;
 import net.minecraft.core.BlockPos;
 import net.minecraft.util.Mth;
+import net.minecraft.world.phys.Vec3;
 
 /**
  * A puff of gas. It leaves with the speed it is given and soon loses it, rises as fast as it is hot, swells to twice
@@ -33,6 +38,8 @@ public class GasParticle extends TextureSheetParticle {
 	/** Ticks over which a new puff fades in, so it does not pop into being. */
 	private static final float FADE_IN = 2;
 
+	/** Scale of the draw in progress that moves the puff back along the line of sight; 1 at any other time. */
+	private float push = 1;
 	private final float solid;
 	/** Where in its slow swirl this puff starts, so neighbours do not sway together. */
 	private final float swirl;
@@ -82,7 +89,35 @@ public class GasParticle extends TextureSheetParticle {
 	@Override
 	public float getQuadSize(float partialTick) {
 		float life = Mth.clamp((age + partialTick) / lifetime, 0, 1);
-		return quadSize * (STARTING_SIZE + (1 - STARTING_SIZE) * (float) Math.sqrt(life));
+		return quadSize * (STARTING_SIZE + (1 - STARTING_SIZE) * (float) Math.sqrt(life)) * push;
+	}
+
+	/**
+	 * Draws the puff farther along the line of sight, and bigger by as much, so it looks the same but its depth lies
+	 * behind it ({@link ParticleLayerOrder#GAS}): clouds are hidden by it, yet a flame at the pipe mouth is not cut out.
+	 */
+	@Override
+	public void render(VertexConsumer buffer, Camera camera, float partialTick) {
+		Vec3 eye = camera.getPosition();
+		double px = Mth.lerp(partialTick, xo, x), py = Mth.lerp(partialTick, yo, y), pz = Mth.lerp(partialTick, zo, z);
+		double dx = px - eye.x, dy = py - eye.y, dz = pz - eye.z;
+		double scale = ParticleLayerOrder.gasPushScale(Math.sqrt(dx * dx + dy * dy + dz * dz));
+		double sx = x, sy = y, sz = z, sxo = xo, syo = yo, szo = zo;
+		xo = x = eye.x + dx * scale;
+		yo = y = eye.y + dy * scale;
+		zo = z = eye.z + dz * scale;
+		push = (float) scale;
+		try {
+			super.render(buffer, camera, partialTick);
+		} finally {
+			x = sx;
+			y = sy;
+			z = sz;
+			xo = sxo;
+			yo = syo;
+			zo = szo;
+			push = 1;
+		}
 	}
 
 	@Override

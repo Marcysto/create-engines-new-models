@@ -263,6 +263,8 @@ that changes how an existing engine behaves says so in its changelog. More on
 
 ## Changelog for 2.8.0
 
+- Fix, **clouds painting over exhaust smoke**: the mod's smoke, steam and air puffs now hide the clouds behind them as vanilla
+  smoke does, in place of the clouds showing through in patches. A flame at the pipe mouth still shows over the puffs.
 - Change (existing builds can be affected, approved by the author), **a lit campfire, fire, lava or magma block counts as a heat
   source for an exhaust heat exchanger and a battery**, as Create already counts them for a boiler or basin: each warms at
   smouldering, the lowest level, where only a blaze burner did before. An engine whose exchanger sits against one now preheats, and a
