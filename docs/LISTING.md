@@ -98,7 +98,7 @@ and valves yourself, pipe in air and fuel, and the engine you built fires in ord
 
 ## ⛽ Feed it
 
-- **A fuel chain in Create basins:** seeds to plant oil to diesel, sugar crops to ethanol, and biodiesel with glycerin on
+- **A fuel chain in Create basins:** seeds to plant oil to diesel, sugar crops to ethanol, and biodiesel (from ethanol or methanol) with glycerin on
   the side. The loop closes: glycerin goes into engine oil and coolant, and used oil is burned, refined, or recycled
   into oil or charcoal
 - **Refining column:** a Refinery of Reboilers, Column Sections and Condensers that makes fuel more efficiently than a
@@ -263,6 +263,17 @@ that changes how an existing engine behaves says so in its changelog. More on
 
 ## Changelog for 2.8.0
 
+- New, **each fuel's fire has its own look**: where an engine's fire leaves the pipe (a lick of flame, a backfire) gasoline and naphtha burn
+  the usual orange, ethanol a pale blue root under yellow with few sparks, methanol a faint violet-blue that barely lights what is
+  around it, with almost no sparks or smoke, diesel, plant oil and biodiesel a deep orange going to red with a sooty tail, and kerosene a
+  bright yellow-white. Another mod's fuel burns like the built-in fuel it resembles. An engine whose fuel is not known looks as it did.
+- New, **biodiesel from methanol too**: 250 mB of plant oil, 20 mB of methanol and bone meal in a heated basin make the same 300 mB of
+  diesel and 50 mB of glycerin as the ethanol recipe (which takes 17 mB). Methanol is no longer only for burning.
+- Change (existing builds can be affected, approved by the author), **methanol burns cool**: 15 percent less of its burn heat leaves
+  through the exhaust, so a methanol engine runs a little cooler and a turbo on it spools a little more slowly (peak power on one turbo
+  about half a percent lower; unboosted, none), and in the wear mode a head gasket on methanol wears 15 percent faster, as methanol is
+  corrosive. Ethanol and every other fuel are as they were. It gives ethanol the hotter exhaust, the better fuel to drive a turbine or
+  recover heat from, and methanol the cooler block and the higher pre-ignition limit.
 - Fix, **refining column sections and catalyst sections broke into oil-coloured particles** (an oak-log brown): the tint that lights
   a column's sight windows was also applied to its break particles. Only the windows take it now, so a section breaks into its own
   plate. The lit windows are the same colour as before.
@@ -289,6 +300,8 @@ that changes how an existing engine behaves says so in its changelog. More on
   ethanol. A bucket now costs a little over what ethanol's does, and ethanol is still the one that burns less to the second.
   Engines, their ratings and methanol's figures do not change, and methanol already in tanks or buckets is as it was.
   Engines, their ratings and methanol's figures do not change, and methanol already in tanks or buckets is as it was.
+- New, **JEI and EMI show what a refining route needs besides fluids**: a route that compresses a gas or needs a catalyst bed shows the Compression
+  Condenser and the Catalyst Section as catalyst slots (not used up) and a "Needs" line. Seen in neither viewer running.
 - New, **methanol by synthesis, a longer and cheaper-in-logs way to make it**: six logs (and no water) in a superheated basin are
   dry-distilled into 500 mB of **Wood Liquor** (a new inert fluid with a bucket) and a charcoal. A refining column on a Seething base
   turns 1000 mB of liquor into 280 mB of methanol at half speed, but only with a turning Compression Condenser against it and a

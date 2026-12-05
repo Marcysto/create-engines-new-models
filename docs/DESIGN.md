@@ -2280,7 +2280,33 @@ route. The real route is gasification, synthesis over a copper-zinc catalyst und
   body, lit body, wedge and brace model (`catalyst_section/*_w1..3`); the blockstate picks them by `wear`. The outline and collision do not change.
 - **Ponder.** `MethanolScenes.synthesis` ("Making Methanol the Long Way") on the refinery schematic with a layer of beds: dry distillation, liquor to a Seething Reboiler, the bed and
   its wear and zinc, the condenser. Opens from the Catalyst Section and the wood liquor and methanol buckets.
-- **Not done:** a trailer shot, JEI and EMI showing the compression and bed needs.
+- **Recipe viewers.** JEI and EMI show a route's `compression` and `bed` needs: the Compression Condenser and the Catalyst Section as catalyst slots (never used up, with a tooltip),
+  and a "Needs: ..." line under the heat, speed and ratio lines (`RefiningDisplay.equipment`, `needs`; checked in `RefiningDisplayGameTests`). The pages are 10 pixels taller for such a route.
+- **Not done:** a trailer shot. The viewer pages are untried running.
+
+### Methanol and ethanol apart (2.8, 2026-12-04)
+
+Methanol was ethanol with more of everything that mattered: 3 to 4 percent more power, a higher pre-ignition limit and no soot, for the price of a
+bigger injector. Asked for by the author ("rather than just 'methanol is the better ethanol'"), who picked the pieces below from a longer list.
+
+- **A cooler exhaust (`FuelSpec.exhaustFactor`).** Methanol's is 0.85 (`METHANOL_EXHAUST`), every other fuel's 1. `CylinderModel.exhaustHeatLastTick` scales
+  by the fuel being burned, so the turbine, the manifold glow, the heat exchanger and the block's share of exhaust heat all see 15 percent less.
+  Measured on the 12-cylinder rig of `MethanolFuelTest` (peak power, factor 1 and 0.85 and 0.7): one turbo at limit 0.6 108.7k, 108.1k, 107.3k
+  (ethanol 104.3k); unboosted 59.0k at all three; the high-boost rows are dominated by pre-ignition (a cooler exhaust boosts less, so loses less)
+  and do not move with it in a line. Between 0.85 and 0.7 the cost grows without the edge over ethanol going, so 0.85 stays a hint.
+  Not a data map key, so a pack's fuel carries the usual heat out; it is `FuelSpec`'s own for the built-in fuels.
+- **A little gasket wear (`FuelSpec.corrosion`).** Methanol's is 0.15 (`METHANOL_CORROSION`): `WearKeeper` multiplies a head gasket's wear by
+  `Wear.gasketFuelFactor` (1.15 on methanol, 1 on anything else). Wear mode only, so no one who has not chosen wear sees it, and a gasket a service
+  kit replaces is the whole cost. `Wear.gasketWear` itself and `WEAR.md` are untouched.
+- **A look of its own for each fuel's fire (`content/effects/FlameKind`).** Worked out from the fuel (clean and cooling: an alcohol, the more
+  cooling the more methanol; sooty with no spark: diesel; a hard-to-light spark fuel: kerosene; the rest: gasoline), carried to the client as the
+  cylinder status's `Flame` key (only written when it is not the usual one) and used by `ExhaustFire.flames` and `backfire`: the colour ramp of
+  the tongues (the new `fuel_flame` particle, drawn like `exhaust_flame`), the glows, how far a tongue reaches, how many sparks and how
+  dirty the puff after a backfire is. Gasoline is the old numbers exactly, so an unknown fuel and every old status look as they did. The
+  turbo's own flames and the starter's sparks still use the usual look.
+- **Biodiesel from methanol.** `mixing/biodiesel_methanol.json`: 20 mB of methanol where the ethanol recipe takes 17, the same 300 mB of diesel
+  and 50 mB of glycerin. Methanol is a chemist's biodiesel input; it was only a fuel.
+- **Not done:** cold-start and injector differences (existing numbers: 3.0), a Ponder line and a trailer shot for the flames, a look in game.
 
 ### Offset cylinders (2026-12-01)
 

@@ -561,6 +561,11 @@ public final class CELang {
 		REGISTRATE.addRawLang("emi.category.create_engines.refining", "Refining Column");
 		raw("recipe.refining.speed", "Speed: %1$s%%");
 		raw("recipe.refining.ratio", "%1$s mB in, %2$s mB out");
+		raw("recipe.refining.needs", "Needs: %1$s");
+		raw("recipe.refining.needs.compression", "turning Compression Condenser");
+		raw("recipe.refining.needs.bed", "Catalyst Section");
+		raw("recipe.refining.compression.tooltip", "Set a Compression Condenser against the column and turn its shaft at 8 RPM or more; it is not used up");
+		raw("recipe.refining.bed.tooltip", "A Catalyst Section in the column's body. It is not used up, but wears with wear and tear on; a zinc ingot packed in takes a step off");
 		raw("recipe.refining.catalyst", "1 per %1$s mB of feed");
 		raw("recipe.refining.catalyst.tooltip", "Catalyst: one is used up for every %1$s mB of feed");
 		// Names for the tags this mod defines, which recipe viewers show where a recipe accepts "any of these"

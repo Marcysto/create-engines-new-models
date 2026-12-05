@@ -78,7 +78,13 @@ public class RefiningEmiRecipe implements EmiRecipe {
 
 	@Override
 	public int getDisplayHeight() {
-		return HEIGHT;
+		return RefiningDisplay.needs(route) == null ? HEIGHT : HEIGHT + 10;
+	}
+
+	/** The condenser and the Catalyst Section the route needs: shown, never used up. */
+	@Override
+	public List<EmiIngredient> getCatalysts() {
+		return RefiningDisplay.equipment(route).stream().map(s -> (EmiIngredient) EmiStack.of(s)).toList();
 	}
 
 	@Override
@@ -94,7 +100,16 @@ public class RefiningEmiRecipe implements EmiRecipe {
 			speed = speed.copy().append(" · ").append(RefiningDisplay.catalystLine(used));
 		}
 
-		List<Component> lines = List.of(RefiningDisplay.heat(route.heat()), speed, RefiningDisplay.ratio(route));
+		int x = 28;
+		for (var stack : RefiningDisplay.equipment(route)) {
+			widgets.addSlot(EmiStack.of(stack), x, 26).appendTooltip(RefiningDisplay.equipmentTooltip(route, stack)).catalyst(true).recipeContext(this);
+			x += 52;
+		}
+
+		List<Component> lines = new ArrayList<>(List.of(RefiningDisplay.heat(route.heat()), speed, RefiningDisplay.ratio(route)));
+		Component needs = RefiningDisplay.needs(route);
+		if (needs != null)
+			lines.add(needs);
 		for (int i = 0; i < lines.size(); i++)
 			widgets.addText(lines.get(i), WIDTH / 2, TEXT_TOP + i * 10, 0xFFFFFF, true)
 				.horizontalAlign(TextWidget.Alignment.CENTER);

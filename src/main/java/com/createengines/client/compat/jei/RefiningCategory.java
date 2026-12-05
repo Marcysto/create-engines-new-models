@@ -36,7 +36,7 @@ public class RefiningCategory implements IRecipeCategory<RecipeHolder<RefiningRe
 	public static final RecipeType<RecipeHolder<RefiningRecipe>> TYPE = RecipeType.createFromVanilla(CERecipes.REFINING.get());
 
 	private static final int WIDTH = 130;
-	private static final int HEIGHT = 82;
+	private static final int HEIGHT = 92;
 	/** Where the three rows of text start. */
 	private static final int TEXT_TOP = 52;
 	private static final int TEXT_COLOR = 0xFF808080;
@@ -97,6 +97,18 @@ public class RefiningCategory implements IRecipeCategory<RecipeHolder<RefiningRe
 				.setStandardSlotBackground()
 				.addIngredients(catalyst.ingredient())
 				.addRichTooltipCallback((view, tooltip) -> tooltip.add(RefiningDisplay.catalystTooltip(catalyst)));
+		equipment(builder, route);
+	}
+
+	private static void equipment(IRecipeLayoutBuilder builder, RefiningRecipe route) {
+		int x = 29;
+		for (var stack : RefiningDisplay.equipment(route)) {
+			builder.addSlot(RecipeIngredientRole.CATALYST, x, 29)
+				.setStandardSlotBackground()
+				.addItemStack(stack)
+				.addRichTooltipCallback((view, tooltip) -> tooltip.add(RefiningDisplay.equipmentTooltip(route, stack)));
+			x += 52;
+		}
 	}
 
 	@Override
@@ -111,7 +123,10 @@ public class RefiningCategory implements IRecipeCategory<RecipeHolder<RefiningRe
 		Component speed = RefiningDisplay.speed(route.speed());
 		if (route.catalyst() != null)
 			speed = speed.copy().append(" · ").append(RefiningDisplay.catalystLine(route.catalyst()));
-		List<Component> lines = List.of(RefiningDisplay.heat(route.heat()), speed, RefiningDisplay.ratio(route));
+		List<Component> lines = new java.util.ArrayList<>(List.of(RefiningDisplay.heat(route.heat()), speed, RefiningDisplay.ratio(route)));
+		Component needs = RefiningDisplay.needs(route);
+		if (needs != null)
+			lines.add(needs);
 		for (int i = 0; i < lines.size(); i++)
 			graphics.drawCenteredString(font, lines.get(i), WIDTH / 2, TEXT_TOP + i * 10, TEXT_COLOR);
 	}

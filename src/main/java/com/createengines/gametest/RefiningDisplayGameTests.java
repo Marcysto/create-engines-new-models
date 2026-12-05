@@ -71,6 +71,14 @@ public class RefiningDisplayGameTests {
 			if (!(RefiningDisplay.speed(route.speed()).getContents() instanceof TranslatableContents speed)
 				|| !List.of(RefiningDisplay.percent(route.speed())).equals(List.of(speed.getArgs())))
 				helper.fail(holder.id() + " has a speed line that does not carry " + RefiningDisplay.percent(route.speed()) + "%");
+			if (route.compression() || route.bed()) {
+				key(helper, RefiningDisplay.needs(route));
+				if (RefiningDisplay.equipment(route).size() != (route.compression() ? 1 : 0) + (route.bed() ? 1 : 0))
+					helper.fail(holder.id() + " does not show every block it needs");
+				for (var stack : RefiningDisplay.equipment(route))
+					key(helper, RefiningDisplay.equipmentTooltip(route, stack));
+			} else if (RefiningDisplay.needs(route) != null || !RefiningDisplay.equipment(route).isEmpty())
+				helper.fail(holder.id() + " shows needs it does not have");
 			if (route.catalyst() != null) {
 				key(helper, RefiningDisplay.catalystLine(route.catalyst()));
 				key(helper, RefiningDisplay.catalystTooltip(route.catalyst()));
