@@ -41,9 +41,9 @@ final class DifferentialLoads {
 	 * @param left  the torque the negative output face's side asks for (stress per RPM at that face)
 	 * @param right the positive face's
 	 */
-	record Loads(double left, double right) {
+	record Loads(double left, double right, String note) {
 
-		static final Loads NONE = new Loads(0, 0);
+		static final Loads NONE = new Loads(0, 0, "no network");
 	}
 
 	private DifferentialLoads() {
@@ -58,6 +58,9 @@ final class DifferentialLoads {
 		Map<BlockPos, Direction> entries = new HashMap<>();
 		double leftStress = 0;
 		double rightStress = 0;
+		int[] wheels = new int[2];
+		int[] air = new int[2];
+		int members = 0;
 		for (Map.Entry<KineticBlockEntity, Float> member : network.members.entrySet()) {
 			KineticBlockEntity be = member.getKey();
 			if (be == differential || be.isRemoved() || member.getValue() == null)
@@ -65,14 +68,19 @@ final class DifferentialLoads {
 			Direction face = entry(differential, be, entries);
 			if (face == null || face.getAxis() != outputs)
 				continue;
+			members++;
 			double stress = Math.abs(member.getValue()) * Math.abs(be.getTheoreticalSpeed());
 			if (!Double.isFinite(stress))
 				continue;
 			if (OffroadWheel.isMount(be)) {
 				// A wheel in the air spins freely and asks for nothing, so an open differential would send it all the speed and
 				// strand the wheel that grips. It is held like a fully braked one instead: it creeps and the grounded side drives.
-				if (OffroadWheel.airborne(be))
+				int side = face.getAxisDirection() == Direction.AxisDirection.POSITIVE ? 1 : 0;
+				wheels[side]++;
+				if (OffroadWheel.airborne(be)) {
+					air[side]++;
 					stress = Math.max(stress, DifferentialSplit.brakeStress(15, be.getTheoreticalSpeed()));
+				}
 				stress += DifferentialSplit.brakeStress(
 					be.getLevel().getSignal(be.getBlockPos().above(), Direction.UP), be.getTheoreticalSpeed());
 			}
@@ -83,7 +91,11 @@ final class DifferentialLoads {
 		}
 		double input = Math.abs(differential.getTheoreticalSpeed());
 		DifferentialBlockEntity.Shares shares = differential.shares();
-		return new Loads(torque(leftStress, input * shares.left()), torque(rightStress, input * shares.right()));
+		double left = torque(leftStress, input * shares.left());
+		double right = torque(rightStress, input * shares.right());
+		String note = String.format(java.util.Locale.ROOT, "load L %.2f R %.2f, wheel mounts L %d (air %d) R %d (air %d), %d members",
+			left, right, wheels[0], air[0], wheels[1], air[1], members);
+		return new Loads(left, right, note);
 	}
 
 	private static double torque(double stress, double speed) {
