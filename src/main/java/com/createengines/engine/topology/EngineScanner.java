@@ -541,9 +541,9 @@ public final class EngineScanner {
 		draft.sense = segment.sense();
 		draft.tdcAngle = segment.sense() * CrankGeometry.topDeadCentreAngle(axis, segment.throwAngle(), draft.bore);
 		draft.sparkPlug = state.getValue(RotorHousingBlock.HAS_SPARK_PLUG);
+		draft.injectorAssist = state.getValue(RotorHousingBlock.HAS_INJECTOR) && state.getValue(RotorHousingBlock.HAS_ASSIST);
 		draft.ignitionCoil = draft.sparkPlug && state.getValue(RotorHousingBlock.HAS_COIL);
-		if (state.getValue(RotorHousingBlock.FINE_INJECTOR))
-			draft.precision |= PrecisionParts.INJECTOR;
+		if (state.getValue(RotorHousingBlock.FINE_INJECTOR)) draft.precision |= PrecisionParts.INJECTOR;
 		draft.precision |= state.getValue(RotorHousingBlock.COMPRESSION).bits() | state.getValue(RotorHousingBlock.MAKE).bits();
 		if (!Tuning.rotaryEngines)
 			draft.faults |= CylinderFault.ROTARY_DISABLED.bit();

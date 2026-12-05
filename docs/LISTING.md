@@ -395,6 +395,18 @@ that changes how an existing engine behaves says so in its changelog. More on
 - Changed, **the Maker's Plate is easier to read**: its face is a paler brushed brass with near-black lettering, and the
   face and rim no longer show a line where the parts of a joined plate meet. A plate with a name now also shows who built
   it ("Built by" under the name), above its figures and class.
+- Changed, **tall goggle readouts shrink to fit the screen**: an engine with every line showing used to run off the top or bottom
+  edge; a readout taller than the room it has is now drawn smaller (never under half size) so all of it shows.
+- Fixed, **a Dual-Mass Flywheel's resonance follows the Speed Scale setting** in what you see: the engine holds it at the same
+  point of its own speed range whatever `power.rpmScale` is, so its shaft passes it that many times faster; goggles on a flywheel
+  and the twist of its secondary disc used the unscaled figure and now show it in shaft RPM. Nothing in a simulation moves.
+- New, **an Injector Assist fits a rotor housing's injector**, as it does a head's: the same bonus on each chamber's shot, the same
+  battery draw, goggles line and hints, and a can drawn on the housing's injector. Housings and engines without one run as before.
+- Changed, **a differential sees an Offroad wheel in the air as unloaded**: a wheel mount hanging with nothing under its wheel
+  asks nothing, but its shaft reported a grounded wheel's stress, so a spinning wheel in the air and one gripping the ground
+  looked alike and the sides stayed at 100%. The airborne side now counts as no load: unlocked it speeds up and the grounded side
+  creeps; the locking dial sets how much of the grounded side's speed is held. Only wheel mounts of Create Aeronautics' Offroad
+  are read, by name, so nothing changes without it.
 - New, **goggles say when the injector is what runs an engine lean**: where they used to suggest more metering, a cylinder
   or rotor housing whose MAF Sensor asked for more fuel than the injector passes (by 5% or more, as hard boost does) now
   names what would pass more: a Precision Injector, an Injector Assist, charge for an assist that has none, or, with all of

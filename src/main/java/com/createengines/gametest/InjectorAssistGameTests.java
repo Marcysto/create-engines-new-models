@@ -5,6 +5,7 @@ import java.util.List;
 import com.createengines.CreateEngines;
 import com.createengines.content.battery.BatteryBlockEntity;
 import com.createengines.content.head.CylinderHeadBlock;
+import com.createengines.content.rotor.RotorHousingBlock;
 import com.createengines.engine.BatteryIgnition;
 import com.createengines.engine.sim.InjectorAssist;
 import com.createengines.engine.topology.EngineLayout;
@@ -126,6 +127,63 @@ public class InjectorAssistGameTests {
 	public static void aSchematicOfAFittedHeadPricesTheAssist(GameTestHelper helper) {
 		BlockState state = head(true, false, true);
 		var needed = ((CylinderHeadBlock) state.getBlock()).getRequiredItems(state, null);
+		boolean found = false;
+		for (var required : needed.getRequiredItems())
+			found |= required.stack.is(CEItems.INJECTOR_ASSIST.get());
+		helper.assertTrue(found, "A fitted assist is a part a schematic must be given, as the injector is");
+		helper.succeed();
+	}
+
+	private static BlockState housing(boolean injector, boolean assist) {
+		return CEBlocks.ROTOR_HOUSING.getDefaultState()
+			.setValue(RotorHousingBlock.HAS_ROTOR, true)
+			.setValue(RotorHousingBlock.HAS_INJECTOR, injector)
+			.setValue(RotorHousingBlock.HAS_ASSIST, assist);
+	}
+
+	@GameTest(template = "empty", batch = BATCH)
+	public static void anAssistWillNotFitARotorHousingWithNoInjector(GameTestHelper helper) {
+		helper.setBlock(HEAD, housing(false, false));
+		Player player = survivalPlayer(helper);
+		ItemStack assist = new ItemStack(CEItems.INJECTOR_ASSIST.get(), 2);
+		player.setItemInHand(InteractionHand.MAIN_HAND, assist);
+		helper.useBlock(HEAD, player);
+		helper.assertTrue(!stateAt(helper, HEAD).getValue(RotorHousingBlock.HAS_ASSIST), "The assist sits on an injector, and there is none");
+		helper.assertTrue(assist.getCount() == 2, "so it stays in the hand: " + assist.getCount());
+		helper.succeed();
+	}
+
+	@GameTest(template = "empty", batch = BATCH)
+	public static void anAssistFitsARotorHousingAndComesOffBeforeTheInjector(GameTestHelper helper) {
+		helper.setBlock(HEAD, housing(true, false));
+		Player player = survivalPlayer(helper);
+		ItemStack assist = new ItemStack(CEItems.INJECTOR_ASSIST.get(), 2);
+		player.setItemInHand(InteractionHand.MAIN_HAND, assist);
+		helper.useBlock(HEAD, player);
+		helper.assertTrue(stateAt(helper, HEAD).getValue(RotorHousingBlock.HAS_ASSIST), "With an injector in, the assist goes on");
+		helper.assertTrue(assist.getCount() == 1, "using up one: " + assist.getCount());
+		player.setShiftKeyDown(true);
+		player.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
+		helper.useBlock(HEAD, player);
+		BlockState state = stateAt(helper, HEAD);
+		helper.assertTrue(!state.getValue(RotorHousingBlock.HAS_ASSIST) && state.getValue(RotorHousingBlock.HAS_INJECTOR),
+			"The assist is taken off first: " + state);
+		helper.assertTrue(player.getInventory().countItem(CEItems.INJECTOR_ASSIST.get()) == 1, "and handed back");
+		helper.succeed();
+	}
+
+	@GameTest(template = "empty", batch = BATCH)
+	public static void aBrokenRotorHousingDropsItsAssist(GameTestHelper helper) {
+		helper.setBlock(HEAD, housing(true, true));
+		helper.setBlock(HEAD, Blocks.AIR);
+		helper.assertItemEntityPresent(CEItems.INJECTOR_ASSIST.get(), HEAD, 3);
+		helper.succeed();
+	}
+
+	@GameTest(template = "empty", batch = BATCH)
+	public static void aSchematicOfAFittedRotorHousingPricesTheAssist(GameTestHelper helper) {
+		BlockState state = housing(true, true);
+		var needed = ((RotorHousingBlock) state.getBlock()).getRequiredItems(state, null);
 		boolean found = false;
 		for (var required : needed.getRequiredItems())
 			found |= required.stack.is(CEItems.INJECTOR_ASSIST.get());

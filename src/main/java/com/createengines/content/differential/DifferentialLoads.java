@@ -68,9 +68,13 @@ final class DifferentialLoads {
 			double stress = Math.abs(member.getValue()) * Math.abs(be.getTheoreticalSpeed());
 			if (!Double.isFinite(stress))
 				continue;
-			if (isWheelMount(be))
+			if (OffroadWheel.isMount(be)) {
+				// A wheel in the air turns freely: its shaft reports a wheel on the ground's stress, which it is not asking
+				if (OffroadWheel.airborne(be))
+					stress = 0;
 				stress += DifferentialSplit.brakeStress(
 					be.getLevel().getSignal(be.getBlockPos().above(), Direction.UP), be.getTheoreticalSpeed());
+			}
 			if (face.getAxisDirection() == Direction.AxisDirection.POSITIVE)
 				rightStress += stress;
 			else
@@ -79,16 +83,6 @@ final class DifferentialLoads {
 		double input = Math.abs(differential.getTheoreticalSpeed());
 		DifferentialBlockEntity.Shares shares = differential.shares();
 		return new Loads(torque(leftStress, input * shares.left()), torque(rightStress, input * shares.right()));
-	}
-
-	/** Offroad's wheel mount block entity, found by name: the mod is not a dependency. */
-	private static final String WHEEL_MOUNT = "dev.ryanhcode.offroad.content.blocks.wheel_mount.WheelMountBlockEntity";
-
-	private static boolean isWheelMount(KineticBlockEntity be) {
-		for (Class<?> type = be.getClass(); type != null && type != KineticBlockEntity.class; type = type.getSuperclass())
-			if (type.getName().equals(WHEEL_MOUNT))
-				return true;
-		return false;
 	}
 
 	private static double torque(double stress, double speed) {

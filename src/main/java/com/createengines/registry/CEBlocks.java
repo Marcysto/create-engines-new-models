@@ -101,6 +101,10 @@ public final class CEBlocks {
 				boolean injector = s.getValue(RotorHousingBlock.HAS_INJECTOR);
 				boolean plug = s.getValue(RotorHousingBlock.HAS_SPARK_PLUG);
 				boolean coil = plug && s.getValue(RotorHousingBlock.HAS_COIL);
+				if (injector && s.getValue(RotorHousingBlock.HAS_ASSIST))
+					return plug ? (coil ? AssetLookup.partialBaseModel(c, p, "injector_assist", "plug", "coil")
+						: AssetLookup.partialBaseModel(c, p, "injector_assist", "plug"))
+						: AssetLookup.partialBaseModel(c, p, "injector_assist");
 				if (coil)
 					return injector ? AssetLookup.partialBaseModel(c, p, "injector", "plug", "coil")
 						: AssetLookup.partialBaseModel(c, p, "plug", "coil");

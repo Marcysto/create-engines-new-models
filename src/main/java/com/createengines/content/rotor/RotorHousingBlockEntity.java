@@ -555,6 +555,15 @@ public class RotorHousingBlockEntity extends CrankshaftBlockEntity implements Ga
 			if (isPlayerSneaking)
 				GoggleLines.add(CELang.translate("goggles.head.metering.hint")
 					.style(ChatFormatting.DARK_GRAY), tooltip, 2);
+			if (state.getValue(RotorHousingBlock.HAS_ASSIST)) {
+				GoggleLines.add(CELang.translate("goggles.head.assist")
+					.style(ChatFormatting.AQUA), tooltip, 1);
+				if (isPlayerSneaking)
+					GoggleLines.add(CELang.translate("goggles.head.assist.hint")
+						.style(ChatFormatting.DARK_GRAY), tooltip, 2);
+			} else if (isPlayerSneaking)
+				GoggleLines.add(CELang.translate("goggles.head.no_assist")
+					.style(ChatFormatting.DARK_GRAY), tooltip, 1);
 		}
 		if (state.getValue(RotorHousingBlock.HAS_SPARK_PLUG)) {
 			if (state.getValue(RotorHousingBlock.HAS_COIL)) {

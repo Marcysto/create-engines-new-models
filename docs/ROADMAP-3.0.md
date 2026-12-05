@@ -3024,7 +3024,7 @@ per RPM. Consequences:
 **Dropped (author, 2026-12-04): a redstone traction controller.** The idea was a block reading the differential's two sides
 and giving one redstone output per side to hold back a side that slips. Looked into first, at the author's asking:
 
-- **Aeronautics cars have no slip for it to see.** In Offroad 1.3.2 (`WheelMountBlockEntity`) a wheel's push is its shaft's
+- **Aeronautics cars have no slip for it to see** (superseded 2026-12-04: an airborne mount is now read from Offroad's `liftedUp` flag in `OffroadWheel`, so a wheel off the ground counts as unloaded; ice is still invisible). In Offroad 1.3.2 (`WheelMountBlockEntity`) a wheel's push is its shaft's
   speed times the ground's friction, less a brake from a redstone signal above the mount. A wheel on ice or in the air pushes
   less, but its shaft turns at the same speed and its stress never changes, so to the differential two wheel mounts always
   look alike: the split stays even and the comparator reads 0. Offroad already has a per-wheel brake and its own steering

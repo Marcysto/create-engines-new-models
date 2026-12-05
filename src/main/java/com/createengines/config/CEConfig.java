@@ -176,6 +176,7 @@ public final class CEConfig {
 			.defineInRange("dualMassSecondaryInertia", 1.4, 0.0, 100.0));
 		DUAL_MASS_RESONANCE = value("crankshaft.dualMassResonance", builder.comment(
 				"Crank speed (RPM) at which a Dual-Mass Flywheel's spring pack resonates.",
+				"The engine itself resonates here whatever power.rpmScale is, so its shaft, which turns that many times faster, does so at the scale times this.",
 				"The secondary mass does nothing at or below it and counts in full from three times it.")
 			.defineInRange("dualMassResonance", 48.0, 1.0, 100000.0));
 		builder.pop();

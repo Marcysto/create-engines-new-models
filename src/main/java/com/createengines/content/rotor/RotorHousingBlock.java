@@ -57,6 +57,8 @@ public class RotorHousingBlock extends CrankshaftBlock implements AirflowPort, S
 	/** Set with {@link #HAS_INJECTOR} when the injector is a precision common-rail one. */
 	public static final BooleanProperty FINE_INJECTOR = BooleanProperty.create("fine_injector");
 	public static final BooleanProperty HAS_SPARK_PLUG = BooleanProperty.create("spark_plug");
+	/** The electric assist on the injector (see {@code CylinderHeadBlock.HAS_ASSIST}): it only fits a housing that has an injector. */
+	public static final BooleanProperty HAS_ASSIST = BooleanProperty.create("assist");
 	/** The high-energy coil of a head's plug (see {@code CylinderHeadBlock.HAS_COIL}): it only fits a housing that has a plug. */
 	public static final BooleanProperty HAS_COIL = BooleanProperty.create("coil");
 
@@ -73,6 +75,7 @@ public class RotorHousingBlock extends CrankshaftBlock implements AirflowPort, S
 			.withCompressions(COMPRESSION, CEItems.HIGH_COMPRESSION_ROTOR, CEItems.LOW_COMPRESSION_ROTOR)
 			.withMakes(MAKE, CEItems.LIGHTWEIGHT_ROTOR, CEItems.PRECISION_ROTOR),
 		new Slot(HAS_INJECTOR, CEItems.FUEL_INJECTOR, FINE_INJECTOR, CEItems.PRECISION_INJECTOR),
+		new Slot(HAS_ASSIST, CEItems.INJECTOR_ASSIST, HAS_INJECTOR),
 		new Slot(HAS_SPARK_PLUG, CEItems.SPARK_PLUG),
 		new Slot(HAS_COIL, CEItems.IGNITION_COIL, HAS_SPARK_PLUG, "needs_plug")};
 
@@ -82,6 +85,7 @@ public class RotorHousingBlock extends CrankshaftBlock implements AirflowPort, S
 			.setValue(HAS_INJECTOR, false)
 			.setValue(FINE_INJECTOR, false)
 			.setValue(HAS_SPARK_PLUG, false)
+			.setValue(HAS_ASSIST, false)
 			.setValue(HAS_COIL, false)
 			.setValue(COMPRESSION, PartCompression.STANDARD)
 			.setValue(MAKE, RotorMake.STANDARD)
@@ -91,7 +95,7 @@ public class RotorHousingBlock extends CrankshaftBlock implements AirflowPort, S
 	@Override
 	protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
 		super.createBlockStateDefinition(builder);
-		builder.add(HAS_ROTOR, HAS_INJECTOR, FINE_INJECTOR, HAS_SPARK_PLUG, HAS_COIL, COMPRESSION, MAKE, BlockStateProperties.LIT);
+		builder.add(HAS_ROTOR, HAS_INJECTOR, FINE_INJECTOR, HAS_SPARK_PLUG, HAS_ASSIST, HAS_COIL, COMPRESSION, MAKE, BlockStateProperties.LIT);
 	}
 
 	/** A housing is an eccentric journal with a rotor on it: it has an angle, like a throw. */
