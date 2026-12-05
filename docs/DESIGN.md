@@ -1128,7 +1128,7 @@ spec instead was rejected: config screens look for a `ModConfigSpec`. The table 
   `FuelSpec.coldSensitivity`: gasoline 0.8, diesel 1, pressed oil 1.5, ethanol 1.8 (a datapack fuel is 1). It never
   stops an engine and is gone by the cold line, 0.3. Heat made at idle is helped while the block is cold
   (`WARMUP_ASSIST`, fading to nothing at a cylinder's full-load share). A heat source against an exhaust heat exchanger
-  (`HeatExchangerBlockEntity.externalHeat`, read once a second from Create's `BasinBlockEntity.getHeatLevelOf`, so a lit campfire, fire, lava or magma counts as smouldering too, other exchangers
+  (`HeatExchangerBlockEntity.externalHeat`, read once a second from Create's `BasinBlockEntity.getHeatLevelOf` by `heatOf`, so a lit campfire, fire, lava or magma counts as smouldering too, even where another mod has a basin ignore them (Create: Low-Heated), and a heat level another mod adds (Low-Heated's Basic Burner) counts as smouldering, other exchangers
   ignored) puts `Thermal.setPreheat` heat into a stopped or running block: smouldering settles at 0.28, kindled at 0.42,
   seething at 0.56, never as warm as a running engine. No cooling system was added. A fuelled burner is what reaches
   kindled; a bare one is smouldering.

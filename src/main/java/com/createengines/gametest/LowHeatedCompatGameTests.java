@@ -4,8 +4,10 @@ import java.util.ArrayList;
 import java.util.List;
 
 import com.createengines.CreateEngines;
+import com.createengines.content.airflow.HeatExchangerBlockEntity;
 import com.createengines.content.refinery.ColumnPortBlockEntity;
 import com.createengines.engine.sim.Heat;
+import com.createengines.engine.sim.HeatRecovery;
 import com.createengines.engine.sim.RefiningColumn.Limit;
 import com.createengines.registry.CEBlocks;
 import com.createengines.registry.CEFluids;
@@ -15,8 +17,8 @@ import com.mojang.serialization.JsonOps;
 import com.simibubi.create.AllBlocks;
 import com.simibubi.create.AllItems;
 import com.simibubi.create.content.processing.basin.BasinBlockEntity;
-import com.simibubi.create.content.processing.burner.BlazeBurnerBlock;
 import com.simibubi.create.content.processing.burner.BlazeBurnerBlock.HeatLevel;
+import com.simibubi.create.content.processing.burner.BlazeBurnerBlock;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -28,6 +30,8 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.CampfireBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.Property;
 import net.minecraft.world.level.material.Fluid;
@@ -216,6 +220,25 @@ public class LowHeatedCompatGameTests {
 				wrong.add("a column over a kindled heat exchanger reads " + port(helper, reboiler).heat());
 			CompatChecks.settle(helper, "lowheated.exchanger", wrong.isEmpty() ? null : String.join("; ", wrong));
 		});
+	}
+
+	/**
+	 * This mod has a basin ignore campfires (its passive-heater setting is off by default): the heat exchanger and battery still read
+	 * a lit one as the least heat (2.8's campfire heat source read it as none here, caught by the release gate), and an unlit one as none.
+	 */
+	@GameTest(template = "empty", timeoutTicks = 300)
+	public static void compatCheckLowHeatedCampfire(GameTestHelper helper) {
+		if (absent(helper))
+			return;
+		List<String> wrong = new ArrayList<>();
+		BlockState lit = Blocks.CAMPFIRE.defaultBlockState().setValue(CampfireBlock.LIT, true);
+		BlockState unlit = Blocks.CAMPFIRE.defaultBlockState().setValue(CampfireBlock.LIT, false);
+		if (HeatExchangerBlockEntity.heatOf(lit) != HeatRecovery.SMOULDER)
+			wrong.add("a lit campfire gives " + HeatExchangerBlockEntity.heatOf(lit) + " (Create reads it as "
+				+ BasinBlockEntity.getHeatLevelOf(lit) + ")");
+		if (HeatExchangerBlockEntity.heatOf(unlit) != HeatRecovery.NONE)
+			wrong.add("an unlit campfire gives " + HeatExchangerBlockEntity.heatOf(unlit));
+		CompatChecks.settle(helper, "lowheated.campfire", wrong.isEmpty() ? null : String.join("; ", wrong));
 	}
 
 	/** A one-wide column standing on {@code base}, and where its Reboiler is. */

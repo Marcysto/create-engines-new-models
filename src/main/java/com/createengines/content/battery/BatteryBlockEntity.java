@@ -423,12 +423,7 @@ public class BatteryBlockEntity extends SmartBlockEntity implements IHaveGoggleI
 			BlockPos beside = worldPosition.relative(side);
 			if (!level.isLoaded(beside))
 				continue;
-			best = Math.max(best, switch (com.simibubi.create.content.processing.basin.BasinBlockEntity.getHeatLevelOf(level.getBlockState(beside))) {
-				case SEETHING -> HeatRecovery.SEETHE;
-				case KINDLED, FADING -> HeatRecovery.KINDLE;
-				case SMOULDERING -> HeatRecovery.SMOULDER;
-				default -> HeatRecovery.NONE;
-			});
+			best = Math.max(best, com.createengines.content.airflow.HeatExchangerBlockEntity.heatOf(level.getBlockState(beside)));
 		}
 		return best;
 	}

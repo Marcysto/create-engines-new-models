@@ -290,7 +290,8 @@ that changes how an existing engine behaves says so in its changelog. More on
 - Change (existing builds can be affected, approved by the author), **a lit campfire, fire, lava or magma block counts as a heat
   source for an exhaust heat exchanger and a battery**, as Create already counts them for a boiler or basin: each warms at
   smouldering, the lowest level, where only a blaze burner did before. An engine whose exchanger sits against one now preheats, and a
-  cold battery beside one gives some capacity back. An unlit campfire still gives none.
+  cold battery beside one gives some capacity back. An unlit campfire still gives none. With Create: Low-Heated, which has a basin ignore
+  them, they still warm the exchanger and battery, and its lit Basic Burner warms them too.
 - Fix, **a crash when a sound starts during another sound's tick** (a ConcurrentModificationException in `SoundEngine.tickNonPaused`,
   reported on 2.7.1 with Sable and Aeronautics): a ticking sound played while the sound engine walks its list of them is now held for
   the engine's next tick instead of joining the list mid-walk, whichever mod starts it.

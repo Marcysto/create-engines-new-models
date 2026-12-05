@@ -148,6 +148,7 @@ No known gap.
 | ✅ | A column goes cold when its Basic Burner burns out, and picks up when it is lit again |  |
 | ✅ | A column over a kindled or seething Blaze Burner reads heated or superheated |  |
 | ✅ | A basin and a column read the heat exchanger and Radiator as they do without it |  |
+| ✅ | A lit campfire warms the heat exchanger and a battery as it does without it, though a basin here ignores it |  |
 | ✅ | All of this mod's recipes load beside it |  |
 | ✅ | All of its recipes load beside this mod |  |
 | ✅ | None of its recipes makes an item or fluid of this mod's |  |
