@@ -130,9 +130,14 @@ public class CreateEnginesClient {
 				.toArray(net.minecraft.world.level.block.Block[]::new));
 	}
 
-	/** The lit sight windows of a refining column glow the colour of the fluid in them. */
+	/**
+	 * The lit sight windows of a refining column glow the colour of the fluid in them. The windows are tint index 1: break
+	 * particles ask for index 0, and tinted that way the plate crumbled in the colour of the oil (an oak-log brown).
+	 */
 	private static void registerColumnColours(RegisterColorHandlersEvent.Block event) {
 		event.register((state, level, pos, tintIndex) -> {
+			if (tintIndex != 1)
+				return 0xFFFFFF;
 			int colour = com.createengines.engine.sim.WindowTint
 				.byOrdinal(state.getValue(com.createengines.content.refinery.ColumnSectionBlock.TINT))
 				.colour();
