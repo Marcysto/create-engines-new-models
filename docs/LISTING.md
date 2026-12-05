@@ -439,7 +439,7 @@ that changes how an existing engine behaves says so in its changelog. More on
   wheels slows the left side and sends the speed to the right, as a steering differential does. Crafted from a brass casing,
   a large cogwheel, two cogwheels, two brass sheets and a shaft.
 - New, in progress, **the Summing Differential**: two engines onto one load without making them one engine. Put the end of
-  a crankshaft against each of its two side faces; its single shaft is the output. The output turns at the mean of the two
+  a crankshaft, or of any other shaft, against each of its two side faces (a plain shaft gives its speed and what its network can spare, but takes no load back; a shaft end shows in the socket); its single shaft is the output. The output turns at the mean of the two
   engines' speeds and each engine carries half the output's torque, so each keeps its own simulation, throttle and governor
   (a diesel and a spark engine, or a big one and a small helper, can share a load). It offers twice what the weaker engine
   can carry, so a weak engine caps it; one engine stopped gives half the other's speed. Its side faces carry no shaft, so

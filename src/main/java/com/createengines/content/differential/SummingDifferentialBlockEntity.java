@@ -12,6 +12,7 @@ import com.createengines.registry.CELang;
 import com.simibubi.create.content.kinetics.base.DirectionalAxisKineticBlock;
 import com.simibubi.create.content.kinetics.base.GeneratingKineticBlockEntity;
 import com.simibubi.create.content.kinetics.base.IRotate;
+import com.simibubi.create.content.kinetics.base.KineticBlockEntity;
 
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
@@ -23,7 +24,8 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 
 /**
- * The source of a summing differential's output: it turns at the mean of the two crankshafts at its sides
+ * The source of a summing differential's output: it turns at the mean of the two inputs at its sides (crankshafts, or any
+ * other shaft or kinetic block, which gives its speed and what its network can spare but takes no load back)
  * ({@link DifferentialSum}) and offers what the weaker engine can carry. What its network asks is shared back to the two
  * engines as a load on each, half the output's torque, so each engine carries it as it would an alternator.
  * <p>
@@ -68,6 +70,39 @@ public class SummingDifferentialBlockEntity extends GeneratingKineticBlockEntity
 	}
 
 	/**
+	 * Any other rotating block at an input face, on this axis, with its end to the block: a shaft, a gearbox, a wheel's
+	 * output. Not a crankshaft (that one is read as an engine) and not another summing differential.
+	 */
+	private KineticBlockEntity plainAt(Direction face) {
+		if (level == null || crankAt(face) != null)
+			return null;
+		if (LoadedBlocks.blockEntity(level, worldPosition.relative(face)) instanceof KineticBlockEntity kinetic
+			&& !(kinetic instanceof SummingDifferentialBlockEntity)
+			&& kinetic.getBlockState()
+				.getBlock() instanceof IRotate rotate
+			&& rotate.hasShaftTowards(level, kinetic.getBlockPos(), kinetic.getBlockState(), face.getOpposite()))
+			return kinetic;
+		return null;
+	}
+
+	/** A plain input's speed, absolute, or 0 with none. */
+	private static float plainSpeed(KineticBlockEntity kinetic) {
+		return kinetic == null ? 0 : Math.abs(kinetic.getTheoreticalSpeed());
+	}
+
+	/**
+	 * What a plain input's network can spare, stress per RPM of its speed: its capacity less what it already carries. It
+	 * cannot be handed a load back (it is not an engine), so this is a cap on the output, not a draw.
+	 */
+	private static float plainCapacity(KineticBlockEntity kinetic) {
+		if (kinetic == null || !kinetic.hasNetwork() || kinetic.getTheoreticalSpeed() == 0)
+			return 0;
+		var network = kinetic.getOrCreateNetwork();
+		float spare = Math.max(0, network.calculateCapacity() - network.calculateStress());
+		return spare / Math.abs(kinetic.getTheoreticalSpeed());
+	}
+
+	/**
 	 * The crank that carries an engine's rating and load: its primary. The crank at the differential's side is often another
 	 * block of the same crankshaft, and only the primary publishes capacity, so reading the side crank gave 0 SU.
 	 */
@@ -82,9 +117,18 @@ public class SummingDifferentialBlockEntity extends GeneratingKineticBlockEntity
 
 	/** The speed of the crank at one input face as shown (signed), 0 with none: what the side gear there turns at. */
 	public float sideSpeed(Direction.AxisDirection sign) {
-		CrankshaftBlockEntity crank = crankAt(Direction.get(sign, inputs()));
+		Direction face = Direction.get(sign, inputs());
+		CrankshaftBlockEntity crank = crankAt(face);
 		// The theoretical speed, as the crank draws itself: getSpeed() reads 0 whenever its network is flagged overstressed
-		return crank == null ? 0 : crank.getTheoreticalSpeed();
+		if (crank != null)
+			return crank.getTheoreticalSpeed();
+		KineticBlockEntity plain = plainAt(face);
+		return plain == null ? 0 : plain.getTheoreticalSpeed();
+	}
+
+	/** Whether a plain shaft (not a crankshaft) ends at an input face: the renderer pushes a shaft end into the socket for it. */
+	public boolean hasPlainInput(Direction.AxisDirection sign) {
+		return plainAt(Direction.get(sign, inputs())) != null;
 	}
 
 	@Override
@@ -99,15 +143,20 @@ public class SummingDifferentialBlockEntity extends GeneratingKineticBlockEntity
 	/** Reads the two engines, moves the output and hands each its share of the load. */
 	private void look() {
 		Direction.Axis axis = inputs();
-		CrankshaftBlockEntity sideA = crankAt(Direction.get(Direction.AxisDirection.NEGATIVE, axis));
-		CrankshaftBlockEntity sideB = crankAt(Direction.get(Direction.AxisDirection.POSITIVE, axis));
-		CrankshaftBlockEntity a = primaryOf(sideA);
-		CrankshaftBlockEntity b = primaryOf(sideB);
-		float speedA = a == null ? 0 : Math.abs(a.getTheoreticalSpeed());
-		float speedB = b == null ? 0 : Math.abs(b.getTheoreticalSpeed());
+		Direction faceA = Direction.get(Direction.AxisDirection.NEGATIVE, axis);
+		Direction faceB = Direction.get(Direction.AxisDirection.POSITIVE, axis);
+		CrankshaftBlockEntity a = primaryOf(crankAt(faceA));
+		CrankshaftBlockEntity b = primaryOf(crankAt(faceB));
+		KineticBlockEntity plainA = a == null ? plainAt(faceA) : null;
+		KineticBlockEntity plainB = b == null ? plainAt(faceB) : null;
+		float speedA = a != null ? Math.abs(a.getTheoreticalSpeed()) : plainSpeed(plainA);
+		float speedB = b != null ? Math.abs(b.getTheoreticalSpeed()) : plainSpeed(plainB);
+		boolean hasA = a != null || plainA != null;
+		boolean hasB = b != null || plainB != null;
+		float capA = a != null ? a.publishedCapacity() : plainCapacity(plainA);
+		float capB = b != null ? b.publishedCapacity() : plainCapacity(plainB);
 		float wantedSpeed = (float) DifferentialSum.outputRpm(speedA, speedB);
-		float wantedCapacity = a == null || b == null ? 0
-			: (float) DifferentialSum.outputCapacity(a.publishedCapacity(), b.publishedCapacity());
+		float wantedCapacity = !hasA || !hasB ? 0 : (float) DifferentialSum.outputCapacity(capA, capB);
 		boolean moved = Math.abs(wantedSpeed - speed) > DEADBAND * Math.max(speed, 1) || wantedSpeed == 0 && speed != 0;
 		if (moved && !FlickerBudget.busy(this)) {
 			speed = wantedSpeed;

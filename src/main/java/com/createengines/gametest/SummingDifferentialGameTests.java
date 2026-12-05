@@ -8,6 +8,7 @@ import com.createengines.registry.CEBlocks;
 import com.createengines.registry.CEDrivelineBlocks;
 import com.simibubi.create.AllBlocks;
 import com.simibubi.create.content.kinetics.base.DirectionalAxisKineticBlock;
+import com.simibubi.create.content.kinetics.base.DirectionalKineticBlock;
 import com.simibubi.create.content.kinetics.base.KineticBlockEntity;
 
 import net.minecraft.core.BlockPos;
@@ -156,6 +157,25 @@ public class SummingDifferentialGameTests {
 			helper.assertTrue(Math.abs(shaft.getSpeed()) > 0, "The output turns: " + shaft.getSpeed() + " [crank theo "
 				+ crank.getTheoreticalSpeed() + " cap " + crank.publishedCapacity() + "; diff gen " + d.getGeneratedSpeed() + " theo "
 				+ d.getTheoreticalSpeed() + " speed " + d.getSpeed() + "]");
+			helper.succeed();
+		});
+	}
+
+	/** A plain shaft driven by a motor is an input too, not only a crankshaft: the output turns at the mean of its speed and the crank's. */
+	@GameTest(template = "empty", timeoutTicks = 300)
+	public static void aPlainShaftIsAnInputToo(GameTestHelper helper) {
+		build(helper, 40, 80, 10, 10);
+		helper.setBlock(A, AllBlocks.SHAFT.getDefaultState()
+			.setValue(BlockStateProperties.AXIS, Axis.X));
+		helper.setBlock(A.west(), AllBlocks.CREATIVE_MOTOR.getDefaultState()
+			.setValue(DirectionalKineticBlock.FACING, Direction.EAST));
+		helper.runAtTickTime(150, () -> {
+			KineticBlockEntity out = helper.getBlockEntity(OUT);
+			KineticBlockEntity shaft = helper.getBlockEntity(A);
+			float expected = (Math.abs(shaft.getTheoreticalSpeed()) + 80) / 2;
+			helper.assertTrue(shaft.getTheoreticalSpeed() != 0, "The motor turns the shaft");
+			helper.assertTrue(Math.abs(Math.abs(out.getSpeed()) - expected) < 0.01f,
+				"The mean of the shaft and the crank: " + out.getSpeed() + " vs " + expected);
 			helper.succeed();
 		});
 	}
