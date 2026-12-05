@@ -69,8 +69,8 @@ public final class CEFluids {
 	private static final int USED_OIL_COLOUR = 0xFF7F7A74;
 	private static final int COOLANT_COLOUR = 0xFF6CE02E;
 	private static final int NITROUS_COLOUR = 0xFFDDF2FA;
-	private static final int NITRE_COLOUR = 0xFFE4E6A8;
-	private static final int WOOD_LIQUOR_COLOUR = 0xFF8A5A2B;
+	private static final int NITRE_COLOUR = 0xFF9CC8F0;
+	private static final int WOOD_LIQUOR_COLOUR = 0xFFA6402B;
 
 	public static final FluidEntry<BaseFlowingFluid.Flowing> PLANT_OIL =
 		REGISTRATE.fluid("plant_oil", PLANT_OIL_STILL, PLANT_OIL_FLOW, tinted(PLANT_OIL_COLOUR))
