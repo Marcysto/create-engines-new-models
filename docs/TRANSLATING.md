@@ -265,11 +265,10 @@ above). None has been read by a native speaker yet, so a line you fix in `human.
 |---|---|---|---|---|
 | Russian (`ru_ru`) | 1497 | 1338 | 155 | 4 new lines not yet audited |
 | Simplified Chinese (`zh_cn`) | 1497 | 1273 | 224 | none |
-| Turkish (`tr_tr`) | 1489 of 1497 | 1257 | 164 | 8 lines still English (the daily allowance ran out), 68 not yet audited |
+| Turkish (`tr_tr`) | 1497 | 1257 | 164 | 76 not yet audited (the last 8, on 2026-12-05: six by a local `translategemma:12b`, two Ponder lines with percentages written by Claude after the model kept failing the `%%` check) |
 
-The counts come from `python tools/translate.py --audit report`; run it for today's figures. To finish the Turkish lines, run
-`python tools/translate.py --retry` once the allowance returns (see "The translator" for the Gemini settings), then audit the
-new lines. `--check --strict`, the release gate, is not clean until they are done.
+The counts come from `python tools/translate.py --audit report`; run it for today's figures. Every shipped line is now
+translated and `--check --strict` is clean; the lines not yet audited are the next audit's work.
 
 What the audits taught the harness is in `translations/glossary.json` (for example Turkish "sneak" is always `çömel`, "drag" is
 `sürtünme`, "valve" is `supap`; Russian "Wood Liquor" is `щелок`; Chinese "Redstone Link" is `红石链接器`). The faults found most

@@ -2293,6 +2293,10 @@
       "h": "a3112480f1dc",
       "t": "Yağ durumu: %1$s%%"
     },
+    "create_engines.goggles.oil_condition.hint": {
+      "h": "a338b70a6b58",
+      "t": "Kullanılmış yağ, motora biraz sürtünme yapıyor. Yağ değişimini motor çalışırken yapmak için bir yağ haznesinin 'Yağ Değişimi' ayarını kullanın."
+    },
     "create_engines.goggles.oil_filtered": {
       "h": "69a6aa37337b",
       "t": "Yağ filtresi takılı"
@@ -2777,6 +2781,10 @@
       "h": "acc13a59bfb4",
       "t": "Takviye: +%1$s bar"
     },
+    "create_engines.goggles.supercharger.bypass": {
+      "h": "6c2596aafc4b",
+      "t": "Baypas supabı, takviyenin %1$s%%'sini atıyor."
+    },
     "create_engines.goggles.supercharger.dumping": {
       "h": "c2384a83b20d",
       "t": "Redstone takviyeyi tahliye ediyor (bypass %1$s%%)"
@@ -2796,6 +2804,10 @@
     "create_engines.goggles.supercharger.no_engine": {
       "h": "0dbf36dfc27f",
       "t": "Bir motorun emişinde değil: hiçbir şey takviye edilmiyor"
+    },
+    "create_engines.goggles.supercharger.overdrive": {
+      "h": "0767e55e6033",
+      "t": "Değişken tahrik, rotorları %1$s%% oranında aşırı hızlandırıyor."
     },
     "create_engines.goggles.supercharger.speed": {
       "h": "204a5a271571",
@@ -3689,6 +3701,10 @@
       "h": "7b7cacc5b0a8",
       "t": "Boruları olan bir silindir sırası bakılacak çok sayıda gevşek parçadır."
     },
+    "create_engines.ponder.engine_casing.text_2": {
+      "h": "e9c0a783daed",
+      "t": "Motor Kaplaması, bir motora bir kapak inşa etmek için kullanılan bir plakedir. Motorun çalışma şeklini hiçbir şekilde değiştirmez. Kaplamalar yan yana bağlanarak tek bir plakayı oluşturur, bu nedenle istediğiniz gibi kaplayın."
+    },
     "create_engines.ponder.engine_casing.text_3": {
       "h": "04613e5f64e9",
       "t": "O parçayı bulunduğu yerde kaplamak için bir krank şaftı, kam şaftı, silindir veya boru üzerinde ya da Create'in şaft ve dişlilerinden birinde kullanın. Ayarlı Anahtar onu tekrar çıkarır."
@@ -4149,6 +4165,10 @@
       "h": "60a55dd935bc",
       "t": "Damgaladıktan sonra motoru değiştirin ve rakamlar solar: Damga tekrar damgalanana kadar güncelliğini yitirmiştir. Aşınma asla sayılmaz."
     },
+    "create_engines.ponder.maker_plate.text_8": {
+      "h": "8c0474496053",
+      "t": "Yan yana yerleştirilen plakalar, Çerçeveli Tasarılar gibi, tam bir dikdörtgen oluşturduğunda 8x8'e kadar bağlanarak daha büyük bir plaka oluşturur. İsim ve sayılar bunun üzerinde yer alır ve herhangi bir kısımda kullanılan boya, tamamını etkiler."
+    },
     "create_engines.ponder.methanol_synthesis.header": {
       "h": "b97583aaea33",
       "t": "Uzun Yoldan Metanol Yapımı"
@@ -4416,6 +4436,10 @@
     "create_engines.ponder.refinery_lean.text_1": {
       "h": "7daaa2b8bf9e",
       "t": "Bir kolonun düz durması gerekmez. İlk katmandan sonra her katman alttakinin bir blok yanına oturabilir."
+    },
+    "create_engines.ponder.refinery_lean.text_2": {
+      "h": "fdb23acf5787",
+      "t": "Köşe köşe birleşen bölümler, Create'in olukları gibi kendiliğinden birleşir. Yerleştirilecek bir bağlantı bloğu yoktur."
     },
     "create_engines.ponder.refinery_lean.text_3": {
       "h": "a2dfe5c4c6a7",
@@ -4709,9 +4733,17 @@
       "h": "a3396a840d46",
       "t": "Hava Girişi ile silindirler arasındaki giriş hattının bir parçasının yerini alır ve hava, herhangi bir manifold parçası gibi içinden geçer. Supabı yalnızca arkasındaki silindirler hisseder."
     },
+    "create_engines.ponder.throttle.text_3": {
+      "h": "1654b76fa367",
+      "t": "Değer paneliyle ayarlanan Rölanti Stopu, sinyal yokken supabın ne kadar açık durduğunu belirler: %%5 ile %%100 arasında, %%5'lik adımlarla; başlangıçta %%20'dir. Güçlü rölantide çalışması gereken bir motor için yükseltin, zar zor dönmesi gereken bir motor için düşürün."
+    },
     "create_engines.ponder.throttle.text_4": {
       "h": "77d5069bb3db",
       "t": "Redstone onu açar, sinyal yokken rölanti stopundan tam güçte tamamen açığa kadar eşit şekilde. Bir kol, karşılaştırıcı veya pedal bir gaz pedalı gibi çalışır."
+    },
+    "create_engines.ponder.throttle.text_5": {
+      "h": "ea752554fa09",
+      "t": "Açıklık, sinyal gücüyle doğrusal olarak artar. %%20 rölanti stopuyla güç 0'da %%20, güç 8'de yaklaşık %%63, güç 15'te %%100 olur. Supaba bakan Mühendis Gözlüğü o anki açıklığını gösterir."
     },
     "create_engines.ponder.throttle.text_6": {
       "h": "9660b8926116",
