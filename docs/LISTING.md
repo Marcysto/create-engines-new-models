@@ -431,8 +431,9 @@ that changes how an existing engine behaves says so in its changelog. More on
 - New, in progress, **the Differential**: a gearbox with no straight output. Drive goes in at its single shaft and out of
   the two faces either side, both turning the same way, each at its own share of the input. Open, both sides get the same
   torque, so a side that loses its load spins up to twice the input and the loaded one creeps; a dial from 0 to 100% blends
-  that towards locked, and any redstone signal locks it. A comparator reads how far the sides would differ unlocked, so one
-  wired back into the lock holds steady. Outputs geared back round to each other keep it locked. Driven through a side, it
+  that towards locked, and any redstone signal locks it. A comparator reads how far the sides would differ unlocked (0 for
+  none, 15 for a gap of a whole input speed), so one wired back into the lock, through a repeater or subtractor to set the
+  threshold, makes an automatic locking differential that holds steady. The Ponder page now walks through all of this. Outputs geared back round to each other keep it locked. Driven through a side, it
   passes nothing. With Create Aeronautics' Offroad wheels on its outputs, a wheel mount whose brake has a redstone signal
   above it counts as extra load on its side (a full signal adds about what a mechanical press asks), so braking the left
   wheels slows the left side and sends the speed to the right, as a steering differential does. Crafted from a brass casing,
@@ -442,7 +443,7 @@ that changes how an existing engine behaves says so in its changelog. More on
   engines' speeds and each engine carries half the output's torque, so each keeps its own simulation, throttle and governor
   (a diesel and a spark engine, or a big one and a small helper, can share a load). It offers twice what the weaker engine
   can carry, so a weak engine caps it; one engine stopped gives half the other's speed. Its side faces carry no shaft, so
-  the engines stay in networks of their own. Crafted from a Differential, a precision mechanism, a brass casing and two shafts.
+  the engines stay in networks of their own. It has no redstone of its own; the page says so. Crafted from a Differential, a precision mechanism, a brass casing and two shafts.
 - Change (looks only, approved by the author 2026-12-04), **an exhaust run hotter than its pipes take glows faintly along
   its flanges and wrapping**: when the exhaust heat on a run passes 4 heat units a second for each head it serves (a naturally
   aspirated cylinder at speed makes about 3, so mostly boosted, nitrous or hot-fuel engines), its Exhaust Manifolds glow

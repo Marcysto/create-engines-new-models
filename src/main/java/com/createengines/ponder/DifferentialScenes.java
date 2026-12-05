@@ -85,38 +85,75 @@ public final class DifferentialScenes {
 		scene.world()
 			.setKineticSpeed(east, 32);
 		scene.overlay()
-			.showText(110)
+			.showText(130)
 			.attachKeyFrame()
 			.colored(PonderPalette.RED)
-			.text("Any redstone signal locks it, so both sides turn at the input speed whatever their loads.")
+			.text("Redstone locks it. A signal of any strength on any free face, from a lever, torch or repeater, makes both sides turn at the input speed whatever their loads. Take it away and it opens again.")
 			.pointAt(util.vector()
 				.topOf(3, 2, 2))
 			.placeNearTarget();
-		scene.idle(120);
+		scene.idle(140);
 
 		scene.overlay()
 			.showText(120)
+			.attachKeyFrame()
 			.colored(PonderPalette.BLUE)
-			.text("The value panel sets a lock from 0 to 100 percent, blending the open differential towards a locked one. A comparator beside it reads how far the sides would differ unlocked, so one wired back into the lock holds the two sides steady.")
+			.text("Redstone is an all-or-nothing lock. For a partway grip, the value panel sets a lock from 0 to 100 percent, blending open towards locked. This is a limited-slip differential: the sides still differ, but by less.")
 			.pointAt(util.vector()
 				.blockSurface(boxPos, Direction.NORTH))
+			.placeNearTarget();
+		scene.idle(140);
+
+		scene.overlay()
+			.showText(120)
+			.attachKeyFrame()
+			.colored(PonderPalette.GREEN)
+			.text("A comparator beside it reads how far the sides would differ if it were open: 0 when they turn together, 1 for the slightest slip, 15 for a gap of a whole input speed. Locking does not change the reading.")
+			.pointAt(util.vector()
+				.blockSurface(boxPos, Direction.SOUTH))
+			.placeNearTarget();
+		scene.idle(150);
+
+		scene.overlay()
+			.showText(100)
+			.attachKeyFrame()
+			.colored(PonderPalette.GREEN)
+			.text("Wire that comparator back into the differential and it locks itself the moment a side slips, and holds while the slip would last: an automatic locking differential.")
+			.pointAt(util.vector()
+				.topOf(boxPos))
+			.placeNearTarget();
+		scene.idle(150);
+
+		scene.overlay()
+			.showText(100)
+			.text("To lock only for a big slip, run the wire through a subtractor, which takes a set amount off the reading, or a repeater. Small slips then pass without the lock.")
+			.pointAt(util.vector()
+				.topOf(boxPos))
+			.placeNearTarget();
+		scene.idle(110);
+
+		scene.overlay()
+			.showText(90)
+			.text("To read one side on its own, put a Speedometer on that output shaft and a comparator on the gauge. Either reading can feed a clock, a display or a Link.")
+			.pointAt(util.vector()
+				.topOf(5, 1, 2))
 			.placeNearTarget();
 		scene.idle(130);
 
 		scene.overlay()
-			.showText(90)
+			.showText(100)
 			.text("Driven through a side it passes nothing, and outputs geared back round to each other keep it locked.")
 			.pointAt(util.vector()
 				.topOf(5, 1, 2))
 			.placeNearTarget();
-		scene.idle(100);
+		scene.idle(110);
 		scene.overlay()
-			.showText(110)
-			.text("With Create Aeronautics' Offroad wheels on the outputs, a brake with a redstone signal above it counts as extra load on its side, which steers a vehicle.")
+			.showText(120)
+			.text("With Create Aeronautics' Offroad wheels on the outputs, a brake with a redstone signal above it loads its side, more for a stronger signal. Brake the left wheels and that side slows while the right speeds up: steering.")
 			.pointAt(util.vector()
 				.topOf(5, 1, 2))
 			.placeNearTarget();
-		scene.idle(120);
+		scene.idle(130);
 		scene.markAsFinished();
 	}
 
@@ -190,6 +227,16 @@ public final class DifferentialScenes {
 				.topOf(5, 1, 2))
 			.placeNearTarget();
 		scene.idle(120);
+
+		scene.overlay()
+			.showText(110)
+			.attachKeyFrame()
+			.colored(PonderPalette.BLUE)
+			.text("The Summing Differential has no redstone of its own: it gives no signal and takes none. Redstone works on the engines it joins instead. A Variable Governor on each takes redstone as a hand throttle.")
+			.pointAt(util.vector()
+				.topOf(1, 1, 2))
+			.placeNearTarget();
+		scene.idle(140);
 
 		scene.overlay()
 			.showText(90)
