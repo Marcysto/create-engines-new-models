@@ -43,7 +43,7 @@ import net.minecraft.world.ticks.TickPriority;
 public class DifferentialBlockEntity extends SplitShaftBlockEntity {
 
 	/** Ticks between looks at the loads. */
-	private static final int LOOK_INTERVAL = 10;
+	private static final int LOOK_INTERVAL = 4;
 
 	/** The shares of the negative ({@code left}) and positive ({@code right}) output faces. */
 	public record Shares(double left, double right) {
@@ -59,7 +59,6 @@ public class DifferentialBlockEntity extends SplitShaftBlockEntity {
 	private int signal;
 	private int lookTicks;
 	/** What the last look read from the network, in words, for goggles while sneaking. */
-	private String reading = "";
 
 	public DifferentialBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state) {
 		super(type, pos, state);
@@ -145,10 +144,6 @@ public class DifferentialBlockEntity extends SplitShaftBlockEntity {
 		}
 		Direction.Axis axis = outputs();
 		DifferentialLoads.Loads loads = DifferentialLoads.read(this, axis);
-		if (!loads.note().equals(reading)) {
-			reading = loads.note();
-			sendData();
-		}
 		free = DifferentialSplit.split(loads.left(), loads.right(), bias());
 		publishSignal(DifferentialSplit.signal(free.slip()));
 		Split wanted = signalLocked ? Split.EVEN : DifferentialSplit.capped(free,
@@ -214,7 +209,6 @@ public class DifferentialBlockEntity extends SplitShaftBlockEntity {
 		// Saved, so a reloaded locked differential does not unlock for the moment before it reads its signal again
 		tag.putBoolean("SignalLocked", signalLocked);
 		tag.putBoolean("Tied", tied);
-		tag.putString("Reading", reading);
 	}
 
 	@Override
@@ -226,7 +220,6 @@ public class DifferentialBlockEntity extends SplitShaftBlockEntity {
 		signal = Math.max(0, Math.min(15, tag.getInt("Signal")));
 		signalLocked = tag.getBoolean("SignalLocked");
 		tied = tag.getBoolean("Tied");
-		reading = tag.getString("Reading");
 	}
 
 	@Override
@@ -247,10 +240,6 @@ public class DifferentialBlockEntity extends SplitShaftBlockEntity {
 		if (isPlayerSneaking) {
 			GoggleLines.add(CELang.translate("goggles.differential.hint")
 				.style(ChatFormatting.DARK_GRAY), tooltip, 2);
-			if (!reading.isEmpty())
-				GoggleLines.add(CELang.builder()
-					.text(reading)
-					.style(ChatFormatting.DARK_GRAY), tooltip, 2);
 		}
 		super.addToGoggleTooltip(tooltip, isPlayerSneaking);
 		return true;

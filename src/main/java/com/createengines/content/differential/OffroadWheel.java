@@ -27,7 +27,7 @@ final class OffroadWheel {
 	}
 
 	/** How long a wheel that has just touched down still counts as in the air, ticks: a bouncing car would otherwise flip its sides' speeds back and forth, and every flip is a visible jolt in the shafts. */
-	static final long HOLD_TICKS = 30;
+	static final long HOLD_TICKS = 10;
 	private static final java.util.Map<KineticBlockEntity, Long> LAST_AIR = new java.util.WeakHashMap<>();
 
 	/** {@link #hanging} held for {@link #HOLD_TICKS} after the wheel last hung, so a bounce is not read as landing and leaving again. */
