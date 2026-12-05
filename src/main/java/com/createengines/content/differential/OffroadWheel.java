@@ -26,8 +26,23 @@ final class OffroadWheel {
 		return mountClass(be) != null;
 	}
 
-	/** Whether {@code be} is an Offroad wheel mount with nothing under its wheel. False for anything else, or if the flag cannot be read. */
+	/** How long a wheel that has just touched down still counts as in the air, ticks: a bouncing car would otherwise flip its sides' speeds back and forth, and every flip is a visible jolt in the shafts. */
+	static final long HOLD_TICKS = 30;
+	private static final java.util.Map<KineticBlockEntity, Long> LAST_AIR = new java.util.WeakHashMap<>();
+
+	/** {@link #hanging} held for {@link #HOLD_TICKS} after the wheel last hung, so a bounce is not read as landing and leaving again. */
 	static boolean airborne(KineticBlockEntity be) {
+		if (be.getLevel() == null)
+			return false;
+		long now = be.getLevel().getGameTime();
+		if (hanging(be))
+			LAST_AIR.put(be, now);
+		Long last = LAST_AIR.get(be);
+		return last != null && now - last <= HOLD_TICKS;
+	}
+
+	/** Whether {@code be} is an Offroad wheel mount with nothing under its wheel right now. False for anything else, or if the flag cannot be read. */
+	private static boolean hanging(KineticBlockEntity be) {
 		Class<?> mount = mountClass(be);
 		if (mount == null)
 			return false;
