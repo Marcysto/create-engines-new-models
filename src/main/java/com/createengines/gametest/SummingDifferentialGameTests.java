@@ -135,6 +135,31 @@ public class SummingDifferentialGameTests {
 		});
 	}
 
+	/** A real running engine, not a held crank: its crank's end against the differential turns the output. */
+	@GameTest(template = "empty", timeoutTicks = 900)
+	public static void aRealEngineTurnsTheOutput(GameTestHelper helper) {
+		TestEngine.build(helper.getLevel(), helper.absolutePos(BlockPos.ZERO), true);
+		BlockPos diff = new BlockPos(4, 2, 2);
+		BlockPos out = diff.north();
+		helper.setBlock(new BlockPos(5, 2, 2), Blocks.AIR.defaultBlockState());
+		helper.setBlock(diff, CEDrivelineBlocks.SUMMING_DIFFERENTIAL.getDefaultState()
+			.setValue(DirectionalAxisKineticBlock.FACING, Direction.NORTH)
+			.setValue(DirectionalAxisKineticBlock.AXIS_ALONG_FIRST_COORDINATE, true));
+		helper.setBlock(out, AllBlocks.SHAFT.getDefaultState()
+			.setValue(BlockStateProperties.AXIS, Axis.Z));
+		helper.runAtTickTime(300, () -> helper.setBlock(TestEngine.STARTER_POWER, Blocks.AIR.defaultBlockState()));
+		helper.runAtTickTime(700, () -> {
+			CrankshaftBlockEntity crank = helper.getBlockEntity(TestEngine.PRIMARY);
+			KineticBlockEntity shaft = helper.getBlockEntity(out);
+			SummingDifferentialBlockEntity d = helper.getBlockEntity(diff);
+			helper.assertTrue(Math.abs(crank.getSpeed()) >= 20, "The engine runs: " + crank.getSpeed());
+			helper.assertTrue(Math.abs(shaft.getSpeed()) > 0, "The output turns: " + shaft.getSpeed() + " [crank theo "
+				+ crank.getTheoreticalSpeed() + " cap " + crank.publishedCapacity() + "; diff gen " + d.getGeneratedSpeed() + " theo "
+				+ d.getTheoreticalSpeed() + " speed " + d.getSpeed() + "]");
+			helper.succeed();
+		});
+	}
+
 	private static void build(GameTestHelper helper, float speedA, float speedB, float capacityA, float capacityB) {
 		helper.setBlock(DIFF, CEDrivelineBlocks.SUMMING_DIFFERENTIAL.getDefaultState()
 			.setValue(DirectionalAxisKineticBlock.FACING, Direction.NORTH)
