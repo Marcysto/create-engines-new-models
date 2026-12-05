@@ -263,6 +263,10 @@ that changes how an existing engine behaves says so in its changelog. More on
 
 ## Changelog for 2.8.0
 
+- Change (existing builds can be affected, approved by the author), **Auto no longer climbs on a timer alone**: an Auto Transmission used to step up a
+  gear every second and a half while the next gear still looked light enough, whether or not the engine had finished answering the
+  last shift. It now also waits until the engine's speed has stopped changing (within 2 percent between two looks, every half
+  second) before it climbs. Which gear it settles in, its three shift profiles and every downshift are as they were: a downshift never waits.
 - New, **each fuel's fire has its own look**: where an engine's fire leaves the pipe (a lick of flame, a backfire) gasoline and naphtha burn
   the usual orange, ethanol a pale blue root under yellow with few sparks, methanol a faint violet-blue that barely lights what is
   around it, with almost no sparks or smoke, diesel, plant oil and biodiesel a deep orange going to red with a sooty tail, and kerosene a

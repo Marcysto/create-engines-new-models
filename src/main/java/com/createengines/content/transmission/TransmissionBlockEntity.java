@@ -67,6 +67,8 @@ public class TransmissionBlockEntity extends SplitShaftBlockEntity {
 	private boolean wasAuto;
 	private long lastShift;
 	private int autoTicks;
+	/** The engine's speed at the last look, to tell whether it has settled. Not saved: the first look after a load counts as settled. */
+	private double lastLookSpeed = Double.NaN;
 	/** Bit for each gear that has carried drive, for the achievement for using them all. */
 	private int gearsUsed;
 	/**
@@ -276,7 +278,9 @@ public class TransmissionBlockEntity extends SplitShaftBlockEntity {
 		if (speed < 1 || capacity <= 0)
 			return;
 		double utilization = engine.networkStress() / (speed * capacity);
-		int next = AutoGearbox.next(profile(), autoGear, utilization, (int) Math.min(Integer.MAX_VALUE, level.getGameTime() - lastShift));
+		boolean settled = Double.isNaN(lastLookSpeed) || AutoGearbox.isSettled(lastLookSpeed, speed);
+		lastLookSpeed = speed;
+		int next = AutoGearbox.next(profile(), autoGear, utilization, (int) Math.min(Integer.MAX_VALUE, level.getGameTime() - lastShift), settled);
 		if (next != autoGear) {
 			autoGear = next;
 			updateGear();
