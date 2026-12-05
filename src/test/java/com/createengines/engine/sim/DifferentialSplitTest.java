@@ -175,4 +175,12 @@ class DifferentialSplitTest {
 		DifferentialSplit.Split open = DifferentialSplit.split(4 + DifferentialSplit.BRAKE_TORQUE, 4, 0);
 		org.junit.jupiter.api.Assertions.assertTrue(open.left() < 1 && open.right() > 1, "braked left slows, right speeds: " + open);
 	}
+
+	@Test
+	void aWheelInTheAirCreepsAndTheOneThatGripsTakesTheSpeed() {
+		double mount = 16;
+		var split = DifferentialSplit.split(mount * DifferentialSplit.AIRBORNE_FACTOR, mount, 0.25);
+		org.junit.jupiter.api.Assertions.assertTrue(split.left() < 0.5, "the hanging side creeps: " + split);
+		org.junit.jupiter.api.Assertions.assertTrue(split.right() > 1.5, "the gripping side drives: " + split);
+	}
 }

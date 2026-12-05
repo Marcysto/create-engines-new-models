@@ -74,12 +74,12 @@ final class DifferentialLoads {
 				continue;
 			if (OffroadWheel.isMount(be)) {
 				// A wheel in the air spins freely and asks for nothing, so an open differential would send it all the speed and
-				// strand the wheel that grips. It is held like a fully braked one instead: it creeps and the grounded side drives.
+				// strand the wheel that grips. It is held down hard instead: it creeps and the grounded side drives.
 				int side = face.getAxisDirection() == Direction.AxisDirection.POSITIVE ? 1 : 0;
 				wheels[side]++;
 				if (OffroadWheel.airborne(be)) {
 					air[side]++;
-					stress = Math.max(stress, DifferentialSplit.brakeStress(15, be.getTheoreticalSpeed()));
+					stress *= DifferentialSplit.AIRBORNE_FACTOR;
 				}
 				stress += DifferentialSplit.brakeStress(
 					be.getLevel().getSignal(be.getBlockPos().above(), Direction.UP), be.getTheoreticalSpeed());

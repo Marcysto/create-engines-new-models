@@ -121,6 +121,13 @@ public final class DifferentialSplit {
 	 */
 	public static final double BRAKE_TORQUE = 8;
 
+	/**
+	 * What a wheel hanging in the air counts as, times the torque its mount asks. A wheel mount's own torque (about twice
+	 * {@link #BRAKE_TORQUE}) is the same in the air as on the ground, so a brake's few extra units could not tell the two apart;
+	 * a wheel that pushes against nothing is held down hard instead, so it creeps and the side that grips takes the speed.
+	 */
+	public static final double AIRBORNE_FACTOR = 16;
+
 	/** The stress a brake at {@code signal} (0 to 15) adds on a mount turning at {@code rpm}. */
 	public static double brakeStress(int signal, double rpm) {
 		double speed = Double.isFinite(rpm) ? Math.abs(rpm) : 0;
