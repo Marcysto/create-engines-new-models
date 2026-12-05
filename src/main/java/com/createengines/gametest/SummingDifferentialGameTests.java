@@ -99,6 +99,42 @@ public class SummingDifferentialGameTests {
 		});
 	}
 
+	/** The differential joins loads, not gearing: the two engines it sums are not one coupled engine. */
+	@GameTest(template = "empty", timeoutTicks = 300)
+	public static void theTwoEnginesAreNotReportedAsGearedTogether(GameTestHelper helper) {
+		build(helper, 40, 80, 10, 10);
+		helper.runAtTickTime(150, () -> {
+			var layoutA = com.createengines.engine.topology.EngineScanner.scan(helper.getLevel(), helper.absolutePos(A));
+			helper.assertTrue(layoutA != null && layoutA.lines() == 1,
+				"A alone: " + (layoutA == null ? "none" : layoutA.lines() + " lines"));
+			var layoutB = com.createengines.engine.topology.EngineScanner.scan(helper.getLevel(), helper.absolutePos(B));
+			helper.assertTrue(layoutB != null && layoutB.lines() == 1,
+				"B alone: " + (layoutB == null ? "none" : layoutB.lines() + " lines"));
+			helper.succeed();
+		});
+	}
+
+	/** The crank at a side is usually not its engine's primary; the rating still has to reach the output. */
+	@GameTest(template = "empty", timeoutTicks = 300)
+	public static void aSideCrankThatIsNotThePrimaryStillCarriesItsEnginesRating(GameTestHelper helper) {
+		build(helper, 60, 60, 10, 10);
+		BlockPos far = A.west();
+		helper.setBlock(far, crank());
+		CrankshaftBlockEntity primary = helper.getBlockEntity(far);
+		CrankshaftBlockEntity side = helper.getBlockEntity(A);
+		// The old side crank gives up its figures; the one beyond it is the engine's primary
+		side.holdForTests(0, 0);
+		side.setPrimary(helper.absolutePos(far), 1);
+		primary.holdForTests(60, 10);
+		helper.runAtTickTime(150, () -> {
+			SummingDifferentialBlockEntity diff = helper.getBlockEntity(DIFF);
+			helper.assertTrue(diff.calculateAddedStressCapacity() == 20,
+				"Twice the weaker's capacity, read from the primary: " + diff.calculateAddedStressCapacity());
+			helper.assertTrue(primary.outsideLoad() > 0, "The primary carries the load: " + primary.outsideLoad());
+			helper.succeed();
+		});
+	}
+
 	private static void build(GameTestHelper helper, float speedA, float speedB, float capacityA, float capacityB) {
 		helper.setBlock(DIFF, CEDrivelineBlocks.SUMMING_DIFFERENTIAL.getDefaultState()
 			.setValue(DirectionalAxisKineticBlock.FACING, Direction.NORTH)

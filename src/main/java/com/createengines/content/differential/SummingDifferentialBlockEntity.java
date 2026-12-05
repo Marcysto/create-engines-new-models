@@ -67,6 +67,19 @@ public class SummingDifferentialBlockEntity extends GeneratingKineticBlockEntity
 		return null;
 	}
 
+	/**
+	 * The crank that carries an engine's rating and load: its primary. The crank at the differential's side is often another
+	 * block of the same crankshaft, and only the primary publishes capacity, so reading the side crank gave 0 SU.
+	 */
+	private CrankshaftBlockEntity primaryOf(CrankshaftBlockEntity crank) {
+		if (crank == null)
+			return null;
+		BlockPos at = crank.primaryPos();
+		if (at != null && !at.equals(crank.getBlockPos()) && LoadedBlocks.blockEntity(level, at) instanceof CrankshaftBlockEntity primary)
+			return primary;
+		return crank;
+	}
+
 	/** The speed of the crank at one input face as shown (signed), 0 with none: what the side gear there turns at. */
 	public float sideSpeed(Direction.AxisDirection sign) {
 		CrankshaftBlockEntity crank = crankAt(Direction.get(sign, inputs()));
@@ -85,8 +98,10 @@ public class SummingDifferentialBlockEntity extends GeneratingKineticBlockEntity
 	/** Reads the two engines, moves the output and hands each its share of the load. */
 	private void look() {
 		Direction.Axis axis = inputs();
-		CrankshaftBlockEntity a = crankAt(Direction.get(Direction.AxisDirection.NEGATIVE, axis));
-		CrankshaftBlockEntity b = crankAt(Direction.get(Direction.AxisDirection.POSITIVE, axis));
+		CrankshaftBlockEntity sideA = crankAt(Direction.get(Direction.AxisDirection.NEGATIVE, axis));
+		CrankshaftBlockEntity sideB = crankAt(Direction.get(Direction.AxisDirection.POSITIVE, axis));
+		CrankshaftBlockEntity a = primaryOf(sideA);
+		CrankshaftBlockEntity b = primaryOf(sideB);
 		float speedA = a == null ? 0 : Math.abs(a.getTheoreticalSpeed());
 		float speedB = b == null ? 0 : Math.abs(b.getTheoreticalSpeed());
 		float wantedSpeed = (float) DifferentialSum.outputRpm(speedA, speedB);
@@ -127,7 +142,7 @@ public class SummingDifferentialBlockEntity extends GeneratingKineticBlockEntity
 			return;
 		Direction.Axis axis = inputs();
 		for (Direction.AxisDirection sign : Direction.AxisDirection.values()) {
-			CrankshaftBlockEntity crank = crankAt(Direction.get(sign, axis));
+			CrankshaftBlockEntity crank = primaryOf(crankAt(Direction.get(sign, axis)));
 			if (crank != null)
 				crank.publishOutsideLoad(0);
 		}
