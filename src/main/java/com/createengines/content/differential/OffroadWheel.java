@@ -6,14 +6,17 @@ import com.simibubi.create.content.kinetics.base.KineticBlockEntity;
 
 /**
  * Offroad's wheel mounts, read by name because the mod is not a dependency. A mount hanging with its wheel off the ground
- * (Offroad's own {@code liftedUp}: no ground within reach of the suspension) turns freely and asks nothing, yet its shaft
+ * (its suspension at full reach, which is where the server holds it while nothing is under the wheel; Offroad's {@code liftedUp}
+ * flag looks the same but is only ever updated on the client) turns freely and asks nothing, yet its shaft
  * still reports the stress of a wheel on the ground, so a differential reading stress would see a spinning wheel in the air
- * and a wheel gripping the ground as equals and give both the same speed. Only the mount's own flag can tell them apart.
+ * and a wheel gripping the ground as equals and give both the same speed. Only the mount's own suspension can tell them apart.
  */
 final class OffroadWheel {
 
 	private static final String MOUNT = "dev.ryanhcode.offroad.content.blocks.wheel_mount.WheelMountBlockEntity";
-	private static final String AIRBORNE = "liftedUp";
+	/** Offroad's suspension reach; the server sets a mount's {@code extension} to exactly this each physics step it finds no ground. */
+	private static final double HANGING = 0.65;
+	private static final String EXTENSION = "extension";
 
 	private OffroadWheel() {
 	}
@@ -29,9 +32,9 @@ final class OffroadWheel {
 		if (mount == null)
 			return false;
 		try {
-			Field flag = mount.getDeclaredField(AIRBORNE);
-			flag.setAccessible(true);
-			return flag.getBoolean(be);
+			Field extension = mount.getDeclaredField(EXTENSION);
+			extension.setAccessible(true);
+			return extension.getDouble(be) >= HANGING;
 		} catch (ReflectiveOperationException | RuntimeException unreadable) {
 			return false;
 		}

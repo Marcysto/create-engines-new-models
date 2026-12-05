@@ -493,7 +493,7 @@ public class CrankshaftBlockEntity extends GeneratingKineticBlockEntity implemen
 			GoggleLines.add(CELang.translate("goggles.coupled", engine.lines())
 				.style(ChatFormatting.GRAY), tooltip, 1);
 		if (engine.state() != EngineState.INCOMPLETE) {
-			addHealth(tooltip, engine);
+			addHealth(tooltip, engine, isPlayerSneaking);
 			int oil = Math.round(engine.lubrication() * 100);
 			GoggleLines.add(CELang.translate("goggles.lubrication", oil)
 				.style(oil < 30 ? ChatFormatting.RED : oil < 70 ? ChatFormatting.GOLD : ChatFormatting.GREEN), tooltip, 1);
@@ -614,7 +614,7 @@ public class CrankshaftBlockEntity extends GeneratingKineticBlockEntity implemen
 	}
 
 	/** One line saying how the engine is running, and under it, when something is wrong, the one thing to look at. */
-	private static void addHealth(List<Component> tooltip, EngineSummary engine) {
+	private static void addHealth(List<Component> tooltip, EngineSummary engine, boolean isPlayerSneaking) {
 		ChatFormatting colour = switch (engine.health()) {
 			case HEALTHY -> ChatFormatting.GREEN;
 			case ROUGH -> ChatFormatting.GOLD;
@@ -624,7 +624,8 @@ public class CrankshaftBlockEntity extends GeneratingKineticBlockEntity implemen
 				.langKey())
 			.string())
 			.style(colour), tooltip, 1);
-		if (engine.cause() != Diagnosis.Cause.NONE)
+		// A failing engine says what to look at at once; a rough one waits for the sneak, so a healthy-ish engine's readout stays short
+		if (engine.cause() != Diagnosis.Cause.NONE && (engine.health() == Diagnosis.Health.FAILING || isPlayerSneaking))
 			GoggleLines.add(CELang.translate(engine.cause()
 					.langKey())
 				.style(ChatFormatting.GRAY), tooltip, 2);

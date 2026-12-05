@@ -264,9 +264,9 @@ public final class CELang {
 		raw("goggles.firing", "Firing cylinders: %1$s of %2$s");
 		raw("goggles.firing_intervals", "Firing intervals: %1$s");
 		raw("goggles.inertia", "Rotating inertia: %1$s");
-		raw("goggles.flywheel", "Flywheel mass: ripple %1$s%%, %2$s%% without it");
-		raw("goggles.flywheel.keeps", "Flywheel mass: ripple %1$s%%, %2$s%% without it, keeping %3$s%% of the rating");
-		raw("goggles.dual_mass", "Dual-mass flywheel isolating %1$s%% of its secondary mass, ripple seen %2$s%%");
+		raw("goggles.flywheel", "Flywheel: ripple %1$s%% (%2$s%% without)");
+		raw("goggles.flywheel.keeps", "Flywheel: ripple %1$s%% (%2$s%% without), keeps %3$s%% of rating");
+		raw("goggles.dual_mass", "Dual-mass: %1$s%% isolating, ripple %2$s%%");
 		raw("value.spring_pack", "Spring Pack");
 		raw("value.spring_pack.standard", "Standard");
 		raw("value.spring_pack.soft", "Soft %1$s");
@@ -415,12 +415,12 @@ public final class CELang {
 		raw("goggles.head.metering.hint", "Too much fuel runs rich and wastes it, too little runs lean. Breathing falls as the engine speeds up");
 		raw("goggles.head.spark_plug", "Spark plug fitted");
 		raw("goggles.head.no_spark_plug", "Right-click with a Spark Plug to light fuel by spark instead of compression");
-		raw("goggles.head.assist", "Injector assist fitted: each shot spends battery charge to atomise finer, burning faster and passing half again as much fuel at the injector's limit");
-		raw("goggles.head.assist.hint", "It draws only from batteries that are not a reserve. With none to spare the injector works exactly as it would without it");
+		raw("goggles.head.assist", "Injector assist fitted");
+		raw("goggles.head.assist.hint", "Each shot spends battery charge to atomise finer, burning faster and passing half again as much fuel at the injector's limit. It draws only from batteries that are not a reserve; with none to spare the injector works as it would without it");
 		raw("goggles.head.no_assist", "Right-click with an Injector Assist to spend battery charge on finer fuel atomising");
 		raw("part.needs_injector", "Fit an injector first: the assist sits on it");
-		raw("goggles.head.coil", "Ignition coil fitted: each spark that has fuel to light spends more battery charge on a hotter spark, which burns the charge faster, lights a leaner mixture and burns through soot");
-		raw("goggles.head.coil.hint", "It draws only from batteries that are not a reserve. With none to spare the plug sparks exactly as it would without it");
+		raw("goggles.head.coil", "Ignition coil fitted");
+		raw("goggles.head.coil.hint", "Each spark that has fuel to light spends more battery charge on a hotter spark, which burns the charge faster, lights a leaner mixture and burns through soot. It draws only from batteries that are not a reserve; with none to spare the plug sparks as it would without it");
 		raw("goggles.head.no_coil", "Right-click with an Ignition Coil to spend battery charge on a hotter spark");
 		raw("part.needs_plug", "Fit a spark plug first: the coil sits on it");
 		raw("part.needs_piston", "Fit a piston first: the ring goes on it");
@@ -430,14 +430,14 @@ public final class CELang {
 		raw("goggles.piston.high", "High-compression piston: drags at low speed, stronger at high speed, less room for boost on a spark fuel");
 		raw("goggles.piston.low", "Low-compression piston: less power without boost, far more room for boost on gasoline");
 		raw("goggles.piston.rings", "Piston rings: %1$s of %2$s");
-		raw("goggles.rotor.high", "High-compression rotor: more power without boost, less room for boost");
-		raw("goggles.rotor.low", "Low-compression rotor: less power without boost, more room for boost on gasoline");
+		raw("goggles.rotor.high", "High-compression rotor");
+		raw("goggles.rotor.low", "Low-compression rotor");
 		raw("tooltip.part.high_compression_piston", "Hard to crank, strong at high speed. Boosted gasoline lights early sooner");
 		raw("tooltip.part.low_compression_piston", "Less power without boost. Gasoline takes far more boost");
 		raw("tooltip.part.high_compression_rotor", "More power without boost. Boosted gasoline lights early sooner. Feeds a turbo or heat exchanger more");
 		raw("tooltip.part.low_compression_rotor", "Less power without boost. Gasoline takes far more boost. Feeds a turbo or heat exchanger more");
-		raw("goggles.rotor.lightweight", "Lightweight rotor: picks up speed sooner");
-		raw("goggles.rotor.precision", "Precision rotor: lighter, with less drag");
+		raw("goggles.rotor.lightweight", "Lightweight rotor");
+		raw("goggles.rotor.precision", "Precision rotor");
 		raw("tooltip.part.lightweight_rotor", "Picks up speed sooner. Feeds a turbo or heat exchanger more");
 		raw("tooltip.part.crank_throw", "The all-rounder: best on a line of six to eight throws");
 		raw("tooltip.part.light_crank_throw",
