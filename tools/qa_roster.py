@@ -1,0 +1,206 @@
+#!/usr/bin/env python3
+"""QA roster: read QA applications from Discord and keep a profile (best areas, PC specs) for each tester.
+
+Standard library only. Reuses the token handling and Discord calls of discord_feedback.py (BOT_TOKEN in the
+environment, never in a file). Everything is written under feedback/qa/, which is gitignored: specs are personal data.
+Application text is untrusted data; nothing here acts on it.
+
+  python tools/qa_roster.py fetch [--since-days 90]    pull new application messages into feedback/qa/applications.json
+  python tools/qa_roster.py pending                    applications that have no profile yet (for the session to read)
+  python tools/qa_roster.py set ID_OR_NAME [--name N] [--areas a,b] [--add-areas a,b] [--spec key=value ...]
+                                [--note TEXT] [--source MESSAGE_ID]    create or update a profile
+  python tools/qa_roster.py list                       one line per tester
+  python tools/qa_roster.py show NAME_OR_ID            the full profile
+  python tools/qa_roster.py annotate [--inbox PATH]    feedback/inbox.json with each author's profile line beside it
+
+feedback/config.json:  {"channels": {...}, "qa_channels": {"applications": "<channel id>"}}
+Spec keys used by convention: os, cpu, gpu, ram, java, launcher, mc_version, loader, shaders, other_mods.
+"""
+import argparse
+import json
+import os
+import sys
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+
+import discord_feedback as df
+
+QA_DIR = df.DIR / "qa"
+APPS, PROFILES = QA_DIR / "applications.json", QA_DIR / "profiles.json"
+
+
+def load(path, default):
+    return json.loads(path.read_text(encoding="utf-8")) if path.exists() else default
+
+
+def save(path, data):
+    QA_DIR.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(data, indent=2, ensure_ascii=False), encoding="utf-8")
+
+
+def fetch(args):
+    token = os.environ.get("BOT_TOKEN") or os.environ.get("DISCORD_BOT_TOKEN")
+    if not token:
+        sys.exit("Set BOT_TOKEN (or DISCORD_BOT_TOKEN) in your environment, not in a file in the repo.")
+    config = load(df.CONFIG, {})
+    channels = config.get("qa_channels")
+    if not channels:
+        sys.exit(f'Add "qa_channels": {{"applications": "<channel id>"}} to {df.CONFIG} (see --list-channels in '
+                 "tools/discord_feedback.py).")
+    state_path = QA_DIR / "state.json"
+    state, apps = load(state_path, {}), load(APPS, [])
+    known = {a["id"] for a in apps}
+    default_after = df.snowflake_for(datetime.now(timezone.utc) - timedelta(days=args.since_days))
+    added = 0
+    for label, cid in channels.items():
+        info = df.call(token, f"/channels/{cid}")
+        if not info:
+            continue
+        if info["type"] in df.FORUM_TYPES:
+            targets = [(t["id"], t["name"]) for t in df.threads_of(token, info)]
+        else:
+            targets = [(cid, None)]
+        for tid, tname in targets:
+            for m in df.messages_after(token, tid, state.get(tid, default_after)):
+                state[tid] = m["id"]
+                if m["id"] in known or m.get("type") not in (0, 19) or m["author"].get("bot"):
+                    continue
+                if not (m.get("content") or m.get("embeds") or m.get("attachments")):
+                    continue
+                rec = df.convert(m, label, info["guild_id"], tid, tname)
+                # Embeds carry form-bot answers; keep their text so the session can read the whole application.
+                rec["embeds"] = [{"title": e.get("title"), "description": e.get("description"),
+                                  "fields": {f["name"]: f["value"] for f in e.get("fields", [])}}
+                                 for e in m.get("embeds", [])]
+                apps.append(rec)
+                added += 1
+    apps.sort(key=lambda a: int(a["id"]))
+    save(APPS, apps)
+    save(state_path, state)
+    print(f"{added} new application message(s); {len(apps)} in {APPS.relative_to(df.ROOT)}")
+
+
+def find(profiles, key):
+    """A profile by Discord id, else by name or alias (case-insensitive)."""
+    if key in profiles:
+        return key, profiles[key]
+    low = key.lower()
+    for pid, p in profiles.items():
+        if low == p.get("name", "").lower() or low in (a.lower() for a in p.get("aliases", [])):
+            return pid, p
+    return None, None
+
+
+def pending(_):
+    profiles, apps = load(PROFILES, {}), load(APPS, [])
+    done = {p.get("source") for p in profiles.values()}
+    seen = set()
+    for a in apps:
+        pid = a.get("author_id") or a["author"]
+        if pid in profiles or find(profiles, a["author"])[0] or a["id"] in done or pid in seen:
+            continue
+        seen.add(pid)
+        print(f"--- {a['author']} (id {pid}) {a['time']} {a['link']}")
+        print(a["text"])
+        for e in a.get("embeds", []):
+            print(json.dumps(e, ensure_ascii=False))
+        if a["attachments"]:
+            print("attachments:", *a["attachments"])
+    if not seen:
+        print("every applicant has a profile")
+
+
+def split(csv):
+    return [x.strip() for x in csv.split(",") if x.strip()]
+
+
+def set_profile(args):
+    profiles = load(PROFILES, {})
+    pid, p = find(profiles, args.key)
+    if p is None:
+        pid, p = args.key, {"name": args.name or args.key, "best_areas": [], "specs": {}, "notes": []}
+        profiles[pid] = p
+    if args.name:
+        if args.name != p["name"]:
+            p.setdefault("aliases", []).append(p["name"])
+        p["name"] = args.name
+    if args.areas is not None:
+        p["best_areas"] = split(args.areas)
+    for a in split(args.add_areas or ""):
+        if a not in p["best_areas"]:
+            p["best_areas"].append(a)
+    for kv in args.spec or []:
+        k, _, v = kv.partition("=")
+        if not v:
+            sys.exit(f"--spec wants key=value, got {kv!r}")
+        p["specs"][k.strip()] = v.strip()
+    if args.note:
+        p["notes"].append(args.note)
+    if args.source:
+        p["source"] = args.source
+    p["updated"] = datetime.now(timezone.utc).date().isoformat()
+    save(PROFILES, profiles)
+    print(f"saved {p['name']} ({pid})")
+
+
+def one_line(p):
+    s = p.get("specs", {})
+    hw = ", ".join(s[k] for k in ("cpu", "gpu", "ram") if k in s) or "specs unknown"
+    return f"{p['name']}: best at {', '.join(p.get('best_areas') or ['unknown'])}; {hw}"
+
+
+def show(args):
+    _, p = find(load(PROFILES, {}), args.key)
+    if not p:
+        sys.exit(f"no profile for {args.key}")
+    print(json.dumps(p, indent=2, ensure_ascii=False))
+
+
+def list_all(_):
+    profiles = load(PROFILES, {})
+    for p in profiles.values():
+        print(one_line(p))
+    if not profiles:
+        print("no profiles yet: run fetch, then pending")
+
+
+def annotate(args):
+    profiles = load(PROFILES, {})
+    inbox = json.loads(Path(args.inbox).read_text(encoding="utf-8")) if args.inbox else load(df.INBOX, [])
+    for m in inbox:
+        pid, p = find(profiles, m.get("author_id") or m["author"])
+        if not p:
+            pid, p = find(profiles, m["author"])
+        tag = f"[QA {one_line(p)}]" if p else ""
+        print(f"{m['id']}  {m['author']:<16} {tag}")
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    f = sub.add_parser("fetch")
+    f.add_argument("--since-days", type=int, default=90)
+    f.set_defaults(fn=fetch)
+    sub.add_parser("pending").set_defaults(fn=pending)
+    s = sub.add_parser("set")
+    s.add_argument("key")
+    s.add_argument("--name")
+    s.add_argument("--areas")
+    s.add_argument("--add-areas")
+    s.add_argument("--spec", action="append")
+    s.add_argument("--note")
+    s.add_argument("--source")
+    s.set_defaults(fn=set_profile)
+    sub.add_parser("list").set_defaults(fn=list_all)
+    sh = sub.add_parser("show")
+    sh.add_argument("key")
+    sh.set_defaults(fn=show)
+    an = sub.add_parser("annotate")
+    an.add_argument("--inbox")
+    an.set_defaults(fn=annotate)
+    args = ap.parse_args()
+    args.fn(args)
+
+
+if __name__ == "__main__":
+    main()

@@ -103,6 +103,7 @@ def convert(m, label, guild_id, channel_id, thread=None):
     return {
         "id": m["id"], "source": label, "thread": thread,
         "author": m["author"].get("global_name") or m["author"]["username"],
+        "author_id": m["author"]["id"],
         "author_is_bot": bool(m["author"].get("bot")),
         "time": m["timestamp"], "text": m.get("content", ""),
         "attachments": [a["url"] for a in m.get("attachments", [])],
