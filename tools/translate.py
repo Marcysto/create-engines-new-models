@@ -42,6 +42,7 @@ def parse(argv):
     p.add_argument('--audit-size', type=int, default=60, help='with --audit export: lines per batch (default 60)')
     p.add_argument('--audit-severity', default='minor,major,critical', help='with --audit apply: which findings to apply')
     p.add_argument('--audit-by', default='', help='with --audit ingest: the name of the reader, recorded with each verdict')
+    p.add_argument('--badges', metavar='DIR', help='write each language\'s progress badge (<code>.json) and page (<code>.md) into DIR; CI publishes them')
     p.add_argument('--export', metavar='LANG', help='print a tab separated sheet for one language')
     return p.parse_args(argv)
 

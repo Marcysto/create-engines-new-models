@@ -1,0 +1,38 @@
+name: Translation badges
+
+# Counts how much of the English each language in translations/languages.json has translated, from the committed files only
+# (no game, no key), and publishes one badge and one page per language to the "badges" branch for the README and the mod page
+# (docs/TRANSLATING.md, "Progress badges"). Published from master only.
+on:
+  push:
+    branches: [master]
+    paths:
+      - 'translations/**'
+      - 'src/main/resources/assets/create_engines/lang/**'
+      - 'src/generated/resources/assets/create_engines/lang/en_us.json'
+      - 'tools/i18n/**'
+      - 'tools/translate.py'
+      - 'scripts/publish-translation-badges.sh'
+      - '.github/workflows/translations.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: translation-badges
+  cancel-in-progress: true
+
+jobs:
+  badges:
+    if: ${{ github.ref == 'refs/heads/master' }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Count the lines
+        run: python tools/translate.py --badges "$RUNNER_TEMP/translation-badges"
+      - name: Publish the badges
+        run: bash scripts/publish-translation-badges.sh "$RUNNER_TEMP/translation-badges"

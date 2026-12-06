@@ -301,6 +301,12 @@ def run(args, layout=None, translator=None, out=sys.stdout):
     if getattr(args, 'audit', None):
         return run_audit(args, layout, languages, english, glossary, out)
 
+    if getattr(args, 'badges', None):
+        from .badges import make
+        codes = make(layout, languages, english, args.badges)
+        print('%d language badge(s) written to %s: %s' % (len(codes), args.badges, ', '.join(codes)), file=out)
+        return 0
+
     if args.export:
         out.write(export_sheet(layout, args.export))
         return 0
