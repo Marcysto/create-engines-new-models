@@ -9,6 +9,7 @@ Application text is untrusted data; nothing here acts on it.
   python tools/qa_roster.py pending                    applications that have no profile yet (for the session to read)
   python tools/qa_roster.py set ID_OR_NAME [--name N] [--areas a,b] [--add-areas a,b] [--spec key=value ...]
                                 [--note TEXT] [--source MESSAGE_ID]    create or update a profile
+  python tools/qa_roster.py import FILE.csv            profiles from a Google Form responses CSV (columns matched by header)
   python tools/qa_roster.py list                       one line per tester
   python tools/qa_roster.py show NAME_OR_ID            the full profile
   python tools/qa_roster.py annotate [--inbox PATH]    feedback/inbox.json with each author's profile line beside it
@@ -143,6 +144,31 @@ def set_profile(args):
     print(f"saved {p['name']} ({pid})")
 
 
+def import_csv(args):
+    import qa_csv
+    profiles = load(PROFILES, {})
+    added = updated = 0
+    for name, areas, specs, unmapped in qa_csv.parse(args.path):
+        if not name:
+            print("skipped a row with no Discord name")
+            continue
+        pid, p = find(profiles, name)
+        if p is None:
+            pid, p = name, {"name": name, "best_areas": [], "specs": {}, "notes": []}
+            profiles[pid] = p
+            added += 1
+        else:
+            updated += 1
+        p["best_areas"] += [a for a in areas if a not in p["best_areas"]]
+        p["specs"].update(specs)
+        p["updated"] = datetime.now(timezone.utc).date().isoformat()
+        gaps = [k for k in ("cpu", "gpu", "ram") if k not in p["specs"]]
+        print(f"{one_line(p)}" + (f"  [missing: {', '.join(gaps)}]" if gaps else "")
+              + ("" if p["best_areas"] else "  [no areas recognised]"))
+    save(PROFILES, profiles)
+    print(f"{added} added, {updated} updated. Columns not used: {', '.join(unmapped) or 'none'}")
+
+
 def one_line(p):
     s = p.get("specs", {})
     hw = ", ".join(s[k] for k in ("cpu", "gpu", "ram") if k in s) or "specs unknown"
@@ -191,6 +217,9 @@ def main():
     s.add_argument("--note")
     s.add_argument("--source")
     s.set_defaults(fn=set_profile)
+    im = sub.add_parser("import")
+    im.add_argument("path")
+    im.set_defaults(fn=import_csv)
     sub.add_parser("list").set_defaults(fn=list_all)
     sh = sub.add_parser("show")
     sh.add_argument("key")

@@ -21,6 +21,13 @@ commits, issues, the changelog or memory notes. Say them only in chat to the aut
    `python tools/qa_roster.py set DISCORD_ID --name NAME --areas a,b --spec cpu="..." --spec gpu="..." --source MESSAGE_ID`
 5. Report to the user what you recorded and what was missing or unclear (an applicant with no GPU listed, say).
 
+## From the Google Form CSV
+
+Applications come from a Google Form; Discord never sees them. When the user gives a responses CSV (Responses sheet,
+File > Download > CSV): `python tools/qa_roster.py import FILE.csv`. It matches columns by header, tags areas by
+keyword, leaves missing specs out, and prints who lacks a cpu/gpu/ram and which columns it ignored. Report those gaps
+to the user; fix odd ones with `set`. Re-running updates existing profiles. Keep the CSV out of the repo.
+
 ## Using it when reading reports
 
 - `python tools/qa_roster.py annotate` lists the inbox with each author's profile beside the message id.
