@@ -414,6 +414,7 @@ that changes how an existing engine behaves says so in its changelog. More on
 - Fixed, **a Dual-Mass Flywheel's resonance follows the Speed Scale setting** in what you see: the engine holds it at the same
   point of its own speed range whatever `power.rpmScale` is, so its shaft passes it that many times faster; goggles on a flywheel
   and the twist of its secondary disc used the unscaled figure and now show it in shaft RPM. Nothing in a simulation moves.
+- Changed, **a crowd of engines is quieter** (sound bench, 2026-12-05): the sound bench measured sixteen engines 6.4 to 7.7 dB louder than one against a limit of 6, as the engines' notes grew fuller in 2.8. All the engines in earshot together are now at most about 1.6 dB louder than the loudest alone (4 dB before), and two engines, not three, are mixed into the shared voice past the three that each have a note, which also costs the sound thread less. One engine, two or three alone sound as before.
 - New, **an Injector Assist fits a rotor housing's injector**, as it does a head's: the same bonus on each chamber's shot, the same
   battery draw, and goggles line and hints. Housings and engines without one run as before. (The housing's model shows no can: the assist is kept in the block entity, not the block state, so the housing's memory use stays as it was.)
 - Changed, **a differential holds back an Offroad wheel that is in the air**: a wheel mount with nothing under its wheel asks

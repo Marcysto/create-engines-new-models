@@ -987,11 +987,11 @@ spec instead was rejected: config screens look for a `ModConfigSpec`. The table 
   runs on its own clock.
 - **Many engines (`EngineChorus`, the scene in `EngineNoteSound`).** Every running engine in earshot calls in each tick and the
   scene is worked out once a tick: the nearest three have their own note (a free voice goes to the nearest engine without
-  one, and a note gives way to an engine at least 6 blocks nearer), the nearest three of the rest are
+  one, and a note gives way to an engine at least 6 blocks nearer), the nearest two of the rest are
   mixed into one shared voice (`EngineRoomMix` in a streamed `EngineNoteSound.Room`, the game's fall-off off and each engine's
   reach in its own gain, placed at the loudness-weighted middle of its engines), and any further ones only make it fuller
   (`EngineChorus.fill`, as their powers would add, at most twice). `EngineChorus.ceiling` scales every engine so all of them
-  together are at most 1.6 times (about 4 dB) the loudest alone. `EngineChorus.Settle` drifts an engine held within 3% of its
+  together are at most 1.2 times (about 1.6 dB, 4 dB until 2.8) the loudest alone. `EngineChorus.Settle` drifts an engine held within 3% of its
   speed and 0.06 of its load about 3 dB down over half a minute and back within a quarter of a second of a change; warnings
   are separate sounds and never lowered. Since 2026-12-01 only the muffled share of an exhaust settles (`OpenExhaust`, the
   author: an open exhaust could be louder in game): an open engine stays at its full level, and its note's source plays at
