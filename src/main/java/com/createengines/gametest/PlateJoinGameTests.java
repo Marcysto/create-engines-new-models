@@ -152,9 +152,9 @@ public class PlateJoinGameTests {
 		});
 	}
 
-	/** A dye clicked on the rim goes on the rim, not the face. */
+	/** A dye clicked on the rim of a standing player goes on the face: the rim takes a dye only when sneaking (E23). */
 	@GameTest(template = "empty")
-	public static void aDyeClickedOnTheRimColoursTheRim(GameTestHelper helper) {
+	public static void aDyeClickedOnTheRimStillColoursTheFace(GameTestHelper helper) {
 		BlockPos a = plate(helper, 2, 1);
 		helper.runAfterDelay(3, () -> {
 			Player player = helper.makeMockPlayer(GameType.SURVIVAL);
@@ -164,8 +164,8 @@ public class PlateJoinGameTests {
 			state.useItemOn(new ItemStack(Items.RED_DYE), helper.getLevel(), player, InteractionHand.MAIN_HAND,
 				new BlockHitResult(new Vec3(abs.getX() + 0.5, abs.getY() + 0.5, abs.getZ() + 1 - 1.4 / 16), Direction.NORTH, abs,
 					false));
-			helper.assertTrue(be(helper, a).rimPaint() == CasingPaint.RED && be(helper, a).facePaint() == CasingPaint.NONE,
-				"rim red, face bare: " + be(helper, a).rimPaint() + ", " + be(helper, a).facePaint());
+			helper.assertTrue(be(helper, a).facePaint() == CasingPaint.RED && be(helper, a).rimPaint() == CasingPaint.NONE,
+				"face red, rim bare: " + be(helper, a).facePaint() + ", " + be(helper, a).rimPaint());
 			helper.succeed();
 		});
 	}
