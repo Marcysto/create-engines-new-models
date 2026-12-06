@@ -14,11 +14,52 @@ import com.createengines.content.EngineNoteSynth.Params;
  * its cost per sample is multiplied by the number of voices. The measured numbers are printed on every run; the budget is
  * set well above them so a busy build agent does not trip it, but below what a reintroduced per-sample allocation or
  * transcendental pile-up costs. The checksum line lets a before and after run show whether a change moved the sound.
+ * <p>
+ * The budget is for the machine the figures were taken on. A CI runner that is slower (the 2.8.0 publish run measured every
+ * case, including ones that had not changed, 1.7 times what a developer's machine does, and failed at 617 and 603 ns against
+ * 600) gets the budget scaled by how much slower it runs a fixed piece of arithmetic of the same kind, timed in the same
+ * rounds. The budget is never scaled down, and a slowdown of the code itself still shows, since the arithmetic does not use it.
  */
 class EngineNotePerfTest {
 
 	/** Nanoseconds a sample may take, one voice, any scenario. A real-time voice has 31250 ns a sample available. */
 	private static final double MAX_NS_PER_SAMPLE = 600;
+
+	/**
+	 * What {@link Calibration} costs a sample on the machine the budget was set on (best of its rounds, a quiet developer's
+	 * machine). A machine that takes longer gets the budget in proportion.
+	 */
+	private static final double CALIBRATION_NS = 2.1;
+
+	/**
+	 * A fixed piece of the same kind of arithmetic the synth does a sample (a few one-pole filters, a table lookup, a float
+	 * multiply-add chain), which uses none of the synth's code, so it measures the machine and not the change under test.
+	 */
+	private static final class Calibration {
+		private static final float[] TABLE = new float[1024];
+		static {
+			for (int i = 0; i < TABLE.length; i++)
+				TABLE[i] = (float) Math.sin(i * 2 * Math.PI / TABLE.length);
+		}
+		double best = Double.MAX_VALUE;
+		private float a, b, c;
+		private int phase;
+		float sink;
+
+		void round() {
+			long start = System.nanoTime();
+			int n = BLOCKS * BLOCK;
+			for (int i = 0; i < n; i++) {
+				phase = phase + 37 & 1023;
+				float x = TABLE[phase] * 0.5f + (i & 255) * 0.001f;
+				a = 0.93f * a + 0.07f * x;
+				b = 0.9f * b + 0.1f * a;
+				c = 0.8f * c + 0.2f * (b - a);
+				sink += c * 0.001f;
+			}
+			best = Math.min(best, (System.nanoTime() - start) / (double) n);
+		}
+	}
 
 	private static float[] even(int cylinders) {
 		float[] angles = new float[cylinders];
@@ -80,13 +121,15 @@ class EngineNotePerfTest {
 	 * busy stretch is longer than one case's rounds back to back: timed that way, every round of a case could land in it,
 	 * and on CI one did, at 874 ns where a quiet run took 346. Taking turns spreads each case's rounds over the whole test.
 	 */
-	private static List<Timed> time(Object[][] scenarios) {
+	private static List<Timed> time(Object[][] scenarios, Calibration calibration) {
 		List<Timed> timed = new ArrayList<>();
 		for (Object[] scenario : scenarios)
 			timed.add(new Timed((String) scenario[0], (Params) scenario[1]));
-		for (int round = 0; round < ROUNDS; round++)
+		for (int round = 0; round < ROUNDS; round++) {
 			for (Timed one : timed)
 				one.round(round == 0);
+			calibration.round();
+		}
 		return timed;
 	}
 
@@ -104,11 +147,16 @@ class EngineNotePerfTest {
 					EngineNoteSynth.Ignition.COMPRESSION, 0)) },
 		};
 		warmUp(scenarios);
-		List<Timed> timed = time(scenarios);
+		Calibration calibration = new Calibration();
+		List<Timed> timed = time(scenarios, calibration);
+		// A slower machine than the one the budget was set on gets it in proportion; a faster one is held to it as it stands
+		double budget = MAX_NS_PER_SAMPLE * Math.max(1, calibration.best / CALIBRATION_NS);
+		System.out.printf("PERF calibration: %.2f ns/sample (set on %.2f), so the budget is %.0f%n", calibration.best, CALIBRATION_NS,
+			budget);
 		for (Timed one : timed)
-			System.out.printf("PERF note %s: %.1f ns/sample (budget %.0f) checksum %x%n", one.name, one.best, MAX_NS_PER_SAMPLE,
+			System.out.printf("PERF note %s: %.1f ns/sample (budget %.0f) checksum %x%n", one.name, one.best, budget,
 				one.checksum);
 		for (Timed one : timed)
-			assertTrue(one.best < MAX_NS_PER_SAMPLE, one.name + " takes " + one.best + " ns a sample");
+			assertTrue(one.best < budget, one.name + " takes " + one.best + " ns a sample, over the budget of " + budget);
 	}
 }
