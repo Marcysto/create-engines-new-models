@@ -12,6 +12,7 @@ Application text is untrusted data; nothing here acts on it.
   python tools/qa_roster.py import FILE.csv            profiles from a Google Form responses CSV (columns matched by header)
   python tools/qa_roster.py sync                       download the responses CSV (qa_csv_url) and import it
   python tools/qa_roster.py approve NAME_OR_ID [--user-id ID] [--dry-run]   give the QA role on the server (needs the author's say-so)
+  python tools/qa_roster.py judge [FILE.csv] [--all]   score applications and recommend accept/maybe/deny (qa_judge.py)
   python tools/qa_roster.py list                       one line per tester
   python tools/qa_roster.py show NAME_OR_ID            the full profile
   python tools/qa_roster.py annotate [--inbox PATH]    feedback/inbox.json with each author's profile line beside it
@@ -272,6 +273,25 @@ def approve(args):
     print(f"gave the QA role to {p['name']} ({uid})")
 
 
+def judge_cmd(args):
+    import qa_judge
+    path = args.path or str(QA_DIR / "responses.csv")
+    profiles = load(PROFILES, {})
+    skip = set() if args.all else {p["name"].lower() for p in profiles.values() if p.get("approved")}
+    results, missing = qa_judge.run(path, skip)
+    for name, score, rec, why, flags in results:
+        print(f"{rec.upper():6} {score:3}  {name}")
+        for w in why:
+            print(f"         {w}")
+        for f in flags:
+            print(f"       ! {f}")
+    if not results:
+        print("no applications to judge (approved ones are skipped; --all includes them)")
+    if missing:
+        print("Form questions not found (reworded?): " + ", ".join(missing))
+    print("Recommendation only. Say \"I approve NAME\" to give the role.")
+
+
 def one_line(p):
     s = p.get("specs", {})
     hw = ", ".join(s[k] for k in ("cpu", "gpu", "ram") if k in s) or s.get("hardware", "specs unknown").replace("\n", " ")
@@ -330,6 +350,10 @@ def main():
     ap2.add_argument("--user-id")
     ap2.add_argument("--dry-run", action="store_true")
     ap2.set_defaults(fn=approve)
+    j = sub.add_parser("judge")
+    j.add_argument("path", nargs="?")
+    j.add_argument("--all", action="store_true")
+    j.set_defaults(fn=judge_cmd)
     sub.add_parser("list").set_defaults(fn=list_all)
     sh = sub.add_parser("show")
     sh.add_argument("key")
