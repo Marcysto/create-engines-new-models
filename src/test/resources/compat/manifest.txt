@@ -668,7 +668,6 @@ prop:FramedBlueprintBlock:join_down
 prop:FramedBlueprintBlock:join_left
 prop:FramedBlueprintBlock:join_right
 prop:FramedBlueprintBlock:join_up
-prop:RotorHousingBlock:assist
 prop:RotorHousingBlock:coil
 prop:RotorHousingBlock:compression
 prop:RotorHousingBlock:fine_injector

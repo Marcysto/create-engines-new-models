@@ -184,6 +184,27 @@ public class RotorHousingBlockEntity extends CrankshaftBlockEntity implements Ga
 	private double apexWear;
 	private boolean apexFailed;
 
+	/**
+	 * Whether an injector assist is fitted on the injector. It lives here and not in the block state: a state property would
+	 * double every state of the housing (20,736 to 41,472) and cost over 60 MB of memory for one flag. Saved only while fitted.
+	 */
+	private boolean assist;
+
+	public boolean hasAssist() {
+		return assist;
+	}
+
+	/** Fits or takes off the assist and tells the engine, which reads it when it scans, and the clients, which read it for goggles. */
+	public void setAssist(boolean fitted) {
+		if (assist == fitted)
+			return;
+		assist = fitted;
+		setChanged();
+		sendData();
+		if (level != null)
+			com.createengines.engine.topology.EngineTopology.markDirty(level, worldPosition);
+	}
+
 	/** How worn the spark plug in this housing is, 0 new to 1 spent (see {@code PlugWear}); saved only once there is some. */
 	private double plugWear;
 
@@ -348,6 +369,8 @@ public class RotorHousingBlockEntity extends CrankshaftBlockEntity implements Ga
 			tag.putBoolean("ApexFailed", true);
 		if (plugWear > 0)
 			tag.putDouble("PlugWear", plugWear);
+		if (assist)
+			tag.putBoolean("Assist", true);
 		if (clientPacket)
 			for (int i = 0; i < chambers.length; i++)
 				if (chambers[i] != null)
@@ -361,6 +384,7 @@ public class RotorHousingBlockEntity extends CrankshaftBlockEntity implements Ga
 		apexWear = Wear.clamp(tag.getDouble("ApexWear"));
 		apexFailed = tag.getBoolean("ApexFailed");
 		plugWear = Wear.clamp(tag.getDouble("PlugWear"));
+		assist = tag.getBoolean("Assist");
 		if (clientPacket)
 			for (int i = 0; i < chambers.length; i++)
 				chambers[i] = tag.contains("Chamber" + i) ? CylinderStatus.read(tag.getCompound("Chamber" + i)) : null;
@@ -555,7 +579,7 @@ public class RotorHousingBlockEntity extends CrankshaftBlockEntity implements Ga
 			if (isPlayerSneaking)
 				GoggleLines.add(CELang.translate("goggles.head.metering.hint")
 					.style(ChatFormatting.DARK_GRAY), tooltip, 2);
-			if (state.getValue(RotorHousingBlock.HAS_ASSIST)) {
+			if (assist) {
 				GoggleLines.add(CELang.translate("goggles.head.assist")
 					.style(ChatFormatting.AQUA), tooltip, 1);
 				if (isPlayerSneaking)

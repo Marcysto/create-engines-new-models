@@ -415,7 +415,7 @@ that changes how an existing engine behaves says so in its changelog. More on
   point of its own speed range whatever `power.rpmScale` is, so its shaft passes it that many times faster; goggles on a flywheel
   and the twist of its secondary disc used the unscaled figure and now show it in shaft RPM. Nothing in a simulation moves.
 - New, **an Injector Assist fits a rotor housing's injector**, as it does a head's: the same bonus on each chamber's shot, the same
-  battery draw, goggles line and hints, and a can drawn on the housing's injector. Housings and engines without one run as before.
+  battery draw, and goggles line and hints. Housings and engines without one run as before. (The housing's model shows no can: the assist is kept in the block entity, not the block state, so the housing's memory use stays as it was.)
 - Changed, **a differential holds back an Offroad wheel that is in the air**: a wheel mount with nothing under its wheel asks
   nothing, but its shaft reported a grounded wheel's stress, so a spinning wheel in the air and one gripping the ground looked
   alike and both sides stayed at 100%. An airborne mount now counts as sixteen times the load it asks, and never less than a fixed heavy load (256 per RPM), because an airborne mount can report no more than a grounded one: it creeps and the speed goes to the
