@@ -10,6 +10,7 @@ Application text is untrusted data; nothing here acts on it.
   python tools/qa_roster.py set ID_OR_NAME [--name N] [--areas a,b] [--add-areas a,b] [--spec key=value ...]
                                 [--note TEXT] [--source MESSAGE_ID]    create or update a profile
   python tools/qa_roster.py import FILE.csv            profiles from a Google Form responses CSV (columns matched by header)
+  python tools/qa_roster.py sync                       download the responses CSV (qa_csv_url) and import it
   python tools/qa_roster.py list                       one line per tester
   python tools/qa_roster.py show NAME_OR_ID            the full profile
   python tools/qa_roster.py annotate [--inbox PATH]    feedback/inbox.json with each author's profile line beside it
@@ -169,6 +170,29 @@ def import_csv(args):
     print(f"{added} added, {updated} updated. Columns not used: {', '.join(unmapped) or 'none'}")
 
 
+def sync(args):
+    """Download the responses CSV from qa_csv_url (config) or QA_CSV_URL (environment), then import it."""
+    import urllib.request
+    url = os.environ.get("QA_CSV_URL") or load(df.CONFIG, {}).get("qa_csv_url")
+    if not url:
+        sys.exit('No CSV link. Put "qa_csv_url": "<published sheet csv url>" in feedback/config.json (gitignored) '
+                 "or set QA_CSV_URL. See skill qa-roster.")
+    if not url.startswith("https://"):
+        sys.exit("qa_csv_url must be https")
+    QA_DIR.mkdir(parents=True, exist_ok=True)
+    dest = QA_DIR / "responses.csv"
+    try:
+        with urllib.request.urlopen(url, timeout=30) as r:
+            data = r.read()
+    except OSError as e:
+        sys.exit(f"download failed: {e}")
+    if data.lstrip()[:1] == b"<":
+        sys.exit("got a web page, not a CSV: the sheet is not published or shared as a CSV link")
+    dest.write_bytes(data)
+    args.path = str(dest)
+    import_csv(args)
+
+
 def one_line(p):
     s = p.get("specs", {})
     hw = ", ".join(s[k] for k in ("cpu", "gpu", "ram") if k in s) or "specs unknown"
@@ -198,7 +222,8 @@ def annotate(args):
         if not p:
             pid, p = find(profiles, m["author"])
         tag = f"[QA {one_line(p)}]" if p else ""
-        print(f"{m['id']}  {m['author']:<16} {tag}")
+        tags = f"{{{', '.join(m['tags'])}}}" if m.get("tags") else ""
+        print(f"{m['id']}  {m['author']:<16} {tag} {tags}".rstrip())
 
 
 def main():
@@ -220,6 +245,7 @@ def main():
     im = sub.add_parser("import")
     im.add_argument("path")
     im.set_defaults(fn=import_csv)
+    sub.add_parser("sync").set_defaults(fn=sync)
     sub.add_parser("list").set_defaults(fn=list_all)
     sh = sub.add_parser("show")
     sh.add_argument("key")

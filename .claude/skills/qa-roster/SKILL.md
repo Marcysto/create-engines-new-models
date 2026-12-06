@@ -28,6 +28,11 @@ File > Download > CSV): `python tools/qa_roster.py import FILE.csv`. It matches 
 keyword, leaves missing specs out, and prints who lacks a cpu/gpu/ram and which columns it ignored. Report those gaps
 to the user; fix odd ones with `set`. Re-running updates existing profiles. Keep the CSV out of the repo.
 
+Automatic: link the form to a Sheet (Responses > Link to Sheets), then File > Share > Publish to web > that tab > CSV.
+Put the link in `feedback/config.json` as `"qa_csv_url"` (gitignored; anyone with the link can read the answers, so
+never put it in a doc or commit) or in `QA_CSV_URL`. `python tools/qa_roster.py sync` downloads and imports it. The
+`triage-feedback` skill runs it first when a link is set.
+
 ## Using it when reading reports
 
 - `python tools/qa_roster.py annotate` lists the inbox with each author's profile beside the message id.
