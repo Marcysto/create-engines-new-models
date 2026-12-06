@@ -90,9 +90,7 @@ def judge(row, cols):
     add(5 if len(get("specs")) >= 15 else 0, "gave computer specs")
     add(10 if len(get("why")) >= 120 else 5 if len(get("why")) >= 40 else 0, "reason for applying")
 
-    blanks = [k for k in ("no_start", "multiplayer", "unusual", "hours") if not stated(get(k))]
-    if blanks:
-        flags.append("left blank: " + ", ".join(blanks))
+    # Only the five expectations are required; a blank section just earns no points and is never a flag.
     everything = " ".join(row.get(h) or "" for h in row if h)
     if INJECTION.search(everything):
         flags.append("text addressed to a reviewer or tool; ignored (read the answers yourself)")
@@ -104,7 +102,7 @@ def judge(row, cols):
 
     if any(f.startswith("agreed") for f in flags) or "gibberish" in " ".join(flags):
         rec = "deny"
-    elif score >= 60 and sum(b != "hours" for b in blanks) < 2:
+    elif score >= 60:
         rec = "accept"
     elif score >= 40:
         rec = "maybe"
