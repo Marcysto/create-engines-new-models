@@ -1549,6 +1549,13 @@ streamed sound clicks when the filter goes on mid-sound is still to be listened 
   adds a ticking sound to that list, so any mod playing a sound from inside a sound's tick ended the game with a ConcurrentModificationException
   (seen on 2.7.1 beside Sable, with no frame of ours in the trace). The mixin sets `SoundTickGuard` after the engine clears its queue and unsets it at
   the return; while set, `play` of a ticking sound goes to `queueTickingSound` instead. Fails soft (`defaultRequire` 0); not yet audited in a client run.
+- **The sound tick list** (`client.mixin.SoundTickListMixin`, 2026-12-06, for 2.8.1). The guard above only sees ticking sounds that go through
+  `play`, and 2.8.0 still crashed beside Sable and Aeronautics (a crash report with no frame of ours). The mixin swaps `tickingSounds`, `queuedTickableSounds` and `listeners` for
+  `CopyOnWriteArrayList`s and `queuedSounds` for a `ConcurrentHashMap` at construction (the delayed-sound loop threw the same way when a queued sound's tick
+  started another), so a walk is over a snapshot and any add, remove or clear mid-walk waits for the next tick, whoever makes it. `instanceToChannel`
+  stays a `HashMap`: nothing its loop calls can start a sound. No invoke matching, so other mods' changes to `tickNonPaused` cannot disarm it. Fails soft (`defaultRequire` 0). The sound smoke
+  (`VisualSmokeTestEffects.tickGuardProbe`, `listProbes`) adds a ticking sound mid-walk past the guard: it crashes with the same exception without the mixin
+  and passes with it.
 - **Starved engine voices** (`client.mixin.StarvedStreamMixin`, 2026-12-03, for 2.8.0, not part of the headphones). The sound engine keeps a stream four
   reads ahead (a fifth of a second for an engine note) and tops it up once a client tick, so a longer hitch plays the queue out and OpenAL stops the
   source; `ChannelAccess.scheduleTick` then lets go of any stopped source as a finished sound. Every engine note and the shared voice ended together on

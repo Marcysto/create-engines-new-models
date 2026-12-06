@@ -10,6 +10,7 @@
     "GoggleOverlayMixin",
     "SoundStopRaceMixin",
     "SoundTickGuardMixin",
+    "SoundTickListMixin",
     "StarvedStreamMixin"
   ]
 }

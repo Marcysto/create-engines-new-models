@@ -261,6 +261,17 @@ that changes how an existing engine behaves says so in its changelog. More on
 - [Design notes](https://github.com/R-unic/create-engines/blob/master/docs/DESIGN.md), how the simulation works
 ```
 
+## Changelog for 2.8.1
+
+- Fix, **a crash in the sound engine that 2.8.0 still had** (`ConcurrentModificationException` in `SoundEngine.tickNonPaused`,
+  seen beside Sable and Create Aeronautics, with no Create Engines line in the crash report): the sound engine loops over its
+  list of ticking sounds and calls each one's tick, and a ticking sound added to that list from inside one of those ticks
+  stopped the loop and closed the game. 2.8.0 held back the ticking sounds that were played that way, but not one that reached the
+  list some other way, which another mod can do. The same crash could also come from a delayed sound that starts another when it
+  ticks, or from a sound listener that changes the listeners while a sound starts. The sound engine's lists of ticking sounds,
+  queued sounds, queued ticking sounds and listeners can now be changed while they are walked, so a sound added or removed
+  mid-walk takes effect on the next tick instead of crashing. Nothing about how any sound plays changes.
+
 ## Changelog for 2.8.0
 
 - New, **Russian, Simplified Chinese and Turkish**: every line of the mod (names, goggles, tooltips, advancements and the Ponder pages)
