@@ -140,10 +140,24 @@ class AuditTeachesTheHarness(AuditTest):
         text = self.layout.glossary_file.read_text(encoding='utf-8')
         data = json.loads(text)
         self.assertEqual(data['notes']['stress'], 'Stress is load.')
-        self.assertEqual(data['terms']['stress'], {'ru_ru': 'нагрузка'})
+        self.assertEqual(data['language_terms']['stress'], {'ru_ru': 'нагрузка'})
+        self.assertNotIn('stress', data['terms'])      # a lesson is one language's; the shared terms stay for every pilot language
         self.assertEqual(data['skip'], {'bank': ['a.', 'b.'], 'stress': ['k.']})
         self.assertIn('"torque": "Torque is turning force.",\n    "stress"', text)    # the old lines are untouched
         self.assertEqual(len(done), 4)
+
+    def test_a_second_language_joins_the_words_line_and_the_glossary_hands_each_its_own(self):
+        from i18n.languages import Glossary, load_glossary
+        self.glossary_text(self.START)
+        self.learn([{'word': 'stress', 'term': 'нагрузка'}])
+        from i18n.learn import learn
+        learn(self.layout, 'tr_tr', [{'word': 'stress', 'term': 'stres'}, {'word': 'torque', 'term': 'tork'}])
+        data = json.loads(self.layout.glossary_file.read_text(encoding='utf-8'))
+        self.assertEqual(data['language_terms'], {'stress': {'ru_ru': 'нагрузка', 'tr_tr': 'stres'}, 'torque': {'tr_tr': 'tork'}})
+        glossary = load_glossary(self.layout)
+        self.assertEqual(glossary.for_language('tr_tr'), {'torque': 'tork', 'stress': 'stres'})
+        self.assertEqual(glossary.for_language('ru_ru'), {'torque': 'крутящий момент', 'stress': 'нагрузка'})
+        self.assertEqual(Glossary().for_language('ru_ru'), {})
 
     def test_an_existing_note_or_term_is_never_changed_only_reported(self):
         self.glossary_text(self.START)

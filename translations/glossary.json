@@ -88,7 +88,9 @@
     "mixture": {"ru_ru": "смесь", "zh_cn": "混合气"},
     "used oil": {"ru_ru": "отработанное масло", "zh_cn": "废机油"},
     "engine coolant": {"ru_ru": "охлаждающая жидкость", "zh_cn": "发动机冷却液"},
-    "anti-lag": {"zh_cn": "防迟滞", "ru_ru": "антилаг"},
+    "anti-lag": {"zh_cn": "防迟滞", "ru_ru": "антилаг"}
+  },
+  "language_terms": {
     "steam engine": {"tr_tr": "buhar motoru"},
     "stress units": {"tr_tr": "stres birimi"},
     "drive": {"tr_tr": "tahrik"},

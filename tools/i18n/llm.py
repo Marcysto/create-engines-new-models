@@ -211,7 +211,7 @@ FIXES = 4
 
 def corrections_for(rows, texts, glossary):
     """The audit's corrections whose English shares a glossary word (a term or a note) with the batch, a few of the shortest."""
-    words = {w for w in list(glossary.terms) + list(glossary.notes) if any(re.search(term_pattern(w), x, re.IGNORECASE) for x in texts)}
+    words = {w for w in list(glossary.terms) + list(glossary.language_terms) + list(glossary.notes) if any(re.search(term_pattern(w), x, re.IGNORECASE) for x in texts)}
     if not words:
         return []
     hits = [r for r in rows if any(re.search(term_pattern(w), r['english'], re.IGNORECASE) for w in words)]

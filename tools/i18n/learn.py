@@ -60,6 +60,13 @@ def _add_skip(text, word, keys):
     return text[:start + m.start(1)] + body + text[start + m.end(1):], len(new)
 
 
+def _set_term(text, word, code, term):
+    """Add a language to a word that already has a one-line entry in language_terms."""
+    line = re.compile(r'^(    %s: \{)(.*)(\})' % re.escape(json.dumps(word)), re.M)
+    m = line.search(text, _section(text, 'language_terms')[0])
+    return text[:m.end(2)] + ', %s: %s' % (json.dumps(code), json.dumps(term, ensure_ascii=False)) + text[m.end(2):]
+
+
 def learn(layout, code, lessons):
     """Apply a verdict file's lessons to translations/glossary.json. Returns (done, conflicts): sentences for the report.
     A lesson is {"word": English word, "note": what it means in this mod, "term": the word wanted in this language,
@@ -67,7 +74,7 @@ def learn(layout, code, lessons):
     path = layout.glossary_file
     text = path.read_bytes().decode('utf-8')
     raw = json.loads(text)
-    notes, terms = raw.get('notes', {}), raw.get('terms', {})
+    notes, terms, own = raw.get('notes', {}), raw.get('terms', {}), raw.get('language_terms', {})
     done, conflicts = [], []
     for lesson in lessons:
         word = (lesson.get('word') or '').strip()
@@ -83,14 +90,14 @@ def learn(layout, code, lessons):
             elif notes[word] != note:
                 conflicts.append('"%s" already has a note; the reader suggests: %s' % (word, note))
         if term:
-            have = terms.get(word, {}).get(code)
-            if have is None:
-                if word in terms:
-                    conflicts.append('"%s" has terms for other languages but not %s: add "%s" by hand' % (word, code, term))
+            have = terms.get(word, {}).get(code) or own.get(word, {}).get(code)
+            if have is None:       # a lesson is one language's: it goes in language_terms, never in the shared terms
+                if word in own:
+                    text = _set_term(text, word, code, term)
                 else:
-                    text = _add_line(text, 'terms', '    %s: %s' % (json.dumps(word), json.dumps({code: term}, ensure_ascii=False)))
-                    terms[word] = {code: term}
-                    done.append('term "%s" = "%s"' % (word, term))
+                    text = _add_line(text, 'language_terms', '    %s: %s' % (json.dumps(word), json.dumps({code: term}, ensure_ascii=False)))
+                own.setdefault(word, {})[code] = term
+                done.append('term "%s" = "%s"' % (word, term))
             elif have != term:
                 conflicts.append('"%s" is "%s" in %s; the reader suggests "%s"' % (word, have, code, term))
         keys = [k for k in lesson.get('skip', ()) if isinstance(k, str) and k]

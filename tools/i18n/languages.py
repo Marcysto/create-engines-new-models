@@ -30,6 +30,8 @@ class Language:
 class Glossary:
     keep: tuple = ()          # phrases that are never translated (the mod's name)
     terms: dict = field(default_factory=dict)   # English term -> {code: wanted translation}; the checks insist on these
+    language_terms: dict = field(default_factory=dict)  # the same shape, for words wanted in some languages only (what an audit
+                                                        # taught one language); `terms` must cover every pilot language
     soft: dict = field(default_factory=dict)    # the same from Create's own lang files; only a hint, since words inflect
     notes: dict = field(default_factory=dict)   # English word -> what it means in this mod, told to a model when a line uses it
     names: dict = field(default_factory=dict)   # this mod's own names already translated in the language being run, so every
@@ -40,11 +42,11 @@ class Glossary:
                                                 # two meanings: a bank of batteries is not a bank of cylinders)
 
     def for_language(self, code):
-        return {term: by[code] for term, by in self.terms.items() if code in by}
+        return {term: by[code] for table in (self.terms, self.language_terms) for term, by in table.items() if code in by}
 
     def soft_for_language(self, code):
         hints = {term: by[code] for term, by in self.soft.items() if code in by}
-        return {t: v for t, v in hints.items() if t not in self.terms}
+        return {t: v for t, v in hints.items() if t not in self.for_language(code)}
 
 
 def load_languages(layout):
@@ -75,5 +77,5 @@ def load_glossary(layout):
                 soft.setdefault(term, {})[folder.name] = wanted
     from .learn import corrections
     from .layout import read_english
-    return Glossary(tuple(raw.get('keep', ())), dict(raw.get('terms', {})), soft, dict(raw.get('notes', {})),
+    return Glossary(tuple(raw.get('keep', ())), dict(raw.get('terms', {})), dict(raw.get('language_terms', {})), soft, dict(raw.get('notes', {})),
                     fixes=corrections(layout, read_english(layout)), skip=dict(raw.get('skip', {})))

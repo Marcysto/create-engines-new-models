@@ -64,7 +64,7 @@ check the committed files, and the translations are committed and reviewed like 
 | --- | --- | --- |
 | `src/generated/resources/assets/create_engines/lang/en_us.json` | `runData` | the English, the source of everything |
 | `translations/languages.json` | the author | each language: its file code, the translator's code, its script, copies (`es_es` also ships as `es_mx`), and whether the machine translates it. Machine languages are translated in the table's order, so when a day's allowance runs out the first ones are finished |
-| `translations/glossary.json` | the author | `keep`: phrases never translated (the mod's name, units such as RPM and FE, "Forge Energy"); `terms`: the word wanted for an engineering term in each language, which the checks insist on; `notes`: a sentence on what an English word means in this mod, told to the model whenever a line uses it ("torque is the turning force of a shaft, not power"); `skip`: for a word with two meanings, the key prefixes where the checks do not insist on its term (a bank of batteries is not a bank of cylinders) |
+| `translations/glossary.json` | the author | `keep`: phrases never translated (the mod's name, units such as RPM and FE, "Forge Energy"); `terms`: the word wanted for an engineering term in both `ru_ru` and `zh_cn` (a test keeps them level), which the checks insist on; `language_terms`: the same shape for a word one language wants (what an audit taught it), checked the same way but not required in the others; `notes`: a sentence on what an English word means in this mod, told to the model whenever a line uses it ("torque is the turning force of a shaft, not power"); `skip`: for a word with two meanings, the key prefixes where the checks do not insist on its term (a bank of batteries is not a bank of cylinders) |
 | `translations/<code>/create_terms.json` | `--vocabulary` | what Create's own translation calls the things this mod names too (Cogwheel, Shaft, Flywheel, Engineer's Goggles), read from Create's jar and committed so nobody else needs it; a hint to the translator, not a rule |
 | `translations/<code>/human.json` | people | corrections and whole languages, as above |
 | `translations/<code>/state.json` | the harness | the machine's text, each with the hash of the English it came from; lines that failed the checks; what was last seen of each person's line |
@@ -227,7 +227,7 @@ player would notice) or `minor` (polish), and `fix` is the whole corrected line.
 - **The audit teaches the harness.** A reader that sees the same fault in several lines, or a word with two meanings, adds
   `"lessons": [{"word", "note", "term", "skip"}]` to its verdict file, and
   `python tools/translate.py --audit learn --lang ru_ru --audit-files build/audit/*.verdict.json` puts them in
-  `translations/glossary.json`: a `note` (told to the model whenever a line uses the word), a `term` (the word the checks then
+  `translations/glossary.json`: a `note` (told to the model whenever a line uses the word), a `term` (goes in `language_terms` for that language; the checks then
   insist on) and `skip` key prefixes (where a two-meaning word is not insisted on). It only adds: a note or term the glossary
   already has is never changed, and the command names the disagreement instead. The file is edited line by line, so its layout
   survives. A new term can make shipped lines fail the checks; the command lists them, and the next audit or a `--keys` run fixes
@@ -271,7 +271,7 @@ The counts come from `python tools/translate.py --audit report`; run it for toda
 translated and `--check --strict` is clean; the lines not yet audited are the next audit's work.
 
 What the audits taught the harness is in `translations/glossary.json` (for example Turkish "sneak" is always `çömel`, "drag" is
-`sürtünme`, "valve" is `supap`; Russian "Wood Liquor" is `щелок`; Chinese "Redstone Link" is `红石链接器`). The faults found most
+`sürtünme`, "valve" is `supap`; Russian "Wood Liquor" is `щелок`). The faults found most
 often were an engine word taken in the wrong sense (a "dry" oil translated as "without water") and Minecraft's own word for a
 thing left in English. A term in the glossary makes the checks insist on it, so adding one can make shipped lines fail: run
 `--keys` over the lines it names.
