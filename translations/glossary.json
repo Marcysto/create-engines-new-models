@@ -46,10 +46,9 @@
     "drag": "Drag in this mod is friction on the crank (extra load), not dragging or sliding.",
     "goggles": "'Goggles on X' means looking at X wearing Engineer's Goggles, not goggles owned by X.",
     "join": "Pipes join a face means they connect to it.",
-    "against (the column)": "Means touching or beside the column, not above it.",
+    "against": "Means touching or beside the column, not above it.",
     "Wood Liquor": "The glossary spells it without ё.",
-    "Catalyst Section": "Always the same one name for the part, not a longer variant.",
-    "Redstone Link": "Create's Redstone Link block."
+    "Catalyst Section": "Always the same one name for the part, not a longer variant."
   },
   "terms": {
     "torque": {"ru_ru": "крутящий момент", "zh_cn": "扭矩"},
@@ -99,10 +98,8 @@
     "drag": {"tr_tr": "sürtünme"},
     "goggles": {"tr_tr": "gözlük"},
     "join": {"tr_tr": "bağlanır"},
-    "against (the column)": {"ru_ru": "вплотную к / у"},
     "Wood Liquor": {"ru_ru": "щелок"},
-    "Catalyst Section": {"zh_cn": "催化剂段"},
-    "Redstone Link": {"zh_cn": "红石链接器"}
+    "Catalyst Section": {"zh_cn": "催化剂段"}
   },
   "skip": {
     "bank": [
