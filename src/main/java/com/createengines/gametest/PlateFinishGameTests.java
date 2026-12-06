@@ -104,6 +104,24 @@ public class PlateFinishGameTests {
 		helper.succeed();
 	}
 
+	/** Where a standing player's dye lands makes no difference: the face and the rim and edge all dye the face, the rim only for a sneak. */
+	@GameTest(template = "empty")
+	public static void aDyeOnTheFaceNeverDyesTheRim(GameTestHelper helper) {
+		MakerPlateBlockEntity plate = plate(helper);
+		Player player = helper.makeMockPlayer(GameType.SURVIVAL);
+		BlockPos pos = helper.absolutePos(AT);
+		Direction facing = helper.getBlockState(AT).getValue(com.createengines.content.plate.MakerPlateBlock.FACING);
+		// Each side of the block in turn, and the very edge of the facing side: none of them is a rim click any more
+		for (Direction side : Direction.values()) {
+			player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(side == facing ? Items.RED_DYE : Items.BLUE_DYE));
+			helper.getLevel().getBlockState(pos).useItemOn(player.getMainHandItem(), helper.getLevel(), player,
+				InteractionHand.MAIN_HAND, new BlockHitResult(Vec3.atCenterOf(pos).relative(side, 0.49), side, pos, false));
+			helper.assertTrue(plate.rimPaint() == CasingPaint.NONE, "a standing dye on side " + side + " left the rim bare: " + plate.rimPaint());
+		}
+		helper.assertTrue(plate.facePaint() != CasingPaint.NONE, "and the face took the paint: " + plate.facePaint());
+		helper.succeed();
+	}
+
 	/** A finish is saved and read back; a bare plate saves exactly what it did before plates could be dyed, and loads bare. */
 	@GameTest(template = "empty")
 	public static void aFinishIsSavedAndAnOldPlateLoadsBare(GameTestHelper helper) {

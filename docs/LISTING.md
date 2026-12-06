@@ -381,7 +381,7 @@ that changes how an existing engine behaves says so in its changelog. More on
   style of Create's own tools: the Timing Tool is a ratchet (a brass head with a steel socket on a dark handle) and is held
   like Create's Wrench, and the Bank Builder is a clipboard with the bank's blueprint on it, held face on. What they do is
   unchanged. A resource pack that retextured the old models will look wrong on the new shapes.
-- New, **the Maker's Plate can be dyed**: a dye colours the face, a dye used while sneaking, or on the rim itself, colours the rim, and a bucket of
+- New, **the Maker's Plate can be dyed**: a dye colours the face, a dye used while sneaking colours the rim, and a bucket of
   water washes both back to brass. A glow ink sac makes the text glow and an ink sac puts it out. The text is picked to
   stand out on the paint. A stamped plate now also shows its peak torque, taking turns with peak power every three seconds.
   A plate with no paint looks and saves as before.

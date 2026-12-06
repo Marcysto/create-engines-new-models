@@ -140,8 +140,7 @@ public class MakerPlateBlock extends DirectionalBlock implements IWrenchable, IB
 											  InteractionHand hand, BlockHitResult hit) {
 		if (!(level.getBlockEntity(pos) instanceof MakerPlateBlockEntity plate))
 			return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
-		ItemInteractionResult result = PlateFinish.apply(stack, plate, level, pos, player,
-			PlateFinish.onRim(hit, pos, state.getValue(FACING)));
+		ItemInteractionResult result = PlateFinish.apply(stack, plate, level, pos, player);
 		// A joined plate is one plate: its enamel and glow go on every part of it
 		if (!level.isClientSide && result.consumesAction())
 			for (MakerPlateBlockEntity other : plate.sheetPlates())

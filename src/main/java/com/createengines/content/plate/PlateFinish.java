@@ -16,7 +16,7 @@ import net.neoforged.neoforge.common.util.TriState;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 
 /**
- * The enamel on a Maker's Plate: a dye colours its face, or its rim when the player sneaks or clicks the rim or edge itself; water washes both back to bare
+ * The enamel on a Maker's Plate: a dye colours its face, or its rim when the player sneaks; water washes both back to bare
  * brass; a glow ink sac makes the text glow and an ink sac puts it out. The same rules as {@link CasingPaint}: a dye or a sac
  * is used up outside creative, water is kept, and something already on passes. Only looks: nothing about the engine changes.
  */
@@ -24,14 +24,11 @@ public final class PlateFinish {
 
 	private PlateFinish() {}
 
-	/** What an item does to the plate, or passes if it is not one of the finishing items or would change nothing. */
+	/**
+	 * What an item does to the plate, or passes if it is not one of the finishing items or would change nothing. A dye goes on the
+	 * face, or on the rim if the player sneaks: where the click lands makes no difference, so the face can always be dyed.
+	 */
 	public static ItemInteractionResult apply(ItemStack stack, MakerPlateBlockEntity plate, Level level, BlockPos pos, Player player) {
-		return apply(stack, plate, level, pos, player, false);
-	}
-
-	/** As above, where a dye goes on the rim if the player sneaks or aimed at the rim ({@code onRim}). */
-	public static ItemInteractionResult apply(ItemStack stack, MakerPlateBlockEntity plate, Level level, BlockPos pos, Player player,
-											  boolean onRim) {
 		CasingPaint face = plate.facePaint();
 		CasingPaint rim = plate.rimPaint();
 		boolean glow = plate.glows();
@@ -39,7 +36,7 @@ public final class PlateFinish {
 		boolean usedUp;
 		if (stack.getItem() instanceof DyeItem dye) {
 			CasingPaint paint = CasingPaint.of(dye.getDyeColor());
-			if (player.isShiftKeyDown() || onRim)
+			if (player.isShiftKeyDown())
 				rim = paint;
 			else
 				face = paint;
@@ -85,20 +82,6 @@ public final class PlateFinish {
 			event.setUseBlock(TriState.TRUE);
 	}
 
-	/**
-	 * Whether a click landed on the rim, the bolts or the plate's edge rather than on its flat face: the face is 1.2 pixels
-	 * above the back of the block and the rim stands a little proud of it.
-	 */
-	public static boolean onRim(net.minecraft.world.phys.BlockHitResult hit, BlockPos pos, net.minecraft.core.Direction facing) {
-		if (hit.getDirection() != facing)
-			return true;
-		net.minecraft.world.phys.Vec3 at = hit.getLocation()
-			.subtract(pos.getX(), pos.getY(), pos.getZ());
-		double along = facing.getAxis()
-			.choose(at.x, at.y, at.z);
-		double depth = facing.getAxisDirection() == net.minecraft.core.Direction.AxisDirection.POSITIVE ? along : 1 - along;
-		return depth * 16 > com.createengines.engine.blueprint.PlateOutline.PLATE_TOP + 0.1;
-	}
 
 	/** How much of the dye the pale enamel tile lets through (the average of textures/block/maker_plate_enamel.png). */
 	static final double ENAMEL_LEVEL = 0.89;
