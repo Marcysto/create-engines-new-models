@@ -8,6 +8,7 @@ import re
 
 # Header keyword (lowercase, first match wins) -> profile field. "name" is the Discord username used as the key.
 COLUMNS = [
+    ("computer specifications", "hardware"), ("specifications", "hardware"), ("environments", "environments"),
     ("discord", "name"), ("username", "name"), ("name", "name"),
     ("operating system", "os"), ("os", "os"), ("cpu", "cpu"), ("processor", "cpu"),
     ("gpu", "gpu"), ("graphics", "gpu"), ("ram", "ram"), ("memory", "ram"),
@@ -37,6 +38,14 @@ def field_for(header):
     return None
 
 
+LABELLED = re.compile(r"^\s*(cpu|gpu|ram)\s*:\s*(.+?)\s*$", re.I | re.M)
+
+
+def labelled_specs(text):
+    """Pick out 'RAM: ..', 'CPU: ..', 'GPU: ..' lines from free-text hardware answers. Unlabelled prose is left as is."""
+    return {m.group(1).lower(): m.group(2) for m in LABELLED.finditer(text)}
+
+
 def areas_in(text):
     low = text.lower()
     found = []
@@ -64,4 +73,7 @@ def parse(path):
                     areas += [a for a in areas_in(v) if a not in areas]
                 elif field not in specs:
                     specs[field] = v
+                    if field == "hardware":
+                        for k, val in labelled_specs(v).items():
+                            specs.setdefault(k, val)
             yield name, areas, specs, unmapped

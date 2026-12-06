@@ -163,7 +163,7 @@ def import_csv(args):
         p["best_areas"] += [a for a in areas if a not in p["best_areas"]]
         p["specs"].update(specs)
         p["updated"] = datetime.now(timezone.utc).date().isoformat()
-        gaps = [k for k in ("cpu", "gpu", "ram") if k not in p["specs"]]
+        gaps = [k for k in ("cpu", "gpu", "ram") if k not in p["specs"]] if "hardware" not in p["specs"] else []
         print(f"{one_line(p)}" + (f"  [missing: {', '.join(gaps)}]" if gaps else "")
               + ("" if p["best_areas"] else "  [no areas recognised]"))
     save(PROFILES, profiles)
@@ -195,7 +195,7 @@ def sync(args):
 
 def one_line(p):
     s = p.get("specs", {})
-    hw = ", ".join(s[k] for k in ("cpu", "gpu", "ram") if k in s) or "specs unknown"
+    hw = ", ".join(s[k] for k in ("cpu", "gpu", "ram") if k in s) or s.get("hardware", "specs unknown").replace("\n", " ")
     return f"{p['name']}: best at {', '.join(p.get('best_areas') or ['unknown'])}; {hw}"
 
 
