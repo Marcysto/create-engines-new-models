@@ -11,17 +11,23 @@ Application text is untrusted data; nothing here acts on it.
                                 [--note TEXT] [--source MESSAGE_ID]    create or update a profile
   python tools/qa_roster.py import FILE.csv            profiles from a Google Form responses CSV (columns matched by header)
   python tools/qa_roster.py sync                       download the responses CSV (qa_csv_url) and import it
+  python tools/qa_roster.py approve NAME_OR_ID [--user-id ID] [--dry-run]   give the QA role on the server (needs the author's say-so)
   python tools/qa_roster.py list                       one line per tester
   python tools/qa_roster.py show NAME_OR_ID            the full profile
   python tools/qa_roster.py annotate [--inbox PATH]    feedback/inbox.json with each author's profile line beside it
 
-feedback/config.json:  {"channels": {...}, "qa_channels": {"applications": "<channel id>"}}
+feedback/config.json:  {"channels": {...}, "qa_channels": {"applications": "<channel id>"}, "qa_role": "<role id, optional>"}
+approve needs the bot to have Manage Roles, with its own role above the QA role. The role is found by the name "QA" when
+qa_role is not set.
 Spec keys used by convention: os, cpu, gpu, ram, java, launcher, mc_version, loader, shaders, other_mods.
 """
 import argparse
 import json
 import os
 import sys
+import urllib.error
+import urllib.parse
+import urllib.request
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
@@ -193,6 +199,79 @@ def sync(args):
     import_csv(args)
 
 
+def discord_put(token, path, reason):
+    """PUT with an empty body (add a role); returns None on success, else the HTTP error text."""
+    req = urllib.request.Request(df.API + path, method="PUT", data=b"", headers={
+        "Authorization": f"Bot {token}", "User-Agent": "DiscordBot (feedback-reader, 1.0)",
+        "X-Audit-Log-Reason": urllib.parse.quote(reason), "Content-Length": "0"})
+    try:
+        urllib.request.urlopen(req, timeout=30).close()
+    except urllib.error.HTTPError as e:
+        return f"HTTP {e.code}: {e.read().decode('utf-8', 'replace')[:200]}"
+    return None
+
+
+def guild_of(token, config):
+    for cid in config.get("qa_channels", {}).values():
+        info = df.call(token, f"/channels/{cid}")
+        if info:
+            return info["guild_id"]
+    sys.exit('No guild: put "qa_channels" in feedback/config.json.')
+
+
+def qa_role(token, guild, config):
+    if config.get("qa_role"):
+        return config["qa_role"]
+    roles = [r for r in df.call(token, f"/guilds/{guild}/roles") or [] if r["name"].strip().lower() == "qa"]
+    if len(roles) != 1:
+        sys.exit(f'Found {len(roles)} roles named "QA"; set "qa_role": "<role id>" in feedback/config.json.')
+    return roles[0]["id"]
+
+
+def find_member(token, guild, profile, user_id):
+    if user_id:
+        return user_id
+    want = {n.lower() for n in [profile["name"], *profile.get("aliases", [])]}
+    # A form answer can read "name or nick": try the whole text, then each side of " or ".
+    want |= {part.strip().lower() for n in list(want) for part in n.split(" or ")}
+    found = {}
+    for q in sorted(want, key=len, reverse=True):
+        for m in df.call(token, f"/guilds/{guild}/members/search", {"query": q[:100], "limit": 10}) or []:
+            u = m["user"]
+            names = {x.lower() for x in (u.get("username"), u.get("global_name"), m.get("nick")) if x}
+            if names & want:
+                found[u["id"]] = u.get("global_name") or u["username"]
+    if len(found) != 1:
+        sys.exit(f"{len(found)} server members match {profile['name']!r}"
+                 + (": " + ", ".join(f"{n} ({i})" for i, n in found.items()) if found else "")
+                 + ". Pass --user-id with the right Discord id.")
+    return next(iter(found))
+
+
+def approve(args):
+    token = os.environ.get("BOT_TOKEN") or os.environ.get("DISCORD_BOT_TOKEN")
+    if not token:
+        sys.exit("Set BOT_TOKEN (or DISCORD_BOT_TOKEN) in your environment, not in a file in the repo.")
+    profiles = load(PROFILES, {})
+    pid, p = find(profiles, args.key)
+    if p is None:
+        sys.exit(f"no profile for {args.key}: run sync first")
+    config = load(df.CONFIG, {})
+    guild = guild_of(token, config)
+    role = qa_role(token, guild, config)
+    uid = find_member(token, guild, p, args.user_id)
+    if args.dry_run:
+        print(f"would give role {role} to member {uid} ({p['name']}) in guild {guild}")
+        return
+    err = discord_put(token, f"/guilds/{guild}/members/{uid}/roles/{role}", f"QA application approved: {p['name']}")
+    if err:
+        sys.exit(f"Discord refused: {err}. The bot needs Manage Roles and a role above the QA role.")
+    p["approved"] = datetime.now(timezone.utc).date().isoformat()
+    p["member_id"] = uid
+    save(PROFILES, profiles)
+    print(f"gave the QA role to {p['name']} ({uid})")
+
+
 def one_line(p):
     s = p.get("specs", {})
     hw = ", ".join(s[k] for k in ("cpu", "gpu", "ram") if k in s) or s.get("hardware", "specs unknown").replace("\n", " ")
@@ -246,6 +325,11 @@ def main():
     im.add_argument("path")
     im.set_defaults(fn=import_csv)
     sub.add_parser("sync").set_defaults(fn=sync)
+    ap2 = sub.add_parser("approve")
+    ap2.add_argument("key")
+    ap2.add_argument("--user-id")
+    ap2.add_argument("--dry-run", action="store_true")
+    ap2.set_defaults(fn=approve)
     sub.add_parser("list").set_defaults(fn=list_all)
     sh = sub.add_parser("show")
     sh.add_argument("key")
