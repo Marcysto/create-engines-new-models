@@ -5,6 +5,8 @@ of how 2.0 was built. This is a plan, not a promise: the order is firm, the cont
 guess, and nothing here has a date. **Draft for the author's review.** The only item the author has asked for by name is the
 dual-mass flywheel; everything else is proposed, and each proposal says what needs the author's decision.
 
+**Status, 2026-12-06:** every release from 2.0.0 to 2.8.1 is tagged (see "Shipped so far" below), and each shipped release's section carries a status line saying what went out and what did not. What was planned and never built, from every version, is collected in [2.9](#29-loose-ends-working-title-author-2026-12-06-proposed). The sections for shipped versions are the record of how they were planned; where one still says "proposed", "built, not seen in game" or "not released", the status line under its heading is the current word.
+
 ## Direction
 
 - **2.x is additive, like 1.x was.** [COMPATIBILITY.md](COMPATIBILITY.md) applies again with the 2.0 baseline as the floor: no
@@ -38,10 +40,10 @@ question, not an obstacle ([CLAUDE.md](../CLAUDE.md)).
 | 2.3 | Wear and Tear | **The opt-in wear mode and nothing else** (author, 2026-11-24): pistons, rods, gaskets (stock and three tiers), rotary apex seals and batteries wear, precision parts wear slower, a rod can be thrown (a flag, a misfire, a broken head, with spectacle) and a gasket can blow, light wear is repaired by an automatable, durable Service Kit and the rest by replacing the part, worn parts keep their wear as items, and the Black Box and Display Link report each part and a total; off by default, nothing runs with it off, and gaskets and seals are not required with it off | Medium to large |
 | 2.4 | Running Hot | **Temperature in degrees, overheating you can reach** (a soft power loss in both modes, an exception the author approved on 2026-11-25), heat that follows work, **the Radiator** (closed loop, sheds more with a fan or on a moving contraption), and **the wear overhaul, part 2** (heat drives wear and failures, rod wear from load, plug and turbo wear wired, gasket recipes) (author, 2026-11-25), **a full sound rework** (each engine's note built from its banks, exhausts, cylinder size, cam and fuel instead of one shared firing sound; client-side only, and bearable with many engines running in a build) (author, 2026-11-25), and **splitting the giant source files**, with no behaviour change (author, 2026-11-26) | Large |
 | 2.5 | Open Garage (was 2.4 until 2026-11-25) | Reach: a new API minor (**fuel supply, a shared combustion model and animation for addon engines**, author, 2026-11-26), energy and probe mods, the next Create, a second example addon; **Create: Petrochem and Create: Pocket Sized support** (author, 2026-11-27; planned); **piston rings**, **polluted intake air**, **high- and low-compression piston variants**, **rotor variants (a precision rotor among them) with an exhaust niche**, (author, 2026-11-23), a **W layout for the Bank Builder** (author, 2026-11-24), **light, standard and heavy-duty crank types** (author, 2026-11-27; proposed), then **look, sound and performance** only where the 2.0.x pass found something (all of it was 2.3 until the author moved it, 2026-11-24; its sound went to 2.4's sound rework, 2026-11-25); **displacement noise in the engine note** (author, 2026-11-27; a first version is in); **a texture rework, with some new models, so the mod looks like part of Create** (author, 2026-11-25, from player complaints; moved from 2.4 on 2026-11-26); **Doppler on moving engines** and **a very subtle close-range rumble** (author, 2026-11-29; built, not heard or seen in game) | Medium to large |
-| 2.6 | Stop and Go (working title) | A **compression brake** that lets an engine hold a network back, and **intake air from the biome** as an option, off by default (author, 2026-11-29); a **Create: Power Grid test row** (author, 2026-11-29); **engines in the dry hulls of Create: Atmospherics** (author, 2026-11-29) (biome air, Power Grid and the dry hulls moved to 2.5.1 and built, author, 2026-11-30); a **Variable Governor** that redstone moves between a low and a high idle (author, 2026-11-30); **a throttle that takes hold sooner** (author, 2026-11-30); an **Exhaust Brake** that stops and brakes rotaries (author, 2026-11-30); a **Create: Electro Energetics test row** and a **Create: Atmospherics test row** (author, 2026-11-30); a **Create: Low-Heated test row** (author, 2026-12-01; built, as is the reboiler support); the brakes, the governor and the throttle are built too; the baseline translations moved to 2.7 (author, 2026-12-01) | Medium to large |
-| 2.7 | Laughing Gas (working title; was Many Tongues until 2026-12-02) | **The baseline translations** (author, 2026-11-29; moved here from 2.6 on 2026-12-01, below) and **a translation harness** that translates all new and changed text by machine (author, 2026-11-29; placed here rather than in 3.0 by choice, as the author left it open); **nitrous oxide**: a liquid, a vaporiser and a gas in the intake manifolds (author, 2026-11-23; moved from 2.6 on 2026-12-01); built so far: the liquid itself (2026-12-02) | Medium to large |
-| 2.8 | Breathing Room (working title) | **a hi-flow intake and exhaust manifold pair**: drop-in blocks that breathe more at high flow, with the standard manifolds unchanged (author, 2026-12-02, made a pair 2026-12-03; built 2026-12-04); **a dyeable, deeper Maker's Plate**: dye for the face and rim, glow ink, torque on the plate, a stale-stamp note and a performance rating and class from D to X, scored from power and torque (author, 2026-12-02; built 2026-12-03), and plates that join into bigger plates (author, 2026-12-04; built); **shafts and cogwheels geared one to one are part of the engine** for flywheels and alternators, not starters (author, 2026-12-03; built); **differentials**: two engines summed onto one shaft, or one engine split across two loads, open, limited-slip or locked (author, 2026-12-03; splitting and summing blocks, with recipes, models and Ponder pages, built 2026-12-04) | Medium |
-| 2.9 | Loose Ends (working title) | **Plans saved for later** (balanced cranks, an addon engine API for fuel, combustion and animation, faults heard by ear, sound subtitles, the heat leftovers, the differentials' finish, the translation baseline), **written-down ideas that need a design** (cylinder deactivation, water-methanol injection, emissions and intake parts, a standalone alternator), and **the suggestions tagged Considering on Discord** (a pinion-and-ring-gear starter, split crank pins, a turbo-damage runaway in wear mode, used oil into the flare stack, two-strokes, two-rod cranks, a benchtop designer); nothing decided (author, 2026-12-06; proposed) | Medium |
+| 2.6 | Stop and Go (working title) | A **compression brake** that lets an engine hold a network back, and **intake air from the biome** as an option, off by default (author, 2026-11-29); a **Create: Power Grid test row** (author, 2026-11-29); **engines in the dry hulls of Create: Atmospherics** (author, 2026-11-29) (biome air, Power Grid and the dry hulls moved to 2.5.1 and built, author, 2026-11-30); a **Variable Governor** that redstone moves between a low and a high idle (author, 2026-11-30); **a throttle that takes hold sooner** (author, 2026-11-30); an **Exhaust Brake** that stops and brakes rotaries (author, 2026-11-30); a **Create: Electro Energetics test row** and a **Create: Atmospherics test row** (author, 2026-11-30); a **Create: Low-Heated test row** (author, 2026-12-01; built, as is the reboiler support); the brakes, the governor and the throttle are built too; the baseline translations moved to 2.7 (author, 2026-12-01); **shipped as 2.6.0 (2026-12-01)** | Medium to large |
+| 2.7 | Laughing Gas (working title; was Many Tongues until 2026-12-02) | **The baseline translations** (author, 2026-11-29; moved here from 2.6 on 2026-12-01, below) and **a translation harness** that translates all new and changed text by machine (author, 2026-11-29; placed here rather than in 3.0 by choice, as the author left it open); **nitrous oxide**: a liquid, a vaporiser and a gas in the intake manifolds (author, 2026-11-23; moved from 2.6 on 2026-12-01); **shipped as 2.7.0 (2026-12-03), and 2.7.1 the same day**; nitrous went out whole, but the translations went out unfinished (Russian 491 lines, the other languages none, exception E6); Russian, Chinese and Turkish were completed in 2.8.0 and five languages are still to do | Medium to large |
+| 2.8 | Breathing Room (working title) | **a hi-flow intake and exhaust manifold pair**: drop-in blocks that breathe more at high flow, with the standard manifolds unchanged (author, 2026-12-02, made a pair 2026-12-03; built 2026-12-04); **a dyeable, deeper Maker's Plate**: dye for the face and rim, glow ink, torque on the plate, a stale-stamp note and a performance rating and class from D to X, scored from power and torque (author, 2026-12-02; built 2026-12-03), and plates that join into bigger plates (author, 2026-12-04; built); **shafts and cogwheels geared one to one are part of the engine** for flywheels and alternators, not starters (author, 2026-12-03; built); **differentials**: two engines summed onto one shaft, or one engine split across two loads, open, limited-slip or locked (author, 2026-12-03; splitting and summing blocks, with recipes, models and Ponder pages, built 2026-12-04); **shipped as 2.8.0 (2026-12-06), with 2.8.1 the same day** (a sound crash fix) | Medium |
+| 2.9 | Loose Ends (working title) | **Plans saved for later** (balanced cranks, an addon engine API for fuel, combustion and animation, faults heard by ear, sound subtitles, the heat leftovers, the differentials' finish, the five languages still without translations, WTHIT and The One Probe, stale Pocket Sized and Aeronautics test rows), **written-down ideas that need a design** (cylinder deactivation, water-methanol injection, emissions and intake parts, a standalone alternator), and **the suggestions tagged Considering on Discord** (a pinion-and-ring-gear starter, split crank pins, a turbo-damage runaway in wear mode, used oil into the flare stack, two-strokes, two-rod cranks, a benchtop designer); nothing decided (author, 2026-12-06; proposed) | Medium |
 | 3.0 | Clean Slate | The second breaking cleanup: drop 1.x migrations, regenerate baselines, API 2.0 | Large |
 
 **Shipped so far (tags):** 2.0.0 (2026-11-21), 2.0.1 and 2.0.2 (2026-11-22), 2.1.0 (2026-11-23), 2.2.0 (2026-11-24), 2.3.0 (2026-11-25), 2.4.0 (2026-11-27), 2.5.0 (2026-11-29), 2.5.1 (2026-11-30), 2.6.0 (2026-12-01), 2.7.0 and 2.7.1 (2026-12-03), and 2.8.0 and 2.8.1 (2026-12-06). 2.9 is proposed and
@@ -1364,6 +1366,8 @@ Both go under Exceptions in the next release record. Neither changes how an engi
 
 ### Where 2.5 stands (2026-11-29)
 
+**Status, 2026-12-06:** shipped as 2.5.0 (2026-11-29) and 2.5.1 (2026-11-30). The lists below are the state on 2026-11-29. What "Planned and not built" names and 2.5 never built moved to [2.9](#29-loose-ends-working-title-author-2026-12-06-proposed).
+
 Not released. What changes for a player is owned by the 2.5.0 changelog in [LISTING.md](LISTING.md); this only places it against
 the plan below. Much of it has not been seen or heard in game: the notes in each section say what.
 
@@ -1973,6 +1977,8 @@ output stud, and its outline loses the lugs with them.
 
 ## 2.6 Stop and Go (working title, author, 2026-11-30; first placed as "Nitrous", 2026-11-28)
 
+**Status, 2026-12-06:** shipped as 2.6.0 (2026-12-01): the governor, brakes and throttle response, the test rows, and the audit's fixes. Nitrous went to 2.7 and the baseline translations moved to 2.7 (2026-12-01); the biome air, Power Grid and dry-hull rows went out in 2.5.1.
+
 The author moved nitrous oxide here from 2.5 on 2026-11-28, and on to 2.7 on 2026-12-01. On 2026-11-29 the author picked two more ideas from a list of new
 ones, and they are placed here: the **compression brake** and **intake air from the biome**. Two others from the same list are
 written down without a place (see "Written down, not placed" after this release). The same day the author also placed a
@@ -2522,6 +2528,8 @@ Order (author, 2026-12-03: Russian, then Chinese, then Turkish, everything else 
 
 ## 2.7 Laughing Gas (working title; author, 2026-12-02)
 
+**Status, 2026-12-06:** shipped as 2.7.0 and 2.7.1 (2026-12-03). Nitrous oxide shipped whole. The translations shipped unfinished and were accepted as an exception (E6 in [v2.7.0](releases/v2.7.0.md)); Russian, Chinese and Turkish were completed in 2.8.0, and Portuguese, Spanish, French, Arabic and Hindi have no file yet ([2.9](#29-loose-ends-working-title-author-2026-12-06-proposed)).
+
 The translation harness, and nitrous oxide, which the author moved here from 2.6 on 2026-12-01. The first working
 title, Many Tongues (2026-11-29), was chosen for the harness alone; the author renamed it Laughing Gas on 2026-12-02
 to cover nitrous.
@@ -2796,6 +2804,8 @@ reload with the gas on; chunk unload), a `LegacyWorldGameTests` case showing a 2
 re-run, since `engine/sim` changes. The fluid joins `compat/manifest.txt` when it ships.
 
 ## 2.8 Breathing Room (working title; author, 2026-12-02; proposed)
+
+**Status, 2026-12-06:** shipped as 2.8.0 and 2.8.1 (2026-12-06). The Hi-flow manifolds, the Maker's Plate work, geared flywheels and alternators, the stacked-turbo ceiling and both differentials are in it. What the differentials still lack is listed in [2.9](#29-loose-ends-working-title-author-2026-12-06-proposed). The text below is the plan and the build notes as they stood.
 
 The author picked one idea from a talk about adding depth to the exhaust (2026-12-02): a hi-flow exhaust manifold. On
 2026-12-03 the author made it a pair, since a freer exhaust alone cannot fill a cylinder faster than its intake lets air in,
@@ -3088,7 +3098,7 @@ list in [ROADMAP.md](ROADMAP.md) stands except where an entry below names it and
 
 ### Plans saved for later, from earlier versions
 
-Each was planned or promised and is not built (checked against the code on 2026-12-06).
+Each was planned or promised and is not built. Each was checked against the code and the 2.8.1 tag on 2026-12-06, and what turned out to be built already was left out: the 2.0 part-depth items (all ten are built; the wastegate and blow-off item became particles only, by the author's choice on 2026-11-20, and Auto shift profiles are in), the second example addon (`examples/racing-addon`, a flywheel), Jade, and Forge Energy into batteries.
 
 - **Balanced crank types** (2.5, "Crank types"; planned, not built). The lightweight and heavy-duty throws shipped in 2.5; the
   second tier that also smooths speed ripple, somewhat as a flywheel does, did not. Settle first: how a balanced crank stays
@@ -3099,9 +3109,12 @@ Each was planned or promised and is not built (checked against the code on 2026-
   fuel tank. This is also the answer to the two-stroke and Deltic requests below, which the author already pointed at the addon
   API. The rules in that section stand: a new API minor, new names in `compat/api-surface.txt`, and the combustion code opened by
   a refactor that leaves `compat/behaviour.txt` and `compat/trajectories.txt` untouched.
-- **Reach** (2.5, "Planned and not built"): WTHIT and The One Probe rows, and whether Forge Energy into batteries covers "Forge
-  Energy input for engines" (the author's call); moving to a newer Create (the Aeronautics row is still red, [COMPAT.md](COMPAT.md));
-  the Create: Petrochem world pass; and how a pocket-sized engine looks and sounds (its test row is built).
+- **Reach** (2.5, "Planned and not built"). Not built: WTHIT and The One Probe rows (Jade shipped in 2.5), and still the
+  author's call: whether Forge Energy into batteries, which did ship, covers "Forge Energy input for engines". Two test rows
+  have gone stale: Create: Pocket Sized is tested at 0.32.0 and a player's list on 2026-12-06 had 0.40.3, and
+  [COMPAT.md](COMPAT.md)'s Aeronautics row still reads red on 1.2.1 while the README's badge reads 1.3.2 and players run 1.3.3.
+  Both need a rerun and the rows rewritten. Still open from 2.5: the Create: Petrochem world pass, and how a pocket-sized
+  engine looks and sounds.
 - **Faults heard by ear** (2.4, "The sound rework"; not built). Knock lands on the firing that knocked, a worn rod knocks in time
   with the crank, a blown gasket chuffs in time with its cylinder; wear mode only, sound only, and no number or saved key moves.
 - **Subtitles for every sound** (2.4, "The sound rework"; not built). The warnings first (dry seizing, knock, a failing part); the
@@ -3110,19 +3123,19 @@ Each was planned or promised and is not built (checked against the code on 2026-
 - **Heat leftovers** (2.4, "Running Hot"; open there): a Fahrenheit toggle in the client config, and whether the Radiator's waste
   heat can warm a basin above it, as the heat exchanger does. Also noted open there: the Display Link now gives degrees where
   2.3 gave a different number, so a board built on 2.3 reads differently.
-- **Differentials, the unfinished half** (2.8). Placeholders were built and shipped: the lock dial stands in for open and
-  limited-slip tiers, the summing block was tested only with bare cranks at speeds set by hand, and there is no sound or
-  clutch wear. Left to settle: whether limited-slip becomes its own upgrade item, the dial's range and default, and a run of
-  the summing block with two real engines.
+- **Differentials, the unfinished half** (2.8). Both blocks, their recipes, models and Ponder pages shipped in 2.8.0 (the 2.8.0
+  changelog in [LISTING.md](LISTING.md) still calls them "in progress"). Left: no sound and no clutch wear; the lock dial
+  stands in for open and limited-slip tiers, so whether limited-slip becomes its own upgrade item, and the dial's range and
+  default, are open; and the summing block's tests use bare cranks at speeds set by hand, so a run with two real engines is owed.
 - **A dry engine still lends capacity while something else turns it** ("Known bug, not placed", below; the carry was fixed
   for the driven case in 2.8). Open there: whether the part that remains matters, and the weak-source test the roadmap suggests.
-- **Translations.** The harness shipped in 2.7; the baseline did not finish. The Russian run was 491 of 912 lines when it
-  stopped on 2026-12-03, Chinese and Turkish had none, the glossary is unreviewed by anyone who speaks the languages, the Azure adapter has
-  never met the live service, and credits and taking a reviewed sheet back in are not built. Hindi can be dropped.
+- **Translations.** The harness shipped in 2.7. Russian, Chinese and Turkish are complete in 2.8.0 (1,497 lines each, `translate.py
+  --check --strict` clean), machine translated and not yet read by a native speaker. Portuguese (Brazil), Spanish, French, Arabic
+  and Hindi have no file; Hindi was marked droppable. Not built: credits, taking a reviewed sheet back in, a live run of the Azure
+  adapter, and a native speaker's review of the glossary.
 - **Kept on hold** (not 2.9 work unless the author reopens them): variable valve timing, which needs a dyno sweep that shows it
-  pays, and from 2.0's "Part depth", the cosmetic wastegate and blow-off part (item 5) and an auto-shift profile (item 8).
-  The Forge 1.20.1 port passed its demand check (2026-11-24) and stays on its own branch, `port-sim-module`; it is not a 2.x
-  feature.
+  pays. The Forge 1.20.1 port passed its demand check (2026-11-24) and stays on its own branch, `port-sim-module`; it is not a
+  2.x feature.
 
 ### Ideas written down that need a design first
 
@@ -3168,7 +3181,8 @@ Eight threads carry the Considering tag. For each: who asked, what it comes to, 
   hook exists. Open: what the runaway does (an uncontrolled climb the governor cannot hold, a way to stop it by cutting
   air or fuel), what it breaks, and its smoke and sound.
 - **Used oil into a flare stack** (jujiweyes, 2026-12-06). Pump used oil from the pan or sump to a Flare Stack to burn it off.
-  runic: "actually pretty neat". Small: a second fluid the stack accepts, and an answer to what used oil is for besides
+  runic: "actually pretty neat". Small, and it would give the Flare Stack its first job: today `FlareStackBlock` only looks the
+  part (a chimney stood on a Condenser). Needs a second fluid the stack accepts, and an answer to what used oil is for besides
   recycling. Open: whether burning it is a sink with a cost (pollution, smoke) so it is not just a free drain.
 - **Two-stroke engines** (CoalDusty, with SilverThorn and Kimmo, "2 stroke engine please?", 2026-12-04). The two-stroke
   cylinder is on the Declined list ("no benefit", 2026-11-21; rotaries rev high, make less torque and wear faster). runic's
@@ -3195,7 +3209,7 @@ Eight threads carry the Considering tag. For each: who asked, what it comes to, 
 ### What goes in
 
 The author picks. A suggested cut, by work and risk, for the author to change: the saved plans with a design already written
-(balanced cranks with split pins, faults by ear, subtitles, the heat leftovers, the differential finish, the translations)
+(balanced cranks with split pins, faults by ear, subtitles, the heat leftovers, the differential finish, the five missing translations, the two stale test rows)
 and the three small Discord items (the ring gear starter, the used-oil flare, the turbo runaway in wear mode); then the addon API
 if the author wants addon engines to be a real route; the written-down ideas one at a time as each gets its design; and
 the two-stroke and the benchtop only on the author's explicit say, as above.
