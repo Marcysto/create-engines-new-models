@@ -258,15 +258,15 @@ exist, nothing empty, arguments match) and `LangTemplateTest` (every `%` is vali
 
 ## Progress badges
 
-Each language in `translations/languages.json` has a badge in the README and on the mod page, like the compatibility scores.
+Each language in `translations/languages.json` has a row in a table in the README and on the mod page, its badge beside its name, like the compatibility scores.
 `python tools/translate.py --badges DIR` writes a `<code>.json` badge and a `<code>.md` page for each of them from the committed
 files alone (no game, no translator, no key): the share is the lines of the English that have a translation in the file that ships,
 rounded down (so one missing line never reads 100%), and the page splits them into lines written by people and lines made by the
 machine. A language with nothing shipped reads "not started". The `Translation badges` workflow
 (`.github/workflows/translations.yml`) runs it on a push to master that touches the translations and publishes the result with
 `scripts/publish-translation-badges.sh` to `translations/` on the `badges` branch, beside the `compat/` folder of the compatibility
-scores. A share says nothing about how good a line is, and the pages say so. A new language in the table needs its badge
-added to the README and `docs/LISTING.md` (`TranslationBadgeDocsTest` fails until it is).
+scores. A share says nothing about how good a line is, and the pages say so. A new language in the table needs a row with its badge
+added to the tables in the README and `docs/LISTING.md` (`TranslationBadgeDocsTest` fails until it is).
 
 ## Where the languages stand
 
