@@ -37,8 +37,9 @@ description: Run the Create Engines release gate and fill in the sign-off record
   `git archive HEAD` export plus only your own files. Pick a copy name no other session would use: two gates once shared
   one and broke each other's run. Stage with `git commit -- <paths>` and recheck HEAD just before, because hunks have
   swapped between sessions' commits.
-- **The record must contain no literal open-box text outside real boxes.** The publish check greps for it anywhere, and
-  the template's intro line has it: reword or drop that line. It failed the first 2.6.0 tag.
+- **The record must contain no literal open-box text outside real boxes.** The publish check greps for it anywhere. It
+  failed the first 2.6.0 tag through the template's intro line (since reworded, held by `ReleaseTemplateTest`); records
+  copied before that fix may still carry it.
 - **Datagen's `.cache/`** once leaked into the jar (the exclude `.cache/**` is relative to the source dir). Check the jar entries.
 - **`runSmokeAudit --rerun verifyClientSmoke`:** `--rerun` goes after the run task, or Gradle reports UP-TO-DATE and
   rereads the old report. Likewise, an UP-TO-DATE `check` runs no tests, so use `unit check` after docs edits.

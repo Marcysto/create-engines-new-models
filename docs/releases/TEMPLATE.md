@@ -1,7 +1,7 @@
 # Release vX.Y.Z sign-off
 
 Copy this file to `docs/releases/vX.Y.Z.md` and fill it in. Rules are in [STABILITY.md](../STABILITY.md).
-The publish workflow refuses a release tag unless this file exists, has no unticked `[ ]` box left, and is signed.
+The publish workflow refuses a release tag unless this file exists, has no unticked box left, and is signed.
 Tick a box with `[x]`. Replace a box that does not apply with `n/a` and a reason. A known exception goes in the
 Exceptions section with a reason; it is never left as an unticked box.
 
