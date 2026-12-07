@@ -30,3 +30,21 @@ description: Run the Create Engines release gate and fill in the sign-off record
 4. Record what actually ran, with numbers. List every exception with who approved it.
 5. Write the Part 3 hands-on list from the changelog. Never tick Part 3 or sign for the author.
 6. Never tag, or ask for a tag, while a box is open or unexplained. Push and publish only when asked (committing follows CLAUDE.md).
+
+## Traps from past gates (2.5.0 to 2.8.0)
+
+- **Shared checkout.** Other sessions edit and commit during a gate, and `--copy` mirrors the dirty tree. Verify from a
+  `git archive HEAD` export plus only your own files. Pick a copy name no other session would use: two gates once shared
+  one and broke each other's run. Stage with `git commit -- <paths>` and recheck HEAD just before, because hunks have
+  swapped between sessions' commits.
+- **The record must contain no literal open-box text outside real boxes.** The publish check greps for it anywhere, and
+  the template's intro line has it: reword or drop that line. It failed the first 2.6.0 tag.
+- **Datagen's `.cache/`** once leaked into the jar (the exclude `.cache/**` is relative to the source dir). Check the jar entries.
+- **`runSmokeAudit --rerun verifyClientSmoke`:** `--rerun` goes after the run task, or Gradle reports UP-TO-DATE and
+  rereads the old report. Likewise, an UP-TO-DATE `check` runs no tests, so use `unit check` after docs edits.
+- **`jarServer` in a `.claude/worktrees` copy** needs `-PserverInstall=`.
+- **Heap:** each block state costs the client about 4 KB, so a new property on a block with thousands of states costs tens
+  of MB (the 2.6 and 2.8 heap scares). Compare with the last record (634 MB at 2.5.0, about 700 MB at 2.8.0).
+- **Sound bench:** it sets its own recorder hiss level. An untrusted run shows as "holes filled with zeros".
+- **Uploads:** Modrinth and CurseForge use `fail-mode: skip`, so a green Publish does not prove the upload. Check both
+  pages. Modrinth's public API has answered 404 since 2.2.0: the author's to check.
