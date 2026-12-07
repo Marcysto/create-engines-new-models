@@ -51,5 +51,3 @@ Standing rules for every release within a major version. They held for 1.x from 
   2.0.0, 2.3.0, 2.4.0, 2.5.0, 2.5.1 and 2.6.0, one 1.3 and one 1.4 engine, and empty saves for every block entity. Nothing saved by 2.0.1 to 2.2.0 is loaded (see
   above). The fixtures from 2.3.0 on are plain engines, so keys of batteries, the Dual-Mass Flywheel and wear are covered by their own GameTests and the
   manifest. Other builds (refining column, dyno) are only covered by the empty-save test and the saved-key manifest.
-- Nothing promises or tests the **wire**: whether a client and a server of different versions can join and play. A promise and a
-  guard are proposed for 2.9 in [ROADMAP-3.0.md](ROADMAP-3.0.md), "Wire compatibility drives the order".
