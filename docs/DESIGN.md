@@ -1721,18 +1721,27 @@ changes.
 `GeneratingKineticBlockEntity.applyNewSpeed` does `detachKinetics(); setSpeed(speed); attachKinetics();` on every speed
 change, which re-propagates the whole network. The internal ω is continuous, but the published Create speed:
 
-- changes at most once every 10 ticks (starting and stopping at once),
+- changes at most once every 10 ticks (starting and stopping at once; 5 ticks just after a throttle change, see below),
 - only when it differs from the published value by at least `max(1 RPM, 4%)` (hysteresis),
 - is an integer RPM.
 
-**The 10 ticks must not be shortened, even in a short burst.** Each speed increase detaches and reattaches the network, which
-adds to Create's flicker count on every block; the count drains one a tick and a block past 128 is broken. Tried at 3 ticks
-(2026-11-30), a quick climb broke a crank throw within three seconds (`ThrottleResponseGameTests`).
+**The 10 ticks must not be shortened where the flicker is not handed back.** Each speed increase detaches and reattaches the
+network, which adds to Create's flicker count on every block; the count drains one a tick and a block past 128 is broken.
+Tried at 3 ticks (2026-11-30), before the hand-back below, a quick climb broke a crank throw within three seconds
+(`ThrottleResponseGameTests`).
 Ten ticks only just drains: a new speed adds 10 to every block (5 to stop, 5 to start) and ten ticks take 10 off, so
 anything else that stops the line on top of it (a transmission's shift, a second box in a row, a second engine on the
 network) used to climb until a block broke. Since 2.8, a new speed, and a transmission's shift, waits while any block of the
 network is above 90 (`FlickerBudget`); starting and stopping never wait. A line that nothing else stops never gets near 90,
 so it is answered as before.
+The speed an engine sends while it runs is Create taking the network off and putting it back to carry it: every block drops
+to zero and is turning again in the same tick, which is what costs the 10. That cost is not real, so `ShaftPublisher` takes
+the scores before the speed and hands back what it added (`FlickerBudget.Restart`, through the `KineticFlickerAccess`
+accessor mixin; at most 10 a block, so a conflict that swings a block more stays counted). A real start or stop stays
+counted, and so does a transmission's shift, so the 90 gate now waits only for something other than the engine's own
+speeds: a line that used to hover near it no longer does, and nothing waits. Create's in-place propagation was not an
+alternative: a speed that rises inside its own network reads as a conflict and destroys the block (`propagateNewSource`),
+which is why Create detaches and attaches in the first place.
 Also tried: letting one speed go early after a throttle change and making the next wait as much longer, so the average
 stayed one in 10 ticks. It was taken out: on the test engines the falling speed arrived no sooner (at some timings 2 ticks
 later), and the governed engine answered in 31 ticks where it had taken 21.
@@ -1745,6 +1754,11 @@ of the time everything is as before: the steadier mean also smooths a governor's
 quicker one would send to the network. Measured on the one-cylinder test engine, ticks until the shaft was 5% faster:
 fuel rack at 84 RPM 49 before and 21 now, governor 56 and 21, throttle body (spark, 141 RPM) 67 and 41. What is left is the
 engine's own inertia (`crankshaft.revResponse`), up to half a cycle of lag in the mean, and the 10 ticks.
+Since 2.8.2, with the flicker of a running engine's speeds handed back (above), those 60 ticks also send a speed every 5
+ticks instead of 10, on a network of up to 100 blocks (each speed is a full propagation, so a bigger one keeps 10). Measured
+the same way: fuel rack 21 to 13, throttle body 41 to 13; the governor stays at 21, as its own smoothing of the measured
+speed, not the shaft, is what it waits on. A governed engine pumped between two speeds left no flicker on the shafts behind it
+(`FlickerBudgetGameTests.aRevvingEngineLeavesNoFlickerBehind`), and the quick climb that once broke a throw no longer does.
 
 Capacity updates (`notifyStressCapacityChange` → `KineticNetwork.updateCapacityFor`) are cheap (a sum plus a sync), but
 we still rate-limit them to every ~5 ticks and only on meaningful change. Create's steam engine does something similar:

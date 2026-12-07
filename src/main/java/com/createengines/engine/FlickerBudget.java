@@ -1,5 +1,6 @@
 package com.createengines.engine;
 
+import com.createengines.mixin.KineticFlickerAccess;
 import com.simibubi.create.content.kinetics.KineticNetwork;
 import com.simibubi.create.content.kinetics.base.KineticBlockEntity;
 
@@ -24,6 +25,59 @@ public final class FlickerBudget {
 	public static final int BUSY = 90;
 
 	private FlickerBudget() {
+	}
+
+	/**
+	 * A speed change of ours while the engine runs is not a real stop and start: Create takes the network off and puts it
+	 * back to carry it, which is what costs every block 10, and each block is turning again at once. So what that added is
+	 * handed back. At most {@link #RESTART} a block: a conflict that swings a block more than that (a hand crank fighting
+	 * the engine) stays counted, and so does everything else that stopped the line.
+	 */
+	public static final int RESTART = 10;
+
+	/** The scores of a network before a change of ours, to hand back what the change added. */
+	public static final class Restart {
+
+		private final KineticBlockEntity[] blocks;
+		private final int[] before;
+
+		private Restart(KineticBlockEntity[] blocks) {
+			this.blocks = blocks;
+			before = new int[blocks.length];
+			for (int i = 0; i < blocks.length; i++)
+				before[i] = blocks[i].getFlickerScore();
+		}
+
+		/** Call once the change is done. */
+		public void refund() {
+			for (int i = 0; i < blocks.length; i++) {
+				KineticBlockEntity block = blocks[i];
+				if (block.isRemoved() || !(block instanceof KineticFlickerAccess access))
+					continue;
+				int added = block.getFlickerScore() - before[i];
+				if (added > 0)
+					access.createEngines$setTally(before[i] + Math.max(0, added - RESTART));
+			}
+		}
+	}
+
+	/** Whether a speed of {@code be}'s can have its flicker handed back (the accessor mixin applied). */
+	public static boolean refunds(KineticBlockEntity be) {
+		return be instanceof KineticFlickerAccess;
+	}
+
+	/** Takes the scores of {@code be}'s network, itself included, before a speed change. */
+	public static Restart watch(KineticBlockEntity be) {
+		if (!be.hasNetwork())
+			return new Restart(new KineticBlockEntity[] {be});
+		java.util.Set<KineticBlockEntity> members = be.getOrCreateNetwork().members.keySet();
+		KineticBlockEntity[] blocks = new KineticBlockEntity[members.size() + 1];
+		int i = 0;
+		blocks[i++] = be;
+		for (KineticBlockEntity member : members)
+			if (member != be && i < blocks.length)
+				blocks[i++] = member;
+		return new Restart(i == blocks.length ? blocks : java.util.Arrays.copyOf(blocks, i));
 	}
 
 	/** Whether any block of {@code be}'s network, itself included, is above {@link #BUSY}. */

@@ -93,6 +93,42 @@ public class FlickerBudgetGameTests {
 		});
 	}
 
+	/**
+	 * A speed sent while the engine runs is not a real stop and start, and is not kept in the flicker score: a governed
+	 * engine pumped between two speeds, with plain shafts behind it, never climbs, and keeps sending speeds (none waits).
+	 */
+	@GameTest(template = "empty_large", timeoutTicks = 1500)
+	public static void aRevvingEngineLeavesNoFlickerBehind(GameTestHelper helper) {
+		TestEngine.build(helper.getLevel(), helper.absolutePos(BlockPos.ZERO), true);
+		BlockPos governor = new BlockPos(3, 3, 2);
+		helper.setBlock(governor, CEBlocks.GOVERNOR.getDefaultState());
+		((GovernorBlockEntity) helper.getBlockEntity(governor)).target.setValue(160);
+		BlockPos signal = governor.north();
+		for (int i = 0; i < 6; i++)
+			helper.setBlock(new BlockPos(6 + i, 2, 2), AllBlocks.SHAFT.getDefaultState()
+				.setValue(BlockStateProperties.AXIS, Axis.X));
+		int[] worst = new int[1];
+		helper.runAtTickTime(1, () -> signal(helper, signal, 8));
+		helper.runAtTickTime(300, () -> helper.setBlock(TestEngine.STARTER_POWER, Blocks.AIR));
+		for (int tick = 400, turn = 0; tick < 1300; tick += 40, turn++) {
+			int power = turn % 2 == 0 ? 15 : 8;
+			helper.runAtTickTime(tick, () -> signal(helper, signal, power));
+		}
+		EveryTick.run(helper, () -> {
+			if (helper.getTick() < 400)
+				return;
+			for (int x = 6; x <= 11; x++)
+				if (helper.getLevel()
+					.getBlockEntity(helper.absolutePos(new BlockPos(x, 2, 2))) instanceof KineticBlockEntity k)
+					worst[0] = Math.max(worst[0], k.getFlickerScore());
+		});
+		helper.runAtTickTime(1400, () -> {
+			CreateEngines.LOGGER.info("[flicker] revving engine, plain shafts: worst {}", worst[0]);
+			helper.assertTrue(worst[0] <= 20, "Speeds sent while running still counted: worst score " + worst[0]);
+			helper.succeed();
+		});
+	}
+
 	/** Box, three shafts, box, three shafts, along x from {@code x0}. */
 	private static void line(GameTestHelper helper, int x0, int y, int z) {
 		for (int i = 0; i < 8; i++) {

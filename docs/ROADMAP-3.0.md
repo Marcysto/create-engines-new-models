@@ -2183,6 +2183,11 @@ after a throttle change, since used always it sent more speeds from a governed e
 about the throttle itself is sent, so the note's load answers no sooner than before. The Variable Governor is not built, so
 its test is still owed.
 
+**Step 4 revisited (2026-12-07), built for 2.8.2:** Create's flicker cost for a running engine's own speed is handed back
+(`FlickerBudget.Restart`, at most 10 a block), so for those 3 seconds the shaft gets a speed every 5 ticks on networks of up to
+100 blocks. Fuel rack 21 to 13 ticks, throttle body 41 to 13, governor unchanged at 21. Within the 2026-11-30 approval: it
+changes when existing builds react, not torque, capacity or steady speed. Not seen in game.
+
 ### Intake air from the biome and dimension (author, 2026-11-29; proposed; an option, off by default in 2.x)
 
 **Moved to 2.5.1 and built (the author, 2026-11-30)** as `altitude.biomeIntakeAir`, off by default. Measured peak torque

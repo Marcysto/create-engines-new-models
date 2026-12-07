@@ -278,6 +278,15 @@ that changes how an existing engine behaves says so in its changelog. More on
 - [Design notes](https://github.com/R-unic/create-engines/blob/master/docs/DESIGN.md), how the simulation works
 ```
 
+## Changelog for 2.8.2
+
+- **Changed, throttle response (existing builds are affected):** for 3 seconds after a throttle, fuel rack or governor signal
+  changes, an engine now sends its shaft a new speed every quarter second instead of every half second, on a network of up to
+  100 blocks. On the one-cylinder test engine the shaft started to climb 13 ticks after a fuel rack or Throttle Body change,
+  where it took 21 and 41; a governor answers as before. A running engine's own speed changes no longer count towards
+  Create's overspeed flicker limit (a real start or stop, or a shift, still does), so lines whose blocks used to sit near it
+  no longer wait on it. Engines do not climb faster, and their torque, stress capacity and steady speed are unchanged.
+
 ## Changelog for 2.8.1
 
 - Fix, **a crash in the sound engine that 2.8.0 still had** (`ConcurrentModificationException` in `SoundEngine.tickNonPaused`,
