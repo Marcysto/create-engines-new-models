@@ -3109,7 +3109,7 @@ lowest priority.
 
 | Tier | Item | Size | Touches `engine/sim`? |
 | --- | --- | --- | --- |
-| 1 | Dry-engine capacity: close the last case | Small | No (tests; a fix only if a test finds one) |
+| 1 | Dry-engine capacity: close the last case (**done 2026-12-07**, tests only) | Small | No (tests; a fix only if a test finds one) |
 | 1 | Temperature unit toggle (Fahrenheit) | Small | No |
 | 1 | Subtitles for every sound | Small | No |
 | 1 | Used oil into the Flare Stack | Small | No |
@@ -3145,6 +3145,13 @@ turns it; the line is still carried once the drive lets go). What nothing tests 
   a behaviour change to be shown to the author before it lands ([COMPATIBILITY.md](COMPATIBILITY.md)), with the exception owed in
   the record. Reproduce first; nothing is changed by reading alone.
 - **Not needed:** a new setting or a dial.
+- **Done (2026-12-07): all four pass, so the bug is closed with no change to the code.** The tests, in `DryCarryGameTests`:
+  (1) `aWeakSourceTurningADryEngineIsStillOverstressed` (a hand crank and four presses: overstressed, nothing lent);
+  (2) `aDryEngineCrankedFromItsBatteriesLendsOnlyItsStartersStress` (a battery-cranked spark engine with two presses lends no
+  more than twice its own starters' stress on its line, here nothing); (3) `twoDryEnginesOnOneLineLendOnlyAsTheyCoast` (neither
+  lends while a motor turns them, both carry once it lets go); (4) `aLineIsCarriedWhenItsFiringEngineStops` (the dry engine lends
+  nothing while the other fires; when that one's fuel runs out the line is not overstressed on any tick of the coast). The two
+  engine tests run in `CrankLineGameTests`' coupling-off batch.
 
 #### Temperature unit toggle
 
@@ -3454,6 +3461,8 @@ afresh ([SMOKE.md](SMOKE.md), "The trailer"). Behaviour changes in wear mode onl
 moved. Any change to an existing number needs the author's explicit say-so and goes in the release record's Exceptions.
 
 ## Known bug, not placed: a dry engine lends capacity while driven (found 2026-12-01)
+
+**Closed (2026-12-07).** The four cases the 2.9 plan listed are tested and pass with the 2.8.0 fix as it is; see the 2.9 entry, "The dry engine's last case".
 
 **Partly fixed (2026-12-02, author said "fix both", after a CurseForge report of a starter and crank that ran for ever with
 stress of 25 digits).** The units are mended: the capacity is lent per RPM, as a network reads it, with twice the stress asked

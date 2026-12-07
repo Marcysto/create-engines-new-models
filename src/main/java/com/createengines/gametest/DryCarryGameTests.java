@@ -3,8 +3,15 @@ package com.createengines.gametest;
 import static com.createengines.gametest.EngineRigs.*;
 
 import com.createengines.CreateEngines;
+import com.createengines.config.CEConfig;
+import com.createengines.content.battery.BatteryBlockEntity;
 import com.createengines.content.crankshaft.CrankshaftBlockEntity;
+import com.createengines.content.head.CylinderHeadBlockEntity;
+import com.createengines.content.starter.StarterBlockEntity;
+import com.createengines.engine.EngineState;
 import com.simibubi.create.AllBlocks;
+import com.simibubi.create.content.kinetics.base.DirectionalKineticBlock;
+import com.simibubi.create.content.kinetics.crank.HandCrankBlockEntity;
 import com.simibubi.create.content.kinetics.motor.CreativeMotorBlock;
 import com.simibubi.create.content.kinetics.motor.CreativeMotorBlockEntity;
 
@@ -13,6 +20,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.world.level.block.Blocks;
+import net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
@@ -28,18 +36,36 @@ public class DryCarryGameTests {
 	/** On the west end of the crankshaft, where the spark engine's alternator goes. */
 	private static final BlockPos DRIVE = TestEngine.ALTERNATOR;
 	private static final int DRIVE_RPM = 32;
+	/** The second engine's crank, on the line {@link TestEngine#addCoupledLine} adds, and the free end beyond its throw. */
+	private static final BlockPos SECOND_CRANK = new BlockPos(1, 2, 4);
+	private static final BlockPos SECOND_END = TestEngine.THROW_2.east();
 
-	/** A dry engine with no starter, its crank turned by a creative motor, with two presses on its output. */
-	private static void build(GameTestHelper helper) {
+	/** A dry engine with no starter and two presses on its output, its crank ready for a drive at {@link #DRIVE}. */
+	private static void buildDry(GameTestHelper helper, int presses) {
 		buildSingleCylinder(helper, false);
 		helper.setBlock(STARTER_POWER, Blocks.AIR);
 		helper.setBlock(STARTER, Blocks.AIR);
 		helper.setBlock(TestEngine.MOTOR, Blocks.AIR);
-		helper.setBlock(DRIVE, AllBlocks.CREATIVE_MOTOR.getDefaultState()
-			.setValue(CreativeMotorBlock.FACING, Direction.EAST));
-		((CreativeMotorBlockEntity) helper.getBlockEntity(DRIVE)).generatedSpeed.setValue(DRIVE_RPM);
 		helper.setBlock(PRESS, alongX(AllBlocks.SHAFT.getDefaultState()));
-		placePresses(helper, 2);
+		placePresses(helper, presses);
+	}
+
+	/** As {@link #buildDry}, its crank turned by a creative motor. */
+	private static void build(GameTestHelper helper) {
+		buildDry(helper, 2);
+		motor(helper, DRIVE, Direction.EAST);
+	}
+
+	private static void motor(GameTestHelper helper, BlockPos at, Direction facing) {
+		helper.setBlock(at, AllBlocks.CREATIVE_MOTOR.getDefaultState()
+			.setValue(CreativeMotorBlock.FACING, facing));
+		((CreativeMotorBlockEntity) helper.getBlockEntity(at)).generatedSpeed.setValue(DRIVE_RPM);
+	}
+
+	/** The second line as an engine of its own: two engines on one network, the coupling told to leave them apart. */
+	private static void addSecondEngine(GameTestHelper helper) {
+		GameTestConfig.save(CEConfig.MAX_COUPLED_LINES, 1);
+		TestEngine.addCoupledLine(helper.getLevel(), helper.absolutePos(BlockPos.ZERO));
 	}
 
 	@GameTest(template = "empty_large", timeoutTicks = 400)
@@ -67,6 +93,130 @@ public class DryCarryGameTests {
 			helper.assertTrue(crank.publishedCapacity() > 0 && !crank.isOverStressed(),
 				"A coasting engine carries its line: capacity " + crank.publishedCapacity() + ", overstressed "
 					+ crank.isOverStressed());
+			helper.succeed();
+		});
+	}
+
+	/**
+	 * A hand crank, a weak source, turning a dry engine with four presses on it: far more than the crank can give, so the line is
+	 * overstressed, as it would be with no engine on it. The dry engine once made up the difference with no fuel behind it.
+	 */
+	@GameTest(template = "empty_large", timeoutTicks = 400)
+	public static void aWeakSourceTurningADryEngineIsStillOverstressed(GameTestHelper helper) {
+		buildDry(helper, 4);
+		helper.setBlock(DRIVE, AllBlocks.HAND_CRANK.getDefaultState()
+			.setValue(DirectionalKineticBlock.FACING, Direction.WEST));
+		EveryTick.run(helper, () -> {
+			if (helper.getBlockEntity(DRIVE) instanceof HandCrankBlockEntity hand)
+				hand.turn(false);
+		});
+		helper.runAtTickTime(300, () -> {
+			CrankshaftBlockEntity crank = helper.getBlockEntity(PRIMARY);
+			helper.assertTrue(crank.getTheoreticalSpeed() != 0, "The hand crank should turn the line: " + crank.getTheoreticalSpeed());
+			helper.assertTrue(crank.publishedCapacity() == 0 && crank.isOverStressed(),
+				"A hand crank cannot carry four presses, and a dry engine adds nothing: capacity " + crank.publishedCapacity()
+					+ " per RPM, overstressed " + crank.isOverStressed() + ", stress " + crank.networkStress());
+			helper.succeed();
+		});
+	}
+
+	/**
+	 * A dry spark engine cranked by its starter from the batteries, with two presses on its line: the starter turns it, so it lends
+	 * no more than its own starters put on its own network, with the carry's headroom. That starter's input is not on the line, so
+	 * that is nothing, and the presses are not carried.
+	 */
+	@GameTest(template = "empty_large", timeoutTicks = 400)
+	public static void aDryEngineCrankedFromItsBatteriesLendsOnlyItsStartersStress(GameTestHelper helper) {
+		TestEngine.buildSpark(helper.getLevel(), helper.absolutePos(BlockPos.ZERO), true);
+		((CylinderHeadBlockEntity) helper.getBlockEntity(HEAD)).tank()
+			.drain(1000, FluidAction.EXECUTE);
+		helper.setBlock(TestEngine.ALTERNATOR, Blocks.AIR);
+		helper.setBlock(TestEngine.MOTOR, Blocks.AIR);
+		helper.setBlock(PRESS, alongX(AllBlocks.SHAFT.getDefaultState()));
+		placePresses(helper, 2);
+		((BatteryBlockEntity) helper.getBlockEntity(TestEngine.BATTERY)).charge(BatteryBlockEntity.CAPACITY);
+		helper.runAtTickTime(100, () -> {
+			CrankshaftBlockEntity crank = helper.getBlockEntity(PRIMARY);
+			StarterBlockEntity starter = helper.getBlockEntity(STARTER);
+			double speed = Math.abs(crank.getTheoreticalSpeed());
+			helper.assertTrue(starter.isElectric() && speed != 0,
+				"The batteries should crank the engine: electric " + starter.isElectric() + ", speed " + speed);
+			double own = starter.hasNetwork() && starter.network.equals(crank.network) ? starter.drag() * Math.abs(starter.getTheoreticalSpeed()) : 0;
+			double lent = crank.publishedCapacity() * speed;
+			helper.assertTrue(lent <= 2 * own + 0.5,
+				"A cranked dry engine lends only its own starters' stress, with headroom: " + lent + " SU against " + own
+					+ " of its starters and " + crank.networkStress() + " on the line");
+			helper.succeed();
+		});
+	}
+
+	/**
+	 * Two dry engines on one line, a motor turning it: neither lends, since a turning engine that is not firing drives nothing. Once
+	 * the motor lets go neither takes the other for a drive, so both carry the line as they coast.
+	 */
+	@GameTest(template = "empty_large", timeoutTicks = 400, batch = CrankLineGameTests.COUPLING_OFF)
+	public static void twoDryEnginesOnOneLineLendOnlyAsTheyCoast(GameTestHelper helper) {
+		buildDry(helper, 2);
+		addSecondEngine(helper);
+		motor(helper, SECOND_END, Direction.WEST);
+		helper.runAtTickTime(300, () -> {
+			CrankshaftBlockEntity first = helper.getBlockEntity(PRIMARY);
+			CrankshaftBlockEntity second = helper.getBlockEntity(SECOND_CRANK);
+			helper.assertTrue(first.controller() != second.controller() && first.getTheoreticalSpeed() != 0
+				&& second.getTheoreticalSpeed() != 0, "The motor should turn two separate engines: " + first.getTheoreticalSpeed()
+					+ ", " + second.getTheoreticalSpeed());
+			helper.assertTrue(first.publishedCapacity() == 0 && second.publishedCapacity() == 0,
+				"Neither dry engine lends while the motor turns them: " + first.publishedCapacity() + ", "
+					+ second.publishedCapacity());
+			helper.setBlock(SECOND_END, Blocks.AIR);
+		});
+		helper.runAtTickTime(305, () -> {
+			CrankshaftBlockEntity first = helper.getBlockEntity(PRIMARY);
+			CrankshaftBlockEntity second = helper.getBlockEntity(SECOND_CRANK);
+			helper.assertTrue(first.getTheoreticalSpeed() != 0, "The pair should still be coasting");
+			helper.assertTrue(first.publishedCapacity() > 0 && second.publishedCapacity() > 0 && !first.isOverStressed(),
+				"Coasting, each carries the line, neither held by the other: " + first.publishedCapacity() + ", "
+					+ second.publishedCapacity() + ", overstressed " + first.isOverStressed());
+			helper.succeed();
+		});
+	}
+
+	/**
+	 * A firing engine turning a dry one beside it, with a press on the line: the dry one lends nothing while the other fires. When
+	 * the firing one runs out of fuel, the line is carried as it coasts down, and not overstressed for a single tick.
+	 */
+	@GameTest(template = "empty_large", timeoutTicks = 1200, batch = CrankLineGameTests.COUPLING_OFF)
+	public static void aLineIsCarriedWhenItsFiringEngineStops(GameTestHelper helper) {
+		buildSingleCylinder(helper, true);
+		helper.setBlock(PRESS, alongX(AllBlocks.SHAFT.getDefaultState()));
+		placePresses(helper, 1);
+		addSecondEngine(helper);
+		helper.runAtTickTime(300, () -> helper.setBlock(STARTER_POWER, Blocks.AIR));
+		helper.runAtTickTime(600, () -> {
+			CrankshaftBlockEntity second = helper.getBlockEntity(SECOND_CRANK);
+			helper.assertTrue(summary(helper).state() == EngineState.RUNNING, "The fuelled engine should be running: " + summary(helper));
+			helper.assertTrue(second.getTheoreticalSpeed() != 0 && second.publishedCapacity() == 0,
+				"The dry engine is turned by the firing one and lends nothing: speed " + second.getTheoreticalSpeed() + ", capacity "
+					+ second.publishedCapacity());
+			((CylinderHeadBlockEntity) helper.getBlockEntity(HEAD)).tank()
+				.drain(1000, FluidAction.EXECUTE);
+		});
+		boolean[] coasted = new boolean[1];
+		EveryTick.run(helper, () -> {
+			if (helper.getTick() <= 600)
+				return;
+			CrankshaftBlockEntity first = helper.getBlockEntity(PRIMARY);
+			if (first.getTheoreticalSpeed() == 0)
+				return;
+			helper.assertFalse(first.isOverStressed(),
+				"The line went overstressed at tick " + helper.getTick() + " after the fuel ran out: first " + first.publishedCapacity()
+					+ ", second " + ((CrankshaftBlockEntity) helper.getBlockEntity(SECOND_CRANK)).publishedCapacity() + " per RPM, stress "
+					+ first.networkStress() + ", " + summary(helper));
+			if (summary(helper).state() != EngineState.RUNNING)
+				coasted[0] = true;
+		});
+		helper.runAtTickTime(1100, () -> {
+			helper.assertTrue(coasted[0], "The engine should have stopped firing and coasted: " + summary(helper));
 			helper.succeed();
 		});
 	}

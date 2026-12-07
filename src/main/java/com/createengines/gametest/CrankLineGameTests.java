@@ -50,7 +50,7 @@ public class CrankLineGameTests {
 	 * Turns coupling off for the whole server, so it runs alone: a coupled-engine test beside it would see two engines where
 	 * it built one. Which tests share a batch otherwise depends on how many there are.
 	 */
-	private static final String COUPLING_OFF = "crank-coupling-off";
+	static final String COUPLING_OFF = "crank-coupling-off";
 
 	/** Puts coupling back even when the test failed before it could. */
 	@AfterBatch(batch = COUPLING_OFF)
