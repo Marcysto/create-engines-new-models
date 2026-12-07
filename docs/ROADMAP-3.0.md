@@ -3121,6 +3121,68 @@ lowest priority.
 2.9 ships when its Tier 1 items other than the port are done and pass the gate; **the port does not hold it up** and ships on its
 own record (see the port entry). Tier 2 items join only when the author says yes to each.
 
+### Wire compatibility drives the order (author asked, 2026-12-07; proposed)
+
+[COMPATIBILITY.md](COMPATIBILITY.md) promises old worlds and old factories, but says nothing about the **wire**: what a client
+and a server of different versions can do together. Nothing tests it. This section proposes a promise, a cheap guard, and an order
+for 2.9 built around them. It was written from reading the code on 2026-12-07; nothing was run.
+
+**What crosses the wire today (read from the code):**
+
+| Surface | Where | Breaks a mixed join when |
+| --- | --- | --- |
+| Synced registries | every block, item, fluid, block entity type, particle type, sound event and data component type | any entry is added or removed. NeoForge compares them at login and refuses the join (to be confirmed once by hand, not assumed) |
+| Custom payloads | `AdvancementSting` registrar, version `"1"`, `.optional()`: `sting` and `wear_mode` to the client, `import_blueprint` to the server | a payload's fields change without the version moving; `optional()` lets the channel be missing, so a changed shape would be misread, not refused |
+| Stream codecs | `RefiningRecipe`, `RecordedBlueprint`, the four particle options, the four `CEComponents` | any field is added, removed or reordered |
+| Block entity update tags | 46 files with `sendData`, `notifyUpdate` or an update tag, 33 with a `clientPacket` branch | a client reads a key that is missing and does not fall back (NBT itself tolerates extra and missing keys) |
+| Value boxes | Create's scroll-value packet carries a plain int, e.g. the throw angle's **step index** (0 to 23 at `THROW_ANGLE_STEP` = 15) | the meaning of an int changes while its key stays |
+| Display Link text, goggle and Jade lines | built on the server as components | a lang key is missing on the client (shows the raw key; no crash) |
+
+The mod is `side="BOTH"`, so a client without it cannot join at all; the question is only about two versions of it.
+
+**Proposed promise (the author's to accept):**
+
+1. **Within a minor version, any patch joins any patch.** A 2.9.0 client joins a 2.9.3 server and the reverse. So a patch release
+   adds nothing to a synced registry, changes no stream codec or payload shape, and gives no existing int or key a new meaning.
+   Anything that would is held for the next minor.
+2. **Across minor versions, both sides match,** and a mismatch fails **at login with a readable message**, never mid-play with a
+   decode error or a wrong number. The payload registrar's version moves whenever a payload's shape does, so a shape change is
+   refused instead of misread.
+3. **No wire promise between the NeoForge build and the Forge 1.20.1 port.** They never connect (different game versions). The
+   port gets its own channel version and states that.
+
+**The guard, kept cheap** (the author wants fast small releases): `compat/wire.txt`, checked by a new unit test (a wire manifest test, not yet written), with
+three kinds of lines: the payload ids with the registrar version; a fingerprint of each stream codec (the bytes of a fixed sample,
+reusing `CodecFuzzGameTests`' subjects); and the synced registry ids, read from `compat/manifest.txt` rather than copied. Same
+rules as the other baselines: lines are appended, never edited within a minor; a changed fingerprint fails, and the fix is a new
+payload version and a minor release, not a new line. The test reads the version from `gradle.properties` so it knows whether a
+patch is being built. One Part 3 box per minor release: join a server of the previous patch of that minor with the new client,
+and the reverse, by hand. No two-version harness is built.
+
+**What each 2.9 item does to the wire, and the design choice that keeps it off:**
+
+| Item | Wire change | Choice |
+| --- | --- | --- |
+| Dry engine, last case | none | |
+| Temperature toggle | none: a client setting; the Display Link unit is saved in the link's own settings and travels in Create's link packet | keep the conversion on the client; the server never formats in Fahrenheit except for the Display Link |
+| Subtitles | none: `sounds.json` and lang only, no new sound event | |
+| Used oil into the Flare Stack | a new block entity type (registry) and a tank in the update tag | 2.9.0 only; the client reads a missing tank as empty |
+| Balanced crank throw | a new block and item (registry); a new `CrankType` member | 2.9.0 only; check that `CrankType` is never sent or saved by ordinal before adding it last |
+| API 1.5, animation | none if the angle is the one the mod's own parts already get from kinetic speed and the synced phase | a new synced number is a payload or update-tag change, so prefer the existing one; decide before building |
+| API 1.5, fuel supply and combustion | none: server side | |
+| Forge port, wave 0 | none: moves source, not behaviour | |
+| Split crank pins (Tier 2) | **yes, and a save change too** (below) | 2.9.0 only, or not at all in 2.x |
+| Turbo seal leak (Tier 2) | a new saved state and goggle line in the update tag | 2.9.0 only; a missing key reads as no leak |
+| Ring gear (Tier 3) | a new block (registry) | the next minor if it misses 2.9.0 |
+
+**So the order is:** everything that touches a registry, a codec, a payload or a synced int lands **before 2.9.0 is tagged**: the
+Flare Stack's block entity, the balanced throw, any Tier 2 item the author picks, and the wire manifest test itself, recorded from
+the 2.9.0 tree. The wire-free items (dry-engine tests, the toggle, subtitles, API fuel and combustion, the port's wave 0) can ship in
+2.9.0 or any 2.9.x patch. An item not ready for 2.9.0 that touches the wire waits for 2.10, not a patch.
+
+**Open for the author:** (1) the promise above, especially "any patch joins any patch"; (2) whether the guard is worth its upkeep
+(proposed: yes, one unit test, no GameTest); (3) whether the one hand-check per minor goes in the release template's Part 3.
+
 ### Tier 1
 
 #### The dry engine's last case (closes "Known bug, not placed", below)
@@ -3317,9 +3379,13 @@ angle so the engine fires evenly. The request is the Ford Essex and Taunus V4s.
   vee) prints, for each, the firing intervals the planner can reach against the even ideal of 720 divided by the cylinder count. If every
   case already reaches the ideal, **the answer is that the mod already gives it**, and the work is a Ponder note and a reply.
 - **If some cases do not reach it,** the cause is the step: a real split pin is an offset of a few degrees that a 15 degree throw
-  step cannot make. The additive fix is a finer step on the throw (5 degrees, in the Timing Tool's range), which keeps every
-  saved angle valid since 15 is a multiple of 5, and does not re-plan existing engines; an engine re-planned by a player may find
-  a finer optimum. No block, and no new dial. A pin that really carries two rods at once (two cylinders on one throw) is a
+  step cannot make. The additive fix is a finer step on the throw (5 degrees, in the Timing Tool's range), which does not re-plan
+  existing engines; an engine re-planned by a player may find a finer optimum. No block, and no new dial. **Correction
+  (2026-12-07, from the wire plan above):** the throw's value box, its saved key and the blueprint's `throw_angle` all hold a
+  **step index** (0 to 23), not degrees, so changing `THROW_ANGLE_STEP` would turn every saved 45 degree throw into 15 degrees and
+  a 2.8 client's box would show the wrong angle. A finer step needs a new saved key and blueprint key in the finer unit, with the
+  old index read as 15 degree steps when the new key is missing, and the old key still written for older readers. That makes this
+  medium, not small, and it can only land in a minor release (see "Wire compatibility drives the order"). A pin that really carries two rods at once (two cylinders on one throw) is a
   different change to the layout scanner and is not proposed.
 - **Where it sits:** beside the balanced crank, but it does not need it.
 - **Tests:** the survey as a test with fixed expectations, the planner's existing tests, `compat/` untouched, blueprint round trip
@@ -3441,6 +3507,7 @@ lost. Each is the author's to place; none is given a tier.
 5. API 1.5's shape for the fuel supply (a source names its fuel block) and whether the opposed-piston example is moved or joined by a
    third.
 6. Which Tier 2 items go in.
+7. The wire promise and its guard (see "Wire compatibility drives the order"), which decide what must land before 2.9.0 is tagged.
 
 **Tests and docs when built, as always:** every feature ships with its tests, its Ponder line, goggle readout, trailer entry and
 changelog line; anything in `engine/sim` re-runs `pitest` (the balanced throw, the addon API's combustion split, the runaway); a
