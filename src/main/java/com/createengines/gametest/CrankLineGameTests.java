@@ -29,9 +29,11 @@ import com.simibubi.create.content.kinetics.base.KineticBlockEntityVisual;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Direction.Axis;
+import net.minecraft.gametest.framework.AfterBatch;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.util.Mth;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.fluids.FluidStack;
@@ -43,6 +45,18 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 @GameTestHolder(CreateEngines.MOD_ID)
 @PrefixGameTestTemplate(false)
 public class CrankLineGameTests {
+
+	/**
+	 * Turns coupling off for the whole server, so it runs alone: a coupled-engine test beside it would see two engines where
+	 * it built one. Which tests share a batch otherwise depends on how many there are.
+	 */
+	private static final String COUPLING_OFF = "crank-coupling-off";
+
+	/** Puts coupling back even when the test failed before it could. */
+	@AfterBatch(batch = COUPLING_OFF)
+	public static void afterCouplingOff(ServerLevel level) {
+		GameTestConfig.save(CEConfig.MAX_COUPLED_LINES, CEConfig.MAX_COUPLED_LINES.getDefault());
+	}
 
 	/** An exhaust manifold joined to a head, with an outlet on the end of it, carries the exhaust and the engine runs. */
 	@GameTest(template = "empty", timeoutTicks = 900)
@@ -232,7 +246,7 @@ public class CrankLineGameTests {
 	 * output as something driving them. They must not hold each other up: with no fuel and no outside drive, once the
 	 * starter lets go both must run down and stop, and a restart must not bring the pair back to a steady speed.
 	 */
-	@GameTest(template = "empty", timeoutTicks = 1500)
+	@GameTest(template = "empty", timeoutTicks = 1500, batch = COUPLING_OFF)
 	public static void twoEnginesOnOneNetworkDoNotHoldEachOtherUp(GameTestHelper helper) {
 		int coupledLines = CEConfig.MAX_COUPLED_LINES.get();
 		GameTestConfig.save(CEConfig.MAX_COUPLED_LINES, 1);
