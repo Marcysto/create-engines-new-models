@@ -19,7 +19,7 @@ QUESTIONS = {
     "why": "why are you interested", "agree": "agree to the following", "extra": "anything else",
 }
 EXPECTATIONS = 5  # checkboxes in the agreement question
-CREATE = {"advanced": 15, "intermediate": 10, "beginner": 3}
+CREATE = {"expert": 15, "advanced": 15,"intermediate": 10, "beginner": 3}
 ENGINES = {"very familiar": 10, "some": 7, "basic": 5, "not": 0}
 INVESTIGATE = ("log", "crash", "config", "fuel", "crankshaft", "spark", "ignition", "throttle", "starter", "oil",
                "stress", "rpm", "check", "step", "isolate", "test", "reproduc", "compare", "blueprint", "schematic")

@@ -24,6 +24,9 @@ class Judge(unittest.TestCase):
     def test_a_thorough_application_is_accepted(self):
         self.assertEqual(j.judge(row(), COLS)[1], "accept")
 
+    def test_expert_scores_no_less_than_advanced(self):
+        self.assertEqual(j.judge(row(create="Expert"), COLS)[0], j.judge(row(), COLS)[0])
+
     def test_not_agreeing_to_the_expectations_is_a_deny(self):
         score, rec, _, flags = j.judge(row(agree="a, b"), COLS)
         self.assertEqual(rec, "deny")
