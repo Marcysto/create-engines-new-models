@@ -45,6 +45,16 @@ public final class FrostShape {
 		public boolean draws(Face face) {
 			return (faces & face.bit()) != 0;
 		}
+
+		/**
+		 * This box with each drawn face moved {@code by} outward, for an outer frost shell. A face left out (where it meets
+		 * another frosted box) stays put, so a shell stays closed where its box joins the next.
+		 */
+		public Box grow(double by) {
+			double d = Double.isFinite(by) && by > 0 ? by : 0;
+			return new Box(x0 - (draws(Face.WEST) ? d : 0), y0 - (draws(Face.DOWN) ? d : 0), z0 - (draws(Face.NORTH) ? d : 0),
+				x1 + (draws(Face.EAST) ? d : 0), y1 + (draws(Face.UP) ? d : 0), z1 + (draws(Face.SOUTH) ? d : 0), faces);
+		}
 	}
 
 	private FrostShape() {

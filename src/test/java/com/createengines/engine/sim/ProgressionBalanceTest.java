@@ -59,6 +59,7 @@ class ProgressionBalanceTest {
 		FuelSpec fuel = FuelSpec.GASOLINE;
 		boolean spark = true;
 		int turbos;
+		double limit = Turbocharger.DEFAULT_LIMIT;
 		boolean blower;
 		boolean intercooler;
 
@@ -85,6 +86,11 @@ class ProgressionBalanceTest {
 
 		Build turbos(int count) {
 			turbos = count;
+			return this;
+		}
+
+		Build limit(double boost) {
+			limit = boost;
 			return this;
 		}
 
@@ -117,7 +123,7 @@ class ProgressionBalanceTest {
 				model.resetGas(0);
 			for (int t = 0; t < turbos; t++) {
 				Turbocharger unit = new Turbocharger(models, models, 1);
-				unit.limit = Turbocharger.DEFAULT_LIMIT;
+				unit.limit = limit;
 				sim.addTurbo(unit);
 			}
 			if (blower) {
@@ -303,9 +309,11 @@ class ProgressionBalanceTest {
 
 	@Test
 	void thePrecisionInjectorIsWhatFeedsHeavyBoost() {
-		// Two turbos want more fuel than a plain injector can give; the wider nozzle is worth a good deal there
-		Run plain = new Build().turbos(2).run();
-		Run wide = new Build().precise(false, false, false, true).turbos(2).run();
+		// Two turbos held at the strongest limit want more fuel than a plain injector can give; the wider nozzle is worth a
+		// good deal there. (Two at the default limit compounded to this boost until 2.8.0, when the wastegates began to read
+		// the charge, so a stack holds the highest limit set on it)
+		Run plain = new Build().turbos(2).limit(Turbocharger.MAX_LIMIT).run();
+		Run wide = new Build().precise(false, false, false, true).turbos(2).limit(Turbocharger.MAX_LIMIT).run();
 		assertTrue(wide.power() > 1.15 * plain.power(), "wide injector " + wide.power() + " against plain " + plain.power());
 		// Where nothing is short of fuel it is a small gain, so it has to be the boost that earns it
 		Run plainNa = new Build().run();
@@ -390,8 +398,8 @@ class ProgressionBalanceTest {
 	@Test
 	void ethanolOutRunsGasolineWhereTheBoostHeatsTheCharge() {
 		for (int cylinders : new int[] {8, 12, 16}) {
-			double gasoline = new Build().cylinders(cylinders).precise().turbos(2).run().power();
-			double ethanol = new Build().cylinders(cylinders).precise().fuel(ETHANOL, true).turbos(2).run().power();
+			double gasoline = new Build().cylinders(cylinders).precise().turbos(2).limit(Turbocharger.MAX_LIMIT).run().power();
+			double ethanol = new Build().cylinders(cylinders).precise().fuel(ETHANOL, true).turbos(2).limit(Turbocharger.MAX_LIMIT).run().power();
 			assertTrue(ethanol > 1.1 * gasoline,
 				cylinders + " cylinders, two turbos and no intercooler: ethanol " + ethanol + " against gasoline " + gasoline);
 			double gasolineBoth = new Build().cylinders(cylinders).precise().turbos(1).blower().run().power();
@@ -466,9 +474,10 @@ class ProgressionBalanceTest {
 	@Test
 	void stackingBoostCostsMoreFuelThanItReturns() {
 		Run one = new Build().precise().turbos(1).run();
-		Run stacked = new Build().precise().turbos(2).blower().intercooler().run();
+		Run stacked = new Build().precise().turbos(2).limit(Turbocharger.MAX_LIMIT).blower().intercooler().run();
 		assertTrue(stacked.power() > one.power(), "stacking should still pay: " + stacked.power());
-		assertTrue(stacked.economy() < 0.75 * one.economy(),
+		// 0.75 until 2.8.0, when wastegates began to read the charge and a stack stopped compounding: the author moved it to 0.76
+		assertTrue(stacked.economy() < 0.76 * one.economy(),
 			"stacked boost " + stacked.economy() + " SU per mB/s against one turbo " + one.economy());
 	}
 

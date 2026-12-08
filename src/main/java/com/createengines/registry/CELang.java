@@ -149,6 +149,8 @@ public final class CELang {
 		raw("goggles.plate.blank", "Not stamped yet: use it with an empty hand against a measured engine");
 		raw("goggles.plate.torque", "Peak torque: %1$s SU per RPM at %2$s RPM");
 		raw("goggles.plate.power", "Peak power: %1$s SU (%3$s hp) at %2$s RPM");
+		raw("goggles.plate.class", "Class %1$s, rated %2$s");
+		raw("goggles.plate.stale", "Stamp out of date: the engine has changed. Stamp it again with an empty hand");
 		raw("plate.no_engine", "The plate is not fixed to an engine");
 		raw("plate.measuring", "The engine's curve is still being measured");
 		raw("plate.no_power", "The engine has no power to stamp");
@@ -262,9 +264,9 @@ public final class CELang {
 		raw("goggles.firing", "Firing cylinders: %1$s of %2$s");
 		raw("goggles.firing_intervals", "Firing intervals: %1$s");
 		raw("goggles.inertia", "Rotating inertia: %1$s");
-		raw("goggles.flywheel", "Flywheel mass: ripple %1$s%%, %2$s%% without it");
-		raw("goggles.flywheel.keeps", "Flywheel mass: ripple %1$s%%, %2$s%% without it, keeping %3$s%% of the rating");
-		raw("goggles.dual_mass", "Dual-mass flywheel isolating %1$s%% of its secondary mass, ripple seen %2$s%%");
+		raw("goggles.flywheel", "Flywheel: ripple %1$s%% (%2$s%% without)");
+		raw("goggles.flywheel.keeps", "Flywheel: ripple %1$s%% (%2$s%% without), keeps %3$s%% of rating");
+		raw("goggles.dual_mass", "Dual-mass: %1$s%% isolating, ripple %2$s%%");
 		raw("value.spring_pack", "Spring Pack");
 		raw("value.spring_pack.standard", "Standard");
 		raw("value.spring_pack.soft", "Soft %1$s");
@@ -296,6 +298,12 @@ public final class CELang {
 		raw("goggles.mixture.lean", "%1$s× lean");
 		raw("goggles.mixture.rich", "%1$s× rich");
 		raw("goggles.mixture.balanced", "balanced");
+		raw("goggles.injector_limit.precision_or_assist", "The injector is at its limit: a Precision Injector or an Injector Assist passes more fuel");
+		raw("goggles.injector_limit.assist", "The injector is at its limit: an Injector Assist passes half again as much fuel");
+		raw("goggles.injector_limit.precision", "The injector is at its limit: a Precision Injector passes more fuel");
+		raw("goggles.injector_limit.assist_charge", "The injector is at its limit and its assist has no charge: power the assist to pass more fuel");
+		raw("goggles.injector_limit.full", "The injector is at its limit with every upgrade working: ease the boost");
+		raw("goggles.injector_limit.metering_top", "Metering is at its top: a MAF Sensor lets a Precision Injector or an Injector Assist pass more fuel");
 		raw("goggles.mixture.suggest", "Try about %1$s%% fuel metering at this speed, or tune it with a Timing Tool");
 		raw("goggles.ignition.spark", "Spark ignition");
 		raw("goggles.compression", "Charge temperature: %1$s°C (fuel ignites at %2$s°C)");
@@ -407,12 +415,12 @@ public final class CELang {
 		raw("goggles.head.metering.hint", "Too much fuel runs rich and wastes it, too little runs lean. Breathing falls as the engine speeds up");
 		raw("goggles.head.spark_plug", "Spark plug fitted");
 		raw("goggles.head.no_spark_plug", "Right-click with a Spark Plug to light fuel by spark instead of compression");
-		raw("goggles.head.assist", "Injector assist fitted: each shot spends battery charge to atomise finer, burning faster and passing half again as much fuel at the injector's limit");
-		raw("goggles.head.assist.hint", "It draws only from batteries that are not a reserve. With none to spare the injector works exactly as it would without it");
+		raw("goggles.head.assist", "Injector assist fitted");
+		raw("goggles.head.assist.hint", "Each shot spends battery charge to atomise finer, burning faster and passing half again as much fuel at the injector's limit. It draws only from batteries that are not a reserve; with none to spare the injector works as it would without it");
 		raw("goggles.head.no_assist", "Right-click with an Injector Assist to spend battery charge on finer fuel atomising");
 		raw("part.needs_injector", "Fit an injector first: the assist sits on it");
-		raw("goggles.head.coil", "Ignition coil fitted: each spark that has fuel to light spends more battery charge on a hotter spark, which burns the charge faster, lights a leaner mixture and burns through soot");
-		raw("goggles.head.coil.hint", "It draws only from batteries that are not a reserve. With none to spare the plug sparks exactly as it would without it");
+		raw("goggles.head.coil", "Ignition coil fitted");
+		raw("goggles.head.coil.hint", "Each spark that has fuel to light spends more battery charge on a hotter spark, which burns the charge faster, lights a leaner mixture and burns through soot. It draws only from batteries that are not a reserve; with none to spare the plug sparks as it would without it");
 		raw("goggles.head.no_coil", "Right-click with an Ignition Coil to spend battery charge on a hotter spark");
 		raw("part.needs_plug", "Fit a spark plug first: the coil sits on it");
 		raw("part.needs_piston", "Fit a piston first: the ring goes on it");
@@ -422,14 +430,14 @@ public final class CELang {
 		raw("goggles.piston.high", "High-compression piston: drags at low speed, stronger at high speed, less room for boost on a spark fuel");
 		raw("goggles.piston.low", "Low-compression piston: less power without boost, far more room for boost on gasoline");
 		raw("goggles.piston.rings", "Piston rings: %1$s of %2$s");
-		raw("goggles.rotor.high", "High-compression rotor: more power without boost, less room for boost");
-		raw("goggles.rotor.low", "Low-compression rotor: less power without boost, more room for boost on gasoline");
+		raw("goggles.rotor.high", "High-compression rotor");
+		raw("goggles.rotor.low", "Low-compression rotor");
 		raw("tooltip.part.high_compression_piston", "Hard to crank, strong at high speed. Boosted gasoline lights early sooner");
 		raw("tooltip.part.low_compression_piston", "Less power without boost. Gasoline takes far more boost");
 		raw("tooltip.part.high_compression_rotor", "More power without boost. Boosted gasoline lights early sooner. Feeds a turbo or heat exchanger more");
 		raw("tooltip.part.low_compression_rotor", "Less power without boost. Gasoline takes far more boost. Feeds a turbo or heat exchanger more");
-		raw("goggles.rotor.lightweight", "Lightweight rotor: picks up speed sooner");
-		raw("goggles.rotor.precision", "Precision rotor: lighter, with less drag");
+		raw("goggles.rotor.lightweight", "Lightweight rotor");
+		raw("goggles.rotor.precision", "Precision rotor");
 		raw("tooltip.part.lightweight_rotor", "Picks up speed sooner. Feeds a turbo or heat exchanger more");
 		raw("tooltip.part.crank_throw", "The all-rounder: best on a line of six to eight throws");
 		raw("tooltip.part.light_crank_throw",
@@ -553,6 +561,11 @@ public final class CELang {
 		REGISTRATE.addRawLang("emi.category.create_engines.refining", "Refining Column");
 		raw("recipe.refining.speed", "Speed: %1$s%%");
 		raw("recipe.refining.ratio", "%1$s mB in, %2$s mB out");
+		raw("recipe.refining.needs", "Needs: %1$s");
+		raw("recipe.refining.needs.compression", "turning Compression Condenser");
+		raw("recipe.refining.needs.bed", "Catalyst Section");
+		raw("recipe.refining.compression.tooltip", "Set a Compression Condenser against the column and turn its shaft at 8 RPM or more; it is not used up");
+		raw("recipe.refining.bed.tooltip", "A Catalyst Section in the column's body. It is not used up, but wears with wear and tear on; a zinc ingot packed in takes a step off");
 		raw("recipe.refining.catalyst", "1 per %1$s mB of feed");
 		raw("recipe.refining.catalyst.tooltip", "Catalyst: one is used up for every %1$s mB of feed");
 		// Names for the tags this mod defines, which recipe viewers show where a recipe accepts "any of these"
@@ -584,6 +597,7 @@ public final class CELang {
 		raw("column.catalyst.refused", "The catalyst slot is full, or holds a different catalyst");
 		raw("goggles.column.limit.product_full", "Held back: the product tank is full");
 		raw("goggles.column.limit.no_compression", "Held back: no Compression Condenser is turning against the column");
+		raw("goggles.column.limit.no_bed", "Held back: no working Catalyst Section in the column (build one, or re-pack a spent one with zinc)");
 		raw("goggles.column.catalyst", "Catalyst: %1$s x %2$s");
 		raw("goggles.column.catalyst.none", "No catalyst loaded");
 		raw("goggles.column.hint", "A column is a square of Reboilers (1 to 3 blocks wide), Column Sections of the same square on them, and Condensers of that square on top");
@@ -766,6 +780,8 @@ public final class CELang {
 		REGISTRATE.addRawLang("config.jade.plugin_create_engines.engine", "Engine state");
 		REGISTRATE.addRawLang("plugin_create_engines", "Create: Engine Engineer");
 		CEControlLang.register();
+		CEAirflowLang.register();
+		CEDrivelineLang.register();
 	}
 
 	private static void raw(String key, String value) {

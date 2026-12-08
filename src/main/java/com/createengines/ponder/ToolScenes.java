@@ -505,6 +505,84 @@ public final class ToolScenes {
 				.blockSurface(platePos, Direction.UP))
 			.placeNearTarget();
 		scene.idle(110);
+
+		// Appended after the last line, so the numbered lines translations already have keep their meaning
+		scene.overlay()
+			.showControls(util.vector()
+				.blockSurface(platePos, Direction.SOUTH), Pointing.RIGHT, 40)
+			.rightClick()
+			.withItem(new ItemStack(net.minecraft.world.item.Items.CYAN_DYE));
+		scene.idle(20);
+		scene.world()
+			.modifyBlockEntity(platePos, MakerPlateBlockEntity.class, be -> be.finish(com.createengines.content.CasingPaint.CYAN,
+				com.createengines.content.CasingPaint.NONE, false));
+		scene.idle(30);
+		scene.overlay()
+			.showControls(util.vector()
+				.blockSurface(platePos, Direction.SOUTH), Pointing.RIGHT, 40)
+			.rightClick()
+			.whileSneaking()
+			.withItem(new ItemStack(net.minecraft.world.item.Items.BLACK_DYE));
+		scene.idle(20);
+		scene.world()
+			.modifyBlockEntity(platePos, MakerPlateBlockEntity.class, be -> be.finish(com.createengines.content.CasingPaint.CYAN,
+				com.createengines.content.CasingPaint.BLACK, true));
+		scene.idle(20);
+		scene.overlay()
+			.showText(130)
+			.attachKeyFrame()
+			.text("A dye colours its face, or its rim when sneaking or when you click the rim itself, and a bucket of water washes it back to brass. A glow ink sac makes the text glow; an ink sac puts it out.")
+			.pointAt(util.vector()
+				.blockSurface(platePos, Direction.SOUTH))
+			.placeNearTarget();
+		scene.idle(140);
+
+		scene.world()
+			.modifyBlockEntity(platePos, MakerPlateBlockEntity.class,
+				be -> be.stamp(new com.createengines.engine.sim.PlateFigures(200, 96, 30000, 192)));
+		scene.idle(20);
+		scene.overlay()
+			.showText(140)
+			.attachKeyFrame()
+			.colored(PonderPalette.BLUE)
+			.text("A stamped plate carries a class, from D up through C, B, A, S1 and S2 to X, and a rating from 100 to 999, worked out from its peak power and peak torque.")
+			.pointAt(util.vector()
+				.blockSurface(platePos, Direction.SOUTH))
+			.placeNearTarget();
+		scene.idle(150);
+		scene.overlay()
+			.showText(130)
+			.colored(PonderPalette.RED)
+			.text("Change the engine after stamping it and the figures fade: the stamp is out of date until it is stamped again. Wear never counts.")
+			.pointAt(util.vector()
+				.blockSurface(platePos, Direction.SOUTH))
+			.placeNearTarget();
+		scene.idle(140);
+
+		// A second plate beside the first joins it into one wider plate (the Ponder world runs no block ticks, so the joins are set here)
+		BlockPos besidePos = util.grid()
+			.at(2, 2, 4);
+		scene.world()
+			.setBlock(besidePos, com.createengines.registry.CEBlocks.MAKER_PLATE.getDefaultState()
+				.setValue(com.createengines.content.plate.MakerPlateBlock.FACING, Direction.SOUTH)
+				.setValue(com.createengines.content.WallSheetJoins.JOIN_RIGHT, true), false);
+		scene.world()
+			.modifyBlock(platePos, s -> s.setValue(com.createengines.content.WallSheetJoins.JOIN_LEFT, true), false);
+		scene.world()
+			.modifyBlockEntity(besidePos, MakerPlateBlockEntity.class, be -> be.finish(com.createengines.content.CasingPaint.CYAN,
+				com.createengines.content.CasingPaint.BLACK, true));
+		scene.world()
+			.showSection(util.select()
+				.position(besidePos), Direction.NORTH);
+		scene.idle(20);
+		scene.overlay()
+			.showText(130)
+			.attachKeyFrame()
+			.text("Plates side by side join into one bigger plate, as framed blueprints do, up to 8 by 8 when they make a full rectangle. The name and figures stretch across it, and a dye on any part finishes all of it.")
+			.pointAt(util.vector()
+				.blockSurface(besidePos, Direction.SOUTH))
+			.placeNearTarget();
+		scene.idle(140);
 		scene.markAsFinished();
 	}
 

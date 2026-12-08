@@ -4,7 +4,6 @@ import com.createengines.engine.sim.ColumnShape;
 import com.createengines.engine.sim.ColumnShape.Part;
 import com.createengines.engine.sim.Heat;
 import com.createengines.engine.sim.WindowTint;
-import com.createengines.registry.CEBlocks;
 import com.simibubi.create.content.processing.basin.BasinBlockEntity;
 import com.simibubi.create.content.processing.burner.BlazeBurnerBlock;
 
@@ -25,7 +24,7 @@ public final class RefiningColumns {
 			return Part.OTHER;
 		Block block = level.getBlockState(pos)
 			.getBlock();
-		if (block == CEBlocks.COLUMN_SECTION.get())
+		if (block instanceof ColumnSectionBlock)
 			return Part.SECTION;
 		if (block instanceof ColumnPortBlock port)
 			return port.part();

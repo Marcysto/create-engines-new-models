@@ -1,6 +1,5 @@
 package com.createengines;
 
-import java.util.List;
 
 import com.createengines.client.FuelTooltips;
 import com.createengines.client.particle.ExhaustFlameParticle;
@@ -10,10 +9,8 @@ import com.createengines.config.CEClientConfig;
 import com.createengines.content.EngineCasingBlock;
 import com.createengines.registry.CEBlocks;
 import com.createengines.ponder.CEPonderPlugin;
-import com.createengines.registry.CEFluids;
 import com.createengines.registry.CEParticles;
 import com.createengines.registry.CEPartialModels;
-import com.tterrag.registrate.util.entry.FluidEntry;
 
 import net.createmod.ponder.foundation.PonderIndex;
 import net.neoforged.api.distmarker.Dist;
@@ -53,6 +50,8 @@ public class CreateEnginesClient {
 		NeoForge.EVENT_BUS.addListener(com.createengines.client.ShaftClock::onRenderFrame);
 		NeoForge.EVENT_BUS.addListener(com.createengines.client.render.ColdFrost::onRender);
 		NeoForge.EVENT_BUS.addListener(com.createengines.client.render.ColdFrost::onClientTick);
+		NeoForge.EVENT_BUS.addListener(com.createengines.client.render.NitrousBubbles::onRender);
+		NeoForge.EVENT_BUS.addListener(com.createengines.client.render.NitrousBubbles::onClientTick);
 		NeoForge.EVENT_BUS.addListener(com.createengines.client.CameraRumble::onCameraAngles);
 		com.createengines.content.effects.RumbleReports.member = com.createengines.client.CameraRumble::member;
 		com.createengines.content.effects.RumbleReports.engine = com.createengines.client.CameraRumble::engine;
@@ -128,16 +127,21 @@ public class CreateEnginesClient {
 				.toArray(net.minecraft.world.level.block.Block[]::new));
 	}
 
-	/** The lit sight windows of a refining column glow the colour of the fluid in them. */
+	/**
+	 * The lit sight windows of a refining column glow the colour of the fluid in them. The windows are tint index 1: break
+	 * particles ask for index 0, and tinted that way the plate crumbled in the colour of the oil (an oak-log brown).
+	 */
 	private static void registerColumnColours(RegisterColorHandlersEvent.Block event) {
 		event.register((state, level, pos, tintIndex) -> {
+			if (tintIndex != 1)
+				return 0xFFFFFF;
 			int colour = com.createengines.engine.sim.WindowTint
 				.byOrdinal(state.getValue(com.createengines.content.refinery.ColumnSectionBlock.TINT))
 				.colour();
 			// Bright enough to read as lit even for a dark oil
 			int r = (colour >> 16 & 0xFF), g = (colour >> 8 & 0xFF), b = (colour & 0xFF);
 			return (r + (255 - r) / 4) << 16 | (g + (255 - g) / 4) << 8 | (b + (255 - b) / 4);
-		}, com.createengines.registry.CEBlocks.COLUMN_SECTION.get());
+		}, com.createengines.registry.CEBlocks.COLUMN_SECTION.get(), com.createengines.registry.CERefineryBlocks.CATALYST_SECTION.get());
 	}
 
 	/** The frame draws the blueprint hung in it. */
@@ -149,8 +153,10 @@ public class CreateEnginesClient {
 	private static void registerParticles(RegisterParticleProvidersEvent event) {
 		event.registerSpriteSet(CEParticles.GAS.get(), GasParticle.Provider::new);
 		event.registerSpriteSet(CEParticles.EXHAUST_FLAME.get(), ExhaustFlameParticle.Provider::new);
+		event.registerSpriteSet(CEParticles.FUEL_FLAME.get(), ExhaustFlameParticle.KindProvider::new);
 		event.registerSpriteSet(CEParticles.SPARK.get(), SparkParticle.Provider::new);
 		event.registerSpriteSet(CEParticles.GLOW.get(), com.createengines.client.particle.GlowParticle.Provider::new);
+		event.registerSpriteSet(CEParticles.DRAUGHT.get(), com.createengines.client.particle.DraughtParticle.Provider::new);
 	}
 
 	/**
@@ -158,9 +164,9 @@ public class CreateEnginesClient {
 	 * asks for it; without one every bucket's fluid is the grey of the water texture it is drawn from.
 	 */
 	private static void registerBucketColours(RegisterColorHandlersEvent.Item event) {
-		for (FluidEntry<?> fluid : List.of(CEFluids.PLANT_OIL, CEFluids.DIESEL, CEFluids.GASOLINE, CEFluids.ENGINE_OIL, CEFluids.SUGAR_MASH,
-			CEFluids.ETHANOL, CEFluids.GLYCERIN, CEFluids.USED_OIL, CEFluids.COOLANT, CEFluids.KEROSENE, CEFluids.METHANOL, CEFluids.NITROUS_OXIDE))
-			fluid.getBucket()
-				.ifPresent(bucket -> event.register(new DynamicFluidContainerModel.Colors(), bucket));
+		// Every bucket the mod registers, so a new fluid cannot be left out and drawn white
+		for (var entry : CreateEngines.REGISTRATE.getAll(net.minecraft.core.registries.Registries.ITEM))
+			if (entry.get() instanceof net.minecraft.world.item.BucketItem bucket)
+				event.register(new DynamicFluidContainerModel.Colors(), bucket);
 	}
 }

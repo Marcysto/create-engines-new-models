@@ -5,6 +5,7 @@ import java.util.Locale;
 
 import com.createengines.content.head.GalleryMember;
 import com.createengines.engine.CylinderStatus;
+import com.createengines.engine.InjectorHint;
 import com.createengines.engine.sim.Mixture;
 import com.createengines.registry.CELang;
 
@@ -45,6 +46,13 @@ public final class ChargeReadout {
 		boolean off = mixture < LEAN || mixture > RICH;
 		GoggleLines.add(CELang.translate("goggles.mixture", mixture(mixture))
 			.style(off ? ChatFormatting.GOLD : ChatFormatting.GRAY), tooltip, 1);
+		InjectorHint hint = status.injectorHint();
+		if (hint != InjectorHint.NONE) {
+			// The metering can't fix a shot the injector is what limits, so say what can instead
+			GoggleLines.add(CELang.translate(hint.key())
+				.style(ChatFormatting.AQUA), tooltip, 2);
+			return;
+		}
 		if (off && injector != null)
 			GoggleLines.add(CELang.translate("goggles.mixture.suggest",
 					GalleryMember.balancedMetering(injector.meteringFraction(), mixture))

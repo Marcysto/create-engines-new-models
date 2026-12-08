@@ -2,7 +2,10 @@ package com.createengines.content.plate;
 
 import org.jetbrains.annotations.Nullable;
 
+import com.createengines.content.WallSheetJoins;
 import com.createengines.content.dyno.DynoBlockEntity;
+import com.createengines.engine.EngineController;
+import com.createengines.engine.blueprint.PlateOutline;
 import com.createengines.engine.sim.PlateFigures;
 import com.createengines.registry.CEBlockEntities;
 import com.createengines.registry.CELang;
@@ -13,7 +16,11 @@ import com.simibubi.create.foundation.block.IBE;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.component.DataComponents;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.ItemInteractionResult;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -26,9 +33,12 @@ import net.minecraft.world.level.block.DirectionalBlock;
 import net.minecraft.world.level.block.Mirror;
 import net.minecraft.world.level.block.RenderShape;
 import net.minecraft.world.level.block.Rotation;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.entity.BlockEntityTicker;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
+import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.block.state.properties.DirectionProperty;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
@@ -39,26 +49,34 @@ import net.minecraft.world.phys.shapes.VoxelShape;
  * whoever places it is put down as the builder. An empty hand on the plate stamps the figures of the engine it is fixed
  * to, taken from the same measured curve the Dynamometer reads: peak torque and peak power, each with the speed it
  * comes at. A curve that is still being measured is turned away, so a plate never carries a half-finished run. Only for
- * looks and bragging: it changes nothing about the engine.
+ * looks and bragging: it changes nothing about the engine. A dye, water or an ink sac finishes it ({@link PlateFinish}).
+ * Plates side by side on the same face join into one bigger plate, as framed blueprints do: the first part with a name or a
+ * stamp, reading from the top left, shows across all of it, and a finish goes on every part.
  */
 public class MakerPlateBlock extends DirectionalBlock implements IWrenchable, IBE<MakerPlateBlockEntity> {
 
 	public static final DirectionProperty FACING = DirectionalBlock.FACING;
 
-	private static final VoxelShape[] SHAPES = new VoxelShape[6];
+	/** Joined into one bigger plate with the neighbour on that side of the face ({@link WallSheetJoins}). */
+	public static final BooleanProperty JOIN_DOWN = WallSheetJoins.JOIN_DOWN;
+	public static final BooleanProperty JOIN_LEFT = WallSheetJoins.JOIN_LEFT;
+	public static final BooleanProperty JOIN_UP = WallSheetJoins.JOIN_UP;
+	public static final BooleanProperty JOIN_RIGHT = WallSheetJoins.JOIN_RIGHT;
+
+	/** One outline per facing and set of joined sides, from {@link PlateOutline}, the same boxes the models are made of. */
+	private static final VoxelShape[] SHAPES = new VoxelShape[6 * 16];
 
 	static {
-		SHAPES[Direction.UP.ordinal()] = Block.box(2, 0, 3.5, 14, 1.5, 12.5);
-		SHAPES[Direction.DOWN.ordinal()] = Block.box(2, 14.5, 3.5, 14, 16, 12.5);
-		SHAPES[Direction.NORTH.ordinal()] = Block.box(2, 3.5, 14.5, 14, 12.5, 16);
-		SHAPES[Direction.SOUTH.ordinal()] = Block.box(2, 3.5, 0, 14, 12.5, 1.5);
-		SHAPES[Direction.EAST.ordinal()] = Block.box(0, 3.5, 2, 1.5, 12.5, 14);
-		SHAPES[Direction.WEST.ordinal()] = Block.box(14.5, 3.5, 2, 16, 12.5, 14);
+		for (Direction facing : Direction.values())
+			for (int mask = 0; mask < 16; mask++) {
+				float[] b = PlateOutline.outline(mask);
+				SHAPES[facing.ordinal() * 16 + mask] = WallSheetJoins.turnedBox(facing, b[0], b[1], b[2], b[3], b[4], b[5]);
+			}
 	}
 
 	public MakerPlateBlock(Properties properties) {
 		super(properties);
-		registerDefaultState(defaultBlockState().setValue(FACING, Direction.UP));
+		registerDefaultState(WallSheetJoins.alone(defaultBlockState().setValue(FACING, Direction.UP)));
 	}
 
 	@Override
@@ -81,8 +99,29 @@ public class MakerPlateBlock extends DirectionalBlock implements IWrenchable, IB
 	protected void neighborChanged(BlockState state, Level level, BlockPos pos, Block neighborBlock,
 								   BlockPos neighborPos, boolean movedByPiston) {
 		super.neighborChanged(state, level, pos, neighborBlock, neighborPos, movedByPiston);
-		if (!level.isClientSide && !canSurvive(state, level, pos))
+		if (level.isClientSide)
+			return;
+		if (!canSurvive(state, level, pos))
 			level.destroyBlock(pos, true);
+		else if (!level.getBlockTicks()
+			.hasScheduledTick(pos, this))
+			level.scheduleTick(pos, this, 1);
+	}
+
+	@Override
+	protected void onPlace(BlockState state, Level level, BlockPos pos, BlockState oldState, boolean movedByPiston) {
+		super.onPlace(state, level, pos, oldState, movedByPiston);
+		if (!level.isClientSide && !oldState.is(this))
+			level.scheduleTick(pos, this, 1);
+	}
+
+	/** Plates join as framed blueprints do: a moment after one is placed, removed or loaded, its group settles. */
+	@Override
+	protected void tick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
+		WallSheetJoins.settleGroup(level, pos, MakerPlateBlock.class);
+		// A plate added to a dyed one takes its enamel and ink, so a sheet is one colour
+		if (level.getBlockEntity(pos) instanceof MakerPlateBlockEntity plate)
+			plate.adoptFinish();
 	}
 
 	@Override
@@ -94,6 +133,20 @@ public class MakerPlateBlock extends DirectionalBlock implements IWrenchable, IB
 			.getString() : "";
 		plate.setNameAndBuilder(name, placer == null ? "" : placer.getName()
 			.getString());
+	}
+
+	@Override
+	protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player,
+											  InteractionHand hand, BlockHitResult hit) {
+		if (!(level.getBlockEntity(pos) instanceof MakerPlateBlockEntity plate))
+			return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+		ItemInteractionResult result = PlateFinish.apply(stack, plate, level, pos, player);
+		// A joined plate is one plate: its enamel and glow go on every part of it
+		if (!level.isClientSide && result.consumesAction())
+			for (MakerPlateBlockEntity other : plate.sheetPlates())
+				if (other != plate)
+					other.finish(plate.facePaint(), plate.rimPaint(), plate.glows());
+		return result;
 	}
 
 	@Override
@@ -116,7 +169,10 @@ public class MakerPlateBlock extends DirectionalBlock implements IWrenchable, IB
 				.component(), true);
 			return InteractionResult.CONSUME;
 		}
-		plate.stamp(figures);
+		EngineController engine = engineBehind(level, pos, state);
+		// On a joined plate the stamp goes on the part that shows it, whichever part was used
+		plate.stampTarget()
+			.stamp(figures, engine == null ? null : engine.asNewFigures());
 		level.playSound(null, pos, net.minecraft.sounds.SoundEvents.ANVIL_PLACE, net.minecraft.sounds.SoundSource.BLOCKS,
 			0.4f, 1.6f);
 		player.displayClientMessage(CELang.translate("plate.stamped", MakerPlateBlockEntity.compact(figures.peakPower()),
@@ -125,10 +181,25 @@ public class MakerPlateBlock extends DirectionalBlock implements IWrenchable, IB
 		return InteractionResult.CONSUME;
 	}
 
+	/** The engine the plate is fixed to, or null. */
+	static @Nullable EngineController engineBehind(Level level, BlockPos pos, BlockState state) {
+		return DynoBlockEntity.engineAt(level, pos.relative(state.getValue(FACING)
+			.getOpposite()));
+	}
+
+	@Override
+	public <T extends BlockEntity> @Nullable BlockEntityTicker<T> getTicker(Level level, BlockState state, BlockEntityType<T> type) {
+		// Only the server checks the stamp; the client is told when it goes stale
+		return level.isClientSide ? null : (tickLevel, tickPos, tickState, be) -> {
+			if (be instanceof MakerPlateBlockEntity plate)
+				plate.serverTick();
+		};
+	}
+
 	@Override
 	protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
 		return SHAPES[state.getValue(FACING)
-			.ordinal()];
+			.ordinal() * 16 + WallSheetJoins.mask(state)];
 	}
 
 	@Override
@@ -148,7 +219,7 @@ public class MakerPlateBlock extends DirectionalBlock implements IWrenchable, IB
 
 	@Override
 	protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-		builder.add(FACING);
+		builder.add(FACING, JOIN_DOWN, JOIN_LEFT, JOIN_UP, JOIN_RIGHT);
 	}
 
 	@Override

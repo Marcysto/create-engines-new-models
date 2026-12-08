@@ -48,12 +48,16 @@ class EngineRoomSlotsTest {
 	@Test
 	void anEngineKeepsItsSlotWhenTheNearestChangePlaces() {
 		EngineRoomSlots<Engine> slots = new EngineRoomSlots<>();
-		List<Engine> waiting = engines(3);
+		int count = EngineRoomMix.SLOTS;
+		List<Engine> waiting = engines(count);
 		slots.choose(waiting);
-		int[] before = {slots.slotOf(waiting.get(0)), slots.slotOf(waiting.get(1)), slots.slotOf(waiting.get(2))};
-		List<Engine> reordered = List.of(waiting.get(2), waiting.get(0), waiting.get(1));
+		int[] before = new int[count];
+		for (int i = 0; i < count; i++)
+			before[i] = slots.slotOf(waiting.get(i));
+		List<Engine> reordered = new ArrayList<>(waiting);
+		java.util.Collections.reverse(reordered);
 		slots.choose(reordered);
-		for (int i = 0; i < 3; i++) {
+		for (int i = 0; i < count; i++) {
 			assertEquals(before[i], slots.slotOf(waiting.get(i)), "Moving slot would restart the engine's sound");
 			assertFalse(slots.isFading(before[i]));
 		}
@@ -62,12 +66,14 @@ class EngineRoomSlotsTest {
 	@Test
 	void anEnginePushedOutIsFadedBeforeItsSlotIsGivenAway() {
 		EngineRoomSlots<Engine> slots = new EngineRoomSlots<>();
-		List<Engine> waiting = engines(3);
+		List<Engine> waiting = engines(EngineRoomMix.SLOTS);
 		slots.choose(waiting);
-		Engine pushed = waiting.get(2);
+		Engine pushed = waiting.get(waiting.size() - 1);
 		int slot = slots.slotOf(pushed);
 		Engine nearer = new Engine(1);
-		List<Engine> now = List.of(nearer, waiting.get(0), waiting.get(1), pushed);
+		List<Engine> now = new ArrayList<>();
+		now.add(nearer);
+		now.addAll(waiting);
 		for (int tick = 1; tick < EngineRoomSlots.FADE_TICKS; tick++) {
 			slots.choose(now);
 			assertTrue(slots.isFading(slot));
@@ -89,7 +95,7 @@ class EngineRoomSlotsTest {
 		List<Engine> waiting = engines(3);
 		slots.choose(waiting);
 		int slot = slots.slotOf(waiting.get(1));
-		slots.choose(List.of(waiting.get(0), waiting.get(2)));
+		slots.choose(List.of(waiting.get(0)));
 		assertTrue(slots.isFading(slot));
 		slots.fadeTick(slot);
 		slots.choose(waiting);
@@ -98,7 +104,7 @@ class EngineRoomSlotsTest {
 			assertFalse(slots.fadeTick(slot), "A slot that is not fading is never freed");
 		assertSame(waiting.get(1), slots.get(slot));
 		// Pushed out again, it gets the whole fade, not what was left of the last one
-		slots.choose(List.of(waiting.get(0), waiting.get(2)));
+		slots.choose(List.of(waiting.get(0)));
 		for (int tick = 1; tick < EngineRoomSlots.FADE_TICKS; tick++)
 			assertFalse(slots.fadeTick(slot));
 		assertTrue(slots.fadeTick(slot));
@@ -120,9 +126,10 @@ class EngineRoomSlotsTest {
 		EngineRoomSlots<Engine> slots = new EngineRoomSlots<>();
 		List<Engine> waiting = engines(6);
 		slots.choose(waiting);
-		assertEquals(Math.sqrt(2), slots.fill(waiting, engine -> engine.level), 1e-5, "As many again as are played");
-		assertEquals(1, slots.fill(waiting.subList(0, 3), engine -> engine.level), 1e-6, "Everything waiting is played");
-		assertTrue(slots.fill(waiting, engine -> waiting.indexOf(engine) < 3 ? 1 : 0.01) < 1.001, "Faint ones add next to nothing");
+		int played = EngineRoomMix.SLOTS;
+		assertEquals(Math.sqrt(6.0 / played), slots.fill(waiting, engine -> engine.level), 1e-5, "As many again as are played");
+		assertEquals(1, slots.fill(waiting.subList(0, played), engine -> engine.level), 1e-6, "Everything waiting is played");
+		assertTrue(slots.fill(waiting, engine -> waiting.indexOf(engine) < played ? 1 : 0.01) < 1.001, "Faint ones add next to nothing");
 	}
 
 	/**

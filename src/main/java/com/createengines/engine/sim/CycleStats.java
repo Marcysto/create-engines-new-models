@@ -28,6 +28,11 @@ public final class CycleStats {
 	public double mafCut;
 	/** Share of the shot a MAF sensor added because the air could burn more than the injector was set to give: 0 to 1. */
 	public double mafAdded;
+	/**
+	 * Share of the shot a MAF sensor wanted that the injector could not deliver, 0 (none) to 1: the injector's limit, not the
+	 * air, set the shot. Only recorded; nothing in the cycle reads it.
+	 */
+	public double injectorCapped;
 	/** Pilot fuel injected to light the charge this cycle, mB: above zero means the pilot, not compression, lit it. */
 	public double pilotShot;
 	/** Share of the burn's heat lost because the charge lit itself early, 0 to {@link FuelSpec#PREIGNITION_MAX_LOSS}. */
@@ -64,6 +69,7 @@ public final class CycleStats {
 		flameOut = other.flameOut;
 		mafCut = other.mafCut;
 		mafAdded = other.mafAdded;
+		injectorCapped = other.injectorCapped;
 		pilotShot = other.pilotShot;
 		preignition = other.preignition;
 		result = other.result;
@@ -86,6 +92,7 @@ public final class CycleStats {
 		flameOut = 0;
 		mafCut = 0;
 		mafAdded = 0;
+		injectorCapped = 0;
 		pilotShot = 0;
 		preignition = 0;
 		result = CycleResult.NONE;

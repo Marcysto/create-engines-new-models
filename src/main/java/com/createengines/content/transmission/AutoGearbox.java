@@ -26,6 +26,13 @@ public final class AutoGearbox {
 	public static final int DOWN_DWELL = 10;
 	/** Ticks after a shift before it climbs (normal profile). */
 	public static final int UP_DWELL = 30;
+	/** How far the engine's speed may move between two looks, as a share of it, and still count as settled. */
+	public static final double SETTLED_WITHIN = 0.02;
+
+	/** Whether the speed at this look is close enough to the one at the last for the engine to count as settled. */
+	public static boolean isSettled(double speedBefore, double speedNow) {
+		return Math.abs(speedNow - speedBefore) <= SETTLED_WITHIN * Math.max(1, Math.abs(speedNow));
+	}
 
 	/**
 	 * A shift personality. Each keeps {@code climbTo <= fit < downshiftAbove}: a downshift never lands where the box would
@@ -88,6 +95,17 @@ public final class AutoGearbox {
 	 * @param ticksSinceShift  how long it has been in this gear
 	 */
 	public static int next(Profile profile, int gear, double utilization, int ticksSinceShift) {
+		return next(profile, gear, utilization, ticksSinceShift, true);
+	}
+
+	/**
+	 * The gear to be in, given the one it is in.
+	 *
+	 * @param settled whether the engine's speed has stopped changing. A climb waits for it, so the box does not step up
+	 *                on a timer while the engine is still revving up or slowing down after the last shift; a downshift
+	 *                never waits, as a load past what the engine can carry cannot.
+	 */
+	public static int next(Profile profile, int gear, double utilization, int ticksSinceShift, boolean settled) {
 		if (!Gears.isForward(gear))
 			return Gears.FIRST;
 		if (utilization > profile.downshiftAbove) {
@@ -98,7 +116,7 @@ public final class AutoGearbox {
 					return candidate;
 			return Gears.FIRST;
 		}
-		if (gear < Gears.TOP && ticksSinceShift >= profile.upDwell && predicted(utilization, gear, gear + 1) <= profile.climbTo)
+		if (settled && gear < Gears.TOP && ticksSinceShift >= profile.upDwell && predicted(utilization, gear, gear + 1) <= profile.climbTo)
 			return gear + 1;
 		return gear;
 	}

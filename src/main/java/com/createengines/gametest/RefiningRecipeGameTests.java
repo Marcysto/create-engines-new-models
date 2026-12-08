@@ -148,7 +148,7 @@ public class RefiningRecipeGameTests {
 		return 0;
 	}
 
-	/** Methanol's two routes: a column (water, superheated, a log to each 250 mB) and a basin (250 mB of water and a log), the column ten percent over. */
+	/** Methanol's two routes: a column (water, superheated, a log to each 40 mB) and a basin (250 mB of water and a log), the column ten percent over. */
 	@GameTest(template = "empty")
 	public static void methanolComesFromWaterAndLogsSuperheatedInAColumnOrABasin(GameTestHelper helper) {
 		FluidStack water = of(net.minecraft.world.level.material.Fluids.WATER, 1000);
@@ -157,7 +157,7 @@ public class RefiningRecipeGameTests {
 			.orElseThrow()
 			.value()
 			.route();
-		if (methanol.feedMb() != 1000 || methanol.productMb() != 264 || methanol.catalystFeedMb() != 250
+		if (methanol.feedMb() != 1000 || methanol.productMb() != 264 || methanol.catalystFeedMb() != 40
 			|| methanol.heat() != Heat.SUPERHEATED || methanol.speed() != 0.5)
 			helper.fail("methanol route read as " + methanol);
 		if (RefiningRecipe.find(helper.getLevel(), water, Heat.HEATED)
@@ -174,8 +174,8 @@ public class RefiningRecipeGameTests {
 		var basin = (com.simibubi.create.content.processing.recipe.ProcessingRecipe<?, ?>) holder.value();
 		if (basin.getFluidResults()
 			.get(0)
-			.getAmount() != 60 || basin.getRequiredHeat() != com.simibubi.create.content.processing.recipe.HeatCondition.SUPERHEATED)
-			helper.fail("the basin methanol should be 60 mB over a superheated burner: " + basin);
+			.getAmount() != 10 || basin.getRequiredHeat() != com.simibubi.create.content.processing.recipe.HeatCondition.SUPERHEATED)
+			helper.fail("the basin methanol should be 10 mB over a superheated burner: " + basin);
 		helper.succeed();
 	}
 

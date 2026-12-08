@@ -69,6 +69,32 @@ public class RotorHousingBlock extends CrankshaftBlock implements AirflowPort, S
 	/** Faces on a rotor: each makes a chamber. */
 	public static final int CHAMBERS = 3;
 
+	/**
+	 * The electric assist on the injector (see {@code CylinderHeadBlock.HAS_ASSIST}) only fits a housing that has an injector. It is
+	 * not a block state property, which would double the housing's states and its memory: the block entity holds it
+	 * ({@link RotorHousingBlockEntity#hasAssist()}), and this block fits, removes, drops and prices it by hand, between the injector
+	 * and the plug in the order of parts.
+	 */
+	private static boolean fitsAssist(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player) {
+		if (!CEItems.INJECTOR_ASSIST.isIn(stack) || !(level.getBlockEntity(pos) instanceof RotorHousingBlockEntity housing)
+			|| housing.hasAssist())
+			return false;
+		if (!state.getValue(HAS_INJECTOR)) {
+			// Say why it will not go in, instead of leaving the click to do nothing
+			if (!level.isClientSide)
+				player.displayClientMessage(net.minecraft.network.chat.Component.translatable("create_engines.part.needs_injector"), true);
+			return true;
+		}
+		if (!level.isClientSide) {
+			housing.setAssist(true);
+			if (!player.isCreative())
+				stack.shrink(1);
+			level.playSound(null, pos, net.minecraft.sounds.SoundEvents.NETHERITE_BLOCK_PLACE,
+				net.minecraft.sounds.SoundSource.BLOCKS, 0.6f, 1.4f);
+		}
+		return true;
+	}
+
 	private static final Slot[] PARTS = {new Slot(HAS_ROTOR, CEItems.ROTOR)
 			.withCompressions(COMPRESSION, CEItems.HIGH_COMPRESSION_ROTOR, CEItems.LOW_COMPRESSION_ROTOR)
 			.withMakes(MAKE, CEItems.LIGHTWEIGHT_ROTOR, CEItems.PRECISION_ROTOR),
@@ -120,7 +146,9 @@ public class RotorHousingBlock extends CrankshaftBlock implements AirflowPort, S
 	/** A schematic of a fitted housing costs the rotor, injector, plug and coil as well as the block. */
 	@Override
 	public ItemRequirement getRequiredItems(BlockState state, @Nullable BlockEntity blockEntity) {
-		return PartInstallation.requirement(state, PARTS);
+		ItemRequirement needed = PartInstallation.requirement(state, PARTS);
+		return blockEntity instanceof RotorHousingBlockEntity housing && housing.hasAssist()
+			? needed.union(com.createengines.content.NewPartRequirement.of(CEItems.INJECTOR_ASSIST.asStack())) : needed;
 	}
 
 	@Override
@@ -130,6 +158,8 @@ public class RotorHousingBlock extends CrankshaftBlock implements AirflowPort, S
 		if (worn != ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION)
 			return worn;
 		double carried = com.createengines.content.WearService.wearOf(stack);
+		if (fitsAssist(stack, state, level, pos, player))
+			return ItemInteractionResult.sidedSuccess(level.isClientSide);
 		ItemInteractionResult result = PartInstallation.tryInstall(stack, state, level, pos, player, PARTS);
 		if (result != ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION)
 			com.createengines.content.WearService.plugChanged(level, pos, state.getValue(HAS_SPARK_PLUG),
@@ -141,6 +171,19 @@ public class RotorHousingBlock extends CrankshaftBlock implements AirflowPort, S
 	@Override
 	protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player,
 											   BlockHitResult hit) {
+		// Parts come off in the reverse of install order: the coil and plug, then the assist, then the injector
+		if (player.isShiftKeyDown() && !state.getValue(HAS_SPARK_PLUG) && level.getBlockEntity(pos) instanceof RotorHousingBlockEntity housing
+			&& housing.hasAssist()) {
+			if (!level.isClientSide) {
+				housing.setAssist(false);
+				if (!player.isCreative())
+					player.getInventory()
+						.placeItemBackInInventory(CEItems.INJECTOR_ASSIST.asStack());
+				level.playSound(null, pos, net.minecraft.sounds.SoundEvents.NETHERITE_BLOCK_BREAK,
+					net.minecraft.sounds.SoundSource.BLOCKS, 0.6f, 1.4f);
+			}
+			return InteractionResult.sidedSuccess(level.isClientSide);
+		}
 		if (PartInstallation.tryRemove(state, level, pos, player, (slot, part) -> com.createengines.content.WearService
 			.dressPlug(level, pos, slot.property() == HAS_SPARK_PLUG, part), PARTS)) {
 			// A plug taken out has left with its wear, so the housing forgets it
@@ -173,6 +216,9 @@ public class RotorHousingBlock extends CrankshaftBlock implements AirflowPort, S
 	public void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean isMoving) {
 		if (EngineGlow.onlyGlowChanged(state, newState))
 			return;
+		if (!level.isClientSide && !isMoving && !state.is(newState.getBlock())
+			&& level.getBlockEntity(pos) instanceof RotorHousingBlockEntity housing && housing.hasAssist())
+			Block.popResource(level, pos, CEItems.INJECTOR_ASSIST.asStack());
 		PartInstallation.dropParts(state, level, pos, newState, isMoving, (slot, part) -> com.createengines.content.WearService
 			.dressPlug(level, pos, slot.property() == HAS_SPARK_PLUG, part), PARTS);
 		super.onRemove(state, level, pos, newState, isMoving);

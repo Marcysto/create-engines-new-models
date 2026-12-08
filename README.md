@@ -7,6 +7,7 @@
 [![CurseForge downloads](https://img.shields.io/curseforge/dt/1780905?logo=curseforge&label=CurseForge)](https://www.curseforge.com/minecraft/mc-mods/create-engine-engineer)
 [![License](https://img.shields.io/github/license/R-unic/create-engines)](LICENSE)
 [![Discord](https://img.shields.io/badge/Discord-join-5865F2?logo=discord&logoColor=white)](https://discord.gg/QYVpy2dqGE)
+[![Ko-fi](https://img.shields.io/badge/Ko--fi-support-FF5E5B?logo=ko-fi&logoColor=white)](https://ko-fi.com/runic_)
 
 An addon for [Create](https://github.com/Creators-of-Create/Create) that lets you build working internal combustion
 engines out of individual parts and turn them into Create rotational force. Start with a crude single cylinder, finish
@@ -72,12 +73,12 @@ Minecraft 1.21.1 · NeoForge 21.1.219 or newer · Create 6.0.10 (build 257 or ne
   stop an engine sooner, and load a network that something else is turning, never past what it has to spare. Each is heard:
   a compression brake rattles with a hard bark at every release, an exhaust brake claps shut and rushes
 - A craftable fuel chain: seeds (or saplings, sunflowers, cocoa beans, dried kelp) to plant oil to diesel, diesel to kerosene with glowstone, sugar crops to ethanol, logs and
-  water to methanol over a superheated base, and biodiesel with glycerin on the
+  water to methanol over a superheated base, and biodiesel (from ethanol or methanol) with glycerin on the
   side, all in Create basins. The loop closes: glycerin goes into engine oil and coolant, and used oil is burned as fuel or recycled into oil or charcoal
 - A **Refining Column**, a multiblock that makes the same fuels better than a basin: a square of Reboilers (1 to 3
   wide) on a Blaze Burner or heat exchanger (or, slower, a Create: Low-Heated Basic Burner), layers of Column Sections (which may lean a block to the side, and glow with
   the fluid inside), and Condensers on top. Plant oil to diesel, diesel to gasoline or kerosene, sugar mash to ethanol and
-  water to methanol, using a little catalyst (coal, blaze powder or glowstone dust, nether wart, a log) a funnel can feed in. Routes are the data recipe type
+  water to methanol (or wood liquor to methanol through a Catalyst Section), using a little catalyst (coal, blaze powder or glowstone dust, nether wart, a log) a funnel can feed in. Routes are the data recipe type
   `create_engines:refining`, so a pack can add its own, and JEI and EMI list them. A **Flare Stack** on a working
   Condenser burns a flame, a **Soot Trap** on a rich engine's exhaust catches soot for dye, gunpowder and coal, and a
   **Jerry Can** carries four buckets of a fluid. Basin ethanol is weaker than it was, since the column is the way to make it
@@ -142,6 +143,10 @@ Minecraft 1.21.1 · NeoForge 21.1.219 or newer · Create 6.0.10 (build 257 or ne
   match: a turbo whistle that climbs with the wheel, a blow-off flutter when redstone dumps the boost or the throttle lifts, anti-lag
   crackle, and a supercharger whine that rises with its shaft
 - Precision cylinders, heads, pistons and injectors, whose effects are data files a pack can retune
+- **Hi-flow Intake and Exhaust Manifolds**: wider pipes that drop in where the standard ones were. A run that is wide all
+  through breathes more the faster it turns (about a quarter more torque on a V8 at full speed with both sides wide) and
+  gives back a few percent when slow. A wide body behind a standard mouth, or a wide mouth on a standard body, sits between.
+  Goggles on a Hi-flow pipe say which side holds the engine back, and the coated exhaust takes more heat before it glows
 - **Thin air**: above y 128 the air thins (to about 0.85 of sea level at the build limit, and less beyond it), so a
   naturally aspirated engine loses power as it climbs and a turbocharger or supercharger earns its place. It matters most
   for engines on Create Aeronautics aircraft, where the air is Sable's own air pressure at the engine's height. Without Sable,
@@ -164,7 +169,9 @@ Minecraft 1.21.1 · NeoForge 21.1.219 or newer · Create 6.0.10 (build 257 or ne
 - A **Muffler** that quiets the note, the bangs and the pops (and dulls the note) without costing the engine any power, and **Engine Casing**
   that joins into one plate and clads cylinders, pipes, cams, and Create's own shafts and cogwheels to hide the sprawl, in
   plain, riveted, louvred and window styles and any of Create's dye colours. A **Rain Cap** flaps on an exhaust outlet, and
-  a **Maker's Plate** carries an engine's name, its builder and the figures from its last Dynamometer run. All of it is
+  a **Maker's Plate** carries an engine's name, its builder, the figures from its last Dynamometer run and a class from D to X,
+  in any dye on its face and rim, with glowing text if you like, joins its neighbours into a bigger plate, and fades
+  when the engine is changed. All of it is
   cosmetic and never changes an engine's rating
 - Exhaust that tells the truth: a thin haze when the mixture is right, black when it is rich, white vapour until the
   block warms, a blue cast when fuel has thinned the oil, and a crack of flame when unburned fuel meets a hot pipe.
@@ -284,13 +291,28 @@ see docs/SMOKE.md) and `./gradlew runVisualSmokeTest` (builds an engine and save
 
 The trailer is made by a harness, so it can be cut again when the mod changes: `python tools/trailer/record.py` plays the
 game with shaders, records it and writes the full trailer, a teaser, the thumbnail and the video description (and a vertical cut when there is one) to
-`run/trailer/` (it needs ffmpeg and Pillow; the full cut is kept to 240 seconds). `python tools/gallery.py` retakes the mod
-page's pictures, each kept under 2 MB. Both are in [docs/SMOKE.md](docs/SMOKE.md) and open a real game window, so do not run
+`run/trailer/` (it needs ffmpeg and Pillow; the full cut is kept to 90 seconds). `python tools/release_art.py` retakes the mod
+page's pictures (engines and every Ponder page) and the listing art, each kept under 2 MB. Both are in [docs/SMOKE.md](docs/SMOKE.md) and open a real game window, so do not run
 them while doing something else on the machine.
 
 To report a bug, suggest a change or send a model, a translation or some code, see [CONTRIBUTING.md](CONTRIBUTING.md); fixing
-a translated line or adding a language is explained in [docs/TRANSLATING.md](docs/TRANSLATING.md).
-Design notes and how the simulation works are in [docs/DESIGN.md](docs/DESIGN.md). Where the project is going is in
+a translated line or adding a language is explained in [docs/TRANSLATING.md](docs/TRANSLATING.md). The mod ships in English, Russian, Simplified Chinese and Turkish; the last three are machine translated and checked by Claude, not yet by native speakers, and where each stands is on that page.
+
+**Translation progress** (click a badge for its numbers):
+
+| Language | Lines translated |
+|---|---|
+| Russian | [![Russian](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FR-unic%2Fcreate-engines%2Fbadges%2Ftranslations%2Fru_ru.json)](https://github.com/R-unic/create-engines/blob/badges/translations/ru_ru.md) |
+| Simplified Chinese | [![Simplified Chinese](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FR-unic%2Fcreate-engines%2Fbadges%2Ftranslations%2Fzh_cn.json)](https://github.com/R-unic/create-engines/blob/badges/translations/zh_cn.md) |
+| Turkish | [![Turkish](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FR-unic%2Fcreate-engines%2Fbadges%2Ftranslations%2Ftr_tr.json)](https://github.com/R-unic/create-engines/blob/badges/translations/tr_tr.md) |
+| Brazilian Portuguese | [![Brazilian Portuguese](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FR-unic%2Fcreate-engines%2Fbadges%2Ftranslations%2Fpt_br.json)](https://github.com/R-unic/create-engines/blob/badges/translations/pt_br.md) |
+| Spanish (Spain) | [![Spanish (Spain)](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FR-unic%2Fcreate-engines%2Fbadges%2Ftranslations%2Fes_es.json)](https://github.com/R-unic/create-engines/blob/badges/translations/es_es.md) |
+| French | [![French](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FR-unic%2Fcreate-engines%2Fbadges%2Ftranslations%2Ffr_fr.json)](https://github.com/R-unic/create-engines/blob/badges/translations/fr_fr.md) |
+| Arabic | [![Arabic](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FR-unic%2Fcreate-engines%2Fbadges%2Ftranslations%2Far_sa.json)](https://github.com/R-unic/create-engines/blob/badges/translations/ar_sa.md) |
+| Hindi | [![Hindi](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FR-unic%2Fcreate-engines%2Fbadges%2Ftranslations%2Fhi_in.json)](https://github.com/R-unic/create-engines/blob/badges/translations/hi_in.md) |
+
+A share counts the lines of the English that have a translation in the file that ships. It says nothing about how good those lines are: a line a person wrote is the only one a native speaker has read.
+Design notes and how the simulation works are in [docs/DESIGN.md](docs/DESIGN.md). Every fuel, build and induction setup measured side by side, regenerated by a test, is in [docs/BALANCE-SWEEP.md](docs/BALANCE-SWEEP.md). Where the project is going is in
 [docs/ROADMAP-3.0.md](docs/ROADMAP-3.0.md). How a release is checked is in [docs/STABILITY.md](docs/STABILITY.md), with the test
 layers in [docs/SMOKE.md](docs/SMOKE.md) and the rules that keep old worlds loading in
 [docs/COMPATIBILITY.md](docs/COMPATIBILITY.md). Each release's signed record is in [docs/releases](docs/releases).

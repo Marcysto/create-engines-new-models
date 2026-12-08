@@ -5,8 +5,14 @@ import java.util.function.IntConsumer;
 import com.createengines.CreateEngines;
 import com.createengines.content.airflow.PortOpeningBlock;
 import com.createengines.content.crankshaft.CrankshaftBlockEntity;
+import com.createengines.content.cylinder.CylinderBlock;
+import com.createengines.content.head.CylinderHeadBlock;
+import com.createengines.content.head.CylinderHeadBlockEntity;
+import com.createengines.content.tool.TimingToolItem;
+import com.createengines.engine.topology.FiringPlanner;
 import com.createengines.content.governor.GovernorBlockEntity;
 import com.createengines.registry.CEBlocks;
+import com.createengines.registry.CEFluids;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -15,6 +21,8 @@ import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.neoforged.neoforge.fluids.FluidStack;
+import net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
@@ -80,6 +88,51 @@ public class ThrottleResponseGameTests {
 			.setValue(PortOpeningBlock.FACING, Direction.WEST));
 		BlockPos at = body.above();
 		climbs(helper, "throttle body", power -> signal(helper, at, power), 6, 15, 50);
+	}
+
+	/**
+	 * An evenly firing twin: its crank surges twice a cycle, so the shaft is told the mean over half a cycle, which lags half
+	 * as much as the single's whole cycle. Measured 23 ticks with the whole cycle, 20 with the half.
+	 */
+	@GameTest(template = "empty", timeoutTicks = 700, batch = "throttle-response")
+	public static void aFuelRackOnAnEvenTwinIsAnsweredSooner(GameTestHelper helper) {
+		buildTwin(helper);
+		BlockPos at = TestEngine.LOBE.above();
+		climbs(helper, "fuel rack, even twin", power -> signal(helper, at, power), 8, 0, 21);
+	}
+
+	/**
+	 * The test engine with a second throw, cylinder and head where its plain shaft was, the second head's lobe on the same
+	 * cam line, both timed by the Timing Tool to fire a turn apart.
+	 */
+	private static void buildTwin(GameTestHelper helper) {
+		TestEngine.build(helper.getLevel(), helper.absolutePos(BlockPos.ZERO), true);
+		BlockPos second = new BlockPos(4, 2, 2);
+		helper.setBlock(second, TestEngine.axisX(CEBlocks.CRANK_THROW.getDefaultState()));
+		helper.setBlock(second.above(), CEBlocks.CYLINDER.getDefaultState()
+			.setValue(CylinderBlock.FACING, Direction.UP)
+			.setValue(CylinderBlock.HAS_PISTON, true)
+			.setValue(CylinderBlock.HAS_ROD, true));
+		BlockPos head = second.above(2);
+		helper.setBlock(head, CEBlocks.CYLINDER_HEAD.getDefaultState()
+			.setValue(CylinderHeadBlock.FACING, Direction.UP)
+			.setValue(CylinderHeadBlock.HAS_INJECTOR, true));
+		helper.setBlock(head.north(), CEBlocks.AIR_INTAKE.getDefaultState()
+			.setValue(PortOpeningBlock.FACING, Direction.NORTH));
+		helper.setBlock(head.above(), CEBlocks.EXHAUST_OUTLET.getDefaultState()
+			.setValue(PortOpeningBlock.FACING, Direction.UP));
+		helper.setBlock(head.south(), TestEngine.axisX(CEBlocks.CAM_LOBE.getDefaultState()));
+		CylinderHeadBlockEntity entity = helper.getBlockEntity(head);
+		entity.oilTank()
+			.fill(new FluidStack(CEFluids.ENGINE_OIL.get()
+				.getSource(), 250), FluidAction.EXECUTE);
+		entity.tank()
+			.fill(new FluidStack(CEFluids.DIESEL.get()
+				.getSource(), 250), FluidAction.EXECUTE);
+		TimingToolItem.Result timed = TimingToolItem.apply(helper.getLevel(), helper.absolutePos(TestEngine.THROW),
+			FiringPlanner.Style.SMOOTH);
+		helper.assertTrue(timed != null && timed.plan() != null, "The twin should be timed: " + timed);
+		CreateEngines.LOGGER.info("[throttleresponse] even twin timed: {}", timed);
 	}
 
 	@GameTest(template = "empty", timeoutTicks = 700, batch = "throttle-response")

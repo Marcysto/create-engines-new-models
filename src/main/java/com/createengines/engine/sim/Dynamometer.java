@@ -56,6 +56,14 @@ public final class Dynamometer {
 		return measurement.curve();
 	}
 
+	/** As {@link #torqueCurve(EngineSimulation, double)}, for the engine as built and as new (see {@link Measurement#asNew}). */
+	public static double[] asNewTorqueCurve(EngineSimulation engine, double maxRpm) {
+		Measurement measurement = new Measurement(engine, maxRpm, true);
+		while (!measurement.advance()) {
+		}
+		return measurement.curve();
+	}
+
 	/**
 	 * A torque curve measured one speed at a time, slowest first. Running every speed at once is the most expensive thing
 	 * an engine does (a whole engine is run through two or more cycles at each of a couple of dozen speeds, and a
@@ -68,10 +76,22 @@ public final class Dynamometer {
 		private final double[] curve;
 		private final double[] ripples;
 		private final int points;
+		private final boolean asNew;
 		private int next;
 
 		public Measurement(EngineSimulation engine, double maxRpm) {
+			this(engine, maxRpm, false);
+		}
+
+		/**
+		 * A measurement of the engine as built and as new when {@code asNew}: every worn part read as new and a spent turbo as sound,
+		 * every plug, assist and coil fitted counted as powered, at the normal running temperature, on fresh oil and in the
+		 * standard air. What a Maker's Plate reads to tell whether the engine has been changed since it was stamped, so wear,
+		 * heat, a flat bank and the air never count as a change. Otherwise the engine as it is, which is what it is rated by.
+		 */
+		public Measurement(EngineSimulation engine, double maxRpm, boolean asNew) {
 			this.engine = engine;
+			this.asNew = asNew;
 			points = pointCount(maxRpm);
 			// Up to the usual limit the curve is the one with a point every 16 RPM, however far it is asked to go
 			curve = new double[Math.max(points, SPEEDS.length)];
@@ -81,7 +101,7 @@ public final class Dynamometer {
 		/** Measures the next speed. Returns whether the curve is now complete. */
 		public boolean advance() {
 			if (next < points) {
-				double[] point = measure(engine, ALL_SPEEDS[next]);
+				double[] point = measure(engine, ALL_SPEEDS[next], asNew);
 				curve[next] = point[0];
 				ripples[next] = point[1];
 				next++;
@@ -149,7 +169,7 @@ public final class Dynamometer {
 	}
 
 	/** Net torque and free-running speed ripple at {@code rpm}. */
-	private static double[] measure(EngineSimulation engine, double rpm) {
+	private static double[] measure(EngineSimulation engine, double rpm, boolean asNew) {
 		Map<Camshaft, Camshaft> camshafts = new IdentityHashMap<>();
 		Map<Breather, Breather> copyOf = new IdentityHashMap<>();
 		List<CylinderModel> copies = new ArrayList<>();
@@ -160,12 +180,14 @@ public final class Dynamometer {
 			CylinderModel copy = cylinder.copyOnto(camshaft);
 			copyOf.put(cylinder, copy);
 			copy.rack = 1;
-			copy.ignition = cylinder.ignition.installed() && cylinder.ignition.powered() ? IgnitionSource.UNLIMITED
+			if (asNew)
+				copy.wear = cylinder.wear.asNew();
+			copy.ignition = cylinder.ignition.installed() && (asNew || cylinder.ignition.powered()) ? IgnitionSource.UNLIMITED
 				: IgnitionSource.NONE;
 			// An assist the bank can spare the charge for is rated; one it cannot is not, as a flat plug is not
-			copy.assist = cylinder.assist.installed() && cylinder.assist.powered() ? InjectorAssist.UNLIMITED
+			copy.assist = cylinder.assist.installed() && (asNew || cylinder.assist.powered()) ? InjectorAssist.UNLIMITED
 				: InjectorAssist.NONE;
-			copy.coil = cylinder.coil.installed() && cylinder.coil.powered() ? IgnitionCoil.UNLIMITED
+			copy.coil = cylinder.coil.installed() && (asNew || cylinder.coil.powered()) ? IgnitionCoil.UNLIMITED
 				: IgnitionCoil.NONE;
 			FuelSpec fuel = cylinder.fuelSupply.fuel();
 			copy.fuelSupply = fuel != null && cylinder.isTimed() ? unlimited(fuel) : FuelSupply.NONE;
@@ -177,13 +199,19 @@ public final class Dynamometer {
 		EngineSimulation dyno =
 			new EngineSimulation(copies, engine.baseInertia(), engine.baseFriction(), engine.baseViscousFriction());
 		addRatedSources(engine, dyno, copyOf);
-		// The air is as thin up here for the rating as for the engine
-		dyno.setAmbientDensity(engine.ambientDensity());
-		dyno.setAirTemperature(engine.airTemperature());
+		// The air is as thin up here for the rating as for the engine; as new, it is the standard air a new simulation has
+		if (!asNew) {
+			dyno.setAmbientDensity(engine.ambientDensity());
+			dyno.setAirTemperature(engine.airTemperature());
+		}
 		dyno.setIsolatedMass(engine.isolatedInertia(), engine.isolationResonanceRpm());
 		// Turbos start at rest and build the boost this speed gives; the live engine's boost and dump don't carry over
-		for (Turbocharger turbo : engine.turbos())
-			dyno.addTurbo(turbo.copyOnto(copyOf));
+		for (Turbocharger turbo : engine.turbos()) {
+			Turbocharger copy = turbo.copyOnto(copyOf);
+			if (asNew)
+				copy.output = 1;
+			dyno.addTurbo(copy);
+		}
 		// A blower turns with the crank at the ratio it was last seen driven at, whatever is really turning it now
 		for (Supercharger blower : engine.superchargers())
 			dyno.addSupercharger(blower.copyOnto(copyOf));
@@ -192,18 +220,21 @@ public final class Dynamometer {
 		if (engine.ratingWithNitrous())
 			for (Nitrous gas : engine.nitrous())
 				dyno.addNitrous(gas.copyOnto(copyOf, Nitrous.Feed.UNLIMITED));
-		dyno.lubrication()
-			.setFilm(engine.lubrication()
-				.film());
-		dyno.lubrication()
-			.setDilution(engine.lubrication()
-				.dilution());
-		dyno.lubrication()
-			.setCondition(engine.lubrication()
-				.condition());
+		// As new, the oil is the fresh, full film a new simulation starts with
+		if (!asNew) {
+			dyno.lubrication()
+				.setFilm(engine.lubrication()
+					.film());
+			dyno.lubrication()
+				.setDilution(engine.lubrication()
+					.dilution());
+			dyno.lubrication()
+				.setCondition(engine.lubrication()
+					.condition());
+		}
 		// A dynamometer rates the engine at the temperature it is at, and doesn't let the run warm or cool it
 		dyno.thermal()
-			.setTemperature(engine.thermal()
+			.setTemperature(asNew ? Thermal.NORMAL : engine.thermal()
 				.temperature());
 		dyno.setThermalLive(false);
 		dyno.setWashesOil(false);

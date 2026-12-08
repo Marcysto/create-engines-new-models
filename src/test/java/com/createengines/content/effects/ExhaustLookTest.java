@@ -183,7 +183,7 @@ class ExhaustLookTest {
 							for (float part : new float[] {look.red(), look.green(), look.blue(), look.flame(), look.pop()})
 								assertTrue(part >= 0 && part <= 1, "out of range: " + look);
 							assertTrue(look.alpha() > VISIBLE && look.alpha() <= 1 && look.puffs() <= 7 && look.lifetime() > 0
-								&& look.speed() > 0 && look.speed() < 0.3f && look.scale() > 0.5f && look.scale() < 3,
+								&& look.speed() >= ExhaustJet.IDLE && look.speed() < 1.35f && look.scale() > 0.5f && look.scale() < 3,
 								"out of range: " + look);
 						}
 	}

@@ -514,7 +514,7 @@ public final class DrivelineScenes {
 			.showText(120)
 			.attachKeyFrame()
 			.colored(PonderPalette.GREEN)
-			.text("A Cast Flywheel on the crankshaft's shaft line is cheap rotating mass. Each stroke then changes the speed less, and the rating comes back. A Create Flywheel does the same, a little heavier.")
+			.text("A Cast Flywheel on the crankshaft's shaft line is cheap rotating mass. Each stroke then changes the speed less, and the rating comes back. A Create Flywheel is a little heavier. Either counts on a shaft geared to the crank one to one too.")
 			.pointAt(util.vector()
 				.topOf(flywheelPos))
 			.placeNearTarget();

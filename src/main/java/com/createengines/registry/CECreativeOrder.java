@@ -33,28 +33,29 @@ public final class CECreativeOrder {
 		"engine_window_cased_shaft", "engine_window_cased_cogwheel", "engine_window_cased_large_cogwheel",
 
 		// Air in: intake and forced induction
-		"air_intake", "air_filter", "intake_manifold", "throttle", "maf_sensor", "turbocharger", "variable_turbocharger",
+		"air_intake", "air_filter", "intake_manifold", "hi_flow_intake_manifold", "throttle", "maf_sensor", "turbocharger",
+		"variable_turbocharger",
 		"supercharger", "variable_supercharger", "intercooler",
 
 		// Exhaust out and engine brakes
-		"exhaust_manifold", "exhaust_outlet", "muffler", "soot_trap", "rain_cap", "flare_stack", "compression_brake",
-		"exhaust_brake",
+		"exhaust_manifold", "hi_flow_exhaust_manifold", "exhaust_outlet", "muffler", "soot_trap", "rain_cap", "flare_stack",
+		"compression_brake", "exhaust_brake",
 
 		// Cooling and oil
 		"radiator", "heat_exchanger", "sump", "oil_filter",
 
 		// Control, power out and instruments
-		"starter", "heavy_starter", "governor", "variable_governor", "transmission", "alternator", "dyno", "black_box",
+		"starter", "heavy_starter", "governor", "variable_governor", "transmission", "differential", "summing_differential", "alternator", "dyno", "black_box",
 		"timing_tool", "headphones",
 
 		// Batteries
 		"dry_cell", "battery", "large_battery",
 
 		// Fuel: containers, the refinery, nitrous, the buckets
-		"jerry_can", "reboiler", "column_section", "condenser", "compression_condenser", "nitrous_vaporiser",
+		"jerry_can", "reboiler", "column_section", "catalyst_section", "condenser", "compression_condenser", "nitrous_vaporiser",
 		"compost_cake", "nitre", "soot",
 		"gasoline_bucket", "diesel_bucket", "kerosene_bucket", "ethanol_bucket", "methanol_bucket",
-		"plant_oil_bucket", "glycerin_bucket", "sugar_mash_bucket", "nitre_solution_bucket", "nitrous_oxide_bucket",
+		"plant_oil_bucket", "glycerin_bucket", "sugar_mash_bucket", "nitre_solution_bucket", "nitrous_oxide_bucket", "wood_liquor_bucket",
 		"engine_oil_bucket", "used_oil_bucket", "coolant_bucket",
 
 		// Building and service

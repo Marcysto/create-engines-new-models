@@ -14,6 +14,8 @@ HALF_BAR = BAR / 2  # every piece of an edit is a whole number of these, so the 
 TITLE_SHOT = "title_sequence"  # the shot the title lies over
 END_OVER = 5.0  # seconds before the full cut's end that its end card comes in over the last shot
 SHORT_SHOT = BAR  # seconds of each teaser shot
+SHORT_LAST = BAR * 1.5  # the teaser's last shot, which the links and the AI notice come in over
+SHORT_END_AT = HALF_BAR  # when they come in, after the last shot's own words
 
 
 # ---------------------------------------------------------------------------------------------------------------- the words
@@ -65,7 +67,7 @@ class EditLine:
     quiet: bool = False
     cold: bool = False
     fit: bool = False
-    flash: bool = False
+    punch: bool = False
     end: bool = False
 
     @property
@@ -76,7 +78,7 @@ class EditLine:
 # The options each file takes: those with a value, and the bare flags
 EDIT_OPTIONS = {
     "edit.txt": (("at", "speed", "lift"), ("engine", "quiet", "cold", "end")),
-    "vertical.txt": (("at", "speed", "lift", "x", "zoom"), ("fit", "flash", "engine", "cold", "end")),
+    "vertical.txt": (("at", "speed", "lift", "x", "zoom"), ("fit", "punch", "engine", "cold", "end")),
 }
 OPTION_RANGES = {"lift": (0, 1), "x": (0, 1), "zoom": (1, 3)}
 
@@ -191,13 +193,14 @@ class Piece:
     quiet: bool = False  # keeps the caption before it
     big: Optional[str] = None  # the few big words over it
     hook: bool = False  # its big words are there on the first frame
-    flash: bool = False
+    punch: bool = False  # comes in pushed in, on a hit
     title: bool = False
     hit: float = 0.0  # strength of the hit under its first frame
     riser: bool = False
     sting: bool = False
     end: bool = False  # carries the end card
     end_at: Optional[float] = None  # when the end card comes in over it
+    pointer: bool = False  # the tall cut's end piece: the pointer to the related video comes in over it
     fade_in: float = 0.0
     fade_out: float = 0.0
     start: float = 0.0  # where in the cut it begins (place)
@@ -243,10 +246,10 @@ def plan_full(shots, words, edit):
         chapter = words["chapters"].get(entry.name)
         if chapter:
             kicker = None if title else chapter
-        # A chapter starts with a flash and a hit, but not on the first piece or a cold one
+        # A chapter starts with a punch-in and a hit, but not on the first piece or a cold one
         opens_chapter = bool(chapter) and bool(pieces) and not entry.cold
         pieces.append(Piece(**common, text=None if title else words["captions"].get(entry.name), quiet=entry.quiet,
-                            kicker=kicker, title=title, flash=title or opens_chapter,
+                            kicker=kicker, title=title, punch=title or opens_chapter,
                             hit=1.0 if title else 0.5 if opens_chapter else 0.0, fade_in=0.0 if pieces else 0.6))
     if not pieces or pieces[-1].name != edit[-1].name:
         sys.exit("edit.txt: the recording lacks the `end` piece's shot")
@@ -259,27 +262,37 @@ def plan_full(shots, words, edit):
 
 
 def plan_short(shots, words):
-    """The pieces of the teaser: a title card, the `short_shots` with their big words, and an end card."""
-    pieces = [Piece(kind="card", name="open", dur=BAR, mix="card", fade_in=0.3)]
-    for name in words["short_shots"].split():
+    """The pieces of the teaser, which a Shorts player loops: the `short_shots`, three seconds each and the last a bar and a
+    half, with no card and no fade at either end (a dark title card lost viewers in its first frame, and a still end card was
+    read as the end and swiped past before the loop). The title lies over the first shot from its first frame, its
+    short_caption as the line under it; big words over the ones between; the last, the strongest, shows its words and then
+    the links and the AI notice over its own footage, and cuts straight back to the first."""
+    names = words["short_shots"].split()
+    pieces = []
+    for i, name in enumerate(names):
         shot = shot_named(shots, name, "short_shots")
-        # The middle three seconds of the shot: the camera is under way and has not finished
-        pieces.append(Piece(kind="shot", name=name, take=shot.take, src=shot.start + (shot.length - SHORT_SHOT) / 2,
-                            dur=SHORT_SHOT, mix="music", big=words["short_captions"].get(name), flash=True, hit=0.6))
-    pieces.append(Piece(kind="card", name="close", dur=BAR, mix="card", sting=True, flash=True))
+        first, last = i == 0, i == len(names) - 1
+        dur = SHORT_LAST if last else SHORT_SHOT
+        # The middle of the shot: the camera is under way and has not finished
+        piece = Piece(kind="shot", name=name, take=shot.take, src=shot.start + (shot.length - dur) / 2, dur=dur, mix="music",
+                      big=None if first else words["short_captions"].get(name), title=first, hook=first, punch=not first,
+                      hit=0.9 if first else 0.6)
+        if last:
+            piece.end, piece.end_at, piece.sting = True, SHORT_END_AT, True
+        pieces.append(piece)
     return pieces
 
 
 def plan_vertical(shots, words, edit):
     """The pieces of the vertical cut, from vertical.txt: a hit under the first frame and a light one at every cut after, the
-    end piece (title, links, AI notice) over its footage, with a sting. No fade at either end, so the loop a Shorts player
+    end piece (title, AI notice, and the pointer down to the related video) over its footage, with a sting. No fade at either end, so the loop a Shorts player
     makes is seamless."""
     pieces = []
     for entry, common in _filmed(edit, shots, "vertical.txt"):
         first = not pieces
         pieces.append(Piece(**common, big=None if entry.end else entry.words, focus=entry.x, fit=entry.fit,
-                            zoom=entry.zoom, flash=entry.flash, hook=first, end=entry.end, sting=entry.end,
-                            hit=0.9 if first else 0.0 if entry.end else 0.6 if entry.flash else 0.3))
+                            zoom=entry.zoom, punch=entry.punch, hook=first, end=entry.end, sting=entry.end, pointer=entry.end,
+                            hit=0.9 if first else 0.0 if entry.end else 0.6 if entry.punch else 0.3))
     if not pieces or not pieces[-1].end:
         sys.exit("vertical.txt: the last piece must be the `end` piece")
     return pieces

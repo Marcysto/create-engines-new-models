@@ -289,6 +289,8 @@ A **refining column** runs *routes*: a feed fluid goes in, a product comes out, 
 | `heat` | no | `heated` | `none`, `heated` or `superheated`: the heat of the base the column needs, named as Create's heat conditions are (a kindled Blaze Burner is `heated`, a seething one `superheated`). A hotter base can always run a cooler route. With Create: Low-Heated, a low heat base (its Basic Burner) also runs `heated` routes, at half their speed; a recipe cannot ask for low heat |
 | `speed` | no | `1.0` | How fast this route runs against the column's top rate, 0.01 to 100 |
 | `catalyst` | no | none | `{ "ingredient": <item ingredient>, "feed_per_item": n }`: one item is used up for every `feed_per_item` mB of feed (a whole number above 0) |
+| `compression` | no | `false` | `true` makes the route run only while a Compression Condenser turns against the column (8 RPM or more, not overstressed), which loads its shaft with 4 SU per RPM while it works |
+| `bed` | no | `false` | `true` makes the route need a working Catalyst Section in the column's body. In the wear mode the feed wears the beds (one step of three for each 16,000 mB through the column) and a zinc ingot packed in by hand takes a step off; out of the wear mode a bed never wears |
 
 When several routes take the same feed, the column runs the one that asks for the most heat the base can supply, since a hotter
 base is what that route is for. Routes show in JEI and EMI. The recipe format joined the 1.x promise the day it shipped: a field
@@ -306,7 +308,7 @@ Replace a route like any recipe, by providing a file at the same path; remove on
 | `data/create_engines/tags/fluid/poor_lubricants.json` | fluids an engine's oil pan accepts as **oil enough in a pinch** (poorly: they lubricate, but badly). The shipped tag holds plant oil and the common plant-oil fluid tags from other mods; add a fluid to make it a poor lubricant |
 | `data/create_engines/tags/item/ferments_mash.json` | items that ferment sugar mash into ethanol in the mod's Create mixing recipes (the shipped tag holds apples and mushrooms) |
 | `data/neoforge/data_maps/item/furnace_fuels.json` | the burn time of soot as a furnace fuel (200 ticks); a vanilla data map |
-| `data/create_engines/recipe/mixing`, `compacting` | the mod's own recipes for **Create's** mixing and compacting (plant oil and sugar mash, biodiesel, engine oil (slime, glycerin, magma cream or clay), ethanol, soot) |
+| `data/create_engines/recipe/mixing`, `compacting` | the mod's own recipes for **Create's** mixing and compacting (plant oil and sugar mash, biodiesel (from ethanol or methanol), engine oil (slime, glycerin, magma cream or clay), ethanol, soot) |
 | `data/create_engines/recipe/*.json` | crafting and the other recipes of the mod's blocks and items |
 
 All of these are ordinary data pack content: replace or remove them the way you would any mod's recipes. In 2.x the mod's own

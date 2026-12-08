@@ -108,6 +108,13 @@ public final class CylinderModel implements Breather {
 	 */
 	public double choke;
 	public double exhaustFactor = 1;
+	/**
+	 * Share of the intake's push a wide (Hi-flow) intake run loses at a standstill, fading out with speed ({@link PipeBore});
+	 * 0 on a thin run, which leaves the cylinder as it always was.
+	 */
+	public double intakeLowSpeedLoss;
+	/** The same for the exhaust run: a wide one scavenges a little less at low speed, felt as back-pressure. */
+	public double exhaustLowSpeedLoss;
 	/** Pressure of the air the intake valve draws on, ambient (1) unless a compressor is pushing it. */
 	public double intakePressure = 1;
 	/** Temperature of that air: compressing it heats it, which costs some of the density the pressure bought. */
@@ -330,6 +337,8 @@ public final class CylinderModel implements Breather {
 		copy.pilotSupply = pilotSupply;
 		copy.airMatch = airMatch;
 		copy.exhaustFactor = exhaustFactor;
+		copy.intakeLowSpeedLoss = intakeLowSpeedLoss;
+		copy.exhaustLowSpeedLoss = exhaustLowSpeedLoss;
 		copy.intakePressure = intakePressure;
 		copy.intakeTemperature = intakeTemperature;
 		copy.airChill = airChill;
@@ -400,7 +409,9 @@ public final class CylinderModel implements Breather {
 	/** Heat this cylinder put into its exhaust during the last whole tick. */
 	@Override
 	public double exhaustHeatLastTick() {
-		return ports.exhaustHeatLastTick() * exhaustEnergy;
+		// The fuel being burned, not the supply's: asking a supply what it has is not free of side effects for every supply
+		FuelSpec fuel = combustion.burningFuel();
+		return ports.exhaustHeatLastTick() * exhaustEnergy * (fuel == null ? 1 : fuel.exhaustFactor());
 	}
 
 	// --- TorqueSource: what the crank asks of a cylinder ---
@@ -561,14 +572,20 @@ public final class CylinderModel implements Breather {
 		// Rule 3: valves, opened by the cam
 		if (timed()) {
 			double mid = SimMath.wrap(camFrom + camDelta / 2);
+			// A wide run's slower air rams less in at low speed; a thin run (every run before 2.8) is left untouched
+			double slow = intakeLowSpeedLoss == 0 && exhaustLowSpeedLoss == 0 ? 0
+				: PipeBore.lowSpeedShare(delta / angleScale() / dt / 6);
+			double push = intakeLowSpeedLoss == 0 ? intakePressure : intakePressure * (1 - intakeLowSpeedLoss * slow);
 			ports.exchangeIntake(charge, v1, spec.intakeFlow() * intakeCurve.at(mid) * intakeFactor * governedAir(), dt,
-				intakePressure, intakeTemperature, combustion.evaporativeCooling());
+				push, intakeTemperature, combustion.evaporativeCooling());
 			double exhaustLift = exhaustCurve.at(mid);
 			if (brake != 0)
 				exhaustLift += CompressionBrake.lift(mid, brake);
 			double behind = exhaustPressure;
 			if (choke != 0)
 				behind += ExhaustBrake.backPressure(choke);
+			if (exhaustLowSpeedLoss != 0)
+				behind += exhaustLowSpeedLoss * slow;
 			ports.exchangeExhaust(charge, v1, spec.exhaustFlow() * exhaustLift * exhaustFactor, dt, behind, current, last);
 		}
 

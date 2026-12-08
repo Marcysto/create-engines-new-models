@@ -103,6 +103,7 @@ def convert(m, label, guild_id, channel_id, thread=None):
     return {
         "id": m["id"], "source": label, "thread": thread,
         "author": m["author"].get("global_name") or m["author"]["username"],
+        "author_id": m["author"]["id"],
         "author_is_bot": bool(m["author"].get("bot")),
         "time": m["timestamp"], "text": m.get("content", ""),
         "attachments": [a["url"] for a in m.get("attachments", [])],
@@ -132,13 +133,18 @@ def main():
     known = {m["id"] for m in inbox}
     default_after = snowflake_for(datetime.now(timezone.utc) - timedelta(days=args.since_days))
     added = 0
+    tags_now = {}   # forum thread id -> tag names now; tags change after a post, so refreshed on every run
     for label, cid in channels.items():
         info = call(token, f"/channels/{cid}")
         if not info:
             continue
         guild = info["guild_id"]
         if info["type"] in FORUM_TYPES:
-            targets = [(t["id"], t["name"]) for t in threads_of(token, info)]
+            names = {t["id"]: t["name"] for t in info.get("available_tags", [])}
+            found = threads_of(token, info)
+            targets = [(t["id"], t["name"]) for t in found]
+            for t in found:
+                tags_now[t["id"]] = [names.get(i, i) for i in t.get("applied_tags", [])]
         else:
             targets = [(cid, None)]
         for tid, tname in targets:
@@ -150,6 +156,10 @@ def main():
                     continue
                 inbox.append(convert(m, label, guild, tid, tname))
                 added += 1
+    for m in inbox:
+        tid = m["link"].split("/")[-2]
+        if tid in tags_now:
+            m["tags"] = tags_now[tid]
     inbox.sort(key=lambda m: int(m["id"]))
     INBOX.write_text(json.dumps(inbox, indent=2, ensure_ascii=False), encoding="utf-8")
     STATE.write_text(json.dumps(state, indent=2), encoding="utf-8")

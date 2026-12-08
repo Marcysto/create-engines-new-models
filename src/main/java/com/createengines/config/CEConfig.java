@@ -161,10 +161,10 @@ public final class CEConfig {
 		BEARING_FRICTION = value("crankshaft.bearingFriction", builder.comment("Friction torque per crankshaft block.")
 			.defineInRange("bearingFriction", 0.01, 0.0, 10.0));
 		FLYWHEEL_INERTIA = value("crankshaft.flywheelInertia",
-			builder.comment("Rotational inertia a Create Flywheel adds when coaxial with the crank.")
+			builder.comment("Rotational inertia a Create Flywheel adds on the crank's shaft, or on shafts and cogwheels turning with it one to one.")
 				.defineInRange("flywheelInertia", 2.5, 0.0, 100.0));
 		CAST_FLYWHEEL_INERTIA = value("crankshaft.castFlywheelInertia",
-			builder.comment("Rotational inertia a Cast Flywheel adds when coaxial with the crank.")
+			builder.comment("Rotational inertia a Cast Flywheel adds on the crank's shaft, or on shafts and cogwheels turning with it one to one.")
 				.defineInRange("castFlywheelInertia", 1.6, 0.0, 100.0));
 		DUAL_MASS_PRIMARY_INERTIA = value("crankshaft.dualMassPrimaryInertia", builder.comment(
 				"Rotational inertia of a Dual-Mass Flywheel's primary mass, bolted to the crank.",
@@ -176,6 +176,7 @@ public final class CEConfig {
 			.defineInRange("dualMassSecondaryInertia", 1.4, 0.0, 100.0));
 		DUAL_MASS_RESONANCE = value("crankshaft.dualMassResonance", builder.comment(
 				"Crank speed (RPM) at which a Dual-Mass Flywheel's spring pack resonates.",
+				"The engine itself resonates here whatever power.rpmScale is, so its shaft, which turns that many times faster, does so at the scale times this.",
 				"The secondary mass does nothing at or below it and counts in full from three times it.")
 			.defineInRange("dualMassResonance", 48.0, 1.0, 100000.0));
 		builder.pop();

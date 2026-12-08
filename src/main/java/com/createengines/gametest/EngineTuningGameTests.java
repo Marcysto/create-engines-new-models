@@ -365,6 +365,42 @@ public class EngineTuningGameTests {
 		});
 	}
 
+	/** A lit campfire or a fire against the exchanger warms a stopped engine's block like a bare blaze burner, and an unlit campfire does not. */
+	@GameTest(template = "empty", timeoutTicks = 1000)
+	public static void aLitCampfireAgainstTheExchangerPreheatsTheEngine(GameTestHelper helper) {
+		buildSingleCylinder(helper, true);
+		helper.setBlock(EXHAUST, Blocks.AIR);
+		helper.setBlock(EXHAUST, placePipe(helper, CEBlocks.HEAT_EXCHANGER.get(), EXHAUST));
+		helper.setBlock(EXHAUST.above(), CEBlocks.EXHAUST_OUTLET.getDefaultState()
+			.setValue(PortOpeningBlock.FACING, Direction.UP));
+		helper.setBlock(EXHAUST.west(), Blocks.CAMPFIRE.defaultBlockState()
+			.setValue(net.minecraft.world.level.block.CampfireBlock.LIT, true));
+		helper.setBlock(STARTER_POWER, Blocks.AIR);
+		helper.runAtTickTime(900, () -> {
+			EngineSummary summary = summary(helper);
+			helper.assertTrue(summary.state() == EngineState.STALLED, "It should not be running: " + summary);
+			helper.assertTrue(summary.temperature() > 0.1f, "A lit campfire against the exchanger should warm it: " + summary);
+			helper.succeed();
+		});
+	}
+
+	/** An unlit campfire is no heat source. */
+	@GameTest(template = "empty", timeoutTicks = 1000)
+	public static void anUnlitCampfireAgainstTheExchangerDoesNotPreheat(GameTestHelper helper) {
+		buildSingleCylinder(helper, true);
+		helper.setBlock(EXHAUST, Blocks.AIR);
+		helper.setBlock(EXHAUST, placePipe(helper, CEBlocks.HEAT_EXCHANGER.get(), EXHAUST));
+		helper.setBlock(EXHAUST.above(), CEBlocks.EXHAUST_OUTLET.getDefaultState()
+			.setValue(PortOpeningBlock.FACING, Direction.UP));
+		helper.setBlock(EXHAUST.west(), Blocks.CAMPFIRE.defaultBlockState()
+			.setValue(net.minecraft.world.level.block.CampfireBlock.LIT, false));
+		helper.setBlock(STARTER_POWER, Blocks.AIR);
+		helper.runAtTickTime(900, () -> {
+			helper.assertTrue(summary(helper).temperature() <= 0.1f, "An unlit campfire gives no heat: " + summary(helper));
+			helper.succeed();
+		});
+	}
+
 	/** An engine whose intake has been taken away reads as failing, with no air as the cause, in plain terms. */
 	@GameTest(template = "empty", timeoutTicks = 400)
 	public static void anEngineWithNoIntakeReadsAsFailingForWantOfAir(GameTestHelper helper) {

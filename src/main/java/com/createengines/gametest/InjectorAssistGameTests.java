@@ -5,6 +5,8 @@ import java.util.List;
 import com.createengines.CreateEngines;
 import com.createengines.content.battery.BatteryBlockEntity;
 import com.createengines.content.head.CylinderHeadBlock;
+import com.createengines.content.rotor.RotorHousingBlock;
+import com.createengines.content.rotor.RotorHousingBlockEntity;
 import com.createengines.engine.BatteryIgnition;
 import com.createengines.engine.sim.InjectorAssist;
 import com.createengines.engine.topology.EngineLayout;
@@ -130,6 +132,88 @@ public class InjectorAssistGameTests {
 		for (var required : needed.getRequiredItems())
 			found |= required.stack.is(CEItems.INJECTOR_ASSIST.get());
 		helper.assertTrue(found, "A fitted assist is a part a schematic must be given, as the injector is");
+		helper.succeed();
+	}
+
+	private static BlockState housing(boolean injector) {
+		return CEBlocks.ROTOR_HOUSING.getDefaultState()
+			.setValue(RotorHousingBlock.HAS_ROTOR, true)
+			.setValue(RotorHousingBlock.HAS_INJECTOR, injector);
+	}
+
+	/** The assist is not a block state property (it would double the housing's states): the block entity holds it. */
+	private static RotorHousingBlockEntity housingAt(GameTestHelper helper) {
+		return (RotorHousingBlockEntity) helper.getBlockEntity(HEAD);
+	}
+
+	@GameTest(template = "empty", batch = BATCH)
+	public static void anAssistWillNotFitARotorHousingWithNoInjector(GameTestHelper helper) {
+		helper.setBlock(HEAD, housing(false));
+		Player player = survivalPlayer(helper);
+		ItemStack assist = new ItemStack(CEItems.INJECTOR_ASSIST.get(), 2);
+		player.setItemInHand(InteractionHand.MAIN_HAND, assist);
+		helper.useBlock(HEAD, player);
+		helper.assertTrue(!housingAt(helper).hasAssist(), "The assist sits on an injector, and there is none");
+		helper.assertTrue(assist.getCount() == 2, "so it stays in the hand: " + assist.getCount());
+		helper.succeed();
+	}
+
+	@GameTest(template = "empty", batch = BATCH)
+	public static void anAssistFitsARotorHousingAndComesOffBeforeTheInjector(GameTestHelper helper) {
+		helper.setBlock(HEAD, housing(true));
+		Player player = survivalPlayer(helper);
+		ItemStack assist = new ItemStack(CEItems.INJECTOR_ASSIST.get(), 2);
+		player.setItemInHand(InteractionHand.MAIN_HAND, assist);
+		helper.useBlock(HEAD, player);
+		helper.assertTrue(housingAt(helper).hasAssist(), "With an injector in, the assist goes on");
+		helper.assertTrue(assist.getCount() == 1, "using up one: " + assist.getCount());
+		player.setShiftKeyDown(true);
+		player.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
+		helper.useBlock(HEAD, player);
+		BlockState state = stateAt(helper, HEAD);
+		helper.assertTrue(!housingAt(helper).hasAssist() && state.getValue(RotorHousingBlock.HAS_INJECTOR),
+			"The assist is taken off first: " + state);
+		helper.assertTrue(player.getInventory().countItem(CEItems.INJECTOR_ASSIST.get()) == 1, "and handed back");
+		helper.succeed();
+	}
+
+	@GameTest(template = "empty", batch = BATCH)
+	public static void aBrokenRotorHousingDropsItsAssist(GameTestHelper helper) {
+		helper.setBlock(HEAD, housing(true));
+		housingAt(helper).setAssist(true);
+		helper.setBlock(HEAD, Blocks.AIR);
+		helper.assertItemEntityPresent(CEItems.INJECTOR_ASSIST.get(), HEAD, 3);
+		helper.succeed();
+	}
+
+	@GameTest(template = "empty", batch = BATCH)
+	public static void aSchematicOfAFittedRotorHousingPricesTheAssist(GameTestHelper helper) {
+		BlockState state = housing(true);
+		helper.setBlock(HEAD, state);
+		housingAt(helper).setAssist(true);
+		var needed = ((RotorHousingBlock) state.getBlock()).getRequiredItems(state, housingAt(helper));
+		boolean found = false;
+		for (var required : needed.getRequiredItems())
+			found |= required.stack.is(CEItems.INJECTOR_ASSIST.get());
+		helper.assertTrue(found, "A fitted assist is a part a schematic must be given, as the injector is");
+		helper.succeed();
+	}
+
+	@GameTest(template = "empty", batch = BATCH)
+	public static void aRotorHousingKeepsItsAssistThroughASaveAndAClientPacket(GameTestHelper helper) {
+		helper.setBlock(HEAD, housing(true));
+		RotorHousingBlockEntity housing = housingAt(helper);
+		helper.assertTrue(!housing.hasAssist(), "A new housing has no assist");
+		housing.setAssist(true);
+		var registries = helper.getLevel().registryAccess();
+		for (var tag : new net.minecraft.nbt.CompoundTag[] {housing.saveWithoutMetadata(registries), housing.getUpdateTag(registries)}) {
+			helper.setBlock(HEAD, Blocks.AIR);
+			helper.setBlock(HEAD, housing(true));
+			RotorHousingBlockEntity fresh = housingAt(helper);
+			helper.assertTrue(!fresh.hasAssist(), "A fresh housing starts with none");
+			fresh.loadWithComponents(tag, registries);
+			helper.assertTrue(fresh.hasAssist(), "and reads the assist back: " + tag);
+		}
 		helper.succeed();
 	}
 

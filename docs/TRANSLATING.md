@@ -63,8 +63,8 @@ check the committed files, and the translations are committed and reviewed like 
 | File | Made by | What it is |
 | --- | --- | --- |
 | `src/generated/resources/assets/create_engines/lang/en_us.json` | `runData` | the English, the source of everything |
-| `translations/languages.json` | the author | each language: its file code, the translator's code, its script, copies (`es_es` also ships as `es_mx`), and whether the machine translates it |
-| `translations/glossary.json` | the author | `keep`: phrases never translated (the mod's name, units such as RPM and FE, "Forge Energy"); `terms`: the word wanted for an engineering term in each language, which the checks insist on; `notes`: a sentence on what an English word means in this mod, told to the model whenever a line uses it ("torque is the turning force of a shaft, not power"); `skip`: for a word with two meanings, the key prefixes where the checks do not insist on its term (a bank of batteries is not a bank of cylinders) |
+| `translations/languages.json` | the author | each language: its file code, the translator's code, its script, copies (`es_es` also ships as `es_mx`), and whether the machine translates it. Machine languages are translated in the table's order, so when a day's allowance runs out the first ones are finished |
+| `translations/glossary.json` | the author | `keep`: phrases never translated (the mod's name, units such as RPM and FE, "Forge Energy"); `terms`: the word wanted for an engineering term in both `ru_ru` and `zh_cn` (a test keeps them level), which the checks insist on; `language_terms`: the same shape for a word one language wants (what an audit taught it), checked the same way but not required in the others; `notes`: a sentence on what an English word means in this mod, told to the model whenever a line uses it ("torque is the turning force of a shaft, not power"); `skip`: for a word with two meanings, the key prefixes where the checks do not insist on its term (a bank of batteries is not a bank of cylinders) |
 | `translations/<code>/create_terms.json` | `--vocabulary` | what Create's own translation calls the things this mod names too (Cogwheel, Shaft, Flywheel, Engineer's Goggles), read from Create's jar and committed so nobody else needs it; a hint to the translator, not a rule |
 | `translations/<code>/human.json` | people | corrections and whole languages, as above |
 | `translations/<code>/state.json` | the harness | the machine's text, each with the hash of the English it came from; lines that failed the checks; what was last seen of each person's line |
@@ -130,7 +130,9 @@ small model's prompt stays short. A model that thinks before answering is slow (
 trial), so prefer one that answers directly.
 
 A hosted free tier works the same way. A busy answer (HTTP 429) is waited out, as the server asks or for 15, 30 ... 90
-seconds, which outlasts a per-minute limit; one still there after that is the day's allowance, and the run stops and keeps
+seconds, which outlasts a per-minute limit. An overloaded model (HTTP 503, Gemini's "high demand") is waited out only twice, 60
+and 120 seconds, because each refused request still counts against the free tier's daily 20 (measured December 2026: a
+morning of 503s used up the day with nothing translated); one still there after that is the day's allowance, and the run stops and keeps
 what was finished. `CE_LLM_BATCH` sends more lines per request (a big model keeps count of 400), so a language costs fewer of
 the day's requests (and the lines a batch gets refused for are sent back together, one request for all of them), and `CE_LLM_REASONING` sets how much a model that thinks may think (Gemini models get `minimal`, the
 least they allow; a model that refuses that level is asked again without one). For Google's free Gemini tier, with a key from AI Studio (no card; free-tier content may be used to
@@ -192,6 +194,49 @@ The 35 terms in `glossary.json` for `ru_ru` and `zh_cn` were **seeded by Claude 
 are the plainest engine words, but a wrong one forces its word everywhere, so a player's correction to one is the fix: change it
 in `terms` and run `--keys` over the lines that use it.
 
+### The audit
+
+The checks above catch what a program can see. They cannot see a wrong sense ("Air Intake" as a valve), a pun translated word
+for word or a wrong grammatical case. The audit adds a second reader, Claude, that reads every shipped line next to its
+English, what the mod says about the thing, the glossary terms, Create's own names and what the mod's other lines call the same
+part. The harness never calls Claude itself: it needs no key and no allowance, and a person can read what was said before it
+lands.
+
+```powershell
+python tools/translate.py --audit export --lang ru_ru                      # batches of 60 lines into build/audit/ (ignored by Git)
+# a Claude session or subagent reads each build/audit/ru_ru-NNN.json and writes ru_ru-NNN.verdict.json beside it
+python tools/translate.py --audit ingest --lang ru_ru --audit-files build/audit/*.verdict.json --audit-by claude
+python tools/translate.py --audit apply --lang ru_ru                       # put the fixes in; add --audit-severity major,critical to take only some
+python tools/translate.py --audit learn --lang ru_ru --audit-files build/audit/*.verdict.json   # lessons into the glossary
+python tools/translate.py --audit report                                   # judged right, fixed, open, not yet audited
+```
+
+A batch file carries its own instructions. The reader answers `{"language", "ok": [keys], "issues": [{"key", "severity",
+"why", "fix"}]}`, where severity is `critical` (wrong or misleading meaning), `major` (wrong term, case or an unnatural phrase a
+player would notice) or `minor` (polish), and `fix` is the whole corrected line.
+
+- `translations/<code>/audit.json` is the record, committed. Each entry holds the hash of the English and of the translation it
+  judged, so a line that changed since is exported again; a line judged right is never sent twice.
+- A suggested line goes through the same checks as the translator's (arguments, glossary words, script, length). One that fails
+  stays a finding with its problems listed and is never applied.
+- `apply` writes a fix into the machine's text and rebuilds the shipped file. **A person's line is judged and reported, never
+  rewritten**: change `human.json` yourself. A finding for a line that changed since it was judged is skipped.
+- `--check` warns of open findings; `--check --strict` (the release gate) makes an open critical or major one a problem. Lines
+  never audited are not reported there; `--audit report` counts them. Do not run `apply` while a translation run is writing
+  the same language's state.
+- **The audit teaches the harness.** A reader that sees the same fault in several lines, or a word with two meanings, adds
+  `"lessons": [{"word", "note", "term", "skip"}]` to its verdict file, and
+  `python tools/translate.py --audit learn --lang ru_ru --audit-files build/audit/*.verdict.json` puts them in
+  `translations/glossary.json`: a `note` (told to the model whenever a line uses the word), a `term` (goes in `language_terms` for that language; the checks then
+  insist on) and `skip` key prefixes (where a two-meaning word is not insisted on). It only adds: a note or term the glossary
+  already has is never changed, and the command names the disagreement instead. The file is edited line by line, so its layout
+  survives. A new term can make shipped lines fail the checks; the command lists them, and the next audit or a `--keys` run fixes
+  them. Every line `apply` corrects also keeps what it replaced (`was`, `fix`, `why` in `audit.json`), and the translator is shown
+  up to four of those corrections, whichever share a glossary word with the batch, as "mistakes not to repeat" in its prompt, so
+  a retranslation does not make the same fault again.
+- The audit is only as good as its reader: a wrong fix is the same as a wrong translation, so read `git diff` of the shipped
+  file before committing, and a native speaker's correction in `human.json` still wins over everything.
+
 ### The checks
 
 Nobody reviews the machine's work, so each line must pass these before it is written. A line that fails is **left in English and
@@ -211,10 +256,42 @@ The same checks run on a person's lines. The build has its own guard on the comm
 exist, nothing empty, arguments match) and `LangTemplateTest` (every `%` is valid), and the harness's tests are
 `tools/test_i18n.py`.
 
+## Progress badges
+
+Each language in `translations/languages.json` has a row in a table in the README and on the mod page, its badge beside its name, like the compatibility scores.
+`python tools/translate.py --badges DIR` writes a `<code>.json` badge and a `<code>.md` page for each of them from the committed
+files alone (no game, no translator, no key): the share is the lines of the English that have a translation in the file that ships,
+rounded down (so one missing line never reads 100%), and the page splits them into lines written by people and lines made by the
+machine. A language with nothing shipped reads "not started". The `Translation badges` workflow
+(`.github/workflows/translations.yml`) runs it on a push to master that touches the translations and publishes the result with
+`scripts/publish-translation-badges.sh` to `translations/` on the `badges` branch, beside the `compat/` folder of the compatibility
+scores. A share says nothing about how good a line is, and the pages say so. A new language in the table needs a row with its badge
+added to the tables in the README and `docs/LISTING.md` (`TranslationBadgeDocsTest` fails until it is).
+
+## Where the languages stand
+
+Three languages ship, all machine translated with Gemini (`gemini-3.5-flash`) and then read line by line by Claude (the audit
+above). None has been read by a native speaker yet, so a line you fix in `human.json` is still the most valuable thing here.
+
+| Language | Shipped lines | Judged right | Corrected by the audit | Waiting |
+|---|---|---|---|---|
+| Russian (`ru_ru`) | 1497 | 1338 | 155 | 4 new lines not yet audited |
+| Simplified Chinese (`zh_cn`) | 1497 | 1273 | 224 | none |
+| Turkish (`tr_tr`) | 1497 | 1257 | 164 | 76 not yet audited (the last 8, on 2026-12-05: six by a local `translategemma:12b`, two Ponder lines with percentages written by Claude after the model kept failing the `%%` check) |
+
+The counts come from `python tools/translate.py --audit report`; run it for today's figures. Every shipped line is now
+translated and `--check --strict` is clean; the lines not yet audited are the next audit's work.
+
+What the audits taught the harness is in `translations/glossary.json` (for example Turkish "sneak" is always `çömel`, "drag" is
+`sürtünme`, "valve" is `supap`; Russian "Wood Liquor" is `щелок`). The faults found most
+often were an engine word taken in the wrong sense (a "dry" oil translated as "without water") and Minecraft's own word for a
+thing left in English. A term in the glossary makes the checks insist on it, so adding one can make shipped lines fail: run
+`--keys` over the lines it names.
+
 ## Not built yet
 
-- The baseline translations themselves (the eight languages), the glossary's terms and the per-language smoke pass that
-  screenshots text for overflow. The roadmap (`docs/ROADMAP-3.0.md`, "Translations: the baseline") has the plan.
+- The other five languages (`languages.json` marks them as not machine translated), the review by native speakers, and the
+  per-language smoke pass that screenshots text for overflow. The roadmap (`docs/ROADMAP-3.0.md`, "Translations: the baseline") has the plan.
 - Credits for contributors, and a way to take a sheet back in (`--export` goes out only; for now someone pastes the lines into
   `human.json`).
 - Text built in code (the gasket tier name, the blueprint's messages, the "Chief Engineer" name) is not translatable yet.

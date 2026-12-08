@@ -131,16 +131,22 @@ public final class ShowcaseRun {
 			return;
 		CreateEngines.LOGGER.info("Showcase run enabled");
 		NeoForge.EVENT_BUS.addListener(ShowcaseRun::onClientTick);
+		if (ShowcaseRunFrost.SET) {
+			ShowcaseRunFrost.schedule();
+			return;
+		}
+		if (ShowcaseRunPonder.SET) {
+			ShowcaseRunPonder.schedule();
+			return;
+		}
+		if (ShowcaseRunAirflow.SET || ShowcaseRunHotPipes.SET) {
+			ShowcaseRunAirflow.schedule();
+			return;
+		}
 		if (TRAILER && aero())
 			ShowcaseRunAero.listen();
 		if (TRAILER)
-		{
-			NeoForge.EVENT_BUS.addListener(ShowcaseRunHooks::onRenderFrame);
-			NeoForge.EVENT_BUS.addListener(ShowcaseRunHooks::onPlaySound);
-			com.createengines.content.EngineNoteSound.hearOnly(ShowcaseRunCamera::engineInShot);
-			NeoForge.EVENT_BUS.addListener(ShowcaseRunHooks::onRenderGuiLayer);
-			NeoForge.EVENT_BUS.addListener(ShowcaseRunHooks::onFov);
-		}
+			ShowcaseRunHooks.listen();
 		schedule();
 	}
 
@@ -212,7 +218,10 @@ public final class ShowcaseRun {
 				return;
 			}
 			firstEngine(level, pad(0));
-			bank(level, player, pad(1), BankBuilderItem.Layout.INLINE, 6, new Kit(Fuel.DIESEL, 1, false, 0, false, false, false));
+			// The trailer's engines are spark engines, an intercooler on the boosted ones: a diesel's knock and a hot charge's
+			// spits made a take sound rough (docs/SMOKE.md, "Clean sound")
+			bank(level, player, pad(1), BankBuilderItem.Layout.INLINE, 6, new Kit(TRAILER ? Fuel.GASOLINE : Fuel.DIESEL, 1, false, 0,
+				false, TRAILER, false));
 			bank(level, player, pad(2), BankBuilderItem.Layout.VEE, 4, Kit.plain(Fuel.GASOLINE));
 			bank(level, player, pad(3), BankBuilderItem.Layout.FLAT, 3, Kit.plain(Fuel.GASOLINE));
 			rotary(level, pad(4));
@@ -221,7 +230,7 @@ public final class ShowcaseRun {
 				bank(level, player, pad(6), BankBuilderItem.Layout.INLINE, 6,
 					new Kit(Fuel.GASOLINE, 0, false, 1, true, true, false));
 				bank(level, player, pad(7), BankBuilderItem.Layout.INLINE, 4,
-					new Kit(Fuel.DIESEL, 0, false, 0, false, false, true));
+					new Kit(Fuel.GASOLINE, 0, false, 0, false, false, true));
 				// The later pads (a pad that cannot be built is logged, and the others still stand)
 					try {
 						casing(level, pad(CASING_BAY));
@@ -257,10 +266,8 @@ public final class ShowcaseRun {
 					CreateEngines.LOGGER.error("Showcase: the refinery pad failed to build", e);
 				}
 				ShowcaseRunFeatures.build(level, player);
-				if (TRAILER) {
-					ShowcaseRunSounds.build(level, player);
-					ShowcaseRunWear.build(level, player);
-				}
+				if (TRAILER)
+					ShowcaseRunStaging.trailerPads(level, player);
 				if (aero())
 					try {
 						rover(level, player, pad(AERO_BAY));
@@ -298,6 +305,7 @@ public final class ShowcaseRun {
 		STEPS.add(new Step(900, () -> logEngines("running")));
 
 		if (TRAILER) {
+			ShowcaseRunStopGo.schedule();
 			scheduleTrailer();
 			return;
 		}
@@ -446,6 +454,9 @@ public final class ShowcaseRun {
 		SCENES.add(new Scene("wear", ShowcaseRunWear.WEAR_BAY, crank, true, List.of(over)));
 		SCENES.add(new Scene("rods", ShowcaseRunWear.ROD_BAY, crank, true, List.of(over)));
 		SCENES.add(new Scene("wear_parts", ShowcaseRunWear.PARTS_BAY, null, false, List.of(over)));
+		// The 2.7 trailer's pads: 2.6's governor and brakes, and the nitrous V8 with its column and a row of every fluid
+		SCENES.add(new Scene("stop_go", ShowcaseRunStopGo.STOP_GO_BAY, crank, true, List.of(over)));
+		SCENES.add(new Scene("nitrous", ShowcaseRunNitrous.NITROUS_BAY, crank, true, List.of(over)));
 		// An inline six on a moving structure, driving itself on wheels: only with Create Aeronautics (its Offroad wheels) and Sable in
 		// the run. Its views are offsets from the craft, which the camera follows (see pose)
 		if (aero())
@@ -550,139 +561,8 @@ public final class ShowcaseRun {
 		});
 	}
 
-	static void logPlumbing(String when) {
-		MinecraftServer server = Minecraft.getInstance()
-			.getSingleplayerServer();
-		if (server == null)
-			return;
-		server.execute(() -> {
-			ServerLevel level = server.overworld();
-			var fluid = net.neoforged.neoforge.capabilities.Capabilities.FluidHandler.BLOCK;
-			StringBuilder out = new StringBuilder();
-			for (var entry : java.util.Map.of("refinery stock", refineryStockTank == null ? BlockPos.ZERO : refineryStockTank,
-				"refinery product", refineryProductTank == null ? BlockPos.ZERO : refineryProductTank, "service diesel stock",
-				serviceStockTank == null ? BlockPos.ZERO : serviceStockTank, "service engine tank",
-				serviceEngineTank == null ? BlockPos.ZERO : serviceEngineTank)
-				.entrySet()) {
-				var handler = level.getCapability(fluid, entry.getValue(), Direction.UP);
-				out.append(entry.getKey())
-					.append(' ')
-					.append(handler == null ? "no tank" : handler.getFluidInTank(0)
-						.getAmount() + " mB")
-					.append("; ");
-			}
-			if (servicePan != null && level.getBlockEntity(servicePan) instanceof com.createengines.content.sump.SumpBlockEntity sump)
-				out.append("pan oil ")
-					.append(sump.tank()
-						.getFluidAmount())
-					.append(", used ")
-					.append(sump.usedTank()
-						.getFluidAmount())
-					.append("; ");
-			if (serviceBasin != null) {
-				var basin = level.getCapability(fluid, serviceBasin, Direction.UP);
-				out.append("basin ")
-					.append(basin == null ? "none" : basinTanks(basin))
-					.append("; ");
-				if (level.getBlockEntity(serviceBasin.above(2)) instanceof com.simibubi.create.content.kinetics.base.KineticBlockEntity mixer)
-					out.append("mixer ")
-						.append(mixer.getSpeed())
-						.append(" rpm; ");
-				for (BlockPos link : new BlockPos[] { serviceBasin.offset(2, 1, 0), serviceBasin.offset(1, 1, 0),
-					serviceBasin.offset(1, 2, 0) })
-					if (level.getBlockEntity(link) instanceof com.simibubi.create.content.kinetics.base.KineticBlockEntity kinetic)
-						out.append("link ")
-							.append(link.subtract(serviceBasin)
-								.toShortString())
-							.append(' ')
-							.append(kinetic.getSpeed())
-							.append(kinetic.isOverStressed() ? " overstressed" : "")
-							.append("; ");
-			}
-			for (BlockPos head : SERVICE_HEADS)
-				if (level.getBlockEntity(head) instanceof CylinderHeadBlockEntity be)
-					out.append("head fuel ")
-						.append(be.tank()
-							.getFluidAmount())
-						.append(' ');
-			if (refineryFeed != null && level.getBlockEntity(refineryFeed) instanceof com.createengines.content.refinery.ColumnPortBlockEntity port) {
-				out.append("; column feed ")
-					.append(port.feedTank()
-						.getFluidAmount())
-					.append(", product ")
-					.append(port.productTank()
-						.getFluidAmount())
-					.append(", catalyst ")
-					.append(port.heldCatalyst());
-				out.append(", limit ")
-					.append(port.limit())
-					.append(", heat ")
-					.append(port.heat())
-					.append(", formed ")
-					.append(port.shape()
-						.formed());
-			}
-			for (BlockPos pos : PUMPS)
-				if (level.getBlockEntity(pos) instanceof com.simibubi.create.content.kinetics.base.KineticBlockEntity kinetic)
-					out.append(String.format(Locale.ROOT, "pump %d,%d,%d %.0f rpm; ", pos.getX(), pos.getY(), pos.getZ(), kinetic.getSpeed()));
-			for (BlockPos pos : new BlockPos[] { refineryBarrel, serviceBarrel })
-				if (pos != null && level.getBlockEntity(pos) instanceof net.minecraft.world.level.block.entity.BarrelBlockEntity barrel)
-					out.append("barrel ")
-						.append(pos.toShortString())
-						.append(" slot0 ")
-						.append(barrel.getItem(0))
-						.append(" slot1 ")
-						.append(barrel.getItem(1))
-						.append("; ");
-			if (serviceBasin != null) {
-				var items = level.getCapability(net.neoforged.neoforge.capabilities.Capabilities.ItemHandler.BLOCK, serviceBasin, Direction.UP);
-				if (items != null)
-					for (int slot = 0; slot < items.getSlots(); slot++)
-						if (!items.getStackInSlot(slot)
-							.isEmpty())
-							out.append("basin item ")
-								.append(items.getStackInSlot(slot))
-								.append("; ");
-			}
-			for (BlockPos pos : new BlockPos[] { refineryBarrel, serviceBarrel })
-				if (pos != null)
-					for (var item : level.getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class,
-						new net.minecraft.world.phys.AABB(pos).inflate(4)))
-						out.append("item entity ")
-							.append(item.getItem())
-							.append(" at ")
-							.append(item.blockPosition()
-								.subtract(pos)
-								.toShortString())
-							.append("; ");
-			if (refineryFeed != null)
-				out.append("reboiler funnel state ")
-					.append(level.getBlockState(refineryFeed.west()))
-					.append("; ");
-			if (!out.isEmpty())
-				CreateEngines.LOGGER.info("Showcase plumbing {}: {}", when, out);
-		});
-	}
-
 	static void logEngines(String when) {
-		logPlumbing(when);
-		Minecraft minecraft = Minecraft.getInstance();
-		if (minecraft.level == null)
-			return;
-		for (Scene scene : SCENES) {
-			if (scene.crank() == null)
-				continue;
-			BlockPos crank = pad(scene.bay()).offset(scene.crank());
-			if (minecraft.level.getBlockEntity(crank) instanceof CrankshaftBlockEntity be)
-				CreateEngines.LOGGER.info("Showcase {} {}: {}", scene.name(), when, be.summary());
-			else
-				CreateEngines.LOGGER.info("Showcase {} {}: no crankshaft at {}", scene.name(), when, crank);
-			// The factory's transmission: its setting (15 is auto) and how fast its shaft turns, to tell a stalled row from a slow one
-			if (scene.name().equals("factory") && minecraft.level.getBlockEntity(pad(scene.bay()).offset(0, CY, CZ))
-				instanceof com.createengines.content.transmission.TransmissionBlockEntity box)
-				CreateEngines.LOGGER.info("Showcase factory transmission {}: setting {}, shaft {} rpm", when, box.panel.getValue(),
-					box.getSpeed());
-		}
+		ShowcaseRunLogs.logEngines(when);
 	}
 
 	static void shot(String name) {
@@ -713,6 +593,7 @@ public final class ShowcaseRun {
 			server(server -> teleport(server, pose));
 		if (TRAILER && ticksInWorld % 10 == 0)
 			sweepSounds();
+		ShowcaseRunTurntable.tick(ticksInWorld);
 		for (Step step : STEPS)
 			if (step.tick() == ticksInWorld)
 				step.action()

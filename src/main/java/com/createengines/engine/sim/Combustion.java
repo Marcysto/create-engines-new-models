@@ -131,8 +131,11 @@ final class Combustion {
 		if (fuel != null && inputs.airMatch() > 0 && shot > 0) {
 			// A MAF sensor sets the shot from the air, whichever way that moves it. The rack still says how much of it is
 			// wanted, and so does a compression engine's governor; a spark engine's throttle is already in the air.
-			double matched = inputs.rack() * (inputs.ignition().installed() ? 1 : inputs.governor())
-				* Math.min(air / fuel.airPerMb() * inputs.airMatch(), InjectorAssist.limit(inputs.injectorLimit(fuel), assisted));
+			double wanted = air / fuel.airPerMb() * inputs.airMatch();
+			double limit = InjectorAssist.limit(inputs.injectorLimit(fuel), assisted);
+			// The limit is never zero here (the shot above was), so a shot within it gives a negative share and leaves this as it was
+			current.injectorCapped = Math.max(current.injectorCapped, 1 - limit / wanted);
+			double matched = inputs.rack() * (inputs.ignition().installed() ? 1 : inputs.governor()) * Math.min(wanted, limit);
 			if (matched < shot)
 				current.mafCut = 1 - matched / shot;
 			else if (matched > shot)

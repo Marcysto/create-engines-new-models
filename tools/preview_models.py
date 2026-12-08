@@ -95,8 +95,8 @@ def texture(name, create_root):
     path = None
     if namespace == "create_engines":
         path = os.path.join(ROOT, "textures", rest + ".png")
-    elif namespace == "create" and create_root:
-        path = os.path.join(create_root, "assets", "create", "textures", rest + ".png")
+    elif namespace in ("create", "minecraft") and create_root:
+        path = os.path.join(create_root, "assets", namespace, "textures", rest + ".png")
     rows = read_png(path) if path and os.path.exists(path) else [[(128, 128, 128, 255)]]
     # An animated strip draws its first frame
     if path and os.path.exists(path + ".mcmeta") and len(rows) > len(rows[0]):
@@ -170,7 +170,7 @@ def render(models, size, yaw_deg, create_root, pitch_deg=30.0, background=(66, 7
     cy, sy, cp, sp = math.cos(yaw), math.sin(yaw), math.cos(pitch), math.sin(pitch)
     image = [[background] * size for _ in range(size)]
     depth = [[-1e9] * size for _ in range(size)]
-    scale = size / 34.0
+    scale = size / float(os.environ.get("PREVIEW_UNITS", "34"))
 
     def project(p):
         x, y, z = p[0] - 8, p[1] - 8, p[2] - 8

@@ -36,6 +36,7 @@ view after converting it, or retype the headings and lists. Modrinth takes the M
 [![CurseForge downloads](https://img.shields.io/curseforge/dt/1780905?logo=curseforge&label=CurseForge)](https://www.curseforge.com/minecraft/mc-mods/create-engine-engineer)
 [![License](https://img.shields.io/github/license/R-unic/create-engines)](https://github.com/R-unic/create-engines/blob/master/LICENSE)
 [![Discord](https://img.shields.io/badge/Discord-join-5865F2?logo=discord&logoColor=white)](https://discord.gg/QYVpy2dqGE)
+[![Ko-fi](https://img.shields.io/badge/Ko--fi-support-FF5E5B?logo=ko-fi&logoColor=white)](https://ko-fi.com/runic_)
 
 ### Build a V8 one part at a time, then hear it fire.
 
@@ -98,7 +99,7 @@ and valves yourself, pipe in air and fuel, and the engine you built fires in ord
 
 ## ⛽ Feed it
 
-- **A fuel chain in Create basins:** seeds to plant oil to diesel, sugar crops to ethanol, and biodiesel with glycerin on
+- **A fuel chain in Create basins:** seeds to plant oil to diesel, sugar crops to ethanol, and biodiesel (from ethanol or methanol) with glycerin on
   the side. The loop closes: glycerin goes into engine oil and coolant, and used oil is burned, refined, or recycled
   into oil or charcoal
 - **Refining column:** a Refinery of Reboilers, Column Sections and Condensers that makes fuel more efficiently than a
@@ -122,6 +123,8 @@ and valves yourself, pipe in air and fuel, and the engine you built fires in ord
 - **Forced induction:** stacked, twin and variable-geometry turbochargers (with anti-lag), plain and variable-drive
   superchargers, and intercoolers
 - **Precision parts:** precision cylinders, heads, pistons and injectors
+- **Hi-flow manifolds:** wider intake and exhaust pipes that drop in for the standard ones and pull harder the faster the
+  engine turns
 - **Compression:** high compression pistons and rotors for more power without boost (the piston hardest to crank and
   strongest at speed), low compression ones for far more boost on gasoline, and up to three piston rings on each piston
 - **Thin air:** above y 128 the air thins, so a naturally aspirated engine loses power as it climbs and a turbo or
@@ -235,6 +238,23 @@ covers only what its checks try, not every way of playing the two together.
 | Sound Physics Remastered | [![Sound Physics Remastered 1.5.2](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FR-unic%2Fcreate-engines%2Fbadges%2Fcompat%2Fsound-physics-1.5.2.json)](https://github.com/R-unic/create-engines/blob/badges/compat/sound-physics-1.5.2.md) |
 | AmbientSounds | [![AmbientSounds 6.3.11](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FR-unic%2Fcreate-engines%2Fbadges%2Fcompat%2Fambientsounds-6.3.11.json)](https://github.com/R-unic/create-engines/blob/badges/compat/ambientsounds-6.3.11.md) |
 
+## 🌍 Translations
+
+The mod ships in English, Russian, Simplified Chinese and Turkish. A fix to a line, or a whole new language, is welcome: see [docs/TRANSLATING.md](https://github.com/R-unic/create-engines/blob/master/docs/TRANSLATING.md). Click a badge for its numbers.
+
+| Language | Lines translated |
+|---|---|
+| Russian | [![Russian](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FR-unic%2Fcreate-engines%2Fbadges%2Ftranslations%2Fru_ru.json)](https://github.com/R-unic/create-engines/blob/badges/translations/ru_ru.md) |
+| Simplified Chinese | [![Simplified Chinese](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FR-unic%2Fcreate-engines%2Fbadges%2Ftranslations%2Fzh_cn.json)](https://github.com/R-unic/create-engines/blob/badges/translations/zh_cn.md) |
+| Turkish | [![Turkish](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FR-unic%2Fcreate-engines%2Fbadges%2Ftranslations%2Ftr_tr.json)](https://github.com/R-unic/create-engines/blob/badges/translations/tr_tr.md) |
+| Brazilian Portuguese | [![Brazilian Portuguese](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FR-unic%2Fcreate-engines%2Fbadges%2Ftranslations%2Fpt_br.json)](https://github.com/R-unic/create-engines/blob/badges/translations/pt_br.md) |
+| Spanish (Spain) | [![Spanish (Spain)](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FR-unic%2Fcreate-engines%2Fbadges%2Ftranslations%2Fes_es.json)](https://github.com/R-unic/create-engines/blob/badges/translations/es_es.md) |
+| French | [![French](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FR-unic%2Fcreate-engines%2Fbadges%2Ftranslations%2Ffr_fr.json)](https://github.com/R-unic/create-engines/blob/badges/translations/fr_fr.md) |
+| Arabic | [![Arabic](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FR-unic%2Fcreate-engines%2Fbadges%2Ftranslations%2Far_sa.json)](https://github.com/R-unic/create-engines/blob/badges/translations/ar_sa.md) |
+| Hindi | [![Hindi](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FR-unic%2Fcreate-engines%2Fbadges%2Ftranslations%2Fhi_in.json)](https://github.com/R-unic/create-engines/blob/badges/translations/hi_in.md) |
+
+A share counts the lines of the English that have a translation in the file that ships. It says nothing about how good those lines are: a line a person wrote is the only one a native speaker has read.
+
 ## ✅ Requirements
 
 - Minecraft 1.21.1, NeoForge 21.1.219 or newer
@@ -255,9 +275,254 @@ that changes how an existing engine behaves says so in its changelog. More on
 ## 🔗 Links
 
 - [Discord](https://discord.gg/QYVpy2dqGE), for help, showcases and suggestions
+- [Ko-fi](https://ko-fi.com/runic_), to support development
 - [Source and issue tracker](https://github.com/R-unic/create-engines)
 - [Design notes](https://github.com/R-unic/create-engines/blob/master/docs/DESIGN.md), how the simulation works
 ```
+
+## Changelog for 2.8.2
+
+- **Changed, throttle response (existing builds are affected):** for 3 seconds after a throttle, fuel rack or governor signal
+  changes, an engine now sends its shaft a new speed every quarter second instead of every half second, on a network of up to
+  100 blocks. On the one-cylinder test engine the shaft started to climb 13 ticks after a fuel rack or Throttle Body change,
+  where it took 21 and 41; a governor answers as before. A running engine's own speed changes no longer count towards
+  Create's overspeed flicker limit (a real start or stop, or a shift, still does), so lines whose blocks used to sit near it
+  no longer wait on it. Engines do not climb faster, and their torque, stress capacity and steady speed are unchanged.
+- **Changed, throttle response on evenly firing engines (existing builds are affected):** in those 3 seconds the speed sent to
+  the shaft is averaged over the shortest part of the cycle that still smooths out the crank's pulses (half a cycle on an even
+  twin, a quarter on an even four), not always the whole cycle, so it follows the crank sooner. An even twin built on the test
+  engine answered a fuel rack in 20 ticks where it took 23; on a simulated even four the shown speed trailed the crank by 2
+  ticks where it trailed by 9. Single-cylinder engines, uneven firing orders and engines with a dead cylinder keep the whole
+  cycle and answer as before. Torque, stress capacity and steady speed are unchanged.
+
+## Changelog for 2.8.1
+
+- Fix, **a crash in the sound engine that 2.8.0 still had** (`ConcurrentModificationException` in `SoundEngine.tickNonPaused`,
+  seen beside Sable and Create Aeronautics, with no Create Engines line in the crash report): the sound engine loops over its
+  list of ticking sounds and calls each one's tick, and a ticking sound added to that list from inside one of those ticks
+  stopped the loop and closed the game. 2.8.0 held back the ticking sounds that were played that way, but not one that reached the
+  list some other way, which another mod can do. The same crash could also come from a delayed sound that starts another when it
+  ticks, or from a sound listener that changes the listeners while a sound starts. The sound engine's lists of ticking sounds,
+  queued sounds, queued ticking sounds and listeners can now be changed while they are walked, so a sound added or removed
+  mid-walk takes effect on the next tick instead of crashing. Nothing about how any sound plays changes.
+
+## Changelog for 2.8.0
+
+- New, **Russian, Simplified Chinese and Turkish**: every line of the mod (names, goggles, tooltips, advancements and the Ponder pages)
+  is translated, with Create's own words for shared terms. They are machine translated and then checked line by line, not yet read by
+  native speakers, so a few lines may read oddly: corrections are welcome (see docs/TRANSLATING.md).
+  English is unchanged and no ID or key moved.
+- Change (existing builds can be affected, approved by the author), **Auto no longer climbs on a timer alone**: an Auto Transmission used to step up a
+  gear every second and a half while the next gear still looked light enough, whether or not the engine had finished answering the
+  last shift. It now also waits until the engine's speed has stopped changing (within 2 percent between two looks, every half
+  second) before it climbs. Which gear it settles in, its three shift profiles and every downshift are as they were: a downshift never waits.
+- New, **each fuel's fire has its own look**: where an engine's fire leaves the pipe (a lick of flame, a backfire) gasoline and naphtha burn
+  the usual orange, ethanol a pale blue root under yellow with few sparks, methanol a faint violet-blue that barely lights what is
+  around it, with almost no sparks or smoke, diesel, plant oil and biodiesel a deep orange going to red with a sooty tail, and kerosene a
+  bright yellow-white. Another mod's fuel burns like the built-in fuel it resembles. An engine whose fuel is not known looks as it did.
+- New, **biodiesel from methanol too**: 250 mB of plant oil, 20 mB of methanol and bone meal in a heated basin make the same 300 mB of
+  diesel and 50 mB of glycerin as the ethanol recipe (which takes 17 mB). Methanol is no longer only for burning.
+- Change (existing builds can be affected, approved by the author), **methanol burns cool**: 15 percent less of its burn heat leaves
+  through the exhaust, so a methanol engine runs a little cooler and a turbo on it spools a little more slowly (peak power on one turbo
+  about half a percent lower; unboosted, none), and in the wear mode a head gasket on methanol wears 15 percent faster, as methanol is
+  corrosive. Ethanol and every other fuel are as they were. It gives ethanol the hotter exhaust, the better fuel to drive a turbine or
+  recover heat from, and methanol the cooler block and the higher pre-ignition limit.
+- Fix, **refining column sections and catalyst sections broke into oil-coloured particles** (an oak-log brown): the tint that lights
+  a column's sight windows was also applied to its break particles. Only the windows take it now, so a section breaks into its own
+  plate. The lit windows are the same colour as before.
+- Fix, **clouds painting over exhaust smoke**: the mod's smoke, steam and air puffs now hide the clouds behind them as vanilla
+  smoke does, in place of the clouds showing through in patches. A flame at the pipe mouth still shows over the puffs.
+- Change (existing builds can be affected, approved by the author), **a lit campfire, fire, lava or magma block counts as a heat
+  source for an exhaust heat exchanger and a battery**, as Create already counts them for a boiler or basin: each warms at
+  smouldering, the lowest level, where only a blaze burner did before. An engine whose exchanger sits against one now preheats, and a
+  cold battery beside one gives some capacity back. An unlit campfire still gives none. With Create: Low-Heated, which has a basin ignore
+  them, they still warm the exchanger and battery, and its lit Basic Burner warms them too.
+- Fix, **a crash when a sound starts during another sound's tick** (a ConcurrentModificationException in `SoundEngine.tickNonPaused`,
+  reported on 2.7.1 with Sable and Aeronautics): a ticking sound played while the sound engine walks its list of them is now held for
+  the engine's next tick instead of joining the list mid-walk, whichever mod starts it.
+- Fix, **the throttle's two dials were hard to hit with the cursor**: they floated on the block's face, four sixteenths off the
+  throttle's outline, so a cursor on the outline fell just outside both. They now sit on the housing itself (the idle dial a little
+  lower, so the two never overlap). Their values and what they do are unchanged.
+- New, **levers, buttons and pressure plates can be placed on a throttle**: every face of the throttle now holds one, so a
+  lever on its side or a plate on top works as the pedal the throttle already reads. The throttle's outline and collision are
+  unchanged, and nothing existing moves.
+- Change (existing builds sound different), **engines sound livelier and more distinct**: each firing now drifts in strength over
+  a few tenths of a second, so a smooth multi-cylinder engine held at one speed breathes instead of holding one level (slow
+  engines, which already varied, keep a tenth of it); the thump of a fast engine gains its octave so small speakers play it; and
+  the single, twin, three, four, five, six and eight each have their tone pushed further from the others'.
+- Change (existing builds can be affected, approved by the author), **methanol takes about six times the logs**: a log now covers
+  40 mB of water in a refining column (was 250) and makes 10 mB with 250 mB of water in a basin (was 60). The column still gives
+  264 mB from 1000 mB of water, now with about 25 logs in place of 4. Before, a bucket of methanol cost less than half a bucket of
+  ethanol (a log is cheap with a tree farm) and methanol matched or beat it on power as well, so there was no reason to burn
+  ethanol. A bucket now costs a little over what ethanol's does, and ethanol is still the one that burns less to the second.
+  Engines, their ratings and methanol's figures do not change, and methanol already in tanks or buckets is as it was.
+- Fix (existing builds are affected, looks only), **nitre solution is pale yellow and wood liquor is see-through**: nitre solution
+  shipped pale blue though this changelog called it pale yellow, and is now pale yellow in the world, tanks and a column's sight windows.
+  Wood liquor was an opaque blood red and is now a thin, translucent tea-amber. Both buckets showed white and are now drawn in their fluid's
+  colour (every bucket the mod adds now gets its colour, so a new one cannot be missed). No ID or number changes. Not seen in game.
+- New, **JEI and EMI show what a refining route needs besides fluids**: a route that compresses a gas or needs a catalyst bed shows the Compression
+  Condenser and the Catalyst Section as catalyst slots (not used up) and a "Needs" line. Seen in neither viewer running.
+- New, **methanol by synthesis, a longer and cheaper-in-logs way to make it**: six logs (and no water) in a superheated basin are
+  dry-distilled into 500 mB of **Wood Liquor** (a new inert fluid with a bucket) and a charcoal. A refining column on a Seething base
+  turns 1000 mB of liquor into 280 mB of methanol at half speed, but only with a turning Compression Condenser against it and a
+  **Catalyst Section** in its body. The Catalyst Section is a Column Section packed with copper-zinc catalyst (a Column Section,
+  two copper sheets and two zinc ingots), and it stacks and glows like any section. In the wear mode it wears as feed passes through
+  (three steps, 16,000 mB of feed to a step), a spent one stops the route ("no working Catalyst Section" on the goggles), and a
+  zinc ingot packed in by hand takes a step off. A bucket costs about 65 in the balance sweep, over ethanol's 53, with the heat,
+  the condenser's load and the zinc that keeps the section counted (the section's own crafting is not). The old water-and-logs recipes stay as they were, the crude way, at about 72.
+  The section's plate shows its wear (fresh copper, darkened, verdigris, then a spent grey), and a Ponder page, "Making Methanol the Long
+  Way", opens from the Catalyst Section and the Wood Liquor and Methanol buckets. New refining-recipe field `bed` (default false). Not seen in game.
+- Change (existing builds can be affected, approved by the author), **a turbo's wastegate reads the charge, and stacked turbos
+  have a ceiling**: each turbocharger's wastegate now holds the boost the cylinders get from every turbo on them, as a real one
+  reads the manifold, not its own wheel's boost, so turbos stacked in series hold the highest limit set on any of them, and
+  together they never give the cylinders more than 2.5 bar, what one turbo reaches at most. Before, every stage's ratio
+  multiplied: two turbos at 0.6 bar gave 1.56 bar, four reached 49 bar on one cylinder, and eight 193 bar, which drove the
+  pistons on the pressure alone and rated a twelve-cylinder diesel at about 89 million SU. A single turbo, a bank side by side
+  and a turbo with a supercharger run as before. Stacked builds now give about one turbo's boost at the strongest limit set,
+  sooner: three-stage builds' peak torque moved between 24 percent lower and 31 percent higher (median 2 percent lower; crude
+  stacks that choked on their own back-pressure gain). For more boost than 0.6 bar, raise the limit on the turbo.
+- Change (existing builds can be affected, approved by the author), **plain shafts and cogwheels geared to the crank one to
+  one are part of the engine**: a Create Flywheel, Cast Flywheel, Dual-Mass Flywheel or a pack's own flywheel on a Create
+  shaft or cogwheel (bare or encased) that turns at exactly the crank's speed, either way, now adds its mass, and an alternator
+  touching one of those shafts, cogwheels or flywheels is one of the engine's and charges its batteries. Before, a flywheel
+  counted only on the crank's own axis through plain shafts, and an alternator only touching the crank, a head or a flywheel.
+  A gearbox, chain drive, belt, clutch or a large-to-small gear change ends the driveline, and a starter still has to sit on the
+  crankshaft itself. An existing build with a flywheel or alternator geared to its crank one to one gains that mass or
+  alternator when the world loads.
+- Change (existing builds can be affected, approved by the author), **a dry engine lends capacity only while it coasts**: a
+  turning engine with no torque of its own (dry or stalled) still carries its line when nothing else turns it, so a coasting
+  engine's line is not overstressed when its drive lets go, but while a motor, a wheel, a starter or another firing engine
+  turns it, it now offers its network nothing. Before, it lent up to twice the stress its network asked of it with no fuel
+  behind it, so one weak source with a dry engine on it could carry almost any load. A build that leaned on that now reads
+  overstressed until a real source carries the load.
+- Change (looks only), **frost on tanks and pipes holding liquid nitrous oxide is redrawn**: a cold, see-through film of
+  rime that builds up from the bottom, with fine ice crystals where it is thick, instead of a white film with a twinkling
+  layer. It fades smoothly above a tank's liquid, and each block's frost is laid differently, so a long pipe does not
+  repeat. Shader packs now light and shadow it like the metal under it (one drew the old frost nearly solid white), and it
+  has normal and specular maps for packs that read them. How fast it builds and melts, and where it reaches on a tank, are
+  unchanged.
+- Change (looks only, asked for by the author 2026-12-04), **liquid nitrous oxide boils in tanks**: small see-through 3D
+  bubbles start on the floor of a Create fluid tank that holds it, rise with a little wobble, swell, and pop at the
+  surface, seen through the tank's window. More liquid and a wider tank make more bubbles (at most 40 a tank, and at most
+  the 12 nearest tanks are drawn). Looks only; a tank with another fluid, or no window, shows none.
+- Change (looks only, asked for by the author 2026-12-04), **exhaust leaves the pipe at real speed, and air drawn into an
+  intake is drawn as faint streaks**: exhaust puffs now leave at about 3 m/s at idle to 15 m/s flat out (before, 1 to 3 m/s) and are bigger
+  and the air outside stops them within a block or two, a lone puff sooner than the steady jet of an engine firing many
+  times a second, before they drift and rise as smoke. The air at an intake is no longer pale glowing blobs that swirled in
+  but thin grey streaks from all round the front of the mouth, creeping in from a block out and rushing in over the last
+  stretch. They are lit like the world around them, so they do not glow at night, and shader packs draw them like any
+  other particle. Nothing an engine does changes.
+- Change (looks only, asked for by the author 2026-12-04), **the Supercharger and Variable-Drive Supercharger are
+  redrawn**: each is now a casing frame, andesite or brass, with a square window on every side where the rotor shows
+  turning, in place of a banded box with pipe flanges and corner studs. The variable's drive is a copper drum set into its
+  top. Their selection outline is now the whole block. Intake pipes join the same faces, and nothing an engine makes or
+  does changes. A resource pack that retextured the old models will look wrong on the new shapes.
+- Change (looks only, asked for by the author 2026-12-04), **the Reboiler, Column Section, Condenser and Flare Stack are
+  redrawn**: still riveted plate and steel bands, but simpler, and built to read as one tower when stacked wide: the bands
+  and plate run across every block, the ports are flat plates, the Condenser has a finned copper jacket with one flat lid,
+  and the Flare Stack is a thicker stack with a wider cup whose flame is now particles only. Nothing a column makes or
+  does changes. A resource pack that retextured the old models will look wrong on the new shapes.
+- Change (looks only, asked for by the author 2026-12-04), **the Timing Tool and Bank Builder are redrawn** in the slim
+  style of Create's own tools: the Timing Tool is a ratchet (a brass head with a steel socket on a dark handle) and is held
+  like Create's Wrench, and the Bank Builder is a clipboard with the bank's blueprint on it, held face on. What they do is
+  unchanged. A resource pack that retextured the old models will look wrong on the new shapes.
+- New, **the Maker's Plate can be dyed**: a dye colours the face, a dye used while sneaking colours the rim, and a bucket of
+  water washes both back to brass. A glow ink sac makes the text glow and an ink sac puts it out. The text is picked to
+  stand out on the paint. A stamped plate now also shows its peak torque, taking turns with peak power every three seconds.
+  A plate with no paint looks and saves as before.
+- New, **the Maker's Plate has a class**: a stamped plate shows a rating from 100 to 999 and a class from it, worst to best
+  D, C, B, A, S1, S2 and X, scored from its peak power and peak torque. One crude cylinder on plant oil rates 100, and a
+  32-cylinder precision gasoline engine with two turbos and an intercooler rates 999, which is X. The class is on the plate,
+  in goggles, on the Blueprint sheet and on a framed blueprint. `power.rpmScale` does not move it. Plates stamped before get
+  one without being stamped again.
+- New, **a Maker's Plate notices a changed engine**: when the engine it is on has been changed since it was stamped (a part
+  swapped, a cylinder added, another fuel, a dial turned) so that its peak power or torque moves by more than 2%, the
+  figures and class fade and goggles say the stamp is out of date, until it is stamped again. Wear never counts, nor do heat,
+  oil, the air or a flat battery: the plate compares the engine as built and as new. While a plate is on an engine, the
+  engine measures that as-new curve as well, only when it is built differently and on ticks its own rating is not being
+  measured, so an engine with no plate does no more work than before.
+- New, **Maker's Plates join into bigger plates**, as framed blueprints do: plates side by side on the same face, making a
+  full rectangle up to 8 by 8, become one plate with no rims or bolts between them. The first part with a name or a stamp,
+  reading from the top left, shows across all of it, its lettering larger on a plate two or more high; stamping any part
+  stamps that one, a dye, glow ink or water on any part finishes every part, and goggles on any part read it. An L or a
+  gap leaves each plate on its own. Plates already side by side in a world join when it loads. The outline of a joined
+  plate runs out to the edges it joins on; a plate on its own keeps its outline.
+- Changed, **dyed Maker's Plates join seamlessly**: the dye sits on a seamless tile, a plate added to a dyed one takes its
+  dye, and the lettering picks dark or pale by contrast with the dye.
+- Changed, **the Maker's Plate is easier to read**: its face is a paler brushed brass with near-black lettering, and the
+  face and rim no longer show a line where the parts of a joined plate meet. A plate with a name now also shows who built
+  it ("Built by" under the name), above its figures and class.
+- Changed, **goggle readouts are shorter**: the long explanations move behind sneaking. A rotor's compression and make are one
+  short name (the item tooltip says what they do), the Injector Assist and Ignition Coil lines are a few words with their
+  explanation on the sneak hint, the Flywheel and Dual-Mass lines are shorter, and the one thing to look at on a rough engine
+  shows when you sneak (a failing engine still says it at once). A readout still taller than the screen is drawn smaller.
+- Fixed, **a Dual-Mass Flywheel's resonance follows the Speed Scale setting** in what you see: the engine holds it at the same
+  point of its own speed range whatever `power.rpmScale` is, so its shaft passes it that many times faster; goggles on a flywheel
+  and the twist of its secondary disc used the unscaled figure and now show it in shaft RPM. Nothing in a simulation moves.
+- Changed, **a crowd of engines is quieter** (sound bench, 2026-12-05): the sound bench measured sixteen engines 6.4 to 7.7 dB louder than one against a limit of 6, as the engines' notes grew fuller in 2.8. All the engines in earshot together are now at most about 1.6 dB louder than the loudest alone (4 dB before), and two engines, not three, are mixed into the shared voice past the three that each have a note, which also costs the sound thread less. One engine, two or three alone sound as before.
+- New, **an Injector Assist fits a rotor housing's injector**, as it does a head's: the same bonus on each chamber's shot, the same
+  battery draw, and goggles line and hints. Housings and engines without one run as before. (The housing's model shows no can: the assist is kept in the block entity, not the block state, so the housing's memory use stays as it was.)
+- Changed, **a differential holds back an Offroad wheel that is in the air**: a wheel mount with nothing under its wheel asks
+  nothing, but its shaft reported a grounded wheel's stress, so a spinning wheel in the air and one gripping the ground looked
+  alike and both sides stayed at 100%. An airborne mount now counts as sixteen times the load it asks, and never less than a fixed heavy load (256 per RPM), because an airborne mount can report no more than a grounded one: it creeps and the speed goes to the
+  wheel that grips. It reads the wheels every fifth of a second and holds a landed wheel as airborne for half a second, so the sides follow a wheel leaving or touching the ground quickly. Only wheel mounts of Create Aeronautics' Offroad are read, by name, so nothing changes without it.
+- New, **goggles say when the injector is what runs an engine lean**: where they used to suggest more metering, a cylinder
+  or rotor housing whose MAF Sensor asked for more fuel than the injector passes (by 5% or more, as hard boost does) now
+  names what would pass more: a Precision Injector, an Injector Assist, charge for an assist that has none, or, with all of
+  them working, less boost. A head without a MAF Sensor that runs lean at its top metering is told that a MAF Sensor lets
+  those parts pass more. Only what goggles say changes; no engine runs differently.
+- New, **Hi-flow Intake and Exhaust Manifolds**: wider pipes that drop in where an Intake or Exhaust Manifold was and join
+  the same heads, pipes and openings. A wide run lets a cylinder fill further at high speed, and its slower air rams a
+  little less in when slow. On a V8 with both sides wide all through: 3.6% less torque at 16 RPM, even at about 64 RPM,
+  6% more at 128 and 24% more at 256. One side alone gains less (the intake alone about 10% at 256), since the other side
+  then holds the engine back. A run partly wide breathes by its share of wide pipe and by where it is: a wide body behind
+  a standard mouth (the pipes against the opening) is a restrictive inlet, with some of the gain; a wide mouth on a
+  standard body is a flared mouth (a velocity stack, or a megaphone on an exhaust), with a smaller gain and nothing lost
+  when slow. Throttles, sensors and other fittings on a run do not count either way. Goggles on a Hi-flow pipe show the
+  run's gain, its loss when slow, which side holds the cylinders back, and on an exhaust how hot the run is. The wide
+  exhaust rings deeper, and the intake roar from a wide mouth is fuller and lower. Made by sequenced assembly from the
+  standard manifold: a Brass Sheet deployed on, pressed, then polished with Sand Paper; the exhaust is then coated with
+  50 mB of lava. More air needs more fuel: where goggles name the injector, fit an Injector Assist or a MAF Sensor.
+- New, in progress, **the Differential**: a gearbox with no straight output. Drive goes in at its single shaft and out of
+  the two faces either side, both turning the same way, each at its own share of the input. Open, both sides get the same
+  torque, so a side that loses its load spins up to twice the input and the loaded one creeps; a dial from 0 to 100% blends
+  that towards locked, and any redstone signal locks it. A comparator reads how far the sides would differ unlocked (0 for
+  none, 15 for a gap of a whole input speed), so one wired back into the lock, through a repeater or subtractor to set the
+  threshold, makes an automatic locking differential that holds steady. The Ponder page now walks through all of this. Outputs geared back round to each other keep it locked. Driven through a side, it
+  passes nothing. With Create Aeronautics' Offroad wheels on its outputs, a wheel mount whose brake has a redstone signal
+  above it counts as extra load on its side (a full signal adds about what a mechanical press asks), so braking the left
+  wheels slows the left side and sends the speed to the right, as a steering differential does. Crafted from a brass casing,
+  a large cogwheel, two cogwheels, two brass sheets and a shaft.
+- New, in progress, **the Summing Differential**: two engines onto one load without making them one engine. Put the end of
+  a crankshaft, or of any other shaft, against each of its two side faces (a plain shaft gives its speed and what its network can spare, but takes no load back; a shaft end shows in the socket); its single shaft is the output. The output turns at the mean of the two
+  engines' speeds and each engine carries half the output's torque, so each keeps its own simulation, throttle and governor
+  (a diesel and a spark engine, or a big one and a small helper, can share a load). It offers twice what the weaker engine
+  can carry, so a weak engine caps it; one engine stopped gives half the other's speed. Its side faces carry no shaft, so
+  the engines stay in networks of their own. It has no redstone of its own; the page says so. Crafted from a Differential, a precision mechanism, a brass casing and two shafts.
+- Change (looks only, approved by the author 2026-12-04), **an exhaust run hotter than its pipes take glows faintly along
+  its flanges and wrapping**: when the exhaust heat on a run passes 4 heat units a second for each head it serves (a naturally
+  aspirated cylinder at speed makes about 3, so mostly boosted, nitrous or hot-fuel engines), its Exhaust Manifolds glow
+  dimly red, an ember rim on each flange and one band on the wrapped pipe behind it, until it cools below 85% of that. A Hi-flow Exhaust Manifold takes half as much again. Nothing an
+  engine makes or does changes. The Exhaust Manifold block gains a `hot` blockstate property; an old world reads it as
+  not glowing.
+- Fix (existing builds can be affected, approved by the author 2026-12-03), **gearboxes, transmissions and shafts no longer break from Create's flicker limit** in a line that is stopped by more
+  than one thing, such as two transmissions in a row or a transmission shifting behind a revving engine.
+  Each new engine speed stops and starts the whole line, which by itself only just drained; anything on top climbed until
+  Create broke a block. A new engine speed, and a transmission's shift, now waits while any block of the network is close to
+  the limit (before, a shift looked only at the blocks beside its own box). A line where that happens answers a throttle or
+  a shift a little later; any other line is answered as before.
+
+## Changelog for 2.7.1
+
+- Fix, **a crash in the sound engine** (`ConcurrentModificationException` in `SoundEngine.tickNonPaused`): the shared voice
+  that plays the farther engines could start a fresh copy of itself from inside its own sound tick, which changed the sound
+  engine's list of ticking sounds while it was being walked. It was likeliest with a short render distance, where no
+  running engine is ticking to start the voice first. It now waits for the start of the sound engine's next tick.
+- Fix, **engines no longer fall silent after a stutter**: a hitch longer than a fifth of a second (a garbage collection, a
+  burst of chunk loading, a busy computer) ran every engine note dry, and the game took a dry note for a finished one, so
+  all the engines went quiet together and came back a second or more later; a game that stuttered every second or so
+  kept them quiet most of the time. A note that runs dry now plays on as soon as the game is back. Other sounds are
+  untouched.
 
 ## Changelog for 2.7.0
 
@@ -287,7 +552,7 @@ that changes how an existing engine behaves says so in its changelog. More on
   own page; the Radiator page is now Engine Temperature and the Radiator, and the Sump and coolant bucket open it too.
 
 - Change (existing builds are affected, display only), **horsepower readouts are recalibrated**: one horsepower is now 350 SU
-  where it was 1,140, so every engine reads about 3.3 times the hp it did (goggles, Display Link, Dynamometer, Maker Plate and
+  where it was 1,140, so every engine reads about 3.3 times the hp it did (goggles, Display Link, Dynamometer, Maker's Plate and
   Blueprint). It is scaled to real engines at half a litre a cylinder: a precision twin-turbo diesel V6 (3.0 L) reads about 350 hp
   where it read 110, and a boosted methanol W24 (12 L) about 2,800. Nothing an engine delivers changes, only the number shown.
   The Stampede advancement keeps its place: it asks for 1,600 hp (560,000 SU) where it asked for 500 hp (570,000 SU).

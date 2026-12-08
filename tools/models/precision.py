@@ -118,37 +118,51 @@ def governor():
     write_item("governor/item", "governor/block")
 
 
-def timing_tool():
-    """A timing light: a pistol grip with a lamp head and a dial, held like a tool."""
-    textures = {"grip": DARK, "body": BRASS, "lens": QUARTZ, "dial": IRON_BLOCK, "needle": RED, "cable": BLACK,
-                "particle": BRASS}
-    elements = [
-        box((6, 0, 6), (9, 7, 10), "grip"),
-        box((5, 7, 5), (10, 10, 11), "body"),
-        box((4.5, 8, 3), (10.5, 12, 5), "body"),
-        box((5, 8.5, 2.2), (10, 11.5, 3), "lens"),
-        box((6, 10, 5.2), (9, 10.6, 8), "dial"),
-        box((7.3, 10.6, 5.5), (7.7, 10.9, 7.3), "needle"),
-        box((7, 4, 10), (8, 5, 12.5), "cable"),
-    ]
-    write("timing_tool/item", textures, elements)
+# Held like Create's Wrench, whose numbers these are: the tool's handle runs up the y axis like the wrench's
+WRENCH_DISPLAY = {
+    "thirdperson_righthand": {"rotation": [-21.5, 90, 0], "translation": [0, 3.25, -2.25]},
+    "thirdperson_lefthand": {"rotation": [-22.5, -90, 1], "translation": [0, 3.25, -2.25]},
+    "firstperson_righthand": {"rotation": [-4.5, 100.25, 10], "translation": [1, 4, 1]},
+    "firstperson_lefthand": {"rotation": [17.25, 267, 10], "translation": [1, 4, 1]},
+    "ground": {"rotation": [-90, 0, 0], "translation": [0, -2.3, 0], "scale": [0.77, 0.77, 0.77]},
+    "gui": {"rotation": [28, -163, 43], "translation": [0.5, 0, 0], "scale": [1.09, 1.09, 1.09]},
+    "fixed": {"rotation": [0, 180, 0], "translation": [0.5, 0.5, -0.75]},
+}
 
+# A flat board shown face on: the blueprint is on its south face, the one the camera sees in the inventory
+BOARD_DISPLAY = {
+    "thirdperson_righthand": {"rotation": [-20, 0, 0], "translation": [0, 2, -1], "scale": [0.55, 0.55, 0.55]},
+    "thirdperson_lefthand": {"rotation": [-20, 0, 0], "translation": [0, 2, -1], "scale": [0.55, 0.55, 0.55]},
+    "firstperson_righthand": {"rotation": [0, -20, 5], "translation": [1, 2, 0], "scale": [0.6, 0.6, 0.6]},
+    "firstperson_lefthand": {"rotation": [0, 20, -5], "translation": [1, 2, 0], "scale": [0.6, 0.6, 0.6]},
+    "ground": {"translation": [0, 2, 0], "scale": [0.5, 0.5, 0.5]},
+    "gui": {"rotation": [15, -25, 0], "scale": [0.95, 0.95, 0.95]},
+    "fixed": {"rotation": [0, 180, 0]},
+}
+
+
+def timing_tool():
+    """A ratchet: a dark handle, a brass head with a steel socket out of its side and a red cap, slender like Create's
+    Wrench and held like it."""
+    textures = {"body": DARK, "brass": BRASS, "steel": IRON_BLOCK, "red": RED, "particle": BRASS}
+    elements = [
+        box((7, 0, 7.5), (9, 10, 8.5), "body"),
+        box((6, 10, 6.5), (10, 14, 9.5), "brass"),
+        box((7, 11, 9.5), (9, 13, 12), "steel"),
+        box((7.5, 14, 7.5), (8.5, 15, 8.5), "red"),
+    ]
+    write("timing_tool/item", textures, elements, display=WRENCH_DISPLAY)
 
 
 def bank_builder():
-    """A layout tray: a flat frame with three cylinder-shaped slots and a handle."""
-    textures = {"frame": DARK, "slot": IRON_BLOCK, "bore": BLACK, "grip": BRASS, "mark": RED, "particle": DARK}
+    """A clipboard: a dark board with the bank's blueprint on it and a brass clip at the top."""
+    textures = {"board": DARK, "paper": "create_engines:block/blueprint_paper", "clip": BRASS, "particle": DARK}
     elements = [
-        box((1, 6, 4), (15, 8, 12), "frame"),
-        box((6, 3, 7), (10, 6, 9), "grip"),
-        box((6, 1, 6.5), (10, 3, 9.5), "grip"),
+        box((3, 1, 7.5), (13, 15, 8.5), "board"),
+        box((4, 2, 8.5), (12, 13, 9), "paper"),
+        box((6, 13, 8.5), (10, 14.5, 9.25), "clip"),
     ]
-    # Three bores seen from above, and a mark by the one that is clicked
-    for x in (2.5, 6.5, 10.5):
-        elements.append(box((x, 8, 5.5), (x + 3, 8.4, 8.5), "slot"))
-        elements.append(box((x + 0.6, 8.4, 6.1), (x + 2.4, 8.5, 7.9), "bore"))
-    elements.append(box((2.5, 8, 9.5), (5.5, 8.4, 10.5), "mark"))
-    write("bank_builder/item", textures, elements)
+    write("bank_builder/item", textures, elements, display=BOARD_DISPLAY)
 
 
 def headphones():

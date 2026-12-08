@@ -129,88 +129,54 @@ def variable_turbocharger():
     write("variable_turbocharger/item", {**textures, **wheel_textures}, elements + wheel)
 
 
-def supercharger():
-    """A belt-driven blower along the Y axis: a finned housing with the shaft through both ends, open ring plates so
-    the rotor shows, and an inlet flange on each side. The rotor (a two-lobe roots pair on the shaft) is a separate
-    model so it can spin."""
-    textures = {"housing": CASING, "plate": IRON, "fin": DARK, "bolt": BRASS, "flange": COPPER_CASING,
-                "particle": CASING}
+def square_ring(y0, y1, outer, hole, tex, **faces):
+    """A flat square ring round the shaft: outer is its inset from the block's edge, hole its half-width."""
+    lo, hi, near, far = 8 - hole, 8 + hole, outer, 16 - outer
+    return [box((near, y0, near), (far, y1, lo), tex, **faces), box((near, y0, hi), (far, y1, far), tex, **faces),
+            box((near, y0, lo), (lo, y1, hi), tex, **faces), box((hi, y0, lo), (far, y1, hi), tex, **faces)]
 
-    def ring(y0, y1, hole, tex):
-        lo, hi = 8 - hole, 8 + hole
-        return [box((1, y0, 1), (15, y1, lo), tex), box((1, y0, hi), (15, y1, 15), tex),
-                box((1, y0, lo), (lo, y1, hi), tex), box((hi, y0, lo), (15, y1, hi), tex)]
 
-    elements = ring(0, 2, 3, "plate") + ring(14, 16, 3, "plate")
-    elements += [
-        # The housing: four walls round a hollow where the rotor turns
-        box((1.5, 2, 1.5), (14.5, 14, 4), "housing"),
-        box((1.5, 2, 12), (14.5, 14, 14.5), "housing"),
-        box((1.5, 2, 4), (4, 14, 12), "housing"),
-        box((12, 2, 4), (14.5, 14, 12), "housing"),
-        # Cooling fins round the middle
-        box((1, 5, 1), (15, 6, 15), "fin"),
-        box((1, 10, 1), (15, 11, 15), "fin"),
-    ]
-    # Inlet flanges on each side, where the intake pipes bolt on
-    elements += [box((6, 4, 0), (10, 12, 1.5), "flange"), box((6, 4, 14.5), (10, 12, 16), "flange"),
-                 box((0, 4, 6), (1.5, 12, 10), "flange"), box((14.5, 4, 6), (16, 12, 10), "flange")]
-    for x in (1.6, 13.4):
-        for z in (1.6, 13.4):
-            elements.append(box((x, 15.8, z), (x + 1, 16.2, z + 1), "bolt"))
-            elements.append(box((x, -0.2, z), (x + 1, 0.2, z + 1), "bolt"))
-    write("supercharger/block", textures, elements)
+def supercharger_frame(tex, top_hole=2):
+    """A casing frame round the blower's chamber: a cap at each end with a hole where the shaft turns, and a post at
+    each corner. Between them each face has a square window into the chamber, so the roots rotor shows turning, and
+    each window takes an intake pipe. The chamber's walls are dark so the rotor stands out against them. top_hole
+    widens the top cap's hole for a part set into it."""
+    posts = [box((x, 4, z), (x + 4, 12, z + 4), tex, **{"east" if x == 0 else "west": "chamber",
+                                                         "south" if z == 0 else "north": "chamber"})
+             for x in (0, 12) for z in (0, 12)]
+    return (square_ring(0, 4, 0, 2, tex, up="chamber") + square_ring(12, 16, 0, top_hole, tex, down="chamber")
+            + posts)
 
-    rotor_textures = {"shaft": IRON, "lobe": BRASS, "particle": BRASS}
-    rotor = [
+
+SUPERCHARGER_ROTOR_TEXTURES = {"shaft": IRON, "lobe": BRASS, "particle": BRASS}
+
+
+def supercharger_rotor():
+    """The shaft through the block and a roots rotor on it: two lobes at right angles round a square core, as the pair
+    of a roots blower looks end on. A separate model so it can spin."""
+    return [
         box((6, 0, 6), (10, 16, 10), "shaft"),
-        # Two lobes at right angles, like the pair of a roots blower seen end on
-        box((4.5, 3, 6.75), (11.5, 13, 9.25), "lobe"),
-        box((6.75, 3, 4.5), (9.25, 13, 11.5), "lobe"),
-        box((5.25, 4, 5.25), (10.75, 12, 10.75), "lobe"),
+        box((3.5, 4, 6.5), (12.5, 12, 9.5), "lobe"),
+        box((6.5, 4, 3.5), (9.5, 12, 12.5), "lobe"),
+        box((5, 4.5, 5), (11, 11.5, 11), "lobe"),
     ]
-    write("supercharger/rotor", rotor_textures, rotor)
-    write("supercharger/item", {**textures, **rotor_textures}, elements + rotor)
+
+
+def supercharger():
+    """A belt-driven blower along the Y axis, in andesite casing: a frame with the rotor turning behind a window on
+    each face (see supercharger_frame)."""
+    textures = {"casing": CASING, "chamber": DARK, "particle": CASING}
+    elements = supercharger_frame("casing")
+    write("supercharger/block", textures, elements)
+    rotor = supercharger_rotor()
+    write("supercharger/rotor", SUPERCHARGER_ROTOR_TEXTURES, rotor)
+    write("supercharger/item", {**textures, **SUPERCHARGER_ROTOR_TEXTURES}, elements + rotor)
 
 
 def variable_supercharger():
-    """A supercharger in gold-coloured casing with a variable-ratio drive: the same ring plates, flanges and rotor
-    (shared, so it spins), with a drive housing and its actuator on the corner and a gold band round the middle."""
-    textures = {"housing": BRASS_CASING, "plate": IRON, "fin": DARK, "bolt": BRASS, "flange": COPPER_CASING,
-                "drive": IRON_BLOCK, "actuator": COPPER_CASING, "particle": BRASS_CASING}
-
-    def ring(y0, y1, hole, tex):
-        lo, hi = 8 - hole, 8 + hole
-        return [box((1, y0, 1), (15, y1, lo), tex), box((1, y0, hi), (15, y1, 15), tex),
-                box((1, y0, lo), (lo, y1, hi), tex), box((hi, y0, lo), (15, y1, hi), tex)]
-
-    elements = ring(0, 2, 3, "plate") + ring(14, 16, 3, "plate")
-    elements += [
-        box((1.5, 2, 1.5), (14.5, 14, 4), "housing"),
-        box((1.5, 2, 12), (14.5, 14, 14.5), "housing"),
-        box((1.5, 2, 4), (4, 14, 12), "housing"),
-        box((12, 2, 4), (14.5, 14, 12), "housing"),
-        # One cooling fin, and a band of drive plates in place of the other: the variable-ratio drive
-        box((1, 5, 1), (15, 6, 15), "fin"),
-        box((1, 10, 1), (15, 10.75, 15), "drive"),
-        box((1.25, 11, 1.25), (14.75, 11.75, 14.75), "drive"),
-        # Its actuator, on the corner away from the flanges
-        box((1, 6.5, 14.5), (4.5, 9.5, 16), "actuator"),
-        box((2, 7.25, 15.75), (3.5, 8.75, 16.4), "bolt"),
-    ]
-    elements += [box((6, 4, 0), (10, 12, 1.5), "flange"), box((6, 4, 14.5), (10, 12, 16), "flange"),
-                 box((0, 4, 6), (1.5, 12, 10), "flange"), box((14.5, 4, 6), (16, 12, 10), "flange")]
-    for x in (1.6, 13.4):
-        for z in (1.6, 13.4):
-            elements.append(box((x, 15.8, z), (x + 1, 16.2, z + 1), "bolt"))
-            elements.append(box((x, -0.2, z), (x + 1, 0.2, z + 1), "bolt"))
+    """The supercharger in brass casing with a variable-ratio drive: the same frame and rotor (shared, so it spins),
+    with a copper drive drum set into the top, a pixel below the brass rim round it."""
+    textures = {"casing": BRASS_CASING, "chamber": DARK, "drive": COPPER_CASING, "particle": BRASS_CASING}
+    elements = supercharger_frame("casing", top_hole=5) + square_ring(12, 15, 3, 2, "drive", down="chamber")
     write("variable_supercharger/block", textures, elements)
-
-    rotor_textures = {"shaft": IRON, "lobe": BRASS, "particle": BRASS}
-    rotor = [
-        box((6, 0, 6), (10, 16, 10), "shaft"),
-        box((4.5, 3, 6.75), (11.5, 13, 9.25), "lobe"),
-        box((6.75, 3, 4.5), (9.25, 13, 11.5), "lobe"),
-        box((5.25, 4, 5.25), (10.75, 12, 10.75), "lobe"),
-    ]
-    write("variable_supercharger/item", {**textures, **rotor_textures}, elements + rotor)
+    write("variable_supercharger/item", {**textures, **SUPERCHARGER_ROTOR_TEXTURES}, elements + supercharger_rotor())

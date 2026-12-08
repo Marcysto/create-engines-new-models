@@ -327,7 +327,7 @@ Added in API 1.2. A flywheel is a block, a model and one data entry, and no simu
 
 1. Make the block with `PartBlocks.flywheel(properties)`, register it with the game under your own id with your own model, and tell the
    mod about it with `PartBlocks.register(modBus, () -> yourBlock)`, the same call as for a cylinder. It sits on the crank line
-   like a Cast Flywheel: either end of the crankshaft, or beyond a plain shaft from it.
+   like a Cast Flywheel: either end of the crankshaft, beyond a plain shaft from it, or (from 2.8) on shafts and cogwheels geared to the crank one to one.
 2. Model it along the Y axis and turn it with a blockstate for `axis=x`, `axis=y` and `axis=z`, as the example does. The mod turns the
    model with the shaft.
 3. Give it masses in `data/create_engines/data_maps/block/flywheel.json`:

@@ -71,12 +71,79 @@ final class VisualSmokeTestEffects {
 		CreateEngines.LOGGER.info("SOUND SMOKE resolved {} sound events, {} problems", checked, problems);
 	}
 
+	/**
+	 * Proves {@code SoundTickGuardMixin} is applied to the real sound engine: a ticking sound that starts another ticking
+	 * sound from inside its own tick, which without the guard ends the game with a ConcurrentModificationException in
+	 * {@code SoundEngine.tickNonPaused}. {@link #soundReport} checks that the guard held the child back.
+	 */
+	static void tickGuardProbe() {
+		var sounds = Minecraft.getInstance()
+			.getSoundManager();
+		sounds.play(new ProbeSound(() -> sounds.play(new ProbeSound(null))));
+		// A sound that reaches the engine's list some way the guard does not see (another mod wrapping a plain sound
+		// into a ticking one, say): switch the guard off inside the walk and add one anyway.
+		sounds.play(new ProbeSound(() -> {
+			SoundTickGuard.walking(false);
+			sounds.play(new ProbeSound(null));
+			CreateEngines.LOGGER.info("SOUND SMOKE a ticking sound was added mid-walk past the guard");
+		}));
+	}
+
+	/**
+	 * The engine's other lists a callback can change while it walks them: the delayed sounds (a queued sound's first tick
+	 * starts another delayed one) and the event listeners (one removes itself and adds another while {@code play} tells
+	 * them). Each throws the same ConcurrentModificationException on an unmodified engine.
+	 */
+	static void listProbes() {
+		var sounds = Minecraft.getInstance()
+			.getSoundManager();
+		sounds.playDelayed(new ProbeSound(() -> sounds.playDelayed(new ProbeSound(null), 3)), 2);
+		sounds.addListener(new net.minecraft.client.sounds.SoundEventListener() {
+			@Override
+			public void onPlaySound(net.minecraft.client.resources.sounds.SoundInstance sound,
+				net.minecraft.client.sounds.WeighedSoundEvents events, float range) {
+				sounds.removeListener(this);
+				sounds.addListener((s, e, r) -> {
+				});
+			}
+		});
+		sounds.play(new ProbeSound(null));
+		CreateEngines.LOGGER.info("SOUND SMOKE delayed-sound and listener probes started");
+	}
+
+	/** A silent-enough ticking sound that runs {@code inTick} once, on its first tick, then ends. */
+	private static final class ProbeSound extends net.minecraft.client.resources.sounds.AbstractTickableSoundInstance {
+		private Runnable inTick;
+
+		ProbeSound(Runnable inTick) {
+			super(net.minecraft.sounds.SoundEvents.UI_BUTTON_CLICK.value(), net.minecraft.sounds.SoundSource.MASTER,
+				net.minecraft.util.RandomSource.create());
+			this.inTick = inTick;
+			this.volume = 0.01F;
+			this.relative = true;
+		}
+
+		@Override
+		public void tick() {
+			if (inTick != null) {
+				Runnable run = inTick;
+				inTick = null;
+				run.run();
+			}
+			stop();
+		}
+	}
+
 	/** Which of this mod's sound events actually started during the run, and which never did. */
 	static void soundReport() {
 		var never = new java.util.TreeSet<String>();
 		for (var id : net.minecraft.core.registries.BuiltInRegistries.SOUND_EVENT.keySet())
 			if (CreateEngines.MOD_ID.equals(id.getNamespace()) && !SOUNDS_PLAYED.containsKey(id))
 				never.add(id.getPath());
+		if (SoundTickGuard.deferredCount() == 0)
+			CreateEngines.LOGGER.error("SOUND SMOKE FAIL tick guard: a sound started inside a tick was not held back");
+		else
+			CreateEngines.LOGGER.info("SOUND SMOKE tick guard held back {} sound(s)", SoundTickGuard.deferredCount());
 		CreateEngines.LOGGER.info("SOUND SMOKE played {}", SOUNDS_PLAYED);
 		CreateEngines.LOGGER.info("SOUND SMOKE never started in this run: {}", never);
 	}
@@ -165,6 +232,8 @@ final class VisualSmokeTestEffects {
 	 */
 	static void effects(int start) {
 		STEPS.add(new Step(start - 10, VisualSmokeTestEffects::soundCheck));
+		STEPS.add(new Step(start - 5, VisualSmokeTestEffects::tickGuardProbe));
+		STEPS.add(new Step(start - 3, VisualSmokeTestEffects::listProbes));
 		STEPS.add(new Step(start, () -> server(server -> {
 			var level = server.overworld();
 			BlockPos rich = origin.offset(RICH_OFFSET);

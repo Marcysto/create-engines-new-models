@@ -117,7 +117,7 @@ public class CastFlywheelBlockEntity extends KineticBlockEntity {
 				.forGoggles(tooltip);
 			GoggleLines.add(CELang.translate("goggles.spring_pack.setting", settingName(springPackSetting()))
 				.style(ChatFormatting.GRAY), tooltip, 1);
-			double resonance = CEConfig.DUAL_MASS_RESONANCE.get() * resonanceFactor();
+			double resonance = DualMassPose.resonance() * resonanceFactor();
 			double secondary = CEConfig.DUAL_MASS_SECONDARY_INERTIA.get() * massFactor();
 			GoggleLines.add(CELang.translate("goggles.spring_pack.figures", Math.round(resonance),
 					String.format(java.util.Locale.ROOT, "%.2f", secondary))

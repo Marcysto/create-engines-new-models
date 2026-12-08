@@ -30,10 +30,14 @@ public final class DualMassPose {
 	private DualMassPose() {
 	}
 
-	/** The server's resonance setting, or the default where it is not loaded (a Ponder scene outside any world). */
-	static double resonance() {
+	/**
+	 * The server's resonance setting as the shaft turns it, or the default where it is not loaded (a Ponder scene outside
+	 * any world). The engine is simulated at scale 1 and its shaft turns {@code power.rpmScale} times as fast, so the
+	 * resonance, which the simulation holds in engine RPM, is that many times higher in shaft RPM, the speed this reads.
+	 */
+	public static double resonance() {
 		try {
-			return CEConfig.DUAL_MASS_RESONANCE.get();
+			return CEConfig.DUAL_MASS_RESONANCE.get() * com.createengines.engine.EngineController.speedScale();
 		} catch (RuntimeException notLoaded) {
 			return DEFAULT_RESONANCE;
 		}

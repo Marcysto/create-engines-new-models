@@ -204,15 +204,10 @@ final class ShowcaseRunWear {
 	}
 
 	static void defineCues(BiConsumer<String, Cued> cue) {
-		// Light rods, then heavy ones, in the same engine under the same camera
-		ShowcaseRunStaging.hold(cue, "rods_light_heavy", 0, 6, level -> ShowcaseRunStaging.light(level, ROD_BAY));
-		cue.accept("rods_light_heavy", new Cued(0, level -> rods(level, Wear.Rod.LIGHT)));
-		cue.accept("rods_light_heavy", new Cued(3.0, level -> rods(level, Wear.Rod.HEAVY)));
-		for (double at : new double[] { 2.75, 5.5 })
-			cue.accept("rods_light_heavy", new Cued(at, level -> ShowcaseRunStaging.log(level, ROD_BAY, "the rod twin")));
-
 		// A gasket lets go, seen from across the room, with its own sound
 		cue.accept("wear_gasket_blown", new Cued(1.5, level -> blowGasket(level, BLOWN_HEAD)));
+		// The Short's: the head before it, in its own close shot
+		cue.accept("short_gasket", new Cued(1.5, level -> blowGasket(level, BLOWN_HEAD - 1)));
 
 		for (int i = 0; i < 4; i++)
 			cue.accept("gasket_saw", new Cued(0.25 + 1.25 * i, ShowcaseRunWear::dropBelt));

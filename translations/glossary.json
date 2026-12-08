@@ -28,7 +28,27 @@
     "redstone": "Redstone is Minecraft's own signal material: use the official Minecraft translation of the word.",
     "casing": "A casing is a cover block built round a machine, like Create's Andesite Casing; it is not luggage.",
     "vee": "A vee engine has its cylinders in two banks set in a V shape.",
-    "SU": "SU is Create's stress unit, a measure of how much load a shaft carries."
+    "SU": "SU is Create's stress unit, a measure of how much load a shaft carries.",
+    "stress": "Stress is Create's load on a shaft (how hard a part is to turn, in SU); it is not strain, tension, voltage or anxiety.",
+    "dial": "A dial is one adjustable setting on a part's value panel; it is not a clock face.",
+    "used oil": "Used Oil is this mod's fluid made when engine oil wears out; keep its name translated, never in English or in quotes.",
+    "engine coolant": "Engine Coolant is a fluid for the sump and radiator; it is not a refrigerant.",
+    "slime ball": "Use Minecraft's own name for a vanilla item (a Slime Ball is slime, Blaze Powder is powdered blaze rod, a Hopper is the block that moves items).",
+    "goes into": "On a part's recipe tooltip 'Goes into:' lists the blocks the part is installed in; it does not mean refined or processed.",
+    "percent": "Write a percent out in words (Chinese 百分之四十, Russian 'сорок процентов'); never type a % sign unless the English has one, since a bare % shows as Format error in game.",
+    "anti-lag": "Anti-lag is the turbo system that burns fuel in the exhaust to hold boost; it is not a word for off-time ignition.",
+    "steam engine": "Create's steam engine block is the Buhar Motoru.",
+    "stress units": "Create's stress unit (SU) is the Stres Birimi.",
+    "drive": "In variable-drive, drive means mechanical drive (tahrik), not driving a vehicle.",
+    "fuel metering": "Fuel Metering is a setting everywhere called 'Yakıt Dozajı'.",
+    "sneak": "Minecraft's sneak key/action.",
+    "valve": "An engine valve (poppet valve), not a tap.",
+    "drag": "Drag in this mod is friction on the crank (extra load), not dragging or sliding.",
+    "goggles": "'Goggles on X' means looking at X wearing Engineer's Goggles, not goggles owned by X.",
+    "join": "Pipes join a face means they connect to it.",
+    "against": "Means touching or beside the column, not above it.",
+    "Wood Liquor": "The glossary spells it without ё.",
+    "Catalyst Section": "Always the same one name for the part, not a longer variant."
   },
   "terms": {
     "torque": {"ru_ru": "крутящий момент", "zh_cn": "扭矩"},
@@ -65,14 +85,44 @@
     "sump": {"ru_ru": "поддон", "zh_cn": "油底壳"},
     "alternator": {"ru_ru": "генератор", "zh_cn": "发电机"},
     "engine oil": {"ru_ru": "моторное масло", "zh_cn": "机油"},
-    "mixture": {"ru_ru": "смесь", "zh_cn": "混合气"}
+    "mixture": {"ru_ru": "смесь", "zh_cn": "混合气"},
+    "used oil": {"ru_ru": "отработанное масло", "zh_cn": "废机油"},
+    "engine coolant": {"ru_ru": "охлаждающая жидкость", "zh_cn": "发动机冷却液"},
+    "anti-lag": {"zh_cn": "防迟滞", "ru_ru": "антилаг"}
+  },
+  "language_terms": {
+    "steam engine": {"tr_tr": "buhar motoru"},
+    "stress units": {"tr_tr": "stres birimi"},
+    "drive": {"tr_tr": "tahrik"},
+    "fuel metering": {"tr_tr": "Yakıt Dozajı"},
+    "sneak": {"tr_tr": "çömel"},
+    "valve": {"tr_tr": "supap"},
+    "drag": {"tr_tr": "sürtünme"},
+    "goggles": {"tr_tr": "gözlük"},
+    "join": {"tr_tr": "bağlanır"},
+    "Wood Liquor": {"ru_ru": "щелок"},
+    "Catalyst Section": {"zh_cn": "催化剂段"}
   },
   "skip": {
     "bank": [
       "create_engines.goggles.battery.",
       "create_engines.ponder.battery_sizes.",
       "create_engines.ponder.engine_readouts.text_5",
-      "create_engines.ponder.starter.text_5"
+      "create_engines.ponder.starter.text_5",
+      "create_engines.ponder.electric_parts.text_5",
+      "create_engines.ponder.spark.text_6",
+      "create_engines.ponder.spark.text_7",
+      "create_engines.ponder.spark.text_2"
+    ],
+    "idle": [
+      "create_engines.goggles.alternator.idle",
+      "create_engines.goggles.column.limit.no_feed",
+      "create_engines.goggles.compression_brake.fuelled",
+      "create_engines.goggles.starter.idle"
+    ],
+    "head": [
+      "create_engines.ponder.headphones.",
+      "create_engines.tooltip.headphones."
     ]
   }
 }

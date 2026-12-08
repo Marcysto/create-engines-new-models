@@ -32,6 +32,17 @@ public class ThrottleBlock extends ManifoldBlock implements IBE<ThrottleBlockEnt
 		return CEBlockEntities.THROTTLE.get();
 	}
 
+	/**
+	 * Every face is solid enough to hold a lever, a button or a pressure plate (the pedal is a signal, so the throttle
+	 * is where one belongs). Only attachment sees this; the outline and collision stay the pipe's own shape.
+	 */
+	@Override
+	protected net.minecraft.world.phys.shapes.VoxelShape getBlockSupportShape(
+		net.minecraft.world.level.block.state.BlockState state, net.minecraft.world.level.BlockGetter level,
+		net.minecraft.core.BlockPos pos) {
+		return net.minecraft.world.phys.shapes.Shapes.block();
+	}
+
 	@Override
 	protected net.minecraft.world.phys.shapes.VoxelShape body() {
 		return PartShapes.THROTTLE_BODY;

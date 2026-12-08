@@ -21,6 +21,7 @@ import com.createengines.engine.sim.TorqueSource;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.level.block.entity.BlockEntity;
 
 /**
@@ -51,7 +52,12 @@ final class ShowcaseRunStaging {
 
 	/** The engine on a pad's first journal, or null. */
 	static EngineSimulation simulation(ServerLevel level, int bay) {
-		if (!(level.getBlockEntity(pad(bay).offset(1, CY, CZ)) instanceof CrankshaftBlockEntity crank)
+		return simulation(level, pad(bay).offset(1, CY, CZ), "bay " + bay);
+	}
+
+	/** The engine whose journal is at {@code journal}, or null; {@code what} names it in the log. */
+	static EngineSimulation simulation(ServerLevel level, BlockPos journal, String what) {
+		if (!(level.getBlockEntity(journal) instanceof CrankshaftBlockEntity crank)
 			|| crank.controller() == null)
 			return null;
 		try {
@@ -59,7 +65,7 @@ final class ShowcaseRunStaging {
 			sim.setAccessible(true);
 			return (EngineSimulation) sim.get(crank.controller());
 		} catch (ReflectiveOperationException e) {
-			CreateEngines.LOGGER.error("Showcase: could not reach the engine on bay {}", bay, e);
+			CreateEngines.LOGGER.error("Showcase: could not reach the engine on {}", what, e);
 			return null;
 		}
 	}
@@ -79,7 +85,12 @@ final class ShowcaseRunStaging {
 	 * mod has rebuilt.
 	 */
 	static void light(ServerLevel level, int bay) {
-		EngineSimulation sim = simulation(level, bay);
+		light(level, pad(bay).offset(1, CY, CZ), "bay " + bay);
+	}
+
+	/** As {@link #light(ServerLevel, int)}, for an engine whose first journal is not where a pad's is. */
+	static void light(ServerLevel level, BlockPos journal, String what) {
+		EngineSimulation sim = simulation(level, journal, what);
 		if (sim == null || LIGHTENED.containsKey(sim))
 			return;
 		double parts = sim.sources()
@@ -89,7 +100,28 @@ final class ShowcaseRunStaging {
 		double before = sim.inertia();
 		setInertia(sim, parts + (before - parts) / TRAILER_CRANK_WEIGHT);
 		LIGHTENED.put(sim, before);
-		CreateEngines.LOGGER.info("Showcase bay {}: stock crank, inertia {} to {}", bay, before, sim.inertia());
+		CreateEngines.LOGGER.info("Showcase {}: stock crank, inertia {} to {}", what, before, sim.inertia());
+	}
+
+	/**
+	 * Sets the engine on a pad turning at {@code rpm}, as if its starter had just let go: with fuel and spark it fires from the
+	 * next stroke and runs on by itself. For a shot where an engine has to be heard running at once, not cranked over (the
+	 * Short's growing engine, whose starter whirring each stage over was taken for the engine). Returns whether there was an
+	 * engine to spin.
+	 */
+	static boolean spin(ServerLevel level, int bay, double rpm) {
+		EngineSimulation sim = simulation(level, bay);
+		if (sim == null)
+			return false;
+		try {
+			Field field = EngineSimulation.class.getDeclaredField("omega");
+			field.setAccessible(true);
+			field.setDouble(sim, EngineSimulation.rpmToOmega(rpm));
+			return true;
+		} catch (ReflectiveOperationException e) {
+			CreateEngines.LOGGER.error("Showcase: could not spin the engine on bay {}", bay, e);
+			return false;
+		}
 	}
 
 	private static void setInertia(EngineSimulation sim, double value) {
@@ -130,5 +162,13 @@ final class ShowcaseRunStaging {
 	static void log(ServerLevel level, int bay, String what) {
 		if (level.getBlockEntity(pad(bay).offset(1, CY, CZ)) instanceof CrankshaftBlockEntity crank)
 			CreateEngines.LOGGER.info("Showcase bay {}, {}: {}", bay, what, crank.summary());
+	}
+
+	/** The pads only the trailer builds: the sound and wear bays, 2.6's governor and brakes, and the nitrous V8. */
+	static void trailerPads(ServerLevel level, ServerPlayer player) {
+		ShowcaseRunSounds.build(level, player);
+		ShowcaseRunWear.build(level, player);
+		ShowcaseRunStopGo.build(level, player);
+		ShowcaseRunNitrous.build(level, player);
 	}
 }

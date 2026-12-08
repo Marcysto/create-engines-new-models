@@ -93,3 +93,14 @@ When the change is the point (balance pass, retuned sound, redrawn model):
    (floor up, survivor limit down). Moving them the other way is allowed only when the change deleted tested code, and the
    commit says so. Re-run `pitest` after changing `engine/sim`.
 5. **New behaviour gets new tests**, and new guard entries are appended, never edited.
+
+## Learned from retros
+
+- Read a file (or its range, using `ce_outline.py`) before editing it, and edit only text you have just read. This matters most for `forge1201/rules.py`, the `overlay/` and `porttest/` sources, and `EngineScanner.java`.
+- `grep` exits with 1 when it finds nothing; that is not an error. For searches that may find nothing, add `|| true` or use `grep -c`, so an empty result is not mistaken for a failure.
+- Never `sleep` to wait for the port build to produce `build/ported/...` files. Run the build in the background and wait for its completion notice, then read the files.
+- In Bash, `cd` into the port with its absolute path (`/c/Users/Riley Peel/dev/java/create-engines-port`), not a relative `../` path. Run status checks as separate commands, not one long `&&` chain, so a single failure doesn't hide the rest.
+
+## Forge port
+
+The Forge 1.20.1 port lives in `../create-engines-port/forge1201`. Keep its progress and next steps in `forge1201/PORT-STATUS.md` and update that file before you stop. When asked to "continue the forge port", read it first instead of rediscovering where things stand.

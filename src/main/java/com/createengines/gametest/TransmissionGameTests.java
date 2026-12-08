@@ -282,6 +282,39 @@ public class TransmissionGameTests {
 		});
 	}
 
+	/**
+	 * On auto with a load the engine can carry, a transmission climbs a gear at a time, waits for the engine to settle between
+	 * them, and once at its gear stays there: the engine slowing in the taller gear does not send it back down and up again.
+	 */
+	@GameTest(template = "empty", timeoutTicks = 4000)
+	public static void anAutoTransmissionClimbsWithoutHuntingAndThenStays(GameTestHelper helper) {
+		buildSingleCylinder(helper, true);
+		helper.setBlock(PRESS, CEBlocks.TRANSMISSION.getDefaultState()
+			.setValue(BlockStateProperties.AXIS, Axis.X));
+		TransmissionBlockEntity box = helper.getBlockEntity(PRESS);
+		box.panel.setValue(Gears.AUTO);
+		helper.runAtTickTime(300, () -> helper.setBlock(STARTER_POWER, Blocks.AIR));
+		helper.runAtTickTime(500, () -> placePresses(helper, 1));
+		int[] downshifts = {0};
+		int[] last = {-1};
+		int[] lastShiftAt = {-1};
+		for (int tick = 520; tick < 3600; tick += 10)
+			helper.runAtTickTime(tick, () -> {
+				if (box.gear() != last[0]) {
+					if (last[0] != -1 && box.gear() < last[0] && box.gear() != Gears.NEUTRAL)
+						downshifts[0]++;
+					last[0] = box.gear();
+					lastShiftAt[0] = (int) helper.getTick();
+				}
+			});
+		helper.runAtTickTime(3600, () -> {
+			helper.assertTrue(box.gear() > Gears.FIRST, "With room to spare it should have climbed: " + box.gear());
+			helper.assertTrue(downshifts[0] == 0, "It should never have climbed into a gear it dropped out of: " + downshifts[0] + " downshifts");
+			helper.assertTrue(lastShiftAt[0] < 3000, "And it should have stopped shifting before the end: last shift at " + lastShiftAt[0]);
+			helper.succeed();
+		});
+	}
+
 	/** Put on auto while overstressed in a gear that is too tall, a transmission drops to one the engine can carry. */
 	@GameTest(template = "empty_large", timeoutTicks = 4000)
 	public static void anAutoTransmissionDownshiftsOutOfAnOverload(GameTestHelper helper) {

@@ -34,7 +34,7 @@ TORQUE = 'create_engines.goggles.torque'
 
 def args(**kw):
     base = dict(lang=None, dry_run=False, fake=True, engine=None, adopt=False, vocabulary=False, keys=None, retry=False, full=False, confirm_chars=-1, build=False,
-                check=False, strict=False, export=None)
+                check=False, strict=False, export=None, badges=None)
     base.update(kw)
     return argparse.Namespace(**base)
 
@@ -321,6 +321,20 @@ class WholeRuns(Folder):
         self.assertEqual(sum(translator.calls, []), ['Sump'])
         self.assertEqual(list(self.shipped()), [SUMP])
 
+    def test_languages_are_translated_in_the_tables_order(self):
+        self.layout.languages_file.write_text(json.dumps({     # by hand: write_json sorts, and the order is the point
+            'zh_cn': {'azure': 'zh-Hans', 'script': 'han', 'machine': True},
+            'ru_ru': {'azure': 'ru', 'script': 'cyrillic', 'machine': True},
+        }), encoding='utf-8')
+        asked = []
+
+        def note(text, language):
+            asked.append(language.code)
+            return chinese(text, language) if language.code == 'zh_cn' else russian(text, language)
+
+        self.assertEqual(self.go(FakeTranslator(note)), 0)
+        self.assertEqual(list(dict.fromkeys(asked)), ['zh_cn', 'ru_ru'])
+
     def test_a_language_made_by_people_is_never_translated_but_is_built(self):
         write_json(self.layout.human('es_es'), {SUMP: 'Sumidero'})
         translator = FakeTranslator(russian)
@@ -455,6 +469,33 @@ class Azure(unittest.TestCase):
             t.translate(['x'], ZH, NONE)
 
 
+class Badges(Folder):
+    def test_a_badge_and_a_page_for_every_language_in_the_table(self):
+        write_json(self.layout.out('ru_ru'), {SUMP: 'Отстойник', TORQUE: 'x %1$s %2$s'})
+        write_json(self.layout.human('ru_ru'), {SUMP: 'Отстойник'})
+        write_json(self.layout.out('zh_cn'), {SUMP: '油底壳', 'gone.key': 'not in the English'})
+        out = self.layout.root / 'badges'
+        self.assertEqual(0, runner.run(args(badges=str(out)), self.layout, None, io.StringIO()))
+        self.assertEqual(['es_es.json', 'es_es.md', 'ru_ru.json', 'ru_ru.md', 'zh_cn.json', 'zh_cn.md'], sorted(p.name for p in out.iterdir()))
+        ru = json.loads((out / 'ru_ru.json').read_text(encoding='utf-8'))
+        self.assertEqual({'schemaVersion': 1, 'label': 'ru_ru', 'message': '50%', 'color': 'yellow'}, ru)
+        # a key the English no longer has does not count, and 25% is not 100%
+        self.assertEqual('25%', json.loads((out / 'zh_cn.json').read_text(encoding='utf-8'))['message'])
+        self.assertEqual({'schemaVersion': 1, 'label': 'es_es', 'message': 'not started', 'color': 'lightgrey'},
+                         json.loads((out / 'es_es.json').read_text(encoding='utf-8')))
+        page = (out / 'ru_ru.md').read_text(encoding='utf-8')
+        self.assertIn('| of which written by people | 1 |', page)
+        self.assertIn('| of which made by the machine | 1 |', page)
+
+    def test_one_missing_line_never_reads_100(self):
+        from i18n import badges
+        self.assertEqual(99, badges.percent({'total': 1497, 'shipped': 1496}))
+        self.assertEqual(100, badges.percent({'total': 4, 'shipped': 4}))
+        self.assertEqual(0, badges.percent({'total': 0, 'shipped': 0}))
+        self.assertEqual(['brightgreen', 'green', 'yellow', 'orange', 'lightgrey'],
+                         [badges.colour(p) for p in (100, 80, 50, 1, 0)])
+
+
 class Batching(unittest.TestCase):
     def test_batches_respect_both_limits(self):
         got = list(batches([(str(i), 'x' * 1000) for i in range(12)]))
@@ -479,6 +520,12 @@ class RealRepo(unittest.TestCase):
         for lang in load_languages(Layout()).values():
             if lang.machine:
                 self.assertTrue(lang.azure, lang.code)
+
+    def test_machine_languages_run_in_the_authors_priority(self):
+        # A day's free allowance runs out part way, so the table's order decides which language finishes first
+        # (author, 2026-12-03: Russian, then Chinese, then Turkish, everything else after).
+        machine = [c for c, lang in load_languages(Layout()).items() if lang.machine]
+        self.assertEqual(machine[:3], ['ru_ru', 'zh_cn', 'tr_tr'])
 
     def test_the_glossary_keeps_the_mods_name(self):
         self.assertIn('Create: Engine Engineer', load_glossary(Layout()).keep)

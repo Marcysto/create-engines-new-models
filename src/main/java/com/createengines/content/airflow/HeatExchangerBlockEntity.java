@@ -108,15 +108,28 @@ public class HeatExchangerBlockEntity extends SensorBlockEntity {
 			if (neighbour.getBlock() instanceof HeatExchangerBlock
 				|| neighbour.getBlock() instanceof com.createengines.content.radiator.RadiatorBlock)
 				continue;
-			best = Math.max(best, switch (BlazeBurnerBlock.getHeatLevelOf(neighbour)) {
-				case SEETHING -> HeatRecovery.SEETHE;
-				case KINDLED, FADING -> HeatRecovery.KINDLE;
-				case SMOULDERING -> HeatRecovery.SMOULDER;
-				default -> HeatRecovery.NONE;
-			});
+			best = Math.max(best, heatOf(neighbour));
 		}
 		sourceLevel = best;
 		return best;
+	}
+
+	/**
+	 * The heat a block gives, {@link HeatRecovery#NONE} to {@link HeatRecovery#SEETHE}: a lit campfire, fire, lava or magma (Create's
+	 * passive heaters) as smouldering, whatever a basin makes of them (Create: Low-Heated has a basin ignore them by default), and
+	 * anything else as Create's basin reads it, a blaze burner by its level. A level another mod adds (Low-Heated's low heat, which
+	 * its Basic Burner gives) counts as the least heat, not none.
+	 */
+	public static int heatOf(BlockState state) {
+		if (com.simibubi.create.AllTags.AllBlockTags.PASSIVE_BOILER_HEATERS.matches(state)
+			&& com.simibubi.create.foundation.utility.BlockHelper.isNotUnheated(state))
+			return HeatRecovery.SMOULDER;
+		return switch (com.simibubi.create.content.processing.basin.BasinBlockEntity.getHeatLevelOf(state)) {
+			case NONE -> HeatRecovery.NONE;
+			case SEETHING -> HeatRecovery.SEETHE;
+			case KINDLED, FADING -> HeatRecovery.KINDLE;
+			default -> HeatRecovery.SMOULDER;
+		};
 	}
 
 	/** One of {@link HeatRecovery#NONE} to {@link HeatRecovery#SEETHE}. */

@@ -316,7 +316,7 @@ public final class ShowcaseRunSoundBench {
 			each.crank()
 				.getZ()), Blocks.REDSTONE_BLOCK.defaultBlockState(), Block.UPDATE_ALL)));
 		// Taking its air away stops it; a heavy flywheel takes its time
-		PHASES.add(new Phase(id, "stall", 100, 700, () -> onServer((level, player) -> {
+		PHASES.add(new Phase(id, "stall", 100, 1500, () -> onServer((level, player) -> {
 			setThrottles(level, each.idle());
 			for (BlockPos pos : blocks(pad, each.length())) {
 				BlockState state = level.getBlockState(pos);

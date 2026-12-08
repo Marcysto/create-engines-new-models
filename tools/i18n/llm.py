@@ -132,6 +132,16 @@ class LlmTranslator(Translator):
                         continue
                     raise TranslatorError('the model server says the free allowance is used up (HTTP 429, still after %d waits); '
                                           'run again later, finished lines are kept' % RATE_WAITS)
+                if e.code == 503:
+                    # an overloaded hosted model ("high demand") clears in minutes, not seconds; but on Gemini's free tier each
+                    # refused request still counts against the day's 20, so wait twice, long, then stop rather than spend the day
+                    if busy < OVERLOAD_WAITS:
+                        busy += 1
+                        self.pause(_retry_after(e) or 60 * busy)
+                        continue
+                    raise TranslatorError('the model server is still overloaded (HTTP 503, after %d waits)%s; each refused request '
+                                          'counts against a free tier\'s daily allowance, so run again later, finished lines are kept'
+                                          % (OVERLOAD_WAITS, _reason(e)))
                 if e.code >= 500 and attempt - busy < 2:
                     self.pause(2 ** attempt * 2)
                     continue
@@ -144,6 +154,7 @@ class LlmTranslator(Translator):
         raise TranslatorError('the model server did not answer')
 
 
+OVERLOAD_WAITS = 2  # waits of 60 and 120 seconds for an overloaded model (HTTP 503)
 RATE_WAITS = 6     # waits of 15, 30 ... 90 seconds: about five minutes in all, past any per-minute limit
 
 
@@ -195,6 +206,18 @@ def used_in(terms, texts):
     return {t: v for t, v in terms.items() if any(re.search(term_pattern(t), x, re.IGNORECASE) for x in texts)}
 
 
+FIXES = 4
+
+
+def corrections_for(rows, texts, glossary):
+    """The audit's corrections whose English shares a glossary word (a term or a note) with the batch, a few of the shortest."""
+    words = {w for w in list(glossary.terms) + list(glossary.language_terms) + list(glossary.notes) if any(re.search(term_pattern(w), x, re.IGNORECASE) for x in texts)}
+    if not words:
+        return []
+    hits = [r for r in rows if any(re.search(term_pattern(w), r['english'], re.IGNORECASE) for w in words)]
+    return sorted(hits, key=lambda r: len(r['english']))[:FIXES]
+
+
 def system_prompt(language, glossary, texts=()):
     lines = [
         'You translate text for a Minecraft mod about engines, an addon to the Create mod, from English into %s.'
@@ -220,6 +243,10 @@ def system_prompt(language, glossary, texts=()):
     if names:
         lines.append("This mod's own parts, already translated: call them exactly this (changing only the grammatical form): "
                      + '; '.join('%s = %s' % (k, v) for k, v in names.items()) + '.')
+    fixes = corrections_for(glossary.fixes.get(language.code, ()), texts, glossary) if texts else []
+    if fixes:
+        lines.append('A reviewer corrected these before; do not repeat the mistake (English | wrong | right): '
+                     + ' ## '.join('%s | %s | %s' % (f['english'], f['was'], f['right']) for f in fixes) + '.')
     hints = used_in(glossary.soft_for_language(language.code), texts) if texts else {}
     if hints:
         lines.append("These are Create's own names for the same things in its %s translation; use them, in whatever grammatical "

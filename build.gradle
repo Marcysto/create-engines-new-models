@@ -50,6 +50,15 @@ repositories {
             includeGroup 'net.mezzdev.config'
         }
     }
+    maven { // A mirror of BlameJared, tried when it cannot find a JEI file
+        name = 'ModMaven'
+        url = 'https://modmaven.dev/'
+        content {
+            includeGroup 'mezz.jei'
+            includeGroup 'net.mezzdev'
+            includeGroup 'net.mezzdev.config'
+        }
+    }
     maven { // EMI, likewise
         name = 'TerraformersMC'
         url = 'https://maven.terraformersmc.com/'

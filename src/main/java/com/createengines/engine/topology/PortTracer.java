@@ -14,6 +14,8 @@ import org.jetbrains.annotations.Nullable;
 
 import com.createengines.config.CEConfig;
 import com.createengines.content.airflow.ManifoldBlock;
+import com.createengines.content.airflow.PlainManifoldBlock;
+import com.createengines.engine.sim.PipeBore;
 import com.createengines.content.airflow.Pipes;
 import com.createengines.content.airflow.PortKind;
 import com.createengines.content.airflow.PortOpeningBlock;
@@ -168,6 +170,38 @@ final class PortTracer {
 		return counted == 0 ? 1 : Math.round(total / (float) counted);
 	}
 
+	/**
+	 * How wide a run's pipe is: of its plain lengths of pipe (a throttle, a sensor or anything else on the run is a fitting,
+	 * not pipe, and does not count), how many of those against an opening are Hi-flow, and how many of the rest.
+	 * @param pipes filled with the plain pipes found
+	 */
+	PipeBore bore(Set<BlockPos> ducts, Set<BlockPos> openings, List<BlockPos> pipes) {
+		Set<BlockPos> mouthPipes = new HashSet<>();
+		for (BlockPos opening : openings)
+			mouthPipes.add(opening.relative(scanner.state(opening)
+				.getValue(PortOpeningBlock.FACING)
+				.getOpposite()));
+		int mouths = 0;
+		int wideMouths = 0;
+		int bodies = 0;
+		int wideBodies = 0;
+		for (BlockPos pos : ducts) {
+			if (!(scanner.state(pos)
+				.getBlock() instanceof PlainManifoldBlock pipe))
+				continue;
+			boolean mouth = mouthPipes.contains(pos);
+			pipes.add(pos);
+			if (mouth) {
+				mouths++;
+				wideMouths += pipe.wide() ? 1 : 0;
+			} else {
+				bodies++;
+				wideBodies += pipe.wide() ? 1 : 0;
+			}
+		}
+		return PipeBore.of(wideMouths, mouths, wideBodies, bodies);
+	}
+
 	int portNetwork(BlockPos start, PortKind kind) {
 		Map<BlockPos, Integer> index = scanner.portIndex.computeIfAbsent(kind, $ -> new HashMap<>());
 		Integer known = index.get(start);
@@ -231,11 +265,14 @@ final class PortTracer {
 				if (!trace(start, kind, stage).openings.isEmpty())
 					parallel.add(stage);
 
+		List<BlockPos> pipes = new ArrayList<>();
+		PipeBore bore = bore(visited, openings, pipes);
+
 		int number = scanner.ports.size();
 		scanner.ports.add(new PortNetwork(kind, open, flooded, Math.max(1, heads.size()), List.copyOf(openings), List.copyOf(throttles), List.copyOf(sensors),
 			List.copyOf(turbos), List.copyOf(superchargers), List.copyOf(intercoolers), Set.copyOf(parallel),
 			List.copyOf(mufflers), List.copyOf(traps), runLength(visited, openings, heads), List.copyOf(filters),
-			List.copyOf(brakes), List.copyOf(vaporisers)));
+			List.copyOf(brakes), List.copyOf(vaporisers), bore, List.copyOf(pipes)));
 		for (BlockPos pos : visited) {
 			index.put(pos, number);
 			scanner.members.add(pos);

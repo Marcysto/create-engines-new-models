@@ -2,6 +2,7 @@
 import dataclasses
 import os
 import sys
+from pathlib import Path
 
 from . import checks
 from .languages import load_glossary, load_languages
@@ -182,7 +183,9 @@ def check_all(layout, strict=False):
             gate.append('%s: %d lines have a translation made from older English: %s' % (code, len(r.stale), _few(r.stale)))
         if r.missing and language.machine:
             gate.append('%s: %d lines are not translated yet: %s' % (code, len(r.missing), _few(r.missing)))
-    return problems, warnings
+    from . import audit
+    found, noted = audit.gate(layout, load_languages(layout), english, glossary, strict)
+    return problems + found, warnings + noted
 
 
 def _few(items, n=5):
@@ -201,6 +204,70 @@ def export_sheet(layout, code):
         who = 'person' if human.get(key) == shipped.get(key) and key in human else ('machine' if key in shipped else '')
         rows.append('\t'.join([key, text.replace('\t', ' '), shipped.get(key, '').replace('\t', ' '), who]))
     return '\n'.join(rows) + '\n'
+
+
+def run_audit(args, layout, languages, english, glossary, out):
+    """--audit export | ingest | apply | report, for the machine languages (or --lang). Offline: no translator is called."""
+    from . import audit
+    import json
+    wanted = [c for c in (args.lang.split(',') if args.lang else languages) if c and (args.lang or languages[c].machine)]
+    unknown = [c for c in wanted if c not in languages]
+    if unknown:
+        print('Unknown language(s): %s' % ', '.join(unknown), file=out)
+        return 2
+    code_exit = 0
+    for code in wanted:
+        language = languages[code]
+        if args.audit == 'export':
+            paths = audit.export(layout, language, english, glossary, layout.audit_dir, args.audit_size, [p for p in (args.keys or '').split(',') if p])
+            print('%s: %d batch file(s) in %s' % (code, len(paths), layout.audit_dir) if paths else '%s: nothing left to audit' % code, file=out)
+        elif args.audit == 'ingest':
+            total = 0
+            for name in args.audit_files:
+                path = Path(name)
+                if not path.exists():
+                    continue
+                data = json.loads(path.read_text(encoding='utf-8'))
+                if data.get('language') != code:
+                    continue
+                n, problems = audit.ingest(layout, language, english, glossary, data, args.audit_by)
+                total += n
+                for p in problems:
+                    print('  %s: %s' % (path.name, p), file=out)
+                    code_exit = 1
+            print('%s: recorded %d verdict(s)' % (code, total), file=out)
+        elif args.audit == 'apply':
+            severities = tuple(s for s in args.audit_severity.split(',') if s)
+            applied, skipped, r, record = audit.apply(layout, language, english, glossary, severities)
+            if applied:
+                save_state(layout, language, r)
+                write_outputs(layout, language, r)
+                write_json(layout.audit(code), record)
+            print('%s: applied %d fix(es), left %d alone' % (code, len(applied), len(skipped)), file=out)
+            for key, why in skipped.items():
+                print('  %s: %s' % (key, why), file=out)
+        elif args.audit == 'learn':
+            from .learn import learn, failing
+            lessons = []
+            for name in args.audit_files:
+                path = Path(name)
+                data = json.loads(path.read_text(encoding='utf-8')) if path.exists() else {}
+                if data.get('language') == code:
+                    lessons += data.get('lessons', [])
+            done, conflicts = learn(layout, code, lessons)
+            print('%s: %d lesson(s) read, glossary gained: %s' % (code, len(lessons), '; '.join(done) or 'nothing'), file=out)
+            for c in conflicts:
+                print('  not changed: ' + c, file=out)
+            if done:
+                bad = failing(layout, language)
+                if bad:
+                    print('  %d shipped line(s) now fail the checks (audit or retranslate them): %s' % (len(bad), _few(bad)), file=out)
+        else:
+            c = audit.standing(layout, language, english, glossary)
+            opened = {s: len(k) for s, k in c['open'].items()}
+            print('%s: %d shipped lines: %d judged right, %d fixed, %d not yet audited; open findings %s'
+                  % (code, c['shipped'], c['ok'], c['fixed'], c['unaudited'], opened), file=out)
+    return code_exit
 
 
 def make_translator(engine):
@@ -230,6 +297,15 @@ def run(args, layout=None, translator=None, out=sys.stdout):
             print('PROBLEM: ' + p, file=out)
         print('translations: %d problem(s), %d warning(s)' % (len(problems), len(warnings)), file=out)
         return 1 if problems else 0
+
+    if getattr(args, 'audit', None):
+        return run_audit(args, layout, languages, english, glossary, out)
+
+    if getattr(args, 'badges', None):
+        from .badges import make
+        codes = make(layout, languages, english, args.badges)
+        print('%d language badge(s) written to %s: %s' % (len(codes), args.badges, ', '.join(codes)), file=out)
+        return 0
 
     if args.export:
         out.write(export_sheet(layout, args.export))

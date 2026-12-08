@@ -191,4 +191,29 @@ class AutoGearboxTest {
 		assertEquals(Gears.FIRST, AutoGearbox.next(Gears.NEUTRAL, 0.3, LONG));
 		assertEquals(Gears.FIRST, AutoGearbox.next(Gears.REVERSE, 0.3, LONG));
 	}
+
+	@Test
+	void aClimbWaitsForTheEngineToSettleButADownshiftDoesNot() {
+		AutoGearbox.Profile normal = AutoGearbox.Profile.NORMAL;
+		assertEquals(4, AutoGearbox.next(normal, 4, 0.1, LONG, false), "Still revving: no climb");
+		assertEquals(5, AutoGearbox.next(normal, 4, 0.1, LONG, true), "Settled: climbs a gear");
+		assertTrue(AutoGearbox.next(normal, 8, 1.4, LONG, false) < 8, "Overloaded: drops whether settled or not");
+	}
+
+	@Test
+	void settledMeansTheSpeedMovedByNoMoreThanAFewPercent() {
+		assertTrue(AutoGearbox.isSettled(100, 101.5));
+		assertTrue(AutoGearbox.isSettled(100, 98.5));
+		assertTrue(!AutoGearbox.isSettled(100, 104));
+		assertTrue(!AutoGearbox.isSettled(100, 90));
+		assertTrue(AutoGearbox.isSettled(0, 0));
+	}
+
+	@Test
+	void theDefaultOverloadIsSettled() {
+		for (int gear = Gears.FIRST; gear <= Gears.TOP; gear++)
+			for (double u = 0; u < 3; u += 0.05)
+				assertEquals(AutoGearbox.next(AutoGearbox.Profile.NORMAL, gear, u, LONG, true),
+					AutoGearbox.next(AutoGearbox.Profile.NORMAL, gear, u, LONG));
+	}
 }

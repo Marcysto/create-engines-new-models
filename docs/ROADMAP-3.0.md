@@ -5,6 +5,8 @@ of how 2.0 was built. This is a plan, not a promise: the order is firm, the cont
 guess, and nothing here has a date. **Draft for the author's review.** The only item the author has asked for by name is the
 dual-mass flywheel; everything else is proposed, and each proposal says what needs the author's decision.
 
+**Status, 2026-12-06:** every release from 2.0.0 to 2.8.1 is tagged (see "Shipped so far" below), and each shipped release's section carries a status line saying what went out and what did not. What was planned and never built, from every version, is collected in [2.9](#29-loose-ends-working-title-author-2026-12-06-proposed). The sections for shipped versions are the record of how they were planned; where one still says "proposed", "built, not seen in game" or "not released", the status line under its heading is the current word.
+
 ## Direction
 
 - **2.x is additive, like 1.x was.** [COMPATIBILITY.md](COMPATIBILITY.md) applies again with the 2.0 baseline as the floor: no
@@ -38,13 +40,14 @@ question, not an obstacle ([CLAUDE.md](../CLAUDE.md)).
 | 2.3 | Wear and Tear | **The opt-in wear mode and nothing else** (author, 2026-11-24): pistons, rods, gaskets (stock and three tiers), rotary apex seals and batteries wear, precision parts wear slower, a rod can be thrown (a flag, a misfire, a broken head, with spectacle) and a gasket can blow, light wear is repaired by an automatable, durable Service Kit and the rest by replacing the part, worn parts keep their wear as items, and the Black Box and Display Link report each part and a total; off by default, nothing runs with it off, and gaskets and seals are not required with it off | Medium to large |
 | 2.4 | Running Hot | **Temperature in degrees, overheating you can reach** (a soft power loss in both modes, an exception the author approved on 2026-11-25), heat that follows work, **the Radiator** (closed loop, sheds more with a fan or on a moving contraption), and **the wear overhaul, part 2** (heat drives wear and failures, rod wear from load, plug and turbo wear wired, gasket recipes) (author, 2026-11-25), **a full sound rework** (each engine's note built from its banks, exhausts, cylinder size, cam and fuel instead of one shared firing sound; client-side only, and bearable with many engines running in a build) (author, 2026-11-25), and **splitting the giant source files**, with no behaviour change (author, 2026-11-26) | Large |
 | 2.5 | Open Garage (was 2.4 until 2026-11-25) | Reach: a new API minor (**fuel supply, a shared combustion model and animation for addon engines**, author, 2026-11-26), energy and probe mods, the next Create, a second example addon; **Create: Petrochem and Create: Pocket Sized support** (author, 2026-11-27; planned); **piston rings**, **polluted intake air**, **high- and low-compression piston variants**, **rotor variants (a precision rotor among them) with an exhaust niche**, (author, 2026-11-23), a **W layout for the Bank Builder** (author, 2026-11-24), **light, standard and heavy-duty crank types** (author, 2026-11-27; proposed), then **look, sound and performance** only where the 2.0.x pass found something (all of it was 2.3 until the author moved it, 2026-11-24; its sound went to 2.4's sound rework, 2026-11-25); **displacement noise in the engine note** (author, 2026-11-27; a first version is in); **a texture rework, with some new models, so the mod looks like part of Create** (author, 2026-11-25, from player complaints; moved from 2.4 on 2026-11-26); **Doppler on moving engines** and **a very subtle close-range rumble** (author, 2026-11-29; built, not heard or seen in game) | Medium to large |
-| 2.6 | Stop and Go (working title) | A **compression brake** that lets an engine hold a network back, and **intake air from the biome** as an option, off by default (author, 2026-11-29); a **Create: Power Grid test row** (author, 2026-11-29); **engines in the dry hulls of Create: Atmospherics** (author, 2026-11-29) (biome air, Power Grid and the dry hulls moved to 2.5.1 and built, author, 2026-11-30); a **Variable Governor** that redstone moves between a low and a high idle (author, 2026-11-30); **a throttle that takes hold sooner** (author, 2026-11-30); an **Exhaust Brake** that stops and brakes rotaries (author, 2026-11-30); a **Create: Electro Energetics test row** and a **Create: Atmospherics test row** (author, 2026-11-30); a **Create: Low-Heated test row** (author, 2026-12-01; built, as is the reboiler support); the brakes, the governor and the throttle are built too; the baseline translations moved to 2.7 (author, 2026-12-01) | Medium to large |
-| 2.7 | Laughing Gas (working title; was Many Tongues until 2026-12-02) | **The baseline translations** (author, 2026-11-29; moved here from 2.6 on 2026-12-01, below) and **a translation harness** that translates all new and changed text by machine (author, 2026-11-29; placed here rather than in 3.0 by choice, as the author left it open); **nitrous oxide**: a liquid, a vaporiser and a gas in the intake manifolds (author, 2026-11-23; moved from 2.6 on 2026-12-01); built so far: the liquid itself (2026-12-02) | Medium to large |
-| 2.8 | Breathing Room (working title) | **A hi-flow exhaust manifold**: a new block that flows better and takes more heat, with the standard manifold unchanged (author, 2026-12-02; proposed); **a dyeable, deeper Maker's Plate**: dye for the face and rim, glow ink, torque on the plate, a stale-stamp note and a performance rating and class from D to X, scored from power and torque (author, 2026-12-02; proposed) | Small to medium |
+| 2.6 | Stop and Go (working title) | A **compression brake** that lets an engine hold a network back, and **intake air from the biome** as an option, off by default (author, 2026-11-29); a **Create: Power Grid test row** (author, 2026-11-29); **engines in the dry hulls of Create: Atmospherics** (author, 2026-11-29) (biome air, Power Grid and the dry hulls moved to 2.5.1 and built, author, 2026-11-30); a **Variable Governor** that redstone moves between a low and a high idle (author, 2026-11-30); **a throttle that takes hold sooner** (author, 2026-11-30); an **Exhaust Brake** that stops and brakes rotaries (author, 2026-11-30); a **Create: Electro Energetics test row** and a **Create: Atmospherics test row** (author, 2026-11-30); a **Create: Low-Heated test row** (author, 2026-12-01; built, as is the reboiler support); the brakes, the governor and the throttle are built too; the baseline translations moved to 2.7 (author, 2026-12-01); **shipped as 2.6.0 (2026-12-01)** | Medium to large |
+| 2.7 | Laughing Gas (working title; was Many Tongues until 2026-12-02) | **The baseline translations** (author, 2026-11-29; moved here from 2.6 on 2026-12-01, below) and **a translation harness** that translates all new and changed text by machine (author, 2026-11-29; placed here rather than in 3.0 by choice, as the author left it open); **nitrous oxide**: a liquid, a vaporiser and a gas in the intake manifolds (author, 2026-11-23; moved from 2.6 on 2026-12-01); **shipped as 2.7.0 (2026-12-03), and 2.7.1 the same day**; nitrous went out whole, but the translations went out unfinished (Russian 491 lines, the other languages none, exception E6); Russian, Chinese and Turkish were completed in 2.8.0 and five languages are still to do | Medium to large |
+| 2.8 | Breathing Room (working title) | **a hi-flow intake and exhaust manifold pair**: drop-in blocks that breathe more at high flow, with the standard manifolds unchanged (author, 2026-12-02, made a pair 2026-12-03; built 2026-12-04); **a dyeable, deeper Maker's Plate**: dye for the face and rim, glow ink, torque on the plate, a stale-stamp note and a performance rating and class from D to X, scored from power and torque (author, 2026-12-02; built 2026-12-03), and plates that join into bigger plates (author, 2026-12-04; built); **shafts and cogwheels geared one to one are part of the engine** for flywheels and alternators, not starters (author, 2026-12-03; built); **differentials**: two engines summed onto one shaft, or one engine split across two loads, open, limited-slip or locked (author, 2026-12-03; splitting and summing blocks, with recipes, models and Ponder pages, built 2026-12-04); **shipped as 2.8.0 (2026-12-06), with 2.8.1 the same day** (a sound crash fix) | Medium |
+| 2.9 | Loose Ends (working title) | **Tier 1, planned (author, 2026-12-06):** the Forge 1.20.1 port (its own release), the dry-engine capacity last case, a Fahrenheit toggle, subtitles for every sound, the rest of the addon API (API 1.5: fuel supply, combustion model, animation), a balanced crank throw block, and used oil into the Flare Stack. **Tier 2, designed, waiting for a yes:** split crank pins, a turbo-damage diesel runaway in wear mode, a benchtop designer. **Lowest priority:** a pinion-and-ring-gear starter; two-strokes (no design, the author is not confident). **Won't do:** two-rod cranks. Also saved: faults heard by ear, the differentials' finish, five missing languages, stale Pocket Sized and Aeronautics rows; proposed | Medium |
 | 3.0 | Clean Slate | The second breaking cleanup: drop 1.x migrations, regenerate baselines, API 2.0 | Large |
 
-**Shipped so far (tags):** 2.0.0 (2026-11-21), 2.0.1 and 2.0.2 (2026-11-22), 2.1.0 (2026-11-23), 2.2.0 (2026-11-24), 2.3.0 (2026-11-25), 2.4.0 (2026-11-27), 2.5.0 (2026-11-29) and 2.5.1 (2026-11-30). 2.6 is in progress and
-not released, and 3.0 is not started; 2.3.1 was dropped by the author on 2026-11-25 and its fixes go out in 2.4. Each shipped release has its sign-off record in [releases](releases), which lists what the machine gate did not see in a running
+**Shipped so far (tags):** 2.0.0 (2026-11-21), 2.0.1 and 2.0.2 (2026-11-22), 2.1.0 (2026-11-23), 2.2.0 (2026-11-24), 2.3.0 (2026-11-25), 2.4.0 (2026-11-27), 2.5.0 (2026-11-29), 2.5.1 (2026-11-30), 2.6.0 (2026-12-01), 2.7.0 and 2.7.1 (2026-12-03), and 2.8.0 and 2.8.1 (2026-12-06). 2.9 is proposed and
+not started, and 3.0 is not started; 2.3.1 was dropped by the author on 2026-11-25 and its fixes go out in 2.4. Each shipped release has its sign-off record in [releases](releases), which lists what the machine gate did not see in a running
 game and what the author's Part 3 pass covered; the "built, not seen in game" notes below are the state at the time of building, kept for the record.
 
 **Where 2.5 stands** is summed up at the top of its section ("2.5 Open Garage"); its row above is the plan.
@@ -1363,6 +1366,8 @@ Both go under Exceptions in the next release record. Neither changes how an engi
 
 ### Where 2.5 stands (2026-11-29)
 
+**Status, 2026-12-06:** shipped as 2.5.0 (2026-11-29) and 2.5.1 (2026-11-30). The lists below are the state on 2026-11-29. What "Planned and not built" names and 2.5 never built moved to [2.9](#29-loose-ends-working-title-author-2026-12-06-proposed).
+
 Not released. What changes for a player is owned by the 2.5.0 changelog in [LISTING.md](LISTING.md); this only places it against
 the plan below. Much of it has not been seen or heard in game: the notes in each section say what.
 
@@ -1954,6 +1959,12 @@ not seen in game. Every piston has a crown with two ring grooves over a skirt cu
 rings now sit higher, in the crown. The rotors have painted end faces (side seal land, ring gear and bore), unframed flanks,
 thin dark apex seals and no hub box; the compression rotors carry one flank band each.
 
+**Supercharger and Variable-Drive Supercharger redrawn 2026-12-04** (author's request that day; release record v2.8.0, E8),
+from preview renders; not seen in game. A casing frame, flush with the block, with a square window on each side onto a dark
+chamber where the rotor turns, and no hoops, flanges or studs. The variable is in brass casing with a copper drive drum set
+a pixel into its top; two drafts with the copper meeting the brass flush were refused (no transition between the
+materials). The outline is the whole block.
+
 **Oil Filter redrawn 2026-11-28** (author's request that day), approved by the author that day from a preview render; not seen
 in game. A spin-on canister: painted red with a cream label, a base plate with its gasket and inlet holes painted on, and no
 brass band.
@@ -1965,6 +1976,8 @@ terminals. The Dry Cell's positive terminal is brass. The Alternator loses its c
 output stud, and its outline loses the lugs with them.
 
 ## 2.6 Stop and Go (working title, author, 2026-11-30; first placed as "Nitrous", 2026-11-28)
+
+**Status, 2026-12-06:** shipped as 2.6.0 (2026-12-01): the governor, brakes and throttle response, the test rows, and the audit's fixes. Nitrous went to 2.7 and the baseline translations moved to 2.7 (2026-12-01); the biome air, Power Grid and dry-hull rows went out in 2.5.1.
 
 The author moved nitrous oxide here from 2.5 on 2026-11-28, and on to 2.7 on 2026-12-01. On 2026-11-29 the author picked two more ideas from a list of new
 ones, and they are placed here: the **compression brake** and **intake air from the biome**. Two others from the same list are
@@ -2169,6 +2182,20 @@ after a throttle change, since used always it sent more speeds from a governed e
 (`ServerBudgetGameTests`, `SteadySpeedGameTests`). Step 5 sends the summary with each speed in that window; nothing new
 about the throttle itself is sent, so the note's load answers no sooner than before. The Variable Governor is not built, so
 its test is still owed.
+
+**Step 4 revisited (2026-12-07), built for 2.8.2:** Create's flicker cost for a running engine's own speed is handed back
+(`FlickerBudget.Restart`, at most 10 a block), so for those 3 seconds the shaft gets a speed every 5 ticks on networks of up to
+100 blocks. Fuel rack 21 to 13 ticks, throttle body 41 to 13, governor unchanged at 21. Within the 2026-11-30 approval: it
+changes when existing builds react, not torque, capacity or steady speed. Not seen in game.
+
+**Step 3 revisited (2026-12-08), built for 2.8.2, asked for by the author:** traced tick by tick, the 13 ticks left on the test
+engine were the engine's next power stroke (4 to 5 ticks) and then the whole-cycle mean catching up, with the crank already 11%
+faster at tick 8. The quicker mean now uses the shortest share of the cycle that still cancels the crank's own ripple, worked out
+from the crank (a half on an even twin, a quarter on an even four); a single, an uneven or a misfiring engine keeps the whole
+cycle. Even twin 23 to 20 ticks; simulated even four, shown speed 9 ticks behind the crank to 2. Details in
+[DESIGN.md](DESIGN.md). Within the 2026-11-30 approval. Not seen in game. Still open from the same trace: cancelling the ripple
+by subtracting last cycle's at the same crank angle (almost no lag on any engine, but spikes when a firing grows), then a gap
+under 5 ticks.
 
 ### Intake air from the biome and dimension (author, 2026-11-29; proposed; an option, off by default in 2.x)
 
@@ -2473,14 +2500,17 @@ Spanish, Russian, Portuguese, Mandarin, Hindi, Arabic, French and Turkish (added
 2026-11-29: 1,279 strings, about 16,900 words, of which Ponder is 353 strings and about 10,200 words. **There are no
 reviewers but the mod's casual players** (the author, 2026-11-29), so every language is machine translated, says so on the listing, and is corrected from player reports.
 
+Order (author, 2026-12-03: Russian, then Chinese, then Turkish, everything else after; the order of
+`translations/languages.json`, which the harness follows):
+
 | Order | Language | Files | Note |
 | --- | --- | --- | --- |
-| 1 | Mandarin (Simplified) | `zh_cn` | pilot |
-| 2 | Russian | `ru_ru` | pilot; long lines, plural forms |
-| 3 | Portuguese (Brazil) | `pt_br` | long lines |
-| 4 | Spanish | `es_es`, copied to `es_mx` and `es_ar` | long lines |
-| 5 | French | `fr_fr` | long lines |
-| 6 | Turkish | `tr_tr` | long lines; suffixes on arguments (below) |
+| 1 | Russian | `ru_ru` | pilot; long lines, plural forms |
+| 2 | Mandarin (Simplified) | `zh_cn` | pilot |
+| 3 | Turkish | `tr_tr` | long lines; suffixes on arguments (below) |
+| 4 | Portuguese (Brazil) | `pt_br` | long lines |
+| 5 | Spanish | `es_es`, copied to `es_mx` and `es_ar` | long lines |
+| 6 | French | `fr_fr` | long lines |
 | 7 | Arabic | `ar_sa` | right to left; Ponder ships no Arabic, so its own buttons stay English |
 | 8 | Hindi | `hi_in` | **dropped if it renders badly** (author) |
 
@@ -2511,6 +2541,8 @@ reviewers but the mod's casual players** (the author, 2026-11-29), so every lang
 - Not included: the listing page, the docs and trailer captions.
 
 ## 2.7 Laughing Gas (working title; author, 2026-12-02)
+
+**Status, 2026-12-06:** shipped as 2.7.0 and 2.7.1 (2026-12-03). Nitrous oxide shipped whole. The translations shipped unfinished and were accepted as an exception (E6 in [v2.7.0](releases/v2.7.0.md)); Russian, Chinese and Turkish were completed in 2.8.0, and Portuguese, Spanish, French, Arabic and Hindi have no file yet ([2.9](#29-loose-ends-working-title-author-2026-12-06-proposed)).
 
 The translation harness, and nitrous oxide, which the author moved here from 2.6 on 2026-12-01. The first working
 title, Many Tongues (2026-11-29), was chosen for the harness alone; the author renamed it Laughing Gas on 2026-12-02
@@ -2606,6 +2638,20 @@ It reads them and changes nothing; no mixin. Encased pipes, pumps and valves get
 seconds to full, 5 to melt (tuned by eye later). The frost climbs from the bottom as it builds (`FrostLevel.creep`, a soft front, so it grows up and melts back down), a tank is frosted over its whole height, strongest at the liquid and fading out above it (`FrostLevel.reach`, no hard edge; the fade is one block, `FrostLevel.fade`), and that liquid line eases instead of jumping once a second, and a second finer layer drifts and twinkles over the first (`FrostLevel.glint`). Not done: the particles and crackle, a look in Flywheel, Sodium and on a
 moving contraption, and a client profile on a large tank bank.
 
+**Frost reworked (2026-12-03, asked for by the author: "more realistic, prettier, and especially looking good in shaders";
+it should look like frost building up on a cold metal tank).** Tried and turned down on the way: solid, cut-out crystals in
+stacked shells ("way too chunky and opaque"), then the same finer ("still opaque, and the gradient sucks"), then a
+see-through haze in clumps ("a bit too patchy"). Built: `block/frost` is a strip of two 32-pixel tiles (`FrostTexture`,
+drawn by `tools/generate_textures.py`): a fairly even, see-through rime film in a cold blue-white with gentle mottling
+(about 37% opaque on average, never solid), and fine crystal needles that grow only where the rime is thick, drawn a tenth
+of a pixel above it. Each block's tile is mirrored its own way, so a long pipe does not repeat. The opacity is set at every
+eighth of a block and blends between, so the frost climbs from the bottom and fades out above a tank's liquid with no step;
+the glints come in after the haze. LabPBR `frost_n` and `frost_s` sit beside it. It is drawn with the solid world
+(`AFTER_BLOCK_ENTITIES`, `entityTranslucentCull`): in the translucent pass, where the first cut drew it, Complementary
+Reimagined drew the haze nearly solid white; in the solid pass it looks under the shader pack as it does without one, lit
+and shadowed with the scene. The build and melt times and how far it reaches on a tank are unchanged. `-PshowcaseSet=frost`
+(with `runShowcase` or `runShowcaseShaders`) builds a pumped nitrous rig and photographs it.
+
 **The Nitrous Vaporiser block (2026-12-02, never seen in game, no recipe):** `create_engines:nitrous_vaporiser`, an intake
 core like the intercooler (air through its two ends), a drum with a brass liquid inlet drawn by `generate_models.py`. It holds
 1000 mB, takes only liquid nitrous oxide and only on a side face, shows a comparator level, and is switched on by a redstone
@@ -2649,6 +2695,13 @@ nitre, compost cake and both buckets. They have been played by the client audit,
 **Still to do:** the vaporiser's own frost and vapour, the trailer shot (`later`
 in `trailer-parts.txt`), a blueprint round-trip test, a `ConfigMatrixTest` row, `pitest` re-run (`engine/sim` changed), and the
 author's say on the gas's figures (13%, 5%, 2 mB a firing; `nitrousUse` scales the last).
+**Trailer (2026-12-03):** the 2.7 trailer is composed afresh (branch `trailer-2-7`, [SMOKE.md](SMOKE.md), "The trailer"):
+it opens on the vaporiser and covers 2.5 and 2.6 as well, as no trailer went out for them. The Vaporiser, the Compression
+Condenser, the Variable Governor and both brakes have shots now. Not checked in game, not recorded.
+
+**Trailer review (2026-12-03):** recorded the same day; after the author watched it the parts got a turning display, the
+flames a shot by day, the cuts a punch-in for the white flash, the music a new track, the Short an opening that says what
+the mod is and an arrow to its related video, and the knocking diesels became spark engines. Not yet re-recorded.
 
 **Answered by the author on 2026-11-30**, settling points the design below still lists as open: one Vaporiser, liquid
 input only, switched by redstone; a goggle line and a Ponder page explain the fluid, with no tank readout of its own.
@@ -2766,18 +2819,104 @@ re-run, since `engine/sim` changes. The fluid joins `compat/manifest.txt` when i
 
 ## 2.8 Breathing Room (working title; author, 2026-12-02; proposed)
 
-The author picked one idea from a talk about adding depth to the exhaust. Nothing is built.
+**Status, 2026-12-06:** shipped as 2.8.0 and 2.8.1 (2026-12-06). The Hi-flow manifolds, the Maker's Plate work, geared flywheels and alternators, the stacked-turbo ceiling and both differentials are in it. What the differentials still lack is listed in [2.9](#29-loose-ends-working-title-author-2026-12-06-proposed). The text below is the plan and the build notes as they stood.
 
-- **Hi-flow exhaust manifold.** A new block beside the standard Exhaust Manifold, made bigger and of better metal: less
-  restriction (so less back-pressure and a small power gain at high flow) and more tolerance of heat, at a higher price.
-  The standard manifold keeps every number it has, so no existing build changes ([COMPATIBILITY.md](COMPATIBILITY.md)).
-  It takes the same exhaust runs, so nothing in a saved world needs to move.
-- **Figures are open.** The size of the flow and heat gains, the price and the recipe are not set; they need the author's
-  say before building, and the new block needs a test of its own, a Ponder line and a trailer entry.
-- **Still to look at before building:** how `ManifoldBlock` and `PlainManifoldBlock` are built, and whether the sim has a
-  place for an exhaust flow figure (today only a turbine and the Exhaust Brake add back-pressure).
+The author picked one idea from a talk about adding depth to the exhaust (2026-12-02): a hi-flow exhaust manifold. On
+2026-12-03 the author made it a pair, since a freer exhaust alone cannot fill a cylinder faster than its intake lets air in,
+and set how deep it should go: more than "a better manifold", without big trade-offs. Built 2026-12-04 (below the list:
+what the author set and what was built); the list is the plan as it stood.
 
-### The Maker's Plate, deeper and dyeable (author, 2026-12-02; proposed, nothing built)
+- **Two drop-in blocks.** A Hi-flow Intake Manifold and a Hi-flow Exhaust Manifold, each a swap for the standard one: same
+  runs, same connections, so nothing in a saved world moves. The standard manifolds keep every number they have
+  ([COMPATIBILITY.md](COMPATIBILITY.md)). How a manifold is laid out (pipe length, collectors, tuned headers) never changes a
+  rating; the author ruled that out on 2026-12-03 and dropped headers.
+- **The gain follows demand.** The sim fills each cylinder through its intake and empties it through its exhaust as two
+  flows (`CylinderModel` scales them by `intakeFactor` and `exhaustFactor`, today at most 1 from `PortFlow`). A hi-flow block
+  multiplies its side's factor above 1. At low speed a cylinder fills fully either way, so a small or slow engine gains
+  nothing and loses nothing; at high speed, with boost or nitrous, it fills more. Measured on a V8 at 1.3 times on both
+  sides (2026-12-03, a throwaway probe): about +11% at 128 RPM and +44% at 256 RPM unboosted, far more than wanted, so the
+  real factor is much smaller. Both together gain a little more than the two apart.
+- **One side becomes the limit.** Fitting one block gains part of it; the other side then holds the engine back. A goggle
+  readout says which side limits it, from how full the cylinder got against how full it could have got (fresh air per
+  cycle is already recorded). It is new work: the standard manifolds have no goggle readout today, and the MAF Sensor's
+  goggles are the likely home.
+- **More air needs more fuel.** At 2 bar the probe's extra air met the injector's limit and ran lean: up to 4% less torque
+  between 64 and 176 RPM, a gain only above about 190. An Injector Assist removed the dip entirely. Without a MAF Sensor a
+  fixed shot leans out the same way (up to 11% less at metering 100%) until the metering is raised. **Built 2026-12-03
+  (`da6edc0`):** goggles name the Precision Injector, the Injector Assist or a MAF Sensor when the injector, not the metering,
+  is what runs a cylinder lean, so the chain reads hi-flow, then injector, then assist.
+- **Small extras, no big trade-offs.** The hi-flow exhaust takes more heat before it is stressed (manifolds have no heat
+  model today, so this is new); a fuller intake roar and deeper exhaust note (the engine-note synth does not read flow
+  today, also new); a higher price and a harder recipe. Nothing makes it the wrong pick for an engine that needs it.
+- **Open for the author:** the flow factor, the heat margin, the price and recipe, and whether a run with some standard
+  blocks gets part of the bonus or none until it is all hi-flow.
+- **When built:** unit tests that the gain is nil at low speed and grows with speed and boost, a GameTest that a swapped block
+  keeps its run and an old world loads unchanged, `compat/behaviour.txt` untouched for standard manifolds, a Ponder page,
+  goggle lines and a trailer entry for each block, and pitest after the `engine/sim` change.
+
+**Built 2026-12-04.** The author set the figures: a factor of 1.15 for a side that is Hi-flow all through; a run part wide
+gets part of it by its share of wide pipe, modelled on real pipes (a thin pipe favours low speed, a wide one high speed; a
+thin opening on a wide body is a restrictive inlet into a chamber, a wide opening on a thin body a velocity stack); every
+extra built (the limiting-side readout, the sound, the heat margin); heat stress is a faint glow and a goggle line only,
+"nothing crazy"; and a recipe about a brass sheet's price, "but more creative". What was built (`PipeBore`, `ManifoldHeat`,
+`ManifoldReadings`; [DESIGN.md](DESIGN.md), "Hi-flow pipes"): a slow wide run rams a little less in (3% of the intake push,
+fading out by 128 RPM), so unlike the plan above a wide run loses a few percent when slow; a V8 wide both sides makes 3.6%
+less at 16 RPM, the same at about 64, 6% more at 128 and 24% more at 256. The limiting side is read from the two sides'
+breathing (openings times width), not from how full the cylinder got. The heat margin is 4 heat a second per head for a
+standard exhaust, half as much again for Hi-flow, and the glow shows on standard exhaust pipes too (exception E7 in
+[v2.8.0](releases/v2.8.0.md)). The recipe is a sequenced assembly from the standard manifold: brass sheet, press, sand
+paper, and 50 mB of lava for the exhaust's coating. Still open: a trailer shot (the 2.8 trailer is composed afresh), the
+glow and sounds unseen and unheard in game, and pitest.
+
+### Geared flywheels and alternators (author, 2026-12-03; built)
+
+The author asked that ordinary Create cogwheels and shafts count as part of the engine for flywheels, alternators and things of
+that kind, but not for starters. Built as `engine.topology.EngineDriveline`: from the crankshaft blocks it follows Create's own
+rotation links through plain shafts and cogwheels (bare or encased) and flywheels while they turn at exactly the crank's speed;
+flywheels there add their mass and alternators touching any of it join the engine. Starters are untouched. It changes existing
+builds that already have such gearing, so it is a 2.8.0 exception (approved by the author in the request), to be listed in
+the 2.8.0 release record. GameTests in `DrivelineGameTests`. Not yet seen in a real world.
+
+### Stacked turbos: the wastegate reads the charge, and a ceiling (author, 2026-12-03; built)
+
+Turbos stacked in series compounded without limit: each wastegate read only its own wheel, so eight in a column gave over
+2000 atm, the pressure alone turned the crank, and a driven dynamometer rated a twelve-cylinder diesel at 89 million SU; in
+game a one-cylinder engine with eight, held on its starter, lent 580,000 SU (58 times one turbo). The author approved two
+fixes, both built: each wastegate reads the charge from every turbo on its cylinders, so a stack holds the highest limit set
+on it, and turbos in series never give more than `Turbocharger.MAX_STACK_BOOST` (2.5 bar) together. A lone turbo is
+unchanged. It moves existing stacked builds, so it is a 2.8.0 exception (approved by the author), to be listed in the 2.8.0
+release record: 66 three-turbo entries of `compat/behaviour.txt` (peak torque 24% lower to 31% higher, median 2% lower) and 7
+seeded trajectories. `ProgressionBalanceTest` builds its heavy boost as two turbos at 1.5 bar, and its stacked-economy bound
+moved from 0.75 to 0.76 (author). Tests: `TurboStackTest`, `TurboStackGameTests`. Not seen in a real world by hand.
+
+- **Dropped: a held engine lends no more than it makes.** A third fix, capping what an engine lends while a starter or drive
+  holds its crank at what it really makes (its rating is measured with the crank driven), was tried three ways (carry
+  only while cranked, a cap at three times its live torque, and at three times its recent peak). Each changed ordinary
+  engines left on their starters (the gasket GameTests, the publish budget), and with the two fixes in no build was found
+  whose rating runs far past what it makes, so nothing could show it helping. The author dropped it on 2026-12-03. An idea
+  only, for a day a build shows the gap again.
+
+### The Maker's Plate, deeper and dyeable (author, 2026-12-02; dye, glow ink and torque built 2026-12-03)
+
+**Built (2026-12-03):** face and rim dye, water wash, glow ink and the torque line, in `PlateFinish` and the renderer, tested in
+`PlateFinishGameTests`, with a Ponder line. The enamel is drawn by the renderer as tinted steel over the face and rim, not with a
+tint index on the model, so the model, blockstate and outline are unchanged; like the text, it is not drawn beyond block-entity
+render distance. Unseen in game.
+
+**Built (2026-12-03, the author approved the proposed figures):** the stale stamp and the performance class, in
+`PlateClass` (rating, classes, the 2% stale share), `AsNewRating` and the as-new mode of `Dynamometer.Measurement`, tested in
+`PlateClassTest`, `RatingKeyTest` and `PlateStampGameTests`, with two Ponder lines. The rating is
+`floor(100 + 899 * (x - x_lo) / (x_hi - x_lo))`, held to 100..999, with `x = 0.7 ln(power) + 0.3 ln(torque)`, the torque at
+rpmScale 1; one crude plant-oil cylinder pins 100 and a 32-cylinder precision gasoline twin-turbo with an intercooler pins
+999 (measured on the unit-test dyno: no roughness or crank twist, so the same build in a world may land a little under X).
+Classes from D 100, C 250, B 400, A 550, S1 700, S2 850, X 999. **One departure from the plan:** the measured curve moves
+with wear, heat, oil and the air, so the stale check reads a second, as-new curve rather than the Dynamometer's, measured
+only for an engine a plate is on. Heat, oil, the air and a flat bank do not count either. Unseen in game.
+
+**Built (2026-12-04, asked for by the author):** plates join into bigger plates as framed blueprints do, a full rectangle up
+to 8 by 8 on one face; the first part with a name or stamp shows across all of it, a finish goes on every part. Shared
+joining in `WallSheetJoins`, geometry in `PlateOutline`, tested in `PlateOutlineTest` and `PlateJoinGameTests`, with a
+Ponder line; E6 in v2.8.0.md. Unseen in game.
 
 The author liked all the dye ideas and two of the depth ideas. Today the plate is a flat brass block with a name, a builder
 and one stamped run (peak power and the speed it comes at); its text is a fixed dark brown, and the torque figure is kept but
@@ -2814,21 +2953,540 @@ shown only in goggles and on the blueprint frame. Dyeing is a new, optional beha
   changes, and a Ponder line, a goggle line, a trailer entry and a changelog line. The class thresholds are written in
   one table that the docs read, so they cannot drift.
 
-Ideas discussed on 2026-12-02 and not placed: headers (tuned primary lengths); catalytic converters and DPFs as Pollution
+Ideas discussed on 2026-12-02 and not placed: catalytic converters and DPFs as Pollution
 of the Realms blocks like the Air Filter, which the author wants but not for 2.7; a cold-air intake for naturally
 aspirated engines; exhaust gas recirculation; and an intake-side counterpart, which the author found too basic as a
 bigger-pipe upgrade (tuned runner length, plenum size, individual throttle bodies and a variable-length intake were the
 alternatives). None is a commitment.
 
+### Differentials: two engines on one shaft, one engine on two loads (author, 2026-12-03; proposed)
+
+The author asked what a differential could add, and placed it in 2.8 with the rest of the driveline work. Nothing is built,
+and nothing about it is decided beyond what is below. A differential is a new block (or blocks), so no existing build
+changes ([COMPATIBILITY.md](COMPATIBILITY.md)).
+
+**What it adds.**
+
+- **Summing: two engines into one output, without making them one engine.** Today two cranks geared one to one are one
+  engine (`EngineDriveline`), and two engines geared any other way fight over one Create network. A summing differential
+  takes two engines on its two inputs and turns its output at their average speed, each engine keeping its own simulation,
+  governor and figures. A diesel and a spark engine, or a big engine and a small helper, can share a load without being
+  matched. This is the part nothing in the mod does today, and the main reason to build it.
+- **Splitting: one engine into two loads.** The real open differential's catch comes with it: both sides get the same torque,
+  so when one side's load drops it spins up and the other side starves (the one wheel on ice). That gives a ladder:
+  - **Open** (andesite, early): cheap, and it misbehaves.
+  - **Limited-slip** (brass): a clutch pack bounds how far the sides can differ, set with a dial (a Create value box,
+    decided by the author, 2026-12-03): from almost open to almost locked. In wear mode the pack wears while it slips.
+  - **Locked** by a redstone signal: both sides at one speed, like a plain shaft.
+- **A speed comparator.** The comparator output reads the difference between the two sides (decided by the author,
+  2026-12-03: not the lock, which the redstone input already sets), so a build can tell when a side is slipping, or keep
+  two engines in step; it pairs with the Variable Governor.
+- **Moving builds (Aeronautics, Sable).** Steering by slowing one side, and counter-rotating propellers.
+
+**How it might look.** A chunky andesite or brass casing in Create's style, the input entering at right angles and the two
+outputs leaving from opposite faces, as on an axle. A window shows the ring gear turning with the input and the spider gears
+inside, which turn on their own axes only while the sides differ, so slip is something you can see. Goggles: each side's speed,
+the torque split, the lock or bias setting and, in wear mode, the clutch pack. A gear whine that rises with speed, and clutch
+chatter on the limited-slip one. A Ponder scene where one side loses its load and spins up.
+
+**How it could work in Create (to be settled before building).** A Create network has fixed speed ratios and no momentum
+(see "How Create can take a brake's load" above), so two sides at independent speeds cannot be one network. The Transmission
+does not show the way: it is a split shaft that changes a ratio within one network (`TransmissionBlockEntity`). The candidates:
+
+- **Each side its own network**, the differential a source on each. One block entity belongs to one network, so this needs
+  a block per side (a small multiblock) or a side block linked to the body.
+- **Summing reads the engines, not the networks.** For the summing form the inputs can be our own engines' crankshafts,
+  read directly through the driveline, so only the output is a Create network and the differential is its source. It is
+  the simpler form, but splitting comes first (below).
+- **Equal torque has to be defined in our simulation.** Create counts stress as impact times speed, so a side's "torque" is
+  its stress impact per RPM. The split is computed in `engine/sim` and unit-tested there, not in the block entity.
+
+**Rules it must keep.**
+
+- **No flicker.** A side's speed moves with its load, and every speed change re-propagates its network; it goes through
+  `FlickerBudget`, so speeds wait above 90 as the rest of the mod's do.
+- **Never overstress a network only one engine drives** (the brakes' rule): a starved side slows, it never stops the network
+  dead, and the stress charged is capped at the capacity to spare.
+- **Stress disabled** in Create's config: the split still has to give sensible speeds with no loads to read.
+
+**Decided (author, 2026-12-03): splitting comes first**, one engine into two loads with the open, limited-slip and locked
+tiers; summing follows. So the "each side its own network" question above is the one to settle first. **Summing comes
+straight after splitting (author, 2026-12-04)**, not later: in a fixed build it is where most of the use is, two unmatched
+engines on one load.
+
+**Decided (author, 2026-12-04): one block, one network.** The author asked for "a gearbox with no straight output, only side
+outputs, that turn the side outputs the same direction at different speeds", and that settles the question above without a
+multiblock. The differential is a split shaft, as the Transmission is (`SplitShaftBlockEntity`): the input on one face, the
+two outputs on the two faces beside it (on one axis), no output straight through, and each output face's ratio moved as the
+loads move. Both sides stay in the input's network, so the engine feels each side's load at that side's speed as it does
+through a gearbox; nothing has to be lent or charged by hand, and Create's own overstress applies as for any gearbox. Each
+side's load is read by following every network member's rotation source back to the face it came through, and is its stress
+per RPM. Consequences:
+
+- **The split law** is `engine/sim/DifferentialSplit` (built 2026-12-04, unit-tested; in the block since the same day): open shares twice
+  the input in inverse proportion to the loads (equal torque), limited-slip blends that towards locked by the dial's bias,
+  locked turns both at the input. Shares come in steps of 1/32 (no re-propagation for a load that wavers), a side never
+  goes under one step (a side at no speed would leave the network and its load could not be read), never over twice the
+  input, and never past Create's speed limit (which breaks a block).
+- **A share change re-propagates the network**, as a shift does, so it goes through `FlickerBudget` and the Transmission's
+  remove-then-re-add tick.
+- **Both outputs tied back together** (geared into one line) cannot turn at different speeds; Create would break a block on
+  the clash. Such a differential is held locked. A block added later that closes the loop while the sides differ is broken
+  by Create as any mismatched gear loop is.
+- **Offroad wheel brakes steer through it (author, 2026-12-04: "I definitely want that"; built 2026-12-04, see below).** Offroad
+  (in the Aeronautics bundle) brakes a wheel mount with a redstone signal above it, but a braked wheel only pushes less: its
+  shaft turns on and asks the network the same stress (as read from Offroad 1.3.2's `WheelMountBlockEntity` by another
+  session; not checked here, Offroad is not on this build's classpath). So the differential would see two equal sides and
+  send nothing to the unbraked one. The compat: while tracing a side's members, a wheel mount with a signal on its brake
+  counts as extra load on that side, more for a stronger signal, so braking the left wheels (a Linked Controller's A key
+  through a redstone link) also sends the left side's speed to the right, as a real steering differential does. The mount
+  is found by its class name and the signal read from the world as Offroad reads it, so there is no hard dependency and no
+  reflection into its fields. Open for the author: how much load a full signal adds (enough that a braked side creeps is
+  the natural pick). When built: check the brake signal's position in Offroad's source, a GameTest in the Aeronautics row
+  (braked side slows, other speeds up, release evens out), and a COMPAT.md line.
+- **Redstone (author asked, 2026-12-04).** Three faces stay free of shafts, and shafts neither carry nor block redstone. A
+  signal on the block locks it. A comparator reads one value per block (vanilla), the speed difference, as decided above.
+  Each side's own speed is read with a Create Speedometer on that output shaft and a comparator on the gauge. Not chosen:
+  the block giving a different signal out of each free face (one face per side), which works but is not discoverable.
+  **The comparator wired back into the lock must hold** (author, 2026-12-04, when the traction controller below was dropped):
+  any signal strength locks, the comparator scales 0 to 15 over a set range of difference, and on a locked differential it
+  reads the difference the sides would have open (the split law has it from the loads). Read as the real difference, a locked
+  one would read 0, unlock, part and lock again, each flip re-propagating the network. The Ponder scene shows the loop.
+
+**Dropped (author, 2026-12-04): a redstone traction controller.** The idea was a block reading the differential's two sides
+and giving one redstone output per side to hold back a side that slips. Looked into first, at the author's asking:
+
+- **Aeronautics cars have no slip for it to see** (superseded 2026-12-04: an airborne mount is now read from its suspension `extension` (at 0.65 when the server finds no ground; `liftedUp` is client-only) in `OffroadWheel`, and counts as fully braked; ice is still invisible). In Offroad 1.3.2 (`WheelMountBlockEntity`) a wheel's push is its shaft's
+  speed times the ground's friction, less a brake from a redstone signal above the mount. A wheel on ice or in the air pushes
+  less, but its shaft turns at the same speed and its stress never changes, so to the differential two wheel mounts always
+  look alike: the split stays even and the comparator reads 0. Offroad already has a per-wheel brake and its own steering
+  signals. Making cars slip would mean the differential reading each wheel's grip from Offroad's private fields, a compat
+  feature of its own, not part of this.
+- **Where slip does happen** (a side whose load drops), the redstone plan above already corrects it without a new block: a
+  comparator on the differential wired back into it, through a repeater or a subtractor for the threshold, locks it while the
+  sides differ by more than that (an automatic locking differential, two or three blocks). A controller block would be no
+  smaller, and two per-side outputs would need a per-side input the plan does not have.
+
+**Foundation built (2026-12-04, unseen in game).** `content/differential`: one block (`DifferentialBlock`, a
+`DirectionalAxisKineticBlock`: input on its facing, outputs on its axis), its split-shaft block entity reading each side's
+torque from the network every half second (`DifferentialLoads`), the shares settling only on a move of more than one step
+(`DifferentialSplit.settle`), a lock dial (0 to 100%, default 0: open), a redstone lock, the comparator (`DifferentialSplit.signal`:
+any slip reads at least 1, full at a slip of one input speed, read from the dial's split so a locked one still reads it),
+outputs geared together held locked (searched only when it would leave even), drive through a side passing nothing, a
+renderer of the three shaft halves, and `DifferentialGameTests`. Placeholders: Create's gearbox model, no recipe, no
+Ponder, no wear on the clutch pack, no sound. The dial stands in for the open and limited-slip tiers until the author picks
+them; the comparator's full-scale slip of 1 is a pick, not a decision.
+
+**Offroad brake compat built (2026-12-04).** Read from Offroad 1.3.2's `WheelMountBlockEntity` bytecode: a mount's brake is
+`level.getSignal(pos.above(), Direction.UP)` over 15, as the roadmap line above said. In `DifferentialLoads` any network member
+whose class is (or extends) that one, found by name, adds `DifferentialSplit.brakeStress(signal, rpm)` to its side's stress:
+`BRAKE_TORQUE` 8 stress per RPM at a full signal, a mechanical press's worth, scaled by the signal. Those 8 are my pick, not the
+author's (open question above); the added stress only steers the split, it is never charged to the network. Unit-tested
+(`DifferentialSplitTest`) and in `OffroadDifferentialGameTests` (the `runGameTestServerSable` row: braked side slows, the other
+speeds up, release evens out; passes at once without Offroad). Not seen on a real wheeled build.
+
+**Summing built (2026-12-04, unseen in game).** A second block, `SummingDifferentialBlock` (`content/differential`), because
+a split shaft cannot sum: both its input faces would join the engines' networks into one. Only the output face carries a
+shaft; the two side faces take the ends of two crankshafts, which it reads without connecting. Its block entity is a
+`GeneratingKineticBlockEntity` on the output network: speed the mean of the two crank speeds, capacity twice the weaker
+crank's per-RPM capacity (`engine/sim/DifferentialSum`, unit-tested). What its network asks is handed back as a load on each
+crank, half the output's torque per RPM, through `CrankshaftBlockEntity.publishOutsideLoad`, a new stress next to the brake's
+that the engine counts as load it carries (a brake's own load is subtracted). Taken away, both cranks are let go. Decisions
+that are mine, not the author's: output always turns one way; a stopped engine gives half the other's speed and carries no
+load; no stall protection beyond the capacity cap. Placeholders as for the splitting block; `SummingDifferentialGameTests`
+use bare cranks with speeds set by hand, so a run with real engines is still owed.
+
+**Recipes (author approved, 2026-12-04):** the Differential is a brass casing, a large cogwheel, two cogwheels, two brass
+sheets and a shaft; the Summing Differential is a Differential, a precision mechanism, a brass casing and two shafts
+(`DifferentialRecipesTest`). **Open for the author:** whether limited-slip becomes its own upgrade item, and the dial's range and default. **When built:** unit tests of the split in `engine/sim`, GameTests for summing
+two engines, a side losing its load, locking and save and reload, a pitest pass on the new sim code, a Ponder scene, goggle
+lines, a hitbox fit for the model, a trailer entry and a changelog line.
+
+## 2.9 Loose Ends (working title; author, 2026-12-06; proposed)
+
+2.9 is where the plans that were saved for later land, and where the suggestions the author tagged Considering on Discord get a
+design or an answer. **On 2026-12-06 the author asked for a plan**: the Forge port, the dry-engine capacity bug, a temperature
+unit toggle, sound subtitles, the rest of the addon API, a balanced crank throw block and used oil into the flare stack are
+planned below; every other Considering idea gets a written design except two-strokes, which the author is not confident in adding
+yet; the pinion-and-ring-gear starter and two-strokes are lower priority than the rest; two-rod cranks are **won't do**. What is
+still open in each entry is the author's to settle. Anything that moves an existing number waits for 3.0
+([COMPATIBILITY.md](COMPATIBILITY.md)), and the Declined list in [ROADMAP.md](ROADMAP.md) stands except where an entry names it.
+Every figure below that is not read from the code is a first proposal, and none is approved.
+
+**The order, and what is in each tier.** Tier 1 is the plan proper. Tier 2 has a design but waits for the author's yes. Tier 3 is
+lowest priority.
+
+| Tier | Item | Size | Touches `engine/sim`? |
+| --- | --- | --- | --- |
+| 1 | Dry-engine capacity: close the last case (**done 2026-12-07**, tests only) | Small | No (tests; a fix only if a test finds one) |
+| 1 | Temperature unit toggle (Fahrenheit) | Small | No |
+| 1 | Subtitles for every sound | Small | No |
+| 1 | Used oil into the Flare Stack | Small | No |
+| 1 | Balanced crank throw block | Medium | Yes: `CrankType`, so pitest |
+| 1 | The rest of the addon API (API 1.5) | Large | Yes: opens the combustion code |
+| 1 | Forge 1.20.1 port | Largest, a track of its own | Moves the module, no behaviour |
+| 2 | Split crank pins | Small if the planner already does it, otherwise medium | Maybe |
+| 2 | Turbo damage runaway (wear mode, diesels) | Medium | Yes: `TurboWear`, `Wear` |
+| 2 | Benchtop designer | Answer first; build only if the author sees a gap | No |
+| 3 | Pinion and ring gear starter | Medium (models and a hitbox) | No |
+| 3 | Two-strokes | No design, on purpose | |
+| Won't do | Two-rod crank | | |
+
+2.9 ships when its Tier 1 items other than the port are done and pass the gate; **the port does not hold it up** and ships on its
+own record (see the port entry). Tier 2 items join only when the author says yes to each.
+
+### Tier 1
+
+#### The dry engine's last case (closes "Known bug, not placed", below)
+
+The 2.8.0 fix is in `EngineRating.publishCapacity`: while a drive, a starter or another firing engine turns a dry engine, it lends
+only what its own starters put on its own network (`held`); it carries its line only while it coasts with nothing turning it. The
+entry below still carries a "Still open" sentence from the day before that fix, and `DryCarryGameTests` has two tests (a motor
+turns it; the line is still carried once the drive lets go). What nothing tests yet is what the entry itself suspected.
+
+- **Build** (tests first, each a GameTest in `DryCarryGameTests`): (1) a dry engine on a line with one weak source, such as a
+  source of known small capacity, under a load larger than the source can give: the network must be overstressed, as it would be
+  with no engine; (2) a dry engine cranked by a Starter from batteries, with a load on its line: it lends no more than its starter's
+  own stress; (3) two dry engines on one line, turning: neither takes the other for a drive, and neither lends; (4) a firing
+  engine beside a dry one, then the firing one stops: the line is carried, not stopped, once.
+- **If all four pass,** the bug is closed: the roadmap entry says so with the date and the tests, and the stale sentence goes. **If
+  one fails,** the fix is to the `held` rule (`somethingElseDrives` counts a source only when its capacity is above zero), and it is
+  a behaviour change to be shown to the author before it lands ([COMPATIBILITY.md](COMPATIBILITY.md)), with the exception owed in
+  the record. Reproduce first; nothing is changed by reading alone.
+- **Not needed:** a new setting or a dial.
+- **Done (2026-12-07): all four pass, so the bug is closed with no change to the code.** The tests, in `DryCarryGameTests`:
+  (1) `aWeakSourceTurningADryEngineIsStillOverstressed` (a hand crank and four presses: overstressed, nothing lent);
+  (2) `aDryEngineCrankedFromItsBatteriesLendsOnlyItsStartersStress` (a battery-cranked spark engine with two presses lends no
+  more than twice its own starters' stress on its line, here nothing); (3) `twoDryEnginesOnOneLineLendOnlyAsTheyCoast` (neither
+  lends while a motor turns them, both carry once it lets go); (4) `aLineIsCarriedWhenItsFiringEngineStops` (the dry engine lends
+  nothing while the other fires; when that one's fuel runs out the line is not overstressed on any tick of the coast). The two
+  engine tests run in `CrankLineGameTests`' coupling-off batch.
+
+#### Temperature unit toggle
+
+Open since 2.4 ("Running Hot"): temperatures are shown in degrees Celsius everywhere; a player who thinks in Fahrenheit has no way
+to change it.
+
+- **What it is:** a client setting, `units.temperature`, in `CEClientConfig` (a per-player choice like the volumes): Celsius
+  (the default, so nothing changes for anyone who does not touch it) or Fahrenheit. No Kelvin.
+- **Where it shows:** the lines that print a number with `°C` (15 in `CELang`, two in the `InductionScenes` Ponder scene) (the goggle temperature states, charge temperature
+  and ignition point, intake air, the Black Box's warmth and replay figures, the fuel tooltips in the recipe viewers, the Display
+  Link line). They take the number and add the unit themselves, so each changes to take one finished string from a
+  `Temperatures.format(celsius)` helper (a conversion, a rounding and the unit sign in one place). The simulation, the saved data,
+  the blueprint format, the API and the ComputerCraft peripheral stay in Celsius; only what a player reads changes.
+- **Which numbers convert:** every absolute temperature, by F = C x 1.8 + 32. A difference would convert by the 1.8 alone; none of
+  those lines prints one today, and the helper has a second method so the first one is never used for a difference by mistake.
+- **The Display Link is the one real question.** Its text is built on the server for a board every player reads, so one player's
+  client setting cannot reach it. Proposed: the temperature source gets its own unit choice in the Display Link's settings (as
+  Create's sources have), defaulting to Celsius, saved with the link. A board built on 2.8 keeps reading Celsius.
+- **Translations:** each of the three finished languages carries `°C` inside its sentences, so each of those lines changes in the
+  English file and the other three, and goes through the harness (`translate.py --check --strict`). Keys are kept; only the text
+  moves to take the unit inside the argument, so no ID changes.
+- **Tests:** `Temperatures` unit tests (-40 is the same in both, 0 and 100 and body-heat round trips, rounding, a difference, NaN and
+  infinity are refused as the other readouts refuse them); a guard that no language file has a bare `°C` after a `%s` outside the
+  helper, in the same style as `HeatUnitsTest` (which today only checks the Celsius figures by pattern); the Display Link
+  default (a saved 2.8 link still reads Celsius); `ConfigDocsTest`, since the setting is in `docs/CONFIG.md`.
+- **Docs:** `docs/CONFIG.md` (generated), the changelog line, and the Black Box page if its text names degrees.
+
+#### Subtitles for every sound
+
+The mod registers 34 sound events in `CESounds`; none has a subtitle in `sounds.json`, so a player with subtitles on sees nothing
+for any of them (`ClientAudit` checks the subtitle keys of events that have one, and today there are none). Vanilla's subtitle
+list merges identical lines from the same direction into one row that fades, so a repeating sound does not stack rows, but a
+sound that fires a hundred times a second would hold its row lit for ever.
+
+- **Three groups, each event placed in one by name:**
+  - **Warnings and failures, always subtitled:** `seize_warning`, `piston_seize`, `rod_thrown`, `gasket_blow`, `head_warp`,
+    `apex_fail`, `turbo_fail`, `preignition_knock`, `engine_clatter`, `bearing_squeal`, and the three stall sounds
+    (`engine_stall`, `engine_stall_lugged`, `engine_stall_starved`).
+  - **One-off events, subtitled:** `starter_engage`, `starter_release`, `engine_catch`, `engine_catch_hard`, `engine_settle`,
+    `turbo_blowoff`, `nitrous_cutoff`, `soot_catch`, `flare_whoosh`, and the bangs `exhaust_pop` and `exhaust_spit` (merged, so a
+    string of them is one row).
+  - **Continuous or per-firing, no subtitle, with the reason written down:** `cylinder_fire`, `engine_note`, `starter_whir`,
+    `turbo_whistle`, `supercharger_whine`, `nitrous_spray`, `nitrous_flow`, `intake_roar`, `metal_tick`. One row of "Engine running"
+    from the note's start is the likely exception, and whether the synthesised note (it is not a normal sound instance, so it may not
+    take a subtitle at all) can carry one is checked first. `advancement_sting` is an advancement toast and has none.
+- **Wording** says only what is heard and where it comes from ("Engine stalls", "Rod thrown", "Gasket blows"); no number. Lang keys
+  under `subtitles.create_engines.*`, so vanilla's own key shape.
+- **Test:** every event in `CESounds` is either in `sounds.json` with a subtitle whose lang key exists in English and in the three
+  finished languages, or on a short exemption list that names a reason for each; a new event with neither fails. The wording goes
+  through the translation harness.
+- **Not part of this:** sounds heard from the engine's synthesised voices are unchanged; no volume or mix moves.
+
+#### Used oil into the Flare Stack
+
+jujiweyes' idea (Discord, 2026-12-06): pump used oil to a Flare Stack and burn it off. Used oil is already worth something: it is
+an engine fuel (22 energy to the mB, flammability 0.5, in `fuel.json`), the Sump's exchange recycles it into engine oil
+(`engine_oil_recycled` recipes), and `used_oil_coking` mixes it down. So the stack is not for making oil useful; it is a **disposal
+sink** for a player who has more than they want.
+
+- **What it does.** The stack gets a fluid input on its sides and rear (not its top): it accepts used oil only (not engine oil, not
+  any fuel), holds a small buffer, and burns it at a fixed rate while there is oil, lit like it is on a column. It has its first
+  job, and the column's burn is unchanged. A stack on a Condenser still burns the column's gas, and may be fed oil too.
+- **Its cost, so it is not a free drain:** the oil is gone (no engine oil back, no energy), the flame is bigger and the smoke is
+  black and thick; with Pollution of the Realms loaded it adds pollution to the chunk at a modest rate, which is the same thing the
+  engines' exhaust does. Burn rate and pollution figures are the author's.
+- **Block:** `FlareStackBlock` becomes a block entity (a small tank behaviour like the other fluid blocks). `lit` stays the one
+  block state. Placed stacks in existing worlds get their entity when the chunk next loads, so a test places a stack with no entity
+  and reads it. Registry additions go in `compat/manifest.txt`.
+- **Look:** no new model unless the author wants a pipe stub; if one is drawn, the hitbox moves with it (`PartBoxes`,
+  `HitboxFitTest`).
+- **Tests:** a stack fed used oil lights, drains at its rate and goes out when it runs dry; it refuses engine oil and a fuel; a stack
+  on a column still burns the column and also takes oil; the tank saves and reloads; the pipe network sees it as a sink; a Ponder
+  page on the Flare Stack and a goggle line for what it burns. Changelog and the Flare Stack page.
+- **Open for the author:** the burn rate, the buffer size, whether it burns anything but used oil, and the pollution figure.
+
+#### Balanced crank throw block
+
+The second tier from the 2.5 "Crank types" plan that did not ship. The author's rule from 2026-11-28 stands: no throw is worse
+everywhere, and `CrankNicheTest` holds each type to being best somewhere. One new block, the **Balanced Crank Throw**: a throw with
+counterweights.
+
+- **What a counterweight does, and how it stays distinct from a flywheel.** A flywheel takes the speed ripple out of the whole
+  shaft by adding mass to it, at the price of slow revving; it sits at one place on the line. A counterweight cancels the pulse of
+  its own cylinder at the pin, so its effect is local to the throw and scales with the number of throws that have one, and it does
+  not add the mass that makes the line slow to rev. So: the standard throw is today's, the lightweight one revs soonest, the heavy
+  one smooths by mass, and the balanced throw **cuts the ripple of a rough engine without the revving cost of mass**, at the price of
+  more friction than a standard throw (less than the heavy one's) and a middle flex.
+- **Proposed niche, to test:** a rough engine that must also rev: a one-, two- or three-cylinder engine at about 128 to 256 RPM
+  with no flywheel, where the heavy throw is smooth but slow and the lightweight one revs but is rough. The balanced throw has the
+  highest rating there that also reaches speed sooner than the heavy one. It is not the best on a long engine (the heavy throw's
+  flex wins there) or on a smooth short one (the lightweight wins).
+- **How it enters the simulation.** `CrankType` gets a fourth member and a new field for the ripple a throw cancels (zero for the
+  three that exist, so they and `compat/behaviour.txt` and `compat/trajectories.txt` are untouched). Whether the number is a
+  factor on the throw's cylinder's contribution to `predictedRipple`, or comes from a real reciprocating-mass term in
+  `CylinderModel` if there is one, was **not checked**; the first is cheaper and honest as a trade, the second is the more
+  physical. The author chooses after seeing the dyno figures.
+- **Recipe and progression:** a crank throw plus brass or zinc counterweight material (a new part is only built for the author's
+  materials; none is chosen here). It sits above the heavy throw in cost.
+- **Tests:** `CrankNicheTest` gains the niche rows (best where proposed, not best elsewhere), the existing rows still pass, a ripple
+  measurement against the Cast Flywheel table, a blueprint round trip and a save and reload, and **pitest re-run** since
+  `engine/sim` changes. The model, hitbox fit (`PartBoxes`, `HitboxFitTest`), Ponder line, goggle line, trailer part and
+  changelog come with it. **The figures are shown to the author from the dyno before any number is fixed.**
+- **Split crank pins belong beside it** (Tier 2, below).
+
+#### The rest of the addon API (API 1.5)
+
+Wanted by the author on 2026-11-26 and still unbuilt (see "An addon's own engine type: fuel, combustion and animation", above).
+API 1.4 carries the stress rating, the `Breather` intake and exhaust hooks, goggle lines and blueprints; the opposed-piston
+example supplies its own gas, timing, burning and fuel tank. 2.9 gives it the three missing pieces as **API 1.5**, additive, with
+`ApiVersion.MINOR` raised and the new names in `compat/api-surface.txt`. In order:
+
+1. **Animation (smallest, read only).** A client reads an engine's crank angle and direction, in step with the engine, through
+   `EngineView` or a sibling, so an addon's pistons and linkages move with the shaft, including a phase lead between two cranks.
+   First check how the mod's own visuals get their angle (the kinetic rotation and a phase from the server, or a synced
+   number) and expose that same number, so the addon is never out of step with the mod's own parts. Nothing allocates per frame.
+2. **Fuel supply.** A source draws from the engine's shared fuel gallery (the fuel piped into any head) and learns which fuel it is
+   and how much it was really given. Today `fuelUsedLastStep()` only adds to the reported rate. Settle: how an engine made only
+   of addon parts is fuelled, since it has none of the mod's heads. Proposed: a source says where it takes fuel (a block, as
+   `intakeAt` does for air) and gets the gallery behind that block.
+3. **A shared combustion model (largest).** A source supplies only its own geometry (volume against crank angle, and when its
+   valves or ports open) and gets the mod's gas, ignition and burn: fuels, pack fuel data, boost, intercooling, cold starts,
+   pre-ignition. Today `CylinderModel` and `Combustion` are internal, so this opens them. **Step 3a is a refactor that changes no
+   behaviour:** split geometry from combustion inside `CylinderModel`, leaving `compat/behaviour.txt` and `compat/trajectories.txt`
+   untouched (if they move, the refactor changed something, per CLAUDE.md), with pitest re-run. **Step 3b** is the small public
+   surface, kept small enough to freeze. It has to handle two pistons in one chamber and a cycle that repeats every 360 degrees;
+   the mod itself still adds no two-stroke, and this is the only route the thread for them has.
+4. **Survey first, as the roadmap asked:** what else an engine made only of addon sources lacks (status and cylinder counts, sound,
+   knock, wear, readouts). A written table, before any more is added.
+
+- **Proof:** the opposed-piston example moves onto all three using only the public API, with GameTests that it starts, runs, burns
+  from the supply and stalls without it, and its animation checked in game. Whether it replaces the 1.4 version or a third example
+  is added, and whether a jar built against 1.4 is kept as a loading test, is open. `docs/API.md`, `docs/ADDONS.md` and the
+  changelog are updated with the version.
+- **Compatibility:** a 1.4 addon must load and run unchanged; that is the test of "additive".
+
+#### Forge 1.20.1 port
+
+The plan is saved on the branch `port-sim-module`, three commits, and the demand check stands (checked 2026-11-24: Create's
+1.20.1 downloads are several times those of 1.21.1; see PORTS.md in the docs folder of that branch; master does not have it yet). **The branch is stale and cannot be
+merged:** it is 606 commits behind master, its worktree is gone, and master has grown from the 541 GameTests and the files it was
+measured on to 870 main source files and about 1,200 GameTests in 149 classes. So 2.9 restarts the port from master, using the
+branch as a record of what worked.
+
+- **What stays as planned:** the simulation as its own plain-Java Gradle module on Java 17 (`SimMath.clamp` is the JDK's
+  `Math.clamp` bit for bit, `SimMathTest` compares them); a separate `forge1201/` build (legacy Forge, Create 6.0.8) generated from
+  the main source by `port.py` with files ported by hand beside it; the 1.21 data maps read from the same files through
+  `FuelFiles`, `DataMapFile` and `PackData`; Fabric dropped; baselines are never edited to fit a port. The waves 0 to 8 and the
+  excluded flywheel parts are in `docs/ROADMAP.md` on that branch.
+- **Wave 0 is done on master first, in 2.9:** move `engine/sim` into its own module (25 files in `engine/sim` use `Math.clamp`, and the
+  main source has 191 uses of `Math.clamp`, `getFirst` and `getLast` to check against Java 17), keep `ArchitectureRulesTest` and every baseline untouched, and make
+  new 2.9 code Java 17 clean from the start. Doing this early is cheap and keeps the port's tail from growing while the rest of
+  2.9 is written.
+- **Then re-measure** what `port.py` makes of the current tree (the first count was 301 generated files and 1,175 errors on the old
+  one) and put the number here, so the size of the job is known before the waves are committed to.
+- **Not in the port without a decision (1.21 only):** Sable and Aeronautics (whether a 1.20.1 build of either exists was never
+  checked), and anything added since the branch that leans on a NeoForge or Create 6.0.10 feature the 1.20.1 build lacks. Each one
+  dropped is named in the port's changelog.
+- **Open for the author:** (1) whether wave 0 alone lands in the 2.9 jar's source and the rest follows, or the whole port waits;
+  (2) whether Create 6.0.8 is the floor; (3) the first port release's smallest honest scope (proposed: waves 0 to 5 and 7, so
+  every engine builds, runs, saves and its GameTests pass, with the optional-mod rows written "not run" where there is no
+  1.20.1 build); (4) the port's version number and jar name (proposed: built from a 2.9.x tag's source, named with the Minecraft
+  version, with a record of its own in `docs/releases/`); (5) whether a Fabric port is dropped for good (the plan says so).
+- **The port is its own release** under [STABILITY.md](STABILITY.md): its own signed record, its own gate run on the port, the
+  author's Part 3, and a status row that says what it is. The main build's promises stay about the main build.
+
+### Tier 2: a design written, waiting for the author
+
+#### Split crank pins (UnknownUser, "split crankshaft-pins", 2026-12-06)
+
+A V-twin to a V4, and close to a V6, fires unevenly on a plain crank; a split pin offsets the two rods that share a pin by some
+angle so the engine fires evenly. The request is the Ford Essex and Taunus V4s.
+
+- **Check first, no building:** `FiringPlanner` sets each throw's angle in `THROW_STEP` = 15 degree steps, and each lobe's angle in
+  `LOBE_STEP` = 7.5. A test over the common layouts (V-twin at 45, 60, 75 and 90 degrees; V4 at 60 and 90; V6 at 60 and 90; the diagonal
+  vee) prints, for each, the firing intervals the planner can reach against the even ideal of 720 divided by the cylinder count. If every
+  case already reaches the ideal, **the answer is that the mod already gives it**, and the work is a Ponder note and a reply.
+- **If some cases do not reach it,** the cause is the step: a real split pin is an offset of a few degrees that a 15 degree throw
+  step cannot make. The additive fix is a finer step on the throw (5 degrees, in the Timing Tool's range), which keeps every
+  saved angle valid since 15 is a multiple of 5, and does not re-plan existing engines; an engine re-planned by a player may find
+  a finer optimum. No block, and no new dial. A pin that really carries two rods at once (two cylinders on one throw) is a
+  different change to the layout scanner and is not proposed.
+- **Where it sits:** beside the balanced crank, but it does not need it.
+- **Tests:** the survey as a test with fixed expectations, the planner's existing tests, `compat/` untouched, blueprint round trip
+  for a throw at a new angle.
+
+#### Diesel runaway when the turbo is damaged (CoalDusty, 2026-12-07; wear mode only)
+
+The post gives only the title. On a real diesel a failing turbo seal lets oil into the intake, the engine burns it as extra fuel
+and the governor cannot stop it, since it does not control that fuel. This is a failure mode, so it exists in wear mode only; with
+the mode off nothing changes and a test shows it. It overturns one line of `TurboWear`'s contract, "a failure never harms the
+engine", and so needs the author's yes by name.
+
+- **The trigger.** A worn turbo fails today by making no boost. Beyond that, a turbo worn past `Wear.FAILURE_FROM` on a
+  compression-ignition engine (a diesel, or any engine without a spark; a spark engine's burn is limited by its air and ignition, and
+  whether one can run away this way is checked first, so the proposal is diesels only) has a small chance per second, rising with its wear and its boost (the same terms as `TurboWear.failureChance`), of a
+  **seal leak**: a state of the turbo, saved, not a new part.
+- **What it does.** While leaking, the engine draws extra fuel that the injector does not meter: a flow proportional to boost and to
+  how worn the turbo is, burned as used oil's fuel spec (22 energy to the mB). It rises as the engine speeds up, so it can carry
+  the engine past its governor's setting. It consumes the engine's own oil (from the Sump if one is fitted), so the oil film drops
+  and the existing dry-oil wear follows without any new damage. It ends when the oil is gone, the air is cut, or the turbo is replaced.
+- **How a player stops it.** Close the Throttle block on the intake if it can be closed fully (checked first; it would be the air cut a
+  diesel otherwise lacks), or break the intake pipe. The goggles say "Turbo seal leaking: oil is being burned" the moment it starts, and the engine's note
+  and smoke say it too: thick black smoke and a rising whine, with its own particles (a failure reads at range by its particles).
+- **What it breaks.** Nothing new: past its redline the engine's existing wear mode failures (a thrown rod) apply as they do for any
+  over-revving. The runaway does not add a failure of its own beyond the leak.
+- **Open for the author:** the chance and the flow figures; whether the leak can be repaired in place (a seal part) or only by
+  replacing the turbo; and whether the governor and the Throttle block are the whole answer or a fuel cut-off is wanted.
+- **Tests:** with the mode off nothing moves (`compat/` untouched); with it on, a worn turbo on a diesel leaks, a spark engine does
+  not, the throttle closes it, saved and reloaded it persists; `TurboWear` unit tests and pitest.
+
+#### Benchtop designer for smaller motors (Freskshell, "Smaller motors with benchtop design", 2026-12-06)
+
+A workbench with a 3D panel where an engine is built from parts at 1/2, 1/4 or 1/8 size and comes out as an item for a deployer
+line, with power falling with size. The largest request, and the one most likely to be answered without building.
+
+- **What already covers it:** Create: Pocket Sized shrinks blocks, so a small engine built from this mod's blocks already exists
+  (a row in [COMPAT.md](COMPAT.md) is green at 0.32.0), and the mod's own blueprints already let a design be saved, shared as
+  text and built. The author's 2.5 note applies: output, fuel use, wear and pollution do **not** scale with size.
+- **First do the Pocket Sized pass the roadmap already owes** (rerun the row at 0.40.3, which players use, and check how a
+  pocket-sized engine looks and sounds). The honest answer to the thread rests on what that finds.
+- **If the author sees a gap,** the smallest build is a *Blueprint Table*: a block that takes a saved blueprint and prints a
+  packed engine item that unpacks into the world, with no scaling in the simulation (so no power curve) and the size left to Pocket
+  Sized. Anything that scales the engine itself breaks the 2.5 note and the Declined entry on stacked or resized cylinders, and is
+  not proposed.
+- **Recommended:** answer in the thread that Pocket Sized covers the size and blueprints cover the design; build nothing.
+
+### Tier 3: lowest priority
+
+#### Starter with a pinion and ring gear (feyscu, "Starter Motor & Battery System", 2026-12-02)
+
+The starter already runs off a charged battery; the ask is physical: a ring gear on the flywheel, a pinion that slides in when
+redstone fires and retracts after, a starter that looks like one. Model and animation work with **no new numbers**.
+
+- **The flywheel problem, solved by not touching flywheels.** The mod has three flywheels (Cast, Dual-Mass, Create's own) and
+  Create's cannot be re-modelled. So the ring gear is **its own thin block**, a **Ring Gear**, fitted on the shaft beside any flywheel.
+  Because it is a separate block it works with all three, and a flywheel is left as it is.
+- **The starter** keeps working with no ring gear, exactly as today (existing worlds). When a Ring Gear sits next to the starter's
+  pinion side, the starter's model draws a pinion that slides out and meshes on `starter_engage` and withdraws on `starter_release`,
+  both sounds that already exist. Visual only: the crank, torque, battery draw and the engage threshold are unchanged.
+- **Open:** whether the pinion's reach clashes with parts beside the starter; the Ring Gear's recipe; and whether it needs to be a
+  block at all if the author is happy with the pinion drawn alone.
+- **Tests:** the starter with no ring gear is unchanged (the starter and cranking tests pass untouched); the ring gear loads, saves
+  and joins the line without altering any rating; model and hitbox (`PartBoxes`, `HitboxFitTest`) for both blocks; a Ponder page, a
+  trailer part, the changelog line.
+- **Not part of this:** the standalone alternator from the same thread, which stays among the written-down ideas below.
+
+#### Two-strokes (CoalDusty, SilverThorn and Kimmo, "2 stroke engine please?", 2026-12-04)
+
+**No design is written, on purpose: the author is not confident about adding them yet.** What is recorded stays as it was: the
+two-stroke cylinder is on the Declined list ("no benefit", 2026-11-21); runic's answer in the thread (every part needs a niche or
+it is bloat; a two-stroke would be an early-game option that four-strokes power-creep almost at once; it can be an addon today); and
+three options in order of least change: leave it to the addon route, a small early-game two-stroke whose niche is something
+four-strokes are bad at (cheap, tiny, starts cold, runs on a fuel mixed with oil) with no fuel-mixing minigame, or none. The addon
+API above is the route that is being built either way, and it handles a cycle that repeats every 360 degrees on purpose. The thread's
+**pony motor** is, as far as I can see, what a Starter and a battery do already. **Reopening the Declined entry is the author's call**
+and no part of this plan.
+
+### Won't do
+
+- **Smaller engine with two rods on a crank pin** (SilverThorn, "smaller engine idea", 2026-11-20). **Won't do (author,
+  2026-12-06).** It sat against the Declined entry on stacked cylinders and one rod serving one size, and against the rotaries'
+  niche. It is closed, and is not to be proposed again without a new reason.
+- **Chunk pollution affecting engine air** (SilverThorn, 2026-11-21). Already shipped in 2.5 as polluted intake air and the Air
+  Filter; the Discord tag was stale and the author has fixed it. Nothing is open.
+
+### Also saved, and not part of this plan's order
+
+These came from earlier versions' plans, checked against the code and the 2.8.1 tag on 2026-12-06, and are carried here so none is
+lost. Each is the author's to place; none is given a tier.
+
+- **Faults heard by ear** (2.4; not built). Knock lands on the firing that knocked, a worn rod knocks in time with the crank, a blown
+  gasket chuffs in time with its cylinder; wear mode only, sound only. It could go with the subtitles.
+- **Heat leftovers beyond the toggle:** whether the Radiator's waste heat can warm a basin above it; the Display Link now gives
+  degrees where 2.3 gave another number, so a 2.3 board reads differently (the toggle above does not fix that).
+- **Differentials, the unfinished half** (2.8): no sound and no clutch wear; the lock dial stands in for open and limited-slip tiers, so
+  whether limited-slip becomes its own upgrade item, and the dial's range and default, are open; the summing block's tests use bare
+  cranks, so a run with two real engines is owed. The 2.8.0 changelog in [LISTING.md](LISTING.md) still calls them "in progress".
+- **Reach** (2.5): WTHIT and The One Probe rows are not built (Jade and Forge Energy into batteries shipped); the Pocket Sized (tested at
+  0.32.0, players run 0.40.3) and Aeronautics ([COMPAT.md](COMPAT.md) reads red on 1.2.1; the badge reads 1.3.2, players run 1.3.3)
+  rows are stale and need a rerun; the Create: Petrochem world pass is open.
+- **Translations:** Russian, Chinese and Turkish are complete (1,497 lines each, machine translated, no native review); Portuguese
+  (Brazil), Spanish, French, Arabic and Hindi (marked droppable) have no file; credits, taking a reviewed sheet back in and the Azure
+  adapter are unbuilt. The new lines from this plan (subtitles, the temperature unit, the flare stack) are the harness's next load.
+- **Written down, needing a design** (none is in this plan): **cylinder deactivation** (a signal on one cam lobe cuts that cylinder
+  alone; open: whether the saving survives a dyno, and how the goggles tell it from a misfire); **water-methanol injection** (an
+  inline part like nitrous; open: whether it overlaps nitrous and the Intercooler too much to earn a block); **emissions and intake
+  parts** (catalytic converters and particulate filters as Pollution of the Realms blocks, a cold-air intake, exhaust gas
+  recirculation, intake-side counterparts to the Hi-flow exhaust; open for each: its niche, and the 2.8 ruling that manifold layout
+  never moves a rating); a **standalone alternator** (a shaft-driven alternator on a plain Create network, a generator that
+  has to find a niche next to the dynamo).
+- **On hold:** variable valve timing, which needs a dyno sweep that shows it pays.
+
+### What the author settles first
+
+1. The tiers as written, and especially the port's relation to 2.9 (is wave 0 in the 2.9 jar, and does the port wait for nothing).
+2. The Display Link's temperature unit (its own choice on the link, or Celsius there for good).
+3. The used-oil burn rate and whether it adds pollution.
+4. The balanced throw's mechanism (a ripple factor, or a physical reciprocating-mass term) and its niche.
+5. API 1.5's shape for the fuel supply (a source names its fuel block) and whether the opposed-piston example is moved or joined by a
+   third.
+6. Which Tier 2 items go in.
+
+**Tests and docs when built, as always:** every feature ships with its tests, its Ponder line, goggle readout, trailer entry and
+changelog line; anything in `engine/sim` re-runs `pitest` (the balanced throw, the addon API's combustion split, the runaway); a
+model change moves its hitbox in the same commit; the new lines go through the translation harness; and 2.9's trailer is composed
+afresh ([SMOKE.md](SMOKE.md), "The trailer"). Behaviour changes in wear mode only are checked with the mode off to show nothing
+moved. Any change to an existing number needs the author's explicit say-so and goes in the release record's Exceptions.
+
 ## Known bug, not placed: a dry engine lends capacity while driven (found 2026-12-01)
+
+**Closed (2026-12-07).** The four cases the 2.9 plan listed are tested and pass with the 2.8.0 fix as it is; see the 2.9 entry, "The dry engine's last case".
 
 **Partly fixed (2026-12-02, author said "fix both", after a CurseForge report of a starter and crank that ran for ever with
 stress of 25 digits).** The units are mended: the capacity is lent per RPM, as a network reads it, with twice the stress asked
 for as headroom, where it was lent as a stress and so came out as many times too big as the engine was turning RPM. An engine's
 own starters no longer count as a load on that engine, which was a loop that grew without end, and a starter with nothing on its
-input stops once its bank is flat (under 1%). **Also fixed (2026-12-03, author said "Yes, fix it"):** an alternator on a spark engine's crank no longer charges while the engine is not burning, nothing else drives it and a powered starter has no drive on its input (it made about three times the starter's draw, so a dry engine turned for ever; the bank went 113 to 200 and the crank held 48 RPM for 1,400 ticks). A shaft-driven or hand-cranked start still charges. Test: `anAlternatorOnABatteryCrankedDryEngineMakesNoCharge`. Release exception owed. **Still open:** a dry engine still lends capacity (up to twice the stress asked of
-it) while something else turns it; that is the part the "possible fix" below would remove. Found while fixing the starter self-loop (`a1f1008`); the author asked for it
+input stops once its bank is flat (under 1%). **Also fixed (2026-12-03, author said "Yes, fix it"):** an alternator on a spark engine's crank no longer charges while the engine is not burning, nothing else drives it and a powered starter has no drive on its input (it made about three times the starter's draw, so a dry engine turned for ever; the bank went 113 to 200 and the crank held 48 RPM for 1,400 ticks). A shaft-driven or hand-cranked start still charges. Test: `anAlternatorOnABatteryCrankedDryEngineMakesNoCharge`. Release exception owed. **Still open then, since fixed:** a dry engine still lent capacity (up to twice the stress asked of
+it) while something else turned it; the 2.8.0 fix below removed that, and what remains to test is planned in [2.9](#29-loose-ends-working-title-author-2026-12-06-proposed). Found while fixing the starter self-loop (`a1f1008`); the author asked for it
 to be written down for later.
+
+**Fixed (2026-12-03, for 2.8.0; the author asked for the fix to be worked on).** The carry is lent only while the engine
+coasts: while a drive, a starter or another firing engine turns it, it lends only what its own starters put on its own network
+(their drag is its own effort coming back round, counted at the theoretical speed; without that a starter looped onto its crank
+overstressed the loop). When the hold lets go, the carry is published at once, as for a brake. Tests: `DryCarryGameTests` (red before the fix: 32 SU per RPM lent
+against 512 SU; the line still carried once the drive lets go). It changes existing builds that leaned on the borrowed capacity, so
+it is a 2.8.0 exception, to be listed in the release record. Not seen in a real world.
 
 - **What happens.** A turning engine with no torque of its own (dry or stalled) publishes stress capacity equal to whatever
   its network asks for (`EngineRating.publishCapacity`). It does so even while another source is what turns it, so it adds

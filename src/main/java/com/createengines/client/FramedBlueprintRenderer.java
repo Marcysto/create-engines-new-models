@@ -6,6 +6,8 @@ import org.joml.Matrix4f;
 import com.createengines.content.blueprint.FramedBlueprintBlock;
 import com.createengines.content.blueprint.FramedBlueprintBlockEntity;
 import com.createengines.content.plate.MakerPlateBlockEntity;
+import com.createengines.engine.EngineController;
+import com.createengines.engine.sim.PlateClass;
 import com.createengines.engine.blueprint.Blueprint;
 import com.createengines.engine.blueprint.FrameSheet;
 import com.createengines.engine.blueprint.PaperTurn;
@@ -138,8 +140,9 @@ public class FramedBlueprintRenderer extends SafeBlockEntityRenderer<FramedBluep
 			ms.popPose();
 			return;
 		}
-		drawCentred(ms, buffer, MakerPlateBlockEntity.compact(figures.peakPower()) + " SU @ " + figures.powerRpm(), cx,
-			cy + halfH - 18 * s, halfW, s, light, 0x9AFFA8);
+		String badge = PlateClass.badge(PlateClass.rating(figures, EngineController.speedScale()));
+		drawCentred(ms, buffer, (badge.isEmpty() ? "" : badge + " ") + MakerPlateBlockEntity.compact(figures.peakPower()) + " SU @ "
+			+ figures.powerRpm(), cx, cy + halfH - 18 * s, halfW, s, light, 0x9AFFA8);
 		drawCentred(ms, buffer, MakerPlateBlockEntity.compact(figures.peakTorque()) + " per RPM @ " + figures.torqueRpm(), cx,
 			cy + halfH - 9 * s, halfW, s, light, 0x9AE0FF);
 		ms.popPose();

@@ -12,9 +12,13 @@ public final class EngineChorus {
 	/** Engines that each get a streamed note of their own. */
 	public static final int NOTE_VOICES = 3;
 	/** Engines mixed into the shared voice past those: each costs about as much as a note to render. */
-	public static final int ROOM_ENGINES = 3;
-	/** All engines together are at most this many times as loud (in amplitude) as the loudest alone: about 4 dB. */
-	public static final float CEILING = 1.6f;
+	public static final int ROOM_ENGINES = 2;
+	/**
+	 * All engines together are at most this many times as loud (in amplitude) as the loudest alone: about 1.6 dB. It was 1.6 (4 dB)
+	 * until 2.8, when the sound bench's soak, sixteen engines heard from among them, measured 6.4 and 7.7 dB above one engine against
+	 * its limit of 6, the engines' notes having grown fuller; this brings it to about 5 or under.
+	 */
+	public static final float CEILING = 1.2f;
 	/** Blocks over which an engine fades to nothing, as the note's own sound does (its attenuation distance). */
 	public static final double REACH = 32;
 	/** The shared voice grows fuller with the engines counted but not rendered, to at most this many times its level. */

@@ -53,6 +53,9 @@ public class CreateEngines {
 		com.createengines.registry.CECrankBlocks.register();
 		com.createengines.registry.CEControlBlocks.register();
 		com.createengines.registry.CENitrousBlocks.register();
+		com.createengines.registry.CERefineryBlocks.register();
+		com.createengines.registry.CEAirflowBlocks.register();
+		com.createengines.registry.CEDrivelineBlocks.register();
 		CEItems.register();
 		CEFluids.register();
 		CEBlockEntities.register();
@@ -85,6 +88,7 @@ public class CreateEngines {
 		NeoForge.EVENT_BUS.addListener(com.createengines.config.WearModeSync::onLogin);
 		NeoForge.EVENT_BUS.addListener(Operators::onBlockPlaced);
 		NeoForge.EVENT_BUS.addListener(Operators::onBlockUsed);
+		NeoForge.EVENT_BUS.addListener(com.createengines.content.plate.PlateFinish::onRightClickBlock);
 		NeoForge.EVENT_BUS.addListener(Operators::onBlockBroken);
 	}
 

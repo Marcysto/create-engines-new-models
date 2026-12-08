@@ -7,17 +7,23 @@ import com.simibubi.create.infrastructure.config.AllConfigs;
 /**
  * Tells a crankshaft's network how fast its engine turns. Every speed sent is a full propagation through the network, so a
  * steady engine sends only a change worth having, and never within {@link #INTERVAL} ticks of the last. For a few seconds
- * after the throttle is asked to move it sends smaller changes, of a mean with less lag: the engine takes hold as it is asked
- * to. Part of {@link EngineController}.
+ * after the throttle is asked to move it sends smaller changes, of a mean with less lag, and on a small network sends them
+ * {@link #QUICK_INTERVAL} ticks apart: the engine takes hold as it is asked to. Part of {@link EngineController}.
  * <p>
- * The interval must not be shortened, even briefly. A faster speed has Create detach the network and attach it again, which
- * counts every block of it as flickering; the count drains one a tick, and a block that passes 128 is broken. At one speed
- * every three ticks a quick climb broke a crank throw within three seconds.
+ * The interval must not be shortened where the flicker is not handed back ({@link FlickerBudget.Restart}). A faster speed
+ * has Create detach the network and attach it again, which counts every block of it as flickering; the count drains one a
+ * tick, and a block that passes 128 is broken. At one speed
+ * every three ticks a quick climb broke a crank throw within three seconds. Even at ten, a speed only just drains, so one
+ * waits while any block of the network is close to the limit ({@link FlickerBudget}).
  */
 final class ShaftPublisher {
 
 	/** The least ticks between two speeds. */
 	private static final int INTERVAL = 10;
+	/** The least ticks just after a throttle change, where the flicker a speed costs the line is handed back. */
+	private static final int QUICK_INTERVAL = 5;
+	/** Members a network may have for the quick interval: a speed is a full propagation, and a big one costs ms. */
+	private static final int QUICK_MEMBERS = 100;
 	/** The least change worth sending, as a share of the speed last sent. */
 	private static final float DEADBAND = 0.04f;
 	private static final float EAGER_DEADBAND = 0.01f;
@@ -53,6 +59,12 @@ final class ShaftPublisher {
 		return eager() ? sim.slidingRpm() : sim.meanRpm();
 	}
 
+	/** Ticks to wait between two speeds on this network now. */
+	private int interval() {
+		return eager() && FlickerBudget.refunds(primary) && primary.hasNetwork()
+			&& primary.getOrCreateNetwork().getSize() <= QUICK_MEMBERS ? QUICK_INTERVAL : INTERVAL;
+	}
+
 	/**
 	 * @param ticks the engine's age
 	 * @return whether a new speed went to the shaft
@@ -75,7 +87,7 @@ final class ShaftPublisher {
 		boolean eager = eager();
 		boolean startOrStop = target == 0 || current == 0 || Math.signum(target) != Math.signum(current);
 		boolean significant = Math.abs(target - current) >= Math.max(1, Math.abs(current) * (eager ? EAGER_DEADBAND : DEADBAND));
-		if (!startOrStop && !(significant && sinceSent >= INTERVAL))
+		if (!startOrStop && !(significant && sinceSent >= interval()))
 			return false;
 		// The steadier mean still lags a climb or a fall for a while: it must not take the shaft back the other way
 		if (!eager && ahead && !startOrStop
@@ -87,8 +99,17 @@ final class ShaftPublisher {
 		if (primary.hasSource() && driven != 0 && target != 0
 			&& (Math.signum(target) != Math.signum(driven) || Math.abs(target) > Math.abs(driven)))
 			return false;
+		// A line that something else keeps stopping (a shift, a second box, another engine) would climb to Create's flicker
+		// limit with a new speed every interval: the change waits while that drains. Starting and stopping never wait.
+		if (!startOrStop && FlickerBudget.busy(primary))
+			return false;
 		ahead = eager;
+		// A speed while running is Create taking the network off and putting it back; every block is turning again at once,
+		// so what that cost in flicker is handed back. A real start or stop stays counted.
+		FlickerBudget.Restart restart = startOrStop ? null : FlickerBudget.watch(primary);
 		primary.publishSpeed(target);
+		if (restart != null)
+			restart.refund();
 		sinceSent = 0;
 		return true;
 	}

@@ -2,9 +2,8 @@
   "parent": "block/block",
   "textures": {
     "pipe": "create_engines:block/steel",
-    "flange": "create_engines:block/black_oxide",
+    "foot": "create_engines:block/black_oxide",
     "cup": "create_engines:block/cast_iron",
-    "flame": "create_engines:block/heat_kindled",
     "particle": "create_engines:block/steel"
   },
   "elements": [
@@ -16,40 +15,40 @@
       ],
       "to": [
         13,
-        2,
+        3,
         13
       ],
       "faces": {
         "north": {
-          "texture": "#flange"
+          "texture": "#foot"
         },
         "south": {
-          "texture": "#flange"
+          "texture": "#foot"
         },
         "east": {
-          "texture": "#flange"
+          "texture": "#foot"
         },
         "west": {
-          "texture": "#flange"
+          "texture": "#foot"
         },
         "up": {
-          "texture": "#flange"
+          "texture": "#foot"
         },
         "down": {
-          "texture": "#flange"
+          "texture": "#foot"
         }
       }
     },
     {
       "from": [
-        6,
-        2,
-        6
+        5.5,
+        3,
+        5.5
       ],
       "to": [
-        10,
-        13,
-        10
+        10.5,
+        12,
+        10.5
       ],
       "faces": {
         "north": {
@@ -75,176 +74,64 @@
     {
       "from": [
         5,
-        13,
+        6.5,
         5
       ],
       "to": [
         11,
-        15,
+        8,
         11
       ],
       "faces": {
         "north": {
-          "texture": "#cup"
+          "texture": "#foot"
         },
         "south": {
-          "texture": "#cup"
+          "texture": "#foot"
         },
         "east": {
-          "texture": "#cup"
+          "texture": "#foot"
         },
         "west": {
-          "texture": "#cup"
+          "texture": "#foot"
         },
         "up": {
-          "texture": "#cup"
+          "texture": "#foot"
         },
         "down": {
-          "texture": "#cup"
+          "texture": "#foot"
         }
       }
     },
     {
       "from": [
-        5.5,
-        7,
-        5.5
+        4,
+        12,
+        4
       ],
       "to": [
-        10.5,
-        8,
-        10.5
-      ],
-      "faces": {
-        "north": {
-          "texture": "#flange"
-        },
-        "south": {
-          "texture": "#flange"
-        },
-        "east": {
-          "texture": "#flange"
-        },
-        "west": {
-          "texture": "#flange"
-        },
-        "up": {
-          "texture": "#flange"
-        },
-        "down": {
-          "texture": "#flange"
-        }
-      }
-    },
-    {
-      "from": [
-        6.5,
+        12,
         15,
-        6.5
-      ],
-      "to": [
-        9.5,
-        18,
-        9.5
+        12
       ],
       "faces": {
         "north": {
-          "texture": "#flame",
-          "uv": [
-            0,
-            0,
-            16,
-            16
-          ]
+          "texture": "#cup"
         },
         "south": {
-          "texture": "#flame",
-          "uv": [
-            0,
-            0,
-            16,
-            16
-          ]
+          "texture": "#cup"
         },
         "east": {
-          "texture": "#flame",
-          "uv": [
-            0,
-            0,
-            16,
-            16
-          ]
+          "texture": "#cup"
         },
         "west": {
-          "texture": "#flame",
-          "uv": [
-            0,
-            0,
-            16,
-            16
-          ]
+          "texture": "#cup"
         },
         "up": {
-          "texture": "#flame"
+          "texture": "#cup"
         },
         "down": {
-          "texture": "#flame"
-        }
-      }
-    },
-    {
-      "from": [
-        7.2,
-        18,
-        7.2
-      ],
-      "to": [
-        8.8,
-        19.5,
-        8.8
-      ],
-      "faces": {
-        "north": {
-          "texture": "#flame",
-          "uv": [
-            7.2,
-            12.5,
-            8.8,
-            14.0
-          ]
-        },
-        "south": {
-          "texture": "#flame",
-          "uv": [
-            7.2,
-            12.5,
-            8.8,
-            14.0
-          ]
-        },
-        "east": {
-          "texture": "#flame",
-          "uv": [
-            7.2,
-            12.5,
-            8.8,
-            14.0
-          ]
-        },
-        "west": {
-          "texture": "#flame",
-          "uv": [
-            7.2,
-            12.5,
-            8.8,
-            14.0
-          ]
-        },
-        "up": {
-          "texture": "#flame"
-        },
-        "down": {
-          "texture": "#flame"
+          "texture": "#cup"
         }
       }
     }
