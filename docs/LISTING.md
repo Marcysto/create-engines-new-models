@@ -36,6 +36,7 @@ view after converting it, or retype the headings and lists. Modrinth takes the M
 [![CurseForge downloads](https://img.shields.io/curseforge/dt/1780905?logo=curseforge&label=CurseForge)](https://www.curseforge.com/minecraft/mc-mods/create-engine-engineer)
 [![License](https://img.shields.io/github/license/R-unic/create-engines)](https://github.com/R-unic/create-engines/blob/master/LICENSE)
 [![Discord](https://img.shields.io/badge/Discord-join-5865F2?logo=discord&logoColor=white)](https://discord.gg/QYVpy2dqGE)
+[![Ko-fi](https://img.shields.io/badge/Ko--fi-support-FF5E5B?logo=ko-fi&logoColor=white)](https://ko-fi.com/runic_)
 
 ### Build a V8 one part at a time, then hear it fire.
 
@@ -274,6 +275,7 @@ that changes how an existing engine behaves says so in its changelog. More on
 ## 🔗 Links
 
 - [Discord](https://discord.gg/QYVpy2dqGE), for help, showcases and suggestions
+- [Ko-fi](https://ko-fi.com/runic_), to support development
 - [Source and issue tracker](https://github.com/R-unic/create-engines)
 - [Design notes](https://github.com/R-unic/create-engines/blob/master/docs/DESIGN.md), how the simulation works
 ```

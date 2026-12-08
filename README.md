@@ -7,6 +7,7 @@
 [![CurseForge downloads](https://img.shields.io/curseforge/dt/1780905?logo=curseforge&label=CurseForge)](https://www.curseforge.com/minecraft/mc-mods/create-engine-engineer)
 [![License](https://img.shields.io/github/license/R-unic/create-engines)](LICENSE)
 [![Discord](https://img.shields.io/badge/Discord-join-5865F2?logo=discord&logoColor=white)](https://discord.gg/QYVpy2dqGE)
+[![Ko-fi](https://img.shields.io/badge/Ko--fi-support-FF5E5B?logo=ko-fi&logoColor=white)](https://ko-fi.com/runic_)
 
 An addon for [Create](https://github.com/Creators-of-Create/Create) that lets you build working internal combustion
 engines out of individual parts and turn them into Create rotational force. Start with a crude single cylinder, finish
