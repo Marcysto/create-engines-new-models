@@ -7,3 +7,6 @@
 models/block/air_intake/*
 models/block/intake_manifold/*
 textures/block/intake_core.png
+models/block/cylinder_head/*
+textures/block/copper_casing.png
+textures/block/cast_iron.png

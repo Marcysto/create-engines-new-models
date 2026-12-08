@@ -1,77 +1,36 @@
 {
-  "parent": "block/block",
-  "textures": {
-    "side": "create:block/copper_casing",
-    "top": "create_engines:block/copper_panel",
-    "injector": "create_engines:block/brass",
-    "ceramic": "create_engines:block/ceramic",
-    "terminal": "create_engines:block/cast_iron",
-    "particle": "create:block/copper_casing"
-  },
-  "elements": [
-    {
-      "from": [
-        0,
-        0,
-        0
-      ],
-      "to": [
-        16,
-        14,
-        16
-      ],
-      "faces": {
-        "north": {
-          "texture": "#side"
-        },
-        "south": {
-          "texture": "#side"
-        },
-        "east": {
-          "texture": "#side"
-        },
-        "west": {
-          "texture": "#side"
-        },
-        "up": {
-          "texture": "#top"
-        },
-        "down": {
-          "texture": "#side"
-        }
-      }
-    },
-    {
-      "from": [
-        1,
-        14,
-        1
-      ],
-      "to": [
-        15,
-        16,
-        15
-      ],
-      "faces": {
-        "north": {
-          "texture": "#top"
-        },
-        "south": {
-          "texture": "#top"
-        },
-        "east": {
-          "texture": "#top"
-        },
-        "west": {
-          "texture": "#top"
-        },
-        "up": {
-          "texture": "#top"
-        },
-        "down": {
-          "texture": "#top"
-        }
-      }
-    }
-  ]
+	"format_version": "26.3",
+	"credit": "Made with Blockbench",
+	"parent": "block/block",
+	"textures": {
+		"4": "create_engines:block/copper_casing",
+		"5": "create_engines:block/cast_iron",
+		"particle": "create_engines:block/copper_casing"
+	},
+	"elements": [
+		{
+			"from": [0, 0, 0],
+			"to": [16, 14, 16],
+			"faces": {
+				"north": {"uv": [0, 2, 16, 16], "texture": "#4"},
+				"east": {"uv": [0, 2, 16, 16], "texture": "#4"},
+				"south": {"uv": [0, 2, 16, 16], "texture": "#4"},
+				"west": {"uv": [0, 2, 16, 16], "texture": "#4"},
+				"up": {"uv": [0, 0, 16, 16], "texture": "#4"},
+				"down": {"uv": [0, 0, 16, 16], "texture": "#4"}
+			}
+		},
+		{
+			"from": [1, 14, 1],
+			"to": [15, 16, 15],
+			"faces": {
+				"north": {"uv": [1, 10, 15, 12], "texture": "#5"},
+				"east": {"uv": [1, 10, 15, 12], "texture": "#5"},
+				"south": {"uv": [1, 10, 15, 12], "texture": "#5"},
+				"west": {"uv": [1, 10, 15, 12], "texture": "#5"},
+				"up": {"uv": [1, 1, 15, 15], "texture": "#5"},
+				"down": {"uv": [1, 1, 15, 15], "texture": "#5"}
+			}
+		}
+	]
 }
