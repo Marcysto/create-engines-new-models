@@ -288,6 +288,12 @@ that changes how an existing engine behaves says so in its changelog. More on
   where it took 21 and 41; a governor answers as before. A running engine's own speed changes no longer count towards
   Create's overspeed flicker limit (a real start or stop, or a shift, still does), so lines whose blocks used to sit near it
   no longer wait on it. Engines do not climb faster, and their torque, stress capacity and steady speed are unchanged.
+- **Changed, throttle response on evenly firing engines (existing builds are affected):** in those 3 seconds the speed sent to
+  the shaft is averaged over the shortest part of the cycle that still smooths out the crank's pulses (half a cycle on an even
+  twin, a quarter on an even four), not always the whole cycle, so it follows the crank sooner. An even twin built on the test
+  engine answered a fuel rack in 20 ticks where it took 23; on a simulated even four the shown speed trailed the crank by 2
+  ticks where it trailed by 9. Single-cylinder engines, uneven firing orders and engines with a dead cylinder keep the whole
+  cycle and answer as before. Torque, stress capacity and steady speed are unchanged.
 
 ## Changelog for 2.8.1
 

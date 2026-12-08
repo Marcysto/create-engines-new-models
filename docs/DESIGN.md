@@ -1759,6 +1759,20 @@ ticks instead of 10, on a network of up to 100 blocks (each speed is a full prop
 the same way: fuel rack 21 to 13, throttle body 41 to 13; the governor stays at 21, as its own smoothing of the measured
 speed, not the shaft, is what it waits on. A governed engine pumped between two speeds left no flicker on the shafts behind it
 (`FlickerBudgetGameTests.aRevvingEngineLeavesNoFlickerBehind`), and the quick climb that once broke a throw no longer does.
+Also since 2.8.2, the quicker mean is taken over the shortest stretch of the cycle that still cancels the crank's ripple,
+not always the whole cycle. An evenly firing engine's crank surges once per firing, so half a cycle cancels a twin's ripple and
+a quarter a four's; that mean lags two and four times less. `SlidingSpeed` works this out from the crank itself: after each
+cycle that ran steady (within 1% of the one before, with a steady drift taken out), it tries windows of a twelfth, ninth,
+eighth, sixth, quarter, third and half of the cycle, shortest first, and the first whose mean stayed within 0.4% over the
+whole cycle is the best (shares rounded to a tenth of a percent), under the 1% change the shaft is told of. A one-cylinder
+engine, an uneven firing order or a dead cylinder leaves no shorter window that level, so its best is the whole cycle. A
+steady cycle may only shorten the window: in a slow climb a cycle can be steady and its bend pass for level in a longer one.
+Only two quiet cycles in a row (within 0.2%) lengthen it, or put it back to the whole cycle; a cycle that is not steady
+leaves it alone. On an even twin built on the test engine
+(`ThrottleResponseGameTests.aFuelRackOnAnEvenTwinIsAnsweredSooner`) the shaft was 5% faster 20 ticks after a fuel rack change,
+where the whole cycle took 23; on a simulated even four at 141 RPM the shown speed was 3% up 2 ticks after the crank, where it
+had been 9 (`SlidingWindowEngineTest`). The one-cylinder test engines are unchanged (fuel rack and throttle body 13,
+governor 21). Nothing else reads this mean, so steady speed and the behaviour guards do not move.
 
 Capacity updates (`notifyStressCapacityChange` → `KineticNetwork.updateCapacityFor`) are cheap (a sum plus a sync), but
 we still rate-limit them to every ~5 ticks and only on meaningful change. Create's steam engine does something similar:

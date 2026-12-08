@@ -2188,6 +2188,15 @@ its test is still owed.
 100 blocks. Fuel rack 21 to 13 ticks, throttle body 41 to 13, governor unchanged at 21. Within the 2026-11-30 approval: it
 changes when existing builds react, not torque, capacity or steady speed. Not seen in game.
 
+**Step 3 revisited (2026-12-08), built for 2.8.2, asked for by the author:** traced tick by tick, the 13 ticks left on the test
+engine were the engine's next power stroke (4 to 5 ticks) and then the whole-cycle mean catching up, with the crank already 11%
+faster at tick 8. The quicker mean now uses the shortest share of the cycle that still cancels the crank's own ripple, worked out
+from the crank (a half on an even twin, a quarter on an even four); a single, an uneven or a misfiring engine keeps the whole
+cycle. Even twin 23 to 20 ticks; simulated even four, shown speed 9 ticks behind the crank to 2. Details in
+[DESIGN.md](DESIGN.md). Within the 2026-11-30 approval. Not seen in game. Still open from the same trace: cancelling the ripple
+by subtracting last cycle's at the same crank angle (almost no lag on any engine, but spikes when a firing grows), then a gap
+under 5 ticks.
+
 ### Intake air from the biome and dimension (author, 2026-11-29; proposed; an option, off by default in 2.x)
 
 **Moved to 2.5.1 and built (the author, 2026-11-30)** as `altitude.biomeIntakeAir`, off by default. Measured peak torque
