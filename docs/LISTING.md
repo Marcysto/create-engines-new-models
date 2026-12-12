@@ -366,6 +366,8 @@ that changes how an existing engine behaves says so in its changelog. More on
   sealed Create: Deep Seas compartment. Clearer wording: a diesel pilot shot moves from "nothing turning it" to "no spark" on
   Why Won't It Start?, and the camshaft, piston, rotor and radiator pages each lose a confusing sentence. New test
   `PonderIndexTest`: every item opens a Ponder page.
+- Changed (Ponder scene only), **the Exhaust Heat Exchanger's page now shows pre-heating**: the engine stops and a lit Blaze
+  Burner is set beside the exchanger while the page explains warming a cold engine.
 
 ## Changelog for 2.8.2
 

@@ -784,14 +784,33 @@ public final class InductionScenes {
 			.placeNearTarget();
 		scene.idle(160);
 
+		// Pre-heating: the engine stopped and cold, a lit Blaze Burner beside the exchanger
+		scene.world()
+			.hideSection(basin, Direction.UP);
+		scene.world()
+			.setKineticSpeed(crank, 0);
+		scene.world()
+			.setKineticSpeed(cam, 0);
+		scene.world()
+			.modifyBlock(exchanger, state -> state.setValue(BlazeBurnerBlock.HEAT_LEVEL, HeatLevel.NONE), false);
+		scene.idle(15);
+		scene.world()
+			.setBlock(util.grid()
+				.at(1, 3, 4), AllBlocks.BLAZE_BURNER.getDefaultState()
+					.setValue(BlazeBurnerBlock.HEAT_LEVEL, HeatLevel.KINDLED), false);
+		scene.world()
+			.showSection(util.select()
+				.position(1, 3, 4), Direction.EAST);
+		scene.idle(15);
 		scene.overlay()
-			.showText(110)
+			.showText(130)
+			.attachKeyFrame()
 			.colored(PonderPalette.BLUE)
 			.text("Heat works the other way too: a Blaze Burner, or a lit campfire, fire, lava or magma block, set beside an exchanger warms a cold engine's block before it is started, so it catches easily.")
 			.pointAt(util.vector()
 				.topOf(exchanger))
 			.placeNearTarget();
-		scene.idle(120);
+		scene.idle(140);
 		scene.markAsFinished();
 	}
 }
