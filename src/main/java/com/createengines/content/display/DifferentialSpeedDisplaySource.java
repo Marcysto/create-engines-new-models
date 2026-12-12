@@ -21,11 +21,8 @@ public class DifferentialSpeedDisplaySource extends NumericSingleLineDisplaySour
 	@Override
 	protected MutableComponent provideLine(DisplayLinkContext context, DisplayTargetStats stats) {
 		int rpm = 0;
-		if (context.getSourceBlockEntity() instanceof DifferentialBlockEntity diff) {
-			DifferentialBlockEntity.Shares shares = diff.shares();
-			rpm = (int) Math.round(Math.abs(diff.getSpeed())
-				* (side == Direction.AxisDirection.NEGATIVE ? shares.left() : shares.right()));
-		}
+		if (context.getSourceBlockEntity() instanceof DifferentialBlockEntity diff)
+			rpm = Math.round(diff.sideRpm(side));
 		return CELang.translate("display.engine.speed", rpm)
 			.component();
 	}

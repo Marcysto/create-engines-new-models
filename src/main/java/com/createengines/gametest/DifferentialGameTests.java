@@ -169,8 +169,122 @@ public class DifferentialGameTests {
 			intact(helper);
 			helper.assertTrue(speed(helper, RIGHT) == 0 && speed(helper, INPUT) == 0, "Not a summing differential: " + speeds(helper)
 				+ ", input " + speed(helper, INPUT));
+			// What a Display Link reads: the side driven turns, the other reads nothing rather than its old share
+			DifferentialBlockEntity be = diff(helper);
+			float driven = be.sideRpm(Direction.AxisDirection.NEGATIVE);
+			float other = be.sideRpm(Direction.AxisDirection.POSITIVE);
+			helper.assertTrue(driven == speed(helper, LEFT) && driven > 0 && other == 0, "Side speeds: " + driven + ", " + other);
 			helper.succeed();
 		});
+	}
+
+	/** A side spun up to twice the input must not be thrown past Create's limit when the input speeds up. */
+	@GameTest(template = "empty", timeoutTicks = 300)
+	public static void revvingUpWithASideSpunUpBreaksNothing(GameTestHelper helper) {
+		build(helper, true, false);
+		helper.runAtTickTime(2, () -> motorSpeed(helper, 100));
+		helper.runAtTickTime(80, () -> {
+			intact(helper);
+			helper.assertTrue(speed(helper, RIGHT) == 200, "The free side at twice: " + speeds(helper));
+			motorSpeed(helper, 160);
+		});
+		helper.runAtTickTime(82, () -> intact(helper));
+		helper.runAtTickTime(200, () -> {
+			intact(helper);
+			// The most whole step of 160 RPM within Create's 256
+			helper.assertTrue(speed(helper, RIGHT) == 160 * 51 / 32f, "Held within the limit: " + speeds(helper));
+			motorSpeed(helper, 100);
+		});
+		helper.runAtTickTime(290, () -> {
+			intact(helper);
+			helper.assertTrue(speed(helper, RIGHT) == 200, "Twice again once there is room: " + speeds(helper));
+			helper.succeed();
+		});
+	}
+
+	/** An output geared back to the input ties the sides as surely as one geared to the other output. */
+	@GameTest(template = "empty", timeoutTicks = 300)
+	public static void anOutputGearedBackToTheInputIsHeldLocked(GameTestHelper helper) {
+		BlockPos gearbox = new BlockPos(3, 1, 1);
+		BlockPos[] loop = {new BlockPos(1, 1, 3), new BlockPos(1, 1, 2), new BlockPos(1, 1, 1)};
+		helper.setBlock(gearbox.north(), AllBlocks.CREATIVE_MOTOR.getDefaultState()
+			.setValue(CreativeMotorBlock.FACING, Direction.SOUTH));
+		helper.setBlock(gearbox, AllBlocks.GEARBOX.getDefaultState()
+			.setValue(BlockStateProperties.AXIS, Axis.Y));
+		helper.setBlock(INPUT, shaft(Axis.Z));
+		helper.setBlock(DIFF, differential());
+		helper.setBlock(LEFT, shaft(Axis.X));
+		for (BlockPos at : loop)
+			helper.setBlock(at, cog());
+		helper.setBlock(gearbox.west(), shaft(Axis.X));
+		helper.setBlock(RIGHT, shaft(Axis.X));
+		helper.setBlock(RIGHT_PRESS, press());
+		((CreativeMotorBlockEntity) helper.getBlockEntity(gearbox.north())).generatedSpeed.setValue(SPEED);
+		helper.runAtTickTime(150, () -> {
+			intact(helper);
+			for (BlockPos at : loop)
+				helper.assertTrue(helper.getBlockState(at)
+					.getBlock() != Blocks.AIR, "The loop was broken at " + at);
+			helper.assertTrue(speed(helper, LEFT) == SPEED && speed(helper, RIGHT) == SPEED, "Held locked: " + speeds(helper));
+			helper.assertTrue(diff(helper).isLocked(), "Reads as locked");
+			helper.succeed();
+		});
+	}
+
+	/** Once the loop that tied it is gone it says so, even while the loads are level and it has no reason to move. */
+	@GameTest(template = "empty", timeoutTicks = 300)
+	public static void takingTheLoopAwayUnties(GameTestHelper helper) {
+		build(helper, true, true);
+		gearOutputsTogether(helper);
+		helper.runAtTickTime(40, () -> helper.setBlock(RIGHT_PRESS, Blocks.AIR.defaultBlockState()));
+		helper.runAtTickTime(80, () -> {
+			helper.assertTrue(diff(helper).isLocked(), "Tied while the loop is there");
+			helper.setBlock(RIGHT_PRESS, press());
+		});
+		helper.runAtTickTime(120, () -> helper.setBlock(DIFF.above(), Blocks.AIR.defaultBlockState()));
+		helper.runAtTickTime(200, () -> {
+			intact(helper);
+			helper.assertTrue(!diff(helper).isLocked(), "Untied");
+			helper.succeed();
+		});
+	}
+
+	/** Shares left uneven when the drive stopped must not be what a loop built meanwhile is started with. */
+	@GameTest(template = "empty", timeoutTicks = 300)
+	public static void aLoopBuiltWhileStoppedIsNotBrokenByTheOldShares(GameTestHelper helper) {
+		build(helper, true, true);
+		helper.runAtTickTime(20, () -> helper.setBlock(RIGHT_PRESS, Blocks.AIR.defaultBlockState()));
+		helper.runAtTickTime(80, () -> {
+			helper.assertTrue(speed(helper, RIGHT) > SPEED, "Uneven before the stop: " + speeds(helper));
+			helper.setBlock(MOTOR, Blocks.AIR.defaultBlockState());
+		});
+		helper.runAtTickTime(100, () -> gearOutputsTogether(helper));
+		helper.runAtTickTime(120, () -> {
+			helper.setBlock(MOTOR, AllBlocks.CREATIVE_MOTOR.getDefaultState()
+				.setValue(CreativeMotorBlock.FACING, Direction.SOUTH));
+			motorSpeed(helper, SPEED);
+		});
+		helper.runAtTickTime(220, () -> {
+			intact(helper);
+			for (BlockPos at : new BlockPos[] {LEFT.above(), DIFF.above(), RIGHT.above()})
+				helper.assertTrue(helper.getBlockState(at)
+					.getBlock() != Blocks.AIR, "The loop was broken at " + at);
+			helper.assertTrue(speed(helper, LEFT) == SPEED && speed(helper, RIGHT) == SPEED, "Held locked: " + speeds(helper));
+			helper.succeed();
+		});
+	}
+
+	/** Cogs on both output shafts, meshing with cogs above, joined by a shaft over the top. */
+	private static void gearOutputsTogether(GameTestHelper helper) {
+		helper.setBlock(LEFT, cog());
+		helper.setBlock(RIGHT, cog());
+		helper.setBlock(LEFT.above(), cog());
+		helper.setBlock(DIFF.above(), shaft(Axis.X));
+		helper.setBlock(RIGHT.above(), cog());
+	}
+
+	private static void motorSpeed(GameTestHelper helper, int rpm) {
+		((CreativeMotorBlockEntity) helper.getBlockEntity(MOTOR)).generatedSpeed.setValue(rpm);
 	}
 
 	private static void build(GameTestHelper helper, boolean leftLoad, boolean rightLoad) {

@@ -80,8 +80,10 @@ public class CrankshaftBlockEntity extends GeneratingKineticBlockEntity implemen
 	private float publishedCapacity;
 	/** See {@link #publishBrake}; not saved, the engine says it again. */
 	private float brakeImpact;
-	/** A summing differential's load on this crank, stress per RPM: a draw on the engine, unlike a brake's own load. */
-	private float outsideLoad;
+	/** Summing differentials' loads on this crank, stress per RPM: a draw on the engine, unlike a brake's own load. */
+	private final OutsideLoads<BlockPos> outsideLoads = new OutsideLoads<>();
+	/** Ticks between asking those differentials whether they still load this crank. */
+	private static final int OUTSIDE_LOAD_CHECK = 10;
 	/** Set by {@link #holdForTests}: speed and capacity are fixed. */
 	private boolean held;
 	private @Nullable BlockPos primaryPos;
@@ -161,7 +163,19 @@ public class CrankshaftBlockEntity extends GeneratingKineticBlockEntity implemen
 			if (controller != null)
 				controller.tick();
 			ghost.tick(this);
+			checkOutsideLoads();
 		}
+	}
+
+	private void checkOutsideLoads() {
+		if (!outsideLoads.isEmpty() && level.getGameTime() % OUTSIDE_LOAD_CHECK == 0 && outsideLoads.retain(this::stillLoadedBy))
+			restress();
+	}
+
+	/** A source over an unloaded chunk cannot be asked, and keeps its load. */
+	private boolean stillLoadedBy(BlockPos source) {
+		return !level.isLoaded(source)
+			|| LoadedBlocks.blockEntity(level, source) instanceof OutsideLoadSource by && by.loads(this);
 	}
 
 	/**
@@ -356,19 +370,21 @@ public class CrankshaftBlockEntity extends GeneratingKineticBlockEntity implemen
 	}
 
 	/**
-	 * Puts a summing differential's share of its output on this crank's network, stress per RPM. The engine counts it as
-	 * load it carries (a brake's own load is not).
+	 * Puts the share of a summing differential's output that the one at {@code source} asks of this crank on its network,
+	 * stress per RPM. The engine counts it as load it carries (a brake's own load is not).
 	 */
-	public void publishOutsideLoad(float impact) {
-		if (impact == outsideLoad)
-			return;
-		outsideLoad = impact;
+	public void publishOutsideLoad(BlockPos source, float impact) {
+		if (outsideLoads.put(source, impact))
+			restress();
+	}
+
+	private void restress() {
 		if (hasNetwork())
 			getOrCreateNetwork().updateStressFor(this, calculateStressApplied());
 	}
 
 	public float outsideLoad() {
-		return outsideLoad;
+		return outsideLoads.total();
 	}
 
 	/** The load a brake is putting on this crank's network, stress per RPM. */
@@ -399,7 +415,7 @@ public class CrankshaftBlockEntity extends GeneratingKineticBlockEntity implemen
 
 	@Override
 	public float calculateStressApplied() {
-		lastStressApplied = brakeImpact + outsideLoad;
+		lastStressApplied = brakeImpact + outsideLoads.total();
 		return lastStressApplied;
 	}
 

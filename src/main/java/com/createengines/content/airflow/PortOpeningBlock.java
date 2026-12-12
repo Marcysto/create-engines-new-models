@@ -105,7 +105,8 @@ public class PortOpeningBlock extends DirectionalBlock implements AirflowPort, I
 	@Override
 	protected void onPlace(BlockState state, Level level, BlockPos pos, BlockState oldState, boolean movedByPiston) {
 		super.onPlace(state, level, pos, oldState, movedByPiston);
-		if (!oldState.is(this))
+		// Also when a wrench turns it: pipes beside its newly open faces join, as they do for a newly placed one
+		if (!oldState.is(this) || oldState.getValue(FACING) != state.getValue(FACING))
 			Pipes.attachNeighbours(level, pos, state);
 		EngineTopology.markDirty(level, pos);
 	}

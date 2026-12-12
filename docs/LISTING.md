@@ -291,6 +291,9 @@ that changes how an existing engine behaves says so in its changelog. More on
   after the fuels, beside the blueprints and service kits; search and recipe viewers list the items as before.
 - Fixed, **the shafts on a differential's outputs line up with the shafts joined to them:** an output turning at a share of the
   input's speed was drawn at an angle of its own, so the joint looked broken. The gears inside follow.
+- Fixed, **a wrench that turns a part now joins the pipes beside its newly open faces,** as placing it that way would:
+  the Air Intake, Exhaust Outlet, Cylinder Head, Supercharger and Rotor Housing left a pipe already standing there
+  shut until it was broken and placed again.
 - Fixed, **blueprints keep the light or heavy connecting rod and the gasket fitted in an engine.** A blueprint recorded only the
   block state and the value-box dials, so a build from one put a standard rod in every cylinder and no gasket in any head, which
   changes drag, mass and seal with the wear mode on or off. A recording now notes each rod that is not standard and each gasket
@@ -595,7 +598,8 @@ that changes how an existing engine behaves says so in its changelog. More on
   torque, so a side that loses its load spins up to twice the input and the loaded one creeps; a dial from 0 to 100% blends
   that towards locked, and any redstone signal locks it. A comparator reads how far the sides would differ unlocked (0 for
   none, 15 for a gap of a whole input speed), so one wired back into the lock, through a repeater or subtractor to set the
-  threshold, makes an automatic locking differential that holds steady. The Ponder page now walks through all of this. Outputs geared back round to each other keep it locked. Driven through a side, it
+  threshold, makes an automatic locking differential that holds steady. The Ponder page now walks through all of this. Outputs geared back round to each other, or to the input, keep it locked, and a side is never turned
+  faster than Create's RPM limit, even as the input speeds up. Driven through a side, it
   passes nothing. With Create Aeronautics' Offroad wheels on its outputs, a wheel mount whose brake has a redstone signal
   above it counts as extra load on its side (a full signal adds about what a mechanical press asks), so braking the left
   wheels slows the left side and sends the speed to the right, as a steering differential does. Crafted from a brass casing,
@@ -622,7 +626,9 @@ that changes how an existing engine behaves says so in its changelog. More on
 - New, in progress, **the Summing Differential**: two engines onto one load without making them one engine. Put the end of
   a crankshaft, or of any other shaft, against each of its two side faces (a plain shaft gives its speed and what its network can spare, but takes no load back; a shaft end shows in the socket); its single shaft is the output. The output turns at the mean of the two
   engines' speeds and each engine carries half the output's torque, so each keeps its own simulation, throttle and governor
-  (a diesel and a spark engine, or a big one and a small helper, can share a load). It offers twice what the weaker engine
+  (a diesel and a spark engine, or a big one and a small helper, can share a load). An engine with a Summing
+  Differential at each end of its crankshaft carries both loads, and coupled crankshafts that make one engine of both
+  sides offer what it has once. It offers twice what the weaker engine
   can carry, so a weak engine caps it; one engine stopped gives half the other's speed, and offers nothing, so a loaded output then stalls. Its side faces carry no shaft, so
   the engines stay in networks of their own. It has no redstone of its own; the page says so. Crafted from a Differential, a precision mechanism, a brass casing and two shafts.
   Upgrades (all default to the behaviour above): a **torque dial**, 30 to 70% to engine A (the negative side), so a big

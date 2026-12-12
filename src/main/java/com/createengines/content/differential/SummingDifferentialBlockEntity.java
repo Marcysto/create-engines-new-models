@@ -6,6 +6,7 @@ import com.createengines.advancement.Operators;
 import com.createengines.content.GoggleLines;
 import com.createengines.content.crankshaft.CrankshaftBlock;
 import com.createengines.content.crankshaft.CrankshaftBlockEntity;
+import com.createengines.content.crankshaft.OutsideLoadSource;
 import com.createengines.engine.FlickerBudget;
 import com.createengines.engine.LoadedBlocks;
 import com.createengines.engine.sim.DifferentialSum;
@@ -37,7 +38,7 @@ import net.minecraft.world.level.block.state.BlockState;
  * It does not join the engines' networks: only its output face has a shaft. An engine with nothing else on its crank has
  * only this to carry.
  */
-public class SummingDifferentialBlockEntity extends GeneratingKineticBlockEntity {
+public class SummingDifferentialBlockEntity extends GeneratingKineticBlockEntity implements OutsideLoadSource {
 
 	private static final BehaviourType<ScrollValueBehaviour> BIAS_TYPE = new BehaviourType<>("summing_bias");
 	private static final BehaviourType<ScrollValueBehaviour> CLUTCH_TYPE = new BehaviourType<>("summing_clutch");
@@ -222,6 +223,12 @@ public class SummingDifferentialBlockEntity extends GeneratingKineticBlockEntity
 		float capA = a != null ? a.publishedCapacity() : plainCapacity(plainA);
 		float capB = b != null ? b.publishedCapacity() : plainCapacity(plainB);
 		double share = shareOfA();
+		// Coupled lines make one engine of both sides: it has its capacity once, part of it to each side
+		boolean oneEngine = a != null && a == b;
+		if (oneEngine) {
+			capA = (float) (capA * share);
+			capB = (float) (capB * (1 - share));
+		}
 		DifferentialSum.Dropped wantedDrop = clutchOn() && hasA && hasB ? DifferentialSum.overrun(speedA, speedB, dropped)
 			: DifferentialSum.Dropped.NONE;
 		// A change of who is carrying goes through the flicker budget like a change of speed does
@@ -242,19 +249,34 @@ public class SummingDifferentialBlockEntity extends GeneratingKineticBlockEntity
 		double impact = DifferentialSum.outputImpact(stress, Math.abs(getTheoreticalSpeed()));
 		boolean droppedA = dropped == DifferentialSum.Dropped.A;
 		boolean droppedB = dropped == DifferentialSum.Dropped.B;
-		shownA = give(a, impact, share, droppedA, droppedB);
-		shownB = give(b, impact, 1 - share, droppedB, droppedA);
+		shownA = ask(a, impact, capA, share, droppedA, droppedB);
+		shownB = ask(b, impact, capB, 1 - share, droppedB, droppedA);
+		if (oneEngine)
+			a.publishOutsideLoad(worldPosition, shownA + shownB);
+		else {
+			if (a != null)
+				a.publishOutsideLoad(worldPosition, shownA);
+			if (b != null)
+				b.publishOutsideLoad(worldPosition, shownB);
+		}
 		shareShownA = shown(shownA, impact, share, droppedA, droppedB);
 		shareShownB = shown(shownB, impact, 1 - share, droppedB, droppedA);
 		sendData();
 	}
 
-	private static float give(CrankshaftBlockEntity crank, double outputImpact, double share, boolean dropped, boolean otherDropped) {
-		float load = crank == null ? 0
-			: (float) DifferentialSum.engineLoad(outputImpact, crank.publishedCapacity(), share, dropped, otherDropped);
-		if (crank != null)
-			crank.publishOutsideLoad(load);
-		return load;
+	/** What one side's engine is asked to carry; nothing for a side with no engine. */
+	private static float ask(CrankshaftBlockEntity crank, double outputImpact, float engineCapacity, double share,
+		boolean dropped, boolean otherDropped) {
+		return crank == null ? 0
+			: (float) DifferentialSum.engineLoad(outputImpact, engineCapacity, share, dropped, otherDropped);
+	}
+
+	@Override
+	public boolean loads(CrankshaftBlockEntity crank) {
+		for (Direction.AxisDirection sign : Direction.AxisDirection.values())
+			if (primaryOf(crankAt(Direction.get(sign, inputs()))) == crank)
+				return true;
+		return false;
 	}
 
 	/** The share of the output an engine carries: what it was handed when the output is loaded, else what it would be. */
@@ -280,7 +302,7 @@ public class SummingDifferentialBlockEntity extends GeneratingKineticBlockEntity
 		for (Direction.AxisDirection sign : Direction.AxisDirection.values()) {
 			CrankshaftBlockEntity crank = primaryOf(crankAt(Direction.get(sign, axis)));
 			if (crank != null)
-				crank.publishOutsideLoad(0);
+				crank.publishOutsideLoad(worldPosition, 0);
 		}
 	}
 

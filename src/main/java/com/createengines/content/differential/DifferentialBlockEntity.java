@@ -139,8 +139,26 @@ public class DifferentialBlockEntity extends SplitShaftBlockEntity {
 		return input().getAxisDirection() == Direction.AxisDirection.POSITIVE ? -1 : 1;
 	}
 
+	/**
+	 * The split turned at: the one the loads chose, held to what Create allows at the input's speed now. Held here and not
+	 * only at a look, as a change of input speed goes straight through to the outputs before the next one.
+	 */
+	private Split turning() {
+		return DifferentialSplit.capped(split, ceiling());
+	}
+
+	private double ceiling() {
+		return DifferentialSplit.ceiling(getTheoreticalSpeed(), AllConfigs.server().kinetics.maxRotationSpeed.get());
+	}
+
 	public Shares shares() {
-		return new Shares(split.left(), split.right());
+		Split now = turning();
+		return new Shares(now.left(), now.right());
+	}
+
+	/** The speed one side turns at, RPM and unsigned: 0 for a side nothing passes to. */
+	public float sideRpm(Direction.AxisDirection side) {
+		return Math.abs(getSpeed() * getRotationSpeedModifier(Direction.get(side, outputs())));
 	}
 
 	/** 0 open, 1 locked, from the dial. */
@@ -189,15 +207,27 @@ public class DifferentialBlockEntity extends SplitShaftBlockEntity {
 			return;
 		if (!hasSource() || getSourceFacing() != input()) {
 			publishSignal(0);
+			// Nothing passes, so there are no shares to keep: start level next time, or outputs geared together meanwhile
+			// would be started uneven and Create would break one
+			if (!split.equals(Split.EVEN)) {
+				split = Split.EVEN;
+				setChanged();
+				sendData();
+			}
 			return;
+		}
+		// The loop that held it level may be gone, and level loads would never ask it to move and find out
+		if (tied && !DifferentialLoads.tied(this)) {
+			tied = false;
+			sendData();
 		}
 		DifferentialLoads.Loads loads = DifferentialLoads.read(this);
 		free = freeSplit(loads.left(), loads.right());
 		publishSignal(DifferentialSplit.signal(free.slip()));
-		Split wanted = signalLocked ? Split.EVEN : DifferentialSplit.capped(free,
-			DifferentialSplit.ceiling(getTheoreticalSpeed(), AllConfigs.server().kinetics.maxRotationSpeed.get()));
-		Split next = DifferentialSplit.settle(split, wanted);
-		if (next.equals(split))
+		Split wanted = signalLocked ? Split.EVEN : DifferentialSplit.capped(free, ceiling());
+		Split now = turning();
+		Split next = DifferentialSplit.settle(now, wanted);
+		if (next.equals(now))
 			return;
 		// Leaving even is only safe while nothing gears the outputs back together
 		if (split.equals(Split.EVEN)) {
@@ -237,8 +267,8 @@ public class DifferentialBlockEntity extends SplitShaftBlockEntity {
 		if (face == in)
 			return 1;
 		if (face == outputA())
-			return turn(face) * (float) split.left();
-		return face == outputB() ? turn(face) * (float) split.right() : 0;
+			return turn(face) * (float) turning().left();
+		return face == outputB() ? turn(face) * (float) turning().right() : 0;
 	}
 
 	@Override
@@ -273,7 +303,8 @@ public class DifferentialBlockEntity extends SplitShaftBlockEntity {
 	public boolean addToGoggleTooltip(List<Component> tooltip, boolean isPlayerSneaking) {
 		CELang.translate(titleKey())
 			.forGoggles(tooltip);
-		GoggleLines.add(CELang.translate("goggles.differential.shares", percent(split.left()), percent(split.right()))
+		Shares turning = shares();
+		GoggleLines.add(CELang.translate("goggles.differential.shares", percent(turning.left()), percent(turning.right()))
 			.style(ChatFormatting.AQUA), tooltip, 1);
 		if (signalLocked)
 			GoggleLines.add(CELang.translate("goggles.differential.locked")

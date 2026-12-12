@@ -69,7 +69,8 @@ public class SuperchargerBlock extends RotatedPillarKineticBlock implements Inli
 	@Override
 	public void onPlace(BlockState state, Level level, BlockPos pos, BlockState oldState, boolean isMoving) {
 		super.onPlace(state, level, pos, oldState, isMoving);
-		if (!oldState.is(this))
+		// Also when a wrench turns it: pipes beside its newly open faces join, as they do for a newly placed one
+		if (!oldState.is(this) || oldState.getValue(AXIS) != state.getValue(AXIS))
 			Pipes.attachNeighbours(level, pos, state);
 		EngineTopology.markDirty(level, pos);
 	}

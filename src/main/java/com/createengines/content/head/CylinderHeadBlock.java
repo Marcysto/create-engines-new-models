@@ -173,7 +173,8 @@ public class CylinderHeadBlock extends DirectionalBlock
 		super.onPlace(state, level, pos, oldState, movedByPiston);
 		if (EngineGlow.onlyGlowChanged(state, oldState))
 			return;
-		if (!oldState.is(this))
+		// Also when a wrench turns it: pipes beside its newly open faces join, as they do for a newly placed one
+		if (!oldState.is(this) || oldState.getValue(FACING) != state.getValue(FACING))
 			Pipes.attachNeighbours(level, pos, state);
 		EngineTopology.markDirty(level, pos);
 	}

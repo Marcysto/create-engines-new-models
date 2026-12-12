@@ -124,15 +124,22 @@ final class DifferentialLoads {
 
 	/**
 	 * Whether the block on one output face is connected, by any way round that does not pass through the differential, to
-	 * the block on another of its shaft faces. Then the outputs cannot turn at different speeds.
+	 * the block on another of its shaft faces. Then the outputs cannot turn at shares of their own: each is fixed to the
+	 * other, or to the input.
 	 */
 	static boolean tied(DifferentialBlockEntity differential) {
+		BlockPos origin = differential.getBlockPos();
+		BlockPos input = origin.relative(differential.input());
+		return reaches(differential, differential.outputB(), Set.of(origin.relative(differential.outputA()), input))
+			|| reaches(differential, differential.outputA(), Set.of(input));
+	}
+
+	/** Whether the drive from one face of the differential gets round to any of {@code others}. */
+	private static boolean reaches(DifferentialBlockEntity differential, Direction start, Set<BlockPos> others) {
 		Level level = differential.getLevel();
 		if (level == null)
 			return false;
 		BlockPos origin = differential.getBlockPos();
-		Direction start = differential.outputB();
-		Set<BlockPos> others = Set.of(origin.relative(differential.outputA()), origin.relative(differential.input()));
 		if (!(LoadedBlocks.blockEntity(level, origin.relative(start)) instanceof KineticBlockEntity first)
 			|| !RotationPropagator.isConnected(differential, first))
 			return false;
