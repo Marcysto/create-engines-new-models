@@ -3,7 +3,6 @@ package com.createengines.gametest;
 import com.createengines.CreateEngines;
 import com.createengines.content.differential.CentreDifferentialBlockEntity;
 import com.createengines.content.differential.DifferentialBlockEntity;
-import com.createengines.content.differential.SteeringDifferentialBlockEntity;
 import com.createengines.registry.CEDrivelineBlocks;
 import com.simibubi.create.AllBlocks;
 import com.simibubi.create.content.kinetics.base.DirectionalAxisKineticBlock;
@@ -25,8 +24,8 @@ import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
 /**
- * The Centre and Steering Differentials on {@link TorsenDifferentialGameTests}' rig: a motor from the north, outputs west
- * and east. The laws are unit-tested ({@code DrivelineSplitTest}).
+ * The Centre Differential on {@link TorsenDifferentialGameTests}' rig: a motor from the north, outputs west
+ * and east. The law is unit-tested ({@code DrivelineSplitTest}).
  */
 @GameTestHolder(CreateEngines.MOD_ID)
 @PrefixGameTestTemplate(false)
@@ -83,58 +82,6 @@ public class VehicleDifferentialGameTests {
 		});
 	}
 
-	/** The two free faces beside the input are up and down here; up speeds up the east side. */
-	@GameTest(template = "empty", timeoutTicks = 300)
-	public static void redstoneSteersIt(GameTestHelper helper) {
-		build(helper, CEDrivelineBlocks.STEERING_DIFFERENTIAL);
-		helper.setBlock(LEFT.west(), press());
-		helper.runAtTickTime(40, () -> {
-			intact(helper);
-			helper.assertTrue(speed(helper, LEFT) == SPEED && speed(helper, RIGHT) == SPEED,
-				"Straight whatever the loads: " + speeds(helper));
-			helper.setBlock(DIFF.above(), Blocks.REDSTONE_BLOCK.defaultBlockState());
-		});
-		helper.runAtTickTime(100, () -> {
-			intact(helper);
-			helper.assertTrue(speed(helper, LEFT) == SPEED / 2 && speed(helper, RIGHT) == SPEED * 3 / 2,
-				"East sped up: " + speeds(helper));
-			helper.assertTrue(steering(helper).comparatorSignal() == 15, "Slip 1 reads 15");
-			helper.setBlock(DIFF.above(), Blocks.AIR.defaultBlockState());
-			helper.setBlock(DIFF.below(), Blocks.REDSTONE_BLOCK.defaultBlockState());
-		});
-		helper.runAtTickTime(160, () -> {
-			intact(helper);
-			helper.assertTrue(speed(helper, LEFT) == SPEED * 3 / 2 && speed(helper, RIGHT) == SPEED / 2,
-				"West sped up: " + speeds(helper));
-			// The face opposite the input holds it straight over the steering
-			helper.setBlock(DIFF.south(), Blocks.REDSTONE_BLOCK.defaultBlockState());
-		});
-		helper.runAtTickTime(220, () -> {
-			intact(helper);
-			helper.assertTrue(speed(helper, LEFT) == SPEED && speed(helper, RIGHT) == SPEED, "Held: " + speeds(helper));
-			helper.succeed();
-		});
-	}
-
-	@GameTest(template = "empty", timeoutTicks = 200)
-	public static void aSteeredOneKeepsItsSteeringThroughASave(GameTestHelper helper) {
-		build(helper, CEDrivelineBlocks.STEERING_DIFFERENTIAL);
-		helper.setBlock(DIFF.above(), Blocks.REDSTONE_BLOCK.defaultBlockState());
-		helper.runAtTickTime(60, () -> {
-			SteeringDifferentialBlockEntity be = steering(helper);
-			CompoundTag saved = be.saveWithoutMetadata(helper.getLevel()
-				.registryAccess());
-			BlockPos spare = new BlockPos(6, 1, 1);
-			helper.setBlock(spare, diff(CEDrivelineBlocks.STEERING_DIFFERENTIAL));
-			SteeringDifferentialBlockEntity other = helper.getBlockEntity(spare);
-			other.loadWithComponents(saved, helper.getLevel()
-				.registryAccess());
-			helper.assertTrue(other.steering() == 15 && other.shares().right() == 1.5,
-				"Steering " + other.steering() + ", right " + other.shares().right());
-			helper.succeed();
-		});
-	}
-
 	private static void build(GameTestHelper helper, BlockEntry<?> block) {
 		helper.setBlock(MOTOR, AllBlocks.CREATIVE_MOTOR.getDefaultState()
 			.setValue(CreativeMotorBlock.FACING, Direction.SOUTH));
@@ -160,10 +107,6 @@ public class VehicleDifferentialGameTests {
 	private static BlockState press() {
 		return AllBlocks.MECHANICAL_PRESS.getDefaultState()
 			.setValue(BlockStateProperties.HORIZONTAL_FACING, Direction.EAST);
-	}
-
-	private static SteeringDifferentialBlockEntity steering(GameTestHelper helper) {
-		return helper.getBlockEntity(DIFF);
 	}
 
 	private static void intact(GameTestHelper helper) {

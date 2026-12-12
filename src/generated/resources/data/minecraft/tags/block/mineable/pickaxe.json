@@ -75,7 +75,6 @@
     "create_engines:differential",
     "create_engines:summing_differential",
     "create_engines:torsen_differential",
-    "create_engines:centre_differential",
-    "create_engines:steering_differential"
+    "create_engines:centre_differential"
   ]
 }

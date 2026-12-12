@@ -611,12 +611,6 @@ that changes how an existing engine behaves says so in its changelog. More on
   north output (default 50, an ordinary Differential). The side given more torque turns faster on equal loads. Put a
   Differential on each of its outputs for the front and rear axles. Crafted from a Differential, a brass sheet, two
   cogwheels and a shaft.
-- New, in progress, **the Steering Differential**: its split is set by redstone, not by the loads. A signal on one of the
-  two free faces beside the input speeds up one output and slows the other by the same amount, more for a stronger
-  signal; goggles name which face does which. A dial sets how far a full signal goes, 10 to 90% of the input speed
-  (default 50%: one side at half, the other at one and a half). With no signal both outputs turn at the input speed, and
-  a signal on the face opposite the input holds them there. For wheels and tracks, or as the yaw control of an aircraft
-  with a propeller on each output. Crafted from a Differential, an electron tube, two redstone torches and a shaft.
 - New, **Display Link sources on the differentials with two outputs:** the slip between the sides (a percentage or a bar)
   and each side's speed in RPM.
 - New, in progress, **the Summing Differential**: two engines onto one load without making them one engine. Put the end of

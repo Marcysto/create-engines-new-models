@@ -3702,6 +3702,10 @@ own. Item 4's loop was already in the Differential's Ponder page. Item 5: `diffe
 attached to the block, are attached too. Tests: `DrivelineSplitTest`, `VehicleDifferentialGameTests`. Still owed: a
 front, centre and rear build on wheels, and the steering face choice tried in a real vehicle.
 
+**Removed (2026-12-12, author: unnecessary), before any release.** The Steering Differential is gone, with its forced split,
+its Ponder page (item 3 with it) and its goggle lines; brake steering on the Differential remains. The Centre Differential
+stays. No steering face choice is owed any more.
+
 **Not proposed:** reading Offroad's surface grip or ice (a compat feature of its own, as above), a transfer case with gear ranges
 (the Transmission was removed on purpose), and any wear on a differential.
 

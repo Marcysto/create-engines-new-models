@@ -331,20 +331,6 @@ write_schematic("centre_differential", (7, 3, 5), [
     (3, 2, 2, "minecraft:lever", {"face": "floor", "facing": "north", "powered": "false"}),
 ])
 
-write_schematic("steering_differential", (7, 3, 5), [
-    # The differential's layout: Redstone steers it
-    (3, 1, 0, "create:creative_motor", facing("south")),
-    (3, 1, 1, "create:shaft", {"axis": "z", "waterlogged": "false"}),
-    (3, 1, 2, ce("steering_differential"), {"facing": "north", "axis_along_first_coordinate": "true"}),
-    (2, 1, 2, "create:shaft", {"axis": "x", "waterlogged": "false"}),
-    (1, 1, 2, "create:shaft", {"axis": "x", "waterlogged": "false"}),
-    (4, 1, 2, "create:shaft", {"axis": "x", "waterlogged": "false"}),
-    (5, 1, 2, "create:shaft", {"axis": "x", "waterlogged": "false"}),
-    (0, 1, 2, "create:flywheel", {"axis": "x", "waterlogged": "false"}),
-    (6, 1, 2, "create:flywheel", {"axis": "x", "waterlogged": "false"}),
-    (3, 2, 2, "minecraft:lever", {"face": "floor", "facing": "north", "powered": "false"}),
-])
-
 write_schematic("summing_differential", (7, 3, 5), [
     # Two engines (crankshaft ends) against the side faces; the single shaft on the south face is the output
     (1, 1, 2, ce("crankshaft"), axis("x")),

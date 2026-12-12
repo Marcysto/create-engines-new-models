@@ -5,7 +5,6 @@ import static com.createengines.registry.CEBlockstates.part;
 
 import com.createengines.content.differential.CentreDifferentialBlock;
 import com.createengines.content.differential.DifferentialBlock;
-import com.createengines.content.differential.SteeringDifferentialBlock;
 import com.createengines.content.differential.SummingDifferentialBlock;
 import com.createengines.content.differential.TorsenDifferentialBlock;
 import com.simibubi.create.api.behaviour.display.DisplaySource;
@@ -68,20 +67,6 @@ public final class CEDrivelineBlocks {
 
 	public static final BlockEntry<CentreDifferentialBlock> CENTRE_DIFFERENTIAL =
 		REGISTRATE.block("centre_differential", CentreDifferentialBlock::new)
-			.initialProperties(SharedProperties::stone)
-			.properties(p -> part(p)
-				.mapColor(MapColor.PODZOL))
-			.transform(TagGen.pickaxeOnly())
-			.blockstate((c, p) -> BlockStateGen.directionalAxisBlock(c, p, (s, vertical) -> AssetLookup.partialBaseModel(c, p)))
-				.transform(DisplaySource.displaySource(CEDisplaySources.DIFFERENTIAL_SLIP))
-				.transform(DisplaySource.displaySource(CEDisplaySources.DIFFERENTIAL_SPEED_A))
-				.transform(DisplaySource.displaySource(CEDisplaySources.DIFFERENTIAL_SPEED_B))
-			.item()
-			.transform(ModelGen.customItemModel())
-			.register();
-
-	public static final BlockEntry<SteeringDifferentialBlock> STEERING_DIFFERENTIAL =
-		REGISTRATE.block("steering_differential", SteeringDifferentialBlock::new)
 			.initialProperties(SharedProperties::stone)
 			.properties(p -> part(p)
 				.mapColor(MapColor.PODZOL))

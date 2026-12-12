@@ -9,7 +9,7 @@ import net.createmod.ponder.api.scene.Selection;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 
-/** The Centre and Steering Differentials (2.9). Text here is the English source; datagen writes it to the lang file. */
+/** The Centre Differential (2.9). Text here is the English source; datagen writes it to the lang file. */
 public final class VehicleDifferentialScenes {
 
 	private VehicleDifferentialScenes() {
@@ -89,32 +89,6 @@ public final class VehicleDifferentialScenes {
 		say(rig, 110, PonderPalette.BLUE,
 			"The upper dial locks it, from 0 open to 100 locked, and a redstone signal on a free face locks it fully. A comparator reads how far the sides would differ.",
 			util, rig.boxPos());
-		rig.scene()
-			.markAsFinished();
-	}
-
-	public static void steering(SceneBuilder builder, SceneBuildingUtil util) {
-		Rig rig = rig(builder, util, "steering_differential", "Steering with Redstone");
-		say(rig, 120, PonderPalette.WHITE,
-			"A Steering Differential turns both outputs at the input speed until redstone tells it otherwise. It does not read the loads.",
-			util, rig.boxPos());
-		rig.speeds(16, 48);
-		say(rig, 140, PonderPalette.RED,
-			"A signal on one of the two free faces beside the input speeds up one output and slows the other by as much, more for a stronger signal. The other face steers the other way, and two signals take from each other. Goggles name the faces.",
-			util, util.grid()
-				.at(5, 1, 2));
-		rig.speeds(48, 16);
-		say(rig, 110, PonderPalette.BLUE,
-			"The dial sets how far a full signal goes: 10 to 90 percent of the input speed. At 50, one side turns at half and the other at one and a half.",
-			util, rig.boxPos());
-		rig.speeds(32, 32);
-		say(rig, 100, PonderPalette.GREEN,
-			"A signal on the face opposite the input holds both sides at the input speed.",
-			util, rig.boxPos());
-		say(rig, 140, PonderPalette.WHITE,
-			"Tracks and wheels steer like a tank's. On an aircraft with a propeller on each output it is the yaw control: send a Linked Controller's keys to the two faces over Redstone Links. A gearbox on one side makes the two propellers turn opposite ways.",
-			util, util.grid()
-				.at(1, 1, 2));
 		rig.scene()
 			.markAsFinished();
 	}

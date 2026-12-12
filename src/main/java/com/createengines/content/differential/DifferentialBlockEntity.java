@@ -160,32 +160,12 @@ public class DifferentialBlockEntity extends SplitShaftBlockEntity {
 	public void updateLock() {
 		if (level == null || level.isClientSide || !Signals.neighboursLoaded(level, worldPosition))
 			return;
-		if (!readSignals())
+		boolean now = Signals.bestNeighbour(level, worldPosition) > 0;
+		if (now == signalLocked)
 			return;
-		setChanged();
+		signalLocked = now;
 		sendData();
 		look();
-	}
-
-	/** Takes in the signals, and says whether anything changed. */
-	protected boolean readSignals() {
-		return setSignalLocked(Signals.bestNeighbour(level, worldPosition) > 0);
-	}
-
-	protected boolean setSignalLocked(boolean now) {
-		boolean changed = now != signalLocked;
-		signalLocked = now;
-		return changed;
-	}
-
-	/** Whether {@link #freeSplit} goes by the loads, which then are read from the network. */
-	protected boolean readsLoads() {
-		return true;
-	}
-
-	/** The split to turn at, given the one in use and the one wanted. */
-	protected Split settle(Split current, Split wanted) {
-		return DifferentialSplit.settle(current, wanted);
 	}
 
 	/** Reads the loads and moves the shares if they should move. */
@@ -197,12 +177,12 @@ public class DifferentialBlockEntity extends SplitShaftBlockEntity {
 			return;
 		}
 		Direction.Axis axis = outputs();
-		DifferentialLoads.Loads loads = readsLoads() ? DifferentialLoads.read(this, axis) : DifferentialLoads.Loads.NONE;
+		DifferentialLoads.Loads loads = DifferentialLoads.read(this, axis);
 		free = freeSplit(loads.left(), loads.right());
 		publishSignal(DifferentialSplit.signal(free.slip()));
 		Split wanted = signalLocked ? Split.EVEN : DifferentialSplit.capped(free,
 			DifferentialSplit.ceiling(getTheoreticalSpeed(), AllConfigs.server().kinetics.maxRotationSpeed.get()));
-		Split next = settle(split, wanted);
+		Split next = DifferentialSplit.settle(split, wanted);
 		if (next.equals(split))
 			return;
 		// Leaving even is only safe while nothing gears the outputs back together

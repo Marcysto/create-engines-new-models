@@ -76,23 +76,6 @@ public final class DifferentialSplit {
 		return split(clean(leftLoad) * (2 * (1 - t)), clean(rightLoad) * (2 * t), bias);
 	}
 
-	/** The most of the input speed a steering differential can move from one side to the other. */
-	public static final double MAX_STEER = 0.9;
-
-	/**
-	 * A steering differential's forced split: the loads are not read. One side turns at {@code 1 - s} of the input and the
-	 * other at {@code 1 + s}, so the mean stays the input's.
-	 *
-	 * @param signal the net steering signal, -15 to 15; positive speeds up the right side
-	 * @param limit  {@code s} at a full signal, 0 to {@link #MAX_STEER}
-	 */
-	public static Split steer(int signal, double limit) {
-		double most = Double.isFinite(limit) ? Math.max(0, Math.min(MAX_STEER, limit)) : 0;
-		// Rounded once, so the two shares always add to 2
-		double s = Math.round(Math.max(-15, Math.min(15, signal)) / 15d * most / STEP) * STEP;
-		return new Split(1 - s, 1 + s);
-	}
-
 	/** The least bias ratio a torque-sensing differential's dial gives: the grippy side may carry 1.5 times the slipping one. */
 	public static final double MIN_TBR = 1.5;
 	/** The most: five times. */

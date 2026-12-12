@@ -29,18 +29,6 @@ final class CEDrivelineLang {
 		raw("goggles.centre_differential.split", "Torque split: %1$s%% to the west or north side, %2$s%% to the other");
 		raw("goggles.centre_differential.hint",
 			"A Differential with a torque split, for between the two axles of an all-wheel drive. Drive goes in at the face with the single shaft and out of the two faces on either side of it. The upper dial locks it, 0 open to 100 locked; the lower one gives the west or north output 30 to 70 percent of the torque, so it turns faster than the other on equal loads. Any redstone signal locks it");
-		raw("value.steering_differential_limit", "Steering limit");
-		raw("goggles.steering_differential", "Steering Differential");
-		raw("goggles.steering_differential.limit", "Steering limit: %1$s%% of the input speed at a full signal");
-		raw("goggles.steering_differential.faces", "A signal on the %1$s face speeds up the %2$s output");
-		raw("goggles.steering_differential.hint",
-			"Drive goes in at the face with the single shaft and out of the two faces on either side of it. A redstone signal on one of the two free faces beside the input speeds up one output and slows the other by the same amount, more for a stronger signal, whatever the loads. With no signal both turn at the input speed. A signal on the face opposite the input holds them there");
-		raw("goggles.direction.down", "down");
-		raw("goggles.direction.up", "up");
-		raw("goggles.direction.north", "north");
-		raw("goggles.direction.south", "south");
-		raw("goggles.direction.west", "west");
-		raw("goggles.direction.east", "east");
 		raw("display_source.differential_slip", "Differential: Slip");
 		raw("display_source.differential_speed_a", "Differential: West or North Side Speed");
 		raw("display_source.differential_speed_b", "Differential: East or South Side Speed");
