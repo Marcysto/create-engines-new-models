@@ -289,6 +289,9 @@ that changes how an existing engine behaves says so in its changelog. More on
 - New, **the creative tab is split into titled sections:** Engine, Engine Parts, Casings, Airflow and Cooling, Fuel and
   Refining, and Power and Tools, each under its own name plate. Starters, differentials, batteries and instruments now come
   after the fuels, beside the blueprints and service kits; search and recipe viewers list the items as before.
+- Fixed, **engine notes rise and fall in pitch without stairs:** the game hears an engine's speed only every half second,
+  and the note stepped to each one. It now glides between them, and an engine firing too fast to hear each firing follows
+  its own speed instead of the drawn crankshaft's.
 - Fixed, **the Summing Differential no longer makes power from nothing** (existing builds can be affected, approved by the
   author). A plain shaft on a side gave its network's spare to the output without putting any load back; that network now
   carries what the output takes from it, so a stressometer on it shows the load, and it has less for its other machines.

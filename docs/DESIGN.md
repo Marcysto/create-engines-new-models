@@ -874,7 +874,9 @@ spec instead was rejected: config screens look for a `ModConfigSpec`. The table 
     4 semitones for each doubling of speed from 64 to 256 RPM (about 6.7 from 80), and, as the author then asked, 2 for
     each doubling from 256 to 2048. Past 256 the boom and thump stay, as the engine's weight. Catches and stalls follow
     it too. The rise follows the engine's own speed, not the drawn crank's: that is sent to the shaft only every half
-    second and in steps of 1% to 4%, which was heard as stairs in the pitch (the author, 2026-12-11).
+    second and in steps of 1% to 4%, which was heard as stairs in the pitch (the author, 2026-12-11). The engine's own
+    speed reaches the client only every half second too, and was still heard as stairs (the author, 2026-12-12): each
+    change is now glided over the gap before it (`NoteGlide`, at most 0.5 s).
     Firing times, crack, knock, casing, mufflers and distance do not move. This supersedes the resonances standing still
     in *Resonances* above.
   - *Anchored at 256.* There the voice is exactly as tuned before. Anchored at idle instead, so that it only rose above
@@ -989,7 +991,9 @@ spec instead was rejected: config screens look for a `ModConfigSpec`. The table 
   recorded bangs give way wherever the note is heard (`EngineNoteSound.heard`).
 - **Keeping time.** The note runs at the drawn crank's speed, which Create rounds and republishes only on a 4% change, so
   it does not slip against the flashes; if the shaft is capped far below the engine it runs at the engine's speed and does
-  not follow the cam. Each cam reading carries the time it was taken (`EngineNoteSynth.sight`), and `EngineNoteClock` works
+  not follow the cam. From 30 firings a second they are a tone and pass to the engine's own speed, wholly by 45, with no
+  cam reading followed (`EngineNoteDrive.toneShare`): there the crank's steps were stairs.
+  Each cam reading carries the time it was taken (`EngineNoteSynth.sight`), and `EngineNoteClock` works
   out when the samples being rendered will be heard. The sound engine reads four chunks at once when a stream starts, then
   one at the first tick after each has played, so a read can be late but never early: the clock dates the stream from its
   first read, keeps to the earliest answer after that (letting it slide at most 0.5 ms a read) and starts over after a
