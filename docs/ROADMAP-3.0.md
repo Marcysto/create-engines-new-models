@@ -3136,7 +3136,7 @@ lowest priority.
 | 1 | The rest of the addon API (API 1.5) | Large | Yes: opens the combustion code |
 | 1 | Forge 1.20.1 port | Largest, a track of its own | Moves the module, no behaviour |
 | 2 | Split crank pins (**built 2026-12-11**; not seen in game) | Medium | No |
-| 2 | Differentials, more depth: torque-sensing block, summing upgrades, vehicle drivelines (**approved 2026-12-11**, not built) | Medium to large | Yes: `DifferentialSplit`, `DifferentialSum`, so pitest |
+| 2 | Differentials, more depth: torque-sensing block, summing upgrades, vehicle drivelines (**approved 2026-12-11**; the four summing upgrades built 2026-12-11, the torque-sensing block and vehicle ideas not) | Medium to large | Yes: `DifferentialSplit`, `DifferentialSum`, so pitest |
 | 2 | Turbo damage runaway (wear mode, diesels) (**done 2026-12-09**) | Medium | Yes: `TurboWear`, `Wear` |
 | 2 | Benchtop designer | Answer first; build only if the author sees a gap | No |
 | 3 | Pinion and ring gear starter | Medium (models and a hitbox) | No |
@@ -3636,6 +3636,8 @@ two sides instead.
   a Ponder scene, recipe, model, hitbox, translations.
 
 ##### The summing differential, four upgrades
+
+**Built (2026-12-11), unseen in game.** `DifferentialSum` takes a share, a `Dropped` state and `overrun` (60% / 75%); the block has two dials (torque to engine A 30 to 70, overrun clutch off/on, stacked on the same faces), goggle lines per engine and `summing_share_a` / `summing_share_b` Display Link sources. Tests: `DifferentialSumTest`, `SummingUpgradeGameTests` (held cranks and one real engine). Still owed from item 4: a diesel against a spark engine, fuel starvation mid-run, save and reload. The Ponder page does not mention the new dials yet.
 
 All four are on the existing block, default off or even, so a saved build behaves as before.
 

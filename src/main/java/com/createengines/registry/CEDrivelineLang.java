@@ -21,8 +21,16 @@ final class CEDrivelineLang {
 			"Drive goes in at the face with the single shaft and out of the two faces on either side of it, both turning the same way. Open, the sides share the same torque, so a lighter side spins up and the heavier one slows. The dial blends that towards locked. Any redstone signal locks it. A comparator reads how far the sides would differ unlocked");
 		raw("goggles.summing_differential", "Summing Differential");
 		raw("goggles.summing_differential.loads", "Load on the two engines: %1$s and %2$s stress per RPM");
+		raw("value.summing_bias", "Torque to engine A");
+		raw("value.summing_clutch", "Overrun clutch");
+		raw("goggles.summing_differential.engine", "Engine %1$s: %2$s RPM, carrying %3$s%% of the output");
+		raw("goggles.summing_differential.engine_dropped", "Engine %1$s: %2$s RPM, dropped by the overrun clutch");
+		raw("goggles.summing_differential.bias", "Torque split: %1$s%% to engine A, %2$s%% to engine B");
+		raw("goggles.summing_differential.clutch", "Overrun clutch on: an engine below 60%% of the other's speed is dropped, and picked up again above 75%%");
+		raw("display_source.summing_share_a", "Summing Differential: Engine A Share");
+		raw("display_source.summing_share_b", "Summing Differential: Engine B Share");
 		raw("goggles.summing_differential.hint",
-			"Put the end of a crankshaft against each of the two side faces; the single shaft is the output. The output turns at the mean of the two engines' speeds and each engine carries half of its torque. The engines stay separate, each with its own throttle and governor");
+			"Put the end of a crankshaft against each of the two side faces; the single shaft is the output. The output turns at the mean of the two engines' speeds and each engine carries half of its torque unless the dial moves it, 30 to 70% to engine A (the negative side). The overrun clutch drops an engine that falls well below the other's speed. The engines stay separate, each with its own throttle and governor");
 	}
 
 	private static void raw(String key, String value) {
