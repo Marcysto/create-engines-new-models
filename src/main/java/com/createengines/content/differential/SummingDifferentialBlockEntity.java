@@ -16,10 +16,8 @@ import com.simibubi.create.content.kinetics.base.IRotate;
 import com.simibubi.create.content.kinetics.base.KineticBlockEntity;
 import com.simibubi.create.foundation.blockEntity.behaviour.BehaviourType;
 import com.simibubi.create.foundation.blockEntity.behaviour.BlockEntityBehaviour;
-import com.simibubi.create.foundation.blockEntity.behaviour.ValueBoxTransform;
 import com.simibubi.create.foundation.blockEntity.behaviour.scrollValue.ScrollValueBehaviour;
 
-import net.createmod.catnip.math.VecHelper;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -29,7 +27,6 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.phys.Vec3;
 
 /**
  * The source of a summing differential's output: it turns at the mean of the two inputs at its sides (crankshafts, or any
@@ -72,55 +69,11 @@ public class SummingDifferentialBlockEntity extends GeneratingKineticBlockEntity
 	@Override
 	public void addBehaviours(List<BlockEntityBehaviour> behaviours) {
 		super.addBehaviours(behaviours);
-		biasDial = dial("value.summing_bias", new ValueBox(11.5), BIAS_TYPE, 0);
-		biasDial.between(30, 70);
-		biasDial.value = 50;
-		biasDial.withFormatter(v -> v + "%");
-		clutchDial = dial("value.summing_clutch", new ValueBox(4.5), CLUTCH_TYPE, 1);
-		clutchDial.between(0, 1);
-		clutchDial.value = 0;
-		clutchDial.withFormatter(v -> v == 1 ? "On" : "Off");
-		behaviours.add(biasDial);
-		behaviours.add(clutchDial);
-	}
-
-	private ScrollValueBehaviour dial(String key, ValueBox box, BehaviourType<ScrollValueBehaviour> type, int id) {
-		ScrollValueBehaviour dial = new ScrollValueBehaviour(CELang.translate(key)
-			.component(), this, box) {
+		biasDial = new ScrollValueBehaviour(CELang.translate("value.summing_bias")
+			.component(), this, new DifferentialValueBox(11.5)) {
 			@Override
 			public BehaviourType<?> getType() {
-				return type;
-			}
-
-			/** Create sends a setting to the first box with the matching network id, so the two dials say different ones. */
-			@Override
-			public int netId() {
-				return id;
-			}
-
-			@Override
-			public String getClipboardKey() {
-				return id == 0 ? super.getClipboardKey() : "ClutchDial";
-			}
-
-			// A scroll value saves itself under one fixed key, so two on a block overwrite each other
-			@Override
-			public void write(CompoundTag nbt, HolderLookup.Provider registries, boolean clientPacket) {
-				if (id == 0) {
-					super.write(nbt, registries, clientPacket);
-					return;
-				}
-				CompoundTag own = new CompoundTag();
-				super.write(own, registries, clientPacket);
-				nbt.put("ClutchDial", own);
-			}
-
-			@Override
-			public void read(CompoundTag nbt, HolderLookup.Provider registries, boolean clientPacket) {
-				if (id == 0)
-					super.read(nbt, registries, clientPacket);
-				else if (nbt.contains("ClutchDial"))
-					super.read(nbt.getCompound("ClutchDial"), registries, clientPacket);
+				return BIAS_TYPE;
 			}
 
 			@Override
@@ -129,8 +82,18 @@ public class SummingDifferentialBlockEntity extends GeneratingKineticBlockEntity
 				super.setValueSettings(player, settings, ctrlDown);
 			}
 		};
-		dial.withCallback(v -> lookTicks = LOOK_INTERVAL);
-		return dial;
+		biasDial.between(30, 70);
+		biasDial.value = 50;
+		biasDial.withFormatter(v -> v + "%");
+		biasDial.withCallback(v -> lookTicks = LOOK_INTERVAL);
+		clutchDial = new SecondDial(CELang.translate("value.summing_clutch")
+			.component(), this, new DifferentialValueBox(4.5), CLUTCH_TYPE, "ClutchDial");
+		clutchDial.between(0, 1);
+		clutchDial.value = 0;
+		clutchDial.withFormatter(v -> v == 1 ? "On" : "Off");
+		clutchDial.withCallback(v -> lookTicks = LOOK_INTERVAL);
+		behaviours.add(biasDial);
+		behaviours.add(clutchDial);
 	}
 
 	/** Engine A's share of the output's torque, from the dial. */
@@ -390,26 +353,5 @@ public class SummingDifferentialBlockEntity extends GeneratingKineticBlockEntity
 				.style(ChatFormatting.DARK_GRAY), tooltip, 2);
 		super.addToGoggleTooltip(tooltip, isPlayerSneaking);
 		return true;
-	}
-
-	/** The dials, on the faces with no shaft; each sits at its own height so the two boxes do not overlap. */
-	private static class ValueBox extends ValueBoxTransform.Sided {
-
-		private final double y;
-
-		ValueBox(double y) {
-			this.y = y;
-		}
-
-		@Override
-		protected Vec3 getSouthLocation() {
-			return VecHelper.voxelSpace(8, y, 15.5);
-		}
-
-		@Override
-		protected boolean isSideActive(BlockState state, Direction direction) {
-			return direction != state.getValue(DirectionalAxisKineticBlock.FACING)
-				&& direction.getAxis() != ((IRotate) state.getBlock()).getRotationAxis(state);
-		}
 	}
 }

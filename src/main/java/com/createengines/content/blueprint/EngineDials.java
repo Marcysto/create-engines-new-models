@@ -153,6 +153,15 @@ public final class EngineDials {
 			com.createengines.content.differential.TorsenDifferentialBlockEntity.MIN_DIAL,
 			com.createengines.content.differential.TorsenDifferentialBlockEntity.MAX_DIAL,
 			e -> ((com.createengines.content.differential.DifferentialBlockEntity) e).lockDial));
+		add(t, com.createengines.registry.CEDrivelineBlocks.CENTRE_DIFFERENTIAL,
+			new Dial("lock", 0, 100, e -> ((com.createengines.content.differential.DifferentialBlockEntity) e).lockDial),
+			new Dial("torque_split", com.createengines.content.differential.CentreDifferentialBlockEntity.MIN_DIAL,
+				com.createengines.content.differential.CentreDifferentialBlockEntity.MAX_DIAL,
+				e -> ((com.createengines.content.differential.CentreDifferentialBlockEntity) e).splitDial));
+		add(t, com.createengines.registry.CEDrivelineBlocks.STEERING_DIFFERENTIAL, new Dial("steering_limit",
+			com.createengines.content.differential.SteeringDifferentialBlockEntity.MIN_DIAL,
+			com.createengines.content.differential.SteeringDifferentialBlockEntity.MAX_DIAL,
+			e -> ((com.createengines.content.differential.DifferentialBlockEntity) e).lockDial));
 		add(t, CEBlocks.SUMP,
 			new Dial("oil_exchange", 0, SumpBlockEntity.EXCHANGE_RATES.length - 1, e -> ((SumpBlockEntity) e).exchange),
 			new Dial("signal_tank", 0, SumpBlockEntity.SIGNAL_TANKS - 1, e -> ((SumpBlockEntity) e).signalTank));

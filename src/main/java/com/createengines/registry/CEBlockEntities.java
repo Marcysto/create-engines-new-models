@@ -278,6 +278,18 @@ public final class CEBlockEntities {
 		.renderer(() -> com.createengines.client.DifferentialRenderer::new)
 		.register();
 
+	public static final BlockEntityEntry<com.createengines.content.differential.CentreDifferentialBlockEntity> CENTRE_DIFFERENTIAL = REGISTRATE
+		.blockEntity("centre_differential", com.createengines.content.differential.CentreDifferentialBlockEntity::new)
+		.validBlocks(CEDrivelineBlocks.CENTRE_DIFFERENTIAL)
+		.renderer(() -> com.createengines.client.DifferentialRenderer::new)
+		.register();
+
+	public static final BlockEntityEntry<com.createengines.content.differential.SteeringDifferentialBlockEntity> STEERING_DIFFERENTIAL = REGISTRATE
+		.blockEntity("steering_differential", com.createengines.content.differential.SteeringDifferentialBlockEntity::new)
+		.validBlocks(CEDrivelineBlocks.STEERING_DIFFERENTIAL)
+		.renderer(() -> com.createengines.client.DifferentialRenderer::new)
+		.register();
+
 	public static final BlockEntityEntry<com.createengines.content.differential.SummingDifferentialBlockEntity> SUMMING_DIFFERENTIAL = REGISTRATE
 		.blockEntity("summing_differential", com.createengines.content.differential.SummingDifferentialBlockEntity::new)
 		.validBlocks(CEDrivelineBlocks.SUMMING_DIFFERENTIAL)

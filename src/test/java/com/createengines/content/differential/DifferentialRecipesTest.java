@@ -24,6 +24,15 @@ class DifferentialRecipesTest {
 	}
 
 	@Test
+	void centreAndSteeringAreMadeFromTheDifferential() throws IOException {
+		for (String name : new String[] {"centre_differential", "steering_differential"}) {
+			JsonObject recipe = recipe(name);
+			assertEquals("create_engines:" + name, recipe.getAsJsonObject("result").get("id").getAsString());
+			assertEquals("create_engines:differential", ingredient(recipe, "D"));
+		}
+	}
+
+	@Test
 	void differentialIsBrassGearing() throws IOException {
 		JsonObject recipe = recipe("differential");
 		assertEquals("create_engines:differential", recipe.getAsJsonObject("result").get("id").getAsString());

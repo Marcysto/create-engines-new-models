@@ -14,11 +14,9 @@ import com.simibubi.create.content.kinetics.base.DirectionalAxisKineticBlock;
 import com.simibubi.create.content.kinetics.base.IRotate;
 import com.simibubi.create.content.kinetics.transmission.SplitShaftBlockEntity;
 import com.simibubi.create.foundation.blockEntity.behaviour.BlockEntityBehaviour;
-import com.simibubi.create.foundation.blockEntity.behaviour.ValueBoxTransform;
 import com.simibubi.create.foundation.blockEntity.behaviour.scrollValue.ScrollValueBehaviour;
 import com.simibubi.create.infrastructure.config.AllConfigs;
 
-import net.createmod.catnip.math.VecHelper;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -28,7 +26,6 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.ticks.TickPriority;
 
 /**
@@ -68,7 +65,7 @@ public class DifferentialBlockEntity extends SplitShaftBlockEntity {
 	public void addBehaviours(List<BlockEntityBehaviour> behaviours) {
 		super.addBehaviours(behaviours);
 		lockDial = new ScrollValueBehaviour(CELang.translate(dialKey())
-			.component(), this, new ValueBox()) {
+			.component(), this, new DifferentialValueBox(dialHeight())) {
 			@Override
 			public void setValueSettings(Player player, ValueSettings settings, boolean ctrlDown) {
 				Operators.record(getWorld(), getPos(), player);
@@ -97,6 +94,11 @@ public class DifferentialBlockEntity extends SplitShaftBlockEntity {
 
 	protected int dialDefault() {
 		return 0;
+	}
+
+	/** How high on its face the dial sits, in pixels. */
+	protected double dialHeight() {
+		return 8;
 	}
 
 	protected String dialText(int value) {
@@ -158,16 +160,36 @@ public class DifferentialBlockEntity extends SplitShaftBlockEntity {
 	public void updateLock() {
 		if (level == null || level.isClientSide || !Signals.neighboursLoaded(level, worldPosition))
 			return;
-		boolean now = Signals.bestNeighbour(level, worldPosition) > 0;
-		if (now == signalLocked)
+		if (!readSignals())
 			return;
-		signalLocked = now;
+		setChanged();
 		sendData();
 		look();
 	}
 
+	/** Takes in the signals, and says whether anything changed. */
+	protected boolean readSignals() {
+		return setSignalLocked(Signals.bestNeighbour(level, worldPosition) > 0);
+	}
+
+	protected boolean setSignalLocked(boolean now) {
+		boolean changed = now != signalLocked;
+		signalLocked = now;
+		return changed;
+	}
+
+	/** Whether {@link #freeSplit} goes by the loads, which then are read from the network. */
+	protected boolean readsLoads() {
+		return true;
+	}
+
+	/** The split to turn at, given the one in use and the one wanted. */
+	protected Split settle(Split current, Split wanted) {
+		return DifferentialSplit.settle(current, wanted);
+	}
+
 	/** Reads the loads and moves the shares if they should move. */
-	private void look() {
+	void look() {
 		if (level == null || level.isClientSide)
 			return;
 		if (!hasSource() || getSourceFacing() != input()) {
@@ -175,12 +197,12 @@ public class DifferentialBlockEntity extends SplitShaftBlockEntity {
 			return;
 		}
 		Direction.Axis axis = outputs();
-		DifferentialLoads.Loads loads = DifferentialLoads.read(this, axis);
+		DifferentialLoads.Loads loads = readsLoads() ? DifferentialLoads.read(this, axis) : DifferentialLoads.Loads.NONE;
 		free = freeSplit(loads.left(), loads.right());
 		publishSignal(DifferentialSplit.signal(free.slip()));
 		Split wanted = signalLocked ? Split.EVEN : DifferentialSplit.capped(free,
 			DifferentialSplit.ceiling(getTheoreticalSpeed(), AllConfigs.server().kinetics.maxRotationSpeed.get()));
-		Split next = DifferentialSplit.settle(split, wanted);
+		Split next = settle(split, wanted);
 		if (next.equals(split))
 			return;
 		// Leaving even is only safe while nothing gears the outputs back together
@@ -286,20 +308,5 @@ public class DifferentialBlockEntity extends SplitShaftBlockEntity {
 
 	private static long percent(double share) {
 		return Math.round(share * 100);
-	}
-
-	/** The dial, on the faces with no shaft. */
-	private static class ValueBox extends ValueBoxTransform.Sided {
-
-		@Override
-		protected Vec3 getSouthLocation() {
-			return VecHelper.voxelSpace(8, 8, 15.5);
-		}
-
-		@Override
-		protected boolean isSideActive(BlockState state, Direction direction) {
-			return direction != state.getValue(DirectionalAxisKineticBlock.FACING)
-				&& direction.getAxis() != ((IRotate) state.getBlock()).getRotationAxis(state);
-		}
 	}
 }

@@ -1,5 +1,6 @@
 """Writes models/block/differential/block.json, summing_differential/block.json (run with `summing`) and
-torsen_differential/block.json (run with `torsen`: the differential's shape in dark railway casing with brass rims).
+torsen_differential/block.json (run with `torsen`: the differential's shape in dark railway casing with brass rims), and
+centre_differential and steering_differential (run with `centre`, `steering`: copper casing, and industrial iron).
 
 A hollow casing with a window on top, bottom and back; the gear train inside is drawn by client/DifferentialGears from Create's
 cogwheel models. Casing: side walls (x 2..3 and 13..14), top and bottom walls with an opening, a back wall with an opening
@@ -13,8 +14,11 @@ import json, os, sys
 MODE = sys.argv[1] if len(sys.argv) > 1 else ""
 SUMMING = MODE == "summing"
 TORSEN = MODE == "torsen"
+CENTRE = MODE == "centre"
+STEERING = MODE == "steering"
 ROOT = os.path.join(os.path.dirname(__file__), "..", "src/main/resources/assets/create_engines/models/block")
-OUT = os.path.join(ROOT, "summing_differential" if SUMMING else "torsen_differential" if TORSEN else "differential", "block.json")
+NAME = MODE + "_differential" if MODE else "differential"
+OUT = os.path.join(ROOT, NAME, "block.json")
 FACES = ["north", "south", "east", "west", "up", "down"]
 els = []
 
@@ -70,6 +74,11 @@ elif TORSEN:
     textures = {"casing": "create:block/railway_casing", "band": "create_engines:block/brass",
                 "flange": "create_engines:block/cast_iron", "bolt": "create_engines:block/brass",
                 "particle": "create:block/railway_casing"}
+elif CENTRE or STEERING:
+    casing = "create:block/copper_casing" if CENTRE else "create:block/industrial_iron_block"
+    textures = {"casing": casing, "band": "create_engines:block/brass" if CENTRE else "create_engines:block/black_oxide",
+                "flange": "create_engines:block/cast_iron", "bolt": "create_engines:block/brass",
+                "particle": casing}
 else:
     textures = {"casing": "create:block/andesite_casing", "band": "create_engines:block/brass",
                 "flange": "create_engines:block/cast_iron", "bolt": "create_engines:block/steel",

@@ -3136,7 +3136,7 @@ lowest priority.
 | 1 | The rest of the addon API (API 1.5) | Large | Yes: opens the combustion code |
 | 1 | Forge 1.20.1 port | Largest, a track of its own | Moves the module, no behaviour |
 | 2 | Split crank pins (**built 2026-12-11**; not seen in game) | Medium | No |
-| 2 | Differentials, more depth: torque-sensing block (**built 2026-12-11**; not seen in game; Ponder page written), summing upgrades (**built 2026-12-11**, not seen in game), vehicle drivelines (**approved 2026-12-11**, not built) | Medium to large | Yes: `DifferentialSplit`, `DifferentialSum`, so pitest |
+| 2 | Differentials, more depth: torque-sensing block (**built 2026-12-11**; not seen in game; Ponder page written), summing upgrades (**built 2026-12-11**, not seen in game), vehicle drivelines (**built 2026-12-12**, not seen in game) | Medium to large | Yes: `DifferentialSplit`, `DifferentialSum`, so pitest |
 | 2 | Turbo damage runaway (wear mode, diesels) (**done 2026-12-09**) | Medium | Yes: `TurboWear`, `Wear` |
 | 2 | Benchtop designer | Answer first; build only if the author sees a gap | No |
 | 3 | Pinion and ring gear starter | Medium (models and a hitbox) | No |
@@ -3692,6 +3692,15 @@ are not, and a traction controller block stays dropped. These build on that with
    A Ponder scene showing the three-block build (differential, comparator, repeater or subtractor to set the threshold) costs
    a scene and nothing else, and answers the dropped traction controller without a new block.
 5. **Dashboards.** A Display Link source for the slip and each side's speed, so a vehicle can show wheel slip on a board.
+
+**Built (2026-12-12), unseen in game.** Item 1 is its own block, the **Centre Differential** (the Differential with a
+torque split dial), not a dial on the Torsen. Item 2 is the **Steering Differential**: the two free faces beside the input
+steer (up, south or east speeds up that side's output), the face opposite the input holds it straight, the dial is the
+limit (10 to 90%, default 50), and with no signal both turn at the input speed. Item 3 is its Ponder page; no code of its
+own. Item 4's loop was already in the Differential's Ponder page. Item 5: `differential_slip`, `differential_speed_a`,
+`differential_speed_b` on every two-output differential; the Summing Differential's share sources, registered but never
+attached to the block, are attached too. Tests: `DrivelineSplitTest`, `VehicleDifferentialGameTests`. Still owed: a
+front, centre and rear build on wheels, and the steering face choice tried in a real vehicle.
 
 **Not proposed:** reading Offroad's surface grip or ice (a compat feature of its own, as above), a transfer case with gear ranges
 (the Transmission was removed on purpose), and any wear on a differential.

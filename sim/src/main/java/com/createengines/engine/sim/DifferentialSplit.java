@@ -60,6 +60,39 @@ public final class DifferentialSplit {
 		return new Split(share((1 - b) * openLeft + b), share((1 - b) * openRight + b));
 	}
 
+	/** The least and most share of the torque a centre differential's dial sends to the negative side; 0.5 is equal torque. */
+	public static final double MIN_TO_LEFT = 0.3;
+	public static final double MAX_TO_LEFT = 0.7;
+
+	/**
+	 * {@link #split} with an uneven torque split, as a centre differential has. The side given more torque behaves as if its
+	 * load were lighter, so the loads are weighted before the same law runs. At 0.5 it is exactly {@link #split}.
+	 *
+	 * @param toLeft the left side's share of the torque, held between {@link #MIN_TO_LEFT} and {@link #MAX_TO_LEFT};
+	 *               non-finite reads as 0.5
+	 */
+	public static Split split(double leftLoad, double rightLoad, double bias, double toLeft) {
+		double t = Double.isFinite(toLeft) ? Math.max(MIN_TO_LEFT, Math.min(MAX_TO_LEFT, toLeft)) : 0.5;
+		return split(clean(leftLoad) * (2 * (1 - t)), clean(rightLoad) * (2 * t), bias);
+	}
+
+	/** The most of the input speed a steering differential can move from one side to the other. */
+	public static final double MAX_STEER = 0.9;
+
+	/**
+	 * A steering differential's forced split: the loads are not read. One side turns at {@code 1 - s} of the input and the
+	 * other at {@code 1 + s}, so the mean stays the input's.
+	 *
+	 * @param signal the net steering signal, -15 to 15; positive speeds up the right side
+	 * @param limit  {@code s} at a full signal, 0 to {@link #MAX_STEER}
+	 */
+	public static Split steer(int signal, double limit) {
+		double most = Double.isFinite(limit) ? Math.max(0, Math.min(MAX_STEER, limit)) : 0;
+		// Rounded once, so the two shares always add to 2
+		double s = Math.round(Math.max(-15, Math.min(15, signal)) / 15d * most / STEP) * STEP;
+		return new Split(1 - s, 1 + s);
+	}
+
 	/** The least bias ratio a torque-sensing differential's dial gives: the grippy side may carry 1.5 times the slipping one. */
 	public static final double MIN_TBR = 1.5;
 	/** The most: five times. */

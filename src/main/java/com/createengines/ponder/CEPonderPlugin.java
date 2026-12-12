@@ -57,6 +57,10 @@ public class CEPonderPlugin implements PonderPlugin {
 			.addStoryBoard("differential", DifferentialScenes::differential);
 		scenes.forComponents(com.createengines.registry.CEDrivelineBlocks.TORSEN_DIFFERENTIAL)
 			.addStoryBoard("torsen_differential", DifferentialScenes::torsen);
+		scenes.forComponents(com.createengines.registry.CEDrivelineBlocks.CENTRE_DIFFERENTIAL)
+			.addStoryBoard("centre_differential", VehicleDifferentialScenes::centre);
+		scenes.forComponents(com.createengines.registry.CEDrivelineBlocks.STEERING_DIFFERENTIAL)
+			.addStoryBoard("steering_differential", VehicleDifferentialScenes::steering);
 		scenes.forComponents(com.createengines.registry.CEDrivelineBlocks.SUMMING_DIFFERENTIAL)
 			.addStoryBoard("summing_differential", DifferentialScenes::summing);
 		scenes.forComponents(CEBlocks.THROTTLE)
