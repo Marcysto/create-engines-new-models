@@ -16,4 +16,7 @@ public interface LentStress {
 
 	/** All that is lent to this block, stress per RPM. */
 	float createEngines$lentTotal();
+
+	/** The load, stress per RPM, that was on this block when it was saved; 0 once taken. */
+	float createEngines$takeSaved();
 }

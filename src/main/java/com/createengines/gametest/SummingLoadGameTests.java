@@ -7,6 +7,7 @@ import com.createengines.content.differential.SummingDifferentialBlockEntity;
 import com.createengines.registry.CEBlocks;
 import com.createengines.registry.CEDrivelineBlocks;
 import com.simibubi.create.AllBlocks;
+import com.simibubi.create.content.kinetics.KineticNetwork;
 import com.simibubi.create.content.kinetics.base.DirectionalAxisKineticBlock;
 import com.simibubi.create.content.kinetics.base.DirectionalKineticBlock;
 import com.simibubi.create.content.kinetics.base.KineticBlockEntity;
@@ -16,7 +17,9 @@ import net.minecraft.core.Direction;
 import net.minecraft.core.Direction.Axis;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.neoforged.neoforge.gametest.GameTestHolder;
@@ -136,6 +139,34 @@ public class SummingLoadGameTests {
 			float left = plain.getOrCreateNetwork()
 				.calculateStress();
 			helper.assertTrue(left == 0, "Let go: " + left);
+			helper.succeed();
+		});
+	}
+
+	/** Create saves a network's whole stress, the lent load in it: after a reload that load must not stay behind, to be lent again. */
+	@GameTest(template = "empty", timeoutTicks = 300)
+	public static void aSavedPlainInputIsNotLoadedTwice(GameTestHelper helper) {
+		differential(helper, DIFF);
+		helper.setBlock(A, shaft(Axis.X));
+		helper.setBlock(A.west(), motor());
+		crank(helper, B, 40, 100);
+		helper.runAtTickTime(150, () -> {
+			KineticBlockEntity plain = helper.getBlockEntity(A);
+			CompoundTag tag = plain.saveWithFullMetadata(helper.getLevel()
+				.registryAccess());
+			float saved = tag.getCompound("Network")
+				.getFloat("Stress");
+			helper.assertTrue(saved > 0, "The load is in the saved stress: " + saved);
+			BlockPos pos = plain.getBlockPos();
+			KineticBlockEntity loaded = (KineticBlockEntity) BlockEntity.loadStatic(pos, plain.getBlockState(), tag, helper.getLevel()
+				.registryAccess());
+			loaded.setLevel(helper.getLevel());
+			// A network as it comes back from disk, with this shaft the one member loaded
+			KineticNetwork network = new KineticNetwork();
+			network.initFromTE(0, saved, 1);
+			network.addSilently(loaded, 0, 0);
+			float left = network.calculateStress();
+			helper.assertTrue(left < 0.01f, "Left behind of " + saved + ": " + left);
 			helper.succeed();
 		});
 	}
