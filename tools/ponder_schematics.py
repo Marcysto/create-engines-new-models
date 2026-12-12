@@ -265,13 +265,13 @@ write_schematic("supercharger", (7, 6, 7), [
     (2, 2, 3, ce("cylinder"), cylinder("up")),
     (2, 3, 3, ce("cylinder_head"), head("up")),
     (1, 3, 3, ce("exhaust_outlet"), facing("west")),
-    # The blower is bolted to the head's north face, with its shaft along X, and an intercooler and the air intake
-    # in line beyond it
-    (2, 3, 2, ce("supercharger"), axis("x")),
-    (2, 3, 1, ce("intercooler"), axis("z")),
+    # Air runs south from the intake through the blower (shaft along X) to the head. The pipe between blower and head is
+    # where the scene later fits the intercooler, after the compressor
+    (2, 3, 2, ce("intake_manifold"), pipe("north", "south")),
+    (2, 3, 1, ce("supercharger"), axis("x")),
     (2, 3, 0, ce("air_intake"), facing("north")),
-    (3, 3, 2, "create:shaft", {"axis": "x", "waterlogged": "false"}),
-    (4, 3, 2, "create:creative_motor", facing("west")),
+    (3, 3, 1, "create:shaft", {"axis": "x", "waterlogged": "false"}),
+    (4, 3, 1, "create:creative_motor", facing("west")),
     (2, 4, 3, ce("cam_lobe"), axis("x")),
     (1, 4, 3, ce("camshaft"), axis("x")),
     (3, 4, 3, ce("camshaft"), axis("x")),

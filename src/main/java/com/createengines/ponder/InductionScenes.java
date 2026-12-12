@@ -2,8 +2,10 @@ package com.createengines.ponder;
 
 import static com.createengines.ponder.SceneHelpers.*;
 
+import com.createengines.content.airflow.IntakeCoreBlock;
 import com.createengines.content.turbo.TurbochargerBlockEntity;
 import com.createengines.engine.TurboStatus;
+import com.createengines.registry.CEBlocks;
 
 import com.simibubi.create.AllBlocks;
 import com.simibubi.create.content.processing.burner.BlazeBurnerBlock;
@@ -236,19 +238,19 @@ public final class InductionScenes {
 		Selection outlet = util.select()
 			.position(1, 3, 3);
 		Selection blower = util.select()
-			.position(2, 3, 2);
-		Selection driven = util.select()
-			.fromTo(2, 3, 2, 4, 3, 2);
-		Selection drive = util.select()
-			.fromTo(3, 3, 2, 4, 3, 2);
-		Selection cooler = util.select()
 			.position(2, 3, 1);
+		Selection driven = util.select()
+			.fromTo(2, 3, 1, 4, 3, 1);
+		Selection drive = util.select()
+			.fromTo(3, 3, 1, 4, 3, 1);
+		Selection cooler = util.select()
+			.position(2, 3, 2);
 		Selection airIntake = util.select()
 			.position(2, 3, 0);
 		BlockPos blowerPos = util.grid()
-			.at(2, 3, 2);
-		BlockPos coolerPos = util.grid()
 			.at(2, 3, 1);
+		BlockPos coolerPos = util.grid()
+			.at(2, 3, 2);
 
 		setThrow(scene, util.select()
 			.position(2, 1, 3), 0);
@@ -270,6 +272,9 @@ public final class InductionScenes {
 			.showSection(blower, Direction.SOUTH);
 		scene.world()
 			.showSection(airIntake, Direction.SOUTH);
+		// The plain pipe from blower to head, until the intercooler takes its place
+		scene.world()
+			.showSection(cooler, Direction.SOUTH);
 		scene.idle(15);
 		scene.overlay()
 			.showText(120)
@@ -329,7 +334,8 @@ public final class InductionScenes {
 		scene.idle(140);
 
 		scene.world()
-			.showSection(cooler, Direction.SOUTH);
+			.setBlock(coolerPos, CEBlocks.INTERCOOLER.getDefaultState()
+				.setValue(IntakeCoreBlock.AXIS, Direction.Axis.Z), true);
 		scene.idle(15);
 		scene.overlay()
 			.showText(120)
