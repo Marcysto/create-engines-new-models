@@ -26,6 +26,13 @@ class CECreativeOrderTest {
 	}
 
 	@Test
+	void sectionsAreCoarse() {
+		for (CECreativeOrder.Section section : CECreativeOrder.sections())
+			assertTrue(section.items()
+				.size() >= 10, section.key() + " is too small for a header of its own");
+	}
+
+	@Test
 	void unplacedItemGoesLast() {
 		assertEquals(CECreativeOrder.order().size(), CECreativeOrder.rank("some_new_item"));
 		assertTrue(CECreativeOrder.rank("some_new_item") > CECreativeOrder.rank("creative_service_kit"));

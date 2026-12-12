@@ -286,9 +286,9 @@ that changes how an existing engine behaves says so in its changelog. More on
 
 ## Changelog for 2.9.0
 
-- New, **the creative tab is split into titled sections:** Engine, Engine Parts, Casings, Intake and Boost, Exhaust and Brakes,
-  Cooling and Oil, Power and Control, Fuel and Refining, and Building and Service, each under its own name plate. The items
-  and their order are unchanged, and search and recipe viewers list them as before.
+- New, **the creative tab is split into titled sections:** Engine, Engine Parts, Casings, Airflow and Cooling, Fuel and
+  Refining, and Power and Tools, each under its own name plate. Starters, differentials, batteries and instruments now come
+  after the fuels, beside the blueprints and service kits; search and recipe viewers list the items as before.
 - Fixed, **the shafts on a differential's outputs line up with the shafts joined to them:** an output turning at a share of the
   input's speed was drawn at an angle of its own, so the joint looked broken. The gears inside follow.
 - Fixed, **blueprints keep the light or heavy connecting rod and the gasket fitted in an engine.** A blueprint recorded only the
