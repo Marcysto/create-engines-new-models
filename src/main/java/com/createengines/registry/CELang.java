@@ -36,6 +36,16 @@ public final class CELang {
 		});
 
 		REGISTRATE.addRawLang("itemGroup.create_engines.main", "Create: Engine Engineer");
+		REGISTRATE.addRawLang("itemGroup.create_engines.section.engine", "Engine");
+		REGISTRATE.addRawLang("itemGroup.create_engines.section.parts", "Engine Parts");
+		REGISTRATE.addRawLang("itemGroup.create_engines.section.casings", "Casings");
+		REGISTRATE.addRawLang("itemGroup.create_engines.section.intake", "Intake and Boost");
+		REGISTRATE.addRawLang("itemGroup.create_engines.section.exhaust", "Exhaust and Brakes");
+		REGISTRATE.addRawLang("itemGroup.create_engines.section.cooling", "Cooling and Oil");
+		REGISTRATE.addRawLang("itemGroup.create_engines.section.control", "Power and Control");
+		REGISTRATE.addRawLang("itemGroup.create_engines.section.fuel", "Fuel and Refining");
+		REGISTRATE.addRawLang("itemGroup.create_engines.section.building", "Building and Service");
+		REGISTRATE.addRawLang("itemGroup.create_engines.section.other", "Other");
 
 		raw("value.throw_angle", "Throw Angle");
 		raw("value.split_angle", "Split Pin Angle");

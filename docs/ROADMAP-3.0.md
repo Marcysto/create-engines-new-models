@@ -3702,6 +3702,11 @@ own. Item 4's loop was already in the Differential's Ponder page. Item 5: `diffe
 attached to the block, are attached too. Tests: `DrivelineSplitTest`, `VehicleDifferentialGameTests`. Still owed: a
 front, centre and rear build on wheels, and the steering face choice tried in a real vehicle.
 
+**Redesigned (2026-12-12, author: too like the Torsen), before any release.** The block is now the **Center Differential**
+(American spelling, id `center_differential`), laid out as a transfer case: rear output straight through, front output out
+one side, a planetary set in a copper drum, and a viscous coupling (`DifferentialSplit.viscous`, bias `1.5s / (1 + 1.5s)`
+for an unlocked slip `s`) in place of the lock dial. The notes above describe the first build. Unseen in game.
+
 **Removed (2026-12-12, author: unnecessary), before any release.** The Steering Differential is gone, with its forced split,
 its Ponder page (item 3 with it) and its goggle lines; brake steering on the Differential remains. The Centre Differential
 stays. No steering face choice is owed any more.

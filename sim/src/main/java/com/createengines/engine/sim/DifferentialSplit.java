@@ -60,20 +60,52 @@ public final class DifferentialSplit {
 		return new Split(share((1 - b) * openLeft + b), share((1 - b) * openRight + b));
 	}
 
-	/** The least and most share of the torque a centre differential's dial sends to the negative side; 0.5 is equal torque. */
+	/** The least and most share of the torque a center differential's dial sends to the negative side; 0.5 is equal torque. */
 	public static final double MIN_TO_LEFT = 0.3;
 	public static final double MAX_TO_LEFT = 0.7;
 
 	/**
-	 * {@link #split} with an uneven torque split, as a centre differential has. The side given more torque behaves as if its
+	 * {@link #split} with an uneven torque split, as a center differential has. The side given more torque behaves as if its
 	 * load were lighter, so the loads are weighted before the same law runs. At 0.5 it is exactly {@link #split}.
 	 *
 	 * @param toLeft the left side's share of the torque, held between {@link #MIN_TO_LEFT} and {@link #MAX_TO_LEFT};
 	 *               non-finite reads as 0.5
 	 */
 	public static Split split(double leftLoad, double rightLoad, double bias, double toLeft) {
-		double t = Double.isFinite(toLeft) ? Math.max(MIN_TO_LEFT, Math.min(MAX_TO_LEFT, toLeft)) : 0.5;
+		double t = torqueShare(toLeft);
 		return split(clean(leftLoad) * (2 * (1 - t)), clean(rightLoad) * (2 * t), bias);
+	}
+
+	/** How hard a viscous coupling locks per unit of slip: the sides' unlocked difference as a share of the input speed. */
+	public static final double VISCOUS_STRENGTH = 1.5;
+
+	/**
+	 * A center differential's split: {@link #split} with the torque split {@code toLeft}, locked by a viscous coupling
+	 * that grips harder the faster the sides differ (see {@link #viscousBias}).
+	 */
+	public static Split viscous(double leftLoad, double rightLoad, double toLeft) {
+		return split(leftLoad, rightLoad, viscousBias(leftLoad, rightLoad, toLeft), toLeft);
+	}
+
+	/**
+	 * The coupling's bias. Its drag grows with the sides' speed difference, and that difference shrinks as it drags, so with
+	 * {@code s} the difference left open and {@code k} {@link #VISCOUS_STRENGTH} they settle at {@code k*s / (1 + k*s)}:
+	 * nothing while the sides turn together, little for a small difference (a corner), most for a side that has lost its
+	 * load ({@code s} 2, bias 0.75). Found from the loads alone, so it cannot feed back on itself.
+	 */
+	public static double viscousBias(double leftLoad, double rightLoad, double toLeft) {
+		double t = torqueShare(toLeft);
+		double l = clean(leftLoad) * (1 - t);
+		double r = clean(rightLoad) * t;
+		double total = l + r;
+		if (!(total > 0) || !Double.isFinite(total))
+			return 0;
+		double drag = VISCOUS_STRENGTH * 2 * Math.abs(l - r) / total;
+		return drag / (1 + drag);
+	}
+
+	private static double torqueShare(double toLeft) {
+		return Double.isFinite(toLeft) ? Math.max(MIN_TO_LEFT, Math.min(MAX_TO_LEFT, toLeft)) : 0.5;
 	}
 
 	/** The least bias ratio a torque-sensing differential's dial gives: the grippy side may carry 1.5 times the slipping one. */

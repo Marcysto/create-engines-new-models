@@ -9,6 +9,8 @@ import com.createengines.registry.CELang;
 
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
@@ -43,7 +45,11 @@ public class TorsenDifferentialBlockEntity extends DifferentialBlockEntity {
 
 	@Override
 	protected Split freeSplit(double leftLoad, double rightLoad) {
-		sensed = DifferentialSplit.torsenBias(leftLoad, rightLoad, biasRatio());
+		double now = DifferentialSplit.torsenBias(leftLoad, rightLoad, biasRatio());
+		if (Math.abs(now - sensed) >= 0.01) {
+			sensed = now;
+			sendData();
+		}
 		return DifferentialSplit.torsen(leftLoad, rightLoad, biasRatio());
 	}
 
@@ -86,5 +92,18 @@ public class TorsenDifferentialBlockEntity extends DifferentialBlockEntity {
 	@Override
 	protected String hintKey() {
 		return "goggles.torsen_differential.hint";
+	}
+
+	@Override
+	protected void write(CompoundTag tag, HolderLookup.Provider registries, boolean clientPacket) {
+		super.write(tag, registries, clientPacket);
+		tag.putDouble("Sensed", sensed);
+	}
+
+	@Override
+	protected void read(CompoundTag tag, HolderLookup.Provider registries, boolean clientPacket) {
+		super.read(tag, registries, clientPacket);
+		double saved = tag.contains("Sensed") ? tag.getDouble("Sensed") : 1;
+		sensed = Double.isFinite(saved) ? Math.max(0, Math.min(1, saved)) : 1;
 	}
 }

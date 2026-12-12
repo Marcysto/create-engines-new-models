@@ -124,6 +124,21 @@ public class DifferentialBlockEntity extends SplitShaftBlockEntity {
 		return ((IRotate) getBlockState().getBlock()).getRotationAxis(getBlockState());
 	}
 
+	/** The face that gets the {@code left} share. */
+	public Direction outputA() {
+		return Direction.get(Direction.AxisDirection.NEGATIVE, outputs());
+	}
+
+	/** The face that gets the {@code right} share. */
+	public Direction outputB() {
+		return Direction.get(Direction.AxisDirection.POSITIVE, outputs());
+	}
+
+	/** Which way an output turns against the input: as a gearbox turns its output on the positive side. */
+	protected float turn(Direction output) {
+		return input().getAxisDirection() == Direction.AxisDirection.POSITIVE ? -1 : 1;
+	}
+
 	public Shares shares() {
 		return new Shares(split.left(), split.right());
 	}
@@ -176,8 +191,7 @@ public class DifferentialBlockEntity extends SplitShaftBlockEntity {
 			publishSignal(0);
 			return;
 		}
-		Direction.Axis axis = outputs();
-		DifferentialLoads.Loads loads = DifferentialLoads.read(this, axis);
+		DifferentialLoads.Loads loads = DifferentialLoads.read(this);
 		free = freeSplit(loads.left(), loads.right());
 		publishSignal(DifferentialSplit.signal(free.slip()));
 		Split wanted = signalLocked ? Split.EVEN : DifferentialSplit.capped(free,
@@ -187,7 +201,7 @@ public class DifferentialBlockEntity extends SplitShaftBlockEntity {
 			return;
 		// Leaving even is only safe while nothing gears the outputs back together
 		if (split.equals(Split.EVEN)) {
-			boolean nowTied = DifferentialLoads.tied(this, input(), axis);
+			boolean nowTied = DifferentialLoads.tied(this);
 			if (nowTied != tied) {
 				tied = nowTied;
 				sendData();
@@ -222,10 +236,9 @@ public class DifferentialBlockEntity extends SplitShaftBlockEntity {
 			return hasSource() && face == getSourceFacing() ? 1 : 0;
 		if (face == in)
 			return 1;
-		if (face.getAxis() != outputs())
-			return 0;
-		float sign = in.getAxisDirection() == Direction.AxisDirection.POSITIVE ? -1 : 1;
-		return sign * (float) (face.getAxisDirection() == Direction.AxisDirection.POSITIVE ? split.right() : split.left());
+		if (face == outputA())
+			return turn(face) * (float) split.left();
+		return face == outputB() ? turn(face) * (float) split.right() : 0;
 	}
 
 	@Override

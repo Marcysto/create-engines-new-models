@@ -11,11 +11,11 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "create_engines:centre_differential"
+          "name": "create_engines:center_differential"
         }
       ],
       "rolls": 1.0
     }
   ],
-  "random_sequence": "create_engines:blocks/centre_differential"
+  "random_sequence": "create_engines:blocks/center_differential"
 }

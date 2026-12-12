@@ -124,8 +124,8 @@ Minecraft 1.21.1 · NeoForge 21.1.219 or newer · Create 6.0.10 (build 257 or ne
   turned down, never silenced; music, menu sounds and voice chat are left alone. A **Transmission** shift profile dial
   (Economy, Normal, Sport) tunes its Auto mode, the **Black Box** replays back through a recorded run, and Display Links read
   an engine's boost, rated torque, fault and gear and a battery's charge
-- **Differentials** for vehicles and two-engine builds: open and limited-slip, torque-sensing, a Centre Differential with a
-  torque split and a Summing Differential for two engines on one load; Display Links read the slip and each side's speed
+- **Differentials** for vehicles and two-engine builds: open and limited-slip, torque-sensing, a planetary Center Differential
+  with a torque split and a Summing Differential for two engines on one load; Display Links read the slip and each side's speed
 - A forgiving early game: spark plug soot clears itself, goggles suggest fuel settings, and the Timing Tool can tune
   every injector in one click
 - **Blueprints**: a Blueprint records a built engine's layout and every dial, copies the whole tune onto another engine of the

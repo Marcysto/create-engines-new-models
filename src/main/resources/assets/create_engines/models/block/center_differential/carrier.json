@@ -1,0 +1,207 @@
+{
+  "parent": "block/block",
+  "textures": {
+    "gear": "create_engines:block/steel",
+    "particle": "create_engines:block/steel"
+  },
+  "elements": [
+    {
+      "name": "Arm x",
+      "from": [
+        4.4,
+        7.6,
+        7.4
+      ],
+      "to": [
+        11.6,
+        8.4,
+        8.6
+      ],
+      "faces": {
+        "north": {
+          "texture": "#gear"
+        },
+        "south": {
+          "texture": "#gear"
+        },
+        "east": {
+          "texture": "#gear"
+        },
+        "west": {
+          "texture": "#gear"
+        },
+        "up": {
+          "texture": "#gear"
+        },
+        "down": {
+          "texture": "#gear"
+        }
+      }
+    },
+    {
+      "name": "Arm z",
+      "from": [
+        7.4,
+        7.62,
+        4.4
+      ],
+      "to": [
+        8.6,
+        8.38,
+        11.6
+      ],
+      "faces": {
+        "north": {
+          "texture": "#gear"
+        },
+        "south": {
+          "texture": "#gear"
+        },
+        "east": {
+          "texture": "#gear"
+        },
+        "west": {
+          "texture": "#gear"
+        },
+        "up": {
+          "texture": "#gear"
+        },
+        "down": {
+          "texture": "#gear"
+        }
+      }
+    },
+    {
+      "name": "Pin 4.9 8",
+      "from": [
+        4.45,
+        6.4,
+        7.55
+      ],
+      "to": [
+        5.3500000000000005,
+        9.6,
+        8.45
+      ],
+      "faces": {
+        "north": {
+          "texture": "#gear"
+        },
+        "south": {
+          "texture": "#gear"
+        },
+        "east": {
+          "texture": "#gear"
+        },
+        "west": {
+          "texture": "#gear"
+        },
+        "up": {
+          "texture": "#gear"
+        },
+        "down": {
+          "texture": "#gear"
+        }
+      }
+    },
+    {
+      "name": "Pin 11.1 8",
+      "from": [
+        10.65,
+        6.4,
+        7.55
+      ],
+      "to": [
+        11.549999999999999,
+        9.6,
+        8.45
+      ],
+      "faces": {
+        "north": {
+          "texture": "#gear"
+        },
+        "south": {
+          "texture": "#gear"
+        },
+        "east": {
+          "texture": "#gear"
+        },
+        "west": {
+          "texture": "#gear"
+        },
+        "up": {
+          "texture": "#gear"
+        },
+        "down": {
+          "texture": "#gear"
+        }
+      }
+    },
+    {
+      "name": "Pin 8 4.9",
+      "from": [
+        7.55,
+        6.4,
+        4.45
+      ],
+      "to": [
+        8.45,
+        9.6,
+        5.3500000000000005
+      ],
+      "faces": {
+        "north": {
+          "texture": "#gear"
+        },
+        "south": {
+          "texture": "#gear"
+        },
+        "east": {
+          "texture": "#gear"
+        },
+        "west": {
+          "texture": "#gear"
+        },
+        "up": {
+          "texture": "#gear"
+        },
+        "down": {
+          "texture": "#gear"
+        }
+      }
+    },
+    {
+      "name": "Pin 8 11.1",
+      "from": [
+        7.55,
+        6.4,
+        10.65
+      ],
+      "to": [
+        8.45,
+        9.6,
+        11.549999999999999
+      ],
+      "faces": {
+        "north": {
+          "texture": "#gear"
+        },
+        "south": {
+          "texture": "#gear"
+        },
+        "east": {
+          "texture": "#gear"
+        },
+        "west": {
+          "texture": "#gear"
+        },
+        "up": {
+          "texture": "#gear"
+        },
+        "down": {
+          "texture": "#gear"
+        }
+      }
+    }
+  ]
+}

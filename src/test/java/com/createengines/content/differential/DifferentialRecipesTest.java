@@ -24,9 +24,9 @@ class DifferentialRecipesTest {
 	}
 
 	@Test
-	void centreDifferentialIsBuiltFromTheDifferential() throws IOException {
-		JsonObject recipe = recipe("centre_differential");
-		assertEquals("create_engines:centre_differential", recipe.getAsJsonObject("result").get("id").getAsString());
+	void centerDifferentialIsBuiltFromTheDifferential() throws IOException {
+		JsonObject recipe = recipe("center_differential");
+		assertEquals("create_engines:center_differential", recipe.getAsJsonObject("result").get("id").getAsString());
 		assertEquals("create_engines:differential", ingredient(recipe, "D"));
 	}
 

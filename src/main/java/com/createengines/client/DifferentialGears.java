@@ -1,5 +1,7 @@
 package com.createengines.client;
 
+import com.createengines.content.differential.DifferentialBlockEntity;
+import com.createengines.registry.CEPartialModels;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.simibubi.create.AllPartialModels;
@@ -31,6 +33,14 @@ final class DifferentialGears {
 	private static final float WORM_SIDE = 2.1f;
 	private static final float ELEMENT = 1.1f;
 	private static final float ELEMENT_AT = 3.1f;
+
+	/** The planetary set: tip radii of the sun, a planet and the ring's teeth, and where its parts sit along {@code w}. */
+	private static final float SUN = 1.8f;
+	private static final float PLANET_OF_SET = 1.3f;
+	private static final float RING = SUN + 2 * PLANET_OF_SET;
+	private static final float SET_AT = -4.4f;
+	/** The bevel pair that takes the drive out to the side. */
+	private static final float BEVEL = 2.4f;
 
 	private final PoseStack ms;
 	private final VertexConsumer buffer;
@@ -110,6 +120,45 @@ final class DifferentialGears {
 		for (Direction axle : new Direction[] {outputDir, outputDir.getOpposite()})
 			rod(axle, 2.5f, CROWN_AT, 0.45f, carrier);
 		drive(carrier, pinion);
+	}
+
+	/**
+	 * The center differential's planetary transfer case. The input turns the planet carrier, the ring turns the rear
+	 * shaft straight behind it and the sun drives the front output through a bevel pair. {@code frontAngle} and
+	 * {@code rearAngle} are the two output shafts' own; the set's turns are found from the shares, so its teeth roll.
+	 */
+	void drawPlanetary(float time, float speed, DifferentialBlockEntity.Shares shares, Direction front, float frontAngle,
+					   float rearAngle) {
+		Direction.Axis through = inputDir.getAxis();
+		float sunShare = (float) shares.left();
+		float ringShare = (float) shares.right();
+		float carrierShare = (SUN * sunShare + RING * ringShare) / (SUN + RING);
+		float sun = turned(time, speed * sunShare);
+		float ring = turned(time, speed * ringShare);
+		float carrier = turned(time, speed * carrierShare);
+		float planet = turned(time, -speed * (sunShare - carrierShare) * SUN / PLANET_OF_SET);
+		Direction turn = Direction.get(Direction.AxisDirection.POSITIVE, through);
+		for (int i = 0; i < 2; i++) {
+			float w = SET_AT - 0.4f + i * 0.8f;
+			cog(AllPartialModels.SHAFTLESS_COGWHEEL, 0, 0, w, SUN / SMALL, through, sun, null, 0);
+			for (int n = 0; n < 4; n++) {
+				float at = n % 2 == 0 ? 1 : -1;
+				float far = at * (SUN + PLANET_OF_SET);
+				cog(AllPartialModels.SHAFTLESS_COGWHEEL, n < 2 ? far : 0, n < 2 ? 0 : far, w, PLANET_OF_SET / SMALL,
+					through, planet, turn, carrier);
+			}
+		}
+		cog(CEPartialModels.CENTER_DIFFERENTIAL_RING, 0, 0, SET_AT, 1, through, ring, null, 0);
+		cog(CEPartialModels.CENTER_DIFFERENTIAL_HUB, 0, 0, SET_AT - 0.9f, 1, through, ring, null, 0);
+		cog(CEPartialModels.CENTER_DIFFERENTIAL_CARRIER, 0, 0, SET_AT + 1.1f, 1, through, carrier, null, 0);
+		// The sun's sleeve round the input shaft, out to the bevel pair
+		SuperByteBuffer sleeve = CachedBuffers.partialFacing(AllPartialModels.SHAFT_HALF, state, inputDir);
+		sleeve.rotateCentered(sun, turn);
+		trim(sleeve, inputDir, SET_AT, -BEVEL, 1.3f);
+		sleeve.light(light).renderInto(ms, buffer);
+		float side = front.getAxisDirection().getStep();
+		cog(AllPartialModels.SHAFTLESS_COGWHEEL, 0, 0, -BEVEL, BEVEL / SMALL, through, sun, null, 0);
+		cog(AllPartialModels.SHAFTLESS_COGWHEEL, side * BEVEL, 0, 0, BEVEL / SMALL, outputDir.getAxis(), frontAngle, null, 0);
 	}
 
 	/** The crown gears on the carrier and the input pinion that meets both their rims. */

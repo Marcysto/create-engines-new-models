@@ -1,6 +1,5 @@
 package com.createengines.content.differential;
 
-import com.simibubi.create.content.kinetics.base.DirectionalAxisKineticBlock;
 import com.simibubi.create.content.kinetics.base.IRotate;
 import com.simibubi.create.foundation.blockEntity.behaviour.ValueBoxTransform;
 
@@ -25,7 +24,6 @@ class DifferentialValueBox extends ValueBoxTransform.Sided {
 
 	@Override
 	protected boolean isSideActive(BlockState state, Direction direction) {
-		return direction != state.getValue(DirectionalAxisKineticBlock.FACING)
-			&& direction.getAxis() != ((IRotate) state.getBlock()).getRotationAxis(state);
+		return !((IRotate) state.getBlock()).hasShaftTowards(null, null, state, direction);
 	}
 }

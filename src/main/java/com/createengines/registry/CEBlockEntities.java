@@ -278,9 +278,9 @@ public final class CEBlockEntities {
 		.renderer(() -> com.createengines.client.DifferentialRenderer::new)
 		.register();
 
-	public static final BlockEntityEntry<com.createengines.content.differential.CentreDifferentialBlockEntity> CENTRE_DIFFERENTIAL = REGISTRATE
-		.blockEntity("centre_differential", com.createengines.content.differential.CentreDifferentialBlockEntity::new)
-		.validBlocks(CEDrivelineBlocks.CENTRE_DIFFERENTIAL)
+	public static final BlockEntityEntry<com.createengines.content.differential.CenterDifferentialBlockEntity> CENTER_DIFFERENTIAL = REGISTRATE
+		.blockEntity("center_differential", com.createengines.content.differential.CenterDifferentialBlockEntity::new)
+		.validBlocks(CEDrivelineBlocks.CENTER_DIFFERENTIAL)
 		.renderer(() -> com.createengines.client.DifferentialRenderer::new)
 		.register();
 

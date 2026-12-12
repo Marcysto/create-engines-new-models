@@ -1,7 +1,8 @@
 package com.createengines.gametest;
 
 import com.createengines.CreateEngines;
-import com.createengines.content.differential.CentreDifferentialBlockEntity;
+import com.createengines.content.differential.CenterDifferentialBlock;
+import com.createengines.content.differential.CenterDifferentialBlockEntity;
 import com.createengines.content.differential.DifferentialBlockEntity;
 import com.createengines.registry.CEDrivelineBlocks;
 import com.simibubi.create.AllBlocks;
@@ -9,7 +10,6 @@ import com.simibubi.create.content.kinetics.base.DirectionalAxisKineticBlock;
 import com.simibubi.create.content.kinetics.base.KineticBlockEntity;
 import com.simibubi.create.content.kinetics.motor.CreativeMotorBlock;
 import com.simibubi.create.content.kinetics.motor.CreativeMotorBlockEntity;
-import com.tterrag.registrate.util.entry.BlockEntry;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -18,14 +18,15 @@ import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
 /**
- * The Centre Differential on {@link TorsenDifferentialGameTests}' rig: a motor from the north, outputs west
- * and east. The law is unit-tested ({@code DrivelineSplitTest}).
+ * The Center Differential as a transfer case: a motor from the north, the rear output straight on to the south and the
+ * front one out to the east. The law is unit-tested ({@code DrivelineSplitTest}).
  */
 @GameTestHolder(CreateEngines.MOD_ID)
 @PrefixGameTestTemplate(false)
@@ -35,66 +36,87 @@ public class VehicleDifferentialGameTests {
 	private static final BlockPos MOTOR = new BlockPos(3, 1, 1);
 	private static final BlockPos INPUT = new BlockPos(3, 1, 2);
 	private static final BlockPos DIFF = new BlockPos(3, 1, 3);
-	private static final BlockPos LEFT = DIFF.west();
-	private static final BlockPos RIGHT = DIFF.east();
+	private static final BlockPos FRONT = DIFF.east();
+	private static final BlockPos REAR = DIFF.south();
 
 	@GameTest(template = "empty", timeoutTicks = 300)
 	public static void theTorqueSplitMovesSpeedBetweenEqualLoads(GameTestHelper helper) {
-		build(helper, CEDrivelineBlocks.CENTRE_DIFFERENTIAL);
-		helper.setBlock(LEFT.west(), press());
-		helper.setBlock(RIGHT.east(), press());
+		build(helper);
+		helper.setBlock(FRONT.east(), press(Direction.EAST));
+		helper.setBlock(REAR.south(), press(Direction.NORTH));
 		helper.runAtTickTime(60, () -> {
 			intact(helper);
-			helper.assertTrue(speed(helper, LEFT) == SPEED && speed(helper, RIGHT) == SPEED, "Even at 50: " + speeds(helper));
-			CentreDifferentialBlockEntity be = helper.getBlockEntity(DIFF);
-			be.splitDial.setValue(70);
+			helper.assertTrue(speed(helper, FRONT) == SPEED && speed(helper, REAR) == SPEED, "Even at 50: " + speeds(helper));
+			KineticBlockEntity in = helper.getBlockEntity(INPUT);
+			KineticBlockEntity rear = helper.getBlockEntity(REAR);
+			helper.assertTrue(rear.getSpeed() == in.getSpeed(), "The rear shaft runs straight through: " + rear.getSpeed());
+			CenterDifferentialBlockEntity be = helper.getBlockEntity(DIFF);
+			be.lockDial.setValue(70);
 		});
 		helper.runAtTickTime(160, () -> {
 			intact(helper);
-			helper.assertTrue(speed(helper, LEFT) > speed(helper, RIGHT), "West given more: " + speeds(helper));
-			helper.assertTrue(speed(helper, LEFT) + speed(helper, RIGHT) == 2 * SPEED, "Mean kept: " + speeds(helper));
+			helper.assertTrue(speed(helper, FRONT) > speed(helper, REAR), "Front given more: " + speeds(helper));
+			helper.assertTrue(speed(helper, FRONT) + speed(helper, REAR) == 2 * SPEED, "Mean kept: " + speeds(helper));
+			// Open, 70% to the front would be 1.4 times the input; the coupling holds it well under that
+			helper.assertTrue(speed(helper, FRONT) < 1.3 * SPEED, "Coupling: " + speeds(helper));
 			helper.setBlock(DIFF.below(), Blocks.REDSTONE_BLOCK.defaultBlockState());
 		});
 		helper.runAtTickTime(260, () -> {
 			intact(helper);
-			helper.assertTrue(speed(helper, LEFT) == SPEED && speed(helper, RIGHT) == SPEED, "Locked: " + speeds(helper));
+			helper.assertTrue(speed(helper, FRONT) == SPEED && speed(helper, REAR) == SPEED, "Locked: " + speeds(helper));
 			helper.succeed();
 		});
 	}
 
 	@GameTest(template = "empty", timeoutTicks = 100)
-	public static void bothCentreDialsAreSaved(GameTestHelper helper) {
-		build(helper, CEDrivelineBlocks.CENTRE_DIFFERENTIAL);
+	public static void theCenterDialAndCouplingAreSaved(GameTestHelper helper) {
+		build(helper);
 		helper.runAtTickTime(10, () -> {
-			CentreDifferentialBlockEntity be = helper.getBlockEntity(DIFF);
-			be.lockDial.setValue(40);
-			be.splitDial.setValue(35);
+			CenterDifferentialBlockEntity be = helper.getBlockEntity(DIFF);
+			be.lockDial.setValue(35);
 			CompoundTag saved = be.saveWithoutMetadata(helper.getLevel()
 				.registryAccess());
 			BlockPos spare = new BlockPos(6, 1, 1);
-			helper.setBlock(spare, diff(CEDrivelineBlocks.CENTRE_DIFFERENTIAL));
-			CentreDifferentialBlockEntity other = helper.getBlockEntity(spare);
+			helper.setBlock(spare, diff());
+			CenterDifferentialBlockEntity other = helper.getBlockEntity(spare);
 			other.loadWithComponents(saved, helper.getLevel()
 				.registryAccess());
-			helper.assertTrue(other.lockDial.getValue() == 40 && other.splitDial.getValue() == 35,
-				"Dials: " + other.lockDial.getValue() + ", " + other.splitDial.getValue());
+			helper.assertTrue(other.lockDial.getValue() == 35 && other.bias() == be.bias(),
+				"Saved: " + other.lockDial.getValue() + ", " + other.bias());
 			helper.succeed();
 		});
 	}
 
-	private static void build(GameTestHelper helper, BlockEntry<?> block) {
+	@GameTest(template = "empty", timeoutTicks = 100)
+	public static void theFrontOutputFlipsAndTurnsWithTheBlock(GameTestHelper helper) {
+		BlockState state = diff();
+		CenterDifferentialBlock block = (CenterDifferentialBlock) state.getBlock();
+		helper.assertTrue(block.sideOutput(state) == Direction.EAST, "East first");
+		BlockState flipped = block.getRotatedBlockState(state, Direction.EAST);
+		helper.assertTrue(block.sideOutput(flipped) == Direction.WEST, "A wrench on the side moves it across");
+		for (Rotation rotation : Rotation.values())
+			for (BlockState at : new BlockState[] {state, flipped}) {
+				BlockState turned = at.rotate(rotation);
+				helper.assertTrue(block.sideOutput(turned) == rotation.rotate(block.sideOutput(at))
+					&& turned.getValue(DirectionalAxisKineticBlock.FACING) == rotation.rotate(Direction.NORTH),
+					"Turned " + rotation + ": " + turned);
+			}
+		helper.succeed();
+	}
+
+	private static void build(GameTestHelper helper) {
 		helper.setBlock(MOTOR, AllBlocks.CREATIVE_MOTOR.getDefaultState()
 			.setValue(CreativeMotorBlock.FACING, Direction.SOUTH));
 		helper.setBlock(INPUT, shaft(Axis.Z));
-		helper.setBlock(DIFF, diff(block));
-		helper.setBlock(LEFT, shaft(Axis.X));
-		helper.setBlock(RIGHT, shaft(Axis.X));
+		helper.setBlock(DIFF, diff());
+		helper.setBlock(FRONT, shaft(Axis.X));
+		helper.setBlock(REAR, shaft(Axis.Z));
 		CreativeMotorBlockEntity motor = helper.getBlockEntity(MOTOR);
 		motor.generatedSpeed.setValue(SPEED);
 	}
 
-	private static BlockState diff(BlockEntry<?> block) {
-		return block.getDefaultState()
+	private static BlockState diff() {
+		return CEDrivelineBlocks.CENTER_DIFFERENTIAL.getDefaultState()
 			.setValue(DirectionalAxisKineticBlock.FACING, Direction.NORTH)
 			.setValue(DirectionalAxisKineticBlock.AXIS_ALONG_FIRST_COORDINATE, true);
 	}
@@ -104,14 +126,14 @@ public class VehicleDifferentialGameTests {
 			.setValue(BlockStateProperties.AXIS, axis);
 	}
 
-	private static BlockState press() {
+	private static BlockState press(Direction facing) {
 		return AllBlocks.MECHANICAL_PRESS.getDefaultState()
-			.setValue(BlockStateProperties.HORIZONTAL_FACING, Direction.EAST);
+			.setValue(BlockStateProperties.HORIZONTAL_FACING, facing);
 	}
 
 	private static void intact(GameTestHelper helper) {
 		helper.assertTrue(helper.getBlockEntity(DIFF) instanceof DifferentialBlockEntity, "The differential was destroyed");
-		for (BlockPos at : new BlockPos[] {INPUT, LEFT, RIGHT})
+		for (BlockPos at : new BlockPos[] {INPUT, FRONT, REAR})
 			helper.assertTrue(helper.getBlockState(at)
 				.getBlock() != Blocks.AIR, "A shaft was destroyed at " + at);
 	}
@@ -121,6 +143,6 @@ public class VehicleDifferentialGameTests {
 	}
 
 	private static String speeds(GameTestHelper helper) {
-		return "left " + speed(helper, LEFT) + ", right " + speed(helper, RIGHT);
+		return "front " + speed(helper, FRONT) + ", rear " + speed(helper, REAR);
 	}
 }

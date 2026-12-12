@@ -9,61 +9,68 @@ import net.createmod.ponder.api.scene.Selection;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 
-/** The Centre Differential (2.9). Text here is the English source; datagen writes it to the lang file. */
+/** The Center Differential (2.9). Text here is the English source; datagen writes it to the lang file. */
 public final class VehicleDifferentialScenes {
 
 	private VehicleDifferentialScenes() {
 	}
 
-	private record Rig(CreateSceneBuilder scene, Selection box, Selection west, Selection east, BlockPos boxPos) {
-
-		void speeds(float westSpeed, float eastSpeed) {
-			scene.world()
-				.setKineticSpeed(west, westSpeed);
-			scene.world()
-				.setKineticSpeed(east, eastSpeed);
-		}
-	}
-
-	/** The differential's layout: drive in from the north, a flywheel on each output, a lever over the box. */
-	private static Rig rig(SceneBuilder builder, SceneBuildingUtil util, String id, String title) {
+	public static void center(SceneBuilder builder, SceneBuildingUtil util) {
 		CreateSceneBuilder scene = new CreateSceneBuilder(builder);
-		scene.title(id, title);
+		scene.title("center_differential", "All-Wheel Drive with a Center Differential");
 		scene.configureBasePlate(0, 0, 7);
 		scene.world()
 			.showSection(util.select()
 				.layer(0), Direction.UP);
+		BlockPos at = util.grid()
+			.at(3, 1, 2);
 		Selection input = util.select()
 			.fromTo(3, 1, 0, 3, 1, 1);
-		Rig rig = new Rig(scene, util.select()
-			.position(3, 1, 2),
-			util.select()
-				.fromTo(0, 1, 2, 2, 1, 2),
-			util.select()
-				.fromTo(4, 1, 2, 6, 1, 2),
-			util.grid()
-				.at(3, 1, 2));
+		Selection box = util.select()
+			.position(3, 1, 2);
+		Selection rear = util.select()
+			.fromTo(3, 1, 3, 3, 1, 4);
+		Selection front = util.select()
+			.fromTo(4, 1, 2, 6, 1, 2);
 		scene.world()
 			.showSection(input, Direction.DOWN);
 		scene.world()
 			.setKineticSpeed(input, 32);
 		scene.idle(10);
 		scene.world()
-			.showSection(rig.box(), Direction.DOWN);
+			.showSection(box, Direction.DOWN);
 		scene.world()
-			.showSection(rig.west(), Direction.EAST);
+			.showSection(rear, Direction.NORTH);
 		scene.world()
-			.showSection(rig.east(), Direction.WEST);
+			.showSection(front, Direction.WEST);
 		scene.world()
-			.setKineticSpeed(rig.box(), 32);
-		rig.speeds(32, 32);
+			.setKineticSpeed(box.add(rear)
+				.add(front), 32);
 		scene.idle(15);
-		return rig;
+		say(scene, 130, PonderPalette.WHITE,
+			"A Center Differential is the transfer case of an all-wheel drive. The rear output runs straight through it and the front output leaves one side. A wrench on a side moves the front output across.",
+			util, at);
+		scene.world()
+			.setKineticSpeed(front, 38);
+		scene.world()
+			.setKineticSpeed(rear, 26);
+		say(scene, 130, PonderPalette.GREEN,
+			"The dial is the torque split: 30 to 70 percent to the front. The output given more turns faster on equal loads.",
+			util, util.grid()
+				.at(5, 1, 2));
+		scene.world()
+			.setKineticSpeed(front, 34);
+		scene.world()
+			.setKineticSpeed(rear, 30);
+		say(scene, 130, PonderPalette.BLUE,
+			"A viscous coupling locks it, harder the faster front and rear differ: it lets them differ a little in a corner and holds on when one end loses grip. A redstone signal locks it fully.",
+			util, at);
+		scene.markAsFinished();
 	}
 
-	private static void say(Rig rig, int ticks, PonderPalette colour, String text, SceneBuildingUtil util, BlockPos at) {
-		rig.scene()
-			.overlay()
+	private static void say(CreateSceneBuilder scene, int ticks, PonderPalette colour, String text, SceneBuildingUtil util,
+							BlockPos at) {
+		scene.overlay()
 			.showText(ticks)
 			.attachKeyFrame()
 			.colored(colour)
@@ -71,25 +78,6 @@ public final class VehicleDifferentialScenes {
 			.pointAt(util.vector()
 				.topOf(at))
 			.placeNearTarget();
-		rig.scene()
-			.idle(ticks + 10);
-	}
-
-	public static void centre(SceneBuilder builder, SceneBuildingUtil util) {
-		Rig rig = rig(builder, util, "centre_differential", "All-Wheel Drive with a Centre Differential");
-		say(rig, 120, PonderPalette.WHITE,
-			"A Centre Differential sits between the two axles of an all-wheel drive. Its outputs go to a front and a rear Differential, and each of those to its own two wheels.",
-			util, rig.boxPos());
-		rig.speeds(38, 26);
-		say(rig, 130, PonderPalette.GREEN,
-			"The lower dial is the torque split: 30 to 70 percent to the west or north output. The side given more turns faster on equal loads. At 50 it is an ordinary Differential.",
-			util, util.grid()
-				.at(1, 1, 2));
-		rig.speeds(32, 32);
-		say(rig, 110, PonderPalette.BLUE,
-			"The upper dial locks it, from 0 open to 100 locked, and a redstone signal on a free face locks it fully. A comparator reads how far the sides would differ.",
-			util, rig.boxPos());
-		rig.scene()
-			.markAsFinished();
+		scene.idle(ticks + 10);
 	}
 }

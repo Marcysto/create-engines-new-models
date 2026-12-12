@@ -461,6 +461,9 @@ public final class ClientAudit {
 						.getFluidType()
 						.getDescriptionId());
 		need(report, "creative tab", "itemGroup." + NS + ".main");
+		for (int section = 0; section <= com.createengines.registry.CECreativeOrder.sections()
+			.size(); section++)
+			need(report, "creative tab section", com.createengines.registry.CECreativeOrder.titleKey(section));
 		for (var refusal : com.createengines.engine.blueprint.BlueprintException.Refusal.values())
 			need(report, "blueprint refusal " + refusal, NS + ".blueprint.refusal." + refusal.name()
 				.toLowerCase(java.util.Locale.ROOT));

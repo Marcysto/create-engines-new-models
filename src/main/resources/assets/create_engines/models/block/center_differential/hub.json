@@ -1,0 +1,108 @@
+{
+  "parent": "block/block",
+  "textures": {
+    "gear": "create_engines:block/brass",
+    "particle": "create_engines:block/brass"
+  },
+  "elements": [
+    {
+      "name": "Spoke x",
+      "from": [
+        3,
+        7.7,
+        7.5
+      ],
+      "to": [
+        13,
+        8.3,
+        8.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#gear"
+        },
+        "south": {
+          "texture": "#gear"
+        },
+        "east": {
+          "texture": "#gear"
+        },
+        "west": {
+          "texture": "#gear"
+        },
+        "up": {
+          "texture": "#gear"
+        },
+        "down": {
+          "texture": "#gear"
+        }
+      }
+    },
+    {
+      "name": "Spoke z",
+      "from": [
+        7.5,
+        7.72,
+        3
+      ],
+      "to": [
+        8.5,
+        8.28,
+        13
+      ],
+      "faces": {
+        "north": {
+          "texture": "#gear"
+        },
+        "south": {
+          "texture": "#gear"
+        },
+        "east": {
+          "texture": "#gear"
+        },
+        "west": {
+          "texture": "#gear"
+        },
+        "up": {
+          "texture": "#gear"
+        },
+        "down": {
+          "texture": "#gear"
+        }
+      }
+    },
+    {
+      "name": "Hub",
+      "from": [
+        6.6,
+        7.5,
+        6.6
+      ],
+      "to": [
+        9.4,
+        8.5,
+        9.4
+      ],
+      "faces": {
+        "north": {
+          "texture": "#gear"
+        },
+        "south": {
+          "texture": "#gear"
+        },
+        "east": {
+          "texture": "#gear"
+        },
+        "west": {
+          "texture": "#gear"
+        },
+        "up": {
+          "texture": "#gear"
+        },
+        "down": {
+          "texture": "#gear"
+        }
+      }
+    }
+  ]
+}

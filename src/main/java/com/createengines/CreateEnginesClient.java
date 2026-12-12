@@ -47,6 +47,8 @@ public class CreateEnginesClient {
 		NeoForge.EVENT_BUS.addListener(FuelTooltips::onTooltip);
 		NeoForge.EVENT_BUS.addListener(com.createengines.client.PartTooltips::onTooltip);
 		NeoForge.EVENT_BUS.addListener(com.createengines.client.BuildPreview::onRender);
+		NeoForge.EVENT_BUS.addListener(com.createengines.client.CreativeSectionHeaders::beforeRender);
+		NeoForge.EVENT_BUS.addListener(com.createengines.client.CreativeSectionHeaders::drawHeaders);
 		NeoForge.EVENT_BUS.addListener(com.createengines.client.ShaftClock::onRenderFrame);
 		NeoForge.EVENT_BUS.addListener(com.createengines.client.render.ColdFrost::onRender);
 		NeoForge.EVENT_BUS.addListener(com.createengines.client.render.ColdFrost::onClientTick);

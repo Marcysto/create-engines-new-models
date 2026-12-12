@@ -1,0 +1,27 @@
+{
+  "variants": {
+    "facing=down": {
+      "model": "create_engines:block/center_differential/block",
+      "x": 270
+    },
+    "facing=east": {
+      "model": "create_engines:block/center_differential/block",
+      "y": 270
+    },
+    "facing=north": {
+      "model": "create_engines:block/center_differential/block",
+      "y": 180
+    },
+    "facing=south": {
+      "model": "create_engines:block/center_differential/block"
+    },
+    "facing=up": {
+      "model": "create_engines:block/center_differential/block",
+      "x": 90
+    },
+    "facing=west": {
+      "model": "create_engines:block/center_differential/block",
+      "y": 90
+    }
+  }
+}

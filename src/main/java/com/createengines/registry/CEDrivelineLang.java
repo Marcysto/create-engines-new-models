@@ -24,14 +24,14 @@ final class CEDrivelineLang {
 		raw("goggles.torsen_differential.ratio", "Bias ratio %1$s:1, sensed bias %2$s%% (100 locked)");
 		raw("goggles.torsen_differential.hint",
 			"Drive goes in at the face with the single shaft and out of the two faces on either side of it. The sides stay locked together while the heavier load is within the bias ratio of the lighter, and past it the grippy side is let go smoothly, so a wheel that loses some grip loses less than on an open differential. A wheel hanging in the air is past any ratio. Any redstone signal locks it. A comparator reads how far the sides differ");
-		raw("goggles.centre_differential", "Centre Differential");
+		raw("goggles.center_differential", "Center Differential");
 		raw("value.torque_split", "Torque split");
-		raw("goggles.centre_differential.split", "Torque split: %1$s%% to the west or north side, %2$s%% to the other");
-		raw("goggles.centre_differential.hint",
-			"A Differential with a torque split, for between the two axles of an all-wheel drive. Drive goes in at the face with the single shaft and out of the two faces on either side of it. The upper dial locks it, 0 open to 100 locked; the lower one gives the west or north output 30 to 70 percent of the torque, so it turns faster than the other on equal loads. Any redstone signal locks it");
+		raw("goggles.center_differential.split", "Torque split: %1$s%% front, %2$s%% rear; coupling %3$s%% locked");
+		raw("goggles.center_differential.hint",
+			"The transfer case of an all-wheel drive. Drive goes in at the face with the single shaft, the rear output leaves straight through the face opposite and the front output leaves one side; a wrench on a side moves it across. The dial gives the front 30 to 70 percent of the torque. A viscous coupling locks it harder the faster front and rear differ, and any redstone signal locks it fully");
 		raw("display_source.differential_slip", "Differential: Slip");
-		raw("display_source.differential_speed_a", "Differential: West or North Side Speed");
-		raw("display_source.differential_speed_b", "Differential: East or South Side Speed");
+		raw("display_source.differential_speed_a", "Differential: West, North or Front Speed");
+		raw("display_source.differential_speed_b", "Differential: East, South or Rear Speed");
 		raw("goggles.summing_differential", "Summing Differential");
 		raw("goggles.summing_differential.loads", "Load on the two engines: %1$s and %2$s stress per RPM");
 		raw("value.summing_bias", "Torque to engine A");

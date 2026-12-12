@@ -286,6 +286,9 @@ that changes how an existing engine behaves says so in its changelog. More on
 
 ## Changelog for 2.9.0
 
+- New, **the creative tab is split into titled sections:** Engine, Engine Parts, Casings, Intake and Boost, Exhaust and Brakes,
+  Cooling and Oil, Power and Control, Fuel and Refining, and Building and Service, each under its own name plate. The items
+  and their order are unchanged, and search and recipe viewers list them as before.
 - Fixed, **the shafts on a differential's outputs line up with the shafts joined to them:** an output turning at a share of the
   input's speed was drawn at an angle of its own, so the joint looked broken. The gears inside follow.
 - Fixed, **blueprints keep the light or heavy connecting rod and the gasket fitted in an engine.** A blueprint recorded only the
@@ -606,11 +609,14 @@ that changes how an existing engine behaves says so in its changelog. More on
   wheel that loses some grip, not one lifted off the ground: that is the redstone lock's job, which works as on the
   Differential, as do the comparator, the faces and the Offroad brake. Goggles show the ratio and the sensed bias. Crafted
   from a Differential, a precision mechanism, two large cogwheels and a shaft.
-- New, in progress, **the Centre Differential**, for between the two axles of an all-wheel drive: a Differential (its lock
-  dial, redstone lock, comparator and Offroad brake) with a second dial, the **torque split**, 30 to 70% to the west or
-  north output (default 50, an ordinary Differential). The side given more torque turns faster on equal loads. Put a
-  Differential on each of its outputs for the front and rear axles. Crafted from a Differential, a brass sheet, two
-  cogwheels and a shaft.
+- New, in progress, **the Center Differential**, the transfer case of an all-wheel drive: drive goes in at its single
+  shaft, the **rear output runs straight through** and the **front output leaves one side** (a wrench on a side moves it
+  across). Inside is a planetary set you can see. Its dial is the **torque split**, 30 to 70% to the front (default 50);
+  the output given more turns faster on equal loads. A **viscous coupling** locks it, harder the faster front and rear
+  differ: nothing while they turn together, little in a corner, up to 75% when one end has no load at all, so it never
+  goes dead with a wheel off the ground. A redstone signal locks it fully, and the comparator, Offroad brake and Display
+  Link sources work as on the Differential. Put a Differential on each output for the two axles. Crafted from a
+  Differential, a brass sheet, two cogwheels and a shaft.
 - New, **Display Link sources on the differentials with two outputs:** the slip between the sides (a percentage or a bar)
   and each side's speed in RPM.
 - New, in progress, **the Summing Differential**: two engines onto one load without making them one engine. Put the end of

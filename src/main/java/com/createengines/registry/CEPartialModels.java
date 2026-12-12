@@ -157,6 +157,11 @@ public final class CEPartialModels {
 		};
 	}
 
+	/** The center differential's planetary set, drawn lying flat (axis up) like Create's cogwheels, at full size. */
+	public static final PartialModel CENTER_DIFFERENTIAL_RING = block("center_differential/ring");
+	public static final PartialModel CENTER_DIFFERENTIAL_CARRIER = block("center_differential/carrier");
+	public static final PartialModel CENTER_DIFFERENTIAL_HUB = block("center_differential/hub");
+
 	/** A hot exhaust pipe's glow along each open end, by {@link Direction#ordinal()}: on a thin pipe and on a Hi-flow one. */
 	public static final PartialModel[] EXHAUST_GLOW = glow("exhaust_manifold");
 	public static final PartialModel[] HI_FLOW_EXHAUST_GLOW = glow("hi_flow_exhaust_manifold");
