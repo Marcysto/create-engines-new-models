@@ -294,6 +294,8 @@ that changes how an existing engine behaves says so in its changelog. More on
 - Fixed, **a wrench that turns a part now joins the pipes beside its newly open faces,** as placing it that way would:
   the Air Intake, Exhaust Outlet, Cylinder Head, Supercharger and Rotor Housing left a pipe already standing there
   shut until it was broken and placed again.
+- Fixed, **the goggle line of a differential held locked by a loop says which loops do that:** an output geared back to
+  the input locks it as one geared to the other output does, but the line named only the second.
 - Fixed, **blueprints keep the light or heavy connecting rod and the gasket fitted in an engine.** A blueprint recorded only the
   block state and the value-box dials, so a build from one put a standard rod in every cylinder and no gasket in any head, which
   changes drag, mass and seal with the wear mode on or off. A recording now notes each rod that is not standard and each gasket

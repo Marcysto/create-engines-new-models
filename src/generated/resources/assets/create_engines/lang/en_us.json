@@ -439,7 +439,7 @@
   "create_engines.goggles.differential.lock": "Locking: %1$s%% (0 open, 100 locked)",
   "create_engines.goggles.differential.locked": "Locked by redstone: both sides at the input speed",
   "create_engines.goggles.differential.shares": "Sides at %1$s%% and %2$s%% of the input speed",
-  "create_engines.goggles.differential.tied": "Held locked: its two outputs are geared back together",
+  "create_engines.goggles.differential.tied": "Held locked: an output is geared back to the other one or to the input",
   "create_engines.goggles.dual_mass": "Dual-mass: %1$s%% isolating, ripple %2$s%%",
   "create_engines.goggles.dyno": "Dynamometer",
   "create_engines.goggles.dyno.delta_band": "Powerband %1$s RPM wide",

@@ -16,7 +16,7 @@ final class CEDrivelineLang {
 		raw("goggles.differential.shares", "Sides at %1$s%% and %2$s%% of the input speed");
 		raw("goggles.differential.lock", "Locking: %1$s%% (0 open, 100 locked)");
 		raw("goggles.differential.locked", "Locked by redstone: both sides at the input speed");
-		raw("goggles.differential.tied", "Held locked: its two outputs are geared back together");
+		raw("goggles.differential.tied", "Held locked: an output is geared back to the other one or to the input");
 		raw("goggles.differential.hint",
 			"Drive goes in at the face with the single shaft and out of the two faces on either side of it, both turning the same way. Open, the sides share the same torque, so a lighter side spins up and the heavier one slows. The dial blends that towards locked. Any redstone signal locks it. A comparator reads how far the sides would differ unlocked");
 		raw("value.torsen_differential_ratio", "Bias ratio");
