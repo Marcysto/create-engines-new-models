@@ -306,6 +306,9 @@ that changes how an existing engine behaves says so in its changelog. More on
 - Fixed, **both Hi-flow pipes of an engine with every intake (or exhaust) opening blocked name the blocked side:** the pipe on
   the other side said intake and exhaust were even. A pipe that leaves its engine also no longer goes on showing the old
   reading.
+- Fixed, **the Timing Tool times a big engine in a fraction of the time:** a 64-cylinder engine held the game for a couple of
+  seconds, and about ten with split pins. It now takes about a quarter of a second, or one with split pins, and sets the same
+  angles as before.
 - Fixed, **blueprints keep the light or heavy connecting rod and the gasket fitted in an engine.** A blueprint recorded only the
   block state and the value-box dials, so a build from one put a standard rod in every cylinder and no gasket in any head, which
   changes drag, mass and seal with the wear mode on or off. A recording now notes each rod that is not standard and each gasket

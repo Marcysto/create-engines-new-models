@@ -37,8 +37,6 @@ public final class FiringPlanner {
 	private static final int STEPS = 6000;
 	/** A split angle is a 72 way choice on top of the rest, so a plan with one searches longer. */
 	private static final int SPLIT_STEPS = 30000;
-	/** Weight of the preference for neighbouring cylinders not to fire one straight after the other. */
-	private static final double NEIGHBOUR_WEIGHT = 0.001;
 	private static final int EXHAUSTIVE_LIMIT = 16;
 
 	/** Which throw angles the planner may choose. */
@@ -139,10 +137,12 @@ public final class FiringPlanner {
 			for (int i = 0; i < t; i++)
 				steps[i] = angleStep(currentThrows[i]);
 			boolean[] revolutions = new boolean[n];
+			FiringScore score = new FiringScore(cylinders, leaders, direction, steps, startSplits, revolutions);
 			for (long mask = 0; mask < 1L << free.length; mask++) {
 				for (int k = 0; k < free.length; k++)
 					revolutions[free[k]] = (mask >> k & 1) == 1;
-				double cost = cost(cylinders, leaders, direction, steps, startSplits, revolutions);
+				score.movedAll();
+				double cost = score.cost();
 				if (best == null || cost < best.cost) {
 					best = new State(steps.clone(), startSplits.clone(), revolutions.clone(), cost);
 					if (cost < 1e-12)
@@ -165,7 +165,8 @@ public final class FiringPlanner {
 		double[] splitAngles = new double[t];
 		for (int i = 0; i < t; i++)
 			splitAngles[i] = best.splits[i] * SPLIT_STEP;
-		double[] fire = fires(cylinders, leaders, direction, best.steps, best.splits, best.revolution);
+		double[] fire = new FiringScore(cylinders, leaders, direction, best.steps, best.splits, best.revolution)
+			.fireAngles();
 
 		double[] lobeAngles = lobes.clone();
 		for (int i : free) {
@@ -287,7 +288,8 @@ public final class FiringPlanner {
 		for (int i = 0; i < n; i++)
 			revolution[i] = random.nextBoolean();
 
-		double cost = cost(cylinders, leaders, direction, steps, splits, revolution);
+		FiringScore score = new FiringScore(cylinders, leaders, direction, steps, splits, revolution);
+		double cost = score.cost();
 		State best = new State(steps.clone(), splits.clone(), revolution.clone(), cost);
 		boolean movableThrows = style != Style.CAMS_ONLY && t > 0;
 		int budget = splitThrows.length > 0 ? SPLIT_STEPS : STEPS;
@@ -302,86 +304,32 @@ public final class FiringPlanner {
 				throwIndex = random.nextInt(t);
 				oldStep = steps[throwIndex];
 				steps[throwIndex] = options[random.nextInt(options.length)];
+				score.movedThrow(throwIndex);
 			} else if (splitThrows.length > 0 && random.nextBoolean()) {
 				splitIndex = splitThrows[random.nextInt(splitThrows.length)];
 				oldSplit = splits[splitIndex];
 				splits[splitIndex] = random.nextInt(splitCount);
+				score.movedThrow(splitIndex);
 			} else {
 				flipped = free[random.nextInt(free.length)];
 				revolution[flipped] = !revolution[flipped];
+				score.movedRevolution(flipped);
 			}
-			double next = cost(cylinders, leaders, direction, steps, splits, revolution);
+			double next = score.cost();
 			if (next <= cost || random.nextDouble() < Math.exp((cost - next) / temperature)) {
 				cost = next;
 				if (cost < best.cost)
 					best = new State(steps.clone(), splits.clone(), revolution.clone(), cost);
-					} else if (throwIndex >= 0)
-						steps[throwIndex] = oldStep;
-					else if (splitIndex >= 0)
-						splits[splitIndex] = oldSplit;
-					else
-				revolution[flipped] = !revolution[flipped];
-		}
-		return best;
-	}
-
-	private static double topDeadCentre(Cylinder cylinder, int[] steps, int[] splits) {
-		return cylinder.bore() - steps[cylinder.crank()] * THROW_STEP
-			- cylinder.share() * splits[cylinder.crank()] * SPLIT_STEP;
-	}
-
-	/**
-	 * The rotor angle each cylinder fires at. A cylinder that leads its lobe picks its revolution; one that shares a lobe
-	 * fires as far after its leader as its top dead centre is after the leader's, within one crank turn.
-	 */
-	private static double[] fires(List<Cylinder> cylinders, int[] leaders, int direction, int[] steps, int[] splits,
-								  boolean[] revolution) {
-		int n = cylinders.size();
-		double[] fire = new double[n];
-		for (int i = 0; i < n; i++) {
-			Cylinder cylinder = cylinders.get(i);
-			double tdc = topDeadCentre(cylinder, steps, splits);
-			if (leaders[i] == i)
-				fire[i] = wrap(direction * tdc + (revolution[i] ? 360 : 0), CYCLE);
-			else
-				fire[i] = wrap(fire[leaders[i]]
-					+ wrap(direction * (tdc - topDeadCentre(cylinders.get(leaders[i]), steps, splits)), 360), CYCLE);
-		}
-		return fire;
-	}
-
-	/** How bad a choice of throws and revolutions is: uneven spacing, and neighbours firing in a row. */
-	private static double cost(List<Cylinder> cylinders, int[] leaders, int direction, int[] steps, int[] splits,
-							   boolean[] revolution) {
-		int n = cylinders.size();
-		double[] fire = fires(cylinders, leaders, direction, steps, splits, revolution);
-
-		double ideal = CYCLE / n;
-		double cost = 0;
-		for (double gap : intervals(fire)) {
-			double off = (gap - ideal) / ideal;
-			cost += off * off;
-		}
-
-		if (n > 2) {
-			Integer[] order = new Integer[n];
-			for (int i = 0; i < n; i++)
-				order[i] = i;
-			Arrays.sort(order, Comparator.comparingDouble(i -> fire[i]));
-			int[] rank = new int[n];
-			for (int i = 0; i < n; i++)
-				rank[order[i]] = i;
-			for (int i = 0; i + 1 < n; i++) {
-				int distance = Math.abs(rank[i] - rank[i + 1]);
-				distance = Math.min(distance, n - distance);
-				cost += NEIGHBOUR_WEIGHT / Math.max(1, distance);
+			} else {
+				score.undo();
+				if (throwIndex >= 0)
+					steps[throwIndex] = oldStep;
+				else if (splitIndex >= 0)
+					splits[splitIndex] = oldSplit;
+				else
+					revolution[flipped] = !revolution[flipped];
 			}
 		}
-		return cost;
-	}
-
-	private static double wrap(double degrees, double period) {
-		double wrapped = degrees % period;
-		return wrapped < 0 ? wrapped + period : wrapped;
+		return best;
 	}
 }
