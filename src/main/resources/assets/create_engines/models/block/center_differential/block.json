@@ -9,15 +9,15 @@
   },
   "elements": [
     {
-      "name": "Wall x low near",
+      "name": "Wall x low 0",
       "from": [
         1,
-        4.5,
+        1,
         1
       ],
       "to": [
         2.2,
-        5.5,
+        4.5,
         15
       ],
       "faces": {
@@ -42,11 +42,77 @@
       }
     },
     {
-      "name": "Wall x low far",
+      "name": "Wall x low 1",
       "from": [
         1,
-        10.5,
+        11.5,
         1
+      ],
+      "to": [
+        2.2,
+        15,
+        15
+      ],
+      "faces": {
+        "north": {
+          "texture": "#casing"
+        },
+        "south": {
+          "texture": "#casing"
+        },
+        "east": {
+          "texture": "#casing"
+        },
+        "west": {
+          "texture": "#casing"
+        },
+        "up": {
+          "texture": "#casing"
+        },
+        "down": {
+          "texture": "#casing"
+        }
+      }
+    },
+    {
+      "name": "Wall x low 2",
+      "from": [
+        1,
+        4.5,
+        1
+      ],
+      "to": [
+        2.2,
+        11.5,
+        2.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#casing"
+        },
+        "south": {
+          "texture": "#casing"
+        },
+        "east": {
+          "texture": "#casing"
+        },
+        "west": {
+          "texture": "#casing"
+        },
+        "up": {
+          "texture": "#casing"
+        },
+        "down": {
+          "texture": "#casing"
+        }
+      }
+    },
+    {
+      "name": "Wall x low 3",
+      "from": [
+        1,
+        4.5,
+        11.5
       ],
       "to": [
         2.2,
@@ -75,48 +141,147 @@
       }
     },
     {
-      "name": "Wall x low back",
+      "name": "Rim x low 4",
       "from": [
-        1,
-        5.5,
-        1
+        0.7,
+        4,
+        2
       ],
       "to": [
-        2.2,
-        10.5,
-        2.5
+        1,
+        4.5,
+        12
       ],
       "faces": {
         "north": {
-          "texture": "#casing"
+          "texture": "#band"
         },
         "south": {
-          "texture": "#casing"
+          "texture": "#band"
         },
         "east": {
-          "texture": "#casing"
+          "texture": "#band"
         },
         "west": {
-          "texture": "#casing"
+          "texture": "#band"
         },
         "up": {
-          "texture": "#casing"
+          "texture": "#band"
         },
         "down": {
-          "texture": "#casing"
+          "texture": "#band"
         }
       }
     },
     {
-      "name": "Wall x low front",
+      "name": "Rim x low 5",
       "from": [
+        0.7,
+        11.5,
+        2
+      ],
+      "to": [
         1,
-        5.5,
+        12,
+        12
+      ],
+      "faces": {
+        "north": {
+          "texture": "#band"
+        },
+        "south": {
+          "texture": "#band"
+        },
+        "east": {
+          "texture": "#band"
+        },
+        "west": {
+          "texture": "#band"
+        },
+        "up": {
+          "texture": "#band"
+        },
+        "down": {
+          "texture": "#band"
+        }
+      }
+    },
+    {
+      "name": "Rim x low 6",
+      "from": [
+        0.7,
+        4.5,
+        2
+      ],
+      "to": [
+        1,
+        11.5,
+        2.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#band"
+        },
+        "south": {
+          "texture": "#band"
+        },
+        "east": {
+          "texture": "#band"
+        },
+        "west": {
+          "texture": "#band"
+        },
+        "up": {
+          "texture": "#band"
+        },
+        "down": {
+          "texture": "#band"
+        }
+      }
+    },
+    {
+      "name": "Rim x low 7",
+      "from": [
+        0.7,
+        4.5,
         11.5
       ],
       "to": [
+        1,
+        11.5,
+        12
+      ],
+      "faces": {
+        "north": {
+          "texture": "#band"
+        },
+        "south": {
+          "texture": "#band"
+        },
+        "east": {
+          "texture": "#band"
+        },
+        "west": {
+          "texture": "#band"
+        },
+        "up": {
+          "texture": "#band"
+        },
+        "down": {
+          "texture": "#band"
+        }
+      }
+    },
+    {
+      "name": "Wall y low 8",
+      "from": [
         2.2,
-        10.5,
+        1,
+        1
+      ],
+      "to": [
+        4.5,
+        2.2,
         15
       ],
       "faces": {
@@ -141,148 +306,49 @@
       }
     },
     {
-      "name": "Rim x low near",
+      "name": "Wall y low 9",
       "from": [
-        0.7,
-        5,
-        2
+        11.5,
+        1,
+        1
       ],
       "to": [
-        1,
-        5.5,
-        12
+        13.8,
+        2.2,
+        15
       ],
       "faces": {
         "north": {
-          "texture": "#band"
+          "texture": "#casing"
         },
         "south": {
-          "texture": "#band"
+          "texture": "#casing"
         },
         "east": {
-          "texture": "#band"
+          "texture": "#casing"
         },
         "west": {
-          "texture": "#band"
+          "texture": "#casing"
         },
         "up": {
-          "texture": "#band"
+          "texture": "#casing"
         },
         "down": {
-          "texture": "#band"
+          "texture": "#casing"
         }
       }
     },
     {
-      "name": "Rim x low far",
-      "from": [
-        0.7,
-        10.5,
-        2
-      ],
-      "to": [
-        1,
-        11,
-        12
-      ],
-      "faces": {
-        "north": {
-          "texture": "#band"
-        },
-        "south": {
-          "texture": "#band"
-        },
-        "east": {
-          "texture": "#band"
-        },
-        "west": {
-          "texture": "#band"
-        },
-        "up": {
-          "texture": "#band"
-        },
-        "down": {
-          "texture": "#band"
-        }
-      }
-    },
-    {
-      "name": "Rim x low back",
-      "from": [
-        0.7,
-        5.5,
-        2
-      ],
-      "to": [
-        1,
-        10.5,
-        2.5
-      ],
-      "faces": {
-        "north": {
-          "texture": "#band"
-        },
-        "south": {
-          "texture": "#band"
-        },
-        "east": {
-          "texture": "#band"
-        },
-        "west": {
-          "texture": "#band"
-        },
-        "up": {
-          "texture": "#band"
-        },
-        "down": {
-          "texture": "#band"
-        }
-      }
-    },
-    {
-      "name": "Rim x low front",
-      "from": [
-        0.7,
-        5.5,
-        11.5
-      ],
-      "to": [
-        1,
-        10.5,
-        12
-      ],
-      "faces": {
-        "north": {
-          "texture": "#band"
-        },
-        "south": {
-          "texture": "#band"
-        },
-        "east": {
-          "texture": "#band"
-        },
-        "west": {
-          "texture": "#band"
-        },
-        "up": {
-          "texture": "#band"
-        },
-        "down": {
-          "texture": "#band"
-        }
-      }
-    },
-    {
-      "name": "Wall y low near",
+      "name": "Wall y low 10",
       "from": [
         4.5,
         1,
         1
       ],
       "to": [
-        5.5,
+        11.5,
         2.2,
-        15
+        2.5
       ],
       "faces": {
         "north": {
@@ -306,11 +372,11 @@
       }
     },
     {
-      "name": "Wall y low far",
+      "name": "Wall y low 11",
       "from": [
-        10.5,
+        4.5,
         1,
-        1
+        11.5
       ],
       "to": [
         11.5,
@@ -339,48 +405,147 @@
       }
     },
     {
-      "name": "Wall y low back",
+      "name": "Rim y low 12",
       "from": [
-        5.5,
-        1,
-        1
+        4,
+        0.7,
+        2
       ],
       "to": [
-        10.5,
-        2.2,
-        2.5
+        4.5,
+        1,
+        12
       ],
       "faces": {
         "north": {
-          "texture": "#casing"
+          "texture": "#band"
         },
         "south": {
-          "texture": "#casing"
+          "texture": "#band"
         },
         "east": {
-          "texture": "#casing"
+          "texture": "#band"
         },
         "west": {
-          "texture": "#casing"
+          "texture": "#band"
         },
         "up": {
-          "texture": "#casing"
+          "texture": "#band"
         },
         "down": {
-          "texture": "#casing"
+          "texture": "#band"
         }
       }
     },
     {
-      "name": "Wall y low front",
+      "name": "Rim y low 13",
       "from": [
-        5.5,
+        11.5,
+        0.7,
+        2
+      ],
+      "to": [
+        12,
         1,
+        12
+      ],
+      "faces": {
+        "north": {
+          "texture": "#band"
+        },
+        "south": {
+          "texture": "#band"
+        },
+        "east": {
+          "texture": "#band"
+        },
+        "west": {
+          "texture": "#band"
+        },
+        "up": {
+          "texture": "#band"
+        },
+        "down": {
+          "texture": "#band"
+        }
+      }
+    },
+    {
+      "name": "Rim y low 14",
+      "from": [
+        4.5,
+        0.7,
+        2
+      ],
+      "to": [
+        11.5,
+        1,
+        2.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#band"
+        },
+        "south": {
+          "texture": "#band"
+        },
+        "east": {
+          "texture": "#band"
+        },
+        "west": {
+          "texture": "#band"
+        },
+        "up": {
+          "texture": "#band"
+        },
+        "down": {
+          "texture": "#band"
+        }
+      }
+    },
+    {
+      "name": "Rim y low 15",
+      "from": [
+        4.5,
+        0.7,
         11.5
       ],
       "to": [
-        10.5,
-        2.2,
+        11.5,
+        1,
+        12
+      ],
+      "faces": {
+        "north": {
+          "texture": "#band"
+        },
+        "south": {
+          "texture": "#band"
+        },
+        "east": {
+          "texture": "#band"
+        },
+        "west": {
+          "texture": "#band"
+        },
+        "up": {
+          "texture": "#band"
+        },
+        "down": {
+          "texture": "#band"
+        }
+      }
+    },
+    {
+      "name": "Wall x high 16",
+      "from": [
+        13.8,
+        1,
+        1
+      ],
+      "to": [
+        15,
+        4.5,
         15
       ],
       "faces": {
@@ -405,139 +570,40 @@
       }
     },
     {
-      "name": "Rim y low near",
+      "name": "Wall x high 17",
       "from": [
-        5,
-        0.7,
-        2
+        13.8,
+        11.5,
+        1
       ],
       "to": [
-        5.5,
-        1,
-        12
+        15,
+        15,
+        15
       ],
       "faces": {
         "north": {
-          "texture": "#band"
+          "texture": "#casing"
         },
         "south": {
-          "texture": "#band"
+          "texture": "#casing"
         },
         "east": {
-          "texture": "#band"
+          "texture": "#casing"
         },
         "west": {
-          "texture": "#band"
+          "texture": "#casing"
         },
         "up": {
-          "texture": "#band"
+          "texture": "#casing"
         },
         "down": {
-          "texture": "#band"
+          "texture": "#casing"
         }
       }
     },
     {
-      "name": "Rim y low far",
-      "from": [
-        10.5,
-        0.7,
-        2
-      ],
-      "to": [
-        11,
-        1,
-        12
-      ],
-      "faces": {
-        "north": {
-          "texture": "#band"
-        },
-        "south": {
-          "texture": "#band"
-        },
-        "east": {
-          "texture": "#band"
-        },
-        "west": {
-          "texture": "#band"
-        },
-        "up": {
-          "texture": "#band"
-        },
-        "down": {
-          "texture": "#band"
-        }
-      }
-    },
-    {
-      "name": "Rim y low back",
-      "from": [
-        5.5,
-        0.7,
-        2
-      ],
-      "to": [
-        10.5,
-        1,
-        2.5
-      ],
-      "faces": {
-        "north": {
-          "texture": "#band"
-        },
-        "south": {
-          "texture": "#band"
-        },
-        "east": {
-          "texture": "#band"
-        },
-        "west": {
-          "texture": "#band"
-        },
-        "up": {
-          "texture": "#band"
-        },
-        "down": {
-          "texture": "#band"
-        }
-      }
-    },
-    {
-      "name": "Rim y low front",
-      "from": [
-        5.5,
-        0.7,
-        11.5
-      ],
-      "to": [
-        10.5,
-        1,
-        12
-      ],
-      "faces": {
-        "north": {
-          "texture": "#band"
-        },
-        "south": {
-          "texture": "#band"
-        },
-        "east": {
-          "texture": "#band"
-        },
-        "west": {
-          "texture": "#band"
-        },
-        "up": {
-          "texture": "#band"
-        },
-        "down": {
-          "texture": "#band"
-        }
-      }
-    },
-    {
-      "name": "Wall x high near",
+      "name": "Wall x high 18",
       "from": [
         13.8,
         4.5,
@@ -545,8 +611,8 @@
       ],
       "to": [
         15,
-        5.5,
-        15
+        11.5,
+        2.5
       ],
       "faces": {
         "north": {
@@ -570,11 +636,11 @@
       }
     },
     {
-      "name": "Wall x high far",
+      "name": "Wall x high 19",
       "from": [
         13.8,
-        10.5,
-        1
+        4.5,
+        11.5
       ],
       "to": [
         15,
@@ -603,48 +669,147 @@
       }
     },
     {
-      "name": "Wall x high back",
+      "name": "Rim x high 20",
       "from": [
-        13.8,
-        5.5,
-        1
+        15,
+        4,
+        2
       ],
       "to": [
-        15,
-        10.5,
-        2.5
+        15.3,
+        4.5,
+        12
       ],
       "faces": {
         "north": {
-          "texture": "#casing"
+          "texture": "#band"
         },
         "south": {
-          "texture": "#casing"
+          "texture": "#band"
         },
         "east": {
-          "texture": "#casing"
+          "texture": "#band"
         },
         "west": {
-          "texture": "#casing"
+          "texture": "#band"
         },
         "up": {
-          "texture": "#casing"
+          "texture": "#band"
         },
         "down": {
-          "texture": "#casing"
+          "texture": "#band"
         }
       }
     },
     {
-      "name": "Wall x high front",
+      "name": "Rim x high 21",
       "from": [
-        13.8,
-        5.5,
+        15,
+        11.5,
+        2
+      ],
+      "to": [
+        15.3,
+        12,
+        12
+      ],
+      "faces": {
+        "north": {
+          "texture": "#band"
+        },
+        "south": {
+          "texture": "#band"
+        },
+        "east": {
+          "texture": "#band"
+        },
+        "west": {
+          "texture": "#band"
+        },
+        "up": {
+          "texture": "#band"
+        },
+        "down": {
+          "texture": "#band"
+        }
+      }
+    },
+    {
+      "name": "Rim x high 22",
+      "from": [
+        15,
+        4.5,
+        2
+      ],
+      "to": [
+        15.3,
+        11.5,
+        2.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#band"
+        },
+        "south": {
+          "texture": "#band"
+        },
+        "east": {
+          "texture": "#band"
+        },
+        "west": {
+          "texture": "#band"
+        },
+        "up": {
+          "texture": "#band"
+        },
+        "down": {
+          "texture": "#band"
+        }
+      }
+    },
+    {
+      "name": "Rim x high 23",
+      "from": [
+        15,
+        4.5,
         11.5
       ],
       "to": [
+        15.3,
+        11.5,
+        12
+      ],
+      "faces": {
+        "north": {
+          "texture": "#band"
+        },
+        "south": {
+          "texture": "#band"
+        },
+        "east": {
+          "texture": "#band"
+        },
+        "west": {
+          "texture": "#band"
+        },
+        "up": {
+          "texture": "#band"
+        },
+        "down": {
+          "texture": "#band"
+        }
+      }
+    },
+    {
+      "name": "Wall y high 24",
+      "from": [
+        2.2,
+        13.8,
+        1
+      ],
+      "to": [
+        4.5,
         15,
-        10.5,
         15
       ],
       "faces": {
@@ -669,148 +834,49 @@
       }
     },
     {
-      "name": "Rim x high near",
+      "name": "Wall y high 25",
       "from": [
-        15,
-        5,
-        2
+        11.5,
+        13.8,
+        1
       ],
       "to": [
-        15.3,
-        5.5,
-        12
+        13.8,
+        15,
+        15
       ],
       "faces": {
         "north": {
-          "texture": "#band"
+          "texture": "#casing"
         },
         "south": {
-          "texture": "#band"
+          "texture": "#casing"
         },
         "east": {
-          "texture": "#band"
+          "texture": "#casing"
         },
         "west": {
-          "texture": "#band"
+          "texture": "#casing"
         },
         "up": {
-          "texture": "#band"
+          "texture": "#casing"
         },
         "down": {
-          "texture": "#band"
+          "texture": "#casing"
         }
       }
     },
     {
-      "name": "Rim x high far",
-      "from": [
-        15,
-        10.5,
-        2
-      ],
-      "to": [
-        15.3,
-        11,
-        12
-      ],
-      "faces": {
-        "north": {
-          "texture": "#band"
-        },
-        "south": {
-          "texture": "#band"
-        },
-        "east": {
-          "texture": "#band"
-        },
-        "west": {
-          "texture": "#band"
-        },
-        "up": {
-          "texture": "#band"
-        },
-        "down": {
-          "texture": "#band"
-        }
-      }
-    },
-    {
-      "name": "Rim x high back",
-      "from": [
-        15,
-        5.5,
-        2
-      ],
-      "to": [
-        15.3,
-        10.5,
-        2.5
-      ],
-      "faces": {
-        "north": {
-          "texture": "#band"
-        },
-        "south": {
-          "texture": "#band"
-        },
-        "east": {
-          "texture": "#band"
-        },
-        "west": {
-          "texture": "#band"
-        },
-        "up": {
-          "texture": "#band"
-        },
-        "down": {
-          "texture": "#band"
-        }
-      }
-    },
-    {
-      "name": "Rim x high front",
-      "from": [
-        15,
-        5.5,
-        11.5
-      ],
-      "to": [
-        15.3,
-        10.5,
-        12
-      ],
-      "faces": {
-        "north": {
-          "texture": "#band"
-        },
-        "south": {
-          "texture": "#band"
-        },
-        "east": {
-          "texture": "#band"
-        },
-        "west": {
-          "texture": "#band"
-        },
-        "up": {
-          "texture": "#band"
-        },
-        "down": {
-          "texture": "#band"
-        }
-      }
-    },
-    {
-      "name": "Wall y high near",
+      "name": "Wall y high 26",
       "from": [
         4.5,
         13.8,
         1
       ],
       "to": [
-        5.5,
+        11.5,
         15,
-        15
+        2.5
       ],
       "faces": {
         "north": {
@@ -834,11 +900,11 @@
       }
     },
     {
-      "name": "Wall y high far",
+      "name": "Wall y high 27",
       "from": [
-        10.5,
+        4.5,
         13.8,
-        1
+        11.5
       ],
       "to": [
         11.5,
@@ -867,80 +933,14 @@
       }
     },
     {
-      "name": "Wall y high back",
+      "name": "Rim y high 28",
       "from": [
-        5.5,
-        13.8,
-        1
-      ],
-      "to": [
-        10.5,
-        15,
-        2.5
-      ],
-      "faces": {
-        "north": {
-          "texture": "#casing"
-        },
-        "south": {
-          "texture": "#casing"
-        },
-        "east": {
-          "texture": "#casing"
-        },
-        "west": {
-          "texture": "#casing"
-        },
-        "up": {
-          "texture": "#casing"
-        },
-        "down": {
-          "texture": "#casing"
-        }
-      }
-    },
-    {
-      "name": "Wall y high front",
-      "from": [
-        5.5,
-        13.8,
-        11.5
-      ],
-      "to": [
-        10.5,
-        15,
-        15
-      ],
-      "faces": {
-        "north": {
-          "texture": "#casing"
-        },
-        "south": {
-          "texture": "#casing"
-        },
-        "east": {
-          "texture": "#casing"
-        },
-        "west": {
-          "texture": "#casing"
-        },
-        "up": {
-          "texture": "#casing"
-        },
-        "down": {
-          "texture": "#casing"
-        }
-      }
-    },
-    {
-      "name": "Rim y high near",
-      "from": [
-        5,
+        4,
         15,
         2
       ],
       "to": [
-        5.5,
+        4.5,
         15.3,
         12
       ],
@@ -966,14 +966,14 @@
       }
     },
     {
-      "name": "Rim y high far",
+      "name": "Rim y high 29",
       "from": [
-        10.5,
+        11.5,
         15,
         2
       ],
       "to": [
-        11,
+        12,
         15.3,
         12
       ],
@@ -999,447 +999,81 @@
       }
     },
     {
-      "name": "Rim y high back",
-      "from": [
-        5.5,
-        15,
-        2
-      ],
-      "to": [
-        10.5,
-        15.3,
-        2.5
-      ],
-      "faces": {
-        "north": {
-          "texture": "#band"
-        },
-        "south": {
-          "texture": "#band"
-        },
-        "east": {
-          "texture": "#band"
-        },
-        "west": {
-          "texture": "#band"
-        },
-        "up": {
-          "texture": "#band"
-        },
-        "down": {
-          "texture": "#band"
-        }
-      }
-    },
-    {
-      "name": "Rim y high front",
-      "from": [
-        5.5,
-        15,
-        11.5
-      ],
-      "to": [
-        10.5,
-        15.3,
-        12
-      ],
-      "faces": {
-        "north": {
-          "texture": "#band"
-        },
-        "south": {
-          "texture": "#band"
-        },
-        "east": {
-          "texture": "#band"
-        },
-        "west": {
-          "texture": "#band"
-        },
-        "up": {
-          "texture": "#band"
-        },
-        "down": {
-          "texture": "#band"
-        }
-      }
-    },
-    {
-      "name": "Chamfer 3.17 3.17",
-      "from": [
-        2.57,
-        0.6999999999999997,
-        1.02
-      ],
-      "to": [
-        3.77,
-        5.640000000000001,
-        14.98
-      ],
-      "faces": {
-        "north": {
-          "texture": "#casing"
-        },
-        "south": {
-          "texture": "#casing"
-        },
-        "east": {
-          "texture": "#casing"
-        },
-        "west": {
-          "texture": "#casing"
-        },
-        "up": {
-          "texture": "#casing"
-        },
-        "down": {
-          "texture": "#casing"
-        }
-      },
-      "rotation": {
-        "origin": [
-          3.17,
-          3.17,
-          8
-        ],
-        "axis": "z",
-        "angle": 45
-      }
-    },
-    {
-      "name": "Chamfer 12.83 12.83",
-      "from": [
-        12.23,
-        10.36,
-        1.02
-      ],
-      "to": [
-        13.43,
-        15.3,
-        14.98
-      ],
-      "faces": {
-        "north": {
-          "texture": "#casing"
-        },
-        "south": {
-          "texture": "#casing"
-        },
-        "east": {
-          "texture": "#casing"
-        },
-        "west": {
-          "texture": "#casing"
-        },
-        "up": {
-          "texture": "#casing"
-        },
-        "down": {
-          "texture": "#casing"
-        }
-      },
-      "rotation": {
-        "origin": [
-          12.83,
-          12.83,
-          8
-        ],
-        "axis": "z",
-        "angle": 45
-      }
-    },
-    {
-      "name": "Chamfer 3.17 12.83",
-      "from": [
-        2.57,
-        10.36,
-        1.02
-      ],
-      "to": [
-        3.77,
-        15.3,
-        14.98
-      ],
-      "faces": {
-        "north": {
-          "texture": "#casing"
-        },
-        "south": {
-          "texture": "#casing"
-        },
-        "east": {
-          "texture": "#casing"
-        },
-        "west": {
-          "texture": "#casing"
-        },
-        "up": {
-          "texture": "#casing"
-        },
-        "down": {
-          "texture": "#casing"
-        }
-      },
-      "rotation": {
-        "origin": [
-          3.17,
-          12.83,
-          8
-        ],
-        "axis": "z",
-        "angle": -45
-      }
-    },
-    {
-      "name": "Chamfer 12.83 3.17",
-      "from": [
-        12.23,
-        0.6999999999999997,
-        1.02
-      ],
-      "to": [
-        13.43,
-        5.640000000000001,
-        14.98
-      ],
-      "faces": {
-        "north": {
-          "texture": "#casing"
-        },
-        "south": {
-          "texture": "#casing"
-        },
-        "east": {
-          "texture": "#casing"
-        },
-        "west": {
-          "texture": "#casing"
-        },
-        "up": {
-          "texture": "#casing"
-        },
-        "down": {
-          "texture": "#casing"
-        }
-      },
-      "rotation": {
-        "origin": [
-          12.83,
-          3.17,
-          8
-        ],
-        "axis": "z",
-        "angle": -45
-      }
-    },
-    {
-      "name": "Plate middle",
+      "name": "Rim y high 30",
       "from": [
         4.5,
+        15,
+        2
+      ],
+      "to": [
+        11.5,
+        15.3,
+        2.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#band"
+        },
+        "south": {
+          "texture": "#band"
+        },
+        "east": {
+          "texture": "#band"
+        },
+        "west": {
+          "texture": "#band"
+        },
+        "up": {
+          "texture": "#band"
+        },
+        "down": {
+          "texture": "#band"
+        }
+      }
+    },
+    {
+      "name": "Rim y high 31",
+      "from": [
+        4.5,
+        15,
+        11.5
+      ],
+      "to": [
+        11.5,
+        15.3,
+        12
+      ],
+      "faces": {
+        "north": {
+          "texture": "#band"
+        },
+        "south": {
+          "texture": "#band"
+        },
+        "east": {
+          "texture": "#band"
+        },
+        "west": {
+          "texture": "#band"
+        },
+        "up": {
+          "texture": "#band"
+        },
+        "down": {
+          "texture": "#band"
+        }
+      }
+    },
+    {
+      "name": "Input plate",
+      "from": [
+        2.2,
         2.2,
         13.8
       ],
       "to": [
-        11.5,
         13.8,
-        15
-      ],
-      "faces": {
-        "north": {
-          "texture": "#casing"
-        },
-        "south": {
-          "texture": "#casing"
-        },
-        "east": {
-          "texture": "#casing"
-        },
-        "west": {
-          "texture": "#casing"
-        },
-        "up": {
-          "texture": "#casing"
-        },
-        "down": {
-          "texture": "#casing"
-        }
-      }
-    },
-    {
-      "name": "Plate side 2.2",
-      "from": [
-        2.2,
-        4.5,
-        13.8
-      ],
-      "to": [
-        4.5,
-        11.5,
-        15
-      ],
-      "faces": {
-        "north": {
-          "texture": "#casing"
-        },
-        "south": {
-          "texture": "#casing"
-        },
-        "east": {
-          "texture": "#casing"
-        },
-        "west": {
-          "texture": "#casing"
-        },
-        "up": {
-          "texture": "#casing"
-        },
-        "down": {
-          "texture": "#casing"
-        }
-      }
-    },
-    {
-      "name": "Plate side 11.5",
-      "from": [
-        11.5,
-        4.5,
-        13.8
-      ],
-      "to": [
         13.8,
-        11.5,
-        15
-      ],
-      "faces": {
-        "north": {
-          "texture": "#casing"
-        },
-        "south": {
-          "texture": "#casing"
-        },
-        "east": {
-          "texture": "#casing"
-        },
-        "west": {
-          "texture": "#casing"
-        },
-        "up": {
-          "texture": "#casing"
-        },
-        "down": {
-          "texture": "#casing"
-        }
-      }
-    },
-    {
-      "name": "Plate corner 3.6 3.6",
-      "from": [
-        3.6,
-        3.6,
-        13.8
-      ],
-      "to": [
-        4.5,
-        4.5,
-        15
-      ],
-      "faces": {
-        "north": {
-          "texture": "#casing"
-        },
-        "south": {
-          "texture": "#casing"
-        },
-        "east": {
-          "texture": "#casing"
-        },
-        "west": {
-          "texture": "#casing"
-        },
-        "up": {
-          "texture": "#casing"
-        },
-        "down": {
-          "texture": "#casing"
-        }
-      }
-    },
-    {
-      "name": "Plate corner 3.6 11.5",
-      "from": [
-        3.6,
-        11.5,
-        13.8
-      ],
-      "to": [
-        4.5,
-        12.4,
-        15
-      ],
-      "faces": {
-        "north": {
-          "texture": "#casing"
-        },
-        "south": {
-          "texture": "#casing"
-        },
-        "east": {
-          "texture": "#casing"
-        },
-        "west": {
-          "texture": "#casing"
-        },
-        "up": {
-          "texture": "#casing"
-        },
-        "down": {
-          "texture": "#casing"
-        }
-      }
-    },
-    {
-      "name": "Plate corner 11.5 3.6",
-      "from": [
-        11.5,
-        3.6,
-        13.8
-      ],
-      "to": [
-        12.4,
-        4.5,
-        15
-      ],
-      "faces": {
-        "north": {
-          "texture": "#casing"
-        },
-        "south": {
-          "texture": "#casing"
-        },
-        "east": {
-          "texture": "#casing"
-        },
-        "west": {
-          "texture": "#casing"
-        },
-        "up": {
-          "texture": "#casing"
-        },
-        "down": {
-          "texture": "#casing"
-        }
-      }
-    },
-    {
-      "name": "Plate corner 11.5 11.5",
-      "from": [
-        11.5,
-        11.5,
-        13.8
-      ],
-      "to": [
-        12.4,
-        12.4,
         15
       ],
       "faces": {
@@ -1497,15 +1131,15 @@
       }
     },
     {
-      "name": "Bolt x 1.1 5.5",
+      "name": "Bolt 1.2 1.2",
       "from": [
-        1.1,
-        5.5,
+        1.2,
+        1.2,
         0.6
       ],
       "to": [
-        2.1,
-        6.5,
+        2.2,
+        2.2,
         1
       ],
       "faces": {
@@ -1530,15 +1164,15 @@
       }
     },
     {
-      "name": "Bolt y 5.5 1.1",
+      "name": "Bolt 1.2 13.8",
       "from": [
-        5.5,
-        1.1,
+        1.2,
+        13.8,
         0.6
       ],
       "to": [
-        6.5,
-        2.1,
+        2.2,
+        14.8,
         1
       ],
       "faces": {
@@ -1563,15 +1197,15 @@
       }
     },
     {
-      "name": "Bolt x 1.1 9.5",
+      "name": "Bolt 13.8 1.2",
       "from": [
-        1.1,
-        9.5,
+        13.8,
+        1.2,
         0.6
       ],
       "to": [
-        2.1,
-        10.5,
+        14.8,
+        2.2,
         1
       ],
       "faces": {
@@ -1596,147 +1230,15 @@
       }
     },
     {
-      "name": "Bolt y 9.5 1.1",
+      "name": "Bolt 13.8 13.8",
       "from": [
-        9.5,
-        1.1,
+        13.8,
+        13.8,
         0.6
       ],
       "to": [
-        10.5,
-        2.1,
-        1
-      ],
-      "faces": {
-        "north": {
-          "texture": "#bolt"
-        },
-        "south": {
-          "texture": "#bolt"
-        },
-        "east": {
-          "texture": "#bolt"
-        },
-        "west": {
-          "texture": "#bolt"
-        },
-        "up": {
-          "texture": "#bolt"
-        },
-        "down": {
-          "texture": "#bolt"
-        }
-      }
-    },
-    {
-      "name": "Bolt x 13.9 5.5",
-      "from": [
-        13.9,
-        5.5,
-        0.6
-      ],
-      "to": [
-        14.9,
-        6.5,
-        1
-      ],
-      "faces": {
-        "north": {
-          "texture": "#bolt"
-        },
-        "south": {
-          "texture": "#bolt"
-        },
-        "east": {
-          "texture": "#bolt"
-        },
-        "west": {
-          "texture": "#bolt"
-        },
-        "up": {
-          "texture": "#bolt"
-        },
-        "down": {
-          "texture": "#bolt"
-        }
-      }
-    },
-    {
-      "name": "Bolt y 5.5 13.9",
-      "from": [
-        5.5,
-        13.9,
-        0.6
-      ],
-      "to": [
-        6.5,
-        14.9,
-        1
-      ],
-      "faces": {
-        "north": {
-          "texture": "#bolt"
-        },
-        "south": {
-          "texture": "#bolt"
-        },
-        "east": {
-          "texture": "#bolt"
-        },
-        "west": {
-          "texture": "#bolt"
-        },
-        "up": {
-          "texture": "#bolt"
-        },
-        "down": {
-          "texture": "#bolt"
-        }
-      }
-    },
-    {
-      "name": "Bolt x 13.9 9.5",
-      "from": [
-        13.9,
-        9.5,
-        0.6
-      ],
-      "to": [
-        14.9,
-        10.5,
-        1
-      ],
-      "faces": {
-        "north": {
-          "texture": "#bolt"
-        },
-        "south": {
-          "texture": "#bolt"
-        },
-        "east": {
-          "texture": "#bolt"
-        },
-        "west": {
-          "texture": "#bolt"
-        },
-        "up": {
-          "texture": "#bolt"
-        },
-        "down": {
-          "texture": "#bolt"
-        }
-      }
-    },
-    {
-      "name": "Bolt y 9.5 13.9",
-      "from": [
-        9.5,
-        13.9,
-        0.6
-      ],
-      "to": [
-        10.5,
-        14.9,
+        14.8,
+        14.8,
         1
       ],
       "faces": {
