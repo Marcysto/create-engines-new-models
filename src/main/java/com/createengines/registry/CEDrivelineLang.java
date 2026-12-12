@@ -43,7 +43,7 @@ final class CEDrivelineLang {
 		raw("display_source.summing_share_a", "Summing Differential: Engine A Share");
 		raw("display_source.summing_share_b", "Summing Differential: Engine B Share");
 		raw("goggles.summing_differential.hint",
-			"Put the end of a crankshaft against each of the two side faces; the single shaft is the output. The output turns at the mean of the two engines' speeds and each engine carries half of its torque unless the dial moves it, 30 to 70 percent to engine A (the negative side). The overrun clutch drops an engine that falls well below the other's speed. The engines stay separate, each with its own throttle and governor");
+			"Put the end of a crankshaft against each of the two side faces; the single shaft is the output. The output turns at the mean of the two engines' speeds and each engine carries half of its torque; the dial moves that share, 30 to 70 percent to engine A (the negative side), and weights the mean the same way. The overrun clutch drops an engine that falls well below the other's speed. The engines stay separate, each with its own throttle and governor");
 	}
 
 	private static void raw(String key, String value) {

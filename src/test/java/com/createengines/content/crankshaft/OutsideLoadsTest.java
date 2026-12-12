@@ -49,4 +49,12 @@ class OutsideLoadsTest {
 		assertEquals(0, loads.total());
 		assertTrue(loads.isEmpty());
 	}
+
+	@Test
+	void eachSourceCanBeAskedWhatItHasOn() {
+		OutsideLoads<String> loads = new OutsideLoads<>();
+		loads.put("west", 4);
+		assertEquals(4, loads.get("west"));
+		assertEquals(0, loads.get("east"));
+	}
 }

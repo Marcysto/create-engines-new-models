@@ -30,6 +30,11 @@ public final class OutsideLoads<S> {
 			.removeIf(holds.negate()) && sum();
 	}
 
+	/** What {@code source} has on, 0 for nothing. */
+	public float get(S source) {
+		return loads.getOrDefault(source, 0f);
+	}
+
 	public float total() {
 		return total;
 	}

@@ -3106,6 +3106,10 @@ that are mine, not the author's: output always turns one way; a stopped engine g
 load; no stall protection beyond the capacity cap. Placeholders as for the splitting block; `SummingDifferentialGameTests`
 use bare cranks with speeds set by hand, so a run with real engines is still owed.
 
+**Summing power conserved (2026-12-12).** A plain input's network is now loaded with what the output takes from it
+(`PlainDraw`, `LentStress` and two mixins), and with the torque dial off the middle the output turns at the share-weighted
+mean, which replaces "speed stays the mean" in the upgrades below.
+
 **Recipes (author approved, 2026-12-04):** the Differential is a brass casing, a large cogwheel, two cogwheels, two brass
 sheets and a shaft; the Summing Differential is a Differential, a precision mechanism, a brass casing and two shafts
 (`DifferentialRecipesTest`). **Open for the author:** whether limited-slip becomes its own upgrade item, and the dial's range and default. **When built:** unit tests of the split in `engine/sim`, GameTests for summing

@@ -289,6 +289,13 @@ that changes how an existing engine behaves says so in its changelog. More on
 - New, **the creative tab is split into titled sections:** Engine, Engine Parts, Casings, Airflow and Cooling, Fuel and
   Refining, and Power and Tools, each under its own name plate. Starters, differentials, batteries and instruments now come
   after the fuels, beside the blueprints and service kits; search and recipe viewers list the items as before.
+- Fixed, **the Summing Differential no longer makes power from nothing** (existing builds can be affected, approved by the
+  author). A plain shaft on a side gave its network's spare to the output without putting any load back; that network now
+  carries what the output takes from it, so a stressometer on it shows the load, and it has less for its other machines.
+  One network geared to both sides has its spare once, not once a side, and the output's own network geared back to a side
+  gives no capacity. With the torque dial off 50%, the output now turns at the mean weighted by the dial (it turned at the
+  plain mean, so a slow engine at 70% and a fast one at 30% were asked for less power than the output gave). Two engines at
+  50% behave as before.
 - Fixed, **the shafts on a differential's outputs line up with the shafts joined to them:** an output turning at a share of the
   input's speed was drawn at an angle of its own, so the joint looked broken. The gears inside follow.
 - Fixed, **a wrench that turns a part now joins the pipes beside its newly open faces,** as placing it that way would:
@@ -626,7 +633,7 @@ that changes how an existing engine behaves says so in its changelog. More on
 - New, **Display Link sources on the differentials with two outputs:** the slip between the sides (a percentage or a bar)
   and each side's speed in RPM.
 - New, in progress, **the Summing Differential**: two engines onto one load without making them one engine. Put the end of
-  a crankshaft, or of any other shaft, against each of its two side faces (a plain shaft gives its speed and what its network can spare, but takes no load back; a shaft end shows in the socket); its single shaft is the output. The output turns at the mean of the two
+  a crankshaft, or of any other shaft, against each of its two side faces (a plain shaft gives its speed and what its network can spare, and that network carries what the output takes; a shaft end shows in the socket); its single shaft is the output. The output turns at the mean of the two
   engines' speeds and each engine carries half the output's torque, so each keeps its own simulation, throttle and governor
   (a diesel and a spark engine, or a big one and a small helper, can share a load). An engine with a Summing
   Differential at each end of its crankshaft carries both loads, and coupled crankshafts that make one engine of both
@@ -634,7 +641,8 @@ that changes how an existing engine behaves says so in its changelog. More on
   can carry, so a weak engine caps it; one engine stopped gives half the other's speed, and offers nothing, so a loaded output then stalls. Its side faces carry no shaft, so
   the engines stay in networks of their own. It has no redstone of its own; the page says so. Crafted from a Differential, a precision mechanism, a brass casing and two shafts.
   Upgrades (all default to the behaviour above): a **torque dial**, 30 to 70% to engine A (the negative side), so a big
-  engine takes 70% and a helper 30% (the output then carries the least of each engine's capacity over its share); an
+  engine takes 70% and a helper 30% (the output then carries the least of each engine's capacity over its share, and turns
+  at the mean of the speeds weighted the same way); an
   **overrun clutch** option that drops an engine falling below 60% of the other's speed (picked up again above 75%), so
   the output turns at the running engine's speed with its capacity alone, instead of halving; goggles that list each
   engine's speed, its share of the output and whether it is dropped; and Display Link sources for each engine's share.

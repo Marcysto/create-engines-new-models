@@ -46,7 +46,7 @@ class DifferentialSumTest {
 	void anEvenShareIsTodaysFigures() {
 		assertEquals(DifferentialSum.outputCapacity(3, 10), DifferentialSum.outputCapacity(3, 10, 0.5), 0);
 		assertEquals(DifferentialSum.engineLoad(7, 100), DifferentialSum.engineLoad(7, 100, 0.5), 0);
-		assertEquals(DifferentialSum.outputRpm(80, 200), DifferentialSum.outputRpm(80, 200, DifferentialSum.Dropped.NONE), 0);
+		assertEquals(DifferentialSum.outputRpm(80, 200), DifferentialSum.outputRpm(80, 200, 0.5, DifferentialSum.Dropped.NONE), 0);
 	}
 
 	@Test
@@ -64,9 +64,11 @@ class DifferentialSumTest {
 	void sharesSumToTheOutputAndPowerIsKept() {
 		double a = 80, b = 200, torque = 3;
 		double each = DifferentialSum.engineLoad(torque, 100, 0.7) * a + DifferentialSum.engineLoad(torque, 100, 0.3) * b;
-		// Unequal torque with the mean speed is not power-conserving in general, but the shares themselves add to the whole
 		assertEquals(torque, DifferentialSum.engineLoad(torque, 100, 0.7) + DifferentialSum.engineLoad(torque, 100, 0.3), 1e-9);
-		assertEquals(true, each > 0);
+		// The output turns at the weighted mean, 116: no more power leaves it than the two engines are asked for
+		double out = DifferentialSum.outputRpm(a, b, 0.7, DifferentialSum.Dropped.NONE);
+		assertEquals(116, out, 1e-9);
+		assertEquals(torque * out, each, 1e-9);
 	}
 
 	@Test
@@ -116,8 +118,8 @@ class DifferentialSumTest {
 	void aDroppedEngineLeavesTheOutputToTheRunningOne() {
 		var a = DifferentialSum.Dropped.A;
 		var b = DifferentialSum.Dropped.B;
-		assertEquals(120, DifferentialSum.outputRpm(10, 120, a), 0);
-		assertEquals(10, DifferentialSum.outputRpm(10, 120, b), 0);
+		assertEquals(120, DifferentialSum.outputRpm(10, 120, 0.7, a), 0);
+		assertEquals(10, DifferentialSum.outputRpm(10, 120, 0.3, b), 0);
 		assertEquals(9, DifferentialSum.outputCapacity(3, 9, 0.5, a), 0);
 		assertEquals(3, DifferentialSum.outputCapacity(3, 9, 0.5, b), 0);
 		assertEquals(0, DifferentialSum.engineLoad(8, 100, 0.5, true, false), 0);

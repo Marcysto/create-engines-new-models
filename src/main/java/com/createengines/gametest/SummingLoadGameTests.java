@@ -8,6 +8,8 @@ import com.createengines.registry.CEBlocks;
 import com.createengines.registry.CEDrivelineBlocks;
 import com.simibubi.create.AllBlocks;
 import com.simibubi.create.content.kinetics.base.DirectionalAxisKineticBlock;
+import com.simibubi.create.content.kinetics.base.DirectionalKineticBlock;
+import com.simibubi.create.content.kinetics.base.KineticBlockEntity;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -99,13 +101,7 @@ public class SummingLoadGameTests {
 	public static void oneEngineAtBothSidesIsNotCountedTwice(GameTestHelper helper) {
 		differential(helper, DIFF);
 		// The first line leads the engine; the second is turned by the gearing and generates nothing, as in a built one
-		for (BlockPos end : new BlockPos[] {A.west(), B.east()}) {
-			helper.setBlock(end, cog());
-			helper.setBlock(end.above(), cog());
-		}
-		for (BlockPos over : new BlockPos[] {A.above(), DIFF.above(), B.above()})
-			helper.setBlock(over, AllBlocks.SHAFT.getDefaultState()
-				.setValue(BlockStateProperties.AXIS, Axis.X));
+		gearOverTheTop(helper);
 		CrankshaftBlockEntity b = crank(helper, B, 0, 0);
 		CrankshaftBlockEntity a = crank(helper, A, 40, 10);
 		helper.runAtTickTime(150, () -> {
@@ -118,6 +114,95 @@ public class SummingLoadGameTests {
 			helper.assertTrue(Math.abs(a.networkStress() - 8 * 40) < 1, "And no more: " + a.networkStress());
 			helper.succeed();
 		});
+	}
+
+	/** A plain input's network carries what the output takes from it, and is let go with the differential. */
+	@GameTest(template = "empty", timeoutTicks = 300)
+	public static void aPlainInputPaysForWhatItGives(GameTestHelper helper) {
+		differential(helper, DIFF);
+		helper.setBlock(A, shaft(Axis.X));
+		helper.setBlock(A.west(), motor());
+		CrankshaftBlockEntity b = crank(helper, B, 40, 100);
+		helper.runAtTickTime(150, () -> {
+			KineticBlockEntity plain = helper.getBlockEntity(A);
+			double taken = plain.getOrCreateNetwork()
+				.calculateStress() + b.networkStress();
+			double given = outputStress(helper);
+			helper.assertTrue(given > 0 && Math.abs(taken - given) < 1, "In " + taken + ", out " + given);
+			helper.setBlock(DIFF, Blocks.AIR.defaultBlockState());
+		});
+		helper.runAtTickTime(160, () -> {
+			KineticBlockEntity plain = helper.getBlockEntity(A);
+			float left = plain.getOrCreateNetwork()
+				.calculateStress();
+			helper.assertTrue(left == 0, "Let go: " + left);
+			helper.succeed();
+		});
+	}
+
+	/** One network geared to both sides has its spare once, not once a side. */
+	@GameTest(template = "empty", timeoutTicks = 300)
+	public static void oneNetworkAtBothSidesIsNotCountedTwice(GameTestHelper helper) {
+		differential(helper, DIFF);
+		gearOverTheTop(helper);
+		helper.setBlock(A, shaft(Axis.X));
+		helper.setBlock(B, shaft(Axis.X));
+		helper.setBlock(A.west(2), motor());
+		helper.runAtTickTime(150, () -> {
+			KineticBlockEntity a = helper.getBlockEntity(A);
+			SummingDifferentialBlockEntity diff = helper.getBlockEntity(DIFF);
+			var network = a.getOrCreateNetwork();
+			float offered = diff.calculateAddedStressCapacity() * Math.abs(a.getTheoreticalSpeed());
+			helper.assertTrue(offered > 0 && offered <= network.calculateCapacity(),
+				"Offers " + offered + " of " + network.calculateCapacity());
+			helper.assertTrue(Math.abs(network.calculateStress() - outputStress(helper)) < 1,
+				"Pays " + network.calculateStress() + " for " + outputStress(helper));
+			helper.succeed();
+		});
+	}
+
+	/** With the torque dial off the middle and unmatched speeds, no more power leaves than the engines are asked for. */
+	@GameTest(template = "empty", timeoutTicks = 300)
+	public static void anUnevenShareMakesNoPower(GameTestHelper helper) {
+		differential(helper, DIFF);
+		CrankshaftBlockEntity a = crank(helper, A, 20, 100);
+		CrankshaftBlockEntity b = crank(helper, B, 100, 100);
+		SummingDifferentialBlockEntity diff = helper.getBlockEntity(DIFF);
+		diff.biasDial.setValue(70);
+		helper.runAtTickTime(150, () -> {
+			helper.assertTrue(Math.abs(Math.abs(diff.getTheoreticalSpeed()) - 44) < 0.01f,
+				"70% of 20 and 30% of 100: " + diff.getTheoreticalSpeed());
+			double taken = a.networkStress() + b.networkStress();
+			double given = outputStress(helper);
+			helper.assertTrue(given > 0 && Math.abs(taken - given) < 1, "In " + taken + ", out " + given);
+			helper.succeed();
+		});
+	}
+
+	private static double outputStress(GameTestHelper helper) {
+		KineticBlockEntity out = helper.getBlockEntity(DIFF.north());
+		return out.getOrCreateNetwork()
+			.calculateStress();
+	}
+
+	private static BlockState shaft(Axis axis) {
+		return AllBlocks.SHAFT.getDefaultState()
+			.setValue(BlockStateProperties.AXIS, axis);
+	}
+
+	private static BlockState motor() {
+		return AllBlocks.CREATIVE_MOTOR.getDefaultState()
+			.setValue(DirectionalKineticBlock.FACING, Direction.EAST);
+	}
+
+	/** Cogs beyond each side block, joined by shafts over the differential. */
+	private static void gearOverTheTop(GameTestHelper helper) {
+		for (BlockPos end : new BlockPos[] {A.west(), B.east()}) {
+			helper.setBlock(end, cog());
+			helper.setBlock(end.above(), cog());
+		}
+		for (BlockPos over : new BlockPos[] {A.above(), DIFF.above(), B.above()})
+			helper.setBlock(over, shaft(Axis.X));
 	}
 
 	private static BlockState cog() {

@@ -13,6 +13,8 @@
     "GameTestBatchMixin",
     "GameTestStartMixin",
     "KineticFlickerAccess",
+    "KineticLentStressMixin",
+    "KineticNetworkLentMixin",
     "ModConfigSpecMixin",
     "PlayerAdvancementsMixin"
   ],

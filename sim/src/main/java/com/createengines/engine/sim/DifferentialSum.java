@@ -5,7 +5,7 @@ package com.createengines.engine.sim;
  * the differential is a source on a third network, its output. It is the carrier of a real differential: it turns at the
  * <b>mean</b> of the two input speeds, and the load on it is shared as <b>equal torque</b>, so each engine carries half of
  * the output's torque at its own speed. Power in is then the power out: torque/2 times each speed, summed, is the torque
- * times the mean.
+ * times the mean. With the torque shared unevenly the mean is weighted the same way, so that still holds.
  * <p>
  * Everything is per RPM, as Create's stress is (a block's stress is its impact times its speed, and so is its capacity
  * as the crankshaft publishes it), so a torque here is a stress per RPM.
@@ -86,12 +86,16 @@ public final class DifferentialSum {
 		return Dropped.NONE;
 	}
 
-	/** The output's speed with one engine dropped: the running engine's own. */
-	public static double outputRpm(double a, double b, Dropped dropped) {
+	/**
+	 * The output's speed when A carries {@code shareA} of its torque: the two speeds weighted by their shares, so the
+	 * power the output gives is the power the two inputs are asked for. With one dropped, the running engine's own.
+	 */
+	public static double outputRpm(double a, double b, double shareA, Dropped dropped) {
+		double w = shareOfA(shareA);
 		return switch (dropped) {
 			case A -> size(b);
 			case B -> size(a);
-			case NONE -> outputRpm(a, b);
+			case NONE -> w * size(a) + (1 - w) * size(b);
 		};
 	}
 

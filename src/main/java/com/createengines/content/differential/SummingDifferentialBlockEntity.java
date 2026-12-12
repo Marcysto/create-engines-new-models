@@ -31,9 +31,10 @@ import net.minecraft.world.level.block.state.BlockState;
 
 /**
  * The source of a summing differential's output: it turns at the mean of the two inputs at its sides (crankshafts, or any
- * other shaft or kinetic block, which gives its speed and what its network can spare but takes no load back)
- * ({@link DifferentialSum}) and offers what the weaker engine can carry. What its network asks is shared back to the two
- * engines as a load on each, half the output's torque, so each engine carries it as it would an alternator.
+ * other shaft or kinetic block, which gives its speed and what its network can spare), weighted by the torque dial
+ * ({@link DifferentialSum}), and offers what the weaker side can carry. What its network asks is shared back to the two
+ * sides as a load on each, half the output's torque, so an engine carries it as it would an alternator and a plain input's
+ * network is stressed by it ({@link PlainDraw}).
  * <p>
  * It does not join the engines' networks: only its output face has a shaft. An engine with nothing else on its crank has
  * only this to carry.
@@ -57,6 +58,9 @@ public class SummingDifferentialBlockEntity extends GeneratingKineticBlockEntity
 	private float shareShownB = 0.5f;
 	private DifferentialSum.Dropped dropped = DifferentialSum.Dropped.NONE;
 	private int lookTicks;
+	/** What a side that is not an engine is charged. */
+	private final PlainDraw drawA;
+	private final PlainDraw drawB;
 
 	/** The share of the output's torque engine A (the negative side) carries, 30 to 70%, default 50: today's half and half. */
 	public ScrollValueBehaviour biasDial;
@@ -65,6 +69,8 @@ public class SummingDifferentialBlockEntity extends GeneratingKineticBlockEntity
 
 	public SummingDifferentialBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state) {
 		super(type, pos, state);
+		drawA = new PlainDraw(worldPosition);
+		drawB = new PlainDraw(worldPosition);
 	}
 
 	@Override
@@ -158,18 +164,6 @@ public class SummingDifferentialBlockEntity extends GeneratingKineticBlockEntity
 	}
 
 	/**
-	 * What a plain input's network can spare, stress per RPM of its speed: its capacity less what it already carries. It
-	 * cannot be handed a load back (it is not an engine), so this is a cap on the output, not a draw.
-	 */
-	private static float plainCapacity(KineticBlockEntity kinetic) {
-		if (kinetic == null || !kinetic.hasNetwork() || kinetic.getTheoreticalSpeed() == 0)
-			return 0;
-		var network = kinetic.getOrCreateNetwork();
-		float spare = Math.max(0, network.calculateCapacity() - network.calculateStress());
-		return spare / Math.abs(kinetic.getTheoreticalSpeed());
-	}
-
-	/**
 	 * The crank that carries an engine's rating and load: its primary. The crank at the differential's side is often another
 	 * block of the same crankshaft, and only the primary publishes capacity, so reading the side crank gave 0 SU.
 	 */
@@ -220,12 +214,15 @@ public class SummingDifferentialBlockEntity extends GeneratingKineticBlockEntity
 		float speedB = b != null ? Math.abs(b.getTheoreticalSpeed()) : plainSpeed(plainB);
 		boolean hasA = a != null || plainA != null;
 		boolean hasB = b != null || plainB != null;
-		float capA = a != null ? a.publishedCapacity() : plainCapacity(plainA);
-		float capB = b != null ? b.publishedCapacity() : plainCapacity(plainB);
+		// Two sides on one network, at least one of them plain, have its spare once between them
+		boolean oneNetwork = (plainA != null || plainB != null)
+			&& PlainDraw.sameNetwork(a != null ? a : plainA, b != null ? b : plainB);
+		float capA = a != null ? a.publishedCapacity() : spare(drawA, plainA, oneNetwork ? plainB : null);
+		float capB = b != null ? b.publishedCapacity() : spare(drawB, plainB, oneNetwork ? plainA : null);
 		double share = shareOfA();
 		// Coupled lines make one engine of both sides: it has its capacity once, part of it to each side
 		boolean oneEngine = a != null && a == b;
-		if (oneEngine) {
+		if (oneEngine || oneNetwork) {
 			capA = (float) (capA * share);
 			capB = (float) (capB * (1 - share));
 		}
@@ -234,7 +231,7 @@ public class SummingDifferentialBlockEntity extends GeneratingKineticBlockEntity
 		// A change of who is carrying goes through the flicker budget like a change of speed does
 		if (wantedDrop != dropped && (wantedDrop == DifferentialSum.Dropped.NONE || !FlickerBudget.busy(this)))
 			dropped = wantedDrop;
-		float wantedSpeed = (float) DifferentialSum.outputRpm(speedA, speedB, dropped);
+		float wantedSpeed = (float) DifferentialSum.outputRpm(speedA, speedB, share, dropped);
 		float wantedCapacity = !hasA || !hasB ? 0 : (float) DifferentialSum.outputCapacity(capA, capB, share, dropped);
 		boolean moved = Math.abs(wantedSpeed - speed) > DEADBAND * Math.max(speed, 1) || wantedSpeed == 0 && speed != 0;
 		if (moved && !FlickerBudget.busy(this)) {
@@ -246,11 +243,14 @@ public class SummingDifferentialBlockEntity extends GeneratingKineticBlockEntity
 			if (hasNetwork() && speed != 0)
 				notifyStressCapacityChange(calculateAddedStressCapacity());
 		}
-		double impact = DifferentialSum.outputImpact(stress, Math.abs(getTheoreticalSpeed()));
+		// Over the speed the inputs make, not the one last sent (which may lag it): they are asked for the power given out
+		double impact = getTheoreticalSpeed() == 0 ? 0 : DifferentialSum.outputImpact(stress, wantedSpeed);
 		boolean droppedA = dropped == DifferentialSum.Dropped.A;
 		boolean droppedB = dropped == DifferentialSum.Dropped.B;
-		shownA = ask(a, impact, capA, share, droppedA, droppedB);
-		shownB = ask(b, impact, capB, 1 - share, droppedB, droppedA);
+		shownA = ask(hasA, impact, capA, share, droppedA, droppedB);
+		shownB = ask(hasB, impact, capB, 1 - share, droppedB, droppedA);
+		drawA.put(plainA, shownA);
+		drawB.put(plainB, shownB);
 		if (oneEngine)
 			a.publishOutsideLoad(worldPosition, shownA + shownB);
 		else {
@@ -264,10 +264,15 @@ public class SummingDifferentialBlockEntity extends GeneratingKineticBlockEntity
 		sendData();
 	}
 
-	/** What one side's engine is asked to carry; nothing for a side with no engine. */
-	private static float ask(CrankshaftBlockEntity crank, double outputImpact, float engineCapacity, double share,
+	/** What a plain input can spare; nothing for one on the output's own network, which would be feeding itself. */
+	private float spare(PlainDraw draw, KineticBlockEntity plain, KineticBlockEntity sharing) {
+		return PlainDraw.sameNetwork(plain, this) ? 0 : draw.spare(plain, sharing);
+	}
+
+	/** What one side is asked to carry; nothing for a side with no input. */
+	private static float ask(boolean present, double outputImpact, float engineCapacity, double share,
 		boolean dropped, boolean otherDropped) {
-		return crank == null ? 0
+		return !present ? 0
 			: (float) DifferentialSum.engineLoad(outputImpact, engineCapacity, share, dropped, otherDropped);
 	}
 
@@ -298,6 +303,8 @@ public class SummingDifferentialBlockEntity extends GeneratingKineticBlockEntity
 	private void release() {
 		if (level == null || level.isClientSide)
 			return;
+		drawA.put(null, 0);
+		drawB.put(null, 0);
 		Direction.Axis axis = inputs();
 		for (Direction.AxisDirection sign : Direction.AxisDirection.values()) {
 			CrankshaftBlockEntity crank = primaryOf(crankAt(Direction.get(sign, axis)));
