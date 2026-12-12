@@ -1,6 +1,7 @@
 package com.createengines.client;
 
 import com.createengines.content.differential.DifferentialBlockEntity;
+import com.createengines.content.differential.TorsenDifferentialBlockEntity;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.simibubi.create.AllPartialModels;
 import com.simibubi.create.content.kinetics.base.KineticBlockEntityRenderer;
@@ -48,8 +49,13 @@ public class DifferentialRenderer extends SafeBlockEntityRenderer<DifferentialBl
 			DifferentialGears.trim(half, face, 8 - (face == in ? 3.4f : 6.4f), 8, 1);
 			KineticBlockEntityRenderer.kineticRotationTransform(half, be, axis, angle, light);
 			half.renderInto(ms, buffer.getBuffer(RenderType.solid()));
-		}		new DifferentialGears(ms, buffer.getBuffer(RenderType.solid()), state, light, outputs, in).draw(
-			angles[Direction.get(Direction.AxisDirection.NEGATIVE, outputs).ordinal()],
-			angles[Direction.get(Direction.AxisDirection.POSITIVE, outputs).ordinal()], angles[in.ordinal()]);
+		}
+		DifferentialGears gears = new DifferentialGears(ms, buffer.getBuffer(RenderType.solid()), state, light, outputs, in);
+		float left = angles[Direction.get(Direction.AxisDirection.NEGATIVE, outputs).ordinal()];
+		float right = angles[Direction.get(Direction.AxisDirection.POSITIVE, outputs).ordinal()];
+		if (be instanceof TorsenDifferentialBlockEntity)
+			gears.drawTorsen(left, right, angles[in.ordinal()]);
+		else
+			gears.draw(left, right, angles[in.ordinal()]);
 	}
 }

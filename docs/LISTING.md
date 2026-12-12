@@ -597,7 +597,7 @@ that changes how an existing engine behaves says so in its changelog. More on
   a large cogwheel, two cogwheels, two brass sheets and a shaft. Its flanges are thinner and sit further in, so each shaft
   stands clear of the casing and visibly plugs into it (the outline is unchanged).
 - New, in progress, **the Torque-Sensing Differential**: the Differential with a bias that follows the loads instead of a
-  dial, as a Torsen gear set does. While the heavier side's load is within the bias ratio of the lighter side's, the sides
+  dial, as a Torsen gear set does. It has a dark casing and its own train of long gears lying along the output shafts. While the heavier side's load is within the bias ratio of the lighter side's, the sides
   turn together, locked; past it the bias falls as the ratio over the load ratio, so a side that loses its grip is let go
   smoothly and never in a step. A side with no load at all is let go fully, like an open differential. The dial is the bias
   ratio, 1.5:1 to 5:1 (default 3:1). A wheel hanging in the air is past any ratio, so a torque-sensing differential helps a

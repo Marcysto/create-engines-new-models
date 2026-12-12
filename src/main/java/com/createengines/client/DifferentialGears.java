@@ -27,6 +27,10 @@ final class DifferentialGears {
 	private static final float PLANET = 2.2f;
 	/** How far from the middle the crown gears stand, along the output axis. */
 	private static final float CROWN_AT = 3.8f;
+	/** The torque-sensing train: side gear and element gear tip radii, the element gears' distance from the output axis. */
+	private static final float WORM_SIDE = 2.1f;
+	private static final float ELEMENT = 1.1f;
+	private static final float ELEMENT_AT = 3.1f;
 
 	private final PoseStack ms;
 	private final VertexConsumer buffer;
@@ -73,10 +77,59 @@ final class DifferentialGears {
 			rod(pin, 1.2f, 4.4f, 0.5f, carrier);
 		for (Direction axle : new Direction[] {outputDir, outputDir.getOpposite()})
 			rod(axle, 2.2f, CROWN_AT, 0.45f, carrier);
+		drive(carrier, pinion);
+	}
+
+	/**
+	 * The torque-sensing train, in place of {@link #draw}'s spider: long side gears and six element gears lying alongside
+	 * them, parallel to the output axis, alternately meshing with the left and the right one. Same angles as {@code draw}.
+	 */
+	void drawTorsen(float left, float right, float pinion) {
+		float carrier = (left + right) / 2;
+		float planet = (left - right) / 2;
+		Direction.Axis out = outputDir.getAxis();
+		for (int i = 0; i < 3; i++) {
+			// each slice turned a little further than the last, so the stack reads as a helical gear
+			float u = 0.8f + i * 0.7f;
+			cog(AllPartialModels.SHAFTLESS_COGWHEEL, -u, 0, 0, WORM_SIDE / SMALL, out, left - i * 0.2f, null, 0);
+			cog(AllPartialModels.SHAFTLESS_COGWHEEL, u, 0, 0, WORM_SIDE / SMALL, out, right + i * 0.2f, null, 0);
+		}
+		for (int n = 0; n < 6; n++) {
+			int side = n % 2 == 0 ? -1 : 1;
+			double around = n * Math.PI / 3;
+			float v = ELEMENT_AT * (float) Math.cos(around);
+			float w = ELEMENT_AT * (float) Math.sin(around);
+			float spin = side * planet * WORM_SIDE / ELEMENT;
+			// three slices on its own side gear and one at the far end, where it meshes with its partner
+			for (int i = 0; i < 3; i++)
+				cog(AllPartialModels.SHAFTLESS_COGWHEEL, side * (0.8f + i * 0.7f), v, w, ELEMENT / SMALL, out,
+					spin - side * i * 0.35f, outputDir, carrier);
+			cog(AllPartialModels.SHAFTLESS_COGWHEEL, -side * 2.2f, v, w, ELEMENT / SMALL, out, spin, outputDir, carrier);
+			axle(v, w, -2.6f, 2.6f, 0.25f, carrier, spin);
+		}
+		for (Direction axle : new Direction[] {outputDir, outputDir.getOpposite()})
+			rod(axle, 2.5f, CROWN_AT, 0.45f, carrier);
+		drive(carrier, pinion);
+	}
+
+	/** The crown gears on the carrier and the input pinion that meets both their rims. */
+	private void drive(float carrier, float pinion) {
+		Direction.Axis out = outputDir.getAxis();
 		cog(AllPartialModels.SHAFTLESS_LARGE_COGWHEEL, CROWN_AT, 0, 0, CROWN / LARGE, out, carrier, outputDir, carrier);
 		cog(AllPartialModels.SHAFTLESS_LARGE_COGWHEEL, -CROWN_AT, 0, 0, CROWN / LARGE, out, carrier, outputDir, carrier);
-		// The input pinion meets both crown gears' rims
 		cog(AllPartialModels.SHAFTLESS_COGWHEEL, 0, 0, CROWN, CROWN / SMALL, inputDir.getAxis(), pinion, null, 0);
+	}
+
+	/** A shaft parallel to the output axis, {@code v}, {@code w} off it, from {@code from} to {@code to} along it. */
+	private void axle(float v, float w, float from, float to, float thick, float carrier, float spin) {
+		SuperByteBuffer buf = CachedBuffers.partialFacing(AllPartialModels.SHAFT_HALF, state, outputDir);
+		buf.rotateCentered(carrier, outputDir);
+		buf.translate((v * pinDir.getStepX() + w * inputDir.getStepX()) / 16.0,
+			(v * pinDir.getStepY() + w * inputDir.getStepY()) / 16.0,
+			(v * pinDir.getStepZ() + w * inputDir.getStepZ()) / 16.0);
+		buf.rotateCentered(spin, outputDir);
+		trim(buf, outputDir, from, to, thick);
+		buf.light(light).renderInto(ms, buffer);
 	}
 
 	private void cog(PartialModel model, float u, float v, float w, float scale, Direction.Axis axis, float spin,

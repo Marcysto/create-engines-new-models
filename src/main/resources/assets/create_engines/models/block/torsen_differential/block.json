@@ -1,11 +1,11 @@
 {
   "parent": "block/block",
   "textures": {
-    "casing": "create:block/brass_casing",
-    "band": "create_engines:block/steel",
+    "casing": "create:block/railway_casing",
+    "band": "create_engines:block/brass",
     "flange": "create_engines:block/cast_iron",
-    "bolt": "create_engines:block/steel",
-    "particle": "create:block/brass_casing"
+    "bolt": "create_engines:block/brass",
+    "particle": "create:block/railway_casing"
   },
   "elements": [
     {

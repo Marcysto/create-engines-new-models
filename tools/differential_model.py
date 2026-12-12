@@ -1,5 +1,5 @@
 """Writes models/block/differential/block.json, summing_differential/block.json (run with `summing`) and
-torsen_differential/block.json (run with `torsen`: the differential's casing in brass with steel rims).
+torsen_differential/block.json (run with `torsen`: the differential's shape in dark railway casing with brass rims).
 
 A hollow casing with a window on top, bottom and back; the gear train inside is drawn by client/DifferentialGears from Create's
 cogwheel models. Casing: side walls (x 2..3 and 13..14), top and bottom walls with an opening, a back wall with an opening
@@ -67,9 +67,9 @@ if SUMMING:
                 "flange": "create_engines:block/cast_iron", "bolt": "create_engines:block/brass", "port": "create_engines:block/black_oxide",
                 "particle": "create:block/brass_casing"}
 elif TORSEN:
-    textures = {"casing": "create:block/brass_casing", "band": "create_engines:block/steel",
-                "flange": "create_engines:block/cast_iron", "bolt": "create_engines:block/steel",
-                "particle": "create:block/brass_casing"}
+    textures = {"casing": "create:block/railway_casing", "band": "create_engines:block/brass",
+                "flange": "create_engines:block/cast_iron", "bolt": "create_engines:block/brass",
+                "particle": "create:block/railway_casing"}
 else:
     textures = {"casing": "create:block/andesite_casing", "band": "create_engines:block/brass",
                 "flange": "create_engines:block/cast_iron", "bolt": "create_engines:block/steel",
