@@ -303,6 +303,9 @@ that changes how an existing engine behaves says so in its changelog. More on
   shut until it was broken and placed again.
 - Fixed, **the goggle line of a differential held locked by a loop says which loops do that:** an output geared back to
   the input locks it as one geared to the other output does, but the line named only the second.
+- Fixed, **both Hi-flow pipes of an engine with every intake (or exhaust) opening blocked name the blocked side:** the pipe on
+  the other side said intake and exhaust were even. A pipe that leaves its engine also no longer goes on showing the old
+  reading.
 - Fixed, **blueprints keep the light or heavy connecting rod and the gasket fitted in an engine.** A blueprint recorded only the
   block state and the value-box dials, so a build from one put a standard rod in every cylinder and no gasket in any head, which
   changes drag, mass and seal with the wear mode on or off. A recording now notes each rod that is not standard and each gasket

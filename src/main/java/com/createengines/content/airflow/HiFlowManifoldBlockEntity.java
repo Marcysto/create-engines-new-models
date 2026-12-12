@@ -89,6 +89,9 @@ public class HiFlowManifoldBlockEntity extends ManifoldBlockEntity implements IH
 		CompoundTag tag = super.getUpdateTag(registries);
 		if (reading != null)
 			reading.write(tag);
+		else
+			// Never an empty tag: a client ignores one, and would go on showing the last reading
+			tag.putIntArray("HiFlow", new int[0]);
 		return tag;
 	}
 
