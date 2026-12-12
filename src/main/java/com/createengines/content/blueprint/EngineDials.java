@@ -146,6 +146,9 @@ public final class EngineDials {
 			new Dial("shift_profile", 0, AutoGearbox.Profile.values().length - 1, e -> ((TransmissionBlockEntity) e).shiftProfile));
 		add(t, com.createengines.registry.CEDrivelineBlocks.DIFFERENTIAL, new Dial("lock", 0, 100,
 			e -> ((com.createengines.content.differential.DifferentialBlockEntity) e).lockDial));
+		add(t, com.createengines.registry.CEDrivelineBlocks.SUMMING_DIFFERENTIAL,
+			new Dial("torque_to_a", 30, 70, e -> ((com.createengines.content.differential.SummingDifferentialBlockEntity) e).biasDial),
+			new Dial("overrun_clutch", 0, 1, e -> ((com.createengines.content.differential.SummingDifferentialBlockEntity) e).clutchDial));
 		add(t, com.createengines.registry.CEDrivelineBlocks.TORSEN_DIFFERENTIAL, new Dial("lock",
 			com.createengines.content.differential.TorsenDifferentialBlockEntity.MIN_DIAL,
 			com.createengines.content.differential.TorsenDifferentialBlockEntity.MAX_DIAL,

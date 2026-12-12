@@ -26,8 +26,16 @@ final class CEDrivelineLang {
 			"Drive goes in at the face with the single shaft and out of the two faces on either side of it. The sides stay locked together while the heavier load is within the bias ratio of the lighter, and past it the grippy side is let go smoothly, so a wheel that loses some grip loses less than on an open differential. A wheel hanging in the air is past any ratio. Any redstone signal locks it. A comparator reads how far the sides differ");
 		raw("goggles.summing_differential", "Summing Differential");
 		raw("goggles.summing_differential.loads", "Load on the two engines: %1$s and %2$s stress per RPM");
+		raw("value.summing_bias", "Torque to engine A");
+		raw("value.summing_clutch", "Overrun clutch");
+		raw("goggles.summing_differential.engine", "Engine %1$s: %2$s RPM, carrying %3$s%% of the output");
+		raw("goggles.summing_differential.engine_dropped", "Engine %1$s: %2$s RPM, dropped by the overrun clutch");
+		raw("goggles.summing_differential.bias", "Torque split: %1$s%% to engine A, %2$s%% to engine B");
+		raw("goggles.summing_differential.clutch", "Overrun clutch on: an engine below 60%% of the other's speed is dropped, and picked up again above 75%%");
+		raw("display_source.summing_share_a", "Summing Differential: Engine A Share");
+		raw("display_source.summing_share_b", "Summing Differential: Engine B Share");
 		raw("goggles.summing_differential.hint",
-			"Put the end of a crankshaft against each of the two side faces; the single shaft is the output. The output turns at the mean of the two engines' speeds and each engine carries half of its torque. The engines stay separate, each with its own throttle and governor");
+			"Put the end of a crankshaft against each of the two side faces; the single shaft is the output. The output turns at the mean of the two engines' speeds and each engine carries half of its torque unless the dial moves it, 30 to 70 percent to engine A (the negative side). The overrun clutch drops an engine that falls well below the other's speed. The engines stay separate, each with its own throttle and governor");
 	}
 
 	private static void raw(String key, String value) {

@@ -610,6 +610,11 @@ that changes how an existing engine behaves says so in its changelog. More on
   (a diesel and a spark engine, or a big one and a small helper, can share a load). It offers twice what the weaker engine
   can carry, so a weak engine caps it; one engine stopped gives half the other's speed. Its side faces carry no shaft, so
   the engines stay in networks of their own. It has no redstone of its own; the page says so. Crafted from a Differential, a precision mechanism, a brass casing and two shafts.
+  Upgrades (all default to the behaviour above): a **torque dial**, 30 to 70% to engine A (the negative side), so a big
+  engine takes 70% and a helper 30% (the output then carries the least of each engine's capacity over its share); an
+  **overrun clutch** option that drops an engine falling below 60% of the other's speed (picked up again above 75%), so
+  the output turns at the running engine's speed with its capacity alone, instead of halving; goggles that list each
+  engine's speed, its share of the output and whether it is dropped; and Display Link sources for each engine's share.
 - Change (looks only, approved by the author 2026-12-04), **an exhaust run hotter than its pipes take glows faintly along
   its flanges and wrapping**: when the exhaust heat on a run passes 4 heat units a second for each head it serves (a naturally
   aspirated cylinder at speed makes about 3, so mostly boosted, nitrous or hot-fuel engines), its Exhaust Manifolds glow
