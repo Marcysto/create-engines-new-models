@@ -895,3 +895,7 @@ reg:item:soot
 reg:item:spark_plug
 reg:item:stock_gasket
 reg:item:timing_tool
+data:data/create_engines/loot_table/blocks/torsen_differential.json	f572acfd09409a933203668cc9ec38cd2baae8b5
+data:data/create_engines/recipe/torsen_differential.json	c984c977f2951f4a93cb5877c178002c1082df14
+reg:block:torsen_differential
+reg:blockEntity:torsen_differential

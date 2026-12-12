@@ -149,6 +149,10 @@ public final class EngineDials {
 		add(t, com.createengines.registry.CEDrivelineBlocks.SUMMING_DIFFERENTIAL,
 			new Dial("torque_to_a", 30, 70, e -> ((com.createengines.content.differential.SummingDifferentialBlockEntity) e).biasDial),
 			new Dial("overrun_clutch", 0, 1, e -> ((com.createengines.content.differential.SummingDifferentialBlockEntity) e).clutchDial));
+		add(t, com.createengines.registry.CEDrivelineBlocks.TORSEN_DIFFERENTIAL, new Dial("lock",
+			com.createengines.content.differential.TorsenDifferentialBlockEntity.MIN_DIAL,
+			com.createengines.content.differential.TorsenDifferentialBlockEntity.MAX_DIAL,
+			e -> ((com.createengines.content.differential.DifferentialBlockEntity) e).lockDial));
 		add(t, CEBlocks.SUMP,
 			new Dial("oil_exchange", 0, SumpBlockEntity.EXCHANGE_RATES.length - 1, e -> ((SumpBlockEntity) e).exchange),
 			new Dial("signal_tank", 0, SumpBlockEntity.SIGNAL_TANKS - 1, e -> ((SumpBlockEntity) e).signalTank));

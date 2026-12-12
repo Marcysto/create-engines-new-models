@@ -19,6 +19,11 @@ final class CEDrivelineLang {
 		raw("goggles.differential.tied", "Held locked: its two outputs are geared back together");
 		raw("goggles.differential.hint",
 			"Drive goes in at the face with the single shaft and out of the two faces on either side of it, both turning the same way. Open, the sides share the same torque, so a lighter side spins up and the heavier one slows. The dial blends that towards locked. Any redstone signal locks it. A comparator reads how far the sides would differ unlocked");
+		raw("value.torsen_differential_ratio", "Bias ratio");
+		raw("goggles.torsen_differential", "Torque-Sensing Differential");
+		raw("goggles.torsen_differential.ratio", "Bias ratio %1$s:1, sensed bias %2$s%% (100 locked)");
+		raw("goggles.torsen_differential.hint",
+			"Drive goes in at the face with the single shaft and out of the two faces on either side of it. The sides stay locked together while the heavier load is within the bias ratio of the lighter, and past it the grippy side is let go smoothly, so a wheel that loses some grip loses less than on an open differential. A wheel hanging in the air is past any ratio. Any redstone signal locks it. A comparator reads how far the sides differ");
 		raw("goggles.summing_differential", "Summing Differential");
 		raw("goggles.summing_differential.loads", "Load on the two engines: %1$s and %2$s stress per RPM");
 		raw("value.summing_bias", "Torque to engine A");

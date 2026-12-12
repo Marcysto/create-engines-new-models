@@ -67,7 +67,7 @@ public class DifferentialBlockEntity extends SplitShaftBlockEntity {
 	@Override
 	public void addBehaviours(List<BlockEntityBehaviour> behaviours) {
 		super.addBehaviours(behaviours);
-		lockDial = new ScrollValueBehaviour(CELang.translate("value.differential_lock")
+		lockDial = new ScrollValueBehaviour(CELang.translate(dialKey())
 			.component(), this, new ValueBox()) {
 			@Override
 			public void setValueSettings(Player player, ValueSettings settings, boolean ctrlDown) {
@@ -75,11 +75,43 @@ public class DifferentialBlockEntity extends SplitShaftBlockEntity {
 				super.setValueSettings(player, settings, ctrlDown);
 			}
 		};
-		lockDial.between(0, 100);
-		lockDial.value = 0;
-		lockDial.withFormatter(v -> v + "%");
+		lockDial.between(dialMin(), dialMax());
+		lockDial.value = dialDefault();
+		lockDial.withFormatter(this::dialText);
 		lockDial.withCallback(v -> look());
 		behaviours.add(lockDial);
+	}
+
+	/** The dial's name in the language file; a torque-sensing differential's dial is something else. */
+	protected String dialKey() {
+		return "value.differential_lock";
+	}
+
+	protected int dialMin() {
+		return 0;
+	}
+
+	protected int dialMax() {
+		return 100;
+	}
+
+	protected int dialDefault() {
+		return 0;
+	}
+
+	protected String dialText(int value) {
+		return value + "%";
+	}
+
+	/** The split this differential gives for these two loads before any redstone lock: the dial's bias on an open one. */
+	protected Split freeSplit(double leftLoad, double rightLoad) {
+		return DifferentialSplit.split(leftLoad, rightLoad, bias());
+	}
+
+	/** The goggle line for the dial's setting. */
+	protected void addDialLine(List<Component> tooltip) {
+		GoggleLines.add(CELang.translate("goggles.differential.lock", lockDial == null ? 0 : lockDial.getValue())
+			.style(ChatFormatting.DARK_AQUA), tooltip, 1);
 	}
 
 	public Direction input() {
@@ -144,7 +176,7 @@ public class DifferentialBlockEntity extends SplitShaftBlockEntity {
 		}
 		Direction.Axis axis = outputs();
 		DifferentialLoads.Loads loads = DifferentialLoads.read(this, axis);
-		free = DifferentialSplit.split(loads.left(), loads.right(), bias());
+		free = freeSplit(loads.left(), loads.right());
 		publishSignal(DifferentialSplit.signal(free.slip()));
 		Split wanted = signalLocked ? Split.EVEN : DifferentialSplit.capped(free,
 			DifferentialSplit.ceiling(getTheoreticalSpeed(), AllConfigs.server().kinetics.maxRotationSpeed.get()));
@@ -224,7 +256,7 @@ public class DifferentialBlockEntity extends SplitShaftBlockEntity {
 
 	@Override
 	public boolean addToGoggleTooltip(List<Component> tooltip, boolean isPlayerSneaking) {
-		CELang.translate("goggles.differential")
+		CELang.translate(titleKey())
 			.forGoggles(tooltip);
 		GoggleLines.add(CELang.translate("goggles.differential.shares", percent(split.left()), percent(split.right()))
 			.style(ChatFormatting.AQUA), tooltip, 1);
@@ -235,14 +267,21 @@ public class DifferentialBlockEntity extends SplitShaftBlockEntity {
 			GoggleLines.add(CELang.translate("goggles.differential.tied")
 				.style(ChatFormatting.GOLD), tooltip, 1);
 		else
-			GoggleLines.add(CELang.translate("goggles.differential.lock", lockDial == null ? 0 : lockDial.getValue())
-				.style(ChatFormatting.DARK_AQUA), tooltip, 1);
-		if (isPlayerSneaking) {
-			GoggleLines.add(CELang.translate("goggles.differential.hint")
+			addDialLine(tooltip);
+		if (isPlayerSneaking)
+			GoggleLines.add(CELang.translate(hintKey())
 				.style(ChatFormatting.DARK_GRAY), tooltip, 2);
-		}
 		super.addToGoggleTooltip(tooltip, isPlayerSneaking);
 		return true;
+	}
+
+	protected String hintKey() {
+		return "goggles.differential.hint";
+	}
+
+	/** The goggle title. */
+	protected String titleKey() {
+		return "goggles.differential";
 	}
 
 	private static long percent(double share) {

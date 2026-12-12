@@ -60,6 +60,36 @@ public final class DifferentialSplit {
 		return new Split(share((1 - b) * openLeft + b), share((1 - b) * openRight + b));
 	}
 
+	/** The least bias ratio a torque-sensing differential's dial gives: the grippy side may carry 1.5 times the slipping one. */
+	public static final double MIN_TBR = 1.5;
+	/** The most: five times. */
+	public static final double MAX_TBR = 5;
+
+	/**
+	 * A torque-sensing (Torsen) split: the bias follows the loads instead of a dial. While the heavier side's load is within
+	 * {@code tbr} times the lighter's the sides turn together (bias 1); past that the bias falls as {@code tbr} over the load
+	 * ratio, so a side that loses its load is let go smoothly. A side with no load at all is let go fully (open). Loads are stress
+	 * per RPM, which does not depend on speed, so the bias cannot feed back on itself.
+	 *
+	 * @param tbr the bias ratio, held between {@link #MIN_TBR} and {@link #MAX_TBR}; non-finite reads as {@link #MIN_TBR}
+	 */
+	public static Split torsen(double leftLoad, double rightLoad, double tbr) {
+		return split(leftLoad, rightLoad, torsenBias(leftLoad, rightLoad, tbr));
+	}
+
+	/** The bias {@link #torsen} blends with: 1 within the bias ratio, {@code tbr / ratio} past it, 0 for a side with no load. */
+	public static double torsenBias(double leftLoad, double rightLoad, double tbr) {
+		double t = Double.isFinite(tbr) ? Math.max(MIN_TBR, Math.min(MAX_TBR, tbr)) : MIN_TBR;
+		double l = clean(leftLoad);
+		double r = clean(rightLoad);
+		double light = Math.min(l, r);
+		double heavy = Math.max(l, r);
+		if (!(heavy > 0))
+			return 1;
+		// No load on one side makes the ratio infinite, so the bias is 0: that side is let go fully
+		return Math.min(1, t / (heavy / light));
+	}
+
 	/**
 	 * The most share a side may have at {@code inputRpm} so that it stays within {@code maxRpm} (Create breaks a block
 	 * turned faster than its limit), never under {@link #CREEP} nor over {@link #MOST}.

@@ -1,4 +1,5 @@
-"""Writes models/block/differential/block.json and summing_differential/block.json (run with `summing` for the second).
+"""Writes models/block/differential/block.json, summing_differential/block.json (run with `summing`) and
+torsen_differential/block.json (run with `torsen`: the differential's casing in brass with steel rims).
 
 A hollow casing with a window on top, bottom and back; the gear train inside is drawn by client/DifferentialGears from Create's
 cogwheel models. Casing: side walls (x 2..3 and 13..14), top and bottom walls with an opening, a back wall with an opening
@@ -9,9 +10,11 @@ the boss stop short. Walls only abut, so no two faces share a plane.
 """
 import json, os, sys
 
-SUMMING = len(sys.argv) > 1 and sys.argv[1] == "summing"
+MODE = sys.argv[1] if len(sys.argv) > 1 else ""
+SUMMING = MODE == "summing"
+TORSEN = MODE == "torsen"
 ROOT = os.path.join(os.path.dirname(__file__), "..", "src/main/resources/assets/create_engines/models/block")
-OUT = os.path.join(ROOT, "summing_differential" if SUMMING else "differential", "block.json")
+OUT = os.path.join(ROOT, "summing_differential" if SUMMING else "torsen_differential" if TORSEN else "differential", "block.json")
 FACES = ["north", "south", "east", "west", "up", "down"]
 els = []
 
@@ -62,6 +65,10 @@ for tag, y0, y1 in (("top", 15, 15.3), ("bottom", 0.7, 1)):
 if SUMMING:
     textures = {"casing": "create:block/brass_casing", "band": "create_engines:block/steel",
                 "flange": "create_engines:block/cast_iron", "bolt": "create_engines:block/brass", "port": "create_engines:block/black_oxide",
+                "particle": "create:block/brass_casing"}
+elif TORSEN:
+    textures = {"casing": "create:block/brass_casing", "band": "create_engines:block/steel",
+                "flange": "create_engines:block/cast_iron", "bolt": "create_engines:block/steel",
                 "particle": "create:block/brass_casing"}
 else:
     textures = {"casing": "create:block/andesite_casing", "band": "create_engines:block/brass",
