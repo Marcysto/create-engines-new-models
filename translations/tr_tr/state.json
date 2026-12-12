@@ -698,6 +698,10 @@
       "h": "7080c17e4331",
       "t": "Katalizör Bölmesi"
     },
+    "block.create_engines.center_differential": {
+      "h": "d2fba12d0e71",
+      "t": "Orta Diferansiyel"
+    },
     "block.create_engines.column_section": {
       "h": "d61092d57616",
       "t": "Kolon Bölmesi"
@@ -981,6 +985,10 @@
     "block.create_engines.throttle": {
       "h": "289e3f2205c8",
       "t": "Gaz Kelebeği"
+    },
+    "block.create_engines.torsen_differential": {
+      "h": "f673274cd242",
+      "t": "Torsen Diferansiyeli"
     },
     "block.create_engines.transmission": {
       "h": "3e10134259ab",
@@ -1378,6 +1386,18 @@
       "h": "5eb00cd9949d",
       "t": "Batarya Şarjı"
     },
+    "create_engines.display_source.differential_slip": {
+      "h": "45c1060d87d7",
+      "t": "Diferansiyel: Kayma"
+    },
+    "create_engines.display_source.differential_speed_a": {
+      "h": "e17590fb9af7",
+      "t": "Diferansiyel: Batı, Kuzey veya Ön Hız"
+    },
+    "create_engines.display_source.differential_speed_b": {
+      "h": "c1637e8beb67",
+      "t": "Diferansiyel: Doğu, Güney veya Arka Hız"
+    },
     "create_engines.display_source.engine_boost": {
       "h": "60a5fb5b8c2a",
       "t": "Motor Takviyesi"
@@ -1421,6 +1441,14 @@
     "create_engines.display_source.engine_wear": {
       "h": "684f3536ca77",
       "t": "Motor Aşınması"
+    },
+    "create_engines.display_source.summing_share_a": {
+      "h": "907d14531ef7",
+      "t": "Toplayıcı Diferansiyel: Motor A Payı"
+    },
+    "create_engines.display_source.summing_share_b": {
+      "h": "0184643aba08",
+      "t": "Toplayıcı Diferansiyel: Motor B Payı"
     },
     "create_engines.display_source.sump_levels": {
       "h": "ef34864d089b",
@@ -1637,6 +1665,18 @@
     "create_engines.goggles.cause.water": {
       "h": "d409425f5eed",
       "t": "Motorun bir kısmı su altında ve orada hiçbir şey yanmıyor: hava girişini, egzozunu ve bloğunu sudan uzaklaştırın"
+    },
+    "create_engines.goggles.center_differential": {
+      "h": "d2fba12d0e71",
+      "t": "Orta Diferansiyel"
+    },
+    "create_engines.goggles.center_differential.hint": {
+      "h": "c33f6e5d06fe",
+      "t": "Dört tekerlekten çekiş sisteminin transfer kutusu. Tahrik, tek şaftlı yüzeyden girer; arka çıkış, tam karşıdaki yüzeyden düz bir şekilde çıkar, ön çıkış ise yan yüzeylerin birinden çıkar. Yan yüzeyde kullanılan bir ayarlı anahtar çıkış yönünü değiştirir. Kadran torkun yüzde 30 ila 70'ini öne verir. Vizkoz kuplaj, ön ve arka arasındaki hız farkı arttıkça daha sıkı kilitler ve herhangi bir kızıltaş sinyali tam kilitler"
+    },
+    "create_engines.goggles.center_differential.split": {
+      "h": "f8820acba5cd",
+      "t": "Tork dağılımı: ön %1$s%%, arka %2$s%%; kuplaj %3$s%% kilitli"
     },
     "create_engines.goggles.column.catalyst": {
       "h": "e7df83014be4",
@@ -1859,8 +1899,8 @@
       "t": "Taraflar giriş hızının %1$s%% ve %2$s%% değerinde"
     },
     "create_engines.goggles.differential.tied": {
-      "h": "4cf3d09335a6",
-      "t": "Kilitli tutuluyor: iki çıkışı dişlilerle tekrar birleştirildi"
+      "h": "08d853662da0",
+      "t": "Kilitli tutuluyor: bir çıkış diğerine veya girişe dişli ile bağlı"
     },
     "create_engines.goggles.dual_mass": {
       "h": "cf41b44d8596",
@@ -2926,9 +2966,25 @@
       "h": "8be9fb8cf02e",
       "t": "Toplayıcı Diferansiyel"
     },
+    "create_engines.goggles.summing_differential.bias": {
+      "h": "ef32660f12bf",
+      "t": "Tork dağılımı: Motor A'ya %1$s%%, Motor B'ye %2$s%%"
+    },
+    "create_engines.goggles.summing_differential.clutch": {
+      "h": "916d96351706",
+      "t": "Tek yönlü debriyaj açık: diğerinin hızının %%60 altına düşen motor devreden çıkarılır ve %%75 üzerine çıkınca tekrar devreye alınır"
+    },
+    "create_engines.goggles.summing_differential.engine": {
+      "h": "5c79d09ec09a",
+      "t": "Motor %1$s: %2$s RPM, çıkışın %3$s%% kadarlık kısmını üstleniyor"
+    },
+    "create_engines.goggles.summing_differential.engine_dropped": {
+      "h": "c55bfe01f2a2",
+      "t": "Motor %1$s: %2$s RPM, tek yönlü debriyaj tarafından devreden çıkarıldı"
+    },
     "create_engines.goggles.summing_differential.hint": {
-      "h": "26460b710e16",
-      "t": "Bir krank şaftının ucunu iki yan yüzeyin her birine koyun; tek şaft çıkıştır. Çıkış, iki motorun hızlarının ortalamasında döner ve her motor torkunun yarısını taşır. Motorlar, her biri kendi gaz kelebeği ve regülatörüne sahip olarak ayrı kalır"
+      "h": "32ffdeb449ea",
+      "t": "İki yan yüzeyin her birine bir Krank Şaftı ucu yerleştirin; tek şaft çıkıştır. Çıkış, iki motorun ortalama hızında döner ve her motor torkunun yarısını taşır; kadran bu payı motor A'ya (negatif taraf) yüzde 30 ila 70 arasında değiştirir ve ortalamayı da aynı şekilde ağırlıklandırır. Tek yönlü debriyaj, diğerinin hızının çok altına düşen bir motoru devreden çıkarır. Motorlar ayrı kalır, her birinin kendi Gaz Kelebeği ve Regülatörü bulunur"
     },
     "create_engines.goggles.summing_differential.loads": {
       "h": "5b440615e3e5",
@@ -3085,6 +3141,18 @@
     "create_engines.goggles.timing.unlocked": {
       "h": "0c17df939a4d",
       "t": "sapıyor: kam 1:2 dişlili değil"
+    },
+    "create_engines.goggles.torsen_differential": {
+      "h": "aa78a9901e72",
+      "t": "Tork Hissedici Diferansiyel"
+    },
+    "create_engines.goggles.torsen_differential.hint": {
+      "h": "31148704f51f",
+      "t": "Tahrik, tek şaftlı yüzeyden girer ve her iki yanındaki iki yüzeyden çıkar. Daha ağır yük hafif olanın sapma oranı dahilinde kaldığı sürece yanlar kilitli kalır; bu oran aşıldığında yol tutuşu olan taraf kademeli olarak serbest bırakılır, böylece yol tutuşunu biraz kaybeden bir tekerlek açık bir diferansiyeldekinden daha az kayıp yaşar. Havada asılı kalan bir tekerlek tüm oranları aşar. Herhangi bir kızıltaş sinyali kilitler. Bir karşılaştırıcı, yanların ne kadar farklılaştığını okur"
+    },
+    "create_engines.goggles.torsen_differential.ratio": {
+      "h": "4e05e5951eab",
+      "t": "Sapma oranı %1$s:1, hissedilen sapma %2$s%% (100 kilitli)"
     },
     "create_engines.goggles.transmission": {
       "h": "3e10134259ab",
@@ -3597,6 +3665,22 @@
     "create_engines.ponder.camshaft.text_7": {
       "h": "bd62144ee000",
       "t": "Her sıra için bir kamı olan V veya boksör motor gibi iki kam şaftı hattı olan bir motorun her hatta bir sinyale ihtiyacı vardır. Bir sensörün kendi çıkışı sayılmaz."
+    },
+    "create_engines.ponder.center_differential.header": {
+      "h": "5517809343c2",
+      "t": "Orta Diferansiyel ile Dört Tekerlekten Tahrik"
+    },
+    "create_engines.ponder.center_differential.text_1": {
+      "h": "0ba3a2b259f1",
+      "t": "Orta Diferansiyel, dört tekerlekten tahrik sisteminin transfer kutusudur. Arka çıkış doğrudan içinden geçer ve ön çıkış bir taraftan çıkar. Yan taraftaki bir Ayarlı Anahtar, ön çıkışı karşıya taşır."
+    },
+    "create_engines.ponder.center_differential.text_2": {
+      "h": "e1788d8ad916",
+      "t": "Kadran tork dağılımıdır: yüzde 30 ila 70'ini öne verir. Daha fazla tork verilen çıkış, eşit yüklerde daha hızlı döner."
+    },
+    "create_engines.ponder.center_differential.text_3": {
+      "h": "18e0ec422f9b",
+      "t": "Viskoz kuplaj, ön ve arka hızları birbirinden farklılaştıkça daha sıkı kilitler: virajlarda az bir farka izin verir ve bir taraf yol tutuşunu kaybettiğinde kilitlenir. Bir kızıltaş sinyali tam kilitler."
     },
     "create_engines.ponder.choosing_a_fuel.header": {
       "h": "41bcb7c8016a",
@@ -4862,6 +4946,18 @@
       "h": "28f2caa351b2",
       "t": "Yan yüzleri şaft taşımaz, bu yüzden motorlar kendi ağlarında kalır."
     },
+    "create_engines.ponder.summing_differential.text_6": {
+      "h": "a266d3796910",
+      "t": "Şaftı olmayan yüzeylerde iki değer paneli bulunur. Üstteki tork kadranıdır: Batı veya kuzey tarafındaki A motoruna çıkış torkunun yüzde 30 ila 70'ini, diğer motora ise kalanını verir. Küçük bir yardımcısı olan büyük bir motor için 70'e ayarlayın."
+    },
+    "create_engines.ponder.summing_differential.text_7": {
+      "h": "7e2af64ec94b",
+      "t": "Alttaki, varsayılan olarak kapalı olan tek yönlü debriyajdır. Diğer motorun hızının yüzde 60'ının altına düşen bir motoru, tekrar 75'in üzerine çıkana kadar devreden çıkarır ve yalnızca diğeriyle çalışır. Bu olmasaydı, duran bir motor hiçbir şey sağlamazdı ve yüklü bir çıkış stop ederdi."
+    },
+    "create_engines.ponder.summing_differential.text_8": {
+      "h": "856918701cc9",
+      "t": "Gözlük her motorun hızını, payını ve devreden çıkarılıp çıkarılmadığını gösterir. Bir Ekran Bağlantısı her iki motorun da payını okuyabilir."
+    },
     "create_engines.ponder.sump.header": {
       "h": "44588cc3819c",
       "t": "Bir Yağ Karteri"
@@ -5045,6 +5141,38 @@
     "create_engines.ponder.timing_tool.text_6": {
       "h": "ad12a0aa75b7",
       "t": "Yakıtını bir MAF Sensörü veya kapalı bir yakıt kremayeri tutan kapaklar yalnız bırakılır. Ayarlanan hızın üzerinde karışım tekrar zenginleşir."
+    },
+    "create_engines.ponder.torsen_differential.header": {
+      "h": "8ca860232c24",
+      "t": "Tork Hissedici Diferansiyeller"
+    },
+    "create_engines.ponder.torsen_differential.text_1": {
+      "h": "d2bbd0e9ea10",
+      "t": "Tork Hissedici Diferansiyel, kendi yol tutuşuna karar veren bir Diferansiyeldir. Her iki taraftaki yükü okur ve hiçbir kadran veya kızıltaş ne kadar kilitleneceğini söylemez."
+    },
+    "create_engines.ponder.torsen_differential.text_2": {
+      "h": "d99297c519db",
+      "t": "Ağır tarafın yükü daha hafif tarafın sapma oranı dahilinde olduğu sürece, her iki taraf da kilitli olarak birlikte döner. Tekerlekler tahriki paylaşır ve hiçbiri gücü alıp tek başına boşa dönemez."
+    },
+    "create_engines.ponder.torsen_differential.text_3": {
+      "h": "66b6e97e3637",
+      "t": "Oran aşıldığında yol tutuşu kademeli olarak düşer, asla aniden kesilmez. Yükünün bir kısmını kaybeden bir taraf biraz hızlanır ve diğeri de aynı miktarda yavaşlar. Hiç yükü olmayan bir taraf, açık Diferansiyelde olduğu gibi tamamen serbest kalır."
+    },
+    "create_engines.ponder.torsen_differential.text_4": {
+      "h": "9a44d6efc867",
+      "t": "Değer paneli, sapma oranını 1,5:1'den 5:1'e kadar ayarlar. Daha yüksek bir oran, daha büyük bir yük farkında bile tarafları kilitli tutar."
+    },
+    "create_engines.ponder.torsen_differential.text_5": {
+      "h": "995fda9aeb90",
+      "t": "Havada asılı kalan bir tekerleğe yardım edemez. Bu tekerlek neredeyse hiç yük taşımaz, bu da her türlü oranı aşar; bu yüzden boşa döner ve yerdeki tekerlek neredeyse hiçbir şey alamaz. Yerdeki tekerlekten kaldırılmış bir tekerleğe değil, yol tutuşunu biraz kaybeden bir tekerleğe yardımcı olur."
+    },
+    "create_engines.ponder.torsen_differential.text_6": {
+      "h": "c72db939e35c",
+      "t": "Bu, kızıltaş kilidinin görevidir. Boş bir yüzeydeki herhangi bir kuvvetteki sinyal, yükler ne olursa olsun, Diferansiyelde olduğu gibi kilitler."
+    },
+    "create_engines.ponder.torsen_differential.text_7": {
+      "h": "99536b883d28",
+      "t": "Yanındaki bir karşılaştırıcı, Diferansiyelde olduğu gibi serbest olsaydı tarafların ne kadar farklılaşacağını okur; böylece kendi kilidinizi tahrik edebilir. Gözlük, oranı ve sağladığı kavramayı gösterir."
     },
     "create_engines.ponder.transmission.header": {
       "h": "46a3d8ea2eaf",
@@ -5870,6 +5998,14 @@
       "h": "b32386fd2fbd",
       "t": "Sert %1$s"
     },
+    "create_engines.value.summing_bias": {
+      "h": "b651e27af59e",
+      "t": "Motor A torku"
+    },
+    "create_engines.value.summing_clutch": {
+      "h": "384ef80ea572",
+      "t": "Tek yönlü debriyaj"
+    },
     "create_engines.value.sump_signal": {
       "h": "f225ca9acdef",
       "t": "Karşılaştırıcı Okumaları"
@@ -5901,6 +6037,14 @@
     "create_engines.value.throw_angle": {
       "h": "423e5201cebf",
       "t": "Kol Açısı"
+    },
+    "create_engines.value.torque_split": {
+      "h": "395983bba682",
+      "t": "Tork dağılımı"
+    },
+    "create_engines.value.torsen_differential_ratio": {
+      "h": "adff9e1384cb",
+      "t": "Sapma oranı"
     },
     "emi.category.create_engines.fuels": {
       "h": "cd55a9e82486",
@@ -6189,6 +6333,34 @@
     "itemGroup.create_engines.main": {
       "h": "a8ba83051549",
       "t": "Create: Engine Engineer"
+    },
+    "itemGroup.create_engines.section.airflow": {
+      "h": "2f183817f623",
+      "t": "Hava Akışı ve Soğutma"
+    },
+    "itemGroup.create_engines.section.casings": {
+      "h": "78bb0d929e57",
+      "t": "Kaplamalar"
+    },
+    "itemGroup.create_engines.section.engine": {
+      "h": "8e75ebbdb215",
+      "t": "Motor"
+    },
+    "itemGroup.create_engines.section.fuel": {
+      "h": "b65c77214dda",
+      "t": "Yakıt ve Arıtma"
+    },
+    "itemGroup.create_engines.section.other": {
+      "h": "f97e9da0e3b8",
+      "t": "Diğer"
+    },
+    "itemGroup.create_engines.section.parts": {
+      "h": "7ecc864c7263",
+      "t": "Motor Parçaları"
+    },
+    "itemGroup.create_engines.section.tools": {
+      "h": "c0e7836bfb62",
+      "t": "Güç ve Aletler"
     },
     "plugin_create_engines": {
       "h": "a8ba83051549",

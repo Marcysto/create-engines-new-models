@@ -561,6 +561,10 @@
       "h": "7080c17e4331",
       "t": "Sección de catalizador"
     },
+    "block.create_engines.center_differential": {
+      "h": "d2fba12d0e71",
+      "t": "Diferencial central"
+    },
     "block.create_engines.column_section": {
       "h": "d61092d57616",
       "t": "Sección de columna"
@@ -844,6 +848,10 @@
     "block.create_engines.throttle": {
       "h": "289e3f2205c8",
       "t": "Acelerador"
+    },
+    "block.create_engines.torsen_differential": {
+      "h": "f673274cd242",
+      "t": "Diferencial Torsen"
     },
     "block.create_engines.transmission": {
       "h": "3e10134259ab",
@@ -1241,6 +1249,18 @@
       "h": "5eb00cd9949d",
       "t": "Carga de batería"
     },
+    "create_engines.display_source.differential_slip": {
+      "h": "45c1060d87d7",
+      "t": "Diferencial: Deslizamiento"
+    },
+    "create_engines.display_source.differential_speed_a": {
+      "h": "e17590fb9af7",
+      "t": "Diferencial: Velocidad oeste, norte o frontal"
+    },
+    "create_engines.display_source.differential_speed_b": {
+      "h": "c1637e8beb67",
+      "t": "Diferencial: Velocidad este, sur o trasera"
+    },
     "create_engines.display_source.engine_boost": {
       "h": "60a5fb5b8c2a",
       "t": "Sobrealimentación del motor"
@@ -1284,6 +1304,14 @@
     "create_engines.display_source.engine_wear": {
       "h": "684f3536ca77",
       "t": "Desgaste del motor"
+    },
+    "create_engines.display_source.summing_share_a": {
+      "h": "907d14531ef7",
+      "t": "Diferencial sumador: Cuota del motor A"
+    },
+    "create_engines.display_source.summing_share_b": {
+      "h": "0184643aba08",
+      "t": "Diferencial sumador: Cuota del motor B"
     },
     "create_engines.display_source.sump_levels": {
       "h": "ef34864d089b",
@@ -1500,6 +1528,18 @@
     "create_engines.goggles.cause.water": {
       "h": "d409425f5eed",
       "t": "Parte del motor está bajo el agua y allí nada arde: eleva su toma de aire, escape y bloque fuera del agua"
+    },
+    "create_engines.goggles.center_differential": {
+      "h": "d2fba12d0e71",
+      "t": "Diferencial central"
+    },
+    "create_engines.goggles.center_differential.hint": {
+      "h": "c33f6e5d06fe",
+      "t": "La caja de transferencia de una tracción total. La fuerza entra por la cara con el eje único, la salida trasera sale recta por la cara opuesta y la salida delantera sale por un lateral; usar una llave inglesa en un lateral la mueve al otro lado. El dial otorga a la parte delantera entre un 30 y un 70 por ciento del par. Un acoplamiento viscoso lo bloquea con más fuerza cuanto mayor sea la diferencia de velocidad entre el frontal y la trasera, y cualquier señal de redstone lo bloquea por completo"
+    },
+    "create_engines.goggles.center_differential.split": {
+      "h": "f8820acba5cd",
+      "t": "Reparto de par: %1$s%% delantero, %2$s%% trasero; acoplamiento bloqueado al %3$s%%"
     },
     "create_engines.goggles.column.catalyst": {
       "h": "e7df83014be4",
@@ -1722,8 +1762,8 @@
       "t": "Lados al %1$s%% y %2$s%% de la velocidad de entrada"
     },
     "create_engines.goggles.differential.tied": {
-      "h": "4cf3d09335a6",
-      "t": "Mantenido bloqueado: sus dos salidas están engranadas de nuevo entre sí"
+      "h": "08d853662da0",
+      "t": "Mantenido bloqueado: una salida está engranada de vuelta a la otra o a la entrada"
     },
     "create_engines.goggles.dual_mass": {
       "h": "cf41b44d8596",
@@ -2789,9 +2829,25 @@
       "h": "8be9fb8cf02e",
       "t": "Diferencial sumador"
     },
+    "create_engines.goggles.summing_differential.bias": {
+      "h": "ef32660f12bf",
+      "t": "Reparto de par: %1$s%% al motor A, %2$s%% al motor B"
+    },
+    "create_engines.goggles.summing_differential.clutch": {
+      "h": "916d96351706",
+      "t": "Embrague de sobre-revolución activado: un motor por debajo del 60%% de velocidad respecto al otro se desacopla, y se vuelve a acoplar por encima del 75%%"
+    },
+    "create_engines.goggles.summing_differential.engine": {
+      "h": "5c79d09ec09a",
+      "t": "Motor %1$s: %2$s RPM, soportando el %3$s%% de la salida"
+    },
+    "create_engines.goggles.summing_differential.engine_dropped": {
+      "h": "c55bfe01f2a2",
+      "t": "Motor %1$s: %2$s RPM, desacoplado por el embrague de sobre-revolución"
+    },
     "create_engines.goggles.summing_differential.hint": {
-      "h": "26460b710e16",
-      "t": "Coloca el extremo de un cigüeñal contra cada una de las dos caras laterales; el eje único es la salida. La salida gira a la media de las velocidades de los dos motores y cada motor soporta la mitad de su par. Los motores se mantienen independientes, cada uno con su propio acelerador y regulador"
+      "h": "32ffdeb449ea",
+      "t": "Coloque el extremo de un cigüeñal contra cada una de las dos caras laterales; el eje único es la salida. La salida gira a la velocidad media de los dos motores y cada motor soporta la mitad de su par; el dial mueve esa cuota, del 30 al 70 por ciento al motor A (el lado negativo), y pondera la media de la misma forma. El embrague de sobre-revolución desacopla el motor que caiga muy por debajo de la velocidad del otro. Los motores permanecen independientes, cada uno con su propio acelerador y regulador"
     },
     "create_engines.goggles.summing_differential.loads": {
       "h": "5b440615e3e5",
@@ -2948,6 +3004,18 @@
     "create_engines.goggles.timing.unlocked": {
       "h": "0c17df939a4d",
       "t": "desfasado: la leva no está engranada 1:2"
+    },
+    "create_engines.goggles.torsen_differential": {
+      "h": "aa78a9901e72",
+      "t": "Diferencial de sensor de par"
+    },
+    "create_engines.goggles.torsen_differential.hint": {
+      "h": "31148704f51f",
+      "t": "La fuerza entra por la cara con el eje único y sale por las dos caras a ambos lados de este. Los lados permanecen bloqueados entre sí mientras la carga mayor esté dentro de la relación de sesgo de la más ligera; más allá de esta, el lado con agarre se suelta progresivamente, por lo que una rueda que pierde algo de agarre pierde menos que en un diferencial abierto. Una rueda suspendida en el aire supera cualquier relación. Cualquier señal de redstone lo bloquea. Un comparador lee cuánto difieren los lados"
+    },
+    "create_engines.goggles.torsen_differential.ratio": {
+      "h": "4e05e5951eab",
+      "t": "Relación de sesgo %1$s:1, sesgo detectado del %2$s%% (100 bloqueado)"
     },
     "create_engines.goggles.transmission": {
       "h": "3e10134259ab",
@@ -3460,6 +3528,22 @@
     "create_engines.ponder.camshaft.text_7": {
       "h": "bd62144ee000",
       "t": "Un motor con dos líneas de árbol de levas, como un motor en V o bóxer con una leva para cada bancada, necesita una señal en cada línea. La propia salida de un sensor no cuenta."
+    },
+    "create_engines.ponder.center_differential.header": {
+      "h": "5517809343c2",
+      "t": "Tracción total con diferencial central"
+    },
+    "create_engines.ponder.center_differential.text_1": {
+      "h": "0ba3a2b259f1",
+      "t": "Un Diferencial central es la caja de transferencia de una tracción total. La salida trasera pasa directamente a través de él y la salida delantera sale por un lateral. Usar una llave inglesa en un lateral mueve la salida delantera al lado opuesto."
+    },
+    "create_engines.ponder.center_differential.text_2": {
+      "h": "e1788d8ad916",
+      "t": "El dial controla el reparto de par: del 30 al 70 por ciento hacia la parte delantera. La salida que recibe más par gira más rápido con cargas iguales."
+    },
+    "create_engines.ponder.center_differential.text_3": {
+      "h": "18e0ec422f9b",
+      "t": "Un acoplamiento viscoso lo bloquea con más fuerza cuanto mayor sea la diferencia entre la parte delantera y la trasera: permite que difieran un poco en las curvas y se mantiene firme cuando un extremo pierde agarre. Una señal de redstone lo bloquea por completo."
     },
     "create_engines.ponder.choosing_a_fuel.header": {
       "h": "41bcb7c8016a",
@@ -4725,6 +4809,18 @@
       "h": "28f2caa351b2",
       "t": "Sus caras laterales no llevan eje, por lo que los motores permanecen en sus propias redes."
     },
+    "create_engines.ponder.summing_differential.text_6": {
+      "h": "a266d3796910",
+      "t": "Hay dos paneles de valores en las caras sin eje. El superior es el dial de par: otorga al motor A (en el lado oeste o norte) del 30 al 70 por ciento del par de salida, y el resto al otro motor. Ajuste a 70 para un motor grande con uno auxiliar pequeño."
+    },
+    "create_engines.ponder.summing_differential.text_7": {
+      "h": "7e2af64ec94b",
+      "t": "El inferior es el embrague de sobre-revolución, desactivado por defecto. Desacopla un motor si cae por debajo del 60 por ciento de la velocidad del otro, hasta que vuelva a estar por encima del 75, funcionando solo con el otro motor. Sin él, un motor parado no aporta nada y una salida con carga se cala."
+    },
+    "create_engines.ponder.summing_differential.text_8": {
+      "h": "856918701cc9",
+      "t": "Las gafas muestran la velocidad de cada motor, su cuota y si está desacoplado. Un Enlace de Visualización puede leer la cuota de cualquiera de los motores."
+    },
     "create_engines.ponder.sump.header": {
       "h": "44588cc3819c",
       "t": "Cárter de aceite"
@@ -4908,6 +5004,38 @@
     "create_engines.ponder.timing_tool.text_6": {
       "h": "ad12a0aa75b7",
       "t": "Las culatas cuyo combustible ya esté controlado por un Sensor MAF o una cremallera de combustible cerrada no se modifican. Por encima de la velocidad regulada, la mezcla vuelve a enriquecerse."
+    },
+    "create_engines.ponder.torsen_differential.header": {
+      "h": "8ca860232c24",
+      "t": "Diferenciales Torsen"
+    },
+    "create_engines.ponder.torsen_differential.text_1": {
+      "h": "d2bbd0e9ea10",
+      "t": "Un Diferencial Torsen es un Diferencial que decide su propio agarre. Lee la carga de cada lado, sin que ningún dial ni señal de redstone le indique cuánto debe bloquearse."
+    },
+    "create_engines.ponder.torsen_differential.text_2": {
+      "h": "d99297c519db",
+      "t": "Mientras la carga del lado más pesado esté dentro de la relación de sesgo del lado más ligero, ambos lados giran juntos, bloqueados. Las ruedas comparten la tracción y ninguna puede patinar perdiendo fuerza."
+    },
+    "create_engines.ponder.torsen_differential.text_3": {
+      "h": "66b6e97e3637",
+      "t": "Superada la relación, el agarre disminuye de forma gradual, nunca de golpe. Un lado que pierde parte de su carga se acelera un poco, y el otro se ralentiza en la misma medida. Un lado sin carga en absoluto se suelta por completo, como en un diferencial abierto."
+    },
+    "create_engines.ponder.torsen_differential.text_4": {
+      "h": "9a44d6efc867",
+      "t": "El panel de valores ajusta la relación de sesgo, desde 1.5 a 1 hasta 5 a 1. Una relación más alta mantiene los lados bloqueados ante una mayor diferencia de carga."
+    },
+    "create_engines.ponder.torsen_differential.text_5": {
+      "h": "995fda9aeb90",
+      "t": "No puede ayudar a una rueda suspendida en el aire. Esa rueda no soporta casi ninguna carga, lo que supera cualquier relación, por lo que gira descontrolada y la rueda sobre el suelo apenas recibe fuerza. Ayuda a una rueda que pierde algo de agarre, no a una levantada del suelo."
+    },
+    "create_engines.ponder.torsen_differential.text_6": {
+      "h": "c72db939e35c",
+      "t": "Esa es la función del bloqueo por redstone. Una señal de cualquier intensidad en una cara libre lo bloquea, al igual que en el Diferencial, independientemente de las cargas."
+    },
+    "create_engines.ponder.torsen_differential.text_7": {
+      "h": "99536b883d28",
+      "t": "Un comparador situado a su lado lee cuánto diferirían los lados si estuviera libre, al igual que en el Diferencial, de modo que puede activar un sistema de bloqueo propio. Las gafas muestran la relación y el agarre que está proporcionando."
     },
     "create_engines.ponder.transmission.header": {
       "h": "46a3d8ea2eaf",
@@ -5737,6 +5865,14 @@
       "h": "b32386fd2fbd",
       "t": "Duro %1$s"
     },
+    "create_engines.value.summing_bias": {
+      "h": "b651e27af59e",
+      "t": "Par al motor A"
+    },
+    "create_engines.value.summing_clutch": {
+      "h": "384ef80ea572",
+      "t": "Embrague de sobre-revolución"
+    },
     "create_engines.value.sump_signal": {
       "h": "f225ca9acdef",
       "t": "Lectura del comparador"
@@ -5768,6 +5904,14 @@
     "create_engines.value.throw_angle": {
       "h": "423e5201cebf",
       "t": "Ángulo de muñequilla"
+    },
+    "create_engines.value.torque_split": {
+      "h": "395983bba682",
+      "t": "Reparto de par"
+    },
+    "create_engines.value.torsen_differential_ratio": {
+      "h": "adff9e1384cb",
+      "t": "Relación de sesgo"
     },
     "emi.category.create_engines.fuels": {
       "h": "cd55a9e82486",
@@ -6056,6 +6200,34 @@
     "itemGroup.create_engines.main": {
       "h": "a8ba83051549",
       "t": "Create: Engine Engineer"
+    },
+    "itemGroup.create_engines.section.airflow": {
+      "h": "2f183817f623",
+      "t": "Flujo de aire y refrigeración"
+    },
+    "itemGroup.create_engines.section.casings": {
+      "h": "78bb0d929e57",
+      "t": "Cubiertas"
+    },
+    "itemGroup.create_engines.section.engine": {
+      "h": "8e75ebbdb215",
+      "t": "Motor"
+    },
+    "itemGroup.create_engines.section.fuel": {
+      "h": "b65c77214dda",
+      "t": "Combustible y refinado"
+    },
+    "itemGroup.create_engines.section.other": {
+      "h": "f97e9da0e3b8",
+      "t": "Otros"
+    },
+    "itemGroup.create_engines.section.parts": {
+      "h": "7ecc864c7263",
+      "t": "Piezas de motor"
+    },
+    "itemGroup.create_engines.section.tools": {
+      "h": "c0e7836bfb62",
+      "t": "Energía y herramientas"
     },
     "plugin_create_engines": {
       "h": "a8ba83051549",

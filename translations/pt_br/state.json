@@ -561,6 +561,10 @@
       "h": "7080c17e4331",
       "t": "Seção de Catalisador"
     },
+    "block.create_engines.center_differential": {
+      "h": "d2fba12d0e71",
+      "t": "Diferencial Central"
+    },
     "block.create_engines.column_section": {
       "h": "d61092d57616",
       "t": "Seção de Coluna"
@@ -844,6 +848,10 @@
     "block.create_engines.throttle": {
       "h": "289e3f2205c8",
       "t": "Corpo de Borboleta"
+    },
+    "block.create_engines.torsen_differential": {
+      "h": "f673274cd242",
+      "t": "Diferencial Torsen"
     },
     "block.create_engines.transmission": {
       "h": "3e10134259ab",
@@ -1241,6 +1249,18 @@
       "h": "5eb00cd9949d",
       "t": "Carga da Bateria"
     },
+    "create_engines.display_source.differential_slip": {
+      "h": "45c1060d87d7",
+      "t": "Diferencial: Deslizamento"
+    },
+    "create_engines.display_source.differential_speed_a": {
+      "h": "e17590fb9af7",
+      "t": "Diferencial: Velocidade Oeste, Norte ou Frontal"
+    },
+    "create_engines.display_source.differential_speed_b": {
+      "h": "c1637e8beb67",
+      "t": "Diferencial: Velocidade Leste, Sul ou Traseira"
+    },
     "create_engines.display_source.engine_boost": {
       "h": "60a5fb5b8c2a",
       "t": "Boost do Motor"
@@ -1284,6 +1304,14 @@
     "create_engines.display_source.engine_wear": {
       "h": "684f3536ca77",
       "t": "Desgaste do Motor"
+    },
+    "create_engines.display_source.summing_share_a": {
+      "h": "907d14531ef7",
+      "t": "Diferencial Somador: Parcela do Motor A"
+    },
+    "create_engines.display_source.summing_share_b": {
+      "h": "0184643aba08",
+      "t": "Diferencial Somador: Parcela do Motor B"
     },
     "create_engines.display_source.sump_levels": {
       "h": "ef34864d089b",
@@ -1500,6 +1528,18 @@
     "create_engines.goggles.cause.water": {
       "h": "d409425f5eed",
       "t": "Parte do motor está debaixo d'água e nada queima lá: eleve sua admissão, escapamento e bloco para fora da água"
+    },
+    "create_engines.goggles.center_differential": {
+      "h": "d2fba12d0e71",
+      "t": "Diferencial Central"
+    },
+    "create_engines.goggles.center_differential.hint": {
+      "h": "c33f6e5d06fe",
+      "t": "A caixa de transferência de uma tração integral. A força entra pela face com o eixo único, a saída traseira sai diretamente pela face oposta e a saída dianteira sai por um dos lados; usar uma Chave-inglesa em um lado move a saída. O painel ajustável atribui de 30 a 70 por cento do torque para a dianteira. Um acoplamento viscoso o bloqueia com mais força quanto maior for a diferença entre a dianteira e a traseira, e qualquer sinal de redstone o bloqueia totalmente"
+    },
+    "create_engines.goggles.center_differential.split": {
+      "h": "f8820acba5cd",
+      "t": "Divisão de torque: %1$s%% dianteira, %2$s%% traseira; acoplamento %3$s%% bloqueado"
     },
     "create_engines.goggles.column.catalyst": {
       "h": "e7df83014be4",
@@ -1722,8 +1762,8 @@
       "t": "Lados a %1$s%% e %2$s%% da velocidade de entrada"
     },
     "create_engines.goggles.differential.tied": {
-      "h": "4cf3d09335a6",
-      "t": "Mantido travado: suas duas saídas estão engrenadas juntas de volta"
+      "h": "08d853662da0",
+      "t": "Mantido bloqueado: uma saída está engrenada de volta à outra ou à entrada"
     },
     "create_engines.goggles.dual_mass": {
       "h": "cf41b44d8596",
@@ -2789,9 +2829,25 @@
       "h": "8be9fb8cf02e",
       "t": "Diferencial Somador"
     },
+    "create_engines.goggles.summing_differential.bias": {
+      "h": "ef32660f12bf",
+      "t": "Divisão de torque: %1$s%% para motor A, %2$s%% para motor B"
+    },
+    "create_engines.goggles.summing_differential.clutch": {
+      "h": "916d96351706",
+      "t": "Embreagem de roda-livre ligada: um motor abaixo de 60%% da velocidade do outro é desacoplado e reacoplado acima de 75%%"
+    },
+    "create_engines.goggles.summing_differential.engine": {
+      "h": "5c79d09ec09a",
+      "t": "Motor %1$s: %2$s RPM, carregando %3$s%% da saída"
+    },
+    "create_engines.goggles.summing_differential.engine_dropped": {
+      "h": "c55bfe01f2a2",
+      "t": "Motor %1$s: %2$s RPM, desacoplado pela embreagem de roda-livre"
+    },
     "create_engines.goggles.summing_differential.hint": {
-      "h": "26460b710e16",
-      "t": "Coloque a extremidade de um virabrequim contra cada uma das duas faces laterais; o eixo único é a saída. A saída gira na média das velocidades dos dois motores e cada motor carrega metade de seu torque. Os motores permanecem separados, cada um com sua própria válvula de borboleta e regulador"
+      "h": "32ffdeb449ea",
+      "t": "Coloque a ponta de um virabrequim contra cada uma das duas faces laterais; o eixo único é a saída. A saída gira na média das velocidades dos dois motores e cada motor carrega metade do seu torque; o painel ajustável move essa parcela, de 30 a 70 por cento para o motor A (o lado negativo), e pondera a média da mesma forma. A embreagem de roda-livre desacopla um motor que fique muito abaixo da velocidade do outro. Os motores permanecem separados, cada um com seu próprio corpo de borboleta e regulador"
     },
     "create_engines.goggles.summing_differential.loads": {
       "h": "5b440615e3e5",
@@ -2948,6 +3004,18 @@
     "create_engines.goggles.timing.unlocked": {
       "h": "0c17df939a4d",
       "t": "derivando: comando não está engrenado em 1:2"
+    },
+    "create_engines.goggles.torsen_differential": {
+      "h": "aa78a9901e72",
+      "t": "Diferencial Sensível ao Torque"
+    },
+    "create_engines.goggles.torsen_differential.hint": {
+      "h": "31148704f51f",
+      "t": "A força entra pela face com o eixo único e sai pelas duas faces em ambos os lados dela. Os lados permanecem bloqueados juntos enquanto a carga mais pesada estiver dentro da razão de torque do lado mais leve; além disso, o lado com aderência é liberado suavemente, de modo que uma roda que perde alguma aderência perde menos do que em um diferencial aberto. Uma roda suspensa no ar está além de qualquer razão. Qualquer sinal de redstone o bloqueia. Um comparador lê o quanto os lados diferem"
+    },
+    "create_engines.goggles.torsen_differential.ratio": {
+      "h": "4e05e5951eab",
+      "t": "Razão de torque %1$s:1, razão detectada %2$s%% (100 bloqueado)"
     },
     "create_engines.goggles.transmission": {
       "h": "3e10134259ab",
@@ -3460,6 +3528,22 @@
     "create_engines.ponder.camshaft.text_7": {
       "h": "bd62144ee000",
       "t": "Um motor com duas linhas de comando de válvulas, como um V ou um motor oposto com um comando para cada bancada, precisa de um sinal em cada linha. A saída própria de um sensor não conta."
+    },
+    "create_engines.ponder.center_differential.header": {
+      "h": "5517809343c2",
+      "t": "Tração Integral com Diferencial Central"
+    },
+    "create_engines.ponder.center_differential.text_1": {
+      "h": "0ba3a2b259f1",
+      "t": "Um Diferencial Central é a caixa de transferência de uma tração integral. A saída traseira passa direto por ele e a saída dianteira sai por um dos lados. Usar uma Chave-inglesa em um dos lados move a saída dianteira."
+    },
+    "create_engines.ponder.center_differential.text_2": {
+      "h": "e1788d8ad916",
+      "t": "O painel ajustável é a divisão de torque: 30 a 70 por cento para a dianteira. A saída que recebe mais torque gira mais rápido sob cargas iguais."
+    },
+    "create_engines.ponder.center_differential.text_3": {
+      "h": "18e0ec422f9b",
+      "t": "Um acoplamento viscoso o bloqueia, mais fortemente quanto mais rápido a dianteira e a traseira diferirem: ele permite que diferem um pouco em uma curva e segura quando uma das extremidades perde aderência. Um sinal de redstone o bloqueia totalmente."
     },
     "create_engines.ponder.choosing_a_fuel.header": {
       "h": "41bcb7c8016a",
@@ -4725,6 +4809,18 @@
       "h": "28f2caa351b2",
       "t": "Suas faces laterais não carregam eixo, assim os motores permanecem em suas próprias redes."
     },
+    "create_engines.ponder.summing_differential.text_6": {
+      "h": "a266d3796910",
+      "t": "Dois painéis de valores ficam nas faces sem eixo. O superior é o painel de torque: ele dá ao motor A, no lado oeste ou norte, 30 a 70 por cento do torque da saída e ao outro motor o restante. Defina 70 para um motor grande com um auxiliar pequeno."
+    },
+    "create_engines.ponder.summing_differential.text_7": {
+      "h": "7e2af64ec94b",
+      "t": "O inferior é a embreagem de roda-livre, desligada por padrão. Ela desacopla um motor abaixo de 60 por cento da velocidade do outro, até voltar acima de 75, e roda apenas com o outro. Sem ela, um motor parado não oferece nada e uma saída carregada estanca."
+    },
+    "create_engines.ponder.summing_differential.text_8": {
+      "h": "856918701cc9",
+      "t": "Óculos mostram a velocidade de cada motor, sua parcela e se ele foi desacoplado. Um Transmissor de Exibição pode ler a parcela de qualquer um dos motores."
+    },
     "create_engines.ponder.sump.header": {
       "h": "44588cc3819c",
       "t": "Um Cárter de Óleo"
@@ -4908,6 +5004,38 @@
     "create_engines.ponder.timing_tool.text_6": {
       "h": "ad12a0aa75b7",
       "t": "Cabeçotes cujo combustível já seja controlado por um Sensor MAF ou cremalheira fechada são deixados como estão. Acima da velocidade sintonizada, a mistura volta a enriquecer."
+    },
+    "create_engines.ponder.torsen_differential.header": {
+      "h": "8ca860232c24",
+      "t": "Diferenciais Sensíveis ao Torque"
+    },
+    "create_engines.ponder.torsen_differential.text_1": {
+      "h": "d2bbd0e9ea10",
+      "t": "Um Diferencial Sensível ao Torque é um diferencial que decide sua própria aderência. Ele lê a carga em cada lado, e nenhum painel ajustável ou redstone diz o quanto ele deve bloquear."
+    },
+    "create_engines.ponder.torsen_differential.text_2": {
+      "h": "d99297c519db",
+      "t": "Enquanto a carga do lado mais pesado estiver dentro da razão de torque do lado mais leve, ambos os lados giram juntos, bloqueados. As rodas compartilham a tração e nenhuma pode derrapar sozinha com ela."
+    },
+    "create_engines.ponder.torsen_differential.text_3": {
+      "h": "66b6e97e3637",
+      "t": "Além da razão, a aderência diminui suavemente, nunca em um degrau. Um lado que perde parte de sua carga acelera um pouco, e o outro desacelera na mesma proporção. Um lado sem carga alguma é totalmente liberado, como em um diferencial aberto."
+    },
+    "create_engines.ponder.torsen_differential.text_4": {
+      "h": "9a44d6efc867",
+      "t": "O painel de valores define a razão de torque, de 1.5 para 1 até 5 para 1. Uma razão mais alta mantém os lados bloqueados através de uma diferença maior de carga."
+    },
+    "create_engines.ponder.torsen_differential.text_5": {
+      "h": "995fda9aeb90",
+      "t": "Ele não pode ajudar uma roda suspensa no ar. Essa roda quase não carrega carga, o que está além de qualquer razão, então ela gira rápido e a roda no chão não recebe quase nada. Ele ajuda uma roda que perde alguma aderência, não uma levantada do chão."
+    },
+    "create_engines.ponder.torsen_differential.text_6": {
+      "h": "c72db939e35c",
+      "t": "Esse é o trabalho do bloqueio por redstone. Um sinal de qualquer intensidade em uma face livre o bloqueia, como no diferencial, independentemente das cargas."
+    },
+    "create_engines.ponder.torsen_differential.text_7": {
+      "h": "99536b883d28",
+      "t": "Um comparador ao lado dele lê o quanto os lados difeririam se estivesse livre, como no diferencial, para que possa acionar um bloqueio próprio. Óculos mostram a razão e a aderência que ele está fornecendo."
     },
     "create_engines.ponder.transmission.header": {
       "h": "46a3d8ea2eaf",
@@ -5737,6 +5865,14 @@
       "h": "b32386fd2fbd",
       "t": "Rígida %1$s"
     },
+    "create_engines.value.summing_bias": {
+      "h": "b651e27af59e",
+      "t": "Torque para o motor A"
+    },
+    "create_engines.value.summing_clutch": {
+      "h": "384ef80ea572",
+      "t": "Embreagem de roda-livre"
+    },
     "create_engines.value.sump_signal": {
       "h": "f225ca9acdef",
       "t": "Leitura do Comparador"
@@ -5768,6 +5904,14 @@
     "create_engines.value.throw_angle": {
       "h": "423e5201cebf",
       "t": "Ângulo do Braço"
+    },
+    "create_engines.value.torque_split": {
+      "h": "395983bba682",
+      "t": "Divisão de torque"
+    },
+    "create_engines.value.torsen_differential_ratio": {
+      "h": "adff9e1384cb",
+      "t": "Razão de torque"
     },
     "emi.category.create_engines.fuels": {
       "h": "cd55a9e82486",
@@ -6056,6 +6200,34 @@
     "itemGroup.create_engines.main": {
       "h": "a8ba83051549",
       "t": "Create: Engine Engineer"
+    },
+    "itemGroup.create_engines.section.airflow": {
+      "h": "2f183817f623",
+      "t": "Fluxo de Ar e Resfriamento"
+    },
+    "itemGroup.create_engines.section.casings": {
+      "h": "78bb0d929e57",
+      "t": "Revestimentos"
+    },
+    "itemGroup.create_engines.section.engine": {
+      "h": "8e75ebbdb215",
+      "t": "Motor"
+    },
+    "itemGroup.create_engines.section.fuel": {
+      "h": "b65c77214dda",
+      "t": "Combustível e Refino"
+    },
+    "itemGroup.create_engines.section.other": {
+      "h": "f97e9da0e3b8",
+      "t": "Outros"
+    },
+    "itemGroup.create_engines.section.parts": {
+      "h": "7ecc864c7263",
+      "t": "Peças de Motor"
+    },
+    "itemGroup.create_engines.section.tools": {
+      "h": "c0e7836bfb62",
+      "t": "Força e Ferramentas"
     },
     "plugin_create_engines": {
       "h": "a8ba83051549",

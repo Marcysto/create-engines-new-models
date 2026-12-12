@@ -698,6 +698,10 @@
       "h": "7080c17e4331",
       "t": "催化剂段"
     },
+    "block.create_engines.center_differential": {
+      "h": "d2fba12d0e71",
+      "t": "中央差速器"
+    },
     "block.create_engines.column_section": {
       "h": "d61092d57616",
       "t": "塔节"
@@ -981,6 +985,10 @@
     "block.create_engines.throttle": {
       "h": "289e3f2205c8",
       "t": "节气门"
+    },
+    "block.create_engines.torsen_differential": {
+      "h": "f673274cd242",
+      "t": "托森差速器"
     },
     "block.create_engines.transmission": {
       "h": "3e10134259ab",
@@ -1378,6 +1386,18 @@
       "h": "5eb00cd9949d",
       "t": "电池电量"
     },
+    "create_engines.display_source.differential_slip": {
+      "h": "45c1060d87d7",
+      "t": "差速器：转速差"
+    },
+    "create_engines.display_source.differential_speed_a": {
+      "h": "e17590fb9af7",
+      "t": "差速器：西/北/前侧转速"
+    },
+    "create_engines.display_source.differential_speed_b": {
+      "h": "c1637e8beb67",
+      "t": "差速器：东/南/后侧转速"
+    },
     "create_engines.display_source.engine_boost": {
       "h": "60a5fb5b8c2a",
       "t": "发动机增压"
@@ -1421,6 +1441,14 @@
     "create_engines.display_source.engine_wear": {
       "h": "684f3536ca77",
       "t": "发动机磨损"
+    },
+    "create_engines.display_source.summing_share_a": {
+      "h": "907d14531ef7",
+      "t": "汇流差速器：发动机A份额"
+    },
+    "create_engines.display_source.summing_share_b": {
+      "h": "0184643aba08",
+      "t": "汇流差速器：发动机B份额"
     },
     "create_engines.display_source.sump_levels": {
       "h": "ef34864d089b",
@@ -1637,6 +1665,18 @@
     "create_engines.goggles.cause.water": {
       "h": "d409425f5eed",
       "t": "发动机部分浸入水中，无法在该处燃烧：请将进气、排气和缸体移出水面"
+    },
+    "create_engines.goggles.center_differential": {
+      "h": "d2fba12d0e71",
+      "t": "中央差速器"
+    },
+    "create_engines.goggles.center_differential.hint": {
+      "h": "c33f6e5d06fe",
+      "t": "全轮驱动的分动箱。动力由单传动杆轴面输入，后侧输出端从对面直接穿出，前侧输出端从一侧引出；使用扳手点击侧面可调整其位置。调盘可将扭矩的百分之三十至百分之七十分配给前侧。黏性联轴器会在前后转速差增大时加大锁定力度，红石信号则会将其完全锁定"
+    },
+    "create_engines.goggles.center_differential.split": {
+      "h": "f8820acba5cd",
+      "t": "扭矩分配：%1$s%% 前，%2$s%% 后；联轴器锁定度：%3$s%%"
     },
     "create_engines.goggles.column.catalyst": {
       "h": "e7df83014be4",
@@ -1859,8 +1899,8 @@
       "t": "两侧转速分别为输入转速的 %1$s%% 和 %2$s%%"
     },
     "create_engines.goggles.differential.tied": {
-      "h": "4cf3d09335a6",
-      "t": "保持锁止：其两个输出端通过齿轮联接在了一起"
+      "h": "08d853662da0",
+      "t": "保持锁定：某一输出端已通过齿轮传动比连回另一输出端或输入端"
     },
     "create_engines.goggles.dual_mass": {
       "h": "cf41b44d8596",
@@ -2926,9 +2966,25 @@
       "h": "8be9fb8cf02e",
       "t": "汇流差速器"
     },
+    "create_engines.goggles.summing_differential.bias": {
+      "h": "ef32660f12bf",
+      "t": "扭矩分配：%1$s%% 发动机A，%2$s%% 发动机B"
+    },
+    "create_engines.goggles.summing_differential.clutch": {
+      "h": "916d96351706",
+      "t": "超越离合器开启：发动机转速低于另一台的60%%时将被脱开，恢复至75%%以上时重新结合"
+    },
+    "create_engines.goggles.summing_differential.engine": {
+      "h": "5c79d09ec09a",
+      "t": "发动机 %1$s：%2$s RPM，承担输出的 %3$s%%"
+    },
+    "create_engines.goggles.summing_differential.engine_dropped": {
+      "h": "c55bfe01f2a2",
+      "t": "发动机 %1$s：%2$s RPM，已被超越离合器脱开"
+    },
     "create_engines.goggles.summing_differential.hint": {
-      "h": "26460b710e16",
-      "t": "将两根曲轴的端部各对准两侧面；单根传动杆为输出端。输出端以两台发动机转速的平均值旋转，每台发动机承担其一半的扭矩。发动机彼此独立，各自拥有节气门和调速器"
+      "h": "32ffdeb449ea",
+      "t": "将两根曲轴的末端分别对接两个侧面；单传动杆为输出端。输出端转速为两台发动机转速的平均值，每台发动机承担其一半扭矩；调盘可调整该份额，将扭矩的百分之三十至百分之七十分配给发动机A（负向侧），并以相同方式加权平均转速。超越离合器会在某一发动机转速远低于另一台时将其脱开。两台发动机保持独立，各有独立的节气门和调速器"
     },
     "create_engines.goggles.summing_differential.loads": {
       "h": "5b440615e3e5",
@@ -3085,6 +3141,18 @@
     "create_engines.goggles.timing.unlocked": {
       "h": "0c17df939a4d",
       "t": "漂移中：凸轮传动比非 1:2"
+    },
+    "create_engines.goggles.torsen_differential": {
+      "h": "aa78a9901e72",
+      "t": "感应扭矩式差速器"
+    },
+    "create_engines.goggles.torsen_differential.hint": {
+      "h": "31148704f51f",
+      "t": "动力由单传动杆轴面输入，从其两侧的轴面输出。当较重负载在较轻负载的偏置比范围内时，两侧保持锁定结合；超出范围后，有抓地力的一侧会平滑释放，因此失去部分抓地力的车轮损失的动力比开放式差速器更少。悬空的车轮会超出任何偏置比。红石信号会将其完全锁定。比较器可读取两侧的转速差异程度"
+    },
+    "create_engines.goggles.torsen_differential.ratio": {
+      "h": "4e05e5951eab",
+      "t": "偏置比 %1$s:1，感应偏置 %2$s%%（100为完全锁定）"
     },
     "create_engines.goggles.transmission": {
       "h": "3e10134259ab",
@@ -3597,6 +3665,22 @@
     "create_engines.ponder.camshaft.text_7": {
       "h": "bd62144ee000",
       "t": "拥有两条凸轮轴管线的发动机（如每条缸列各有一根凸轮轴的 V 型或水平对置发动机）需要在每条管线上都输入信号。传感器自身的输出信号不算在内。"
+    },
+    "create_engines.ponder.center_differential.header": {
+      "h": "5517809343c2",
+      "t": "配备中央差速器的全轮驱动"
+    },
+    "create_engines.ponder.center_differential.text_1": {
+      "h": "0ba3a2b259f1",
+      "t": "中央差速器是全轮驱动的分动箱。后侧输出端直接穿过它，前侧输出端从一侧引出。使用扳手点击侧面可以移动前侧输出端。"
+    },
+    "create_engines.ponder.center_differential.text_2": {
+      "h": "e1788d8ad916",
+      "t": "调盘用于控制扭矩分配：可向前侧分配百分之三十至百分之七十的扭矩。在负载相同时，分配到更多扭矩的输出端转速更快。"
+    },
+    "create_engines.ponder.center_differential.text_3": {
+      "h": "18e0ec422f9b",
+      "t": "黏性联轴器用于将其锁定，前后转速差越大，锁定力度越强：它允许转湾时产生微小转速差，并在某一端失去抓地力时保持咬合。红石信号可将其完全锁定。"
     },
     "create_engines.ponder.choosing_a_fuel.header": {
       "h": "41bcb7c8016a",
@@ -4862,6 +4946,18 @@
       "h": "28f2caa351b2",
       "t": "其侧面不伸出传动轴，因此两台发动机始终保留在各自独立的动力网络中。"
     },
+    "create_engines.ponder.summing_differential.text_6": {
+      "h": "a266d3796910",
+      "t": "两个面板位于没有传动杆的轴面上。上方的是扭矩调盘：它可将输出扭矩的百分之三十至百分之七十分配给位于西侧或北侧的发动机A，其余分配给另一台发动机。在以大发动机为主、小发动机为辅时可设置为70。"
+    },
+    "create_engines.ponder.summing_differential.text_7": {
+      "h": "7e2af64ec94b",
+      "t": "下方的是超越离合器，默认关闭。它会在一台发动机转速低于另一台的百分之六十时将其脱开，直到恢复至百分之七十五以上，此时仅由另一台发动机运行。若没有它，停转的发动机将无法提供动力，导致带载输出端熄火。"
+    },
+    "create_engines.ponder.summing_differential.text_8": {
+      "h": "856918701cc9",
+      "t": "戴着佩戴工程师眼镜时可以看到每台发动机的转速、扭矩份额以及是否已被脱开。显示链接器可以读取任意一台发动机的份额。"
+    },
     "create_engines.ponder.sump.header": {
       "h": "44588cc3819c",
       "t": "油底壳"
@@ -5045,6 +5141,38 @@
     "create_engines.ponder.timing_tool.text_6": {
       "h": "ad12a0aa75b7",
       "t": "燃油已由MAF传感器或闭合油门齿条控制的缸盖将保持不变。高于调校转速时，混合气会再次偏浓。"
+    },
+    "create_engines.ponder.torsen_differential.header": {
+      "h": "8ca860232c24",
+      "t": "感应扭矩式差速器"
+    },
+    "create_engines.ponder.torsen_differential.text_1": {
+      "h": "d2bbd0e9ea10",
+      "t": "感应扭矩式差速器是一种能自行决定抓地力的差速器。它会读取两侧的负载，无需调盘或红石信号来指示其锁定程度。"
+    },
+    "create_engines.ponder.torsen_differential.text_2": {
+      "h": "d99297c519db",
+      "t": "当较重一侧的负载在较轻一侧的偏置比范围内时，两侧会锁定在一起同步旋转。车轮共同分担驱动力，任何一轮都不会独自空转。"
+    },
+    "create_engines.ponder.torsen_differential.text_3": {
+      "h": "66b6e97e3637",
+      "t": "超出偏置比后，抓地力会平滑下降，绝不会突然中断。失去部分负载的一侧转速会略微加快，另一侧则会等幅放慢。完全无负载的一侧会像开放式差速器一样被彻底释放。"
+    },
+    "create_engines.ponder.torsen_differential.text_4": {
+      "h": "9a44d6efc867",
+      "t": "面板用于设置偏置比，范围从1.5:1到5:1。偏置比越高，越能在较大的负载差下保持两侧锁定。"
+    },
+    "create_engines.ponder.torsen_differential.text_5": {
+      "h": "995fda9aeb90",
+      "t": "它无法对悬空的车轮起作用。悬空的车轮几乎没有负载，超出了任何偏置比，因此它会高速空转，而着地的车轮几乎得不到动力。它能帮助失去部分抓地力的车轮，但帮不了彻底离开地面的车轮。"
+    },
+    "create_engines.ponder.torsen_differential.text_6": {
+      "h": "c72db939e35c",
+      "t": "这就是红石锁定的作用。在空置轴面上施加任意强度的红石信号都会将其完全锁定，就像普通差速器一样，无论负载如何。"
+    },
+    "create_engines.ponder.torsen_differential.text_7": {
+      "h": "99536b883d28",
+      "t": "旁边的比较器可以读取若不锁定时的两侧转速差异程度，就像在差速器上一样，因此你可以用它来控制自定义的锁定机制。戴着佩戴工程师眼镜时可以看到偏置比及其提供的抓地力。"
     },
     "create_engines.ponder.transmission.header": {
       "h": "46a3d8ea2eaf",
@@ -5874,6 +6002,14 @@
       "h": "b32386fd2fbd",
       "t": "硬 %1$s"
     },
+    "create_engines.value.summing_bias": {
+      "h": "b651e27af59e",
+      "t": "分配至发动机A的扭矩"
+    },
+    "create_engines.value.summing_clutch": {
+      "h": "384ef80ea572",
+      "t": "超越离合器"
+    },
     "create_engines.value.sump_signal": {
       "h": "f225ca9acdef",
       "t": "比较器读取"
@@ -5905,6 +6041,14 @@
     "create_engines.value.throw_angle": {
       "h": "423e5201cebf",
       "t": "曲拐角度"
+    },
+    "create_engines.value.torque_split": {
+      "h": "395983bba682",
+      "t": "扭矩分配"
+    },
+    "create_engines.value.torsen_differential_ratio": {
+      "h": "adff9e1384cb",
+      "t": "偏置比"
     },
     "emi.category.create_engines.fuels": {
       "h": "cd55a9e82486",
@@ -6193,6 +6337,34 @@
     "itemGroup.create_engines.main": {
       "h": "a8ba83051549",
       "t": "Create: Engine Engineer"
+    },
+    "itemGroup.create_engines.section.airflow": {
+      "h": "2f183817f623",
+      "t": "气流与冷却"
+    },
+    "itemGroup.create_engines.section.casings": {
+      "h": "78bb0d929e57",
+      "t": "机壳"
+    },
+    "itemGroup.create_engines.section.engine": {
+      "h": "8e75ebbdb215",
+      "t": "发动机"
+    },
+    "itemGroup.create_engines.section.fuel": {
+      "h": "b65c77214dda",
+      "t": "燃料与精炼"
+    },
+    "itemGroup.create_engines.section.other": {
+      "h": "f97e9da0e3b8",
+      "t": "其他"
+    },
+    "itemGroup.create_engines.section.parts": {
+      "h": "7ecc864c7263",
+      "t": "发动机部件"
+    },
+    "itemGroup.create_engines.section.tools": {
+      "h": "c0e7836bfb62",
+      "t": "动力与工具"
     },
     "plugin_create_engines": {
       "h": "a8ba83051549",
