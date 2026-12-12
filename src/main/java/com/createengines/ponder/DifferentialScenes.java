@@ -15,7 +15,7 @@ import net.minecraft.world.level.block.RepeaterBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.RedstoneSide;
 
-/** The Differential and the Summing Differential (2.8). Text here is the English source; datagen writes it to the lang file. */
+/** The Differential, the Torque-Sensing one and the Summing Differential (2.8). Text here is the English source; datagen writes it to the lang file. */
 public final class DifferentialScenes {
 
 	private DifferentialScenes() {
@@ -294,6 +294,130 @@ public final class DifferentialScenes {
 				.topOf(boxPos))
 			.placeNearTarget();
 		scene.idle(100);
+		scene.markAsFinished();
+	}
+
+	public static void torsen(SceneBuilder builder, SceneBuildingUtil util) {
+		CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+		scene.title("torsen_differential", "Torque-Sensing Differentials");
+		scene.configureBasePlate(0, 0, 7);
+		scene.world()
+			.showSection(util.select()
+				.layer(0), Direction.UP);
+
+		Selection input = util.select()
+			.fromTo(3, 1, 0, 3, 1, 1);
+		Selection box = util.select()
+			.position(3, 1, 2);
+		Selection west = util.select()
+			.fromTo(0, 1, 2, 2, 1, 2);
+		Selection east = util.select()
+			.fromTo(4, 1, 2, 6, 1, 2);
+		Selection lever = util.select()
+			.position(3, 2, 2);
+		BlockPos boxPos = util.grid()
+			.at(3, 1, 2);
+
+		scene.world()
+			.showSection(input, Direction.DOWN);
+		scene.world()
+			.setKineticSpeed(input, 32);
+		scene.idle(10);
+		scene.world()
+			.showSection(box, Direction.DOWN);
+		scene.world()
+			.showSection(west, Direction.EAST);
+		scene.world()
+			.showSection(east, Direction.WEST);
+		scene.world()
+			.setKineticSpeed(box, 32);
+		scene.world()
+			.setKineticSpeed(west, 32);
+		scene.world()
+			.setKineticSpeed(east, 32);
+		scene.idle(15);
+		scene.overlay()
+			.showText(120)
+			.attachKeyFrame()
+			.text("A Torque-Sensing Differential is a Differential that decides its own grip. It reads the load on each side, and no dial or redstone tells it how much to lock.")
+			.pointAt(util.vector()
+				.topOf(boxPos))
+			.placeNearTarget();
+		scene.idle(130);
+
+		scene.overlay()
+			.showText(120)
+			.attachKeyFrame()
+			.colored(PonderPalette.GREEN)
+			.text("While the heavier side's load is within the bias ratio of the lighter side's, both sides turn together, locked. The wheels share the drive and neither can spin away with it.")
+			.pointAt(util.vector()
+				.topOf(1, 1, 2))
+			.placeNearTarget();
+		scene.idle(130);
+
+		scene.world()
+			.setKineticSpeed(west, 48);
+		scene.world()
+			.setKineticSpeed(east, 16);
+		scene.overlay()
+			.showText(130)
+			.attachKeyFrame()
+			.colored(PonderPalette.BLUE)
+			.text("Past the ratio the grip falls away smoothly, never in a step. A side that loses some of its load speeds up a little, and the other slows by as much. A side with no load at all is let go fully, as in an open Differential.")
+			.pointAt(util.vector()
+				.topOf(5, 1, 2))
+			.placeNearTarget();
+		scene.idle(140);
+
+		scene.overlay()
+			.showText(120)
+			.attachKeyFrame()
+			.colored(PonderPalette.BLUE)
+			.text("The value panel sets the bias ratio, from 1.5 to 1 up to 5 to 1. A higher ratio holds the sides locked through a bigger difference in load.")
+			.pointAt(util.vector()
+				.blockSurface(boxPos, Direction.NORTH))
+			.placeNearTarget();
+		scene.idle(130);
+
+		scene.world()
+			.setKineticSpeed(west, 62);
+		scene.world()
+			.setKineticSpeed(east, 2);
+		scene.overlay()
+			.showText(130)
+			.attachKeyFrame()
+			.colored(PonderPalette.RED)
+			.text("It cannot help a wheel hanging in the air. That wheel carries almost no load, which is past any ratio, so it spins up and the wheel on the ground gets almost nothing. It helps a wheel that loses some grip, not one lifted off the ground.")
+			.pointAt(util.vector()
+				.topOf(1, 1, 2))
+			.placeNearTarget();
+		scene.idle(140);
+
+		scene.world()
+			.showSection(lever, Direction.DOWN);
+		scene.idle(10);
+		scene.world()
+			.setKineticSpeed(west, 32);
+		scene.world()
+			.setKineticSpeed(east, 32);
+		scene.overlay()
+			.showText(120)
+			.attachKeyFrame()
+			.colored(PonderPalette.RED)
+			.text("That is the job of the redstone lock. A signal of any strength on a free face locks it, as on the Differential, whatever the loads.")
+			.pointAt(util.vector()
+				.topOf(3, 2, 2))
+			.placeNearTarget();
+		scene.idle(130);
+
+		scene.overlay()
+			.showText(110)
+			.colored(PonderPalette.GREEN)
+			.text("A comparator beside it reads how far the sides would differ if it were free, as on the Differential, so it can drive a lock of your own. Goggles show the ratio and the grip it is giving.")
+			.pointAt(util.vector()
+				.blockSurface(boxPos, Direction.SOUTH))
+			.placeNearTarget();
+		scene.idle(120);
 		scene.markAsFinished();
 	}
 }

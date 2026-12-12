@@ -3136,7 +3136,7 @@ lowest priority.
 | 1 | The rest of the addon API (API 1.5) | Large | Yes: opens the combustion code |
 | 1 | Forge 1.20.1 port | Largest, a track of its own | Moves the module, no behaviour |
 | 2 | Split crank pins (**built 2026-12-11**; not seen in game) | Medium | No |
-| 2 | Differentials, more depth: torque-sensing block (**built 2026-12-11**; not seen in game, no Ponder scene of its own), summing upgrades, vehicle drivelines (**approved 2026-12-11**, not built) | Medium to large | Yes: `DifferentialSplit`, `DifferentialSum`, so pitest |
+| 2 | Differentials, more depth: torque-sensing block (**built 2026-12-11**; not seen in game; Ponder page written), summing upgrades, vehicle drivelines (**approved 2026-12-11**, not built) | Medium to large | Yes: `DifferentialSplit`, `DifferentialSum`, so pitest |
 | 2 | Turbo damage runaway (wear mode, diesels) (**done 2026-12-09**) | Medium | Yes: `TurboWear`, `Wear` |
 | 2 | Benchtop designer | Answer first; build only if the author sees a gap | No |
 | 3 | Pinion and ring gear starter | Medium (models and a hitbox) | No |
