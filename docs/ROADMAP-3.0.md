@@ -3136,7 +3136,7 @@ lowest priority.
 | 1 | The rest of the addon API (API 1.5) | Large | Yes: opens the combustion code |
 | 1 | Forge 1.20.1 port | Largest, a track of its own | Moves the module, no behaviour |
 | 2 | Split crank pins (**built 2026-12-11**; not seen in game) | Medium | No |
-| 2 | Differentials, more depth: torque-sensing block, summing upgrades, vehicle drivelines (**approved 2026-12-11**, not built) | Medium to large | Yes: `DifferentialSplit`, `DifferentialSum`, so pitest |
+| 2 | Differentials, more depth: torque-sensing block (**built 2026-12-11**; not seen in game, no Ponder scene of its own), summing upgrades, vehicle drivelines (**approved 2026-12-11**, not built) | Medium to large | Yes: `DifferentialSplit`, `DifferentialSum`, so pitest |
 | 2 | Turbo damage runaway (wear mode, diesels) (**done 2026-12-09**) | Medium | Yes: `TurboWear`, `Wear` |
 | 2 | Benchtop designer | Answer first; build only if the author sees a gap | No |
 | 3 | Pinion and ring gear starter | Medium (models and a hitbox) | No |
@@ -3604,7 +3604,7 @@ line, with power falling with size. The largest request, and the one most likely
   not proposed.
 - **Recommended:** answer in the thread that Pocket Sized covers the size and blueprints cover the design; build nothing.
 
-#### Differentials, more depth (author, 2026-12-11; approved in part, not built)
+#### Differentials, more depth (author, 2026-12-11; approved in part, Torsen built)
 
 The author asked what more the two 2.8 differentials ([above](#differentials-two-engines-on-one-shaft-one-engine-on-two-loads-author-2026-12-03-proposed))
 could do. Approved: a torque-sensing tier, the four summing upgrades, and the vehicle ideas below (to be expanded and settled

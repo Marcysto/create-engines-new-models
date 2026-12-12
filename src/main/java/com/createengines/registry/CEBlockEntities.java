@@ -272,6 +272,12 @@ public final class CEBlockEntities {
 		.renderer(() -> com.createengines.client.DifferentialRenderer::new)
 		.register();
 
+	public static final BlockEntityEntry<com.createengines.content.differential.TorsenDifferentialBlockEntity> TORSEN_DIFFERENTIAL = REGISTRATE
+		.blockEntity("torsen_differential", com.createengines.content.differential.TorsenDifferentialBlockEntity::new)
+		.validBlocks(CEDrivelineBlocks.TORSEN_DIFFERENTIAL)
+		.renderer(() -> com.createengines.client.DifferentialRenderer::new)
+		.register();
+
 	public static final BlockEntityEntry<com.createengines.content.differential.SummingDifferentialBlockEntity> SUMMING_DIFFERENTIAL = REGISTRATE
 		.blockEntity("summing_differential", com.createengines.content.differential.SummingDifferentialBlockEntity::new)
 		.validBlocks(CEDrivelineBlocks.SUMMING_DIFFERENTIAL)

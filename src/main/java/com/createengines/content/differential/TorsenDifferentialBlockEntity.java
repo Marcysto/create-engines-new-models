@@ -1,0 +1,90 @@
+package com.createengines.content.differential;
+
+import java.util.List;
+
+import com.createengines.content.GoggleLines;
+import com.createengines.engine.sim.DifferentialSplit;
+import com.createengines.engine.sim.DifferentialSplit.Split;
+import com.createengines.registry.CELang;
+
+import net.minecraft.ChatFormatting;
+import net.minecraft.core.BlockPos;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraft.world.level.block.state.BlockState;
+
+/**
+ * A {@link TorsenDifferentialBlock}'s shares. Its dial is the bias ratio (the most torque the grippy side may carry over the
+ * slipping one, in tenths: 15 is 1.5 to 1), and the bias follows the loads by {@link DifferentialSplit#torsen}. Everything else
+ * (the looks, the redstone lock, the comparator, saving) is the {@link DifferentialBlockEntity}'s.
+ */
+public class TorsenDifferentialBlockEntity extends DifferentialBlockEntity {
+
+	public static final int MIN_DIAL = (int) Math.round(DifferentialSplit.MIN_TBR * 10);
+	public static final int MAX_DIAL = (int) Math.round(DifferentialSplit.MAX_TBR * 10);
+	public static final int DEFAULT_DIAL = 30;
+
+	/** The bias the last look found, for goggles; 1 until it has looked. */
+	private double sensed = 1;
+
+	public TorsenDifferentialBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state) {
+		super(type, pos, state);
+	}
+
+	/** The bias ratio the dial sets. */
+	public double biasRatio() {
+		return (lockDial == null ? DEFAULT_DIAL : lockDial.getValue()) / 10d;
+	}
+
+	@Override
+	public double bias() {
+		return sensed;
+	}
+
+	@Override
+	protected Split freeSplit(double leftLoad, double rightLoad) {
+		sensed = DifferentialSplit.torsenBias(leftLoad, rightLoad, biasRatio());
+		return DifferentialSplit.torsen(leftLoad, rightLoad, biasRatio());
+	}
+
+	@Override
+	protected String dialKey() {
+		return "value.torsen_differential_ratio";
+	}
+
+	@Override
+	protected int dialMin() {
+		return MIN_DIAL;
+	}
+
+	@Override
+	protected int dialMax() {
+		return MAX_DIAL;
+	}
+
+	@Override
+	protected int dialDefault() {
+		return DEFAULT_DIAL;
+	}
+
+	@Override
+	protected String dialText(int value) {
+		return (value / 10) + "." + (value % 10) + ":1";
+	}
+
+	@Override
+	protected void addDialLine(List<Component> tooltip) {
+		GoggleLines.add(CELang.translate("goggles.torsen_differential.ratio", String.format("%.1f", biasRatio()),
+			Math.round(sensed * 100)).style(ChatFormatting.DARK_AQUA), tooltip, 1);
+	}
+
+	@Override
+	protected String titleKey() {
+		return "goggles.torsen_differential";
+	}
+
+	@Override
+	protected String hintKey() {
+		return "goggles.torsen_differential.hint";
+	}
+}

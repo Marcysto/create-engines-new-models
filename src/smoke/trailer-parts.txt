@@ -35,6 +35,7 @@ cylinder: first_rises
 cylinder_head: first_rises
 diesel: skip - fluid
 differential: later - a shot in the 2.8 trailer, which is composed afresh: one side loses its load and spins up
+torsen_differential: later - the 2.9 trailer: a wheel loses some grip and the sides stay locked within the bias ratio
 summing_differential: later - the 2.8 trailer: two unmatched engines on one load
 dry_cell: electric_battery
 dual_mass_flywheel: factory_flywheel

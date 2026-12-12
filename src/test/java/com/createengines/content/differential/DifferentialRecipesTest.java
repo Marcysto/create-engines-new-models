@@ -33,6 +33,14 @@ class DifferentialRecipesTest {
 	}
 
 	@Test
+	void torsenDifferentialIsBuiltFromTheDifferential() throws IOException {
+		JsonObject recipe = recipe("torsen_differential");
+		assertEquals("create_engines:torsen_differential", recipe.getAsJsonObject("result").get("id").getAsString());
+		assertEquals("create_engines:differential", ingredient(recipe, "D"));
+		assertEquals("create:precision_mechanism", ingredient(recipe, "M"));
+	}
+
+	@Test
 	void summingDifferentialIsBuiltFromTheDifferential() throws IOException {
 		JsonObject recipe = recipe("summing_differential");
 		assertEquals("create_engines:summing_differential", recipe.getAsJsonObject("result").get("id").getAsString());
