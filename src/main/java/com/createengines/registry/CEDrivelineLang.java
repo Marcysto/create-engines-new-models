@@ -28,7 +28,7 @@ final class CEDrivelineLang {
 		raw("value.torque_split", "Torque split");
 		raw("goggles.center_differential.split", "Torque split: %1$s%% front, %2$s%% rear; coupling %3$s%% locked");
 		raw("goggles.center_differential.hint",
-			"The transfer case of an all-wheel drive. Drive goes in at the face with the single shaft, the rear output leaves straight through the face opposite and the front output leaves one side; a wrench on a side moves it across. The dial gives the front 30 to 70 percent of the torque. A viscous coupling locks it harder the faster front and rear differ, and any redstone signal locks it fully");
+			"The transfer case of an all-wheel drive. Drive goes in on top and leaves by the front and rear faces, both turning the same way; a wrench on either of them swaps front and rear. The dial gives the front 30 to 70 percent of the torque. A viscous coupling locks it harder the faster front and rear differ, and any redstone signal locks it fully");
 		raw("display_source.differential_slip", "Differential: Slip");
 		raw("display_source.differential_speed_a", "Differential: West, North or Front Speed");
 		raw("display_source.differential_speed_b", "Differential: East, South or Rear Speed");

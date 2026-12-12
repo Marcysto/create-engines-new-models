@@ -317,18 +317,20 @@ write_schematic("torsen_differential", (7, 3, 5), [
     (3, 2, 2, "minecraft:lever", {"face": "floor", "facing": "north", "powered": "false"}),
 ])
 
-write_schematic("center_differential", (7, 3, 5), [
-    # A transfer case: drive in at the north face, the rear output straight on to the south, the front one out to the east
-    (3, 1, 0, "create:creative_motor", facing("south")),
-    (3, 1, 1, "create:shaft", {"axis": "z", "waterlogged": "false"}),
+write_schematic("center_differential", (7, 4, 5), [
+    # A transfer case: drive in from above, the front output out to the east and the rear one to the west
+    (3, 3, 2, "create:creative_motor", facing("down")),
+    (3, 2, 2, "create:shaft", {"axis": "y", "waterlogged": "false"}),
     (3, 1, 2, ce("center_differential"),
-     {"facing": "north", "axis_along_first_coordinate": "true", "flipped": "false"}),
-    (3, 1, 3, "create:shaft", {"axis": "z", "waterlogged": "false"}),
-    (3, 1, 4, "create:flywheel", {"axis": "z", "waterlogged": "false"}),
+     {"facing": "up", "axis_along_first_coordinate": "true", "flipped": "false"}),
+    (2, 1, 2, "create:shaft", {"axis": "x", "waterlogged": "false"}),
+    (1, 1, 2, "create:shaft", {"axis": "x", "waterlogged": "false"}),
+    (0, 1, 2, "create:flywheel", {"axis": "x", "waterlogged": "false"}),
     (4, 1, 2, "create:shaft", {"axis": "x", "waterlogged": "false"}),
     (5, 1, 2, "create:shaft", {"axis": "x", "waterlogged": "false"}),
     (6, 1, 2, "create:flywheel", {"axis": "x", "waterlogged": "false"}),
-    (3, 2, 2, "minecraft:lever", {"face": "floor", "facing": "north", "powered": "false"}),
+    # A lever beside it locks it
+    (3, 1, 1, "minecraft:lever", {"face": "floor", "facing": "north", "powered": "false"}),
 ])
 
 write_schematic("summing_differential", (7, 3, 5), [

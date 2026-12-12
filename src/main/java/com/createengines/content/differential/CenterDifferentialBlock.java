@@ -18,8 +18,8 @@ import net.minecraft.world.level.block.state.properties.BooleanProperty;
 
 /**
  * The center differential of an all-wheel drive, laid out as a transfer case: the drive goes in at the {@link #FACING}
- * face, the rear output leaves straight through the face opposite it, and the front output leaves one of the two faces
- * on the rotation axis ({@link #sideOutput}; {@link #FLIPPED} picks which, and a wrench on either of them swaps it).
+ * face (on top, as placed), and the front and rear outputs leave the two faces on the rotation axis, opposite each other
+ * ({@link #frontOutput}; {@link #FLIPPED} picks which end is the front, and a wrench on either of them swaps it).
  */
 public class CenterDifferentialBlock extends DifferentialBlock {
 
@@ -37,25 +37,33 @@ public class CenterDifferentialBlock extends DifferentialBlock {
 	}
 
 	/** The face the front output leaves by. */
-	public Direction sideOutput(BlockState state) {
+	public Direction frontOutput(BlockState state) {
 		return Direction.fromAxisAndDirection(getRotationAxis(state),
 			state.getValue(FLIPPED) ? Direction.AxisDirection.NEGATIVE : Direction.AxisDirection.POSITIVE);
 	}
 
-	@Override
-	public boolean hasShaftTowards(LevelReader world, BlockPos pos, BlockState state, Direction face) {
-		return face.getAxis() == state.getValue(FACING).getAxis() || face == sideOutput(state);
-	}
-
-	/** Puts the front output towards a neighbor already waiting for it on that side. */
+	/**
+	 * Input on top, the front output away from the player and the rear towards them. Shafts already waiting beside it
+	 * decide the line instead, when there are some on one line only.
+	 */
 	@Override
 	public BlockState getStateForPlacement(BlockPlaceContext context) {
-		BlockState state = super.getStateForPlacement(context);
-		Direction positive = sideOutput(state.setValue(FLIPPED, false));
 		LevelReader level = context.getLevel();
 		BlockPos pos = context.getClickedPos();
-		boolean flip = !shaftAt(level, pos, positive) && shaftAt(level, pos, positive.getOpposite());
+		Direction look = context.getHorizontalDirection();
+		Direction.Axis line = look.getAxis();
+		Direction.Axis other = line == Direction.Axis.X ? Direction.Axis.Z : Direction.Axis.X;
+		if (!shaftOn(level, pos, line) && shaftOn(level, pos, other))
+			line = other;
+		BlockState state = defaultBlockState().setValue(FACING, Direction.UP)
+			.setValue(AXIS_ALONG_FIRST_COORDINATE, line == Direction.Axis.X);
+		boolean flip = line == look.getAxis() && look.getAxisDirection() == Direction.AxisDirection.NEGATIVE;
 		return state.setValue(FLIPPED, flip);
+	}
+
+	private static boolean shaftOn(LevelReader level, BlockPos pos, Direction.Axis line) {
+		return shaftAt(level, pos, Direction.get(Direction.AxisDirection.POSITIVE, line))
+			|| shaftAt(level, pos, Direction.get(Direction.AxisDirection.NEGATIVE, line));
 	}
 
 	private static boolean shaftAt(LevelReader level, BlockPos pos, Direction side) {
@@ -79,17 +87,17 @@ public class CenterDifferentialBlock extends DifferentialBlock {
 
 	@Override
 	public BlockState rotate(BlockState state, Rotation rotation) {
-		return keepSide(super.rotate(state, rotation), rotation.rotate(sideOutput(state)));
+		return keepSide(super.rotate(state, rotation), rotation.rotate(frontOutput(state)));
 	}
 
 	@Override
 	public BlockState mirror(BlockState state, Mirror mirror) {
-		return keepSide(super.mirror(state, mirror), mirror.mirror(sideOutput(state)));
+		return keepSide(super.mirror(state, mirror), mirror.mirror(frontOutput(state)));
 	}
 
 	@Override
 	public BlockState transform(BlockState state, StructureTransform transform) {
-		Direction side = sideOutput(state);
+		Direction side = frontOutput(state);
 		if (transform.mirror != null)
 			side = transform.mirrorFacing(side);
 		return keepSide(super.transform(state, transform), transform.rotateFacing(side));

@@ -161,6 +161,9 @@ public final class CEPartialModels {
 	public static final PartialModel CENTER_DIFFERENTIAL_RING = block("center_differential/ring");
 	public static final PartialModel CENTER_DIFFERENTIAL_CARRIER = block("center_differential/carrier");
 	public static final PartialModel CENTER_DIFFERENTIAL_HUB = block("center_differential/hub");
+	/** The torsen's few-toothed gears, drawn lying flat (axis up) at full size: brass side gears, steel element gears. */
+	public static final PartialModel TORSEN_SIDE_GEAR = block("torsen_differential/side_gear");
+	public static final PartialModel TORSEN_ELEMENT_GEAR = block("torsen_differential/element_gear");
 
 	/** A hot exhaust pipe's glow along each open end, by {@link Direction#ordinal()}: on a thin pipe and on a Hi-flow one. */
 	public static final PartialModel[] EXHAUST_GLOW = glow("exhaust_manifold");

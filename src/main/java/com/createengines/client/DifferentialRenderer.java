@@ -48,9 +48,9 @@ public class DifferentialRenderer extends SafeBlockEntityRenderer<DifferentialBl
 			float angle = DifferentialGears.turned(time, be.getSpeed() * modifier) + (float) Math.toRadians(offset);
 			angles[face.ordinal()] = angle;
 			SuperByteBuffer half = CachedBuffers.partialFacing(AllPartialModels.SHAFT_HALF, state, face);
-			// Outputs run in to their side gear's hub, the input to the pinion's: the middle stays open. In the center one
-			// the input runs through to the planet carrier, the front output stops at its bevel and the rear at the ring
-			float from = center ? face == in ? -3.4f : face == a ? 2.4f : 5.3f : 8 - (face == in ? 3.4f : 6.4f);
+			// Outputs end at their side gear's outer face, so the shaft never swallows it, the input at the pinion's. In the center one
+			// the input stops at the planet carrier and each output at its bevel
+			float from = center ? face == in ? 5f : face == a ? 3.4f : 2f : face == in ? 4.6f : 2.3f;
 			DifferentialGears.trim(half, face, from, 8, 1);
 			KineticBlockEntityRenderer.kineticRotationTransform(half, be, axis, angle, light);
 			half.renderInto(ms, buffer.getBuffer(RenderType.solid()));

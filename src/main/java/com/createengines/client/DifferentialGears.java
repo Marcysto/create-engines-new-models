@@ -29,18 +29,31 @@ final class DifferentialGears {
 	private static final float PLANET = 2.2f;
 	/** How far from the middle the crown gears stand, along the output axis. */
 	private static final float CROWN_AT = 3.8f;
-	/** The torque-sensing train: side gear and element gear tip radii, the element gears' distance from the output axis. */
-	private static final float WORM_SIDE = 2.1f;
-	private static final float ELEMENT = 1.1f;
-	private static final float ELEMENT_AT = 3.1f;
+	/**
+	 * The torque-sensing train: side gear and element gear tip radii, the element gears' distance from the output axis and
+	 * how far round from straight up or down each of a pair sits, so the two just mesh.
+	 */
+	private static final float WORM_SIDE = 2.2f;
+	private static final float ELEMENT = 1.4f;
+	private static final float ELEMENT_AT = 3.4f;
+	private static final float PAIR = (float) Math.toRadians(24);
+	/** The torsen gear models' tip radius, at full size. */
+	private static final float CHUNKY = 8f;
 
 	/** The planetary set: tip radii of the sun, a planet and the ring's teeth, and where its parts sit along {@code w}. */
 	private static final float SUN = 1.8f;
 	private static final float PLANET_OF_SET = 1.3f;
 	private static final float RING = SUN + 2 * PLANET_OF_SET;
-	private static final float SET_AT = -4.4f;
-	/** The bevel pair that takes the drive out to the side. */
-	private static final float BEVEL = 2.4f;
+	private static final float SET_AT = 3.9f;
+	/**
+	 * The two bevel pairs that turn the drive out to the front and rear: the front output's gear stands {@link #FRONT_AT}
+	 * along its shaft and meets the sun's crown under the axis, the rear one's, at {@link #REAR_AT}, the ring's crown above
+	 * it. Each gear's radius is its crown's height, and the sizes keep either gear clear of the other pair.
+	 */
+	private static final float FRONT_AT = 3.4f;
+	private static final float FRONT_BEVEL = 2.6f;
+	private static final float REAR_AT = 2f;
+	private static final float REAR_BEVEL = 1.9f;
 
 	private final PoseStack ms;
 	private final VertexConsumer buffer;
@@ -84,47 +97,53 @@ final class DifferentialGears {
 		// The carrier: the spider pin and an axle through each side gear out to a crown gear on either side
 		// (only the stretches between gears: the middle is left open to see the planets and side gears)
 		for (Direction pin : new Direction[] {pinDir, pinDir.getOpposite()})
-			rod(pin, 1.2f, 4.4f, 0.5f, carrier);
+			rod(pin, 1.2f, SIDE, 0.5f, carrier);
 		for (Direction axle : new Direction[] {outputDir, outputDir.getOpposite()})
 			rod(axle, 2.2f, CROWN_AT, 0.45f, carrier);
 		drive(carrier, pinion);
 	}
 
 	/**
-	 * The torque-sensing train, in place of {@link #draw}'s spider: long side gears and six element gears lying alongside
-	 * them, parallel to the output axis, alternately meshing with the left and the right one. Same angles as {@code draw}.
+	 * The torque-sensing train, in place of {@link #draw}'s spider: two long side gears and, above and below them, a pair
+	 * of element gears lying alongside. Each element gear is long on its own side gear and has a short spur at both ends,
+	 * where it meshes with its partner. Same angles as {@code draw}.
 	 */
 	void drawTorsen(float left, float right, float pinion) {
 		float carrier = (left + right) / 2;
 		float planet = (left - right) / 2;
 		Direction.Axis out = outputDir.getAxis();
-		for (int i = 0; i < 3; i++) {
-			// each slice turned a little further than the last, so the stack reads as a helical gear
-			float u = 0.8f + i * 0.7f;
-			cog(AllPartialModels.SHAFTLESS_COGWHEEL, -u, 0, 0, WORM_SIDE / SMALL, out, left - i * 0.2f, null, 0);
-			cog(AllPartialModels.SHAFTLESS_COGWHEEL, u, 0, 0, WORM_SIDE / SMALL, out, right + i * 0.2f, null, 0);
+		helix(CEPartialModels.TORSEN_SIDE_GEAR, -1.3f, 0, 0, WORM_SIDE, 2, left, null, 0);
+		helix(CEPartialModels.TORSEN_SIDE_GEAR, 1.3f, 0, 0, WORM_SIDE, 2, right, null, 0);
+		for (int half = 0; half < 2; half++) {
+			for (int side = -1; side <= 1; side += 2) {
+				float around = (float) (half * Math.PI) + side * PAIR;
+				float v = ELEMENT_AT * (float) Math.cos(around);
+				float w = ELEMENT_AT * (float) Math.sin(around);
+				float spin = side * planet * WORM_SIDE / ELEMENT;
+				helix(CEPartialModels.TORSEN_ELEMENT_GEAR, side * 1.3f, v, w, ELEMENT, 2, spin, outputDir, carrier);
+				for (int end = -1; end <= 1; end += 2)
+					cog(CEPartialModels.TORSEN_ELEMENT_GEAR, end * 2.8f, v, w, ELEMENT / CHUNKY, out, spin, outputDir, carrier,
+						0.8f);
+				axle(v, w, -CROWN_AT, CROWN_AT, 0.25f, carrier, spin);
+			}
 		}
-		for (int n = 0; n < 6; n++) {
-			int side = n % 2 == 0 ? -1 : 1;
-			double around = n * Math.PI / 3;
-			float v = ELEMENT_AT * (float) Math.cos(around);
-			float w = ELEMENT_AT * (float) Math.sin(around);
-			float spin = side * planet * WORM_SIDE / ELEMENT;
-			// three slices on its own side gear and one at the far end, where it meshes with its partner
-			for (int i = 0; i < 3; i++)
-				cog(AllPartialModels.SHAFTLESS_COGWHEEL, side * (0.8f + i * 0.7f), v, w, ELEMENT / SMALL, out,
-					spin - side * i * 0.35f, outputDir, carrier);
-			cog(AllPartialModels.SHAFTLESS_COGWHEEL, -side * 2.2f, v, w, ELEMENT / SMALL, out, spin, outputDir, carrier);
-			axle(v, w, -2.6f, 2.6f, 0.25f, carrier, spin);
-		}
-		for (Direction axle : new Direction[] {outputDir, outputDir.getOpposite()})
-			rod(axle, 2.5f, CROWN_AT, 0.45f, carrier);
-		drive(carrier, pinion);
+		// One crown and the pinion on it: a second would only hide the gears
+		cog(AllPartialModels.SHAFTLESS_LARGE_COGWHEEL, CROWN_AT, 0, 0, CROWN / LARGE, out, carrier, outputDir, carrier);
+		cog(AllPartialModels.SHAFTLESS_COGWHEEL, 0, 0, CROWN, CROWN_AT / SMALL, inputDir.getAxis(), pinion, null, 0);
+	}
+
+	/** A long gear along the output axis: three slices end to end, each a little further round, so it reads as helical. */
+	private void helix(PartialModel model, float u, float v, float w, float radius, float length, float spin,
+					   Direction carrierAxis, float carrier) {
+		float slice = length / 3;
+		for (int i = 0; i < 3; i++)
+			cog(model, u + (i - 1) * slice, v, w, radius / CHUNKY, outputDir.getAxis(), spin + (i - 1) * 0.2f, carrierAxis,
+				carrier, slice);
 	}
 
 	/**
-	 * The center differential's planetary transfer case. The input turns the planet carrier, the ring turns the rear
-	 * shaft straight behind it and the sun drives the front output through a bevel pair. {@code frontAngle} and
+	 * The center differential's planetary transfer case, seen with the input on top. The input turns the planet carrier,
+	 * the sun drives the front output and the ring the rear one, each through a crown and bevel. {@code frontAngle} and
 	 * {@code rearAngle} are the two output shafts' own; the set's turns are found from the shares, so its teeth roll.
 	 */
 	void drawPlanetary(float time, float speed, DifferentialBlockEntity.Shares shares, Direction front, float frontAngle,
@@ -149,16 +168,26 @@ final class DifferentialGears {
 			}
 		}
 		cog(CEPartialModels.CENTER_DIFFERENTIAL_RING, 0, 0, SET_AT, 1, through, ring, null, 0);
-		cog(CEPartialModels.CENTER_DIFFERENTIAL_HUB, 0, 0, SET_AT - 0.9f, 1, through, ring, null, 0);
-		cog(CEPartialModels.CENTER_DIFFERENTIAL_CARRIER, 0, 0, SET_AT + 1.1f, 1, through, carrier, null, 0);
-		// The sun's sleeve round the input shaft, out to the bevel pair
-		SuperByteBuffer sleeve = CachedBuffers.partialFacing(AllPartialModels.SHAFT_HALF, state, inputDir);
-		sleeve.rotateCentered(sun, turn);
-		trim(sleeve, inputDir, SET_AT, -BEVEL, 1.3f);
-		sleeve.light(light).renderInto(ms, buffer);
+		cog(CEPartialModels.CENTER_DIFFERENTIAL_HUB, 0, 0, SET_AT - 0.8f, 1, through, ring, null, 0);
+		cog(CEPartialModels.CENTER_DIFFERENTIAL_CARRIER, 0, 0, SET_AT + 0.7f, 1, through, carrier, null, 0);
+		// The ring's sleeve down to its crown, and the sun's thinner one on through it to the lower crown
+		sleeve(ring, turn, REAR_BEVEL, SET_AT - 0.8f, 0.8f);
+		sleeve(sun, turn, -FRONT_BEVEL, SET_AT, 0.45f);
+		cog(AllPartialModels.SHAFTLESS_COGWHEEL, 0, 0, REAR_BEVEL, REAR_AT / SMALL, through, ring, null, 0);
+		cog(AllPartialModels.SHAFTLESS_LARGE_COGWHEEL, 0, 0, -FRONT_BEVEL, FRONT_AT / LARGE, through, sun, null, 0);
+		// u runs towards the positive end of the output axis
 		float side = front.getAxisDirection().getStep();
-		cog(AllPartialModels.SHAFTLESS_COGWHEEL, 0, 0, -BEVEL, BEVEL / SMALL, through, sun, null, 0);
-		cog(AllPartialModels.SHAFTLESS_COGWHEEL, side * BEVEL, 0, 0, BEVEL / SMALL, outputDir.getAxis(), frontAngle, null, 0);
+		Direction.Axis out = outputDir.getAxis();
+		cog(AllPartialModels.SHAFTLESS_COGWHEEL, side * FRONT_AT, 0, 0, FRONT_BEVEL / SMALL, out, frontAngle, null, 0);
+		cog(AllPartialModels.SHAFTLESS_COGWHEEL, -side * REAR_AT, 0, 0, REAR_BEVEL / SMALL, out, rearAngle, null, 0);
+	}
+
+	/** A shaft about the input's axis from {@code from} to {@code to} pixels towards the input. */
+	private void sleeve(float spin, Direction turn, float from, float to, float thick) {
+		SuperByteBuffer buf = CachedBuffers.partialFacing(AllPartialModels.SHAFT_HALF, state, inputDir);
+		buf.rotateCentered(spin, turn);
+		trim(buf, inputDir, from, to, thick);
+		buf.light(light).renderInto(ms, buffer);
 	}
 
 	/** The crown gears on the carrier and the input pinion that meets both their rims. */
@@ -183,6 +212,12 @@ final class DifferentialGears {
 
 	private void cog(PartialModel model, float u, float v, float w, float scale, Direction.Axis axis, float spin,
 					 Direction carrierAxis, float carrier) {
+		cog(model, u, v, w, scale, axis, spin, carrierAxis, carrier, 0);
+	}
+
+	/** {@code length} is the gear's in pixels along its axis, or 0 to keep the model's shape. */
+	private void cog(PartialModel model, float u, float v, float w, float scale, Direction.Axis axis, float spin,
+					 Direction carrierAxis, float carrier, float length) {
 		SuperByteBuffer buf = CachedBuffers.partial(model, state);
 		place(buf, u, v, w, scale, carrierAxis, carrier);
 		switch (axis) {
@@ -192,6 +227,9 @@ final class DifferentialGears {
 			}
 		}
 		buf.rotateCentered(spin, Direction.UP);
+		if (length > 0)
+			// Create's cogwheels are 4 px long
+			buf.translate(0.5, 0.5, 0.5).scale(1, length / (4 * scale), 1).translate(-0.5, -0.5, -0.5);
 		buf.light(light).renderInto(ms, buffer);
 	}
 

@@ -3712,6 +3712,10 @@ one side, a planetary set in a copper drum, and a viscous coupling (`Differentia
 for an unlocked slip `s`) in place of the lock dial. The notes above describe the first build. Unseen in game. The copper drum is now a square
 casing (author: needs to be blocky).
 
+**Ports moved (2026-12-12, author), before any release.** The Center Differential takes the drive in on top and sends it out
+the front and rear faces, opposite each other; the straight-through rear output is gone. A bevel pair takes each output off
+the planetary set. The Torsen's gear train is redrawn with fewer, longer gears.
+
 **Removed (2026-12-12, author: unnecessary), before any release.** The Steering Differential is gone, with its forced split,
 its Ponder page (item 3 with it) and its goggle lines; brake steering on the Differential remains. The Centre Differential
 stays. No steering face choice is owed any more.

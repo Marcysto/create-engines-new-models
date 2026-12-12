@@ -35,36 +35,40 @@ def write(path, textures, elements):
 
 
 def center():
-    """The center differential. The casing is a square block the same on all four sides of the drive (only its input face
-    turns it): input plate south, open north end on the planetary set, a window on each of the four sides. The ring,
-    carrier and hub lie flat (axis along y) about the block's middle, to be drawn like Create's cogwheels."""
+    """The center differential. A square casing in the same frame as the others (input plate south, outputs east and
+    west), with a window in the other three faces onto the planetary set and the bevels. The ring, carrier and hub lie flat
+    (axis along y) about the block's middle, to be drawn like Create's cogwheels."""
     def turned(name, a, b, tex, axis, angle, origin=(8, 8, 8)):
         box(name, a, b, tex)
         els[-1]["rotation"] = {"origin": list(origin), "axis": axis, "angle": angle}
 
-    # The four sides, each with a window: the x walls run the full height, the y walls abut between them
-    for tag, lo, hi in (("low", 1, 2.2), ("high", 13.8, 15)):
-        for axis, (end0, end1) in ((0, (1, 15)), (1, (2.2, 13.8))):
-            def part(name, depth, across, z, tex):
-                a, b = [across[0], across[0], z[0]], [across[1], across[1], z[1]]
-                a[axis], b[axis] = depth
-                box("%s %s %s %s" % (name, "xy"[axis], tag, len(els)), a, b, tex)
-            part("Wall", (lo, hi), (end0, 4.5), (1, 15), "casing")
-            part("Wall", (lo, hi), (11.5, end1), (1, 15), "casing")
-            part("Wall", (lo, hi), (4.5, 11.5), (1, 2.5), "casing")
-            part("Wall", (lo, hi), (4.5, 11.5), (11.5, 15), "casing")
-            # A brass lip round the window
-            out = (0.7, 1) if tag == "low" else (15, 15.3)
-            part("Rim", out, (4, 4.5), (2, 12), "band")
-            part("Rim", out, (11.5, 12), (2, 12), "band")
-            part("Rim", out, (4.5, 11.5), (2, 2.5), "band")
-            part("Rim", out, (4.5, 11.5), (11.5, 12), "band")
+    # The two output walls, a hub each for the shaft to leave by
+    for side, (x0, x1, hx0, hx1, bx0, bx1) in {"Left": (1, 2.2, 0.7, 1, 0.6, 1), "Right": (13.8, 15, 15, 15.3, 15, 15.4)}.items():
+        box(side + " wall", [x0, 1, 1], [x1, 15, 15], "casing")
+        box(side + " hub", [hx0, 5, 5], [hx1, 11, 11], "flange")
+        for y in (2, 13):
+            for z in (2, 13):
+                box(side + " bolt", [bx0, y, z], [bx1, y + 1, z + 1], "bolt")
+    # The other three faces, each with a window between the output walls
+    for tag, y0, y1, r0, r1 in (("top", 13.8, 15, 15, 15.3), ("bottom", 1, 2.2, 0.7, 1)):
+        box("Wall %s W" % tag, [2.2, y0, 1], [4.5, y1, 15], "casing")
+        box("Wall %s E" % tag, [11.5, y0, 1], [13.8, y1, 15], "casing")
+        box("Wall %s N" % tag, [4.5, y0, 1], [11.5, y1, 4.5], "casing")
+        box("Wall %s S" % tag, [4.5, y0, 11.5], [11.5, y1, 15], "casing")
+        box("Rim %s W" % tag, [4, r0, 4], [4.5, r1, 12], "band")
+        box("Rim %s E" % tag, [11.5, r0, 4], [12, r1, 12], "band")
+        box("Rim %s N" % tag, [4.5, r0, 4], [11.5, r1, 4.5], "band")
+        box("Rim %s S" % tag, [4.5, r0, 11.5], [11.5, r1, 12], "band")
+    box("Back W", [2.2, 2.2, 1], [4.5, 13.8, 2.2], "casing")
+    box("Back E", [11.5, 2.2, 1], [13.8, 13.8, 2.2], "casing")
+    box("Back N", [4.5, 2.2, 1], [11.5, 4.5, 2.2], "casing")
+    box("Back S", [4.5, 11.5, 1], [11.5, 13.8, 2.2], "casing")
+    box("Back rim W", [4, 4, 0.7], [4.5, 12, 1], "band")
+    box("Back rim E", [11.5, 4, 0.7], [12, 12, 1], "band")
+    box("Back rim N", [4.5, 4, 0.7], [11.5, 4.5, 1], "band")
+    box("Back rim S", [4.5, 11.5, 0.7], [11.5, 12, 1], "band")
     box("Input plate", [2.2, 2.2, 13.8], [13.8, 13.8, 15], "casing")
     box("Input boss", [5.5, 5.5, 15], [10.5, 10.5, 15.3], "flange")
-    # Bolts in the corners of the open end
-    for x0 in (1.2, 13.8):
-        for y0 in (1.2, 13.8):
-            box("Bolt %s %s" % (x0, y0), [x0, y0, 0.6], [x0 + 1, y0 + 1, 1], "bolt")
     folder = os.path.join(ROOT, "center_differential")
     write(os.path.join(folder, "block.json"),
           {"casing": "create:block/copper_casing", "band": "create_engines:block/brass",
@@ -98,9 +102,27 @@ def center():
     write(os.path.join(folder, "hub.json"), gear, list(els))
 
 
+def torsen_gears():
+    """Eight-toothed gears, axis up, tip radius 8, 4 px long like Create's cogwheels: big teeth stay readable when the
+    renderer shrinks them. Heights differ a hair so no faces share a plane."""
+    for name, tex in (("side_gear", "create_engines:block/brass"), ("element_gear", "create_engines:block/steel")):
+        els.clear()
+        box("Core", [3, 6.04, 3], [13, 9.96, 13], "gear")
+        box("Core 45", [3, 6.06, 3], [13, 9.94, 13], "gear")
+        els[-1]["rotation"] = {"origin": [8, 8, 8], "axis": "y", "angle": 45}
+        for i, (a, b) in enumerate((([6.3, 6, 0], [9.7, 10, 16]), ([0, 6.01, 6.3], [16, 9.99, 9.7]))):
+            box("Teeth %d" % i, a, b, "gear")
+            box("Teeth %d 45" % i, [a[0], a[1] + 0.02, a[2]], [b[0], b[1] - 0.02, b[2]], "gear")
+            els[-1]["rotation"] = {"origin": [8, 8, 8], "axis": "y", "angle": 45}
+        write(os.path.join(ROOT, "torsen_differential", name + ".json"), {"gear": tex, "particle": tex}, list(els))
+    els.clear()
+
+
 if CENTER:
     center()
     sys.exit()
+if TORSEN:
+    torsen_gears()
 
 O0, O1 = 4.5, 11.5  # the openings
 # Side walls, full height and depth.

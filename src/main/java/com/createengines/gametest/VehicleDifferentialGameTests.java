@@ -25,31 +25,32 @@ import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
 /**
- * The Center Differential as a transfer case: a motor from the north, the rear output straight on to the south and the
- * front one out to the east. The law is unit-tested ({@code DrivelineSplitTest}).
+ * The Center Differential as a transfer case: a motor from above, the front output out to the east and the rear one to
+ * the west. The law is unit-tested ({@code DrivelineSplitTest}).
  */
 @GameTestHolder(CreateEngines.MOD_ID)
 @PrefixGameTestTemplate(false)
 public class VehicleDifferentialGameTests {
 
 	private static final int SPEED = 64;
-	private static final BlockPos MOTOR = new BlockPos(3, 1, 1);
-	private static final BlockPos INPUT = new BlockPos(3, 1, 2);
 	private static final BlockPos DIFF = new BlockPos(3, 1, 3);
+	private static final BlockPos INPUT = DIFF.above();
+	private static final BlockPos MOTOR = INPUT.above();
 	private static final BlockPos FRONT = DIFF.east();
-	private static final BlockPos REAR = DIFF.south();
+	private static final BlockPos REAR = DIFF.west();
 
 	@GameTest(template = "empty", timeoutTicks = 300)
 	public static void theTorqueSplitMovesSpeedBetweenEqualLoads(GameTestHelper helper) {
 		build(helper);
 		helper.setBlock(FRONT.east(), press(Direction.EAST));
-		helper.setBlock(REAR.south(), press(Direction.NORTH));
+		helper.setBlock(REAR.west(), press(Direction.EAST));
 		helper.runAtTickTime(60, () -> {
 			intact(helper);
 			helper.assertTrue(speed(helper, FRONT) == SPEED && speed(helper, REAR) == SPEED, "Even at 50: " + speeds(helper));
 			KineticBlockEntity in = helper.getBlockEntity(INPUT);
 			KineticBlockEntity rear = helper.getBlockEntity(REAR);
-			helper.assertTrue(rear.getSpeed() == in.getSpeed(), "The rear shaft runs straight through: " + rear.getSpeed());
+			KineticBlockEntity front = helper.getBlockEntity(FRONT);
+			helper.assertTrue(Math.abs(rear.getSpeed()) == Math.abs(in.getSpeed()) && front.getSpeed() == rear.getSpeed(), "Front and rear turn the same way, at the input's speed: " + rear.getSpeed());
 			CenterDifferentialBlockEntity be = helper.getBlockEntity(DIFF);
 			be.lockDial.setValue(70);
 		});
@@ -91,14 +92,14 @@ public class VehicleDifferentialGameTests {
 	public static void theFrontOutputFlipsAndTurnsWithTheBlock(GameTestHelper helper) {
 		BlockState state = diff();
 		CenterDifferentialBlock block = (CenterDifferentialBlock) state.getBlock();
-		helper.assertTrue(block.sideOutput(state) == Direction.EAST, "East first");
+		helper.assertTrue(block.frontOutput(state) == Direction.EAST, "East first");
 		BlockState flipped = block.getRotatedBlockState(state, Direction.EAST);
-		helper.assertTrue(block.sideOutput(flipped) == Direction.WEST, "A wrench on the side moves it across");
+		helper.assertTrue(block.frontOutput(flipped) == Direction.WEST, "A wrench on an output swaps front and rear");
 		for (Rotation rotation : Rotation.values())
 			for (BlockState at : new BlockState[] {state, flipped}) {
 				BlockState turned = at.rotate(rotation);
-				helper.assertTrue(block.sideOutput(turned) == rotation.rotate(block.sideOutput(at))
-					&& turned.getValue(DirectionalAxisKineticBlock.FACING) == rotation.rotate(Direction.NORTH),
+				helper.assertTrue(block.frontOutput(turned) == rotation.rotate(block.frontOutput(at))
+					&& turned.getValue(DirectionalAxisKineticBlock.FACING) == Direction.UP,
 					"Turned " + rotation + ": " + turned);
 			}
 		helper.succeed();
@@ -106,18 +107,18 @@ public class VehicleDifferentialGameTests {
 
 	private static void build(GameTestHelper helper) {
 		helper.setBlock(MOTOR, AllBlocks.CREATIVE_MOTOR.getDefaultState()
-			.setValue(CreativeMotorBlock.FACING, Direction.SOUTH));
-		helper.setBlock(INPUT, shaft(Axis.Z));
+			.setValue(CreativeMotorBlock.FACING, Direction.DOWN));
+		helper.setBlock(INPUT, shaft(Axis.Y));
 		helper.setBlock(DIFF, diff());
 		helper.setBlock(FRONT, shaft(Axis.X));
-		helper.setBlock(REAR, shaft(Axis.Z));
+		helper.setBlock(REAR, shaft(Axis.X));
 		CreativeMotorBlockEntity motor = helper.getBlockEntity(MOTOR);
 		motor.generatedSpeed.setValue(SPEED);
 	}
 
 	private static BlockState diff() {
 		return CEDrivelineBlocks.CENTER_DIFFERENTIAL.getDefaultState()
-			.setValue(DirectionalAxisKineticBlock.FACING, Direction.NORTH)
+			.setValue(DirectionalAxisKineticBlock.FACING, Direction.UP)
 			.setValue(DirectionalAxisKineticBlock.AXIS_ALONG_FIRST_COORDINATE, true);
 	}
 

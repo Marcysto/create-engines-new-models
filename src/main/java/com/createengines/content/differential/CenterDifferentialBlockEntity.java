@@ -36,19 +36,13 @@ public class CenterDifferentialBlockEntity extends DifferentialBlockEntity {
 
 	@Override
 	public Direction outputA() {
-		return getBlockState().getBlock() instanceof CenterDifferentialBlock block ? block.sideOutput(getBlockState())
+		return getBlockState().getBlock() instanceof CenterDifferentialBlock block ? block.frontOutput(getBlockState())
 			: super.outputA();
 	}
 
 	@Override
 	public Direction outputB() {
-		return input().getOpposite();
-	}
-
-	/** The rear shaft runs straight through, so it turns as the input does. */
-	@Override
-	protected float turn(Direction output) {
-		return output == outputB() ? 1 : super.turn(output);
+		return outputA().getOpposite();
 	}
 
 	private int toFront() {

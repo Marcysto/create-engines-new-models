@@ -25,22 +25,22 @@ public final class VehicleDifferentialScenes {
 		BlockPos at = util.grid()
 			.at(3, 1, 2);
 		Selection input = util.select()
-			.fromTo(3, 1, 0, 3, 1, 1);
+			.fromTo(3, 2, 2, 3, 3, 2);
 		Selection box = util.select()
 			.position(3, 1, 2);
 		Selection rear = util.select()
-			.fromTo(3, 1, 3, 3, 1, 4);
+			.fromTo(0, 1, 2, 2, 1, 2);
 		Selection front = util.select()
 			.fromTo(4, 1, 2, 6, 1, 2);
+		scene.world()
+			.showSection(box, Direction.DOWN);
+		scene.idle(10);
 		scene.world()
 			.showSection(input, Direction.DOWN);
 		scene.world()
 			.setKineticSpeed(input, 32);
-		scene.idle(10);
 		scene.world()
-			.showSection(box, Direction.DOWN);
-		scene.world()
-			.showSection(rear, Direction.NORTH);
+			.showSection(rear, Direction.EAST);
 		scene.world()
 			.showSection(front, Direction.WEST);
 		scene.world()
@@ -48,7 +48,7 @@ public final class VehicleDifferentialScenes {
 				.add(front), 32);
 		scene.idle(15);
 		say(scene, 130, PonderPalette.WHITE,
-			"A Center Differential is the transfer case of an all-wheel drive. The rear output runs straight through it and the front output leaves one side. A wrench on a side moves the front output across.",
+			"A Center Differential is the transfer case of an all-wheel drive. Drive goes in on top and leaves to the front and rear. A wrench on either end swaps which is the front.",
 			util, at);
 		scene.world()
 			.setKineticSpeed(front, 38);
