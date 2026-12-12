@@ -154,6 +154,15 @@ final class DifferentialGears {
 	}
 
 	/**
+	 * Radians a shaft at {@code speed} rpm has turned at render time {@code time}, as Create turns the shaft joined to it.
+	 * The speed must already be the face's own: wrapping first and then taking a share of it puts the two out of line.
+	 * Wraps at two turns, so the carrier (half the sum of the sides) never jumps by a half turn.
+	 */
+	static float turned(float time, float speed) {
+		return (float) Math.toRadians((time * speed * 3f / 10) % 720);
+	}
+
+	/**
 	 * Cuts a shaft half (which runs from the middle to the block's face) down to the stretch {@code from} to {@code to}
 	 * pixels out from the middle along {@code face}, `thick` times as thick as it is. Call before any turn of the shaft.
 	 */

@@ -286,6 +286,8 @@ that changes how an existing engine behaves says so in its changelog. More on
 
 ## Changelog for 2.9.0
 
+- Fixed, **the shafts on a differential's outputs line up with the shafts joined to them:** an output turning at a share of the
+  input's speed was drawn at an angle of its own, so the joint looked broken. The gears inside follow.
 - Fixed, **blueprints keep the light or heavy connecting rod and the gasket fitted in an engine.** A blueprint recorded only the
   block state and the value-box dials, so a build from one put a standard rod in every cylinder and no gasket in any head, which
   changes drag, mass and seal with the wear mode on or off. A recording now notes each rod that is not standard and each gasket
