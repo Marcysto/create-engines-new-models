@@ -703,7 +703,7 @@
   "create_engines.goggles.summing_differential.clutch": "Overrun clutch on: an engine below 60%% of the other's speed is dropped, and picked up again above 75%%",
   "create_engines.goggles.summing_differential.engine": "Engine %1$s: %2$s RPM, carrying %3$s%% of the output",
   "create_engines.goggles.summing_differential.engine_dropped": "Engine %1$s: %2$s RPM, dropped by the overrun clutch",
-  "create_engines.goggles.summing_differential.hint": "Put the end of a crankshaft against each of the two side faces; the single shaft is the output. The output turns at the mean of the two engines' speeds and each engine carries half of its torque unless the dial moves it, 30 to 70% to engine A (the negative side). The overrun clutch drops an engine that falls well below the other's speed. The engines stay separate, each with its own throttle and governor",
+  "create_engines.goggles.summing_differential.hint": "Put the end of a crankshaft against each of the two side faces; the single shaft is the output. The output turns at the mean of the two engines' speeds and each engine carries half of its torque unless the dial moves it, 30 to 70 percent to engine A (the negative side). The overrun clutch drops an engine that falls well below the other's speed. The engines stay separate, each with its own throttle and governor",
   "create_engines.goggles.summing_differential.loads": "Load on the two engines: %1$s and %2$s stress per RPM",
   "create_engines.goggles.sump": "Oil Sump",
   "create_engines.goggles.sump.empty": "Empty: fill it with Engine Oil by bucket or pipe",
