@@ -258,6 +258,68 @@ write_schematic("turbocharger", (7, 6, 7), [
     (1, 2, 3, "minecraft:redstone_block", {}),
 ])
 
+# A turbo away from the heads, with neither port on it: a manifold into its turbine face, air to its compressor face, and
+# both outlets leaving by side faces
+write_schematic("turbo_piped", (7, 6, 7), [
+    (1, 1, 3, ce("crankshaft"), axis("x")),
+    (2, 1, 3, ce("crank_throw"), axis("x")),
+    (3, 1, 3, ce("crank_throw"), axis("x")),
+    (4, 1, 3, ce("crankshaft"), axis("x")),
+    (2, 2, 3, ce("cylinder"), cylinder("up")),
+    (3, 2, 3, ce("cylinder"), cylinder("up")),
+    (2, 3, 3, ce("cylinder_head"), head("up")),
+    (3, 3, 3, ce("cylinder_head"), head("up")),
+    (2, 4, 3, ce("cam_lobe"), axis("x")),
+    (3, 4, 3, ce("cam_lobe"), axis("x")),
+    (1, 4, 3, ce("camshaft"), axis("x")),
+    (4, 4, 3, ce("camshaft"), axis("x")),
+    (2, 3, 4, ce("exhaust_manifold"), pipe("north", "east")),
+    (3, 3, 4, ce("exhaust_manifold"), pipe("north", "west", "east")),
+    (4, 3, 4, ce("turbocharger"), facing("east")),
+    (4, 4, 4, ce("exhaust_manifold"), pipe("down", "up")),
+    (4, 5, 4, ce("exhaust_outlet"), facing("up")),
+    (5, 3, 4, ce("intake_manifold"), pipe("west", "east")),
+    (6, 3, 4, ce("air_intake"), facing("east")),
+    # The charge pipe; the scene later puts an intercooler in place of its first length
+    (4, 3, 3, ce("intake_manifold"), pipe("south", "north")),
+    (4, 3, 2, ce("intake_manifold"), pipe("south", "west")),
+    (3, 3, 2, ce("intake_manifold"), pipe("east", "west", "south")),
+    (2, 3, 2, ce("intake_manifold"), pipe("east", "south")),
+])
+
+# Twin turbos: one on each head's exhaust, both compressors feeding one intake pipe
+write_schematic("turbo_twin", (7, 6, 7), [
+    (1, 1, 3, ce("crankshaft"), axis("x")),
+    (2, 1, 3, ce("crank_throw"), axis("x")),
+    (3, 1, 3, ce("crankshaft"), axis("x")),
+    (4, 1, 3, ce("crank_throw"), axis("x")),
+    (5, 1, 3, ce("crankshaft"), axis("x")),
+    (2, 2, 3, ce("cylinder"), cylinder("up")),
+    (4, 2, 3, ce("cylinder"), cylinder("up")),
+    (2, 3, 3, ce("cylinder_head"), head("up")),
+    (4, 3, 3, ce("cylinder_head"), head("up")),
+    (2, 4, 3, ce("cam_lobe"), axis("x")),
+    (4, 4, 3, ce("cam_lobe"), axis("x")),
+    (1, 4, 3, ce("camshaft"), axis("x")),
+    (3, 4, 3, ce("camshaft"), axis("x")),
+    (5, 4, 3, ce("camshaft"), axis("x")),
+    (2, 3, 4, ce("turbocharger"), facing("south")),
+    (4, 3, 4, ce("turbocharger"), facing("south")),
+    (2, 4, 4, ce("exhaust_outlet"), facing("up")),
+    (4, 4, 4, ce("exhaust_outlet"), facing("up")),
+    (2, 3, 5, ce("air_intake"), facing("south")),
+    (4, 3, 5, ce("air_intake"), facing("south")),
+    (1, 3, 4, ce("intake_manifold"), pipe("east", "north")),
+    (1, 3, 3, ce("intake_manifold"), pipe("south", "north")),
+    (1, 3, 2, ce("intake_manifold"), pipe("south", "east")),
+    (2, 3, 2, ce("intake_manifold"), pipe("west", "south", "east")),
+    (3, 3, 2, ce("intake_manifold"), pipe("west", "east")),
+    (4, 3, 2, ce("intake_manifold"), pipe("west", "south", "east")),
+    (5, 3, 2, ce("intake_manifold"), pipe("west", "south")),
+    (5, 3, 3, ce("intake_manifold"), pipe("north", "south")),
+    (5, 3, 4, ce("intake_manifold"), pipe("north", "west")),
+])
+
 write_schematic("supercharger", (7, 6, 7), [
     (1, 1, 3, ce("crankshaft"), axis("x")),
     (2, 1, 3, ce("crank_throw"), axis("x")),

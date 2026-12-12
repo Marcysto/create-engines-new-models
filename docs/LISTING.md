@@ -306,6 +306,11 @@ that changes how an existing engine behaves says so in its changelog. More on
   shut until it was broken and placed again.
 - Fixed, **the goggle line of a differential held locked by a loop says which loops do that:** an output geared back to
   the input locks it as one geared to the other output does, but the line named only the second.
+- Fixed, **the supercharger Ponder scene puts the Intercooler after the blower:** it stood upstream of the Supercharger while
+  the text said to fit it after the compressors. The scene now shows a plain intake pipe there and swaps the Intercooler in.
+- New, **two Ponder pages on plumbing a Turbocharger,** on both turbos: one piped from an exhaust manifold with neither port
+  on the turbo (and an Intercooler in its charge pipe), and twin turbos sharing an intake pipe. The first page says that
+  bolting both ports straight on is only the shortest way.
 - Fixed, **both Hi-flow pipes of an engine with every intake (or exhaust) opening blocked name the blocked side:** the pipe on
   the other side said intake and exhaust were even. A pipe that leaves its engine also no longer goes on showing the old
   reading.

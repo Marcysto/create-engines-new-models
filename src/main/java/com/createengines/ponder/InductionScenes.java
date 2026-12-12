@@ -217,6 +217,248 @@ public final class InductionScenes {
 				.blockSurface(turboPos, Direction.NORTH))
 			.placeNearTarget();
 		scene.idle(140);
+
+		scene.overlay()
+			.showText(120)
+			.attachKeyFrame()
+			.colored(PonderPalette.GREEN)
+			.text("Bolting both ports straight on is only the shortest way to plumb a turbo. The next pages show one fed by a manifold and pipes, and twin turbos.")
+			.pointAt(util.vector()
+				.topOf(turboPos))
+			.placeNearTarget();
+		scene.idle(130);
+		scene.markAsFinished();
+	}
+
+	/** A turbo away from the heads: nothing bolted to it, a manifold driving it, and then an intercooler in its charge pipe. */
+	public static void turboPiped(SceneBuilder builder, SceneBuildingUtil util) {
+		CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+		scene.title("turbo_piped", "Piping a Turbocharger");
+		scene.configureBasePlate(0, 0, 7);
+		// Turned and drawn smaller: the turbos are on the engine's far side, and the layout is tall
+		scene.scaleSceneView(.8f);
+		scene.rotateCameraY(180);
+		scene.world()
+			.showSection(util.select()
+				.layer(0), Direction.UP);
+
+		Selection crank = util.select()
+			.fromTo(1, 1, 3, 4, 1, 3);
+		Selection cam = util.select()
+			.fromTo(1, 4, 3, 4, 4, 3);
+		Selection engine = util.select()
+			.fromTo(2, 2, 3, 3, 3, 3)
+			.add(cam);
+		Selection manifold = util.select()
+			.fromTo(2, 3, 4, 3, 3, 4);
+		Selection turbo = util.select()
+			.position(4, 3, 4);
+		Selection exhaustOut = util.select()
+			.fromTo(4, 4, 4, 4, 5, 4);
+		Selection airIn = util.select()
+			.fromTo(5, 3, 4, 6, 3, 4);
+		Selection charge = util.select()
+			.fromTo(4, 3, 2, 4, 3, 3)
+			.add(util.select()
+				.fromTo(2, 3, 2, 3, 3, 2));
+		BlockPos turboPos = util.grid()
+			.at(4, 3, 4);
+		BlockPos coolerPos = util.grid()
+			.at(4, 3, 3);
+
+		setThrow(scene, util.select()
+			.fromTo(2, 1, 3, 3, 1, 3), 0);
+		setLobe(scene, util.select()
+			.fromTo(2, 4, 3, 3, 4, 3), LOBE_FOR_UPRIGHT_CYLINDER);
+		scene.world()
+			.showSection(crank, Direction.DOWN);
+		scene.world()
+			.showSection(engine, Direction.DOWN);
+		scene.world()
+			.setKineticSpeed(crank, 64);
+		scene.world()
+			.setKineticSpeed(cam, 32);
+		scene.idle(20);
+
+		scene.world()
+			.showSection(turbo, Direction.DOWN);
+		scene.idle(10);
+		scene.world()
+			.showSection(manifold, Direction.NORTH);
+		scene.idle(15);
+		scene.overlay()
+			.showText(110)
+			.attachKeyFrame()
+			.text("A turbo need not touch a head or a port. Here an exhaust manifold gathers both heads' exhaust into its turbine face, so every cylinder on it drives the one wheel.")
+			.pointAt(util.vector()
+				.topOf(turboPos))
+			.placeNearTarget();
+		scene.idle(120);
+
+		scene.world()
+			.showSection(exhaustOut, Direction.DOWN);
+		scene.world()
+			.showSection(airIn, Direction.WEST);
+		scene.idle(15);
+		scene.overlay()
+			.showText(120)
+			.attachKeyFrame()
+			.text("Spent exhaust leaves by a side face, here the top, and clean air arrives at the compressor face. The Exhaust Outlet and Air Intake can be any length of pipe away.")
+			.pointAt(util.vector()
+				.blockSurface(turboPos, Direction.NORTH))
+			.placeNearTarget();
+		scene.idle(130);
+
+		scene.world()
+			.showSection(charge, Direction.SOUTH);
+		scene.world()
+			.modifyBlockEntityNBT(turbo, TurbochargerBlockEntity.class,
+				nbt -> nbt.put("Status", new TurboStatus(0.7f, 0.6f, 0.1f, 1.3f, true, true).write()));
+		scene.idle(15);
+		scene.overlay()
+			.showText(130)
+			.attachKeyFrame()
+			.colored(PonderPalette.BLUE)
+			.text("The boosted air leaves by another side and runs to the heads. The turbine face takes only exhaust and the compressor face only intake, while the four sides take whichever pipe arrives.")
+			.pointAt(util.vector()
+				.blockSurface(turboPos, Direction.NORTH))
+			.placeNearTarget();
+		scene.idle(140);
+
+		scene.world()
+			.setBlock(coolerPos, CEBlocks.INTERCOOLER.getDefaultState()
+				.setValue(IntakeCoreBlock.AXIS, Direction.Axis.Z), true);
+		scene.idle(15);
+		scene.overlay()
+			.showText(120)
+			.attachKeyFrame()
+			.colored(PonderPalette.GREEN)
+			.text("With the turbo away from the heads there is room in the run. An Intercooler between the compressor and the heads cools the charge.")
+			.pointAt(util.vector()
+				.topOf(coolerPos))
+			.placeNearTarget();
+		scene.idle(130);
+
+		scene.overlay()
+			.showText(120)
+			.colored(PonderPalette.GREEN)
+			.text("Only the connections count, not the shape. A head can also bolt straight to the compressor face or the turbine face, with the other run piped.")
+			.pointAt(util.vector()
+				.topOf(turboPos))
+			.placeNearTarget();
+		scene.idle(130);
+		scene.markAsFinished();
+	}
+
+	/** One turbo to each head's exhaust, their compressors side by side on one intake pipe. */
+	public static void turboTwin(SceneBuilder builder, SceneBuildingUtil util) {
+		CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+		scene.title("turbo_twin", "Twin Turbochargers");
+		scene.configureBasePlate(0, 0, 7);
+		// Turned and drawn smaller: the turbos are on the engine's far side, and the layout is tall
+		scene.scaleSceneView(.8f);
+		scene.rotateCameraY(180);
+		scene.world()
+			.showSection(util.select()
+				.layer(0), Direction.UP);
+
+		Selection crank = util.select()
+			.fromTo(1, 1, 3, 5, 1, 3);
+		Selection cam = util.select()
+			.fromTo(1, 4, 3, 5, 4, 3);
+		Selection engine = util.select()
+			.fromTo(2, 2, 3, 2, 3, 3)
+			.add(util.select()
+				.fromTo(4, 2, 3, 4, 3, 3))
+			.add(cam);
+		Selection turbos = util.select()
+			.position(2, 3, 4)
+			.add(util.select()
+				.position(4, 3, 4));
+		Selection ports = util.select()
+			.fromTo(2, 4, 4, 2, 4, 4)
+			.add(util.select()
+				.position(4, 4, 4))
+			.add(util.select()
+				.position(2, 3, 5))
+			.add(util.select()
+				.position(4, 3, 5));
+		Selection charge = util.select()
+			.fromTo(1, 3, 2, 5, 3, 2)
+			.add(util.select()
+				.fromTo(1, 3, 3, 1, 3, 4))
+			.add(util.select()
+				.fromTo(5, 3, 3, 5, 3, 4));
+		BlockPos leftTurbo = util.grid()
+			.at(2, 3, 4);
+		BlockPos rightTurbo = util.grid()
+			.at(4, 3, 4);
+
+		setThrow(scene, util.select()
+			.position(2, 1, 3)
+			.add(util.select()
+				.position(4, 1, 3)), 0);
+		setLobe(scene, util.select()
+			.position(2, 4, 3)
+			.add(util.select()
+				.position(4, 4, 3)), LOBE_FOR_UPRIGHT_CYLINDER);
+		scene.world()
+			.showSection(crank, Direction.DOWN);
+		scene.world()
+			.showSection(engine, Direction.DOWN);
+		scene.world()
+			.setKineticSpeed(crank, 64);
+		scene.world()
+			.setKineticSpeed(cam, 32);
+		scene.idle(20);
+
+		scene.world()
+			.showSection(turbos, Direction.NORTH);
+		scene.world()
+			.showSection(ports, Direction.NORTH);
+		scene.idle(15);
+		scene.overlay()
+			.showText(100)
+			.attachKeyFrame()
+			.text("An engine can carry several turbos. Here each head's exhaust drives its own.")
+			.pointAt(util.vector()
+				.topOf(leftTurbo))
+			.placeNearTarget();
+		scene.idle(110);
+
+		scene.world()
+			.showSection(charge, Direction.SOUTH);
+		scene.world()
+			.modifyBlockEntityNBT(turbos, TurbochargerBlockEntity.class,
+				nbt -> nbt.put("Status", new TurboStatus(0.7f, 0.6f, 0.1f, 1.3f, true, true).write()));
+		scene.idle(15);
+		scene.overlay()
+			.showText(130)
+			.attachKeyFrame()
+			.colored(PonderPalette.GREEN)
+			.text("Both compressors feed one intake pipe, side by side: each cylinder gets their average boost, and the two smaller wheels spool sooner than one big one.")
+			.pointAt(util.vector()
+				.topOf(3, 3, 2))
+			.placeNearTarget();
+		scene.idle(140);
+
+		scene.overlay()
+			.showText(120)
+			.colored(PonderPalette.BLUE)
+			.text("With a separate intake pipe for each, such as one to a bank of a V engine, each turbo boosts only its own cylinders.")
+			.pointAt(util.vector()
+				.topOf(rightTurbo))
+			.placeNearTarget();
+		scene.idle(130);
+
+		scene.overlay()
+			.showText(130)
+			.colored(PonderPalette.BLUE)
+			.text("Turbos one after another in the same run stack their pressures instead: see Superchargers, Intercoolers and Stacked Boost.")
+			.pointAt(util.vector()
+				.topOf(rightTurbo))
+			.placeNearTarget();
+		scene.idle(140);
 		scene.markAsFinished();
 	}
 

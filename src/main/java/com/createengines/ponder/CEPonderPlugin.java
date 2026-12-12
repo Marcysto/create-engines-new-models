@@ -107,7 +107,9 @@ public class CEPonderPlugin implements PonderPlugin {
 		scenes.forComponents(CEBlocks.CRANKSHAFT, CEBlocks.CYLINDER, CEBlocks.EXHAUST_OUTLET)
 			.addStoryBoard("spark", TroubleshootingScenes::runningBadly);
 		scenes.forComponents(CEBlocks.TURBOCHARGER)
-			.addStoryBoard("turbocharger", InductionScenes::turbocharger);
+			.addStoryBoard("turbocharger", InductionScenes::turbocharger)
+			.addStoryBoard("turbo_piped", InductionScenes::turboPiped)
+			.addStoryBoard("turbo_twin", InductionScenes::turboTwin);
 		scenes.forComponents(CEBlocks.SUPERCHARGER, CEBlocks.VARIABLE_SUPERCHARGER, CEBlocks.INTERCOOLER)
 			.addStoryBoard("supercharger", InductionScenes::supercharger);
 		scenes.forComponents(CEBlocks.TURBOCHARGER)
@@ -153,6 +155,9 @@ public class CEPonderPlugin implements PonderPlugin {
 			.addStoryBoard("black_box", ToolScenes::blackBox);
 		scenes.forComponents(CEBlocks.VARIABLE_TURBOCHARGER, CEBlocks.TURBOCHARGER)
 			.addStoryBoard("turbo_tuning", InductionScenes::turboTuning);
+		scenes.forComponents(CEBlocks.VARIABLE_TURBOCHARGER)
+			.addStoryBoard("turbo_piped", InductionScenes::turboPiped)
+			.addStoryBoard("turbo_twin", InductionScenes::turboTwin);
 		scenes.forComponents(CEBlocks.MUFFLER)
 			.addStoryBoard("muffler", ExhaustCasingScenes::muffler);
 		scenes.forComponents(CEBlocks.RAIN_CAP)

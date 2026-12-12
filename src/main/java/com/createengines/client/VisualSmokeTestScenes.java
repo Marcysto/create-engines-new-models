@@ -452,7 +452,9 @@ final class VisualSmokeTestScenes {
 		ponder("bank_builder", start + 1800, CEItems.BANK_BUILDER::asStack, 150, 450, 800, 1100);
 		ponder("dyno", start + 3100, CEBlocks.DYNO::asStack, 250, 600, 950);
 		ponder("turbo_tuning", start + 4300, CEBlocks.VARIABLE_TURBOCHARGER::asStack, 250, 650, 1000, 1350);
-		STEPS.add(new Step(start + 5800, () -> Minecraft.getInstance()
+		ponderScene("turbo_piped", start + 5800, CEBlocks.VARIABLE_TURBOCHARGER::asStack, 1, 250, 450, 650);
+		ponderScene("turbo_twin", start + 6500, CEBlocks.VARIABLE_TURBOCHARGER::asStack, 2, 200, 400, 560);
+		STEPS.add(new Step(start + 7200, () -> Minecraft.getInstance()
 			.stop()));
 	}
 
