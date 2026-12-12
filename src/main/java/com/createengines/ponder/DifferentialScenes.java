@@ -289,11 +289,48 @@ public final class DifferentialScenes {
 
 		scene.overlay()
 			.showText(90)
+			// New lines go after this one: the lang keys are numbered, so inserting above would shift the translations
 			.text("Its side faces carry no shaft, so the engines stay in networks of their own.")
 			.pointAt(util.vector()
 				.topOf(boxPos))
 			.placeNearTarget();
 		scene.idle(100);
+
+		scene.world()
+			.setKineticSpeed(right, 48);
+		scene.world()
+			.setKineticSpeed(box, 48);
+		scene.world()
+			.setKineticSpeed(output, 48);
+		scene.overlay()
+			.showText(140)
+			.attachKeyFrame()
+			.colored(PonderPalette.BLUE)
+			.text("Two value panels sit on the faces with no shaft. The upper one is the torque dial: it gives engine A, on the west or north side, 30 to 70 percent of the output's torque and the other engine the rest. Set 70 for a big engine with a small helper.")
+			.pointAt(util.vector()
+				.blockSurface(boxPos, Direction.UP))
+			.placeNearTarget();
+		scene.idle(150);
+
+		scene.world()
+			.setKineticSpeed(right, 16);
+		scene.overlay()
+			.showText(150)
+			.attachKeyFrame()
+			.colored(PonderPalette.GREEN)
+			.text("The lower one is the overrun clutch, off by default. It drops an engine below 60 percent of the other's speed, until back above 75, and runs on the other alone. Without it, a stopped engine offers nothing and a loaded output stalls.")
+			.pointAt(util.vector()
+				.blockSurface(boxPos, Direction.UP))
+			.placeNearTarget();
+		scene.idle(160);
+
+		scene.overlay()
+			.showText(110)
+			.text("Goggles show each engine's speed, its share and whether it is dropped. A Display Link can read either engine's share.")
+			.pointAt(util.vector()
+				.topOf(boxPos))
+			.placeNearTarget();
+		scene.idle(120);
 		scene.markAsFinished();
 	}
 

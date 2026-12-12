@@ -17,6 +17,7 @@ import net.minecraft.core.Direction.Axis;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
@@ -114,6 +115,39 @@ public class SummingUpgradeGameTests {
 			// The engine's speed moves between looks; halved (the clutch off) would be far below this
 			helper.assertTrue(Math.abs(Math.abs(shaft.getSpeed()) - Math.abs(engine.getTheoreticalSpeed())) < 0.2f * Math.abs(engine.getTheoreticalSpeed()),
 				"The output turns at the engine's speed: " + shaft.getSpeed() + " vs " + engine.getTheoreticalSpeed());
+			helper.succeed();
+		});
+	}
+
+	/** Both dials and a dropped engine survive a save: at 56 against 80 (between the two thresholds) it stays dropped. */
+	@GameTest(template = "empty", timeoutTicks = 400)
+	public static void theDialsAndADroppedEngineSurviveASaveAndReload(GameTestHelper helper) {
+		build(helper, 30, 80, 10, 10);
+		SummingDifferentialBlockEntity first = helper.getBlockEntity(DIFF);
+		first.biasDial.setValue(65);
+		first.clutchDial.setValue(1);
+		helper.runAtTickTime(100, () -> {
+			helper.assertTrue(first.dropped() == DifferentialSum.Dropped.A, "A is dropped: " + first.dropped());
+			((CrankshaftBlockEntity) helper.getBlockEntity(A)).holdForTests(56, 10);
+		});
+		helper.runAtTickTime(150, () -> {
+			var registries = helper.getLevel()
+				.registryAccess();
+			var saved = first.saveWithFullMetadata(registries);
+			var loaded = BlockEntity.loadStatic(helper.absolutePos(DIFF), first.getBlockState(), saved, registries);
+			helper.getLevel()
+				.removeBlockEntity(helper.absolutePos(DIFF));
+			helper.getLevel()
+				.setBlockEntity(loaded);
+		});
+		helper.runAtTickTime(250, () -> {
+			SummingDifferentialBlockEntity d = helper.getBlockEntity(DIFF);
+			KineticBlockEntity out = helper.getBlockEntity(OUT);
+			helper.assertTrue(d != first, "A new block entity");
+			helper.assertTrue(d.biasDial.getValue() == 65 && d.clutchDial.getValue() == 1,
+				"The dials: " + d.biasDial.getValue() + ", " + d.clutchDial.getValue());
+			helper.assertTrue(d.dropped() == DifferentialSum.Dropped.A, "Still dropped: " + d.dropped());
+			helper.assertTrue(Math.abs(Math.abs(out.getSpeed()) - 80) < 0.5f, "Still on B: " + out.getSpeed());
 			helper.succeed();
 		});
 	}

@@ -610,7 +610,7 @@ that changes how an existing engine behaves says so in its changelog. More on
   a crankshaft, or of any other shaft, against each of its two side faces (a plain shaft gives its speed and what its network can spare, but takes no load back; a shaft end shows in the socket); its single shaft is the output. The output turns at the mean of the two
   engines' speeds and each engine carries half the output's torque, so each keeps its own simulation, throttle and governor
   (a diesel and a spark engine, or a big one and a small helper, can share a load). It offers twice what the weaker engine
-  can carry, so a weak engine caps it; one engine stopped gives half the other's speed. Its side faces carry no shaft, so
+  can carry, so a weak engine caps it; one engine stopped gives half the other's speed, and offers nothing, so a loaded output then stalls. Its side faces carry no shaft, so
   the engines stay in networks of their own. It has no redstone of its own; the page says so. Crafted from a Differential, a precision mechanism, a brass casing and two shafts.
   Upgrades (all default to the behaviour above): a **torque dial**, 30 to 70% to engine A (the negative side), so a big
   engine takes 70% and a helper 30% (the output then carries the least of each engine's capacity over its share); an

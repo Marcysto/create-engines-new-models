@@ -3637,7 +3637,7 @@ two sides instead.
 
 ##### The summing differential, four upgrades
 
-**Built (2026-12-11), unseen in game.** `DifferentialSum` takes a share, a `Dropped` state and `overrun` (60% / 75%); the block has two dials (torque to engine A 30 to 70, overrun clutch off/on, stacked on the same faces), goggle lines per engine and `summing_share_a` / `summing_share_b` Display Link sources. Tests: `DifferentialSumTest`, `SummingUpgradeGameTests` (held cranks and one real engine). Still owed from item 4: a diesel against a spark engine, fuel starvation mid-run, save and reload. The Ponder page does not mention the new dials yet.
+**Built (2026-12-11), unseen in game.** `DifferentialSum` takes a share, a `Dropped` state and `overrun` (60% / 75%); the block has two dials (torque to engine A 30 to 70, overrun clutch off/on, stacked on the same faces), goggle lines per engine and `summing_share_a` / `summing_share_b` Display Link sources. Tests: `DifferentialSumTest`, `SummingUpgradeGameTests` (held cranks and one real engine). Item 4's tests are written (2026-12-12): `SummingTwoEngineGameTests` (a governed spark engine against a governed diesel, an inline twin against a single, one engine starved mid-run with the clutch off and on) and the save and reload in `SummingUpgradeGameTests`. The Ponder page shows both dials. A starved engine coasts down slowly under a light load (about a minute from 150 RPM) before the output settles at half.
 
 All four are on the existing block, default off or even, so a saved build behaves as before.
 
@@ -3752,7 +3752,7 @@ lost. Each is the author's to place; none is given a tier.
 - **Differentials, the unfinished half** (2.8): no sound (clutch wear is decided against, 2026-12-11: no wear on the driveline); the
   lock dial stands in for open and limited-slip tiers, so
   whether limited-slip becomes its own upgrade item, and the dial's range and default, are open; the summing block's tests use bare
-  cranks, so a run with two real engines is owed. The deeper plan is under Tier 2, "Differentials, more depth". The 2.8.0 changelog in [LISTING.md](LISTING.md) still calls them "in progress".
+  cranks; runs with two real engines came with the upgrades (2026-12-12). The deeper plan is under Tier 2, "Differentials, more depth". The 2.8.0 changelog in [LISTING.md](LISTING.md) still calls them "in progress".
 - **Reach** (2.5): WTHIT and The One Probe rows are not built (Jade and Forge Energy into batteries shipped); the Pocket Sized (tested at
   0.32.0, players run 0.40.3) and Aeronautics ([COMPAT.md](COMPAT.md) reads red on 1.2.1; the badge reads 1.3.2, players run 1.3.3)
   rows are stale and need a rerun; the Create: Petrochem world pass is open.
