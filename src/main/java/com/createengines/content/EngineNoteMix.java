@@ -25,7 +25,17 @@ final class EngineNoteMix implements EngineNotePcm.Renderer {
 	private final float[] mix = new float[EngineNotePcm.CHUNK];
 	private volatile float wanted;
 	private float gain;
+	private volatile float wantedFaults;
+	private float faultGain;
 	private final NoteAir air = new NoteAir();
+
+	/**
+	 * The share of the synthesizer's faults to play, 0 to 1; on the game thread. Apart from {@link #setGain}, as a warning
+	 * is not turned down by what turns the note down.
+	 */
+	void setFaultGain(float share) {
+		wantedFaults = unit(share);
+	}
 
 	/** One blower: what the game thread asks, and where the sound thread has got to. */
 	private static final class Slot {
@@ -95,7 +105,9 @@ final class EngineNoteMix implements EngineNotePcm.Renderer {
 	private void block(short[] out, int offset, int count) {
 		for (int i = 0; i < count; i++) {
 			gain += (wanted - gain) * GLIDE;
+			faultGain += (wantedFaults - faultGain) * GLIDE;
 			mix[i] = synth.next() * gain;
+			mix[i] += synth.fault() * faultGain;
 		}
 		for (int s = 0; s < WHINES; s++) {
 			Slot slot;

@@ -1002,6 +1002,12 @@ spec instead was rejected: config screens look for a `ModConfigSpec`. The table 
   offline against a perfect cam, a single's firings are heard within about 15 ms of it from the first one; the sound card's
   own delay is not in that figure, and nobody has judged it by ear. A reading moves the cycle half way, and only two in a row far off make it jump. A rotary has no cam to read and
   runs on its own clock.
+- **Faults heard by ear (2026-12-12, wear mode).** The summary's sound carries a list of beats (`FaultBeat`: crank angle,
+  kind, level), worked out every 10 ticks (`FaultBeats`): a knocking cylinder at its firing, with the recording's chance as
+  its level; a rod worn past 30 percent at both tops; a blown gasket at the angle its lobe would have fired it. `NoteFaults`
+  synthesises them (two struck rings for the ping, two for the rod, shaped noise for the chuff) beside the note's sample and
+  not in it: the note, the room voice and the mix add them at their own gain (casing, distance, fade and the mechanical
+  volume, never the settling or the ceiling), and with no beats every sample is what it was.
 - **Many engines (`EngineChorus`, the scene in `EngineNoteSound`).** Every running engine in earshot calls in each tick and the
   scene is worked out once a tick: the nearest three have their own note (a free voice goes to the nearest engine without
   one, and a note gives way to an engine at least 6 blocks nearer), the nearest two of the rest are

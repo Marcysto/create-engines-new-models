@@ -134,7 +134,8 @@ Minecraft 1.21.1 · NeoForge 21.1.219 or newer · Create 6.0.10 (build 257 or ne
   in again (the server checks every block and dial), and a Framed Blueprint hangs it on a wall
 - Governors and MAF sensors for the late game, and a Variable Governor that takes redstone as a hand throttle
 - **Wear and tear, opt-in** (`wear.wearMode`, off by default): pistons, connecting rods, head gaskets, spark plugs,
-  turbochargers, apex seals and batteries wear with speed, heat, load, boost and lack of oil. A badly worn rod can be
+  turbochargers, apex seals and batteries wear with speed, heat, load, boost and lack of oil. Knock, a worn rod and a blown
+  gasket are each heard in the engine's note, at their own cylinder's place in its rhythm. A badly worn rod can be
   thrown, a gasket blown or a turbo failed, a diesel run away on a leaking turbo seal, a dry piston seized, and a spark engine that knocks wears faster. A very hot
   block can blow a sound gasket, seize an oiled piston and warp a head. Four head gaskets (stock, cardboard, rubber,
   copper), Apex Seals and a Service Kit to put light wear right (and a Creative Service Kit that mends anything). Off, nothing wears. `wear.wearRate` sets how
@@ -313,7 +314,7 @@ page's pictures (engines and every Ponder page) and the listing art, each kept u
 them while doing something else on the machine.
 
 To report a bug, suggest a change or send a model, a translation or some code, see [CONTRIBUTING.md](CONTRIBUTING.md); fixing
-a translated line or adding a language is explained in [docs/TRANSLATING.md](docs/TRANSLATING.md). The mod ships in English, Russian, Simplified Chinese, Turkish, Brazilian Portuguese, Spanish and French; all but English are machine translated and checked by Claude, not yet by native speakers, and where each stands is on that page.
+a translated line or adding a language is explained in [docs/TRANSLATING.md](docs/TRANSLATING.md). The mod ships in English, Russian, Simplified Chinese, Turkish, Brazilian Portuguese, Spanish, French and Arabic; all but English are machine translated and checked by Claude, not yet by native speakers, and where each stands is on that page.
 
 **Translation progress** (click a badge for its numbers):
 

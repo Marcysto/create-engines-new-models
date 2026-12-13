@@ -18,6 +18,8 @@ final class EngineRoomMix implements EngineNotePcm.Renderer {
 
 	private final AtomicReferenceArray<EngineNoteSynth> slots = new AtomicReferenceArray<>(SLOTS);
 	private final AtomicIntegerArray wanted = new AtomicIntegerArray(SLOTS);
+	private final AtomicIntegerArray wantedFaults = new AtomicIntegerArray(SLOTS);
+	private final float[] faultGain = new float[SLOTS];
 	/** What the sound thread last rendered in each slot, and at what gain. */
 	private final EngineNoteSynth[] playing = new EngineNoteSynth[SLOTS];
 	private final float[] gain = new float[SLOTS];
@@ -38,6 +40,11 @@ final class EngineRoomMix implements EngineNotePcm.Renderer {
 	void set(int slot, EngineNoteSynth synth, float level) {
 		slots.set(slot, synth);
 		wanted.set(slot, Float.floatToIntBits(Float.isFinite(level) ? Math.clamp(level, 0f, 2f) : 0f));
+	}
+
+	/** How loud the faults of the engine in {@code slot} are heard, apart from the engine's own level; on the game thread. */
+	void setFaults(int slot, float level) {
+		wantedFaults.set(slot, Float.floatToIntBits(Float.isFinite(level) ? Math.clamp(level, 0f, 2f) : 0f));
 	}
 
 	/** Where the air over its distance puts the filter for the engine in {@code slot}; on the game thread. */
@@ -63,6 +70,7 @@ final class EngineRoomMix implements EngineNotePcm.Renderer {
 				// A new engine in the slot comes in from nothing; the one it replaces was faded by the game thread first
 				playing[s] = synth;
 				gain[s] = 0;
+				faultGain[s] = 0;
 				airs[s].restart();
 				if (synth != null && rendered >= EngineNoteClock.PRIMED_SAMPLES)
 					synth.joinRunningStream();
@@ -72,11 +80,16 @@ final class EngineRoomMix implements EngineNotePcm.Renderer {
 			float target = Float.intBitsToFloat(wanted.get(s));
 			synth.applyLock(System.nanoTime());
 			float g = gain[s];
+			float faultTarget = Float.intBitsToFloat(wantedFaults.get(s));
+			float f = faultGain[s];
 			for (int i = 0; i < samples; i++) {
 				g += (target - g) * GLIDE;
+				f += (faultTarget - f) * GLIDE;
 				mix[i] += airs[s].next(synth.next()) * g;
+				mix[i] += synth.fault() * f;
 			}
 			gain[s] = g;
+			faultGain[s] = f;
 		}
 		for (int i = 0; i < samples; i++)
 			out[offset + i] = (short) Math.round(limit(mix[i]) * 30000);

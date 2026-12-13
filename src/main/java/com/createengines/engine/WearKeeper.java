@@ -113,7 +113,7 @@ public final class WearKeeper {
 			? housing : null;
 	}
 
-	private static @Nullable CylinderBlockEntity body(Level level, Cylinder cylinder) {
+	static @Nullable CylinderBlockEntity body(Level level, Cylinder cylinder) {
 		return level.isLoaded(cylinder.pos()) && LoadedBlocks.blockEntity(level, cylinder.pos()) instanceof CylinderBlockEntity body
 			? body : null;
 	}

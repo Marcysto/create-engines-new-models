@@ -255,8 +255,24 @@ public final class EngineNoteSynth {
 	private final NoteWander wander;
 	private float wanderDepth;
 
+	/** Worn and broken parts, heard in time with the cycle but apart from the note's own sample ({@link #fault}). */
+	private final NoteFaults faults;
+	private volatile int[] wantedFaults = new int[0];
+	private float faultSample;
+
+	/** The engine's faults to be heard, each a {@code FaultBeat}, sorted; from the game thread. */
+	public void setFaults(int[] beats) {
+		wantedFaults = beats;
+	}
+
+	/** The faults' share of the sample {@link #next} last made, -1 to 1: mixed in at a level of their own. */
+	public float fault() {
+		return faultSample;
+	}
+
 	public EngineNoteSynth(int seed) {
 		random = seed == 0 ? 0x2545F491 : seed;
+		faults = new NoteFaults(seed);
 		wander = new NoteWander(seed);
 		for (int o = 0; o < MOST_OUTLETS; o++) {
 			pipes[o] = new ExhaustPipe();
@@ -437,6 +453,7 @@ public final class EngineNoteSynth {
 		correction = 0;
 		nextEvent = NoteFirings.firstAfter(angles, phase);
 		nextJitter = drawJitter(nextEvent);
+		faults.seek(phase);
 	}
 
 	/** Takes up a new aim from the game thread; on the audio thread, once per block of samples. */
@@ -539,7 +556,7 @@ public final class EngineNoteSynth {
 	/** Whether there is nothing left to hear: the engine is quiet and the pipe has stopped ringing. */
 	public boolean isSilent() {
 		for (int o = 0; o < MOST_OUTLETS; o++)
-			if (!blows[o].idle() || o < outlets && !(pipes[o].isSilent() && booms[o].isSilent()))
+			if (!faults.idle() || !blows[o].idle() || o < outlets && !(pipes[o].isSilent() && booms[o].isSilent()))
 				return false;
 		return prepared.params().combustion <= 0 && combustion < 0.001f && raps.idle() && brakes.idle()
 			&& openSystem.isSilent() && shutSystem.isSilent()
@@ -550,7 +567,7 @@ public final class EngineNoteSynth {
 	public void render(short[] out, int offset, int count) {
 		applyLock(System.nanoTime());
 		for (int i = 0; i < count; i++)
-			out[offset + i] = (short) Math.round(Math.clamp(next(), -1f, 1f) * 30000);
+			out[offset + i] = (short) Math.round(Math.clamp(next() + faultSample, -1f, 1f) * 30000);
 	}
 
 	/** One sample, -1 to 1. */
@@ -600,19 +617,26 @@ public final class EngineNoteSynth {
 				tune(p.size, p.voice);
 		}
 
+		faults.take(wantedFaults, phase);
 		double advance = rpm * 6.0 / SAMPLE_RATE;
 		// Clamped by hand: Math.clamp goes the long way round when both bounds are zero, as they are while nothing turns
 		double trim = Math.min(LOCK_SLEW * advance, Math.max(correction * LOCK_FOLLOW, -LOCK_SLEW * advance));
 		correction -= trim;
 		phase += advance + trim;
 		fireDue(p);
+		if (rpm > 1)
+			faults.strikeDue(phase, combustion, load);
 		if (phase >= CYCLE) {
 			phase %= CYCLE;
 			bed.turned();
 			nextEvent = 0;
 			nextJitter = drawJitter(0);
 			fireDue(p);
+			faults.turned();
+			if (rpm > 1)
+				faults.strikeDue(phase, combustion, load);
 		}
+		faultSample = faults.next();
 
 		float piped = 0;
 		float pipedShut = 0;
@@ -796,6 +820,8 @@ public final class EngineNoteSynth {
 		}
 		raps.clear();
 		brakes.clear();
+		faults.clear();
+		faultSample = 0;
 		nextJitter = 0;
 		exit.clear();
 		dense.clear();

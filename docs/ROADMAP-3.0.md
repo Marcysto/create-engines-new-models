@@ -1072,6 +1072,11 @@ is the pre-ignition knock recording played high at the cylinder.
 - Tests: each fault changes the rendered note at its own firing or crank angle; a sound engine, and any engine with the wear
   mode off, renders sample for sample as before.
 
+**Faults heard by ear: built 2026-12-12 (author, "build faults heard by ear"; in 2.9), not heard in game.** As above, with these
+choices, the author's to change: a rod is heard from 30 percent wear; it knocks at both tops of the crank; the ping
+recording is still played too faint to hear, so its subtitle shows. The server sends each fault's crank angle with the sound
+(`FaultBeats`, `FaultBeat`), and the note plays them apart from its own sample (`NoteFaults`).
+
 **Subtitles (author, 2026-11-26: add to the roadmap; not built).** No sound of the mod has a subtitle, so vanilla's Show
 Subtitles shows nothing for it. Give each sound event one, the warnings (dry seizing, knock, a failing part) first, in words
 that say what is happening. The running note and the other sounds that repeat all the time must not flood the list. Lang keys
@@ -3782,7 +3787,8 @@ These came from earlier versions' plans, checked against the code and the 2.8.1 
 lost. Each is the author's to place; none is given a tier.
 
 - **Faults heard by ear** (2.4; not built). Knock lands on the firing that knocked, a worn rod knocks in time with the crank, a blown
-  gasket chuffs in time with its cylinder; wear mode only, sound only. It could go with the subtitles.
+  gasket chuffs in time with its cylinder; wear mode only, sound only. It could go with the subtitles. **Built 2026-12-12**, not
+  heard in game.
 - **Heat leftovers beyond the toggle:** whether the Radiator's waste heat can warm a basin above it; the Display Link now gives
   degrees where 2.3 gave another number, so a 2.3 board reads differently (the toggle above does not fix that).
 - **Differentials, the unfinished half** (2.8): no sound (clutch wear is decided against, 2026-12-11: no wear on the driveline); the

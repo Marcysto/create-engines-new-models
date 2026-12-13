@@ -437,6 +437,7 @@ public final class EngineNoteSound extends AbstractTickableSoundInstance {
 		if (summary == null) {
 			// A broken-up engine has no stall left to play
 			synth.endGesture();
+			synth.setFaults(new int[0]);
 			synth.set(wanted);
 		} else {
 			drive.drive(synth, crank, summary, reportedPhase, reportedAt);
@@ -457,6 +458,8 @@ public final class EngineNoteSound extends AbstractTickableSoundInstance {
 			shared = false;
 		gain = NoteHandover.noteGain(fade) * casingVolume(summary) * EngineRoomScene.share(at);
 		mix.setGain(gain);
+		// Faults are warnings: the casing and a fade take them, the chorus's settling and ceiling do not
+		mix.setFaultGain(NoteHandover.noteGain(fade) * casingVolume(summary) * CEClientConfig.mechanicalVolume());
 		SoundProbe.level("note", this, volume, pitch);
 		drained = fade <= 0 && !wantedOn && !whining ? drained + 1 : 0;
 		if (drained > DRAIN_TICKS) {
@@ -499,7 +502,7 @@ public final class EngineNoteSound extends AbstractTickableSoundInstance {
 	}
 
 	/** What casing alone takes off a note's volume. The mufflers are in the note itself, as they work on its exhaust alone. */
-	private static float casingVolume(EngineSummary summary) {
+	static float casingVolume(EngineSummary summary) {
 		return summary == null ? 0 : 1 - CLAD_QUIETER * summary.sound()
 			.enclosure();
 	}

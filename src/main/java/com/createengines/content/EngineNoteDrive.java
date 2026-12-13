@@ -74,6 +74,7 @@ final class EngineNoteDrive {
 		synth.set(smooth(ahead(wanted.atRpm(told + (own - told) * tone)
 			.voicedAt(own), now), now));
 		synth.setMuffling(summary.muffling());
+		synth.setFaults(summary.sound().faults());
 		if (tone == 0 && !Double.isNaN(phase) && EngineChorus.followsDrawing(summary.rpm(), drawn))
 			synth.sight(phase, seenAt);
 	}

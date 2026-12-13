@@ -245,7 +245,7 @@ covers only what its checks try, not every way of playing the two together.
 
 ## 🌍 Translations
 
-The mod ships in English, Russian, Simplified Chinese, Turkish, Brazilian Portuguese, Spanish and French. A fix to a line, or a whole new language, is welcome: see [docs/TRANSLATING.md](https://github.com/R-unic/create-engines/blob/master/docs/TRANSLATING.md). Click a badge for its numbers.
+The mod ships in English, Russian, Simplified Chinese, Turkish, Brazilian Portuguese, Spanish, French and Arabic. A fix to a line, or a whole new language, is welcome: see [docs/TRANSLATING.md](https://github.com/R-unic/create-engines/blob/master/docs/TRANSLATING.md). Click a badge for its numbers.
 
 | Language | Lines translated |
 |---|---|
@@ -287,7 +287,13 @@ that changes how an existing engine behaves says so in its changelog. More on
 
 ## Changelog for 2.9.0
 
-- New, **Brazilian Portuguese, Spanish** (`es_es`, also used for `es_mx` and `es_ar`) **and French:** the whole mod is translated. Russian,
+- New (wear mode only; sound only), **faults heard by ear:** the engine's note now sounds each fault at its own place in the
+  engine's rhythm. A knocking cylinder pings on its own firing (the separate knock recording is now heard only from an engine
+  without a note), a worn rod knocks twice every cycle from 30 percent wear, louder with wear and load and well before it can
+  be thrown, and a blown head gasket chuffs where its cylinder used to fire. These are warnings, so a note that has settled
+  back, or many engines together, does not turn them down. A sound engine, or any engine with the wear mode off, sounds
+  exactly as before. New synced key `SoundFaults`.
+- New, **Brazilian Portuguese, Spanish** (`es_es`, also used for `es_mx` and `es_ar`), **French and Arabic:** the whole mod is translated. Russian,
   Simplified Chinese and Turkish are filled in for everything added since 2.8. All are machine translated and checked by Claude,
   not yet read by native speakers.
 - New, **the creative tab is split into titled sections:** Engine, Engine Parts, Casings, Airflow and Cooling, Fuel and

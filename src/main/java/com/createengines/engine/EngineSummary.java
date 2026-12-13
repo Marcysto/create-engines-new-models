@@ -194,6 +194,8 @@ public record EngineSummary(EngineState state, float rpm, float availableTorque,
 				tag.putIntArray("SoundChoke", sound.chokeHundredths());
 			if (sound.rotary())
 				tag.putBoolean("SoundRotary", true);
+			if (sound.faults().length > 0)
+				tag.putIntArray("SoundFaults", sound.faults());
 		}
 		if (!sourceLines.isEmpty()) {
 			ListTag lines = new ListTag();
@@ -239,7 +241,8 @@ public record EngineSummary(EngineState state, float rpm, float availableTorque,
 			tag.getFloat("SoundPrecision"), tag.getFloat("SoundEnclosure"),
 			tag.getIntArray("SoundMuffles")).asRotary(tag.getBoolean("SoundRotary"))
 			.braking(tag.getFloat("SoundBrake"))
-			.chokedHundredths(tag.getIntArray("SoundChoke"));
+			.chokedHundredths(tag.getIntArray("SoundChoke"))
+			.faulted(tag.getIntArray("SoundFaults"));
 	}
 
 	private static List<StatusLine> readSourceLines(CompoundTag tag) {
