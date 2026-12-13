@@ -106,6 +106,7 @@ code beside it, never inside it, and never edits `compat/behaviour.txt` or `comp
 - A file over its line cap that another session grew (e.g. 771 lines vs cap 756) is not yours to fix: tell the user and leave
   it. The crankshaft block entity is in `src/main/java/com/createengines/content/crankshaft/`.
 - Audit and command dumps in `$TEMP` (`b*.txt`) or `tool-results/` run 25-50k characters: don't Read them whole. Use `grep -n` for what you need, or Read with `offset` and `limit` (about 200 lines), and don't re-read the same file.
+- Never read a `/tmp/...` file from inside a `python` heredoc (Windows python can't open it). Pipe the text in (`gh run view ... --log-failed | python - ...`) or pass the path as an argument (`python - /tmp/v.log`).
 
 ## Forge port
 
