@@ -13,7 +13,8 @@ not run; this is a test build, not a release, so no tag and no release record.
 3. Write the notes file in `$TEMP`: one `- ` bullet per **new feature since the last rc**, for testers. Match the author's
    voice in the earlier posts: short, lowercase, casual, no internal names. New features first; group small fixes into one or
    two bullets; leave out refactors, tooling, docs and anything an earlier rc already listed. Check each bullet against the
-   diff, not only the commit subject. Say when something is 1.20.1 or 1.21.1 only.
+   code diff, not only the commit subject or changelog: the thing exists, is registered and is new since that rc, and a row that
+   was only tested is not called an integration. The headline is the script's; the notes are only the bullets. Say when something is 1.20.1 or 1.21.1 only.
 4. `python tools/rc_post.py build` (run in the background; a few minutes).
 5. `python tools/rc_post.py preview --notes FILE`, show the author that output, and ask.
 6. Only after the author approves it: `python tools/rc_post.py post --notes FILE`. It pings the QA team, so never post

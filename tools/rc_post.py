@@ -60,9 +60,12 @@ def next_rc(posts, version):
     return 1 + max((rc for v, rc, _ in posts if v == version), default=0)
 
 
-def compose(notes, commit):
-    return (f'<@&{ROLE}> have fun! remember everything in <#{INFO}>.\n\n'
-            f'new stuff:\n{notes.strip()}\n\n'
+def compose(candidate, previous, notes, commit):
+    """candidate and previous are "2.9.0-rc.2"; previous is None before the first one."""
+    since = f'new since {previous}' if previous else 'new stuff'
+    return (f'## \U0001f527 {candidate} is ready to break\n'
+            f'<@&{ROLE}> fresh jars below. before you dive in, remember everything in <#{INFO}>.\n\n'
+            f'{since}:\n{notes.strip()}\n\n'
             f'-# build {commit}')
 
 
@@ -192,7 +195,8 @@ def prepared(version, posts, notes_path):
     with open(notes_path, encoding='utf-8-sig') as f:
         notes = f.read()
     check_notes(notes)
-    content = compose(notes, info['commit'])
+    previous = f'{posts[-1][0]}-rc.{posts[-1][1]}' if posts else None
+    content = compose(f'{info["version"]}-rc.{info["rc"]}', previous, notes, info['commit'])
     if len(content) > MAX_MESSAGE:
         sys.exit(f'the message is {len(content)} characters, Discord allows {MAX_MESSAGE}: shorten the notes')
     jars = [os.path.join(OUT, name) for name in info['jars']]
@@ -239,7 +243,7 @@ def main():
     parser.add_argument('--notes')
     parser.add_argument('--version')
     args = parser.parse_args()
-    sys.stdout.reconfigure(errors='replace')
+    sys.stdout.reconfigure(encoding='utf-8', errors='replace')
     version = args.version or mod_version()
     if args.command in ('preview', 'post') and not args.notes:
         sys.exit(f'{args.command} needs --notes FILE')

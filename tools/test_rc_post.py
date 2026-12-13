@@ -29,7 +29,9 @@ class RcPostTest(unittest.TestCase):
         self.assertEqual(rc_post.rc_posts([message(1, name)])[0][:2], ('2.10.0', 12))
 
     def test_the_commit_footer_is_read_back(self):
-        content = rc_post.compose('- a thing\n', 'abc12345')
+        content = rc_post.compose('2.10.0-rc.1', '2.9.0-rc.3', '- a thing\n', 'abc12345')
+        self.assertIn('2.10.0-rc.1', content)
+        self.assertIn('new since 2.9.0-rc.3:\n- a thing', content)
         self.assertEqual(rc_post.FOOTER.search(content).group(1), 'abc12345')
         self.assertIn(f'<@&{rc_post.ROLE}>', content)
         self.assertIn(f'<#{rc_post.INFO}>', content)
