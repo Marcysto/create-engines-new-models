@@ -2511,6 +2511,8 @@ a world (step 6). A boiler beside the mod has no check yet.
 Green in one run ([COMPAT.md](COMPAT.md)). Open for the author: whether it joins `compatMatrix`, and whether this mod's
 hot blocks should warm a player (they do not; no check and no gap is listed for it).
 
+**Joined `compatMatrix` and the release gate (the author, 2026-12-12).**
+
 ### Translations: the baseline (author, 2026-11-29; moved from 2.6 to 2.7 on 2026-12-01; planned)
 
 Spanish, Russian, Portuguese, Mandarin, Hindi, Arabic, French and Turkish (added by the author, 2026-12-01). Measured on

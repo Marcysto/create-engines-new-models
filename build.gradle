@@ -697,7 +697,8 @@ tasks.register('compatMatrix') {
     dependsOn 'runSmokeAuditFlywheelOff', 'runSmokeAuditSodium', 'runSmokeAuditEmi', 'runSmokeAuditKubejs', 'runSmokeAuditCc',
         'runSmokeAuditCurios', 'runSmokeAuditJade', 'runSmokeAuditIris', 'runSmokeAuditSoundPhysics', 'runSmokeAuditAmbientSounds',
         'runGameTestServerEnergy', 'runGameTestServerTfmg', 'runGameTestServerElectroEnergetics', 'runGameTestServerAtmospherics',
-        'runGameTestServerDeepSeas', 'runGameTestServerLowHeated'
+        'runGameTestServerDeepSeas', 'runGameTestServerLowHeated',
+        'runGameTestServerColdSweat'
     // runSmokeAuditAeronautics is not in this list while its row is red (docs/COMPAT.md): it fails the log check on an error
     // Simulated logs about its own model, and the showcase shows wrong textures on this mod's small parts with it loaded
 }
@@ -784,6 +785,7 @@ tasks.matching { it.name == 'runGameTestServerElectroEnergetics' }.configureEach
 tasks.matching { it.name == 'runGameTestServerAtmospherics' }.configureEach { mustRunAfter 'runGameTestServerElectroEnergetics' }
 tasks.matching { it.name == 'runGameTestServerDeepSeas' }.configureEach { mustRunAfter 'runGameTestServerAtmospherics' }
 tasks.matching { it.name == 'runGameTestServerLowHeated' }.configureEach { mustRunAfter 'runGameTestServerDeepSeas' }
+tasks.matching { it.name == 'runGameTestServerColdSweat' }.configureEach { mustRunAfter 'runGameTestServerLowHeated' }
 
 // The energy GameTest row: other mods' jars in the game folder's mods folder, and its log and result judged like the main GameTests
 def energyMods = configurations.getByName('energyRuntime').incoming.files
