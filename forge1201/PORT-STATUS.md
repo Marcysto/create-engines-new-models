@@ -78,7 +78,10 @@ Read this first when asked to "continue the forge port". The plan, the waves and
   `energy`, `factory` and `lowheated` GameTest rows pass (1036 each). `pollution` has one red check (Next, 2).
 - NeoForge 47.1.106: all 1036 GameTests and the client audit pass (`ORG_GRADLE_PROJECT_neoforge=1`; `ce_run.py` then says the
   GameTest server never ran, as it reads the Forge run folder: the count is in `run/gametest-neo/logs/latest.log`).
-- `port-jar` and `port-jar-neo` did not run: the server installs in `../../ce-server-test` are no longer there.
+- `port-jar` and `port-jar-neo` pass (2026-12-13, on the 2.9.0 commit): server 14 pass, 1 warn (the first-run config
+  correction); client 13 of 15 mixins, the other two for GameTests only. The installs in `../../ce-server-test` were rebuilt
+  that day (EULA accepted by the author). Forge's `--installClient` left no `versions/1.20.1/1.20.1.json`; it was copied from
+  the NeoForge client's.
 
 ## Run of 2026-12-10, with the built jar
 
