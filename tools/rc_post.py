@@ -64,7 +64,7 @@ def compose(candidate, previous, notes, commit):
     """candidate and previous are "2.9.0-rc.2"; previous is None before the first one."""
     since = f'new since {previous}' if previous else 'new stuff'
     return (f'## \U0001f9ea fresh off the dyno: {candidate}\n'
-            f'<@&{ROLE}> fresh jars below. before you dive in, remember everything in <#{INFO}>.\n\n'
+            f'<@&{ROLE}> two new jars on the bench, go break them. keep everything in <#{INFO}> in mind while you do.\n\n'
             f'{since}:\n{notes.strip()}\n\n'
             f'-# build {commit}')
 
