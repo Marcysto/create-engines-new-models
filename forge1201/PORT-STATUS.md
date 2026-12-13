@@ -75,7 +75,8 @@ Read this first when asked to "continue the forge port". The plan, the waves and
 ## Last run (2026-12-12)
 
 - Forge: `port-build`, all 1036 GameTests, the client audit and the six client compat rows pass. The `diesel`, `tfmg`,
-  `energy`, `factory` and `lowheated` GameTest rows pass (1036 each). `pollution` has one red check (Next, 2).
+  `energy`, `factory` and `lowheated` GameTest rows pass (1036 each). `pollution` had one red check then; it passes since 2026-12-13
+  (1036): the mod moves gas on, so that test now runs its engine in a glass room.
 - NeoForge 47.1.106: all 1036 GameTests and the client audit pass (`ORG_GRADLE_PROJECT_neoforge=1`; `ce_run.py` then says the
   GameTest server never ran, as it reads the Forge run folder: the count is in `run/gametest-neo/logs/latest.log`).
 - `port-jar` and `port-jar-neo` pass (2026-12-13, on the 2.9.0 commit): server 14 pass, 1 warn (the first-run config
@@ -130,10 +131,7 @@ No limit was changed. If one fails again, record the figure here and look for th
 ## Next
 
 1. At 2.9.0: the release record's port section, and the author's hands-on checks of the port.
-2. The `pollution` row: `aRunningEngineReleasesCarbonAndSulfurAtItsOutlet` is red ("1 against 1"). The engine releases 8 steps of
-   carbon to 2 of sulfur (measured with `PollutionProbe.carbonReleased`), but Pollution of the Realms 8.1's gas has moved on
-   before a look finds more than 1 of either. The check is the main build's and is not loosened; the author decides.
-3. Not run: Cold Sweat (2.4.5 for 1.20.1 does not get through loading in the dev server: its data names absent mods' items),
+2. Not run: Cold Sweat (2.4.5 for 1.20.1 does not get through loading in the dev server: its data names absent mods' items),
    TFMG's own engines on this mod's fuels (the rig builds the 1.21 engines), Sodium, Iris, Sound Physics, AmbientSounds; the
    compat rows on NeoForge; the visual smoke test (compiles, no run config); pitest (the main build's covers `sim/`).
 
