@@ -25,8 +25,9 @@ import net.minecraft.network.chat.Component;
  * <p>Two differences from the main build, both from Create 6.0.8 on Forge 1.20.1:
  * <ul>
  * <li>Its {@code renderOverlay(ForgeGui, GuiGraphics, float, int width, int height)} is handed the screen size instead of
- * asking {@code GuiGraphics.guiWidth()} and {@code guiHeight()}, so the two size arguments are scaled where they are read.
- * Every read of them comes after the {@code pushPose} that sets the scale, as the main build's two calls do.</li>
+ * asking {@code GuiGraphics.guiWidth()} and {@code guiHeight()}, so the two size arguments are divided in place, once each,
+ * at Create's {@code AllConfigs.client()} call: after the {@code pushPose} that sets the scale and before the first read of
+ * either. A {@code LOAD} injector will not do: it stores what it returns, so every read would divide again.</li>
  * <li>Create's jar is in SRG names outside the dev world, so the {@code pushPose} target is remapped ({@code remap = true}
  * on its {@code @At}) while Create's own method and Java's {@code Math.min} are not.</li>
  * </ul>
@@ -60,12 +61,16 @@ public abstract class GoggleOverlayMixin {
 			pose.scale(GoggleOverlayLayout.scale, GoggleOverlayLayout.scale, 1f);
 	}
 
-	@ModifyVariable(method = "renderOverlay", at = @At("LOAD"), argsOnly = true, ordinal = 0, require = 0, remap = false)
+	@ModifyVariable(method = "renderOverlay", at = @At(value = "INVOKE",
+		target = "Lcom/simibubi/create/infrastructure/config/AllConfigs;client()Lcom/simibubi/create/infrastructure/config/CClient;",
+		ordinal = 0), argsOnly = true, ordinal = 0, require = 0, remap = false)
 	private static int createEngines$widthInScale(int width) {
 		return Math.round(width / GoggleOverlayLayout.scale);
 	}
 
-	@ModifyVariable(method = "renderOverlay", at = @At("LOAD"), argsOnly = true, ordinal = 1, require = 0, remap = false)
+	@ModifyVariable(method = "renderOverlay", at = @At(value = "INVOKE",
+		target = "Lcom/simibubi/create/infrastructure/config/AllConfigs;client()Lcom/simibubi/create/infrastructure/config/CClient;",
+		ordinal = 0), argsOnly = true, ordinal = 1, require = 0, remap = false)
 	private static int createEngines$heightInScale(int height) {
 		return Math.round(height / GoggleOverlayLayout.scale);
 	}

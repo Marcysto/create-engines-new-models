@@ -172,6 +172,8 @@ client audit is the guard.
 * **Readouts are read.** A goggle readout runs only when somebody looks, and one that claims lines it did not write
   crashes the client (the Cast Flywheel, 2.1.0). `ReadoutAudit` reads every one the client holds, and every item tooltip,
   including wear values no one meant to put on a part.
+* **The goggle readout is measured where it is drawn.** `GoggleFitAudit` looks at a running engine through goggles at the
+  largest GUI scale and checks the box on screen, on both loaders: a mixin that misses, or shrinks twice, shows only there.
 * **Both ends of every setting.** Players edit the config file; the value nobody tried is the one somebody types. The
   sweeps check their own coverage against `Tuning`'s fields and `CEConfig.values()`, because by 2.3 the tuning sweep had
   quietly fallen nine settings behind, the wear mode among them.
