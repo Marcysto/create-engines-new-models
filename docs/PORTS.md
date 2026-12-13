@@ -1,7 +1,8 @@
 # Ports and backports
 
 What to expect if you play Create: Engine Engineer on anything other than **Minecraft 1.21.1, NeoForge, Create 6.0.10**.
-That build is the main one. It is the only one that is released today, and every promise in the rest of the docs is about it.
+That build is the main one, and every promise in the rest of the docs is about it. From 2.9.0 a 1.20.1 build is published
+beside it as an experimental beta.
 
 Each claim below says whether it is **true now**, **the plan**, or **not known yet**. A port page on Modrinth or CurseForge
 links here and says which row of the status table it is. The plan itself (waves, open questions) is in
@@ -12,14 +13,14 @@ links here and says which row of the status table it is. The plan itself (waves,
 | Build | State |
 |---|---|
 | 1.21.1, NeoForge, Create 6.0.10 | **Released.** The main build |
-| 1.20.1, Forge, Create 6.0.8 (the same jar on NeoForge 47) | **Test build, to release with 2.9.0.** Not released yet. The mod's GameTests, the simulation's own tests, the client audit (models, every Ponder page, a running fleet, sounds and leaks) and the built jar in a real server and client pass. It has not been played by hand. The current figures are in `forge1201/PORT-STATUS.md` |
+| 1.20.1, Forge, Create 6.0.8 (the same jar on NeoForge 47) | **Experimental beta, from 2.9.0.** The mod's GameTests, the simulation's own tests, the client audit (models, every Ponder page, a running fleet, sounds and leaks) and the built jar in a real server and client pass. It has had only a short hands-on check. The current figures are in `forge1201/PORT-STATUS.md` |
 | 1.20.1, Fabric, Create Fabric 6.0.8.1 | **Dropped.** Not planned |
 | 1.21.1, Fabric | **Not planned.** No official Create 6 for it |
 | Newer Minecraft versions | **Not planned yet** |
 
 A release tag publishes the port beside the main build, on the channel the release record names
 ([STABILITY.md](STABILITY.md)). A row moves to "Released" only when a signed record in `docs/releases/` has its port boxes
-complete and names the `release` channel. A port that is not on that list is a test build and says so on its page.
+complete and names the `release` channel. Until then the port is experimental: its channel is `beta`, and its upload says so.
 
 ## What is the same on every build (true now)
 

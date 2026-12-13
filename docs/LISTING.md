@@ -439,7 +439,7 @@ that changes how an existing engine behaves says so in its changelog. More on
 - **Changed, hot exhaust glow (looks only):** the glow on an exhaust run hotter than its pipes take now fades in over 3
   seconds instead of appearing at once. A pipe already hot when you come across it shows its full glow, and it still goes
   out at once. The glow is no longer drawn more than 192 blocks away.
-- New, in progress, **the Torque-Sensing Differential**: the Differential with a bias that follows the loads instead of a
+- New, **the Torque-Sensing Differential**: the Differential with a bias that follows the loads instead of a
   dial, as a Torsen gear set does. It has a dark casing and its own train of two long side gears with a pair of long element gears above and
   below them. While the heavier side's load is within the bias ratio of the lighter side's, the sides
   turn together, locked; past it the bias falls as the ratio over the load ratio, so a side that loses its grip is let go
@@ -448,7 +448,7 @@ that changes how an existing engine behaves says so in its changelog. More on
   wheel that loses some grip, not one lifted off the ground: that is the redstone lock's job, which works as on the
   Differential, as do the comparator, the faces and the Offroad brake. Goggles show the ratio and the sensed bias. Crafted
   from a Differential, a precision mechanism, two large cogwheels and a shaft.
-- New, in progress, **the Center Differential**, the transfer case of an all-wheel drive: drive goes in **on top** and
+- New, **the Center Differential**, the transfer case of an all-wheel drive: drive goes in **on top** and
   leaves to the **front and rear**, on opposite faces (a wrench on either swaps which is the front). Inside is a planetary
   set you can see, driving a bevel pair to each end. Its dial is the **torque split**, 30 to 70% to the front (default 50);
   the output given more turns faster on equal loads. A **viscous coupling** locks it, harder the faster front and rear
@@ -473,8 +473,8 @@ that changes how an existing engine behaves says so in its changelog. More on
   the casing and visibly plugs into it (the outline is unchanged).
 - Changed (sound only), **the supercharger whine** has a wider pitch range that climbs with its shaft and surges with boost.
 - Fixed, **writing a blueprint as a schematic never overwrites one:** with all 999 copy names taken it now refuses.
-- New, **a Forge 1.20.1 build** (Create 6.0.8 or newer; the same jar runs on NeoForge 1.20.1) is made from the same source. It
-  passes the GameTests and client checks and has not been played by hand. It has no integration with Create Aeronautics
+- New, experimental, **a Forge 1.20.1 build**, released as a beta (Create 6.0.8 or newer; the same jar runs on NeoForge 1.20.1) is made from the same source. It
+  passes the GameTests and client checks and has had only a short hands-on check. It has no integration with Create Aeronautics
   and Sable, Create: Pocket Sized, Deep Seas, Atmospherics, Electro Energetics, Petrochem or Power Grid, none of which
   has a 1.20.1 Forge build we found. ([PORTS.md](PORTS.md) lists what differs).
 - Tested, **Create: Cold Sweat 1.1.2** with Cold Sweat 2.4.5: an engine runs beside it and neither mod loses or gains
@@ -2109,7 +2109,8 @@ Modrinth and CurseForge. The changelog is the `## Changelog for X.Y.Z` section o
 otherwise the commit subjects since the last tag.
 
 The same run then builds the Forge 1.20.1 jar ([PORTS.md](PORTS.md)) and uploads it as `X.Y.Z-1.20.1` (loaders Forge and
-NeoForge), with a link to PORTS.md above the same changelog. On a release tag its channel is the `Forge 1.20.1 channel:`
+NeoForge), with a link to PORTS.md above the same changelog. The port is experimental, and its upload is named and
+described as such. On a release tag its channel is the `Forge 1.20.1 channel:`
 line of the release record (`skip` uploads none); beta, alpha and prototype builds use their own channel.
 
 | Do this | You get |

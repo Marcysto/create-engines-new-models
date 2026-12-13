@@ -344,7 +344,7 @@ How the contract is kept to:
   listed under Exceptions with a reason. Prototype and pre-release builds are not gated.
 - **The record covers the Forge 1.20.1 build too**, with its own boxes, and names its channel (`release`, `beta`, `alpha`
   or `skip`); the workflow refuses a release tag whose record names none. A port with a red "Must pass" row
-  ([PORTS.md](PORTS.md)) is never `release`.
+  ([PORTS.md](PORTS.md)) is never `release`. While the port is experimental its channel is `beta`.
 - **Claude starts every release by copying the template**, works down Part 2, writes the Part 3 list for the author from
   the changelog, and does not tag, or ask the author to merge for a tag, with boxes open. The project's `CLAUDE.md`
   tells every session this.

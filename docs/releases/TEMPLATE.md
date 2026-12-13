@@ -12,7 +12,7 @@ Built from private copy at:
 
 The tag also publishes the Forge 1.20.1 build ([PORTS.md](../PORTS.md)). Name its channel on the next line: `release`,
 `beta`, `alpha`, or `skip` to publish none (then mark the port boxes `n/a` with the reason). A port with a red "Must pass"
-row is never `release`.
+row is never `release`. While the port is experimental (the author, 2026-12-13), name `beta`.
 
 Forge 1.20.1 channel:
 
