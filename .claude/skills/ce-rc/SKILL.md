@@ -8,7 +8,7 @@ description: Build both jars (NeoForge 1.21.1 and Forge 1.20.1) as the next rele
 `tools/rc_post.py` does the numbering, the build and the post (`--help` for the words). Tests do not have to pass and are
 not run; this is a test build, not a release, so no tag and no release record.
 
-1. Commit what belongs in the build (the script refuses uncommitted mod sources).
+1. Commit what belongs in the build: the jars are built from a fresh export of `HEAD`.
 2. `python tools/rc_post.py changes` shows the next number, the last posted rc's message and what changed since it.
 3. Write the notes file in `$TEMP`: one `- ` bullet per **new feature since the last rc**, for testers. Match the author's
    voice in the earlier posts: short, lowercase, casual, no internal names. New features first; group small fixes into one or

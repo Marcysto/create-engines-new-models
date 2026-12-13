@@ -18,6 +18,8 @@ import re
 import shutil
 import subprocess
 import sys
+import tarfile
+import tempfile
 import urllib.error
 import urllib.request
 import uuid
@@ -30,6 +32,7 @@ ROLE = '1576039899562512564'      # QA Team
 INFO = '1579022089707327658'      # qa-info
 REPO = ce_run.REPO
 OUT = os.path.join(os.path.dirname(REPO), 'create-engines-rc-out')
+SOURCE = os.path.join(os.path.dirname(REPO), 'create-engines-rc')
 JAR_NAME = re.compile(r'create_engines-(\d+\.\d+\.\d+)-rc\.(\d+)')
 FOOTER = re.compile(r'^-# build ([0-9a-f]{7,40})\b', re.M)
 MAX_MESSAGE, MAX_FILE = 2000, 10 * 1024 * 1024   # an unboosted server
@@ -127,17 +130,27 @@ def changes(version, posts):
     print('\n'.join(l[1:] for l in diff.splitlines() if l.startswith('+') and not l.startswith('+++')))
 
 
-def dirty():
-    return git('status', '--porcelain', '--', 'src', 'sim', 'forge1201', 'build.gradle', 'gradle.properties',
-               'settings.gradle')
+def export_head():
+    """A fresh copy of HEAD beside the checkout, so no one's uncommitted work goes into the jars."""
+    if os.path.exists(SOURCE) and not os.path.exists(os.path.join(SOURCE, ce_run.MARKER)):
+        sys.exit(f'{SOURCE} was not made by this script (no {ce_run.MARKER}): move it away first')
+    shutil.rmtree(SOURCE, ignore_errors=True)
+    os.makedirs(SOURCE, exist_ok=True)
+    open(os.path.join(SOURCE, ce_run.MARKER), 'w').close()
+    with tempfile.TemporaryFile() as archive:
+        subprocess.run(['git', 'archive', '--format=tar', 'HEAD'], cwd=REPO, stdout=archive, check=True)
+        archive.seek(0)
+        with tarfile.open(fileobj=archive) as tar:
+            tar.extractall(SOURCE, filter='data')
+    return SOURCE
 
 
 def build(version, rc):
-    if dirty():
-        sys.exit('uncommitted changes would go into the jars; commit them first (or wait for the other session):\n'
-                 + dirty())
+    left_out = git('status', '--porcelain', '--', 'src', 'sim', 'forge1201')
+    if left_out:
+        print('not in the jars, because it is not committed:\n' + left_out)
     commit = git('rev-parse', '--short=8', 'HEAD')
-    root = ce_run.sync_copy('rc')
+    root = export_head()
     os.makedirs(OUT, exist_ok=True)
     built = {}
     for loader, folder, minecraft in BUILDS:
