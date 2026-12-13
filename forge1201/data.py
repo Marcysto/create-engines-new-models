@@ -16,10 +16,7 @@ What differs on 1.20.1, and so what this does:
     ingredient is {"fluid", "amount"} or {"fluidTag", "amount"}, a fluid result {"fluid", "amount"}; NeoForge's load
     conditions are Forge's ("conditions", forge:mod_loaded);
   - advancements: an icon names its item with "item", and an item predicate's "items" is a list;
-  - loot tables: loot.py;
-  - the engine flywheel parts are left out of the port (port.py), so a recipe or loot table that names one is left out too,
-    a tag loses its entries for them, and the advancement for a smooth flywheel goes, with its criterion in the two that
-    wait on it (Full Driveline, Chief Engineer), which can then still be earned on the port.
+  - loot tables: loot.py.
 Anything not checked against 1.20.1 fails the build rather than load as something else or not at all: 1.20.1 skips a file it
 cannot read with only a log line, and a recipe or advancement that quietly is not there is the failure this exists to prevent.
 """
@@ -43,15 +40,6 @@ PROCESSING = {'create:mixing', 'create:compacting', 'create:deploying', 'create:
               'create:pressing', 'create:filling', 'create:emptying', 'create:milling', 'create:crushing'}
 # The mod's own ingredient, which the port registers with the same JSON (overlay NewPartIngredient)
 OWN_INGREDIENTS = {'create_engines:new_part'}
-# The engine flywheel parts, left out of the port (port.py EXCLUDE_DIRS), and the milestone only they report
-LEFT_OUT_ITEMS = {'create_engines:cast_flywheel', 'create_engines:dual_mass_flywheel'}
-LEFT_OUT_EVENTS = {'flywheel_smooth'}
-
-
-class LeftOut(Exception):
-    """A file that belongs to a part the port leaves out."""
-
-
 class Unported(Exception):
     pass
 
@@ -215,22 +203,8 @@ def criterion(value, where):
     return out
 
 
-def without_left_out(advancement, where):
-    criteria = advancement['criteria']
-    gone = {name for name, value in criteria.items() if value.get('conditions', {}).get('event') in LEFT_OUT_EVENTS}
-    if not gone:
-        return advancement
-    if gone == set(criteria):
-        raise LeftOut(where)
-    out = dict(advancement)
-    out['criteria'] = {k: v for k, v in criteria.items() if k not in gone}
-    out['requirements'] = [kept for kept in ([n for n in group if n not in gone] for group in advancement['requirements'])
-                           if kept]
-    return out
-
-
 def advancement_file(advancement, where):
-    out = dict(without_left_out(advancement, where))
+    out = dict(advancement)
     unknown = set(out) - {'parent', 'criteria', 'display', 'requirements', 'rewards', 'sends_telemetry_event'}
     if unknown:
         raise Unported(f'{where}: keys {sorted(unknown)}')
@@ -251,8 +225,6 @@ def tag_file(tag, where):
     out = dict(tag)
     values = []
     for value in tag.get('values', []):
-        if (value if isinstance(value, str) else value.get('id')) in LEFT_OUT_ITEMS:
-            continue
         if isinstance(value, str):
             values.append(common(value))
         elif isinstance(value, dict) and set(value) <= {'id', 'required'}:
@@ -287,14 +259,6 @@ def write(out, rel, value):
     os.makedirs(os.path.dirname(target), exist_ok=True)
     with open(target, 'w', encoding='utf-8', newline='\n') as f:
         json.dump(value, f, indent=2)
-
-
-def names_left_out(value):
-    if isinstance(value, dict):
-        return any(names_left_out(v) for v in value.values())
-    if isinstance(value, list):
-        return any(names_left_out(v) for v in value)
-    return value in LEFT_OUT_ITEMS
 
 
 def as_it_is(value, where):
@@ -352,7 +316,6 @@ def main(out):
         shutil.rmtree(data)
     counts = {}
     problems = []
-    left_out = []
     for root in (MAIN, GENERATED):
         structure_count = structures(root, out)
         if structure_count:
@@ -366,17 +329,10 @@ def main(out):
             if target is None:
                 continue
             value = read(path)
-            kind = target.split('/')[1]
-            if kind in ('recipes', 'loot_tables') and names_left_out(value):
-                left_out.append(rel)
-                continue
             try:
                 write(out, target, convert(value, rel))
             except Unported as e:
                 problems.append(str(e))
-                continue
-            except LeftOut:
-                left_out.append(rel)
                 continue
             kind = target.split('/')[1]
             counts[kind] = counts.get(kind, 0) + 1
@@ -386,8 +342,7 @@ def main(out):
                  'data_maps'):
         if not counts.get(kind):
             sys.exit(f'data.py: no {kind} ported')
-    print('data.py: ' + ', '.join(f'{n} {k}' for k, n in sorted(counts.items())) + f'; {len(left_out)} left out with the '
-          'flywheel parts: ' + ', '.join(left_out))
+    print('data.py: ' + ', '.join(f'{n} {k}' for k, n in sorted(counts.items())))
 
 
 if __name__ == '__main__':

@@ -22,7 +22,7 @@ Read this first when asked to "continue the forge port". The plan, the waves and
 - `OPTIONAL_UNTIL` in `rules.py` marks a carried test `required = false` until the wave that ports what it needs, with
   the wave named. Only for a cause that is understood; an unexplained failure stays required and red.
 - `data.py OUT` ports the data files: recipes, advancements, tags and loot tables (through `loot.py`) to 1.20.1's folders
-  and JSON, `c:` tags to `forge:`, and leaves out what names the flywheel parts. Anything it has not checked against
+  and JSON, `c:` tags to `forge:`. Anything it has not checked against
   1.20.1 fails the build. `errors.py LOG [PATH...]` summarises a javac log.
 - `port.py` also fails when a mixin of the main build's config is missing from `resources/create_engines.mixins.json`.
 - `data.py` also ships the structures, `cam_profiles`, `part_effects` and NeoForge's furnace fuel map (read by
@@ -63,14 +63,17 @@ Read this first when asked to "continue the forge port". The plan, the waves and
 
 - **Waves 0 to 7 done. The author decided on 2026-12-10: the port releases with 2.9.0, with Create 6.0.8 as the minimum**
   (the only version tested; `mods.toml` says `[6.0.8,6.1)`).
-- 123 of the main build's 151 GameTest classes are carried. Left out: the optional mods' compat classes (with
+- The engine flywheel parts are carried since 2026-12-12 (asked by the author).
+- 138 of the main build's 166 GameTest classes are carried. Left out: the optional mods' compat classes (with
   `PollutionGameTests`, `PocketPlaceGameTests`), the Sable ones (`Sable*`, `EngineHealthGameTests`, `LoadedEdgeGameTests`,
-  `MovedBlockDropGameTests`; no 1.20.1 Sable), the flywheel parts' (`FlywheelBankGameTests`, `OwnPartGameTests`),
-  `TutorialGameTests` (the video) and `CodecFuzzGameTests` (1.21 codecs the port does not have). `LegacyWorldGameTests` keeps
+  `MovedBlockDropGameTests`; no 1.20.1 Sable), `TutorialGameTests` (the video) and `CodecFuzzGameTests` (1.21 codecs the port does not have). `LegacyWorldGameTests` keeps
   only its empty-save test: 1.21 saves do not load on 1.20.1.
 - The port has no world fixtures of its own. Record them at the 2.9.0 release so later port updates are checked against it.
 
 ## Last run (2026-12-10)
+
+2026-12-12, with the flywheel parts carried: `port` passes on Forge (all 950 required GameTests, the client audit). The
+compat rows, the built jar and NeoForge were not rerun; the figures below are from before.
 
 - Forge: `port-build` (1,545 simulation tests, none failed), all 880 GameTests, the client audit and the six compat rows
   (JEI, EMI, Jade, Curios, CC: Tweaked, KubeJS; 2,308 to 2,317 checks each, none failed) pass.

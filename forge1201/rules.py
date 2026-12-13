@@ -272,7 +272,6 @@ FILE_RULES = [
      r'ResourceKey<LootTable> CHIEF_ENGINEER_REWARD =\s*ResourceKey\.create\(Registries\.LOOT_TABLE, (?=CreateEngines)',
      'ResourceLocation CHIEF_ENGINEER_REWARD = java.util.Objects.requireNonNull('),
     ('com/createengines/advancement/CEAdvancements.java', r', SetNameFunction\.Target\.CUSTOM_NAME', ''),
-    ('com/createengines/advancement/CEAdvancements.java', r'CEBlocks\.CAST_FLYWHEEL\.get\(\)', 'AllBlocks.FLYWHEEL.get()'),
 
     ('com/createengines/advancement/LegacyProgress.java', r'\bAdvancementHolder\b', 'Advancement'),
     ('com/createengines/advancement/LegacyProgress.java', r'import net\.minecraft\.advancements\.Advancement;',
@@ -369,21 +368,6 @@ FILE_RULES = [
 
     # Java 17 will not pattern match a value to the type it already has
     ('com/createengines/engine/WearKeeper.java', r'\b(?=(?:rotor|turbo)\(level, [\w.()]+\) instanceof)', '(Object) '),
-
-    # the engine flywheel parts are left out
-    ('com/createengines/engine/topology/EngineDriveline.java', r' \|\| state\.getBlock\(\) instanceof CastFlywheelBlock', ''),
-    ('com/createengines/engine/topology/EngineDriveline.java',
-     r'(?s)else if \(state\.getBlock\(\) instanceof DualMassFlywheelBlock\).*?CAST_FLYWHEEL_INERTIA\.get\(\);\n\t\t', ''),
-    ('com/createengines/engine/topology/EngineDriveline.java', r'import com\.createengines\.content\.flywheel\.\w+;\n', ''),
-    ('com/createengines/content/blueprint/EngineAttachments.java', r'\|\| state\.getBlock\(\) instanceof CastFlywheelBlock ', ''),
-    ('com/createengines/content/blueprint/EngineDials.java', r'(?s)[ \t]*add\(t, CEBlocks\.DUAL_MASS_FLYWHEEL.*?\.springPack\)\);\n', ''),
-    ('com/createengines/content/EnginePartRenderers.java',
-     r"(?s)/\*\* The cast flywheel's wheel and shaft.*?(?=/\*\* The blower's rotor)", ''),
-    ('com/createengines/ponder/CEPonderPlugin.java',
-     r'[ \t]*scenes\.forComponents\(CEBlocks\.CAST_FLYWHEEL, CEBlocks\.DUAL_MASS_FLYWHEEL\)\n[^\n]*\n', ''),
-    ('com/createengines/ponder/CEPonderPlugin.java', r'CEBlocks\.CAST_FLYWHEEL, CEBlocks\.DUAL_MASS_FLYWHEEL, ', ''),
-    ('com/createengines/ponder/DrivelineScenes.java', r'CEBlocks\.DUAL_MASS_FLYWHEEL\.getDefaultState\(\)',
-     'com.simibubi.create.AllBlocks.FLYWHEEL.getDefaultState()'),
 
     ('com/createengines/content/blueprint/BlueprintSchematic.java', r'directory\.resolve\(file\)\);', 'directory.resolve(file).toFile());'),
     ('com/createengines/content/headphones/HeadphonesItem.java', r'public Holder<SoundEvent> getEquipSound', 'public SoundEvent getEquipSound'),
@@ -483,7 +467,3 @@ FILE_RULES = [
      r'head\.getFluid\(\)\s*\.copyWithAmount\(now - last\)', 'new FluidStack(head.getFluid(), now - last)'),
 ] + audit_rules.FILE_RULES  # the client audit's and visual smoke test's own (wave 5), in a file of their own
 FILE_RULES += compat_rules.FILE_RULES  # the optional mods' compatibility (wave 6), likewise
-
-# Parts the port leaves out: a registration that names one of these is dropped, and so is its import
-LEFT_OUT_NAMES = ['CastFlywheelBlock', 'CastFlywheelBlockEntity', 'CastFlywheelVisual', 'DataFlywheelVisual',
-                  'DualMassFlywheelBlock', 'DualMassFlywheelVisual']

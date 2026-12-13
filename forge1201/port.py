@@ -27,10 +27,8 @@ OUT = os.path.join(HERE, 'build', 'ported', 'java')
 OVERLAY = os.path.join(HERE, 'overlay')
 BASE = 'com/createengines/'
 
-# Pure data and maths that live beside the flywheel blocks, which the rest of the mod reads
-KEEP = [BASE + 'content/flywheel/SpringPackLag.java']
 # The fuel and part pages the recipe viewers show, which the client audit checks with or without a viewer
-KEEP += [BASE + 'client/compat/ViewerEntries.java']
+KEEP = [BASE + 'client/compat/ViewerEntries.java']
 # The optional mods' compatibility carried so far, one row at a time (compat_rules.py)
 KEEP += compat_rules.KEEP
 # The mod's GameTests: every file in gametest/ but those gametest_skip.py names, so a new one is carried by itself.
@@ -51,9 +49,8 @@ def carried_tests():
 
 
 KEEP += carried_tests()
-# Left out of the port: the engine flywheel parts (asked), and what needs porting on its own
-EXCLUDE_DIRS = [BASE + 'content/flywheel/',
-                # Optional-mod compatibility (each needs its own 1.20.1 API) and the GameTests gametest_skip.py names
+# Left out of the port: what needs porting on its own
+EXCLUDE_DIRS = [# Optional-mod compatibility (each needs its own 1.20.1 API) and the GameTests gametest_skip.py names
                 BASE + 'compat/', BASE + 'client/compat/', BASE + 'gametest/']
 # The picture-taking runs, which the main build's jar also leaves out (VisualSmokeTest and the client audit, client/smoke/,
 # are carried from wave 5: the audit is that wave's check)
@@ -106,8 +103,7 @@ def rewrite(rel, text):
                                   lambda m: f'@GameTest({m.group(1)}, required = false) // port: optional until {why}', text)
             if count != 1:
                 sys.exit(f'port.py: optional test {name}.{method} not found once')
-    text = transforms.vertices(transforms.carried_data(transforms.hover_text(rel, text)))
-    return transforms.drop_left_out(text, rules.LEFT_OUT_NAMES)
+    return transforms.vertices(transforms.carried_data(transforms.hover_text(rel, text)))
 
 
 def check_mixins():

@@ -471,7 +471,7 @@ that changes how an existing engine behaves says so in its changelog. More on
 - Changed (sound only), **the supercharger whine** has a wider pitch range that climbs with its shaft and surges with boost.
 - Fixed, **writing a blueprint as a schematic never overwrites one:** with all 999 copy names taken it now refuses.
 - New, **a Forge 1.20.1 build** (Create 6.0.8 or newer; the same jar runs on NeoForge 1.20.1) is made from the same source. It
-  passes the GameTests and client checks and has not been played by hand. The engine flywheel parts are not in it
+  passes the GameTests and client checks and has not been played by hand.
   ([PORTS.md](PORTS.md) lists what differs).
 - Tested, **Create: Cold Sweat 1.1.2** with Cold Sweat 2.4.5: an engine runs beside it and neither mod loses or gains
   recipes. Engines do not warm players.

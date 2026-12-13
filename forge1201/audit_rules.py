@@ -27,18 +27,6 @@ FILE_RULES = [
     # 1.20.1's sound listeners are not told the sound's range
     (BASE + 'client/VisualSmokeTestEffects.java', r'WeighedSoundEvents events, float range\)', 'WeighedSoundEvents events)'),
     (BASE + 'client/VisualSmokeTestEffects.java', r'addListener\(\(s, e, r\) ->', 'addListener((s, e) ->'),
-    # the engine flywheel parts are left out: the new-parts scene goes on without the Cast Flywheel
-    (BASE + 'client/VisualSmokeTestScenes.java',
-     r'(?s)[ \t]*level\.setBlock\(origin\.offset\(0, 2, 2\), CEBlocks\.CAST_FLYWHEEL\.getDefaultState\(\)(?:(?!;).)*;\n', ''),
-    (BASE + 'client/VisualSmokeTestScenes.java', r'[ \t]*frames\("newparts_flywheel"[^\n]*\n', ''),
-    (BASE + 'client/VisualSmokeTestScenes.java',
-     r'[ \t]*command\(server, "item replace entity @a hotbar\.0 with create_engines:cast_flywheel"\);\n', ''),
-    (BASE + 'client/VisualSmokeTestScenes.java', r'[ \t]*ponder\("flywheel"[^\n]*\n', ''),
-    (BASE + 'client/smoke/ClientAudit.java',
-     r'ServerAudit\.guard\(report, "gui", "flywheel goggles", \(\) -> flywheelGoggles\(report\)\);',
-     'report.skip("gui", "flywheel goggles", "the port leaves out the engine flywheel parts");'),
-    (BASE + 'client/smoke/ClientAudit.java',
-     r'(?s)\t/\*\*(?:(?!\*/).)*\*/\n\tprivate static void flywheelGoggles\(.*?\n\t\}\n\n', ''),
     # EngineGameTests.creativeTabListsEachItemOnce needs a client on 1.20.1 (rules.py), so the audit runs it, after its own
     # creative tab check
     (BASE + 'client/smoke/ClientAudit.java',

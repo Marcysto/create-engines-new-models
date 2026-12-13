@@ -20,7 +20,6 @@ _skip('an optional mod\'s test, not wired up for 1.20.1',
 _skip('needs Sable, which has no 1.20.1 build',
       'EngineHealthGameTests', 'LoadedEdgeGameTests', 'MovedBlockDropGameTests', 'SableDryHullGameTests',
       'SableGameTests', 'SableIntakeGameTests', 'SableTestSupport', 'SubmergedHull')
-_skip('the engine flywheel parts are not in the port', 'FlywheelBankGameTests', 'OwnPartGameTests')
 _skip('drives the tutorial video, recorded on the main build only',
       'TutorialGameTests', 'TutorialHotbar', 'TutorialParts', 'TutorialScript', 'TutorialSteps')
 _skip('fuzzes 1.21 codecs the port does not have', 'CodecFuzzGameTests')

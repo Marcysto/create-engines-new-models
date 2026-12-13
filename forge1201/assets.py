@@ -8,9 +8,7 @@ Lang, textures, sounds, particles, blockstates and models are the same files on 
 under Forge's names: a model loader neoforge:X is forge:X (the bucket's fluid_container, composite), the bucket parent
 neoforge:item/bucket is forge:item/bucket, and an element's neoforge_data (its own light level) is forge_data. Any other
 NeoForge name in a JSON asset fails the build rather than leave a model that renders as the missing texture.
-The Ponder scenes (.nbt) go as they are; StructureFilesGameTests checks that each one reads on 1.20.1. The flywheel
-scene is left out (LEFT_OUT): it shows the Cast Flywheel, an engine flywheel part the port does not have, and its page is
-not registered (rules.py). So are the flywheel parts' blockstates and item models.
+The Ponder scenes (.nbt) go as they are; StructureFilesGameTests checks that each one reads on 1.20.1.
 No client runs on the test server, so the build also checks what it can without one: every create_engines model a
 blockstate or model names, and every create_engines texture a model names, is a file it ships.
 """
@@ -26,15 +24,6 @@ SOURCES = [os.path.join(HERE, '..', 'src', 'main', 'resources', 'assets'),
 LOADERS = {'neoforge:fluid_container': 'forge:fluid_container', 'neoforge:composite': 'forge:composite'}
 PARENTS = {'neoforge:item/bucket': 'forge:item/bucket', 'neoforge:item/bucket_drip': 'forge:item/bucket_drip'}
 KEYS = {'neoforge_data': 'forge_data'}
-
-# Assets of the left-out engine flywheel parts; each must still exist in the main build, so a rename fails here. The blocks'
-# blockstates and item models go too, so the jar names no block or item it does not register (the jar server places a block
-# for every blockstate). Their block models stay: CEPartialModels still declares the flywheel partials, and a partial with
-# no model is an error on the client.
-LEFT_OUT = {'create_engines/ponder/flywheel.nbt',
-            'create_engines/blockstates/cast_flywheel.json', 'create_engines/blockstates/dual_mass_flywheel.json',
-            'create_engines/models/item/cast_flywheel.json', 'create_engines/models/item/dual_mass_flywheel.json'}
-
 
 class Unported(Exception):
     pass
@@ -109,15 +98,11 @@ def main(out):
         shutil.rmtree(target_root)
     problems = []
     copied = converted = 0
-    left_out = set()
     for source in SOURCES:
         for folder, _, files in os.walk(source):
             for name in sorted(files):
                 path = os.path.join(folder, name)
                 rel = os.path.relpath(path, source)
-                if rel.replace(os.sep, '/') in LEFT_OUT:
-                    left_out.add(rel.replace(os.sep, '/'))
-                    continue
                 target = os.path.join(target_root, rel)
                 if os.path.exists(target):
                     problems.append(f'{rel}: in both the main and the generated assets')
@@ -139,8 +124,6 @@ def main(out):
                         continue
                 shutil.copyfile(path, target)
                 copied += 1
-    if left_out != LEFT_OUT:
-        problems.append(f'LEFT_OUT names files the main build no longer has: {sorted(LEFT_OUT - left_out)}')
     if problems:
         sys.exit('assets.py: not checked against 1.20.1:\n  ' + '\n  '.join(problems))
     if not copied:

@@ -6,6 +6,7 @@ import java.util.Set;
 import java.util.function.Supplier;
 
 import com.createengines.content.cylinder.CylinderBlock;
+import com.createengines.content.flywheel.DataFlywheelBlock;
 import com.createengines.content.head.CylinderHeadBlock;
 import com.createengines.registry.CEBlockEntities;
 import com.createengines.registry.CEDataMaps;
@@ -19,9 +20,8 @@ import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.minecraftforge.fml.util.ObfuscationReflectionHelper;
 
 /**
- * Hand-ported: how an addon adds a cylinder or a head of its own. The main build's {@code flywheel} is not here (the port
- * leaves the engine flywheel parts out), and Forge 47 has no event to add a block to a block entity type, so the type's set
- * is replaced at common setup. Keep the rest in step with the main build's file.
+ * Hand-ported: how an addon adds a cylinder, a head or a flywheel of its own. Forge 47 has no event to add a block to a block
+ * entity type, so the type's set is replaced at common setup. Keep the rest in step with the main build's file.
  */
 public final class PartBlocks {
 
@@ -41,8 +41,13 @@ public final class PartBlocks {
 		return new CylinderHeadBlock(properties);
 	}
 
+	/** A new flywheel block on the engine's crank line, its masses from the {@code flywheel} data map. */
+	public static Block flywheel(BlockBehaviour.Properties properties) {
+		return new DataFlywheelBlock(properties);
+	}
+
 	/**
-	 * Tells this mod that a block made by {@link #cylinder} or {@link #cylinderHead} exists, so its block entity works. Call
+	 * Tells this mod that a block made by {@link #cylinder}, {@link #cylinderHead} or {@link #flywheel} exists, so its block entity works. Call
 	 * it once per block while your mod is being constructed, with your mod's event bus.
 	 */
 	public static void register(IEventBus modBus, Supplier<? extends Block> block) {
@@ -52,8 +57,11 @@ public final class PartBlocks {
 				add(CEBlockEntities.CYLINDER.get(), part);
 			else if (part instanceof CylinderHeadBlock)
 				add(CEBlockEntities.CYLINDER_HEAD.get(), part);
+			else if (part instanceof DataFlywheelBlock)
+				add(CEBlockEntities.DATA_FLYWHEEL.get(), part);
 			else
-				throw new IllegalArgumentException(part + " was not made by PartBlocks.cylinder or PartBlocks.cylinderHead");
+				throw new IllegalArgumentException(part
+					+ " was not made by PartBlocks.cylinder, PartBlocks.cylinderHead or PartBlocks.flywheel");
 		}));
 	}
 

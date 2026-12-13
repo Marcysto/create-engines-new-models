@@ -8,28 +8,6 @@ USE_ITEM_ON = re.compile(r'(?:@Override\s+)?protected\s+(?:[\w.]*\.)?ItemInterac
 USE_WITHOUT_ITEM = re.compile(r'(?:@Override\s+)?protected\s+(?:[\w.]*\.)?InteractionResult\s+useWithoutItem\(')
 
 
-def drop_left_out(text, names):
-    """Removes each `public static final ...;` field that names a left-out class, and the imports of those classes."""
-    word = re.compile(r'\b(?:' + '|'.join(names) + r')\b')
-    if not word.search(text):
-        return text
-    out, lines, i = [], text.split('\n'), 0
-    while i < len(lines):
-        if lines[i].lstrip().startswith('public static final'):
-            end = i
-            while end < len(lines) - 1 and not lines[end].rstrip().endswith(';'):
-                end += 1
-            block = lines[i:end + 1]
-            if not word.search('\n'.join(block)):
-                out += block
-            i = end + 1
-            continue
-        if not (lines[i].startswith('import ') and word.search(lines[i])):
-            out.append(lines[i])
-        i += 1
-    return '\n'.join(out)
-
-
 def classes_with_use(sources):
     """
     {class name: (parent name, declares one of the two use methods)} for every file. Class names are unique in the mod.

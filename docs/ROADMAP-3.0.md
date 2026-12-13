@@ -3531,6 +3531,9 @@ branch as a record of what worked.
   optional mods not wired up, the tutorial video and 1.21's own codecs; the simulation's tests run on Java 17 (`simTest`).
   It found two port bugs, both fixed: pipes could not feed the Flare Stack, and a corrupted Flare Stack save threw. The
   figures of the last run are in `forge1201/PORT-STATUS.md`.
+- **2026-12-12, asked by the author:** the engine flywheel parts are in the port (Cast and Dual-Mass Flywheel, the addon
+  flywheel and its data map, their recipes, Ponder page, advancement and tests), which ends the exclusion above.
+  `FlywheelSpec` did not have to move into `sim/`.
 
 ### Tier 2: a design written, waiting for the author
 

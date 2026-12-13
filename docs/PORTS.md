@@ -48,9 +48,6 @@ These follow from the Minecraft and loader version, not from the engines:
   build, but anything that cannot be done on the older version is dropped, and the port's changelog lists each one.
 - **Common tags.** 1.21's common tags are `c:` (`c:diesel`, `c:seeds`), 1.20.1's are `forge:`. The port reads and ships
   the `forge:` ones, so another 1.20.1 mod's fuel in `forge:diesel` runs as diesel. True on the port's build now.
-- **The engine flywheel parts** (Cast and Dual-Mass Flywheel) are not in the port. Their recipes, loot tables, Ponder page and the
-  advancement for a smooth flywheel go with them; Full Driveline and Chief Engineer no longer wait on that advancement
-  there, so they can still be earned. True on the port's build now.
 - **Models.** The same files, with NeoForge's model extensions under Forge's names (the buckets' fluid model, composite
   models, an element's own light level). True on the port's build now, and checked in a client by the client audit.
 - **Mod IDs and config files** stay the same, so a pack can use the same config files.

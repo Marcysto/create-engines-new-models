@@ -25,7 +25,7 @@ import net.minecraftforge.registries.ForgeRegistries;
 /**
  * Wave 4's check for the structure files, which are saved by 1.21 (data version 3955) and read by 1.20.1 as they are:
  * every Ponder scene and GameTest template the port ships reads, and every block it names is a block on the port, so
- * none comes back as air. The flywheel scene, which shows the left-out Cast Flywheel, is not shipped (assets.py).
+ * none comes back as air.
  */
 @GameTestHolder("create_engines")
 @PrefixGameTestTemplate(false)
