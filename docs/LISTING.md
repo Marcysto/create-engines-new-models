@@ -474,10 +474,15 @@ that changes how an existing engine behaves says so in its changelog. More on
 - Changed (sound only), **the supercharger whine** has a wider pitch range that climbs with its shaft and surges with boost.
 - Fixed, **writing a blueprint as a schematic never overwrites one:** with all 999 copy names taken it now refuses.
 - New, **a Forge 1.20.1 build** (Create 6.0.8 or newer; the same jar runs on NeoForge 1.20.1) is made from the same source. It
-  passes the GameTests and client checks and has not been played by hand.
-  ([PORTS.md](PORTS.md) lists what differs).
+  passes the GameTests and client checks and has not been played by hand. It has no integration with Create Aeronautics
+  and Sable, Create: Pocket Sized, Deep Seas, Atmospherics, Electro Energetics, Petrochem or Power Grid, none of which
+  has a 1.20.1 Forge build we found. ([PORTS.md](PORTS.md) lists what differs).
 - Tested, **Create: Cold Sweat 1.1.2** with Cold Sweat 2.4.5: an engine runs beside it and neither mod loses or gains
   recipes. Engines do not warm players.
+- Changed (existing builds can differ very slightly, approved by the author), **the same numbers on every computer:** the
+  simulation's powers, logarithms and sines no longer differ in the last digit between CPUs. Some builds with three
+  turbochargers rate slightly differently from 96 RPM up, mostly by under 1%, and the high pressure plate class moved by
+  about 0.2%.
 - For pack makers and addons, **new names in 2.9** (nothing renamed or removed). Blocks and block entities
   `balanced_crank_throw` (block only), `torsen_differential`, `center_differential` and `flare_stack` (block entity only);
   item `split_pin`; item component `seal_leak`; block properties `split_pin` (Crank Throw) and `flipped` (Center

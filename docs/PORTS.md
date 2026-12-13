@@ -85,6 +85,9 @@ TFMG's case: only this mod's engines on TFMG's fluids). Pollution of the Realms 
 engines release more carbon than sulfur, but its gas moves on too fast for the test to see it in the air. Not run: every
 other optional mod, Create: Cold Sweat among them. None of these rows has been run on NeoForge 47.
 
+The port has no integration with Create Aeronautics and Sable, Create: Pocket Sized, Deep Seas, Atmospherics, Electro
+Energetics, Petrochem or Power Grid, none of which has a 1.20.1 Forge build we found (`forge1201/gametest_skip.py`).
+
 ## What a port does not promise
 
 - That its release dates follow the main build's. The main build comes first.
