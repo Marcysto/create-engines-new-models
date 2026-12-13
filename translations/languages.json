@@ -5,6 +5,6 @@
   "pt_br": {"name": "Brazilian Portuguese", "azure": "pt", "script": "latin", "machine": true},
   "es_es": {"name": "Spanish (Spain)", "azure": "es", "script": "latin", "copies": ["es_mx", "es_ar"], "machine": true},
   "fr_fr": {"name": "French", "azure": "fr", "script": "latin", "machine": true},
-  "ar_sa": {"name": "Arabic", "azure": "ar", "script": "arabic", "machine": false},
+  "ar_sa": {"name": "Arabic", "azure": "ar", "script": "arabic", "machine": true},
   "hi_in": {"name": "Hindi", "azure": "hi", "script": "devanagari", "machine": false}
 }
