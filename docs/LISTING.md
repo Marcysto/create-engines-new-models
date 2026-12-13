@@ -392,9 +392,6 @@ that changes how an existing engine behaves says so in its changelog. More on
   `PonderIndexTest`: every item opens a Ponder page.
 - Changed (Ponder scene only), **the Exhaust Heat Exchanger's page now shows pre-heating**: the engine stops and a lit Blaze
   Burner is set beside the exchanger while the page explains warming a cold engine.
-
-## Changelog for 2.8.2
-
 - **Added, diesel runaway (wear mode only; with it off nothing changes):** a turbocharger worn past half on a diesel, or any engine
   without a spark plug, can lose an oil seal instead of failing outright (half as likely as a failure, on the same wear and boost).
   The engine then burns its own oil, from the sump first, as fuel that no governor, redstone rack or sensor meters, and runs away

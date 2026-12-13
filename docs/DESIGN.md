@@ -1779,12 +1779,12 @@ of the time everything is as before: the steadier mean also smooths a governor's
 quicker one would send to the network. Measured on the one-cylinder test engine, ticks until the shaft was 5% faster:
 fuel rack at 84 RPM 49 before and 21 now, governor 56 and 21, throttle body (spark, 141 RPM) 67 and 41. What is left is the
 engine's own inertia (`crankshaft.revResponse`), up to half a cycle of lag in the mean, and the 10 ticks.
-Since 2.8.2, with the flicker of a running engine's speeds handed back (above), those 60 ticks also send a speed every 5
+Since 2.9.0, with the flicker of a running engine's speeds handed back (above), those 60 ticks also send a speed every 5
 ticks instead of 10, on a network of up to 100 blocks (each speed is a full propagation, so a bigger one keeps 10). Measured
 the same way: fuel rack 21 to 13, throttle body 41 to 13; the governor stays at 21, as its own smoothing of the measured
 speed, not the shaft, is what it waits on. A governed engine pumped between two speeds left no flicker on the shafts behind it
 (`FlickerBudgetGameTests.aRevvingEngineLeavesNoFlickerBehind`), and the quick climb that once broke a throw no longer does.
-Also since 2.8.2, the quicker mean is taken over the shortest stretch of the cycle that still cancels the crank's ripple,
+Also since 2.9.0, the quicker mean is taken over the shortest stretch of the cycle that still cancels the crank's ripple,
 not always the whole cycle. An evenly firing engine's crank surges once per firing, so half a cycle cancels a twin's ripple and
 a quarter a four's; that mean lags two and four times less. `SlidingSpeed` works this out from the crank itself: after each
 cycle that ran steady (within 1% of the one before, with a steady drift taken out), it tries windows of a twelfth, ninth,

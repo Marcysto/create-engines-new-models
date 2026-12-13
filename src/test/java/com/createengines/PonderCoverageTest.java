@@ -192,7 +192,7 @@ class PonderCoverageTest {
 		assertTrue(missing.isEmpty(), "Ponder pages that no longer say what 2.8 and 2.9 changed: " + missing);
 	}
 
-	/** A Flare Stack burns used oil since 2.8.2, so the refinery page must not call it only for looks. */
+	/** A Flare Stack burns used oil since 2.9.0, so the refinery page must not call it only for looks. */
 	@Test
 	void theRefineryPageDoesNotCallTheFlareStackOnlyForLooks() throws IOException {
 		assertFalse(page(lang(), "refinery").contains("burns while it runs, for looks"),
