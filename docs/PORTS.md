@@ -13,7 +13,7 @@ links here and says which row of the status table it is. The plan itself (waves,
 | Build | State |
 |---|---|
 | 1.21.1, NeoForge, Create 6.0.10 | **Released.** The main build |
-| 1.20.1, Forge, Create 6.0.8 (the same jar on NeoForge 47) | **Experimental beta, from 2.9.0.** The mod's GameTests, the simulation's own tests, the client audit (models, every Ponder page, a running fleet, sounds and leaks) and the built jar in a real server and client pass. It has had only a short hands-on check. The current figures are in `forge1201/PORT-STATUS.md` |
+| 1.20.1, Forge, Create 6.0.8 (the same jar on NeoForge 47) | **Experimental beta, from 2.9.0.** The mod's GameTests, the simulation's own tests, the client audit (models, every Ponder page, a running fleet, sounds and leaks) and the built jar in a real server and client pass. It has been played by hand by the author and QA testers. The current figures are in `forge1201/PORT-STATUS.md` |
 | 1.20.1, Fabric, Create Fabric 6.0.8.1 | **Dropped.** Not planned |
 | 1.21.1, Fabric | **Not planned.** No official Create 6 for it |
 | Newer Minecraft versions | **Not planned yet** |
