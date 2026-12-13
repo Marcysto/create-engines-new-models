@@ -231,4 +231,29 @@ class PackagedJarTest {
 			assertTrue(!cache, "datagen's .cache folder was packaged");
 		}
 	}
+
+	/** What keeps the jar small: JSON without indentation and classes without local-variable tables. */
+	@Test
+	void theJarCarriesNoIndentationOrDebuggerTables() throws IOException {
+		Set<String> padded = new TreeSet<>();
+		try (JarFile file = new JarFile(jar.toFile())) {
+			for (var entries = file.entries(); entries.hasMoreElements();) {
+				JarEntry entry = entries.nextElement();
+				String name = entry.getName();
+				boolean json = name.endsWith(".json");
+				if (!json && !(name.startsWith("com/createengines/") && name.endsWith(".class")))
+					continue;
+				try (InputStream in = file.getInputStream(entry)) {
+					String text = new String(in.readAllBytes(), StandardCharsets.UTF_8);
+					if (json) {
+						com.google.gson.JsonParser.parseString(text);
+						if (text.indexOf('\n') >= 0)
+							padded.add(name);
+					} else if (text.contains("LocalVariableTable"))
+						padded.add(name);
+				}
+			}
+		}
+		assertEquals(Set.of(), padded, "entries packaged with indentation or local-variable tables (build.gradle strips them)");
+	}
 }

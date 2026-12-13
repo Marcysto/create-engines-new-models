@@ -287,6 +287,9 @@ that changes how an existing engine behaves says so in its changelog. More on
 
 ## Changelog for 2.9.0
 
+- Changed (the file only), **a smaller download:** the NeoForge jar is about 0.4 MB smaller. Its JSON goes out without
+  indentation, the engine note's grains are stored so they pack better (the same samples), and the classes no longer carry
+  local-variable tables (crash reports still show line numbers).
 - New (wear mode only; sound only), **faults heard by ear:** the engine's note now sounds each fault at its own place in the
   engine's rhythm. A knocking cylinder pings on its own firing (the separate knock recording is now heard only from an engine
   without a note), a worn rod knocks twice every cycle from 30 percent wear, louder with wear and load and well before it can

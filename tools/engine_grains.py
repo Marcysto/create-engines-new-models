@@ -11,8 +11,10 @@ Three kinds, a set of eight takes each so no firing need repeat the one before:
 * crack: the flame front, a short bright snap. By cylinder size; the note fades it out as firings run together.
 * knock: compression ignition's double rap. One set.
 
-The file: b"CEG1", then little-endian int32 rate, sizes, loads, takes, then each grain as int32 length and that many int16
-samples, in the order body[ignition][size][load][take], crack[size][take], knock[take]. EngineGrains reads it.
+The file: b"CEG2", then little-endian int32 rate, sizes, loads, takes, then every grain's int32 length, then the samples of
+all of them as int16 differences from the sample before (from zero at each grain's start, wrapping), all their low bytes and
+then all their high bytes: the same samples, packing to two thirds of the size in the jar. Grains are in the order
+body[ignition][size][load][take], crack[size][take], knock[take]. EngineGrains reads it.
 """
 import argparse
 import struct
@@ -117,18 +119,27 @@ def every_grain():
         yield "knock", knock(np.random.default_rng([3, take]))
 
 
+def pack(grains):
+    """The file's bytes for int16 grains, in the file's order."""
+    deltas = np.concatenate([np.diff(g, prepend=np.int16(0)) for g in grains]).astype("<i2")
+    split = deltas.view(np.uint8)
+    lengths = np.array([len(g) for g in grains], "<i4")
+    return (b"CEG2" + struct.pack("<4i", SR, SIZES, LOADS, TAKES) + lengths.tobytes()
+            + split[0::2].tobytes() + split[1::2].tobytes())
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--wav", help="also write one WAV a set, its takes a quarter second apart, into this folder")
     args = parser.parse_args()
     sets = {}
-    data = bytearray(b"CEG1" + struct.pack("<4i", SR, SIZES, LOADS, TAKES))
+    pcm = []
     for name, grain in every_grain():
         # Each has unit energy (times its load), so its peak is well under full scale and nothing is clipped
         sets.setdefault(name, []).append(grain)
-        pcm = np.round(np.clip(grain, -1, 1) * 32767).astype("<i2")
-        data += struct.pack("<i", len(pcm)) + pcm.tobytes()
-    OUT.write_bytes(bytes(data))
+        pcm.append(np.round(np.clip(grain, -1, 1) * 32767).astype("<i2"))
+    data = pack(pcm)
+    OUT.write_bytes(data)
     print(f"{OUT.name}: {sum(len(g) for g in sets.values())} grains, {len(data) / 1024:.0f} kB, "
           f"peak {max(np.abs(g).max() for takes in sets.values() for g in takes):.3f}")
     if args.wav:

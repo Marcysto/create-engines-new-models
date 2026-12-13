@@ -40,6 +40,19 @@ sourceSets.main.resources {
     exclude('.cache/**')
 }
 
+// Jar size: the JSON goes out without its indentation (models, blockstates and languages are megabytes of it). Only the
+// whitespace between tokens is dropped; strings are kept as written (PackagedJarTest).
+tasks.named('processResources') {
+    def json = project.fileTree(destinationDir) { include '**/*.json' }
+    doLast {
+        json.each { file ->
+            def text = file.getText('UTF-8')
+            def compact = text.replaceAll(/("(?:[^"\\]++|\\.)*+")|\s++/, '$1')
+            if (compact != text) file.write(compact, 'UTF-8')
+        }
+    }
+}
+
 repositories {
     maven { url = 'https://maven.createmod.net' } // Create, Ponder, Flywheel
     maven { url = 'https://maven.ithundxr.dev/snapshots' } // Registrate
@@ -574,6 +587,8 @@ neoForge.ideSyncTask generateModMetadata
 
 tasks.withType(JavaCompile).configureEach {
     options.encoding = 'UTF-8'
+    // Line numbers for crash reports, but no local-variable tables, which only a debugger reads; -PfullDebug keeps them
+    if (!project.hasProperty('fullDebug')) options.debugOptions.debugLevel = 'source,lines'
 }
 
 // Smoke verification. The game cannot judge its own run: it does not see errors printed while it shuts down, a crash

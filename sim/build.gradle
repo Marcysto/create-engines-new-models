@@ -10,6 +10,8 @@ java.toolchain.languageVersion = JavaLanguageVersion.of(21)
 // Compile against the Java 17 API: Minecraft 1.20.1 runs on 17, and this module is shared with that build.
 tasks.withType(JavaCompile).configureEach {
     options.release = 17
+    // As the main build: the jar carries these classes, so no local-variable tables
+    if (!rootProject.hasProperty('fullDebug')) options.debugOptions.debugLevel = 'source,lines'
 }
 
 repositories {

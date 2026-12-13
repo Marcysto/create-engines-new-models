@@ -677,7 +677,8 @@ spec instead was rejected: config screens look for a `ModConfigSpec`. The table 
   knock, chuff and rumble, and the single pipe echo described elsewhere in this section. The note is made at 32 kHz.
   - *Grains.* `tools/engine_grains.py` synthesizes single firings into `assets/create_engines/engine_grains.bin` (176
     grains, 500 kB, nothing recorded): the blow-down's body by ignition, 3 cylinder sizes and 3 loads, the flame front's
-    crack by size, and a diesel's double knock, 8 takes of each. `EngineGrains` reads them once. A firing strikes the
+    crack by size, and a diesel's double knock, 8 takes of each. `EngineGrains` reads them once; they are stored as differences
+    between samples, low bytes first, which packs to about 200 kB in the jar. A firing strikes the
     same take of the two loads either side of its own, never the take its outlet struck last (`nextTake`). Strikes are
     overlapped into a ring (`GrainBus`), so a sample costs the same however many firings overlap.
   - *Pipes.* Each outlet is a waveguide (`ExhaustPipe`): a delay line with an inverting, low-passed return from the open
