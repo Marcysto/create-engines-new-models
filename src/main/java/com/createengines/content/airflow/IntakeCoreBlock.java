@@ -93,7 +93,7 @@ public abstract class IntakeCoreBlock extends Block implements InlineDuct, IWren
 	@Override
 	protected void onPlace(BlockState state, Level level, BlockPos pos, BlockState oldState, boolean movedByPiston) {
 		super.onPlace(state, level, pos, oldState, movedByPiston);
-		if (!oldState.is(this))
+		if (!oldState.is(this) || oldState.getValue(AXIS) != state.getValue(AXIS))
 			Pipes.attachNeighbours(level, pos, state);
 		EngineTopology.markDirty(level, pos);
 	}

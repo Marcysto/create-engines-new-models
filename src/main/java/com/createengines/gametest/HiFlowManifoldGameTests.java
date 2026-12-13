@@ -108,6 +108,29 @@ public class HiFlowManifoldGameTests {
 		helper.succeed();
 	}
 
+	/** A wrench turning a turbo so a face opens towards a pipe beside it joins that pipe, as placing it there would. */
+	@GameTest(template = "empty_large", timeoutTicks = 100)
+	public static void aTurboTurnedTowardsAPipeJoinsIt(GameTestHelper helper) {
+		BlockPos turbo = new BlockPos(10, 2, 10);
+		BlockPos pipe = turbo.east();
+		helper.setBlock(pipe, pipe(CEAirflowBlocks.HI_FLOW_INTAKE_MANIFOLD.get()));
+		// Facing east, the east face is the intake end of the compressor; facing up, it is a side port
+		helper.setBlock(turbo, CEBlocks.TURBOCHARGER.getDefaultState()
+			.setValue(com.createengines.content.turbo.TurbochargerBlock.FACING, Direction.UP));
+		helper.assertTrue(helper.getBlockState(pipe)
+			.getValue(ManifoldBlock.CONNECTIONS.get(Direction.WEST)), "a side port takes the pipe when placed");
+		helper.setBlock(pipe, pipe(CEAirflowBlocks.HI_FLOW_INTAKE_MANIFOLD.get()));
+		helper.setBlock(turbo, CEBlocks.TURBOCHARGER.getDefaultState()
+			.setValue(com.createengines.content.turbo.TurbochargerBlock.FACING, Direction.WEST));
+		helper.assertFalse(helper.getBlockState(pipe)
+			.getValue(ManifoldBlock.CONNECTIONS.get(Direction.WEST)), "on the turbine end an intake pipe stays shut");
+		helper.setBlock(turbo, CEBlocks.TURBOCHARGER.getDefaultState()
+			.setValue(com.createengines.content.turbo.TurbochargerBlock.FACING, Direction.UP));
+		helper.assertTrue(helper.getBlockState(pipe)
+			.getValue(ManifoldBlock.CONNECTIONS.get(Direction.WEST)), "turned so the side faces the pipe, it joins");
+		helper.succeed();
+	}
+
 	/**
 	 * A running engine on Hi-flow pipe both sides tells each pipe its run's gain and that the two sides are even, and a
 	 * glow lit on its exhaust is only a look: the engine runs on, and is not scanned again.
