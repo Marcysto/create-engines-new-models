@@ -52,7 +52,8 @@
     "coolant": "The cooling fluid for engines and radiators.",
     "nitre": "Saltpetre, the ingredient of nitre solution; not nitrous oxide.",
     "crank throw": "One crank arm of a crankshaft that cylinders mount on; not the whole crankshaft and not Create's Hand Crank.",
-    "throttle body": "The Throttle block; Butterfly Valve is a separate item."
+    "throttle body": "The Throttle block; Butterfly Valve is a separate item.",
+    "flare stack": "a flare stack burns off waste liquid on top of a column"
   },
   "terms": {
     "torque": {"ru_ru": "крутящий момент", "zh_cn": "扭矩"},
@@ -106,7 +107,7 @@
     "join": {"tr_tr": "bağlanır"},
     "Wood Liquor": {"ru_ru": "щелок"},
     "Catalyst Section": {"zh_cn": "催化剂段"},
-    "torque": {"pt_br": "torque"},
+    "torque": {"pt_br": "torque", "fr_fr": "couple"},
     "cylinder": {"pt_br": "cilindro"},
     "piston": {"pt_br": "pistão"},
     "crankshaft": {"pt_br": "virabrequim"},
@@ -130,9 +131,11 @@
     "engine oil": {"pt_br": "óleo de motor"},
     "alternator": {"pt_br": "alternador"},
     "rotor": {"pt_br": "rotor"},
-    "used oil": {"pt_br": "óleo usado"},
+    "used oil": {"pt_br": "óleo usado", "fr_fr": "huile usagée"},
     "nitre": {"pt_br": "salitre"},
-    "throttle body": {"pt_br": "corpo de borboleta"}
+    "throttle body": {"pt_br": "corpo de borboleta"},
+    "flare stack": {"fr_fr": "torchère"},
+    "coolant": {"fr_fr": "liquide de refroidissement"}
   },
   "skip": {
     "bank": [
@@ -154,6 +157,12 @@
     "head": [
       "create_engines.ponder.headphones.",
       "create_engines.tooltip.headphones."
+    ],
+    "coolant": [
+      "create_engines.goggles.",
+      "create_engines.value.sump_signal.",
+      "tag.fluid.create_engines.",
+      "create_engines.ponder.sump.text_11"
     ]
   }
 }
