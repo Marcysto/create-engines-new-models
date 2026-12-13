@@ -436,6 +436,45 @@ that changes how an existing engine behaves says so in its changelog. More on
 - **Changed, hot exhaust glow (looks only):** the glow on an exhaust run hotter than its pipes take now fades in over 3
   seconds instead of appearing at once. A pipe already hot when you come across it shows its full glow, and it still goes
   out at once. The glow is no longer drawn more than 192 blocks away.
+- New, in progress, **the Torque-Sensing Differential**: the Differential with a bias that follows the loads instead of a
+  dial, as a Torsen gear set does. It has a dark casing and its own train of two long side gears with a pair of long element gears above and
+  below them. While the heavier side's load is within the bias ratio of the lighter side's, the sides
+  turn together, locked; past it the bias falls as the ratio over the load ratio, so a side that loses its grip is let go
+  smoothly and never in a step. A side with no load at all is let go fully, like an open differential. The dial is the bias
+  ratio, 1.5:1 to 5:1 (default 3:1). A wheel hanging in the air is past any ratio, so a torque-sensing differential helps a
+  wheel that loses some grip, not one lifted off the ground: that is the redstone lock's job, which works as on the
+  Differential, as do the comparator, the faces and the Offroad brake. Goggles show the ratio and the sensed bias. Crafted
+  from a Differential, a precision mechanism, two large cogwheels and a shaft.
+- New, in progress, **the Center Differential**, the transfer case of an all-wheel drive: drive goes in **on top** and
+  leaves to the **front and rear**, on opposite faces (a wrench on either swaps which is the front). Inside is a planetary
+  set you can see, driving a bevel pair to each end. Its dial is the **torque split**, 30 to 70% to the front (default 50);
+  the output given more turns faster on equal loads. A **viscous coupling** locks it, harder the faster front and rear
+  differ: nothing while they turn together, little in a corner, up to 75% when one end has no load at all, so it never
+  goes dead with a wheel off the ground. A redstone signal locks it fully, and the comparator, Offroad brake and Display
+  Link sources work as on the Differential. Put a Differential on each output for the two axles. Crafted from a
+  Differential, a brass sheet, two cogwheels and a shaft.
+- New, **Display Link sources on the differentials with two outputs:** the slip between the sides (a percentage or a bar)
+  and each side's speed in RPM.
+- New, **Summing Differential upgrades** (all default to how it behaved in 2.8): a **torque dial**, 30 to 70% to engine A
+  (the negative side), so a big engine takes 70% and a helper 30% (the output then carries the least of each engine's
+  capacity over its share, and turns at the mean of the speeds weighted the same way); an **overrun clutch** option that drops
+  an engine falling below 60% of the other's speed (picked up again above 75%), so the output turns at the running engine's
+  speed with its capacity alone, instead of halving; goggles that list each engine's speed, its share of the output and
+  whether it is dropped; and Display Link sources for each engine's share.
+- Fixed, **differentials under load:** a side spun up past the input no longer breaks a block when the input revs (it is held
+  to Create's RPM limit as it turns); an output geared back to the input is held locked, and a removed loop unties; a loop
+  built while stopped is not broken on restart; a Display Link reads 0 for the speed of a side nothing passes to. A Summing
+  Differential's loads are dropped when it stops loading the crank, two on one engine add up, and they are not counted twice
+  after a reload.
+- Changed (looks only), **the differentials' casings:** flanges are thinner and sit further in, so each shaft stands clear of
+  the casing and visibly plugs into it (the outline is unchanged).
+- Changed (sound only), **the supercharger whine** has a wider pitch range that climbs with its shaft and surges with boost.
+- Fixed, **writing a blueprint as a schematic never overwrites one:** with all 999 copy names taken it now refuses.
+- New, **a Forge 1.20.1 build** (Create 6.0.8 or newer; the same jar runs on NeoForge 1.20.1) is made from the same source. It
+  passes the GameTests and client checks and has not been played by hand. The engine flywheel parts are not in it
+  ([PORTS.md](PORTS.md) lists what differs).
+- Tested, **Create: Cold Sweat 1.1.2** with Cold Sweat 2.4.5: an engine runs beside it and neither mod loses or gains
+  recipes. Engines do not warm players.
 
 ## Changelog for 2.8.1
 
@@ -630,46 +669,17 @@ that changes how an existing engine behaves says so in its changelog. More on
   torque, so a side that loses its load spins up to twice the input and the loaded one creeps; a dial from 0 to 100% blends
   that towards locked, and any redstone signal locks it. A comparator reads how far the sides would differ unlocked (0 for
   none, 15 for a gap of a whole input speed), so one wired back into the lock, through a repeater or subtractor to set the
-  threshold, makes an automatic locking differential that holds steady. The Ponder page now walks through all of this. Outputs geared back round to each other, or to the input, keep it locked, and a side is never turned
-  faster than Create's RPM limit, even as the input speeds up. Driven through a side, it
+  threshold, makes an automatic locking differential that holds steady. The Ponder page now walks through all of this. Outputs geared back round to each other keep it locked. Driven through a side, it
   passes nothing. With Create Aeronautics' Offroad wheels on its outputs, a wheel mount whose brake has a redstone signal
   above it counts as extra load on its side (a full signal adds about what a mechanical press asks), so braking the left
   wheels slows the left side and sends the speed to the right, as a steering differential does. Crafted from a brass casing,
-  a large cogwheel, two cogwheels, two brass sheets and a shaft. Its flanges are thinner and sit further in, so each shaft
-  stands clear of the casing and visibly plugs into it (the outline is unchanged).
-- New, in progress, **the Torque-Sensing Differential**: the Differential with a bias that follows the loads instead of a
-  dial, as a Torsen gear set does. It has a dark casing and its own train of two long side gears with a pair of long element gears above and
-  below them. While the heavier side's load is within the bias ratio of the lighter side's, the sides
-  turn together, locked; past it the bias falls as the ratio over the load ratio, so a side that loses its grip is let go
-  smoothly and never in a step. A side with no load at all is let go fully, like an open differential. The dial is the bias
-  ratio, 1.5:1 to 5:1 (default 3:1). A wheel hanging in the air is past any ratio, so a torque-sensing differential helps a
-  wheel that loses some grip, not one lifted off the ground: that is the redstone lock's job, which works as on the
-  Differential, as do the comparator, the faces and the Offroad brake. Goggles show the ratio and the sensed bias. Crafted
-  from a Differential, a precision mechanism, two large cogwheels and a shaft.
-- New, in progress, **the Center Differential**, the transfer case of an all-wheel drive: drive goes in **on top** and
-  leaves to the **front and rear**, on opposite faces (a wrench on either swaps which is the front). Inside is a planetary
-  set you can see, driving a bevel pair to each end. Its dial is the **torque split**, 30 to 70% to the front (default 50);
-  the output given more turns faster on equal loads. A **viscous coupling** locks it, harder the faster front and rear
-  differ: nothing while they turn together, little in a corner, up to 75% when one end has no load at all, so it never
-  goes dead with a wheel off the ground. A redstone signal locks it fully, and the comparator, Offroad brake and Display
-  Link sources work as on the Differential. Put a Differential on each output for the two axles. Crafted from a
-  Differential, a brass sheet, two cogwheels and a shaft.
-- New, **Display Link sources on the differentials with two outputs:** the slip between the sides (a percentage or a bar)
-  and each side's speed in RPM.
+  a large cogwheel, two cogwheels, two brass sheets and a shaft.
 - New, in progress, **the Summing Differential**: two engines onto one load without making them one engine. Put the end of
-  a crankshaft, or of any other shaft, against each of its two side faces (a plain shaft gives its speed and what its network can spare, and that network carries what the output takes; a shaft end shows in the socket); its single shaft is the output. The output turns at the mean of the two
+  a crankshaft, or of any other shaft, against each of its two side faces (a plain shaft gives its speed and what its network can spare, but takes no load back; a shaft end shows in the socket); its single shaft is the output. The output turns at the mean of the two
   engines' speeds and each engine carries half the output's torque, so each keeps its own simulation, throttle and governor
-  (a diesel and a spark engine, or a big one and a small helper, can share a load). An engine with a Summing
-  Differential at each end of its crankshaft carries both loads, and coupled crankshafts that make one engine of both
-  sides offer what it has once. It offers twice what the weaker engine
-  can carry, so a weak engine caps it; one engine stopped gives half the other's speed, and offers nothing, so a loaded output then stalls. Its side faces carry no shaft, so
+  (a diesel and a spark engine, or a big one and a small helper, can share a load). It offers twice what the weaker engine
+  can carry, so a weak engine caps it; one engine stopped gives half the other's speed. Its side faces carry no shaft, so
   the engines stay in networks of their own. It has no redstone of its own; the page says so. Crafted from a Differential, a precision mechanism, a brass casing and two shafts.
-  Upgrades (all default to the behaviour above): a **torque dial**, 30 to 70% to engine A (the negative side), so a big
-  engine takes 70% and a helper 30% (the output then carries the least of each engine's capacity over its share, and turns
-  at the mean of the speeds weighted the same way); an
-  **overrun clutch** option that drops an engine falling below 60% of the other's speed (picked up again above 75%), so
-  the output turns at the running engine's speed with its capacity alone, instead of halving; goggles that list each
-  engine's speed, its share of the output and whether it is dropped; and Display Link sources for each engine's share.
 - Change (looks only, approved by the author 2026-12-04), **an exhaust run hotter than its pipes take glows faintly along
   its flanges and wrapping**: when the exhaust heat on a run passes 4 heat units a second for each head it serves (a naturally
   aspirated cylinder at speed makes about 3, so mostly boosted, nitrous or hot-fuel engines), its Exhaust Manifolds glow
