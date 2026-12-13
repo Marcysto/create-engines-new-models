@@ -203,6 +203,20 @@ public final class CompatInterferenceGameTests {
 	}
 
 	@GameTest(template = "empty")
+	public static void compatCheckColdSweatRecipes(GameTestHelper helper) {
+		if (ColdSweatCompatGameTests.absent(helper))
+			return;
+		var results = new java.util.LinkedHashMap<String, String>();
+		results.put("create_cold_sweat.our-recipes", unloaded(helper, CreateEngines.MOD_ID));
+		String theirs = unloaded(helper, ColdSweatCompatGameTests.MOD_WITH_RECIPES);
+		results.put("create_cold_sweat.its-recipes", theirs);
+		String bridge = makesOurs(helper.getLevel(), ColdSweatCompatGameTests.MOD);
+		results.put("create_cold_sweat.makes-ours",
+			bridge != null ? bridge : makesOurs(helper.getLevel(), ColdSweatCompatGameTests.BASE_MOD));
+		CompatChecks.settleAll(helper, results);
+	}
+
+	@GameTest(template = "empty")
 	public static void compatCheckDieselGeneratorsOurRecipes(GameTestHelper helper) {
 		if (!CompatChecks.absent(helper, "createdieselgenerators"))
 			CompatChecks.check(helper, "createdieselgenerators.our-recipes",

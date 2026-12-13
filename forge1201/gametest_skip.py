@@ -11,7 +11,7 @@ def _skip(why, *names):
 
 
 _skip('an optional mod\'s test, not wired up for 1.20.1',
-      'AtmosphericsCompatGameTests', 'CompatComputer', 'CompatCurios', 'CompatForeignEngineGameTests',
+      'AtmosphericsCompatGameTests', 'CompatComputer', 'CompatCurios', 'ColdSweatCompatGameTests', 'CompatForeignEngineGameTests',
       'CompatForeignFuelGameTests', 'CompatFuelModGameTests', 'CompatInterferenceGameTests', 'CompatJade',
       'CompatOverlayGameTests', 'CompatScriptGameTests', 'CompatStructure', 'CompatTfmgEngineGameTests',
       'CompatWorldGameTests', 'ElectroEnergeticsCompatGameTests', 'EnergyCompatGameTests', 'LowHeatedCompatGameTests',

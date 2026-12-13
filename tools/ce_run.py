@@ -64,7 +64,8 @@ GAMETEST_DIRS = {'runGameTestServer': 'run/gametest', 'smoke': 'run/gametest',
                  'runGameTestServerElectroEnergetics': 'run/gametest-electroenergetics',
                  'runGameTestServerAtmospherics': 'run/gametest-atmospherics',
                  'runGameTestServerDeepSeas': 'run/gametest-deepseas',
-                 'runGameTestServerLowHeated': 'run/gametest-low-heated'}
+                 'runGameTestServerLowHeated': 'run/gametest-low-heated',
+                 'runGameTestServerColdSweat': 'run/gametest-cold-sweat'}
 
 
 def clip(text, width=300):

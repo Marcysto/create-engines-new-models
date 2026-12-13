@@ -147,6 +147,13 @@
       "runs": [{"task": "runGameTestServerLowHeated", "dir": "run/gametest-low-heated"}]
     },
     {
+      "id": "create-cold-sweat-1.1.2",
+      "label": "Create: Cold Sweat 1.1.2",
+      "checks": ["create_cold_sweat"],
+      "loads": {"create_cold_sweat": "1.1.2", "cold_sweat": "2.4.5"},
+      "runs": [{"task": "runGameTestServerColdSweat", "dir": "run/gametest-cold-sweat"}]
+    },
+    {
       "id": "kubejs-2101.7.2",
       "label": "KubeJS 2101.7.2",
       "checks": ["kubejs"],

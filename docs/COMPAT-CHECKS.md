@@ -153,6 +153,19 @@ No known gap.
 | ✅ | All of its recipes load beside this mod |  |
 | ✅ | None of its recipes makes an item or fluid of this mod's |  |
 
+## Create: Cold Sweat
+
+No known gap.
+
+| | Check | Why not |
+|---|---|---|
+| ✅ | An engine runs beside it and Cold Sweat |  |
+| ✅ | Cold Sweat reads a temperature beside a running engine |  |
+| ✅ | A Create tank of this mod's diesel, gasoline, ethanol or plant oil neither warms nor chills a player |  |
+| ✅ | All of this mod's recipes load beside it |  |
+| ✅ | All of Cold Sweat's recipes load beside this mod |  |
+| ✅ | None of its recipes, or Cold Sweat's, makes this mod's things |  |
+
 ## CC: Tweaked
 
 1 known gap.
