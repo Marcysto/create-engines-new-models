@@ -46,6 +46,7 @@ public class WearGameTests {
 	private static final String PARTS = "wear-parts";
 	// The film override is one setting for the whole server, so each test that sets it runs alone in its own batch, or it would run every other test dry too
 	private static final String DRY = "wear-dry";
+	private static final String DRY_REBUILT = "wear-dry-rebuilt";
 	private static final String OILED = "wear-oiled";
 	// Alone, so that no other test finishing can take the forced roll away while this one still relies on it
 	private static final String STOPPED = "wear-stopped";
@@ -89,6 +90,12 @@ public class WearGameTests {
 
 	@AfterBatch(batch = DRY)
 	public static void restoreTheModeAfterDry(ServerLevel level) {
+		GameTestConfig.wearMode(false);
+		WearKeeper.filmOverride = null;
+	}
+
+	@AfterBatch(batch = DRY_REBUILT)
+	public static void restoreTheModeAfterDryRebuilt(ServerLevel level) {
 		GameTestConfig.wearMode(false);
 		WearKeeper.filmOverride = null;
 	}
@@ -262,7 +269,7 @@ public class WearGameTests {
 		});
 	}
 
-	@GameTest(template = "empty", timeoutTicks = 500, batch = DRY)
+	@GameTest(template = "empty", timeoutTicks = 500, batch = DRY_REBUILT)
 	public static void aPistonKeepsHowFarItHasRunDryWhenTheEngineIsBuiltAgain(GameTestHelper helper) {
 		GameTestConfig.wearMode(true);
 		WearKeeper.filmOverride = () -> 0;
