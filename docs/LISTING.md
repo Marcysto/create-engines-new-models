@@ -478,6 +478,12 @@ that changes how an existing engine behaves says so in its changelog. More on
   ([PORTS.md](PORTS.md) lists what differs).
 - Tested, **Create: Cold Sweat 1.1.2** with Cold Sweat 2.4.5: an engine runs beside it and neither mod loses or gains
   recipes. Engines do not warm players.
+- For pack makers and addons, **new names in 2.9** (nothing renamed or removed). Blocks and block entities
+  `balanced_crank_throw` (block only), `torsen_differential`, `center_differential` and `flare_stack` (block entity only);
+  item `split_pin`; item component `seal_leak`; block properties `split_pin` (Crank Throw) and `flipped` (Center
+  Differential); Display Link sources `differential_slip`, `differential_speed_a`, `differential_speed_b`,
+  `summing_share_a` and `summing_share_b`; saved keys `SoundFaults`, `OilFlame`, `Assist` (rotor housing), `Sensed`,
+  `Coupled`, `Dropped`, `ShareA`, `ShareB` and `WearSealLeak`.
 
 ## Changelog for 2.8.1
 
