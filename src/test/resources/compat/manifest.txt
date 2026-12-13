@@ -1,5 +1,5 @@
-# Append only. Removing or editing a line breaks old worlds: major releases only.
 # Names and data a saved world or a built factory depends on. See CompatManifestTest.
+# Append only. Removing or editing a line breaks old worlds: major releases only.
 data:data/c/tags/fluid/biodiesel.json
 data:data/c/tags/fluid/diesel.json
 data:data/c/tags/fluid/ethanol.json
@@ -13,12 +13,14 @@ data:data/create_engines/loot_table/advancement/chief_engineer.json	28b298041108
 data:data/create_engines/loot_table/blocks/air_filter.json	f7e304a867ee71b0228e4950edf0e716806f3c08
 data:data/create_engines/loot_table/blocks/air_intake.json	c67253912979b22a0381f88427a063466c73394f
 data:data/create_engines/loot_table/blocks/alternator.json	5c204e3f1c9bf84130e2f70ec7275d04352e3741
+data:data/create_engines/loot_table/blocks/balanced_crank_throw.json	babbe4bdf2d4751064e167f6acc30b2df3000b85
 data:data/create_engines/loot_table/blocks/battery.json	96106b0e28a7e6357781054f3e47cf8ee38f1486
 data:data/create_engines/loot_table/blocks/black_box.json	b8eacbf2315f3b5d94408a94c888d18e03382600
 data:data/create_engines/loot_table/blocks/cam_lobe.json	a0eca0540c90bd7c82c9b97958727e49ba48c38d
 data:data/create_engines/loot_table/blocks/camshaft.json	0a79f51aa0546d69eff349a3032bdd735119d717
 data:data/create_engines/loot_table/blocks/cast_flywheel.json	ccce2b517b9fb7756614fdd89c501bb95d8b8e55
 data:data/create_engines/loot_table/blocks/catalyst_section.json	37632c84209a8b317fac0b73b4b6dcd7a5c6d049
+data:data/create_engines/loot_table/blocks/center_differential.json	2a4f584758da82fc156fb58f900e26703a415d24
 data:data/create_engines/loot_table/blocks/column_section.json	c739b559bfe6f3d98102dca1a31cd5ab9f35e9a3
 data:data/create_engines/loot_table/blocks/compression_brake.json	84f6bac8200239579c561e07ebc20d2a04cb306a
 data:data/create_engines/loot_table/blocks/compression_condenser.json	e91743ff91a4aeed3a638ba4fd622d8a1da06812
@@ -78,6 +80,7 @@ data:data/create_engines/loot_table/blocks/summing_differential.json	0f3bcf7670d
 data:data/create_engines/loot_table/blocks/sump.json	ccf66570cf2db58e474fac90301787fe0d03a1df
 data:data/create_engines/loot_table/blocks/supercharger.json	6630755f1d9d68e4fcdfcb4b69de0e9684d75f6e
 data:data/create_engines/loot_table/blocks/throttle.json	e7a2fb093ffc311a228010c43c7ecc703014db3f
+data:data/create_engines/loot_table/blocks/torsen_differential.json	f572acfd09409a933203668cc9ec38cd2baae8b5
 data:data/create_engines/loot_table/blocks/transmission.json	ed74f9d95ae4903430c1c2bc17e6f9d20911655e
 data:data/create_engines/loot_table/blocks/turbocharger.json	3d764cd42c104547a72bad757bfa69de991b0802
 data:data/create_engines/loot_table/blocks/variable_governor.json	04b91e251dd1e46ecd5dd737fc1462cabe7b2d2c
@@ -87,6 +90,7 @@ data:data/create_engines/recipe/air_filter.json	369e9d9dd3e101fbe789db2d0ecd1451
 data:data/create_engines/recipe/air_intake.json	19ab61e99b3bb986b49df3f07421a9a2ee7ac3af
 data:data/create_engines/recipe/alternator.json	f402191911b985ae9a61b72de1c64d911fbb8814
 data:data/create_engines/recipe/apex_seals.json	97a819aaabf2c114690c76171aad583b35193fe8
+data:data/create_engines/recipe/balanced_crank_throw.json	92220a5dfaa206c8dc50174e755ddabef5e75f76
 data:data/create_engines/recipe/bank_builder.json	c0c262184ff1344edf3bd5984eb8a196dcfdaeb4
 data:data/create_engines/recipe/battery.json	ab6c5fa8ada875e62424f2d3e2fa1a19ecb2b379
 data:data/create_engines/recipe/black_box.json	6717900f2417a4598709110a4198fd06a3b7dada
@@ -99,6 +103,7 @@ data:data/create_engines/recipe/camshaft.json	4940d592647424d85913bb57af49f7b22b
 data:data/create_engines/recipe/cardboard_gasket.json	b4e48124b35db694684342fa3c1a49195bc020bf
 data:data/create_engines/recipe/cast_flywheel.json	f49f07bfa9672c97930bfeab844a183426144b10
 data:data/create_engines/recipe/catalyst_section.json	5f8236ba917a8cda7e596432fa5a097be195c2af
+data:data/create_engines/recipe/center_differential.json	50bfdaeb16adb4e64c3f4b150b9bff397a3190b3
 data:data/create_engines/recipe/column_section.json	c3112054ef74f1d4a6bda7338ffa5404a69d9552
 data:data/create_engines/recipe/compacting/coal_from_soot.json	2e9d7c9c9151e13267d1ee08efce7c7ab4a7e53e
 data:data/create_engines/recipe/compacting/plant_oil.json	785e55877eab02fc0a7afec351d3e59a816ff8f5
@@ -204,6 +209,7 @@ data:data/create_engines/recipe/service_kit.json	3d8732e7837cca45263eeb88da114c9
 data:data/create_engines/recipe/soot_trap.json	67b41c2da2baf9b530e6f9167b5fb2e3596b94d2
 data:data/create_engines/recipe/spark_plug.json	7094217cda0ec6985913935375ca6614ed445b75
 data:data/create_engines/recipe/splashing/nitre.json	de2f67bcf6c2c029d43321a56bbde766d3dd132a
+data:data/create_engines/recipe/split_pin.json	db95a4382418972424f3574cb5936e591cdef901
 data:data/create_engines/recipe/starter.json	01c323ef686cfdeebfb4578d55d86c643872cd37
 data:data/create_engines/recipe/stock_gasket.json	c308b8b3f0a3be2d0b44ef255b5dbbca6c6d3048
 data:data/create_engines/recipe/summing_differential.json	ae150a65b47de13f680224e5bf402c862178b031
@@ -211,6 +217,7 @@ data:data/create_engines/recipe/sump.json	778a923465949b69a5c44140f23f96d5765d9c
 data:data/create_engines/recipe/supercharger.json	0c5321784f7d3ba6a940965e4b14f481a7a73768
 data:data/create_engines/recipe/throttle.json	3e7d878b761ce2f7db1f8f2df47ce9642a2604fa
 data:data/create_engines/recipe/timing_tool.json	9a38a6f273181e624966d20eb045c469d39efec6
+data:data/create_engines/recipe/torsen_differential.json	c984c977f2951f4a93cb5877c178002c1082df14
 data:data/create_engines/recipe/transmission.json	70740f27dc53ed3dfb41e02b9aa224b494408515
 data:data/create_engines/recipe/turbocharger.json	a3afd0032c177ee755e99fc91d07ec6f06e6faca
 data:data/create_engines/recipe/variable_governor.json	915d8cbcff302239b5ff0100a8e4c812f80197c9
@@ -317,6 +324,7 @@ nbt:CamshaftBlockEntity:Rack
 nbt:CamshaftBlockEntity:Ratio
 nbt:CamshaftBlockEntity:Timing
 nbt:CastFlywheelBlockEntity:SpringPackSetting
+nbt:CenterDifferentialBlockEntity:Coupled
 nbt:ColumnPortBlockEntity:BaseX
 nbt:ColumnPortBlockEntity:BaseY
 nbt:ColumnPortBlockEntity:BaseZ
@@ -443,6 +451,7 @@ nbt:EngineSummary:SoundBrake
 nbt:EngineSummary:SoundChoke
 nbt:EngineSummary:SoundCompression
 nbt:EngineSummary:SoundEnclosure
+nbt:EngineSummary:SoundFaults
 nbt:EngineSummary:SoundMuffles
 nbt:EngineSummary:SoundOutlets
 nbt:EngineSummary:SoundPipes
@@ -560,6 +569,7 @@ nbt:RadiatorBlockEntity:Heat
 nbt:RadiatorBlockEntity:OnEngine
 nbt:RotorHousingBlockEntity:ApexFailed
 nbt:RotorHousingBlockEntity:ApexWear
+nbt:RotorHousingBlockEntity:Assist
 nbt:RotorHousingBlockEntity:Chamber
 nbt:RotorHousingBlockEntity:PlugWear
 nbt:RotorHousingBlockEntity:ScrollValue
@@ -577,6 +587,7 @@ nbt:SoundSyncGameTests:Engine
 nbt:SoundSyncGameTests:ExhaustMuffle
 nbt:SoundSyncGameTests:Outlets
 nbt:SpeedScaleGameTests:Gearing
+nbt:SplitAngleBehaviour:ScrollValue
 nbt:StarterBlockEntity:BatteryWeak
 nbt:StarterBlockEntity:Cranking
 nbt:StarterBlockEntity:Drag
@@ -587,9 +598,14 @@ nbt:StarterBlockEntity:Turning
 nbt:StarterBlockEntity:Unfed
 nbt:StressGameTests:Force
 nbt:SummingDifferentialBlockEntity:Capacity
+nbt:SummingDifferentialBlockEntity:Dropped
 nbt:SummingDifferentialBlockEntity:LoadA
 nbt:SummingDifferentialBlockEntity:LoadB
+nbt:SummingDifferentialBlockEntity:ShareA
+nbt:SummingDifferentialBlockEntity:ShareB
 nbt:SummingDifferentialBlockEntity:Speed
+nbt:SummingLoadGameTests:Network
+nbt:SummingLoadGameTests:Stress
 nbt:SumpBlockEntity:Filtered
 nbt:SumpBlockEntity:Primary
 nbt:SuperchargerBlockEntity:Boost
@@ -598,6 +614,7 @@ nbt:SuperchargerBlockEntity:Drag
 nbt:SuperchargerBlockEntity:Gearing
 nbt:SuperchargerBlockEntity:Primary
 nbt:SuperchargerBlockEntity:Served
+nbt:TorsenDifferentialBlockEntity:Sensed
 nbt:TransmissionBlockEntity:AutoGear
 nbt:TransmissionBlockEntity:Gear
 nbt:TransmissionBlockEntity:GearsUsed
@@ -622,6 +639,7 @@ nbt:TurbochargerBlockEntity:ScrollValue
 nbt:TurbochargerBlockEntity:Status
 nbt:TurbochargerBlockEntity:Wear
 nbt:TurbochargerBlockEntity:WearFailed
+nbt:TurbochargerBlockEntity:WearSealLeak
 nbt:VariableGovernorBlockEntity:Command
 nbt:VariableGovernorGameTests:idle_target
 nbt:VariableGovernorGameTests:target
@@ -645,10 +663,12 @@ nbt:WearGameTests:Wear
 nbt:WearHandEdgeGameTests:Wear
 prop:BatteryBlock:charge
 prop:CatalystSectionBlock:wear
+prop:CenterDifferentialBlock:flipped
 prop:ColumnSectionBlock:active
 prop:ColumnSectionBlock:lean_down
 prop:ColumnSectionBlock:lean_up
 prop:ColumnSectionBlock:tint
+prop:CrankThrowBlock:split_pin
 prop:CylinderBlock:compression
 prop:CylinderBlock:connecting_rod
 prop:CylinderBlock:forged_piston
@@ -679,6 +699,7 @@ prop:RotorHousingBlock:spark_plug
 reg:CEComponents:blueprint
 reg:CEComponents:can_fluid
 reg:CEComponents:failed
+reg:CEComponents:seal_leak
 reg:CEComponents:wear
 reg:CECreativeTabs:main
 reg:CEParticles:draught
@@ -727,12 +748,14 @@ reg:addRawLang:plugin_create_engines
 reg:block:air_filter
 reg:block:air_intake
 reg:block:alternator
+reg:block:balanced_crank_throw
 reg:block:battery
 reg:block:black_box
 reg:block:cam_lobe
 reg:block:camshaft
 reg:block:cast_flywheel
 reg:block:catalyst_section
+reg:block:center_differential
 reg:block:column_section
 reg:block:compression_brake
 reg:block:compression_condenser
@@ -783,6 +806,7 @@ reg:block:summing_differential
 reg:block:sump
 reg:block:supercharger
 reg:block:throttle
+reg:block:torsen_differential
 reg:block:transmission
 reg:block:turbocharger
 reg:block:variable_governor
@@ -793,6 +817,7 @@ reg:blockEntity:battery
 reg:blockEntity:black_box
 reg:blockEntity:camshaft
 reg:blockEntity:cast_flywheel
+reg:blockEntity:center_differential
 reg:blockEntity:column_port
 reg:blockEntity:compression_brake
 reg:blockEntity:compression_condenser
@@ -825,10 +850,14 @@ reg:blockEntity:summing_differential
 reg:blockEntity:sump
 reg:blockEntity:supercharger
 reg:blockEntity:throttle
+reg:blockEntity:torsen_differential
 reg:blockEntity:transmission
 reg:blockEntity:turbocharger
 reg:blockEntity:variable_governor
 reg:displaySource:battery_charge
+reg:displaySource:differential_slip
+reg:displaySource:differential_speed_a
+reg:displaySource:differential_speed_b
 reg:displaySource:engine_boost
 reg:displaySource:engine_fault
 reg:displaySource:engine_load
@@ -840,6 +869,8 @@ reg:displaySource:engine_status
 reg:displaySource:engine_temperature
 reg:displaySource:engine_torque
 reg:displaySource:engine_wear
+reg:displaySource:summing_share_a
+reg:displaySource:summing_share_b
 reg:displaySource:sump_levels
 reg:displaySource:transmission_gear
 reg:fluid:coolant
@@ -893,19 +924,6 @@ reg:item:rubber_gasket
 reg:item:service_kit
 reg:item:soot
 reg:item:spark_plug
+reg:item:split_pin
 reg:item:stock_gasket
 reg:item:timing_tool
-data:data/create_engines/loot_table/blocks/torsen_differential.json	f572acfd09409a933203668cc9ec38cd2baae8b5
-data:data/create_engines/recipe/torsen_differential.json	c984c977f2951f4a93cb5877c178002c1082df14
-reg:block:torsen_differential
-reg:blockEntity:torsen_differential
-data:data/create_engines/loot_table/blocks/center_differential.json	2a4f584758da82fc156fb58f900e26703a415d24
-data:data/create_engines/recipe/center_differential.json	50bfdaeb16adb4e64c3f4b150b9bff397a3190b3
-nbt:CenterDifferentialBlockEntity:Coupled
-nbt:TorsenDifferentialBlockEntity:Sensed
-prop:CenterDifferentialBlock:flipped
-reg:block:center_differential
-reg:blockEntity:center_differential
-reg:displaySource:differential_slip
-reg:displaySource:differential_speed_a
-reg:displaySource:differential_speed_b
