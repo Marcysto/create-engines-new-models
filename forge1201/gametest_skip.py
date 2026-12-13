@@ -10,13 +10,13 @@ def _skip(why, *names):
     SKIP.update(dict.fromkeys(names, why))
 
 
-_skip('an optional mod\'s test, not wired up for 1.20.1',
-      'AtmosphericsCompatGameTests', 'CompatComputer', 'CompatCurios', 'ColdSweatCompatGameTests', 'CompatForeignEngineGameTests',
-      'CompatForeignFuelGameTests', 'CompatFuelModGameTests', 'CompatInterferenceGameTests', 'CompatJade',
-      'CompatOverlayGameTests', 'CompatScriptGameTests', 'CompatStructure', 'CompatTfmgEngineGameTests',
-      'CompatWorldGameTests', 'ElectroEnergeticsCompatGameTests', 'EnergyCompatGameTests', 'LowHeatedCompatGameTests',
-      'PetrochemCompatGameTests', 'PocketCompatGameTests', 'PocketPlaceGameTests', 'PocketTestSupport',
-      'DeepSeasCompatGameTests', 'PollutionGameTests', 'PowerGridCompatGameTests', 'TfmgCompatGameTests', 'TfmgFluidRigs')
+_skip('its mod has no 1.20.1 Forge build',
+      'AtmosphericsCompatGameTests', 'DeepSeasCompatGameTests', 'ElectroEnergeticsCompatGameTests', 'PetrochemCompatGameTests',
+      'PowerGridCompatGameTests')
+_skip('Create: Pocket Sized needs Sable, which has no 1.20.1 build', 'PocketCompatGameTests', 'PocketPlaceGameTests',
+      'PocketTestSupport')
+# Its own fuel does not turn TFMG 1.0.2's engines in this rig either: they are other blocks than the 1.21 ones it builds
+_skip('builds the 1.21 TFMG engines; 1.20.1 has others', 'CompatTfmgEngineGameTests')
 _skip('needs Sable, which has no 1.20.1 build',
       'EngineHealthGameTests', 'LoadedEdgeGameTests', 'MovedBlockDropGameTests', 'SableDryHullGameTests',
       'SableGameTests', 'SableIntakeGameTests', 'SableTestSupport', 'SubmergedHull')

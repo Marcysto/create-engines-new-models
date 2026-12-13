@@ -39,6 +39,8 @@ Read this first when asked to "continue the forge port". The plan, the waves and
 - The words `python tools/ce_run.py port-build` (build and `simTest`), `port-gametest`, `port-audit`,
   `port-{jei,emi,jade,curios,cc,kubejs}`, `port-jar` and `port-jar-neo` run the commands below. CI (`.github/workflows/port.yml`)
   runs all but the two jar words on every push.
+- The optional-mod GameTest rows (`compat-rows.gradle`: `pollution`, `diesel`, `tfmg`, `energy`, `factory`, `lowheated`)
+  are `../gradlew --project-dir . runGameTestServer -Pgenerated -P<row>`. CI does not run them.
 - `simTest` runs the main build's `engine/sim` unit tests on Java 17. `-Pjfr` on `runGameTestServer` records
   `run/gametest/profile.jfr`.
 - Compile: `../gradlew --project-dir . compileJava -Pgenerated`, then `python errors.py LOG`.
@@ -64,16 +66,19 @@ Read this first when asked to "continue the forge port". The plan, the waves and
 - **Waves 0 to 7 done. The author decided on 2026-12-10: the port releases with 2.9.0, with Create 6.0.8 as the minimum**
   (the only version tested; `mods.toml` says `[6.0.8,6.1)`).
 - The engine flywheel parts are carried since 2026-12-12 (asked by the author).
-- 138 of the main build's 166 GameTest classes are carried. Left out: the optional mods' compat classes (with
-  `PollutionGameTests`, `PocketPlaceGameTests`), the Sable ones (`Sable*`, `EngineHealthGameTests`, `LoadedEdgeGameTests`,
-  `MovedBlockDropGameTests`; no 1.20.1 Sable), `TutorialGameTests` (the video) and `CodecFuzzGameTests` (1.21 codecs the port does not have). `LegacyWorldGameTests` keeps
-  only its empty-save test: 1.21 saves do not load on 1.20.1.
+- Pollution of the Realms is wired up since 2026-12-12 (`compat/pollution/` is carried; `compat-rows.gradle`).
+- The main build's GameTest classes are all carried but those `gametest_skip.py` names: mods with no 1.20.1 Forge build,
+  Sable and what needs it, the 1.21 TFMG engine rig, the tutorial video and 1.21's codecs. `LegacyWorldGameTests` keeps only
+  its empty-save test: 1.21 saves do not load on 1.20.1.
 - The port has no world fixtures of its own. Record them at the 2.9.0 release so later port updates are checked against it.
 
-## Last run (2026-12-10)
+## Last run (2026-12-12)
 
-2026-12-12, with the flywheel parts carried: `port` passes on Forge (all 950 required GameTests, the client audit). The
-compat rows, the built jar and NeoForge were not rerun; the figures below are from before.
+- Forge: `port-build`, all 1036 GameTests, the client audit and the six client compat rows pass. The `diesel`, `tfmg`,
+  `energy`, `factory` and `lowheated` GameTest rows pass (1036 each). `pollution` has one red check (Next, 2).
+- `port-jar` and `port-jar-neo` did not run: the server installs in `../../ce-server-test` are no longer there.
+
+## Run of 2026-12-10, with the built jar
 
 - Forge: `port-build` (1,545 simulation tests, none failed), all 880 GameTests, the client audit and the six compat rows
   (JEI, EMI, Jade, Curios, CC: Tweaked, KubeJS; 2,308 to 2,317 checks each, none failed) pass.
@@ -87,7 +92,8 @@ compat rows, the built jar and NeoForge were not rerun; the figures below are fr
 - Two port bugs, fixed: the Flare Stack had no fluid capability (pipes could not feed it), and a Flare Stack save with a bad
   fluid name threw.
 - 1.20.1's GameTest runner keeps earlier batches' forced chunks and entities loaded, which slowed the timing tests;
-  `overlay/.../mixin/GameTestBatchMixin.java` releases them between batches.
+  `overlay/.../mixin/GameTestBatchMixin.java` releases them between batches and removes their block entities (a chunk beside a
+  later test's forced one ticks again, and an old engine in it took turns at that test's forced wear rolls, 2026-12-12).
 - 1.20.1's packets are larger (positions as compounds, `ForgeCaps`), so `ServerBudgetGameTests` holds the port's own byte
   figures (`rules.py`); its packet counts are no higher than the main build's and the main build's limits are unchanged.
 - `shim/StrictFields`: 1.20.1's `optionalFieldOf` reads a bad value as absent, so `CEDataMaps` is made strict.
@@ -119,9 +125,12 @@ No limit was changed. If one fails again, record the figure here and look for th
 ## Next
 
 1. At 2.9.0: the release record's port section, and the author's hands-on checks of the port.
-2. Not run on the port: Diesel Generators, TFMG, Sodium, Iris, Sound Physics, AmbientSounds; the compat rows on NeoForge; the
-   visual smoke test (compiles, no run config); pitest (the main build's covers `sim/`). Pollution of the Realms is a stub
-   (`overlay/.../compat/pollution/`).
+2. The `pollution` row: `aRunningEngineReleasesCarbonAndSulfurAtItsOutlet` is red ("1 against 1"). The engine releases 8 steps of
+   carbon to 2 of sulfur (measured with `PollutionProbe.carbonReleased`), but Pollution of the Realms 8.1's gas has moved on
+   before a look finds more than 1 of either. The check is the main build's and is not loosened; the author decides.
+3. Not run: Cold Sweat (2.4.5 for 1.20.1 does not get through loading in the dev server: its data names absent mods' items),
+   TFMG's own engines on this mod's fuels (the rig builds the 1.21 engines), Sodium, Iris, Sound Physics, AmbientSounds; the
+   compat rows on NeoForge; the visual smoke test (compiles, no run config); pitest (the main build's covers `sim/`).
 
 ## Publishing
 

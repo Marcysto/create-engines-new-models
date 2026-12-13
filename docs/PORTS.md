@@ -78,9 +78,12 @@ never written as "works".
 
 A port that fails a "Must pass" row is a test build, not a release.
 
-On Forge 1.20.1 (2026-12-10): green with JEI (it needs `mezz_config`, JEI's own library), EMI, Jade, Curios, CC: Tweaked
-and KubeJS. Not run: every other optional mod. Pollution of the Realms is not wired up on the port yet, so the port does
-nothing with it. These six rows have not been run on NeoForge 47.
+On Forge 1.20.1 (2026-12-12): the client audit is green with JEI (it needs `mezz_config`, JEI's own library), EMI, Jade,
+Curios, CC: Tweaked and KubeJS, and the GameTests are green with Create: Diesel Generators, Create: The Factory Must Grow,
+Create Crafts & Additions, Create Ultimate Factory and Create: Low-Heated (its engines were not run on this mod's fuels in
+TFMG's case: only this mod's engines on TFMG's fluids). Pollution of the Realms 8.1 is wired up and has one red check:
+engines release more carbon than sulfur, but its gas moves on too fast for the test to see it in the air. Not run: every
+other optional mod, Create: Cold Sweat among them. None of these rows has been run on NeoForge 47.
 
 ## What a port does not promise
 

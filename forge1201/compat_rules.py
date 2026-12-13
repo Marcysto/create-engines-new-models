@@ -28,9 +28,42 @@ KEEP = [BASE + 'client/compat/CompatStatus.java'] + [JEI + name + '.java' for na
     [BASE + 'compat/computercraft/' + n + '.java' for n in ['EnginePeripheral']] + \
     [BASE + 'compat/kubejs/' + n + '.java' for n in ['CreateEnginesBinding', 'CreateEnginesEvents', 'CreateEnginesKubePlugin',
                                                      'EngineMilestoneKubeEvent', 'EngineStateKubeEvent']] + \
-    [EMI + name + '.java' for name in ['CEEmiPlugin', 'FuelEmiRecipe', 'PartEmiRecipe', 'RefiningEmiRecipe']]
+    [EMI + name + '.java' for name in ['CEEmiPlugin', 'FuelEmiRecipe', 'PartEmiRecipe', 'RefiningEmiRecipe']] + \
+    [BASE + 'compat/pollution/' + n + '.java' for n in ['AreaCapCache', 'PollutionBridge', 'PollutionCompat', 'PollutionProbe']]
 
 FILE_RULES = [
+    (BASE + 'gametest/ColdSweatCompatGameTests.java', r'\.getHoverName\(\)', '.getDisplayName()'),
+    # 1.20.1's data folder for recipes is plural, in this mod's jar and the others'
+    (BASE + 'gametest/CompatInterferenceGameTests.java', r'\.equals\("recipe"\)', '.equals("recipes")'),
+    (BASE + 'gametest/CompatInterferenceGameTests.java', r'json\.has\("neoforge:conditions"\)', 'json.has("conditions")'),
+    # 1.20.1's recipes come without holders: the shim's holder takes any value, so it is cast
+    (BASE + 'gametest/CompatInterferenceGameTests.java', r'recipe\.value\(\)\s*\.getResultItem\(',
+     '((net.minecraft.world.item.crafting.Recipe<?>) recipe.value()).getResultItem('),
+    # Jade 11 for 1.20.1: the registration is a field, asked by the block entity alone, and there are no block capabilities
+    (BASE + 'gametest/CompatJade.java', r'(?s)WailaCommonRegistration\.instance\(\)\s*\.getBlockNBTProviders\(block, ',
+     'WailaCommonRegistration.INSTANCE.getBlockNBTProviders('),
+    (BASE + 'gametest/CompatJade.java', r'(?s)WailaCommonRegistration\.instance\(\)\s*\.getBlockNBTProviders\(CEBlocks\.TRANSMISSION\.get\(\), ',
+     'WailaCommonRegistration.INSTANCE.getBlockNBTProviders('),
+    *[(BASE + 'gametest/' + f + '.java', r'helper\.getLevel\(\)\s*\.getCapability\((?=[\w.]*ForgeCapabilities\.ENERGY)',
+       'com.createengines.forge.shim.GameTestCaps.block(helper.getLevel(), ')
+      for f in ['CompatJade', 'CompatWorldGameTests', 'EnergyCompatGameTests']],
+    # 1.20.1 has no recipe codecs: the port's serializer reads the file, and throws on one it refuses
+    (BASE + 'gametest/LowHeatedCompatGameTests.java',
+     r'(?s)var ops = helper\.getLevel\(\)\s*\.registryAccess\(\)\s*\.createSerializationContext\(JsonOps\.INSTANCE\);\s*', ''),
+    (BASE + 'gametest/LowHeatedCompatGameTests.java', r'(?s)boolean read = CERecipes\.REFINING_SERIALIZER.*?\.isSuccess\(\);',
+     'boolean read;\n'
+     '\t\t\ttry {\n'
+     '\t\t\t\tCERecipes.REFINING_SERIALIZER.get()\n'
+     '\t\t\t\t\t.fromJson(new ResourceLocation("create_engines", "test"), json.getAsJsonObject());\n'
+     '\t\t\t\tread = true;\n'
+     '\t\t\t} catch (RuntimeException refused) {\n'
+     '\t\t\t\tread = false;\n'
+     '\t\t\t}'),
+    # 1.20.1's scoreboard keys a score by the holder's name
+    (BASE + 'gametest/CompatScriptGameTests.java', r'import net\.minecraft\.world\.scores\.ReadOnlyScoreInfo;\nimport net\.minecraft\.world\.scores\.ScoreHolder;\n', ''),
+    (BASE + 'gametest/CompatScriptGameTests.java', r'(?s)ReadOnlyScoreInfo info = .*?info\.value\(\);',
+     'return scoreboard.hasPlayerScore(name, objective) ? scoreboard.getOrCreatePlayerScore(name, objective)\n'
+     '\t\t\t.getScore() : 0;'),
     (JEI + 'FuelCategory.java', r'import mezz\.jei\.api\.neoforge\.NeoForgeTypes;', 'import mezz.jei.api.forge.ForgeTypes;'),
     (JEI + 'FuelCategory.java', r'\bNeoForgeTypes\.FLUID_STACK\b', 'ForgeTypes.FLUID_STACK'),
     (JEI + 'RefiningCategory.java', r'import mezz\.jei\.api\.neoforge\.NeoForgeTypes;', 'import mezz.jei.api.forge.ForgeTypes;'),

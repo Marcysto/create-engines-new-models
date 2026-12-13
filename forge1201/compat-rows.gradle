@@ -1,0 +1,32 @@
+// The optional-mod GameTest rows: runGameTestServer with one mod loaded (-P<row>), as the main build's runGameTestServer<Row>
+// tasks (build.gradle there, and gradle/compat-rows.gradle). Its tests fail rather than pass over when the row requires the
+// mod and it did not load. Run one from forge1201/: ../gradlew --project-dir . runGameTestServer -Pgenerated -P<row>
+// (CI does not run these rows).
+// Create: Cold Sweat has no row: Cold Sweat 2.4.5 for 1.20.1 does not get through loading here, because its own data names
+// items of mods that are not installed.
+
+// Pollution of the Realms has no API: its classes are compiled against (never shipped) and only PollutionBridge and
+// PollutionProbe name them
+dependencies {
+    modCompileOnly("maven.modrinth:pollution-of-the-realms:${pollution_version}") { transitive = false }
+    modCompileOnly("maven.modrinth:forgeendertech:${endertech_version}") { transitive = false }
+}
+
+def rows = [
+    pollution: [mods: ["pollution-of-the-realms:${pollution_version}", "forgeendertech:${endertech_version}"]],
+    diesel   : [mods: ["create-diesel-generators:${diesel_generators_version}"]],
+    tfmg     : [mods: ["create-tfmg:${tfmg_version}"], properties: ['create_engines.requireTfmg': 'true']],
+    energy   : [mods: ["createaddition:${create_additions_version}"],
+                properties: ['create_engines.energySinks': 'createaddition:modular_accumulator,createaddition:electric_motor']],
+    factory  : [mods: ["create-ultimate-factory:${factory_version}"]],
+    lowheated: [mods: ["create-low-heated:${low_heated_version}"], properties: ['create_engines.requireLowHeated': 'true']],
+]
+
+rows.each { flag, row ->
+    if (!project.hasProperty(flag))
+        return
+    dependencies {
+        row.mods.each { modRuntimeOnly("maven.modrinth:${it}") { transitive = false } }
+    }
+    (row.properties ?: [:]).each { key, value -> legacyForge.runs.gameTestServer.systemProperty(key, value) }
+}

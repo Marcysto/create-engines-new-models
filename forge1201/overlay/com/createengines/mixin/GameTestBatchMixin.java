@@ -11,6 +11,7 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 import it.unimi.dsi.fastutil.longs.LongArrayList;
+import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTestBatchRunner;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.Entity;
@@ -33,8 +34,13 @@ public abstract class GameTestBatchMixin {
 	private void createengines$letGoOfTheLastBatch(int index, CallbackInfo ci) {
 		if (index == 0)
 			return;
-		for (long chunk : new LongArrayList(level.getForcedChunks()))
+		for (long chunk : new LongArrayList(level.getForcedChunks())) {
+			for (BlockPos pos : new ArrayList<>(level.getChunk(ChunkPos.getX(chunk), ChunkPos.getZ(chunk))
+				.getBlockEntities()
+				.keySet()))
+				level.removeBlockEntity(pos);
 			level.setChunkForced(ChunkPos.getX(chunk), ChunkPos.getZ(chunk), false);
+		}
 		// The GameTest server has no spare time to unload chunks in, so what a batch dropped would go on ticking
 		List<Entity> left = new ArrayList<>();
 		level.getAllEntities()

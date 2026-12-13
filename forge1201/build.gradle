@@ -162,6 +162,8 @@ dependencies {
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
 }
 
+apply from: 'compat-rows.gradle'
+
 // The mod's data files are the main build's, not copies: one fuel file, one set of numbers.
 tasks.named('processResources') {
     def props = [mod_id: mod_id, mod_name: mod_name, mod_version: mod_version, mod_license: mod_license]
