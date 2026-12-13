@@ -112,26 +112,12 @@ public final class DifferentialScenes {
 
 		BlockPos comparatorPos = util.grid()
 			.at(3, 1, 3);
-		BlockPos stonePos = util.grid()
-			.at(3, 1, 4);
-		BlockPos wireOutPos = util.grid()
-			.at(3, 2, 4);
-		BlockPos repeaterPos = util.grid()
-			.at(3, 2, 3);
-		BlockPos wireLockPos = util.grid()
-			.at(3, 2, 2);
 		Selection reading = util.select()
 			.position(comparatorPos);
-		Selection loop = util.select()
-			.position(stonePos)
-			.add(util.select()
-				.position(wireOutPos))
-			.add(util.select()
-				.position(repeaterPos));
 
 		scene.world()
 			.setBlock(comparatorPos, Blocks.COMPARATOR.defaultBlockState()
-				.setValue(ComparatorBlock.FACING, Direction.SOUTH), false);
+				.setValue(ComparatorBlock.FACING, Direction.NORTH), false);
 		scene.world()
 			.showSection(reading, Direction.NORTH);
 		scene.overlay()
@@ -144,20 +130,8 @@ public final class DifferentialScenes {
 			.placeNearTarget();
 		scene.idle(150);
 
-		BlockState powered = Blocks.REDSTONE_WIRE.defaultBlockState()
-			.setValue(RedStoneWireBlock.POWER, 15);
-		scene.world()
-			.setBlock(stonePos, Blocks.SMOOTH_STONE.defaultBlockState(), false);
-		scene.world()
-			.setBlock(wireOutPos, powered.setValue(RedStoneWireBlock.NORTH, RedstoneSide.SIDE), false);
-		scene.world()
-			.setBlock(repeaterPos, Blocks.REPEATER.defaultBlockState()
-				.setValue(RepeaterBlock.FACING, Direction.NORTH)
-				.setValue(RepeaterBlock.POWERED, true), false);
-		scene.world()
-			.setBlock(wireLockPos, powered.setValue(RedStoneWireBlock.SOUTH, RedstoneSide.SIDE), false);
-		scene.world()
-			.showSection(loop, Direction.NORTH);
+		// The loop needs the block over the box's side for its wire, so the comparator steps back and reads through stone.
+		buildLockLoop(scene, util);
 		scene.idle(10);
 		scene.world()
 			.setKineticSpeed(west, 32);
@@ -204,6 +178,69 @@ public final class DifferentialScenes {
 			.placeNearTarget();
 		scene.idle(130);
 		scene.markAsFinished();
+	}
+
+	/** Comparator, repeater, then wire round and up over supports to the top of the box, so no part hangs in the air. */
+	private static void buildLockLoop(CreateSceneBuilder scene, SceneBuildingUtil util) {
+		BlockState stone = Blocks.SMOOTH_STONE.defaultBlockState();
+		scene.world()
+			.setBlock(util.grid()
+				.at(3, 1, 3), stone, false);
+		for (int x = 4; x <= 5; x++)
+			scene.world()
+				.setBlock(util.grid()
+					.at(x, 1, 3), stone, false);
+		scene.world()
+			.setBlock(util.grid()
+				.at(3, 1, 4), Blocks.COMPARATOR.defaultBlockState()
+					.setValue(ComparatorBlock.FACING, Direction.NORTH)
+					.setValue(ComparatorBlock.POWERED, true), false);
+		scene.world()
+			.setBlock(util.grid()
+				.at(3, 1, 5), Blocks.REPEATER.defaultBlockState()
+					.setValue(RepeaterBlock.FACING, Direction.NORTH)
+					.setValue(RepeaterBlock.POWERED, true), false);
+
+		wire(scene, util.grid()
+			.at(3, 1, 6), 15, Direction.NORTH, Direction.EAST);
+		wire(scene, util.grid()
+			.at(4, 1, 6), 14, Direction.WEST, Direction.EAST);
+		wire(scene, util.grid()
+			.at(5, 1, 6), 13, Direction.WEST, Direction.NORTH);
+		wire(scene, util.grid()
+			.at(5, 1, 5), 12, Direction.SOUTH, Direction.NORTH);
+		BlockPos climb = util.grid()
+			.at(5, 1, 4);
+		wire(scene, climb, 11, Direction.SOUTH, Direction.NORTH);
+		scene.world()
+			.modifyBlock(climb, state -> state.setValue(RedStoneWireBlock.NORTH, RedstoneSide.UP), false);
+		wire(scene, util.grid()
+			.at(5, 2, 3), 10, Direction.SOUTH, Direction.WEST);
+		wire(scene, util.grid()
+			.at(4, 2, 3), 9, Direction.EAST, Direction.WEST);
+		wire(scene, util.grid()
+			.at(3, 2, 3), 8, Direction.EAST, Direction.NORTH);
+		wire(scene, util.grid()
+			.at(3, 2, 2), 7, Direction.SOUTH, Direction.NORTH);
+
+		scene.world()
+			.showSection(util.select()
+				.fromTo(3, 1, 4, 5, 1, 6)
+				.add(util.select()
+					.fromTo(4, 1, 3, 5, 1, 3))
+				.add(util.select()
+					.fromTo(3, 2, 3, 5, 2, 3))
+				.add(util.select()
+					.position(3, 2, 2)), Direction.DOWN);
+	}
+
+	private static void wire(CreateSceneBuilder scene, BlockPos pos, int power, Direction first, Direction second) {
+		BlockState state = Blocks.REDSTONE_WIRE.defaultBlockState()
+			.setValue(RedStoneWireBlock.POWER, power)
+			.setValue(RedStoneWireBlock.PROPERTY_BY_DIRECTION.get(first), RedstoneSide.SIDE)
+			.setValue(RedStoneWireBlock.PROPERTY_BY_DIRECTION.get(second), RedstoneSide.SIDE);
+		scene.world()
+			.setBlock(pos, state, false);
 	}
 
 	public static void summing(SceneBuilder builder, SceneBuildingUtil util) {
