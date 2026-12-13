@@ -271,15 +271,17 @@ added to the tables in the README and `docs/LISTING.md` (`TranslationBadgeDocsTe
 
 ## Where the languages stand
 
-Four languages ship, all machine translated with Gemini (`gemini-3.5-flash`) and then read line by line by Claude (the audit
-above). None has been read by a native speaker yet, so a line you fix in `human.json` is still the most valuable thing here.
+Five languages ship, all machine translated, mostly with Gemini (`gemini-3.5-flash`), and then read line by line by Claude
+(the audit above). Spanish also ships as `es_mx` and `es_ar`. None has been read by a native speaker yet, so a line you fix in
+`human.json` is still the most valuable thing here.
 
 | Language | Shipped lines | Judged right | Corrected by the audit | Waiting |
 |---|---|---|---|---|
-| Russian (`ru_ru`) | 1537 | 1363 | 174 | none |
-| Simplified Chinese (`zh_cn`) | 1537 | 1297 | 240 | none |
-| Turkish (`tr_tr`) | 1537 | 1353 | 184 | none |
-| Brazilian Portuguese (`pt_br`) | 1542 | 1379 | 163 | none |
+| Russian (`ru_ru`) | 1621 | 1449 | 172 | none |
+| Simplified Chinese (`zh_cn`) | 1621 | 1382 | 239 | none |
+| Turkish (`tr_tr`) | 1621 | 1440 | 181 | none |
+| Brazilian Portuguese (`pt_br`) | 1621 | 1460 | 161 | none |
+| Spanish (`es_es`) | 1621 | 1410 | 211 | none |
 
 The counts come from `python tools/translate.py --audit report`; run it for today's figures. Lines added since the first
 Gemini run were translated by a local `translategemma:12b` and audited the same way (2026-12-11).
@@ -292,7 +294,7 @@ thing left in English. A term in the glossary makes the checks insist on it, so 
 
 ## Not built yet
 
-- The other four languages (`languages.json` marks them as not machine translated), the review by native speakers, and the
+- The other three languages (`languages.json` marks them as not machine translated), the review by native speakers, and the
   per-language smoke pass that screenshots text for overflow. The roadmap (`docs/ROADMAP-3.0.md`, "Translations: the baseline") has the plan.
 - Credits for contributors, and a way to take a sheet back in (`--export` goes out only; for now someone pastes the lines into
   `human.json`).

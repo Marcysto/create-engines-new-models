@@ -1671,8 +1671,8 @@
       "t": "中央差速器"
     },
     "create_engines.goggles.center_differential.hint": {
-      "h": "c33f6e5d06fe",
-      "t": "全轮驱动的分动箱。动力由单传动杆轴面输入，后侧输出端从对面直接穿出，前侧输出端从一侧引出；使用扳手点击侧面可调整其位置。调盘可将扭矩的百分之三十至百分之七十分配给前侧。黏性联轴器会在前后转速差增大时加大锁定力度，红石信号则会将其完全锁定"
+      "h": "d9aaed7bad00",
+      "t": "全轮驱动系统的分动箱。动力从顶部输入，由前侧面和后侧面输出，两端转向相同；使用扳手点击其中任意一端可对调前后。调节拨盘可让前端获得百分之三十到百分之七十的扭矩。粘性联轴器会在前后转速差增大时加大锁止力度，而任何红石信号都会将其完全锁止"
     },
     "create_engines.goggles.center_differential.split": {
       "h": "f8820acba5cd",
@@ -3671,8 +3671,8 @@
       "t": "配备中央差速器的全轮驱动"
     },
     "create_engines.ponder.center_differential.text_1": {
-      "h": "0ba3a2b259f1",
-      "t": "中央差速器是全轮驱动的分动箱。后侧输出端直接穿过它，前侧输出端从一侧引出。使用扳手点击侧面可以移动前侧输出端。"
+      "h": "a38c298edfd8",
+      "t": "中央差速器是全轮驱动系统的分动箱。动力从顶部输入，并向前后两端输出。使用扳手点击任意一端可对调前后方向。"
     },
     "create_engines.ponder.center_differential.text_2": {
       "h": "e1788d8ad916",
@@ -5290,6 +5290,30 @@
       "h": "74699322ba4c",
       "t": "缺少活塞、连杆或缸盖，或者气缸未安装在曲拐上，都会导致该气缸彻底失效。戴护目镜看气缸会明确列出缺失的部件。"
     },
+    "create_engines.ponder.turbo_piped.header": {
+      "h": "cf69b327eb7a",
+      "t": "连接涡轮增压器管道"
+    },
+    "create_engines.ponder.turbo_piped.text_1": {
+      "h": "1a5474b24250",
+      "t": "涡轮增压器无需直接接触缸盖或气口。在这里，排气歧管将两个缸盖的废气汇集到涡轮端面，因此歧管上的每个气缸都能驱动同一个叶轮。"
+    },
+    "create_engines.ponder.turbo_piped.text_2": {
+      "h": "a28e17575c14",
+      "t": "废气从侧面（此处为顶部）排出，新鲜空气从压气机入口端进入。排气口和进气口可以连接任意长度的管道。"
+    },
+    "create_engines.ponder.turbo_piped.text_3": {
+      "h": "5337807adec4",
+      "t": "增压后的空气从另一个侧面排出并流向缸盖。涡轮端面只接收废气，压气机端面只接收进气，而四个侧面则可连接任何接过来的管道。"
+    },
+    "create_engines.ponder.turbo_piped.text_4": {
+      "h": "4c43457eabf6",
+      "t": "将涡轮增压器远离缸盖放置可以为管道腾出空间。在压气机和缸盖之间安装中冷器可以冷却进气。"
+    },
+    "create_engines.ponder.turbo_piped.text_5": {
+      "h": "9bfb4812b0ca",
+      "t": "只有连接关系重要，形状并不影响。缸盖也可以直接螺栓固定到压气机端或涡轮端，另一端则通过管道连接。"
+    },
     "create_engines.ponder.turbo_tuning.header": {
       "h": "fa2931ac6b92",
       "t": "导向叶片与防迟滞"
@@ -5314,6 +5338,26 @@
       "h": "f2d74f92698e",
       "t": "可变截面涡轮增压器由涡轮增压器与精密构件制成。机械增压器对应的升级版本为可变驱动机械增压器：详见《机械增压器、中冷器与多级增压》。"
     },
+    "create_engines.ponder.turbo_twin.header": {
+      "h": "1c9a4aa26f97",
+      "t": "双涡轮增压器"
+    },
+    "create_engines.ponder.turbo_twin.text_1": {
+      "h": "7287ddc9f86b",
+      "t": "一台发动机可以配备多个涡轮增压器。在这里，每个缸盖的废气分别驱动各自的涡轮增压器。"
+    },
+    "create_engines.ponder.turbo_twin.text_2": {
+      "h": "5201ddf81a67",
+      "t": "两个压气机并联接入同一条进气管道：每个气缸获得它们的平均增压压力，而且两个较小的叶轮比一个大叶轮起压更快。"
+    },
+    "create_engines.ponder.turbo_twin.text_3": {
+      "h": "b9d179b8b1b9",
+      "t": "如果为每个涡轮增压器提供独立的进气管道（例如分别连至 V 型发动机的一个缸列），则每个涡轮增压器仅为其对应的气缸增压。"
+    },
+    "create_engines.ponder.turbo_twin.text_4": {
+      "h": "ce91e434af1a",
+      "t": "在同一管道中前后串联的涡轮增压器则会叠加增压压力：详见机械增压器、中冷器与多级增压。"
+    },
     "create_engines.ponder.turbocharger.header": {
       "h": "0ad69b2b0957",
       "t": "强制进气"
@@ -5333,6 +5377,10 @@
     "create_engines.ponder.turbocharger.text_12": {
       "h": "a7a6abbf50e2",
       "t": "机械增压器在其他工况下同样值得选用：无需等待排气即可瞬时建立增压。何时改选机械增压器请参阅其对应页面。"
+    },
+    "create_engines.ponder.turbocharger.text_13": {
+      "h": "d3165fae25b3",
+      "t": "将两个气口直接用螺栓固定上去，只是连接涡轮增压器最简短的方式。接下来的几页将展示由歧管和管道供气的涡轮增压器，以及双涡轮增压布局。"
     },
     "create_engines.ponder.turbocharger.text_2": {
       "h": "361ada3d6308",

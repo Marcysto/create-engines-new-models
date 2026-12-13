@@ -1671,8 +1671,8 @@
       "t": "Orta Diferansiyel"
     },
     "create_engines.goggles.center_differential.hint": {
-      "h": "c33f6e5d06fe",
-      "t": "Dört tekerlekten çekiş sisteminin transfer kutusu. Tahrik, tek şaftlı yüzeyden girer; arka çıkış, tam karşıdaki yüzeyden düz bir şekilde çıkar, ön çıkış ise yan yüzeylerin birinden çıkar. Yan yüzeyde kullanılan bir ayarlı anahtar çıkış yönünü değiştirir. Kadran torkun yüzde 30 ila 70'ini öne verir. Vizkoz kuplaj, ön ve arka arasındaki hız farkı arttıkça daha sıkı kilitler ve herhangi bir kızıltaş sinyali tam kilitler"
+      "h": "d9aaed7bad00",
+      "t": "Dört tekerlekten çekişli bir sistemin transfer kutusu. Tahrik üstten girer, ön ve arka yüzlerden çıkar ve her ikisi de aynı yöne döner; bunlardan birine tutulan Ayarlı Anahtar ön ve arkanın yerini değiştirir. Kadran, torkun yüzde 30 ila 70'ini öne verir. Viskoz bir kavrama, ön ve arka hızları birbirinden farklılaştıkça sistemi daha sert kilitler ve herhangi bir Kızıltaş sinyali sistemi tamamen kilitler"
     },
     "create_engines.goggles.center_differential.split": {
       "h": "f8820acba5cd",
@@ -3671,8 +3671,8 @@
       "t": "Orta Diferansiyel ile Dört Tekerlekten Tahrik"
     },
     "create_engines.ponder.center_differential.text_1": {
-      "h": "0ba3a2b259f1",
-      "t": "Orta Diferansiyel, dört tekerlekten tahrik sisteminin transfer kutusudur. Arka çıkış doğrudan içinden geçer ve ön çıkış bir taraftan çıkar. Yan taraftaki bir Ayarlı Anahtar, ön çıkışı karşıya taşır."
+      "h": "a38c298edfd8",
+      "t": "Orta Diferansiyel, dört tekerlekten çekişli bir sistemin transfer kutusudur. Tahrik üstten girer, ön ve arkaya doğru çıkar. Her iki uçtan birinde kullanılan Ayarlı Anahtar hangisinin ön taraf olduğunu değiştirir."
     },
     "create_engines.ponder.center_differential.text_2": {
       "h": "e1788d8ad916",
@@ -5290,6 +5290,30 @@
       "h": "74699322ba4c",
       "t": "Eksik bir piston, kol veya kapak veya bir krank kolu üzerinde olmayan bir silindir, o silindiri tamamen devre dışı bırakır. Silindirdeki gözlükler tam olarak hangi parçanın olduğunu listeler."
     },
+    "create_engines.ponder.turbo_piped.header": {
+      "h": "cf69b327eb7a",
+      "t": "Turboşarj Boru Tesisatı"
+    },
+    "create_engines.ponder.turbo_piped.text_1": {
+      "h": "1a5474b24250",
+      "t": "Bir turbonun silindir kapağına veya porta temas etmesi gerekmez. Burada bir egzoz manifoldu her iki silindir kapağının egzozunu türbin yüzünde toplar, böylece üzerindeki her silindir tek bir çarkı tahrik eder."
+    },
+    "create_engines.ponder.turbo_piped.text_2": {
+      "h": "a28e17575c14",
+      "t": "Kullanılmış egzoz bir yan yüzden (burada üstten) çıkar ve temiz hava kompresör yüzüne ulaşır. Egzoz Çıkışı ve Hava Girişi istenilen uzunlukta boru mesafesinde olabilir."
+    },
+    "create_engines.ponder.turbo_piped.text_3": {
+      "h": "5337807adec4",
+      "t": "Takviyeli hava başka bir yan yüzden çıkar ve silindir kapaklarına gider. Türbin yüzü sadece egzozu, kompresör yüzü ise sadece emiş havasını alırken, dört yan yüz gelen herhangi bir boruyu kabul eder."
+    },
+    "create_engines.ponder.turbo_piped.text_4": {
+      "h": "4c43457eabf6",
+      "t": "Turbonun silindir kapaklarından uzakta olması sayesinde hatta yer kalır. Kompresör ile silindir kapakları arasındaki bir Ara Soğutucu emiş havasını soğutur."
+    },
+    "create_engines.ponder.turbo_piped.text_5": {
+      "h": "9bfb4812b0ca",
+      "t": "Şekil değil, sadece bağlantılar önemlidir. Bir silindir kapağı doğrudan kompresör veya türbin yüzüne de cıvatalanabilir ve diğer hat borularla bağlanabilir."
+    },
     "create_engines.ponder.turbo_tuning.header": {
       "h": "fa2931ac6b92",
       "t": "Kanatlar ve Anti-Lag"
@@ -5314,6 +5338,26 @@
       "h": "f2d74f92698e",
       "t": "Değişken Geometrili Turboşarj, bir Turboşarj ve bir Hassas Mekanizma'dan yapılır. Kompresörün bu yükseltmedeki versiyonu Değişken Tahrikli Süperşarj'dır: Süperşarjlar, Ara Soğutucular ve Üst Üste Takviye bölümüne bakın."
     },
+    "create_engines.ponder.turbo_twin.header": {
+      "h": "1c9a4aa26f97",
+      "t": "Çift Turboşarj"
+    },
+    "create_engines.ponder.turbo_twin.text_1": {
+      "h": "7287ddc9f86b",
+      "t": "Bir motor birden fazla turbo taşıyabilir. Burada her silindir kapağının egzozu kendi turbosunu tahrik eder."
+    },
+    "create_engines.ponder.turbo_twin.text_2": {
+      "h": "5201ddf81a67",
+      "t": "Her iki kompresör yan yana tek bir emiş borusunu besler: her silindir bunların ortalama takviyesini alır ve iki küçük çark tek bir büyük çarktan daha erken devreye girer."
+    },
+    "create_engines.ponder.turbo_twin.text_3": {
+      "h": "b9d179b8b1b9",
+      "t": "V motorun bir bankına giden hat gibi her biri için ayrı bir emiş borusu olduğunda, her turbo sadece kendi silindirlerine takviye sağlar."
+    },
+    "create_engines.ponder.turbo_twin.text_4": {
+      "h": "ce91e434af1a",
+      "t": "Aynı hatta arka arkaya yerleştirilen turbolar ise basınçlarını katlar: Süperşarjlar, Ara Soğutucular ve Üst Üste Boost bölümüne bakın."
+    },
     "create_engines.ponder.turbocharger.header": {
       "h": "0ad69b2b0957",
       "t": "Aşırı Besleme"
@@ -5333,6 +5377,10 @@
     "create_engines.ponder.turbocharger.text_12": {
       "h": "a7a6abbf50e2",
       "t": "Bir Süperşarj diğer işler için aynı değere sahiptir: beklenecek egzoz olmadan hemen boost. Bunun yerine ne zaman bir tane seçeceğiniz için kendi sayfasına bakın."
+    },
+    "create_engines.ponder.turbocharger.text_13": {
+      "h": "d3165fae25b3",
+      "t": "Her iki portu da doğrudan cıvatalamak, bir turboya tesisat çekmenin sadece en kısa yoludur. Sonraki sayfalarda bir manifold ve borularla beslenen bir turbo ile çift turbo gösterilmektedir."
     },
     "create_engines.ponder.turbocharger.text_2": {
       "h": "361ada3d6308",
@@ -5817,6 +5865,10 @@
     "create_engines.tooltip.jerry_can.pour": {
       "h": "b7900e62894a",
       "t": "Yere bir kova dolusu dökmek için bir blok üzerinde çömelip kullanın"
+    },
+    "create_engines.tooltip.part.balanced_crank_throw": {
+      "h": "0fc6c0a525e0",
+      "t": "Karşı ağırlıklar, bir volanın kütlesi olmadan silindirlerinin dalgalanmasını %%30 oranında engeller: En çok yüksek devir yapması gereken pürüzlü, bir veya iki silindirli motorlarda işe yarar. Biraz daha fazla sürtünme sağlar"
     },
     "create_engines.tooltip.part.crank_throw": {
       "h": "99c4456b66dc",
@@ -6435,14 +6487,5 @@
       "t": "Kafa Curio'ları"
     }
   },
-  "rejected": {
-    "create_engines.tooltip.part.balanced_crank_throw": {
-      "h": "0fc6c0a525e0",
-      "t": "Denge ağırlıkları, bir volanın kütlesi olmadan, silindirlerin neden olduğu titreşimin %30'unu engeller: En iyi performansı, zorlu veya bir-iki silindirli, aynı zamanda yüksek devirlerde çalışan bir motorda gösterir. Biraz daha sürtünme.",
-      "why": [
-        "arguments differ: English %% x1, translation none",
-        "has a % that is not an argument or %% (it would show as \"Format error\")"
-      ]
-    }
-  }
+  "rejected": {}
 }

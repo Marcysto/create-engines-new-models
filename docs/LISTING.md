@@ -245,7 +245,7 @@ covers only what its checks try, not every way of playing the two together.
 
 ## 🌍 Translations
 
-The mod ships in English, Russian, Simplified Chinese, Turkish and Brazilian Portuguese. A fix to a line, or a whole new language, is welcome: see [docs/TRANSLATING.md](https://github.com/R-unic/create-engines/blob/master/docs/TRANSLATING.md). Click a badge for its numbers.
+The mod ships in English, Russian, Simplified Chinese, Turkish, Brazilian Portuguese and Spanish. A fix to a line, or a whole new language, is welcome: see [docs/TRANSLATING.md](https://github.com/R-unic/create-engines/blob/master/docs/TRANSLATING.md). Click a badge for its numbers.
 
 | Language | Lines translated |
 |---|---|
@@ -287,6 +287,9 @@ that changes how an existing engine behaves says so in its changelog. More on
 
 ## Changelog for 2.9.0
 
+- New, **Brazilian Portuguese and Spanish** (`es_es`, also used for `es_mx` and `es_ar`): the whole mod is translated. Russian,
+  Simplified Chinese and Turkish are filled in for everything added since 2.8. All are machine translated and checked by Claude,
+  not yet read by native speakers.
 - New, **the creative tab is split into titled sections:** Engine, Engine Parts, Casings, Airflow and Cooling, Fuel and
   Refining, and Power and Tools, each under its own name plate. Starters, differentials, batteries and instruments now come
   after the fuels, beside the blueprints and service kits; search and recipe viewers list the items as before.

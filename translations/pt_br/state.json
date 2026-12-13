@@ -1534,8 +1534,8 @@
       "t": "Diferencial Central"
     },
     "create_engines.goggles.center_differential.hint": {
-      "h": "c33f6e5d06fe",
-      "t": "A caixa de transferência de uma tração integral. A força entra pela face com o eixo único, a saída traseira sai diretamente pela face oposta e a saída dianteira sai por um dos lados; usar uma Chave-inglesa em um lado move a saída. O painel ajustável atribui de 30 a 70 por cento do torque para a dianteira. Um acoplamento viscoso o bloqueia com mais força quanto maior for a diferença entre a dianteira e a traseira, e qualquer sinal de redstone o bloqueia totalmente"
+      "h": "d9aaed7bad00",
+      "t": "A caixa de transferência de uma tração integral. A força entra pelo topo e sai pelas faces frontal e traseira, ambas girando no mesmo sentido; uma Chave-inglesa em qualquer uma delas inverte a frente e a traseira. O mostrador dá à frente de 30 a 70 por cento do torque. Um acoplamento viscoso o bloqueia com mais força quanto mais rápido a frente e a traseira diferirem, e qualquer sinal de redstone o bloqueia totalmente"
     },
     "create_engines.goggles.center_differential.split": {
       "h": "f8820acba5cd",
@@ -3534,8 +3534,8 @@
       "t": "Tração Integral com Diferencial Central"
     },
     "create_engines.ponder.center_differential.text_1": {
-      "h": "0ba3a2b259f1",
-      "t": "Um Diferencial Central é a caixa de transferência de uma tração integral. A saída traseira passa direto por ele e a saída dianteira sai por um dos lados. Usar uma Chave-inglesa em um dos lados move a saída dianteira."
+      "h": "a38c298edfd8",
+      "t": "Um Diferencial Central é a caixa de transferência de uma tração integral. A força entra pelo topo e sai pela frente e pela traseira. Uma Chave-inglesa em qualquer uma das extremidades inverte qual é a frente."
     },
     "create_engines.ponder.center_differential.text_2": {
       "h": "e1788d8ad916",
@@ -5153,6 +5153,30 @@
       "h": "74699322ba4c",
       "t": "Um pistão, biela ou cabeçote ausente, ou um cilindro fora de um braço, desativa esse cilindro completamente. Óculos no cilindro listam exatamente qual peça está faltando."
     },
+    "create_engines.ponder.turbo_piped.header": {
+      "h": "cf69b327eb7a",
+      "t": "Encanando um Turbocompressor"
+    },
+    "create_engines.ponder.turbo_piped.text_1": {
+      "h": "1a5474b24250",
+      "t": "Um turbo não precisa tocar em um cabeçote ou em um duto. Aqui, um coletor de escapamento reúne o escapamento de ambos os cabeçotes em sua face da turbina, para que cada cilindro nele acione o mesmo rotor."
+    },
+    "create_engines.ponder.turbo_piped.text_2": {
+      "h": "a28e17575c14",
+      "t": "Os gases queimados saem por uma face lateral, aqui o topo, e o ar limpo chega pela face do compressor. A Saída de Escapamento e a Admissão de Ar podem estar a qualquer comprimento de cano de distância."
+    },
+    "create_engines.ponder.turbo_piped.text_3": {
+      "h": "5337807adec4",
+      "t": "O ar pressurizado sai por outra lateral e vai para os cabeçotes. A face da turbina recebe apenas escapamento e a face do compressor apenas admissão, enquanto as quatro laterais aceitam qualquer cano que chegar."
+    },
+    "create_engines.ponder.turbo_piped.text_4": {
+      "h": "4c43457eabf6",
+      "t": "Com o turbo longe dos cabeçotes, há espaço no trajeto. Um Intercooler entre o compressor e os cabeçotes resfria a carga."
+    },
+    "create_engines.ponder.turbo_piped.text_5": {
+      "h": "9bfb4812b0ca",
+      "t": "Apenas as conexões contam, não a forma. Um cabeçote também pode ser parafusado diretamente na face do compressor ou na face da turbina, com o outro trajeto encanado."
+    },
     "create_engines.ponder.turbo_tuning.header": {
       "h": "fa2931ac6b92",
       "t": "Aletas e Anti-Lag"
@@ -5177,6 +5201,26 @@
       "h": "f2d74f92698e",
       "t": "Um Turbocompressor de Geometria Variável é feito a partir de um Turbocompressor e um Mecanismo de Precisão. A versão do compressor para essa melhoria é o Compressor de Acionamento Variável: consulte Compressores, Intercoolers e Sobrepressão Empilhada."
     },
+    "create_engines.ponder.turbo_twin.header": {
+      "h": "1c9a4aa26f97",
+      "t": "Turbocompressores Duplos"
+    },
+    "create_engines.ponder.turbo_twin.text_1": {
+      "h": "7287ddc9f86b",
+      "t": "Um motor pode ter vários turbos. Aqui, o escapamento de cada cabeçote aciona o seu próprio."
+    },
+    "create_engines.ponder.turbo_twin.text_2": {
+      "h": "5201ddf81a67",
+      "t": "Ambos os compressores alimentam um cano de admissão, lado a lado: cada cilindro recebe a pressão média deles, e os dois rotores menores entram em rotação mais cedo do que um grande."
+    },
+    "create_engines.ponder.turbo_twin.text_3": {
+      "h": "b9d179b8b1b9",
+      "t": "Com um cano de admissão separado para cada um, como em uma bancada de um motor em V, cada turbo pressuriza apenas seus próprios cilindros."
+    },
+    "create_engines.ponder.turbo_twin.text_4": {
+      "h": "ce91e434af1a",
+      "t": "Turbos um atrás do outro no mesmo trajeto acumulam suas pressões: veja Compressores, Intercoolers e Sobrepressão Empilhada."
+    },
     "create_engines.ponder.turbocharger.header": {
       "h": "0ad69b2b0957",
       "t": "Indução Forçada"
@@ -5196,6 +5240,10 @@
     "create_engines.ponder.turbocharger.text_12": {
       "h": "a7a6abbf50e2",
       "t": "Um Compressor vale o mesmo para outros trabalhos: sobrepressão imediata, sem necessidade de esperar pelo escapamento. Veja sua página para saber quando escolher um em vez deste."
+    },
+    "create_engines.ponder.turbocharger.text_13": {
+      "h": "d3165fae25b3",
+      "t": "Parafusar ambos os dutos diretamente é apenas a maneira mais curta de encanar um turbo. As próximas páginas mostram um alimentado por um coletor e canos, e turbos duplos."
     },
     "create_engines.ponder.turbocharger.text_2": {
       "h": "361ada3d6308",

@@ -881,6 +881,12 @@
     "t": "855e319adb2b",
     "verdict": "ok"
   },
+  "block.create_engines.center_differential": {
+    "by": "claude",
+    "h": "d2fba12d0e71",
+    "t": "5405d3fbe01c",
+    "verdict": "ok"
+  },
   "block.create_engines.column_section": {
     "by": "claude",
     "h": "d61092d57616",
@@ -1336,6 +1342,12 @@
     "verdict": "fixed",
     "was": "Válvula de Borboleta",
     "why": "Same name as the Butterfly Valve item; the block is a throttle body, as the goggles and Ponder call it."
+  },
+  "block.create_engines.torsen_differential": {
+    "by": "claude",
+    "h": "f673274cd242",
+    "t": "f3eb7b4fe71e",
+    "verdict": "ok"
   },
   "block.create_engines.transmission": {
     "by": "claude",
@@ -1952,6 +1964,24 @@
     "t": "80bc39448f14",
     "verdict": "ok"
   },
+  "create_engines.display_source.differential_slip": {
+    "by": "claude",
+    "h": "45c1060d87d7",
+    "t": "2cf8d389c25f",
+    "verdict": "ok"
+  },
+  "create_engines.display_source.differential_speed_a": {
+    "by": "claude",
+    "h": "e17590fb9af7",
+    "t": "e195591ddc61",
+    "verdict": "ok"
+  },
+  "create_engines.display_source.differential_speed_b": {
+    "by": "claude",
+    "h": "c1637e8beb67",
+    "t": "8c67cc03c69d",
+    "verdict": "ok"
+  },
   "create_engines.display_source.engine_boost": {
     "by": "claude",
     "h": "60a5fb5b8c2a",
@@ -2016,6 +2046,18 @@
     "by": "claude",
     "h": "684f3536ca77",
     "t": "8a9509277e0f",
+    "verdict": "ok"
+  },
+  "create_engines.display_source.summing_share_a": {
+    "by": "claude",
+    "h": "907d14531ef7",
+    "t": "e9b6a21b5c86",
+    "verdict": "ok"
+  },
+  "create_engines.display_source.summing_share_b": {
+    "by": "claude",
+    "h": "0184643aba08",
+    "t": "de94e1deeb19",
     "verdict": "ok"
   },
   "create_engines.display_source.sump_levels": {
@@ -2355,6 +2397,24 @@
     "by": "claude",
     "h": "d409425f5eed",
     "t": "a027968558bf",
+    "verdict": "ok"
+  },
+  "create_engines.goggles.center_differential": {
+    "by": "claude",
+    "h": "d2fba12d0e71",
+    "t": "5405d3fbe01c",
+    "verdict": "ok"
+  },
+  "create_engines.goggles.center_differential.hint": {
+    "by": "claude",
+    "h": "d9aaed7bad00",
+    "t": "a3be7df1680d",
+    "verdict": "ok"
+  },
+  "create_engines.goggles.center_differential.split": {
+    "by": "claude",
+    "h": "f8820acba5cd",
+    "t": "1e35c6d34a5c",
     "verdict": "ok"
   },
   "create_engines.goggles.column.catalyst": {
@@ -2698,8 +2758,8 @@
   },
   "create_engines.goggles.differential.tied": {
     "by": "claude",
-    "h": "4cf3d09335a6",
-    "t": "6f37e41d7f7b",
+    "h": "08d853662da0",
+    "t": "bf3001299f5e",
     "verdict": "ok"
   },
   "create_engines.goggles.dual_mass": {
@@ -3012,6 +3072,30 @@
     "by": "claude",
     "h": "5f79e810a7f9",
     "t": "305f04cf5383",
+    "verdict": "ok"
+  },
+  "create_engines.goggles.flare_stack": {
+    "by": "claude",
+    "h": "0a0bc977473f",
+    "t": "492a62c8f9ad",
+    "verdict": "ok"
+  },
+  "create_engines.goggles.flare_stack.burning": {
+    "by": "claude",
+    "h": "edfb92e7f8d6",
+    "t": "afbdda9c6375",
+    "verdict": "ok"
+  },
+  "create_engines.goggles.flare_stack.hint": {
+    "by": "claude",
+    "h": "b29acfb7a911",
+    "t": "42a378ce4fa2",
+    "verdict": "ok"
+  },
+  "create_engines.goggles.flare_stack.idle": {
+    "by": "claude",
+    "h": "9028d28d21ca",
+    "t": "1fccc87739e6",
     "verdict": "ok"
   },
   "create_engines.goggles.flex": {
@@ -4139,6 +4223,36 @@
     "t": "bd4cad9923c7",
     "verdict": "ok"
   },
+  "create_engines.goggles.split_pin": {
+    "by": "claude",
+    "h": "dbb581678b37",
+    "t": "2d763323932c",
+    "verdict": "ok"
+  },
+  "create_engines.goggles.split_pin.idle": {
+    "by": "claude",
+    "h": "7831df5abe9d",
+    "t": "e27cfc1ef3fa",
+    "verdict": "ok"
+  },
+  "create_engines.goggles.split_pin.rod.ahead": {
+    "by": "claude",
+    "h": "68bfbf716af2",
+    "t": "525197c18d2f",
+    "verdict": "ok"
+  },
+  "create_engines.goggles.split_pin.rod.behind": {
+    "by": "claude",
+    "h": "fcffe3d58f07",
+    "t": "fe669a6dbde7",
+    "verdict": "ok"
+  },
+  "create_engines.goggles.split_pin.rod.centre": {
+    "by": "claude",
+    "h": "5d5a818cd825",
+    "t": "653b775ec57c",
+    "verdict": "ok"
+  },
   "create_engines.goggles.spring_pack": {
     "by": "claude",
     "h": "6d4f245147c9",
@@ -4289,10 +4403,34 @@
     "t": "482832d894c6",
     "verdict": "ok"
   },
+  "create_engines.goggles.summing_differential.bias": {
+    "by": "claude",
+    "h": "ef32660f12bf",
+    "t": "2b8e807ee45e",
+    "verdict": "ok"
+  },
+  "create_engines.goggles.summing_differential.clutch": {
+    "by": "claude",
+    "h": "916d96351706",
+    "t": "f5d585216dac",
+    "verdict": "ok"
+  },
+  "create_engines.goggles.summing_differential.engine": {
+    "by": "claude",
+    "h": "5c79d09ec09a",
+    "t": "716f1e9f17ff",
+    "verdict": "ok"
+  },
+  "create_engines.goggles.summing_differential.engine_dropped": {
+    "by": "claude",
+    "h": "c55bfe01f2a2",
+    "t": "42e806153e9b",
+    "verdict": "ok"
+  },
   "create_engines.goggles.summing_differential.hint": {
     "by": "claude",
-    "h": "26460b710e16",
-    "t": "ce775d385e66",
+    "h": "32ffdeb449ea",
+    "t": "acb39820499b",
     "verdict": "ok"
   },
   "create_engines.goggles.summing_differential.loads": {
@@ -4545,6 +4683,24 @@
     "by": "claude",
     "h": "0c17df939a4d",
     "t": "d6039d1c8598",
+    "verdict": "ok"
+  },
+  "create_engines.goggles.torsen_differential": {
+    "by": "claude",
+    "h": "aa78a9901e72",
+    "t": "9957d786141f",
+    "verdict": "ok"
+  },
+  "create_engines.goggles.torsen_differential.hint": {
+    "by": "claude",
+    "h": "31148704f51f",
+    "t": "32e19c9a455c",
+    "verdict": "ok"
+  },
+  "create_engines.goggles.torsen_differential.ratio": {
+    "by": "claude",
+    "h": "4e05e5951eab",
+    "t": "5be4cbe537e6",
     "verdict": "ok"
   },
   "create_engines.goggles.transmission": {
@@ -5307,13 +5463,10 @@
     "verdict": "ok"
   },
   "create_engines.ponder.camshaft.text_1": {
-    "fix": "Um Ressalto do Comando tocando um cabeçote do cilindro, ou o bloco do cilindro abaixo dele, abre suas válvulas e aciona seu injetor conforme o comando de válvulas gira. Mantenha o comando de válvulas contínuo: um Eixo simples entre seus blocos deixa os ressaltos isolados dele, sem comando para acioná-los.",
-    "h": "a007d4be0aa0",
-    "severity": "minor",
-    "t": "dd525fe4e1ea",
-    "verdict": "fixed",
-    "was": "Um Ressalto do Comando tocando um cabeçote do cilindro, ou o bloco do cilindro abaixo dele, abre suas válvulas e aciona seu injetor conforme o comando de válvulas gira. Mantenha o comando de válvulas contínuo: um Eixo simples entre seus blocos deixa os ressaltos isolados dele, sem cam para acioná-los.",
-    "why": "\"Cam\" was left in English."
+    "by": "claude",
+    "h": "48c3fbdf328e",
+    "t": "ee83d8293874",
+    "verdict": "ok"
   },
   "create_engines.ponder.camshaft.text_2": {
     "by": "claude",
@@ -5349,6 +5502,30 @@
     "by": "claude",
     "h": "bd62144ee000",
     "t": "43b39c8611cb",
+    "verdict": "ok"
+  },
+  "create_engines.ponder.center_differential.header": {
+    "by": "claude",
+    "h": "5517809343c2",
+    "t": "99982ee0cc4d",
+    "verdict": "ok"
+  },
+  "create_engines.ponder.center_differential.text_1": {
+    "by": "claude",
+    "h": "a38c298edfd8",
+    "t": "34eac6b181f5",
+    "verdict": "ok"
+  },
+  "create_engines.ponder.center_differential.text_2": {
+    "by": "claude",
+    "h": "e1788d8ad916",
+    "t": "ea1d1f7548b0",
+    "verdict": "ok"
+  },
+  "create_engines.ponder.center_differential.text_3": {
+    "by": "claude",
+    "h": "18e0ec422f9b",
+    "t": "bf56758e2968",
     "verdict": "ok"
   },
   "create_engines.ponder.choosing_a_fuel.header": {
@@ -5433,13 +5610,10 @@
     "why": "\"Crank throw\" is a braço, not the whole crankshaft."
   },
   "create_engines.ponder.compact_v.text_6": {
-    "fix": "É também assim que um motor grande se mantém rígido. Um virabrequim longo se torce sob carga: além de oito braços simples em um virabrequim (cinco Leves, dezesseis Pesados) isso custa rendimento, cerca de 2,5 por cento por braço.",
-    "h": "80ffc3cf8ef7",
-    "severity": "major",
-    "t": "381fe26940bc",
-    "verdict": "fixed",
-    "was": "É também assim que um motor grande se mantém rígido. Um virabrequim longo se torce sob carga: além de oito virabrequins simples em uma linha (cinco Leves, dezesseis Pesados) isso custa rendimento, cerca de 2,5 por cento por virabrequim.",
-    "why": "\"Crank throw\" is a braço, not the whole crankshaft."
+    "by": "claude",
+    "h": "17ba2279e932",
+    "t": "6a26ddeecd39",
+    "verdict": "ok"
   },
   "create_engines.ponder.compact_v.text_7": {
     "fix": "Um V12 tem seis braços e não perde nada, enquanto um doze em linha tem doze. Virabrequins conectados por engrenagens na proporção de um para um contam como linhas separadas.",
@@ -5450,6 +5624,18 @@
     "was": "Um V12 tem seis virabrequins e não perde nada, enquanto um doze em linha tem doze. Virabrequins conectados por engrenagens na proporção de um para um contam como linhas separadas.",
     "why": "\"Crank throw\" is a braço, not the whole crankshaft."
   },
+  "create_engines.ponder.compact_v.text_8": {
+    "by": "claude",
+    "h": "3257044a5490",
+    "t": "2a43637b6002",
+    "verdict": "ok"
+  },
+  "create_engines.ponder.compact_v.text_9": {
+    "by": "claude",
+    "h": "e1ef837077fb",
+    "t": "671ba9fc31ab",
+    "verdict": "ok"
+  },
   "create_engines.ponder.compression.header": {
     "by": "claude",
     "h": "0be2e176c409",
@@ -5458,8 +5644,8 @@
   },
   "create_engines.ponder.compression.text_1": {
     "by": "claude",
-    "h": "ca141faf8717",
-    "t": "ee4a52d06762",
+    "h": "89374b3b49be",
+    "t": "8f7a243bb451",
     "verdict": "ok"
   },
   "create_engines.ponder.compression.text_2": {
@@ -5827,8 +6013,8 @@
   },
   "create_engines.ponder.electric_parts.text_2": {
     "by": "claude",
-    "h": "c33abcd50977",
-    "t": "46d392b2ac44",
+    "h": "6eadb5bfd5c6",
+    "t": "43ad1e18f260",
     "verdict": "ok"
   },
   "create_engines.ponder.electric_parts.text_3": {
@@ -5925,13 +6111,10 @@
     "verdict": "ok"
   },
   "create_engines.ponder.engine_readouts.text_4": {
-    "fix": "A carga é o quanto da sua especificação a rede exige dele. A temperatura fornece os graus, ou uma barra que fica cheia quando o bloco está aquecido. O Boost do Motor e o Torque Nominal do Motor também estão lá, e a Falha do Motor indica o que está errado.",
-    "h": "e42d6c6d1f0f",
-    "severity": "major",
-    "t": "a8914793ac32",
-    "verdict": "fixed",
-    "was": "A carga é o quanto da sua especificação a rede exige dele. A temperatura fornece os graus, ou uma barra que fica cheia quando o bloco está aquecido. O Turbocompressor do Motor e o Torque Nominal do Motor também estão lá, e a Falha do Motor indica o que está errado.",
-    "why": "\"Engine Boost\" became \"O Turbocompressor do Motor\", which is a different thing."
+    "by": "claude",
+    "h": "0e27f145302e",
+    "t": "64c6fb11a27f",
+    "verdict": "ok"
   },
   "create_engines.ponder.engine_readouts.text_5": {
     "by": "claude",
@@ -6097,8 +6280,8 @@
   },
   "create_engines.ponder.flywheel.text_2": {
     "by": "claude",
-    "h": "ecd6ad1c7357",
-    "t": "aa65905c8ea9",
+    "h": "af46f4006766",
+    "t": "3680d8546100",
     "verdict": "ok"
   },
   "create_engines.ponder.flywheel.text_3": {
@@ -6160,8 +6343,8 @@
   },
   "create_engines.ponder.fuels.text_4": {
     "by": "claude",
-    "h": "e58b38c2be64",
-    "t": "a7da312e2af7",
+    "h": "fc04e5462028",
+    "t": "17a361435d7e",
     "verdict": "ok"
   },
   "create_engines.ponder.fuels.text_5": {
@@ -6352,8 +6535,8 @@
   },
   "create_engines.ponder.heat_exchanger.text_9": {
     "by": "claude",
-    "h": "36b679a6a480",
-    "t": "994dbb2a5369",
+    "h": "d6881e86b0b8",
+    "t": "ed8fdb34150f",
     "verdict": "ok"
   },
   "create_engines.ponder.heavy_starter.header": {
@@ -6767,6 +6950,12 @@
     "t": "09d1f02d37e3",
     "verdict": "ok"
   },
+  "create_engines.ponder.moving_engine.text_5": {
+    "by": "claude",
+    "h": "30173d02b310",
+    "t": "9c2827432347",
+    "verdict": "ok"
+  },
   "create_engines.ponder.muffler.header": {
     "by": "claude",
     "h": "8cb639a0f01d",
@@ -6927,13 +7116,10 @@
     "verdict": "ok"
   },
   "create_engines.ponder.radiator.text_3": {
-    "fix": "Um motor mais frio respira melhor. Água ou Líquido de Arrefecimento em um Cárter dissipa o calor e é consumido ao fazer isso; um Radiador mantém seu líquido de arrefecimento.",
-    "h": "3395e5eadb48",
-    "severity": "major",
-    "t": "50092ebd48a5",
-    "verdict": "fixed",
-    "was": "Um motor mais frio respira melhor. Água ou Arrefecedor de Motor em um Cárter dissipa o calor e é consumido ao fazer isso; um Radiador mantém seu arrefecedor.",
-    "why": "\"Coolant\" is Líquido de Arrefecimento, as the fluid is named."
+    "by": "claude",
+    "h": "2fc75e347f5a",
+    "t": "3867cdd89518",
+    "verdict": "ok"
   },
   "create_engines.ponder.radiator.text_4": {
     "by": "claude",
@@ -6964,8 +7150,8 @@
   },
   "create_engines.ponder.radiator.text_8": {
     "by": "claude",
-    "h": "1d810e9f9215",
-    "t": "d7f644f5e6f3",
+    "h": "a3baa069f0e6",
+    "t": "e46944d9760c",
     "verdict": "ok"
   },
   "create_engines.ponder.rain_cap.header": {
@@ -7036,11 +7222,17 @@
   },
   "create_engines.ponder.refinery.text_5": {
     "by": "claude",
-    "h": "f75adfb36988",
-    "t": "78fda9319105",
+    "h": "b5e6bec400c6",
+    "t": "4e3a5dfd332d",
     "verdict": "ok"
   },
   "create_engines.ponder.refinery.text_6": {
+    "by": "claude",
+    "h": "f74d44b630d8",
+    "t": "6900e727e3ae",
+    "verdict": "ok"
+  },
+  "create_engines.ponder.refinery.text_7": {
     "by": "claude",
     "h": "bb4d20a452ee",
     "t": "fe4bc1a2f9d3",
@@ -7126,8 +7318,8 @@
   },
   "create_engines.ponder.rotor.text_8": {
     "by": "claude",
-    "h": "7a3a03c152bf",
-    "t": "7c26b14fecdb",
+    "h": "0a009d32533c",
+    "t": "087e30883149",
     "verdict": "ok"
   },
   "create_engines.ponder.soot_trap.header": {
@@ -7229,6 +7421,54 @@
     "t": "05b35d0a0c32",
     "verdict": "ok"
   },
+  "create_engines.ponder.split_pin.header": {
+    "by": "claude",
+    "h": "4a066cd9049c",
+    "t": "7d9f94669908",
+    "verdict": "ok"
+  },
+  "create_engines.ponder.split_pin.text_1": {
+    "by": "claude",
+    "h": "efe1d13ac74b",
+    "t": "a7120fae1194",
+    "verdict": "ok"
+  },
+  "create_engines.ponder.split_pin.text_2": {
+    "by": "claude",
+    "h": "77d64487333a",
+    "t": "5c55bef8288e",
+    "verdict": "ok"
+  },
+  "create_engines.ponder.split_pin.text_3": {
+    "by": "claude",
+    "h": "2e60cd2aac57",
+    "t": "0c9a39217b9f",
+    "verdict": "ok"
+  },
+  "create_engines.ponder.split_pin.text_4": {
+    "by": "claude",
+    "h": "b4d59f886de8",
+    "t": "c2868aa56884",
+    "verdict": "ok"
+  },
+  "create_engines.ponder.split_pin.text_5": {
+    "by": "claude",
+    "h": "a70cfda41ee3",
+    "t": "7c7c5103b9f8",
+    "verdict": "ok"
+  },
+  "create_engines.ponder.split_pin.text_6": {
+    "by": "claude",
+    "h": "38eb65a55254",
+    "t": "a314a4831bf8",
+    "verdict": "ok"
+  },
+  "create_engines.ponder.split_pin.text_7": {
+    "by": "claude",
+    "h": "7894f3cf6305",
+    "t": "e3ca072d6a7c",
+    "verdict": "ok"
+  },
   "create_engines.ponder.starter.header": {
     "by": "claude",
     "h": "fc1b619aa65c",
@@ -7313,6 +7553,24 @@
     "t": "bdbdef095188",
     "verdict": "ok"
   },
+  "create_engines.ponder.summing_differential.text_6": {
+    "by": "claude",
+    "h": "a266d3796910",
+    "t": "fbdcc3d5ec67",
+    "verdict": "ok"
+  },
+  "create_engines.ponder.summing_differential.text_7": {
+    "by": "claude",
+    "h": "7e2af64ec94b",
+    "t": "85eb35dd2b3d",
+    "verdict": "ok"
+  },
+  "create_engines.ponder.summing_differential.text_8": {
+    "by": "claude",
+    "h": "856918701cc9",
+    "t": "4472338bafe2",
+    "verdict": "ok"
+  },
   "create_engines.ponder.sump.header": {
     "by": "claude",
     "h": "44588cc3819c",
@@ -7383,13 +7641,10 @@
     "why": "\"Used Oil\" was left in English."
   },
   "create_engines.ponder.sump.text_7": {
-    "fix": "O Óleo Usado precisa ser drenado por tubos, caso contrário a troca para. Queime-o como um combustível fraco, processe-o de volta em óleo, transforme-o em carvão vegetal ou descarte-o: consulte Fabricação de Combustível em uma Bacia.",
-    "h": "9ba8509b2e2d",
-    "severity": "major",
-    "t": "0535eb73a8df",
-    "verdict": "fixed",
-    "was": "O Used Oil precisa ser drenado por tubos, caso contrário a troca para. Queime-o como um combustível fraco, processe-o de volta em óleo, transforme-o em carvão vegetal ou descarte-o: consulte Fabricação de Combustível em uma Bacia.",
-    "why": "\"Used Oil\" was left in English."
+    "by": "claude",
+    "h": "3a35373db028",
+    "t": "b5b57e5c51ed",
+    "verdict": "ok"
   },
   "create_engines.ponder.sump.text_8": {
     "by": "claude",
@@ -7495,8 +7750,8 @@
   },
   "create_engines.ponder.supercharger.text_8": {
     "by": "claude",
-    "h": "26fe775cc586",
-    "t": "e8417958f76c",
+    "h": "6c326a0dd201",
+    "t": "b3c1bdb21a5f",
     "verdict": "ok"
   },
   "create_engines.ponder.supercharger.text_9": {
@@ -7546,8 +7801,8 @@
   },
   "create_engines.ponder.throttle.text_4": {
     "by": "claude",
-    "h": "77d5069bb3db",
-    "t": "f43095c2ce96",
+    "h": "1ae7da35cb58",
+    "t": "8f1cd733e407",
     "verdict": "ok"
   },
   "create_engines.ponder.throttle.text_5": {
@@ -7635,6 +7890,54 @@
     "by": "claude",
     "h": "ad12a0aa75b7",
     "t": "6b64c6a1db84",
+    "verdict": "ok"
+  },
+  "create_engines.ponder.torsen_differential.header": {
+    "by": "claude",
+    "h": "8ca860232c24",
+    "t": "ce21e6ef8538",
+    "verdict": "ok"
+  },
+  "create_engines.ponder.torsen_differential.text_1": {
+    "by": "claude",
+    "h": "d2bbd0e9ea10",
+    "t": "12f950e3d3d4",
+    "verdict": "ok"
+  },
+  "create_engines.ponder.torsen_differential.text_2": {
+    "by": "claude",
+    "h": "d99297c519db",
+    "t": "4eecebc3389b",
+    "verdict": "ok"
+  },
+  "create_engines.ponder.torsen_differential.text_3": {
+    "by": "claude",
+    "h": "66b6e97e3637",
+    "t": "ba2d88933879",
+    "verdict": "ok"
+  },
+  "create_engines.ponder.torsen_differential.text_4": {
+    "by": "claude",
+    "h": "9a44d6efc867",
+    "t": "6dbbaa748bf5",
+    "verdict": "ok"
+  },
+  "create_engines.ponder.torsen_differential.text_5": {
+    "by": "claude",
+    "h": "995fda9aeb90",
+    "t": "98b9d1465dca",
+    "verdict": "ok"
+  },
+  "create_engines.ponder.torsen_differential.text_6": {
+    "by": "claude",
+    "h": "c72db939e35c",
+    "t": "980d39ff5c13",
+    "verdict": "ok"
+  },
+  "create_engines.ponder.torsen_differential.text_7": {
+    "by": "claude",
+    "h": "99536b883d28",
+    "t": "11af923aae6f",
     "verdict": "ok"
   },
   "create_engines.ponder.transmission.header": {
@@ -7792,20 +8095,20 @@
   },
   "create_engines.ponder.troubleshooting_start.text_6": {
     "by": "claude",
-    "h": "0f1f030e32e3",
-    "t": "1aa4402df909",
+    "h": "e19037055e48",
+    "t": "3e0c6bb551d2",
     "verdict": "ok"
   },
   "create_engines.ponder.troubleshooting_start.text_7": {
     "by": "claude",
-    "h": "fcfbae02f2b3",
-    "t": "0ee2ec1e2aac",
+    "h": "9a91ba989c04",
+    "t": "bd3c6947dccd",
     "verdict": "ok"
   },
   "create_engines.ponder.troubleshooting_start.text_8": {
     "by": "claude",
-    "h": "b9b01eccfcf7",
-    "t": "45b1fdb98723",
+    "h": "7632971c446d",
+    "t": "b454758fdd49",
     "verdict": "ok"
   },
   "create_engines.ponder.troubleshooting_start.text_9": {
@@ -7816,6 +8119,45 @@
     "verdict": "fixed",
     "was": "Um pistão, biela ou cabeçote ausente, ou um cilindro fora do virabrequim, desativa esse cilindro completamente. Óculos no cilindro listam exatamente qual peça está faltando.",
     "why": "\"Crank throw\" became \"virabrequim\"."
+  },
+  "create_engines.ponder.turbo_piped.header": {
+    "by": "claude",
+    "h": "cf69b327eb7a",
+    "t": "0478760015ac",
+    "verdict": "ok"
+  },
+  "create_engines.ponder.turbo_piped.text_1": {
+    "by": "claude",
+    "h": "1a5474b24250",
+    "t": "37f37dd516ad",
+    "verdict": "ok"
+  },
+  "create_engines.ponder.turbo_piped.text_2": {
+    "fix": "Os gases queimados saem por uma face lateral, aqui o topo, e o ar limpo chega pela face do compressor. A Saída de Escapamento e a Admissão de Ar podem estar a qualquer comprimento de cano de distância.",
+    "h": "a28e17575c14",
+    "severity": "minor",
+    "t": "bc0dd0aa543b",
+    "verdict": "fixed",
+    "was": "O escapamento queimado sai por uma face lateral, aqui o topo, e o ar limpo chega pela face do compressor. A Saída de Escapamento e a Admissão de Ar podem estar a qualquer comprimento de cano de distância.",
+    "why": "unnatural"
+  },
+  "create_engines.ponder.turbo_piped.text_3": {
+    "by": "claude",
+    "h": "5337807adec4",
+    "t": "e24ad8d158bf",
+    "verdict": "ok"
+  },
+  "create_engines.ponder.turbo_piped.text_4": {
+    "by": "claude",
+    "h": "4c43457eabf6",
+    "t": "ede3ca0fad96",
+    "verdict": "ok"
+  },
+  "create_engines.ponder.turbo_piped.text_5": {
+    "by": "claude",
+    "h": "9bfb4812b0ca",
+    "t": "d2c08a5294fe",
+    "verdict": "ok"
   },
   "create_engines.ponder.turbo_tuning.header": {
     "by": "claude",
@@ -7853,6 +8195,42 @@
     "t": "410c0ea1544a",
     "verdict": "ok"
   },
+  "create_engines.ponder.turbo_twin.header": {
+    "by": "claude",
+    "h": "1c9a4aa26f97",
+    "t": "590b7417e4d9",
+    "verdict": "ok"
+  },
+  "create_engines.ponder.turbo_twin.text_1": {
+    "fix": "Um motor pode ter vários turbos. Aqui, o escapamento de cada cabeçote aciona o seu próprio.",
+    "h": "7287ddc9f86b",
+    "severity": "minor",
+    "t": "c8bd67774fee",
+    "verdict": "fixed",
+    "was": "Um motor pode transportar vários turbos. Aqui, o escapamento de cada cabeçote aciona o seu próprio.",
+    "why": "transportar is literal"
+  },
+  "create_engines.ponder.turbo_twin.text_2": {
+    "by": "claude",
+    "h": "5201ddf81a67",
+    "t": "eab43130c894",
+    "verdict": "ok"
+  },
+  "create_engines.ponder.turbo_twin.text_3": {
+    "by": "claude",
+    "h": "b9d179b8b1b9",
+    "t": "d0adea84d020",
+    "verdict": "ok"
+  },
+  "create_engines.ponder.turbo_twin.text_4": {
+    "fix": "Turbos um atrás do outro no mesmo trajeto acumulam suas pressões: veja Compressores, Intercoolers e Sobrepressão Empilhada.",
+    "h": "ce91e434af1a",
+    "severity": "major",
+    "t": "cd6f02813f29",
+    "verdict": "fixed",
+    "was": "Turbos um atrás do outro no mesmo trajeto acumulam suas pressões: veja Compressores, Intercoolers e Pressão Acumulada.",
+    "why": "page title does not match its header"
+  },
   "create_engines.ponder.turbocharger.header": {
     "by": "claude",
     "h": "0ad69b2b0957",
@@ -7881,6 +8259,12 @@
     "by": "claude",
     "h": "a7a6abbf50e2",
     "t": "0ab2e5d849c0",
+    "verdict": "ok"
+  },
+  "create_engines.ponder.turbocharger.text_13": {
+    "by": "claude",
+    "h": "d3165fae25b3",
+    "t": "5023cce5a1f1",
     "verdict": "ok"
   },
   "create_engines.ponder.turbocharger.text_2": {
@@ -8708,6 +9092,12 @@
     "t": "6777cf091af3",
     "verdict": "ok"
   },
+  "create_engines.tooltip.part.split_pin": {
+    "by": "claude",
+    "h": "4bb09e4ce3ac",
+    "t": "889f24408654",
+    "verdict": "ok"
+  },
   "create_engines.tooltip.rod.heavy": {
     "by": "claude",
     "h": "70baf55b1c37",
@@ -8882,6 +9272,12 @@
     "t": "8e8035fb5bc5",
     "verdict": "ok"
   },
+  "create_engines.value.split_angle": {
+    "by": "claude",
+    "h": "0a9bd2b80ba8",
+    "t": "9fbe2a322995",
+    "verdict": "ok"
+  },
   "create_engines.value.spring_pack": {
     "by": "claude",
     "h": "00b73d04a15e",
@@ -8904,6 +9300,18 @@
     "by": "claude",
     "h": "b32386fd2fbd",
     "t": "665927bd39b0",
+    "verdict": "ok"
+  },
+  "create_engines.value.summing_bias": {
+    "by": "claude",
+    "h": "b651e27af59e",
+    "t": "cdce1b2fc26d",
+    "verdict": "ok"
+  },
+  "create_engines.value.summing_clutch": {
+    "by": "claude",
+    "h": "384ef80ea572",
+    "t": "7c8d0d47ddc3",
     "verdict": "ok"
   },
   "create_engines.value.sump_signal": {
@@ -8962,6 +9370,18 @@
     "verdict": "fixed",
     "was": "Ângulo do Virabrequim",
     "why": "\"Crank throw\" is a braço, not the whole crankshaft."
+  },
+  "create_engines.value.torque_split": {
+    "by": "claude",
+    "h": "395983bba682",
+    "t": "b29a520c25f9",
+    "verdict": "ok"
+  },
+  "create_engines.value.torsen_differential_ratio": {
+    "by": "claude",
+    "h": "adff9e1384cb",
+    "t": "ed6f8e02ebc2",
+    "verdict": "ok"
   },
   "emi.category.create_engines.fuels": {
     "by": "claude",
@@ -9371,6 +9791,12 @@
     "t": "dac453b66200",
     "verdict": "ok"
   },
+  "item.create_engines.split_pin": {
+    "by": "claude",
+    "h": "301a25d39640",
+    "t": "f28b16dd6eab",
+    "verdict": "ok"
+  },
   "item.create_engines.stock_gasket": {
     "by": "claude",
     "h": "ab8de951a07c",
@@ -9408,6 +9834,48 @@
     "by": "claude",
     "h": "a8ba83051549",
     "t": "a8ba83051549",
+    "verdict": "ok"
+  },
+  "itemGroup.create_engines.section.airflow": {
+    "by": "claude",
+    "h": "2f183817f623",
+    "t": "3179cc7aec41",
+    "verdict": "ok"
+  },
+  "itemGroup.create_engines.section.casings": {
+    "by": "claude",
+    "h": "78bb0d929e57",
+    "t": "64a515560b36",
+    "verdict": "ok"
+  },
+  "itemGroup.create_engines.section.engine": {
+    "by": "claude",
+    "h": "8e75ebbdb215",
+    "t": "b25a14f2be99",
+    "verdict": "ok"
+  },
+  "itemGroup.create_engines.section.fuel": {
+    "by": "claude",
+    "h": "b65c77214dda",
+    "t": "2502ddfe48a3",
+    "verdict": "ok"
+  },
+  "itemGroup.create_engines.section.other": {
+    "by": "claude",
+    "h": "f97e9da0e3b8",
+    "t": "e6031e8fb508",
+    "verdict": "ok"
+  },
+  "itemGroup.create_engines.section.parts": {
+    "by": "claude",
+    "h": "7ecc864c7263",
+    "t": "af1fbbeddc94",
+    "verdict": "ok"
+  },
+  "itemGroup.create_engines.section.tools": {
+    "by": "claude",
+    "h": "c0e7836bfb62",
+    "t": "a46e892c7d6f",
     "verdict": "ok"
   },
   "plugin_create_engines": {

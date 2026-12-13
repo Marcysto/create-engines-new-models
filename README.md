@@ -313,7 +313,7 @@ page's pictures (engines and every Ponder page) and the listing art, each kept u
 them while doing something else on the machine.
 
 To report a bug, suggest a change or send a model, a translation or some code, see [CONTRIBUTING.md](CONTRIBUTING.md); fixing
-a translated line or adding a language is explained in [docs/TRANSLATING.md](docs/TRANSLATING.md). The mod ships in English, Russian, Simplified Chinese, Turkish and Brazilian Portuguese; the last four are machine translated and checked by Claude, not yet by native speakers, and where each stands is on that page.
+a translated line or adding a language is explained in [docs/TRANSLATING.md](docs/TRANSLATING.md). The mod ships in English, Russian, Simplified Chinese, Turkish, Brazilian Portuguese and Spanish; the last five are machine translated and checked by Claude, not yet by native speakers, and where each stands is on that page.
 
 **Translation progress** (click a badge for its numbers):
 

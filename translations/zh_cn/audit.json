@@ -941,6 +941,12 @@
     "t": "b8a09bdf1d1b",
     "verdict": "ok"
   },
+  "block.create_engines.balanced_crank_throw": {
+    "by": "claude",
+    "h": "5cef55dab7e0",
+    "t": "2877476a7b74",
+    "verdict": "ok"
+  },
   "block.create_engines.battery": {
     "by": "claude",
     "h": "dfcb7c1619d5",
@@ -975,6 +981,12 @@
     "by": "claude",
     "h": "7080c17e4331",
     "t": "594a90088b03",
+    "verdict": "ok"
+  },
+  "block.create_engines.center_differential": {
+    "by": "claude",
+    "h": "d2fba12d0e71",
+    "t": "b099829f70b9",
     "verdict": "ok"
   },
   "block.create_engines.column_section": {
@@ -1404,6 +1416,12 @@
     "by": "claude",
     "h": "289e3f2205c8",
     "t": "d7a7deddf3af",
+    "verdict": "ok"
+  },
+  "block.create_engines.torsen_differential": {
+    "by": "claude",
+    "h": "f673274cd242",
+    "t": "44abda8a58eb",
     "verdict": "ok"
   },
   "block.create_engines.transmission": {
@@ -2021,6 +2039,24 @@
     "t": "94b4fd6e4eac",
     "verdict": "ok"
   },
+  "create_engines.display_source.differential_slip": {
+    "by": "claude",
+    "h": "45c1060d87d7",
+    "t": "208f82396f4a",
+    "verdict": "ok"
+  },
+  "create_engines.display_source.differential_speed_a": {
+    "by": "claude",
+    "h": "e17590fb9af7",
+    "t": "eeb3a90e1227",
+    "verdict": "ok"
+  },
+  "create_engines.display_source.differential_speed_b": {
+    "by": "claude",
+    "h": "c1637e8beb67",
+    "t": "7c2a1a36bb20",
+    "verdict": "ok"
+  },
   "create_engines.display_source.engine_boost": {
     "fix": "发动机增压",
     "h": "60a5fb5b8c2a",
@@ -2119,6 +2155,18 @@
     "verdict": "fixed",
     "was": "引擎磨损",
     "why": "Engine is 发动机 in most lines; 引擎 is inconsistent."
+  },
+  "create_engines.display_source.summing_share_a": {
+    "by": "claude",
+    "h": "907d14531ef7",
+    "t": "9c9b0c7897fc",
+    "verdict": "ok"
+  },
+  "create_engines.display_source.summing_share_b": {
+    "by": "claude",
+    "h": "0184643aba08",
+    "t": "d743a7c3a0fb",
+    "verdict": "ok"
   },
   "create_engines.display_source.sump_levels": {
     "by": "claude",
@@ -2480,6 +2528,24 @@
     "t": "497345f40e33",
     "verdict": "ok"
   },
+  "create_engines.goggles.center_differential": {
+    "by": "claude",
+    "h": "d2fba12d0e71",
+    "t": "b099829f70b9",
+    "verdict": "ok"
+  },
+  "create_engines.goggles.center_differential.hint": {
+    "by": "claude",
+    "h": "d9aaed7bad00",
+    "t": "c428d1ba316e",
+    "verdict": "ok"
+  },
+  "create_engines.goggles.center_differential.split": {
+    "by": "claude",
+    "h": "f8820acba5cd",
+    "t": "42d8e7bd8d53",
+    "verdict": "ok"
+  },
   "create_engines.goggles.column.catalyst": {
     "by": "claude",
     "h": "e7df83014be4",
@@ -2827,8 +2893,8 @@
   },
   "create_engines.goggles.differential.tied": {
     "by": "claude",
-    "h": "4cf3d09335a6",
-    "t": "53214bfe0092",
+    "h": "08d853662da0",
+    "t": "ec53a7af33cb",
     "verdict": "ok"
   },
   "create_engines.goggles.dual_mass": {
@@ -3132,6 +3198,30 @@
     "by": "claude",
     "h": "5f79e810a7f9",
     "t": "f9e4cf33f99c",
+    "verdict": "ok"
+  },
+  "create_engines.goggles.flare_stack": {
+    "by": "claude",
+    "h": "0a0bc977473f",
+    "t": "c82213e6fd49",
+    "verdict": "ok"
+  },
+  "create_engines.goggles.flare_stack.burning": {
+    "by": "claude",
+    "h": "edfb92e7f8d6",
+    "t": "f6fd5183e545",
+    "verdict": "ok"
+  },
+  "create_engines.goggles.flare_stack.hint": {
+    "by": "claude",
+    "h": "b29acfb7a911",
+    "t": "cc65113e3fd7",
+    "verdict": "ok"
+  },
+  "create_engines.goggles.flare_stack.idle": {
+    "by": "claude",
+    "h": "9028d28d21ca",
+    "t": "eb3a789a2fc0",
     "verdict": "ok"
   },
   "create_engines.goggles.flex": {
@@ -4253,6 +4343,36 @@
     "t": "dd0b5b413649",
     "verdict": "ok"
   },
+  "create_engines.goggles.split_pin": {
+    "by": "claude",
+    "h": "dbb581678b37",
+    "t": "af66c481fbcb",
+    "verdict": "ok"
+  },
+  "create_engines.goggles.split_pin.idle": {
+    "by": "claude",
+    "h": "7831df5abe9d",
+    "t": "29c3e82d5a24",
+    "verdict": "ok"
+  },
+  "create_engines.goggles.split_pin.rod.ahead": {
+    "by": "claude",
+    "h": "68bfbf716af2",
+    "t": "3878a76cba75",
+    "verdict": "ok"
+  },
+  "create_engines.goggles.split_pin.rod.behind": {
+    "by": "claude",
+    "h": "fcffe3d58f07",
+    "t": "0672b0f53b66",
+    "verdict": "ok"
+  },
+  "create_engines.goggles.split_pin.rod.centre": {
+    "by": "claude",
+    "h": "5d5a818cd825",
+    "t": "20c41706a495",
+    "verdict": "ok"
+  },
   "create_engines.goggles.spring_pack": {
     "by": "claude",
     "h": "6d4f245147c9",
@@ -4400,10 +4520,34 @@
     "t": "3a04a06cdbe9",
     "verdict": "ok"
   },
+  "create_engines.goggles.summing_differential.bias": {
+    "by": "claude",
+    "h": "ef32660f12bf",
+    "t": "a8e57b290c15",
+    "verdict": "ok"
+  },
+  "create_engines.goggles.summing_differential.clutch": {
+    "by": "claude",
+    "h": "916d96351706",
+    "t": "da01682300b1",
+    "verdict": "ok"
+  },
+  "create_engines.goggles.summing_differential.engine": {
+    "by": "claude",
+    "h": "5c79d09ec09a",
+    "t": "01cd054b7d1c",
+    "verdict": "ok"
+  },
+  "create_engines.goggles.summing_differential.engine_dropped": {
+    "by": "claude",
+    "h": "c55bfe01f2a2",
+    "t": "39b39aced229",
+    "verdict": "ok"
+  },
   "create_engines.goggles.summing_differential.hint": {
     "by": "claude",
-    "h": "26460b710e16",
-    "t": "02f311adcc50",
+    "h": "32ffdeb449ea",
+    "t": "917f1610a536",
     "verdict": "ok"
   },
   "create_engines.goggles.summing_differential.loads": {
@@ -4662,6 +4806,24 @@
     "by": "claude",
     "h": "0c17df939a4d",
     "t": "da7a6b8fd17f",
+    "verdict": "ok"
+  },
+  "create_engines.goggles.torsen_differential": {
+    "by": "claude",
+    "h": "aa78a9901e72",
+    "t": "6102f15fa802",
+    "verdict": "ok"
+  },
+  "create_engines.goggles.torsen_differential.hint": {
+    "by": "claude",
+    "h": "31148704f51f",
+    "t": "f0dffcf3f2bc",
+    "verdict": "ok"
+  },
+  "create_engines.goggles.torsen_differential.ratio": {
+    "by": "claude",
+    "h": "4e05e5951eab",
+    "t": "a1fefa585cb5",
     "verdict": "ok"
   },
   "create_engines.goggles.transmission": {
@@ -5419,8 +5581,8 @@
   },
   "create_engines.ponder.camshaft.text_1": {
     "by": "claude",
-    "h": "a007d4be0aa0",
-    "t": "19bc42c76ba7",
+    "h": "48c3fbdf328e",
+    "t": "aac11902663e",
     "verdict": "ok"
   },
   "create_engines.ponder.camshaft.text_2": {
@@ -5457,6 +5619,30 @@
     "by": "claude",
     "h": "bd62144ee000",
     "t": "5877288cacc0",
+    "verdict": "ok"
+  },
+  "create_engines.ponder.center_differential.header": {
+    "by": "claude",
+    "h": "5517809343c2",
+    "t": "4269bb5e398c",
+    "verdict": "ok"
+  },
+  "create_engines.ponder.center_differential.text_1": {
+    "by": "claude",
+    "h": "a38c298edfd8",
+    "t": "66fed9b194d7",
+    "verdict": "ok"
+  },
+  "create_engines.ponder.center_differential.text_2": {
+    "by": "claude",
+    "h": "e1788d8ad916",
+    "t": "8172dbe45d62",
+    "verdict": "ok"
+  },
+  "create_engines.ponder.center_differential.text_3": {
+    "by": "claude",
+    "h": "18e0ec422f9b",
+    "t": "f3e9a411842f",
     "verdict": "ok"
   },
   "create_engines.ponder.choosing_a_fuel.header": {
@@ -5535,18 +5721,27 @@
     "verdict": "ok"
   },
   "create_engines.ponder.compact_v.text_6": {
-    "fix": "这也是大型发动机保持刚度的方法。长曲轴在负载下会发生扭曲：单根曲轴上超过八个普通曲拐（轻型为五个，重型为十六个）后就会损失额定值，每个曲拐约损失百分之二点五。",
-    "h": "80ffc3cf8ef7",
-    "severity": "minor",
-    "t": "ed0b11c29582",
-    "verdict": "fixed",
-    "was": "这也是大型发动机保持刚度的方法。长曲轴在负载下会发生扭曲：单根曲轴上超过八个普通曲拐（轻型为五个，重型为十六个）后就会损失额定表现，每个曲拐约损失百分之 2.5。",
-    "why": "\"Costs rating\" rendered as unnatural 额定表现, and the percent is half digits half words."
+    "by": "claude",
+    "h": "17ba2279e932",
+    "t": "edfa696036fa",
+    "verdict": "ok"
   },
   "create_engines.ponder.compact_v.text_7": {
     "by": "claude",
     "h": "a6d6e0739352",
     "t": "00dcd6dcc2a6",
+    "verdict": "ok"
+  },
+  "create_engines.ponder.compact_v.text_8": {
+    "by": "claude",
+    "h": "3257044a5490",
+    "t": "2f5095888db2",
+    "verdict": "ok"
+  },
+  "create_engines.ponder.compact_v.text_9": {
+    "by": "claude",
+    "h": "e1ef837077fb",
+    "t": "befe6d8df89d",
     "verdict": "ok"
   },
   "create_engines.ponder.compression.header": {
@@ -5557,8 +5752,8 @@
   },
   "create_engines.ponder.compression.text_1": {
     "by": "claude",
-    "h": "ca141faf8717",
-    "t": "b9ae1f40f964",
+    "h": "89374b3b49be",
+    "t": "b6407dfefd97",
     "verdict": "ok"
   },
   "create_engines.ponder.compression.text_2": {
@@ -5719,8 +5914,14 @@
   },
   "create_engines.ponder.crankshaft.text_8": {
     "by": "claude",
-    "h": "958e6add6145",
-    "t": "ae81186012d4",
+    "h": "d0ddc818efa8",
+    "t": "e7600cc0b3ad",
+    "verdict": "ok"
+  },
+  "create_engines.ponder.crankshaft.text_9": {
+    "by": "claude",
+    "h": "f9d93d2c874c",
+    "t": "7aba424fe3ea",
     "verdict": "ok"
   },
   "create_engines.ponder.cylinder.header": {
@@ -5905,8 +6106,8 @@
   },
   "create_engines.ponder.electric_parts.text_2": {
     "by": "claude",
-    "h": "c33abcd50977",
-    "t": "51e0ff7aa08a",
+    "h": "6eadb5bfd5c6",
+    "t": "98e20af646dd",
     "verdict": "ok"
   },
   "create_engines.ponder.electric_parts.text_3": {
@@ -5995,8 +6196,8 @@
   },
   "create_engines.ponder.engine_readouts.text_4": {
     "by": "claude",
-    "h": "e42d6c6d1f0f",
-    "t": "927bb2dc7928",
+    "h": "0e27f145302e",
+    "t": "0643e3f4f34e",
     "verdict": "ok"
   },
   "create_engines.ponder.engine_readouts.text_5": {
@@ -6144,13 +6345,10 @@
     "verdict": "ok"
   },
   "create_engines.ponder.flywheel.text_2": {
-    "fix": "因此，运转颠簸的发动机额定值会降低。转速波动越厉害，被白白浪费的扭矩就越多：最高可达五分之二。佩戴护目镜查看曲轴可显示这一损失。",
-    "h": "ecd6ad1c7357",
-    "severity": "minor",
-    "t": "0a81e60062d8",
-    "verdict": "fixed",
-    "was": "因此，运转颠簸的发动机额定表现会降低。转速波动越厉害，被白白浪费的扭矩就越多：最高可达五分之二。佩戴护目镜查看曲轴可显示这一损失。",
-    "why": "\"Rated for less\" rendered as unnatural 额定表现."
+    "by": "claude",
+    "h": "af46f4006766",
+    "t": "a3f3426b2acb",
+    "verdict": "ok"
   },
   "create_engines.ponder.flywheel.text_3": {
     "fix": "在曲轴的轴线上安装铸造飞轮是一种廉价增加旋转质量的方法。这样每次冲程对转速的变动就会减小，额定值也会恢复。Create 飞轮稍重一些。两者若安装在与曲轴以 1:1 齿轮连接的轴上同样生效。",
@@ -6211,8 +6409,8 @@
   },
   "create_engines.ponder.fuels.text_4": {
     "by": "claude",
-    "h": "e58b38c2be64",
-    "t": "ab55a30aabb6",
+    "h": "fc04e5462028",
+    "t": "b59673faf547",
     "verdict": "ok"
   },
   "create_engines.ponder.fuels.text_5": {
@@ -6432,13 +6630,10 @@
     "why": "引擎 is used for the engine while the part names and glossary use 发动机."
   },
   "create_engines.ponder.heat_exchanger.text_9": {
-    "fix": "热传递也是双向的：在热交换器旁放置烈焰人燃烧室可以在冷机启动前预热发动机缸体，从而使其更容易点火。",
-    "h": "36b679a6a480",
-    "severity": "minor",
-    "t": "bb2eaf59408d",
-    "verdict": "fixed",
-    "was": "热传递也是双向的：在热交换器旁放置烈焰人燃烧室可以在冷机启动前预热引擎缸体，从而使其更容易点火。",
-    "why": "引擎 is used for the engine while the part names and glossary use 发动机."
+    "by": "claude",
+    "h": "d6881e86b0b8",
+    "t": "9aba7224bb4e",
+    "verdict": "ok"
   },
   "create_engines.ponder.heavy_starter.header": {
     "by": "claude",
@@ -6914,6 +7109,12 @@
     "was": "引擎对外界产生的作用发生在结构实际所在之处：排气与烟雾、雨水落在灼热缸盖上蒸发产生的蒸汽、电池带来的寒冷，以及通过“真实污染（Pollution of the Realms）”经由排气管排放的气体。",
     "why": "引擎 is used for the engine while the part names and glossary use 发动机."
   },
+  "create_engines.ponder.moving_engine.text_5": {
+    "by": "claude",
+    "h": "30173d02b310",
+    "t": "5e35b439ba00",
+    "verdict": "ok"
+  },
   "create_engines.ponder.muffler.header": {
     "by": "claude",
     "h": "8cb639a0f01d",
@@ -7092,13 +7293,10 @@
     "why": "引擎 is used for the engine while the part names and glossary use 发动机."
   },
   "create_engines.ponder.radiator.text_3": {
-    "fix": "较冷的发动机进气更充沛。油底壳中的水或发动机冷却液能够带走热量，但会在此过程中被消耗；散热器则能循环保留冷却液。",
-    "h": "3395e5eadb48",
-    "severity": "minor",
-    "t": "674269a2c505",
-    "verdict": "fixed",
-    "was": "较冷的引擎进气更充沛。油底壳中的水或发动机冷却液能够带走热量，但会在此过程中被消耗；散热器则能循环保留冷却液。",
-    "why": "引擎 is used for the engine while the part names and glossary use 发动机."
+    "by": "claude",
+    "h": "2fc75e347f5a",
+    "t": "8611c87c551c",
+    "verdict": "ok"
   },
   "create_engines.ponder.radiator.text_4": {
     "fix": "与曲轴、气缸或气缸盖接触的散热器能为整台发动机降温。一台发动机可以安装多个散热器。",
@@ -7134,13 +7332,10 @@
     "verdict": "ok"
   },
   "create_engines.ponder.radiator.text_8": {
-    "fix": "若要热机启动发动机，可在其排气管路中的排气热交换器旁放置烈焰人燃烧室：在发动机打火前它就能预热缸体。",
-    "h": "1d810e9f9215",
-    "severity": "minor",
-    "t": "05e1114567eb",
-    "verdict": "fixed",
-    "was": "若要热机启动引擎，可在其排气管路中的排气热交换器旁放置烈焰人燃烧室：在引擎打火前它就能预热缸体。",
-    "why": "引擎 is used for the engine while the part names and glossary use 发动机."
+    "by": "claude",
+    "h": "a3baa069f0e6",
+    "t": "cdbedb4103cd",
+    "verdict": "ok"
   },
   "create_engines.ponder.rain_cap.header": {
     "by": "claude",
@@ -7228,11 +7423,17 @@
   },
   "create_engines.ponder.refinery.text_5": {
     "by": "claude",
-    "h": "f75adfb36988",
-    "t": "fdad65c243da",
+    "h": "b5e6bec400c6",
+    "t": "1b032ee34060",
     "verdict": "ok"
   },
   "create_engines.ponder.refinery.text_6": {
+    "by": "claude",
+    "h": "f74d44b630d8",
+    "t": "01a8b245e919",
+    "verdict": "ok"
+  },
+  "create_engines.ponder.refinery.text_7": {
     "by": "claude",
     "h": "bb4d20a452ee",
     "t": "d447e7d40389",
@@ -7339,8 +7540,8 @@
   },
   "create_engines.ponder.rotor.text_8": {
     "by": "claude",
-    "h": "7a3a03c152bf",
-    "t": "25f6e6408b30",
+    "h": "0a009d32533c",
+    "t": "3dd3df64e67b",
     "verdict": "ok"
   },
   "create_engines.ponder.soot_trap.header": {
@@ -7455,6 +7656,54 @@
     "by": "claude",
     "h": "64caf60eecd5",
     "t": "b98c46a7e733",
+    "verdict": "ok"
+  },
+  "create_engines.ponder.split_pin.header": {
+    "by": "claude",
+    "h": "4a066cd9049c",
+    "t": "94c0044d5f2a",
+    "verdict": "ok"
+  },
+  "create_engines.ponder.split_pin.text_1": {
+    "by": "claude",
+    "h": "efe1d13ac74b",
+    "t": "c619e5599b82",
+    "verdict": "ok"
+  },
+  "create_engines.ponder.split_pin.text_2": {
+    "by": "claude",
+    "h": "77d64487333a",
+    "t": "7095866c9f8d",
+    "verdict": "ok"
+  },
+  "create_engines.ponder.split_pin.text_3": {
+    "by": "claude",
+    "h": "2e60cd2aac57",
+    "t": "1a5d0fe1e273",
+    "verdict": "ok"
+  },
+  "create_engines.ponder.split_pin.text_4": {
+    "by": "claude",
+    "h": "b4d59f886de8",
+    "t": "d5ecf671c884",
+    "verdict": "ok"
+  },
+  "create_engines.ponder.split_pin.text_5": {
+    "by": "claude",
+    "h": "a70cfda41ee3",
+    "t": "0b5f682ccc66",
+    "verdict": "ok"
+  },
+  "create_engines.ponder.split_pin.text_6": {
+    "by": "claude",
+    "h": "38eb65a55254",
+    "t": "33860619eac2",
+    "verdict": "ok"
+  },
+  "create_engines.ponder.split_pin.text_7": {
+    "by": "claude",
+    "h": "7894f3cf6305",
+    "t": "ffa5cf07f32e",
     "verdict": "ok"
   },
   "create_engines.ponder.starter.header": {
@@ -7580,6 +7829,24 @@
     "t": "c619824f6eb0",
     "verdict": "ok"
   },
+  "create_engines.ponder.summing_differential.text_6": {
+    "by": "claude",
+    "h": "a266d3796910",
+    "t": "3113c98604bb",
+    "verdict": "ok"
+  },
+  "create_engines.ponder.summing_differential.text_7": {
+    "by": "claude",
+    "h": "7e2af64ec94b",
+    "t": "c1d90469bb2d",
+    "verdict": "ok"
+  },
+  "create_engines.ponder.summing_differential.text_8": {
+    "by": "claude",
+    "h": "856918701cc9",
+    "t": "5fcd0ae3fcfc",
+    "verdict": "ok"
+  },
   "create_engines.ponder.sump.header": {
     "by": "claude",
     "h": "44588cc3819c",
@@ -7648,8 +7915,8 @@
   },
   "create_engines.ponder.sump.text_7": {
     "by": "claude",
-    "h": "9ba8509b2e2d",
-    "t": "23ccdfb0f84f",
+    "h": "3a35373db028",
+    "t": "ea0a8e2c3ce1",
     "verdict": "ok"
   },
   "create_engines.ponder.sump.text_8": {
@@ -7744,8 +8011,8 @@
   },
   "create_engines.ponder.supercharger.text_8": {
     "by": "claude",
-    "h": "26fe775cc586",
-    "t": "990a7537c444",
+    "h": "6c326a0dd201",
+    "t": "0d27288f3afa",
     "verdict": "ok"
   },
   "create_engines.ponder.supercharger.text_9": {
@@ -7789,8 +8056,8 @@
   },
   "create_engines.ponder.throttle.text_4": {
     "by": "claude",
-    "h": "77d5069bb3db",
-    "t": "224b62c00deb",
+    "h": "1ae7da35cb58",
+    "t": "8471fe21da82",
     "verdict": "ok"
   },
   "create_engines.ponder.throttle.text_5": {
@@ -7863,6 +8130,54 @@
     "by": "claude",
     "h": "ad12a0aa75b7",
     "t": "db4e3803561d",
+    "verdict": "ok"
+  },
+  "create_engines.ponder.torsen_differential.header": {
+    "by": "claude",
+    "h": "8ca860232c24",
+    "t": "6102f15fa802",
+    "verdict": "ok"
+  },
+  "create_engines.ponder.torsen_differential.text_1": {
+    "by": "claude",
+    "h": "d2bbd0e9ea10",
+    "t": "8ecc917becc8",
+    "verdict": "ok"
+  },
+  "create_engines.ponder.torsen_differential.text_2": {
+    "by": "claude",
+    "h": "d99297c519db",
+    "t": "1b8f07c5a0fc",
+    "verdict": "ok"
+  },
+  "create_engines.ponder.torsen_differential.text_3": {
+    "by": "claude",
+    "h": "66b6e97e3637",
+    "t": "f104b2a322a3",
+    "verdict": "ok"
+  },
+  "create_engines.ponder.torsen_differential.text_4": {
+    "by": "claude",
+    "h": "9a44d6efc867",
+    "t": "6b1da0140a42",
+    "verdict": "ok"
+  },
+  "create_engines.ponder.torsen_differential.text_5": {
+    "by": "claude",
+    "h": "995fda9aeb90",
+    "t": "ccd0202aa7f2",
+    "verdict": "ok"
+  },
+  "create_engines.ponder.torsen_differential.text_6": {
+    "by": "claude",
+    "h": "c72db939e35c",
+    "t": "fb389bb03e8b",
+    "verdict": "ok"
+  },
+  "create_engines.ponder.torsen_differential.text_7": {
+    "by": "claude",
+    "h": "99536b883d28",
+    "t": "cde11dea3c6a",
     "verdict": "ok"
   },
   "create_engines.ponder.transmission.header": {
@@ -8032,26 +8347,68 @@
   },
   "create_engines.ponder.troubleshooting_start.text_6": {
     "by": "claude",
-    "h": "0f1f030e32e3",
-    "t": "ec9192a8e100",
+    "h": "e19037055e48",
+    "t": "1967c99cd9f6",
     "verdict": "ok"
   },
   "create_engines.ponder.troubleshooting_start.text_7": {
     "by": "claude",
-    "h": "fcfbae02f2b3",
-    "t": "ea4243a2b280",
+    "h": "9a91ba989c04",
+    "t": "16744bb6be35",
     "verdict": "ok"
   },
   "create_engines.ponder.troubleshooting_start.text_8": {
     "by": "claude",
-    "h": "b9b01eccfcf7",
-    "t": "61f93a091003",
+    "h": "7632971c446d",
+    "t": "eb45ada8fe9f",
     "verdict": "ok"
   },
   "create_engines.ponder.troubleshooting_start.text_9": {
     "by": "claude",
     "h": "74699322ba4c",
     "t": "b67ccd13a6fa",
+    "verdict": "ok"
+  },
+  "create_engines.ponder.turbo_piped.header": {
+    "by": "claude",
+    "h": "cf69b327eb7a",
+    "t": "cb91148a4959",
+    "verdict": "ok"
+  },
+  "create_engines.ponder.turbo_piped.text_1": {
+    "fix": "涡轮增压器无需直接接触缸盖或气口。在这里，排气歧管将两个缸盖的废气汇集到涡轮端面，因此歧管上的每个气缸都能驱动同一个叶轮。",
+    "h": "1a5474b24250",
+    "severity": "critical",
+    "t": "33a18c9cb5dc",
+    "verdict": "fixed",
+    "was": "涡轮增压器无需直接接触缸盖或气门。在这里，排气歧管将两个缸盖的废气汇集到涡轮入口端，因此其上的每个气缸都能驱动同一个涡轮叶片。",
+    "why": "port read as valve; wheel read as blade"
+  },
+  "create_engines.ponder.turbo_piped.text_2": {
+    "by": "claude",
+    "h": "a28e17575c14",
+    "t": "e743ed24a302",
+    "verdict": "ok"
+  },
+  "create_engines.ponder.turbo_piped.text_3": {
+    "fix": "增压后的空气从另一个侧面排出并流向缸盖。涡轮端面只接收废气，压气机端面只接收进气，而四个侧面则可连接任何接过来的管道。",
+    "h": "5337807adec4",
+    "severity": "minor",
+    "t": "34e90b294d28",
+    "verdict": "fixed",
+    "was": "增压后的空气从另一个侧面排出并流向缸盖。涡轮端只接收废气，压气机端只接收进气，而四个侧面可连接接入的任意管道。",
+    "why": "clumsy phrase"
+  },
+  "create_engines.ponder.turbo_piped.text_4": {
+    "by": "claude",
+    "h": "4c43457eabf6",
+    "t": "9ba2709c46ef",
+    "verdict": "ok"
+  },
+  "create_engines.ponder.turbo_piped.text_5": {
+    "by": "claude",
+    "h": "9bfb4812b0ca",
+    "t": "6e634a66e2d7",
     "verdict": "ok"
   },
   "create_engines.ponder.turbo_tuning.header": {
@@ -8096,6 +8453,39 @@
     "t": "1c71543aa5a7",
     "verdict": "ok"
   },
+  "create_engines.ponder.turbo_twin.header": {
+    "by": "claude",
+    "h": "1c9a4aa26f97",
+    "t": "5a84d3367b93",
+    "verdict": "ok"
+  },
+  "create_engines.ponder.turbo_twin.text_1": {
+    "by": "claude",
+    "h": "7287ddc9f86b",
+    "t": "b5ea439720e9",
+    "verdict": "ok"
+  },
+  "create_engines.ponder.turbo_twin.text_2": {
+    "fix": "两个压气机并联接入同一条进气管道：每个气缸获得它们的平均增压压力，而且两个较小的叶轮比一个大叶轮起压更快。",
+    "h": "5201ddf81a67",
+    "severity": "major",
+    "t": "9c80ae3d3ba3",
+    "verdict": "fixed",
+    "was": "两个压气机并联接入同一条进气管道：每个气缸获得它们的平均增压压力，且两个较小的涡轮叶片比单个大涡轮建立增压更快。",
+    "why": "wheel read as blade"
+  },
+  "create_engines.ponder.turbo_twin.text_3": {
+    "by": "claude",
+    "h": "b9d179b8b1b9",
+    "t": "5e95ea89bc09",
+    "verdict": "ok"
+  },
+  "create_engines.ponder.turbo_twin.text_4": {
+    "by": "claude",
+    "h": "ce91e434af1a",
+    "t": "e5bc691b270f",
+    "verdict": "ok"
+  },
   "create_engines.ponder.turbocharger.header": {
     "by": "claude",
     "h": "0ad69b2b0957",
@@ -8131,6 +8521,15 @@
     "verdict": "fixed",
     "was": "机械增压器在其他工况下同样价值非凡：无需等待排气即可瞬时建立增压。何时改选机械增压器请参阅其对应页面。",
     "why": "价值非凡 is stilted for \"is worth the same\"."
+  },
+  "create_engines.ponder.turbocharger.text_13": {
+    "fix": "将两个气口直接用螺栓固定上去，只是连接涡轮增压器最简短的方式。接下来的几页将展示由歧管和管道供气的涡轮增压器，以及双涡轮增压布局。",
+    "h": "d3165fae25b3",
+    "severity": "critical",
+    "t": "1f4a9b5fbe7d",
+    "verdict": "fixed",
+    "was": "将两个气门直接螺栓固定在涡轮增压器上只是最简短的管道连接方式。接下来的几页将展示通过歧管和管道供气的形式，以及双涡轮增压布局。",
+    "why": "ports read as valves"
   },
   "create_engines.ponder.turbocharger.text_2": {
     "by": "claude",
@@ -8891,6 +9290,12 @@
     "t": "7af0f5499296",
     "verdict": "ok"
   },
+  "create_engines.tooltip.part.balanced_crank_throw": {
+    "by": "claude",
+    "h": "0fc6c0a525e0",
+    "t": "2e95de6198c8",
+    "verdict": "ok"
+  },
   "create_engines.tooltip.part.crank_throw": {
     "by": "claude",
     "h": "99c4456b66dc",
@@ -8899,8 +9304,8 @@
   },
   "create_engines.tooltip.part.heavy_crank_throw": {
     "by": "claude",
-    "h": "b1d774900dcd",
-    "t": "63494063256f",
+    "h": "a4a34bcc1fa4",
+    "t": "17a281807485",
     "verdict": "ok"
   },
   "create_engines.tooltip.part.high_compression_piston": {
@@ -8952,6 +9357,12 @@
     "by": "claude",
     "h": "57d0553468df",
     "t": "564f7b9b3364",
+    "verdict": "ok"
+  },
+  "create_engines.tooltip.part.split_pin": {
+    "by": "claude",
+    "h": "4bb09e4ce3ac",
+    "t": "fe3f0476fdfc",
     "verdict": "ok"
   },
   "create_engines.tooltip.rod.heavy": {
@@ -9140,6 +9551,12 @@
     "t": "a9d130d79595",
     "verdict": "ok"
   },
+  "create_engines.value.split_angle": {
+    "by": "claude",
+    "h": "0a9bd2b80ba8",
+    "t": "26e4d8d6d5c8",
+    "verdict": "ok"
+  },
   "create_engines.value.spring_pack": {
     "by": "claude",
     "h": "00b73d04a15e",
@@ -9162,6 +9579,18 @@
     "by": "claude",
     "h": "b32386fd2fbd",
     "t": "a35db9ea2e93",
+    "verdict": "ok"
+  },
+  "create_engines.value.summing_bias": {
+    "by": "claude",
+    "h": "b651e27af59e",
+    "t": "69b6440a0d36",
+    "verdict": "ok"
+  },
+  "create_engines.value.summing_clutch": {
+    "by": "claude",
+    "h": "384ef80ea572",
+    "t": "a4f62627944a",
     "verdict": "ok"
   },
   "create_engines.value.sump_signal": {
@@ -9213,6 +9642,18 @@
     "by": "claude",
     "h": "423e5201cebf",
     "t": "283f1efea52a",
+    "verdict": "ok"
+  },
+  "create_engines.value.torque_split": {
+    "by": "claude",
+    "h": "395983bba682",
+    "t": "b05899810097",
+    "verdict": "ok"
+  },
+  "create_engines.value.torsen_differential_ratio": {
+    "by": "claude",
+    "h": "adff9e1384cb",
+    "t": "177bee3ebb06",
     "verdict": "ok"
   },
   "emi.category.create_engines.fuels": {
@@ -9608,6 +10049,12 @@
     "t": "794313436815",
     "verdict": "ok"
   },
+  "item.create_engines.split_pin": {
+    "by": "claude",
+    "h": "301a25d39640",
+    "t": "41f89244340c",
+    "verdict": "ok"
+  },
   "item.create_engines.stock_gasket": {
     "by": "claude",
     "h": "ab8de951a07c",
@@ -9642,6 +10089,48 @@
     "by": "claude",
     "h": "a8ba83051549",
     "t": "a8ba83051549",
+    "verdict": "ok"
+  },
+  "itemGroup.create_engines.section.airflow": {
+    "by": "claude",
+    "h": "2f183817f623",
+    "t": "ffbe1e9cda0b",
+    "verdict": "ok"
+  },
+  "itemGroup.create_engines.section.casings": {
+    "by": "claude",
+    "h": "78bb0d929e57",
+    "t": "42761d8d9f0c",
+    "verdict": "ok"
+  },
+  "itemGroup.create_engines.section.engine": {
+    "by": "claude",
+    "h": "8e75ebbdb215",
+    "t": "5a0d47438ef5",
+    "verdict": "ok"
+  },
+  "itemGroup.create_engines.section.fuel": {
+    "by": "claude",
+    "h": "b65c77214dda",
+    "t": "d4d74281501e",
+    "verdict": "ok"
+  },
+  "itemGroup.create_engines.section.other": {
+    "by": "claude",
+    "h": "f97e9da0e3b8",
+    "t": "d2909f1647e7",
+    "verdict": "ok"
+  },
+  "itemGroup.create_engines.section.parts": {
+    "by": "claude",
+    "h": "7ecc864c7263",
+    "t": "794ad48cc8e4",
+    "verdict": "ok"
+  },
+  "itemGroup.create_engines.section.tools": {
+    "by": "claude",
+    "h": "c0e7836bfb62",
+    "t": "94ff0461c8ee",
     "verdict": "ok"
   },
   "plugin_create_engines": {

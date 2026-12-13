@@ -1534,8 +1534,8 @@
       "t": "Diferencial central"
     },
     "create_engines.goggles.center_differential.hint": {
-      "h": "c33f6e5d06fe",
-      "t": "La caja de transferencia de una tracción total. La fuerza entra por la cara con el eje único, la salida trasera sale recta por la cara opuesta y la salida delantera sale por un lateral; usar una llave inglesa en un lateral la mueve al otro lado. El dial otorga a la parte delantera entre un 30 y un 70 por ciento del par. Un acoplamiento viscoso lo bloquea con más fuerza cuanto mayor sea la diferencia de velocidad entre el frontal y la trasera, y cualquier señal de redstone lo bloquea por completo"
+      "h": "d9aaed7bad00",
+      "t": "La caja de transferencia de una tracción total. La fuerza entra por arriba y sale por las caras delantera y trasera, girando ambas en el mismo sentido; usar una Llave inglesa en cualquiera de ellas intercambia la parte delantera y la trasera. El selector asigna a la parte delantera del 30 al 70 por ciento del par. Un acoplamiento viscoso la bloquea con más fuerza cuanto mayor sea la diferencia de velocidad entre la parte delantera y la trasera, y cualquier señal de redstone la bloquea por completo"
     },
     "create_engines.goggles.center_differential.split": {
       "h": "f8820acba5cd",
@@ -3534,8 +3534,8 @@
       "t": "Tracción total con diferencial central"
     },
     "create_engines.ponder.center_differential.text_1": {
-      "h": "0ba3a2b259f1",
-      "t": "Un Diferencial central es la caja de transferencia de una tracción total. La salida trasera pasa directamente a través de él y la salida delantera sale por un lateral. Usar una llave inglesa en un lateral mueve la salida delantera al lado opuesto."
+      "h": "a38c298edfd8",
+      "t": "Un Diferencial central es la caja de transferencia de una tracción total. La fuerza entra por arriba y sale hacia la parte delantera y trasera. Usar una Llave inglesa en cualquiera de los extremos intercambia cuál es la parte delantera."
     },
     "create_engines.ponder.center_differential.text_2": {
       "h": "e1788d8ad916",
@@ -5153,6 +5153,30 @@
       "h": "74699322ba4c",
       "t": "La falta de pistón, biela o culata, o un cilindro fuera de una muñequilla de cigüeñal, anula ese cilindro por completo. Las gafas en el cilindro detallan exactamente qué pieza falta."
     },
+    "create_engines.ponder.turbo_piped.header": {
+      "h": "cf69b327eb7a",
+      "t": "Conexión de un Turbocompresor"
+    },
+    "create_engines.ponder.turbo_piped.text_1": {
+      "h": "1a5474b24250",
+      "t": "Un turbo no necesita estar en contacto con una culata o una lumbrera. Aquí, un colector de escape reúne el escape de ambas culatas hacia su cara de turbina, por lo que cada cilindro conectado a él acciona la misma rueda."
+    },
+    "create_engines.ponder.turbo_piped.text_2": {
+      "h": "a28e17575c14",
+      "t": "El escape usado sale por una cara lateral, aquí la superior, y el aire limpio llega por la cara del compresor. La Salida de escape y la Toma de aire pueden estar a cualquier distancia mediante tuberías."
+    },
+    "create_engines.ponder.turbo_piped.text_3": {
+      "h": "5337807adec4",
+      "t": "El aire sobrealimentado sale por otro lateral y va hacia las culatas. La cara de la turbina solo admite escape y la cara del compresor solo admisión, mientras que los cuatro laterales admiten cualquier tubería que llegue a ellos."
+    },
+    "create_engines.ponder.turbo_piped.text_4": {
+      "h": "4c43457eabf6",
+      "t": "Al estar el turbo alejado de las culatas, hay espacio en el recorrido. Un Interfriador entre el compresor y las culatas enfría la mezcla."
+    },
+    "create_engines.ponder.turbo_piped.text_5": {
+      "h": "9bfb4812b0ca",
+      "t": "Solo importan las conexiones, no la forma. Una culata también se puede atornillar directamente a la cara del compresor o a la cara de la turbina, conectando el otro recorrido con tuberías."
+    },
     "create_engines.ponder.turbo_tuning.header": {
       "h": "fa2931ac6b92",
       "t": "Álabes y anti-lag"
@@ -5177,6 +5201,26 @@
       "h": "f2d74f92698e",
       "t": "Un Turbocompresor de geometría variable se fabrica con un Turbocompresor y un Mecanismo de precisión. La versión de esta mejora para sopladores es el Compresor volumétrico de accionamiento variable: consulta Compresores volumétricos, interfriadores y sobrealimentación en etapas."
     },
+    "create_engines.ponder.turbo_twin.header": {
+      "h": "1c9a4aa26f97",
+      "t": "Turbocompresores dobles"
+    },
+    "create_engines.ponder.turbo_twin.text_1": {
+      "h": "7287ddc9f86b",
+      "t": "Un motor puede llevar varios turbos. Aquí, el escape de cada culata acciona el suyo propio."
+    },
+    "create_engines.ponder.turbo_twin.text_2": {
+      "h": "5201ddf81a67",
+      "t": "Ambos compresores alimentan una misma tubería de admisión, lado a lado: cada cilindro recibe su sobrealimentación media, y las dos ruedas más pequeñas responden antes que una grande."
+    },
+    "create_engines.ponder.turbo_twin.text_3": {
+      "h": "b9d179b8b1b9",
+      "t": "Con una tubería de admisión independiente para cada uno, como una para cada bancada de un motor en V, cada turbo solo sobrealimenta sus propios cilindros."
+    },
+    "create_engines.ponder.turbo_twin.text_4": {
+      "h": "ce91e434af1a",
+      "t": "Los turbos colocados uno tras otro en el mismo recorrido acumulan sus presiones: consulta Compresores volumétricos, interfriadores y sobrealimentación en etapas."
+    },
     "create_engines.ponder.turbocharger.header": {
       "h": "0ad69b2b0957",
       "t": "Inducción forzada"
@@ -5196,6 +5240,10 @@
     "create_engines.ponder.turbocharger.text_12": {
       "h": "a7a6abbf50e2",
       "t": "Un Compresor volumétrico ofrece el mismo rendimiento para otros cometidos: sobrealimentación inmediata, sin esperar al escape. Consulta su sección para saber cuándo elegirlo en su lugar."
+    },
+    "create_engines.ponder.turbocharger.text_13": {
+      "h": "d3165fae25b3",
+      "t": "Atornillar ambas lumbreras directamente es solo la forma más corta de conectar un turbo. Las páginas siguientes muestran uno alimentado por un colector y tuberías, y turbos dobles."
     },
     "create_engines.ponder.turbocharger.text_2": {
       "h": "361ada3d6308",
