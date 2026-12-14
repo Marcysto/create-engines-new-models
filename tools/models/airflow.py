@@ -1,8 +1,8 @@
 """Intake, outlet, rain cap, Maker's Plate, framed blueprint and pipes."""
 
 from models.core import (
-    BLACK, BRASS, BRASS_CASING, COPPER, COPPER_CASING, DARK, DARK_METAL, INDUSTRIAL, INDUSTRIAL_RIBBED, INTAKE_BELL,
-    INTAKE_FLANGE, INTAKE_PIPE, IRON, IRON_BLOCK, LAVA, MAGMA, RED, box, plated, write)
+    BLACK, BRASS, BRASS_CASING, COPPER, COPPER_CASING, DARK, DARK_METAL, INDUSTRIAL, INTAKE_BELL,
+    INTAKE_FLANGE, INTAKE_PIPE, IRON, IRON_BLOCK, LAVA, MAGMA, RED, box, brushed, write)
 
 
 # --- airflow -------------------------------------------------------------------------------------------------------
@@ -29,9 +29,9 @@ def air_intake():
 
 
 def exhaust_outlet():
-    """A back flange, a pipe with one broad ribbed collar, and a flared tailpipe with a rolled lip, all of industrial
+    """A back flange, a pipe with one broad dark collar, and a flared tailpipe with a rolled lip, all of ribbed industrial
     iron. The lip is 9 by 9 pixels at y 15 to 16, where the rain cap sits, and must stay so."""
-    textures = {"flange": INDUSTRIAL, "pipe": INDUSTRIAL, "tip": INDUSTRIAL, "collar": INDUSTRIAL_RIBBED,
+    textures = {"flange": INDUSTRIAL, "pipe": INDUSTRIAL, "tip": INDUSTRIAL, "collar": DARK_METAL,
                 "inside": BLACK, "particle": INDUSTRIAL}
     elements = [
         box((3, 0, 3), (13, 1.5, 13), "flange"),
@@ -45,13 +45,8 @@ def exhaust_outlet():
         box((11, 15, 5), (12.5, 16, 11), "tip"),
         box((5, 14.9, 5), (11, 15.1, 11), "inside"),
     ]
-    # The back plate stays one box, the whole sprite on its two broad faces. The pipe runs up the block; the bore is
-    # the last element and is drawn as it is
-    back = elements[0]
-    for name, face in back["faces"].items():
-        face["uv"] = [0, 0, 16, 16] if name in ("up", "down") else [3, 1, 13, 2.5]
-    elements = [back] + [piece for e in elements[1:-1]
-                         for piece in plated(e, 1 if e["from"][1] == 1.5 else None)] + elements[-1:]
+    # The pipe runs up the block; the bore is the last element and is drawn as it is
+    elements = [brushed(e, 1) for e in elements[:-1]] + elements[-1:]
     write("exhaust_outlet/block", textures, elements)
 
 
@@ -69,7 +64,8 @@ def rain_cap():
         box((3.5, 0, 3.5), (12.5, 0.8, 12.5), "plate"),
         box((3.5, 0.8, 3.5), (12.5, 1.5, 4.5), "tip"),
     ]
-    flap = plated(flap[0]) + flap[1:]
+    bracket = [brushed(e) if e["faces"]["up"]["texture"] == "#lug" else e for e in bracket]
+    flap = [brushed(e) for e in flap]
     write("rain_cap/block", textures, bracket)
     write("rain_cap/flap", textures, flap)
     write("rain_cap/item", textures, bracket + flap)
@@ -288,12 +284,12 @@ def skinned(element, axis):
 PIPE_STYLES = {
     "intake_manifold": ("intake", {"pipe": INTAKE_PIPE, "bead": COPPER, "flange": INTAKE_FLANGE, "gasket": DARK,
                                    "bolt": BRASS, "particle": COPPER}),
-    "exhaust_manifold": ("exhaust", {"pipe": INDUSTRIAL, "flange": INDUSTRIAL, "collar": INDUSTRIAL_RIBBED,
+    "exhaust_manifold": ("exhaust", {"pipe": INDUSTRIAL, "flange": INDUSTRIAL, "collar": DARK_METAL,
                                      "particle": INDUSTRIAL}),
     "hi_flow_intake_manifold": ("wide_intake", {"pipe": INTAKE_PIPE, "flange": INTAKE_FLANGE, "band": BRASS,
                                                 "particle": COPPER}),
     "hi_flow_exhaust_manifold": ("wide_exhaust", {"pipe": INDUSTRIAL, "flange": INDUSTRIAL,
-                                                  "collar": INDUSTRIAL_RIBBED, "band": BRASS,
+                                                  "collar": DARK_METAL, "band": BRASS,
                                                   "particle": INDUSTRIAL}),
     "throttle": ("throttle", {"pipe": INTAKE_PIPE, "bead": COPPER, "flange": INTAKE_FLANGE, "gasket": DARK,
                               "body": IRON_BLOCK,
@@ -302,9 +298,9 @@ PIPE_STYLES = {
     "maf_sensor": ("maf", {"pipe": INTAKE_PIPE, "bead": COPPER, "flange": INTAKE_FLANGE, "gasket": DARK, "body": BRASS,
                            "dark": DARK, "plug": RED, "bolt": BRASS, "particle": BRASS}),
     "exhaust_brake": ("brake", {"pipe": INDUSTRIAL, "bead": DARK_METAL, "flange": INDUSTRIAL,
-                                "collar": INDUSTRIAL_RIBBED, "body": INDUSTRIAL_RIBBED, "can": BRASS, "grip": RED,
+                                "collar": DARK_METAL, "body": INDUSTRIAL, "can": BRASS, "grip": RED,
                                 "bolt": BRASS, "particle": INDUSTRIAL}),
-    "heat_exchanger": ("heat", {"pipe": INDUSTRIAL, "flange": INDUSTRIAL, "collar": INDUSTRIAL_RIBBED,
+    "heat_exchanger": ("heat", {"pipe": INDUSTRIAL, "flange": INDUSTRIAL, "collar": DARK_METAL,
                                  "body": INDUSTRIAL, "fin": COPPER, "plate": DARK_METAL,
                                  "particle": INDUSTRIAL}),
 }
@@ -315,17 +311,17 @@ EMBER = "create_engines:block/exhaust_ember"
 
 
 def metal(style, elements, along=None):
-    """An exhaust pipe's pieces cut so the industrial iron frames each face (see plated()); along is the axis the pipe
-    runs on, None for a junction or a fitting. An intake pipe's are returned as they are."""
+    """An exhaust pipe's iron pieces brushed (see brushed()); along is the axis the pipe runs on, None for a junction or
+    a fitting. An intake pipe's are returned as they are."""
     if style in INTAKE_STYLES:
         return elements
     pieces = []
     for element in elements:
         kind = element["faces"]["up"]["texture"][1:]
         if kind in ("pipe", "collar"):
-            pieces += plated(element, along)
+            pieces.append(brushed(element, along))
         elif kind in ("flange", "body", "plate"):
-            pieces += plated(element)
+            pieces.append(brushed(element))
         else:
             pieces.append(element)
     return pieces
@@ -379,4 +375,4 @@ def pipes():
             core_elements = [oriented(box((tube, tube, node), (16 - tube, 16 - tube, 16 - node), "pipe"), "east")]
             if skin:
                 core_elements = [skinned(e, 0) for e in core_elements]
-        write(name + "/item", textures, metal(style, core_elements, 0 if wide else None) + arms["east"] + arms["west"])
+        write(name + "/item", textures, metal(style, core_elements, 0) + arms["east"] + arms["west"])

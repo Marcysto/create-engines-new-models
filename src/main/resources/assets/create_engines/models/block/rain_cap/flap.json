@@ -1,11 +1,11 @@
 {
   "parent": "block/block",
   "textures": {
-    "plate": "create:block/industrial_iron_block",
-    "lug": "create:block/industrial_iron_block",
+    "plate": "create:block/industrial_iron_block_top",
+    "lug": "create:block/industrial_iron_block_top",
     "pin": "create_engines:block/brass",
     "tip": "create:block/dark_metal_block",
-    "particle": "create:block/industrial_iron_block"
+    "particle": "create:block/industrial_iron_block_top"
   },
   "elements": [
     {
@@ -15,195 +15,63 @@
         3.5
       ],
       "to": [
-        8.0,
-        0.8,
-        8.0
-      ],
-      "faces": {
-        "north": {
-          "texture": "#plate",
-          "uv": [
-            11.5,
-            1.0,
-            16.0,
-            1.8
-          ]
-        },
-        "west": {
-          "texture": "#plate",
-          "uv": [
-            0.0,
-            1.0,
-            4.5,
-            1.8
-          ]
-        },
-        "up": {
-          "texture": "#plate",
-          "uv": [
-            0.0,
-            0.0,
-            4.5,
-            4.5
-          ]
-        },
-        "down": {
-          "texture": "#plate",
-          "uv": [
-            0.0,
-            11.5,
-            4.5,
-            16.0
-          ]
-        }
-      }
-    },
-    {
-      "from": [
-        3.5,
-        0,
-        8.0
-      ],
-      "to": [
-        8.0,
-        0.8,
-        12.5
-      ],
-      "faces": {
-        "south": {
-          "texture": "#plate",
-          "uv": [
-            0.0,
-            1.0,
-            4.5,
-            1.8
-          ]
-        },
-        "west": {
-          "texture": "#plate",
-          "uv": [
-            11.5,
-            1.0,
-            16.0,
-            1.8
-          ]
-        },
-        "up": {
-          "texture": "#plate",
-          "uv": [
-            0.0,
-            11.5,
-            4.5,
-            16.0
-          ]
-        },
-        "down": {
-          "texture": "#plate",
-          "uv": [
-            0.0,
-            0.0,
-            4.5,
-            4.5
-          ]
-        }
-      }
-    },
-    {
-      "from": [
-        8.0,
-        0,
-        3.5
-      ],
-      "to": [
-        12.5,
-        0.8,
-        8.0
-      ],
-      "faces": {
-        "north": {
-          "texture": "#plate",
-          "uv": [
-            0.0,
-            1.0,
-            4.5,
-            1.8
-          ]
-        },
-        "east": {
-          "texture": "#plate",
-          "uv": [
-            11.5,
-            1.0,
-            16.0,
-            1.8
-          ]
-        },
-        "up": {
-          "texture": "#plate",
-          "uv": [
-            11.5,
-            0.0,
-            16.0,
-            4.5
-          ]
-        },
-        "down": {
-          "texture": "#plate",
-          "uv": [
-            11.5,
-            11.5,
-            16.0,
-            16.0
-          ]
-        }
-      }
-    },
-    {
-      "from": [
-        8.0,
-        0,
-        8.0
-      ],
-      "to": [
         12.5,
         0.8,
         12.5
       ],
       "faces": {
+        "north": {
+          "texture": "#plate",
+          "uv": [
+            3.5,
+            7.6,
+            12.5,
+            8.4
+          ]
+        },
         "south": {
           "texture": "#plate",
           "uv": [
-            11.5,
-            1.0,
-            16.0,
-            1.8
+            3.5,
+            7.6,
+            12.5,
+            8.4
           ]
         },
         "east": {
           "texture": "#plate",
           "uv": [
-            0.0,
-            1.0,
-            4.5,
-            1.8
+            3.5,
+            7.6,
+            12.5,
+            8.4
+          ]
+        },
+        "west": {
+          "texture": "#plate",
+          "uv": [
+            3.5,
+            7.6,
+            12.5,
+            8.4
           ]
         },
         "up": {
           "texture": "#plate",
           "uv": [
-            11.5,
-            11.5,
-            16.0,
-            16.0
+            3.5,
+            4.0,
+            12.5,
+            12.0
           ]
         },
         "down": {
           "texture": "#plate",
           "uv": [
-            11.5,
-            0.0,
-            16.0,
-            4.5
+            3.5,
+            4.0,
+            12.5,
+            12.0
           ]
         }
       }
@@ -221,22 +89,58 @@
       ],
       "faces": {
         "north": {
-          "texture": "#tip"
+          "texture": "#tip",
+          "uv": [
+            3.5,
+            7.65,
+            12.5,
+            8.35
+          ]
         },
         "south": {
-          "texture": "#tip"
+          "texture": "#tip",
+          "uv": [
+            3.5,
+            7.65,
+            12.5,
+            8.35
+          ]
         },
         "east": {
-          "texture": "#tip"
+          "texture": "#tip",
+          "uv": [
+            7.5,
+            7.65,
+            8.5,
+            8.35
+          ]
         },
         "west": {
-          "texture": "#tip"
+          "texture": "#tip",
+          "uv": [
+            7.5,
+            7.65,
+            8.5,
+            8.35
+          ]
         },
         "up": {
-          "texture": "#tip"
+          "texture": "#tip",
+          "uv": [
+            3.5,
+            7.5,
+            12.5,
+            8.5
+          ]
         },
         "down": {
-          "texture": "#tip"
+          "texture": "#tip",
+          "uv": [
+            3.5,
+            7.5,
+            12.5,
+            8.5
+          ]
         }
       }
     }

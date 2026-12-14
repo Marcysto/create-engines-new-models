@@ -180,7 +180,7 @@ that changes how an existing engine behaves says so in its changelog. More on
 ## Changelog for 2.9.1
 
 - Changed (looks only), **exhaust parts in industrial iron:** the Exhaust Manifold, Hi-flow Exhaust Manifold, Exhaust
-  Outlet, Rain Cap, Muffler, Soot Trap, Exhaust Brake and Heat Exchanger are now riveted metal in Create's industrial
+  Outlet, Rain Cap, Muffler, Soot Trap, Exhaust Brake and Heat Exchanger are now ribbed metal in Create's industrial
   iron. The heat wrap on the pipes and the outlet is now an iron collar. Shapes and outlines are unchanged.
 
 ## Changelog for 2.9.0

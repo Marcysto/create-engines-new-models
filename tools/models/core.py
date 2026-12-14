@@ -68,63 +68,34 @@ def box(a, b, tex, uv=None, **overrides):
     return {"from": [round(v, 4) for v in a], "to": [round(v, 4) for v in b], "faces": faces}
 
 
-# Create's industrial iron, the exhaust's metal. Both are a riveted plate with its frame at the sprite's edge, so faces
-# smaller than a block take them through plated(), never by their default patch
-INDUSTRIAL = "create:block/industrial_iron_block"
-INDUSTRIAL_RIBBED = "create:block/industrial_iron_block_top"
+# Create's industrial iron, the exhaust's metal: its ribbed face. Its frame and rivets are round the edge, so the
+# exhaust takes only the ribbed middle, through brushed()
+INDUSTRIAL = "create:block/industrial_iron_block_top"
 DARK_METAL = "create:block/dark_metal_block"
+# The most pixels a face may take across the middle of the sprite: the rivets are 10 apart, so a face may be long one
+# way (up to BRUSHED_SPAN) but not more than BRUSHED_SHORT both ways
+BRUSHED_SPAN = 12
+BRUSHED_SHORT = 8
 
-# Each face's (axis across its texture, that runs backwards, axis down it, that runs backwards)
-_FACE_UV = {"north": (0, True, 1, True), "south": (0, False, 1, True), "west": (2, False, 1, True),
-            "east": (2, True, 1, True), "up": (0, False, 2, False), "down": (0, False, 2, True)}
-_OUTER = {"west": (0, 0), "east": (0, 1), "down": (1, 0), "up": (1, 1), "north": (2, 0), "south": (2, 1)}
 
-
-def plated(element, along=None):
-    """An element cut so that each of its faces shows its texture's frame and rivets round its own edge, one texel to a
-    pixel: each half of a face takes the near edge of the sprite. Along the axis named (a pipe's run) a face takes the
-    sprite's plain middle instead, so that a run shows no seam at every block; a face 3 pixels or less across takes the
-    lit row just inside the frame. Returns the pieces, which fill the same box."""
-    a, b = element["from"], element["to"]
-    size = [b[i] - a[i] for i in range(3)]
-
-    def cuts(axis):
-        if axis == along or size[axis] <= 3:
-            return [(a[axis], b[axis])]
-        middle = a[axis] + size[axis] / 2
-        return [(a[axis], middle), (middle, b[axis])]
-
-    def span(axis, lo, hi, backwards):
-        length = size[axis]
-        start, end = (b[axis] - hi, b[axis] - lo) if backwards else (lo - a[axis], hi - a[axis])
-        if axis == along:
-            shift = 8 - length / 2
-        elif length <= 3:
-            shift = 1
-        else:
-            shift = 0 if start + end < length else 16 - length
-        return start + shift, end + shift
-
-    pieces = []
-    for x in cuts(0):
-        for y in cuts(1):
-            for z in cuts(2):
-                part = (x, y, z)
-                faces = {}
-                for name, face in element["faces"].items():
-                    axis, high = _OUTER[name]
-                    if part[axis][high] != (b if high else a)[axis]:
-                        continue
-                    across, flip_u, down, flip_v = _FACE_UV[name]
-                    u0, u1 = span(across, *part[across], flip_u)
-                    v0, v1 = span(down, *part[down], flip_v)
-                    faces[name] = {"texture": face["texture"], "uv": [round(v, 4) for v in (u0, v0, u1, v1)]}
-                if faces:
-                    piece = dict(element, faces=faces)
-                    piece["from"] = [round(p[0], 4) for p in part]
-                    piece["to"] = [round(p[1], 4) for p in part]
-                    pieces.append(piece)
-    return pieces
+def brushed(element, along=None):
+    """An element whose faces show the middle of their texture, with no frame or rivet. On a pipe running along the
+    axis named, the ribs are turned to run with it."""
+    size = [element["to"][i] - element["from"][i] for i in range(3)]
+    faces = {}
+    for name, face in element["faces"].items():
+        across, down = (i for i in range(3) if i != {"east": 0, "west": 0, "up": 1, "down": 1}.get(name, 2))
+        if name in ("east", "west"):
+            across, down = 2, 1
+        turned = across == along
+        width, height = (min(size[i], BRUSHED_SPAN) for i in ((down, across) if turned else (across, down)))
+        if min(width, height) > BRUSHED_SHORT:
+            height = BRUSHED_SHORT
+        faces[name] = {"texture": face["texture"],
+                       "uv": [round(v, 4) for v in (8 - width / 2, 8 - height / 2, 8 + width / 2, 8 + height / 2)]}
+        if turned:
+            faces[name]["rotation"] = 90
+    return dict(element, faces=faces)
 
 
 def shaft(a, b):

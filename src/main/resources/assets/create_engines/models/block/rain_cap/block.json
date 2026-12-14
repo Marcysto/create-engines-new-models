@@ -1,11 +1,11 @@
 {
   "parent": "block/block",
   "textures": {
-    "plate": "create:block/industrial_iron_block",
-    "lug": "create:block/industrial_iron_block",
+    "plate": "create:block/industrial_iron_block_top",
+    "lug": "create:block/industrial_iron_block_top",
     "pin": "create_engines:block/brass",
     "tip": "create:block/dark_metal_block",
-    "particle": "create:block/industrial_iron_block"
+    "particle": "create:block/industrial_iron_block_top"
   },
   "elements": [
     {
@@ -21,22 +21,58 @@
       ],
       "faces": {
         "north": {
-          "texture": "#lug"
+          "texture": "#lug",
+          "uv": [
+            7.25,
+            7.1,
+            8.75,
+            8.9
+          ]
         },
         "south": {
-          "texture": "#lug"
+          "texture": "#lug",
+          "uv": [
+            7.25,
+            7.1,
+            8.75,
+            8.9
+          ]
         },
         "east": {
-          "texture": "#lug"
+          "texture": "#lug",
+          "uv": [
+            7.0,
+            7.1,
+            9.0,
+            8.9
+          ]
         },
         "west": {
-          "texture": "#lug"
+          "texture": "#lug",
+          "uv": [
+            7.0,
+            7.1,
+            9.0,
+            8.9
+          ]
         },
         "up": {
-          "texture": "#lug"
+          "texture": "#lug",
+          "uv": [
+            7.25,
+            7.0,
+            8.75,
+            9.0
+          ]
         },
         "down": {
-          "texture": "#lug"
+          "texture": "#lug",
+          "uv": [
+            7.25,
+            7.0,
+            8.75,
+            9.0
+          ]
         }
       }
     },
@@ -53,22 +89,58 @@
       ],
       "faces": {
         "north": {
-          "texture": "#lug"
+          "texture": "#lug",
+          "uv": [
+            7.25,
+            7.1,
+            8.75,
+            8.9
+          ]
         },
         "south": {
-          "texture": "#lug"
+          "texture": "#lug",
+          "uv": [
+            7.25,
+            7.1,
+            8.75,
+            8.9
+          ]
         },
         "east": {
-          "texture": "#lug"
+          "texture": "#lug",
+          "uv": [
+            7.0,
+            7.1,
+            9.0,
+            8.9
+          ]
         },
         "west": {
-          "texture": "#lug"
+          "texture": "#lug",
+          "uv": [
+            7.0,
+            7.1,
+            9.0,
+            8.9
+          ]
         },
         "up": {
-          "texture": "#lug"
+          "texture": "#lug",
+          "uv": [
+            7.25,
+            7.0,
+            8.75,
+            9.0
+          ]
         },
         "down": {
-          "texture": "#lug"
+          "texture": "#lug",
+          "uv": [
+            7.25,
+            7.0,
+            8.75,
+            9.0
+          ]
         }
       }
     },

@@ -15,7 +15,6 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Set;
 
 import org.junit.jupiter.api.Test;
 
@@ -30,11 +29,7 @@ class PrecisionHeadZFightTest {
 	private static final double EPS = 1e-6;
 	private static final String[] FACES = {"north", "south", "east", "west", "up", "down"};
 
-	/** An element and the faces the model draws of it: a face it leaves out has no pixels to fight over. */
-	record Box(double[] from, double[] to, Set<String> faces) {
-		Box(double[] from, double[] to) {
-			this(from, to, Set.of(FACES));
-		}
+	record Box(double[] from, double[] to) {
 	}
 
 	private static double[] numbers(JsonArray a) {
@@ -65,8 +60,6 @@ class PrecisionHeadZFightTest {
 			for (int i = 0; i < boxes.size(); i++)
 				for (int j = i + 1; j < boxes.size(); j++) {
 					Box p = boxes.get(i), q = boxes.get(j);
-					if (!p.faces.contains(face) || !q.faces.contains(face))
-						continue;
 					double pp = positive(face) ? p.to[a] : p.from[a];
 					double qp = positive(face) ? q.to[a] : q.from[a];
 					if (Math.abs(pp - qp) > EPS)
@@ -86,8 +79,7 @@ class PrecisionHeadZFightTest {
 			List<Box> boxes = new ArrayList<>();
 			for (JsonElement e : model.getAsJsonArray("elements")) {
 				JsonObject o = e.getAsJsonObject();
-				boxes.add(new Box(numbers(o.getAsJsonArray("from")), numbers(o.getAsJsonArray("to")),
-					Set.copyOf(o.getAsJsonObject("faces").keySet())));
+				boxes.add(new Box(numbers(o.getAsJsonArray("from")), numbers(o.getAsJsonArray("to"))));
 			}
 			return boxes;
 		}
@@ -109,8 +101,5 @@ class PrecisionHeadZFightTest {
 		List<Box> clear = List.of(new Box(new double[] {0, 0, 0}, new double[] {4, 4, 4}),
 			new Box(new double[] {1, 2, 1}, new double[] {3, 4.5, 3}));
 		assertEquals(0, fights(clear).size());
-		// the flush pair again, the face they shared left out of one of them
-		List<Box> undrawn = List.of(flush.get(0), new Box(flush.get(1).from(), flush.get(1).to(), Set.of("north")));
-		assertEquals(0, fights(undrawn).size());
 	}
 }
