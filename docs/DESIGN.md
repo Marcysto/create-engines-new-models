@@ -134,6 +134,9 @@ before relying on it.
   nearly full through the valve, so without this a throttled spark engine missed, slowed further and stopped.
   Parallel throttles on one network are not modelled: the network takes the minimum.
 - **Rotors are planned, with limits.** The Timing Tool sets a multi-rotor engine's eccentric angles (`RotorPlanner`), and rotary firing intervals are only listed in goggles, not checked for evenness by any milestone. A rotor's chamber is a sine of the shaft angle and a real Wankel's is not (its apex seals, side seals and port shapes are not modelled), and there is no apex-seal wear. Rotors cannot be mixed with piston cylinders on one housing, but a crankshaft line can hold both kinds of block.
+- **A sump never takes plant oil as pilot fuel by pipe.** A fluid that is both oil and pilot fuel always goes to the
+  sump's oil tank. Sharing it as a head does (`HeadTanks`) would spend some on the pilot tank for a player who only wants
+  oil, so a fix needs a dial on the sump to choose; not designed yet.
 - **Cam direction is ignored**: only the speed ratio's magnitude is checked, because Create gearing flips direction
   freely.
 - **Only an exact one-to-one gearing couples crankshafts.** Cranks geared at any other ratio are still separate engines
