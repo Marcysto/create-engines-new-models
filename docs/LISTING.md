@@ -177,6 +177,12 @@ that changes how an existing engine behaves says so in its changelog. More on
 - [Design notes](https://github.com/R-unic/create-engines/blob/master/docs/DESIGN.md): how the simulation works
 ```
 
+## Changelog for 2.9.1
+
+- Changed (looks only), **exhaust parts in industrial iron:** the Exhaust Manifold, Hi-flow Exhaust Manifold, Exhaust
+  Outlet, Rain Cap, Muffler, Soot Trap, Exhaust Brake and Heat Exchanger are now riveted metal in Create's industrial
+  iron. The heat wrap on the pipes and the outlet is now an iron collar. Shapes and outlines are unchanged.
+
 ## Changelog for 2.9.0
 
 - Changed (the file only), **a smaller download:** the NeoForge jar is about 0.4 MB smaller. Its JSON goes out without

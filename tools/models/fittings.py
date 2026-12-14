@@ -1,8 +1,8 @@
 """Dynamometer, Black Box, intercooler, filter, muffler, soot trap, soot and jerry can."""
 
 from models.core import (
-    BLACK, BRASS, CASING, COPPER, COPPER_CASING, DARK, IRON, IRON_BLOCK, RED, RIVETED, box, write,
-    write_item)
+    BLACK, BRASS, CASING, COPPER, COPPER_CASING, DARK, DARK_METAL, INDUSTRIAL, INDUSTRIAL_RIBBED, IRON, IRON_BLOCK, RED,
+    RIVETED, box, plated, write, write_item)
 
 
 def dyno():
@@ -127,18 +127,20 @@ def intake_cores():
 
 
 def muffler():
-    """A muffler along the Y axis (the block state turns it): a plain cast can in the pipe run."""
-    textures = {"flange": IRON, "seam": DARK, "shell": IRON, "particle": IRON}
-    write("muffler/block", textures, _can(textures))
+    """A muffler along the Y axis (the block state turns it): a plain industrial iron can in the pipe run."""
+    textures = {"flange": INDUSTRIAL, "seam": DARK_METAL, "shell": INDUSTRIAL, "particle": INDUSTRIAL}
+    write("muffler/block", textures, [piece for e in _can(textures) for piece in plated(e)])
     write_item("muffler/item", "muffler/block")
 
 
 def soot_trap():
-    """A soot trap along the Y axis (the block state turns it): a dark can with brass seams and a mesh window round its
+    """A soot trap along the Y axis (the block state turns it): a ribbed can with brass seams and a mesh window round its
     middle, where the soot is caught."""
-    textures = {"flange": IRON, "seam": BRASS, "shell": DARK, "mesh": "create_engines:block/grille",
-                "particle": DARK}
-    write("soot_trap/block", textures, _can(textures, "mesh"))
+    textures = {"flange": INDUSTRIAL, "seam": BRASS, "shell": INDUSTRIAL_RIBBED, "mesh": "create_engines:block/grille",
+                "particle": INDUSTRIAL}
+    # The mesh window stays one piece: its grille tiles by itself
+    write("soot_trap/block", textures, [piece for e in _can(textures, "mesh")
+                                        for piece in (plated(e) if e["faces"]["up"]["texture"] in ("#flange", "#shell") else [e])])
     write_item("soot_trap/item", "soot_trap/block")
 
 
