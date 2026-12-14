@@ -205,9 +205,12 @@ def criterion(value, where):
 
 def advancement_file(advancement, where):
     out = dict(advancement)
+    loaded = conditions(out, where)
     unknown = set(out) - {'parent', 'criteria', 'display', 'requirements', 'rewards', 'sends_telemetry_event'}
     if unknown:
         raise Unported(f'{where}: keys {sorted(unknown)}')
+    if loaded:
+        out['conditions'] = loaded
     if 'display' in out:
         display = dict(out['display'])
         display['icon'] = icon(display['icon'], where)

@@ -133,6 +133,22 @@ public class CrossoverGameTests {
 		helper.succeed();
 	}
 
+	/** The recipe book's unlocks load with the recipes they grant; RecipeUnlocksTest holds the whole set to the recipes. */
+	@GameTest(template = "empty")
+	public static void recipeBookUnlocksAreLoaded(GameTestHelper helper) {
+		MinecraftServer server = helper.getLevel()
+			.getServer();
+		List<net.minecraft.resources.ResourceLocation> recipes = server.getRecipeManager()
+			.getRecipeIds()
+			.toList();
+		for (String name : List.of("crankshaft", "cam_lobe", "engine_window_casing", "differential", "stock_gasket")) {
+			holder(server, "recipes/" + name);
+			if (!recipes.contains(CreateEngines.asResource(name)))
+				helper.fail("no recipe " + name);
+		}
+		helper.succeed();
+	}
+
 	@GameTest(template = "empty")
 	public static void aOneDotXConfigFileIsReadValueForValue(GameTestHelper helper) throws Exception {
 		Path file = Files.createTempFile("old-config", ".toml");
