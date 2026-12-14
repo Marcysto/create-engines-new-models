@@ -473,7 +473,7 @@ public final class EngineNoteSound extends AbstractTickableSoundInstance {
 		}
 		// A stream the sound engine has stopped reading is silent while still "active": end it so a fresh one replaces it
 		Stream current = stream;
-		if (current != null && stall.tick(current.reads, System.nanoTime())) {
+		if (current != null && stall.tick(current.handedNanos(), System.nanoTime())) {
 			LOGGER.debug("Engine note at {} stalled: no stream reads for {} ticks, restarting it", at, StreamStallWatch.STALLED_TICKS);
 			if (PLAYING.remove(at, this))
 				lost(VoiceClock.now());
@@ -632,7 +632,7 @@ public final class EngineNoteSound extends AbstractTickableSoundInstance {
 			SoundProbe.level("room", this, volume, pitch);
 			idle = mix.isSilent() ? idle + 1 : 0;
 			Stream current = stream;
-			if (idle > IDLE_TICKS || volume <= 0 || current != null && stall.tick(current.reads, System.nanoTime())) {
+			if (idle > IDLE_TICKS || volume <= 0 || current != null && stall.tick(current.handedNanos(), System.nanoTime())) {
 				LOGGER.debug("Shared engine voice ended (idle {}, volume {})", idle, volume);
 				stop();
 			}
@@ -646,6 +646,7 @@ public final class EngineNoteSound extends AbstractTickableSoundInstance {
 
 		private final EngineNotePcm pcm;
 		volatile int reads;
+		private volatile long samples;
 
 		Stream(EngineNotePcm pcm) {
 			this.pcm = pcm;
@@ -662,8 +663,14 @@ public final class EngineNoteSound extends AbstractTickableSoundInstance {
 			if (read == 0)
 				LOGGER.debug("Engine note stream first read: {} samples asked for", size / 2);
 			ByteBuffer made = pcm.read(Math.min(size, EngineNotePcm.lengthOfRead(read) * 2));
+			samples += made.remaining() / 2;
 			SoundProbe.streamRead(this, made.remaining() / 2);
 			return made;
+		}
+
+		/** The audio handed over so far, as time to play. */
+		long handedNanos() {
+			return samples * 1_000_000_000L / EngineNoteSynth.SAMPLE_RATE;
 		}
 
 		@Override

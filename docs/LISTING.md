@@ -179,6 +179,9 @@ that changes how an existing engine behaves says so in its changelog. More on
 
 ## Changelog for 2.9.1
 
+- Fixed, **engine sound cutting out every second or so:** where another mod or the launcher reads sound in larger pieces
+  than the game does, every healthy engine voice was taken for a dead one and restarted. It is now given the time the
+  audio it was already handed takes to play.
 - Fixed, **recipes in the recipe book:** the mod's crafting recipes now unlock in survival, each when you first hold the
   part or material it is built on (the Cam Lobe with a Camshaft, the Cylinder Head with a Copper Casing). Before, none
   of them appeared, and with the `doLimitedCrafting` game rule none could be crafted. Existing worlds unlock them from
