@@ -197,6 +197,17 @@ that changes how an existing engine behaves says so in its changelog. More on
 - Fixed, **the MAF Sensor's reading just after the throttle moves:** opening it could show the sensor cutting each shot
   for one update before showing it adding, because the new pedal position was compared with air drawn in through the old
   one. The reading now compares each shot with the pedal as that air came in. Fuelling and power are unchanged.
+- Fixed, **a Radiator's goggles not updating:** when the heat fell by a unit as the airflow rose by ten, or the like, the
+  Radiator did not tell the client, and its goggles kept the old figures until something else moved.
+- Fixed, **memory held after a dimension change:** the engine notes, machine loops, starter whirs and camera rumble of the
+  world left behind were only forgotten on leaving the game, so they kept that world's machines in memory. They are now
+  forgotten when the world unloads.
+- Changed, **differentials with Offroad wheels:** a differential found out whether each member of its network is an
+  Offroad wheel mount by walking its class and looking up a field by name a few times a second; that is now found once per
+  kind of block.
+- Changed, **a sound that fails is logged:** an engine note, starter whir or sting whose synthesizer throws still plays
+  silence rather than crash the sound thread, and now says so once in the log. A machine loop the sound engine refuses,
+  and a failed fuel tooltip line or Basin hint, are logged once too.
 
 ## Changelog for 2.9.1
 

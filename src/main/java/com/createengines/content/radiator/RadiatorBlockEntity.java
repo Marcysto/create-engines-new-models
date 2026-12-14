@@ -74,7 +74,7 @@ public class RadiatorBlockEntity extends SmartBlockEntity implements IHaveGoggle
 	private double boilCredit;
 	private int heatLevel;
 	private boolean blockChecked;
-	private int syncedHeat = -1;
+	private long syncedHeat = -1;
 
 	public RadiatorBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state) {
 		super(type, pos, state);
@@ -188,8 +188,7 @@ public class RadiatorBlockEntity extends SmartBlockEntity implements IHaveGoggle
 				level.updateNeighbourForOutputSignal(worldPosition, getBlockState().getBlock());
 			}
 			// Goggles show whole heat units, the airflow to a tenth and whether it boils; send only when one of those moves
-			int shown = (int) Math.round(heat) * 1000 + (int) Math.round(airflow() * 10) * 10 + (boiling ? 1 : 0)
-				+ (onEngine() ? 2 : 0);
+			long shown = RadiatorShown.key(heat, airflow(), boiling, onEngine());
 			if (shown != syncedHeat) {
 				syncedHeat = shown;
 				sendData();

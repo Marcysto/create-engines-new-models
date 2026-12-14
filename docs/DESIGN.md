@@ -1381,7 +1381,8 @@ list of IDs are in each release's record (`docs/releases/`) and changelog (`docs
   the heat it needs, `ColumnAdvantage` is how much better a column does than a basin (what the Basin goggle line says),
   `WindowTint` picks the sight-window colour and `TankSignal` the comparator reading. A fluid with no tint of its own is
   amber in the block state; the controller sends its id to the client, where `ColumnWindows` paints the colour
-  `FluidColours` averages from the fluid's texture and tint. The world side is
+  `FluidColours` averages from the fluid's texture and tint (kept per fluid until a resource reload makes a new sprite),
+  only when the fluids or the column's shape change, and clears all paint when the client's world unloads. The world side is
   `content.refinery`: `ColumnPortBlock` and `ColumnPortBlockEntity` (one block entity type, `column_port`, for the
   Reboiler and the Condenser; the Reboiler at the lowest corner is the controller and holds the feed tank, the product
   tank, the catalyst slot and the `RefiningColumn`, and the other ports delegate to it through the fluid and item

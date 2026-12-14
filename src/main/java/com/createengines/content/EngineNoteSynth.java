@@ -257,8 +257,11 @@ public final class EngineNoteSynth {
 
 	/** Worn and broken parts, heard in time with the cycle but apart from the note's own sample ({@link #fault}). */
 	private final NoteFaults faults;
-	private volatile int[] wantedFaults = new int[0];
+	private volatile int[] wantedFaults = NO_FAULTS;
 	private float faultSample;
+
+	/** No faults to be heard: shared, since an empty array cannot be changed. */
+	public static final int[] NO_FAULTS = new int[0];
 
 	/** The engine's faults to be heard, each a {@code FaultBeat}, sorted; from the game thread. */
 	public void setFaults(int[] beats) {

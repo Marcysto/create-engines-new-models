@@ -43,9 +43,17 @@ public final class BasinHints {
 					.getString())
 					.style(ChatFormatting.GOLD), tooltip, 1);
 		} catch (RuntimeException e) {
-			// A changed Create or an odd recipe: say nothing rather than break the basin's own goggles
+			// A changed Create or an odd recipe: no line rather than break the basin's own goggles, and said once in the log
+			if (!failed) {
+				failed = true;
+				com.mojang.logging.LogUtils.getLogger()
+					.warn("The Basin's refining column hint failed and is left out", e);
+			}
 		}
 	}
+
+	/** Whether a failed hint has been logged; the goggles ask every frame. */
+	private static boolean failed;
 
 	private static List<FluidStack> inputFluids(BasinBlockEntity basin) {
 		SmartFluidTankBehaviour input = basin.getTanks()

@@ -437,7 +437,7 @@ public final class EngineNoteSound extends AbstractTickableSoundInstance {
 		if (summary == null) {
 			// A broken-up engine has no stall left to play
 			synth.endGesture();
-			synth.setFaults(new int[0]);
+			synth.setFaults(EngineNoteSynth.NO_FAULTS);
 			synth.set(wanted);
 		} else {
 			drive.drive(synth, crank, summary, reportedPhase, reportedAt);

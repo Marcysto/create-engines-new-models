@@ -39,6 +39,11 @@ public final class ColumnWindows {
 	private Fluid feed = Fluids.EMPTY;
 	private Fluid product = Fluids.EMPTY;
 	private final List<BlockPos> mine = new ArrayList<>();
+	/** What {@link #paint} last painted from; no shape yet means it has not painted. */
+	private Fluid paintedFeed = Fluids.EMPTY;
+	private Fluid paintedProduct = Fluids.EMPTY;
+	private boolean paintedController;
+	private ColumnShape.@Nullable Result paintedShape;
 
 	/** The colour painted over the window at {@code pos}, or null to leave the block state's own. */
 	public static @Nullable Integer paintedAt(BlockPos pos) {
@@ -72,8 +77,23 @@ public final class ColumnWindows {
 		return key == null ? Fluids.EMPTY : BuiltInRegistries.FLUID.get(key);
 	}
 
+	/**
+	 * Every painted window on this client, when its world goes: a block entity left behind by a dimension change is never
+	 * told it went, and its paint would colour a column at the same place in the next world.
+	 */
+	public static void clearAll() {
+		PAINTED.clear();
+	}
+
 	/** Client: paints this column's windows, the lower half in the feed's colour and the upper half in the product's. */
 	void paint(Level level, ColumnShape.Result shape, boolean controller) {
+		// Most packets a column sends are about its tanks; the windows only need painting again when what they show moves
+		if (paintedFeed == feed && paintedProduct == product && controller == paintedController && shape.equals(paintedShape))
+			return;
+		paintedFeed = feed;
+		paintedProduct = product;
+		paintedController = controller;
+		paintedShape = shape;
 		Map<BlockPos, Paint> next = new java.util.HashMap<>();
 		if (controller && shape.formed()) {
 			Paint low = paintOf(feed);
@@ -103,6 +123,7 @@ public final class ColumnWindows {
 	void forget() {
 		mine.forEach(this::unpaint);
 		mine.clear();
+		paintedShape = null;
 	}
 
 	private boolean unpaint(BlockPos pos) {

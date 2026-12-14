@@ -91,6 +91,30 @@ class EngineNoteStabilityTest {
 			assertEquals(0, data.get());
 	}
 
+	/** The silence is not quiet in the log: the first failure of a stream is reported, and only the first. */
+	@Test
+	void aFailingSynthesizerIsReportedOncePerStream() {
+		java.util.List<RuntimeException> told = new java.util.ArrayList<>();
+		var before = EngineNotePcm.failed;
+		EngineNotePcm.failed = told::add;
+		try {
+			IllegalStateException boom = new IllegalStateException("boom");
+			EngineNotePcm pcm = new EngineNotePcm((out, offset, count) -> {
+				throw boom;
+			});
+			for (int i = 0; i < 5; i++)
+				pcm.read(44100);
+			assertEquals(1, told.size(), "one report a stream, not one a read");
+			assertSame(boom, told.get(0));
+			new EngineNotePcm((out, offset, count) -> {
+				throw boom;
+			}).read(44100);
+			assertEquals(2, told.size(), "a second stream that fails is reported too");
+		} finally {
+			EngineNotePcm.failed = before;
+		}
+	}
+
 	/** Engines starting and stopping all day: the state must settle to silence each time, not drift. */
 	@Test
 	void startingAndStoppingForeverStaysBounded() {

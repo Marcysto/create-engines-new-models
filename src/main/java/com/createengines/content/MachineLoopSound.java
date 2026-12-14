@@ -35,6 +35,8 @@ public final class MachineLoopSound extends AbstractTickableSoundInstance {
 	private static final int MAX_LOOPS = 16;
 	private static final VoiceBudget BUDGET = new VoiceBudget(MAX_LOOPS);
 	private static long lastPrune;
+	/** Whether a loop the sound engine refused has been logged; once is enough to find it. */
+	private static boolean playFailed;
 	private final Object owner;
 	private final long startedAt;
 	private final LoopSource source;
@@ -103,9 +105,14 @@ public final class MachineLoopSound extends AbstractTickableSoundInstance {
 		try {
 			sounds.play(loop);
 		} catch (RuntimeException e) {
-			// Sound trouble must never take the game tick down with it
+			// Sound trouble must never take the game tick down with it, but it is said once, not swallowed
 			PLAYING.remove(owner, loop);
 			BUDGET.finished(owner, now);
+			if (!playFailed) {
+				playFailed = true;
+				com.mojang.logging.LogUtils.getLogger()
+					.warn("A machine loop could not be played; further failures are not logged", e);
+			}
 		}
 	}
 
