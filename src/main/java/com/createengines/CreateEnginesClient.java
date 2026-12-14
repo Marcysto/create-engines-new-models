@@ -42,6 +42,7 @@ public class CreateEnginesClient {
 		modEventBus.addListener(CreateEnginesClient::registerRenderers);
 		modEventBus.addListener(CreateEnginesClient::registerCasingColours);
 		modEventBus.addListener(CreateEnginesClient::registerColumnColours);
+		com.createengines.content.refinery.ColumnWindows.colourOf = com.createengines.client.FluidColours::of;
 		modEventBus.addListener(com.createengines.client.SharedCasingModels::onModifyBakingResult);
 		modEventBus.addListener(net.neoforged.bus.api.EventPriority.LOWEST, com.createengines.client.SharedCasingModels::caseParticles);
 		NeoForge.EVENT_BUS.addListener(FuelTooltips::onTooltip);
@@ -140,6 +141,10 @@ public class CreateEnginesClient {
 			int colour = com.createengines.engine.sim.WindowTint
 				.byOrdinal(state.getValue(com.createengines.content.refinery.ColumnSectionBlock.TINT))
 				.colour();
+			// A fluid with no tint of its own leaves the state amber; the column says what colour it really is
+			Integer painted = pos == null ? null : com.createengines.content.refinery.ColumnWindows.paintedAt(pos);
+			if (painted != null)
+				colour = painted;
 			// Bright enough to read as lit even for a dark oil
 			int r = (colour >> 16 & 0xFF), g = (colour >> 8 & 0xFF), b = (colour & 0xFF);
 			return (r + (255 - r) / 4) << 16 | (g + (255 - g) / 4) << 8 | (b + (255 - b) / 4);

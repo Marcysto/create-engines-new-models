@@ -33,6 +33,8 @@ import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.material.Fluid;
+import net.minecraft.world.level.material.Fluids;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 import net.neoforged.neoforge.items.IItemHandler;
@@ -83,6 +85,7 @@ public class ColumnPortBlockEntity extends SmartBlockEntity implements IHaveGogg
 	private final RefiningColumn column = new RefiningColumn();
 	private final CondenserLink condensers = new CondenserLink();
 	private final BedLink beds = new BedLink();
+	private final ColumnWindows windows = new ColumnWindows();
 	private Heat heat = Heat.NONE;
 	private Limit limit = Limit.NO_FEED;
 	/** Product made, mB a second, smoothed. */
@@ -230,6 +233,7 @@ public class ColumnPortBlockEntity extends SmartBlockEntity implements IHaveGogg
 			RefiningColumns.showWork(level, shape, false);
 		lit = false;
 		litSynced = false;
+		windows.show(Fluids.EMPTY, Fluids.EMPTY);
 		shape = next;
 		if (wasController && !isController())
 			column.reset();
@@ -359,10 +363,15 @@ public class ColumnPortBlockEntity extends SmartBlockEntity implements IHaveGogg
 			notifyComparators();
 		}
 		boolean working = limit == Limit.NONE && rate > 0;
-		WindowTint feedTint = working ? RefiningColumns.tintOf(feedFluid.getFluid()) : WindowTint.AMBER;
-		WindowTint productTint = working && route != null ? RefiningColumns.tintOf(route.value()
+		// The route's copy of the feed: the tank's own stack reads as empty on a tick that drains it dry
+		Fluid shownFeed = working && routeFeed != null ? routeFeed.getFluid() : Fluids.EMPTY;
+		Fluid shownProduct = working && route != null ? route.value()
 			.product()
-			.getFluid()) : WindowTint.AMBER;
+			.getFluid() : Fluids.EMPTY;
+		WindowTint feedTint = RefiningColumns.tintOf(shownFeed);
+		WindowTint productTint = RefiningColumns.tintOf(shownProduct);
+		if (windows.show(shownFeed, shownProduct))
+			sendData();
 		if (working != lit || feedTint != litFeed || productTint != litProduct) {
 			lit = working;
 			litFeed = feedTint;
@@ -450,6 +459,8 @@ public class ColumnPortBlockEntity extends SmartBlockEntity implements IHaveGogg
 		tag.putFloat("Rate", rate);
 		tag.putBoolean("WrongCatalyst", wrongCatalyst);
 		tag.put("Catalyst", catalyst.serializeNBT(registries));
+		if (clientPacket)
+			windows.write(tag);
 	}
 
 	@Override
@@ -479,6 +490,27 @@ public class ColumnPortBlockEntity extends SmartBlockEntity implements IHaveGogg
 			saved.putInt("Size", 1);
 			catalyst.deserializeNBT(registries, saved);
 		}
+		if (clientPacket) {
+			windows.read(tag);
+			paintWindows();
+		}
+	}
+
+	@Override
+	public void initialize() {
+		super.initialize();
+		paintWindows();
+	}
+
+	@Override
+	public void invalidate() {
+		super.invalidate();
+		windows.forget();
+	}
+
+	private void paintWindows() {
+		if (level != null && level.isClientSide)
+			windows.paint(level, shape, isController());
 	}
 
 	@Override

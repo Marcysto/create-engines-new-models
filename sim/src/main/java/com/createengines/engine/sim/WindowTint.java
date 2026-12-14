@@ -4,8 +4,8 @@ import java.util.Locale;
 
 /**
  * The colour a refining column's sight windows glow while it works: the colour of the fluid in that part of the column.
- * Our own fluids have their own entry and anything else (another mod's feed or product) glows amber. Pure, so the
- * names and colours are tested without Minecraft.
+ * Our own fluids have their own entry; anything else (another mod's feed or product) is amber here, and the client paints
+ * that fluid's own colour over it. Pure, so the names and colours are tested without Minecraft.
  */
 public enum WindowTint {
 	AMBER(0xFFE8A030), PLANT_OIL(0xFF8A5E22), DIESEL(0xFFD9BA3B), GASOLINE(0xFFF0DC84), SUGAR_MASH(0xFFC9A765),

@@ -185,9 +185,15 @@ that changes how an existing engine behaves says so in its changelog. More on
   waterlogged Air Intake or Exhaust Outlet counts as flooded, and a waterlogged part against a cylinder, head or rotor
   housing means the engine is underwater. A blueprint does not record the water.
 
+- Fixed, **one fluid as both fuel and oil:** Plant Oil, or any fluid that is both, piped into a Cylinder Head or a rotor
+  housing filled one tank first and left the other the overflow, so a running engine could run its oil tank dry or starve
+  its fuel tank. The fluid is now shared between the two, the emptier one first.
 - Changed, **pressing sunflowers into Plant Oil:** anything tagged as a sunflower now presses like one, two for 50 mB:
   the `create_engines:sunflowers` item tag, which takes in other mods' `c:sunflowers`, `c:flowers/sunflower` and
   `c:crops/sunflower`. Sunflower seeds are not sunflowers and are not in it.
+- Fixed, **column windows with other mods' fluids:** a refining column running another mod's fluid, or one a KubeJS
+  script made, glowed amber, which looks like Plant Oil. Its windows now take that fluid's own colour, from its texture and
+  tint.
 - Fixed, **the MAF Sensor's reading just after the throttle moves:** opening it could show the sensor cutting each shot
   for one update before showing it adding, because the new pedal position was compared with air drawn in through the old
   one. The reading now compares each shot with the pedal as that air came in. Fuelling and power are unchanged.

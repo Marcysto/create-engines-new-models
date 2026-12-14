@@ -198,6 +198,12 @@ public class RefiningColumnGameTests {
 				com.createengines.engine.sim.WindowTint.PLANT_OIL.ordinal());
 			helper.assertBlockProperty(upper, com.createengines.content.refinery.ColumnSectionBlock.TINT,
 				com.createengines.engine.sim.WindowTint.DIESEL.ordinal());
+			// The client is told the fluids by name, for those the block state has no tint for
+			var sent = helper.getBlockEntity(reboiler)
+				.getUpdateTag(helper.getLevel()
+					.registryAccess());
+			helper.assertTrue("create_engines:plant_oil".equals(sent.getString("WindowFeed")), "window feed");
+			helper.assertTrue("create_engines:diesel".equals(sent.getString("WindowProduct")), "window product");
 			// Break the Condenser: the column stops existing and the windows go back to the plain tint
 			helper.destroyBlock(new BlockPos(1, BASE_Y + 3, 1));
 		});
