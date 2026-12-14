@@ -3629,8 +3629,9 @@ line, with power falling with size. The largest request, and the one most likely
 at the bench** (not "build full size and pack"); sizes **1/2, 1/4 and 1/8**; output **above what volume gives** (more than 35% at
 1/2), with the rotary's niche kept some other way; **one engine per casing** (coupled crank lines are not packed together); it
 **looks like the engine**, the running miniature itself, not a casing; it **unpacks to full size**; and **other mods' blocks** work
-in a design (named: Bits 'n' Bobs flanged cogwheels with chains and belts, Create: Connected Fluid Vessels and Item Silos). Revised
-the same day: the first draft had 35% at 1/2, a plain casing, and unpacking and other mods' blocks left open. The bullets above are
+in a design (named: Bits 'n' Bobs flanged cogwheels with chains and belts, Create: Connected Fluid Vessels and Item Silos). **Packing
+happens only at the bench, and only an engine packs**, never an ordinary contraption. Revised the same day: the first draft had 35%
+at 1/2, a plain casing, and unpacking, other mods' blocks and where packing happens left open. The bullets above are
 the 2026-12-06 reading and stay as written. Pocket Sized remains the answer for shrinking an engine already standing in the world,
 and the 2.5 note still holds for it; this is a new block beside it. Nothing that exists changes: new blocks and items only, so no
 guard moves. It is not a reopening of the Declined entry on extended or stacked cylinders: no cylinder changes size against its
@@ -3646,6 +3647,11 @@ What a player sees:
   the bench, so an engine first built full size in the world can be packed too. This covers the thread's "save the schematic".
 - **One engine per casing:** one crank line or one rotor line. A design whose lines are geared 1:1 together (one coupled engine in
   the world) is refused, with the reason; each line is packed alone and coupled outside.
+- **Only engines pack, and only at the bench.** The bench refuses a design in which the scanner finds no working engine, and every
+  block in it must belong to that engine: one of its parts, on the drive line from the crank to the output shaft, on a fluid line
+  to one of its feeds, or (carried blocks) touching one of those. A loose block, or a design that is really a storage box, a farm or
+  a Create contraption with an engine bolted on, is refused and the offending blocks are marked. Nothing else packs: no wrench, item
+  or survival path packs a structure standing in the world.
 - **What a design may hold**, sorted by what a block does, not by which mod it comes from:
   1. This mod's engine blocks, working as they do in the world.
   2. Anything Create's rotation propagation joins: shafts, cogs, gearboxes, belts, and other mods' kinetic blocks that join
@@ -3655,8 +3661,8 @@ What a player sees:
   3. Fluid stores and pipes: any block with the fluid capability (Create tanks, Create: Connected Fluid Vessels) and pipes. Inside
      a pack, the stores that pipes join to a fuel feed (or to oil or coolant) are its tank; flow is not simulated pipe by pipe. The
      casing's inlet fills them.
-  4. Everything else is carried: drawn in the miniature, saved with its data, given back on unpacking, with no job. An Item Silo is
-     here: it keeps its contents, which cannot be reached while packed.
+  4. Everything else is carried, if it touches the engine or one of its lines: drawn in the miniature, saved with its data, given
+     back on unpacking, with no job. An Item Silo is here: it keeps its contents, which cannot be reached while packed.
 
   Refused: another packed engine (no packs in packs), anything that makes power (motors, steam engines, other mods' generators),
   contraption and train blocks, and a design whose saved data passes the blueprint cap (1 MiB unpacked, as for imports), which
@@ -3723,8 +3729,9 @@ Stages (each one ships and commits alone):
    with fuel, air and the shaft bridged to the packed block, and walk Create's rotation propagation inside it for a gear ratio. List
    every place the scanner or the inputs reach outside the wrapped level (neighbour lookups, world fluids, pollution, altitude) and
    give each an adapter. Done when a GameTest shows a packed one-cylinder design running and publishing its scaled SU.
-1. **Packed Engine and its runtime, no editor yet:** packed from a blueprint string (command and creative item), the one-engine
-   rule, footprint and multiblock, ports, scaling and heat, the miniature (baked mesh plus this mod's moving parts), hitbox, sound,
+1. **Packed Engine and its runtime, no editor yet:** the bench block with a plain blueprint slot (paste a
+   string, press pack) standing in for the editor, so packing is at the bench from the first build; the one-engine and engines-only
+   rules (a contraption, a loose block and a coupled pair are refused, each a test), footprint and multiblock, ports, scaling and heat, the miniature (baked mesh plus this mod's moving parts), hitbox, sound,
    goggles, save and reload, wear, unpacking. Tests: GameTests (runs; scaled rating; ports feed and exhaust; overheats under
    sustained load; survives reload; unpacks and repacks with nothing made or lost; wear mode off moves nothing) and unit tests for
    footprint, scale and outline arithmetic.
@@ -3743,8 +3750,7 @@ Stages (each one ships and commits alone):
 **Size:** very large, the biggest 2.9 item after the port. It stays in 2.9 Tier 2 and can ship stage by stage: stages 0 and 1
 alone give small engines from blueprints.
 
-**Open for the author:** the figures; whether repacking from the world without the bench is wanted (a wrench on a built engine
-beside a bench, say); the Discord tag (Planned would fit; tags are the author's to change).
+**Open for the author:** the figures; the Discord tag (Planned would fit; tags are the author's to change).
 
 #### Differentials, more depth (author, 2026-12-11; approved in part, Torsen built)
 
