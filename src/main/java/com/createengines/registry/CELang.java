@@ -608,6 +608,7 @@ public final class CELang {
 		REGISTRATE.addRawLang("tag.fluid.create_engines.lubricants", "Lubricants");
 		REGISTRATE.addRawLang("tag.fluid.create_engines.poor_lubricants", "Poor Lubricants");
 		REGISTRATE.addRawLang("tag.item.create_engines.ferments_mash", "Mash Ingredients");
+		REGISTRATE.addRawLang("tag.item.create_engines.sunflowers", "Sunflowers");
 		// The weights engine blocks have on a moving structure (Create Aeronautics, through Sable): data/sable/physics_block_properties
 		REGISTRATE.addRawLang("tag.block.create_engines.weight.flywheel", "Flywheel Weight Blocks");
 		REGISTRATE.addRawLang("tag.block.create_engines.weight.heavy", "Heavy Engine Blocks");

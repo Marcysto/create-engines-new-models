@@ -179,6 +179,9 @@ that changes how an existing engine behaves says so in its changelog. More on
 
 ## Changelog for 2.9.2
 
+- Changed, **pressing sunflowers into Plant Oil:** anything tagged as a sunflower now presses like one, two for 50 mB:
+  the `create_engines:sunflowers` item tag, which takes in other mods' `c:sunflowers`, `c:flowers/sunflower` and
+  `c:crops/sunflower`. Sunflower seeds are not sunflowers and are not in it.
 - Fixed, **the MAF Sensor's reading just after the throttle moves:** opening it could show the sensor cutting each shot
   for one update before showing it adding, because the new pedal position was compared with air drawn in through the old
   one. The reading now compares each shot with the pedal as that air came in. Fuelling and power are unchanged.

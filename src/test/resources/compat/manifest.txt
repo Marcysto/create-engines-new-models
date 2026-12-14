@@ -110,7 +110,7 @@ data:data/create_engines/recipe/compacting/plant_oil.json	785e55877eab02fc0a7afe
 data:data/create_engines/recipe/compacting/plant_oil_cocoa.json	2d0dbd4ca306c2a130b346098c8d77a8f9845244
 data:data/create_engines/recipe/compacting/plant_oil_kelp.json	18f876079ea271069baaadda37ee38e7f3aa1f02
 data:data/create_engines/recipe/compacting/plant_oil_saplings.json	ef4921634291d813c708223f20ecaad3b25f97c3
-data:data/create_engines/recipe/compacting/plant_oil_sunflowers.json	93e772ef030a6251b1ab4763d8bf0581aa297a1f
+data:data/create_engines/recipe/compacting/plant_oil_sunflowers.json	38ed3820a190a8d7e8c498f3b5f60c062fbb942b
 data:data/create_engines/recipe/compacting/sugar_mash_beetroot.json	1a6d8ad8f1f67c642c5a8e37b5fd9354ec812433
 data:data/create_engines/recipe/compacting/sugar_mash_cane.json	562e80900c6051d18cfb964749bccd7b30bda6ee
 data:data/create_engines/recipe/compacting/sugar_mash_potato.json	7c2a4b50347b50b16371f10b658ef06ce9aa2c09
@@ -231,6 +231,7 @@ data:data/create_engines/tags/fluid/coolants.json
 data:data/create_engines/tags/fluid/lubricants.json
 data:data/create_engines/tags/fluid/poor_lubricants.json
 data:data/create_engines/tags/item/ferments_mash.json
+data:data/create_engines/tags/item/sunflowers.json
 enumvalue:CasingPaint:black
 enumvalue:CasingPaint:blue
 enumvalue:CasingPaint:brown
