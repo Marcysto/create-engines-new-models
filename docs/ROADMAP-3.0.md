@@ -3156,7 +3156,7 @@ lowest priority.
 | 2 | Split crank pins (**built 2026-12-11**; not seen in game) | Medium | No |
 | 2 | Differentials, more depth: torque-sensing block (**built 2026-12-11**; not seen in game; Ponder page written), summing upgrades (**built 2026-12-11**, not seen in game), vehicle drivelines (**built 2026-12-12**, not seen in game); new differentials seen in game 2026-12-13 | Medium to large | Yes: `DifferentialSplit`, `DifferentialSum`, so pitest |
 | 2 | Turbo damage runaway (wear mode, diesels) (**done 2026-12-09**) | Medium | Yes: `TurboWear`, `Wear` |
-| 2 | Benchtop designer (**wanted by the author 2026-12-13**: 3D editor, 1/2 to 1/8; planned, not started) | Very large, in stages | No, unless `CylinderSpec` must accept smaller scales (then pitest) |
+| 2 | Benchtop designer (**wanted by the author 2026-12-13**: 3D editor, 1/2 to 1/8, looks like the engine, unpacks, other mods' blocks; planned, not started) | Very large, in stages | No, unless `CylinderSpec` or cooling must change inside it (then pitest) |
 | 3 | Pinion and ring gear starter | Medium (models and a hitbox) | No |
 | 3 | Two-strokes | No design, on purpose | |
 | Won't do | Two-rod crank | | |
@@ -3626,80 +3626,125 @@ line, with power falling with size. The largest request, and the one most likely
 - **Recommended:** answer in the thread that Pocket Sized covers the size and blueprints cover the design; build nothing.
 
 **Plan (author, 2026-12-13): build it.** The author wants small engines that fit compact vehicles, and decided: a **3D editor
-at the bench** (not "build full size and pack"); sizes **1/2, 1/4 and 1/8**; power falls **by volume, but more gently, so 1/8 is
-still usable**. The bullets above are the 2026-12-06 reading and stay as written. Pocket Sized remains the answer for shrinking an
-engine already standing in the world, and the 2.5 note still holds for it; this is a new block beside it. Nothing that exists
-changes: new blocks and items only, so no guard moves. It is not a reopening of the Declined entry on extended or stacked
-cylinders: no cylinder changes size against its rod, the whole design shrinks evenly inside a new block. The Won't-do two-rod crank
-stays closed.
+at the bench** (not "build full size and pack"); sizes **1/2, 1/4 and 1/8**; output **above what volume gives** (more than 35% at
+1/2), with the rotary's niche kept some other way; **one engine per casing** (coupled crank lines are not packed together); it
+**looks like the engine**, the running miniature itself, not a casing; it **unpacks to full size**; and **other mods' blocks** work
+in a design (named: Bits 'n' Bobs flanged cogwheels with chains and belts, Create: Connected Fluid Vessels and Item Silos). Revised
+the same day: the first draft had 35% at 1/2, a plain casing, and unpacking and other mods' blocks left open. The bullets above are
+the 2026-12-06 reading and stay as written. Pocket Sized remains the answer for shrinking an engine already standing in the world,
+and the 2.5 note still holds for it; this is a new block beside it. Nothing that exists changes: new blocks and items only, so no
+guard moves. It is not a reopening of the Declined entry on extended or stacked cylinders: no cylinder changes size against its
+rod, the whole design shrinks evenly inside a new block. The Won't-do two-rod crank stays closed.
 
 What a player sees:
 
-- **Engine Bench**, a workbench block. Its screen is a 3D grid: orbit, zoom, slice by layer; parts are placed, turned and removed
+- **Engine Bench**, a workbench block. Its screen is a 3D grid: orbit, zoom, slice by layer; blocks are placed, turned and removed
   with the mouse, taken from the bench's own inventory (free in creative). The bench runs the real scanner on the design, so a
   design is valid exactly when the same blocks would run in the world. The panel shows what the goggles would (cylinders, firing
   score, rating and fuel use at the chosen size) and marks the part at fault (no head, no feed). Size chooser: 1/2, 1/4, 1/8.
 - **Saving:** designs are blueprint strings (the existing codec and its server-side import checks), and any blueprint loads into
   the bench, so an engine first built full size in the world can be packed too. This covers the thread's "save the schematic".
-- **Parts allowed** in the first build: this mod's engine blocks, plus Create shafts, cogs, gearboxes, fluid pipes and fluid tanks
-  (vertical, as Create makes them). Not in the first build: belts, chains, pumps, Bits and Bobs pulleys. Each foreign block has to
-  work in the bench's virtual world and draw in the panel; they come after, one at a time.
+- **One engine per casing:** one crank line or one rotor line. A design whose lines are geared 1:1 together (one coupled engine in
+  the world) is refused, with the reason; each line is packed alone and coupled outside.
+- **What a design may hold**, sorted by what a block does, not by which mod it comes from:
+  1. This mod's engine blocks, working as they do in the world.
+  2. Anything Create's rotation propagation joins: shafts, cogs, gearboxes, belts, and other mods' kinetic blocks that join
+     Create's networks, such as Bits 'n' Bobs flanged cogwheels and chain drives. They carry the crank to the output shaft; the
+     ratio is worked out once, at pack time, through Create's own propagation (the reflection `CrankCoupling` already uses), and
+     they turn in the miniature.
+  3. Fluid stores and pipes: any block with the fluid capability (Create tanks, Create: Connected Fluid Vessels) and pipes. Inside
+     a pack, the stores that pipes join to a fuel feed (or to oil or coolant) are its tank; flow is not simulated pipe by pipe. The
+     casing's inlet fills them.
+  4. Everything else is carried: drawn in the miniature, saved with its data, given back on unpacking, with no job. An Item Silo is
+     here: it keeps its contents, which cannot be reached while packed.
+
+  Refused: another packed engine (no packs in packs), anything that makes power (motors, steam engines, other mods' generators),
+  contraption and train blocks, and a design whose saved data passes the blueprint cap (1 MiB unpacked, as for imports), which
+  also keeps a pack from compressing storage without limit. The allowed and refused lists are block tags, so packs can extend
+  them.
 - **Ports:** the design's bounding box is the casing. A pipe that reaches the box edge becomes a fluid inlet on that face of the
-  packed engine; an air intake or exhaust outlet on the edge becomes the intake or exhaust port; the end of the crank line that
-  reaches the edge becomes the output shaft (the thread's open question). A Throttle block in the design takes redstone on the
-  casing. No new hose item: a Create pipe connects to the port face.
+  packed engine; an air intake or exhaust outlet on the edge becomes the intake or exhaust port; the shaft that reaches the edge
+  (straight off the crank, or through gears, belts or chains) becomes the output shaft, the thread's open question. A Throttle
+  block in the design takes redstone on that face. No new hose item: a Create pipe connects to the port face.
 - **Making it:** the bench prints an **Engine Plan** item (design plus size). Built by hand at the bench with every part in its
   inventory, or on a deployer line: a casing on a belt, deployers apply the plan's parts in order (Create's
   `DeployerRecipeSearchEvent`, present on both loaders), one part per step, the item listing what is left. The result is a
   **Packed Engine** item that places as a block.
-- **The packed engine:** footprint is the design box times the size, rounded up per axis, at least one block; bigger footprints are
-  a multiblock (1x1x1, 2x1x1, 2x1x2, as the thread asks). Look: a chunky Create casing with the shaft, ports and exhaust showing; a
-  window onto the miniature running engine is a later idea, not part of this. Sound: the design's own note, quieter and higher as it
-  shrinks; the author judges by ear. Goggles: the design's readouts. Wear mode: parts wear inside it, and are serviced at the bench
-  (the packed engine goes back in, worn parts are swapped in the editor), not in place.
+- **It looks like the engine:** the block is the design in miniature, at its size, running. Still blocks (any mod's models) are
+  baked into one mesh at pack time, the way Create's schematic preview draws a schematic. Moving parts (crank, pistons, rods,
+  cams, turbos, cogs, belts, chains) are drawn by their own renderers at scale and driven by the pack's simulation; Create draws
+  moving contraptions through Flywheel's embedded visuals with a transform, and the pack uses the same with a scale. A part whose
+  renderer misbehaves in the virtual world is drawn still; far away, only the baked mesh is drawn. Smoke, flame and failure
+  particles come out of the scaled ports, smaller. Footprint: the design box times the size, rounded up per axis, at least one
+  block; bigger footprints are a multiblock (1x1x1, 2x1x1, 2x1x2, as the thread asks).
+- **Hitbox:** outline and collision are the design's own shapes, scaled, joined and spread over the multiblock's cells, worked out
+  at pack time and saved. A test holds them to the scaled parts, as `HitboxFitTest` does for the parts themselves. Goggles and the
+  wrench work on any part of it.
+- **Sound and goggles:** the design's own note, quieter and higher as it shrinks (the author judges by ear); the design's readouts.
+- **Wear mode:** parts wear inside it; they are serviced at the bench (the pack goes back in, worn parts are swapped in the
+  editor) or by unpacking it.
+- **Unpacking:** sneak and wrench the pack. If the full-size box is clear and the player could place every block there (each
+  placement goes through the usual place event, so claim mods are honoured), the engine is set down full size with every block's
+  data (wear, paint, fuel, gears, a silo's contents), and the empty casing drops. Otherwise it refuses and names the first blocked
+  spot. Repacking goes through the bench: load the engine's blueprint and assemble again, reusing that casing. Nothing may be made
+  or lost across packing, unpacking and repacking; a test holds that.
 
-**Power, and what pays for it.** A curve gentler than volume makes a pack denser than its full-size build. At output s^1.5, 1/2
-gives 35% of the power in 1/8 of the space (2.8 times per block) and 1/8 gives 4.4% in 1/512 (22 times, on paper). What holds it
-down: whole-block rounding with a one-block minimum (a four that fills 72 blocks packs into 1 block at 1/8, so 3.2 times, not 22),
-extra friction so fuel per SU rises as size falls, a casing cost that climbs a tier per size, and no repair in place. The rotary
-keeps its compactness niche if a 1/2 pack does not beat a rotary of the same SU on SU per block without burning more fuel; that is a
-test in stage 4. First figures, none approved, all in one data file so the author can tune after playing:
+**Power, and keeping the rotary's niche.** First figures, none approved, all in one data file so the author can tune after
+playing:
 
-| Size | Output | Fuel per SU | Casing | A gasoline four (about 20k SU full size) |
-| --- | --- | --- | --- | --- |
-| 1/2 | 35% (s^1.5) | +10% | brass tier | about 7k SU |
-| 1/4 | 12.5% | +25% | precision mechanism tier | about 2.5k SU |
-| 1/8 | 4.4% | +50% | end-game tier | about 880 SU |
+| Size | Output | Fuel per SU | Cooling | Casing | A gasoline four (about 20k SU full size) |
+| --- | --- | --- | --- | --- | --- |
+| 1/2 | 60% | +10% | 50% | brass tier | about 12k SU |
+| 1/4 | 35% | +20% | 25% | precision mechanism tier | about 7k SU |
+| 1/8 | 20% | +35% | 12% | end-game tier | about 4k SU |
 
-The simulation is not touched: the packed engine scales displacement and shot by the output figure, and friction for the fuel
-penalty, where `part_stats` are applied (outside `engine/sim`). The 0.1 floor of `part_stats` does not bind, since the pack's
-multiplier is its own; if `CylinderSpec` itself refuses 0.044, widening it is a sim change and needs pitest. Check that first.
+That is far denser per block than any full build: a four that fills 72 blocks makes about 4k SU from one block at 1/8. What keeps
+the rotary in its place, proposed together:
+
+- **Rotaries pack too,** at the same figures, so at every size a packed rotary is still the most compact engine for its SU; the
+  niche holds size for size.
+- **Heat.** A pack sheds heat through a smaller surface: its radiators work at the Cooling figure while it makes the Output figure.
+  Under sustained full load it meets the existing soft overheating power loss (no new failure) unless its design carries more
+  cooling than the full-size engine would need. Bursts, as a vehicle drives, are fine; running a factory flat out is not where a
+  pack shines. A full-size rotary has no such limit.
+- **Running costs:** fuel per SU rises as size falls, the casing climbs a tier per size, and repairs need the bench or unpacking.
+- **The check (stage 5):** on the dyno, a 1/2 piston pack must not beat a full-size rotary of the same SU on sustained SU per block
+  at the same fuel. If it does, the Cooling figure moves first.
+
+The simulation is not touched if the scales can be applied from outside: displacement and shot by Output, friction for the fuel
+penalty, where `part_stats` are applied (outside `engine/sim`; the 0.1 floor of `part_stats` does not bind, since the pack's
+multiplier is its own), and the Cooling figure where radiator capacity is handed to the simulation. If `CylinderSpec` refuses the
+smaller scales, or cooling can only be scaled inside `engine/sim`, that is a sim change and needs pitest. Check both first.
 
 Stages (each one ships and commits alone):
 
 0. **Spike, small; it decides the rest.** Run `EngineScanner.scan` and `EngineController` on a catnip `SchematicLevel` (a real
    `Level`, shipped in Ponder on both loaders: 1.0.82 for NeoForge 1.21.1, 1.0.91 for Forge 1.20.1) holding a design, on the server,
-   with fuel, air and the shaft bridged to the packed block. List every place the scanner or the inputs reach outside the wrapped
-   level (neighbour lookups, world fluids, pollution, altitude) and give each an adapter. Done when a GameTest shows a packed
-   one-cylinder design running and publishing its scaled SU.
-1. **Packed Engine and its runtime, no editor yet:** packed from a blueprint string (command and creative item), footprint and
-   multiblock, ports, scaling, sound, goggles, save and reload, wear. Tests: GameTests (runs; scaled rating; ports feed and
-   exhaust; survives reload; wear mode off moves nothing) and unit tests for footprint and scale arithmetic.
+   with fuel, air and the shaft bridged to the packed block, and walk Create's rotation propagation inside it for a gear ratio. List
+   every place the scanner or the inputs reach outside the wrapped level (neighbour lookups, world fluids, pollution, altitude) and
+   give each an adapter. Done when a GameTest shows a packed one-cylinder design running and publishing its scaled SU.
+1. **Packed Engine and its runtime, no editor yet:** packed from a blueprint string (command and creative item), the one-engine
+   rule, footprint and multiblock, ports, scaling and heat, the miniature (baked mesh plus this mod's moving parts), hitbox, sound,
+   goggles, save and reload, wear, unpacking. Tests: GameTests (runs; scaled rating; ports feed and exhaust; overheats under
+   sustained load; survives reload; unpacks and repacks with nothing made or lost; wear mode off moves nothing) and unit tests for
+   footprint, scale and outline arithmetic.
 2. **The bench editor:** the 3D view (drawing the `SchematicLevel` as Ponder does), placing and removing from the inventory, the
-   validation panel, the size chooser, blueprint import and export. The server checks every edit (size limit, allowed blocks, as
-   for blueprint imports). Tests: codec round trip, hostile packets, a visual smoke shot.
+   validation panel, the size chooser, blueprint import and export. The server checks every edit (size limit, block tags, as for
+   blueprint imports). Tests: codec round trip, hostile packets, a visual smoke shot.
 3. **Assembly:** by hand at the bench, the deployer line, the plan item, recipes and tier costs, a JEI page.
-4. **Balance and finish:** tune the table on the dyno against full builds and a rotary; sound by ear; a Ponder page; an
-   advancement only if it rewards use (running a 1/8 engine under load, say); the trailer part (`ShowcaseRun` pad and shot, caption,
-   edit, `trailer-parts.txt`); docs (LISTING, README feature list, DATA.md for the scale file, a guide page); the Forge 1.20.1 build
-   (rules or overlays for its Ponder and Create versions).
+4. **Other mods' blocks:** Bits 'n' Bobs flanged cogwheels, chains and belts, Create: Connected Fluid Vessels and Item Silos. A
+   compat test row each (packed, run, unpacked, nothing lost; chains and cogs turn in the miniature), on each loader that mod ships
+   for; then the four kinds above for any block, with the tags as the switch.
+5. **Balance and finish:** tune the table on the dyno against full builds and rotaries, packed and not; sound by ear; a Ponder
+   page; an advancement only if it rewards use (running a 1/8 engine under load, say); the trailer part (`ShowcaseRun` pad and shot,
+   caption, edit, `trailer-parts.txt`); docs (LISTING, README feature list, DATA.md for the scale file and tags, COMPAT.md rows, a
+   guide page); the Forge 1.20.1 build (rules or overlays for its Ponder, Flywheel and Create versions).
 
 **Size:** very large, the biggest 2.9 item after the port. It stays in 2.9 Tier 2 and can ship stage by stage: stages 0 and 1
 alone give small engines from blueprints.
 
-**Open for the author:** the figures; whether a packed engine can be unpacked back to full size in the world; whether a design may
-hold turbos and superchargers that breathe through its one intake port; whether coupled crank lines may share one casing; the Discord
-tag (Planned would fit; tags are the author's to change).
+**Open for the author:** the figures; whether repacking from the world without the bench is wanted (a wrench on a built engine
+beside a bench, say); the Discord tag (Planned would fit; tags are the author's to change).
 
 #### Differentials, more depth (author, 2026-12-11; approved in part, Torsen built)
 
