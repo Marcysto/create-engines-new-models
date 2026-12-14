@@ -46,6 +46,9 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
       - name: Install a virtual display
         run: |
+          # The runner image lists Microsoft's package repository, which we need nothing from and which has answered 403
+          # (2026-12-14), failing the update: drop it first
+          grep -l packages.microsoft.com /etc/apt/sources.list.d/* 2>/dev/null | xargs -r sudo rm -f
           sudo apt-get update
           # libflite1: the game's narrator logs an error without it, which would fail every client audit's log check
           sudo apt-get install -y xvfb libgl1-mesa-dri libflite1
