@@ -4,12 +4,15 @@ import org.jetbrains.annotations.Nullable;
 
 import com.createengines.engine.topology.EngineTopology;
 import com.simibubi.create.content.equipment.wrench.IWrenchable;
+import com.simibubi.create.foundation.block.ProperWaterloggedBlock;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.LevelAccessor;
+import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
@@ -25,13 +28,14 @@ import net.minecraft.world.level.block.Rotation;
  * A core in a box that sits in an intake run: the intake pipes join its two ends along {@link #AXIS}. The charge-air cooler and
  * the air filter are both one.
  */
-public abstract class IntakeCoreBlock extends Block implements InlineDuct, IWrenchable {
+public abstract class IntakeCoreBlock extends Block implements InlineDuct, IWrenchable, ProperWaterloggedBlock {
 
 	public static final EnumProperty<Direction.Axis> AXIS = BlockStateProperties.AXIS;
 
 	protected IntakeCoreBlock(Properties properties) {
 		super(properties);
-		registerDefaultState(defaultBlockState().setValue(AXIS, Direction.Axis.X));
+		registerDefaultState(defaultBlockState().setValue(AXIS, Direction.Axis.X)
+			.setValue(WATERLOGGED, false));
 	}
 
 	@Override
@@ -52,14 +56,27 @@ public abstract class IntakeCoreBlock extends Block implements InlineDuct, IWren
 
 	@Override
 	protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-		builder.add(AXIS);
+		builder.add(AXIS, WATERLOGGED);
 	}
 
 	@Override
 	public @Nullable BlockState getStateForPlacement(BlockPlaceContext context) {
-		return defaultBlockState().setValue(AXIS, context.getClickedFace()
-			.getAxis());
+		return withWater(defaultBlockState().setValue(AXIS, context.getClickedFace()
+			.getAxis()), context);
 	}
+
+	@Override
+	protected FluidState getFluidState(BlockState state) {
+		return fluidState(state);
+	}
+
+	@Override
+	protected BlockState updateShape(BlockState state, Direction direction, BlockState neighbourState,
+									 LevelAccessor level, BlockPos pos, BlockPos neighbourPos) {
+		updateWater(level, state, pos);
+		return state;
+	}
+
 
 	@Override
 	protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {

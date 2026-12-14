@@ -15,6 +15,8 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.RenderShape;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.phys.shapes.Shapes;
@@ -71,6 +73,9 @@ public final class Encasing {
 				cased = cased.setValue(WINDOWED, true);
 			else
 				cased = cased.setValue(STYLE, style);
+			// The casing fills the cell, so a waterlogged pipe loses its water to it
+			if (cased.hasProperty(BlockStateProperties.WATERLOGGED))
+				cased = cased.setValue(BlockStateProperties.WATERLOGGED, false);
 			level.setBlock(pos, cased, Block.UPDATE_ALL);
 			level.playSound(null, pos, state.getSoundType()
 				.getPlaceSound(), net.minecraft.sounds.SoundSource.BLOCKS, 1, 0.8f);

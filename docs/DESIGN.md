@@ -1073,6 +1073,10 @@ spec instead was rejected: config screens look for a `ModConfigSpec`. The table 
   (`SableDryHullGameTests`).
   Create: Deep Seas tells Sable of its dry compartments on the client only, so `SableCompat` also asks its own server-side
   list (`DeepSeasCompat`, by name); the same rule for blocks applies (`DeepSeasCompatGameTests`).
+- **Intake and exhaust parts hold water** (2.9.2): every pipe, opening and inline duct and the Rain Cap is a Create
+  `ProperWaterloggedBlock`; a clad pipe fills its cell and is not. The head and rotor housing are not. The water is real:
+  an opening that holds it is flooded whatever its mouth sees, and a waterlogged part against a cylinder, head or
+  housing submerges it (`intakeAndExhaustBlocksHoldWater`, `waterloggedIntakeNeverFiresUntilItIsDrained`).
 - **Blocks are wash-proof.** Every block is registered through `CEBlockstates.part`, which adds `forceSolidOn()`:
   crankshafts, cams and pipes have shapes too slight to count as solid, and flowing water used to break them and
   drop them as items. Found when the submerged GameTest's water took the crank journal out.

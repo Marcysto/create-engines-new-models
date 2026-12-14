@@ -25,8 +25,9 @@ SHIMMED = [
 
 DATA_MAPS = r'(?:CEDataMaps\.)?(?:FUEL|PART_STATS|PART_EFFECT|FLYWHEEL)'
 
-BLOCK_METHODS = ('canSurvive|getAnalogOutputSignal|getBlockSupportShape|getDrops|getRenderShape|getShape|getSignal|'
-                 'hasAnalogOutputSignal|isSignalSource|mirror|neighborChanged|onPlace|onRemove|rotate|tick|updateShape')
+BLOCK_METHODS = ('canSurvive|getAnalogOutputSignal|getBlockSupportShape|getDrops|getFluidState|getRenderShape|getShape|'
+                 'getSignal|hasAnalogOutputSignal|isSignalSource|mirror|neighborChanged|onPlace|onRemove|rotate|tick|'
+                 'updateShape')
 
 # 1.21 hands the registries to everything that saves; 1.20.1 has no such argument anywhere
 NO_REGISTRIES = [
@@ -55,6 +56,8 @@ NO_REGISTRIES = [
 # Block behaviour is public on 1.20.1 and protected since 1.20.5
 VERSION_RULES = NO_REGISTRIES + [
     (r'\bprotected(?=\s+[\w.<>?]+\s+(?:' + BLOCK_METHODS + r')\()', 'public'),
+    # 1.20.1 does not say who is pouring
+    (r'\bcanPlaceLiquid\(@Nullable Player \w+, ', 'canPlaceLiquid('),
     (r'\bNbtUtils\.readBlockPos\((?=\w+,)', SHIM + 'NbtCompat.readBlockPos('),
 
     # an item's custom data

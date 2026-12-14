@@ -8,12 +8,15 @@ import com.createengines.registry.CEBlockEntities;
 import com.mojang.serialization.MapCodec;
 import com.simibubi.create.content.equipment.wrench.IWrenchable;
 import com.simibubi.create.foundation.block.IBE;
+import com.simibubi.create.foundation.block.ProperWaterloggedBlock;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.LevelAccessor;
+import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.DirectionalBlock;
@@ -33,7 +36,7 @@ import net.minecraft.world.phys.shapes.VoxelShape;
  * seal: the exhaust leaves from under it as before, and it is not a full face, so it never counts as covering the
  * mouth. It needs the outlet it sits on, and is gone with it.
  */
-public class RainCapBlock extends DirectionalBlock implements IWrenchable, IBE<RainCapBlockEntity> {
+public class RainCapBlock extends DirectionalBlock implements IWrenchable, IBE<RainCapBlockEntity>, ProperWaterloggedBlock {
 
 	public static final DirectionProperty FACING = DirectionalBlock.FACING;
 
@@ -51,7 +54,8 @@ public class RainCapBlock extends DirectionalBlock implements IWrenchable, IBE<R
 
 	public RainCapBlock(Properties properties) {
 		super(properties);
-		registerDefaultState(defaultBlockState().setValue(FACING, Direction.UP));
+		registerDefaultState(defaultBlockState().setValue(FACING, Direction.UP)
+			.setValue(WATERLOGGED, false));
 	}
 
 	/** Whether {@code pos} faces the mouth of an exhaust outlet that points the same way as {@code facing}. */
@@ -64,8 +68,20 @@ public class RainCapBlock extends DirectionalBlock implements IWrenchable, IBE<R
 	@Override
 	public @Nullable BlockState getStateForPlacement(BlockPlaceContext context) {
 		Direction face = context.getClickedFace();
-		return sitsOnOutlet(context.getLevel(), context.getClickedPos(), face) ? defaultBlockState().setValue(FACING, face)
-			: null;
+		return sitsOnOutlet(context.getLevel(), context.getClickedPos(), face)
+			? withWater(defaultBlockState().setValue(FACING, face), context) : null;
+	}
+
+	@Override
+	protected FluidState getFluidState(BlockState state) {
+		return fluidState(state);
+	}
+
+	@Override
+	protected BlockState updateShape(BlockState state, Direction direction, BlockState neighbourState,
+									 LevelAccessor level, BlockPos pos, BlockPos neighbourPos) {
+		updateWater(level, state, pos);
+		return state;
 	}
 
 	@Override
@@ -105,7 +121,8 @@ public class RainCapBlock extends DirectionalBlock implements IWrenchable, IBE<R
 
 	@Override
 	protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-		builder.add(FACING);
+		builder.add(FACING, WATERLOGGED);
+
 	}
 
 	@Override

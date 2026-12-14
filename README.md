@@ -137,7 +137,8 @@ A **Muffler** quiets the note without costing power. **Noise-cancelling headphon
 dye colour. A **Rain Cap** sits on an exhaust outlet, and a **Maker's Plate** shows an engine's name, builder, Dynamometer
 figures and class. These are cosmetic.
 
-Water against a cylinder, head or rotor housing, or over an intake or exhaust, stops an engine. It does no damage.
+Water against a cylinder, head or rotor housing, or over an intake or exhaust, stops an engine. It does no damage. Intake
+and exhaust parts can be waterlogged, and that water counts too.
 
 ## Wear (optional)
 

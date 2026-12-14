@@ -13,12 +13,15 @@ import com.createengines.registry.CEBlockEntities;
 import com.mojang.serialization.MapCodec;
 import com.simibubi.create.content.equipment.wrench.IWrenchable;
 import com.simibubi.create.foundation.block.IBE;
+import com.simibubi.create.foundation.block.ProperWaterloggedBlock;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.LevelAccessor;
+import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.DirectionalBlock;
 import net.minecraft.world.level.block.Mirror;
@@ -38,7 +41,7 @@ import net.minecraft.world.phys.shapes.VoxelShape;
  * pipes through it, so everything the intake run feeds is boosted and everything the exhaust run drains drives it.
  */
 public class TurbochargerBlock extends DirectionalBlock implements InlineDuct, IWrenchable, IBE<TurbochargerBlockEntity>,
-	com.simibubi.create.api.schematic.requirement.SpecialBlockItemRequirement {
+	com.simibubi.create.api.schematic.requirement.SpecialBlockItemRequirement, ProperWaterloggedBlock {
 
 	@Override
 	public com.simibubi.create.content.schematics.requirement.ItemRequirement getRequiredItems(BlockState state,
@@ -65,7 +68,8 @@ public class TurbochargerBlock extends DirectionalBlock implements InlineDuct, I
 
 	public TurbochargerBlock(Properties properties) {
 		super(properties);
-		registerDefaultState(defaultBlockState().setValue(FACING, Direction.UP));
+		registerDefaultState(defaultBlockState().setValue(FACING, Direction.UP)
+			.setValue(WATERLOGGED, false));
 	}
 
 	/** Whether the turbine has a ring of variable vanes. */
@@ -119,13 +123,26 @@ public class TurbochargerBlock extends DirectionalBlock implements InlineDuct, I
 
 	@Override
 	protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-		builder.add(FACING);
+		builder.add(FACING, WATERLOGGED);
 	}
 
 	@Override
 	public @Nullable BlockState getStateForPlacement(BlockPlaceContext context) {
-		return defaultBlockState().setValue(FACING, context.getClickedFace());
+		return withWater(defaultBlockState().setValue(FACING, context.getClickedFace()), context);
 	}
+
+	@Override
+	protected FluidState getFluidState(BlockState state) {
+		return fluidState(state);
+	}
+
+	@Override
+	protected BlockState updateShape(BlockState state, Direction direction, BlockState neighbourState,
+									 LevelAccessor level, BlockPos pos, BlockPos neighbourPos) {
+		updateWater(level, state, pos);
+		return state;
+	}
+
 
 	@Override
 	protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {

@@ -3,6 +3,13 @@ package com.createengines.gametest;
 import static com.createengines.gametest.EngineRigs.*;
 
 import com.createengines.CreateEngines;
+import com.createengines.content.Encasing;
+import com.createengines.content.airflow.AirflowPort;
+import com.createengines.content.head.CylinderHeadBlock;
+import com.createengines.content.raincap.RainCapBlock;
+import com.createengines.content.rotor.RotorHousingBlock;
+import com.createengines.registry.CECasingBlocks;
+import com.simibubi.create.foundation.block.ProperWaterloggedBlock;
 import com.createengines.content.crankshaft.CrankshaftBlockEntity;
 import com.createengines.engine.EngineState;
 import com.createengines.engine.EngineSummary;
@@ -13,8 +20,14 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.LiquidBlockContainer;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraft.world.level.material.Fluids;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
@@ -191,5 +204,82 @@ public class EngineWaterGameTests {
 			CrankshaftBlockEntity crank = helper.getBlockEntity(PRIMARY);
 			helper.assertTrue(crank.getSpeed() == 0, "Engine that can't exhaust should stall, speed " + crank.getSpeed());
 		});
+	}
+
+	/**
+	 * Every intake and exhaust block holds water like a Create pipe does, and gives it back. The head and the rotor
+	 * housing take ports but are engine, not pipework, and stay dry. A new pipe block that cannot be waterlogged fails here.
+	 */
+	@GameTest(template = "empty", timeoutTicks = 200)
+	public static void intakeAndExhaustBlocksHoldWater(GameTestHelper helper) {
+		BlockPos pos = new BlockPos(2, 2, 2);
+		for (Block block : net.minecraft.core.registries.BuiltInRegistries.BLOCK) {
+			if (!(block instanceof AirflowPort || block instanceof RainCapBlock) || block instanceof CylinderHeadBlock
+				|| block instanceof RotorHousingBlock)
+				continue;
+			helper.assertTrue(block instanceof ProperWaterloggedBlock, block + " cannot be waterlogged");
+			BlockState dry = block.defaultBlockState();
+			helper.assertTrue(dry.getFluidState()
+				.isEmpty(), block + " starts wet");
+			BlockState wet = dry.setValue(BlockStateProperties.WATERLOGGED, true);
+			helper.assertTrue(wet.getFluidState()
+				.getType() == Fluids.WATER, block + " holds no water");
+			// A rain cap drops off without its outlet, so it is not set in the world
+			if (block instanceof RainCapBlock)
+				continue;
+			helper.setBlock(pos, dry);
+			((LiquidBlockContainer) block).placeLiquid(helper.getLevel(), helper.absolutePos(pos),
+				helper.getBlockState(pos), Fluids.WATER.getSource(false));
+			helper.assertTrue(helper.getBlockState(pos)
+				.getFluidState()
+				.getType() == Fluids.WATER, block + " did not take poured water");
+			helper.setBlock(pos, Blocks.AIR);
+		}
+		helper.succeed();
+	}
+
+	/** Casing fills the whole cell: cladding a waterlogged pipe takes its water, and no more goes in. */
+	@GameTest(template = "empty", timeoutTicks = 100)
+	public static void casingLeavesNoRoomForWater(GameTestHelper helper) {
+		BlockPos pos = new BlockPos(2, 2, 2);
+		helper.setBlock(pos, CEBlocks.INTAKE_MANIFOLD.getDefaultState()
+			.setValue(BlockStateProperties.WATERLOGGED, true));
+		Encasing.encase(new ItemStack(CECasingBlocks.ENGINE_CASING.get()), helper.getBlockState(pos), helper.getLevel(),
+			helper.absolutePos(pos), helper.makeMockPlayer(GameType.CREATIVE));
+		BlockState cased = helper.getBlockState(pos);
+		helper.assertTrue(cased.getValue(Encasing.ENCASED), "The pipe was not clad");
+		helper.assertTrue(cased.getFluidState()
+			.isEmpty(), "A clad pipe kept its water");
+		helper.succeed();
+	}
+
+	/**
+	 * A waterlogged Air Intake draws water although its mouth is in clear air, and water in it is water against the head
+	 * it is bolted to. Drained, the engine starts.
+	 */
+	@GameTest(template = "empty", timeoutTicks = 1500)
+	public static void waterloggedIntakeNeverFiresUntilItIsDrained(GameTestHelper helper) {
+		buildSingleCylinder(helper, true);
+		setWaterlogged(helper, TestEngine.AIR_INTAKE, true);
+		for (int tick = 20; tick <= 400; tick += 20)
+			helper.runAtTickTime(tick, () -> helper.assertTrue(summary(helper).firing() == 0,
+				"Cylinder with a waterlogged intake fired: " + summary(helper)));
+		helper.runAtTickTime(420, () -> {
+			int faults = cylinder(helper).faults();
+			helper.assertTrue(CylinderFault.INTAKE_FLOODED.in(faults), "Cylinder should report its flooded intake");
+			helper.assertTrue(CylinderFault.SUBMERGED.in(faults), "Water in the intake is against the head");
+			setWaterlogged(helper, TestEngine.AIR_INTAKE, false);
+		});
+		helper.succeedWhen(() -> {
+			helper.assertTrue(helper.getTick() > 440, "Intake not drained yet");
+			helper.assertFalse(CylinderFault.underwater(cylinder(helper).faults()),
+				"A drained intake should be open again: " + cylinder(helper));
+			helper.assertTrue(summary(helper).firing() == 1, "Engine should fire once it has air: " + summary(helper));
+		});
+	}
+
+	private static void setWaterlogged(GameTestHelper helper, BlockPos pos, boolean water) {
+		helper.setBlock(pos, helper.getBlockState(pos)
+			.setValue(BlockStateProperties.WATERLOGGED, water));
 	}
 }

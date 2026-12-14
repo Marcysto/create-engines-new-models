@@ -179,6 +179,12 @@ that changes how an existing engine behaves says so in its changelog. More on
 
 ## Changelog for 2.9.2
 
+- Added, **waterlogged intake and exhaust parts:** manifolds, the Throttle, MAF Sensor, Heat Exchanger, Exhaust Brake, Air
+  Intake, Exhaust Outlet, Rain Cap, Muffler, Soot Trap, Intercooler, Air Filter, Nitrous Vaporiser, turbochargers and
+  superchargers can be waterlogged. A clad pipe cannot: cladding a waterlogged one takes its water. It is still water: a
+  waterlogged Air Intake or Exhaust Outlet counts as flooded, and a waterlogged part against a cylinder, head or rotor
+  housing means the engine is underwater. A blueprint does not record the water.
+
 - Changed, **pressing sunflowers into Plant Oil:** anything tagged as a sunflower now presses like one, two for 50 mB:
   the `create_engines:sunflowers` item tag, which takes in other mods' `c:sunflowers`, `c:flowers/sunflower` and
   `c:crops/sunflower`. Sunflower seeds are not sunflowers and are not in it.

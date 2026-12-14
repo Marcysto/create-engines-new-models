@@ -9,12 +9,15 @@ import com.createengines.content.airflow.PortKind;
 import com.createengines.engine.topology.EngineTopology;
 import com.mojang.serialization.MapCodec;
 import com.simibubi.create.content.equipment.wrench.IWrenchable;
+import com.simibubi.create.foundation.block.ProperWaterloggedBlock;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.LevelAccessor;
+import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.block.state.BlockState;
@@ -29,13 +32,14 @@ import net.minecraft.world.phys.shapes.VoxelShape;
  * {@link SootTrapBlock} share. The exhaust pipes join its two ends along {@link #AXIS}. It costs the engine no power and
  * no back-pressure, whatever is in it.
  */
-public abstract class ExhaustCanisterBlock extends Block implements InlineDuct, IWrenchable {
+public abstract class ExhaustCanisterBlock extends Block implements InlineDuct, IWrenchable, ProperWaterloggedBlock {
 
 	public static final EnumProperty<Direction.Axis> AXIS = BlockStateProperties.AXIS;
 
 	protected ExhaustCanisterBlock(Properties properties) {
 		super(properties);
-		registerDefaultState(defaultBlockState().setValue(AXIS, Direction.Axis.X));
+		registerDefaultState(defaultBlockState().setValue(AXIS, Direction.Axis.X)
+			.setValue(WATERLOGGED, false));
 	}
 
 	@Override
@@ -56,14 +60,27 @@ public abstract class ExhaustCanisterBlock extends Block implements InlineDuct, 
 
 	@Override
 	protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-		builder.add(AXIS);
+		builder.add(AXIS, WATERLOGGED);
 	}
 
 	@Override
 	public @Nullable BlockState getStateForPlacement(BlockPlaceContext context) {
-		return defaultBlockState().setValue(AXIS, context.getClickedFace()
-			.getAxis());
+		return withWater(defaultBlockState().setValue(AXIS, context.getClickedFace()
+			.getAxis()), context);
 	}
+
+	@Override
+	protected FluidState getFluidState(BlockState state) {
+		return fluidState(state);
+	}
+
+	@Override
+	protected BlockState updateShape(BlockState state, Direction direction, BlockState neighbourState,
+									 LevelAccessor level, BlockPos pos, BlockPos neighbourPos) {
+		updateWater(level, state, pos);
+		return state;
+	}
+
 
 	@Override
 	protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {

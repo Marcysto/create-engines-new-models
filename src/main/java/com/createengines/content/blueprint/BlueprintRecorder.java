@@ -183,9 +183,10 @@ public final class BlueprintRecorder {
 		for (Property<?> property : state.getProperties())
 			// A battery's lamp strip shows what it holds, and its joins what touches it: a blueprint carries neither
 			// A pipe or tank standing in water is not a different build from one on dry land
-			if (!BatteryBlock.isOnlyForLooks(state, property) && !(property == BlockStateProperties.WATERLOGGED
-				&& EngineAttachments.isFluidSystem(state)) && !state.getValue(property)
+			if (!BatteryBlock.isOnlyForLooks(state, property) && property != BlockStateProperties.WATERLOGGED
+				&& !state.getValue(property)
 				.equals(standard.getValue(property)))
+
 				changed.put(property.getName(), valueName(state, property));
 		return changed;
 	}
