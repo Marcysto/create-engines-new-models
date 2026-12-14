@@ -68,6 +68,23 @@ def box(a, b, tex, uv=None, **overrides):
     return {"from": [round(v, 4) for v in a], "to": [round(v, 4) for v in b], "faces": faces}
 
 
+def flanged(element):
+    """Lays exhaust_flange()'s patches on a flange plate (an element 2 pixels or less one way): its face on the two broad
+    sides, its edge round it. Anything else is returned as it is."""
+    size = [element["to"][i] - element["from"][i] for i in range(3)]
+    if min(size) > 2:
+        return element
+    thin = size.index(min(size))
+    faces = {}
+    for name, face in element["faces"].items():
+        axis = {"east": 0, "west": 0, "up": 1, "down": 1}.get(name, 2)
+        faces[name] = {"texture": face["texture"], "uv": [0, 0, 9, 9] if axis == thin else [0, 9, 9, 11]}
+        # The edge patch runs across its face; turn it where the face's thin way is across instead
+        if axis != thin and {0: 1, 1: 2, 2: 1}[axis] != thin:
+            faces[name]["rotation"] = 90
+    return dict(element, faces=faces)
+
+
 def shaft(a, b):
     """A Create-style shaft: axle texture along its length, end texture on the caps."""
     return box(a, b, "axis", up="end", down="end")
@@ -122,10 +139,9 @@ CUT_COPPER = "create_engines:block/copper_panel"
 INTAKE_FLANGE = "create_engines:block/intake_flange"
 INTAKE_PIPE = "create_engines:block/intake_pipe"
 INTAKE_BELL = "create_engines:block/intake_bell"
-# The exhaust's metal, drawn by generate_textures.py in industrial iron's greys, and Create's dark metal for its collars
+# The exhaust's metals: its own flange, and Create's industrial iron and dark metal
 EXHAUST_FLANGE = "create_engines:block/exhaust_flange"
-EXHAUST_PIPE = "create_engines:block/exhaust_pipe"
-EXHAUST_SHELL = "create_engines:block/exhaust_shell"
+INDUSTRIAL = "create:block/industrial_iron_block"
 DARK_METAL = "create:block/dark_metal_block"
 IRON_BLOCK = "create_engines:block/steel"
 AXIS = "create:block/axis"

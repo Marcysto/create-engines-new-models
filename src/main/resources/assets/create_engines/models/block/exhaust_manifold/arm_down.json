@@ -1,10 +1,10 @@
 {
   "parent": "block/block",
   "textures": {
-    "pipe": "create_engines:block/exhaust_pipe",
+    "pipe": "create:block/dark_metal_block",
     "flange": "create_engines:block/exhaust_flange",
-    "collar": "create:block/dark_metal_block",
-    "particle": "create_engines:block/exhaust_shell"
+    "collar": "create:block/industrial_iron_block",
+    "particle": "create:block/dark_metal_block"
   },
   "elements": [
     {
@@ -20,62 +20,22 @@
       ],
       "faces": {
         "north": {
-          "texture": "#pipe",
-          "uv": [
-            0,
-            0,
-            3,
-            6
-          ],
-          "rotation": 90
+          "texture": "#pipe"
         },
         "south": {
-          "texture": "#pipe",
-          "uv": [
-            0,
-            0,
-            3,
-            6
-          ],
-          "rotation": 90
+          "texture": "#pipe"
         },
         "east": {
-          "texture": "#pipe",
-          "uv": [
-            0,
-            0,
-            3,
-            6
-          ],
-          "rotation": 90
+          "texture": "#pipe"
         },
         "west": {
-          "texture": "#pipe",
-          "uv": [
-            0,
-            0,
-            3,
-            6
-          ],
-          "rotation": 90
+          "texture": "#pipe"
         },
         "up": {
-          "texture": "#pipe",
-          "uv": [
-            0,
-            6,
-            7,
-            13
-          ]
+          "texture": "#pipe"
         },
         "down": {
-          "texture": "#pipe",
-          "uv": [
-            0,
-            6,
-            7,
-            13
-          ]
+          "texture": "#pipe"
         }
       }
     },

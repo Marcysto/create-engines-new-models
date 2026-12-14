@@ -183,10 +183,9 @@ that changes how an existing engine behaves says so in its changelog. More on
   part or material it is built on (the Cam Lobe with a Camshaft, the Cylinder Head with a Copper Casing). Before, none
   of them appeared, and with the `doLimitedCrafting` game rule none could be crafted. Existing worlds unlock them from
   what you carry.
-- Changed (looks only), **exhaust parts in bare metal:** the Exhaust Manifold, Hi-flow Exhaust Manifold, Exhaust
-  Outlet, Rain Cap, Muffler, Soot Trap, Exhaust Brake and Heat Exchanger are now smooth iron in the greys of Create's
-  industrial iron, lit like round pipe. The heat wrap on the pipes and the outlet is now a dark metal collar. Shapes and
-  outlines are unchanged.
+- Changed (looks only), **exhaust parts after Create's industrial iron:** the Exhaust Manifold, Hi-flow Exhaust
+  Manifold, Exhaust Outlet, Rain Cap, Muffler, Soot Trap, Exhaust Brake and Heat Exchanger have framed iron flanges,
+  dark metal pipes and iron collars in place of the heat wrap. Shapes and outlines are unchanged.
 
 ## Changelog for 2.9.0
 

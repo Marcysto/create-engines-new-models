@@ -249,50 +249,20 @@ def intake_pipe():
 
 
 def exhaust_flange():
-    """The exhaust's flange in industrial iron's greys, laid out as intake_flange(): a lit bevel round a sunk face, no
-    rivets."""
-    face = ("aaaaaaaa7",
-            "a88888885",
-            "a85555595",
-            "a85766695",
-            "a85666695",
-            "a85666695",
-            "a85666695",
-            "a89999995",
-            "755555553")
+    """The flange of an exhaust part, after Create's industrial iron: a lit lip, a dark groove and a banded panel, with no
+    rivets. Top left, 9 by 9: its face. Under it, 9 by 2: its edge. flanged() in tools/models/core.py lays them."""
+    face = ("899999998",
+            "922222225",
+            "927767725",
+            "925555625",
+            "926677625",
+            "925555525",
+            "927667725",
+            "922222225",
+            "855555554")
     edge = ("999999998",
             "444444443")
     return painted((0, 0, face), (0, 9, edge), metal=IRON)
-
-
-def exhaust_pipe():
-    """The exhaust's tube, laid out as intake_pipe(): round, lit along one side into shade on the other, unbroken along
-    its run so that a long pipe does not stripe."""
-    tube = ("6666666",
-            "9999999",
-            "aaaaaaa",
-            "7777777",
-            "4444444",
-            "2222222")
-    junction = ("9999995",
-                "9aaa964",
-                "9a98764",
-                "9987654",
-                "9876544",
-                "9665443",
-                "5444432")
-    collar = ("9765",) + ("a876", "9765") + ("8654",) * 4 + ("6543",)
-    end = ("99999995",) + ("97777764",) + ("97666664",) * 4 + ("96666654",) + ("54444443",)
-    return painted((0, 0, tube), (0, 6, junction), (8, 0, collar), (8, 8, end), metal=IRON)
-
-
-def exhaust_shell():
-    """The sheet of an exhaust part that is not a pipe (cans, plates, the tailpipe): smooth, rounded by the light, which
-    falls from left of centre, with no frame, rivet or rib. Default patches show it, so its middle columns are its
-    brightest."""
-    across = (5, 5, 6, 7, 8, 9, 10, 9, 8, 7, 6, 6, 5, 5, 4, 4)
-    down = (1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, -1, -1, -1, -1)
-    return [[IRON[max(0, min(10, across[x] + down[y]))] for x in range(SIZE)] for y in range(SIZE)]
 
 
 def intake_bell():
@@ -984,8 +954,7 @@ def main():
         write_png("particle/glow_%d" % index, glow(17 + 11 * index))
     for name, painter in (("brass", brass), ("maker_plate", maker_plate), ("maker_plate_rim", maker_plate_rim), ("maker_plate_enamel", maker_plate_enamel), ("copper", copper), ("copper_panel", copper_panel), ("steel", steel),
                           ("intake_flange", intake_flange), ("intake_pipe", intake_pipe), ("intake_bell", intake_bell),
-                          ("exhaust_flange", exhaust_flange), ("exhaust_pipe", exhaust_pipe),
-                          ("exhaust_shell", exhaust_shell),
+                          ("exhaust_flange", exhaust_flange),
                           ("cast_iron", cast_iron), ("black_oxide", black_oxide), ("rivet_plate", rivet_plate),
                           ("enamel_red", enamel_red), ("enamel_blue", enamel_blue), ("flywheel_steel", flywheel_steel), ("flywheel_oxide", flywheel_oxide), ("flywheel_coil", flywheel_coil),
                           ("flywheel_enamel", flywheel_enamel), ("ceramic", ceramic), ("screen", screen), ("column_glow", column_glow), ("heat_wrap", heat_wrap),

@@ -1,8 +1,8 @@
 """Intake, outlet, rain cap, Maker's Plate, framed blueprint and pipes."""
 
 from models.core import (
-    BLACK, BRASS, BRASS_CASING, COPPER, COPPER_CASING, DARK, DARK_METAL, EXHAUST_FLANGE, EXHAUST_PIPE, EXHAUST_SHELL,
-    INTAKE_BELL, INTAKE_FLANGE, INTAKE_PIPE, IRON, IRON_BLOCK, LAVA, MAGMA, RED, box, write)
+    BLACK, BRASS, BRASS_CASING, COPPER, COPPER_CASING, DARK, DARK_METAL, EXHAUST_FLANGE, INDUSTRIAL, INTAKE_BELL,
+    INTAKE_FLANGE, INTAKE_PIPE, IRON, IRON_BLOCK, LAVA, MAGMA, RED, box, flanged, write)
 
 
 # --- airflow -------------------------------------------------------------------------------------------------------
@@ -29,10 +29,10 @@ def air_intake():
 
 
 def exhaust_outlet():
-    """A back flange, a pipe with one broad dark collar, and a flared tailpipe with a rolled lip. The lip is
+    """A back flange, a pipe with one broad iron collar, and a flared tailpipe with a rolled lip. The lip is
     9 by 9 pixels at y 15 to 16, where the rain cap sits, and must stay so."""
-    textures = {"flange": EXHAUST_SHELL, "pipe": EXHAUST_SHELL, "tip": EXHAUST_SHELL, "collar": DARK_METAL, "inside": BLACK,
-                "particle": EXHAUST_SHELL}
+    textures = {"flange": EXHAUST_FLANGE, "pipe": DARK_METAL, "tip": INDUSTRIAL, "collar": INDUSTRIAL, "inside": BLACK,
+                "particle": DARK_METAL}
     elements = [
         box((3, 0, 3), (13, 1.5, 13), "flange"),
         box((5.5, 1.5, 5.5), (10.5, 12, 10.5), "pipe"),
@@ -45,14 +45,14 @@ def exhaust_outlet():
         box((11, 15, 5), (12.5, 16, 11), "tip"),
         box((5, 14.9, 5), (11, 15.1, 11), "inside"),
     ]
-    write("exhaust_outlet/block", textures, elements)
+    write("exhaust_outlet/block", textures, [flanged(elements[0])] + elements[1:])
 
 
 def rain_cap():
     """A rain cap, modelled facing up and hinged along its +Z edge (the renderer draws the flap, lifted about that hinge,
     as a partial of its own; the block model is the bracket and the stationary flap, and the item model shows both). It
     sits on the rim of an exhaust outlet, whose rim is 9 by 9 pixels at the middle of the block."""
-    textures = {"plate": EXHAUST_SHELL, "lug": EXHAUST_SHELL, "pin": BRASS, "tip": DARK_METAL, "particle": EXHAUST_SHELL}
+    textures = {"plate": INDUSTRIAL, "lug": INDUSTRIAL, "pin": BRASS, "tip": DARK_METAL, "particle": INDUSTRIAL}
     bracket = [
         box((3, 0, 11.5), (4.5, 1.8, 13.5), "lug"),
         box((11.5, 0, 11.5), (13, 1.8, 13.5), "lug"),
@@ -251,8 +251,8 @@ WIDE = {"wide_intake": (4.5, 4, 3.5), "wide_exhaust": (4, 3.5, 3)}
 
 
 def skinned(element, axis):
-    """Gives a pipe's box the hand drawn patch for what it is, laid so that it runs with the pipe, which lies
-    along axis (0 x, 1 y, 2 z; None for a junction): see intake_flange(), intake_pipe() and their exhaust twins in generate_textures.py. A
+    """Gives an intake pipe's box the hand drawn patch for what it is, laid so that it runs with the pipe, which lies
+    along axis (0 x, 1 y, 2 z; None for a junction): see intake_flange() and intake_pipe() in generate_textures.py. A
     flange keeps its own texture only where it is a thin plate; the collar of a tee takes the pipe's."""
     size = [element["to"][i] - element["from"][i] for i in range(3)]
     kind = element["faces"]["up"]["texture"][1:]
@@ -280,24 +280,24 @@ def skinned(element, axis):
 PIPE_STYLES = {
     "intake_manifold": ("intake", {"pipe": INTAKE_PIPE, "bead": COPPER, "flange": INTAKE_FLANGE, "gasket": DARK,
                                    "bolt": BRASS, "particle": COPPER}),
-    "exhaust_manifold": ("exhaust", {"pipe": EXHAUST_PIPE, "flange": EXHAUST_FLANGE, "collar": DARK_METAL,
-                                     "particle": EXHAUST_SHELL}),
+    "exhaust_manifold": ("exhaust", {"pipe": DARK_METAL, "flange": EXHAUST_FLANGE, "collar": INDUSTRIAL,
+                                     "particle": DARK_METAL}),
     "hi_flow_intake_manifold": ("wide_intake", {"pipe": INTAKE_PIPE, "flange": INTAKE_FLANGE, "band": BRASS,
                                                 "particle": COPPER}),
-    "hi_flow_exhaust_manifold": ("wide_exhaust", {"pipe": EXHAUST_PIPE, "flange": EXHAUST_FLANGE,
-                                                  "collar": DARK_METAL, "band": BRASS, "particle": EXHAUST_SHELL}),
+    "hi_flow_exhaust_manifold": ("wide_exhaust", {"pipe": DARK_METAL, "flange": EXHAUST_FLANGE,
+                                                  "collar": INDUSTRIAL, "band": BRASS, "particle": DARK_METAL}),
     "throttle": ("throttle", {"pipe": INTAKE_PIPE, "bead": COPPER, "flange": INTAKE_FLANGE, "gasket": DARK,
                               "body": IRON_BLOCK,
                               "dark": DARK, "bolt": BRASS, "grip": RED,
                               "particle": IRON_BLOCK}),
     "maf_sensor": ("maf", {"pipe": INTAKE_PIPE, "bead": COPPER, "flange": INTAKE_FLANGE, "gasket": DARK, "body": BRASS,
                            "dark": DARK, "plug": RED, "bolt": BRASS, "particle": BRASS}),
-    "exhaust_brake": ("brake", {"pipe": EXHAUST_PIPE, "bead": DARK_METAL, "flange": EXHAUST_FLANGE, "collar": DARK_METAL,
-                                "body": EXHAUST_SHELL, "can": BRASS, "grip": RED, "bolt": BRASS,
-                                "particle": EXHAUST_SHELL}),
-    "heat_exchanger": ("heat", {"pipe": EXHAUST_PIPE, "flange": EXHAUST_FLANGE, "collar": DARK_METAL,
-                                 "body": EXHAUST_SHELL, "fin": COPPER, "plate": DARK_METAL,
-                                 "particle": EXHAUST_SHELL}),
+    "exhaust_brake": ("brake", {"pipe": DARK_METAL, "bead": DARK_METAL, "flange": EXHAUST_FLANGE, "collar": INDUSTRIAL,
+                                "body": INDUSTRIAL, "can": BRASS, "grip": RED, "bolt": BRASS,
+                                "particle": DARK_METAL}),
+    "heat_exchanger": ("heat", {"pipe": DARK_METAL, "flange": EXHAUST_FLANGE, "collar": INDUSTRIAL,
+                                 "body": INDUSTRIAL, "fin": COPPER, "plate": DARK_METAL,
+                                 "particle": DARK_METAL}),
 }
 
 
@@ -305,18 +305,25 @@ PIPE_STYLES = {
 EMBER = "create_engines:block/exhaust_ember"
 
 
-def laid(element, along):
-    """skinned() for the pieces of a pipe that have drawn patches, its tube and flanges; collars, bands and the bodies of
-    fittings keep their default patches."""
-    return skinned(element, along) if element["faces"]["up"]["texture"] in ("#pipe", "#flange") else element
+def ironed(style, element):
+    """An exhaust pipe's flange plates laid with flanged(); a flange too thick to be a plate (a tee's collar) is a plain
+    collar. An intake pipe's pieces are returned as they are."""
+    if style in INTAKE_STYLES or element["faces"]["up"]["texture"] != "#flange":
+        return element
+    if min(element["to"][i] - element["from"][i] for i in range(3)) <= 2:
+        return flanged(element)
+    return dict(element, faces={name: dict(face, texture="#collar") for name, face in element["faces"].items()})
 
 
 def pipes():
     for name, (style, textures) in PIPE_STYLES.items():
         wide = style.startswith("wide_")
         arm_style = style if wide else "exhaust" if style in ("exhaust", "heat", "brake") else "intake"
-        # Every pipe is hand drawn patches laid along it, so the tube is lit the same way whichever way it runs
-        core_elements = [laid(e, None) for e in core(style)]
+        # The intake's copper is hand drawn patches laid along the pipe, the Hi-flow intake's too
+        skin = style in ("intake", "wide_intake")
+        core_elements = core(style)
+        if skin:
+            core_elements = [skinned(e, None) for e in core_elements]
         write(name + "/core", textures, core_elements)
         if style == "heat":
             for level, glow in (("kindled", MAGMA), ("seething", LAVA)):
@@ -325,7 +332,7 @@ def pipes():
         if name.endswith("_manifold"):
             # Fittings for the shapes a run takes, drawn along z (the north-south axis) and turned for the others
             elbow = core(style)[0] if wide else box((4.5, 4.5, 4.5), (11.5, 11.5, 11.5), "pipe")
-            write(name + "/core_elbow", textures, [laid(elbow, None)])
+            write(name + "/core_elbow", textures, [skinned(elbow, None) if skin else elbow])
             for axis, direction in (("x", "east"), ("y", "up"), ("z", "north")):
                 if wide:
                     tube, node, collar = WIDE[style]
@@ -336,13 +343,16 @@ def pipes():
                     tee = [box((5, 5, 4.5), (11, 11, 11.5), "pipe"), box((4, 4, 6), (12, 12, 10), "flange")]
                 for shape, pieces in (("straight", straight), ("tee", tee)):
                     pieces = [oriented(e, direction) for e in pieces]
-                    pieces = [laid(e, "xyz".index(axis)) for e in pieces]
-                    write(name + "/core_" + shape + "_" + axis, textures, pieces)
+                    if skin:
+                        pieces = [skinned(e, "xyz".index(axis)) for e in pieces]
+                    write(name + "/core_" + shape + "_" + axis, textures, [ironed(style, e) for e in pieces])
         arms = {}
         for direction in ("north", "south", "east", "west", "up", "down"):
             arms[direction] = [oriented(e, direction) for e in arm(arm_style)]
-            along = {"east": 0, "west": 0, "up": 1, "down": 1, "north": 2, "south": 2}[direction]
-            arms[direction] = [laid(e, along) for e in arms[direction]]
+            if style in INTAKE_STYLES:
+                along = {"east": 0, "west": 0, "up": 1, "down": 1, "north": 2, "south": 2}[direction]
+                arms[direction] = [skinned(e, along) for e in arms[direction]]
+            arms[direction] = [ironed(style, e) for e in arms[direction]]
             write(name + "/arm_" + direction, textures, arms[direction])
             if name in ("exhaust_manifold", "hi_flow_exhaust_manifold"):
                 write(name + "/glow_" + direction, {"glow": EMBER, "particle": EMBER},
@@ -351,5 +361,6 @@ def pipes():
         if wide:
             tube, node, _ = WIDE[style]
             core_elements = [oriented(box((tube, tube, node), (16 - tube, 16 - tube, 16 - node), "pipe"), "east")]
-            core_elements = [laid(e, 0) for e in core_elements]
-        write(name + "/item", textures, (core_elements if wide else [laid(e, 0) for e in core(style)]) + arms["east"] + arms["west"])
+            if skin:
+                core_elements = [skinned(e, 0) for e in core_elements]
+        write(name + "/item", textures, core_elements + arms["east"] + arms["west"])

@@ -1,11 +1,11 @@
 {
   "parent": "block/block",
   "textures": {
-    "plate": "create_engines:block/exhaust_shell",
-    "lug": "create_engines:block/exhaust_shell",
+    "plate": "create:block/industrial_iron_block",
+    "lug": "create:block/industrial_iron_block",
     "pin": "create_engines:block/brass",
     "tip": "create:block/dark_metal_block",
-    "particle": "create_engines:block/exhaust_shell"
+    "particle": "create:block/industrial_iron_block"
   },
   "elements": [
     {
