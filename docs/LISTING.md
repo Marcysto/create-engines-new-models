@@ -9,7 +9,7 @@ Copy-paste material for the project pages. Not shipped in the jar.
 | Name | Create: Engine Engineer |
 | Slug | create-engine-engineer (check it is free on both sites) |
 | Icon | `docs/images/icon.png` (512x512). The jar carries a 256x256 copy as `logo.png` |
-| Summary (CurseForge, 250 max) | Build a V8 piece by piece, then hear it fire in order. Working engines for Create: inline, V, flat and Wankel layouts, turbos and superchargers, and an exhaust note made from the engine's own firing order. All of it turns Create rotation. |
+| Summary (CurseForge, 250 max) | Build working combustion engines for Create out of individual parts: inline, V, flat and Wankel layouts, turbos and superchargers, and an exhaust note generated from the engine's firing order. |
 | Short description (Modrinth, 256 max) | Same as the summary. |
 | Categories | Technology, plus the Create addon tag where the site offers one |
 | Game version | 1.21.1 |
@@ -38,173 +38,62 @@ view after converting it, or retype the headings and lists. Modrinth takes the M
 [![Discord](https://img.shields.io/badge/Discord-join-5865F2?logo=discord&logoColor=white)](https://discord.gg/QYVpy2dqGE)
 [![Ko-fi](https://img.shields.io/badge/Ko--fi-support-FF5E5B?logo=ko-fi&logoColor=white)](https://ko-fi.com/runic_)
 
-### Build a V8 one part at a time, then hear it fire.
-
 ![A V8 from the exhaust side, running](https://raw.githubusercontent.com/R-unic/create-engines/master/docs/images/engine_showcase_v8_exhaust.png)
 
-> 🔊 **Turn your sound up.** The exhaust note is made as it plays, from the engine's speed, firing order and build: a V-twin
-> lopes, a flat six hums, a crossplane V8 burbles out of its two exhausts, a diesel knocks, a dead cylinder limps, and turbos
-> whistle, blow off and crackle.
+An addon for Create that adds working internal combustion engines. You place the crankshaft, cylinders, heads, pistons,
+cams and valves yourself, pipe in air and fuel, and the engine fires in order and drives your machines.
 
-An addon for **Create** with working internal combustion engines. Place the crankshaft, cylinders, heads, pistons, cams
-and valves yourself, pipe in air and fuel, and the engine you built fires in order and drives your Create machines.
+Turn your sound on. The exhaust note is generated as it plays from the engine's speed, firing order and build, so a V-twin,
+a flat six and a crossplane V8 each sound like themselves, and a dead cylinder is audible.
 
-- **Start small:** one diesel cylinder and a flywheel, in a forgiving early game
-- **Grow:** inline sixes, V8s, flat sixes and Wankels, laid out in a click with the Bank Builder
-- **Go big:** turbos, superchargers, a 13-gear transmission and coupled-crank V12s
-- **Plays well with others:** burns the fuels of Create: The Factory Must Grow and Create: Diesel Generators, and
-  gives Create Aeronautics aircraft something to climb with (see [compatibility scores](#-compatibility-scores))
+## What you can build
 
----
+You start with a single diesel cylinder and a flywheel. The early game is forgiving: nothing wears out or breaks unless you
+turn on the wear mode. From there you can build inline sixes, V8s, flat, W and X engines, Wankel rotaries, and
+coupled-crank V12s, then add turbos, superchargers, intercoolers, precision parts and a 13-gear transmission.
 
-## ⚡ At a glance
+Engines burn diesel, plant oil, gasoline, kerosene, ethanol, methanol and biodiesel, and other mods' fuels. You make them
+in Create basins, or more efficiently in a multiblock refining column. Engines also need air and exhaust plumbing, oil, and
+ideally coolant. Exhaust heat can be put to work on basins and Create boilers.
 
-| | |
-|---|---|
-| **Layouts** | Inline, V, flat, W, X and Wankel, with coupled crankshafts up to a V12 |
-| **Fuels** | Diesel, plant oil, gasoline, kerosene, ethanol, methanol and biodiesel, plus other mods' fuels |
-| **Power** | Turbos, superchargers, intercoolers, flywheels and a 13-gear transmission |
-| **Tools** | Bank Builder, Timing Tool, Blueprints, Dynamometer, Black Box recorder, Engineer's Goggles |
-| **Learning** | A Ponder scene for every part, and advancement tracks |
-| **For packs and addons** | Config presets, data-driven parts and fuels, a `/ce` command, and a frozen public API |
-| **Needs** | Minecraft 1.21.1, NeoForge, Create 6.0.10 (required on client and server) |
+## Tools
 
----
+- **Bank Builder** lays out a whole bank of cylinders in one click.
+- **Timing Tool** sets the firing order and can tune every injector at once.
+- **Blueprints** save an engine's layout and tune, to copy, rebuild, share as text or export as a Create schematic.
+- **Engineer's Goggles** say whether an engine is healthy and what to fix first.
+- **Dynamometer** draws torque and power curves.
+- **Black Box** keeps the last ten minutes of an engine's run and says why it stalled.
 
-## 🛣️ From one cylinder to a V12
+Display Links and comparators can read engines, batteries and oil sumps, and redstone controls the throttle, fuel cut and
+brakes. Every part has a Ponder scene, and there are advancements for using what you build.
 
-| Stage | What you build |
-|---|---|
-| **Start** | A single diesel cylinder and a flywheel. The early game is forgiving: nothing breaks or wears out unless you switch on the wear mode |
-| **Grow** | An inline six or a V8, laid out in one click with the Bank Builder, fed by your own plant-oil and ethanol chain |
-| **Tune** | Turbos, superchargers, precision parts, a transmission, and the Dynamometer to prove it worked |
-| **Master** | Coupled-crank V12s, Wankel rotaries, a Refinery column, and engines that heat your boilers and basins |
+## Looks
 
----
+Engine Casing covers up pipes, cylinders, shafts and cogwheels, in several styles and any dye colour. There are also
+mufflers, rain caps, noise-cancelling headphones and a Maker's Plate for your engine's name and figures.
 
-## 🔧 Build it
+## Raise Create's RPM limit
 
-- **Real layouts:** inline, V, flat, W, X and rotary (Wankel), with coupled crankshafts for bigger engines
-- **Bank Builder:** lays out a whole inline, V, flat, W or X bank in one click (it fits the spark plugs you carry, and lays a
-  cam line beside the bank if you carry a camshaft and cam lobes)
-- **Timing Tool:** sets the firing order for you, and can tune every injector in one click
-- **Blueprints:** record a built engine's layout and every dial, copy the whole tune onto another engine of the same
-  build, build it from the parts you carry with the Bank Builder, export it as a Create schematic, share it as text, or hang
-  it on a wall in a Framed Blueprint
-- **Cams beside the block:** a V can run one camshaft in its valley and keep every head face free for pipes
-- **Breathing with diminishing returns:** one intake or exhaust opening is enough for four heads, so a V8 needs only
-  two of each, and openings that touch count half
-- **Torsional flex:** past eight throws on one unbroken crankshaft an engine's rating falls a little for each extra
-  throw, to at most 35 percent. A V12 or flat twelve loses nothing, and nothing is ever harmed
+Create caps rotation at 256 RPM, and engines hit that ceiling. Set `maxRotationSpeed` to 512 or higher under `[kinetics]`
+in `serverconfig/create-server.toml`. Engine torque follows the limit. For faster shafts without stronger engines, use the
+`rpmScale` server setting; other machines on the shaft will turn faster too and take more SU.
 
-## ⛽ Feed it
+## For modpack makers
 
-- **A fuel chain in Create basins:** seeds to plant oil to diesel, sugar crops to ethanol, and biodiesel (from ethanol or methanol) with glycerin on
-  the side. The loop closes: glycerin goes into engine oil and coolant, and used oil is burned, refined, or recycled
-  into oil or charcoal
-- **Refining column:** a Refinery of Reboilers, Column Sections and Condensers that makes fuel more efficiently than a
-  basin
-- **Air, fuel and exhaust plumbing:** pipes, throttle bodies and fuel metering, with spark ignition where the fuel
-  needs it
-- **Oil sump:** one block against the engine takes its oil, coolant and pilot fuel from any face. The Factory Must
-  Grow's lubrication oil and cooling fluid, and Petrochem's lubricant, work too
-- **Oil that goes off:** a running engine can change its own oil, pushing out Used Oil. An Oil Filter slows the ageing.
-  Plant oil burns off as it is used, so an engine fed it stays on fresh oil
-- **Dual-fuel pilot injection:** a compression engine with no spark plug lights gasoline or ethanol with a small pilot
-  shot of diesel
-- **Exhaust Heat Exchanger:** turns exhaust into basin heat, so an engine can cook its own fuel, and into boiler heat,
-  so the exhaust can make steam for Create steam engines
-- **Other mods' fuels work:** anything tagged `c:diesel`, `c:gasoline`, `c:ethanol`, `c:kerosene`, `c:methanol`, `c:naphtha` or `c:plantoil`, or given an entry
-  in the fuel data map
-- Starters, batteries and alternators, with Forge Energy output, and batteries other mods' generators can charge
-
-## 🚀 Make it powerful
-
-- **Forced induction:** stacked, twin and variable-geometry turbochargers (with anti-lag), plain and variable-drive
-  superchargers, and intercoolers
-- **Precision parts:** precision cylinders, heads, pistons and injectors
-- **Hi-flow manifolds:** wider intake and exhaust pipes that drop in for the standard ones and pull harder the faster the
-  engine turns
-- **Compression:** high compression pistons and rotors for more power without boost (the piston hardest to crank and
-  strongest at speed), low compression ones for far more boost on gasoline, and up to three piston rings on each piston
-- **Thin air:** above y 128 the air thins, so a naturally aspirated engine loses power as it climbs and a turbo or
-  supercharger earns its place. Made for Create Aeronautics aircraft; engines at or below y 128 are unaffected, and a
-  config switch turns it off
-- **Flywheels that matter:** a rough engine is rated for less, and rotating mass smooths it out
-- **A 13-gear transmission** with an Auto mode that shifts to suit the engine
-- **Dynamometer:** draws an engine's torque and power curves, and compares a new run with the last
-- **Governors and MAF sensors** for the late game, and a **Variable Governor** that takes redstone as a hand throttle
-  between a low and a high idle you set
-- **Brakes:** a **Compression Brake** for pistons and an **Exhaust Brake** for rotaries, graded by redstone. They stop an
-  engine sooner and hold back a network that something else is turning
-- **Black Box:** a flight recorder that keeps ten minutes of speed, load and temperature and says why an engine stalled
-- **Engine temperature:** a cold engine drags until it warms through, and a cooled one breathes better. Water or coolant
-  goes into the same sump
-- **Radiator:** a closed coolant loop that sheds more with a fan or a moving Aeronautics structure, and can heat a basin or a boiler
-
-## 👂 Hear it, see it
-
-- Exhaust colour that reads the mixture, flame from a hot pipe, a cough on starting, and ticking as it cools
-- A turbo whistle that climbs with the wheel, a blow-off flutter when redstone dumps the boost or the throttle lifts,
-  anti-lag crackle, and a supercharger whine that climbs with its shaft and surges with boost
-- A squeal when an engine runs dry. Nothing runs underwater
-- **Slow engines bang:** where each firing is heard by itself, as on a single, it hits harder, with a growl and a steady thud
-- **Straight pipes bark:** an open exhaust is louder and raspier, a piped one most of all, and it never settles quieter
-- **Muffler:** quiets the note, the bangs and the pops, and dulls the note, without costing any power
-- **Engine Casing:** joins into one plate and clads cylinders, pipes, cams, and Create's own shafts and cogwheels to
-  hide the sprawl, in plain, riveted, louvred and window styles, and any dye
-- **Engine readouts:** a Display Link set against a crankshaft shows state, speed, power, load, temperature, oil, boost,
-  rated torque and the engine's fault on a display board or nixie tubes, one set against a battery shows its charge, one
-  set against a transmission shows its gear, and a comparator reads any of an oil sump's tanks
-
-## 🎓 Learn it
-
-- **Engineer's Goggles** name an engine Healthy, Running rough or Failing, with the one cause to fix first
-- **Ponder scenes** for every part
-- **Advancements** that reward actually using what you build, grouped into tracks (builder, power, tuning, driveline,
-  fuel, service) that each end in a capstone, with a Chief Engineer advancement for finishing them all
-- **Hover tooltips** on fuel buckets say what they are: energy, whether they light by compression or need a spark plug,
-  and how they take a cold start
-
----
-
-## 📈 Recommended: raise Create's RPM limit
-
-Create caps rotation at 256 RPM by default, and engines hit that ceiling. Raise it: in
-`serverconfig/create-server.toml` under `[kinetics]`, set `maxRotationSpeed` to 512 (higher works too). The engine
-simulation is built to stay cheap at speed, and its torque rating follows the limit you set. For faster shafts without
-stronger engines, the `rpmScale` server setting turns every engine's shaft faster for the same SU. Pumps and other
-machines on that shaft turn faster too and take more SU, so gear them down or power them separately.
-
-## 📦 For modpack makers
-
-The server config (`config/create_engines-v2-server.toml`) is grouped by what a setting is about (power, fuel, boost, heat,
-oil, electrics, exhaust, altitude, wear and limits), and a comment at the top says what is where, so a pack can rebalance
-without code. Turning a feature off never removes blocks; they stop doing that job. Three presets ship in the jar (casual,
-standard, expert), and `/ce preset <name>` applies one. The client config (`create_engines-v2-client.toml`) thins out engine
-sound and particles on a big engine. Settings from earlier versions are carried over, and the log says so.
-
-Everything else is data: fuel properties are a datapack data map (`data_maps/fluid/fuel.json`), so other mods' fluids can be
-made into fuels; the four precision parts are `part_effects/<part>.json`; a cylinder or the rotary chamber can be retuned with
-the `part_stats` data map; and refining routes are a data recipe type, `create_engines:refining`. In game, **`/ce`** (game
-master) shows what the config and the data packs are really doing: `/ce config`, `/ce fuels`, `/ce parts` and `/ce api`.
-The guides are in the repository: [PACKS.md](https://github.com/R-unic/create-engines/blob/master/docs/PACKS.md),
-[CONFIG.md](https://github.com/R-unic/create-engines/blob/master/docs/CONFIG.md) and
-[DATA.md](https://github.com/R-unic/create-engines/blob/master/docs/DATA.md).
+The server config is grouped by topic, and every feature that changes balance can be tuned without code. Three presets ship
+in the jar (casual, standard, expert), applied with `/ce preset <name>`. Fuels, parts and refining recipes are data packs.
+See [PACKS.md](https://github.com/R-unic/create-engines/blob/master/docs/PACKS.md), [CONFIG.md](https://github.com/R-unic/create-engines/blob/master/docs/CONFIG.md) and [DATA.md](https://github.com/R-unic/create-engines/blob/master/docs/DATA.md).
 
 Featured modpacks: [Create Aeronautics Skyforge Chronicles](https://www.curseforge.com/minecraft/modpacks/create-aeronautics-skyforge-chronicles)
 by XsilverthornX.
 
-## 🧩 For addon authors
+## For addon authors
 
-A public API under its own version, frozen at 2.0: read any engine (`EngineApi.viewAt`), listen to its state changes
-and milestones, and register an `EngineSourceProvider` with a `TorqueSource` to put another kind of engine on a crankshaft,
-with boost, stress capacity, goggle lines and blueprint support. Working examples are built and tested: a parts addon and an
-opposed-piston two-stroke engine. See
-[ADDONS.md](https://github.com/R-unic/create-engines/blob/master/docs/ADDONS.md) and
-[API.md](https://github.com/R-unic/create-engines/blob/master/docs/API.md).
+There is a public API, frozen since 2.0, for reading engines, listening to their state and putting your own kind of engine
+on a crankshaft, with working example addons. See [ADDONS.md](https://github.com/R-unic/create-engines/blob/master/docs/ADDONS.md) and [API.md](https://github.com/R-unic/create-engines/blob/master/docs/API.md).
 
-## 🤝 Compatibility scores
+## Compatibility scores
 
 Every other mod here is optional; none is needed to play. Each badge is how many of that mod's compatibility checks pass
 at that version, updated by CI. **Click a badge to see what failed** in its latest run.
@@ -243,9 +132,10 @@ covers only what its checks try, not every way of playing the two together.
 | Sound Physics Remastered | [![Sound Physics Remastered 1.5.2](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FR-unic%2Fcreate-engines%2Fbadges%2Fcompat%2Fsound-physics-1.5.2.json)](https://github.com/R-unic/create-engines/blob/badges/compat/sound-physics-1.5.2.md) |
 | AmbientSounds | [![AmbientSounds 6.3.11](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FR-unic%2Fcreate-engines%2Fbadges%2Fcompat%2Fambientsounds-6.3.11.json)](https://github.com/R-unic/create-engines/blob/badges/compat/ambientsounds-6.3.11.md) |
 
-## 🌍 Translations
+## Translations
 
-The mod ships in English, Russian, Simplified Chinese, Turkish, Brazilian Portuguese, Spanish, French and Arabic. A fix to a line, or a whole new language, is welcome: see [docs/TRANSLATING.md](https://github.com/R-unic/create-engines/blob/master/docs/TRANSLATING.md). Click a badge for its numbers.
+The mod ships in English, Russian, Simplified Chinese, Turkish, Brazilian Portuguese, Spanish, French and Arabic. Fixes and
+new languages are welcome: see [TRANSLATING.md](https://github.com/R-unic/create-engines/blob/master/docs/TRANSLATING.md). Click a badge for its numbers.
 
 | Language | Lines translated |
 |---|---|
@@ -260,11 +150,13 @@ The mod ships in English, Russian, Simplified Chinese, Turkish, Brazilian Portug
 
 A share counts the lines of the English that have a translation in the file that ships. It says nothing about how good those lines are: a line a person wrote is the only one a native speaker has read.
 
-## ✅ Requirements
+## Requirements
 
-- Minecraft 1.21.1, NeoForge 21.1.219 or newer
-- Create 6.0.10 (all of its own requirements, Flywheel and Ponder, come with it). Use Create 6.0.10 build 257 or newer: tested on 6.0.10-257 to 6.0.10-281 and on 6.0.11-346 (tested only: 6.0.11 is not recommended, because Create Aeronautics crashes on it, so stay on 6.0.10). On the older 6.0.10 builds (217 to 256) the mod loads and runs, but in our tests the Transmission moved from Neutral to Auto did not drive the machines behind it, so update Create if you use the Transmission.
-- Required on both the client and the server
+- Minecraft 1.21.1, NeoForge 21.1.219 or newer.
+- Create 6.0.10, build 257 or newer. Tested on 6.0.10-257 to 6.0.10-281 and on 6.0.11-346. 6.0.11 is not recommended
+  because Create Aeronautics crashes on it. On builds 217 to 256 the mod loads and runs, but in our tests a Transmission
+  moved from Neutral to Auto did not drive the machines behind it, so update Create if you use the Transmission.
+- Needed on both client and server.
 
 ## About this mod
 
@@ -277,12 +169,12 @@ renamed things (advancement IDs, config files); it carries your advancements, co
 that changes how an existing engine behaves says so in its changelog. More on
 [how AI is used and what is guaranteed](https://github.com/R-unic/create-engines/blob/master/docs/AI.md).
 
-## 🔗 Links
+## Links
 
-- [Discord](https://discord.gg/QYVpy2dqGE), for help, showcases and suggestions
-- [Ko-fi](https://ko-fi.com/runic_), to support development
+- [Discord](https://discord.gg/QYVpy2dqGE): help, showcases and suggestions
+- [Ko-fi](https://ko-fi.com/runic_): support development
 - [Source and issue tracker](https://github.com/R-unic/create-engines)
-- [Design notes](https://github.com/R-unic/create-engines/blob/master/docs/DESIGN.md), how the simulation works
+- [Design notes](https://github.com/R-unic/create-engines/blob/master/docs/DESIGN.md): how the simulation works
 ```
 
 ## Changelog for 2.9.0
