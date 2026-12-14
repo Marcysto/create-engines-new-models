@@ -177,6 +177,12 @@ that changes how an existing engine behaves says so in its changelog. More on
 - [Design notes](https://github.com/R-unic/create-engines/blob/master/docs/DESIGN.md): how the simulation works
 ```
 
+## Changelog for 2.9.2
+
+- Fixed, **the MAF Sensor's reading just after the throttle moves:** opening it could show the sensor cutting each shot
+  for one update before showing it adding, because the new pedal position was compared with air drawn in through the old
+  one. The reading now compares each shot with the pedal as that air came in. Fuelling and power are unchanged.
+
 ## Changelog for 2.9.1
 
 - Fixed, **engine sound cutting out every second or so:** where another mod or the launcher reads sound in larger pieces

@@ -42,6 +42,13 @@ final class Combustion {
 	private boolean assisted;
 	/** Whether the charge now burning was lit by a coiled spark, which burns it faster; see {@link IgnitionCoil#BURN}. */
 	private boolean coiledBurn;
+	/**
+	 * The air drawn in this cycle, and the same weighted by the share of the shot the linkage let through as each part of
+	 * it came in. A MAF sensor's reading is measured against their ratio: the pedal moves before the air in the cylinder
+	 * does.
+	 */
+	private double drawn;
+	private double drawnLinkage;
 
 	Combustion(CombustionInputs inputs, Charge charge, CycleStats current, Soiling soiling) {
 		this.inputs = inputs;
@@ -80,6 +87,8 @@ final class Combustion {
 		preignitionLoss = 0;
 		assisted = false;
 		coiledBurn = false;
+		drawn = 0;
+		drawnLinkage = 0;
 	}
 
 	/** The cycle is over: whatever fuel was left is lost with the exhaust. */
@@ -88,6 +97,21 @@ final class Combustion {
 		burning = false;
 		assisted = false;
 		coiledBurn = false;
+		drawn = 0;
+		drawnLinkage = 0;
+	}
+
+	/** {@code air} moles of fresh air have just come in through the intake. */
+	void breathed(double air) {
+		if (air > 0 && inputs.airMatch() > 0) {
+			drawn += air;
+			drawnLinkage += air * linkage();
+		}
+	}
+
+	/** Share of the shot the throttle's linkage lets through now, and in a spark engine the governor's. */
+	private double linkage() {
+		return inputs.fuelTrim() * (inputs.ignition().installed() ? inputs.governedFuel() : 1);
 	}
 
 	void copyFrom(Combustion other) {
@@ -101,6 +125,8 @@ final class Combustion {
 		burningFuel = other.burningFuel;
 		assisted = other.assisted;
 		coiledBurn = other.coiledBurn;
+		drawn = other.drawn;
+		drawnLinkage = other.drawnLinkage;
 	}
 
 	/**
@@ -136,10 +162,14 @@ final class Combustion {
 			// The limit is never zero here (the shot above was), so a shot within it gives a negative share and leaves this as it was
 			current.injectorCapped = Math.max(current.injectorCapped, 1 - limit / wanted);
 			double matched = inputs.rack() * (inputs.ignition().installed() ? 1 : inputs.governor()) * Math.min(wanted, limit);
-			if (matched < shot)
-				current.mafCut = 1 - matched / shot;
-			else if (matched > shot)
-				current.mafAdded = 1 - shot / matched;
+			// What the injector was set to give as this air came in, which is what the sensor's shot is read against
+			double metered = inputs.usualShot(fuel) * inputs.rack() * inputs.metering()
+				* (drawn > 0 ? drawnLinkage / drawn : linkage())
+				* (inputs.ignition().installed() ? 1 : inputs.governedFuel());
+			if (matched < metered)
+				current.mafCut = 1 - matched / metered;
+			else if (matched > metered)
+				current.mafAdded = 1 - metered / matched;
 			shot = matched;
 		}
 		double delivered = fuel == null ? 0 : inputs.fuelSupply().draw(shot);

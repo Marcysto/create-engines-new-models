@@ -588,8 +588,10 @@ public final class CylinderModel implements Breather {
 			double slow = intakeLowSpeedLoss == 0 && exhaustLowSpeedLoss == 0 ? 0
 				: PipeBore.lowSpeedShare(delta / angleScale() / dt / 6);
 			double push = intakeLowSpeedLoss == 0 ? intakePressure : intakePressure * (1 - intakeLowSpeedLoss * slow);
+			double freshBefore = charge.fresh * charge.moles;
 			ports.exchangeIntake(charge, v1, spec.intakeFlow() * intakeCurve.at(mid) * intakeFactor * governedAir(), dt,
 				push, intakeTemperature, combustion.evaporativeCooling());
+			combustion.breathed(charge.fresh * charge.moles - freshBefore);
 			double exhaustLift = exhaustCurve.at(mid);
 			if (brake != 0)
 				exhaustLift += CompressionBrake.lift(mid, brake);

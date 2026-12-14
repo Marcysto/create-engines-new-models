@@ -198,8 +198,10 @@ public final class Chamber {
 		double work = (0.5 * (p0 + p1) - 1) * (v1 - v0);
 
 		double mid = SimMath.wrap(from + delta / 2, cycleDegrees);
+		double freshBefore = charge.fresh * charge.moles;
 		ports.exchangeIntake(charge, v1, intakeFlow * geometry.intakeOpening(mid), dt,
 			Math.max(intakePressure, scavengePressure), intakeTemperature, combustion.evaporativeCooling());
+		combustion.breathed(charge.fresh * charge.moles - freshBefore);
 		ports.exchangeExhaust(charge, v1, exhaustFlow * geometry.exhaustOpening(mid), dt, exhaustPressure, current, last);
 
 		if (SimMath.crosses(from, delta, injectionAngle, cycleDegrees))
