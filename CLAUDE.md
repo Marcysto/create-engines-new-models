@@ -12,6 +12,8 @@
 
 - Commit each finished, verified piece (with tests and docs) at once, unasked. Stage only your own changes; other sessions may
   share this checkout.
+- Commit messages follow Conventional Commits: `type(scope): summary` (`feat`, `fix`, `docs`, `refactor`, `test`, `perf`,
+  `build`, `ci`, `chore`; scope optional; `!` or a `BREAKING CHANGE:` footer for a breaking change).
 - At about 5 unpushed commits, push the branch without asking. Tagging waits for the author.
 - Keep files small: new work goes in a new class split by responsibility; past about 800 lines, split before adding more. Files
   already too long: [docs/ROADMAP-3.0.md](docs/ROADMAP-3.0.md), "Splitting the giant files".
