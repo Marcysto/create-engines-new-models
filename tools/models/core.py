@@ -68,36 +68,6 @@ def box(a, b, tex, uv=None, **overrides):
     return {"from": [round(v, 4) for v in a], "to": [round(v, 4) for v in b], "faces": faces}
 
 
-# Create's industrial iron, the exhaust's metal: its ribbed face. Its frame and rivets are round the edge, so the
-# exhaust takes only the ribbed middle, through brushed()
-INDUSTRIAL = "create:block/industrial_iron_block_top"
-DARK_METAL = "create:block/dark_metal_block"
-# The most pixels a face may take across the middle of the sprite: the rivets are 10 apart, so a face may be long one
-# way (up to BRUSHED_SPAN) but not more than BRUSHED_SHORT both ways
-BRUSHED_SPAN = 12
-BRUSHED_SHORT = 8
-
-
-def brushed(element, along=None):
-    """An element whose faces show the middle of their texture, with no frame or rivet. On a pipe running along the
-    axis named, the ribs are turned to run with it."""
-    size = [element["to"][i] - element["from"][i] for i in range(3)]
-    faces = {}
-    for name, face in element["faces"].items():
-        across, down = (i for i in range(3) if i != {"east": 0, "west": 0, "up": 1, "down": 1}.get(name, 2))
-        if name in ("east", "west"):
-            across, down = 2, 1
-        turned = across == along
-        width, height = (min(size[i], BRUSHED_SPAN) for i in ((down, across) if turned else (across, down)))
-        if min(width, height) > BRUSHED_SHORT:
-            height = BRUSHED_SHORT
-        faces[name] = {"texture": face["texture"],
-                       "uv": [round(v, 4) for v in (8 - width / 2, 8 - height / 2, 8 + width / 2, 8 + height / 2)]}
-        if turned:
-            faces[name]["rotation"] = 90
-    return dict(element, faces=faces)
-
-
 def shaft(a, b):
     """A Create-style shaft: axle texture along its length, end texture on the caps."""
     return box(a, b, "axis", up="end", down="end")
@@ -152,6 +122,11 @@ CUT_COPPER = "create_engines:block/copper_panel"
 INTAKE_FLANGE = "create_engines:block/intake_flange"
 INTAKE_PIPE = "create_engines:block/intake_pipe"
 INTAKE_BELL = "create_engines:block/intake_bell"
+# The exhaust's metal, drawn by generate_textures.py in industrial iron's greys, and Create's dark metal for its collars
+EXHAUST_FLANGE = "create_engines:block/exhaust_flange"
+EXHAUST_PIPE = "create_engines:block/exhaust_pipe"
+EXHAUST_SHELL = "create_engines:block/exhaust_shell"
+DARK_METAL = "create:block/dark_metal_block"
 IRON_BLOCK = "create_engines:block/steel"
 AXIS = "create:block/axis"
 AXIS_TOP = "create:block/axis_top"

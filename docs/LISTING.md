@@ -179,9 +179,14 @@ that changes how an existing engine behaves says so in its changelog. More on
 
 ## Changelog for 2.9.1
 
-- Changed (looks only), **exhaust parts in industrial iron:** the Exhaust Manifold, Hi-flow Exhaust Manifold, Exhaust
-  Outlet, Rain Cap, Muffler, Soot Trap, Exhaust Brake and Heat Exchanger are now ribbed metal in Create's industrial
-  iron. The heat wrap on the pipes and the outlet is now an iron collar. Shapes and outlines are unchanged.
+- Fixed, **recipes in the recipe book:** the mod's crafting recipes now unlock in survival, each when you first hold the
+  part or material it is built on (the Cam Lobe with a Camshaft, the Cylinder Head with a Copper Casing). Before, none
+  of them appeared, and with the `doLimitedCrafting` game rule none could be crafted. Existing worlds unlock them from
+  what you carry.
+- Changed (looks only), **exhaust parts in bare metal:** the Exhaust Manifold, Hi-flow Exhaust Manifold, Exhaust
+  Outlet, Rain Cap, Muffler, Soot Trap, Exhaust Brake and Heat Exchanger are now smooth iron in the greys of Create's
+  industrial iron, lit like round pipe. The heat wrap on the pipes and the outlet is now a dark metal collar. Shapes and
+  outlines are unchanged.
 
 ## Changelog for 2.9.0
 

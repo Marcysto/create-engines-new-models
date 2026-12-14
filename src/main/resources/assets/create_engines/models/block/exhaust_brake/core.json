@@ -1,15 +1,15 @@
 {
   "parent": "block/block",
   "textures": {
-    "pipe": "create:block/industrial_iron_block_top",
+    "pipe": "create_engines:block/exhaust_pipe",
     "bead": "create:block/dark_metal_block",
-    "flange": "create:block/industrial_iron_block_top",
+    "flange": "create_engines:block/exhaust_flange",
     "collar": "create:block/dark_metal_block",
-    "body": "create:block/industrial_iron_block_top",
+    "body": "create_engines:block/exhaust_shell",
     "can": "create_engines:block/brass",
     "grip": "create_engines:block/enamel_red",
     "bolt": "create_engines:block/brass",
-    "particle": "create:block/industrial_iron_block_top"
+    "particle": "create_engines:block/exhaust_shell"
   },
   "elements": [
     {
@@ -25,58 +25,22 @@
       ],
       "faces": {
         "north": {
-          "texture": "#body",
-          "uv": [
-            4.0,
-            4.0,
-            12.0,
-            12.0
-          ]
+          "texture": "#body"
         },
         "south": {
-          "texture": "#body",
-          "uv": [
-            4.0,
-            4.0,
-            12.0,
-            12.0
-          ]
+          "texture": "#body"
         },
         "east": {
-          "texture": "#body",
-          "uv": [
-            4.0,
-            4.0,
-            12.0,
-            12.0
-          ]
+          "texture": "#body"
         },
         "west": {
-          "texture": "#body",
-          "uv": [
-            4.0,
-            4.0,
-            12.0,
-            12.0
-          ]
+          "texture": "#body"
         },
         "up": {
-          "texture": "#body",
-          "uv": [
-            4.0,
-            4.0,
-            12.0,
-            12.0
-          ]
+          "texture": "#body"
         },
         "down": {
-          "texture": "#body",
-          "uv": [
-            4.0,
-            4.0,
-            12.0,
-            12.0
-          ]
+          "texture": "#body"
         }
       }
     },
