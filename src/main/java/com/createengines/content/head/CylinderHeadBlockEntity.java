@@ -19,7 +19,6 @@ import com.simibubi.create.foundation.blockEntity.behaviour.BehaviourType;
 import com.simibubi.create.foundation.blockEntity.behaviour.BlockEntityBehaviour;
 import com.simibubi.create.foundation.blockEntity.behaviour.fluid.SmartFluidTankBehaviour;
 import com.simibubi.create.foundation.blockEntity.behaviour.scrollValue.ScrollValueBehaviour;
-import com.simibubi.create.foundation.fluid.CombinedTankWrapper;
 import com.simibubi.create.foundation.fluid.SmartFluidTank;
 
 import net.minecraft.ChatFormatting;
@@ -388,7 +387,7 @@ public class CylinderHeadBlockEntity extends SmartBlockEntity implements IHaveGo
 
 	public IFluidHandler fluidCapability() {
 		if (combined == null)
-			combined = new CombinedTankWrapper(tank.getCapability(), oil.getCapability());
+			combined = new HeadTanks(tank.getCapability(), oil.getCapability());
 		return combined;
 	}
 

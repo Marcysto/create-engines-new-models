@@ -33,7 +33,7 @@ import com.simibubi.create.foundation.blockEntity.behaviour.BlockEntityBehaviour
 import com.simibubi.create.foundation.blockEntity.behaviour.ValueBoxTransform;
 import com.simibubi.create.foundation.blockEntity.behaviour.fluid.SmartFluidTankBehaviour;
 import com.simibubi.create.foundation.blockEntity.behaviour.scrollValue.ScrollValueBehaviour;
-import com.simibubi.create.foundation.fluid.CombinedTankWrapper;
+import com.createengines.content.head.HeadTanks;
 import com.simibubi.create.foundation.fluid.SmartFluidTank;
 
 import net.createmod.catnip.animation.AnimationTickHolder;
@@ -175,7 +175,7 @@ public class RotorHousingBlockEntity extends CrankshaftBlockEntity implements Ga
 
 	public IFluidHandler fluidCapability() {
 		if (combined == null)
-			combined = new CombinedTankWrapper(tank.getCapability(), oil.getCapability());
+			combined = new HeadTanks(tank.getCapability(), oil.getCapability());
 		return combined;
 	}
 
