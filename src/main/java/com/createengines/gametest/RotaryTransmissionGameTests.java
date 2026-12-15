@@ -129,11 +129,57 @@ public class RotaryTransmissionGameTests {
 			float outSpeed = out.getSpeed();
 			limit.set(limitBefore);
 			com.createengines.config.CEConfig.RPM_SCALE.set(scaleBefore);
+			float engineRpm = summary(helper).rpm();
+			float housingOne = ((KineticBlockEntity) helper.getBlockEntity(TestEngine.HOUSING)).getSpeed();
+			float housingTwo = ((KineticBlockEntity) helper.getBlockEntity(TestEngine.HOUSING_2)).getSpeed();
 			helper.assertTrue(Math.abs(in) > 256, "The engine should turn past 256 rpm: " + in);
+			// The engine's rpm in the summary is what the shaft turns at, as the goggles show it
+			helper.assertTrue(Math.abs(in - engineRpm) < Math.max(10, engineRpm * 0.1),
+				"The shaft should follow the engine: engine " + engineRpm + " rpm, crank " + in + ", housings " + housingOne
+					+ " and " + housingTwo + ", output " + outSpeed);
 			helper.assertTrue(box.gear() == 6, "Sixth gear: " + box.gear());
 			double expected = in / Gears.ratio(6);
 			helper.assertTrue(Math.abs(outSpeed - expected) < expected * 0.02 + 1,
 				"Sixth gear should turn the output at " + expected + " rpm (input " + in + "), not " + outSpeed);
+			helper.succeed();
+		});
+	}
+
+	/**
+	 * Banjo's screenshots: the housing reads 818 rpm but its stress capacity is 9699.55 su, which is its 63 su/rpm at 154 rpm,
+	 * so the shaft turns at 154 and the box's output at 36.15. Something holds the shaft under the engine.
+	 */
+	@GameTest(template = "empty", timeoutTicks = 2000)
+	public static void aRotaryWithAStarterLeftOnStillDrivesItsShaftAtItsOwnSpeed(GameTestHelper helper) {
+		TransmissionBlockEntity box = startRotaryWithBox(helper, 6);
+		// The starter's redstone stays on
+		helper.runAtTickTime(300, () -> helper.setBlock(STARTER_POWER, Blocks.REDSTONE_BLOCK));
+		helper.runAtTickTime(1500, () -> {
+			CrankshaftBlockEntity crank = helper.getBlockEntity(TestEngine.PRIMARY);
+			KineticBlockEntity out = helper.getBlockEntity(OUT);
+			float rpm = summary(helper).rpm();
+			helper.assertTrue(Math.abs(crank.getSpeed() - rpm) < rpm * 0.1 + 2, "Engine " + rpm + " rpm, shaft " + crank.getSpeed()
+				+ ", theoretical " + crank.getTheoreticalSpeed() + ", output " + out.getSpeed() + ", gear " + box.gear());
+			helper.succeed();
+		});
+	}
+
+	/** A slow source on the output side of the box: the engine may not overrun it, and the report must say why. */
+	@GameTest(template = "empty", timeoutTicks = 2000)
+	public static void aRotaryBehindASlowSourceOnItsOutputStillDrivesItsShaftAtItsOwnSpeed(GameTestHelper helper) {
+		TransmissionBlockEntity box = startRotaryWithBox(helper, 6);
+		helper.runAtTickTime(400, () -> {
+			helper.setBlock(OUT.east(), AllBlocks.CREATIVE_MOTOR.getDefaultState()
+				.setValue(com.simibubi.create.content.kinetics.motor.CreativeMotorBlock.FACING, net.minecraft.core.Direction.WEST));
+			((com.simibubi.create.content.kinetics.motor.CreativeMotorBlockEntity) helper.getBlockEntity(OUT.east()))
+				.generatedSpeed.setValue(36);
+		});
+		helper.runAtTickTime(1500, () -> {
+			CrankshaftBlockEntity crank = helper.getBlockEntity(TestEngine.PRIMARY);
+			KineticBlockEntity out = helper.getBlockEntity(OUT);
+			float rpm = summary(helper).rpm();
+			helper.assertTrue(Math.abs(crank.getSpeed() - rpm) < rpm * 0.1 + 2, "Engine " + rpm + " rpm, shaft " + crank.getSpeed()
+				+ ", theoretical " + crank.getTheoreticalSpeed() + ", output " + out.getSpeed() + ", gear " + box.gear());
 			helper.succeed();
 		});
 	}
