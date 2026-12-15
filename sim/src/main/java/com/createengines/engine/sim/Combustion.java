@@ -236,7 +236,8 @@ final class Combustion {
 			: fuelPending * burningFuel.airPerMb() / air;
 		if (inputs.wear() != Wear.NONE && inputs.missesSpark(inputs.wear().misfire()))
 			return;
-		if (equivalence < leanLimit(coiled))
+		// Judged without nitrous's oxygen, so the gas never costs a charge its light
+		if (equivalence * inputs.nitrousCharge() < leanLimit(coiled))
 			current.flameOut = -1;
 		else if (equivalence > CylinderModel.RICH_LIMIT)
 			current.flameOut = 1;

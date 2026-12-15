@@ -19,6 +19,8 @@ final class Induction {
 	final List<Intercooler> intercoolers = new ArrayList<>();
 	/** Nitrous vaporisers, whose gas goes into the air last of all; an engine with one always takes the full path below. */
 	final List<Nitrous> nitrous = new ArrayList<>();
+	/** The cylinders a vaporiser is feeding this tick, so none takes the gas twice. */
+	private final Set<Breather> gassed = Collections.newSetFromMap(new IdentityHashMap<>());
 	/**
 	 * Sources that are not cylinders but breathe through the engine's networks like one ({@link Breather}), and were attached
 	 * to a port: they get the same pressures a cylinder on that network does, and are not given the engine-wide average.
@@ -63,8 +65,11 @@ final class Induction {
 				blower.rpm = blower.driveRatio * crankRpm;
 			blower.tick(EngineSimulation.TICK);
 		}
-		for (int nitrousI = 0, nitrousN = nitrous.size(); nitrousI < nitrousN; nitrousI++)
-			nitrous.get(nitrousI).tick(EngineSimulation.TICK);
+		if (!nitrous.isEmpty()) {
+			gassed.clear();
+			for (int nitrousI = 0, nitrousN = nitrous.size(); nitrousI < nitrousN; nitrousI++)
+				nitrous.get(nitrousI).tick(EngineSimulation.TICK, gassed);
+		}
 		apply(cylinders, cool);
 	}
 
@@ -160,6 +165,7 @@ final class Induction {
 			cylinder.intakeTemperature = warm;
 			cylinder.airChill = Math.min(1, airTemperature);
 			cylinder.exhaustPressure = 1;
+			cylinder.nitrousCharge = 1;
 		}
 		for (int attachedI = 0, attachedN = attached.size(); attachedI < attachedN; attachedI++) {
 			Breather source = attached.get(attachedI);

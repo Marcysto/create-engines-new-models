@@ -117,6 +117,8 @@ public final class CylinderModel implements Breather {
 	public double exhaustLowSpeedLoss;
 	/** Pressure of the air the intake valve draws on, ambient (1) unless a compressor is pushing it. */
 	public double intakePressure = 1;
+	/** How many times the air's own oxygen the charge holds: 1 unless a {@link Nitrous} vaporiser is feeding this cylinder. */
+	double nitrousCharge = 1;
 	/** Temperature of that air: compressing it heats it, which costs some of the density the pressure bought. */
 	public double intakeTemperature = 1;
 	/**

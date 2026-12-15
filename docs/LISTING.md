@@ -188,6 +188,13 @@ that changes how an existing engine behaves says so in its changelog. More on
 - Fixed, **one fluid as both fuel and oil:** Plant Oil, or any fluid that is both, piped into a Cylinder Head or a rotor
   housing filled one tank first and left the other the overflow, so a running engine could run its oil tank dry or starve
   its fuel tank. The fluid is now shared between the two, the emptier one first.
+- Fixed, **several Nitrous Vaporisers multiplying the gas:** every vaporiser on connected intake pipes added its boost to
+  every cylinder there, so one on each runner of a shared manifold compounded (a MAF Sensor could read thousands of percent
+  of a full breath) and starved the engine of fuel. A cylinder now takes the gas once, however many vaporisers its intake
+  passes, and only one of them spends liquid on it; another takes over when that one runs dry.
+- Fixed, **nitrous stalling a boosted spark engine:** one at its injector's limit could run without the gas and misfire lean
+  with it. The plug now judges the mixture without the gas's share, so nitrous never stops an engine lighting. Fuel use and
+  the injector's limit are unchanged.
 - Changed, **pressing sunflowers into Plant Oil:** anything tagged as a sunflower now presses like one, two for 50 mB:
   the `create_engines:sunflowers` item tag, which takes in other mods' `c:sunflowers`, `c:flowers/sunflower` and
   `c:crops/sunflower`. Sunflower seeds are not sunflowers and are not in it.
