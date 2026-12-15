@@ -208,6 +208,12 @@ that changes how an existing engine behaves says so in its changelog. More on
 - Changed, **a sound that fails is logged:** an engine note, starter whir or sting whose synthesizer throws still plays
   silence rather than crash the sound thread, and now says so once in the log. A machine loop the sound engine refuses,
   and a failed fuel tooltip line or Basin hint, are logged once too.
+- Fixed, **nitrous frost on other mods' tanks:** a Create: Connected Fluid Vessel lying on its side was frosted as if it
+  stood upright, and now wears its frost over its own length and height. Other mods' tanks that show their liquid to the
+  game through the fluid capability frost too.
+- Changed (looks only), **frost that keeps up:** it now appears within a fifth of a second of the liquid arriving (it was
+  up to a second), builds in 1.5 seconds (was 3), melts in 2.5 (was 5), and its line follows the liquid's level more
+  closely. A tank that joins another loses its old frost at once.
 
 ## Changelog for 2.9.1
 

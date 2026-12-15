@@ -2676,6 +2676,11 @@ Reimagined drew the haze nearly solid white; in the solid pass it looks under th
 and shadowed with the scene. The build and melt times and how far it reaches on a tank are unchanged. `-PshowcaseSet=frost`
 (with `runShowcase` or `runShowcaseShaders`) builds a pumped nitrous rig and photographs it.
 
+**Frost on other mods' tanks, and quicker (2026-12-14, asked for by the author):** `client/render/ColdTanks` finds the cold
+stores. Anything built on Create's tank follows its connection axis, so Create: Connected's Fluid Vessel is frosted lying
+down; another mod's block at least 0.7 of a block each way whose fluid capability shows nitrous on the client is frosted to
+its shape. The scan runs every 4 ticks (was 20), frost builds in 30 ticks (was 60) and melts in 50 (was 100).
+
 **The Nitrous Vaporiser block (2026-12-02, never seen in game, no recipe):** `create_engines:nitrous_vaporiser`, an intake
 core like the intercooler (air through its two ends), a drum with a brass liquid inlet drawn by `generate_models.py`. It holds
 1000 mB, takes only liquid nitrous oxide and only on a side face, shows a comparator level, and is switched on by a redstone

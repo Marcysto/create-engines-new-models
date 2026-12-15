@@ -60,10 +60,31 @@ public final class FrostShape {
 	private FrostShape() {
 	}
 
-	/** A tank of {@code width} by {@code width}, frosted on its sides and top up to {@code fill} (0..1) of its {@code height}. */
-	public static Box tank(int width, int height, float fill) {
-		double share = Float.isFinite(fill) ? Math.max(0, Math.min(1, fill)) : 0;
-		return new Box(-LIFT, -LIFT, -LIFT, width + LIFT, height * share + LIFT, width + LIFT, ALL & ~Face.DOWN.bit());
+	/**
+	 * A tank {@code width} across and {@code length} blocks along {@code axis} (as a {@link Face}'s: 1 stands up, 0 and 2 lie along
+	 * x and z), frosted on its sides, ends and top. Its underside is left bare.
+	 */
+	public static Box tank(int width, int length, int axis) {
+		int x = axis == 0 ? length : width, y = axis == 1 ? length : width, z = axis == 2 ? length : width;
+		return new Box(-LIFT, -LIFT, -LIFT, x + LIFT, y + LIFT, z + LIFT, ALL & ~Face.DOWN.bit());
+	}
+
+	/**
+	 * Another mod's tank block, from the bounds of its shape. A side that reaches the block's edge and meets a cold neighbour
+	 * there is left out.
+	 */
+	public static Box block(double x0, double y0, double z0, double x1, double y1, double z1, Set<Face> cold) {
+		double[] min = {x0, y0, z0}, max = {x1, y1, z1};
+		int faces = ALL;
+		for (Face face : Face.values()) {
+			boolean reaches = face.positive ? max[face.axis] >= 1 - 1e-6 : min[face.axis] <= 1e-6;
+			if (reaches && cold.contains(face))
+				faces &= ~face.bit();
+		}
+		Box box = new Box(x0, y0, z0, x1, y1, z1, faces);
+		double l = LIFT;
+		return new Box(x0 - (box.draws(Face.WEST) ? l : 0), y0 - (box.draws(Face.DOWN) ? l : 0), z0 - (box.draws(Face.NORTH) ? l : 0),
+			x1 + (box.draws(Face.EAST) ? l : 0), y1 + (box.draws(Face.UP) ? l : 0), z1 + (box.draws(Face.SOUTH) ? l : 0), faces);
 	}
 
 	/** A pipe's middle and an arm out to each side it connects on; the arms leave out the face they share with the middle. */
