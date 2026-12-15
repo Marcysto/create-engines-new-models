@@ -98,7 +98,7 @@ final class Combustion {
 	 * what the oil is thinned by.
 	 */
 	void settle() {
-		if (!burning || burningFuel == null || fuelPending <= CylinderModel.FUEL_EPSILON)
+		if (!burning || burningFuel == null || !hasFuel())
 			return;
 		double surplus = Math.max(0, current.fuelInjected + current.oilBled - current.freshAirAtInjection / burningFuel.airPerMb());
 		current.fuelLate = Math.max(0, fuelPending - surplus);
