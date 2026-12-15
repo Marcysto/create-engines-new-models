@@ -6,6 +6,11 @@ public final class CycleStats {
 	public double work;
 	public double fuelInjected;
 	public double fuelBurned;
+	/**
+	 * Fuel still burning, with air to burn it in, when the cycle ended: the flame ran out of time (a fast engine opens its
+	 * exhaust before a slow burn is done), which is not fuel the mixture could not burn. Set as the cycle ends.
+	 */
+	public double fuelLate;
 	/** Oil a leaking turbo seal added to the charge, in the mB of the burning fuel that holds the same energy; not drawn from any fuel tank. */
 	public double oilBled;
 	/** Charge temperature from injection until ignition: what compression achieved, compared with autoignition. */
@@ -46,6 +51,15 @@ public final class CycleStats {
 		return fuel <= 0 ? 0 : Math.max(0, 1 - fuelBurned / fuel);
 	}
 
+	/**
+	 * The share of the fuel that did not burn and was not late: what washes the oil off the walls. Fuel the air could not burn,
+	 * or that never lit, counts; fuel a flame was still burning when the cycle ended does not, however fast the engine turns.
+	 */
+	public double washedFraction() {
+		double fuel = fuelInjected + oilBled;
+		return fuel <= 0 ? 0 : Math.max(0, 1 - (fuelBurned + fuelLate) / fuel);
+	}
+
 	public boolean rich() {
 		return result.fired() && unburnedFraction() > Mixture.RICH_UNBURNED;
 	}
@@ -59,6 +73,7 @@ public final class CycleStats {
 		work = other.work;
 		fuelInjected = other.fuelInjected;
 		fuelBurned = other.fuelBurned;
+		fuelLate = other.fuelLate;
 		oilBled = other.oilBled;
 		compressionTemp = other.compressionTemp;
 		peakPressure = other.peakPressure;
@@ -83,6 +98,7 @@ public final class CycleStats {
 		work = 0;
 		fuelInjected = 0;
 		fuelBurned = 0;
+		fuelLate = 0;
 		oilBled = 0;
 		compressionTemp = 0;
 		peakPressure = 0;

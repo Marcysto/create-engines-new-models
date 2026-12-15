@@ -179,6 +179,13 @@ that changes how an existing engine behaves says so in its changelog. More on
 
 ## Changelog for 2.9.2
 
+- Fixed, **oil thinning at high RPM, worst on a rotary with a MAF Sensor:** an engine turning too fast for the flame to
+  finish had the fuel still burning when the exhaust opened counted as fuel the mixture could not burn, so a perfectly
+  balanced engine thinned its oil from about 2000 RPM, a rotary sooner than a piston engine. Fuel a lit flame was still
+  burning no longer thins the oil, only a rich charge's surplus and fuel that never lit do. The burn itself, power and
+  smoke are unchanged. A MAF Sensor on a spark engine now also gives no shot at all into air too thin to light, which
+  used to be wasted into the oil. Existing engines run the same except where the oil was being thinned this way: their
+  friction, fuel use and heat follow the cleaner oil, by up to about 1.4% in the recorded behaviour runs.
 - Added, **waterlogged intake and exhaust parts:** manifolds, the Throttle, MAF Sensor, Heat Exchanger, Exhaust Brake, Air
   Intake, Exhaust Outlet, Rain Cap, Muffler, Soot Trap, Intercooler, Air Filter, Nitrous Vaporiser, turbochargers and
   superchargers can be waterlogged. A clad pipe cannot: cladding a waterlogged one takes its water. It is still water: a

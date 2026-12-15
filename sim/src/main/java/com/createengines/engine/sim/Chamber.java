@@ -222,6 +222,7 @@ public final class Chamber {
 	}
 
 	private void finishCycle() {
+		combustion.settle();
 		CycleOutcome.settle(current);
 		soiling.endCycle(current, ignition.installed(), combustion.burningFuel());
 		last.copyFrom(current);
@@ -261,9 +262,9 @@ public final class Chamber {
 		return last.result.fired();
 	}
 
-	/** What {@code TorqueSource.unburnedFraction} answers: the share of the last cycle's fuel that did not burn, negative if it took none. */
+	/** What {@code TorqueSource.unburnedFraction} answers: the share of the last cycle's fuel that did not burn and was not still burning as it ended, negative if it took none. */
 	public double unburnedFraction() {
-		return last.fuelInjected <= 0 ? -1 : last.unburnedFraction();
+		return last.fuelInjected <= 0 ? -1 : last.washedFraction();
 	}
 
 	/** The figures of the last whole cycle, for tests. */
