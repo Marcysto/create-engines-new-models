@@ -16,7 +16,7 @@ import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Test;
 
 /**
- * {@link ConfigMatrixTest} for the finer balance settings: every {@link Balance} field at the ends of the range
+ * {@link ConfigMatrixTest} for the finer balance settings: every {@link Balance} field across the range
  * {@code CEConfig} gives it, one at a time and in combined extremes, over the fuzzed engines of
  * {@link SimStressTest}. The ranges are read from that file, so a widened one cannot dodge the matrix.
  */
@@ -24,6 +24,8 @@ class BalanceMatrixTest {
 
 	private static final double MAX_OMEGA = EngineSimulation.rpmToOmega(256);
 	private static final int SEEDS = 6;
+	/** Speeds the engines are also turned at from outside, RPM. */
+	private static final double[] DRIVEN = {120, 2000, 8000};
 
 	@AfterEach
 	void restore() {
@@ -74,6 +76,11 @@ class BalanceMatrixTest {
 					rig.engine.tickFree(i % 40 < 20 ? 2 : 0, MAX_OMEGA);
 					SimStressTest.check(rig, MAX_OMEGA, false, tick);
 				}
+				double driven = EngineSimulation.rpmToOmega(DRIVEN[seed % DRIVEN.length]);
+				for (int i = 0; i < 60; i++, tick++) {
+					rig.engine.tickDriven(driven, 1);
+					SimStressTest.check(rig, Double.MAX_VALUE, true, tick);
+				}
 			} catch (AssertionError | RuntimeException e) {
 				throw new AssertionError("balance " + label + ", " + rig.description + ": " + e.getMessage(), e);
 			}
@@ -81,11 +88,10 @@ class BalanceMatrixTest {
 	}
 
 	@Test
-	void everySettingAtItsMinimumAndMaximum() throws Exception {
+	void everySettingAcrossItsRange() throws Exception {
 		for (var entry : ranges().entrySet())
-			for (int end = 1; end <= 2; end++) {
+			for (double value : ConfigMatrixTest.spread(entry.getValue()[1], entry.getValue()[2], entry.getValue()[0])) {
 				Balance.reset();
-				double value = entry.getValue()[end];
 				Balance.class.getField(entry.getKey())
 					.setDouble(null, value);
 				run(entry.getKey() + " = " + value);
@@ -93,13 +99,17 @@ class BalanceMatrixTest {
 	}
 
 	@Test
-	void combinedExtremes() throws Exception {
-		for (int pattern = 0; pattern < 6; pattern++) {
+	void combinedValues() throws Exception {
+		for (int pattern = 0; pattern < 20; pattern++) {
 			Random random = new Random(pattern);
 			for (var entry : ranges().entrySet()) {
-				int end = pattern < 2 ? pattern + 1 : 1 + random.nextInt(2);
+				double min = entry.getValue()[1];
+				double max = entry.getValue()[2];
+				// The first eight patterns sit at the ends of every range, the rest anywhere in it
+				double value = pattern < 2 ? entry.getValue()[pattern + 1]
+					: pattern < 8 ? random.nextBoolean() ? min : max : min + (max - min) * random.nextDouble();
 				Balance.class.getField(entry.getKey())
-					.setDouble(null, entry.getValue()[end]);
+					.setDouble(null, value);
 			}
 			run("combined " + pattern);
 		}
