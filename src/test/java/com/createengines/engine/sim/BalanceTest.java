@@ -270,7 +270,7 @@ class BalanceTest {
 		CylinderModel cylinder = new CylinderModel(CylinderSpec.CRUDE, CamProfile.BASIC, 0, new Camshaft(), 0);
 		cylinder.intakePressure = 1;
 		Nitrous gas = new Nitrous(List.of(cylinder), Nitrous.Feed.UNLIMITED);
-		gas.tick(0.05);
+		gas.tick(0.05, new java.util.HashSet<>());
 		gas.apply();
 		return cylinder.intakePressure;
 	}

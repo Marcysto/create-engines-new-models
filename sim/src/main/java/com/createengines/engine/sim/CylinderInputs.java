@@ -44,6 +44,11 @@ record CylinderInputs(CylinderModel model) implements CombustionInputs {
 	}
 
 	@Override
+	public double nitrousCharge() {
+		return model.nitrousCharge;
+	}
+
+	@Override
 	public double airMatch() {
 		return model.airMatch;
 	}

@@ -5,6 +5,7 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 
@@ -49,7 +50,7 @@ class NitrousTest {
 	void gasAddsChargeAndCoolsIt() {
 		CylinderModel cylinder = cylinder(1.5, 1.4);
 		Nitrous gas = new Nitrous(List.of(cylinder), new Tank(500));
-		gas.tick(0.05);
+		gas.tick(0.05, new HashSet<>());
 		gas.apply();
 		assertEquals(1.5 * (1 + Nitrous.OXYGEN_GAIN), cylinder.intakePressure, 1e-12);
 		assertEquals(1.4 * (1 - Nitrous.CHARGE_COOLING), cylinder.intakeTemperature, 1e-12);
@@ -62,7 +63,7 @@ class NitrousTest {
 			tank.on = tank.liquid > 0 ? false : true;
 			CylinderModel cylinder = cylinder(1.25, 1.1);
 			Nitrous gas = new Nitrous(List.of(cylinder), tank);
-			gas.tick(0.05);
+			gas.tick(0.05, new HashSet<>());
 			gas.apply();
 			assertFalse(gas.active());
 			assertEquals(1.25, cylinder.intakePressure, 0);
@@ -75,7 +76,7 @@ class NitrousTest {
 		CylinderModel on = cylinder(1, 1);
 		CylinderModel off = cylinder(1, 1);
 		Nitrous gas = new Nitrous(List.of(on), new Tank(500));
-		gas.tick(0.05);
+		gas.tick(0.05, new HashSet<>());
 		gas.apply();
 		assertTrue(on.intakePressure > 1);
 		assertEquals(1, off.intakePressure, 0);
@@ -85,9 +86,9 @@ class NitrousTest {
 	private static void fire(CylinderModel cylinder, Nitrous gas) {
 		cylinder.burned(1);
 		cylinder.endTick();
-		gas.tick(0.05);
+		gas.tick(0.05, new HashSet<>());
 		cylinder.endTick();
-		gas.tick(0.05);
+		gas.tick(0.05, new HashSet<>());
 	}
 
 	@Test
@@ -96,7 +97,7 @@ class NitrousTest {
 		CylinderModel cylinder = cylinder(1, 1);
 		Nitrous gas = new Nitrous(List.of(cylinder), tank);
 		for (int i = 0; i < 400; i++)
-			gas.tick(0.05);
+			gas.tick(0.05, new HashSet<>());
 		assertEquals(0, tank.drawn, "a gas that nothing burns costs nothing");
 		for (int i = 0; i < 10; i++)
 			fire(cylinder, gas);
@@ -111,7 +112,7 @@ class NitrousTest {
 		for (int i = 0; i < 5; i++) {
 			cylinder.burned(1);
 			cylinder.endTick();
-			gas.tick(0.05);
+			gas.tick(0.05, new HashSet<>());
 		}
 		assertEquals(Nitrous.DRAW_PER_FIRING, tank.drawn, 1);
 	}
@@ -222,7 +223,7 @@ class NitrousTest {
 			for (double temperature : new double[] {0, 0.5, 1, 4}) {
 				CylinderModel cylinder = cylinder(pressure, temperature);
 				Nitrous gas = new Nitrous(List.of(cylinder), new Tank(500));
-				gas.tick(0.05);
+				gas.tick(0.05, new HashSet<>());
 				gas.apply();
 				assertTrue(Double.isFinite(cylinder.intakePressure) && cylinder.intakePressure >= 0);
 				assertTrue(Double.isFinite(cylinder.intakeTemperature) && cylinder.intakeTemperature >= 0);
@@ -255,11 +256,11 @@ class NitrousTest {
 		CylinderModel cylinder = cylinder(1, 1);
 		Stubborn exact = new Stubborn(2);
 		Nitrous gas = new Nitrous(List.of(cylinder), exact);
-		gas.tick(0.05);
+		gas.tick(0.05, new HashSet<>());
 		assertEquals(0, exact.asked, "nothing burned, so nothing is owed and nothing is asked for");
 		cylinder.burned(1);
 		cylinder.endTick();
-		gas.tick(0.05);
+		gas.tick(0.05, new HashSet<>());
 		assertEquals(1, exact.asked);
 		assertTrue(gas.active(), "a tank that gave all it was asked for keeps the gas on");
 
@@ -268,7 +269,7 @@ class NitrousTest {
 		Nitrous starved = new Nitrous(List.of(other), short1);
 		other.burned(1);
 		other.endTick();
-		starved.tick(0.05);
+		starved.tick(0.05, new HashSet<>());
 		assertFalse(starved.active(), "a tank that gave less than it was asked for stops the gas");
 	}
 
@@ -276,5 +277,71 @@ class NitrousTest {
 	void anUnlimitedFeedIsAlwaysReadyAndGivesWhatIsAsked() {
 		assertTrue(Nitrous.Feed.UNLIMITED.ready());
 		assertEquals(7, Nitrous.Feed.UNLIMITED.draw(7));
+	}
+
+	@Test
+	void manyVaporisersOnOneCylinderGiveItOneDoseAndOneTankPays() {
+		CylinderModel cylinder = cylinder(1, 1);
+		Tank first = new Tank(500), second = new Tank(500);
+		EngineSimulation sim = new EngineSimulation(List.of(cylinder), 2, 0.05);
+		sim.addNitrous(new Nitrous(List.of(cylinder), first));
+		sim.addNitrous(new Nitrous(List.of(cylinder), second));
+		for (int i = 0; i < 28; i++)
+			sim.addNitrous(new Nitrous(List.of(cylinder), Nitrous.Feed.UNLIMITED));
+		for (int i = 0; i < 3; i++) {
+			cylinder.burned(1);
+			sim.tickDriven(0, 1);
+		}
+		assertEquals(1 + Nitrous.OXYGEN_GAIN, cylinder.intakePressure, 1e-12);
+		assertEquals(1 - Nitrous.CHARGE_COOLING, cylinder.intakeTemperature, 1e-12);
+		assertEquals(0, second.drawn, "only the vaporiser feeding the cylinder spends liquid");
+	}
+
+	@Test
+	void anotherVaporiserTakesOverFromADryOne() {
+		CylinderModel cylinder = cylinder(1, 1);
+		Tank next = new Tank(500);
+		Nitrous dry = new Nitrous(List.of(cylinder), new Stubborn(0));
+		Nitrous spare = new Nitrous(List.of(cylinder), next);
+		cylinder.burned(1);
+		cylinder.endTick();
+		HashSet<Breather> fed = new HashSet<>();
+		dry.tick(0.05, fed);
+		spare.tick(0.05, fed);
+		dry.apply();
+		spare.apply();
+		assertFalse(dry.active());
+		assertTrue(spare.active());
+		assertEquals(1 + Nitrous.OXYGEN_GAIN, cylinder.intakePressure, 1e-12);
+		assertEquals(Nitrous.DRAW_PER_FIRING, next.drawn, 1);
+	}
+
+	/** A spark cylinder under three hard-driven blowers, which puts its MAF sensor's shot close to the lean limit. */
+	private static CycleStats boosted(boolean gas) {
+		CylinderModel cylinder = new CylinderModel(CylinderSpec.CRUDE, CamProfile.BASIC, 0, new Camshaft(), 0);
+		cylinder.fuelSupply = MixtureTest.unlimited(FuelSpec.GASOLINE);
+		cylinder.ignition = IgnitionSource.UNLIMITED;
+		cylinder.airMatch = 1;
+		EngineSimulation sim = new EngineSimulation(List.of(cylinder), 1, 0.02);
+		for (int i = 0; i < 3; i++) {
+			Supercharger blower = new Supercharger(List.of(cylinder));
+			blower.rpm = 100;
+			sim.addSupercharger(blower);
+		}
+		if (gas)
+			sim.addNitrous(new Nitrous(List.of(cylinder), Nitrous.Feed.UNLIMITED));
+		cylinder.resetGas(0);
+		for (int i = 0; i < 400; i++)
+			sim.tickDriven(EngineSimulation.rpmToOmega(64), 1);
+		return cylinder.lastCycle();
+	}
+
+	@Test
+	void theGasNeverLeansAFiringEngineOutOfItsSpark() {
+		CycleStats without = boosted(false);
+		CycleStats with = boosted(true);
+		assertTrue(without.result.fired(), "off: " + without.result);
+		assertTrue(with.equivalence < 0.5, "the case needs a charge past the lean limit: " + with.equivalence);
+		assertTrue(with.result.fired(), "on: " + with.result);
 	}
 }

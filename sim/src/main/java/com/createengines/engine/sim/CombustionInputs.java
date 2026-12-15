@@ -49,6 +49,9 @@ interface CombustionInputs {
 	/** Whether a worn plug that misses {@code share} of its sparks drops this one; counts it, so ask once a spark. */
 	boolean missesSpark(double share);
 
+	/** How many times the air's own oxygen the charge holds, 1 with no nitrous. */
+	double nitrousCharge();
+
 	// The burn
 	double ignitionDelay();
 

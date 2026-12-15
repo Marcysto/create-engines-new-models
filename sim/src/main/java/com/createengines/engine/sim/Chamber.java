@@ -340,6 +340,11 @@ public final class Chamber {
 		}
 
 		@Override
+		public double nitrousCharge() {
+			return 1;
+		}
+
+		@Override
 		public double airMatch() {
 			return 0;
 		}

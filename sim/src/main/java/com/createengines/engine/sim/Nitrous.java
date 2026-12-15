@@ -1,14 +1,21 @@
 package com.createengines.engine.sim;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 
 /**
  * Nitrous oxide boiled into the intake of the cylinders downstream of a Nitrous Vaporiser. The gas carries oxygen, so the
  * charge holds more to burn: it reads as extra intake pressure, which an injector that can feed it turns into more power
  * (a lean engine gains little) and which the pre-ignition model already reads, so a high compression engine loses more of the
  * burn to it than a low compression one. The liquid boiling off also cools the charge.
+ * <p>
+ * A cylinder takes one dose, however many vaporisers its intake passes: the first of them with liquid feeds it and pays for
+ * it, and another takes over when that one runs dry. Without that, a vaporiser on every runner of a shared manifold would
+ * multiply the gas once per vaporiser. The gas also never costs a spark engine its light: the plug judges the mixture as it
+ * would without it, so an engine at its injector's limit that fires without the gas still fires with it.
  * <p>
  * The gas is a flow and not a stored quantity: it is there while the vaporiser is switched on and has liquid, and the liquid
  * is used only while a cylinder downstream is burning. Nothing here punishes (rule 4): the cost is the liquid and the
@@ -63,6 +70,9 @@ public final class Nitrous {
 	/** Which cylinders were burning last tick, so a burn that lasts several ticks is one firing. */
 	private final boolean[] burning;
 
+	/** Which cylinders this vaporiser is the one feeding, decided each tick. */
+	private final boolean[] feeding;
+
 	/**
 	 * @param charge cylinders that breathe through the vaporiser
 	 * @param feed   its tank
@@ -71,6 +81,7 @@ public final class Nitrous {
 		this.charge = List.copyOf(charge);
 		this.feed = feed;
 		this.burning = new boolean[this.charge.size()];
+		this.feeding = new boolean[this.charge.size()];
 	}
 
 	public Nitrous copyOnto(Map<? extends Breather, ? extends Breather> copies, Feed feed) {
@@ -93,15 +104,20 @@ public final class Nitrous {
 	}
 
 	/**
-	 * Reads the tank and uses liquid for each cylinder that began a burn last tick. Called once a tick, before the air is set.
+	 * Reads the tank, takes the cylinders no vaporiser before this one is feeding and uses liquid for each of them that began a
+	 * burn last tick. Called once a tick, before the air is set.
+	 *
+	 * @param fed cylinders already fed this tick, to which this adds its own
 	 */
-	void tick(double dt) {
+	void tick(double dt, Set<Breather> fed) {
 		active = feed.ready();
+		Arrays.fill(feeding, false);
 		if (!active || charge.isEmpty())
 			return;
 		for (int i = 0, n = charge.size(); i < n; i++) {
+			feeding[i] = fed.add(charge.get(i));
 			boolean now = charge.get(i) instanceof CylinderModel cylinder && cylinder.burnHeatLastTick() > 0;
-			if (now && !burning[i])
+			if (feeding[i] && now && !burning[i])
 				owed += drawPerFiring();
 			burning[i] = now;
 		}
@@ -109,19 +125,28 @@ public final class Nitrous {
 		if (whole <= 0)
 			return;
 		owed -= whole;
-		// A tank that could not give all of it is empty: the gas stops with the liquid
-		if (feed.draw(whole) < whole)
+		// A tank that could not give all of it is empty: the gas stops with the liquid, and the cylinders are free for the next
+		if (feed.draw(whole) < whole) {
 			active = false;
+			for (int i = 0, n = charge.size(); i < n; i++)
+				if (feeding[i]) {
+					fed.remove(charge.get(i));
+					feeding[i] = false;
+				}
+		}
 	}
 
-	/** Puts the gas into the air each cylinder is about to draw in, in place. A no-op while it is not active. */
+	/** Puts the gas into the air each cylinder this one feeds is about to draw in, in place. */
 	void apply() {
-		if (!active)
-			return;
+		double gain = 1 + OXYGEN_GAIN * Balance.nitrousGain;
 		for (int i = 0, n = charge.size(); i < n; i++) {
+			if (!feeding[i])
+				continue;
 			Breather cylinder = charge.get(i);
-			cylinder.setIntakePressure(cylinder.intakePressure() * (1 + OXYGEN_GAIN * Balance.nitrousGain));
+			cylinder.setIntakePressure(cylinder.intakePressure() * gain);
 			cylinder.setIntakeTemperature(cylinder.intakeTemperature() * (1 - CHARGE_COOLING));
+			if (cylinder instanceof CylinderModel model)
+				model.nitrousCharge = gain / (1 - CHARGE_COOLING);
 		}
 	}
 }
