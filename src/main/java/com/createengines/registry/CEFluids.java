@@ -5,6 +5,7 @@ import static com.createengines.CreateEngines.REGISTRATE;
 import java.util.function.Consumer;
 
 import com.createengines.CreateEngines;
+import com.createengines.content.fuel.BoilingLiquidBlock;
 import com.createengines.content.fuel.FuelLiquidBlock;
 import com.tterrag.registrate.builders.FluidBuilder;
 import com.tterrag.registrate.providers.DataGenContext;
@@ -289,7 +290,7 @@ public final class CEFluids {
 	/**
 	 * Nitrous oxide condensed to a liquid; it boils at about -89 C, so it is drawn as a clear, pale liquid that boils: a restless
 	 * surface with small bubbles rising. It carries oxygen and nothing in it burns, so it is no fuel, lubricant or coolant and
-	 * its block is inert (no {@link FuelLiquidBlock}): spilled or stored it adds no fire.
+	 * spilled or stored it adds no fire. It never lies in the world: its block boils off ({@link BoilingLiquidBlock}).
 	 */
 	public static final FluidEntry<BaseFlowingFluid.Flowing> NITROUS_OXIDE =
 		REGISTRATE.fluid("nitrous_oxide", NITROUS_STILL, NITROUS_FLOW, tinted(NITROUS_COLOUR, true))
@@ -302,7 +303,7 @@ public final class CEFluids {
 				.slopeFindDistance(4)
 				.explosionResistance(100f))
 			.source(BaseFlowingFluid.Source::new)
-			.block()
+			.block(BoilingLiquidBlock::new)
 			.properties(p -> p.mapColor(MapColor.ICE))
 			.lang("Liquid Nitrous Oxide")
 			.build()
@@ -440,8 +441,8 @@ public final class CEFluids {
 			.fluid(context.get().content);
 	}
 
-	/** A billow of cold vapour over a block, for a dispenser's spill that nobody's client drew. */
-	private static void vapourCloud(net.minecraft.server.level.ServerLevel level, BlockPos pos) {
+	/** A billow of cold vapour over a block, sent from the server: for a spill that nobody's own client drew. */
+	public static void vapourCloud(net.minecraft.server.level.ServerLevel level, BlockPos pos) {
 		level.sendParticles(net.minecraft.core.particles.ParticleTypes.CLOUD, pos.getX() + 0.5, pos.getY() + 0.4, pos.getZ() + 0.5,
 			30, 0.4, 0.3, 0.4, 0.08);
 		level.sendParticles(net.minecraft.core.particles.ParticleTypes.POOF, pos.getX() + 0.5, pos.getY() + 0.4, pos.getZ() + 0.5,

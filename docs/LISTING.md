@@ -185,6 +185,9 @@ that changes how an existing engine behaves says so in its changelog. More on
   waterlogged Air Intake or Exhaust Outlet counts as flooded, and a waterlogged part against a cylinder, head or rotor
   housing means the engine is underwater. A blueprint does not record the water.
 
+- Fixed, **liquid nitrous oxide never lies in the world:** a bucket or a dispenser already boiled it off, but an open pipe
+  or a Hose Pulley still poured pools of it. Its block now boils away at once however it is placed, with the same hiss and
+  cloud, and the liquid poured is used up. Pools already in a world go at their next neighbour update or random tick.
 - Fixed, **one fluid as both fuel and oil:** Plant Oil, or any fluid that is both, piped into a Cylinder Head or a rotor
   housing filled one tank first and left the other the overflow, so a running engine could run its oil tank dry or starve
   its fuel tank. The fluid is now shared between the two, the emptier one first.

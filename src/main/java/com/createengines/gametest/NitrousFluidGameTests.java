@@ -8,6 +8,7 @@ import com.createengines.registry.CEFluids;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.world.item.BucketItem;
+import net.minecraft.world.level.block.Blocks;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
@@ -39,6 +40,34 @@ public class NitrousFluidGameTests {
 		helper.assertTrue(!water.getFluidType()
 			.isVaporizedOnPlacement(helper.getLevel(), helper.absolutePos(net.minecraft.core.BlockPos.ZERO), water),
 			"Water still pours normally in the overworld");
+		helper.succeed();
+	}
+
+	@GameTest(template = "empty")
+	public static void nitrousBoilsOffHoweverItIsPlaced(GameTestHelper helper) {
+		var pos = new net.minecraft.core.BlockPos(0, 1, 0);
+		var source = CEFluids.NITROUS_OXIDE.get()
+			.getSource();
+		// What an open pipe and a Hose Pulley do: set the fluid's own block, as a source or running
+		helper.setBlock(pos, source.defaultFluidState()
+			.createLegacyBlock());
+		helper.assertBlockPresent(Blocks.AIR, pos);
+		helper.setBlock(pos, CEFluids.NITROUS_OXIDE.get()
+			.getFlowing(4, false)
+			.createLegacyBlock());
+		helper.assertBlockPresent(Blocks.AIR, pos);
+
+		// One saved in a world from before: written past onPlace, it goes at its next random tick
+		var level = helper.getLevel();
+		var at = helper.absolutePos(pos);
+		var state = source.defaultFluidState()
+			.createLegacyBlock();
+		var chunk = level.getChunkAt(at);
+		chunk.getSection(chunk.getSectionIndex(at.getY()))
+			.setBlockState(at.getX() & 15, at.getY() & 15, at.getZ() & 15, state);
+		helper.assertBlockPresent(state.getBlock(), pos);
+		state.randomTick(level, at, level.random);
+		helper.assertBlockPresent(Blocks.AIR, pos);
 		helper.succeed();
 	}
 
