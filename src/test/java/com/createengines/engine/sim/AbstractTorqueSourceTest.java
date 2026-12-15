@@ -65,6 +65,37 @@ class AbstractTorqueSourceTest {
 		}
 	}
 
+	/** A source that says what share of its fuel went unburned, and so what washes the oil. */
+	private static final class Washer extends Motor {
+		final double unburned;
+
+		Washer(double unburned) {
+			super(1, 0.5, 0, 0);
+			this.unburned = unburned;
+		}
+
+		@Override
+		public double unburnedFraction() {
+			return unburned;
+		}
+	}
+
+	private static double dilutionAfter(double unburned) {
+		EngineSimulation sim = bare(64);
+		sim.addSource(new Washer(unburned));
+		sim.lubrication().setDilution(0.3);
+		run(sim, 40);
+		return sim.lubrication().dilution();
+	}
+
+	@Test
+	void theOilIsThinnedOnlyPastTheRichShareAndCleanedAtOrBelowIt() {
+		assertTrue(dilutionAfter(Mixture.RICH_UNBURNED + 0.01) > 0.3, "past it the oil thins");
+		assertTrue(dilutionAfter(Mixture.RICH_UNBURNED) < 0.3, "at it the fuel boils back out");
+		assertTrue(dilutionAfter(0) < 0.3, "below it too");
+		assertEquals(0.3, dilutionAfter(-1), 1e-12, "a source that took no fuel counts neither way");
+	}
+
 	private static EngineSimulation bare(double rpm) {
 		EngineSimulation sim = new EngineSimulation(List.of(), 1, 0);
 		sim.restore(0, EngineSimulation.rpmToOmega(rpm), 1);
