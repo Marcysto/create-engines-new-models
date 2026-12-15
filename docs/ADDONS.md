@@ -184,7 +184,7 @@ read the engine's torque in the goggles.
 | `advance(...)` | the work done in the step. **Runs for every source on every step**: do not allocate, do not lock, and never touch the world |
 | `availableWork()` | the work you would do over a whole 720 degree cycle with everything wide open. It is how the engine reports the torque it *could* deliver |
 | `fuelUsedLastStep()` | fuel taken in during the last `advance`, never negative; 0 if you burn none |
-| `unburnedFraction()` | the share of the fuel the last cycle took in and did not burn, 0 to 1; **negative if you took none**, so you count neither for nor against the oil |
+| `unburnedFraction()` | the share of the fuel the last cycle took in that did not burn and was not still burning when it ended (a slow burn at speed is late, not wasted), 0 to 1; **negative if you took none**, so you count neither for nor against the oil |
 | `fired()` | whether the last cycle lit its charge. It is what makes an engine count as **running under its own power**; an engine that nothing says has fired is cranking or coasting, not running. Return true only for a source that really does what a cylinder does |
 | `exhaustHeatLastTick()` | heat put into the exhaust in the last whole tick, in the units of the engine's thermal model. 0 for most |
 | `endTick()` | close the tick's accounting |

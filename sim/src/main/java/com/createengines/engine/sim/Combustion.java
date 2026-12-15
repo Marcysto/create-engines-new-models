@@ -91,6 +91,19 @@ final class Combustion {
 		drawnLinkage = 0;
 	}
 
+	/**
+	 * Called as the cycle ends, before its figures are kept: records as {@link CycleStats#fuelLate} the fuel a lit flame was
+	 * still burning, less the surplus the air at injection could never have burned. A flame that runs out of time (a fast
+	 * engine opens its exhaust first) or out of air that a port blew through is late fuel; only a rich charge's surplus is
+	 * what the oil is thinned by.
+	 */
+	void settle() {
+		if (!burning || burningFuel == null || fuelPending <= CylinderModel.FUEL_EPSILON)
+			return;
+		double surplus = Math.max(0, current.fuelInjected + current.oilBled - current.freshAirAtInjection / burningFuel.airPerMb());
+		current.fuelLate = Math.max(0, fuelPending - surplus);
+	}
+
 	/** The cycle is over: whatever fuel was left is lost with the exhaust. */
 	void endCycle() {
 		fuelPending = 0;
@@ -171,6 +184,12 @@ final class Combustion {
 			else if (matched > metered)
 				current.mafAdded = 1 - metered / matched;
 			shot = matched;
+		}
+		// A MAF sensor holds the shot to the air, so with next to none it gives next to nothing: a plug cannot light a charge
+		// with no air, and fuel put in for it would only wash into the oil
+		if (fuel != null && inputs.airMatch() > 0 && inputs.ignition().installed() && air < CylinderModel.MIN_FRESH_AIR && shot > 0) {
+			current.mafCut = 1;
+			shot = 0;
 		}
 		double delivered = fuel == null ? 0 : inputs.fuelSupply().draw(shot);
 		current.fuelInjected += delivered;

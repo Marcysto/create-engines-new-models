@@ -486,7 +486,7 @@ public final class CylinderModel implements Breather {
 
 	@Override
 	public double unburnedFraction() {
-		return last.fuelInjected + last.oilBled <= 0 ? -1 : last.unburnedFraction();
+		return last.fuelInjected + last.oilBled <= 0 ? -1 : last.washedFraction();
 	}
 
 	@Override
@@ -644,6 +644,7 @@ public final class CylinderModel implements Breather {
 	}
 
 	private void finishCycle() {
+		combustion.settle();
 		CycleOutcome.settle(current);
 
 		soiling.endCycle(current, ignition.installed(), combustion.burningFuel());
