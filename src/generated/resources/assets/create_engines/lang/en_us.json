@@ -1452,6 +1452,7 @@
   "create_engines.value.boost_limit": "Boost Limit",
   "create_engines.value.differential_lock": "Lock",
   "create_engines.value.fuel_metering": "Fuel Metering",
+  "create_engines.value.gear": "Gear",
   "create_engines.value.governed_speed": "Governed Speed",
   "create_engines.value.governed_speed.coarse": "RPM in fives",
   "create_engines.value.governed_speed.exact": "Exact RPM",

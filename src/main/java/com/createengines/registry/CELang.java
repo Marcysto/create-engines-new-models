@@ -235,6 +235,7 @@ public final class CELang {
 		raw("goggles.transmission.gear", "Gear %1$s: %2$s turns of the input to one of the output");
 		raw("goggles.transmission.auto", "Auto, in gear %1$s: %2$s turns of the input to one of the output");
 		raw("goggles.transmission.profile", "Shift profile: %1$s");
+		raw("value.gear", "Gear");
 		raw("value.shift_profile", "Auto Shift Profile");
 		raw("value.shift_profile.0", "Economy");
 		raw("value.shift_profile.1", "Normal");
