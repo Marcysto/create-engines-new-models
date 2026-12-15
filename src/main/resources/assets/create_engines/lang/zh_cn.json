@@ -1452,6 +1452,7 @@
   "create_engines.value.boost_limit": "增压上限",
   "create_engines.value.differential_lock": "锁定",
   "create_engines.value.fuel_metering": "燃油计量",
+  "create_engines.value.gear": "齿轮",
   "create_engines.value.governed_speed": "调速转速",
   "create_engines.value.governed_speed.coarse": "RPM 步进为 5",
   "create_engines.value.governed_speed.exact": "精确 RPM",
@@ -1619,5 +1620,6 @@
   "tag.fluid.create_engines.lubricants": "润滑剂",
   "tag.fluid.create_engines.poor_lubricants": "劣质润滑剂",
   "tag.item.create_engines.ferments_mash": "醪液原料",
+  "tag.item.create_engines.sunflowers": "向日葵",
   "tag.item.curios.head": "缸盖饰品"
 }

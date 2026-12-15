@@ -1452,6 +1452,7 @@
   "create_engines.value.boost_limit": "Boost Sınırı",
   "create_engines.value.differential_lock": "Kilit",
   "create_engines.value.fuel_metering": "Yakıt Dozajı",
+  "create_engines.value.gear": "Dişli",
   "create_engines.value.governed_speed": "Yönetilen Hız",
   "create_engines.value.governed_speed.coarse": "Beşer beşer RPM",
   "create_engines.value.governed_speed.exact": "Tam RPM",
@@ -1619,5 +1620,6 @@
   "tag.fluid.create_engines.lubricants": "Yağlayıcılar",
   "tag.fluid.create_engines.poor_lubricants": "Zayıf Yağlayıcılar",
   "tag.item.create_engines.ferments_mash": "Mayşe Malzemeleri",
+  "tag.item.create_engines.sunflowers": "Ayçiçekleri",
   "tag.item.curios.head": "Kafa Curio'ları"
 }

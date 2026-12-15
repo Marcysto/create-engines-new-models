@@ -1452,6 +1452,7 @@
   "create_engines.value.boost_limit": "Предел наддува",
   "create_engines.value.differential_lock": "Блокировка",
   "create_engines.value.fuel_metering": "Дозировка топлива",
+  "create_engines.value.gear": "Шестерня",
   "create_engines.value.governed_speed": "Регулируемая скорость",
   "create_engines.value.governed_speed.coarse": "RPM кратно пяти",
   "create_engines.value.governed_speed.exact": "Точные RPM",
@@ -1619,5 +1620,6 @@
   "tag.fluid.create_engines.lubricants": "Смазки",
   "tag.fluid.create_engines.poor_lubricants": "Плохие смазки",
   "tag.item.create_engines.ferments_mash": "Ингредиенты для затора",
+  "tag.item.create_engines.sunflowers": "Подсолнухи",
   "tag.item.curios.head": "Наголовные украшения"
 }

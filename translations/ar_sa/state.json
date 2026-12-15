@@ -5813,6 +5813,10 @@
       "h": "49e9fb1ba8f9",
       "t": "معايرة الوقود"
     },
+    "create_engines.value.gear": {
+      "h": "d6eaec65e742",
+      "t": "ترس"
+    },
     "create_engines.value.governed_speed": {
       "h": "f39ac27ea4c4",
       "t": "السرعة المضبوطة"
@@ -6480,6 +6484,10 @@
     "tag.item.create_engines.ferments_mash": {
       "h": "a4d6202127fe",
       "t": "مكونات الهريس"
+    },
+    "tag.item.create_engines.sunflowers": {
+      "h": "5d4ac5019865",
+      "t": "دوارات الشمس"
     },
     "tag.item.curios.head": {
       "h": "9dff3aa63aa7",

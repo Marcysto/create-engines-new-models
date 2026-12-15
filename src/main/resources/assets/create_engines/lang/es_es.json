@@ -1452,6 +1452,7 @@
   "create_engines.value.boost_limit": "Límite de sobrealimentación",
   "create_engines.value.differential_lock": "Bloqueo",
   "create_engines.value.fuel_metering": "Dosificación de combustible",
+  "create_engines.value.gear": "Engranaje",
   "create_engines.value.governed_speed": "Velocidad regulada",
   "create_engines.value.governed_speed.coarse": "RPM en tramos de cinco",
   "create_engines.value.governed_speed.exact": "RPM exactas",
@@ -1619,5 +1620,6 @@
   "tag.fluid.create_engines.lubricants": "Lubricantes",
   "tag.fluid.create_engines.poor_lubricants": "Lubricantes deficientes",
   "tag.item.create_engines.ferments_mash": "Ingredientes para mosto",
+  "tag.item.create_engines.sunflowers": "Girasoles",
   "tag.item.curios.head": "Curios de cabeza"
 }

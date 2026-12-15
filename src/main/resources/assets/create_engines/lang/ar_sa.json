@@ -1452,6 +1452,7 @@
   "create_engines.value.boost_limit": "حد تعزيز الضغط",
   "create_engines.value.differential_lock": "قفل",
   "create_engines.value.fuel_metering": "معايرة الوقود",
+  "create_engines.value.gear": "ترس",
   "create_engines.value.governed_speed": "السرعة المضبوطة",
   "create_engines.value.governed_speed.coarse": "RPM بمضاعفات خمسة",
   "create_engines.value.governed_speed.exact": "RPM بدقة",
@@ -1619,5 +1620,6 @@
   "tag.fluid.create_engines.lubricants": "زيوت التزييت",
   "tag.fluid.create_engines.poor_lubricants": "زيوت تزييت رديئة",
   "tag.item.create_engines.ferments_mash": "مكونات الهريس",
+  "tag.item.create_engines.sunflowers": "دوارات الشمس",
   "tag.item.curios.head": "أدوات Curios للرأس"
 }
