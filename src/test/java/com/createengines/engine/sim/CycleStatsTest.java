@@ -8,6 +8,27 @@ import org.junit.jupiter.api.Test;
 
 class CycleStatsTest {
 
+	@Test
+	void whatWashesTheOilIsWhatNeitherBurnedNorWasStillBurning() {
+		CycleStats stats = new CycleStats();
+		assertEquals(0, stats.washedFraction(), 0, "no fuel washes nothing");
+		stats.fuelInjected = 0.5;
+		stats.oilBled = 0.5;
+		stats.fuelBurned = 0.25;
+		assertEquals(0.75, stats.washedFraction(), 1e-12, "seal oil counts as fuel");
+		stats.fuelLate = 0.25;
+		assertEquals(0.5, stats.washedFraction(), 1e-12);
+		stats.fuelInjected = 0;
+		stats.oilBled = 1;
+		assertEquals(0.5, stats.washedFraction(), 1e-12, "oil alone is fuel too");
+		stats.fuelLate = 0.2;
+		CycleStats copy = new CycleStats();
+		copy.copyFrom(stats);
+		assertEquals(0.2, copy.fuelLate, 0);
+		copy.reset();
+		assertEquals(0, copy.fuelLate, 0);
+	}
+
 	private static CycleStats filled() {
 		CycleStats stats = new CycleStats();
 		stats.work = 1;

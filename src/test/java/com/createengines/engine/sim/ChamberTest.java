@@ -92,6 +92,25 @@ class ChamberTest {
 	}
 
 	@Test
+	void aChamberTurnedTooFastForTheFlameCountsTheLateFuelAsLateNotWashedIntoTheOil() {
+		Tank tank = new Tank();
+		tank.amount = 1e6;
+		// A small shot, so the air is not what runs out
+		Chamber chamber = new Chamber(OPPOSED, 360, 172, Double.NaN, 25, 25, 0.02, 0.016, 0.047);
+		chamber.setFuelFeed(tank);
+		chamber.setScavengePressure(1.3);
+		// 480 RPM: twice as fast as run() turns it, so the flame is still going as the cycle ends
+		double dt = 2d / (4 * 360) / 2;
+		chamber.setIntakePressure(1.6);
+		for (int i = 0; i < 100 * 360 / 2; i++)
+			chamber.step(i * 2 % 360, 2, dt);
+		CycleStats cycle = chamber.lastCycle();
+		assertTrue(cycle.fuelLate > 0, "fuel was still burning: " + cycle.fuelLate + " inj " + cycle.fuelInjected + " burned " + cycle.fuelBurned + " " + cycle.result + " air " + cycle.freshAirAtInjection);
+		assertEquals(Math.max(0, 1 - (cycle.fuelBurned + cycle.fuelLate) / cycle.fuelInjected), chamber.unburnedFraction(), 1e-12);
+		assertTrue(chamber.unburnedFraction() < cycle.unburnedFraction() - 0.05, "less washes the oil than failed to burn");
+	}
+
+	@Test
 	void withoutFuelItNeverFiresAndMakesNoWork() {
 		Tank tank = new Tank();
 		Chamber chamber = chamber(tank);
