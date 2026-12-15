@@ -401,6 +401,8 @@ FILE_RULES = [
     # Forge 47's LiquidBlock takes the fluid later, as Registrate hands it over
     ('com/createengines/content/fuel/FuelLiquidBlock.java', r'\(FlowingFluid fluid, Properties properties\)',
      '(java.util.function.Supplier<? extends FlowingFluid> fluid, Properties properties)'),
+    ('com/createengines/content/fuel/BoilingLiquidBlock.java', r'\(FlowingFluid fluid, Properties properties\)',
+     '(java.util.function.Supplier<? extends FlowingFluid> fluid, Properties properties)'),
     ('com/createengines/config/CEBalanceConfig.java',
      r'ForgeConfigSpec\.Range<Double> range = spec\.getRange\(\);\s*return new double\[\] \{range\.getMin\(\), range\.getMax\(\)\};',
      'return ' + SHIM + 'ConfigRanges.of(spec.getRange());'),
