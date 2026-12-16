@@ -106,6 +106,39 @@ class SableWeightsTest {
 		assertTrue(housing > 1.5 * cylinder, "a housing should give at least 1.5 times a cylinder's firing per unit of mass: " + housing + " against " + cylinder);
 	}
 
+	/** Blocks that keep Sable's own weight of 1.0. */
+	private static final Set<String> DEFAULT_WEIGHT = Set.of("air_filter", "balanced_crank_throw", "black_box", "cam_lobe", "camshaft",
+		"catalyst_section", "center_differential", "column_section", "compression_brake", "compression_condenser", "condenser",
+		"crank_throw", "cylinder_head", "differential", "dyno", "engine_cased_cogwheel", "engine_cased_large_cogwheel",
+		"engine_cased_shaft", "engine_casing", "engine_louvred_cased_cogwheel", "engine_louvred_cased_large_cogwheel",
+		"engine_louvred_cased_shaft", "engine_louvred_casing", "engine_riveted_cased_cogwheel",
+		"engine_riveted_cased_large_cogwheel", "engine_riveted_cased_shaft", "engine_riveted_casing",
+		"engine_window_cased_cogwheel", "engine_window_cased_large_cogwheel", "engine_window_cased_shaft", "engine_window_casing",
+		"flare_stack", "framed_blueprint", "heavy_crank_throw", "hi_flow_exhaust_manifold", "hi_flow_intake_manifold",
+		"intercooler", "light_crank_throw", "maker_plate", "muffler", "nitrous_vaporiser", "precision_cylinder_head", "radiator",
+		"reboiler", "soot_trap", "starter", "summing_differential", "torsen_differential");
+
+	/** Fluids have a blockstate but are not parts, so they are not weighed here. */
+	private static final Set<String> FLUIDS = Set.of("coolant", "diesel", "engine_oil", "ethanol", "gasoline", "glycerin", "kerosene",
+		"methanol", "nitre_solution", "nitrous_oxide", "plant_oil", "sugar_mash", "used_oil", "wood_liquor");
+
+	/** A new block has to be given a weight, or be written down as weighing what any block does. */
+	@Test
+	void everyBlockHasAWeightChosenForIt() throws IOException {
+		Set<String> chosen = new HashSet<>(FLUIDS);
+		chosen.addAll(DEFAULT_WEIGHT);
+		for (String tag : masses().keySet())
+			for (String block : blocksOf(tag)) {
+				String name = block.substring("create_engines:".length());
+				assertTrue(chosen.add(name), name + " is weighted and also listed as default");
+			}
+		Set<String> blocks = new HashSet<>();
+		try (Stream<Path> files = Files.list(BLOCKSTATES)) {
+			files.forEach(f -> blocks.add(f.getFileName().toString().replace(".json", "")));
+		}
+		assertEquals(blocks, chosen, "weigh a new block (tags/block/weight) or list it in DEFAULT_WEIGHT");
+	}
+
 	@Test
 	void theWeightsSayWhatTheyAreMeantTo() throws IOException {
 		Map<String, Double> masses = masses();

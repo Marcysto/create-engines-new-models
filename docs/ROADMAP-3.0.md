@@ -44,6 +44,7 @@ question, not an obstacle ([CLAUDE.md](../CLAUDE.md)).
 | 2.7 | Laughing Gas (working title; was Many Tongues until 2026-12-02) | **The baseline translations** (author, 2026-11-29; moved here from 2.6 on 2026-12-01, below) and **a translation harness** that translates all new and changed text by machine (author, 2026-11-29; placed here rather than in 3.0 by choice, as the author left it open); **nitrous oxide**: a liquid, a vaporiser and a gas in the intake manifolds (author, 2026-11-23; moved from 2.6 on 2026-12-01); **shipped as 2.7.0 (2026-12-03), and 2.7.1 the same day**; nitrous went out whole, but the translations went out unfinished (Russian 491 lines, the other languages none, exception E6); Russian, Chinese and Turkish were completed in 2.8.0 and five languages are still to do | Medium to large |
 | 2.8 | Breathing Room (working title) | **a hi-flow intake and exhaust manifold pair**: drop-in blocks that breathe more at high flow, with the standard manifolds unchanged (author, 2026-12-02, made a pair 2026-12-03; built 2026-12-04); **a dyeable, deeper Maker's Plate**: dye for the face and rim, glow ink, torque on the plate, a stale-stamp note and a performance rating and class from D to X, scored from power and torque (author, 2026-12-02; built 2026-12-03), and plates that join into bigger plates (author, 2026-12-04; built); **shafts and cogwheels geared one to one are part of the engine** for flywheels and alternators, not starters (author, 2026-12-03; built); **differentials**: two engines summed onto one shaft, or one engine split across two loads, open, limited-slip or locked (author, 2026-12-03; splitting and summing blocks, with recipes, models and Ponder pages, built 2026-12-04); **shipped as 2.8.0 (2026-12-06), with 2.8.1 the same day** (a sound crash fix) | Medium |
 | 2.9 | Loose Ends (working title) | **Tier 1, planned (author, 2026-12-06):** the Forge 1.20.1 port (its own release), the dry-engine capacity last case, a Fahrenheit toggle, subtitles for every sound, the rest of the addon API (API 1.5: fuel supply, combustion model, animation), a balanced crank throw block, and used oil into the Flare Stack. **Tier 2, designed, waiting for a yes:** split crank pins, a turbo-damage diesel runaway in wear mode, a benchtop designer. **Lowest priority:** a pinion-and-ring-gear starter; two-strokes (no design, the author is not confident). **Won't do:** two-rod cranks. Also saved: faults heard by ear, the differentials' finish, five missing languages, stale Pocket Sized and Aeronautics rows; proposed | Medium |
+| 2.10 | (no title yet) | **Aeronautics prop wash cools a radiator** (author, 2026-12-16) | Small |
 | 3.0 | Clean Slate | The second breaking cleanup: drop 1.x migrations, regenerate baselines, API 2.0 | Large |
 
 **Shipped so far (tags):** 2.0.0 (2026-11-21), 2.0.1 and 2.0.2 (2026-11-22), 2.1.0 (2026-11-23), 2.2.0 (2026-11-24), 2.3.0 (2026-11-25), 2.4.0 (2026-11-27), 2.5.0 (2026-11-29), 2.5.1 (2026-11-30), 2.6.0 (2026-12-01), 2.7.0 and 2.7.1 (2026-12-03), and 2.8.0 and 2.8.1 (2026-12-06). 2.9 is proposed and
@@ -3960,6 +3961,26 @@ changelog line; anything in `engine/sim` re-runs `pitest` (the balanced throw, t
 model change moves its hitbox in the same commit; the new lines go through the translation harness; and 2.9's trailer is composed
 afresh ([SMOKE.md](SMOKE.md), "The trailer"). Behaviour changes in wear mode only are checked with the mode off to show nothing
 moved. Any change to an existing number needs the author's explicit say-so and goes in the release record's Exceptions.
+
+## 2.10 (author, 2026-12-16; planned)
+
+### Prop wash cools a radiator
+
+A radiator counts an Encased Fan blowing at it and its own structure's speed, but a Create Aeronautics propeller right in
+front of it does nothing. It should count as a fan does (author, 2026-12-16).
+
+- **How it is read:** the small propellers and the Propeller Bearing both implement Sable's
+  `dev.ryanhcode.sable.api.block.propeller.BlockEntityPropeller` (`getAirflow`, `getBlockDirection`, `isActive`; read from
+  Aeronautics 1.3.2's classes). Ask through `SableBridge`, so Aeronautics is never named and any other Sable propeller works.
+- **Where:** beside `RadiatorBlockEntity.lookForFan`, same reach and clear-air rule, the strongest source wins and
+  nothing stacks. A propeller counts on the side its wash reaches, which is behind it when pushing and in front when its
+  thrust is reversed.
+- **To settle first, in game:** what `getAirflow` returns at a given RPM, and so how it maps to the fan's RPM scale; and for
+  a Propeller Bearing, whose blades are a contraption a few blocks wide, which cells beside the hub count as in the wash.
+- **Open for the author:** it only ever cools more, but it does change how a build made before it runs. Proposed: a
+  `[compat]` setting, on by default, approved by name and recorded under Exceptions; off by default if not.
+- **Tests:** a GameTest in the Sable run (a hot engine, a propeller blowing at its radiator, then stopped, then facing
+  away), the goggles line naming the source, the radiator's Ponder page, `CONFIG.md` and the changelog.
 
 ## Known bug, not placed: a dry engine lends capacity while driven (found 2026-12-01)
 
