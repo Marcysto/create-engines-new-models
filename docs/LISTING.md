@@ -179,6 +179,9 @@ that changes how an existing engine behaves says so in its changelog. More on
 
 ## Changelog for 2.9.2
 
+- Changed, **weights on Create Aeronautics (Sable) structures:** the Light Crank Throw and both hi-flow manifolds now weigh
+  0.5 (they weighed 1.0), and the Heavy Crank Throw weighs 2.0 (it weighed 1.0). A vehicle or aircraft built with these
+  parts weighs differently after updating, so check its balance.
 - Fixed, **engine sound seconds behind the engine:** where another mod or the launcher filled larger sound buffers than
   the game does, throttle changes, firings and backfires were heard late. Engine sound is now queued in the same short
   buffers either way, so throttle changes are heard at once again.

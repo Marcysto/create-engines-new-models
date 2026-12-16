@@ -114,8 +114,8 @@ class SableWeightsTest {
 		"engine_louvred_cased_shaft", "engine_louvred_casing", "engine_riveted_cased_cogwheel",
 		"engine_riveted_cased_large_cogwheel", "engine_riveted_cased_shaft", "engine_riveted_casing",
 		"engine_window_cased_cogwheel", "engine_window_cased_large_cogwheel", "engine_window_cased_shaft", "engine_window_casing",
-		"flare_stack", "framed_blueprint", "heavy_crank_throw", "hi_flow_exhaust_manifold", "hi_flow_intake_manifold",
-		"intercooler", "light_crank_throw", "maker_plate", "muffler", "nitrous_vaporiser", "precision_cylinder_head", "radiator",
+		"flare_stack", "framed_blueprint",
+		"intercooler", "maker_plate", "muffler", "nitrous_vaporiser", "precision_cylinder_head", "radiator",
 		"reboiler", "soot_trap", "starter", "summing_differential", "torsen_differential");
 
 	/** Fluids have a blockstate but are not parts, so they are not weighed here. */
@@ -146,6 +146,9 @@ class SableWeightsTest {
 		// the pipework is nearly nothing, and the flywheel is the heaviest thing on the crank (Create's own flywheel is 4.0).
 		assertTrue(blocksOf("heavy").contains("create_engines:cylinder"));
 		assertTrue(blocksOf("heavy").contains("create_engines:crankshaft"));
+		assertTrue(blocksOf("heavy").contains("create_engines:heavy_crank_throw"));
+		for (String light : new String[] { "light_crank_throw", "hi_flow_intake_manifold", "hi_flow_exhaust_manifold" })
+			assertTrue(blocksOf("light").contains("create_engines:" + light), light);
 		assertTrue(blocksOf("medium").contains("create_engines:rotor_housing"));
 		assertTrue(masses.get("medium") < masses.get("heavy"), "a rotor housing weighs less than a cylinder");
 		assertTrue(blocksOf("light").contains("create_engines:exhaust_manifold"));

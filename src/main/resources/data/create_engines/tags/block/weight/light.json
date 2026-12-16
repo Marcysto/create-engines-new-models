@@ -10,6 +10,9 @@
 		"create_engines:maf_sensor",
 		"create_engines:governor",
 		"create_engines:variable_governor",
-		"create_engines:rain_cap"
+		"create_engines:rain_cap",
+		"create_engines:light_crank_throw",
+		"create_engines:hi_flow_intake_manifold",
+		"create_engines:hi_flow_exhaust_manifold"
 	]
 }
