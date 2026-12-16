@@ -217,6 +217,7 @@ that changes how an existing engine behaves says so in its changelog. More on
 - Fixed, **the MAF Sensor's reading just after the throttle moves:** opening it could show the sensor cutting each shot
   for one update before showing it adding, because the new pedal position was compared with air drawn in through the old
   one. The reading now compares each shot with the pedal as that air came in. Fuelling and power are unchanged.
+- Fixed, **the Transmission's gear dial naming:** its panel showed a translation key instead of "Gear".
 - Fixed, **a Radiator's goggles not updating:** when the heat fell by a unit as the airflow rose by ten, or the like, the
   Radiator did not tell the client, and its goggles kept the old figures until something else moved.
 - Fixed, **memory held after a dimension change:** the engine notes, machine loops, starter whirs and camera rumble of the
