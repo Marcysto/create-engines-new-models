@@ -62,9 +62,6 @@ public class SpeedFreezeGameTests {
 		/** How far the engine has been carried from where it was built: into a moving structure's plot. */
 		BlockPos shift = BlockPos.ZERO;
 		private long quietUntil;
-		/** The signals that turn the governed speed down, from the first to the last of them. */
-		int firstSignal = 0;
-		int lastSignal = 7;
 
 		BlockPos at(BlockPos built) {
 			return built.offset(shift);
@@ -175,8 +172,8 @@ public class SpeedFreezeGameTests {
 		helper.runAtTickTime(300, () -> helper.setBlock(rig.at(STARTER_POWER), Blocks.AIR));
 		Random random = new Random(1582609565L);
 		for (int tick = REV_FROM; tick < REV_UNTIL; tick += 1 + random.nextInt(25)) {
-			// A signal turns the governed speed down; near 15 a jump down can stall the engine, which is not what is tested here
-			int power = rig.firstSignal + random.nextInt(rig.lastSignal - rig.firstSignal + 1);
+			// A signal turns the governed speed down
+			int power = random.nextInt(10);
 			helper.runAtTickTime(tick, () -> signal(helper, rig, power));
 		}
 		helper.runAtTickTime(REV_UNTIL, () -> signal(helper, rig, 8));

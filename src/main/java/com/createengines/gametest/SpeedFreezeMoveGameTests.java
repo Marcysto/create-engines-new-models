@@ -74,9 +74,6 @@ public class SpeedFreezeMoveGameTests {
 	@GameTest(template = "empty_large", timeoutTicks = END + 100, batch = BATCH)
 	public static void aShaftPutBackIntoARevvingLineTurnsAtTheCurrentSpeed(GameTestHelper helper) {
 		Rig rig = new Rig();
-		// Each change to the line has the engine built again: it is kept near the speed it started at, which it holds
-		rig.firstSignal = 7;
-		rig.lastSignal = 10;
 		build(helper, rig);
 		BlockPos far = shaftLine(helper, rig);
 		watch(helper, rig, far);
