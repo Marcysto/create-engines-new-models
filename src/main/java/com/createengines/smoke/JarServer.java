@@ -140,11 +140,16 @@ public final class JarServer {
 				}
 			}
 			Thread.sleep(15_000);
-			for (Placed block : blocks)
-				if (console.isThere(block))
+			for (Placed block : blocks) {
+				// Liquid nitrous oxide never lies in the world (BoilingLiquidBlock): for it, staying is the fault
+				boolean boilsOff = block.id.equals("nitrous_oxide");
+				if (console.isThere(block)) {
 					survivors.add(block);
-				else
+					if (boilsOff)
+						report.fail("place", block.id, "lay where it was put instead of boiling off");
+				} else if (!boilsOff)
 					report.warn("place", block.id, "did not stay where it was put (it may need support)");
+			}
 			report.pass("place", survivors.size() + " of " + blocks.size() + " blocks placed and ticking for 15 s");
 			checkEngines(console, "first boot", engineNames, cranks);
 			console.command("save-all flush");
