@@ -19,7 +19,7 @@ _skip('Create: Pocket Sized needs Sable, which has no 1.20.1 build', 'PocketComp
 _skip('builds the 1.21 TFMG engines; 1.20.1 has others', 'CompatTfmgEngineGameTests')
 _skip('needs Sable, which has no 1.20.1 build',
       'EngineHealthGameTests', 'LoadedEdgeGameTests', 'MovedBlockDropGameTests', 'SableDryHullGameTests',
-      'SableGameTests', 'SableIntakeGameTests', 'SableTestSupport', 'SubmergedHull')
+      'SableGameTests', 'SableIntakeGameTests', 'SableTestSupport', 'SpeedFreezeSableGameTests', 'SubmergedHull')
 _skip('drives the tutorial video, recorded on the main build only',
       'TutorialGameTests', 'TutorialHotbar', 'TutorialParts', 'TutorialScript', 'TutorialSteps')
 _skip('fuzzes 1.21 codecs the port does not have', 'CodecFuzzGameTests')
