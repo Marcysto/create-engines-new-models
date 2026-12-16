@@ -138,6 +138,14 @@ public final class EngineNoteSound extends AbstractTickableSoundInstance {
 		SoundManager sounds = Minecraft.getInstance()
 			.getSoundManager();
 		EngineNoteSound current = PLAYING.get(at);
+		// A new block entity at this place means the engine was unloaded and is back. The old note cannot be moved over to it:
+		// on a moving structure Sable bound it to the structure that was unloaded, so it would stay where that was. A fresh one
+		// starts at once, as this is not counted as a voice finishing
+		if (current != null && current.crank != crank) {
+			PLAYING.remove(at);
+			current.stop();
+			current = null;
+		}
 		// A new instance gets a moment to start; one the sound engine declined (master volume at zero, no free streaming
 		// channel) is only tried again after that, not every tick
 		if (current != null && (!VoiceClock.settled(now, current.startedAt) || !current.isStopped() && MachineLoopSound.stillPlaying(sounds, current)))

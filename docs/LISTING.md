@@ -179,6 +179,9 @@ that changes how an existing engine behaves says so in its changelog. More on
 
 ## Changelog for 2.9.2
 
+- Fixed, **engine note gone after walking away and back:** an engine unloaded and loaded again while its note was still
+  playing, as on a moving vehicle, kept that old note, which stayed silent while the other engine sounds went on. The note
+  is now started afresh.
 - Fixed, **oil thinning at high RPM, worst on a rotary with a MAF Sensor:** an engine turning too fast for the flame to
   finish had the fuel still burning when the exhaust opened counted as fuel the mixture could not burn, so a perfectly
   balanced engine thinned its oil from about 2000 RPM, a rotary sooner than a piston engine. Fuel a lit flame was still
