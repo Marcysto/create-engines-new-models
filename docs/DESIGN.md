@@ -1592,6 +1592,9 @@ streamed sound clicks when the filter goes on mid-sound is still to be listened 
   stays a `HashMap`: nothing its loop calls can start a sound. No invoke matching, so other mods' changes to `tickNonPaused` cannot disarm it. Fails soft (`defaultRequire` 0). The sound smoke
   (`VisualSmokeTestEffects.tickGuardProbe`, `listProbes`) adds a ticking sound mid-walk past the guard: it crashes with the same exception without the mixin
   and passes with it.
+- **Short engine buffers** (`client.mixin.StreamBufferMixin`, 2.9.2). The game asks a stream for a second of audio; an
+  engine voice is asked for one 50 ms chunk instead, so a reader that fills the whole buffer cannot queue seconds of it.
+  The note's clock and "heard at once" both count on that short queue.
 - **Starved engine voices** (`client.mixin.StarvedStreamMixin`, 2026-12-03, for 2.8.0, not part of the headphones). The sound engine keeps a stream four
   reads ahead (a fifth of a second for an engine note) and tops it up once a client tick, so a longer hitch plays the queue out and OpenAL stops the
   source; `ChannelAccess.scheduleTick` then lets go of any stopped source as a finished sound. Every engine note and the shared voice ended together on

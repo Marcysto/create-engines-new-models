@@ -179,6 +179,9 @@ that changes how an existing engine behaves says so in its changelog. More on
 
 ## Changelog for 2.9.2
 
+- Fixed, **engine sound seconds behind the engine:** where another mod or the launcher filled larger sound buffers than
+  the game does, throttle changes, firings and backfires were heard late. Engine sound is now queued in the same short
+  buffers either way, so throttle changes are heard at once again.
 - Fixed, **engine note gone after walking away and back:** an engine unloaded and loaded again while its note was still
   playing, as on a moving vehicle, kept that old note, which stayed silent while the other engine sounds went on. The note
   is now started afresh.

@@ -655,6 +655,7 @@ public final class EngineNoteSound extends AbstractTickableSoundInstance {
 		private final EngineNotePcm pcm;
 		volatile int reads;
 		private volatile long samples;
+		private static volatile int mostAsked;
 
 		Stream(EngineNotePcm pcm) {
 			this.pcm = pcm;
@@ -668,12 +669,18 @@ public final class EngineNoteSound extends AbstractTickableSoundInstance {
 		@Override
 		public ByteBuffer read(int size) {
 			int read = reads++;
+			mostAsked = Math.max(mostAsked, size);
 			if (read == 0)
 				LOGGER.debug("Engine note stream first read: {} samples asked for", size / 2);
 			ByteBuffer made = pcm.read(Math.min(size, EngineNotePcm.lengthOfRead(read) * 2));
 			samples += made.remaining() / 2;
 			SoundProbe.streamRead(this, made.remaining() / 2);
 			return made;
+		}
+
+		/** The most bytes any engine voice has been asked for at once, for the client audit. */
+		public static int mostAsked() {
+			return mostAsked;
 		}
 
 		/** The audio handed over so far, as time to play. */

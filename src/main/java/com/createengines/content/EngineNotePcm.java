@@ -22,6 +22,9 @@ public final class EngineNotePcm {
 	 */
 	static final int CHUNK = (EngineNoteSynth.SAMPLE_RATE + 19) / 20;
 
+	/** A queued buffer of a note: one {@link #CHUNK} of 16 bit mono. */
+	public static final int BUFFER_BYTES = CHUNK * 2;
+
 	/**
 	 * Samples to hand over at read {@code n}, counted from 0. A twentieth of a second is not a whole number of samples, so
 	 * reads take turns at one more and one less: a stream read at a fixed length would drift against the game's ticks.
