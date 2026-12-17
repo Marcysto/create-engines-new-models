@@ -177,10 +177,12 @@ final class EngineRating {
 		float current = engine.primary.publishedCapacity();
 		ticksSinceCapacity++;
 		boolean dropped = target == 0 && current != 0;
-		boolean significant = Math.abs(target - current) > Math.max(0.5, 0.05 * current);
+		// The least worth telling, half a SU per RPM of the engine: per RPM of a shaft geared by power.rpmScale, that much less
+		double least = 0.5 / EngineController.speedScale();
+		boolean significant = Math.abs(target - current) > Math.max(least, 0.05 * current);
 		// A change too small to be worth a network update is still published once things have been steady a while, so what
 		// the network offers never sits a few percent off what the dynamometer rates the engine at
-		boolean drifted = Math.abs(target - current) > 0.5 && ticksSinceCapacity >= SETTLE_INTERVAL;
+		boolean drifted = Math.abs(target - current) > least && ticksSinceCapacity >= SETTLE_INTERVAL;
 		// The drive that took a brake's capacity, or a carry, to nothing has let go: the line must not wait to be carried again
 		boolean released = target > current && (!braking && wasBraking || carry && !held && wasHeld);
 		wasBraking = braking;
