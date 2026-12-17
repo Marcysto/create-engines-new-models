@@ -1361,8 +1361,8 @@ list of IDs are in each release's record (`docs/releases/`) and changelog (`docs
   left out when empty and the block centred on the face; the face and rim are seamless tiles (`maker_plate`,
   `maker_plate_rim`) so a joined plate shows no seams. The class badge
   (`engine.sim.PlateClass`, the one owner of the rating's blend, its two pins
-  and the class table): read from the four figures with the torque taken back to `power.rpmScale` 1, so nothing new is saved
-  for it. The stale stamp keeps, out of sight, the engine's figures as built and as new at the stamp (`Reference`, written
+  and the class table): read from the four figures with the torque taken back to `power.rpmScale` 1 by the scale saved with
+  them (`Scale`; figures from before it was saved use the server's). The stale stamp keeps, out of sight, the engine's figures as built and as new at the stamp (`Reference`, written
   only when there is one). Every 40 ticks the server asks the engine for them now (`EngineController.asNewFigures`, measured
   by `engine.AsNewRating` with `Dynamometer.Measurement`'s as-new mode: each cylinder's `Wear.State.asNew()`, which keeps its
   gasket and rod, a sound turbo, fitted plugs as powered, normal temperature, fresh oil and the standard air) and marks the
@@ -1406,7 +1406,7 @@ list of IDs are in each release's record (`docs/releases/`) and changelog (`docs
   `RecipeViewerCompatTest` fails if they are), `engine.GhostRotation` (brings a network that turns with no running
   generator to rest, every 20 ticks per crank or alternator) and `engine.CasingTally`.
 - **1.4, the Drawing Office (built, unreleased).** Plain Java in `engine.blueprint`: `Blueprint` (parts with position, block id,
-  non-default state and dials, plus the plate figures from format 2), `BlueprintCodec` (the `CEBP<version>:` string, deflated
+  non-default state and dials, plus the plate figures from format 2 and their shaft scale from format 3, written only when it is not 1), `BlueprintCodec` (the `CEBP<version>:` string, deflated
   base64url, every size checked before it is used, only `BlueprintException` ever escapes), `BlueprintRules` (shape, then the
   game's rules through `BlueprintPolicy`), `BlueprintDiff` (same build or not, which dials differ), `BlueprintNames`. Game side in
   `content.blueprint`: `EngineDials` is the one table of every value-box dial and its range (a GameTest fails if it differs from

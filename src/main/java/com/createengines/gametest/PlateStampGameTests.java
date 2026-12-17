@@ -97,8 +97,8 @@ public class PlateStampGameTests {
 	public static void theReferenceAndStaleAreSavedAndAnOldPlateLoadsWithNeither(GameTestHelper helper) {
 		helper.setBlock(PLATE.south(), Blocks.STONE);
 		MakerPlateBlockEntity plate = placePlate(helper);
-		PlateFigures stamped = new PlateFigures(120, 96, 20000, 192);
-		plate.stamp(stamped, new PlateFigures(125, 96, 21000, 192));
+		PlateFigures stamped = new PlateFigures(15, 768, 20000, 1536).at(8);
+		plate.stamp(stamped, new PlateFigures(15.6f, 768, 21000, 1536).at(8));
 		CompoundTag tag = plate.saveWithoutMetadata(helper.getLevel()
 			.registryAccess());
 		helper.assertTrue(tag.contains("Reference") && !tag.contains("Stale"), "a fresh stamp saves its reference and is not stale");

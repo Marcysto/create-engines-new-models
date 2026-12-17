@@ -166,4 +166,16 @@ class PlateClassTest {
 			best = Math.max(best, value);
 		return best;
 	}
+
+	@Test
+	void figuresTakenAtAScaleKeepTheirRatingAndStampWhenItChanges() {
+		PlateFigures atOne = new PlateFigures(100, 96, 20000, 192);
+		PlateFigures atEight = new PlateFigures(12.5f, 768, 20000, 1536).at(8);
+		assertEquals(PlateClass.rating(atOne, 1), PlateClass.rating(atEight, 1));
+		assertEquals(PlateClass.rating(atOne, 1), PlateClass.rating(atEight, 8));
+		// Figures that do not say are read at the scale in force, as before
+		assertEquals(PlateClass.rating(atOne, 1), PlateClass.rating(atEight.at(0), 8));
+		assertFalse(PlateClass.stale(atEight, atOne.at(1)));
+		assertTrue(PlateClass.stale(atEight, atOne.at(0)));
+	}
 }

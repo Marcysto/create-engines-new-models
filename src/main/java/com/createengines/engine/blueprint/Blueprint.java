@@ -21,12 +21,16 @@ import com.createengines.engine.sim.PlateFigures;
  * @param builder who recorded it, may be empty, at most {@link Limits#MAX_NAME} characters
  * @param parts   every block, in no particular order; positions are all different
  * @param figures the figures from a Maker's Plate on the engine when it was recorded (peak torque and power with their
- *                speeds), or null if there was none or it was not stamped. Format 2 on; a format 1 blueprint has none
+ *                speeds), or null if there was none or it was not stamped. Format 2 on; a format 1 blueprint has none. Their
+ *                {@code speedScale} is kept only where it is not 1, which is what format 3 is for
  */
 public record Blueprint(String name, String builder, List<Part> parts, @Nullable PlateFigures figures) {
 
-	/** The format this release writes. A later release still reads every format up to this one. */
-	public static final int FORMAT_VERSION = 2;
+	/**
+	 * The newest format this release writes, used only for figures that carry a shaft scale; everything else is still
+	 * written as format 2. A later release still reads every format up to this one.
+	 */
+	public static final int FORMAT_VERSION = 3;
 
 	/** The largest things a blueprint may hold. A string that breaks one is refused before anything is built. */
 	public static final class Limits {
@@ -55,6 +59,9 @@ public record Blueprint(String name, String builder, List<Part> parts, @Nullable
 		builder = BlueprintNames.clean(builder);
 		parts = parts == null ? List.of() : List.copyOf(parts);
 		figures = figures != null && figures.stamped() ? figures : null;
+		// A scale of 1 is written as no scale, so that a default server's blueprints stay ones 2.9 can open
+		if (figures != null && figures.speedScale() == 1)
+			figures = figures.at(0);
 	}
 
 	/** A blueprint with no plate figures. */

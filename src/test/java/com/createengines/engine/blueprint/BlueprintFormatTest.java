@@ -36,6 +36,19 @@ class BlueprintFormatTest {
 	/** Format 2: format 1 and a trailer holding the plate's figures. */
 	private static final String V2 = "CEBP2:eNpjcyvKr0rNYwlJLS5hYmBgkEwuSk0sSY1PzUvPzEsttkouSszLLs5ITCthZEmsyCxmrGBgZPwng66qMiczLyW1KD4jNTGFgYk1MS89J3UzI0duaklqUWZeugzjJc6Eq7uZFzACAEXlJpY";
 
+	/** Format 3: format 2 with the shaft scale the figures were taken at after them. */
+	@Test
+	void formatThreeIsWrittenOnlyForScaledFiguresAndKeepsTheScale() throws Exception {
+		Blueprint plain = fixed();
+		PlateFigures scaled = fixedWithFigures().figures().at(8);
+		String written = BlueprintCodec.encode(new Blueprint(plain.name(), plain.builder(), plain.parts(), scaled));
+		assertEquals("CEBP3:", written.substring(0, 6));
+		assertEquals(scaled, BlueprintCodec.decode(written).figures());
+		// At 1 it is the string 2.9 reads
+		Blueprint unscaled = new Blueprint(plain.name(), plain.builder(), plain.parts(), fixedWithFigures().figures().at(1));
+		assertEquals("CEBP2:", BlueprintCodec.encode(unscaled).substring(0, 6));
+	}
+
 	private static void sameParts(Blueprint expected, Blueprint read) {
 		assertEquals(expected.name(), read.name());
 		assertEquals(expected.builder(), read.builder());

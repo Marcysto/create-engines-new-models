@@ -164,6 +164,8 @@ public class MakerPlateBlock extends DirectionalBlock implements IWrenchable, IB
 			return InteractionResult.CONSUME;
 		}
 		PlateFigures figures = readout.complete() ? PlateFigures.of(readout.rpm(), readout.torque()) : null;
+		if (figures != null)
+			figures = figures.at((float) EngineController.speedScale());
 		if (figures == null) {
 			player.displayClientMessage(CELang.translate(readout.complete() ? "plate.no_power" : "plate.measuring")
 				.component(), true);

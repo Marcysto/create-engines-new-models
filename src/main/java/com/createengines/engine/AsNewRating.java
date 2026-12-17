@@ -86,6 +86,7 @@ final class AsNewRating {
 			rpm[i] = (float) (Dynamometer.speed(i) * speedScale);
 			torque[i] = (float) (Math.max(0, curve[i]) * Roughness.smoothness(ripples[i]) * scale);
 		}
-		return PlateFigures.of(rpm, torque);
+		PlateFigures figures = PlateFigures.of(rpm, torque);
+		return figures == null ? null : figures.at((float) speedScale);
 	}
 }

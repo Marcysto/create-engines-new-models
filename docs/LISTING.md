@@ -182,6 +182,12 @@ that changes how an existing engine behaves says so in its changelog. More on
 - Fixed (only builds with `power.rpmScale` other than 1 are affected), **capacity on a geared shaft**: the smallest change
   an engine told its network about was not geared with the shaft, so at a high scale a small engine could offer a few
   percent more or less than it is rated at. It now follows its rating as closely as at 1.
+- Fixed (only builds with `power.rpmScale` other than 1 are affected), **Governor under redstone**: a signal never turns a
+  Governor below 20 RPM of the engine, where the floor was 20 RPM of the shaft, which at a high scale stalled it.
+- Fixed, **class and stale mark after `power.rpmScale` changes**: a Maker's Plate now records the scale it was stamped at,
+  so changing the setting no longer moves its class or marks it out of date. Plates stamped before this read as they did.
+  A blueprint stamped at a scale other than 1 records it too and is written as `CEBP3:`, which older releases cannot
+  open; one stamped at 1 is still `CEBP2:` and is read at the server's current scale.
 
 ## Changelog for 2.9.3
 

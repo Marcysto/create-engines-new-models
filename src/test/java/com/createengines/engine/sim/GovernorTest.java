@@ -175,6 +175,9 @@ class GovernorTest {
 		assertEquals(Governor.MIN_COMMANDED, Governor.commanded(120, 1), 1e-9);
 		assertEquals(Governor.MIN_COMMANDED, Governor.commanded(Governor.MIN_COMMANDED, 3), 1e-9);
 		assertEquals(120, Governor.commanded(120, 40), 1e-9, "a signal can't ask for more than the setting");
+		assertEquals(160, Governor.commanded(768, 1, 160), 1e-9, "a geared shaft's floor is the engine's, times the gearing");
+		assertEquals(768 * 8 / 15.0, Governor.commanded(768, 8, 160), 1e-9, "above the floor the signal's share holds");
+		assertEquals(100, Governor.commanded(100, 1, 160), 1e-9, "a setting under the floor is left as it is");
 	}
 
 	/** A governor turned down by redstone holds the lower speed, steadily. */
