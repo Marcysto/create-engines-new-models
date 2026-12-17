@@ -4056,6 +4056,20 @@ shaft's.
 - **A fix is a fix:** at scale 1 nothing moves. A change to how a scaled build already runs is listed under Exceptions.
 - **Not in scope:** the documented quirk that other machines on a faster shaft take more stress, which is Create's.
 
+**Audited and tested without the new parts (2026-12-17).** `SpeedPassGameTests` holds a governed engine at 1, 2 and 8, a
+and a starter with its own drive at 8; `SpeedScaleGameTests` keeps the Dynamometer and alternator. **Still open:** an
+unscaled engine past 256 is tested only in the simulation (`SimTablesTest`); the small GameTest rigs top out near 225 RPM,
+even with `bearingFriction` at 0, so it needs a bigger, higher-revving rig.
+One fault fixed: the least capacity change worth publishing was not geared (list it under Exceptions in the 2.10.0 record).
+Still to do with the new parts: the same checks with them fitted. Found and left, for the author:
+
+- A redstone signal turns a Governor down to no less than 20 RPM of the shaft, which at 8 is 2.5 RPM of the engine and a
+  stall, where at 1 it is 20.
+- A Maker's Plate or blueprint stamped at one `rpmScale` reads another class if the server's setting is changed afterwards,
+  since the scale it was stamped at is not saved.
+- Exhaust, smoke, shake and intake effects go by shaft speed with fixed thresholds, so at a high scale they reach their
+  fastest look at a low engine speed. CONFIG.md says sound uses shaft speed; these follow it.
+
 ### Compatibility and what ships with them
 
 Both are new, so existing builds run as they did and `compat/behaviour.txt` and `trajectories.txt` must not move.
