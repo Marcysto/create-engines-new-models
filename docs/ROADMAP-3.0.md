@@ -44,7 +44,7 @@ question, not an obstacle ([CLAUDE.md](../CLAUDE.md)).
 | 2.7 | Laughing Gas (working title; was Many Tongues until 2026-12-02) | **The baseline translations** (author, 2026-11-29; moved here from 2.6 on 2026-12-01, below) and **a translation harness** that translates all new and changed text by machine (author, 2026-11-29; placed here rather than in 3.0 by choice, as the author left it open); **nitrous oxide**: a liquid, a vaporiser and a gas in the intake manifolds (author, 2026-11-23; moved from 2.6 on 2026-12-01); **shipped as 2.7.0 (2026-12-03), and 2.7.1 the same day**; nitrous went out whole, but the translations went out unfinished (Russian 491 lines, the other languages none, exception E6); Russian, Chinese and Turkish were completed in 2.8.0 and five languages are still to do | Medium to large |
 | 2.8 | Breathing Room (working title) | **a hi-flow intake and exhaust manifold pair**: drop-in blocks that breathe more at high flow, with the standard manifolds unchanged (author, 2026-12-02, made a pair 2026-12-03; built 2026-12-04); **a dyeable, deeper Maker's Plate**: dye for the face and rim, glow ink, torque on the plate, a stale-stamp note and a performance rating and class from D to X, scored from power and torque (author, 2026-12-02; built 2026-12-03), and plates that join into bigger plates (author, 2026-12-04; built); **shafts and cogwheels geared one to one are part of the engine** for flywheels and alternators, not starters (author, 2026-12-03; built); **differentials**: two engines summed onto one shaft, or one engine split across two loads, open, limited-slip or locked (author, 2026-12-03; splitting and summing blocks, with recipes, models and Ponder pages, built 2026-12-04); **shipped as 2.8.0 (2026-12-06), with 2.8.1 the same day** (a sound crash fix) | Medium |
 | 2.9 | Loose Ends (working title) | **Tier 1, planned (author, 2026-12-06):** the Forge 1.20.1 port (its own release), the dry-engine capacity last case, a Fahrenheit toggle, subtitles for every sound, the rest of the addon API (API 1.5: fuel supply, combustion model, animation), a balanced crank throw block, and used oil into the Flare Stack. **Tier 2, designed, waiting for a yes:** split crank pins, a turbo-damage diesel runaway in wear mode, a benchtop designer. **Lowest priority:** a pinion-and-ring-gear starter; two-strokes (no design, the author is not confident). **Won't do:** two-rod cranks. Also saved: faults heard by ear, the differentials' finish, five missing languages, stale Pocket Sized and Aeronautics rows; proposed | Medium |
-| 2.10 | (no title yet) | **Aeronautics prop wash cools a radiator** (author, 2026-12-16); a **carburetor** that mixes the fuel itself and a **Plasma Injection System**, a better spark plug (author, 2026-12-17) | Medium |
+| 2.10 | (no title yet) | **Aeronautics prop wash cools a radiator** (author, 2026-12-16); a **carburetor** that mixes the fuel itself and a **Plasma Injection System**, a better spark plug (author, 2026-12-17); **an `rpmScale` pass** over everything that depends on RPM (author, 2026-12-17) | Medium |
 | 3.0 | Clean Slate | The second breaking cleanup: drop 1.x migrations, regenerate baselines, API 2.0 | Large |
 
 **Shipped so far (tags):** 2.0.0 (2026-11-21), 2.0.1 and 2.0.2 (2026-11-22), 2.1.0 (2026-11-23), 2.2.0 (2026-11-24), 2.3.0 (2026-11-25), 2.4.0 (2026-11-27), 2.5.0 (2026-11-29), 2.5.1 (2026-11-30), 2.6.0 (2026-12-01), 2.7.0 and 2.7.1 (2026-12-03), and 2.8.0 and 2.8.1 (2026-12-06). 2.9 is proposed and
@@ -3993,13 +3993,15 @@ An intake part that does the fuel mixing, for an early engine with no injectors 
 - **No dial.** A mixture setting at 100% would make it a MAF sensor for less.
 - **Costs:** the venturi takes 8% of the intake's flow, the mixture is rich, and there is no precision version or Injector
   Assist, so the most it can give is the plain injector's limit.
-- **Fuels:** all of them (proposed), plant oil and diesel included, since early engines run on those.
+- **Fuels:** the early ones (author, 2026-12-17): Plant Oil, Used Oil, Diesel, Biodiesel and Gasoline. Not Methanol (the
+  author's example), and so not Ethanol or Kerosene either, the other fuels for later builds. An item or fluid tag names
+  what it takes, so a pack or addon can add its own; a fuel it refuses gives no shot, and the goggles say why.
 - **Fuel cut and throttle:** the camshaft's redstone, the Compression Brake, the governors and the Throttle Body work as
   they do with injectors. It has no throttle of its own.
 - **Fuel:** piped into the carburetor, which shares the engine's gallery with the heads.
 - **Beside other parts:** a head's injector does nothing on a carburetted network, and a MAF sensor there is ignored (the
   goggles say both). Fuel Metering and the Timing Tool's *Tune fuel* have nothing to set.
-- **Recipe (proposed):** andesite casing, fluid pipe, copper and iron sheets; early, beside the Fuel Injector.
+- **Recipe:** andesite casing, fluid pipe, copper and iron sheets; early, beside the Fuel Injector.
 
 ### Plasma Injection System
 
@@ -4014,7 +4016,7 @@ A better spark plug, for later in the game but not the end of it (author, 2026-1
 - **What it is not:** a fuel saving. In the sim a lean charge does less work per mB, so the lean limit buys steadiness under
   boost and with worn parts, and the gain in power is at high RPM.
 - **Wear mode:** it wears as a plug does, more slowly.
-- **Recipe (proposed):** a Spark Plug, two electron tubes and a Precision Mechanism, two to a craft.
+- **Recipe:** a Spark Plug, two electron tubes and a Precision Mechanism, two to a craft.
 
 ### Balance, as measured
 
@@ -4030,11 +4032,29 @@ at 1.15 and 0.92 flow, and the plasma burn by a shortened burn time. Peak power 
 - The carburetor's peak is just under an untouched injector's and well under a tuned one's. It is better away from that
   peak: on gasoline, work a cycle at 64 RPM is 40.6 against 28.9 at the default, and at 192 RPM 16.0 against 14.2.
 - It does about 30% less work per mB than the MAF sensor.
-- On one turbo (0.6 and 1.5 bar, diesel, gasoline and ethanol) it makes 69% to 89% of the MAF engine's peak, never more.
+- On one turbo (0.6 and 1.5 bar; diesel, gasoline, and ethanol before it was left out) it makes 69% to 89% of the MAF engine's peak, never more.
 - A burn of 0.75 is worth a few percent of peak power on gasoline and somewhat under a fifth more work at 256 RPM; the coil's
   0.9 is worth about 8% there. The lean limit and the battery cost were not simulated.
 
-The numbers are a first pass and are the author's to tune. Not covered: precision parts, rotaries, stacked boost.
+The author approved this design on 2026-12-17. The numbers are a first pass and are the author's to tune. Not covered: precision parts, rotaries, stacked boost.
+
+### `rpmScale` pass
+
+Everything that depends on RPM has to behave with `power.rpmScale` and a raised `maxRotationSpeed` (author, 2026-12-17). The
+rule is the one [CONFIG.md](CONFIG.md) already states: the engine runs as at 1, and whatever shows or sets a speed uses the
+shaft's.
+
+- **The new parts:** neither has a speed of its own to set. The carburetor meters each cycle's air and the Plasma Injection
+  System draws charge each firing, so both work in engine speed. An alternator on the engine's shaft is geared with it, so
+  the cylinders it carries do not change with the scale.
+- **The audit:** every read of a speed, checked for engine or shaft: governors and both idles, starter, alternator,
+  supercharger (on the shaft and driven apart), differentials, flywheels and the spring pack, wear pace, sound and rev
+  effects, goggles, Dynamometer, Black Box, Display Link, Maker's Plate, Timing Tool, advancements, and what an addon's
+  torque source is handed.
+- **Tests:** one engine at scale 1, 2 and 8 with the limit raised to match gives the same engine-speed behaviour and the same
+  stress, with the new parts and without; and one unscaled engine above 256 RPM.
+- **A fix is a fix:** at scale 1 nothing moves. A change to how a scaled build already runs is listed under Exceptions.
+- **Not in scope:** the documented quirk that other machines on a faster shaft take more stress, which is Create's.
 
 ### Compatibility and what ships with them
 
