@@ -434,6 +434,14 @@
       "h": "a252ec5b7e34",
       "t": "Egzozu, ısıtılmış hazne tariflerini pişirecek kadar sıcak bir Egzoz Isı Değiştiricisinden geçen ve üstünde hazne bulunan bir motor çalıştırın."
     },
+    "advancement.create_engines.fuel.plasma": {
+      "h": "13b7289b3f95",
+      "t": "Maddenin Dördüncü Hali"
+    },
+    "advancement.create_engines.fuel.plasma.desc": {
+      "h": "dffa822b778d",
+      "t": "Yakıtı Plazma Enjeksiyon Sistemi ile ateşlenen bir motor çalıştırın."
+    },
     "advancement.create_engines.fuel.smoke_signals": {
       "h": "2d512bbba0c2",
       "t": "Duman Sinyalleri"
@@ -2238,6 +2246,14 @@
       "h": "c549298d793d",
       "t": "Yakıtın yanı sıra Motor Yağı da alır: tüm motoru yağlar. Bir Yağ Karteri bir yüzey kullanmadan aynı şeyi yapar"
     },
+    "create_engines.goggles.head.plasma": {
+      "h": "16ae4ebf1179",
+      "t": "Plazma Enjeksiyon Sistemi takılı"
+    },
+    "create_engines.goggles.head.plasma.hint": {
+      "h": "de155c55e59b",
+      "t": "Bujiye göre her dolumu daha hızlı yakar, daha fakir bir karışımı ateşler ve hiç kirlenmez, ateşleme başına iki kat batarya şarjı harcar. Ateşleme Bobini üzerine takılamaz"
+    },
     "create_engines.goggles.head.spark_plug": {
       "h": "5bf3fa41b562",
       "t": "Buji takılı"
@@ -2333,6 +2349,10 @@
     "create_engines.goggles.hp": {
       "h": "ec11de9db1a6",
       "t": "%1$s hp / %2$s hp"
+    },
+    "create_engines.goggles.ignition.plasma": {
+      "h": "069c6a1e897e",
+      "t": "Plazma ateşleme"
     },
     "create_engines.goggles.ignition.spark": {
       "h": "6fc425ed0fc8",
@@ -3306,6 +3326,10 @@
       "h": "8b1246742dca",
       "t": "Ağır aşınma: sadece yeni bir batarya bunu çözer. Daha az tutar ve hala çalışır"
     },
+    "create_engines.goggles.wear.heavy_plasma": {
+      "h": "32ebdd48409b",
+      "t": "Ağır aşınma: sadece yenisi çözer ve bu kadar aşınmış olanı ateşleme kaçırır"
+    },
     "create_engines.goggles.wear.heavy_plug": {
       "h": "beca533704a6",
       "t": "Ağır aşınma: sadece yeni bir buji bunu çözer ve bu kadar aşınmış bir buji ateşleme kaçırır"
@@ -3329,6 +3353,10 @@
     "create_engines.goggles.wear.piston": {
       "h": "dfdf9e049af9",
       "t": "Piston aşınması: %1$s%%"
+    },
+    "create_engines.goggles.wear.plasma": {
+      "h": "403dc554c344",
+      "t": "Plazma Enjeksiyon Sistemi aşınması: %%%1$s"
     },
     "create_engines.goggles.wear.plug": {
       "h": "3184d570f025",
@@ -3421,6 +3449,10 @@
     "create_engines.part.needs_plug": {
       "h": "be6ab427ffdd",
       "t": "Önce bir buji takın: bobin onun üzerine oturur"
+    },
+    "create_engines.part.no_coil_on_plasma": {
+      "h": "857349264245",
+      "t": "Plazma Enjeksiyon Sistemi üzerine Ateşleme Bobini takılamaz"
     },
     "create_engines.part.rings_full": {
       "h": "bc968dc58083",
@@ -3991,8 +4023,12 @@
       "t": "Daha sıcak kıvılcım daha fakir bir karışımı yakar, şarjı biraz daha hızlı yakar ve düz bir bujiyi kirletecek kurumları yakar."
     },
     "create_engines.ponder.electric_parts.text_5": {
-      "h": "8ff20b1f412e",
-      "t": "Her ikisi de yalnızca yedek olmayan bataryalardan çeker, bu nedenle bir batarya üzerindeki Ayarlı Anahtar şarjını marş motoru ve bujiler için tutar. Kapaktaki gözlükler neyin takılı olduğunu söyler; Dinamometre onları yalnızca batarya sırası şarjı ayırabildiğinde derecelendirir."
+      "h": "e4074512ab06",
+      "t": "Plazma Enjeksiyon Sistemi, Buji'nin yerini alır: bujinin 200 FE harcamasına karşılık ateşleme başına 400 FE ile daha hızlı yanma, daha da fakir bir karışım sağlar ve kurum yapmaz. Üzerine bobin takılamaz."
+    },
+    "create_engines.ponder.electric_parts.text_6": {
+      "h": "50e3a204c1e1",
+      "t": "Destek ve bobin yalnızca yedek olmayan bataryalardan güç çeker, bu yüzden bir bataryada Ayarlı Anahtar kullanmak şarjını marş motoru ve bujiler için korur. Silindir kapağına gözlükle bakıldığında neyin takılı olduğu görünür; Dinamometre ise bunları yalnızca bataryalar şarj ayırabildiği sürece ölçer."
     },
     "create_engines.ponder.engine_casing.header": {
       "h": "3736ca80c202",
@@ -6333,6 +6369,10 @@
     "item.create_engines.plant_oil_bucket": {
       "h": "9a88ac34d13c",
       "t": "Bitkisel Yağ Kovası"
+    },
+    "item.create_engines.plasma_injection_system": {
+      "h": "ae78c91de4fe",
+      "t": "Plazma Enjeksiyon Sistemi"
     },
     "item.create_engines.precision_injector": {
       "h": "7625dacbd2f6",

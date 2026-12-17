@@ -4005,6 +4005,8 @@ An intake part that does the fuel mixing, for an early engine with no injectors 
 
 ### Plasma Injection System
 
+**Built 2026-12-17** (the carburetor and the `rpmScale` pass are not yet).
+
 A better spark plug, for later in the game but not the end of it (author, 2026-12-17).
 
 - **What it does:** takes the Spark Plug's place in a head or Rotor Housing. It burns a charge in 0.75 of the time, lights

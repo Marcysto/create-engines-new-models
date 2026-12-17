@@ -182,8 +182,8 @@ public final class Dynamometer {
 			copy.rack = 1;
 			if (asNew)
 				copy.wear = cylinder.wear.asNew();
-			copy.ignition = cylinder.ignition.installed() && (asNew || cylinder.ignition.powered()) ? IgnitionSource.UNLIMITED
-				: IgnitionSource.NONE;
+			copy.ignition = !cylinder.ignition.installed() || !(asNew || cylinder.ignition.powered()) ? IgnitionSource.NONE
+				: cylinder.ignition.plasma() ? IgnitionSource.UNLIMITED_PLASMA : IgnitionSource.UNLIMITED;
 			// An assist the bank can spare the charge for is rated; one it cannot is not, as a flat plug is not
 			copy.assist = cylinder.assist.installed() && (asNew || cylinder.assist.powered()) ? InjectorAssist.UNLIMITED
 				: InjectorAssist.NONE;

@@ -297,6 +297,14 @@
       "h": "a252ec5b7e34",
       "t": "Faites tourner un moteur dont l'échappement traverse un échangeur thermique assez chaud pour cuisiner des recettes de bassin chauffé, avec le bassin placé au-dessus."
     },
+    "advancement.create_engines.fuel.plasma": {
+      "h": "13b7289b3f95",
+      "t": "Quatrième état de la matière"
+    },
+    "advancement.create_engines.fuel.plasma.desc": {
+      "h": "dffa822b778d",
+      "t": "Faites tourner un moteur dont le carburant est allumé par un système d'injection à plasma."
+    },
     "advancement.create_engines.fuel.smoke_signals": {
       "h": "2d512bbba0c2",
       "t": "Signaux de fumée"
@@ -2101,6 +2109,14 @@
       "h": "c549298d793d",
       "t": "Prend de l'Huile moteur ainsi que du carburant : cela lubrifie l'ensemble du moteur. Un carter d'huile fait de même sans utiliser de face"
     },
+    "create_engines.goggles.head.plasma": {
+      "h": "16ae4ebf1179",
+      "t": "Système d'injection à plasma installé"
+    },
+    "create_engines.goggles.head.plasma.hint": {
+      "h": "de155c55e59b",
+      "t": "Brûle chaque charge plus vite et allume un mélange encore plus pauvre qu'une bougie d'allumage, sans jamais s'encrasser, pour le double de la charge de batterie par allumage. Une bobine d'allumage ne s'adapte pas dessus"
+    },
     "create_engines.goggles.head.spark_plug": {
       "h": "5bf3fa41b562",
       "t": "Bougie d'allumage installée"
@@ -2196,6 +2212,10 @@
     "create_engines.goggles.hp": {
       "h": "ec11de9db1a6",
       "t": "%1$s ch sur %2$s ch"
+    },
+    "create_engines.goggles.ignition.plasma": {
+      "h": "069c6a1e897e",
+      "t": "Allumage à plasma"
     },
     "create_engines.goggles.ignition.spark": {
       "h": "6fc425ed0fc8",
@@ -3169,6 +3189,10 @@
       "h": "8b1246742dca",
       "t": "Usure importante : seule une nouvelle batterie peut y remédier. Elle stocke moins, mais fonctionne encore"
     },
+    "create_engines.goggles.wear.heavy_plasma": {
+      "h": "32ebdd48409b",
+      "t": "Usure importante : seul un neuf peut y remédier, et un élément aussi usé manque des allumages"
+    },
     "create_engines.goggles.wear.heavy_plug": {
       "h": "beca533704a6",
       "t": "Usure importante : seule une nouvelle bougie d'allumage peut y remédier, et une bougie aussi usée a des ratés d'allumage"
@@ -3192,6 +3216,10 @@
     "create_engines.goggles.wear.piston": {
       "h": "dfdf9e049af9",
       "t": "Usure du piston : %1$s%%"
+    },
+    "create_engines.goggles.wear.plasma": {
+      "h": "403dc554c344",
+      "t": "Usure du système d'injection à plasma : %1$s%%"
     },
     "create_engines.goggles.wear.plug": {
       "h": "3184d570f025",
@@ -3284,6 +3312,10 @@
     "create_engines.part.needs_plug": {
       "h": "be6ab427ffdd",
       "t": "Installez d'abord une bougie d'allumage : la bobine se place dessus"
+    },
+    "create_engines.part.no_coil_on_plasma": {
+      "h": "857349264245",
+      "t": "Une bobine d'allumage ne s'adapte pas sur un système d'injection à plasma"
     },
     "create_engines.part.rings_full": {
       "h": "bc968dc58083",
@@ -3854,8 +3886,12 @@
       "t": "L'étincelle plus chaude allume un mélange plus pauvre, accélère légèrement la combustion et brûle la suie qui encrasserait une bougie ordinaire."
     },
     "create_engines.ponder.electric_parts.text_5": {
-      "h": "8ff20b1f412e",
-      "t": "Tous deux ne puisent que dans des batteries non configurées en réserve ; utiliser une clé sur une batterie préserve ainsi sa charge pour le démarreur et les bougies. Les lunettes sur la culasse précisent les modules en place ; le banc d'essai n'intègre leur apport que si la batterie dispose d'assez d'énergie."
+      "h": "e4074512ab06",
+      "t": "Un système d'injection à plasma prend la place de la Bougie d'allumage : une combustion plus rapide, un mélange encore plus pauvre et pas de suie, pour 400 FE par allumage contre 200 pour la bougie. Aucune bobine ne s'adapte dessus."
+    },
+    "create_engines.ponder.electric_parts.text_6": {
+      "h": "50e3a204c1e1",
+      "t": "L'assistance et la bobine ne tirent que sur les batteries qui ne sont pas en réserve, donc utiliser une Clé sur une batterie préserve sa charge pour le démarreur et les bougies. Examiner la culasse avec les lunettes d'ingénieur indique ce qui est installé ; le Banc d'essai ne les évalue que tant que les batteries peuvent fournir la charge."
     },
     "create_engines.ponder.engine_casing.header": {
       "h": "3736ca80c202",
@@ -6196,6 +6232,10 @@
     "item.create_engines.plant_oil_bucket": {
       "h": "9a88ac34d13c",
       "t": "Seau d'huile végétale"
+    },
+    "item.create_engines.plasma_injection_system": {
+      "h": "ae78c91de4fe",
+      "t": "Système d'injection à plasma"
     },
     "item.create_engines.precision_injector": {
       "h": "7625dacbd2f6",

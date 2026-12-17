@@ -297,6 +297,14 @@
       "h": "a252ec5b7e34",
       "t": "Haz funcionar un motor cuyo escape pase por un intercambiador de calor de escape lo suficientemente caliente como para cocinar recetas de cuenca calentada, con la cuenca encima."
     },
+    "advancement.create_engines.fuel.plasma": {
+      "h": "13b7289b3f95",
+      "t": "El cuarto estado de la materia"
+    },
+    "advancement.create_engines.fuel.plasma.desc": {
+      "h": "dffa822b778d",
+      "t": "Haz funcionar un motor cuyo combustible sea encendido por un sistema de inyección de plasma."
+    },
     "advancement.create_engines.fuel.smoke_signals": {
       "h": "2d512bbba0c2",
       "t": "Señales de humo"
@@ -2101,6 +2109,14 @@
       "h": "c549298d793d",
       "t": "Consume Aceite de motor así como combustible: lubrica todo el motor. Un Cárter de aceite hace lo mismo sin ocupar una cara"
     },
+    "create_engines.goggles.head.plasma": {
+      "h": "16ae4ebf1179",
+      "t": "Sistema de inyección de plasma instalado"
+    },
+    "create_engines.goggles.head.plasma.hint": {
+      "h": "de155c55e59b",
+      "t": "Quema cada carga más rápido y enciende una mezcla aún más pobre que una bujía, y nunca se ensucia, por el doble de carga de batería por encendido. No admite bobinas de encendido"
+    },
     "create_engines.goggles.head.spark_plug": {
       "h": "5bf3fa41b562",
       "t": "Bujía instalada"
@@ -2196,6 +2212,10 @@
     "create_engines.goggles.hp": {
       "h": "ec11de9db1a6",
       "t": "%1$s CV de %2$s CV"
+    },
+    "create_engines.goggles.ignition.plasma": {
+      "h": "069c6a1e897e",
+      "t": "Encendido por plasma"
     },
     "create_engines.goggles.ignition.spark": {
       "h": "6fc425ed0fc8",
@@ -3169,6 +3189,10 @@
       "h": "8b1246742dca",
       "t": "Desgaste pesado: solo una batería nueva lo soluciona. Retiene menos carga, pero sigue funcionando"
     },
+    "create_engines.goggles.wear.heavy_plasma": {
+      "h": "32ebdd48409b",
+      "t": "Desgaste pesado: solo se soluciona reemplazándolo por uno nuevo, y uno tan desgastado causa fallos de encendido"
+    },
     "create_engines.goggles.wear.heavy_plug": {
       "h": "beca533704a6",
       "t": "Desgaste pesado: solo una bujía nueva lo soluciona, y una con este desgaste sufre fallos de chispa"
@@ -3192,6 +3216,10 @@
     "create_engines.goggles.wear.piston": {
       "h": "dfdf9e049af9",
       "t": "Desgaste del pistón: %1$s%%"
+    },
+    "create_engines.goggles.wear.plasma": {
+      "h": "403dc554c344",
+      "t": "Desgaste del sistema de inyección de plasma: %1$s%%"
     },
     "create_engines.goggles.wear.plug": {
       "h": "3184d570f025",
@@ -3284,6 +3312,10 @@
     "create_engines.part.needs_plug": {
       "h": "be6ab427ffdd",
       "t": "Instala primero una bujía: la bobina se coloca sobre ella"
+    },
+    "create_engines.part.no_coil_on_plasma": {
+      "h": "857349264245",
+      "t": "Una bobina de encendido no se puede colocar en un sistema de inyección de plasma"
     },
     "create_engines.part.rings_full": {
       "h": "bc968dc58083",
@@ -3854,8 +3886,12 @@
       "t": "La chispa más caliente prende una mezcla más pobre, quema la carga un poco más rápido y quema el hollín que ensuciaría una bujía común."
     },
     "create_engines.ponder.electric_parts.text_5": {
-      "h": "8ff20b1f412e",
-      "t": "Ambos consumen únicamente de baterías que no sean de reserva, por lo que una Llave inglesa en una batería conserva su carga para el arrancador y las bujías. Las gafas en la culata indican qué está instalado; el dinamómetro solo los tiene en cuenta mientras el banco pueda prescindir de la carga."
+      "h": "e4074512ab06",
+      "t": "El sistema de inyección de plasma sustituye a la bujía: combustión más rápida, mezcla aún más pobre y sin hollín, por 400 FE por encendido frente a los 200 de la bujía. No admite bobina."
+    },
+    "create_engines.ponder.electric_parts.text_6": {
+      "h": "50e3a204c1e1",
+      "t": "La asistencia y la bobina solo consumen de baterías que no sean de reserva, por lo que una Llave inglesa en una batería conserva su carga para el arrancador y las bujías. Las gafas en la culata indican qué está instalado; el Dinamómetro solo los evalúa mientras las baterías tengan carga de sobra."
     },
     "create_engines.ponder.engine_casing.header": {
       "h": "3736ca80c202",
@@ -6196,6 +6232,10 @@
     "item.create_engines.plant_oil_bucket": {
       "h": "9a88ac34d13c",
       "t": "Cubo de aceite vegetal"
+    },
+    "item.create_engines.plasma_injection_system": {
+      "h": "ae78c91de4fe",
+      "t": "Sistema de inyección de plasma"
     },
     "item.create_engines.precision_injector": {
       "h": "7625dacbd2f6",

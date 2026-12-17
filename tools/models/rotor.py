@@ -86,6 +86,11 @@ def rotor_housing():
     # The coil of a head's plug, laid along the plug (+Z): it swallows the terminal, so that box is left out under it
     coil = [can((2.3, 0.05, 18.9), (5.7, 2.95, 21.9)), box((3.25, 0.75, 21.8), (4.75, 2.25, 22.9), "terminal")]
     coiled = dict(textures, assist=COIL_CAN)
+    # A plasma system, drawn over the plug by the renderer: every box encloses the plug's under it, so none of it shows through
+    write("rotor_housing/plasma", {"body": BRASS, "glow": BLUE, "ceramic": QUARTZ, "terminal": IRON_BLOCK, "particle": BRASS},
+          [box((1.9, -0.1, 16), (6.1, 3.1, 17.25), "terminal"), box((2.25, 0, 17.25), (5.75, 3, 19.25), "body"),
+           box((2.1, -0.15, 17.75), (5.9, 3.15, 18.75), "glow"), box((3, 0.5, 19.25), (5, 2.5, 20.75), "ceramic"),
+           box((2.75, 1.25, 20.75), (3.5, 1.75, 22.25), "terminal"), box((4.5, 1.25, 20.75), (5.25, 1.75, 22.25), "terminal")])
     write("rotor_housing/block", textures, base)
     write("rotor_housing/block_injector", textures, base + injector)
     write("rotor_housing/block_plug", textures, base + plug)

@@ -330,7 +330,7 @@ python tools/trailer/record.py --post-only  # cuts the last recordings again (ne
 ```
 
 - **What it records.** `ShowcaseRun` with `-PshowcaseSet=trailer` builds walled pads (the five plain engines; a
-  pad with the battery sizes, an ignition coil and an injector assist on every head; a blown inline six; the test-bed four
+  pad with the battery sizes, an injector assist on every head, an ignition coil or a plasma injection system on each; a blown inline six; the test-bed four
   with its instruments; a diesel driving a row of Create machines; a refining column with its flare stack; and the later
   pads below), runs them, goes fullscreen and flies a camera past them for about three minutes of footage, smoothly, every
   frame. The shots are the `Shot` records of `client/ShowcaseRunShots`, in the order of the cut, and every length is a whole

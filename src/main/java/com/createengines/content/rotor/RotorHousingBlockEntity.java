@@ -360,6 +360,27 @@ public class RotorHousingBlockEntity extends CrankshaftBlockEntity implements Ga
 			sendData();
 	}
 
+	/**
+	 * Whether the plug fitted (the block state's {@code spark_plug}) is a Plasma Injection System. Block entity data for the
+	 * assist's reason; saved only while it is one.
+	 */
+	private boolean plasma;
+
+	public boolean hasPlasma() {
+		return plasma;
+	}
+
+	/** Says which kind of plug is in, and tells the engine and the clients. */
+	public void setPlasma(boolean fitted) {
+		if (plasma == fitted)
+			return;
+		plasma = fitted;
+		setChanged();
+		sendData();
+		if (level != null)
+			com.createengines.engine.topology.EngineTopology.markDirty(level, worldPosition);
+	}
+
 	@Override
 	protected void write(CompoundTag tag, HolderLookup.Provider registries, boolean clientPacket) {
 		super.write(tag, registries, clientPacket);
@@ -371,6 +392,8 @@ public class RotorHousingBlockEntity extends CrankshaftBlockEntity implements Ga
 			tag.putDouble("PlugWear", plugWear);
 		if (assist)
 			tag.putBoolean("Assist", true);
+		if (plasma)
+			tag.putBoolean("Plasma", true);
 		if (clientPacket)
 			for (int i = 0; i < chambers.length; i++)
 				if (chambers[i] != null)
@@ -385,6 +408,7 @@ public class RotorHousingBlockEntity extends CrankshaftBlockEntity implements Ga
 		apexFailed = tag.getBoolean("ApexFailed");
 		plugWear = Wear.clamp(tag.getDouble("PlugWear"));
 		assist = tag.getBoolean("Assist");
+		plasma = tag.getBoolean("Plasma");
 		if (clientPacket)
 			for (int i = 0; i < chambers.length; i++)
 				chambers[i] = tag.contains("Chamber" + i) ? CylinderStatus.read(tag.getCompound("Chamber" + i)) : null;
@@ -589,7 +613,13 @@ public class RotorHousingBlockEntity extends CrankshaftBlockEntity implements Ga
 				GoggleLines.add(CELang.translate("goggles.head.no_assist")
 					.style(ChatFormatting.DARK_GRAY), tooltip, 1);
 		}
-		if (state.getValue(RotorHousingBlock.HAS_SPARK_PLUG)) {
+		if (state.getValue(RotorHousingBlock.HAS_SPARK_PLUG) && plasma) {
+			GoggleLines.add(CELang.translate("goggles.head.plasma")
+				.style(ChatFormatting.AQUA), tooltip, 1);
+			if (isPlayerSneaking)
+				GoggleLines.add(CELang.translate("goggles.head.plasma.hint")
+					.style(ChatFormatting.DARK_GRAY), tooltip, 2);
+		} else if (state.getValue(RotorHousingBlock.HAS_SPARK_PLUG)) {
 			if (state.getValue(RotorHousingBlock.HAS_COIL)) {
 				GoggleLines.add(CELang.translate("goggles.head.coil")
 					.style(ChatFormatting.AQUA), tooltip, 1);

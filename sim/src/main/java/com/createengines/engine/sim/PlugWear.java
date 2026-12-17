@@ -32,6 +32,11 @@ public final class PlugWear {
 		return Math.min(1, Math.max(0, dt) / LIFE * Wear.speedFactor(rpm) * (coiled ? COIL_FACTOR : 1) * (1 + (FOULING_FACTOR - 1) * soot) * Balance.plugWear);
 	}
 
+	/** Wear a Plasma Injection System takes in {@code dt} seconds at {@code rpm}: a plug's with no soot, {@link PlasmaIgnition#WEAR} times. */
+	public static double plasmaWear(double rpm, double dt) {
+		return wear(rpm, false, 0, dt) * PlasmaIgnition.WEAR;
+	}
+
 	/** The share of sparks a plug this worn misses: nothing until {@link #MISFIRE_FROM}, then rising with the square. */
 	public static double misfireChance(double wear) {
 		double past = Math.max(0, (Wear.clamp(wear) - MISFIRE_FROM) / (1 - MISFIRE_FROM));

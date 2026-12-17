@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "P": {
+      "item": "create_engines:spark_plug"
+    },
+    "E": {
+      "item": "create:electron_tube"
+    },
+    "M": {
+      "item": "create:precision_mechanism"
+    }
+  },
+  "pattern": ["EPE", " M "],
+  "result": {
+    "count": 2,
+    "id": "create_engines:plasma_injection_system"
+  }
+}

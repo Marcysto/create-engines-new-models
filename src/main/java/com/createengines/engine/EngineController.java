@@ -216,7 +216,7 @@ public final class EngineController {
 						.apply(PrecisionParts.spec(cylinder.precision(), cylinder.effects())), CamProfiles.basic(), cylinder.tdcAngle(),
 					camshaft, cylinder.lobeAngle());
 			model.fuelSupply = CylinderFault.NO_INJECTOR.in(cylinder.faults()) ? FuelSupply.NONE : fuelGallery;
-			model.ignition = cylinder.sparkPlug() ? plugs : IgnitionSource.NONE;
+			model.ignition = !cylinder.sparkPlug() ? IgnitionSource.NONE : cylinder.plasma() ? plugs.plasmaIgnition() : plugs;
 			model.assist = cylinder.injectorAssist() && !CylinderFault.NO_INJECTOR.in(cylinder.faults()) ? plugs.assist()
 				: InjectorAssist.NONE;
 			model.coil = cylinder.ignitionCoil() && cylinder.sparkPlug() ? plugs.coil() : IgnitionCoil.NONE;

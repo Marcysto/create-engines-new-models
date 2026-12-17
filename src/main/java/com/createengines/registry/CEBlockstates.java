@@ -158,6 +158,10 @@ final class CEBlockstates {
 		boolean plug = s.getValue(CylinderHeadBlock.HAS_SPARK_PLUG);
 		boolean assist = injector && s.getValue(CylinderHeadBlock.HAS_ASSIST);
 		boolean coil = plug && s.getValue(CylinderHeadBlock.HAS_COIL);
+		if (plug && s.getValue(CylinderHeadBlock.PLASMA))
+			return assist ? AssetLookup.partialBaseModel(c, p, "injector_assist", "plasma")
+				: injector ? AssetLookup.partialBaseModel(c, p, "injector", "plasma")
+				: AssetLookup.partialBaseModel(c, p, "plasma");
 		if (assist)
 			return plug ? (coil ? AssetLookup.partialBaseModel(c, p, "injector_assist", "plug", "coil")
 				: AssetLookup.partialBaseModel(c, p, "injector_assist", "plug"))

@@ -187,6 +187,7 @@ data:data/create_engines/recipe/nitrous_vaporiser.json	b5df80b8fae60c4de355f716b
 data:data/create_engines/recipe/oil_filter.json	62c44a4d17bea6ba52f6a9c9a42859641b9e487f
 data:data/create_engines/recipe/piston.json	61ec10f0ff3fc780f65c89e50d6993d5120d3631
 data:data/create_engines/recipe/piston_ring.json	e4e9002a96bd092e2da44133c1444c277aa6891a
+data:data/create_engines/recipe/plasma_injection_system.json	54f64d7f896a74c11266ee4f354255aa488f1e0f
 data:data/create_engines/recipe/precision_cylinder.json	3001ddbbd605cddb49996647c143ac072fa66d5d
 data:data/create_engines/recipe/precision_cylinder_head.json	a1b87ea035deaa6e1ae80fe92d128cc1c37f3192
 data:data/create_engines/recipe/precision_injector.json	0a9bcad7700759f4fe70c3f441f0843f1aa7599f
@@ -572,6 +573,7 @@ nbt:RotorHousingBlockEntity:ApexFailed
 nbt:RotorHousingBlockEntity:ApexWear
 nbt:RotorHousingBlockEntity:Assist
 nbt:RotorHousingBlockEntity:Chamber
+nbt:RotorHousingBlockEntity:Plasma
 nbt:RotorHousingBlockEntity:PlugWear
 nbt:RotorHousingBlockEntity:ScrollValue
 nbt:SensorBlockEntity:Signal
@@ -679,6 +681,7 @@ prop:CylinderHeadBlock:assist
 prop:CylinderHeadBlock:coil
 prop:CylinderHeadBlock:fine_injector
 prop:CylinderHeadBlock:injector
+prop:CylinderHeadBlock:plasma
 prop:CylinderHeadBlock:spark_plug
 prop:Encasing:casing_style
 prop:Encasing:encased
@@ -918,6 +921,7 @@ reg:item:nitre
 reg:item:oil_filter
 reg:item:piston
 reg:item:piston_ring
+reg:item:plasma_injection_system
 reg:item:precision_injector
 reg:item:precision_rotor
 reg:item:rotor

@@ -95,6 +95,25 @@ public class RotorHousingBlock extends CrankshaftBlock implements AirflowPort, S
 		return true;
 	}
 
+	/**
+	 * A Plasma Injection System takes the plug's place. As with the assist, which of the two is in is block entity data and not a
+	 * state property ({@link RotorHousingBlockEntity#hasPlasma()}); {@link #HAS_SPARK_PLUG} is set for either.
+	 */
+	private static boolean fitsPlasma(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player) {
+		if (!CEItems.PLASMA_INJECTION_SYSTEM.isIn(stack) || state.getValue(HAS_SPARK_PLUG)
+			|| !(level.getBlockEntity(pos) instanceof RotorHousingBlockEntity housing))
+			return false;
+		if (!level.isClientSide) {
+			housing.setPlasma(true);
+			level.setBlockAndUpdate(pos, state.setValue(HAS_SPARK_PLUG, true));
+			if (!player.isCreative())
+				stack.shrink(1);
+			level.playSound(null, pos, net.minecraft.sounds.SoundEvents.NETHERITE_BLOCK_PLACE,
+				net.minecraft.sounds.SoundSource.BLOCKS, 0.6f, 1.4f);
+		}
+		return true;
+	}
+
 	private static final Slot[] PARTS = {new Slot(HAS_ROTOR, CEItems.ROTOR)
 			.withCompressions(COMPRESSION, CEItems.HIGH_COMPRESSION_ROTOR, CEItems.LOW_COMPRESSION_ROTOR)
 			.withMakes(MAKE, CEItems.LIGHTWEIGHT_ROTOR, CEItems.PRECISION_ROTOR),
@@ -146,7 +165,10 @@ public class RotorHousingBlock extends CrankshaftBlock implements AirflowPort, S
 	/** A schematic of a fitted housing costs the rotor, injector, plug and coil as well as the block. */
 	@Override
 	public ItemRequirement getRequiredItems(BlockState state, @Nullable BlockEntity blockEntity) {
-		ItemRequirement needed = PartInstallation.requirement(state, PARTS);
+		boolean plasma = state.getValue(HAS_SPARK_PLUG) && blockEntity instanceof RotorHousingBlockEntity fitted && fitted.hasPlasma();
+		ItemRequirement needed = PartInstallation.requirement(plasma ? state.setValue(HAS_SPARK_PLUG, false) : state, PARTS);
+		if (plasma)
+			needed = needed.union(com.createengines.content.NewPartRequirement.of(CEItems.PLASMA_INJECTION_SYSTEM.asStack()));
 		return blockEntity instanceof RotorHousingBlockEntity housing && housing.hasAssist()
 			? needed.union(com.createengines.content.NewPartRequirement.of(CEItems.INJECTOR_ASSIST.asStack())) : needed;
 	}
@@ -158,9 +180,16 @@ public class RotorHousingBlock extends CrankshaftBlock implements AirflowPort, S
 		if (worn != ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION)
 			return worn;
 		double carried = com.createengines.content.WearService.wearOf(stack);
-		if (fitsAssist(stack, state, level, pos, player))
+		if (fitsAssist(stack, state, level, pos, player)
+			|| PartInstallation.refusesCoil(stack, level, player, state.getValue(HAS_SPARK_PLUG)
+				&& level.getBlockEntity(pos) instanceof RotorHousingBlockEntity plasmaHousing && plasmaHousing.hasPlasma()))
 			return ItemInteractionResult.sidedSuccess(level.isClientSide);
-		ItemInteractionResult result = PartInstallation.tryInstall(stack, state, level, pos, player, PARTS);
+		// A plain plug going in is no plasma system, whatever the housing last held
+		if (!level.isClientSide && !state.getValue(HAS_SPARK_PLUG) && CEItems.SPARK_PLUG.isIn(stack)
+			&& level.getBlockEntity(pos) instanceof RotorHousingBlockEntity plain)
+			plain.setPlasma(false);
+		ItemInteractionResult result = fitsPlasma(stack, state, level, pos, player) ? ItemInteractionResult.sidedSuccess(level.isClientSide)
+			: PartInstallation.tryInstall(stack, state, level, pos, player, PARTS);
 		if (result != ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION)
 			com.createengines.content.WearService.plugChanged(level, pos, state.getValue(HAS_SPARK_PLUG),
 				level.getBlockState(pos).getOptionalValue(HAS_SPARK_PLUG).orElse(false), carried);
@@ -186,6 +215,9 @@ public class RotorHousingBlock extends CrankshaftBlock implements AirflowPort, S
 		}
 		if (PartInstallation.tryRemove(state, level, pos, player, (slot, part) -> com.createengines.content.WearService
 			.dressPlug(level, pos, slot.property() == HAS_SPARK_PLUG, part), PARTS)) {
+			if (!level.isClientSide && !level.getBlockState(pos).getOptionalValue(HAS_SPARK_PLUG).orElse(false)
+				&& level.getBlockEntity(pos) instanceof RotorHousingBlockEntity emptied)
+				emptied.setPlasma(false);
 			// A plug taken out has left with its wear, so the housing forgets it
 			com.createengines.content.WearService.plugChanged(level, pos, state.getValue(HAS_SPARK_PLUG),
 				level.getBlockState(pos).getOptionalValue(HAS_SPARK_PLUG).orElse(false), 0);

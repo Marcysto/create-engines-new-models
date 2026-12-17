@@ -177,6 +177,16 @@ that changes how an existing engine behaves says so in its changelog. More on
 - [Design notes](https://github.com/R-unic/create-engines/blob/master/docs/DESIGN.md): how the simulation works
 ```
 
+## Changelog for 2.10.0
+
+- New, **Plasma Injection System** (`create_engines:plasma_injection_system`): a better spark plug, right-clicked into a
+  Cylinder Head or Rotor Housing where a plug goes. It burns a charge in 0.75 of the time, lights down to 0.6 of the plug's
+  leanest mixture and never fouls, for 2 sparks a firing against the plug's 1, so one alternator on the crank carries 12
+  cylinders. An Ignition Coil does not fit on it. In wear mode it wears half as fast as a plug. Recipe: a Spark Plug between
+  two electron tubes over a Precision Mechanism, two to a craft. New head state `plasma` (default false) and Rotor Housing
+  saved key `Plasma`, so built engines are unchanged.
+- New, advancement **Fourth State of Matter**: run an engine lit by a Plasma Injection System.
+
 ## Changelog for 2.9.3
 
 - Fixed (existing builds are affected, approved by the author), **free energy from a dry engine's flywheel**: another

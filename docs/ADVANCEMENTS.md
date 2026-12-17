@@ -33,7 +33,7 @@ a checklist, not a tutorial, and never a telling-off.
 
 ## Tracks and keep list (draft for approval)
 
-64 rows shown, up from 54: none of the earlier shown rows left, and ten were added. 46 stay hidden (and are
+65 rows shown, up from 54: none of the earlier shown rows left, and eleven were added. 46 stay hidden (and are
 migrated, then deleted, in 2.0). ● announces in chat, ○ is toast-only (an insignificant stepping stone or minor discovery).
 **NEW** is a row that is hidden today. 😬 marks a mistake row. ✦ marks a goal or challenge that gets the sting.
 The row names below are the 1.x names; in 2.0 the IDs are `<track>/<row>` (for example `builder/vee_engine`) and the 46 hidden
@@ -43,7 +43,7 @@ rows are deleted (see the status above and "2.0 and IDs").
 |---|---|
 | **First Light** (root `engineer`) | crankshaft ○, cylinder ○, starter ○, alive ● ✦, warmed_up ○, sump ○, stalled ● 😬, flooded ● 😬 |
 | **Builder** | camshaft ○, pipework ○, four_cylinders ●, eight_cylinders ● ✦, twelve_cylinders ● ✦, sixteen_cylinders ● ✦, vee_engine ● ✦, flat_engine ● ✦, coupled_cranks ● ✦, valley_cam ● ✦, rotary_engine ● ✦, bank_builder ○, engine_casing ○ **NEW**, **master_builder** ● ✦ |
-| **Fuel** | diesel ●, spark_plug ○, gasoline ●, ethanol ●, ethanol_boost ● ✦, dual_fuel ● ✦, heat_exchanger ●, combined_cycle ● ✦, smoke_signals ● 😬 **NEW**, fouled_plug ○ 😬 **NEW**, thinned_oil ○ 😬 **NEW**, **closed_loop** ● ✦ |
+| **Fuel** | diesel ●, spark_plug ○, plasma ●, gasoline ●, ethanol ●, ethanol_boost ● ✦, dual_fuel ● ✦, heat_exchanger ●, combined_cycle ● ✦, smoke_signals ● 😬 **NEW**, fouled_plug ○ 😬 **NEW**, thinned_oil ○ 😬 **NEW**, **closed_loop** ● ✦ |
 | **Power** | heavy_duty ● ✦, redline ● ✦, steam_beater ● ✦, steam_titan ● ✦, overloaded ● 😬 **NEW**, turbocharger ●, big_boost ● ✦, blow_off ○ **NEW**, twin_turbo ● ✦, supercharger ●, twincharged ● ✦, anti_lag ● ✦, precision_engine ● ✦, **power_plant** ● ✦ |
 | **Tuning** | dialed_in ● ✦, governed ● ✦, engine_display ○, stampede ● ✦, dyno_run ●, **fine_tuner** ● ✦ |
 | **Driveline** | transmission ○ **NEW**, alternator ○, flywheel ○, every_gear ● ✦, **full_driveline** ● ✦ |
@@ -87,7 +87,7 @@ row when any of its old rows was earned; capstones credit per milestone, as they
 
 ## Built in step 1 (1.x)
 
-- `CEAdvancements.SHOWN` holds the 64 rows, and `QUIET` the 18 that are toast only (crankshaft, cylinder, starter, warmed_up,
+- `CEAdvancements.SHOWN` holds the 65 rows, and `QUIET` the 18 that are toast only (crankshaft, cylinder, starter, warmed_up,
   sump, camshaft, pipework, bank_builder, engine_casing, blow_off, thinned_oil, fouled_plug, engine_display, alternator,
   flywheel, preheated, spark_plug, transmission). Every other shown row announces in chat.
 - The sting: `StingSynth` (an engine winding up, from the same note synthesizer the engines use), `StingSound` (client voice),

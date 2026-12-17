@@ -1410,7 +1410,7 @@ list of IDs are in each release's record (`docs/releases/`) and changelog (`docs
   base64url, every size checked before it is used, only `BlueprintException` ever escapes), `BlueprintRules` (shape, then the
   game's rules through `BlueprintPolicy`), `BlueprintDiff` (same build or not, which dials differ), `BlueprintNames`. Game side in
   `content.blueprint`: `EngineDials` is the one table of every value-box dial and its range (a GameTest fails if it differs from
-  a real value box), `BlueprintRecorder` reads `EngineLayout.members()` (and, through `EngineFittings`, the light or heavy rod and the gasket a player fitted, written as the dials `rod` and `gasket` and paid for and fitted by the builder), `BlueprintApplier`, `BlueprintBuilder` (all-or-nothing, as
+  a real value box), `BlueprintRecorder` reads `EngineLayout.members()` (and, through `EngineFittings`, the light or heavy rod and the gasket a player fitted, written as the dials `rod` and `gasket` and paid for and fitted by the builder, and a rotor housing's Plasma Injection System, the dial `plasma`; a head's is block state), `BlueprintApplier`, `BlueprintBuilder` (all-or-nothing, as
   the player, through `BuildPermission`), `BlueprintSchematic` (a Create schematic file), `BlueprintImport` (the one packet and its
   checks), `BlueprintItem`, and the Framed Blueprint block and block entity. Client: `BlueprintScreen`, `BlueprintImportScreen`,
   `FramedBlueprintRenderer`. The common code reaches the screens only through `BlueprintViewer` hooks the client sets. The

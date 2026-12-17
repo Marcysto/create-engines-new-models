@@ -289,7 +289,7 @@ public final class EngineScanner {
 		List<Cylinder> cylinders = new ArrayList<>();
 		Map<BlockPos, CylinderDraft> lobeLeaders = new HashMap<>();
 		for (CylinderDraft draft : drafts) {
-			if (draft.sparkPlug && batteries.isEmpty())
+			if (draft.ignition.sparkPlug() && batteries.isEmpty())
 				draft.faults |= CylinderFault.NO_BATTERY.bit();
 			// The first working cylinder a lobe touches is the one its angle times; the rest follow it round the crank
 			if (draft.lobe != null && !CylinderFault.disables(draft.faults)) {
@@ -473,13 +473,12 @@ public final class EngineScanner {
 		int intake = -1;
 		int exhaust = -1;
 		int faults;
-		boolean sparkPlug;
+		IgnitionFit ignition = IgnitionFit.NONE;
 		int precision;
 		int sense;
 		double lobeLeaderTdc = Double.NaN;
 		int chamber = -1;
 		boolean injectorAssist;
-		boolean ignitionCoil;
 		/** Part effects of a pack's or an addon's own blocks in this cylinder, each once (see {@link #addEffect}). */
 		List<String> effects = List.of();
 
@@ -495,8 +494,8 @@ public final class EngineScanner {
 
 		Cylinder build() {
 			return new Cylinder(pos, throwPos, bore, tdcAngle, head, lobe, camLine, lobeAngle, intake, exhaust,
-				faults, sparkPlug, precision, sense, lobeLeaderTdc, chamber, List.copyOf(effects), injectorAssist,
-				ignitionCoil);
+				faults, ignition.sparkPlug(), precision, sense, lobeLeaderTdc, chamber, List.copyOf(effects), injectorAssist,
+				ignition.coil(), ignition.plasma());
 		}
 
 		CylinderDraft copyAsChamber(int chamber) {
@@ -512,13 +511,12 @@ public final class EngineScanner {
 			copy.intake = intake;
 			copy.exhaust = exhaust;
 			copy.faults = faults;
-			copy.sparkPlug = sparkPlug;
+			copy.ignition = ignition;
 			copy.precision = precision;
 			copy.sense = sense;
 			copy.chamber = chamber;
 			copy.effects = effects;
 			copy.injectorAssist = injectorAssist;
-			copy.ignitionCoil = ignitionCoil;
 			return copy;
 		}
 	}
@@ -540,9 +538,8 @@ public final class EngineScanner {
 		draft.bore = Direction.getNearest(mark.x, mark.y, mark.z);
 		draft.sense = segment.sense();
 		draft.tdcAngle = segment.sense() * CrankGeometry.topDeadCentreAngle(axis, segment.throwAngle(), draft.bore);
-		draft.sparkPlug = state.getValue(RotorHousingBlock.HAS_SPARK_PLUG);
+		draft.ignition = IgnitionFit.rotor(state, level.getBlockEntity(pos));
 		draft.injectorAssist = state.getValue(RotorHousingBlock.HAS_INJECTOR) && level.getBlockEntity(pos) instanceof com.createengines.content.rotor.RotorHousingBlockEntity housing && housing.hasAssist();
-		draft.ignitionCoil = draft.sparkPlug && state.getValue(RotorHousingBlock.HAS_COIL);
 		if (state.getValue(RotorHousingBlock.FINE_INJECTOR)) draft.precision |= PrecisionParts.INJECTOR;
 		draft.precision |= state.getValue(RotorHousingBlock.COMPRESSION).bits() | state.getValue(RotorHousingBlock.MAKE).bits();
 		if (!Tuning.rotaryEngines)
@@ -551,7 +548,7 @@ public final class EngineScanner {
 			draft.faults |= CylinderFault.NO_ROTOR.bit();
 		if (!state.getValue(RotorHousingBlock.HAS_INJECTOR))
 			draft.faults |= CylinderFault.NO_INJECTOR.bit();
-		if (!draft.sparkPlug)
+		if (!draft.ignition.sparkPlug())
 			draft.faults |= CylinderFault.NO_PLUG.bit();
 
 		for (Direction face : Direction.values()) {
@@ -608,11 +605,9 @@ public final class EngineScanner {
 		members.add(draft.head);
 		if (!head.getValue(CylinderHeadBlock.HAS_INJECTOR))
 			draft.faults |= CylinderFault.NO_INJECTOR.bit();
-		draft.sparkPlug = head.getValue(CylinderHeadBlock.HAS_SPARK_PLUG);
+		draft.ignition = IgnitionFit.head(head);
 		// An assist belongs to an injector: a head that somehow has one without (a command, a hand-edited structure) has none
 		draft.injectorAssist = head.getValue(CylinderHeadBlock.HAS_INJECTOR) && head.getValue(CylinderHeadBlock.HAS_ASSIST);
-		// A coil sits on a plug in the same way
-		draft.ignitionCoil = draft.sparkPlug && head.getValue(CylinderHeadBlock.HAS_COIL);
 		if (((CylinderHeadBlock) head.getBlock()).precision())
 			draft.precision |= PrecisionParts.HEAD;
 		draft.addEffect(head.getBlock());

@@ -49,7 +49,7 @@ class AdvancementTabTest {
 
 	@Test
 	void everyAdvancementIsInTheTabAndHasSomethingToEarn() {
-		assertEquals(65, FILES.size(), "64 rows and the root; the 46 hidden rows are deleted");
+		assertEquals(66, FILES.size(), "65 rows and the root; the 46 hidden rows are deleted");
 		for (Map.Entry<String, String> file : FILES.entrySet()) {
 			assertTrue(file.getValue().contains("\"display\""), file.getKey() + " is in the tab");
 			assertTrue(file.getValue().contains("\"trigger\""), file.getKey() + " can be earned");

@@ -28,7 +28,7 @@ public final class CECreativeOrder {
 		"piston", "forged_piston", "low_compression_piston", "high_compression_piston", "piston_ring", "connecting_rod", "split_pin",
 		"light_connecting_rod", "heavy_connecting_rod", "rotor", "lightweight_rotor", "low_compression_rotor",
 		"high_compression_rotor", "precision_rotor", "apex_seals", "stock_gasket", "rubber_gasket", "cardboard_gasket",
-		"copper_gasket", "spark_plug", "ignition_coil", "fuel_injector", "precision_injector", "injector_assist",
+		"copper_gasket", "spark_plug", "ignition_coil", "plasma_injection_system", "fuel_injector", "precision_injector", "injector_assist",
 		"butterfly_valve", "brake_rocker"),
 
 		// Casings

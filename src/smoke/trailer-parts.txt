@@ -99,6 +99,7 @@ rotor_housing: voice_rotary
 soot: skip - an item left by a rich engine
 soot_trap: later - needs a diesel with a trap fitted
 spark_plug: electric_battery
+plasma_injection_system: electric_battery
 starter: inline6_pass
 sugar_mash: skip - fluid
 radiator: radiator_fan_basin

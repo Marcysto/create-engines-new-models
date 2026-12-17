@@ -124,7 +124,9 @@ public enum Milestone {
 	// Water: nothing burns down there
 	FLOODED,
 	// A heavy starter gets a cold engine going
-	COLD_START;
+	COLD_START,
+	// A Plasma Injection System in a spark plug's place
+	PLASMA_ENGINE;
 
 	/** The name the advancement's criterion carries. */
 	public String id() {

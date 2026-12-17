@@ -157,6 +157,9 @@ public final class EnginePartRenderers {
 			if (state.getValue(RotorHousingBlock.HAS_ROTOR))
 				draw(CEPartialModels.rotors()[CEPartialModels.rotorIndex(state)], state, EnginePoses.rotor(be, renderTime), ms,
 					buffer, light);
+			if (state.getValue(RotorHousingBlock.HAS_SPARK_PLUG) && be.hasPlasma())
+				draw(CEPartialModels.ROTOR_PLASMA, state, EnginePoses.housingFrame(state.getValue(BlockStateProperties.AXIS)), ms,
+					buffer, light);
 			if (be.showsApexFailed())
 				draw(CEPartialModels.ROTOR_WRECK, state, EnginePoses.axisFrame(state.getValue(BlockStateProperties.AXIS)), ms,
 					buffer, light);

@@ -1,0 +1,29 @@
+{
+  "parent": "create_engines:fuel/spark_plug",
+  "criteria": {
+    "fuel/plasma": {
+      "conditions": {
+        "event": "plasma_engine"
+      },
+      "trigger": "create_engines:event"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancement.create_engines.fuel.plasma.desc"
+    },
+    "icon": {
+      "count": 1,
+      "id": "create_engines:plasma_injection_system"
+    },
+    "title": {
+      "translate": "advancement.create_engines.fuel.plasma"
+    }
+  },
+  "requirements": [
+    [
+      "fuel/plasma"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

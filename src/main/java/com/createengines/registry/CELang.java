@@ -319,6 +319,7 @@ public final class CELang {
 		raw("goggles.injector_limit.metering_top", "Metering is at its top: a MAF Sensor lets a Precision Injector or an Injector Assist pass more fuel");
 		raw("goggles.mixture.suggest", "Try about %1$s%% fuel metering at this speed, or tune it with a Timing Tool");
 		raw("goggles.ignition.spark", "Spark ignition");
+		raw("goggles.ignition.plasma", "Plasma ignition");
 		raw("goggles.compression", "Charge temperature: %1$s (fuel ignites at %2$s)");
 		raw("goggles.timing", "Valve timing: %1$s");
 		raw("goggles.timing.on_time", "on time");
@@ -384,6 +385,8 @@ public final class CELang {
 		raw("goggles.fault.warped_head", "Head warped by heat: it leaks until the head is replaced");
 		raw("goggles.wear.plug", "Spark plug wear: %1$s%%");
 		raw("goggles.wear.heavy_plug", "Heavy wear: only a new spark plug cures it, and one this worn misses sparks");
+		raw("goggles.wear.plasma", "Plasma Injection System wear: %1$s%%");
+		raw("goggles.wear.heavy_plasma", "Heavy wear: only a new one cures it, and one this worn misses firings");
 		raw("goggles.wear.turbo", "Turbocharger wear: %1$s%%");
 		raw("goggles.wear.turbo_failed", "Turbocharger failed: it makes no boost until it is replaced");
 		raw("goggles.wear.heavy_turbo", "Heavy wear: only a new turbocharger cures it, and one this worn can fail");
@@ -437,6 +440,9 @@ public final class CELang {
 		raw("goggles.head.coil", "Ignition coil fitted");
 		raw("goggles.head.coil.hint", "Each spark that has fuel to light spends more battery charge on a hotter spark, which burns the charge faster, lights a leaner mixture and burns through soot. It draws only from batteries that are not a reserve; with none to spare the plug sparks as it would without it");
 		raw("goggles.head.no_coil", "Right-click with an Ignition Coil to spend battery charge on a hotter spark");
+		raw("goggles.head.plasma", "Plasma Injection System fitted");
+		raw("goggles.head.plasma.hint", "Burns each charge faster and lights a leaner mixture than a spark plug, and never fouls, for twice the battery charge a firing. An Ignition Coil does not fit on it");
+		raw("part.no_coil_on_plasma", "An Ignition Coil does not fit on a Plasma Injection System");
 		raw("part.needs_plug", "Fit a spark plug first: the coil sits on it");
 		raw("part.needs_piston", "Fit a piston first: the ring goes on it");
 		raw("goggles.intake_air", "Polluted intake air: %1$s%% less air");

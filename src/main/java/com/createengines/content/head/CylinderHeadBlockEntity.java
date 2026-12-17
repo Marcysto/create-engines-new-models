@@ -422,7 +422,13 @@ public class CylinderHeadBlockEntity extends SmartBlockEntity implements IHaveGo
 				GoggleLines.add(CELang.translate("goggles.head.no_assist")
 					.style(ChatFormatting.DARK_GRAY), tooltip, 1);
 		}
-		if (state.getValue(CylinderHeadBlock.HAS_SPARK_PLUG)) {
+		if (state.getValue(CylinderHeadBlock.HAS_SPARK_PLUG) && state.getValue(CylinderHeadBlock.PLASMA)) {
+			GoggleLines.add(CELang.translate("goggles.head.plasma")
+				.style(ChatFormatting.AQUA), tooltip, 1);
+			if (isPlayerSneaking)
+				GoggleLines.add(CELang.translate("goggles.head.plasma.hint")
+					.style(ChatFormatting.DARK_GRAY), tooltip, 2);
+		} else if (state.getValue(CylinderHeadBlock.HAS_SPARK_PLUG)) {
 			GoggleLines.add(CELang.translate("goggles.head.spark_plug")
 				.style(ChatFormatting.GRAY), tooltip, 1);
 			if (state.getValue(CylinderHeadBlock.HAS_COIL)) {
@@ -438,10 +444,12 @@ public class CylinderHeadBlockEntity extends SmartBlockEntity implements IHaveGo
 			GoggleLines.add(CELang.translate("goggles.head.no_spark_plug")
 				.style(ChatFormatting.DARK_GRAY), tooltip, 1);
 		if (Tuning.wearMode && plugWear > 0 && state.getValue(CylinderHeadBlock.HAS_SPARK_PLUG)) {
-			GoggleLines.add(CELang.translate("goggles.wear.plug", Math.round(plugWear * 100))
+			boolean plasma = state.getValue(CylinderHeadBlock.PLASMA);
+			GoggleLines.add(CELang.translate(plasma ? "goggles.wear.plasma" : "goggles.wear.plug", Math.round(plugWear * 100))
 				.style(WearReadout.colour(plugWear)), tooltip, 1);
 			if (isPlayerSneaking && plugWear > Wear.REPAIRED_TO)
-				GoggleLines.add(CELang.translate(Wear.repairable(plugWear) ? "goggles.wear.light" : "goggles.wear.heavy_plug")
+				GoggleLines.add(CELang.translate(Wear.repairable(plugWear) ? "goggles.wear.light"
+						: plasma ? "goggles.wear.heavy_plasma" : "goggles.wear.heavy_plug")
 					.style(ChatFormatting.DARK_GRAY), tooltip, 2);
 		}
 		if (showsWarped())

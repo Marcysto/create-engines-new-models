@@ -10,6 +10,7 @@ import com.createengines.engine.sim.ChargePriority;
 import com.createengines.engine.sim.IgnitionCoil;
 import com.createengines.engine.sim.IgnitionSource;
 import com.createengines.engine.sim.InjectorAssist;
+import com.createengines.engine.sim.PlasmaIgnition;
 import com.createengines.engine.sim.Tuning;
 
 import net.minecraft.core.BlockPos;
@@ -71,6 +72,41 @@ public final class BatteryIgnition implements IgnitionSource {
 	@Override
 	public boolean spark() {
 		return BatteryBank.drawAll(supply(), sparkCost());
+	}
+
+	/**
+	 * The Plasma Injection Systems' draw on the same batteries: the ignition itself, so like a plug it may take from a reserve,
+	 * at {@link PlasmaIgnition#SPARKS} times the charge.
+	 */
+	private final IgnitionSource plasma = new IgnitionSource() {
+		@Override
+		public boolean installed() {
+			return true;
+		}
+
+		@Override
+		public boolean powered() {
+			return BatteryBank.deliverable(supply()) >= plasmaCost() - 1e-4f;
+		}
+
+		@Override
+		public boolean spark() {
+			return BatteryBank.drawAll(supply(), plasmaCost());
+		}
+
+		@Override
+		public boolean plasma() {
+			return true;
+		}
+	};
+
+	private float plasmaCost() {
+		return (float) (sparkCost() * PlasmaIgnition.SPARKS);
+	}
+
+	/** What a cylinder with a Plasma Injection System fitted is lit by. */
+	public IgnitionSource plasmaIgnition() {
+		return plasma;
 	}
 
 	/** Whether the batteries can spare {@code cost} for an optional use, which a battery set to reserve is kept from ({@link ChargePriority}). */

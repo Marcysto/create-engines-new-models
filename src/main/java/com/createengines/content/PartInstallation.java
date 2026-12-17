@@ -3,6 +3,7 @@ package com.createengines.content;
 import org.jetbrains.annotations.Nullable;
 
 import com.createengines.content.rotor.RotorMake;
+import com.createengines.registry.CEItems;
 import com.simibubi.create.content.schematics.requirement.ItemRequirement;
 
 import com.tterrag.registrate.util.entry.ItemEntry;
@@ -135,6 +136,15 @@ public final class PartInstallation {
 	}
 
 	private PartInstallation() {
+	}
+
+	/** Whether {@code stack} is an Ignition Coil held to a Plasma Injection System, which takes none; says so if it is. */
+	public static boolean refusesCoil(ItemStack stack, Level level, Player player, boolean plasma) {
+		if (!plasma || !CEItems.IGNITION_COIL.isIn(stack))
+			return false;
+		if (!level.isClientSide)
+			player.displayClientMessage(Component.translatable("create_engines.part.no_coil_on_plasma"), true);
+		return true;
 	}
 
 	public static ItemInteractionResult tryInstall(ItemStack stack, BlockState state, Level level, BlockPos pos,

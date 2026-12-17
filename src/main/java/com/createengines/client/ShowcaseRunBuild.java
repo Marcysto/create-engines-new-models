@@ -141,18 +141,22 @@ final class ShowcaseRunBuild {
 	}
 
 	/**
-	 * A gasoline inline four with the electrical parts: an ignition coil on each head's plug and an injector assist on each
-	 * head's injector, and above the starter's battery a Large Battery and a Dry Cell, which join it into one bank. The
+	 * A gasoline inline four with the electrical parts: a Plasma Injection System in one head, an ignition coil on the other
+	 * plugs and an injector assist on each injector, and above the starter's battery a Large Battery and a Dry Cell, which join it into one bank. The
 	 * batteries start part full so their charge lamps show; the alternator keeps them going.
 	 */
 	static void electric(ServerLevel level, ServerPlayer player, BlockPos at) {
 		int before = TANKS.size();
 		bank(level, player, at, BankBuilderItem.Layout.INLINE, 4, Kit.plain(Fuel.GASOLINE));
+		boolean plasma = true;
 		for (Tank tank : TANKS.subList(before, TANKS.size())) {
 			BlockState head = level.getBlockState(tank.pos());
-			if (head.hasProperty(com.createengines.content.head.CylinderHeadBlock.HAS_COIL))
+			if (head.hasProperty(com.createengines.content.head.CylinderHeadBlock.HAS_COIL)) {
 				level.setBlock(tank.pos(), head.setValue(com.createengines.content.head.CylinderHeadBlock.HAS_ASSIST, true)
-					.setValue(com.createengines.content.head.CylinderHeadBlock.HAS_COIL, true), Block.UPDATE_ALL);
+					.setValue(com.createengines.content.head.CylinderHeadBlock.HAS_COIL, !plasma)
+					.setValue(com.createengines.content.head.CylinderHeadBlock.PLASMA, plasma), Block.UPDATE_ALL);
+				plasma = false;
+			}
 		}
 		set(level, at, 1, CY + 2, CZ, CEBlocks.LARGE_BATTERY.getDefaultState());
 		set(level, at, 1, CY + 3, CZ, CEBlocks.DRY_CELL.getDefaultState());

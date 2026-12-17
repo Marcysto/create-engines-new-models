@@ -78,6 +78,10 @@ fuel metering, with spark ignition for the fuels that need it. Kerosene sits bet
 boost better than gasoline. Methanol has the least energy per bucket but cools the charge most, so it suits heavy boost if
 you can pay for it.
 
+A **Spark Plug** lights a charge, an **Ignition Coil** on it makes a hotter spark, and the **Plasma Injection System** is the
+later plug: it takes the Spark Plug's place, burns faster, lights a leaner mixture and never fouls, for twice the battery
+charge a firing.
+
 Fuel is made in Create basins: seeds, saplings, sunflowers, cocoa beans or dried kelp to plant oil to diesel, diesel to
 kerosene with glowstone, sugar crops to ethanol, logs and water to methanol over a superheated base, and biodiesel from
 ethanol or methanol. Biodiesel leaves glycerin, which goes into engine oil and coolant, and used oil can be burned or

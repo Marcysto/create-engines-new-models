@@ -457,7 +457,7 @@ public final class CEConfig {
 				"How fast turbochargers wear in the wear mode, on top of wearRate. 0 stops it.")
 			.defineInRange("turboWear", 1.0, 0.0, 10.0));
 		value("wear.plugWear", builder.comment(
-				"How fast spark plugs wear in the wear mode, on top of wearRate. 0 stops it.")
+				"How fast spark plugs and plasma injection systems wear in the wear mode, on top of wearRate. 0 stops it.")
 			.defineInRange("plugWear", 1.0, 0.0, 10.0));
 		value("wear.knockWear", builder.comment(
 				"The extra piston wear a knocking engine takes in the wear mode. 0 makes knock harmless to pistons.")

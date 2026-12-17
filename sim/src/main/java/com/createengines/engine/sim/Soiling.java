@@ -62,14 +62,20 @@ final class Soiling {
 		sootPending = other.sootPending;
 	}
 
+	/** A plain plug's finished cycle. */
+	void endCycle(CycleStats current, boolean sparkPlug, @Nullable FuelSpec burningFuel) {
+		endCycle(current, sparkPlug, false, burningFuel);
+	}
+
 	/**
 	 * Takes in a finished cycle.
 	 *
 	 * @param current     the cycle's figures, before they are filed as the last cycle
 	 * @param sparkPlug   whether the cylinder has a spark plug to foul
+	 * @param plasma      whether that "plug" is a Plasma Injection System, which holds no soot
 	 * @param burningFuel the fuel the cycle burned, null if it burned none
 	 */
-	void endCycle(CycleStats current, boolean sparkPlug, @Nullable FuelSpec burningFuel) {
+	void endCycle(CycleStats current, boolean sparkPlug, boolean plasma, @Nullable FuelSpec burningFuel) {
 		double fuel = current.fuelInjected + current.oilBled;
 		if (current.result.fired() && fuel > 0) {
 			double unburnedShare = current.unburnedFraction();
@@ -80,7 +86,7 @@ final class Soiling {
 
 		if (sparkPlug && current.fuelInjected > 0) {
 			double unburned = current.unburnedFraction();
-			if (!Tuning.sparkFouling)
+			if (!Tuning.sparkFouling || plasma)
 				fouling = 0;
 			else if (current.fuelBurned <= 0) {
 				if (current.sparks > 0)

@@ -434,6 +434,14 @@
       "h": "a252ec5b7e34",
       "t": "运行一台发动机，使其排气流经排气热交换器产生足够的高温，并可在放置于其上的工作盆中完成加热配方。"
     },
+    "advancement.create_engines.fuel.plasma": {
+      "h": "13b7289b3f95",
+      "t": "物质第四态"
+    },
+    "advancement.create_engines.fuel.plasma.desc": {
+      "h": "dffa822b778d",
+      "t": "运行一台由等离子喷射系统点燃燃料的发动机。"
+    },
     "advancement.create_engines.fuel.smoke_signals": {
       "h": "2d512bbba0c2",
       "t": "烟雾信号"
@@ -2238,6 +2246,14 @@
       "h": "c549298d793d",
       "t": "除燃料外还需机油：用于润滑整台发动机。油底壳无需占用表面即可达到同样效果"
     },
+    "create_engines.goggles.head.plasma": {
+      "h": "16ae4ebf1179",
+      "t": "已安装等离子喷射系统"
+    },
+    "create_engines.goggles.head.plasma.hint": {
+      "h": "de155c55e59b",
+      "t": "相比火花塞，每次点火消耗双倍电池电量，但燃烧速度更快、能点燃更稀薄的混合气且永不会积碳。无法在其上安装点火线圈"
+    },
     "create_engines.goggles.head.spark_plug": {
       "h": "5bf3fa41b562",
       "t": "已安装火花塞"
@@ -2333,6 +2349,10 @@
     "create_engines.goggles.hp": {
       "h": "ec11de9db1a6",
       "t": "%1$s hp / %2$s hp"
+    },
+    "create_engines.goggles.ignition.plasma": {
+      "h": "069c6a1e897e",
+      "t": "等离子点火"
     },
     "create_engines.goggles.ignition.spark": {
       "h": "6fc425ed0fc8",
@@ -3306,6 +3326,10 @@
       "h": "8b1246742dca",
       "t": "重度磨损：只能通过更换新电池修复。容量降低，但仍可工作"
     },
+    "create_engines.goggles.wear.heavy_plasma": {
+      "h": "32ebdd48409b",
+      "t": "严重磨损：唯有更换新品才能解决，如此磨损会导致点火缺火"
+    },
     "create_engines.goggles.wear.heavy_plug": {
       "h": "beca533704a6",
       "t": "重度磨损：只能通过更换新火花塞修复，磨损严重的火花塞会出现缺火"
@@ -3329,6 +3353,10 @@
     "create_engines.goggles.wear.piston": {
       "h": "dfdf9e049af9",
       "t": "活塞磨损：%1$s%%"
+    },
+    "create_engines.goggles.wear.plasma": {
+      "h": "403dc554c344",
+      "t": "等离子喷射系统磨损度：%1$s%%"
     },
     "create_engines.goggles.wear.plug": {
       "h": "3184d570f025",
@@ -3421,6 +3449,10 @@
     "create_engines.part.needs_plug": {
       "h": "be6ab427ffdd",
       "t": "请先安装火花塞：线圈需安装在其上"
+    },
+    "create_engines.part.no_coil_on_plasma": {
+      "h": "857349264245",
+      "t": "点火线圈无法安装在等离子喷射系统上"
     },
     "create_engines.part.rings_full": {
       "h": "bc968dc58083",
@@ -3991,8 +4023,12 @@
       "t": "更强的火花可以点燃更稀薄的混合气，使气体燃烧稍快一些，并能烧尽可能污染普通火花塞的烟灰。"
     },
     "create_engines.ponder.electric_parts.text_5": {
-      "h": "8ff20b1f412e",
-      "t": "两者都仅从非备用电池中取电，因此对电池使用扳手可保留供起动机和火花塞使用的电量。佩戴护目镜查看缸盖会显示已安装的部件；测功机仅在缸列有多余电量时才会对其进行评估。"
+      "h": "e4074512ab06",
+      "t": "等离子喷射系统可以替代火花塞：燃烧更快、混合气更稀薄且无烟灰，每次点火消耗 400 FE（火花塞为 200 FE）。无法在其上安装点火线圈。"
+    },
+    "create_engines.ponder.electric_parts.text_6": {
+      "h": "50e3a204c1e1",
+      "t": "助力与线圈仅从非备用电池中汲取电量，因此对电池使用扳手可为其保留电量供起动机和火花塞使用。佩戴护目镜看向缸盖可查看已安装的部件；测功机仅在电池有多余电量时才会对其进行测定。"
     },
     "create_engines.ponder.engine_casing.header": {
       "h": "3736ca80c202",
@@ -6333,6 +6369,10 @@
     "item.create_engines.plant_oil_bucket": {
       "h": "9a88ac34d13c",
       "t": "植物油桶"
+    },
+    "item.create_engines.plasma_injection_system": {
+      "h": "ae78c91de4fe",
+      "t": "等离子喷射系统"
     },
     "item.create_engines.precision_injector": {
       "h": "7625dacbd2f6",

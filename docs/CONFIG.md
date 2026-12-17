@@ -194,7 +194,7 @@ The opt-in wear and tear mode (wearMode). Nothing else in this section does anyt
 | `gasketWear` | `1.0` | 0.0 to 10.0 | How fast head gaskets wear in the wear mode, on top of wearRate. 0 stops it. |
 | `sealWear` | `1.0` | 0.0 to 10.0 | How fast a rotor's apex seals wear in the wear mode, on top of wearRate. 0 stops it. |
 | `turboWear` | `1.0` | 0.0 to 10.0 | How fast turbochargers wear in the wear mode, on top of wearRate. 0 stops it. |
-| `plugWear` | `1.0` | 0.0 to 10.0 | How fast spark plugs wear in the wear mode, on top of wearRate. 0 stops it. |
+| `plugWear` | `1.0` | 0.0 to 10.0 | How fast spark plugs and plasma injection systems wear in the wear mode, on top of wearRate. 0 stops it. |
 | `knockWear` | `1.0` | 0.0 to 10.0 | The extra piston wear a knocking engine takes in the wear mode. 0 makes knock harmless to pistons. |
 | `batteryWear` | `1.0` | 0.0 to 10.0 | How fast drawing charge wears a battery in the wear mode, on top of wearRate. 0 stops it. |
 | `failureChance` | `1.0` | 0.0 to 10.0 | The chance that a badly worn rod, gasket, apex seal set or turbo fails. 0 means worn parts never fail. |

@@ -92,6 +92,15 @@ public final class CEItems {
 		.register();
 
 	/**
+	 * A better spark plug: it takes the plug's place in a head or a rotor housing, burns a charge faster, lights a leaner
+	 * mixture and never fouls, for twice the battery charge (see {@code PlasmaIgnition}).
+	 */
+	public static final ItemEntry<Item> PLASMA_INJECTION_SYSTEM = REGISTRATE.item("plasma_injection_system",
+			p -> (Item) new com.createengines.content.WornPartItem(p))
+		.model((c, p) -> p.withExistingParent(c.getName(), p.modLoc("block/cylinder_head/plasma_item")))
+		.register();
+
+	/**
 	 * Head gaskets in four tiers (see {@code Wear.Gasket}), fitted by right-clicking a head. A fitted one seals the head better whether or not
 	 * the wear mode is on; with it on, a better tier also lasts longer and takes more boost. This is the plainest, the one a head is read as
 	 * holding when none is fitted; fitting one explicitly puts a new one in.

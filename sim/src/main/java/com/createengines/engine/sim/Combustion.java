@@ -42,6 +42,8 @@ final class Combustion {
 	private boolean assisted;
 	/** Whether the charge now burning was lit by a coiled spark, which burns it faster; see {@link IgnitionCoil#BURN}. */
 	private boolean coiledBurn;
+	/** Whether it was lit by a Plasma Injection System, which burns it faster; see {@link PlasmaIgnition#BURN}. */
+	private boolean plasmaBurn;
 	/**
 	 * The air drawn in this cycle, and the same weighted by the share of the shot the linkage let through as each part of
 	 * it came in. A MAF sensor's reading is measured against their ratio: the pedal moves before the air in the cylinder
@@ -87,6 +89,7 @@ final class Combustion {
 		preignitionLoss = 0;
 		assisted = false;
 		coiledBurn = false;
+		plasmaBurn = false;
 		drawn = 0;
 		drawnLinkage = 0;
 	}
@@ -110,6 +113,7 @@ final class Combustion {
 		burning = false;
 		assisted = false;
 		coiledBurn = false;
+		plasmaBurn = false;
 		drawn = 0;
 		drawnLinkage = 0;
 	}
@@ -138,6 +142,7 @@ final class Combustion {
 		burningFuel = other.burningFuel;
 		assisted = other.assisted;
 		coiledBurn = other.coiledBurn;
+		plasmaBurn = other.plasmaBurn;
 		drawn = other.drawn;
 		drawnLinkage = other.drawnLinkage;
 	}
@@ -264,13 +269,15 @@ final class Combustion {
 			current.flameOut = 2;
 		else {
 			coiledBurn = coiled;
+			plasmaBurn = inputs.ignition().plasma();
 			startBurning();
 		}
 	}
 
-	/** The leanest equivalence ratio the plug can light now: lower with a coiled spark, higher with a worn plug. */
+	/** The leanest equivalence ratio the plug can light now: lower with a coiled spark or plasma, higher with a worn plug. */
 	private double leanLimit(boolean coiled) {
-		return IgnitionCoil.leanLimit(LEAN_LIMIT, coiled) * (inputs.wear() == Wear.NONE ? 1 : inputs.wear().lean());
+		return PlasmaIgnition.leanLimit(IgnitionCoil.leanLimit(LEAN_LIMIT, coiled), inputs.ignition().plasma())
+			* (inputs.wear() == Wear.NONE ? 1 : inputs.wear().lean());
 	}
 
 	/**
@@ -297,7 +304,8 @@ final class Combustion {
 		burnEquivalence = air < CylinderModel.MIN_FRESH_AIR ? CylinderModel.RICH_LIMIT
 			: fuelPending * burningFuel.airPerMb() / air;
 		burnRate = fuelPending
-			/ InjectorAssist.burn(IgnitionCoil.burn(inputs.burnDuration(), coiledBurn), assisted) * Mixture.flameSpeed(burnEquivalence);
+			/ InjectorAssist.burn(PlasmaIgnition.burn(IgnitionCoil.burn(inputs.burnDuration(), coiledBurn), plasmaBurn), assisted)
+			* Mixture.flameSpeed(burnEquivalence);
 		// A spark engine's charge that the boost has already squeezed past its autoignition point burns early and loses
 		// power for it. A compression engine lights itself on purpose, so it loses nothing, and neither does an unboosted
 		// engine: a charge runs hotter with speed alone, and that is the engine's business, not the boost's.

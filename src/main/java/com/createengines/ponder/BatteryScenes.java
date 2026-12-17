@@ -227,9 +227,23 @@ public final class BatteryScenes {
 			.placeNearTarget();
 		scene.idle(160);
 
+		scene.world()
+			.modifyBlock(head, s -> s.setValue(CylinderHeadBlock.HAS_COIL, false)
+				.setValue(CylinderHeadBlock.PLASMA, true), false);
+		scene.idle(10);
+		scene.overlay()
+			.showText(150)
+			.attachKeyFrame()
+			.colored(PonderPalette.RED)
+			.text("A Plasma Injection System takes the Spark Plug's place: a faster burn, a leaner mixture still and no soot, for 400 FE a firing to the plug's 200. No coil fits on it.")
+			.pointAt(util.vector()
+				.topOf(head))
+			.placeNearTarget();
+		scene.idle(160);
+
 		scene.overlay()
 			.showText(130)
-			.text("Both draw only from batteries that are not a reserve, so a Wrench on a battery keeps its charge for the starter and the plugs. Goggles on the head say what is fitted; the Dyno rates them only while the bank can spare the charge.")
+			.text("The assist and the coil draw only from batteries that are not a reserve, so a Wrench on a battery keeps its charge for the starter and plugs. Goggles on the head say what is fitted; the Dyno rates them only while the batteries can spare the charge.")
 			.pointAt(util.vector()
 				.topOf(1, 2, 3))
 			.placeNearTarget();

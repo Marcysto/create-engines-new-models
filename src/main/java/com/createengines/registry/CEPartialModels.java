@@ -53,6 +53,8 @@ public final class CEPartialModels {
 	public static final PartialModel HEAD_BLOWN_GASKET = block("cylinder_head/blown_gasket");
 	public static final PartialModel HEAD_WARPED = block("cylinder_head/warped");
 	public static final PartialModel CYLINDER_WRECK = block("cylinder/wreck");
+	/** A rotor housing's Plasma Injection System, drawn over the plug its static model shows. */
+	public static final PartialModel ROTOR_PLASMA = block("rotor_housing/plasma");
 	/** A failed set of apex seals, sprung out of a rotor housing, in the frame of a housing whose shaft stands upright. */
 	public static final PartialModel ROTOR_WRECK = block("rotor_housing/wreck");
 	/** A scorched band and a ring of heat colour, drawn at a seized piston's own pose. */

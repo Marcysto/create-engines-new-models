@@ -3,7 +3,7 @@ package com.createengines.engine.sim;
 /**
  * A cylinder's spark plug and the electrical supply behind it. A cylinder without one burns fuel only by compression
  * heating it past its autoignition temperature; with one, the charge is lit by a spark at a fixed point in the cycle
- * whatever its temperature, so fuels that compression can't light become usable.
+ * whatever its temperature, so fuels that compression can't light become usable. A {@link PlasmaIgnition} system is one too.
  */
 public interface IgnitionSource {
 
@@ -42,6 +42,34 @@ public interface IgnitionSource {
 			return true;
 		}
 	};
+
+	/** A Plasma Injection System with all the electricity it could want. */
+	IgnitionSource UNLIMITED_PLASMA = new IgnitionSource() {
+		@Override
+		public boolean installed() {
+			return true;
+		}
+
+		@Override
+		public boolean powered() {
+			return true;
+		}
+
+		@Override
+		public boolean spark() {
+			return true;
+		}
+
+		@Override
+		public boolean plasma() {
+			return true;
+		}
+	};
+
+	/** Whether this is a Plasma Injection System rather than a plug; see {@link PlasmaIgnition}. */
+	default boolean plasma() {
+		return false;
+	}
 
 	/** Whether the cylinder has a spark plug at all. */
 	boolean installed();

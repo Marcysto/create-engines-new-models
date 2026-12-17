@@ -134,6 +134,7 @@ class WearTableTest {
 		out.append("A plug lasts " + f(PlugWear.LIFE / 3600, 0) + " hours at the reference speed (a coil wears it " + f(PlugWear.COIL_FACTOR, 1)
 			+ " times as fast, soot up to " + f(PlugWear.FOULING_FACTOR, 0) + " times). From " + f(PlugWear.MISFIRE_FROM, 2)
 			+ " wear it misses sparks, up to " + f(PlugWear.MISFIRE_MAX * 100, 0) + "% of them spent. It never fails outright.\n");
+		out.append("A Plasma Injection System wears " + f(PlasmaIgnition.WEAR, 1) + " times as fast as a plug with no coil or soot.\n");
 		out.append("A turbocharger lasts " + f(TurboWear.LIFE / 3600, 0) + " hours at " + f(TurboWear.REFERENCE_BOOST, 1)
 			+ " bar of boost on warm, clean oil, loses up to " + f(TurboWear.MAX_BOOST_LOSS * 100, 0)
 			+ "% of its boost, and past half worn can fail,\nafter which it makes none until it is replaced.\n\n");

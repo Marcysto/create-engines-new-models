@@ -223,7 +223,7 @@ public final class Chamber {
 	private void finishCycle() {
 		combustion.settle();
 		CycleOutcome.settle(current);
-		soiling.endCycle(current, ignition.installed(), combustion.burningFuel());
+		soiling.endCycle(current, ignition.installed(), ignition.plasma(), combustion.burningFuel());
 		last.copyFrom(current);
 		current.reset();
 		combustion.endCycle();

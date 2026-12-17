@@ -390,7 +390,8 @@ public final class WearKeeper {
 			head.addGasketWear(Wear.gasketWear(head.gasket(), paced, temperature, model.intakePressure, span)
 				* Wear.gasketFuelFactor(model.fuelSupply.fuel()));
 			if (head.getBlockState().getValue(CylinderHeadBlock.HAS_SPARK_PLUG))
-				head.addPlugWear(PlugWear.wear(paced, model.coil.installed(), model.fouling(), span));
+				head.addPlugWear(model.ignition.plasma() ? PlugWear.plasmaWear(paced, span)
+					: PlugWear.wear(paced, model.coil.installed(), model.fouling(), span));
 			model.wear = worn(body, head);
 			if (!piston)
 				body.setDryTime(0);
@@ -440,8 +441,10 @@ public final class WearKeeper {
 			housing.addApexWear(ApexSeals.wear(WearPace.rpm(rpm, EngineController.engineLimit()), temperature, film,
 				WearPace.seconds(dt)));
 		if (first && housing.getBlockState().getValue(RotorHousingBlock.HAS_SPARK_PLUG))
-			housing.addPlugWear(PlugWear.wear(WearPace.rpm(rpm, EngineController.engineLimit()), model.coil.installed(), model.fouling(),
-				WearPace.seconds(dt)));
+			housing.addPlugWear(model.ignition.plasma()
+				? PlugWear.plasmaWear(WearPace.rpm(rpm, EngineController.engineLimit()), WearPace.seconds(dt))
+				: PlugWear.wear(WearPace.rpm(rpm, EngineController.engineLimit()), model.coil.installed(), model.fouling(),
+					WearPace.seconds(dt)));
 		model.wear = rotorState(housing);
 		if (first && rpm >= TURNING_FROM_RPM && roll(level, ApexSeals.failureChance(housing.apexWear(), rpm, dt))) {
 			failApex(level, cylinder, housing);

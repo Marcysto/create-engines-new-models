@@ -81,6 +81,7 @@ public final class ViewerEntries {
 		parts.add(new Part(CEItems.FUEL_INJECTOR.asStack(), headsAndRotors, false));
 		parts.add(new Part(CEItems.PRECISION_INJECTOR.asStack(), headsAndRotors, true));
 		parts.add(new Part(CEItems.SPARK_PLUG.asStack(), headsAndRotors, false));
+		parts.add(new Part(CEItems.PLASMA_INJECTION_SYSTEM.asStack(), headsAndRotors, false));
 		parts.add(new Part(CEItems.INJECTOR_ASSIST.asStack(), stacks(CEBlocks.CYLINDER_HEAD.asStack(), CEBlocks.PRECISION_CYLINDER_HEAD.asStack()), false));
 		parts.add(new Part(CEItems.IGNITION_COIL.asStack(), stacks(CEBlocks.CYLINDER_HEAD.asStack(), CEBlocks.PRECISION_CYLINDER_HEAD.asStack(),
 			CEBlocks.ROTOR_HOUSING.asStack()), false));

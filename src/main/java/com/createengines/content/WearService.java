@@ -93,7 +93,8 @@ public final class WearService {
 			return part;
 		if (LoadedBlocks.blockEntity(level, pos) instanceof CylinderHeadBlockEntity head)
 			return withWear(part, head.plugWear());
-		return LoadedBlocks.blockEntity(level, pos) instanceof RotorHousingBlockEntity housing ? withWear(part, housing.plugWear()) : part;
+		return LoadedBlocks.blockEntity(level, pos) instanceof RotorHousingBlockEntity housing
+			? withWear(housing.hasPlasma() ? CEItems.PLASMA_INJECTION_SYSTEM.asStack() : part, housing.plugWear()) : part;
 	}
 
 	/** The connecting rod a stack is, or null if it is not one. */

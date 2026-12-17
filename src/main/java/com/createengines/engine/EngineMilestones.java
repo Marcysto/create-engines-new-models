@@ -248,6 +248,14 @@ public final class EngineMilestones {
 		return reached;
 	}
 
+	/** A running engine with a cylinder burning on a Plasma Injection System. */
+	public static Set<Milestone> reachedPlasma(boolean runningOnPlasma) {
+		Set<Milestone> reached = EnumSet.noneOf(Milestone.class);
+		if (runningOnPlasma)
+			reached.add(Milestone.PLASMA_ENGINE);
+		return reached;
+	}
+
 	public static Set<Milestone> reachedRotary(Rotary r) {
 		Set<Milestone> reached = EnumSet.noneOf(Milestone.class);
 		if (!r.running() || r.rotorsFiring() < 1)

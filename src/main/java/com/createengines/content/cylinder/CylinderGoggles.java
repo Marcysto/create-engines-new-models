@@ -79,9 +79,11 @@ final class CylinderGoggles {
 			if (Tuning.wearMode && Knock.intensity(status.preignition()) > 0)
 				GoggleLines.add(CELang.translate("goggles.wear.knock")
 					.style(ChatFormatting.GOLD), tooltip, 1);
-			GoggleLines.add(CELang.translate("goggles.ignition.spark")
+			boolean plasma = plasmaHead(cylinder);
+			GoggleLines.add(CELang.translate(plasma ? "goggles.ignition.plasma" : "goggles.ignition.spark")
 				.style(ChatFormatting.GRAY), tooltip, 1);
-			ChargeReadout.addFouling(tooltip, status.fouling(), sneaking);
+			if (!plasma)
+				ChargeReadout.addFouling(tooltip, status.fouling(), sneaking);
 		} else if (!Float.isNaN(status.chargeTemp()) && !Float.isNaN(status.ignitionTemp()))
 			GoggleLines.add(CELang.translate("goggles.compression", com.createengines.config.Temperatures.format(Thermal.chargeDegrees(status.chargeTemp())),
 					com.createengines.config.Temperatures.format(Thermal.chargeDegrees(status.ignitionTemp())))
@@ -95,6 +97,16 @@ final class CylinderGoggles {
 				.style(ChatFormatting.RED), tooltip, 1);
 		GoggleLines.add(CELang.translate("goggles.phase", Math.round(((status.tdcAngle() % 360) + 360) % 360))
 			.style(ChatFormatting.DARK_GRAY), tooltip, 1);
+	}
+
+	/** Whether the head over {@code cylinder} holds a Plasma Injection System. */
+	private static boolean plasmaHead(CylinderBlockEntity cylinder) {
+		return cylinder.getLevel()
+			.getBlockState(cylinder.getBlockPos()
+				.relative(cylinder.getBlockState()
+					.getValue(CylinderBlock.FACING)))
+			.getOptionalValue(com.createengines.content.head.CylinderHeadBlock.PLASMA)
+			.orElse(false);
 	}
 
 	private static void addFaults(CylinderBlockEntity cylinder, int faults, List<Component> tooltip) {

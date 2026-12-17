@@ -96,7 +96,7 @@ public class CEPonderPlugin implements PonderPlugin {
 			.addStoryBoard("spark", AirFuelScenes::spark);
 		scenes.forComponents(CEBlocks.BATTERY, CEBlocks.DRY_CELL, CEBlocks.LARGE_BATTERY)
 			.addStoryBoard("spark", BatteryScenes::batterySizes);
-		scenes.forComponents(CEItems.INJECTOR_ASSIST, CEItems.IGNITION_COIL, CEBlocks.CYLINDER_HEAD)
+		scenes.forComponents(CEItems.INJECTOR_ASSIST, CEItems.IGNITION_COIL, CEItems.PLASMA_INJECTION_SYSTEM, CEBlocks.CYLINDER_HEAD)
 			.addStoryBoard("spark", BatteryScenes::electricParts);
 		scenes.forComponents(CEBlocks.STARTER)
 			.addStoryBoard("starter", StartingOilScenes::starter);

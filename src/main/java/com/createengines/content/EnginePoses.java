@@ -68,6 +68,15 @@ public final class EnginePoses {
 	private EnginePoses() {
 	}
 
+	/** A part modelled as a rotor housing's static models are (shaft upright), turned onto {@code axis} as its block state turns them. */
+	public static Matrix4f housingFrame(Axis axis) {
+		float x = axis == Axis.Y ? 0 : (float) Math.toRadians(90);
+		float y = axis == Axis.X ? (float) Math.toRadians(90) : axis == Axis.Z ? (float) Math.toRadians(180) : 0;
+		return new Matrix4f().translate(0.5f, 0.5f, 0.5f)
+			.rotate(new org.joml.Quaternionf().rotationYXZ(-y, -x, 0))
+			.translate(-0.5f, -0.5f, -0.5f);
+	}
+
 	/** A part modelled along +Y, turned onto {@code axis} and spun by {@code degrees} about it. */
 	public static Matrix4f rotatingPart(Axis axis, float degrees) {
 		return new Matrix4f().translate(0.5f, 0.5f, 0.5f)
