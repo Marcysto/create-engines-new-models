@@ -92,6 +92,10 @@ before relying on it.
   which is running under its own power (so two dry engines can't hold each other up either). Such a starter acts as with
   nothing on its input, so a charged spark engine can still be turned from its batteries, and its goggles say why. A
   running engine can still crank another. Judged each tick in `EngineStarters.judgeFeeds`.
+- **A coasting engine gives back only what it made** (2026-12-17, a player report: a motor wound up a dry engine and a
+  generator ran off its flywheel). A turning engine with no torque of its own carries its network's stress while it
+  coasts, but not once something else has turned it, until it fires again (`EngineRating.motored`, saved in `Motion` as
+  `Motored`). Turning a dry engine puts no stress on the drive, so that speed cost nothing to give.
 - **A cylinder that can't burn fuel makes no power.** A new cylinder holds stale gas, not fresh air, so one with no
   intake can't fire on the air it was built with; and the exhaust port only gives back hot gas if the cylinder has
   burned fuel recently, so pumping air can't be turned into heat. A starter holding the crank above its own speed

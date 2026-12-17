@@ -19,14 +19,16 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.level.block.Blocks;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
 /**
- * A turning engine with no torque of its own lends its network capacity only while it coasts with nothing turning it. While
- * another source turns it, the lent capacity had no fuel behind it, so one weak source and a dry engine could carry any load.
+ * A turning engine with no torque of its own lends its network capacity only while it coasts from its own firing. Neither
+ * while another source turns it nor afterwards: the lent capacity had no fuel behind it, so one weak source and a dry engine
+ * could carry any load, or be wound up for nothing and then run it off the flywheel.
  * Test engines as in {@link EngineGameTests}.
  */
 @GameTestHolder(CreateEngines.MOD_ID)
@@ -82,17 +84,23 @@ public class DryCarryGameTests {
 		});
 	}
 
-	/** The carry is kept for the coast: when the drive lets go, the dry engine carries its line at once, so it is not overstressed. */
+	/**
+	 * A dry engine wound up by a drive gives nothing back once the drive lets go: turning it cost the drive nothing, so the
+	 * presses would run off the flywheel for free. Its saved motion remembers that, or a reload would hand the energy over.
+	 */
 	@GameTest(template = "empty_large", timeoutTicks = 400)
-	public static void aDryEngineStillCarriesItsLineOnceTheDriveLetsGo(GameTestHelper helper) {
+	public static void aDryEngineGivesNothingBackOfWhatADrivePutIn(GameTestHelper helper) {
 		build(helper);
 		helper.runAtTickTime(300, () -> helper.setBlock(DRIVE, Blocks.AIR));
 		helper.runAtTickTime(305, () -> {
 			CrankshaftBlockEntity crank = helper.getBlockEntity(PRIMARY);
-			helper.assertTrue(crank.getTheoreticalSpeed() != 0, "The engine should still be coasting");
-			helper.assertTrue(crank.publishedCapacity() > 0 && !crank.isOverStressed(),
-				"A coasting engine carries its line: capacity " + crank.publishedCapacity() + ", overstressed "
+			helper.assertTrue(crank.getTheoreticalSpeed() != 0, "The engine should still be turning");
+			helper.assertTrue(crank.publishedCapacity() == 0 && crank.isOverStressed(),
+				"Speed a drive put in is not lent back: capacity " + crank.publishedCapacity() + ", overstressed "
 					+ crank.isOverStressed());
+			helper.assertTrue(crank.captureMotion().motored(), "The motion carried over should remember the drive");
+			CompoundTag saved = crank.saveWithoutMetadata(helper.getLevel().registryAccess());
+			helper.assertTrue(saved.getCompound("Motion").getBoolean("Motored"), "The drive should be saved: " + saved);
 			helper.succeed();
 		});
 	}
@@ -151,11 +159,11 @@ public class DryCarryGameTests {
 	}
 
 	/**
-	 * Two dry engines on one line, a motor turning it: neither lends, since a turning engine that is not firing drives nothing. Once
-	 * the motor lets go neither takes the other for a drive, so both carry the line as they coast.
+	 * Two dry engines on one line, a motor turning it: neither lends, since a turning engine that is not firing drives nothing. Nor
+	 * once the motor lets go: the speed they coast on is the motor's.
 	 */
 	@GameTest(template = "empty_large", timeoutTicks = 400, batch = CrankLineGameTests.COUPLING_OFF)
-	public static void twoDryEnginesOnOneLineLendOnlyAsTheyCoast(GameTestHelper helper) {
+	public static void twoDryEnginesOnOneLineNeverLendWhatAMotorPutIn(GameTestHelper helper) {
 		buildDry(helper, 2);
 		addSecondEngine(helper);
 		motor(helper, SECOND_END, Direction.WEST);
@@ -174,8 +182,8 @@ public class DryCarryGameTests {
 			CrankshaftBlockEntity first = helper.getBlockEntity(PRIMARY);
 			CrankshaftBlockEntity second = helper.getBlockEntity(SECOND_CRANK);
 			helper.assertTrue(first.getTheoreticalSpeed() != 0, "The pair should still be coasting");
-			helper.assertTrue(first.publishedCapacity() > 0 && second.publishedCapacity() > 0 && !first.isOverStressed(),
-				"Coasting, each carries the line, neither held by the other: " + first.publishedCapacity() + ", "
+			helper.assertTrue(first.publishedCapacity() == 0 && second.publishedCapacity() == 0,
+				"Coasting on the motor's speed, neither lends: " + first.publishedCapacity() + ", "
 					+ second.publishedCapacity() + ", overstressed " + first.isOverStressed());
 			helper.succeed();
 		});

@@ -40,6 +40,15 @@ final class EngineRating {
 	/** The torque curve being measured, a speed a tick, and whether {@link #torqueCurve} has ever been a whole one. */
 	Dynamometer.@Nullable Measurement rating;
 	boolean rated;
+	/** Set once something else has turned the engine, until it fires again: that speed is not the engine's to give back. */
+	boolean motored;
+
+	/** A rebuilt engine keeps its rating until it has been measured again. */
+	void carryFrom(EngineRating old) {
+		torqueCurve = old.torqueCurve;
+		rippleCurve = old.rippleCurve;
+		rated = old.rated;
+	}
 
 	/** Re-measures the torque curve when something it depends on (see {@link RatingKey}) has changed. */
 	void updateRating() {
@@ -153,7 +162,13 @@ final class EngineRating {
 		// Capacity is published per RPM of the shaft, as a stress is not: the network multiplies it by the speed. Lent as a
 		// stress it came out that many times too big. Only while it coasts: lent while something else turns it, the carry had
 		// no fuel behind it, and one weak source with a dry engine on it carried any load
-		boolean carry = target == 0 && !braking && !engine.sim.isStopped();
+		if (engine.sim.isSustaining())
+			motored = false;
+		else if (held)
+			motored = true;
+		// Nor does it coast on speed another drive gave it: turning a dry engine costs that drive nothing, so its flywheel
+		// would hand back free work
+		boolean carry = target == 0 && !braking && (held || !motored) && !engine.sim.isStopped();
 		if (carry) {
 			double speed = Math.abs(engine.primary.getTheoreticalSpeed());
 			double carried = held ? ownStress : engine.primary.networkStress() - engine.brakes.stress();

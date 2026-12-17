@@ -68,7 +68,7 @@ public final class EngineController {
 	 * the controller it was running in, so each surviving cylinder keeps its gas.
 	 */
 	public record Motion(double angle, double omega, int direction, double film, double dilution, double condition,
-						 double temperature, @Nullable EngineController source) {
+						 double temperature, boolean motored, @Nullable EngineController source) {
 	}
 
 	static final int SYNC_INTERVAL = 10;
@@ -349,6 +349,7 @@ public final class EngineController {
 		if (motion != null) {
 			sim.restore(motion.angle(), motion.omega(), motion.direction());
 			heldOmega = motion.omega();
+			ratings.motored = motion.motored();
 			// Rotor chambers repeat every three turns, so carrying only the angle could swap their gas between them
 			if (motion.source() != null)
 				sim.restoreRotary(motion.source().sim.rotaryAngle());
@@ -361,9 +362,7 @@ public final class EngineController {
 			sim.carryMeanSpeed(motion.source().sim);
 			// A rebuilt engine is re-rated from scratch, but until that is done it is still the engine it was: dropping
 			// its rating to nothing for the moment that takes would overstress everything it was driving
-			ratings.torqueCurve = motion.source().ratings.torqueCurve;
-			ratings.rippleCurve = motion.source().ratings.rippleCurve;
-			ratings.rated = motion.source().ratings.rated;
+			ratings.carryFrom(motion.source().ratings);
 		}
 		// A cylinder's gas is not saved, so an engine loaded from disk, or rejoined to the part of itself in an unloaded
 		// chunk, has to keep its speed while its cylinders fill again
@@ -461,7 +460,7 @@ public final class EngineController {
 				.condition(),
 			sim.thermal()
 				.temperature(),
-			this);
+			ratings.motored, this);
 	}
 
 	private static final int AIR_INTERVAL = 20;

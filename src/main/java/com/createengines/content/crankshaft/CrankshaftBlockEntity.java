@@ -462,6 +462,8 @@ public class CrankshaftBlockEntity extends GeneratingKineticBlockEntity implemen
 			motionTag.putDouble("Dilution", motion.dilution());
 			motionTag.putDouble("Condition", motion.condition());
 			motionTag.putDouble("Temperature", motion.temperature());
+			if (motion.motored())
+				motionTag.putBoolean("Motored", true);
 			tag.put("Motion", motionTag);
 		}
 		if (clientPacket && summary != null)
@@ -488,7 +490,7 @@ public class CrankshaftBlockEntity extends GeneratingKineticBlockEntity implemen
 				motion.getInt("Direction"), finite(motion.getDouble("Film"), 0), finite(motion.getDouble("Dilution"), 0),
 				// An engine saved before oil went off has new oil, and a block that has had time to settle
 				motion.contains("Condition") ? finite(motion.getDouble("Condition"), 1) : 1,
-				motion.contains("Temperature") ? finite(motion.getDouble("Temperature"), Thermal.NORMAL) : Thermal.NORMAL, null);
+				motion.contains("Temperature") ? finite(motion.getDouble("Temperature"), Thermal.NORMAL) : Thermal.NORMAL, motion.getBoolean("Motored"), null);
 		}
 		if (clientPacket)
 			summary = tag.contains("Summary") ? EngineSummary.read(tag.getCompound("Summary")) : null;

@@ -177,6 +177,14 @@ that changes how an existing engine behaves says so in its changelog. More on
 - [Design notes](https://github.com/R-unic/create-engines/blob/master/docs/DESIGN.md): how the simulation works
 ```
 
+## Changelog for 2.9.3
+
+- Fixed (existing builds are affected, approved by the author), **free energy from a dry engine's flywheel**: another
+  mod's motor, a water wheel or any other drive could wind up an engine with no fuel at no cost in stress, and the engine
+  then carried machines or a generator while it coasted down. An engine now carries nothing on speed something else gave
+  it, until it has fired again, so its line reads overstressed instead. An engine that runs out of fuel still carries its
+  line as it winds down. A build that used a dry engine as a flywheel store needs a real source. Reported by jl.
+
 ## Changelog for 2.9.2
 
 - Changed, **weights on Create Aeronautics (Sable) structures:** the Light Crank Throw and both hi-flow manifolds now weigh
