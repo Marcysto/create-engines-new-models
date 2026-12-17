@@ -8,8 +8,20 @@ package com.createengines.engine.sim;
  * @param torqueRpm     the speed it comes at
  * @param peakPower     power at its highest, SU
  * @param powerRpm      the speed it comes at
+ * @param speedScale    how many times as fast as the engine its shaft turned when these were taken ({@code power.rpmScale}),
+ *                      or 0 if not known: figures from before it was kept
  */
-public record PlateFigures(float peakTorque, int torqueRpm, float peakPower, int powerRpm) {
+public record PlateFigures(float peakTorque, int torqueRpm, float peakPower, int powerRpm, float speedScale) {
+
+	/** Figures whose shaft scale is not known. */
+	public PlateFigures(float peakTorque, int torqueRpm, float peakPower, int powerRpm) {
+		this(peakTorque, torqueRpm, peakPower, powerRpm, 0);
+	}
+
+	/** These figures as taken at {@code scale}; anything not a positive number is not known. */
+	public PlateFigures at(float scale) {
+		return new PlateFigures(peakTorque, torqueRpm, peakPower, powerRpm, scale > 0 && Float.isFinite(scale) ? scale : 0);
+	}
 
 	/** What a plate holds before it has been stamped. */
 	public static final PlateFigures NONE = new PlateFigures(0, 0, 0, 0);

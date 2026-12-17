@@ -88,10 +88,15 @@ public final class Governor {
 	 * @param signal  the redstone strength at the governor
 	 */
 	public static double commanded(double setting, int signal) {
+		return commanded(setting, signal, MIN_COMMANDED);
+	}
+
+	/** {@link #commanded(double, int)} with the floor in the setting's own units, for a shaft geared off the engine. */
+	public static double commanded(double setting, int signal, double floor) {
 		if (signal <= 0)
 			return setting;
 		double asked = setting * Math.min(signal, Throttle.FULL_SIGNAL) / Throttle.FULL_SIGNAL;
-		return Math.min(setting, Math.max(MIN_COMMANDED, asked));
+		return Math.min(setting, Math.max(floor, asked));
 	}
 
 	/**

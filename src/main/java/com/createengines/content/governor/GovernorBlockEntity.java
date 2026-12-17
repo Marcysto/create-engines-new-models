@@ -3,6 +3,7 @@ package com.createengines.content.governor;
 import java.util.List;
 
 import com.createengines.content.GoggleLines;
+import com.createengines.engine.EngineController;
 import com.createengines.engine.Signals;
 import com.createengines.engine.sim.Governor;
 import com.createengines.engine.topology.EngineMember;
@@ -108,7 +109,8 @@ public class GovernorBlockEntity extends SmartBlockEntity implements IHaveGoggle
 
 	/** The speed it holds right now: the setting, turned down by whatever redstone signal reaches it. */
 	public double governedSpeed() {
-		return Governor.commanded(target(), command());
+		// The floor is the engine's speed, and the setting the shaft's (power.rpmScale)
+		return Governor.commanded(target(), command(), Governor.MIN_COMMANDED * EngineController.speedScale());
 	}
 
 	/**

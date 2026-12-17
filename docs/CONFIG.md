@@ -251,6 +251,8 @@ setting to tune, so it is not in the generated tables.
   in force is never more than `maxRotationSpeed` / 256 (nor less than 1 when set above 1). An engine that ran past 256 RPM
   under a raised limit needs that limit multiplied by the scale to keep all of its range. What shows or sets a speed on an
   engine (goggles, Dynamometer, governor, Black Box, Display Link, sound) uses shaft speed; advancements judge the engine's own.
+  Exhaust, smoke, shake and intake effects follow the shaft too, as the sound does. The least a redstone signal turns a
+  Governor down to is 20 RPM of the engine (160 of the shaft at 8).
   A Starter's input, and a supercharger driven by a separate shaft, act on the engine as at 1; a motor, supercharger or the
   engine's own alternator on the engine's shaft is geared with it, so an alternator takes and makes what it does at 1.
 - **A known quirk of `rpmScale`: machines on the shaft cost more.** A faster shaft carries the same total SU, but whatever it

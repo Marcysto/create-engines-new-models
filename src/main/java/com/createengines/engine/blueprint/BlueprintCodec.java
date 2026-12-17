@@ -39,11 +39,13 @@ public final class BlueprintCodec {
 	private static final String PREFIX = "CEBP";
 	/** Largest packed figure (tenths of SU, or RPM) a blueprint may carry. */
 	private static final int MAX_FIGURE = 100_000_000;
+	/** The top of {@code power.rpmScale}'s range. */
+	private static final float MAX_SCALE = 12;
 
 	private BlueprintCodec() {
 	}
 
-	/** Writes the current format. The blueprint must pass {@link BlueprintRules#checkShape}. */
+	/** Writes the oldest format that holds everything in it. The blueprint must pass {@link BlueprintRules#checkShape}. */
 	public static String encode(Blueprint blueprint) throws BlueprintException {
 		BlueprintRules.checkShape(blueprint);
 		byte[] body = writeBody(blueprint);
@@ -57,7 +59,7 @@ public final class BlueprintCodec {
 				int n = deflater.deflate(chunk);
 				packed.write(chunk, 0, n);
 			}
-			String text = PREFIX + Blueprint.FORMAT_VERSION + ":"
+			String text = PREFIX + (scaled(blueprint.figures()) ? 3 : 2) + ":"
 				+ Base64.getUrlEncoder().withoutPadding().encodeToString(packed.toByteArray());
 			if (text.length() > Limits.MAX_TEXT)
 				throw new BlueprintException(Refusal.TOO_LARGE, "text is " + text.length() + " characters");
@@ -100,8 +102,7 @@ public final class BlueprintCodec {
 		}
 		byte[] body = unpack(packed);
 		Blueprint blueprint = switch (version) {
-			case 1 -> readBody(body, false);
-			case 2 -> readBody(body, true);
+			case 1, 2, 3 -> readBody(body, version);
 			default -> throw new BlueprintException(Refusal.NEWER_FORMAT, "format " + version);
 		};
 		BlueprintRules.checkShape(blueprint);
@@ -175,7 +176,7 @@ public final class BlueprintCodec {
 		return bytes.toByteArray();
 	}
 
-	private static Blueprint readBody(byte[] body, boolean withFigures) throws BlueprintException {
+	private static Blueprint readBody(byte[] body, int version) throws BlueprintException {
 		try (DataInputStream in = new DataInputStream(new ByteArrayInputStream(body))) {
 			String name = readString(in, Limits.MAX_NAME);
 			String builder = readString(in, Limits.MAX_NAME);
@@ -201,7 +202,7 @@ public final class BlueprintCodec {
 				}
 				parts.add(new Blueprint.Part(x, y, z, block, state, dials));
 			}
-			PlateFigures figures = withFigures ? readFigures(in) : null;
+			PlateFigures figures = version >= 2 ? readFigures(in, version >= 3) : null;
 			if (in.read() != -1)
 				throw new BlueprintException(Refusal.CORRUPT, "bytes after the last part");
 			return new Blueprint(name, builder, parts, figures);
@@ -217,7 +218,11 @@ public final class BlueprintCodec {
 		return count;
 	}
 
-	/** The format 2 trailer: a flag, then the four figures if there are any. */
+	private static boolean scaled(PlateFigures figures) {
+		return figures != null && figures.speedScale() > 0;
+	}
+
+	/** The trailer: a flag, the four figures if there are any, and from format 3 the shaft scale they were taken at. */
 	private static void writeFigures(DataOutputStream out, PlateFigures figures) throws IOException {
 		if (figures == null) {
 			out.writeByte(0);
@@ -226,11 +231,14 @@ public final class BlueprintCodec {
 		out.writeByte(1);
 		for (int value : figures.pack())
 			writeVarInt(out, value);
+		if (scaled(figures))
+			out.writeFloat(figures.speedScale());
 	}
 
-	private static PlateFigures readFigures(DataInputStream in) throws IOException, BlueprintException {
+	private static PlateFigures readFigures(DataInputStream in, boolean withScale) throws IOException, BlueprintException {
 		int flag = in.readUnsignedByte();
-		if (flag == 0)
+		// Format 3 is only written for scaled figures
+		if (flag == 0 && !withScale)
 			return null;
 		if (flag != 1)
 			throw new BlueprintException(Refusal.CORRUPT, "bad figures flag");
@@ -243,7 +251,12 @@ public final class BlueprintCodec {
 		PlateFigures figures = PlateFigures.unpack(packed);
 		if (!figures.stamped())
 			throw new BlueprintException(Refusal.CORRUPT, "figures with no power in them");
-		return figures;
+		if (!withScale)
+			return figures;
+		float scale = in.readFloat();
+		if (!(scale > 0 && scale <= MAX_SCALE))
+			throw new BlueprintException(Refusal.CORRUPT, "a shaft scale out of range");
+		return figures.at(scale);
 	}
 
 	private static void writeString(DataOutputStream out, String text) throws IOException {

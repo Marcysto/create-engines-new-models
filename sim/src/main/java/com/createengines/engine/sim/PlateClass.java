@@ -67,13 +67,13 @@ public final class PlateClass {
 	}
 
 	/**
-	 * The rating for a plate's figures, stamped with the shaft turning {@code speedScale} times as fast as the engine
-	 * ({@code power.rpmScale}): its torque is read back to the engine's own, so the setting does not move it.
+	 * The rating for a plate's figures, its torque read back to the engine's own, so {@code power.rpmScale} does not move
+	 * it: by the scale the figures were taken at, or {@code speedScale}, the one in force now, if they do not say.
 	 */
 	public static int rating(PlateFigures figures, double speedScale) {
 		if (figures == null || !figures.stamped())
 			return 0;
-		return rating(figures.peakPower(), figures.peakTorque() * Math.max(speedScale, 1e-6));
+		return rating(figures.peakPower(), figures.peakTorque() * Math.max(figures.speedScale() > 0 ? figures.speedScale() : speedScale, 1e-6));
 	}
 
 	/** The class a rating falls in; null for no rating. */
@@ -100,7 +100,10 @@ public final class PlateClass {
 	public static boolean stale(PlateFigures stamped, PlateFigures now) {
 		if (stamped == null || now == null || !stamped.stamped() || !now.stamped())
 			return false;
-		return moved(stamped.peakPower(), now.peakPower()) || moved(stamped.peakTorque(), now.peakTorque());
+		// Torque per RPM of the engine, where both say what their shaft turned at, so a changed rpmScale is not a changed engine
+		boolean scaled = stamped.speedScale() > 0 && now.speedScale() > 0;
+		return moved(stamped.peakPower(), now.peakPower()) || moved(stamped.peakTorque() * (scaled ? stamped.speedScale() : 1),
+			now.peakTorque() * (scaled ? now.speedScale() : 1));
 	}
 
 	private static boolean moved(double before, double after) {

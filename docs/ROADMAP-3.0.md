@@ -4059,18 +4059,22 @@ shaft's.
 - **Not in scope:** the documented quirk that other machines on a faster shaft take more stress, which is Create's.
 
 **Audited and tested without the new parts (2026-12-17).** `SpeedPassGameTests` holds a governed engine at 1, 2 and 8, a
-and a starter with its own drive at 8; `SpeedScaleGameTests` keeps the Dynamometer and alternator. **Still open:** an
-unscaled engine past 256 is tested only in the simulation (`SimTablesTest`); the small GameTest rigs top out near 225 RPM,
-even with `bearingFriction` at 0, so it needs a bigger, higher-revving rig.
+and a starter with its own drive at 8; `SpeedScaleGameTests` keeps the Dynamometer and alternator. An unscaled engine
+past 256 is run by a precision cylinder with `bearingFriction` at 0, which tops out at 258: its speed and capacity are
+checked there, but not a Governor holding it (no small rig has the speed to spare).
 One fault fixed: the least capacity change worth publishing was not geared (list it under Exceptions in the 2.10.0 record).
-Still to do with the new parts: the same checks with them fitted. Found and left, for the author:
+Still to do with the new parts: the same checks with them fitted.
 
-- A redstone signal turns a Governor down to no less than 20 RPM of the shaft, which at 8 is 2.5 RPM of the engine and a
-  stall, where at 1 it is 20.
-- A Maker's Plate or blueprint stamped at one `rpmScale` reads another class if the server's setting is changed afterwards,
-  since the scale it was stamped at is not saved.
-- Exhaust, smoke, shake and intake effects go by shaft speed with fixed thresholds, so at a high scale they reach their
-  fastest look at a low engine speed. CONFIG.md says sound uses shaft speed; these follow it.
+The three faults found, as the author decided them (2026-12-17):
+
+- **Governor under redstone:** the floor is 20 RPM of the engine at any scale (it was 20 of the shaft, 2.5 of the engine at 8).
+  The small test engine stalls at that floor at scale 1 too.
+- **Maker's Plate and blueprint:** the scale is saved with the stamp. A blueprint carries it only when it is not 1
+  (format 3, `CEBP3:`), so a default server's strings still open in 2.9; the price is that a blueprint stamped at 1 is
+  read at the server's current scale.
+- **Exhaust, smoke, shake and intake effects:** they stay on shaft speed, as the sound does.
+
+The first and second change builds only where `rpmScale` is not 1: list both under Exceptions in the 2.10.0 record.
 
 ### Compatibility and what ships with them
 
