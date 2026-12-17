@@ -3993,9 +3993,9 @@ An intake part that does the fuel mixing, for an early engine with no injectors 
 - **No dial.** A mixture setting at 100% would make it a MAF sensor for less.
 - **Costs:** the venturi takes 8% of the intake's flow, the mixture is rich, and there is no precision version or Injector
   Assist, so the most it can give is the plain injector's limit.
-- **Fuels:** the early ones (author, 2026-12-17): Plant Oil, Used Oil, Diesel, Biodiesel and Gasoline. Not Methanol (the
-  author's example), and so not Ethanol or Kerosene either, the other fuels for later builds. An item or fluid tag names
-  what it takes, so a pack or addon can add its own; a fuel it refuses gives no shot, and the goggles say why.
+- **Fuels:** the early ones (author, 2026-12-17): Plant Oil, Used Oil, Diesel, Biodiesel, Gasoline and Kerosene (easier
+  to make than Gasoline, the author). Not Methanol (the author's example), nor Ethanol, the fuels for later builds. An item
+  or fluid tag names what it takes, so a pack or addon can add its own; a fuel it refuses gives no shot, and the goggles say why.
 - **Fuel cut and throttle:** the camshaft's redstone, the Compression Brake, the governors and the Throttle Body work as
   they do with injectors. It has no throttle of its own.
 - **Fuel:** piped into the carburetor, which shares the engine's gallery with the heads.
