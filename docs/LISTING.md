@@ -177,6 +177,12 @@ that changes how an existing engine behaves says so in its changelog. More on
 - [Design notes](https://github.com/R-unic/create-engines/blob/master/docs/DESIGN.md): how the simulation works
 ```
 
+## Changelog for 2.10.0
+
+- Fixed (only builds with `power.rpmScale` other than 1 are affected), **capacity on a geared shaft**: the smallest change
+  an engine told its network about was not geared with the shaft, so at a high scale a small engine could offer a few
+  percent more or less than it is rated at. It now follows its rating as closely as at 1.
+
 ## Changelog for 2.9.3
 
 - Fixed (existing builds are affected, approved by the author), **free energy from a dry engine's flywheel**: another
