@@ -44,7 +44,7 @@ question, not an obstacle ([CLAUDE.md](../CLAUDE.md)).
 | 2.7 | Laughing Gas (working title; was Many Tongues until 2026-12-02) | **The baseline translations** (author, 2026-11-29; moved here from 2.6 on 2026-12-01, below) and **a translation harness** that translates all new and changed text by machine (author, 2026-11-29; placed here rather than in 3.0 by choice, as the author left it open); **nitrous oxide**: a liquid, a vaporiser and a gas in the intake manifolds (author, 2026-11-23; moved from 2.6 on 2026-12-01); **shipped as 2.7.0 (2026-12-03), and 2.7.1 the same day**; nitrous went out whole, but the translations went out unfinished (Russian 491 lines, the other languages none, exception E6); Russian, Chinese and Turkish were completed in 2.8.0 and five languages are still to do | Medium to large |
 | 2.8 | Breathing Room (working title) | **a hi-flow intake and exhaust manifold pair**: drop-in blocks that breathe more at high flow, with the standard manifolds unchanged (author, 2026-12-02, made a pair 2026-12-03; built 2026-12-04); **a dyeable, deeper Maker's Plate**: dye for the face and rim, glow ink, torque on the plate, a stale-stamp note and a performance rating and class from D to X, scored from power and torque (author, 2026-12-02; built 2026-12-03), and plates that join into bigger plates (author, 2026-12-04; built); **shafts and cogwheels geared one to one are part of the engine** for flywheels and alternators, not starters (author, 2026-12-03; built); **differentials**: two engines summed onto one shaft, or one engine split across two loads, open, limited-slip or locked (author, 2026-12-03; splitting and summing blocks, with recipes, models and Ponder pages, built 2026-12-04); **shipped as 2.8.0 (2026-12-06), with 2.8.1 the same day** (a sound crash fix) | Medium |
 | 2.9 | Loose Ends (working title) | **Tier 1, planned (author, 2026-12-06):** the Forge 1.20.1 port (its own release), the dry-engine capacity last case, a Fahrenheit toggle, subtitles for every sound, the rest of the addon API (API 1.5: fuel supply, combustion model, animation), a balanced crank throw block, and used oil into the Flare Stack. **Tier 2, designed, waiting for a yes:** split crank pins, a turbo-damage diesel runaway in wear mode, a benchtop designer. **Lowest priority:** a pinion-and-ring-gear starter; two-strokes (no design, the author is not confident). **Won't do:** two-rod cranks. Also saved: faults heard by ear, the differentials' finish, five missing languages, stale Pocket Sized and Aeronautics rows; proposed | Medium |
-| 2.10 | (no title yet) | **Aeronautics prop wash cools a radiator** (author, 2026-12-16) | Small |
+| 2.10 | (no title yet) | **Aeronautics prop wash cools a radiator** (author, 2026-12-16); a **carburetor** that mixes the fuel itself and a **Plasma Injection System**, a better spark plug (author, 2026-12-17) | Medium |
 | 3.0 | Clean Slate | The second breaking cleanup: drop 1.x migrations, regenerate baselines, API 2.0 | Large |
 
 **Shipped so far (tags):** 2.0.0 (2026-11-21), 2.0.1 and 2.0.2 (2026-11-22), 2.1.0 (2026-11-23), 2.2.0 (2026-11-24), 2.3.0 (2026-11-25), 2.4.0 (2026-11-27), 2.5.0 (2026-11-29), 2.5.1 (2026-11-30), 2.6.0 (2026-12-01), 2.7.0 and 2.7.1 (2026-12-03), and 2.8.0 and 2.8.1 (2026-12-06). 2.9 is proposed and
@@ -3981,6 +3981,71 @@ front of it does nothing. It should count as a fan does (author, 2026-12-16).
   `[compat]` setting, on by default, approved by name and recorded under Exceptions; off by default if not.
 - **Tests:** a GameTest in the Sable run (a hot engine, a propeller blowing at its radiator, then stopped, then facing
   away), the goggles line naming the source, the radiator's Ponder page, `CONFIG.md` and the changelog.
+
+### Carburetor
+
+An intake part that does the fuel mixing, for an early engine with no injectors to tune and no MAF sensor (author,
+2026-12-17). One feeds every cylinder on its intake network, however many.
+
+- **What it does:** each cylinder gets its shot from the air it drew in, at a fixed 1.15 times balanced, at the moment an
+  injector would have given it, so the cam still times it and compression engines work. The heads on its network need no
+  Fuel Injector. This is the MAF sensor's metering with a fixed, rich target, so the burn code does not change.
+- **No dial.** A mixture setting at 100% would make it a MAF sensor for less.
+- **Costs:** the venturi takes 8% of the intake's flow, the mixture is rich, and there is no precision version or Injector
+  Assist, so the most it can give is the plain injector's limit.
+- **Fuels:** all of them (proposed), plant oil and diesel included, since early engines run on those.
+- **Fuel cut and throttle:** the camshaft's redstone, the Compression Brake, the governors and the Throttle Body work as
+  they do with injectors. It has no throttle of its own.
+- **Fuel:** piped into the carburetor, which shares the engine's gallery with the heads.
+- **Beside other parts:** a head's injector does nothing on a carburetted network, and a MAF sensor there is ignored (the
+  goggles say both). Fuel Metering and the Timing Tool's *Tune fuel* have nothing to set.
+- **Recipe (proposed):** andesite casing, fluid pipe, copper and iron sheets; early, beside the Fuel Injector.
+
+### Plasma Injection System
+
+A better spark plug, for later in the game but not the end of it (author, 2026-12-17).
+
+- **What it does:** takes the Spark Plug's place in a head or Rotor Housing. It burns a charge in 0.75 of the time, lights
+  down to 0.6 of the plug's leanest mixture (equivalence 0.3), and never fouls.
+- **Costs:** 2 sparks a firing against the plug's 1, so one alternator on the crank carries 12 cylinders, against 24 with
+  plugs and 16 with coils. A flat battery stops it as it stops a plug.
+- **Against the Ignition Coil:** the coil stays the cheaper step (burn 0.9, lean limit 0.35, soot mostly burnt through) and
+  does not fit on a Plasma Injection System.
+- **What it is not:** a fuel saving. In the sim a lean charge does less work per mB, so the lean limit buys steadiness under
+  boost and with worn parts, and the gain in power is at high RPM.
+- **Wear mode:** it wears as a plug does, more slowly.
+- **Recipe (proposed):** a Spark Plug, two electron tubes and a Precision Mechanism, two to a craft.
+
+### Balance, as measured
+
+A crude straight-four on the dyno, sea level, `sim.jar` of 2026-12-17, with the carburetor stood in for by the MAF metering
+at 1.15 and 0.92 flow, and the plasma burn by a shortened burn time. Peak power against a MAF sensor at 100%:
+
+| | Plant Oil | Diesel | Gasoline |
+|---|---|---|---|
+| Injectors at the default 100% | 74% | 91% | 82% |
+| Carburetor | 72% | 74% | 74% |
+| Injectors at 120% | 94% | 94% | 94% |
+
+- The carburetor's peak is just under an untouched injector's and well under a tuned one's. It is better away from that
+  peak: on gasoline, work a cycle at 64 RPM is 40.6 against 28.9 at the default, and at 192 RPM 16.0 against 14.2.
+- It does about 30% less work per mB than the MAF sensor.
+- On one turbo (0.6 and 1.5 bar, diesel, gasoline and ethanol) it makes 69% to 89% of the MAF engine's peak, never more.
+- A burn of 0.75 is worth a few percent of peak power on gasoline and somewhat under a fifth more work at 256 RPM; the coil's
+  0.9 is worth about 8% there. The lean limit and the battery cost were not simulated.
+
+The numbers are a first pass and are the author's to tune. Not covered: precision parts, rotaries, stacked boost.
+
+### Compatibility and what ships with them
+
+Both are new, so existing builds run as they did and `compat/behaviour.txt` and `trajectories.txt` must not move.
+
+- **Advancements:** one for running each. A carburetted cylinder must not count towards *Dialed In* or the MAF sensor's
+  rows, which its automatic 1.15 would otherwise hand out.
+- **Tests:** sim tests for the figures above (carburetor under MAF and under a tuned injector; plasma against coil),
+  GameTests for each block and item, `HitboxFitTest`, `pitest`, the Forge port.
+- **The rest:** models, goggles, Ponder pages, blueprints and the Bank Builder, wear (plasma), Sable weights, translations,
+  trailer shots, changelog.
 
 ## Known bug, not placed: a dry engine lends capacity while driven (found 2026-12-01)
 
