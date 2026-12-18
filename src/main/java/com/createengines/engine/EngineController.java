@@ -138,7 +138,7 @@ public final class EngineController {
 	/** Ticks left that a heavy starter is still choking the engine; full strength until {@link #COLD_ASSIST_FADE} remain. */
 	int coldAssistTicks;
 	@Nullable BlockPos activeStarter;
-	private final EngineStarters starters;	/** What the spark plugs draw from, told how cold the engine is each tick and drawn on by a starter. */
+	final EngineStarters starters;	/** What the spark plugs draw from, told how cold the engine is each tick and drawn on by a starter. */
 	private final BatteryIgnition ignitionSupply;
 	/** Whether a working cylinder has a spark plug: only a spark engine's starter draws on the batteries. */
 	private final boolean sparkEngine;

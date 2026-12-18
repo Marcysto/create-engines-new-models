@@ -96,6 +96,11 @@ before relying on it.
   generator ran off its flywheel). A turning engine with no torque of its own carries its network's stress while it
   coasts, but not once something else has turned it, until it fires again (`EngineRating.motored`, saved in `Motion` as
   `Motored`). Turning a dry engine puts no stress on the drive, so that speed cost nothing to give.
+- **A battery-turned engine carries the pumps that start it** (2026-12-18, the author). While a starter the batteries are
+  turning (not a shaft-driven one: a generator on the line could feed its drive, a loop) is cranking an engine, the engine
+  lends the line what it asks, up to 16 SU per RPM per plain starter (`EngineRating.STARTER_CARRY`, four of Create's
+  mechanical pumps; a Heavy Starter counts for more), on top of its own starters' stress, so fuel, oil and coolant can be
+  pumped into the heads to start it. Presses and the like beyond that read overstressed.
 - **A cylinder that can't burn fuel makes no power.** A new cylinder holds stale gas, not fresh air, so one with no
   intake can't fire on the air it was built with; and the exhaust port only gives back hot gas if the cylinder has
   burned fuel recently, so pumping air can't be turned into heat. A starter holding the crank above its own speed

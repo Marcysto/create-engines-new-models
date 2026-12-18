@@ -130,19 +130,13 @@ public class DryCarryGameTests {
 
 	/**
 	 * A dry spark engine cranked by its starter from the batteries, with two presses on its line: the starter turns it, so it lends
-	 * no more than its own starters put on its own network, with the carry's headroom. That starter's input is not on the line, so
-	 * that is nothing, and the presses are not carried.
+	 * no more than its own starters put on its own network, with the carry's headroom, and what the line asks up to 16 SU per RPM
+	 * per plain starter (four mechanical pumps). That starter's input is not on the line, so the first is nothing: four presses
+	 * (8 each) are more than it carries and the line reads overstressed.
 	 */
 	@GameTest(template = "empty_large", timeoutTicks = 400)
 	public static void aDryEngineCrankedFromItsBatteriesLendsOnlyItsStartersStress(GameTestHelper helper) {
-		TestEngine.buildSpark(helper.getLevel(), helper.absolutePos(BlockPos.ZERO), true);
-		((CylinderHeadBlockEntity) helper.getBlockEntity(HEAD)).tank()
-			.drain(1000, FluidAction.EXECUTE);
-		helper.setBlock(TestEngine.ALTERNATOR, Blocks.AIR);
-		helper.setBlock(TestEngine.MOTOR, Blocks.AIR);
-		helper.setBlock(PRESS, alongX(AllBlocks.SHAFT.getDefaultState()));
-		placePresses(helper, 2);
-		((BatteryBlockEntity) helper.getBlockEntity(TestEngine.BATTERY)).charge(BatteryBlockEntity.CAPACITY);
+		buildBatteryCranked(helper, 4);
 		helper.runAtTickTime(100, () -> {
 			CrankshaftBlockEntity crank = helper.getBlockEntity(PRIMARY);
 			StarterBlockEntity starter = helper.getBlockEntity(STARTER);
@@ -151,11 +145,37 @@ public class DryCarryGameTests {
 				"The batteries should crank the engine: electric " + starter.isElectric() + ", speed " + speed);
 			double own = starter.hasNetwork() && starter.network.equals(crank.network) ? starter.drag() * Math.abs(starter.getTheoreticalSpeed()) : 0;
 			double lent = crank.publishedCapacity() * speed;
-			helper.assertTrue(lent <= 2 * own + 0.5,
-				"A cranked dry engine lends only its own starters' stress, with headroom: " + lent + " SU against " + own
-					+ " of its starters and " + crank.networkStress() + " on the line");
+			helper.assertTrue(lent <= 2 * own + 16 * starter.strength() * speed + 0.5,
+				"A cranked dry engine lends only its own starters' stress, with headroom, and what its starter can carry: " + lent
+					+ " SU against " + own + " of its starters and " + crank.networkStress() + " on the line");
 			helper.succeed();
 		});
+	}
+
+	/** The same engine with one press, a few pumps' load: the batteries' starter carries the line, which is not overstressed. */
+	@GameTest(template = "empty_large", timeoutTicks = 400)
+	public static void aDryEngineCrankedFromItsBatteriesCarriesPumps(GameTestHelper helper) {
+		buildBatteryCranked(helper, 1);
+		helper.runAtTickTime(100, () -> {
+			CrankshaftBlockEntity crank = helper.getBlockEntity(PRIMARY);
+			double speed = Math.abs(crank.getTheoreticalSpeed());
+			helper.assertTrue(speed != 0 && crank.networkStress() > 0 && !crank.isOverStressed(),
+				"The line's load should be carried: speed " + speed + ", stress " + crank.networkStress() + ", overstressed "
+					+ crank.isOverStressed() + ", capacity " + crank.publishedCapacity());
+			helper.succeed();
+		});
+	}
+
+	/** A dry spark engine, its alternator and motor gone, {@code presses} presses on its line and full batteries to crank it. */
+	private static void buildBatteryCranked(GameTestHelper helper, int presses) {
+		TestEngine.buildSpark(helper.getLevel(), helper.absolutePos(BlockPos.ZERO), true);
+		((CylinderHeadBlockEntity) helper.getBlockEntity(HEAD)).tank()
+			.drain(1000, FluidAction.EXECUTE);
+		helper.setBlock(TestEngine.ALTERNATOR, Blocks.AIR);
+		helper.setBlock(TestEngine.MOTOR, Blocks.AIR);
+		helper.setBlock(PRESS, alongX(AllBlocks.SHAFT.getDefaultState()));
+		placePresses(helper, presses);
+		((BatteryBlockEntity) helper.getBlockEntity(TestEngine.BATTERY)).charge(BatteryBlockEntity.CAPACITY);
 	}
 
 	/**

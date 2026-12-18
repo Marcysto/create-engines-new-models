@@ -201,6 +201,12 @@ that changes how an existing engine behaves says so in its changelog. More on
   A blueprint stamped at a scale other than 1 records it too and is written as `CEBP3:`, which older releases cannot
   open; one stamped at 1 is still `CEBP2:` and is read at the server's current scale.
 
+- Changed (existing builds can be affected, asked for by the author), **a battery starter can carry the pumps that start
+  the engine**: an engine a starter is turning from the batteries now carries its line's load up to 16 SU per RPM per
+  starter (four mechanical pumps; a Heavy Starter more), so fuel, oil and coolant can be pumped into the heads to start it.
+  Anything heavier on the line (presses, a generator) is still not carried until the engine fires, and a starter turned by
+  a shaft carries nothing extra.
+
 ## Changelog for 2.9.3
 
 - Fixed (existing builds are affected, approved by the author), **free energy from a dry engine's flywheel**: another

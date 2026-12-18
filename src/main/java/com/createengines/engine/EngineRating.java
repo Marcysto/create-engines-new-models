@@ -138,6 +138,14 @@ final class EngineRating {
 	 */
 	private static final double CARRY_HEADROOM = 2;
 
+	/**
+	 * The most an engine turned by batteries' starters lends its network for the load on it, SU per RPM per plain starter (a Heavy
+	 * Starter counts for more): four of Create's mechanical pumps (4 each), enough to pump fuel, oil and coolant into the heads
+	 * but not to run presses, which need the engine firing. Only a battery starter carries: a shaft-driven one's drive could be
+	 * fed by a generator on the line it carries, a loop, while the alternator of a battery-cranked engine makes no charge.
+	 */
+	static final double STARTER_CARRY = 16;
+
 	/** Whether the capacity was last held at nothing for a brake that something else was driving. */
 	private boolean wasBraking;
 	/** Whether a carry was last held back because something else turned the engine. */
@@ -179,6 +187,12 @@ final class EngineRating {
 			double speed = Math.abs(engine.primary.getTheoreticalSpeed());
 			double carried = held ? ownStress : engine.primary.networkStress() - engine.brakes.stress();
 			target = speed == 0 ? 0 : CARRY_HEADROOM * Math.max(0, carried) / speed;
+			// A starter the batteries are turning carries the line's load, up to what it can, so pumps can feed the heads to start it
+			double strength = held && speed != 0 ? engine.starters.batteryStrength() : 0;
+			if (strength > 0) {
+				double load = Math.max(0, engine.primary.networkStress() - engine.brakes.stress() - ownStress);
+				target += Math.min(CARRY_HEADROOM * load / speed, STARTER_CARRY * strength);
+			}
 		}
 		float current = engine.primary.publishedCapacity();
 		ticksSinceCapacity++;
