@@ -27,13 +27,10 @@ final class ShaftPublisher {
 	/** The least change worth sending, as a share of the speed last sent. */
 	private static final float DEADBAND = 0.04f;
 	private static final float EAGER_DEADBAND = 0.01f;
-	/** How long after the throttle is asked to move the shaft is told of smaller changes and the quicker mean. */
-	private static final int EAGER_TICKS = 60;
-
 	private final CrankshaftBlockEntity primary;
 	private final EngineSimulation sim;
 	private int sinceSent = INTERVAL;
-	private int eagerTicks;
+	private final ShownSpeed shown = new ShownSpeed();
 	/** Set while the speed last sent is the quicker mean's, which the steadier one has yet to catch up with. */
 	private boolean ahead;
 
@@ -45,19 +42,16 @@ final class ShaftPublisher {
 	/** Once a tick: whether a throttle, a rack or a governed speed was asked to move. */
 	void throttle(boolean moved) {
 		sim.noteThrottle(moved);
-		if (moved)
-			eagerTicks = EAGER_TICKS;
-		else if (eagerTicks > 0)
-			eagerTicks--;
+		shown.tick(moved, sim.slidingRpm(), sim.meanRpm());
 	}
 
 	boolean eager() {
-		return eagerTicks > 0;
+		return shown.eager();
 	}
 
 	/** The engine speed to show and to send, RPM: the quicker mean just after a throttle change, the steadier one otherwise. */
 	double shownRpm() {
-		return eager() ? sim.slidingRpm() : sim.meanRpm();
+		return shown.rpm(sim.slidingRpm(), sim.meanRpm());
 	}
 
 	/** Ticks to wait between two speeds on this network now. */

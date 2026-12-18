@@ -1833,6 +1833,12 @@ showed as a rise, a drop and a rise again, and a release the same the other way.
 so it is whole while the throttle is moving and gone by the time the mean has caught up. The overshoot is now under 2%
 (`SlidingSpeedEngineTest.aTappedThrottleIsNotCarriedPastWhereTheCrankSettles`). Display only; the behaviour guards do not move.
 
+**Handing the speed over smoothly (2026-12-18).** The 60 ticks after a throttle change show the quicker mean, then the figure
+switched at once to the steadier one, which still lags a climb or fall: it dropped by about 2% (a dip), then ramped back up, worst
+on a light, fast-ripple engine like a lightweight rotor. `ShownSpeed` (split out of `ShaftPublisher` so it is unit tested) now fades
+the quicker mean's lead over the steadier one out over 100 ticks, so there is no step
+(`ShownSpeedTest`). It reaches the shaft, goggles and readouts; the simulation and the behaviour guards do not move.
+
 Capacity updates (`notifyStressCapacityChange` → `KineticNetwork.updateCapacityFor`) are cheap (a sum plus a sync), but
 we still rate-limit them to every ~5 ticks and only on meaningful change. Create's steam engine does something similar:
 it snaps output to 16/32/48/64 RPM and divides capacity so SU stays constant.
