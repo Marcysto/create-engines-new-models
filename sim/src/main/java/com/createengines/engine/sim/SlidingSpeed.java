@@ -69,6 +69,8 @@ public final class SlidingSpeed {
 	private double slope;
 	/** Seconds the mean lags the crank by: half the window it is taken over. */
 	private double lag;
+	/** Seconds since the throttle last moved, as far as it was told; 0 while it moves or when never told. */
+	private double still;
 
 	/** Takes in a step of the crank. One that cannot be read forgets the window. */
 	void turn(double degrees, double dt) {
@@ -126,12 +128,21 @@ public final class SlidingSpeed {
 	}
 
 	/**
+	 * Tells it whether the throttle was asked to move this tick. The mean goes on climbing for a cycle after the crank has
+	 * levelled off, so the carry-forward of that climb would carry the figure past where the crank settled and turn it
+	 * back. Once the throttle is still the carry-forward is therefore taken back, over the time the mean needs to catch up.
+	 */
+	void throttle(boolean moved, double dt) {
+		still = moved ? 0 : still + dt;
+	}
+
+	/**
 	 * The speed the crank is turning at now, as far as the mean can tell: the mean, which is the speed half a window ago, carried
 	 * forward by how fast it is climbing or falling. Level, it is the mean (a lead under {@link #LEAD_DEADBAND} is ignored); the lead is capped at {@link #MAX_LEAD} of it so a
 	 * bend in the climb never throws it far off.
 	 */
 	double leadRpm() {
-		double lead = slope * lag;
+		double lead = slope * lag * Math.max(0, 1 - still / Math.max(2 * lag, EngineSimulation.TICK));
 		// What ripple is left in the mean reads as a small climb: only the part of the lead past it is taken
 		double dead = value * LEAD_DEADBAND;
 		double past = Math.max(0, Math.abs(lead) - dead);
@@ -207,6 +218,7 @@ public final class SlidingSpeed {
 		quiet = false;
 		slope = 0;
 		lag = 0;
+		still = 0;
 	}
 
 	/** Carries on from where {@code other} is, window and all. */
@@ -222,6 +234,7 @@ public final class SlidingSpeed {
 		quiet = other.quiet;
 		slope = other.slope;
 		lag = other.lag;
+		still = other.still;
 		windowChanged = other.windowChanged;
 	}
 

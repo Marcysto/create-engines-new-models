@@ -44,6 +44,7 @@ final class ShaftPublisher {
 
 	/** Once a tick: whether a throttle, a rack or a governed speed was asked to move. */
 	void throttle(boolean moved) {
+		sim.noteThrottle(moved);
 		if (moved)
 			eagerTicks = EAGER_TICKS;
 		else if (eagerTicks > 0)

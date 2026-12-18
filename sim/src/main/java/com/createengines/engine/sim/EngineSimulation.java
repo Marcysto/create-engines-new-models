@@ -717,6 +717,11 @@ public final class EngineSimulation {
 		return isStopped() ? 0 : meanSpeed.rpm();
 	}
 
+	/** Tells {@link #slidingRpm()} whether the throttle was asked to move this tick, so it can stop carrying a climb forward once it has not. */
+	public void noteThrottle(boolean moved) {
+		slidingSpeed.throttle(moved, TICK);
+	}
+
 	/** As {@link #meanRpm}, but with no more than a cycle's lag, and that carried forward by the climb (see {@link SlidingSpeed}). */
 	public double slidingRpm() {
 		return isStopped() ? 0 : slidingSpeed.leadRpm();

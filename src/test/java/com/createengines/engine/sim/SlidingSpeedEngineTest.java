@@ -114,4 +114,23 @@ class SlidingSpeedEngineTest {
 		copy.update(50, true);
 		assertEquals(120, copy.rpm(), 1e-9);
 	}
+
+	@Test
+	void aTappedThrottleIsNotCarriedPastWhereTheCrankSettles() {
+		EngineSimulation engine = running();
+		engine.cylinders().forEach(c -> c.governor = 0.6);
+		for (int i = 0; i < 1500; i++)
+			engine.tickFree(0, MAX_OMEGA);
+		double base = engine.meanRpm(), peak = 0, settled = 0;
+		for (int i = 0; i < 400; i++) {
+			boolean moving = i < 10;
+			engine.cylinders().forEach(c -> c.governor = moving ? 1 : 0.6);
+			engine.noteThrottle(moving);
+			engine.tickFree(0, MAX_OMEGA);
+			peak = Math.max(peak, engine.slidingRpm());
+			settled = Math.max(settled, engine.meanRpm());
+		}
+		assertTrue(settled > base * 1.03, "the tap should have raised the speed: " + base + " to " + settled);
+		assertTrue(peak <= settled * 1.02, "the figure should not pass where it settles: " + peak + " against " + settled);
+	}
 }

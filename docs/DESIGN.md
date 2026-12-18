@@ -1826,6 +1826,13 @@ mean. It reaches only what the sliding mean reaches: the shaft, goggles and soun
 steadier mean and the simulation are untouched, so the behaviour guards do not move
 (`SlidingSpeedTest.aClimbIsCarriedForwardToWhereTheCrankIsNow`).
 
+**Taking the lead back once the throttle is still (2026-12-18).** The mean keeps climbing for a cycle after the crank has levelled
+off, so the lead carried the figure about 4% past where the engine settled and then turned it back: a tap on the throttle
+showed as a rise, a drop and a rise again, and a release the same the other way. `ShaftPublisher.throttle` now tells
+`SlidingSpeed` each tick whether the throttle moved; from the last move the lead fades to nothing over a window (twice the lag),
+so it is whole while the throttle is moving and gone by the time the mean has caught up. The overshoot is now under 2%
+(`SlidingSpeedEngineTest.aTappedThrottleIsNotCarriedPastWhereTheCrankSettles`). Display only; the behaviour guards do not move.
+
 Capacity updates (`notifyStressCapacityChange` → `KineticNetwork.updateCapacityFor`) are cheap (a sum plus a sync), but
 we still rate-limit them to every ~5 ticks and only on meaningful change. Create's steam engine does something similar:
 it snaps output to 16/32/48/64 RPM and divides capacity so SU stays constant.
