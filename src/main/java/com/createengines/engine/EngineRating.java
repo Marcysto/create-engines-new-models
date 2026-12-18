@@ -28,6 +28,8 @@ final class EngineRating {
 	static final int SETTLE_INTERVAL = 40;
 	/** Rated torque is held back a little from the dyno peak, so a load Create accepts never quite stalls the engine. */
 	static final double RATING_MARGIN = 0.9;
+	/** How far above its load the rating must rise before an overstressed network is offered enough to lift. */
+	static final double OVERLOAD_HYSTERESIS = 1.15;
 	/** The tick a dynamometer block last read this engine's curve. */
 	int dynoReadTick = -1000;
 	int ticksSinceCapacity = CAPACITY_INTERVAL;
@@ -157,6 +159,10 @@ final class EngineRating {
 		boolean braking = engine.brakes.driven();
 		// A braking engine that something else turns gives the network nothing: it is a load on it
 		double target = braking ? 0 : ratedTorque() * torqueScale;
+		// An overstressed network lifts only once the engine could carry the load with room to spare: otherwise it revs, the
+		// rating steps up, the load returns, it slows, the rating steps down, and the line is overstressed again
+		if (engine.primary.isOverStressed() && !held)
+			target /= OVERLOAD_HYSTERESIS;
 		// A turning engine with no torque of its own (dry, stalled) still carries what its network asks of it, as a flywheel
 		// does: offering none while publishing a speed overstresses the line and stops it each time a drive lets go
 		// Capacity is published per RPM of the shaft, as a stress is not: the network multiplies it by the speed. Lent as a

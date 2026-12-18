@@ -1872,6 +1872,9 @@ a stronger one. The exhaust brake's strength is set by `ExhaustBrake.PRESSURE` a
 > moves a step (`RatingKey`: fuel, spark, cam lock, oil, heat, the air, worn parts, boost) or the server's settings change. A
 > load within the rating is carried by lugging down; a load above it overstresses the network,
 > and because an overstressed network has stopped everything on it, the engine then feels no load and keeps running.
+> While the network is overstressed the engine offers 1/1.15 of its rating (`EngineRating.OVERLOAD_HYSTERESIS`), so the
+> overstress lifts only once the rating clears the load by 15%. Without it an overloaded engine cycled: it revved, the rating
+> stepped up, the load came back, it slowed, the rating stepped down, and the line overstressed again (seen at `power.rpmScale` 12).
 
 If capacity reported the engine's *current* net torque, then at steady state capacity = load exactly, and any
 roughness would make the network flicker in and out of overstress. Instead:
