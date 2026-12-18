@@ -179,6 +179,9 @@ that changes how an existing engine behaves says so in its changelog. More on
 
 ## Changelog for 2.10.0
 
+- Changed, **dyeing a casing keeps the dye**: dyeing any casing block, or casing clad onto a part, no longer uses up the
+  dye (it was one dye per use outside creative). Water still washes it off and keeps the bucket. The same goes for
+  dyeing a Maker's Plate (face or rim); glow ink and ink sacs are still used up.
 - New, **Plasma Injection System** (`create_engines:plasma_injection_system`): a better spark plug, right-clicked into a
   Cylinder Head or Rotor Housing where a plug goes. It burns a charge in 0.75 of the time, lights down to 0.6 of the plug's
   leanest mixture and never fouls, for 2 sparks a firing against the plug's 1, so one alternator on the crank carries 12
@@ -207,12 +210,12 @@ that changes how an existing engine behaves says so in its changelog. More on
   Anything heavier on the line (presses, a generator) is still not carried until the engine fires, and a starter turned by
   a shaft carries nothing extra. It lasts a minute from the engine's last firing, so batteries kept full by another mod's
   generator cannot run a dry engine's line for ever.
-- Changed (only games with Pym, the library under Create: Pocket Sized, are affected; this moves how an existing build
-  sounds, so it waits for the author's say-so), **engine note late on a scaled structure**: Pym time-stretches the stream of
-  any sound whose source and listener are at different scales, which held an engine note back by about an eighth of a second
-  more (93 to 163 ms in Pym 0.8.5's stretcher, none at equal scale), on top of the seventh of a second the note is already
-  made ahead for. The note and the shared room voice now tell Pym they have no scale, so it passes them through, and their
-  pitch no longer follows the size of the structure or the listener. Sound only; no saved data or setting moves.
+- Changed (only games with Pym, the library under Create: Pocket Sized, are affected; existing builds sound different,
+  approved by the author), **engine note late on a scaled structure**: Pym time-stretches the stream of any sound whose
+  source and listener are at different scales, which held an engine note back by about an eighth of a second more (93 to 163
+  ms in Pym 0.8.5's stretcher, none at equal scale), on top of the seventh of a second the note is already made ahead for.
+  The note and the shared room voice now tell Pym they have no scale, so it passes them through, and their pitch no longer
+  follows the size of the structure or the listener. Sound only; no saved data or setting moves.
 
 ## Changelog for 2.9.3
 
@@ -2005,7 +2008,7 @@ item, ID, config key or simulation number changes, and worlds from 1.1.x load as
   you still see it turning through the glass. Shapeless: a casing plus a glass pane.
 - Dyed casing: use any dye on any casing block, or on casing clad onto a part (cylinders, cranks, cams, manifolds,
   cased shafts and cogwheels) to tint it in Create's sixteen colours. A bucket of water washes it back to bare steel.
-  A dye is used up outside creative mode; a broken dyed block drops plain casing.
+  The dye is not used up; a broken dyed block drops plain casing.
 - Rain Cap: a hinged cap that goes on the mouth of an exhaust outlet. It kicks open with each exhaust pulse and
   drops shut when the engine stops. It never seals the mouth: the exhaust leaves from under it. Has a Ponder page.
 - Maker's Plate: a brass plate screwed to the side of an engine. Name it on an anvil before placing it and the name is
