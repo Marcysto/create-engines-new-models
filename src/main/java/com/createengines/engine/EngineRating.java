@@ -146,6 +146,12 @@ final class EngineRating {
 	 */
 	static final double STARTER_CARRY = 16;
 
+	/** How long, ticks, a starter carries a line before the engine has to have fired: a minute, long enough to fill the heads. */
+	static final int STARTER_CARRY_TICKS = 1200;
+
+	/** Ticks a starter has carried the line since the engine last fired; not saved, so a reload gives another start. */
+	private int starterCarryTicks;
+
 	/** Whether the capacity was last held at nothing for a brake that something else was driving. */
 	private boolean wasBraking;
 	/** Whether a carry was last held back because something else turned the engine. */
@@ -176,9 +182,10 @@ final class EngineRating {
 		// Capacity is published per RPM of the shaft, as a stress is not: the network multiplies it by the speed. Lent as a
 		// stress it came out that many times too big. Only while it coasts: lent while something else turns it, the carry had
 		// no fuel behind it, and one weak source with a dry engine on it carried any load
-		if (engine.sim.isSustaining())
+		if (engine.sim.isSustaining()) {
 			motored = false;
-		else if (held)
+			starterCarryTicks = 0;
+		} else if (held)
 			motored = true;
 		// Nor does it coast on speed another drive gave it: turning a dry engine costs that drive nothing, so its flywheel
 		// would hand back free work
@@ -188,8 +195,11 @@ final class EngineRating {
 			double carried = held ? ownStress : engine.primary.networkStress() - engine.brakes.stress();
 			target = speed == 0 ? 0 : CARRY_HEADROOM * Math.max(0, carried) / speed;
 			// A starter the batteries are turning carries the line's load, up to what it can, so pumps can feed the heads to start it
-			double strength = held && speed != 0 ? engine.starters.batteryStrength() : 0;
+			// Only for a start: an engine that has not fired within STARTER_CARRY_TICKS of being cranked is dry, and a generator from
+			// another mod keeping the batteries full would otherwise have it carry a line for ever
+			double strength = held && speed != 0 && starterCarryTicks < STARTER_CARRY_TICKS ? engine.starters.batteryStrength() : 0;
 			if (strength > 0) {
+				starterCarryTicks++;
 				double load = Math.max(0, engine.primary.networkStress() - engine.brakes.stress() - ownStress);
 				target += Math.min(CARRY_HEADROOM * load / speed, STARTER_CARRY * strength);
 			}

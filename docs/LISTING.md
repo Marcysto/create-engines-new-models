@@ -205,7 +205,8 @@ that changes how an existing engine behaves says so in its changelog. More on
   the engine**: an engine a starter is turning from the batteries now carries its line's load up to 16 SU per RPM per
   starter (four mechanical pumps; a Heavy Starter more), so fuel, oil and coolant can be pumped into the heads to start it.
   Anything heavier on the line (presses, a generator) is still not carried until the engine fires, and a starter turned by
-  a shaft carries nothing extra.
+  a shaft carries nothing extra. It lasts a minute from the engine's last firing, so batteries kept full by another mod's
+  generator cannot run a dry engine's line for ever.
 
 ## Changelog for 2.9.3
 

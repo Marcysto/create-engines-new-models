@@ -152,9 +152,12 @@ public class DryCarryGameTests {
 		});
 	}
 
-	/** The same engine with one press, a few pumps' load: the batteries' starter carries the line, which is not overstressed. */
-	@GameTest(template = "empty_large", timeoutTicks = 400)
-	public static void aDryEngineCrankedFromItsBatteriesCarriesPumps(GameTestHelper helper) {
+	/**
+	 * The same engine with one press, a few pumps' load: the batteries' starter carries the line, which is not overstressed. But only
+	 * for a start (a minute): batteries a generator keeps full must not have a dry engine carry a line for ever.
+	 */
+	@GameTest(template = "empty_large", timeoutTicks = 1600)
+	public static void aDryEngineCrankedFromItsBatteriesCarriesPumpsOnlyForAStart(GameTestHelper helper) {
 		buildBatteryCranked(helper, 1);
 		helper.runAtTickTime(100, () -> {
 			CrankshaftBlockEntity crank = helper.getBlockEntity(PRIMARY);
@@ -162,6 +165,11 @@ public class DryCarryGameTests {
 			helper.assertTrue(speed != 0 && crank.networkStress() > 0 && !crank.isOverStressed(),
 				"The line's load should be carried: speed " + speed + ", stress " + crank.networkStress() + ", overstressed "
 					+ crank.isOverStressed() + ", capacity " + crank.publishedCapacity());
+		});
+		helper.runAtTickTime(1500, () -> {
+			CrankshaftBlockEntity crank = helper.getBlockEntity(PRIMARY);
+			double lent = crank.publishedCapacity() * Math.abs(crank.getTheoreticalSpeed());
+			helper.assertTrue(lent <= 0.5, "A dry engine that never fired carries nothing after its start: " + lent + " SU");
 			helper.succeed();
 		});
 	}

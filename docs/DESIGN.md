@@ -100,7 +100,9 @@ before relying on it.
   turning (not a shaft-driven one: a generator on the line could feed its drive, a loop) is cranking an engine, the engine
   lends the line what it asks, up to 16 SU per RPM per plain starter (`EngineRating.STARTER_CARRY`, four of Create's
   mechanical pumps; a Heavy Starter counts for more), on top of its own starters' stress, so fuel, oil and coolant can be
-  pumped into the heads to start it. Presses and the like beyond that read overstressed.
+  pumped into the heads to start it. Presses and the like beyond that read overstressed. It lasts a minute
+  (`STARTER_CARRY_TICKS`) from the last time the engine fired, so another mod's generator keeping the batteries full cannot
+  have a dry engine carry a line for ever; a reload gives a new minute.
 - **A cylinder that can't burn fuel makes no power.** A new cylinder holds stale gas, not fresh air, so one with no
   intake can't fire on the air it was built with; and the exhaust port only gives back hot gas if the cylinder has
   burned fuel recently, so pumping air can't be turned into heat. A starter holding the crank above its own speed
