@@ -14,6 +14,7 @@ import org.slf4j.Logger;
 
 import com.mojang.logging.LogUtils;
 
+import com.createengines.compat.pym.PymCompat;
 import com.createengines.config.CEClientConfig;
 import com.createengines.content.crankshaft.CrankshaftBlockEntity;
 import com.createengines.content.effects.StartStallTake;
@@ -50,7 +51,7 @@ import net.minecraft.world.phys.Vec3;
  * nearest of the rest are mixed into one shared "engine room" voice ({@link EngineRoomScene}), and those past that only
  * make the room fuller. All of them together are held under a ceiling, and an engine held steady settles a little quieter.
  */
-public final class EngineNoteSound extends AbstractTickableSoundInstance {
+public class EngineNoteSound extends AbstractTickableSoundInstance {
 
 	private static final Logger LOGGER = LogUtils.getLogger();
 	private static final Map<BlockPos, EngineNoteSound> PLAYING = new HashMap<>();
@@ -95,7 +96,8 @@ public final class EngineNoteSound extends AbstractTickableSoundInstance {
 	/** Set when a nearer engine needs this voice: the note fades out and its engine joins the shared voice. */
 	private boolean yielding;
 
-	private EngineNoteSound(CrankshaftBlockEntity crank) {
+	/** Protected for the one subclass, {@link PymCompat}'s, which tells Pym the note is not to be stretched. */
+	protected EngineNoteSound(CrankshaftBlockEntity crank) {
 		super(CESounds.ENGINE_NOTE.get(), SoundSource.BLOCKS, SoundInstance.createUnseededRandom());
 		this.crank = crank;
 		this.startedAt = VoiceClock.now();
@@ -166,7 +168,9 @@ public final class EngineNoteSound extends AbstractTickableSoundInstance {
 			return;
 		if (!BUDGET.tryStart(at, now, PLAYING.size() - (PLAYING.containsKey(at) ? 1 : 0)))
 			return;
-		EngineNoteSound note = new EngineNoteSound(crank);
+		EngineNoteSound note = PymCompat.unscaledNote(crank);
+		if (note == null)
+			note = new EngineNoteSound(crank);
 		PLAYING.put(at, note);
 		try {
 			sounds.play(note);
@@ -547,7 +551,7 @@ public final class EngineNoteSound extends AbstractTickableSoundInstance {
 	 * the gains the scene sets. Each engine's distance is in its own gain, so the sound engine's own fall-off
 	 * is turned off and the voice sits where most of the room's sound comes from, only for direction. Client only.
 	 */
-	static final class Room extends AbstractTickableSoundInstance {
+	public static class Room extends AbstractTickableSoundInstance {
 
 		private static final float LOUDEST = 0.9f;
 		/** Ticks with every slot empty and faded before the voice ends itself. */
@@ -559,7 +563,8 @@ public final class EngineNoteSound extends AbstractTickableSoundInstance {
 		private final long startedAt;
 		private int idle;
 
-		private Room() {
+		/** Protected for the one subclass, {@link PymCompat}'s, as the note's is. */
+		protected Room() {
 			super(CESounds.ENGINE_NOTE.get(), SoundSource.BLOCKS, SoundInstance.createUnseededRandom());
 			looping = true;
 			delay = 0;
@@ -578,7 +583,9 @@ public final class EngineNoteSound extends AbstractTickableSoundInstance {
 
 		/** Starts the shared voice, or returns null if the sound engine would not take it. */
 		static @Nullable Room start() {
-			Room room = new Room();
+			Room room = PymCompat.unscaledRoom();
+			if (room == null)
+				room = new Room();
 			try {
 				SoundManager sounds = Minecraft.getInstance()
 					.getSoundManager();

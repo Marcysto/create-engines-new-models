@@ -52,6 +52,8 @@ Run it in a private copy of the checkout (see docs/SMOKE.md "Running it"). Each 
 What a row checks, beyond the audit's own sweep: no log errors beyond the allow-list, every model and all 131 Ponder
 pages render, engines run and power their networks, and the fleet leaks nothing.
 
+Pym (the library under Create: Pocket Sized) time-stretches the stream of a sound whose source and listener are at different scales, which is wrong for the live engine note: measured on Pym 0.8.5's own stretcher, it reads the source 93 to 163 ms ahead at any factor but 1 and none at 1, so the note is that much late. `compat/pym` makes the note and the shared room voice implement Pym's `ScaledSound` and answer "no scale", which Pym passes through. Pym is compiled against (`pym_version`), never required, and `PymSoundBridgeTest` holds the two classes and the answer. **Not tried:** a game with Pym and a scaled structure or player, by ear (nothing was heard; the delay was measured on the stretcher alone and read from a log where the stretcher was engaged).
+
 Not yet automated for any row: a world saved without the mod opening with it, and a world saved with the mod opening
 without it (the second is a Minecraft behaviour, the first is covered by the legacy-world GameTests).
 

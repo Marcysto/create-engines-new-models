@@ -538,6 +538,10 @@ dependencies {
     // Sable's small companion library (nested inside its jar) is compiled against, never shipped; only SableBridge names it
     compileOnly(files(layout.buildDirectory.file('sable/sable-companion.jar')).builtBy('extractSableCompanion'))
     compileOnly("maven.modrinth:sable:${sable_version}") { transitive = false }
+    // Pym, for the one interface PymBridge names; the unit test puts it on its classpath to check the bridge
+    compileOnly("maven.modrinth:pym:${pym_version}") { transitive = false }
+    testCompileOnly("maven.modrinth:pym:${pym_version}") { transitive = false }
+    testRuntimeOnly("maven.modrinth:pym:${pym_version}") { transitive = false }
 
     // The simulation core has no Minecraft dependencies and is tested as plain Java.
     testImplementation(platform('org.junit:junit-bom:5.11.4'))

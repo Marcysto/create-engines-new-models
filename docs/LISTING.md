@@ -207,6 +207,12 @@ that changes how an existing engine behaves says so in its changelog. More on
   Anything heavier on the line (presses, a generator) is still not carried until the engine fires, and a starter turned by
   a shaft carries nothing extra. It lasts a minute from the engine's last firing, so batteries kept full by another mod's
   generator cannot run a dry engine's line for ever.
+- Changed (only games with Pym, the library under Create: Pocket Sized, are affected; this moves how an existing build
+  sounds, so it waits for the author's say-so), **engine note late on a scaled structure**: Pym time-stretches the stream of
+  any sound whose source and listener are at different scales, which held an engine note back by about an eighth of a second
+  more (93 to 163 ms in Pym 0.8.5's stretcher, none at equal scale), on top of the seventh of a second the note is already
+  made ahead for. The note and the shared room voice now tell Pym they have no scale, so it passes them through, and their
+  pitch no longer follows the size of the structure or the listener. Sound only; no saved data or setting moves.
 
 ## Changelog for 2.9.3
 
