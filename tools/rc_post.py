@@ -61,7 +61,7 @@ def next_rc(posts, version):
 
 
 def compose(candidate, previous, notes, commit):
-    """candidate and previous are "2.9.0-rc.2"; previous is None before the first one."""
+    """candidate is "2.9.0-rc.2"; previous is the last candidate or release testers had ("2.9.0-rc.1", "2.9.2"), None if none."""
     since = f'new since {previous}' if previous else 'new stuff'
     return (f'## \U0001f9ea fresh off the dyno: {candidate}\n'
             f'<@&{ROLE}> two new jars on the bench, go break them. keep everything in <#{INFO}> in mind while you do.\n\n'
@@ -118,15 +118,39 @@ def mod_version():
         return re.search(r'^mod_version=(\d+\.\d+\.\d+)\s*$', f.read(), re.M).group(1)
 
 
+def baseline(posts):
+    """(label, commit, message) of what testers last had: the last posted candidate or the last release tag, whichever is
+    newer. message is None for a release. None when there is neither."""
+    candidate = None
+    if posts:
+        version, rc, message = posts[-1]
+        candidate = (f'{version}-rc.{rc}', commit_of(message), message)
+    try:
+        tag = git('describe', '--tags', '--abbrev=0', '--match', 'v[0-9]*', 'HEAD')
+    except subprocess.CalledProcessError:
+        return candidate
+    release = (tag.lstrip('v'), git('rev-list', '-1', '--abbrev=8', '--abbrev-commit', tag), None)
+    if candidate is None:
+        return release
+    if subprocess.run(['git', 'merge-base', '--is-ancestor', candidate[1], release[1]], cwd=REPO).returncode == 0:
+        return release
+    if subprocess.run(['git', 'merge-base', '--is-ancestor', release[1], candidate[1]], cwd=REPO).returncode == 0:
+        return candidate
+    # Neither is behind the other (merged branches): the later commit date
+    return max(candidate, release, key=lambda b: int(git('log', '-1', '--format=%ct', b[1])))
+
+
 def changes(version, posts):
     print(f'next: {version}-rc.{next_rc(posts, version)}')
-    if not posts:
-        print('no candidate has been posted: list what is new since the last release')
+    base = baseline(posts)
+    if base is None:
+        print('no candidate has been posted and no release is tagged: list what is new in the mod')
         return
-    last_version, last_rc, message = posts[-1]
-    since = commit_of(message)
-    print(f'last posted: {last_version}-rc.{last_rc} ({message["timestamp"][:10]}), commit {since}')
-    print('\n--- its message\n' + message.get('content', ''))
+    label, since, message = base
+    print(f'testers last had: {label}, commit {since}')
+    if message is not None:
+        print(f'(posted {message["timestamp"][:10]})')
+        print('\n--- its message\n' + message.get('content', ''))
     print('\n--- commits since\n' + git('log', '--format=%h %s', f'{since}..HEAD'))
     print('\n--- public changelog lines added since')
     diff = git('diff', '-U0', f'{since}..HEAD', '--', 'docs/LISTING.md')
@@ -195,7 +219,8 @@ def prepared(version, posts, notes_path):
     with open(notes_path, encoding='utf-8-sig') as f:
         notes = f.read()
     check_notes(notes)
-    previous = f'{posts[-1][0]}-rc.{posts[-1][1]}' if posts else None
+    base = baseline(posts)
+    previous = base[0] if base else None
     content = compose(f'{info["version"]}-rc.{info["rc"]}', previous, notes, info['commit'])
     if len(content) > MAX_MESSAGE:
         sys.exit(f'the message is {len(content)} characters, Discord allows {MAX_MESSAGE}: shorten the notes')
