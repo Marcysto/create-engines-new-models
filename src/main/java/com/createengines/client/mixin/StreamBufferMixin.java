@@ -1,8 +1,11 @@
 package com.createengines.client.mixin;
 
 import org.jetbrains.annotations.Nullable;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
+import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
@@ -24,6 +27,13 @@ import net.minecraft.client.sounds.AudioStream;
 @Mixin(Channel.class)
 public abstract class StreamBufferMixin {
 
+	/** Named, as a logger taken from the caller here would be Minecraft's Channel, whose debug lines are filtered out. */
+	@Unique
+	private static final Logger CREATE_ENGINES$LOGGER = LoggerFactory.getLogger(EngineNoteSound.class);
+
+	@Unique
+	private boolean createEngines$told;
+
 	@Shadow
 	private int streamingBufferSize;
 
@@ -34,7 +44,13 @@ public abstract class StreamBufferMixin {
 	/** Set after {@code attachBufferStream} has chosen its size and before anything is read with it. */
 	@Inject(method = "pumpBuffers", at = @At("HEAD"))
 	private void createEngines$oneChunkBuffers(int readCount, CallbackInfo callback) {
-		if (stream instanceof EngineNoteSound.Stream)
+		if (stream instanceof EngineNoteSound.Stream) {
+			if (!createEngines$told) {
+				createEngines$told = true;
+				CREATE_ENGINES$LOGGER.debug("Engine voice buffer size was {} bytes, now {}", streamingBufferSize,
+					EngineNotePcm.BUFFER_BYTES);
+			}
 			streamingBufferSize = EngineNotePcm.BUFFER_BYTES;
+		}
 	}
 }
