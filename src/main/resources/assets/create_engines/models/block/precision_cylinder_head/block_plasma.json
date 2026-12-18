@@ -9,8 +9,7 @@
     "terminal": "create_engines:block/cast_iron",
     "bolt": "create_engines:block/steel",
     "particle": "create:block/brass_casing",
-    "body": "create_engines:block/brass",
-    "glow": "create_engines:block/enamel_blue"
+    "body": "create_engines:block/plasma_coil"
   },
   "elements": [
     {
@@ -589,114 +588,70 @@
       ],
       "to": [
         5.75,
-        20.75,
+        20.8,
         13.75
       ],
       "faces": {
         "north": {
           "texture": "#body",
           "uv": [
-            10.25,
-            11.25,
-            12.75,
-            13.7
-          ]
-        },
-        "south": {
-          "texture": "#body",
-          "uv": [
-            3.25,
-            11.25,
-            5.75,
-            13.7
-          ]
-        },
-        "east": {
-          "texture": "#body",
-          "uv": [
-            2.25,
-            11.25,
-            4.75,
-            13.7
-          ]
-        },
-        "west": {
-          "texture": "#body",
-          "uv": [
-            11.25,
-            11.25,
-            13.75,
-            13.7
-          ]
-        },
-        "up": {
-          "texture": "#body"
-        },
-        "down": {
-          "texture": "#body"
-        }
-      }
-    },
-    {
-      "from": [
-        3,
-        19,
-        11
-      ],
-      "to": [
-        6,
-        20,
-        14
-      ],
-      "faces": {
-        "north": {
-          "texture": "#glow",
-          "uv": [
-            10,
-            12,
-            13,
-            13
-          ]
-        },
-        "south": {
-          "texture": "#glow",
-          "uv": [
+            0,
+            0,
             3,
-            12,
-            6,
-            13
+            3
+          ]
+        },
+        "south": {
+          "texture": "#body",
+          "uv": [
+            0,
+            0,
+            3,
+            3
           ]
         },
         "east": {
-          "texture": "#glow",
+          "texture": "#body",
           "uv": [
-            2,
-            12,
-            5,
-            13
+            0,
+            0,
+            3,
+            3
           ]
         },
         "west": {
-          "texture": "#glow",
+          "texture": "#body",
           "uv": [
-            11,
-            12,
-            14,
-            13
+            0,
+            0,
+            3,
+            3
           ]
         },
         "up": {
-          "texture": "#glow"
+          "texture": "#body",
+          "uv": [
+            0,
+            3,
+            3,
+            6
+          ]
         },
         "down": {
-          "texture": "#glow"
+          "texture": "#body",
+          "uv": [
+            0,
+            3,
+            3,
+            6
+          ]
         }
       }
     },
     {
       "from": [
         3.5,
-        20.75,
+        20.8,
         11.5
       ],
       "to": [
@@ -711,7 +666,7 @@
             10.5,
             10,
             12.5,
-            11.25
+            11.2
           ]
         },
         "south": {
@@ -720,7 +675,7 @@
             3.5,
             10,
             5.5,
-            11.25
+            11.2
           ]
         },
         "east": {
@@ -729,7 +684,7 @@
             2.5,
             10,
             4.5,
-            11.25
+            11.2
           ]
         },
         "west": {
@@ -738,7 +693,7 @@
             11.5,
             10,
             13.5,
-            11.25
+            11.2
           ]
         },
         "up": {

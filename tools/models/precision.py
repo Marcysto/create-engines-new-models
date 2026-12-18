@@ -3,7 +3,7 @@
 from models.core import (
     BLACK, BLUE, BRASS, BRASS_CASING, COIL_CAN, DARK, GLASS, IRON, IRON_BLOCK, QUARTZ, RED, box, write, write_item)
 from models.cylinder import glass_panels
-from models.head import PLASMA_TEXTURES, assist_elements, coil_elements
+from models.head import PLASMA_TEXTURES, assist_elements, coil_elements, plasma_body
 
 
 # --- precision parts and the governor ------------------------------------------------------------------------------
@@ -83,9 +83,8 @@ def precision_head():
     # A plasma system, on the plug's sunk collar: taller than the plug, with its two electrodes over the top
     plasma = [
         box((3, 17.3, 11), (6, 18.3, 14), "terminal"),
-        box((3.25, 18.3, 11.25), (5.75, 20.75, 13.75), "body"),
-        box((3, 19, 11), (6, 20, 14), "glow"),
-        box((3.5, 20.75, 11.5), (5.5, 22, 13.5), "ceramic"),
+        plasma_body((3.25, 18.3, 11.25), (5.75, 20.8, 13.75)),
+        box((3.5, 20.8, 11.5), (5.5, 22, 13.5), "ceramic"),
         box((3.25, 22, 12.25), (3.95, 23.25, 12.75), "terminal"),
         box((5.05, 22, 12.25), (5.75, 23.25, 12.75), "terminal"),
     ]

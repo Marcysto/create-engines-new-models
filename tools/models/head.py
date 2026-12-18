@@ -1,6 +1,6 @@
 """Cylinder head, injector, plug and valve."""
 
-from models.core import BLUE, BRASS, COIL_CAN, COPPER_CASING, CUT_COPPER, IRON, IRON_BLOCK, QUARTZ, box, write
+from models.core import BRASS, COIL_CAN, COPPER_CASING, CUT_COPPER, IRON, IRON_BLOCK, QUARTZ, box, write
 
 
 # --- head, injector, plug, valve -----------------------------------------------------------------------------------
@@ -34,19 +34,25 @@ CAN_UV = {"north": CAN_SIDE, "south": CAN_SIDE, "east": CAN_SIDE, "west": CAN_SI
 
 
 def plasma_elements():
-    """A plasma injection system where a spark plug would be: an iron flange, a brass coil body, a glowing ceramic insulator
-    under glass-blue bands and two iron electrodes over the top. Chunkier and taller than the plug it replaces."""
+    """A plasma injection system where a spark plug would be: an iron flange, a brass coil body with its blue winding painted
+    on, a ceramic insulator and two iron electrodes over the top. Chunkier and taller than the plug it replaces."""
     return [
         box((2, 16, 10), (6, 17, 14), "terminal"),
-        box((2.5, 17, 10.5), (5.5, 19.5, 13.5), "body"),
-        box((2.25, 17.75, 10.25), (5.75, 18.75, 13.75), "glow"),
-        box((3, 19.5, 11), (5, 21, 13), "ceramic"),
-        box((2.75, 21, 11.75), (3.5, 22.5, 12.25), "terminal"),
-        box((4.5, 21, 11.75), (5.25, 22.5, 12.25), "terminal"),
+        plasma_body((2.5, 17, 10.5), (5.5, 20, 13.5)),
+        box((3, 20, 11), (5, 21.5, 13), "ceramic"),
+        box((2.75, 21.5, 11.75), (3.5, 23, 12.25), "terminal"),
+        box((4.5, 21.5, 11.75), (5.25, 23, 12.25), "terminal"),
     ]
 
 
-PLASMA_TEXTURES = {"body": BRASS, "glow": BLUE}
+# The coil body's three-pixel patches, as the coil can's: its side with the blue winding across the middle, and its plain ends
+PLASMA_UV = {"north": CAN_SIDE, "south": CAN_SIDE, "east": CAN_SIDE, "west": CAN_SIDE, "up": CAN_END, "down": CAN_END}
+PLASMA_TEXTURES = {"body": "create_engines:block/plasma_coil"}
+
+
+def plasma_body(a, b):
+    """The coil body of a plasma system standing on the head or in an item: one box, its winding painted on."""
+    return box(a, b, "body", uv=PLASMA_UV)
 
 
 def can(a, b):
@@ -96,9 +102,9 @@ def head():
     write("cylinder_head/block_injector_assist_plasma", dict(plasma, assist=COIL_CAN),
           base + injector_elements() + assist + plasma_elements())
     write("cylinder_head/plasma_item",
-          {"ceramic": QUARTZ, "terminal": IRON, "body": BRASS, "glow": BLUE, "particle": BRASS},
-          [box((5, 0, 5), (11, 2, 11), "terminal"), box((5.5, 2, 5.5), (10.5, 7, 10.5), "body"),
-           box((5, 3.5, 5), (11, 5.5, 11), "glow"), box((6.5, 7, 6.5), (9.5, 10, 9.5), "ceramic"),
+          dict(PLASMA_TEXTURES, ceramic=QUARTZ, terminal=IRON, particle=BRASS),
+          [box((5, 0, 5), (11, 2, 11), "terminal"), plasma_body((5.5, 2, 5.5), (10.5, 7, 10.5)),
+           box((6.5, 7, 6.5), (9.5, 10, 9.5), "ceramic"),
            box((6, 10, 7.5), (7.25, 12.5, 8.5), "terminal"), box((8.75, 10, 7.5), (10, 12.5, 8.5), "terminal"),
            box((7.5, -3, 7.5), (8.5, 0, 8.5), "terminal")])
     write("cylinder_head/coil_item",

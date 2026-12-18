@@ -1,10 +1,9 @@
 {
   "parent": "block/block",
   "textures": {
+    "body": "create_engines:block/plasma_coil",
     "ceramic": "create_engines:block/ceramic",
     "terminal": "create_engines:block/cast_iron",
-    "body": "create_engines:block/brass",
-    "glow": "create_engines:block/enamel_blue",
     "particle": "create_engines:block/brass"
   },
   "elements": [
@@ -53,54 +52,58 @@
       ],
       "faces": {
         "north": {
-          "texture": "#body"
+          "texture": "#body",
+          "uv": [
+            0,
+            0,
+            3,
+            3
+          ]
         },
         "south": {
-          "texture": "#body"
+          "texture": "#body",
+          "uv": [
+            0,
+            0,
+            3,
+            3
+          ]
         },
         "east": {
-          "texture": "#body"
+          "texture": "#body",
+          "uv": [
+            0,
+            0,
+            3,
+            3
+          ]
         },
         "west": {
-          "texture": "#body"
+          "texture": "#body",
+          "uv": [
+            0,
+            0,
+            3,
+            3
+          ]
         },
         "up": {
-          "texture": "#body"
+          "texture": "#body",
+          "uv": [
+            0,
+            3,
+            3,
+            6
+          ]
         },
         "down": {
-          "texture": "#body"
-        }
-      }
-    },
-    {
-      "from": [
-        5,
-        3.5,
-        5
-      ],
-      "to": [
-        11,
-        5.5,
-        11
-      ],
-      "faces": {
-        "north": {
-          "texture": "#glow"
-        },
-        "south": {
-          "texture": "#glow"
-        },
-        "east": {
-          "texture": "#glow"
-        },
-        "west": {
-          "texture": "#glow"
-        },
-        "up": {
-          "texture": "#glow"
-        },
-        "down": {
-          "texture": "#glow"
+          "texture": "#body",
+          "uv": [
+            0,
+            3,
+            3,
+            6
+          ]
         }
       }
     },
