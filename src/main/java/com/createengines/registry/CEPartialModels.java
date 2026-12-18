@@ -55,6 +55,8 @@ public final class CEPartialModels {
 	public static final PartialModel CYLINDER_WRECK = block("cylinder/wreck");
 	/** A rotor housing's Plasma Injection System, drawn over the plug its static model shows. */
 	public static final PartialModel ROTOR_PLASMA = block("rotor_housing/plasma");
+	/** The injector assist on a housing's injector; block entity data, so drawn as a part and not by the blockstate. */
+	public static final PartialModel ROTOR_ASSIST = block("rotor_housing/assist");
 	/** A failed set of apex seals, sprung out of a rotor housing, in the frame of a housing whose shaft stands upright. */
 	public static final PartialModel ROTOR_WRECK = block("rotor_housing/wreck");
 	/** A scorched band and a ring of heat colour, drawn at a seized piston's own pose. */

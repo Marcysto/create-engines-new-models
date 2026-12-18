@@ -33,6 +33,8 @@ public class RotorHousingVisual extends AbstractBlockEntityVisual<RotorHousingBl
 	private final TransformedInstance wreck;
 	/** The Plasma Injection System, over the static model's plug. Hidden unless one is fitted. */
 	private final TransformedInstance plasma;
+	/** The injector assist, on the static model's injector. Hidden unless one is fitted. */
+	private final TransformedInstance assist;
 	private final Axis axis;
 	private boolean wrecked;
 
@@ -53,6 +55,12 @@ public class RotorHousingVisual extends AbstractBlockEntityVisual<RotorHousingBl
 		plasma = instancerProvider().instancer(InstanceTypes.TRANSFORMED, Models.partial(CEPartialModels.ROTOR_PLASMA))
 			.createInstance();
 		plasma.setIdentityTransform()
+			.translate(getVisualPosition())
+			.mul(EnginePoses.housingFrame(axis))
+			.setChanged();
+		assist = instancerProvider().instancer(InstanceTypes.TRANSFORMED, Models.partial(CEPartialModels.ROTOR_ASSIST))
+			.createInstance();
+		assist.setIdentityTransform()
 			.translate(getVisualPosition())
 			.mul(EnginePoses.housingFrame(axis))
 			.setChanged();
@@ -89,6 +97,8 @@ public class RotorHousingVisual extends AbstractBlockEntityVisual<RotorHousingBl
 			.setChanged();
 		plasma.setVisible(blockEntity.hasPlasma() && blockEntity.getBlockState()
 			.getValue(RotorHousingBlock.HAS_SPARK_PLUG));
+		assist.setVisible(blockEntity.hasAssist() && blockEntity.getBlockState()
+			.getValue(RotorHousingBlock.HAS_INJECTOR));
 		// A rotor is only there if one has been fitted
 		boolean fitted = blockEntity.getBlockState()
 			.getValue(RotorHousingBlock.HAS_ROTOR);
@@ -104,7 +114,7 @@ public class RotorHousingVisual extends AbstractBlockEntityVisual<RotorHousingBl
 
 	@Override
 	public void updateLight(float partialTick) {
-		relight(eccentric, wreck, plasma);
+		relight(eccentric, wreck, plasma, assist);
 		relight(rotors);
 	}
 
@@ -115,6 +125,7 @@ public class RotorHousingVisual extends AbstractBlockEntityVisual<RotorHousingBl
 			instance.delete();
 		wreck.delete();
 		plasma.delete();
+		assist.delete();
 	}
 
 	@Override
@@ -124,5 +135,6 @@ public class RotorHousingVisual extends AbstractBlockEntityVisual<RotorHousingBl
 			consumer.accept(instance);
 		consumer.accept(wreck);
 		consumer.accept(plasma);
+		consumer.accept(assist);
 	}
 }
