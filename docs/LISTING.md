@@ -186,6 +186,9 @@ that changes how an existing engine behaves says so in its changelog. More on
   two electron tubes over a Precision Mechanism, two to a craft. New head state `plasma` (default false) and Rotor Housing
   saved key `Plasma`, so built engines are unchanged.
 - New, advancement **Fourth State of Matter**: run an engine lit by a Plasma Injection System.
+- Changed, **backfires burble**: a backfire's follow-up bangs are now a run of up to four (mostly none to two) at uneven gaps,
+  each softer than the last by a different amount, and the weaker ones are smaller, rounder bangs with the thud a little off
+  the pipe's note, where before every one was a copy of the first at fixed gaps. Sound only; no saved data or setting moves.
 - Fixed (only builds with `power.rpmScale` other than 1 are affected), **capacity on a geared shaft**: the smallest change
   an engine told its network about was not geared with the shaft, so at a high scale a small engine could offer a few
   percent more or less than it is rated at. It now follows its rating as closely as at 1.

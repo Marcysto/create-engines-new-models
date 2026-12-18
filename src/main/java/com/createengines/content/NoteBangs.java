@@ -56,10 +56,17 @@ final class NoteBangs {
 	private static final float THUD_DROPS = fall(0.014);
 	private static final float THUD_RISE = pole(55);
 	private static final float THUD_FALL = fall(0.045);
-	/** A backfire often goes off again: how long after, in samples, and how hard beside the first. */
-	private static final int[] AGAIN_AFTER = {(int) (0.055 * RATE), (int) (0.065 * RATE)};
-	private static final int AGAIN_SPREAD = (int) (0.045 * RATE);
-	private static final float[] AGAIN_FORCE = {0.45f, 0.25f};
+	/**
+	 * A backfire often goes off again, as unburned fuel keeps arriving in a hot pipe: a burble of up to four more, each
+	 * softer than the last and at uneven gaps (how long after, in samples, and how hard beside the first).
+	 */
+	private static final int[] AGAIN_AFTER = {(int) (0.05 * RATE), (int) (0.06 * RATE), (int) (0.075 * RATE),
+		(int) (0.09 * RATE)};
+	private static final int AGAIN_SPREAD = (int) (0.07 * RATE);
+	private static final float[] AGAIN_FORCE = {0.5f, 0.34f, 0.22f, 0.12f};
+	/** How far each one's strength strays from its place in the run, and how far the thud's pitch does. */
+	private static final float AGAIN_UNEVEN = 0.45f;
+	private static final double THUD_UNEVEN = 0.12;
 	/** How long a bang's blow-down takes to open fully: on its own edge it is a click. */
 	private static final float OPENS = 1 / (0.006f * RATE);
 	private static final float JET_FLOOR_POLE = pole(220);
@@ -216,9 +223,10 @@ final class NoteBangs {
 		fizzIn = 0;
 		opened = 0;
 		if (bang.kind == Kind.POP) {
-			goOff(strength);
-			// None, one or two more on its heels, so no two backfires are alike
-			againLeft = Math.min(AGAIN_FORCE.length, (int) (unit() * (AGAIN_FORCE.length + 1)));
+			goOff(strength, 1);
+			// None to four more on its heels, mostly few, so no two backfires are alike
+			float run = unit();
+			againLeft = Math.min(AGAIN_FORCE.length, (int) (run * run * (AGAIN_FORCE.length + 1)));
 			againDone = 0;
 			againStrength = strength;
 			againIn = againLeft > 0 ? AGAIN_AFTER[0] + (int) (unit() * AGAIN_SPREAD) : 0;
@@ -232,16 +240,21 @@ final class NoteBangs {
 		}
 	}
 
-	/** One charge going off in the pipe. */
-	private void goOff(float strength) {
+	/**
+	 * One charge going off in the pipe. {@code share} is its strength against the first bang's: a small one is a smaller
+	 * grain, not just the big one turned down, and its thud sits a little off the pipe's note.
+	 */
+	private void goOff(float strength, float share) {
 		opened = 0;
 		take = NoteFirings.nextTake(take, unit());
-		blows.strike(grains.body(false, EngineGrains.SIZES - 1, EngineGrains.LOADS - 1, take), strength * POP_BODY);
-		raps.strike(grains.crack(EngineGrains.SIZES - 1, take), strength * POP_CRACK);
+		int size = share > 0.6f ? EngineGrains.SIZES - 1 : share > 0.3f ? EngineGrains.SIZES - 2 : 0;
+		int load = share > 0.6f ? EngineGrains.LOADS - 1 : share > 0.3f ? EngineGrains.LOADS - 2 : 0;
+		blows.strike(grains.body(false, size, load, take), strength * POP_BODY);
+		raps.strike(grains.crack(size, take), strength * POP_CRACK);
 		flameDrive += strength * POP_FLAME;
 		thudDrive += strength * POP_THUD;
 		thudHigh = 1;
-		thudNote = pipe.note();
+		thudNote = pipe.note() * (share >= 1 ? 1 : 1 + THUD_UNEVEN * white());
 	}
 
 	/** The next sample, -1 to 1, to be added to the note. */
@@ -279,8 +292,9 @@ final class NoteBangs {
 			}
 		}
 		if (againLeft > 0 && --againIn <= 0) {
-			goOff(againStrength * AGAIN_FORCE[againDone++]);
-			againIn = --againLeft > 0 ? AGAIN_AFTER[againDone] + (int) (unit() * AGAIN_SPREAD) : 0;
+			float share = AGAIN_FORCE[againDone++] * (1 + AGAIN_UNEVEN * white());
+			goOff(againStrength * share, share);
+			againIn = --againLeft > 0 ? AGAIN_AFTER[againDone] + (int) (unit() * unit() * AGAIN_SPREAD) : 0;
 		}
 		float mouth = 0;
 		if (flameDrive > SILENT || flame > SILENT) {
