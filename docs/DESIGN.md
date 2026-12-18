@@ -1599,6 +1599,7 @@ streamed sound clicks when the filter goes on mid-sound is still to be listened 
 - **Short engine buffers** (`client.mixin.StreamBufferMixin`, 2.9.2). The game asks a stream for a second of audio; an
   engine voice is asked for one 50 ms chunk instead, so a reader that fills the whole buffer cannot queue seconds of it.
   The note's clock and "heard at once" both count on that short queue.
+  The debug log says what the voice was asked for: "stream first read" gives the bytes asked and the callers above it, and the mixin logs the size it replaced. A player's log whose first read is not 1600 samples means something else sets the size.
 - **Starved engine voices** (`client.mixin.StarvedStreamMixin`, 2026-12-03, for 2.8.0, not part of the headphones). The sound engine keeps a stream four
   reads ahead (a fifth of a second for an engine note) and tops it up once a client tick, so a longer hitch plays the queue out and OpenAL stops the
   source; `ChannelAccess.scheduleTick` then lets go of any stopped source as a finished sound. Every engine note and the shared voice ended together on

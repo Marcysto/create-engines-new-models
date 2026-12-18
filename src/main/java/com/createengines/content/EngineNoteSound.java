@@ -670,12 +670,28 @@ public final class EngineNoteSound extends AbstractTickableSoundInstance {
 		public ByteBuffer read(int size) {
 			int read = reads++;
 			mostAsked = Math.max(mostAsked, size);
-			if (read == 0)
+			if (read == 0) {
 				LOGGER.debug("Engine note stream first read: {} samples asked for", size / 2);
+				LOGGER.debug("Engine note stream first read came from: {}", readers());
+			}
 			ByteBuffer made = pcm.read(Math.min(size, EngineNotePcm.lengthOfRead(read) * 2));
 			samples += made.remaining() / 2;
 			SoundProbe.streamRead(this, made.remaining() / 2);
 			return made;
+		}
+
+		/** The first few callers above {@link #read}, so a log shows what reads the stream (another mod may sit between). */
+		private static String readers() {
+			StringBuilder out = new StringBuilder();
+			int kept = 0;
+			for (StackTraceElement frame : new Throwable().getStackTrace()) {
+				if (frame.getClassName().startsWith("com.createengines.content.EngineNoteSound"))
+					continue;
+				out.append(kept == 0 ? "" : " < ").append(frame.getClassName()).append('.').append(frame.getMethodName());
+				if (++kept == 6)
+					break;
+			}
+			return out.toString();
 		}
 
 		/** The most bytes any engine voice has been asked for at once, for the client audit. */
