@@ -189,6 +189,8 @@ that changes how an existing engine behaves says so in its changelog. More on
 - Changed, **backfires burble**: a backfire's follow-up bangs are now a run of up to four (mostly none to two) at uneven gaps,
   each softer than the last by a different amount, and the weaker ones are smaller, rounder bangs with the thud a little off
   the pipe's note, where before every one was a copy of the first at fixed gaps. Sound only; no saved data or setting moves.
+- Fixed, **brass edges on dyed Maker's Plates**: a dyed plate's edges, and its rim's sides, now take the finish too, where
+  only the top faces did. Looks only; the outline and saved data do not move.
 - Fixed (only builds with `power.rpmScale` other than 1 are affected), **capacity on a geared shaft**: the smallest change
   an engine told its network about was not geared with the shaft, so at a high scale a small engine could offer a few
   percent more or less than it is rated at. It now follows its rating as closely as at 1.

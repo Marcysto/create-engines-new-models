@@ -153,6 +153,14 @@ public class MakerPlateRenderer extends SafeBlockEntityRenderer<MakerPlateBlockE
 		if (rim != CasingPaint.NONE)
 			for (float[] area : PlateOutline.rims(mask))
 				quad(out, pose, sprite, area, PlateFinish.rimShade(rim.tint()), light);
+		// The edges of the plate and of its rim take the finish too, so no brass shows round a dyed plate
+		if (face != CasingPaint.NONE || rim != CasingPaint.NONE) {
+			int edge = rim != CasingPaint.NONE ? PlateFinish.rimShade(rim.tint()) : face.tint();
+			sides(out, pose, sprite, PlateOutline.plate(mask), edge, light);
+			if (rim != CasingPaint.NONE)
+				for (float[] area : PlateOutline.rims(mask))
+					sides(out, pose, sprite, area, PlateFinish.rimShade(rim.tint()), light);
+		}
 		ms.popPose();
 	}
 
@@ -165,6 +173,31 @@ public class MakerPlateRenderer extends SafeBlockEntityRenderer<MakerPlateBlockE
 		vertex(out, pose, sprite, x0, y, z1, argb, light);
 		vertex(out, pose, sprite, x1, y, z1, argb, light);
 		vertex(out, pose, sprite, x1, y, z0, argb, light);
+	}
+
+	/** A box's four side faces, laid just outside it; a side on the block's edge is joined to a neighbour and left alone. */
+	private static void sides(VertexConsumer out, PoseStack.Pose pose, TextureAtlasSprite sprite, float[] b, int tint, int light) {
+		float e = 0.001f;
+		float x0 = b[0] / 16, y0 = b[1] / 16, z0 = b[2] / 16, x1 = b[3] / 16, y1 = b[4] / 16, z1 = b[5] / 16;
+		int argb = 0xFF000000 | tint;
+		if (b[2] > 0) // north
+			side(out, pose, sprite, new float[] { x0, y0, z0 - e, x0, y1, z0 - e, x1, y1, z0 - e, x1, y0, z0 - e }, 0, 0, -1, argb, light);
+		if (b[5] < 16) // south
+			side(out, pose, sprite, new float[] { x1, y0, z1 + e, x1, y1, z1 + e, x0, y1, z1 + e, x0, y0, z1 + e }, 0, 0, 1, argb, light);
+		if (b[0] > 0) // west
+			side(out, pose, sprite, new float[] { x0 - e, y0, z1, x0 - e, y1, z1, x0 - e, y1, z0, x0 - e, y0, z0 }, -1, 0, 0, argb, light);
+		if (b[3] < 16) // east
+			side(out, pose, sprite, new float[] { x1 + e, y0, z0, x1 + e, y1, z0, x1 + e, y1, z1, x1 + e, y0, z1 }, 1, 0, 0, argb, light);
+	}
+
+	private static void side(VertexConsumer out, PoseStack.Pose pose, TextureAtlasSprite sprite, float[] v, float nx, float ny, float nz,
+							 int argb, int light) {
+		for (int i = 0; i < 12; i += 3)
+			out.addVertex(pose.pose(), v[i], v[i + 1], v[i + 2])
+				.setColor(argb)
+				.setUv(sprite.getU(v[i] + v[i + 2]), sprite.getV(v[i + 1]))
+				.setLight(light)
+				.setNormal(pose, nx, ny, nz);
 	}
 
 	private static void vertex(VertexConsumer out, PoseStack.Pose pose, TextureAtlasSprite sprite, float x, float y, float z, int argb,
