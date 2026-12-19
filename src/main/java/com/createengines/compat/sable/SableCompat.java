@@ -224,6 +224,25 @@ public final class SableCompat {
 		}
 	}
 
+	private static boolean washBroken;
+
+	/**
+	 * The RPM of the fan that a propeller at {@code entity} equals, for a radiator it blows toward (the radiator is on {@code toward}
+	 * of it, the side its wash goes to); 0 when the setting is off, there is no Sable, this is not a propeller or its air goes
+	 * elsewhere. A failure of the read turns this one off.
+	 */
+	public static double propWashRpm(net.minecraft.world.level.block.entity.BlockEntity entity, Direction toward) {
+		if (!com.createengines.engine.sim.Tuning.propWash || washBroken || entity == null || !installed())
+			return 0;
+		try {
+			return SableBridge.washToward(entity, toward);
+		} catch (LinkageError | RuntimeException e) {
+			washBroken = true;
+			LOGGER.warn("Sable did not answer what a propeller blows; radiators will ignore propellers this session", e);
+			return 0;
+		}
+	}
+
 	/** The height in the world of the block at {@code pos}, which is {@code pos.getY()} off a moving structure. */
 	public static double worldY(Level level, BlockPos pos) {
 		return worldPosition(level, pos).y;

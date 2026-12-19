@@ -480,8 +480,9 @@ public final class CELang {
 		raw("goggles.radiator.no_engine", "Not touching an engine's crankshaft, cylinder or cylinder head, or the engine has not run lately");
 		raw("goggles.radiator.empty", "Empty: fill it with water or Engine Coolant by bucket or pipe");
 		raw("goggles.radiator.shedding", "Shedding %1$s HU/s");
-		raw("goggles.radiator.air.still", "Still air: an Encased Fan blowing at it, or speed on a moving structure, sheds more");
+		raw("goggles.radiator.air.still", "Still air: an Encased Fan or propeller blowing at it, or speed on a moving structure, sheds more");
 		raw("goggles.radiator.air.fan", "Fan air: %1$sx the still-air cooling");
+		raw("goggles.radiator.air.wash", "Prop wash: %1$sx the still-air cooling");
 		raw("goggles.radiator.air.ram", "Ram air: %1$sx the still-air cooling");
 		raw("goggles.radiator.boiling", "Boiling: the engine is critically hot and coolant is being lost");
 		raw("goggles.radiator.basin", "Warm enough to heat a basin or a boiler on top of it");

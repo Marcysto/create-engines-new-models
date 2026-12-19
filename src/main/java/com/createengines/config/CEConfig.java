@@ -66,6 +66,7 @@ public final class CEConfig {
 	public static final ModConfigSpec.BooleanValue ROTARY_ENGINES;
 	public static final ModConfigSpec.BooleanValue SMOOTH_ROUGHNESS;
 	public static final ModConfigSpec.BooleanValue HEAT_RECOVERY_ENABLED;
+	public static final ModConfigSpec.BooleanValue PROP_WASH;
 
 	public static final ModConfigSpec.BooleanValue ALTITUDE_THINNING;
 	public static final ModConfigSpec.BooleanValue SABLE_AIR_PRESSURE;
@@ -277,6 +278,11 @@ public final class CEConfig {
 		value("heat.radiatorStrength", builder.comment(
 				"Heat a Radiator sheds.")
 			.defineInRange("radiatorStrength", 1.0, 0.1, 10.0));
+		PROP_WASH = value("heat.propWash", builder.comment(
+				"With Sable (Create Aeronautics) installed, a propeller blowing straight at a Radiator through clear air cools it",
+				"as an Encased Fan does, at the strength of the fan with the same RPM; the strongest source counts and none stack.",
+				"Off, only fans and the radiator's own speed do. Without Sable it does nothing.")
+			.define("propWash", true));
 		HEAT_RECOVERY_ENABLED = value("heat.heatRecovery",
 			builder.comment("Exhaust Heat Exchangers take heat from the exhaust and warm basins.")
 				.define("heatRecovery", true));
@@ -580,6 +586,7 @@ public final class CEConfig {
 		Tuning.rotaryEngines = ROTARY_ENGINES.get();
 		Tuning.smoothRoughness = SMOOTH_ROUGHNESS.get();
 		Tuning.heatRecoveryEnabled = HEAT_RECOVERY_ENABLED.get();
+		Tuning.propWash = PROP_WASH.get();
 		Tuning.altitudeThinning = ALTITUDE_THINNING.get();
 		Tuning.sableAirPressure = SABLE_AIR_PRESSURE.get();
 		Tuning.biomeIntakeAir = BIOME_INTAKE_AIR.get();

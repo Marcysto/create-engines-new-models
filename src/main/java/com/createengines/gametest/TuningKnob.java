@@ -33,6 +33,7 @@ record TuningKnob(String name, Consumer<Double> set, double min, double max) {
 		new TuningKnob("rotaryEngines", v -> Tuning.rotaryEngines = v > 0, 0, 1),
 		new TuningKnob("heatRecoveryEnabled", v -> Tuning.heatRecoveryEnabled = v > 0, 0, 1),
 		new TuningKnob("altitudeThinning", v -> Tuning.altitudeThinning = v > 0, 0, 1),
+		new TuningKnob("propWash", v -> Tuning.propWash = v > 0, 0, 1),
 		new TuningKnob("sableAirPressure", v -> Tuning.sableAirPressure = v > 0, 0, 1),
 		new TuningKnob("biomeIntakeAir", v -> Tuning.biomeIntakeAir = v > 0, 0, 1),
 		new TuningKnob("fuelFire", v -> Tuning.fuelFire = v > 0, 0, 1),

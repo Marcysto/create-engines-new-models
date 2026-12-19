@@ -33,7 +33,7 @@ public final class ConfigCarryOver {
 	 * Settings added after that regrouping. No older file has them, so they have nowhere to be carried from and take their
 	 * default. A new setting goes here, never in {@link #REGROUP}.
 	 */
-	public static final Set<String> ADDED_SINCE_REGROUP = Set.of("altitude.biomeIntakeAir", "induction.nitrousGain", "induction.nitrousUse",
+	public static final Set<String> ADDED_SINCE_REGROUP = Set.of("altitude.biomeIntakeAir", "induction.nitrousGain", "induction.nitrousUse", "heat.propWash",
 		"power.smoothRoughness", "transmission.firstGearRatio", "transmission.reverseRatio");
 
 	/** A 1.x server key to its key now. */

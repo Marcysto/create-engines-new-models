@@ -3966,6 +3966,14 @@ moved. Any change to an existing number needs the author's explicit say-so and g
 
 ### Prop wash cools a radiator
 
+**Built 2026-12-18** (`compat/sable/PropWash`, `SableBridge.washToward`, `RadiatorBlockEntity.lookForFan`; setting `heat.propWash`,
+on by default as the author's 2026-12-16 request names the change; `SablePropWashGameTests`, `PropWashTest`). Read from
+Aeronautics 1.3.2's classes: a small propeller's airflow is 0.1 times its RPM at the default config, the Propeller Bearing's
+0.05 times the root of its sail power times RPM, so airflow times 10 stands for the fan's RPM, capped at 256. The wash goes along
+the propeller's facing when its thrust is positive and the other way when negative (the same sign Aeronautics pushes entities
+by). A Propeller Bearing counts only for a radiator in line with its hub, not beside its blades. Not yet seen in game: the
+sign of the wash against the visible blades, and what a bearing's real airflow is.
+
 A radiator counts an Encased Fan blowing at it and its own structure's speed, but a Create Aeronautics propeller right in
 front of it does nothing. It should count as a fan does (author, 2026-12-16).
 

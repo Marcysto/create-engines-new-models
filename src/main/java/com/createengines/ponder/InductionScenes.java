@@ -756,7 +756,7 @@ public final class InductionScenes {
 			.showText(130)
 			.attachKeyFrame()
 			.colored(PonderPalette.GREEN)
-			.text("It sheds more with air going through it. Point an Encased Fan at it, up to two blocks of air away, or carry the engine on a moving Aeronautics structure.")
+			.text("It sheds more with air going through it. Point an Encased Fan or an Aeronautics propeller at it, up to two blocks of air away, or carry the engine on a moving Aeronautics structure.")
 			.pointAt(util.vector()
 				.blockSurface(util.grid()
 					.at(3, 1, 0), Direction.UP))

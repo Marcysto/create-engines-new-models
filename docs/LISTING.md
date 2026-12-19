@@ -179,6 +179,12 @@ that changes how an existing engine behaves says so in its changelog. More on
 
 ## Changelog for 2.10.0
 
+- New, **prop wash cools a Radiator**: with Create Aeronautics (Sable) installed, a propeller or Propeller Bearing blowing
+  straight at a Radiator through clear air, within the same three blocks as an Encased Fan, counts as a fan of the same RPM
+  (a small propeller at 128 RPM cools like a fan at 128). It counts on the side its wash goes to, which turns round when the
+  propeller is reversed; the strongest source counts and nothing stacks. The goggles read "Prop wash" and the Radiator's
+  Ponder page names it. It only ever cools more, so a build made before it can run cooler beside a propeller; setting
+  `heat.propWash` to false in the server config puts that back. Nothing else moved.
 - Fixed, **a Transmission waits to shift while a block beside it or its source is in an unloaded chunk**: a shift takes the box
   off the network and puts it back a tick later, and Create can only detach what is loaded, so on a busy server the box could
   come back attached to a stale side and turn its line with nothing driving it. Reported on a server by SilverThorn. It tries

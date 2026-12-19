@@ -50,6 +50,8 @@ public final class Tuning {
 	public static volatile boolean altitudeThinning = true;
 	/** Whether, with Sable installed, the air's thickness is Sable's own air pressure where the engine is, see {@link Altitude}. */
 	public static volatile boolean sableAirPressure = true;
+	/** {@code heat.propWash}: whether, with Sable installed, a propeller's wash cools a Radiator as an Encased Fan's blast does. */
+	public static volatile boolean propWash = true;
 	/** Whether the air at an engine's intakes is as warm as the biome there, see {@link BiomeAir}. Off, it is temperate everywhere. */
 	public static volatile boolean biomeIntakeAir = false;
 	/** Whether liquid fuel lying in the world burns when lit, see {@code FuelLiquidBlock}. */
@@ -102,6 +104,7 @@ public final class Tuning {
 		heatRecoveryEnabled = true;
 		altitudeThinning = true;
 		sableAirPressure = true;
+		propWash = true;
 		biomeIntakeAir = false;
 		fuelFire = true;
 		fuelFireByVolatility = true;
