@@ -4063,7 +4063,7 @@ and a starter with its own drive at 8; `SpeedScaleGameTests` keeps the Dynamomet
 past 256 is run by a precision cylinder with `bearingFriction` at 0, which tops out at 258: its speed and capacity are
 checked there, but not a Governor holding it (no small rig has the speed to spare).
 One fault fixed: the least capacity change worth publishing was not geared (list it under Exceptions in the 2.10.0 record).
-Still to do with the new parts: the same checks with them fitted.
+With the Plasma Injection System fitted (2026-12-18): `SpeedPassGameTests` runs a governed, plasma-lit engine on a battery at 1, 2 and 8 and holds the engine speed, the SU and the bank. Still to do: the same with the carburetor, once it is built.
 
 The three faults found, as the author decided them (2026-12-17):
 

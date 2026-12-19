@@ -2,6 +2,7 @@ package com.createengines.gametest;
 
 import com.createengines.CreateEngines;
 import com.createengines.config.CEConfig;
+import com.createengines.content.battery.BatteryBlockEntity;
 import com.createengines.content.crankshaft.CrankshaftBlockEntity;
 import com.createengines.content.cylinder.CylinderBlock;
 import com.createengines.content.head.CylinderHeadBlock;
@@ -69,6 +70,54 @@ public class SpeedPassGameTests {
 				check(helper, restore, Math.abs(su[stage] / su[0] - 1) <= 0.1, "SU " + su[0] + " as at 1, " + su[stage] + " " + at);
 				check(helper, restore, Math.abs(crank.engineSummary()
 					.rpm() / shaft - 1) <= 0.08, "the shaft's speed is what is shown " + at);
+				if (stage == SCALES.length - 1) {
+					restore.run();
+					helper.succeed();
+					return;
+				}
+				set(SCALES[stage + 1]);
+				govern(helper, HELD * SCALES[stage + 1]);
+			});
+		}
+	}
+
+	/**
+	 * The same governed engine lit by a Plasma Injection System on a battery, at 1, 2 and 8: it draws its charge per firing, in
+	 * engine speed, so it runs at the same engine speed, offers the same SU and its bank keeps up with its alternator at each.
+	 */
+	@GameTest(template = "empty", batch = "rpm-pass-plasma", timeoutTicks = 2400)
+	public static void aPlasmaLitEngineRunsTheSameAtOneTwoAndEight(GameTestHelper helper) {
+		Runnable restore = scaled(1);
+		TestEngine.buildSpark(helper.getLevel(), helper.absolutePos(BlockPos.ZERO), true);
+		helper.setBlock(TestEngine.HEAD, CEBlocks.CYLINDER_HEAD.getDefaultState()
+			.setValue(CylinderHeadBlock.FACING, Direction.UP)
+			.setValue(CylinderHeadBlock.HAS_INJECTOR, true)
+			.setValue(CylinderHeadBlock.HAS_SPARK_PLUG, true)
+			.setValue(CylinderHeadBlock.PLASMA, true));
+		CylinderHeadBlockEntity head = helper.getBlockEntity(TestEngine.HEAD);
+		head.tank()
+			.fill(new FluidStack(CEFluids.GASOLINE.get()
+				.getSource(), 250), FluidAction.EXECUTE);
+		head.oilTank()
+			.fill(new FluidStack(CEFluids.ENGINE_OIL.get()
+				.getSource(), 250), FluidAction.EXECUTE);
+		BatteryBlockEntity battery = helper.getBlockEntity(TestEngine.BATTERY);
+		battery.charge(BatteryBlockEntity.CAPACITY);
+		helper.setBlock(GOVERNOR, CEBlocks.GOVERNOR.getDefaultState());
+		govern(helper, HELD);
+		double[] su = new double[SCALES.length];
+		for (int i = 0; i < SCALES.length; i++) {
+			int stage = i;
+			helper.runAtTickTime(STAGE * (i + 1), () -> {
+				int scale = SCALES[stage];
+				CrankshaftBlockEntity crank = helper.getBlockEntity(TestEngine.PRIMARY);
+				float shaft = Math.abs(crank.getGeneratedSpeed());
+				float capacity = crank.publishedCapacity();
+				su[stage] = shaft * capacity;
+				String at = "at " + scale + ": shaft " + shaft + ", capacity " + capacity + ", bank " + battery.charge();
+				check(helper, restore, Math.abs(shaft / scale - HELD) <= 0.08 * HELD, "the lit engine speed " + at);
+				check(helper, restore, capacity > 0 && su[0] > 0 && Math.abs(su[stage] / su[0] - 1) <= 0.1, "SU " + su[0] + " as at 1, " + su[stage] + " " + at);
+				check(helper, restore, battery.charge() > 0, "the bank is not run flat " + at);
 				if (stage == SCALES.length - 1) {
 					restore.run();
 					helper.succeed();
