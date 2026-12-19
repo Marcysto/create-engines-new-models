@@ -219,6 +219,23 @@ public class WearBatteryRotaryGameTests {
 		});
 	}
 
+	@GameTest(template = "empty", timeoutTicks = 400, batch = ON)
+	public static void aBatteryWhoseDataLoadsLateLooksAtTheColdAgainAtOnce(GameTestHelper helper) {
+		GameTestConfig.wearMode(true);
+		Tuning.batteryCold = true;
+		BatteryBlockEntity.biomeTemperatureOverride = 0f;
+		BatteryBlockEntity plain = battery(helper, A, CEBlocks.BATTERY.getDefaultState(), 100);
+		WhenTicking.at(helper, A).thenExecuteAfter(5, () -> {
+			helper.assertTrue(plain.coldness() > 0.9, "It has seen the cold: " + plain.coldness());
+			// Its saved data arrives after it has ticked, and holds no cold
+			plain.loadWithComponents(new CompoundTag(), helper.getLevel().registryAccess());
+		}).thenExecuteAfter(2, () -> {
+			helper.assertTrue(plain.coldness() > 0.9, "and looks again at once rather than waiting out the interval: " + plain.coldness());
+			BatteryBlockEntity.biomeTemperatureOverride = null;
+			helper.succeed();
+		});
+	}
+
 	@AfterBatch(batch = OFF)
 	public static void restoreTheTemperature(ServerLevel level) {
 		BatteryBlockEntity.biomeTemperatureOverride = null;
