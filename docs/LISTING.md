@@ -207,6 +207,11 @@ that changes how an existing engine behaves says so in its changelog. More on
   cylinders. An Ignition Coil does not fit on it. In wear mode it wears half as fast as a plug. Recipe: a Spark Plug between
   two electron tubes over a Precision Mechanism, two to a craft. New head state `plasma` (default false) and Rotor Housing
   saved key `Plasma`, so built engines are unchanged.
+- New, **Carburetor** (`create_engines:carburetor`): an intake pipe that mixes the fuel itself, for an early engine with no
+  injectors to tune. Every cylinder on its intake network gets its shot from the air it drew in at a fixed 1.15 times
+  balanced, when an injector would have given it, so the heads on it need no Fuel Injector. It has no dial, and it overrules
+  a MAF sensor on the same intake. Goggles show the air charge and how far each shot was moved. Recipe: an iron sheet, a fluid
+  pipe and a copper sheet over an andesite casing. No saved data of an existing block changes.
 - New, advancement **Fourth State of Matter**: run an engine lit by a Plasma Injection System.
 - Changed, **backfires burble**: a backfire's follow-up bangs are now a run of up to four (mostly none to two) at uneven gaps,
   each softer than the last by a different amount, and the weaker ones are smaller, rounder bangs with the thud a little off

@@ -3992,6 +3992,11 @@ front of it does nothing. It should count as a fan does (author, 2026-12-16).
 
 ### Carburetor
 
+**Built in part 2026-12-19:** the block, its goggles and recipe, the fixed 1.15 mixture, no Fuel Injector needed on its network,
+and the overruling of a MAF sensor beside it (`CarburetorGameTests`). Still to do: the 8% flow cost, the fuel tag and the goggles
+line for a fuel it refuses, the goggles note for an injector it overrides, Ponder page, trailer shot, advancement, the carburetor
+in `SpeedPassGameTests`, and the Forge port check.
+
 An intake part that does the fuel mixing, for an early engine with no injectors to tune and no MAF sensor (author,
 2026-12-17). One feeds every cylinder on its intake network, however many.
 

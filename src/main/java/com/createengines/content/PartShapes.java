@@ -71,5 +71,6 @@ public final class PartShapes {
 	public static final VoxelShape[] CRANK_THROW = axial(PartBoxes.CRANK_THROW);
 	public static final VoxelShape THROTTLE_BODY = union(PartBoxes.THROTTLE_BODY);
 	public static final VoxelShape MAF_BODY = union(PartBoxes.MAF_BODY);
+	public static final VoxelShape CARBURETOR_BODY = union(PartBoxes.CARBURETOR_BODY);
 	public static final VoxelShape EXCHANGER_BODY = union(PartBoxes.EXCHANGER_BODY);
 }

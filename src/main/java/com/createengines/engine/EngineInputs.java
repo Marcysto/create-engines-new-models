@@ -5,6 +5,7 @@ import java.util.List;
 import java.util.Map;
 
 import com.createengines.content.airflow.HeatExchangerBlockEntity;
+import com.createengines.content.airflow.CarburetorBlockEntity;
 import com.createengines.content.airflow.MafSensorBlockEntity;
 import com.createengines.content.airflow.PortKind;
 import com.createengines.content.airflow.ThrottleBlockEntity;
@@ -334,9 +335,14 @@ final class EngineInputs {
 		if (port >= 0)
 			for (BlockPos pos : engine.layout.ports()
 				.get(port)
-				.sensors())
-				if (LoadedBlocks.blockEntity(level, pos) instanceof MafSensorBlockEntity maf)
+				.sensors()) {
+				var be = LoadedBlocks.blockEntity(level, pos);
+				// A carburetor mixes the fuel for its whole intake at its one rich mixture; a MAF sensor beside it is ignored
+				if (be instanceof CarburetorBlockEntity)
+					return CarburetorBlockEntity.MIXTURE;
+				if (be instanceof MafSensorBlockEntity maf)
 					target = target == 0 ? maf.targetMixture() : Math.min(target, maf.targetMixture());
+			}
 		return target;
 	}
 
@@ -451,6 +457,8 @@ final class EngineInputs {
 				var be = LoadedBlocks.blockEntity(level, pos);
 				if (be instanceof MafSensorBlockEntity maf && intake)
 					maf.reading(meanCharge, meanCut, meanAdded);
+				else if (be instanceof CarburetorBlockEntity carburetor && intake)
+					carburetor.reading(meanCharge, meanCut, meanAdded);
 				else if (be instanceof HeatExchangerBlockEntity exchanger && !intake) {
 					preheat = Math.max(preheat, exchanger.externalHeat());
 					exchanger.reading(heatShare);

@@ -126,6 +126,9 @@ public final class CELang {
 		raw("goggles.maf.adding", "Adding %1$s%% to each shot to match the air");
 		raw("goggles.maf.within", "Every shot already matches the air");
 		raw("goggles.maf.target", "Holding the mixture to: %1$s%% of balanced");
+		raw("goggles.carburetor", "Carburetor");
+		raw("goggles.carburetor.mixture", "Holding the mixture to: %1$s%% of balanced, not adjustable");
+		raw("goggles.carburetor.hint", "Mixes the fuel for every cylinder on this intake from the air it drew in, so the heads need no Fuel Injector. An injector or a MAF sensor on the same intake does nothing");
 		raw("goggles.maf.hint",
 			"Sets each injector's shot from the air its cylinder drew in, trimming a shot that is too big and topping up one that is too small, up to the most the injector can give. Fuel Metering no longer applies");
 

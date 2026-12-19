@@ -65,6 +65,8 @@ public class CEPonderPlugin implements PonderPlugin {
 			.addStoryBoard("throttle", AirFuelScenes::throttle);
 		scenes.forComponents(CEBlocks.MAF_SENSOR)
 			.addStoryBoard("maf_sensor", AirFuelScenes::mafSensor);
+		scenes.forComponents(CEBlocks.CARBURETOR)
+			.addStoryBoard("carburetor", CarburetorScenes::carburetor);
 		scenes.forComponents(CEBlocks.GOVERNOR)
 			.addStoryBoard("governor", DrivelineScenes::governor);
 		scenes.forComponents(com.createengines.registry.CEControlBlocks.VARIABLE_GOVERNOR)

@@ -163,6 +163,7 @@ class HitboxFitTest {
 	void pipeBodiesFitTheirModels() throws IOException {
 		fit("throttle", PartBoxes.THROTTLE_BODY, "throttle/core");
 		fit("maf_sensor", PartBoxes.MAF_BODY, "maf_sensor/core");
+		fit("carburetor", PartBoxes.CARBURETOR_BODY, "carburetor/core");
 		fit("heat_exchanger", PartBoxes.EXCHANGER_BODY, "heat_exchanger/core");
 	}
 
@@ -219,7 +220,7 @@ class HitboxFitTest {
 	void everyShapeStaysInsideItsBlock() {
 		double[][][] all = {PartBoxes.ALTERNATOR, PartBoxes.BLACK_BOX, PartBoxes.GOVERNOR, PartBoxes.VARIABLE_GOVERNOR, PartBoxes.FLARE_STACK,
 			PartBoxes.STARTER, PartBoxes.AIR_INTAKE, PartBoxes.EXHAUST_OUTLET, PartBoxes.TURBOCHARGER,
-			PartBoxes.CAM_LOBE, PartBoxes.CRANK_THROW, PartBoxes.THROTTLE_BODY, PartBoxes.MAF_BODY,
+			PartBoxes.CAM_LOBE, PartBoxes.CRANK_THROW, PartBoxes.THROTTLE_BODY, PartBoxes.MAF_BODY, PartBoxes.CARBURETOR_BODY,
 			PartBoxes.EXCHANGER_BODY, PartBoxes.VARIABLE_TURBOCHARGER, PartBoxes.SUPERCHARGER,
 			PartBoxes.VARIABLE_SUPERCHARGER, PartBoxes.AIR_FILTER, PartBoxes.INTERCOOLER, PartBoxes.EXHAUST_CANISTER,
 			PartBoxes.NITROUS_VAPORISER, PartBoxes.COMPRESSION_CONDENSER};

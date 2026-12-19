@@ -12,6 +12,7 @@
     "create_engines:intake_manifold",
     "create_engines:throttle",
     "create_engines:maf_sensor",
+    "create_engines:carburetor",
     "create_engines:heat_exchanger",
     "create_engines:governor",
     "create_engines:exhaust_manifold",

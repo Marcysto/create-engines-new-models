@@ -41,7 +41,7 @@ public final class CECreativeOrder {
 
 		// Air through the engine and the heat out of it: intake, forced induction, exhaust, brakes, cooling, oil
 		section("airflow",
-		"air_intake", "air_filter", "intake_manifold", "hi_flow_intake_manifold", "throttle", "maf_sensor", "turbocharger",
+		"air_intake", "air_filter", "intake_manifold", "hi_flow_intake_manifold", "throttle", "maf_sensor", "carburetor", "turbocharger",
 		"variable_turbocharger",
 		"supercharger", "variable_supercharger", "intercooler",
 		"exhaust_manifold", "hi_flow_exhaust_manifold", "exhaust_outlet", "muffler", "soot_trap", "rain_cap", "flare_stack",

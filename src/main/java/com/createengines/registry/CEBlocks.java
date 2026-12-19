@@ -10,6 +10,7 @@ import com.createengines.content.raincap.RainCapBlock;
 import com.createengines.content.Encasing;
 import com.createengines.content.EngineGlow;
 import com.createengines.content.airflow.HeatExchangerBlock;
+import com.createengines.content.airflow.CarburetorBlock;
 import com.createengines.content.airflow.MafSensorBlock;
 import com.createengines.content.airflow.PortKind;
 import com.createengines.content.airflow.PortOpeningBlock;
@@ -214,6 +215,18 @@ public final class CEBlocks {
 	public static final BlockEntry<MafSensorBlock> MAF_SENSOR =
 		REGISTRATE.block("maf_sensor", MafSensorBlock::new)
 			.lang("MAF Sensor")
+			.initialProperties(SharedProperties::copperMetal)
+			.properties(p -> part(p)
+				.mapColor(MapColor.COLOR_ORANGE))
+			.transform(TagGen.pickaxeOnly())
+			.blockstate(CEBlockstates::pipeBlockstate)
+			.item()
+			.transform(ModelGen.customItemModel())
+			.register();
+
+	public static final BlockEntry<CarburetorBlock> CARBURETOR =
+		REGISTRATE.block("carburetor", CarburetorBlock::new)
+			.lang("Carburetor")
 			.initialProperties(SharedProperties::copperMetal)
 			.properties(p -> part(p)
 				.mapColor(MapColor.COLOR_ORANGE))

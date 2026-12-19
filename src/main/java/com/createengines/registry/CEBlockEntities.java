@@ -4,6 +4,7 @@ import static com.createengines.CreateEngines.REGISTRATE;
 
 import com.createengines.content.EnginePartRenderers;
 import com.createengines.content.airflow.HeatExchangerBlockEntity;
+import com.createengines.content.airflow.CarburetorBlockEntity;
 import com.createengines.content.airflow.MafSensorBlockEntity;
 import com.createengines.content.airflow.ThrottleBlockEntity;
 import com.createengines.content.alternator.AlternatorBlockEntity;
@@ -119,6 +120,11 @@ public final class CEBlockEntities {
 	public static final BlockEntityEntry<MafSensorBlockEntity> MAF_SENSOR = REGISTRATE
 		.blockEntity("maf_sensor", MafSensorBlockEntity::new)
 		.validBlocks(CEBlocks.MAF_SENSOR)
+		.register();
+
+	public static final BlockEntityEntry<CarburetorBlockEntity> CARBURETOR = REGISTRATE
+		.blockEntity("carburetor", CarburetorBlockEntity::new)
+		.validBlocks(CEBlocks.CARBURETOR)
 		.register();
 
 	public static final BlockEntityEntry<HeatExchangerBlockEntity> HEAT_EXCHANGER = REGISTRATE

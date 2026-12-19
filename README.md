@@ -115,6 +115,7 @@ something else is turning.
 - A 13-gear transmission with an Auto mode and Economy, Normal and Sport shift profiles.
 - Differentials: open, limited-slip, torque-sensing, a planetary Center Differential with a torque split, and a Summing
   Differential for two engines on one load.
+- A Carburetor that mixes the fuel for every head on its intake, so a crude engine needs no injectors.
 - MAF sensors and governors, including a Variable Governor that takes redstone as a hand throttle.
 - Starters, batteries (which join into banks) and alternators, with Forge Energy in and out.
 
