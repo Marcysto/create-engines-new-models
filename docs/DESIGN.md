@@ -212,7 +212,7 @@ mix, not a better piston engine.
   the crank carries 0.45); `DualMassTest` pins both ends. `EngineSimulation.setIsolatedMass` takes the secondary mass and `predictedRipple` uses the inertia the
   ripple sees; the dynamometer's copy carries it, so the rating, goggles (a source line with the isolated share and the ripple
   seen), Roughness and the governor all read it through those two numbers and nothing else. It is the end-game flywheel: a mechanical
-  crafter recipe of two Cast Flywheels (the two masses), a precision mechanism and six brass sheets (the dearest crank-line part), for the fast, boosted build at the top of the ladder.
+  crafter recipe of two Cast Flywheels (the two masses), a large cogwheel and six brass sheets (a precision mechanism until 2.10.0, author, 2026-12-18), for the fast, boosted build at the top of the ladder.
   **Spring-pack dial** (author, 2026-11-23): each flywheel has one value box, nine settings, `spring_pack` in a blueprint (`SpringPack`,
   pure). The middle setting (4, "Standard") multiplies the secondary mass and the resonance by exactly 1, so an untouched flywheel is
   the part above. One step towards stiff multiplies by a fraction of 1.5 on the resonance and 1.25 on the secondary mass, one step

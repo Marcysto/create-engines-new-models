@@ -8,15 +8,15 @@
     "K": {
       "item": "create:brass_casing"
     },
-    "M": {
-      "item": "create:precision_mechanism"
+    "C": {
+      "item": "create:cogwheel"
     },
     "S": {
       "item": "create:shaft"
     }
   },
   "pattern": [
-    " M ",
+    " C ",
     "SDS",
     " K "
   ],

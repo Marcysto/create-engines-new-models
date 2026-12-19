@@ -185,6 +185,8 @@ that changes how an existing engine behaves says so in its changelog. More on
   key did.
 - Changed, **Apex Seals no longer need a Precision Mechanism**: two iron sheets and a brass sheet over a copper sheet.
   Recipe only.
+- Changed, **the Summing Differential and Dual-Mass Flywheel no longer need a Precision Mechanism**: the Summing Differential
+  takes a cogwheel in its place, the Dual-Mass Flywheel a large cogwheel. Recipes only.
 - Changed, **dyeing a casing keeps the dye**: dyeing any casing block, or casing clad onto a part, no longer uses up the
   dye (it was one dye per use outside creative). Water still washes it off and keeps the bucket. The same goes for
   dyeing a Maker's Plate (face or rim); glow ink and ink sacs are still used up.

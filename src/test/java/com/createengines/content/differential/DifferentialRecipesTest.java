@@ -52,6 +52,6 @@ class DifferentialRecipesTest {
 		JsonObject recipe = recipe("summing_differential");
 		assertEquals("create_engines:summing_differential", recipe.getAsJsonObject("result").get("id").getAsString());
 		assertEquals("create_engines:differential", ingredient(recipe, "D"));
-		assertEquals("create:precision_mechanism", ingredient(recipe, "M"));
+		assertEquals("create:cogwheel", ingredient(recipe, "C"));
 	}
 }
