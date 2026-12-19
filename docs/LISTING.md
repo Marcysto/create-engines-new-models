@@ -179,6 +179,10 @@ that changes how an existing engine behaves says so in its changelog. More on
 
 ## Changelog for 2.10.0
 
+- Fixed, **a Transmission waits to shift while a block beside it or its source is in an unloaded chunk**: a shift takes the box
+  off the network and puts it back a tick later, and Create can only detach what is loaded, so on a busy server the box could
+  come back attached to a stale side and turn its line with nothing driving it. Reported on a server by SilverThorn. It tries
+  again on the next look; no setting, number or saved key moved.
 - Changed, **the plain Rotor no longer needs a Precision Mechanism**: it is now a brass sheet over two iron sheets and an
   andesite alloy (it was three brass sheets around a Precision Mechanism). The Precision Rotor still takes a Rotor and a
   Precision Mechanism, so the precision grade is where that part belongs. Only the recipe moved; no number, ID or saved

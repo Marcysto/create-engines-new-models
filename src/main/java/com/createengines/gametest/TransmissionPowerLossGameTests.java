@@ -4,6 +4,7 @@ import static com.createengines.gametest.EngineRigs.*;
 
 import com.createengines.CreateEngines;
 import com.createengines.content.transmission.Gears;
+import com.createengines.content.transmission.ShiftSafety;
 import com.createengines.content.transmission.TransmissionBlockEntity;
 import com.createengines.registry.CEBlocks;
 import com.simibubi.create.AllBlocks;
@@ -191,5 +192,25 @@ public class TransmissionPowerLossGameTests {
 	@GameTest(template = "empty_large", timeoutTicks = 2000)
 	public static void anEngineLostTwoTicksAfterAShiftLeavesTheLineStopped(GameTestHelper helper) {
 		engineLostDuringAShift(helper, 2);
+	}
+
+	/** A shift waits while a block beside the box, or the one that drives it, is in an unloaded chunk. */
+	@GameTest(template = "empty")
+	public static void aShiftWaitsForUnloadedNeighboursAndSource(GameTestHelper helper) {
+		BlockPos box = new BlockPos(10, 64, 10);
+		BlockPos source = box.west(4);
+		helper.assertTrue(ShiftSafety.lineLoaded(p -> true, box, Axis.X, source),
+			"With everything loaded it may shift");
+		helper.assertTrue(ShiftSafety.lineLoaded(p -> true, box, Axis.X, null),
+			"With everything loaded and no source it may shift");
+		helper.assertFalse(ShiftSafety.lineLoaded(p -> !p.equals(box.east()), box, Axis.X, null),
+			"It waits for the block on one side");
+		helper.assertFalse(ShiftSafety.lineLoaded(p -> !p.equals(box.west()), box, Axis.X, null),
+			"It waits for the block on the other side");
+		helper.assertFalse(ShiftSafety.lineLoaded(p -> !p.equals(source), box, Axis.X, source),
+			"It waits for the source, even a few blocks along the line");
+		helper.assertTrue(ShiftSafety.lineLoaded(p -> !p.equals(box.north()), box, Axis.X, null),
+			"A block off the axis does not matter");
+		helper.succeed();
 	}
 }
