@@ -89,7 +89,7 @@ data:data/create_engines/loot_table/blocks/variable_turbocharger.json	ba7ff302e8
 data:data/create_engines/recipe/air_filter.json	369e9d9dd3e101fbe789db2d0ecd145197e4d979
 data:data/create_engines/recipe/air_intake.json	19ab61e99b3bb986b49df3f07421a9a2ee7ac3af
 data:data/create_engines/recipe/alternator.json	f402191911b985ae9a61b72de1c64d911fbb8814
-data:data/create_engines/recipe/apex_seals.json	97a819aaabf2c114690c76171aad583b35193fe8
+data:data/create_engines/recipe/apex_seals.json	b322e9b5593dc7ebd525e79d29558524243bbc69
 data:data/create_engines/recipe/balanced_crank_throw.json	92220a5dfaa206c8dc50174e755ddabef5e75f76
 data:data/create_engines/recipe/bank_builder.json	c0c262184ff1344edf3bd5984eb8a196dcfdaeb4
 data:data/create_engines/recipe/battery.json	ab6c5fa8ada875e62424f2d3e2fa1a19ecb2b379
@@ -125,7 +125,7 @@ data:data/create_engines/recipe/cylinder.json	c718b97df68b2e599ed14be956e1d88852
 data:data/create_engines/recipe/cylinder_head.json	5fd1937693bf1fb5de787505c019605d8f105fa0
 data:data/create_engines/recipe/differential.json	9159092984cc69b6a14ca4f3b5f58577c0cfde95
 data:data/create_engines/recipe/dry_cell.json	59abc8a47be89b8b71098f0320a31de55a94ab80
-data:data/create_engines/recipe/dual_mass_flywheel.json	5957ab54d86adfbe1a5c48f3fc780ff2ab768245
+data:data/create_engines/recipe/dual_mass_flywheel.json	5fb9a8b88134e570ebbb7f2efe70a5ef74c06527
 data:data/create_engines/recipe/dyno.json	8823e350300928b89d5d8617385fc8c0d276f713
 data:data/create_engines/recipe/engine_casing.json	4bf77b6431038e430a96dd23a5730c47da0efdbb
 data:data/create_engines/recipe/engine_louvred_casing.json	710a9a6f844cfd5535814c61edb0ed3f822a125c
@@ -203,7 +203,7 @@ data:data/create_engines/recipe/refining/kerosene.json	0c43d682c07d87ad0ba6e0525
 data:data/create_engines/recipe/refining/methanol.json	6673e7254d6abef53f247b6128f9860b15ca1691
 data:data/create_engines/recipe/refining/methanol_synthesis.json	212413619635024f75cf7b464b09e2fbfa6a8595
 data:data/create_engines/recipe/refining/nitrous_oxide.json	7e149e3d22d4d84045a02e4ba316c8d442ed5b30
-data:data/create_engines/recipe/rotor.json	bee80aa4d15f8ca51240133b1027badac7a49988
+data:data/create_engines/recipe/rotor.json	9a645914fe740c5ebfaeb7bfd56990e5482670dc
 data:data/create_engines/recipe/rotor_housing.json	732d9f6aa816024908b517c83ebd642a341ef764
 data:data/create_engines/recipe/rubber_gasket.json	c7d48b8c9d28c596a6b1bef4c133be0800ab0c54
 data:data/create_engines/recipe/service_kit.json	3d8732e7837cca45263eeb88da114c9f863eb983
@@ -213,7 +213,7 @@ data:data/create_engines/recipe/splashing/nitre.json	de2f67bcf6c2c029d43321a56bb
 data:data/create_engines/recipe/split_pin.json	db95a4382418972424f3574cb5936e591cdef901
 data:data/create_engines/recipe/starter.json	01c323ef686cfdeebfb4578d55d86c643872cd37
 data:data/create_engines/recipe/stock_gasket.json	c308b8b3f0a3be2d0b44ef255b5dbbca6c6d3048
-data:data/create_engines/recipe/summing_differential.json	ae150a65b47de13f680224e5bf402c862178b031
+data:data/create_engines/recipe/summing_differential.json	c3ec7fc583e12468957fa15c4f831ac43f8829dd
 data:data/create_engines/recipe/sump.json	778a923465949b69a5c44140f23f96d5765d9cb9
 data:data/create_engines/recipe/supercharger.json	0c5321784f7d3ba6a940965e4b14f481a7a73768
 data:data/create_engines/recipe/throttle.json	3e7d878b761ce2f7db1f8f2df47ce9642a2604fa
