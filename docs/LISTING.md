@@ -202,6 +202,9 @@ that changes how an existing engine behaves says so in its changelog. More on
   the pipe's note, where before every one was a copy of the first at fixed gaps. Sound only; no saved data or setting moves.
 - Fixed, **brass edges on dyed Maker's Plates**: a dyed plate's edges, and its rim's sides, now take the finish too, where
   only the top faces did. Looks only; the outline and saved data do not move.
+- Fixed, **connected textures on windowed casing**: a crank or cam part clad in Window Casing was treated as plain casing
+  when joining, so its window faces drew no connected edges and a plain casing block beside it drew an edge toward it that
+  the part did not match. It now joins by its window plate like the Window Casing block. Looks only; no saved data moves.
 - Fixed (only builds with `power.rpmScale` other than 1 are affected), **capacity on a geared shaft**: the smallest change
   an engine told its network about was not geared with the shaft, so at a high scale a small engine could offer a few
   percent more or less than it is rated at. It now follows its rating as closely as at 1.
