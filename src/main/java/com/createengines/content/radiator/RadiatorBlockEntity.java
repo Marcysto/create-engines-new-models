@@ -231,6 +231,13 @@ public class RadiatorBlockEntity extends SmartBlockEntity implements IHaveGoggle
 				}
 				break;
 			}
+		if (SableCompat.installed() && Tuning.propWash) {
+			double beside = lookBesideLine();
+			if (beside > best) {
+				best = beside;
+				fromProp = true;
+			}
+		}
 		washed = fromProp;
 		return best;
 	}
