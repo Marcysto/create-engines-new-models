@@ -1,5 +1,7 @@
 package com.createengines.gametest;
 
+import static com.createengines.gametest.EngineRigs.*;
+
 import com.createengines.CreateEngines;
 import com.createengines.content.transmission.Gears;
 import com.createengines.content.transmission.TransmissionBlockEntity;
@@ -139,5 +141,55 @@ public class TransmissionPowerLossGameTests {
 				assertDead(helper, line, "Auto line " + line);
 			helper.succeed();
 		});
+	}
+
+	/**
+	 * The same with a real engine behind an auto box that has settled in the top gear, so the box has learned which end the engine
+	 * drives it from. The crankshaft goes in the tick of a shift and one and two ticks after it; the box and the shaft behind it
+	 * must stop, as a stopped engine's line does, and not go on turning on a source that is gone.
+	 */
+	private static void engineLostDuringAShift(GameTestHelper helper, int delay) {
+		buildSingleCylinder(helper, true);
+		helper.setBlock(PRESS, CEBlocks.TRANSMISSION.getDefaultState()
+			.setValue(BlockStateProperties.AXIS, Axis.X));
+		TransmissionBlockEntity box = helper.getBlockEntity(PRESS);
+		box.panel.setValue(Gears.AUTO);
+		helper.runAtTickTime(300, () -> helper.setBlock(STARTER_POWER, Blocks.AIR));
+		helper.runAtTickTime(500, () -> {
+			helper.setBlock(PRESS.east(), AllBlocks.SHAFT.getDefaultState()
+				.setValue(BlockStateProperties.AXIS, Axis.X));
+			helper.setBlock(PRESS.east(2), AllBlocks.SHAFT.getDefaultState()
+				.setValue(BlockStateProperties.AXIS, Axis.X));
+		});
+		helper.runAtTickTime(1300, () -> {
+			helper.assertTrue(box.gear() == Gears.TOP, "With no load auto should have climbed to the top gear: " + box.gear());
+			// Leave auto for a gear it is not in, and take the engine away as that shift lands
+			box.panel.setValue(Gears.FIRST + 2);
+		});
+		helper.runAtTickTime(1300 + delay, () -> helper.setBlock(PRIMARY, Blocks.AIR));
+		helper.runAtTickTime(1500, () -> {
+			KineticBlockEntity shaft = helper.getBlockEntity(PRESS.east());
+			KineticBlockEntity last = helper.getBlockEntity(PRESS.east(2));
+			helper.assertTrue(!box.hasSource(), "The box still names a source with the engine gone");
+			helper.assertTrue(box.getSpeed() == 0, "The box still turns at " + box.getSpeed());
+			helper.assertTrue(shaft.getSpeed() == 0, "The shaft behind it still turns at " + shaft.getSpeed());
+			helper.assertTrue(last.getSpeed() == 0, "The last shaft still turns at " + last.getSpeed());
+			helper.succeed();
+		});
+	}
+
+	@GameTest(template = "empty_large", timeoutTicks = 2000)
+	public static void anEngineLostInTheTickOfAShiftLeavesTheLineStopped(GameTestHelper helper) {
+		engineLostDuringAShift(helper, 0);
+	}
+
+	@GameTest(template = "empty_large", timeoutTicks = 2000)
+	public static void anEngineLostATickAfterAShiftLeavesTheLineStopped(GameTestHelper helper) {
+		engineLostDuringAShift(helper, 1);
+	}
+
+	@GameTest(template = "empty_large", timeoutTicks = 2000)
+	public static void anEngineLostTwoTicksAfterAShiftLeavesTheLineStopped(GameTestHelper helper) {
+		engineLostDuringAShift(helper, 2);
 	}
 }
