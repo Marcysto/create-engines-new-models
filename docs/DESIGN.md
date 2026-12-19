@@ -239,9 +239,10 @@ mix, not a better piston engine.
   bars, with peaks and the powerband, from the rating the engine itself uses. Redstone rises as the engine climbs to the
   speed of its peak power.
 - **Rotary balance.** Pinned in `RotaryNicheTest`: a rotor is weak at low speed next to the cylinders it is worth at high
-  speed, about half again thirstier than precision pistons, and runs out of breath sooner at high speed. Its recipe now
-  needs a precision mechanism, the same cost as a precision cylinder, so a rotor is a mid-game compact option that
-  precision pistons with boost still outclass.
+  speed, about half again thirstier than precision pistons, and runs out of breath sooner at high speed. Its recipe
+  first needed a precision mechanism; the plain rotor no longer does (a brass sheet, two iron sheets and an andesite alloy,
+  author, 2026-12-18), and the precision mechanism now belongs to the precision rotor alone, so a rotor is a mid-game compact
+  option that precision pistons with boost still outclass.
 - **Art.** See "Art" below; this pass's first textures have been replaced.
 
 ### Art (2026-11-08)

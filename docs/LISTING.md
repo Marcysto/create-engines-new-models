@@ -179,6 +179,10 @@ that changes how an existing engine behaves says so in its changelog. More on
 
 ## Changelog for 2.10.0
 
+- Changed, **the plain Rotor no longer needs a Precision Mechanism**: it is now a brass sheet over two iron sheets and an
+  andesite alloy (it was three brass sheets around a Precision Mechanism). The Precision Rotor still takes a Rotor and a
+  Precision Mechanism, so the precision grade is where that part belongs. Only the recipe moved; no number, ID or saved
+  key did.
 - Changed, **dyeing a casing keeps the dye**: dyeing any casing block, or casing clad onto a part, no longer uses up the
   dye (it was one dye per use outside creative). Water still washes it off and keeps the bucket. The same goes for
   dyeing a Maker's Plate (face or rim); glow ink and ink sacs are still used up.
