@@ -21,7 +21,7 @@ EMI = BASE + 'client/compat/emi/'
 KUBE = BASE + 'compat/kubejs/'
 AUDIT = BASE + 'client/smoke/'
 
-KEEP = [BASE + 'client/compat/CompatStatus.java'] + [JEI + name + '.java' for name in
+KEEP = [BASE + 'compat/sable/PropWash.java', BASE + 'client/compat/CompatStatus.java'] + [JEI + name + '.java' for name in
                                                      ['CEJeiPlugin', 'FuelCategory', 'PartCategory', 'RefiningCategory']] + \
     [BASE + 'compat/jade/' + n + '.java' for n in ['CreateEnginesJadePlugin', 'EngineJadeProvider', 'EngineTooltip']] + \
     [BASE + 'compat/curios/' + n + '.java' for n in ['CuriosBridge', 'CuriosCompat']] + [BASE + 'client/compat/CuriosClient.java'] + \
