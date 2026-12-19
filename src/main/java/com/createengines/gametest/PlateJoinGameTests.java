@@ -107,7 +107,7 @@ public class PlateJoinGameTests {
 					false));
 			helper.assertTrue(be(helper, a).facePaint() == CasingPaint.LIME && be(helper, b).facePaint() == CasingPaint.LIME,
 				"both parts lime: " + be(helper, a).facePaint() + ", " + be(helper, b).facePaint());
-			helper.assertTrue(dye.isEmpty(), "one dye for the whole plate");
+			helper.assertTrue(dye.getCount() == 1, "the dye is kept");
 			helper.succeed();
 		});
 	}
