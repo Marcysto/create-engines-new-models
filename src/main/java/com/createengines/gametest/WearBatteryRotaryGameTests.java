@@ -231,7 +231,7 @@ public class WearBatteryRotaryGameTests {
 			plain.loadWithComponents(new CompoundTag(), helper.getLevel().registryAccess());
 		}).thenExecuteAfter(2, () -> {
 			helper.assertTrue(plain.coldness() > 0.9, "and looks again at once rather than waiting out the interval: " + plain.coldness());
-			BatteryBlockEntity.biomeTemperatureOverride = null;
+			// Left set: the tests of the batch run side by side, and the batch's @AfterBatch puts the temperature back
 			helper.succeed();
 		});
 	}
