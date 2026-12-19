@@ -422,7 +422,8 @@ public final class RefineryScenes {
 			.colored(PonderPalette.RED)
 			.text("Sneak and use it on the ground to pour out one bucket's worth, as a bucket would.")
 			.pointAt(util.vector()
-				.topOf(target))
+				.topOf(util.grid()
+					.at(3, 0, 2)))
 			.placeNearTarget();
 		scene.idle(100);
 		scene.markAsFinished();
