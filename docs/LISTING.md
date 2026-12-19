@@ -181,7 +181,8 @@ that changes how an existing engine behaves says so in its changelog. More on
 
 - New, **prop wash cools a Radiator**: with Create Aeronautics (Sable) installed, a propeller or Propeller Bearing blowing
   straight at a Radiator through clear air, within the same three blocks as an Encased Fan, counts as a fan of the same RPM
-  (a small propeller at 128 RPM cools like a fan at 128). It counts on the side its wash goes to, which turns round when the
+  (a small propeller at 128 RPM cools like a fan at 128). A Propeller Bearing blows a disc as wide as its farthest sail,
+  so a Radiator beside the bearing's axis but inside its sails is cooled too, not only one dead in line. It counts on the side its wash goes to, which turns round when the
   propeller is reversed; the strongest source counts and nothing stacks. The goggles read "Prop wash" and the Radiator's
   Ponder page names it. It only ever cools more, so a build made before it can run cooler beside a propeller; setting
   `heat.propWash` to false in the server config puts that back. Nothing else moved.

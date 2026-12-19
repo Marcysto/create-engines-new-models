@@ -528,7 +528,7 @@ faces; and anything that needs doing regularly (an oil change) can be automated 
   out. The `anOilSumpOilsTheWholeEngine` GameTest now checks gasoline instead of water, which a pan takes as coolant.
 - **Radiator (2.4).** `engine/sim/Radiator`: each one sheds `160 x quality x (T - 0.4) x airflow` HU/s from the whole block (not per
   cylinder), together never more than would bring the block to the thermostat in one tick. Airflow is 1 in still air, plus up to 1.5 from an
-  Encased Fan blowing at it, or a Sable propeller's wash (Create Aeronautics; `compat/sable/PropWash`: its airflow times 10 as the fan's RPM, so a small propeller counts as a fan at its own RPM; the stronger source counts, nothing stacks; `heat.propWash`), all of it at 256 RPM and up to 2 from the structure's speed (all of it at 20 blocks a second), capped at 3. It
+  Encased Fan blowing at it, or a Sable propeller's wash (Create Aeronautics; `compat/sable/PropWash`: its airflow times 10 as the fan's RPM, so a small propeller counts as a fan at its own RPM; a Propeller Bearing blows a disc as wide as its farthest sail, found up to 6 blocks beside the line, a small propeller only the line; the stronger source counts, nothing stacks; `heat.propWash`), all of it at 256 RPM and up to 2 from the structure's speed (all of it at 20 blocks a second), capped at 3. It
   boils coolant (0.15 mB per HU at the best quality) only at `Wear.CRITICAL`, in both modes. Its basin heat is its smoothed shed
   times `heatRecoveryOutput`, with the exchanger's thresholds and its on switch, capped at heated, for basins and boilers alike. A heat exchanger does not count a radiator
   beside it as an outside heat source.

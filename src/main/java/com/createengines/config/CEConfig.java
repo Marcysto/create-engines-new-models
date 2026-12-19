@@ -280,7 +280,8 @@ public final class CEConfig {
 			.defineInRange("radiatorStrength", 1.0, 0.1, 10.0));
 		PROP_WASH = value("heat.propWash", builder.comment(
 				"With Sable (Create Aeronautics) installed, a propeller blowing straight at a Radiator through clear air cools it",
-				"as an Encased Fan does, at the strength of the fan with the same RPM; the strongest source counts and none stack.",
+				"as an Encased Fan does, at the strength of the fan with the same RPM; a Propeller Bearing's wash is as wide as its sails.",
+				"The strongest source counts and none stack.",
 				"Off, only fans and the radiator's own speed do. Without Sable it does nothing.")
 			.define("propWash", true));
 		HEAT_RECOVERY_ENABLED = value("heat.heatRecovery",

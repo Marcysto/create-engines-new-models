@@ -3,6 +3,7 @@ package com.createengines.content.radiator;
 import java.util.List;
 import java.util.Locale;
 
+import com.createengines.compat.sable.PropWash;
 import com.createengines.compat.sable.SableCompat;
 import com.createengines.content.GoggleLines;
 import com.createengines.content.SavedNumbers;
@@ -33,6 +34,7 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.phys.Vec3;
@@ -231,6 +233,51 @@ public class RadiatorBlockEntity extends SmartBlockEntity implements IHaveGoggle
 			}
 		washed = fromProp;
 		return best;
+	}
+
+	/**
+	 * The wash of a propeller that is not in line with this radiator but whose air is as wide as to reach it (a Propeller Bearing's
+	 * sails blow a disc): the propeller is up to {@link #FAN_REACH} blocks off along a side and up to {@link PropWash#MAX_SPREAD}
+	 * across it, and the air between it and the radiator must be clear. 0 with none.
+	 */
+	private double lookBesideLine() {
+		double best = 0;
+		int spread = PropWash.MAX_SPREAD;
+		for (Direction side : Direction.values()) {
+			Direction.Axis[] across = java.util.Arrays.stream(Direction.Axis.values())
+				.filter(a -> a != side.getAxis())
+				.toArray(Direction.Axis[]::new);
+			for (int distance = 1; distance <= FAN_REACH; distance++) {
+				BlockPos column = worldPosition.relative(side, distance);
+				if (!level.isLoaded(column))
+					break;
+				for (int a = -spread; a <= spread; a++)
+					for (int b = -spread; b <= spread; b++) {
+						if (a == 0 && b == 0)
+							continue;
+						BlockPos at = column.relative(across[0], a).relative(across[1], b);
+						if (!level.isLoaded(at) || !level.getBlockState(at).hasBlockEntity())
+							continue;
+						BlockEntity entity = level.getBlockEntity(at);
+						double rpm = SableCompat.propWashRpm(entity, side.getOpposite());
+						if (rpm <= best || !PropWash.reaches(a, b, SableCompat.propWashRadius(entity)))
+							continue;
+						if (clearBetween(side, distance))
+							best = rpm;
+					}
+				if (!level.getBlockState(column).isAir())
+					break;
+			}
+		}
+		return best;
+	}
+
+	/** Whether the {@code distance - 1} blocks straight out from it on {@code side} are all air. */
+	private boolean clearBetween(Direction side, int distance) {
+		for (int k = 1; k < distance; k++)
+			if (!level.getBlockState(worldPosition.relative(side, k)).isAir())
+				return false;
+		return true;
 	}
 
 	/** How fast a moving structure is carrying it, blocks a second; 0 off one. */

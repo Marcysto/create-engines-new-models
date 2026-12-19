@@ -5,10 +5,14 @@ import dev.ryanhcode.sable.sublevel.water_occlusion.WaterOcclusionContainer;
 
 import dev.ryanhcode.sable.api.block.propeller.BlockEntityPropeller;
 
+import com.simibubi.create.content.contraptions.ControlledContraptionEntity;
+import com.simibubi.create.content.contraptions.bearing.MechanicalBearingBlockEntity;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.phys.Vec3;
 
 /** The only class that names Sable's types; {@link SableCompat} reaches it only once the mod is known to be there. */
@@ -48,5 +52,26 @@ final class SableBridge {
 		Direction wash = thrust > 0 ? propeller.getBlockDirection() : propeller.getBlockDirection()
 			.getOpposite();
 		return wash == toward ? PropWash.rpm(propeller.getAirflow()) : 0;
+	}
+
+	/**
+	 * How far from its axis a propeller's air reaches, in blocks: the farthest sail of a Propeller Bearing (its sails are moved
+	 * blocks, so the wash is a disc as wide as they are). A small propeller's blades are narrower than a block, so its wash is
+	 * only in line with it and this is 0, as it is for any other block entity.
+	 */
+	static double washRadius(BlockEntity entity) {
+		if (!(entity instanceof MechanicalBearingBlockEntity bearing) || !(entity instanceof BlockEntityPropeller))
+			return 0;
+		ControlledContraptionEntity moved = bearing.getMovedContraption();
+		if (moved == null || moved.getContraption() == null)
+			return 0;
+		Direction.Axis axis = bearing.getBlockState().getValue(BlockStateProperties.FACING).getAxis();
+		double farthest = 0;
+		for (BlockPos local : moved.getContraption().getBlocks().keySet()) {
+			int a = axis == Direction.Axis.X ? local.getY() : local.getX();
+			int b = axis == Direction.Axis.Z ? local.getY() : local.getZ();
+			farthest = Math.max(farthest, Math.hypot(a, b));
+		}
+		return farthest;
 	}
 }

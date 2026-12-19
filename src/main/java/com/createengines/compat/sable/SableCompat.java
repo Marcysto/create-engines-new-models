@@ -243,6 +243,22 @@ public final class SableCompat {
 		}
 	}
 
+	/**
+	 * How far from its axis the wash of the propeller at {@code entity} reaches, in blocks (a Propeller Bearing's sails make a disc);
+	 * 0 when only the line in front of it is blown, or the setting is off. Asked only after {@link #propWashRpm} found air.
+	 */
+	public static double propWashRadius(net.minecraft.world.level.block.entity.BlockEntity entity) {
+		if (!com.createengines.engine.sim.Tuning.propWash || washBroken || entity == null || !installed())
+			return 0;
+		try {
+			return SableBridge.washRadius(entity);
+		} catch (LinkageError | RuntimeException e) {
+			washBroken = true;
+			LOGGER.warn("Sable did not answer how wide a propeller blows; radiators will ignore propellers this session", e);
+			return 0;
+		}
+	}
+
 	/** The height in the world of the block at {@code pos}, which is {@code pos.getY()} off a moving structure. */
 	public static double worldY(Level level, BlockPos pos) {
 		return worldPosition(level, pos).y;

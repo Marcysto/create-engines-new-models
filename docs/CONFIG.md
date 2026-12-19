@@ -118,7 +118,7 @@ Warming up, cooling, overheating, radiators and the Exhaust Heat Exchanger.
 | `overheatPenalty` | `1.0` | 0.0 to 1.0 | Scales the power an overheating engine loses: from 140 degrees each burn gets less done, up to the most it loses (about a quarter) at 165 degrees, and it comes back as the engine cools. Nothing breaks or stops. 0 turns the loss off. |
 | `coolantUse` | `1.0` | 0.05 to 10.0 | Coolant used to carry off the same heat, and boiled off by a radiator. |
 | `radiatorStrength` | `1.0` | 0.1 to 10.0 | Heat a Radiator sheds. |
-| `propWash` | `true` | on or off | With Sable (Create Aeronautics) installed, a propeller blowing straight at a Radiator through clear air cools it as an Encased Fan does, at the strength of the fan with the same RPM; the strongest source counts and none stack. Off, only fans and the radiator's own speed do. Without Sable it does nothing. |
+| `propWash` | `true` | on or off | With Sable (Create Aeronautics) installed, a propeller blowing straight at a Radiator through clear air cools it as an Encased Fan does, at the strength of the fan with the same RPM; a Propeller Bearing's wash is as wide as its sails. The strongest source counts and none stack. Off, only fans and the radiator's own speed do. Without Sable it does nothing. |
 | `heatRecovery` | `true` | on or off | Exhaust Heat Exchangers take heat from the exhaust and warm basins. |
 | `heatRecoveryOutput` | `1.0` | 0.1 to 10.0 | Scales the heat an Exhaust Heat Exchanger takes from an engine's exhaust. Create's basins need a heated or superheated source below them, and the exchanger gets there only with enough exhaust heat, so lower values need a bigger engine. |
 
