@@ -2,9 +2,11 @@ package com.createengines.content.differential;
 
 import java.util.List;
 
+import com.createengines.advancement.Operators;
 import com.createengines.content.GoggleLines;
 import com.createengines.content.crankshaft.CrankshaftBlock;
 import com.createengines.content.crankshaft.CrankshaftBlockEntity;
+import com.createengines.content.crankshaft.OutsideLoadSource;
 import com.createengines.engine.FlickerBudget;
 import com.createengines.engine.LoadedBlocks;
 import com.createengines.engine.sim.DifferentialSum;
@@ -13,6 +15,9 @@ import com.simibubi.create.content.kinetics.base.DirectionalAxisKineticBlock;
 import com.simibubi.create.content.kinetics.base.GeneratingKineticBlockEntity;
 import com.simibubi.create.content.kinetics.base.IRotate;
 import com.simibubi.create.content.kinetics.base.KineticBlockEntity;
+import com.simibubi.create.foundation.blockEntity.behaviour.BehaviourType;
+import com.simibubi.create.foundation.blockEntity.behaviour.BlockEntityBehaviour;
+import com.simibubi.create.foundation.blockEntity.behaviour.scrollValue.ScrollValueBehaviour;
 
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
@@ -20,19 +25,24 @@ import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 
 /**
  * The source of a summing differential's output: it turns at the mean of the two inputs at its sides (crankshafts, or any
- * other shaft or kinetic block, which gives its speed and what its network can spare but takes no load back)
- * ({@link DifferentialSum}) and offers what the weaker engine can carry. What its network asks is shared back to the two
- * engines as a load on each, half the output's torque, so each engine carries it as it would an alternator.
+ * other shaft or kinetic block, which gives its speed and what its network can spare), weighted by the torque dial
+ * ({@link DifferentialSum}), and offers what the weaker side can carry. What its network asks is shared back to the two
+ * sides as a load on each, half the output's torque, so an engine carries it as it would an alternator and a plain input's
+ * network is stressed by it ({@link PlainDraw}).
  * <p>
  * It does not join the engines' networks: only its output face has a shaft. An engine with nothing else on its crank has
  * only this to carry.
  */
-public class SummingDifferentialBlockEntity extends GeneratingKineticBlockEntity {
+public class SummingDifferentialBlockEntity extends GeneratingKineticBlockEntity implements OutsideLoadSource {
+
+	private static final BehaviourType<ScrollValueBehaviour> BIAS_TYPE = new BehaviourType<>("summing_bias");
+	private static final BehaviourType<ScrollValueBehaviour> CLUTCH_TYPE = new BehaviourType<>("summing_clutch");
 
 	/** Ticks between looks at the engines. */
 	private static final int LOOK_INTERVAL = 10;
@@ -43,10 +53,73 @@ public class SummingDifferentialBlockEntity extends GeneratingKineticBlockEntity
 	private float capacity;
 	private float shownA;
 	private float shownB;
+	/** Each engine's share of the output's torque as last handed out (0 to 1), for goggles and Display Links. */
+	private float shareShownA = 0.5f;
+	private float shareShownB = 0.5f;
+	private DifferentialSum.Dropped dropped = DifferentialSum.Dropped.NONE;
 	private int lookTicks;
+	/** What a side that is not an engine is charged. */
+	private final PlainDraw drawA;
+	private final PlainDraw drawB;
+
+	/** The share of the output's torque engine A (the negative side) carries, 30 to 70%, default 50: today's half and half. */
+	public ScrollValueBehaviour biasDial;
+	/** The overrun clutch: 0 off (default), 1 on. */
+	public ScrollValueBehaviour clutchDial;
 
 	public SummingDifferentialBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state) {
 		super(type, pos, state);
+		drawA = new PlainDraw(worldPosition);
+		drawB = new PlainDraw(worldPosition);
+	}
+
+	@Override
+	public void addBehaviours(List<BlockEntityBehaviour> behaviours) {
+		super.addBehaviours(behaviours);
+		biasDial = new ScrollValueBehaviour(CELang.translate("value.summing_bias")
+			.component(), this, new DifferentialValueBox(11.5)) {
+			@Override
+			public BehaviourType<?> getType() {
+				return BIAS_TYPE;
+			}
+
+			@Override
+			public void setValueSettings(Player player, ValueSettings settings, boolean ctrlDown) {
+				Operators.record(getWorld(), getPos(), player);
+				super.setValueSettings(player, settings, ctrlDown);
+			}
+		};
+		biasDial.between(30, 70);
+		biasDial.value = 50;
+		biasDial.withFormatter(v -> v + "%");
+		biasDial.withCallback(v -> lookTicks = LOOK_INTERVAL);
+		clutchDial = new SecondDial(CELang.translate("value.summing_clutch")
+			.component(), this, new DifferentialValueBox(4.5), CLUTCH_TYPE, "ClutchDial");
+		clutchDial.between(0, 1);
+		clutchDial.value = 0;
+		clutchDial.withFormatter(v -> v == 1 ? "On" : "Off");
+		clutchDial.withCallback(v -> lookTicks = LOOK_INTERVAL);
+		behaviours.add(biasDial);
+		behaviours.add(clutchDial);
+	}
+
+	/** Engine A's share of the output's torque, from the dial. */
+	public double shareOfA() {
+		return biasDial == null ? 0.5 : DifferentialSum.shareOfA(biasDial.getValue() / 100d);
+	}
+
+	public boolean clutchOn() {
+		return clutchDial != null && clutchDial.getValue() == 1;
+	}
+
+	/** The engine the overrun clutch has let go of. */
+	public DifferentialSum.Dropped dropped() {
+		return dropped;
+	}
+
+	/** An engine's share of the output's torque as last handed out, 0 to 1. */
+	public float shareShown(Direction.AxisDirection sign) {
+		return sign == Direction.AxisDirection.NEGATIVE ? shareShownA : shareShownB;
 	}
 
 	public Direction output() {
@@ -88,18 +161,6 @@ public class SummingDifferentialBlockEntity extends GeneratingKineticBlockEntity
 	/** A plain input's speed, absolute, or 0 with none. */
 	private static float plainSpeed(KineticBlockEntity kinetic) {
 		return kinetic == null ? 0 : Math.abs(kinetic.getTheoreticalSpeed());
-	}
-
-	/**
-	 * What a plain input's network can spare, stress per RPM of its speed: its capacity less what it already carries. It
-	 * cannot be handed a load back (it is not an engine), so this is a cap on the output, not a draw.
-	 */
-	private static float plainCapacity(KineticBlockEntity kinetic) {
-		if (kinetic == null || !kinetic.hasNetwork() || kinetic.getTheoreticalSpeed() == 0)
-			return 0;
-		var network = kinetic.getOrCreateNetwork();
-		float spare = Math.max(0, network.calculateCapacity() - network.calculateStress());
-		return spare / Math.abs(kinetic.getTheoreticalSpeed());
 	}
 
 	/**
@@ -153,10 +214,25 @@ public class SummingDifferentialBlockEntity extends GeneratingKineticBlockEntity
 		float speedB = b != null ? Math.abs(b.getTheoreticalSpeed()) : plainSpeed(plainB);
 		boolean hasA = a != null || plainA != null;
 		boolean hasB = b != null || plainB != null;
-		float capA = a != null ? a.publishedCapacity() : plainCapacity(plainA);
-		float capB = b != null ? b.publishedCapacity() : plainCapacity(plainB);
-		float wantedSpeed = (float) DifferentialSum.outputRpm(speedA, speedB);
-		float wantedCapacity = !hasA || !hasB ? 0 : (float) DifferentialSum.outputCapacity(capA, capB);
+		// Two sides on one network, at least one of them plain, have its spare once between them
+		boolean oneNetwork = (plainA != null || plainB != null)
+			&& PlainDraw.sameNetwork(a != null ? a : plainA, b != null ? b : plainB);
+		float capA = a != null ? a.publishedCapacity() : spare(drawA, plainA, oneNetwork ? plainB : null);
+		float capB = b != null ? b.publishedCapacity() : spare(drawB, plainB, oneNetwork ? plainA : null);
+		double share = shareOfA();
+		// Coupled lines make one engine of both sides: it has its capacity once, part of it to each side
+		boolean oneEngine = a != null && a == b;
+		if (oneEngine || oneNetwork) {
+			capA = (float) (capA * share);
+			capB = (float) (capB * (1 - share));
+		}
+		DifferentialSum.Dropped wantedDrop = clutchOn() && hasA && hasB ? DifferentialSum.overrun(speedA, speedB, dropped)
+			: DifferentialSum.Dropped.NONE;
+		// A change of who is carrying goes through the flicker budget like a change of speed does
+		if (wantedDrop != dropped && (wantedDrop == DifferentialSum.Dropped.NONE || !FlickerBudget.busy(this)))
+			dropped = wantedDrop;
+		float wantedSpeed = (float) DifferentialSum.outputRpm(speedA, speedB, share, dropped);
+		float wantedCapacity = !hasA || !hasB ? 0 : (float) DifferentialSum.outputCapacity(capA, capB, share, dropped);
 		boolean moved = Math.abs(wantedSpeed - speed) > DEADBAND * Math.max(speed, 1) || wantedSpeed == 0 && speed != 0;
 		if (moved && !FlickerBudget.busy(this)) {
 			speed = wantedSpeed;
@@ -167,17 +243,54 @@ public class SummingDifferentialBlockEntity extends GeneratingKineticBlockEntity
 			if (hasNetwork() && speed != 0)
 				notifyStressCapacityChange(calculateAddedStressCapacity());
 		}
-		double impact = DifferentialSum.outputImpact(stress, Math.abs(getTheoreticalSpeed()));
-		shownA = give(a, impact);
-		shownB = give(b, impact);
+		// Over the speed the inputs make, not the one last sent (which may lag it): they are asked for the power given out
+		double impact = getTheoreticalSpeed() == 0 ? 0 : DifferentialSum.outputImpact(stress, wantedSpeed);
+		boolean droppedA = dropped == DifferentialSum.Dropped.A;
+		boolean droppedB = dropped == DifferentialSum.Dropped.B;
+		shownA = ask(hasA, impact, capA, share, droppedA, droppedB);
+		shownB = ask(hasB, impact, capB, 1 - share, droppedB, droppedA);
+		drawA.put(plainA, shownA);
+		drawB.put(plainB, shownB);
+		if (oneEngine)
+			a.publishOutsideLoad(worldPosition, shownA + shownB);
+		else {
+			if (a != null)
+				a.publishOutsideLoad(worldPosition, shownA);
+			if (b != null)
+				b.publishOutsideLoad(worldPosition, shownB);
+		}
+		shareShownA = shown(shownA, impact, share, droppedA, droppedB);
+		shareShownB = shown(shownB, impact, 1 - share, droppedB, droppedA);
 		sendData();
 	}
 
-	private static float give(CrankshaftBlockEntity crank, double outputImpact) {
-		float load = crank == null ? 0 : (float) DifferentialSum.engineLoad(outputImpact, crank.publishedCapacity());
-		if (crank != null)
-			crank.publishOutsideLoad(load);
-		return load;
+	/** What a plain input can spare; nothing for one on the output's own network, which would be feeding itself. */
+	private float spare(PlainDraw draw, KineticBlockEntity plain, KineticBlockEntity sharing) {
+		return PlainDraw.sameNetwork(plain, this) ? 0 : draw.spare(plain, sharing);
+	}
+
+	/** What one side is asked to carry; nothing for a side with no input. */
+	private static float ask(boolean present, double outputImpact, float engineCapacity, double share,
+		boolean dropped, boolean otherDropped) {
+		return !present ? 0
+			: (float) DifferentialSum.engineLoad(outputImpact, engineCapacity, share, dropped, otherDropped);
+	}
+
+	@Override
+	public boolean loads(CrankshaftBlockEntity crank) {
+		for (Direction.AxisDirection sign : Direction.AxisDirection.values())
+			if (primaryOf(crankAt(Direction.get(sign, inputs()))) == crank)
+				return true;
+		return false;
+	}
+
+	/** The share of the output an engine carries: what it was handed when the output is loaded, else what it would be. */
+	private static float shown(float load, double impact, double share, boolean dropped, boolean otherDropped) {
+		if (dropped)
+			return 0;
+		if (otherDropped)
+			return 1;
+		return impact > 0 ? (float) Math.min(1, load / impact) : (float) share;
 	}
 
 	@Override
@@ -190,11 +303,13 @@ public class SummingDifferentialBlockEntity extends GeneratingKineticBlockEntity
 	private void release() {
 		if (level == null || level.isClientSide)
 			return;
+		drawA.put(null, 0);
+		drawB.put(null, 0);
 		Direction.Axis axis = inputs();
 		for (Direction.AxisDirection sign : Direction.AxisDirection.values()) {
 			CrankshaftBlockEntity crank = primaryOf(crankAt(Direction.get(sign, axis)));
 			if (crank != null)
-				crank.publishOutsideLoad(0);
+				crank.publishOutsideLoad(worldPosition, 0);
 		}
 	}
 
@@ -215,6 +330,9 @@ public class SummingDifferentialBlockEntity extends GeneratingKineticBlockEntity
 		tag.putFloat("Capacity", capacity);
 		tag.putFloat("LoadA", shownA);
 		tag.putFloat("LoadB", shownB);
+		tag.putFloat("ShareA", shareShownA);
+		tag.putFloat("ShareB", shareShownB);
+		tag.putInt("Dropped", dropped.ordinal());
 		super.write(tag, registries, clientPacket);
 	}
 
@@ -224,7 +342,20 @@ public class SummingDifferentialBlockEntity extends GeneratingKineticBlockEntity
 		capacity = Math.max(0, finite(tag.getFloat("Capacity")));
 		shownA = finite(tag.getFloat("LoadA"));
 		shownB = finite(tag.getFloat("LoadB"));
+		shareShownA = tag.contains("ShareA") ? Math.min(1f, Math.max(0f, finite(tag.getFloat("ShareA")))) : 0.5f;
+		shareShownB = tag.contains("ShareB") ? Math.min(1f, Math.max(0f, finite(tag.getFloat("ShareB")))) : 0.5f;
+		int drop = tag.getInt("Dropped");
+		dropped = drop > 0 && drop < DifferentialSum.Dropped.values().length ? DifferentialSum.Dropped.values()[drop]
+			: DifferentialSum.Dropped.NONE;
 		super.read(tag, registries, clientPacket);
+	}
+
+	/** One engine's line: its speed, its share of the output's torque, and whether it carries the output or is dropped. */
+	private void engineLine(List<Component> tooltip, String name, Direction.AxisDirection sign, DifferentialSum.Dropped drop) {
+		boolean out = dropped == drop;
+		GoggleLines.add(CELang.translate(out ? "goggles.summing_differential.engine_dropped" : "goggles.summing_differential.engine",
+			name, Math.round(Math.abs(sideSpeed(sign))), Math.round(shareShown(sign) * 100))
+			.style(out ? ChatFormatting.GOLD : ChatFormatting.AQUA), tooltip, 1);
 	}
 
 	private static float finite(float value) {
@@ -238,6 +369,14 @@ public class SummingDifferentialBlockEntity extends GeneratingKineticBlockEntity
 		GoggleLines.add(CELang.translate("goggles.summing_differential.loads", Math.round(shownA * 10) / 10d,
 			Math.round(shownB * 10) / 10d)
 			.style(ChatFormatting.AQUA), tooltip, 1);
+		engineLine(tooltip, "A", Direction.AxisDirection.NEGATIVE, DifferentialSum.Dropped.A);
+		engineLine(tooltip, "B", Direction.AxisDirection.POSITIVE, DifferentialSum.Dropped.B);
+		GoggleLines.add(CELang.translate("goggles.summing_differential.bias", Math.round(shareOfA() * 100),
+			Math.round((1 - shareOfA()) * 100))
+			.style(ChatFormatting.DARK_AQUA), tooltip, 1);
+		if (clutchOn())
+			GoggleLines.add(CELang.translate("goggles.summing_differential.clutch")
+				.style(ChatFormatting.DARK_AQUA), tooltip, 1);
 		if (isPlayerSneaking)
 			GoggleLines.add(CELang.translate("goggles.summing_differential.hint")
 				.style(ChatFormatting.DARK_GRAY), tooltip, 2);

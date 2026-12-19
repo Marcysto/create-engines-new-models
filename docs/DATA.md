@@ -307,9 +307,11 @@ Replace a route like any recipe, by providing a file at the same path; remove on
 | `data/create_engines/tags/fluid/coolants.json` | other mods' fluids an oil pan or a Radiator accepts as **proper coolant**, as good as Engine Coolant. The shipped tag holds Create: The Factory Must Grow's cooling fluid (optional); add a fluid to make it one |
 | `data/create_engines/tags/fluid/poor_lubricants.json` | fluids an engine's oil pan accepts as **oil enough in a pinch** (poorly: they lubricate, but badly). The shipped tag holds plant oil and the common plant-oil fluid tags from other mods; add a fluid to make it a poor lubricant |
 | `data/create_engines/tags/item/ferments_mash.json` | items that ferment sugar mash into ethanol in the mod's Create mixing recipes (the shipped tag holds apples and mushrooms) |
+| `data/create_engines/tags/item/sunflowers.json` | items that press to plant oil as sunflowers do, two for 50 mB (the shipped tag holds the sunflower, and other mods' `c:sunflowers`, `c:flowers/sunflower` and `c:crops/sunflower` tags, all optional) |
 | `data/neoforge/data_maps/item/furnace_fuels.json` | the burn time of soot as a furnace fuel (200 ticks); a vanilla data map |
 | `data/create_engines/recipe/mixing`, `compacting` | the mod's own recipes for **Create's** mixing and compacting (plant oil and sugar mash, biodiesel (from ethanol or methanol), engine oil (slime, glycerin, magma cream or clay), ethanol, soot) |
 | `data/create_engines/recipe/*.json` | crafting and the other recipes of the mod's blocks and items |
+| `data/create_engines/advancement/recipes/*.json` | when each crafting recipe appears in the recipe book: on first holding the part or material it is built on. Replace one if your recipe for it uses something else |
 
 All of these are ordinary data pack content: replace or remove them the way you would any mod's recipes. In 2.x the mod's own
 recipes and tags are covered by its compatibility guard (`compat/manifest.txt`), so they only change by a decision of the

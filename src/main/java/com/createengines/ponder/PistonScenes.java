@@ -34,7 +34,7 @@ public final class PistonScenes {
 		scene.overlay()
 			.showText(110)
 			.attachKeyFrame()
-			.text("The Engine Piston is the plain one. A Forged Piston, made with a Precision Mechanism, is lighter and drags less, and in the wear mode it lasts far longer. The two below are made from it.")
+			.text("The Engine Piston is the plain one. A Forged Piston, made with a Precision Mechanism, is lighter and drags less, and in the wear mode it lasts far longer. The next two pistons are made from it.")
 			.pointAt(util.vector()
 				.centerOf(2, 2, 2))
 			.placeNearTarget();

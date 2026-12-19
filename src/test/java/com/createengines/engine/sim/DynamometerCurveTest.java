@@ -76,9 +76,9 @@ class DynamometerCurveTest {
 		double[] curve = {10, 8, 6};
 		double[] ripples = {Roughness.FREE_RIPPLE + 1, 0, 0};
 		// The first point is as rough as it can be, so it counts at its smoothed value and the second wins
-		assertEquals(10 * (1 - Roughness.MAX_LOSS), Dynamometer.ratedTorque(curve, ripples, 16), 1e-12);
+		assertEquals(10 * (1 - Roughness.loss(Roughness.FREE_RIPPLE + 1)), Dynamometer.ratedTorque(curve, ripples, 16), 1e-12);
 		assertEquals(8, Dynamometer.ratedTorque(curve, ripples, 32), 1e-12);
-		assertEquals(Roughness.MAX_LOSS, Dynamometer.roughnessLoss(curve, ripples, 16), 1e-12);
+		assertEquals(Roughness.loss(Roughness.FREE_RIPPLE + 1), Dynamometer.roughnessLoss(curve, ripples, 16), 1e-12);
 	}
 
 	@Test
@@ -89,13 +89,18 @@ class DynamometerCurveTest {
 		assertEquals(0, Dynamometer.roughnessLoss(curve, ripples, 48), 1e-12);
 		assertEquals(0, Dynamometer.roughnessLoss(curve, ripples, 256), 1e-12);
 		double[] rough = {10, 8, 6};
-		assertEquals(Roughness.MAX_LOSS, Dynamometer.roughnessLoss(rough, new double[] {0, 1, 1}, 48), 1e-12);
+		assertEquals(Roughness.loss(1), Dynamometer.roughnessLoss(rough, new double[] {0, 1, 1}, 48), 1e-12);
 	}
 
 	@Test
 	void aRippleWithinTheFreeAllowanceCostsNothing() {
 		double[] curve = {10};
-		assertEquals(10, Dynamometer.ratedTorque(curve, new double[] {Roughness.FREE_RIPPLE}, 256), 1e-12);
+		Tuning.smoothRoughness = false; // the free allowance is the legacy curve's; the knee has none
+		try {
+			assertEquals(10, Dynamometer.ratedTorque(curve, new double[] {Roughness.FREE_RIPPLE}, 256), 1e-12);
+		} finally {
+			Tuning.smoothRoughness = true;
+		}
 	}
 
 	@Test

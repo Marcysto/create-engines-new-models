@@ -28,6 +28,8 @@ final class EngineRating {
 	static final int SETTLE_INTERVAL = 40;
 	/** Rated torque is held back a little from the dyno peak, so a load Create accepts never quite stalls the engine. */
 	static final double RATING_MARGIN = 0.9;
+	/** How far above its load the rating must rise before an overstressed network is offered enough to lift. */
+	static final double OVERLOAD_HYSTERESIS = 1.15;
 	/** The tick a dynamometer block last read this engine's curve. */
 	int dynoReadTick = -1000;
 	int ticksSinceCapacity = CAPACITY_INTERVAL;
@@ -40,6 +42,15 @@ final class EngineRating {
 	/** The torque curve being measured, a speed a tick, and whether {@link #torqueCurve} has ever been a whole one. */
 	Dynamometer.@Nullable Measurement rating;
 	boolean rated;
+	/** Set once something else has turned the engine, until it fires again: that speed is not the engine's to give back. */
+	boolean motored;
+
+	/** A rebuilt engine keeps its rating until it has been measured again. */
+	void carryFrom(EngineRating old) {
+		torqueCurve = old.torqueCurve;
+		rippleCurve = old.rippleCurve;
+		rated = old.rated;
+	}
 
 	/** Re-measures the torque curve when something it depends on (see {@link RatingKey}) has changed. */
 	void updateRating() {
@@ -127,6 +138,20 @@ final class EngineRating {
 	 */
 	private static final double CARRY_HEADROOM = 2;
 
+	/**
+	 * The most an engine turned by batteries' starters lends its network for the load on it, SU per RPM per plain starter (a Heavy
+	 * Starter counts for more): four of Create's mechanical pumps (4 each), enough to pump fuel, oil and coolant into the heads
+	 * but not to run presses, which need the engine firing. Only a battery starter carries: a shaft-driven one's drive could be
+	 * fed by a generator on the line it carries, a loop, while the alternator of a battery-cranked engine makes no charge.
+	 */
+	static final double STARTER_CARRY = 16;
+
+	/** How long, ticks, a starter carries a line before the engine has to have fired: a minute, long enough to fill the heads. */
+	static final int STARTER_CARRY_TICKS = 1200;
+
+	/** Ticks a starter has carried the line since the engine last fired; not saved, so a reload gives another start. */
+	private int starterCarryTicks;
+
 	/** Whether the capacity was last held at nothing for a brake that something else was driving. */
 	private boolean wasBraking;
 	/** Whether a carry was last held back because something else turned the engine. */
@@ -148,24 +173,46 @@ final class EngineRating {
 		boolean braking = engine.brakes.driven();
 		// A braking engine that something else turns gives the network nothing: it is a load on it
 		double target = braking ? 0 : ratedTorque() * torqueScale;
+		// An overstressed network lifts only once the engine could carry the load with room to spare: otherwise it revs, the
+		// rating steps up, the load returns, it slows, the rating steps down, and the line is overstressed again
+		if (engine.primary.isOverStressed() && !held)
+			target /= OVERLOAD_HYSTERESIS;
 		// A turning engine with no torque of its own (dry, stalled) still carries what its network asks of it, as a flywheel
 		// does: offering none while publishing a speed overstresses the line and stops it each time a drive lets go
 		// Capacity is published per RPM of the shaft, as a stress is not: the network multiplies it by the speed. Lent as a
 		// stress it came out that many times too big. Only while it coasts: lent while something else turns it, the carry had
 		// no fuel behind it, and one weak source with a dry engine on it carried any load
-		boolean carry = target == 0 && !braking && !engine.sim.isStopped();
+		if (engine.sim.isSustaining()) {
+			motored = false;
+			starterCarryTicks = 0;
+		} else if (held)
+			motored = true;
+		// Nor does it coast on speed another drive gave it: turning a dry engine costs that drive nothing, so its flywheel
+		// would hand back free work
+		boolean carry = target == 0 && !braking && (held || !motored) && !engine.sim.isStopped();
 		if (carry) {
 			double speed = Math.abs(engine.primary.getTheoreticalSpeed());
 			double carried = held ? ownStress : engine.primary.networkStress() - engine.brakes.stress();
 			target = speed == 0 ? 0 : CARRY_HEADROOM * Math.max(0, carried) / speed;
+			// A starter the batteries are turning carries the line's load, up to what it can, so pumps can feed the heads to start it
+			// Only for a start: an engine that has not fired within STARTER_CARRY_TICKS of being cranked is dry, and a generator from
+			// another mod keeping the batteries full would otherwise have it carry a line for ever
+			double strength = held && speed != 0 && starterCarryTicks < STARTER_CARRY_TICKS ? engine.starters.batteryStrength() : 0;
+			if (strength > 0) {
+				starterCarryTicks++;
+				double load = Math.max(0, engine.primary.networkStress() - engine.brakes.stress() - ownStress);
+				target += Math.min(CARRY_HEADROOM * load / speed, STARTER_CARRY * strength);
+			}
 		}
 		float current = engine.primary.publishedCapacity();
 		ticksSinceCapacity++;
 		boolean dropped = target == 0 && current != 0;
-		boolean significant = Math.abs(target - current) > Math.max(0.5, 0.05 * current);
+		// The least worth telling, half a SU per RPM of the engine: per RPM of a shaft geared by power.rpmScale, that much less
+		double least = 0.5 / EngineController.speedScale();
+		boolean significant = Math.abs(target - current) > Math.max(least, 0.05 * current);
 		// A change too small to be worth a network update is still published once things have been steady a while, so what
 		// the network offers never sits a few percent off what the dynamometer rates the engine at
-		boolean drifted = Math.abs(target - current) > 0.5 && ticksSinceCapacity >= SETTLE_INTERVAL;
+		boolean drifted = Math.abs(target - current) > least && ticksSinceCapacity >= SETTLE_INTERVAL;
 		// The drive that took a brake's capacity, or a carry, to nothing has let go: the line must not wait to be carried again
 		boolean released = target > current && (!braking && wasBraking || carry && !held && wasHeld);
 		wasBraking = braking;

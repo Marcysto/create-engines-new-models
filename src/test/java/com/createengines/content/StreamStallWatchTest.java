@@ -12,12 +12,46 @@ class StreamStallWatchTest {
 	@Test
 	void aStreamReadTenTimesASecondNeverStalls() {
 		StreamStallWatch watch = new StreamStallWatch();
-		int reads = 0;
+		long handed = 0;
 		for (int tick = 0; tick < 1000; tick++) {
 			if (tick % 2 == 0)
-				reads++;
-			assertFalse(watch.tick(reads, tick * TICK));
+				handed += 2 * TICK;
+			assertFalse(watch.tick(handed, tick * TICK));
 		}
+	}
+
+	/** Four one-second buffers at the start, then one a second: far longer between reads than the run that stalls. */
+	@Test
+	void aStreamReadASecondAtATimeNeverStalls() {
+		StreamStallWatch watch = new StreamStallWatch();
+		long handed = 80 * TICK;
+		for (int tick = 0; tick < 1000; tick++) {
+			if (tick > 0 && tick % 20 == 0)
+				handed += 20 * TICK;
+			assertFalse(watch.tick(handed, tick * TICK), "tick " + tick);
+		}
+	}
+
+	@Test
+	void aBigBufferedStreamThatStopsBeingReadStallsOnceItHasPlayedOut() {
+		StreamStallWatch watch = new StreamStallWatch();
+		long handed = 80 * TICK;
+		watch.tick(handed, 0);
+		int ticks = 1;
+		while (!watch.tick(handed, ticks * TICK) && ticks < 1000)
+			ticks++;
+		assertTrue(ticks >= 80 && ticks <= 81, "stalled after " + ticks);
+	}
+
+	@Test
+	void audioCountedAsAheadIsCapped() {
+		StreamStallWatch watch = new StreamStallWatch();
+		long handed = 10_000 * TICK;
+		watch.tick(handed, 0);
+		int ticks = 1;
+		while (!watch.tick(handed, ticks * TICK) && ticks < 1000)
+			ticks++;
+		assertTrue(ticks <= StreamStallWatch.MAX_AHEAD_NANOS / TICK + 1, "stalled after " + ticks);
 	}
 
 	@Test

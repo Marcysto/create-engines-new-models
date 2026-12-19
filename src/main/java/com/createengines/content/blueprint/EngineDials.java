@@ -107,9 +107,13 @@ public final class EngineDials {
 		Map<String, List<Dial>> t = new HashMap<>();
 		int throwMax = 360 / CrankshaftBlockEntity.THROW_ANGLE_STEP - 1;
 		Dial throwAngle = new Dial("throw_angle", 0, throwMax, e -> ((CrankshaftBlockEntity) e).throwAngle);
-		add(t, CEBlocks.CRANK_THROW, throwAngle);
-		add(t, com.createengines.registry.CECrankBlocks.LIGHT_CRANK_THROW, throwAngle);
-		add(t, com.createengines.registry.CECrankBlocks.HEAVY_CRANK_THROW, throwAngle);
+		// The angle between a throw's two pins, when a split pin is fitted: a throw that has none keeps it at zero
+		Dial splitAngle = new Dial("split_angle", 0, 360 / CrankshaftBlockEntity.SPLIT_ANGLE_STEP - 1,
+			e -> ((CrankshaftBlockEntity) e).splitAngle);
+		add(t, CEBlocks.CRANK_THROW, throwAngle, splitAngle);
+		add(t, com.createengines.registry.CECrankBlocks.LIGHT_CRANK_THROW, throwAngle, splitAngle);
+		add(t, com.createengines.registry.CECrankBlocks.HEAVY_CRANK_THROW, throwAngle, splitAngle);
+		add(t, com.createengines.registry.CECrankBlocks.BALANCED_CRANK_THROW, throwAngle, splitAngle);
 		add(t, CEBlocks.ROTOR_HOUSING, throwAngle, metering(e -> ((RotorHousingBlockEntity) e).metering));
 		add(t, CEBlocks.CAM_LOBE, new Dial("lobe_angle", 0, (int) (360 / CamshaftBlockEntity.LOBE_ANGLE_STEP) - 1,
 			e -> ((CamshaftBlockEntity) e).lobeAngle));
@@ -141,6 +145,17 @@ public final class EngineDials {
 			new Dial("gear", Gears.NEUTRAL, Gears.AUTO, e -> ((TransmissionBlockEntity) e).panel),
 			new Dial("shift_profile", 0, AutoGearbox.Profile.values().length - 1, e -> ((TransmissionBlockEntity) e).shiftProfile));
 		add(t, com.createengines.registry.CEDrivelineBlocks.DIFFERENTIAL, new Dial("lock", 0, 100,
+			e -> ((com.createengines.content.differential.DifferentialBlockEntity) e).lockDial));
+		add(t, com.createengines.registry.CEDrivelineBlocks.SUMMING_DIFFERENTIAL,
+			new Dial("torque_to_a", 30, 70, e -> ((com.createengines.content.differential.SummingDifferentialBlockEntity) e).biasDial),
+			new Dial("overrun_clutch", 0, 1, e -> ((com.createengines.content.differential.SummingDifferentialBlockEntity) e).clutchDial));
+		add(t, com.createengines.registry.CEDrivelineBlocks.TORSEN_DIFFERENTIAL, new Dial("lock",
+			com.createengines.content.differential.TorsenDifferentialBlockEntity.MIN_DIAL,
+			com.createengines.content.differential.TorsenDifferentialBlockEntity.MAX_DIAL,
+			e -> ((com.createengines.content.differential.DifferentialBlockEntity) e).lockDial));
+		add(t, com.createengines.registry.CEDrivelineBlocks.CENTER_DIFFERENTIAL, new Dial("torque_split",
+			com.createengines.content.differential.CenterDifferentialBlockEntity.MIN_DIAL,
+			com.createengines.content.differential.CenterDifferentialBlockEntity.MAX_DIAL,
 			e -> ((com.createengines.content.differential.DifferentialBlockEntity) e).lockDial));
 		add(t, CEBlocks.SUMP,
 			new Dial("oil_exchange", 0, SumpBlockEntity.EXCHANGE_RATES.length - 1, e -> ((SumpBlockEntity) e).exchange),

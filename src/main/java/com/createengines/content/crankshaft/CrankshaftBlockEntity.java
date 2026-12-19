@@ -19,6 +19,7 @@ import com.createengines.engine.EngineController;
 import com.createengines.engine.EngineState;
 import com.createengines.engine.EngineSummary;
 import com.createengines.engine.sim.FiringPattern;
+import com.createengines.engine.sim.RoughCause;
 import com.createengines.engine.sim.StatusLine;
 import com.createengines.engine.GhostRotation;
 import com.createengines.engine.sim.Thermal;
@@ -70,12 +71,19 @@ public class CrankshaftBlockEntity extends GeneratingKineticBlockEntity implemen
 
 	public ScrollValueBehaviour throwAngle;
 
+	/** The split angle is set in steps of this many degrees: finer than the throw's, as a split pin is a small offset. */
+	public static final int SPLIT_ANGLE_STEP = 5;
+	/** How far the two pins of this throw are set round from each other; null on a block that is not a Crank Throw. */
+	public ScrollValueBehaviour splitAngle;
+
 	private float publishedSpeed;
 	private float publishedCapacity;
 	/** See {@link #publishBrake}; not saved, the engine says it again. */
 	private float brakeImpact;
-	/** A summing differential's load on this crank, stress per RPM: a draw on the engine, unlike a brake's own load. */
-	private float outsideLoad;
+	/** Summing differentials' loads on this crank, stress per RPM: a draw on the engine, unlike a brake's own load. */
+	private final OutsideLoads<BlockPos> outsideLoads = new OutsideLoads<>();
+	/** Ticks between asking those differentials whether they still load this crank. */
+	private static final int OUTSIDE_LOAD_CHECK = 10;
 	/** Set by {@link #holdForTests}: speed and capacity are fixed. */
 	private boolean held;
 	private @Nullable BlockPos primaryPos;
@@ -104,11 +112,33 @@ public class CrankshaftBlockEntity extends GeneratingKineticBlockEntity implemen
 		throwAngle.withFormatter(v -> v * THROW_ANGLE_STEP + "°");
 		throwAngle.withCallback(v -> EngineTopology.markDirty(level, worldPosition));
 		behaviours.add(throwAngle);
+		if (crank instanceof CrankThrowBlock) {
+			splitAngle = new SplitAngleBehaviour(CELang.translate("value.split_angle")
+				.component(), this, new SplitValueBox(14.5f));
+			splitAngle.between(0, 360 / SPLIT_ANGLE_STEP - 1);
+			splitAngle.withFormatter(v -> v * SPLIT_ANGLE_STEP + "°");
+			splitAngle.withCallback(v -> EngineTopology.markDirty(level, worldPosition));
+			behaviours.add(splitAngle);
+		}
 	}
 
 	/** Where the throw angle's value box sits on each side of the block. */
 	protected ValueBoxTransform throwAngleBox() {
 		return new SideValueBox(14.5f);
+	}
+
+	/** Whether a Split Pin is fitted on this throw. */
+	public boolean hasSplitPin() {
+		BlockState state = getBlockState();
+		return state.hasProperty(CrankThrowBlock.SPLIT_PIN) && state.getValue(CrankThrowBlock.SPLIT_PIN);
+	}
+
+	/**
+	 * How far, degrees, the throw's two pins are set round from each other: each of the two rods on it rides half of it from
+	 * the throw angle. Zero where no split pin is fitted.
+	 */
+	public double splitAngle() {
+		return splitAngle == null || !hasSplitPin() ? 0 : splitAngle.getValue() * SPLIT_ANGLE_STEP;
 	}
 
 	/** Angle of this throw's crank pin, in degrees. Zero for plain journals. */
@@ -133,7 +163,19 @@ public class CrankshaftBlockEntity extends GeneratingKineticBlockEntity implemen
 			if (controller != null)
 				controller.tick();
 			ghost.tick(this);
+			checkOutsideLoads();
 		}
+	}
+
+	private void checkOutsideLoads() {
+		if (!outsideLoads.isEmpty() && level.getGameTime() % OUTSIDE_LOAD_CHECK == 0 && outsideLoads.retain(this::stillLoadedBy))
+			restress();
+	}
+
+	/** A source over an unloaded chunk cannot be asked, and keeps its load. */
+	private boolean stillLoadedBy(BlockPos source) {
+		return !level.isLoaded(source)
+			|| LoadedBlocks.blockEntity(level, source) instanceof OutsideLoadSource by && by.loads(this);
 	}
 
 	/**
@@ -328,19 +370,21 @@ public class CrankshaftBlockEntity extends GeneratingKineticBlockEntity implemen
 	}
 
 	/**
-	 * Puts a summing differential's share of its output on this crank's network, stress per RPM. The engine counts it as
-	 * load it carries (a brake's own load is not).
+	 * Puts the share of a summing differential's output that the one at {@code source} asks of this crank on its network,
+	 * stress per RPM. The engine counts it as load it carries (a brake's own load is not).
 	 */
-	public void publishOutsideLoad(float impact) {
-		if (impact == outsideLoad)
-			return;
-		outsideLoad = impact;
+	public void publishOutsideLoad(BlockPos source, float impact) {
+		if (outsideLoads.put(source, impact))
+			restress();
+	}
+
+	private void restress() {
 		if (hasNetwork())
 			getOrCreateNetwork().updateStressFor(this, calculateStressApplied());
 	}
 
 	public float outsideLoad() {
-		return outsideLoad;
+		return outsideLoads.total();
 	}
 
 	/** The load a brake is putting on this crank's network, stress per RPM. */
@@ -371,7 +415,7 @@ public class CrankshaftBlockEntity extends GeneratingKineticBlockEntity implemen
 
 	@Override
 	public float calculateStressApplied() {
-		lastStressApplied = brakeImpact + outsideLoad;
+		lastStressApplied = brakeImpact + outsideLoads.total();
 		return lastStressApplied;
 	}
 
@@ -418,6 +462,8 @@ public class CrankshaftBlockEntity extends GeneratingKineticBlockEntity implemen
 			motionTag.putDouble("Dilution", motion.dilution());
 			motionTag.putDouble("Condition", motion.condition());
 			motionTag.putDouble("Temperature", motion.temperature());
+			if (motion.motored())
+				motionTag.putBoolean("Motored", true);
 			tag.put("Motion", motionTag);
 		}
 		if (clientPacket && summary != null)
@@ -444,7 +490,7 @@ public class CrankshaftBlockEntity extends GeneratingKineticBlockEntity implemen
 				motion.getInt("Direction"), finite(motion.getDouble("Film"), 0), finite(motion.getDouble("Dilution"), 0),
 				// An engine saved before oil went off has new oil, and a block that has had time to settle
 				motion.contains("Condition") ? finite(motion.getDouble("Condition"), 1) : 1,
-				motion.contains("Temperature") ? finite(motion.getDouble("Temperature"), Thermal.NORMAL) : Thermal.NORMAL, null);
+				motion.contains("Temperature") ? finite(motion.getDouble("Temperature"), Thermal.NORMAL) : Thermal.NORMAL, motion.getBoolean("Motored"), null);
 		}
 		if (clientPacket)
 			summary = tag.contains("Summary") ? EngineSummary.read(tag.getCompound("Summary")) : null;
@@ -468,7 +514,8 @@ public class CrankshaftBlockEntity extends GeneratingKineticBlockEntity implemen
 		if (engine != null)
 			addEngineTooltip(tooltip, engine, isPlayerSneaking);
 		boolean kinetics = super.addToGoggleTooltip(tooltip, isPlayerSneaking);
-		return engine != null || kinetics;
+		boolean split = SplitPinGoggles.forThrow(this, tooltip);
+		return engine != null || kinetics || split;
 	}
 
 	private static void addEngineTooltip(List<Component> tooltip, EngineSummary engine, boolean isPlayerSneaking) {
@@ -514,7 +561,7 @@ public class CrankshaftBlockEntity extends GeneratingKineticBlockEntity implemen
 					.style(ChatFormatting.GRAY), tooltip, 2);
 			addTemperature(tooltip, engine, isPlayerSneaking);
 			if (engine.intakeCelsius() != EngineSummary.NO_AIR_READING)
-				GoggleLines.add(CELang.translate("goggles.intake_temperature", Math.round(engine.intakeCelsius()))
+				GoggleLines.add(CELang.translate("goggles.intake_temperature", com.createengines.config.Temperatures.format(Math.round(engine.intakeCelsius())))
 					.style(ChatFormatting.GRAY), tooltip, 1);
 			int dirty = Math.round(engine.intakeDirt() * 100);
 			if (dirty >= 1) {
@@ -569,9 +616,14 @@ public class CrankshaftBlockEntity extends GeneratingKineticBlockEntity implemen
 			GoggleLines.add(CELang.translate("goggles.ripple", ripple)
 				.style(ripple > 15 ? ChatFormatting.GOLD : ChatFormatting.GRAY), tooltip, 1);
 			int lost = Math.round(engine.roughness() * 100);
-			if (lost >= 2)
+			if (lost >= 2) {
 				GoggleLines.add(CELang.translate("goggles.roughness", lost)
 					.style(ChatFormatting.GOLD), tooltip, 1);
+				if (isPlayerSneaking)
+					GoggleLines.add(CELang.translate("goggles.roughness."
+							+ RoughCause.of(engine.cylinders(), engine.firing(), intervals).name().toLowerCase(java.util.Locale.ROOT))
+						.style(ChatFormatting.DARK_GRAY), tooltip, 2);
+			}
 		}
 		int flexed = Math.round(engine.flex() * 100);
 		if (flexed >= 1) {
@@ -635,7 +687,7 @@ public class CrankshaftBlockEntity extends GeneratingKineticBlockEntity implemen
 	private static void addTemperature(List<Component> tooltip, EngineSummary engine, boolean isPlayerSneaking) {
 		float temperature = engine.temperature();
 		if (engine.cooling()) {
-			GoggleLines.add(CELang.translate("goggles.temperature.cooling", Thermal.degrees(temperature))
+			GoggleLines.add(CELang.translate("goggles.temperature.cooling", com.createengines.config.Temperatures.format(Thermal.degrees(temperature)))
 				.style(ChatFormatting.AQUA), tooltip, 1);
 			if (isPlayerSneaking)
 				GoggleLines.add(CELang.translate("goggles.temperature.cooling.hint")
@@ -652,7 +704,7 @@ public class CrankshaftBlockEntity extends GeneratingKineticBlockEntity implemen
 			// A critical block's line flashes, a second red and a second dark red
 			case CRITICAL -> System.currentTimeMillis() / 500 % 2 == 0 ? ChatFormatting.RED : ChatFormatting.DARK_RED;
 		};
-		GoggleLines.add(CELang.translate(band.langKey(), Thermal.degrees(temperature))
+		GoggleLines.add(CELang.translate(band.langKey(), com.createengines.config.Temperatures.format(Thermal.degrees(temperature)))
 			.style(colour), tooltip, 1);
 		if (engine.coolantRate() > 0)
 			GoggleLines.add(CELang.translate("goggles.coolant_use", format(engine.coolantRate()))

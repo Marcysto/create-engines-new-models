@@ -160,6 +160,15 @@ final class EngineStarters {
 		return false;
 	}
 
+	/** The strength, in plain starters, of those pushing that the batteries are turning: their power is paid for, so it can carry a load. */
+	double batteryStrength() {
+		double strength = 0;
+		for (int i = 0; i < found.length; i++)
+			if (pushing[i] && found[i].isElectric())
+				strength += found[i].strength();
+		return strength;
+	}
+
 	/** The strength of all those pushing, in plain starters. */
 	double strength() {
 		double strength = 0;

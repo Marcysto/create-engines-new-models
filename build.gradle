@@ -19,10 +19,17 @@ base {
 
 java.toolchain.languageVersion = JavaLanguageVersion.of(21)
 
+// The simulation is its own module (sim/), shared by every loader build. It is packed into this jar, run as part of the mod,
+// and counted by the coverage and mutation tasks as it was when it lived here.
+evaluationDependsOn(':sim')
+def simOutput = project(':sim').sourceSets.main.output
+def simSourceDirs = project(':sim').sourceSets.main.allJava.srcDirs
+
 // The harnesses that test the mod (GameTests, smoke audits, the picture-taking runs) are for development. The jar a player or
 // a server loads leaves them out; the development runs use the classes folder, so they still have them (PackagedJarTest
 // checks the jar, and CreateEnginesClient registers these by name so a jar without them starts).
 tasks.named('jar', Jar) {
+    from simOutput
     exclude 'com/createengines/gametest/**', 'com/createengines/smoke/**', 'com/createengines/client/smoke/**',
         'com/createengines/client/VisualSmokeTest*', 'com/createengines/client/ShowcaseRun*'
 }
@@ -31,6 +38,19 @@ sourceSets.main.resources {
     srcDir('src/generated/resources')
     exclude('**/*.bbmodel')
     exclude('.cache/**')
+}
+
+// Jar size: the JSON goes out without its indentation (models, blockstates and languages are megabytes of it). Only the
+// whitespace between tokens is dropped; strings are kept as written (PackagedJarTest).
+tasks.named('processResources') {
+    def json = project.fileTree(destinationDir) { include '**/*.json' }
+    doLast {
+        json.each { file ->
+            def text = file.getText('UTF-8')
+            def compact = text.replaceAll(/("(?:[^"\\]++|\\.)*+")|\s++/, '$1')
+            if (compact != text) file.write(compact, 'UTF-8')
+        }
+    }
 }
 
 repositories {
@@ -119,6 +139,7 @@ configurations.create('pocketRuntime')
 configurations.create('powerGridRuntime')
 configurations.create('electroEnergeticsRuntime')
 configurations.create('atmosphericsRuntime')
+configurations.create('deepSeasRuntime')
 // And the GameTest run with Create Aeronautics and Sable loaded (engines on a moving structure).
 def sableJar = configurations.getByName('aeronauticsRuntime')
 tasks.register('extractSableCompanion', Copy) {
@@ -413,6 +434,14 @@ neoForge {
             systemProperty 'create_engines.requireAtmospherics', 'true'
         }
 
+        // The GameTests with Create: Deep Seas, Aeronautics and Sable loaded, for DeepSeasCompatGameTests (docs/COMPAT.md)
+        gameTestServerDeepSeas {
+            type = 'gameTestServer'
+            gameDirectory = file('run/gametest-deepseas')
+            systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
+            systemProperty 'create_engines.requireDeepSeas', 'true'
+        }
+
         // The GameTests with Create Aeronautics and Sable loaded, for the tests that need a moving structure
         gameTestServerSable {
             type = 'gameTestServer'
@@ -436,6 +465,7 @@ neoForge {
     mods {
         "${mod_id}" {
             sourceSet(sourceSets.main)
+            sourceSet(project(":sim").sourceSets.main)
         }
     }
 }
@@ -445,6 +475,7 @@ configurations {
 }
 
 dependencies {
+    implementation project(":sim")
     // Create ships Registrate, Ponder and Flywheel in its own jar, so we compile against
     // the slim jar and pull the libraries in explicitly.
     implementation("com.simibubi.create:create-${minecraft_version}:${create_version}:slim") { transitive = false }
@@ -494,6 +525,9 @@ dependencies {
     atmosphericsRuntime("maven.modrinth:aeronautics-winds-and-weather:${atmospherics_version}") { transitive = false }
     atmosphericsRuntime("maven.modrinth:create-aeronautics:${aeronautics_version}") { transitive = false }
     atmosphericsRuntime("maven.modrinth:sable:${sable_version}") { transitive = false }
+    deepSeasRuntime("maven.modrinth:create-deep-seas:${deep_seas_version}") { transitive = false }
+    deepSeasRuntime("maven.modrinth:create-aeronautics:${aeronautics_version}") { transitive = false }
+    deepSeasRuntime("maven.modrinth:sable:${sable_version}") { transitive = false }
     aeronauticsRuntime("maven.modrinth:create-aeronautics:${aeronautics_version}") { transitive = false }
     aeronauticsRuntime("maven.modrinth:sable:${sable_version}") { transitive = false }
     // Pollution of the Realms has no API: its classes are compiled against (never shipped) and only one bridge class names them
@@ -504,6 +538,10 @@ dependencies {
     // Sable's small companion library (nested inside its jar) is compiled against, never shipped; only SableBridge names it
     compileOnly(files(layout.buildDirectory.file('sable/sable-companion.jar')).builtBy('extractSableCompanion'))
     compileOnly("maven.modrinth:sable:${sable_version}") { transitive = false }
+    // Pym, for the one interface PymBridge names; the unit test puts it on its classpath to check the bridge
+    compileOnly("maven.modrinth:pym:${pym_version}") { transitive = false }
+    testCompileOnly("maven.modrinth:pym:${pym_version}") { transitive = false }
+    testRuntimeOnly("maven.modrinth:pym:${pym_version}") { transitive = false }
 
     // The simulation core has no Minecraft dependencies and is tested as plain Java.
     testImplementation(platform('org.junit:junit-bom:5.11.4'))
@@ -553,12 +591,14 @@ neoForge.ideSyncTask generateModMetadata
 
 tasks.withType(JavaCompile).configureEach {
     options.encoding = 'UTF-8'
+    // Line numbers for crash reports, but no local-variable tables, which only a debugger reads; -PfullDebug keeps them
+    if (!project.hasProperty('fullDebug')) options.debugOptions.debugLevel = 'source,lines'
 }
 
 // Smoke verification. The game cannot judge its own run: it does not see errors printed while it shuts down, a crash
 // leaves no report, and the GameTest server exits 0 whether its tests passed or not. These tasks read what a run left
 // behind and fail the build. SmokeVerify is plain Java, so it runs on the main classes alone with no game.
-def verifyOutput = sourceSets.main.output
+def verifyOutput = sourceSets.main.output + simOutput
 def smokeAllowlist = file('src/smoke/log-allowlist.txt')
 
 tasks.register('verifyClientSmoke', JavaExec) {
@@ -676,7 +716,8 @@ tasks.register('compatMatrix') {
     dependsOn 'runSmokeAuditFlywheelOff', 'runSmokeAuditSodium', 'runSmokeAuditEmi', 'runSmokeAuditKubejs', 'runSmokeAuditCc',
         'runSmokeAuditCurios', 'runSmokeAuditJade', 'runSmokeAuditIris', 'runSmokeAuditSoundPhysics', 'runSmokeAuditAmbientSounds',
         'runGameTestServerEnergy', 'runGameTestServerTfmg', 'runGameTestServerElectroEnergetics', 'runGameTestServerAtmospherics',
-        'runGameTestServerLowHeated'
+        'runGameTestServerDeepSeas', 'runGameTestServerLowHeated',
+        'runGameTestServerColdSweat'
     // runSmokeAuditAeronautics is not in this list while its row is red (docs/COMPAT.md): it fails the log check on an error
     // Simulated logs about its own model, and the showcase shows wrong textures on this mod's small parts with it loaded
 }
@@ -761,7 +802,9 @@ tasks.matching { it.name == 'runGameTestServerEnergy' }.configureEach { mustRunA
 tasks.matching { it.name == 'runGameTestServerTfmg' }.configureEach { mustRunAfter 'runGameTestServerEnergy' }
 tasks.matching { it.name == 'runGameTestServerElectroEnergetics' }.configureEach { mustRunAfter 'runGameTestServerTfmg' }
 tasks.matching { it.name == 'runGameTestServerAtmospherics' }.configureEach { mustRunAfter 'runGameTestServerElectroEnergetics' }
-tasks.matching { it.name == 'runGameTestServerLowHeated' }.configureEach { mustRunAfter 'runGameTestServerAtmospherics' }
+tasks.matching { it.name == 'runGameTestServerDeepSeas' }.configureEach { mustRunAfter 'runGameTestServerAtmospherics' }
+tasks.matching { it.name == 'runGameTestServerLowHeated' }.configureEach { mustRunAfter 'runGameTestServerDeepSeas' }
+tasks.matching { it.name == 'runGameTestServerColdSweat' }.configureEach { mustRunAfter 'runGameTestServerLowHeated' }
 
 // The energy GameTest row: other mods' jars in the game folder's mods folder, and its log and result judged like the main GameTests
 def energyMods = configurations.getByName('energyRuntime').incoming.files
@@ -954,6 +997,31 @@ tasks.matching { it.name == 'runGameTestServerAtmospherics' }.configureEach {
     }
 }
 
+// The Deep Seas GameTest row: the Atmospherics row's method with Deep Seas in its place
+def deepSeasMods = configurations.getByName('deepSeasRuntime').incoming.files
+def deepSeasDir = file('run/gametest-deepseas')
+tasks.register('verifyGameTestsDeepSeas', JavaExec) {
+    group = 'verification'
+    description = 'Fails unless the last runGameTestServerDeepSeas passed every test and logged no errors.'
+    classpath = verifyOutput
+    mainClass = 'com.createengines.smoke.SmokeVerify'
+    args '--run', 'gametest', '--gametest', '--log', new File(deepSeasDir, 'logs/latest.log').path, '--allow', smokeAllowlist.path
+    dependsOn 'classes'
+}
+tasks.matching { it.name == 'runGameTestServerDeepSeas' }.configureEach {
+    timeout = java.time.Duration.ofMinutes(20)
+    finalizedBy 'verifyGameTestsDeepSeas'
+    doFirst {
+        new File(deepSeasDir, 'smoke').deleteDir()
+        new File(deepSeasDir, 'crash-reports').deleteDir()
+        new File(deepSeasDir, 'logs/latest.log').delete()
+        def modsDir = new File(deepSeasDir, 'mods')
+        modsDir.deleteDir()
+        modsDir.mkdirs()
+        deepSeasMods.files.each { jar -> new File(modsDir, jar.name).bytes = jar.bytes }
+    }
+}
+
 // Verification track item 5: a real NeoForge dedicated server, booted twice from the built jar with Create alone. It needs a
 // server install made once by the NeoForge installer (nothing is downloaded here), so it is not part of `smoke` or CI.
 tasks.register('jarServer', JavaExec) {
@@ -1021,8 +1089,8 @@ tasks.register('coverageRatchet', JacocoCoverageVerification) {
     description = 'Fails if instruction coverage of the unit tests (the mod itself, not the test harness) falls below src/smoke/coverage-floor.txt.'
     dependsOn 'test'
     executionData.from(tasks.named('test').map { it.extensions.getByType(JacocoTaskExtension).destinationFile })
-    classDirectories.from(files(sourceSets.main.output.classesDirs.files.collect { fileTree(dir: it, exclude: harnessPackages) }))
-    sourceDirectories.from(sourceSets.main.allJava.srcDirs)
+    classDirectories.from(files((sourceSets.main.output.classesDirs.files + simOutput.classesDirs.files).collect { fileTree(dir: it, exclude: harnessPackages) }))
+    sourceDirectories.from(sourceSets.main.allJava.srcDirs + simSourceDirs)
     violationRules {
         rule {
             limit {
@@ -1052,14 +1120,14 @@ def coverageRuns = ['test', 'runGameTestServer', 'runSmokeAudit']
     }
 }
 def mergedExecutionData = files(coverageRuns.collect { layout.buildDirectory.file("jacoco/${it}.exec").get().asFile }).filter { it.exists() }
-def mergedClasses = files(sourceSets.main.output.classesDirs.files.collect { fileTree(dir: it, exclude: harnessPackages) })
+def mergedClasses = files((sourceSets.main.output.classesDirs.files + simOutput.classesDirs.files).collect { fileTree(dir: it, exclude: harnessPackages) })
 
 tasks.register('coverageMergedReport', JacocoReport) {
     group = 'verification'
     description = 'Coverage of the unit tests, the GameTests and the client audit together (build/reports/jacoco/merged).'
     executionData.from(mergedExecutionData)
     classDirectories.from(mergedClasses)
-    sourceDirectories.from(sourceSets.main.allJava.srcDirs)
+    sourceDirectories.from(sourceSets.main.allJava.srcDirs + simSourceDirs)
     reports {
         xml.required = true
         html.required = true
@@ -1077,7 +1145,7 @@ tasks.register('coverageMerged', JacocoCoverageVerification) {
     finalizedBy 'coverageMergedReport'
     executionData.from(mergedExecutionData)
     classDirectories.from(mergedClasses)
-    sourceDirectories.from(sourceSets.main.allJava.srcDirs)
+    sourceDirectories.from(sourceSets.main.allJava.srcDirs + simSourceDirs)
     violationRules {
         rule {
             limit {
@@ -1116,8 +1184,9 @@ tasks.register('pitest', JavaExec) {
     dependsOn 'testClasses'
     classpath = configurations.pitest
     mainClass = 'org.pitest.mutationtest.commandline.MutationCoverageReport'
-    def testClasspath = sourceSets.test.runtimeClasspath
-    def sourceDirs = sourceSets.main.allJava.srcDirs
+    // PIT mutates classes only from folders, and the tests see the sim module as its jar: its class folders go first
+    def testClasspath = simOutput.classesDirs + sourceSets.test.runtimeClasspath
+    def sourceDirs = sourceSets.main.allJava.srcDirs + simSourceDirs
     // The settings that decide what a mutant's result means. They are also part of the history file's name.
     def settings = ['--targetClasses', 'com.createengines.engine.sim.*',
                 '--targetTests', 'com.createengines.engine.sim.*',
@@ -1165,6 +1234,8 @@ tasks.register('pitest', JavaExec) {
         def noCoverage = (text =~ /status='NO_COVERAGE'/).count
         def killed = (text =~ /status='KILLED'/).count
         def limit = survivorLimitFile.text.trim() as int
+        if (killed == 0)
+            throw new GradleException('PIT killed no mutant, so it mutated nothing: check that the sim classes are on its path')
         println "PIT: killed ${killed}, survived ${survived}, no test reaches ${noCoverage} (limit ${limit})"
         if (survived + noCoverage > limit)
             throw new GradleException("PIT: ${survived + noCoverage} mutants live, more than the ${limit} allowed by ${survivorLimitFile.name}")

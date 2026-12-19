@@ -1,0 +1,69 @@
+name: Port
+
+# The Forge 1.20.1 build, generated from the main build's source (docs/PORTS.md): every push checks that the change ported,
+# then runs the port's unit tests, GameTests and client audits, so nobody keeps it up by hand. The same words run it
+# locally (python tools/ce_run.py port). The built jar in a real server and client is the release gate's, not CI's: it
+# needs installs whose EULA the author accepts.
+on:
+  push:
+    branches: [master]
+    paths-ignore: ['docs/**', '**.md']
+  pull_request:
+    paths-ignore: ['docs/**', '**.md']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: port-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  port:
+    name: ${{ matrix.word }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        word: [port-build, port-gametest, port-audit, port-jei, port-emi, port-jade, port-curios, port-cc, port-kubejs]
+    steps:
+      - uses: actions/checkout@v4
+      # Gradle runs on 21 (the last listed) and compiles with 17
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: |
+            17
+            21
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Install a virtual display
+        if: matrix.word != 'port-build' && matrix.word != 'port-gametest'
+        run: |
+          # The runner image lists Microsoft's package repository, which we need nothing from and which has answered 403
+          # (2026-12-14), failing the update: drop it first
+          grep -l packages.microsoft.com /etc/apt/sources.list.d/* 2>/dev/null | xargs -r sudo rm -f
+          sudo apt-get update
+          # libflite1: the game's narrator logs an error without it, which would fail the audit's log check
+          sudo apt-get install -y xvfb libgl1-mesa-dri libflite1
+      - name: Run it
+        env:
+          ALSOFT_DRIVERS: 'null'
+        run: |
+          if command -v xvfb-run >/dev/null; then
+            xvfb-run -a -s "-screen 0 1920x1080x24" python3 -B tools/ce_run.py ${{ matrix.word }} --online --logs ce-logs
+          else
+            python3 -B tools/ce_run.py ${{ matrix.word }} --online --logs ce-logs
+          fi
+      - name: Keep the logs and reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: logs-${{ matrix.word }}
+          path: |
+            ce-logs/**
+            forge1201/run/*/logs/latest.log
+            forge1201/run/*/smoke/**/report.txt
+            forge1201/run/*/crash-reports/**
+          if-no-files-found: ignore

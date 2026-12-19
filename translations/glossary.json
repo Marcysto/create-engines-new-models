@@ -40,7 +40,7 @@
     "steam engine": "Create's steam engine block is the Buhar Motoru.",
     "stress units": "Create's stress unit (SU) is the Stres Birimi.",
     "drive": "In variable-drive, drive means mechanical drive (tahrik), not driving a vehicle.",
-    "fuel metering": "Fuel Metering is a setting everywhere called 'Yakıt Dozajı'.",
+    "fuel metering": "Fuel Metering is the name of one setting; translate it the same way in every line that names it.",
     "sneak": "Minecraft's sneak key/action.",
     "valve": "An engine valve (poppet valve), not a tap.",
     "drag": "Drag in this mod is friction on the crank (extra load), not dragging or sliding.",
@@ -48,7 +48,15 @@
     "join": "Pipes join a face means they connect to it.",
     "against": "Means touching or beside the column, not above it.",
     "Wood Liquor": "The glossary spells it without ё.",
-    "Catalyst Section": "Always the same one name for the part, not a longer variant."
+    "Catalyst Section": "Always the same one name for the part, not a longer variant.",
+    "coolant": "The cooling fluid for engines and radiators.",
+    "nitre": "Saltpetre, the ingredient of nitre solution; not nitrous oxide.",
+    "crank throw": "One crank arm of a crankshaft that cylinders mount on; not the whole crankshaft and not Create's Hand Crank.",
+    "throttle body": "The Throttle block; Butterfly Valve is a separate item.",
+    "flare stack": "a flare stack burns off waste liquid on top of a column",
+    "wastegate": "the wastegate lets exhaust past a turbine to limit boost",
+    "hopper": "Minecraft's Hopper block, a different thing from Create's funnel",
+    "split pin": "a split pin gives a crank throw two crank pins; a pin is never gasoline"
   },
   "terms": {
     "torque": {"ru_ru": "крутящий момент", "zh_cn": "扭矩"},
@@ -94,14 +102,44 @@
     "steam engine": {"tr_tr": "buhar motoru"},
     "stress units": {"tr_tr": "stres birimi"},
     "drive": {"tr_tr": "tahrik"},
-    "fuel metering": {"tr_tr": "Yakıt Dozajı"},
+    "fuel metering": {"tr_tr": "Yakıt Dozajı", "pt_br": "dosagem de combustível", "es_es": "dosificación de combustible"},
     "sneak": {"tr_tr": "çömel"},
-    "valve": {"tr_tr": "supap"},
+    "valve": {"tr_tr": "supap", "pt_br": "válvula"},
     "drag": {"tr_tr": "sürtünme"},
     "goggles": {"tr_tr": "gözlük"},
     "join": {"tr_tr": "bağlanır"},
     "Wood Liquor": {"ru_ru": "щелок"},
-    "Catalyst Section": {"zh_cn": "催化剂段"}
+    "Catalyst Section": {"zh_cn": "催化剂段"},
+    "torque": {"pt_br": "torque", "fr_fr": "couple", "ar_sa": "عزم"},
+    "cylinder": {"pt_br": "cilindro"},
+    "piston": {"pt_br": "pistão"},
+    "crankshaft": {"pt_br": "virabrequim"},
+    "camshaft": {"pt_br": "comando de válvulas"},
+    "spark plug": {"pt_br": "vela"},
+    "gasket": {"pt_br": "junta"},
+    "flywheel": {"pt_br": "volante"},
+    "connecting rod": {"pt_br": "biela"},
+    "manifold": {"pt_br": "coletor"},
+    "intake": {"pt_br": "admissão"},
+    "idle": {"pt_br": "marcha lenta"},
+    "radiator": {"pt_br": "radiador"},
+    "muffler": {"pt_br": "silenciador"},
+    "sump": {"pt_br": "cárter"},
+    "governor": {"pt_br": "regulador"},
+    "injector": {"pt_br": "injetor"},
+    "turbocharger": {"pt_br": "turbocompressor"},
+    "supercharger": {"pt_br": "compressor"},
+    "cylinder head": {"pt_br": "cabeçote"},
+    "head": {"pt_br": "cabeçote"},
+    "engine oil": {"pt_br": "óleo de motor"},
+    "alternator": {"pt_br": "alternador"},
+    "rotor": {"pt_br": "rotor"},
+    "used oil": {"pt_br": "óleo usado", "fr_fr": "huile usagée"},
+    "nitre": {"pt_br": "salitre"},
+    "throttle body": {"pt_br": "corpo de borboleta"},
+    "flare stack": {"fr_fr": "torchère"},
+    "coolant": {"fr_fr": "liquide de refroidissement"},
+    "wastegate": {"ar_sa": "بوابة الفائض"}
   },
   "skip": {
     "bank": [
@@ -123,6 +161,12 @@
     "head": [
       "create_engines.ponder.headphones.",
       "create_engines.tooltip.headphones."
+    ],
+    "coolant": [
+      "create_engines.goggles.",
+      "create_engines.value.sump_signal.",
+      "tag.fluid.create_engines.",
+      "create_engines.ponder.sump.text_11"
     ]
   }
 }

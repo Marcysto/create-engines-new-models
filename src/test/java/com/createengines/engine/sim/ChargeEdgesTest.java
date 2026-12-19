@@ -96,6 +96,38 @@ class ChargeEdgesTest {
 		assertTrue(IgnitionCoil.UNLIMITED.fire());
 	}
 
+	@Test
+	void whatAvailableWorkGrowsTheLastCycleByIsTheShotTheAirAndTheInjectorAllow() {
+		// {fuel, metering, airMatch, assisted}: metering sets the shot, a MAF sensor sets it from the air, an assist lifts the injector's limit
+		Object[][] cases = {
+			{ FuelSpec.DIESEL, 0.2, 0.0, false }, { FuelSpec.DIESEL, 1.0, 0.0, false }, { FuelSpec.DIESEL, 1.5, 0.0, false },
+			{ FuelSpec.METHANOL, 1.0, 0.5, false }, { FuelSpec.METHANOL, 1.0, 1.0, false }, { FuelSpec.METHANOL, 1.0, 1.0, true } };
+		double[] pressures = { 0.3, 2.5 };
+		boolean grew = false;
+		for (double pressure : pressures) for (Object[] one : cases) {
+			FuelSpec fuel = (FuelSpec) one[0];
+			CylinderModel model = one(fuel, (Boolean) one[3] ? new Spender(true) : InjectorAssist.NONE, IgnitionCoil.NONE);
+			model.metering = 0.2;
+			model.intakePressure = pressure;
+			counts(model, c -> c.assistedShots);
+			// Raised after the cycle that was burned: the last cycle did less than the shot now asked for
+			model.metering = (Double) one[1];
+			model.airMatch = (Double) one[2];
+			CycleStats last = model.lastCycle();
+			double scale = 1;
+			if (last.result.fired() && last.fuelBurned > 0) {
+				double airLimit = last.freshAirAtInjection / fuel.airPerMb();
+				double full = model.airMatch > 0
+					? Math.min(airLimit * model.airMatch, InjectorAssist.limit(model.injectorLimit(fuel), last.assistedShots))
+					: model.usualShot(fuel) * model.metering * model.fuelTrim;
+				scale = Math.max(1, Math.min(full, airLimit) / last.fuelBurned);
+			}
+			grew |= scale > 1.01;
+			assertEquals(last.work * scale * SimMath.CYCLE / model.cycleDegrees(), model.availableWork(), 1e-9, fuel + " " + pressure + " " + one[1] + " " + one[2] + " " + one[3]);
+		}
+		assertTrue(grew, "at least one case has room to grow, or the scale is never tested");
+	}
+
 	private static CylinderModel one(FuelSpec fuel, InjectorAssist assist, IgnitionCoil coil) {
 		CylinderModel model = new CylinderModel(CylinderSpec.CRUDE, CamProfile.BASIC, 0, new Camshaft(), 0);
 		model.fuelSupply = MixtureTest.unlimited(fuel);

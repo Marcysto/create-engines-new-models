@@ -50,8 +50,8 @@ public class PlateFinishGameTests {
 		Player player = helper.makeMockPlayer(GameType.SURVIVAL);
 		ItemStack red = new ItemStack(Items.RED_DYE, 2);
 		helper.assertTrue(use(helper, plate, player, red).consumesAction() && plate.facePaint() == CasingPaint.RED
-			&& plate.rimPaint() == CasingPaint.NONE && red.getCount() == 1, "red on the face, one dye used: " + plate.facePaint());
-		helper.assertTrue(!use(helper, plate, player, red).consumesAction() && red.getCount() == 1,
+			&& plate.rimPaint() == CasingPaint.NONE && red.getCount() == 2, "red on the face, dye kept: " + plate.facePaint());
+		helper.assertTrue(!use(helper, plate, player, red).consumesAction() && red.getCount() == 2,
 			"the same paint again passes and keeps the dye");
 		player.setShiftKeyDown(true);
 		ItemStack blue = new ItemStack(Items.BLUE_DYE);
@@ -83,6 +83,9 @@ public class PlateFinishGameTests {
 		ItemStack kept = new ItemStack(Items.GREEN_DYE);
 		use(helper, plate, creative, kept);
 		helper.assertTrue(plate.facePaint() == CasingPaint.GREEN && kept.getCount() == 1, "creative keeps its dye");
+		ItemStack pink = new ItemStack(Items.PINK_DYE);
+		use(helper, plate, player, pink);
+		helper.assertTrue(plate.facePaint() == CasingPaint.PINK && pink.getCount() == 1, "survival keeps its dye too");
 		helper.succeed();
 	}
 

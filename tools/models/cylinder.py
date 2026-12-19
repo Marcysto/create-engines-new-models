@@ -33,6 +33,19 @@ def rod_elements(big_y, small_y, beam_from, beam_to):
     ]
 
 
+def split_pin_item():
+    """The split pin as an item, as the real part is forged: two half-length steel crank pins, set off to either side of
+    each other, joined by a thin cast-iron flying web between them, as on the throws of an even-firing 90 degree V6."""
+    textures = {"pin": IRON_BLOCK, "web": IRON, "particle": IRON_BLOCK}
+    elements = [box((3, 1, 5.5), (8, 7.25, 10.5), "pin"),
+                box((2.5, 7.25, 5), (13.5, 8.75, 11), "web"),
+                box((8, 8.75, 5.5), (13, 15, 10.5), "pin")]
+    # Turned a little on the pins' axis so the offset between them reads side by side in an inventory slot
+    for element in elements:
+        element["rotation"] = {"angle": -22.5, "axis": "y", "origin": [8, 8, 8]}
+    write("cylinder/split_pin_item", textures, elements)
+
+
 def rod():
     textures = {"rod": IRON, "particle": IRON}
     write("cylinder/rod", textures, rod_elements(-1.5, 12.75, 1, 13))
@@ -46,6 +59,7 @@ def rod():
           [box((6.5, 1, 6.75), (9.5, 13, 9.25), "rod"),
            box((6, -1.75, 5.5), (10, 1.75, 10.5), "rod"),
            box((6.25, 12.5, 6), (9.75, 15.5, 10), "rod")])
+    split_pin_item()
     write("cylinder/light_rod_item", {"rod": BRASS, "particle": BRASS},
           [box((7.25, 1, 7.25), (8.75, 15, 8.75), "rod"),
            box((6.75, 0, 6.5), (9.25, 2.5, 9.5), "rod"),

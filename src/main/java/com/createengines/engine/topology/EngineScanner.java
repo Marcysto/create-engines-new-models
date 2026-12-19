@@ -23,6 +23,7 @@ import com.createengines.content.camshaft.CamshaftBlock;
 import com.createengines.content.camshaft.CamshaftBlockEntity;
 import com.createengines.content.crankshaft.CrankshaftBlock;
 import com.createengines.content.crankshaft.CrankshaftBlockEntity;
+import com.createengines.content.crankshaft.SplitPins;
 import com.createengines.content.cylinder.CylinderBlock;
 import com.createengines.content.cylinder.CylinderSeat;
 import com.createengines.content.head.CylinderHeadBlock;
@@ -129,7 +130,7 @@ public final class EngineScanner {
 		/** Re-expresses this line's direction of rotation as relative to a line that turns {@code base}. */
 		void relativeTo(int base) {
 			sense *= base;
-			segments.replaceAll(s -> new Segment(s.pos(), s.isThrow(), s.throwAngle(), sense, s.type()));
+			segments.replaceAll(s -> new Segment(s.pos(), s.isThrow(), s.throwAngle(), sense, s.type(), s.splitAngle()));
 		}
 	}
 
@@ -156,10 +157,9 @@ public final class EngineScanner {
 			if (!isCrank(state, axis))
 				break;
 			boolean isThrow = ((CrankshaftBlock) state.getBlock()).isThrow();
-			double throwAngle =
-				isThrow && level.getBlockEntity(cursor) instanceof CrankshaftBlockEntity be ? be.throwAngle() : 0;
-			line.segments.add(new Segment(cursor.immutable(), isThrow, throwAngle, sense,
-				((CrankshaftBlock) state.getBlock()).crankType()));
+			CrankshaftBlockEntity set = isThrow && level.getBlockEntity(cursor) instanceof CrankshaftBlockEntity be ? be : null;
+			line.segments.add(new Segment(cursor.immutable(), isThrow, set == null ? 0 : set.throwAngle(), sense,
+				((CrankshaftBlock) state.getBlock()).crankType(), set == null ? 0 : set.splitAngle()));
 			members.add(cursor.immutable());
 			cursor = cursor.relative(forward);
 		}
@@ -180,7 +180,7 @@ public final class EngineScanner {
 		if (limit <= 1)
 			return;
 		Set<BlockPos> known = new HashSet<>();
-		for (Segment segment : lines.getFirst().segments)
+		for (Segment segment : lines.get(0).segments)
 			known.add(segment.pos());
 		Map<BlockPos, Integer> coupled = CrankCoupling.find(level, known, CEConfig.MAX_COUPLING_WALK.get());
 		List<BlockPos> found = new ArrayList<>(coupled.keySet());
@@ -208,7 +208,7 @@ public final class EngineScanner {
 		addCoupledLines(lines);
 		lines.sort(BY_POSITION);
 		// The first line sets the engine's direction: the others are +1 where they turn the way it does
-		int base = lines.getFirst().sense;
+		int base = lines.get(0).sense;
 		List<Segment> segments = new ArrayList<>();
 		double flywheelInertia = 0;
 		double isolatedInertia = 0;
@@ -289,7 +289,7 @@ public final class EngineScanner {
 		List<Cylinder> cylinders = new ArrayList<>();
 		Map<BlockPos, CylinderDraft> lobeLeaders = new HashMap<>();
 		for (CylinderDraft draft : drafts) {
-			if (draft.sparkPlug && batteries.isEmpty())
+			if (draft.ignition.sparkPlug() && batteries.isEmpty())
 				draft.faults |= CylinderFault.NO_BATTERY.bit();
 			// The first working cylinder a lobe touches is the one its angle times; the rest follow it round the crank
 			if (draft.lobe != null && !CylinderFault.disables(draft.faults)) {
@@ -300,7 +300,7 @@ public final class EngineScanner {
 			cylinders.add(draft.build());
 		}
 
-		Line first = lines.getFirst();
+		Line first = lines.get(0);
 		return new EngineLayout(first.start, first.axis, List.copyOf(segments), List.copyOf(cylinders),
 			List.copyOf(ports), List.copyOf(camLines), List.copyOf(starters), List.copyOf(batteries),
 			List.copyOf(alternators), List.copyOf(sumps),
@@ -473,13 +473,12 @@ public final class EngineScanner {
 		int intake = -1;
 		int exhaust = -1;
 		int faults;
-		boolean sparkPlug;
+		IgnitionFit ignition = IgnitionFit.NONE;
 		int precision;
 		int sense;
 		double lobeLeaderTdc = Double.NaN;
 		int chamber = -1;
 		boolean injectorAssist;
-		boolean ignitionCoil;
 		/** Part effects of a pack's or an addon's own blocks in this cylinder, each once (see {@link #addEffect}). */
 		List<String> effects = List.of();
 
@@ -495,8 +494,8 @@ public final class EngineScanner {
 
 		Cylinder build() {
 			return new Cylinder(pos, throwPos, bore, tdcAngle, head, lobe, camLine, lobeAngle, intake, exhaust,
-				faults, sparkPlug, precision, sense, lobeLeaderTdc, chamber, List.copyOf(effects), injectorAssist,
-				ignitionCoil);
+				faults, ignition.sparkPlug(), precision, sense, lobeLeaderTdc, chamber, List.copyOf(effects), injectorAssist,
+				ignition.coil(), ignition.plasma());
 		}
 
 		CylinderDraft copyAsChamber(int chamber) {
@@ -512,13 +511,12 @@ public final class EngineScanner {
 			copy.intake = intake;
 			copy.exhaust = exhaust;
 			copy.faults = faults;
-			copy.sparkPlug = sparkPlug;
+			copy.ignition = ignition;
 			copy.precision = precision;
 			copy.sense = sense;
 			copy.chamber = chamber;
 			copy.effects = effects;
 			copy.injectorAssist = injectorAssist;
-			copy.ignitionCoil = ignitionCoil;
 			return copy;
 		}
 	}
@@ -540,9 +538,8 @@ public final class EngineScanner {
 		draft.bore = Direction.getNearest(mark.x, mark.y, mark.z);
 		draft.sense = segment.sense();
 		draft.tdcAngle = segment.sense() * CrankGeometry.topDeadCentreAngle(axis, segment.throwAngle(), draft.bore);
-		draft.sparkPlug = state.getValue(RotorHousingBlock.HAS_SPARK_PLUG);
+		draft.ignition = IgnitionFit.rotor(state, level.getBlockEntity(pos));
 		draft.injectorAssist = state.getValue(RotorHousingBlock.HAS_INJECTOR) && level.getBlockEntity(pos) instanceof com.createengines.content.rotor.RotorHousingBlockEntity housing && housing.hasAssist();
-		draft.ignitionCoil = draft.sparkPlug && state.getValue(RotorHousingBlock.HAS_COIL);
 		if (state.getValue(RotorHousingBlock.FINE_INJECTOR)) draft.precision |= PrecisionParts.INJECTOR;
 		draft.precision |= state.getValue(RotorHousingBlock.COMPRESSION).bits() | state.getValue(RotorHousingBlock.MAKE).bits();
 		if (!Tuning.rotaryEngines)
@@ -551,7 +548,7 @@ public final class EngineScanner {
 			draft.faults |= CylinderFault.NO_ROTOR.bit();
 		if (!state.getValue(RotorHousingBlock.HAS_INJECTOR))
 			draft.faults |= CylinderFault.NO_INJECTOR.bit();
-		if (!draft.sparkPlug)
+		if (!draft.ignition.sparkPlug())
 			draft.faults |= CylinderFault.NO_PLUG.bit();
 
 		for (Direction face : Direction.values()) {
@@ -582,7 +579,7 @@ public final class EngineScanner {
 		draft.bore = bore;
 		draft.sense = segment.sense();
 		// In the engine's own frame: a line geared to turn the other way reaches top dead centre at the mirror angle
-		draft.tdcAngle = segment.sense() * CylinderSeat.topDeadCentre(axis, segment.throwAngle(), segment.pos(), pos, state);
+		draft.tdcAngle = segment.sense() * CylinderSeat.topDeadCentre(axis, segment.pinAngle(SplitPins.share(this::state, segment.pos(), pos)), segment.pos(), pos, state);
 		if (!segment.isThrow())
 			draft.faults |= CylinderFault.NOT_ON_THROW.bit();
 		if (!state.getValue(CylinderBlock.HAS_PISTON))
@@ -608,11 +605,9 @@ public final class EngineScanner {
 		members.add(draft.head);
 		if (!head.getValue(CylinderHeadBlock.HAS_INJECTOR))
 			draft.faults |= CylinderFault.NO_INJECTOR.bit();
-		draft.sparkPlug = head.getValue(CylinderHeadBlock.HAS_SPARK_PLUG);
+		draft.ignition = IgnitionFit.head(head);
 		// An assist belongs to an injector: a head that somehow has one without (a command, a hand-edited structure) has none
 		draft.injectorAssist = head.getValue(CylinderHeadBlock.HAS_INJECTOR) && head.getValue(CylinderHeadBlock.HAS_ASSIST);
-		// A coil sits on a plug in the same way
-		draft.ignitionCoil = draft.sparkPlug && head.getValue(CylinderHeadBlock.HAS_COIL);
 		if (((CylinderHeadBlock) head.getBlock()).precision())
 			draft.precision |= PrecisionParts.HEAD;
 		draft.addEffect(head.getBlock());
@@ -707,7 +702,7 @@ public final class EngineScanner {
 
 		Direction forward = back.getOpposite();
 		boolean broken = shaftBeyond(start.relative(back), back, axis)
-			|| shaftBeyond(segments.getLast()
+			|| shaftBeyond(segments.get(segments.size() - 1)
 				.relative(forward), forward, axis);
 		int index = camLines.size();
 		camLines.add(new CamLine(axis, List.copyOf(segments), broken));

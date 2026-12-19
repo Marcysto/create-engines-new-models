@@ -56,9 +56,22 @@ class PlantOilSourcesTest {
 
 	@Test
 	void sunflowersCocoaAndKelpAlsoPressToOil() throws IOException {
-		check("plant_oil_sunflowers.json", "minecraft:sunflower", 2, 50);
 		check("plant_oil_cocoa.json", "minecraft:cocoa_beans", 4, 50);
 		check("plant_oil_kelp.json", "minecraft:dried_kelp", 6, 50);
+	}
+
+	@Test
+	void anythingTaggedSunflowerPressesAsSunflowersDo() throws IOException {
+		JsonObject recipe = read("plant_oil_sunflowers.json");
+		assertEquals("create:compacting", recipe.get("type").getAsString());
+		assertFalse(recipe.has("heat_requirement"));
+		assertEquals(2, count(recipe));
+		for (JsonElement e : recipe.getAsJsonArray("ingredients"))
+			assertEquals("create_engines:sunflowers", e.getAsJsonObject().get("tag").getAsString());
+		assertEquals(50, amount(recipe));
+		String tag = Files.readString(Path.of("src/main/resources/data/create_engines/tags/item/sunflowers.json"));
+		for (String id : new String[] { "minecraft:sunflower", "#c:sunflowers", "#c:flowers/sunflower", "#c:crops/sunflower" })
+			assertTrue(tag.contains("\"" + id + "\""), "the sunflowers tag should hold " + id);
 	}
 
 	@Test

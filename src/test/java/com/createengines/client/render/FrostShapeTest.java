@@ -29,15 +29,36 @@ class FrostShapeTest {
 	}
 
 	@Test
-	void aTankIsFrostedOnItsSidesAndTopUpToTheLiquid() {
-		FrostShape.Box half = FrostShape.tank(2, 4, 0.5f);
-		assertEquals(2 + FrostShape.LIFT, half.y1(), 1e-9);
-		assertEquals(2 + FrostShape.LIFT, half.x1(), 1e-9);
-		assertFalse(half.draws(Face.DOWN), "the floor side is never frosted");
-		assertTrue(half.draws(Face.UP) && half.draws(Face.NORTH));
-		assertEquals(4 + FrostShape.LIFT, FrostShape.tank(2, 4, 3f).y1(), 1e-9, "fill is held to 0..1");
-		assertEquals(FrostShape.LIFT, FrostShape.tank(2, 4, -1f).y1(), 1e-9);
-		assertEquals(FrostShape.LIFT, FrostShape.tank(2, 4, Float.NaN).y1(), 1e-9);
+	void aStandingTankIsFrostedOnItsSidesAndTop() {
+		FrostShape.Box box = FrostShape.tank(2, 4, 1);
+		assertEquals(4 + FrostShape.LIFT, box.y1(), 1e-9);
+		assertEquals(2 + FrostShape.LIFT, box.x1(), 1e-9);
+		assertEquals(2 + FrostShape.LIFT, box.z1(), 1e-9);
+		assertFalse(box.draws(Face.DOWN), "the floor side is never frosted");
+		assertTrue(box.draws(Face.UP) && box.draws(Face.NORTH));
+	}
+
+	@Test
+	void aLyingVesselRunsAlongItsAxisAndIsAsTallAsItIsWide() {
+		FrostShape.Box alongX = FrostShape.tank(2, 5, 0);
+		assertEquals(5 + FrostShape.LIFT, alongX.x1(), 1e-9);
+		assertEquals(2 + FrostShape.LIFT, alongX.y1(), 1e-9);
+		assertEquals(2 + FrostShape.LIFT, alongX.z1(), 1e-9);
+		FrostShape.Box alongZ = FrostShape.tank(2, 5, 2);
+		assertEquals(2 + FrostShape.LIFT, alongZ.x1(), 1e-9);
+		assertEquals(2 + FrostShape.LIFT, alongZ.y1(), 1e-9);
+		assertEquals(5 + FrostShape.LIFT, alongZ.z1(), 1e-9);
+	}
+
+	@Test
+	void anotherModsTankLeavesOutOnlyTheSidesThatMeetAColdNeighbour() {
+		FrostShape.Box full = FrostShape.block(0, 0, 0, 1, 1, 1, EnumSet.of(Face.EAST));
+		assertFalse(full.draws(Face.EAST));
+		assertEquals(1, full.x1(), 1e-9, "no lift where the face is left out");
+		assertEquals(-FrostShape.LIFT, full.x0(), 1e-9);
+		FrostShape.Box narrow = FrostShape.block(0.125, 0, 0.125, 0.875, 1, 0.875, EnumSet.of(Face.EAST, Face.UP));
+		assertTrue(narrow.draws(Face.EAST), "a side short of the block's edge is seen past a neighbour");
+		assertFalse(narrow.draws(Face.UP));
 	}
 
 	@Test
@@ -94,7 +115,7 @@ class FrostShapeTest {
 				assertTrue(shell.x0() >= 0 && shell.x1() <= 1 && shell.y0() >= 0 && shell.y1() <= 1 && shell.z0() >= 0
 					&& shell.z1() <= 1, shell.toString());
 			}
-		FrostShape.Box tank = FrostShape.tank(2, 3, 1f);
+		FrostShape.Box tank = FrostShape.tank(2, 3, 1);
 		assertEquals(tank.y0(), tank.grow(gap).y0(), 1e-9, "a tank's undrawn floor side stays on the ground");
 		assertEquals(tank, tank.grow(Double.NaN));
 		assertEquals(tank, tank.grow(-1));

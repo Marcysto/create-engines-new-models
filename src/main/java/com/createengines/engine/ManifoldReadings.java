@@ -114,13 +114,17 @@ final class ManifoldReadings {
 			int other = exhaust ? cylinder.intake() : cylinder.exhaust();
 			if (mine != port || other < 0)
 				continue;
-			double otherFlow = engine.flow(other);
-			if (otherFlow <= 0)
-				continue;
-			ratio += engine.flow(port) / otherFlow;
+			ratio += ratio(engine.flow(port), engine.flow(other));
 			counted++;
 		}
 		return side(counted == 0 ? 1 : ratio / counted);
+	}
+
+	/** This run's room over the other side's; a side with no room at all (every opening blocked) is the one holding back. */
+	private static double ratio(double mine, double other) {
+		if (other > 0)
+			return mine / other;
+		return mine > 0 ? 2 : 1;
 	}
 
 	/** The limiting side from this run's room over the other side's. */

@@ -177,7 +177,7 @@ public final class BlueprintBuilder {
 		Map<String, Need> needs = new LinkedHashMap<>();
 		boolean free = player.isCreative();
 		for (Placement placement : placements) {
-			List<ItemStack> cost = cost(placement.state);
+			List<ItemStack> cost = EngineFittings.cost(placement.state, placement.part.dials());
 			if (cost == null) {
 				if (!free) {
 					lines.add(placement.part.block());
@@ -317,6 +317,7 @@ public final class BlueprintBuilder {
 		BlockEntity entity = level.getBlockEntity(placement.pos);
 		if (entity == null)
 			return;
+		EngineFittings.apply(entity, placement.part.dials());
 		for (Map.Entry<String, Integer> dial : placement.part.dials()
 			.entrySet()) {
 			EngineDials.Dial found = EngineDials.find(placement.part.block(), dial.getKey());

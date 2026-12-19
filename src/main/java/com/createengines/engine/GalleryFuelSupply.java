@@ -7,7 +7,6 @@ import org.jetbrains.annotations.Nullable;
 import com.createengines.content.head.GalleryMember;
 import com.createengines.engine.sim.CylinderSpec;
 import com.createengines.engine.sim.FuelSpec;
-import com.createengines.engine.sim.FuelSupply;
 import com.createengines.engine.sim.Tuning;
 import com.createengines.registry.CEDataMaps;
 
@@ -19,7 +18,7 @@ import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.capability.templates.FluidTank;
 
 /** The fuel gallery shared by every cylinder head on a crankshaft. */
-public final class GalleryFuelSupply extends TankSupply implements FuelSupply {
+public final class GalleryFuelSupply extends TankSupply implements ProvidedFuelFeed.Source {
 
 	private @Nullable Fluid drawing;
 
@@ -38,6 +37,7 @@ public final class GalleryFuelSupply extends TankSupply implements FuelSupply {
 	}
 
 	/** The fluid the engine is burning, or would burn next, if any. */
+	@Override
 	public @Nullable Fluid fluid() {
 		if (hasChange() && drawing != null)
 			return drawing;

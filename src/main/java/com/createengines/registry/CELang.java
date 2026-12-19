@@ -36,8 +36,16 @@ public final class CELang {
 		});
 
 		REGISTRATE.addRawLang("itemGroup.create_engines.main", "Create: Engine Engineer");
+		REGISTRATE.addRawLang("itemGroup.create_engines.section.engine", "Engine");
+		REGISTRATE.addRawLang("itemGroup.create_engines.section.parts", "Engine Parts");
+		REGISTRATE.addRawLang("itemGroup.create_engines.section.casings", "Casings");
+		REGISTRATE.addRawLang("itemGroup.create_engines.section.airflow", "Airflow and Cooling");
+		REGISTRATE.addRawLang("itemGroup.create_engines.section.fuel", "Fuel and Refining");
+		REGISTRATE.addRawLang("itemGroup.create_engines.section.tools", "Power and Tools");
+		REGISTRATE.addRawLang("itemGroup.create_engines.section.other", "Other");
 
 		raw("value.throw_angle", "Throw Angle");
+		raw("value.split_angle", "Split Pin Angle");
 		raw("value.lobe_angle", "Lobe Angle");
 		raw("value.fuel_metering", "Fuel Metering");
 		raw("value.throttle_idle", "Idle Stop");
@@ -162,7 +170,7 @@ public final class CELang {
 		raw("goggles.recorder.span", "The last %1$s, oldest first");
 		raw("goggles.recorder.speed", "Speed   %1$s  up to %2$s RPM");
 		raw("goggles.recorder.load", "Load    %1$s  up to %2$s%% of what it could give");
-		raw("goggles.recorder.warmth", "Temperature  %1$s  now %2$s°C");
+		raw("goggles.recorder.warmth", "Temperature  %1$s  now %2$s");
 		raw("goggles.recorder.states", "State   %1$s");
 		raw("goggles.recorder.event", "%1$s ago: %2$s to %3$s");
 		raw("goggles.recorder.event_cause", "%1$s ago: %2$s to %3$s, %4$s");
@@ -171,7 +179,7 @@ public final class CELang {
 		raw("value.replay.live", "Live");
 		raw("value.replay.back", "%1$s back");
 		raw("goggles.recorder.replay", "Replaying %1$s ago");
-		raw("goggles.recorder.replay.figures", "Then: %1$s, %2$s RPM, load %3$s%%, %4$s°C");
+		raw("goggles.recorder.replay.figures", "Then: %1$s, %2$s RPM, load %3$s%%, %4$s");
 		raw("goggles.recorder.replay.fault", "The engine's fault then: %1$s");
 		raw("goggles.recorder.replay.hint", "Turn the dial on the box to replay an earlier moment: what the engine was doing then, and what was wrong with it. Live shows the latest");
 		raw("goggles.recorder.state.stalled", "stalled");
@@ -227,6 +235,7 @@ public final class CELang {
 		raw("goggles.transmission.gear", "Gear %1$s: %2$s turns of the input to one of the output");
 		raw("goggles.transmission.auto", "Auto, in gear %1$s: %2$s turns of the input to one of the output");
 		raw("goggles.transmission.profile", "Shift profile: %1$s");
+		raw("value.gear", "Gear");
 		raw("value.shift_profile", "Auto Shift Profile");
 		raw("value.shift_profile.0", "Economy");
 		raw("value.shift_profile.1", "Normal");
@@ -260,6 +269,10 @@ public final class CELang {
 		raw("goggles.ripple", "Speed ripple: %1$s%%");
 		raw("goggles.ripple.rough", "Running rough");
 		raw("goggles.roughness", "Rough running costs %1$s%% of its rating");
+		raw("goggles.roughness.misfiring", "Some cylinders are not firing, so the rest fire in bunches. Find the weak ones");
+		raw("goggles.roughness.uneven", "Firings are unevenly spaced. Even out the cam or throw angles, or use a firing order that spreads them");
+		raw("goggles.roughness.few_cylinders", "Few cylinders: each pulse is a big share of the cycle. Add cylinders or a flywheel");
+		raw("goggles.roughness.light", "Evenly spaced but too light to ride the gaps out. Add a flywheel on the crank's shaft line");
 		raw("goggles.coupled", "%1$s crankshafts geared together");
 		raw("goggles.firing", "Firing cylinders: %1$s of %2$s");
 		raw("goggles.firing_intervals", "Firing intervals: %1$s");
@@ -306,7 +319,8 @@ public final class CELang {
 		raw("goggles.injector_limit.metering_top", "Metering is at its top: a MAF Sensor lets a Precision Injector or an Injector Assist pass more fuel");
 		raw("goggles.mixture.suggest", "Try about %1$s%% fuel metering at this speed, or tune it with a Timing Tool");
 		raw("goggles.ignition.spark", "Spark ignition");
-		raw("goggles.compression", "Charge temperature: %1$s°C (fuel ignites at %2$s°C)");
+		raw("goggles.ignition.plasma", "Plasma ignition");
+		raw("goggles.compression", "Charge temperature: %1$s (fuel ignites at %2$s)");
 		raw("goggles.timing", "Valve timing: %1$s");
 		raw("goggles.timing.on_time", "on time");
 		raw("goggles.timing.early", "%1$s° early");
@@ -371,9 +385,13 @@ public final class CELang {
 		raw("goggles.fault.warped_head", "Head warped by heat: it leaks until the head is replaced");
 		raw("goggles.wear.plug", "Spark plug wear: %1$s%%");
 		raw("goggles.wear.heavy_plug", "Heavy wear: only a new spark plug cures it, and one this worn misses sparks");
+		raw("goggles.wear.plasma", "Plasma Injection System wear: %1$s%%");
+		raw("goggles.wear.heavy_plasma", "Heavy wear: only a new one cures it, and one this worn misses firings");
 		raw("goggles.wear.turbo", "Turbocharger wear: %1$s%%");
 		raw("goggles.wear.turbo_failed", "Turbocharger failed: it makes no boost until it is replaced");
 		raw("goggles.wear.heavy_turbo", "Heavy wear: only a new turbocharger cures it, and one this worn can fail");
+		raw("goggles.wear.turbo_leak", "Turbo seal leaking: oil is being burned");
+		raw("goggles.wear.turbo_leak_stop", "Starve it of air: shut a Throttle to its lowest idle stop or break the intake");
 		raw("goggles.wear.rod.light", "Light connecting rod: less drag, revs up sooner, runs rougher");
 		raw("goggles.wear.rod.heavy", "Heavy connecting rod: runs smoother, revs up slower, drags more");
 		raw("tooltip.rod.light", "Less friction at speed and quicker to rev, but rougher. In wear mode: wears fast under load");
@@ -422,6 +440,9 @@ public final class CELang {
 		raw("goggles.head.coil", "Ignition coil fitted");
 		raw("goggles.head.coil.hint", "Each spark that has fuel to light spends more battery charge on a hotter spark, which burns the charge faster, lights a leaner mixture and burns through soot. It draws only from batteries that are not a reserve; with none to spare the plug sparks as it would without it");
 		raw("goggles.head.no_coil", "Right-click with an Ignition Coil to spend battery charge on a hotter spark");
+		raw("goggles.head.plasma", "Plasma Injection System fitted");
+		raw("goggles.head.plasma.hint", "Burns each charge faster and lights a leaner mixture than a spark plug, and never fouls, for twice the battery charge a firing. An Ignition Coil does not fit on it");
+		raw("part.no_coil_on_plasma", "An Ignition Coil does not fit on a Plasma Injection System");
 		raw("part.needs_plug", "Fit a spark plug first: the coil sits on it");
 		raw("part.needs_piston", "Fit a piston first: the ring goes on it");
 		raw("goggles.intake_air", "Polluted intake air: %1$s%% less air");
@@ -443,16 +464,25 @@ public final class CELang {
 		raw("tooltip.part.light_crank_throw",
 			"Revs soonest, least friction: best on a short, smooth engine. Little mass, and flexes past 5 throws");
 		raw("tooltip.part.heavy_crank_throw",
-			"Smooths one or two cylinders on a slow network; stiff to 16 throws. More friction, slow to rev");
+			"Smooths a rough engine by mass; stiff to 16 throws, so it suits a long line. More friction, slow to rev");
+		raw("tooltip.part.balanced_crank_throw",
+			"Counterweights cancel 30%% of its cylinders' ripple without a flywheel's mass: best on a rough one or two cylinder engine that must also rev. A little more friction");
 		raw("tooltip.part.precision_rotor", "Lighter, with less drag. Feeds a turbo or heat exchanger more");
 		raw("tooltip.part.piston_ring", "Goes on a fitted piston, up to %1$s. Each adds a little power, and none wears");
+		raw("tooltip.part.split_pin", "Goes on a crank throw: the throw gets two pins, set apart by its split angle, and the two rods of a V on it ride one each, side by side, so the V fires evenly");
+		raw("goggles.split_pin", "Split pin: two pins %1$s° apart");
+		raw("goggles.split_pin.idle", "No effect: it needs exactly two rods on the throw, not straight across from each other");
+		raw("goggles.split_pin.rod.ahead", "Rides the split pin ahead of the throw angle");
+		raw("goggles.split_pin.rod.behind", "Rides the split pin behind the throw angle");
+		raw("goggles.split_pin.rod.centre", "The throw's split pin does nothing to this rod");
 
 		raw("goggles.radiator", "Radiator");
 		raw("goggles.radiator.no_engine", "Not touching an engine's crankshaft, cylinder or cylinder head, or the engine has not run lately");
 		raw("goggles.radiator.empty", "Empty: fill it with water or Engine Coolant by bucket or pipe");
 		raw("goggles.radiator.shedding", "Shedding %1$s HU/s");
-		raw("goggles.radiator.air.still", "Still air: an Encased Fan blowing at it, or speed on a moving structure, sheds more");
+		raw("goggles.radiator.air.still", "Still air: an Encased Fan or propeller blowing at it, or speed on a moving structure, sheds more");
 		raw("goggles.radiator.air.fan", "Fan air: %1$sx the still-air cooling");
+		raw("goggles.radiator.air.wash", "Prop wash: %1$sx the still-air cooling");
 		raw("goggles.radiator.air.ram", "Ram air: %1$sx the still-air cooling");
 		raw("goggles.radiator.boiling", "Boiling: the engine is critically hot and coolant is being lost");
 		raw("goggles.radiator.basin", "Warm enough to heat a basin or a boiler on top of it");
@@ -475,6 +505,11 @@ public final class CELang {
 			"Sits in an intake run. The air goes through its two ends; the liquid goes in on a side. While it is on, the cylinders on its intake draw a denser, colder charge, and a high compression engine may pre-ignite sooner. It uses liquid only while they burn");
 
 		raw("goggles.sump", "Oil Sump");
+		raw("goggles.flare_stack", "Flare Stack");
+		raw("goggles.flare_stack.burning", "Burning off Used Oil: %1$s mB a second");
+		raw("goggles.flare_stack.idle", "No Used Oil to burn");
+		raw("goggles.flare_stack.hint",
+			"Used Oil piped into a side or the foot is burned off for good, lit on a column or not. It takes nothing else, and nothing from the top");
 		raw("tooltip.jerry_can.empty", "Empty: holds %1$s mB of one fluid");
 		raw("tooltip.jerry_can.pour", "Sneak and use on a block to pour a bucket of it onto the ground");
 		raw("tooltip.jerry_can.holds", "%1$s / %2$s mB of %3$s");
@@ -550,8 +585,8 @@ public final class CELang {
 		// Recipe viewer pages (JEI and EMI) for the column's routes. EMI names a category by its own key.
 		raw("recipe.fuels.title", "Engine Fuels");
 		raw("recipe.parts.title", "Engine Parts");
-		raw("recipe.fuel.boost.takes", "Takes hard boost: it lights early only past a charge temperature of %1$s°C");
-		raw("recipe.fuel.boost.limited", "Lights early under boost, past a charge temperature of %1$s°C");
+		raw("recipe.fuel.boost.takes", "Takes hard boost: it lights early only past a charge temperature of %1$s");
+		raw("recipe.fuel.boost.limited", "Lights early under boost, past a charge temperature of %1$s");
 		raw("recipe.part.install", "Right-click it into the block. Sneak with an empty hand to take it out");
 		raw("recipe.part.precision", "A precision part fills the same slot as the plain one and improves it");
 		raw("recipe.part.fits", "Goes into:");
@@ -581,6 +616,7 @@ public final class CELang {
 		REGISTRATE.addRawLang("tag.fluid.create_engines.lubricants", "Lubricants");
 		REGISTRATE.addRawLang("tag.fluid.create_engines.poor_lubricants", "Poor Lubricants");
 		REGISTRATE.addRawLang("tag.item.create_engines.ferments_mash", "Mash Ingredients");
+		REGISTRATE.addRawLang("tag.item.create_engines.sunflowers", "Sunflowers");
 		// The weights engine blocks have on a moving structure (Create Aeronautics, through Sable): data/sable/physics_block_properties
 		REGISTRATE.addRawLang("tag.block.create_engines.weight.flywheel", "Flywheel Weight Blocks");
 		REGISTRATE.addRawLang("tag.block.create_engines.weight.heavy", "Heavy Engine Blocks");
@@ -644,6 +680,7 @@ public final class CELang {
 		raw("display_source.engine_wear", "Engine Wear");
 		raw("display_source.engine_load", "Engine Load");
 		raw("display_source.engine_temperature", "Engine Temperature");
+		raw("display_source.temperature_unit", "Unit");
 		raw("display_source.engine_oil", "Engine Oil Condition");
 		raw("display_source.engine_boost", "Engine Boost");
 		raw("display_source.engine_torque", "Engine Rated Torque");
@@ -700,13 +737,13 @@ public final class CELang {
 			"Spent oil drags the engine a little. Set an oil pan's Oil Exchange to change it as the engine turns");
 		raw("goggles.oil_filtered", "Oil filter fitted");
 		raw("goggles.oil_use", "Oil used: %1$s mB a minute");
-		raw("goggles.temperature.cold", "%1$s°C  Cold: drags until warm");
-		raw("goggles.temperature.cool", "%1$s°C  Cool: breathes better");
-		raw("goggles.temperature.warm", "%1$s°C  Warm");
-		raw("goggles.temperature.hot", "%1$s°C  Hot");
-		raw("goggles.temperature.overheating", "%1$s°C  Overheating: losing power");
-		raw("goggles.temperature.critical", "%1$s°C  Critical: cool it down");
-		raw("goggles.temperature.cooling", "%1$s°C  Cooling down");
+		raw("goggles.temperature.cold", "%1$s  Cold: drags until warm");
+		raw("goggles.temperature.cool", "%1$s  Cool: breathes better");
+		raw("goggles.temperature.warm", "%1$s  Warm");
+		raw("goggles.temperature.hot", "%1$s  Hot");
+		raw("goggles.temperature.overheating", "%1$s  Overheating: losing power");
+		raw("goggles.temperature.critical", "%1$s  Critical: cool it down");
+		raw("goggles.temperature.cooling", "%1$s  Cooling down");
 		raw("goggles.temperature.cooling.hint", "Running a cold engine drags and burns fuel poorly, and pressed oil and ethanol are the worst at it. Gasoline copes best");
 		raw("goggles.temperature.preheated", "Warmed by a heat source against the exchanger");
 		raw("goggles.health.healthy", "Healthy");
@@ -740,7 +777,7 @@ public final class CELang {
 			"Coolant, or water, piped into an oil pan would cool it, and a cool engine earns a power bonus. A hot engine is never harmed");
 		raw("goggles.coolant_use", "Coolant spent: %1$s mB a second");
 		raw("goggles.pilot_lit", "A pilot shot is lighting the charge");
-		raw("goggles.intake_temperature", "Intake air: %1$s°C");
+		raw("goggles.intake_temperature", "Intake air: %1$s");
 		raw("goggles.flex", "Torsional flex: -%1$s%% of rating (%2$s throws)");
 		raw("goggles.flex.hint",
 			"A long crank twists under load. Past %1$s throws on one unbroken crankshaft it costs rating. A vee or a flat puts two cylinders on a throw, and cranks geared together one to one are separate lines. A lightweight throw counts as one and a half, a heavy-duty one as half");

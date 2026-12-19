@@ -24,6 +24,7 @@ public final class CEClientConfig {
 	public static final ModConfigSpec.DoubleValue BOOST_VOLUME;
 	public static final ModConfigSpec.DoubleValue ENGINE_NOTE_VOLUME;
 	public static final ModConfigSpec.DoubleValue MECHANICAL_VOLUME;
+	public static final ModConfigSpec.EnumValue<Temperatures.Unit> TEMPERATURE_UNIT;
 
 	private static final ModConfigSpec.BooleanValue CARRIED_OVER;
 
@@ -64,6 +65,12 @@ public final class CEClientConfig {
 			.defineInRange("mechanical", 1.0, 0.0, 2.0));
 		BOOST_VOLUME = value("volume.boost", builder.comment("Volume of turbocharger whistle and blow-off and the supercharger whine. 0 mutes them.")
 			.defineInRange("boost", 1.0, 0.0, 2.0));
+		builder.pop();
+		builder.comment("How numbers are shown to you.")
+			.push("units");
+		TEMPERATURE_UNIT = value("units.temperature", builder.comment("The unit temperatures are shown in: goggles, the Black Box and the recipe viewers.",
+				"CELSIUS or FAHRENHEIT. Only the text changes; the API and saved data stay in Celsius. A Display Link's Engine Temperature source has its own unit choice in the link's settings.")
+			.defineEnum("temperature", Temperatures.Unit.CELSIUS));
 		builder.pop();
 		builder.comment("Set once the 1.x file has been read. Leave it alone.")
 			.push("meta");
@@ -134,6 +141,10 @@ public final class CEClientConfig {
 	public static float boostVolume() {
 		return BOOST_VOLUME.get()
 			.floatValue();
+	}
+
+	public static Temperatures.Unit temperatureUnit() {
+		return TEMPERATURE_UNIT.get();
 	}
 
 	public static double effectDensity() {

@@ -23,8 +23,10 @@ def find(name):
         return name
     if os.path.isfile(os.path.join(REPO, name)):
         return os.path.join(REPO, name)
-    hits = glob.glob(os.path.join(REPO, 'src', '**', os.path.basename(name).removesuffix('.java') + '.java'),
-                     recursive=True)
+    hits = []
+    for top in ('src', 'sim'):  # sim/ holds the simulation, its own Gradle module
+        hits += glob.glob(os.path.join(REPO, top, '**', os.path.basename(name).removesuffix('.java') + '.java'),
+                          recursive=True)
     if len(hits) != 1:
         sys.exit(f'{len(hits)} files match {name}' + ''.join('\n  ' + h for h in hits))
     return hits[0]

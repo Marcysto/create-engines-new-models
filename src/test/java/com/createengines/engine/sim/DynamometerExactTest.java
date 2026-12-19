@@ -78,7 +78,7 @@ class DynamometerExactTest {
 		// At the crawl speed itself the first point is set aside: peak 5, rated 5
 		assertEquals(0, Dynamometer.roughnessLoss(curve, ripples, Dynamometer.CRAWL_RPM), 1e-12);
 		// Just under it the first point counts: peak 10 rated down to 6, and the second speed is not yet reached
-		assertEquals(Roughness.MAX_LOSS, Dynamometer.roughnessLoss(curve, ripples, Math.nextDown(Dynamometer.CRAWL_RPM)), 1e-12);
+		assertEquals(Roughness.loss(1), Dynamometer.roughnessLoss(curve, ripples, Math.nextDown(Dynamometer.CRAWL_RPM)), 1e-12);
 		assertEquals(0, Dynamometer.roughnessLoss(new double[] {0, 0}, ripples, 100), 0);
 		assertEquals(0, Dynamometer.roughnessLoss(new double[0], new double[0], 100), 0);
 	}

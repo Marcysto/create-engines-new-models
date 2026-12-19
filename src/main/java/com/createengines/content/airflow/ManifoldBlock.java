@@ -9,6 +9,7 @@ import com.createengines.content.CasingStyle;
 import com.createengines.content.Encasing;
 import com.createengines.engine.topology.EngineTopology;
 import com.simibubi.create.content.equipment.wrench.IWrenchable;
+import com.simibubi.create.foundation.block.ProperWaterloggedBlock;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -29,6 +30,9 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
+import net.minecraft.world.level.material.Fluid;
+import net.minecraft.world.level.material.FluidState;
+import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.CollisionContext;
@@ -42,8 +46,10 @@ import net.minecraft.world.phys.shapes.VoxelShape;
  * A pipe connects to everything beside it that will take it when it is placed, and anything placed beside it later
  * opens it towards itself. A wrench cuts or restores the connection nearest the point clicked, so two runs can lie
  * side by side without joining, and the pipe's own connection state is kept on the pipe, not recomputed.
+ * <p>
+ * A bare pipe holds water like a Create pipe does; a clad one is a full block and has no room for it.
  */
-public class ManifoldBlock extends Block implements AirflowPort, IWrenchable {
+public class ManifoldBlock extends Block implements AirflowPort, IWrenchable, ProperWaterloggedBlock {
 
 	/** Open ends, by direction. */
 	public static final Map<Direction, BooleanProperty> CONNECTIONS = connections();
@@ -73,7 +79,8 @@ public class ManifoldBlock extends Block implements AirflowPort, IWrenchable {
 		for (BooleanProperty property : CONNECTIONS.values())
 			state = state.setValue(property, false);
 		registerDefaultState(state.setValue(Encasing.ENCASED, false)
-			.setValue(Encasing.STYLE, CasingStyle.PLAIN));
+			.setValue(Encasing.STYLE, CasingStyle.PLAIN)
+			.setValue(WATERLOGGED, false));
 	}
 
 	private static Map<Direction, BooleanProperty> connections() {
@@ -100,7 +107,7 @@ public class ManifoldBlock extends Block implements AirflowPort, IWrenchable {
 	protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
 		CONNECTIONS.values()
 			.forEach(builder::add);
-		builder.add(Encasing.ENCASED, Encasing.STYLE);
+		builder.add(Encasing.ENCASED, Encasing.STYLE, WATERLOGGED);
 	}
 
 	@Override
@@ -113,7 +120,17 @@ public class ManifoldBlock extends Block implements AirflowPort, IWrenchable {
 			if (Pipes.accepts(next, direction.getOpposite(), kind))
 				state = state.setValue(CONNECTIONS.get(direction), true);
 		}
-		return state;
+		return withWater(state, context);
+	}
+
+	@Override
+	protected FluidState getFluidState(BlockState state) {
+		return fluidState(state);
+	}
+
+	@Override
+	public boolean canPlaceLiquid(@Nullable Player player, BlockGetter level, BlockPos pos, BlockState state, Fluid fluid) {
+		return fluid == Fluids.WATER && !state.getValue(Encasing.ENCASED);
 	}
 
 	/** The open ends turn with the pipe when a structure, a schematic or a turned blueprint is placed turned. */
@@ -190,7 +207,9 @@ public class ManifoldBlock extends Block implements AirflowPort, IWrenchable {
 	@Override
 	protected BlockState updateShape(BlockState state, Direction direction, BlockState neighbourState,
 									 LevelAccessor level, BlockPos pos, BlockPos neighbourPos) {
+		updateWater(level, state, pos);
 		BooleanProperty property = CONNECTIONS.get(direction);
+
 		// Pipes only ever close here: an end that has lost what it joined. Opening one is up to whoever arrives.
 		if (state.getValue(property) && !Pipes.accepts(neighbourState, direction.getOpposite(), kind))
 			return state.setValue(property, false);

@@ -9,8 +9,12 @@
 
 Words: compile, unit, gametest, data, pitest, smoke, check, build, gate. Any other word is passed to Gradle as a task name.
 
+Forge 1.20.1 (tools/port_steps.py): port-compile (quick), port (build, GameTests, client audit), port-rows (optional mods),
+port-jar, port-jar-neo, or one row such as port-jei.
+
 gate runs only the checks the diff since the last release can break (tools/gate_scope.py prints the same plan without
-running it). --since, --failed, --base and --full go to it.
+running it). --since, --failed, --base and --full go to it. Before it makes the copy it translates new text if a translator
+is configured (tools/gate_translations.py); that never fails the gate, and --no-translate sends nothing.
 
 --copy NAME   mirror this checkout into ../create-engines-NAME and run there (no shared build/ or run/ with other sessions).
               The copy's GameTest world and config are deleted first, so tests see shipped defaults and a clean world.
@@ -18,7 +22,9 @@ running it). --since, --failed, --base and --full go to it.
 --tests F     JUnit filter, for the unit step only.
 --max N       most failures to print per step (default 12).
 
---offline is always added, and --rerun for test, GameTest, audit and pitest tasks, so nothing is skipped as UP-TO-DATE.
+--online      let Gradle download (a fresh checkout, as CI's is).
+
+--offline is added otherwise, and --rerun for test, GameTest, audit and pitest tasks, so nothing is skipped as UP-TO-DATE.
 Exit code 0 only if every step passed. A GameTest step passes only if its log says "All N required tests passed".
 """
 import argparse
@@ -34,6 +40,8 @@ import time
 import xml.etree.ElementTree as ET
 
 import gate_scope
+import gate_translations
+import port_steps
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MARKER = '.ce-copy'
@@ -55,7 +63,9 @@ GAMETEST_DIRS = {'runGameTestServer': 'run/gametest', 'smoke': 'run/gametest',
                  'runGameTestServerPowerGrid': 'run/gametest-powergrid',
                  'runGameTestServerElectroEnergetics': 'run/gametest-electroenergetics',
                  'runGameTestServerAtmospherics': 'run/gametest-atmospherics',
-                 'runGameTestServerLowHeated': 'run/gametest-low-heated'}
+                 'runGameTestServerDeepSeas': 'run/gametest-deepseas',
+                 'runGameTestServerLowHeated': 'run/gametest-low-heated',
+                 'runGameTestServerColdSweat': 'run/gametest-cold-sweat'}
 
 
 def clip(text, width=300):
@@ -80,7 +90,7 @@ def sync_copy(name):
                      'Use another --copy name.')
     os.makedirs(dest, exist_ok=True)
     open(os.path.join(dest, MARKER), 'w').close()
-    r = subprocess.run(['robocopy', REPO, dest, '/MIR', '/XD', 'run', 'build', '.gradle', '.git', '__pycache__',
+    r = subprocess.run(['robocopy', REPO, dest, '/MIR', '/XD', 'run', 'build', '.gradle', '.git', '__pycache__', 'worktrees',
                         # In a worktree .git is a file: copied, it would make the copy act as that worktree
                         '/XF', MARKER, '.git', '/NFL', '/NDL', '/NJH', '/NJS', '/NP'], capture_output=True, text=True)
     if r.returncode >= 8:  # robocopy: 0-7 are success
@@ -253,12 +263,16 @@ def gate_steps(plan):
         ALIASES['clientrows'] = clients + ['--continue']
     core = [step for step in ('smoke', 'check') if plan[step]]
     last = [step for step in ('build', 'jarServer', 'pitest', 'data') if plan[step]]
-    return core + gametests + (['clientrows'] if clients else []) + last
+    port = port_steps.GATE if plan['port'] else []
+    return core + gametests + (['clientrows'] if clients else []) + last + port
 
 
 def run_step(root, word, args, log_dir):
-    tasks = list(ALIASES.get(word, [word]))
+    port = word in port_steps.STEPS
+    tasks = list(port_steps.STEPS[word] if port else ALIASES.get(word, [word]))
     task = tasks[0]
+    # Where this build leaves its results
+    results_root = os.path.join(root, port_steps.FOLDER) if port else root
     command = [os.path.join(root, 'gradlew.bat' if os.name == 'nt' else 'gradlew')]
     for t in tasks:
         command.append(t)
@@ -266,7 +280,9 @@ def run_step(root, word, args, log_dir):
             command.append('--rerun')
         if t == 'test' and args.tests:
             command += ['--tests', args.tests]
-    command += ['--offline', '--console=plain']
+    if port:
+        command += port_steps.gradle_args(word)
+    command += ['--console=plain'] + ([] if args.online else ['--offline'])
     fresh_data = task == 'runData' and root != REPO
     if fresh_data:
         # Datagen skips a file whose output matches its cache, so a stale file only shows from an empty folder
@@ -277,7 +293,7 @@ def run_step(root, word, args, log_dir):
         code = subprocess.run(command, cwd=root, stdout=sink, stderr=subprocess.STDOUT).returncode
     minutes = (time.time() - started) / 60
     lines = read_lines(log)
-    bad, detail = report(root, task, lines, started - 2, args.max)
+    bad, detail = report(results_root, task, lines, started - 2, args.max)
     if fresh_data and code == 0:
         changed, shown = generated_diff(root, args.max)
         detail.append(f'  src/generated: {len(changed)} files differ from the checkout')
@@ -307,6 +323,8 @@ def main():
     parser.add_argument('--base')
     parser.add_argument('--failed', action='append', default=[])
     parser.add_argument('--full', action='store_true')
+    parser.add_argument('--online', action='store_true')
+    parser.add_argument('--no-translate', action='store_true', help='gate: send nothing to a translator')
     parser.add_argument('--logs', help='folder for logs (default: a new folder under the temp directory)')
     args = parser.parse_args()
     sys.stdout.reconfigure(errors='replace')
@@ -315,8 +333,9 @@ def main():
         root = os.path.join(os.path.dirname(REPO), 'create-engines-' + args.copy) if args.copy else REPO
         ok = True
         for word in args.words[1:] or ['unit', 'gametest']:
-            task = ALIASES.get(word, [word])[0]
-            bad, detail = report(root, task, [], 0, args.max)
+            port = word in port_steps.STEPS
+            task = (port_steps.STEPS if port else ALIASES).get(word, [word])[0]
+            bad, detail = report(os.path.join(root, port_steps.FOLDER) if port else root, task, [], 0, args.max)
             print(f'{word} (last results on disk, nothing was run; their age is not checked)')
             print('\n'.join(detail) or '  nothing found')
             ok &= not bad
@@ -339,6 +358,11 @@ def main():
         print(gate_scope.render(header, plan))
         words += gate_steps(plan)
 
+    words = port_steps.expand(words)
+    # In the checkout and before the copy, so the gate tests the files that will be committed
+    translations = gate_translations.step(REPO, not args.no_translate) if gate else None
+    if translations:
+        print(translations, flush=True)
     root = sync_copy(args.copy) if args.copy else REPO
     busy = other_java(root)
     if busy:
@@ -356,6 +380,8 @@ def main():
             results += [(w, False) for w in words[n + 1:]]
             break
     failed = [w for w, ok in results if not ok]
+    if translations:
+        print(translations)
     print(f'RESULT: {"FAIL (" + ", ".join(failed) + ")" if failed else "PASS"}  [{len(results)} step(s)]')
     sys.exit(1 if failed else 0)
 

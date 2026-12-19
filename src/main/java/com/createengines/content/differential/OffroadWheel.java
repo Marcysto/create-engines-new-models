@@ -23,7 +23,8 @@ final class OffroadWheel {
 
 	/** Whether {@code be} is an Offroad wheel mount. */
 	static boolean isMount(KineticBlockEntity be) {
-		return mountClass(be) != null;
+		return MOUNTS.get(be.getClass())
+			.is();
 	}
 
 	/** How long a wheel that has just touched down still counts as in the air, ticks: a bouncing car would otherwise flip its sides' speeds back and forth, and every flip is a visible jolt in the shafts. */
@@ -43,23 +44,47 @@ final class OffroadWheel {
 
 	/** Whether {@code be} is an Offroad wheel mount with nothing under its wheel right now. False for anything else, or if the flag cannot be read. */
 	private static boolean hanging(KineticBlockEntity be) {
-		Class<?> mount = mountClass(be);
-		if (mount == null)
+		Mount mount = MOUNTS.get(be.getClass());
+		if (mount.extension() == null)
 			return false;
 		try {
-			Field extension = mount.getDeclaredField(EXTENSION);
-			extension.setAccessible(true);
 			// Exactly: a wheel on the ground can sit at or above this reach too (it follows the ground up to a quarter block past it)
-			return Math.abs(extension.getDouble(be) - HANGING) < 1e-9;
+			return Math.abs(mount.extension()
+				.getDouble(be) - HANGING) < 1e-9;
 		} catch (ReflectiveOperationException | RuntimeException unreadable) {
 			return false;
 		}
 	}
 
-	private static Class<?> mountClass(KineticBlockEntity be) {
-		for (Class<?> type = be.getClass(); type != null && type != KineticBlockEntity.class; type = type.getSuperclass())
-			if (type.getName().equals(MOUNT))
-				return type;
-		return null;
+	/** What a block entity class is: an Offroad mount or not, and the field its reach is read from (null if unreadable). */
+	private record Mount(boolean is, @org.jetbrains.annotations.Nullable Field extension) {
+	}
+
+	/**
+	 * Found once for each class: a differential asks this of every member of its network a few times a second, and walking
+	 * a class's ancestry and looking a field up by name each time is not free.
+	 */
+	private static final ClassValue<Mount> MOUNTS = new ClassValue<>() {
+		@Override
+		protected Mount computeValue(Class<?> type) {
+			for (Class<?> at = type; at != null && at != KineticBlockEntity.class; at = at.getSuperclass())
+				if (at.getName()
+					.equals(MOUNT))
+					return new Mount(true, extension(at));
+			return new Mount(false, null);
+		}
+	};
+
+	private static @org.jetbrains.annotations.Nullable Field extension(Class<?> mount) {
+		try {
+			Field extension = mount.getDeclaredField(EXTENSION);
+			extension.setAccessible(true);
+			return extension;
+		} catch (ReflectiveOperationException | RuntimeException unreadable) {
+			com.mojang.logging.LogUtils.getLogger()
+				.warn("Offroad's wheel mount has no readable '{}' field; a differential cannot tell its wheels in the air", EXTENSION,
+					unreadable);
+			return null;
+		}
 	}
 }

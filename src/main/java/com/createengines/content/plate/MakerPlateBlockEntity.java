@@ -243,6 +243,8 @@ public class MakerPlateBlockEntity extends BlockEntity implements IHaveGoggleInf
 		tag.putString("Name", name);
 		tag.putString("Builder", builder);
 		tag.putIntArray("Figures", figures.pack());
+		if (figures.speedScale() > 0)
+			tag.putFloat("Scale", figures.speedScale());
 		// Only a finished plate writes these, so a bare one saves exactly as it did before plates could be dyed
 		if (face != CasingPaint.NONE)
 			tag.putString("Face", face.getSerializedName());
@@ -252,6 +254,8 @@ public class MakerPlateBlockEntity extends BlockEntity implements IHaveGoggleInf
 			tag.putBoolean("Glow", true);
 		if (reference.stamped())
 			tag.putIntArray("Reference", reference.pack());
+		if (reference.speedScale() > 0)
+			tag.putFloat("ReferenceScale", reference.speedScale());
 		if (stale)
 			tag.putBoolean("Stale", true);
 	}
@@ -261,11 +265,11 @@ public class MakerPlateBlockEntity extends BlockEntity implements IHaveGoggleInf
 		super.loadAdditional(tag, registries);
 		name = PlateFigures.cleanName(tag.getString("Name"), NAME_LIMIT);
 		builder = PlateFigures.cleanName(tag.getString("Builder"), NAME_LIMIT);
-		figures = PlateFigures.unpack(tag.getIntArray("Figures"));
+		figures = PlateFigures.unpack(tag.getIntArray("Figures")).at(tag.getFloat("Scale"));
 		face = CasingPaint.byName(tag.getString("Face"));
 		rim = CasingPaint.byName(tag.getString("Rim"));
 		glow = tag.getBoolean("Glow");
-		reference = PlateFigures.unpack(tag.getIntArray("Reference"));
+		reference = PlateFigures.unpack(tag.getIntArray("Reference")).at(tag.getFloat("ReferenceScale"));
 		stale = tag.getBoolean("Stale");
 	}
 

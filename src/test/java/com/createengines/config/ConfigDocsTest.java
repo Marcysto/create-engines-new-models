@@ -30,7 +30,7 @@ class ConfigDocsTest {
 	private static final List<String> PRESET_NAMES = List.of("casual", "standard", "expert");
 
 	private static final Pattern SETTING = Pattern.compile(
-		"value\\(\"([\\w.]+)\",\\s*builder\\.comment\\((.*?)\\)\\s*\\.(defineInRange|define)\\(\"(\\w+)\",\\s*([^;]*?)\\)\\);",
+		"value\\(\"([\\w.]+)\",\\s*builder\\.comment\\((.*?)\\)\\s*\\.(defineInRange|defineEnum|define)\\(\"(\\w+)\",\\s*([^;]*?)\\)\\);",
 		Pattern.DOTALL);
 	private static final Pattern SECTION = Pattern.compile("builder\\.comment\\(([^;]*?)\\)\\s*\\.push\\(\"(\\w+)\"\\)",
 		Pattern.DOTALL);
@@ -75,8 +75,11 @@ class ConfigDocsTest {
 			}
 			String[] args = m.group(5).split(",");
 			boolean ranged = m.group(3).equals("defineInRange");
-			out.append("| `").append(m.group(4)).append("` | `").append(args[0].trim()).append("` | ")
-				.append(ranged ? args[1].trim() + " to " + args[2].trim() : "on or off").append(" | ")
+			boolean named = m.group(3).equals("defineEnum");
+			String shown = named ? args[0].trim().substring(args[0].trim().lastIndexOf('.') + 1) : args[0].trim();
+			out.append("| `").append(m.group(4)).append("` | `").append(shown).append("` | ")
+				.append(ranged ? args[1].trim() + " to " + args[2].trim() : named ? "one of the names in the description" : "on or off")
+				.append(" | ")
 				.append(join(m.group(2))).append(" |\n");
 		}
 		long declared = Pattern.compile("value\\(\"").matcher(source).results().count();

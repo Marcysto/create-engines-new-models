@@ -12,6 +12,7 @@ import com.createengines.advancement.CETriggers;
 import com.createengines.advancement.Milestone;
 import com.createengines.content.camshaft.CamshaftBlockEntity;
 import com.createengines.content.crankshaft.CrankshaftBlockEntity;
+import com.createengines.content.crankshaft.SplitPins;
 import com.createengines.content.rotor.RotorHousingBlockEntity;
 import com.createengines.engine.EngineController;
 import com.createengines.engine.topology.CylinderFault;
@@ -19,6 +20,7 @@ import com.createengines.engine.topology.EngineLayout;
 import com.createengines.engine.topology.EngineScanner;
 import com.createengines.engine.topology.FiringPlanner;
 import com.createengines.engine.topology.FiringPlanner.Plan;
+import net.minecraft.world.level.block.state.BlockState;
 import com.createengines.engine.topology.FiringPlanner.Style;
 import com.createengines.engine.topology.RotorPlanner;
 import com.createengines.registry.CELang;
@@ -284,19 +286,36 @@ public class TimingToolItem extends Item {
 		for (int i = 0; i < throwAngles.length; i++)
 			throwAngles[i] = wrap(job.throwSenses()
 				.get(i) * throwAngles[i]);
+		double[] splitAngles = new double[throwAngles.length];
+		for (int i = 0; i < splitAngles.length; i++)
+			splitAngles[i] = wrap(job.throwSenses()
+				.get(i) * job.throwEntities()
+					.get(i)
+					.splitAngle());
 		double[] lobeAngles = new double[job.lobeEntities()
 			.size()];
 		for (int i = 0; i < lobeAngles.length; i++)
 			lobeAngles[i] = job.lobeEntities()
 				.get(i)
 				.lobeAngle();
-		Plan plan = FiringPlanner.solve(style, direction, throwAngles, lobeAngles, job.cylinders());
+		Plan plan = FiringPlanner.solve(style, direction, throwAngles, splitAngles, lobeAngles, job.cylinders());
 
 		if (style != Style.CAMS_ONLY)
 			for (int i = 0; i < throwAngles.length; i++)
 				job.throwEntities()
 					.get(i).throwAngle.setValue(throwStep(job.throwSenses()
 					.get(i) * plan.throwAngles()[i]));
+		// A split angle is the planner's to move only on a throw whose split pin has two rods to set apart
+		if (style == Style.SMOOTH)
+			for (int i = 0; i < splitAngles.length; i++) {
+				CrankshaftBlockEntity split = job.throwEntities()
+					.get(i);
+				double wanted = wrap(job.throwSenses()
+					.get(i) * plan.splitAngles()[i]);
+				if (split.splitAngle != null && wanted != splitAngles[i])
+					split.splitAngle.setValue(Math.floorMod((int) Math.round(wanted / FiringPlanner.SPLIT_STEP),
+						(int) (360 / FiringPlanner.SPLIT_STEP)));
+			}
 		for (int i = 0; i < lobeAngles.length; i++)
 			job.lobeEntities()
 				.get(i).lobeAngle.setValue((int) Math.round(plan.lobeAngles()[i] / FiringPlanner.LOBE_STEP));
@@ -387,8 +406,11 @@ public class TimingToolItem extends Item {
 			});
 			// Top dead centre is the bore's own offset less the throw angle, so adding the throw back gives the offset. A
 			// crank line that gearing turns the other way is planned as its mirror image: both angles flip sign
-			double bore = Math.round(((cylinder.tdcAngle() + cylinder.sense() * crank.throwAngle()) % 360 + 360) % 360 * 100) / 100d;
-			cylinders.add(new FiringPlanner.Cylinder(throwNumber, bore, lobeNumber));
+			// A rod on one of a split pin's two pins has its share of the throw's split angle taken out the same way
+			double share = SplitPins.share(at -> level.getBlockState(at), cylinder.throwPos(), cylinder.pos());
+			double bore = Math.round(((cylinder.tdcAngle() + cylinder.sense() * (crank.throwAngle() + share * crank.splitAngle()))
+				% 360 + 360) % 360 * 100) / 100d;
+			cylinders.add(new FiringPlanner.Cylinder(throwNumber, bore, lobeNumber, share));
 		}
 		return new Job(cylinders, List.copyOf(throwIndex.keySet()), throwEntities, throwSenses, List.copyOf(lobeIndex.keySet()),
 			lobeEntities, skipped);

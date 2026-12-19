@@ -103,6 +103,13 @@
       "runs": [{"task": "runGameTestServerAtmospherics", "dir": "run/gametest-atmospherics"}]
     },
     {
+      "id": "deepseas-3.4.8",
+      "label": "Deep Seas 3.4.8",
+      "checks": ["deepseas"],
+      "loads": {"create_submarine": "3.4.8"},
+      "runs": [{"task": "runGameTestServerDeepSeas", "dir": "run/gametest-deepseas"}]
+    },
+    {
       "id": "powergrid-0.6.2",
       "label": "Power Grid 0.6.2",
       "checks": ["powergrid"],
@@ -138,6 +145,13 @@
       "checks": ["lowheated"],
       "loads": {"createlowheated": "1.21.1-6.0.10-4"},
       "runs": [{"task": "runGameTestServerLowHeated", "dir": "run/gametest-low-heated"}]
+    },
+    {
+      "id": "create-cold-sweat-1.1.2",
+      "label": "Create: Cold Sweat 1.1.2",
+      "checks": ["create_cold_sweat"],
+      "loads": {"create_cold_sweat": "1.1.2", "cold_sweat": "2.4.5"},
+      "runs": [{"task": "runGameTestServerColdSweat", "dir": "run/gametest-cold-sweat"}]
     },
     {
       "id": "kubejs-2101.7.2",

@@ -31,7 +31,7 @@ public class SummingDifferentialRenderer extends SafeBlockEntityRenderer<Summing
 		Direction face = be.output();
 		Direction.Axis axis = face.getAxis();
 		float offset = KineticBlockEntityRenderer.getRotationOffsetForPosition(be, pos, axis);
-		float angle = ((time * be.getSpeed() * 3f / 10) % 360 + offset) / 180 * (float) Math.PI;
+		float angle = DifferentialGears.turned(time, be.getSpeed()) + (float) Math.toRadians(offset);
 		SuperByteBuffer half = CachedBuffers.partialFacing(AllPartialModels.SHAFT_HALF, state, face);
 		DifferentialGears.trim(half, face, 4.6f, 8, 1);
 		KineticBlockEntityRenderer.kineticRotationTransform(half, be, axis, angle, light);
@@ -42,19 +42,14 @@ public class SummingDifferentialRenderer extends SafeBlockEntityRenderer<Summing
 			if (!be.hasPlainInput(sign))
 				continue;
 			Direction side = Direction.get(sign, inputs);
-			float sideAngle = turn(time, be.sideSpeed(sign)) + KineticBlockEntityRenderer.getRotationOffsetForPosition(be, pos, inputs) / 180 * (float) Math.PI;
+			float sideAngle = DifferentialGears.turned(time, be.sideSpeed(sign)) + KineticBlockEntityRenderer.getRotationOffsetForPosition(be, pos, inputs) / 180 * (float) Math.PI;
 			SuperByteBuffer stub = CachedBuffers.partialFacing(AllPartialModels.SHAFT_HALF, state, side);
 			DifferentialGears.trim(stub, side, 4.6f, 8, 1);
 			KineticBlockEntityRenderer.kineticRotationTransform(stub, be, inputs, sideAngle, light);
 			stub.renderInto(ms, buffer.getBuffer(RenderType.solid()));
 		}
 		new DifferentialGears(ms, buffer.getBuffer(RenderType.solid()), state, light, inputs, face).draw(
-			turn(time, be.sideSpeed(Direction.AxisDirection.NEGATIVE)),
-			turn(time, be.sideSpeed(Direction.AxisDirection.POSITIVE)), angle);
-	}
-
-	/** Radians a gear at `speed` rpm has turned at render time `time`. */
-	private static float turn(float time, float speed) {
-		return (float) Math.toRadians((time * speed * 3f / 10) % 360);
+			DifferentialGears.turned(time, be.sideSpeed(Direction.AxisDirection.NEGATIVE)),
+			DifferentialGears.turned(time, be.sideSpeed(Direction.AxisDirection.POSITIVE)), angle);
 	}
 }

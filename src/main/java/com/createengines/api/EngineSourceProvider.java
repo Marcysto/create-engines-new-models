@@ -56,6 +56,17 @@ public interface EngineSourceProvider {
 		return null;
 	}
 
+	/**
+	 * Where a source this provider returned takes its fuel: a block of the engine with a fluid tank. If it is one of the mod's cylinder
+	 * heads, the source draws from the engine's shared fuel gallery (the fuel piped into any head); otherwise from the fluid handler of
+	 * that block, which is how an engine made only of addon parts is fuelled. The engine hands the source a
+	 * {@link com.createengines.engine.sim.FuelFeed} through {@link TorqueSource#setFuelFeed}; only fluids in the fuel data map are
+	 * taken. Asked once when the engine is built. The default is null, and the source gets no feed. <b>Added in API 1.5.</b>
+	 */
+	default @Nullable BlockPos fuelAt(TorqueSource source) {
+		return null;
+	}
+
 	/** How far, in blocks along each axis from any crank segment, a watched block counts as touching the engine. */
 	default int reach() {
 		return 2;

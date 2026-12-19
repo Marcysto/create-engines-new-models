@@ -86,13 +86,25 @@ public class PollutionGameTests {
 		}
 	}
 
-	@GameTest(template = "empty", timeoutTicks = 1800)
+	/**
+	 * Glass walls and a roof round the test engine, as an engine room has. The mod moves gas on, and in the 1.20.1 build it is
+	 * gone from the open air before a look finds it; in a room it gathers, so what is counted is what the engine put out.
+	 */
+	private static void closeRoom(GameTestHelper helper) {
+		for (BlockPos pos : BlockPos.betweenClosed(-1, 0, -1, 7, 6, 4))
+			if (pos.getY() == 6 || pos.getX() == -1 || pos.getX() == 7 || pos.getZ() == -1 || pos.getZ() == 4)
+				helper.setBlock(pos, Blocks.GLASS);
+	}
+
+	/** A batch to itself: the room holds its gas, which a test alongside would count as its own. */
+	@GameTest(template = "empty", timeoutTicks = 1800, batch = "pollutionRoom")
 	public static void aRunningEngineReleasesCarbonAndSulfurAtItsOutlet(GameTestHelper helper) {
 		if (!PollutionCompat.active()) {
 			helper.succeed();
 			return;
 		}
 		TestEngine.build(helper.getLevel(), helper.absolutePos(BlockPos.ZERO), true);
+		closeRoom(helper);
 		runAndWatch(helper, watch -> {
 			helper.assertTrue(watch.lastState == EngineState.RUNNING, "the engine should be running, it is " + watch.lastState);
 			helper.assertTrue(watch.carbon > 0, "a running diesel engine should have put carbon in the air, most seen " + watch.carbon);

@@ -88,8 +88,9 @@ python tools/translate.py --build
 python tools/translate.py --check --strict
 ```
 
-- No option: translate what is **missing or stale** in every machine language, check it, write the files. This is all the release
-  gate runs.
+- No option: translate what is **missing or stale** in every machine language, check it, write the files. The release gate runs
+  this, and nothing wider, when a translator is configured; it is optional and never holds a release
+  ([STABILITY.md](STABILITY.md) 2.7).
 - `--fake` uses a translator that sends nothing and costs nothing (it marks each line with its language), for trying
   everything out. `--engine llm` (the default) and `--engine azure` are described under "The translator".
 - `--keys PATTERN` (comma separated, `*` allowed) with `--lang` translates only the matching lines (again, if they were
@@ -100,7 +101,7 @@ python tools/translate.py --check --strict
   than overwrite a line someone typed straight into a shipped file; `--adopt` keeps those lines as the person's own first.
 - `--check` reads the committed files and reports problems: a person's line with the wrong arguments, a machine line that fails
   the checks, a shipped key the English has not got. A stale line, a line set aside or rejected, a key left over, and a file
-  that does not match its sources are warnings. With `--strict`, the release gate's form, those are problems too, and so is a
+  that does not match its sources are warnings. With `--strict`, which the release gate reports without failing on, those are problems too, and so is a
   machine language with untranslated lines.
 - `--vocabulary` rereads Create's names for shared terms from its jar (needs one Gradle build, so the jar is in the cache). Run it
   when the English gains a new name that Create also has.
@@ -221,7 +222,7 @@ player would notice) or `minor` (polish), and `fix` is the whole corrected line.
   stays a finding with its problems listed and is never applied.
 - `apply` writes a fix into the machine's text and rebuilds the shipped file. **A person's line is judged and reported, never
   rewritten**: change `human.json` yourself. A finding for a line that changed since it was judged is skipped.
-- `--check` warns of open findings; `--check --strict` (the release gate) makes an open critical or major one a problem. Lines
+- `--check` warns of open findings; `--check --strict` makes an open critical or major one a problem. Lines
   never audited are not reported there; `--audit report` counts them. Do not run `apply` while a translation run is writing
   the same language's state.
 - **The audit teaches the harness.** A reader that sees the same fault in several lines, or a word with two meanings, adds
@@ -270,17 +271,22 @@ added to the tables in the README and `docs/LISTING.md` (`TranslationBadgeDocsTe
 
 ## Where the languages stand
 
-Three languages ship, all machine translated with Gemini (`gemini-3.5-flash`) and then read line by line by Claude (the audit
-above). None has been read by a native speaker yet, so a line you fix in `human.json` is still the most valuable thing here.
+Seven languages ship, all machine translated, mostly with Gemini (`gemini-3.5-flash`; about half of French and all of Arabic with `gemini-3.8-flash`), and then read line by line by Claude
+(the audit above). Spanish also ships as `es_mx` and `es_ar`. None has been read by a native speaker yet, so a line you fix in
+`human.json` is still the most valuable thing here.
 
 | Language | Shipped lines | Judged right | Corrected by the audit | Waiting |
 |---|---|---|---|---|
-| Russian (`ru_ru`) | 1497 | 1338 | 155 | 4 new lines not yet audited |
-| Simplified Chinese (`zh_cn`) | 1497 | 1273 | 224 | none |
-| Turkish (`tr_tr`) | 1497 | 1257 | 164 | 76 not yet audited (the last 8, on 2026-12-05: six by a local `translategemma:12b`, two Ponder lines with percentages written by Claude after the model kept failing the `%%` check) |
+| Russian (`ru_ru`) | 1621 | 1449 | 172 | none |
+| Simplified Chinese (`zh_cn`) | 1621 | 1382 | 239 | none |
+| Turkish (`tr_tr`) | 1621 | 1440 | 181 | none |
+| Brazilian Portuguese (`pt_br`) | 1621 | 1460 | 161 | none |
+| Spanish (`es_es`) | 1621 | 1410 | 211 | none |
+| French (`fr_fr`) | 1621 | 1520 | 101 | none |
+| Arabic (`ar_sa`) | 1621 | 1546 | 75 | none |
 
-The counts come from `python tools/translate.py --audit report`; run it for today's figures. Every shipped line is now
-translated and `--check --strict` is clean; the lines not yet audited are the next audit's work.
+The counts come from `python tools/translate.py --audit report`; run it for today's figures. Lines added since the first
+Gemini run were translated by a local `translategemma:12b` and audited the same way (2026-12-11).
 
 What the audits taught the harness is in `translations/glossary.json` (for example Turkish "sneak" is always `çömel`, "drag" is
 `sürtünme`, "valve" is `supap`; Russian "Wood Liquor" is `щелок`). The faults found most
@@ -290,7 +296,7 @@ thing left in English. A term in the glossary makes the checks insist on it, so 
 
 ## Not built yet
 
-- The other five languages (`languages.json` marks them as not machine translated), the review by native speakers, and the
+- Hindi (`languages.json` marks it as not machine translated), the review by native speakers, and the
   per-language smoke pass that screenshots text for overflow. The roadmap (`docs/ROADMAP-3.0.md`, "Translations: the baseline") has the plan.
 - Credits for contributors, and a way to take a sheet back in (`--export` goes out only; for now someone pastes the lines into
   `human.json`).

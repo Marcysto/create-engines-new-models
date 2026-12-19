@@ -108,6 +108,14 @@ lowheated.our-recipes | All of this mod's recipes load beside it
 lowheated.its-recipes | All of its recipes load beside this mod
 lowheated.makes-ours | None of its recipes makes an item or fluid of this mod's
 
+[create_cold_sweat] Create: Cold Sweat
+create_cold_sweat.runs | An engine runs beside it and Cold Sweat
+create_cold_sweat.beside-engine | Cold Sweat reads a temperature beside a running engine
+create_cold_sweat.fuel-tank | A Create tank of this mod's diesel, gasoline, ethanol or plant oil neither warms nor chills a player
+create_cold_sweat.our-recipes | All of this mod's recipes load beside it
+create_cold_sweat.its-recipes | All of Cold Sweat's recipes load beside this mod
+create_cold_sweat.makes-ours | None of its recipes, or Cold Sweat's, makes this mod's things
+
 [computercraft] CC: Tweaked
 computercraft.engine | A computer's program reads a running engine
 computercraft.battery | A computer reads a battery's charge
@@ -144,7 +152,7 @@ adpother.area-cap | An outlet stops releasing into air at the cap
 adpother.soot-trap | A Soot Trap cuts the carbon of a rich engine
 adpother.shut-outlet | A blocked or flooded outlet releases nothing
 adpother.intake | An air intake reads the pollution beside it
-adpother.flare-stack | A burning Flare Stack puts pollution into the air | known: the Flare Stack is scenery, and nothing releases gas from it
+adpother.flare-stack | A burning Flare Stack puts pollution into the air
 
 [aeronautics] Create Aeronautics, with Sable
 aeronautics.intact | An engine taken onto a moving structure keeps its parts and fuel and drops nothing
@@ -180,6 +188,15 @@ atmospherics.outside-wet | An exhaust that opens outside the hull stays flooded
 atmospherics.our-recipes | All of this mod's recipes load beside it
 atmospherics.its-recipes | All of its recipes load beside this mod
 atmospherics.makes-ours | None of its recipes makes this mod's things
+
+[deepseas] Create: Deep Seas
+deepseas.dry-hull | An engine sealed in a compartment below the water keeps running, dried by the mod's own scan
+deepseas.flooded | With the hull holed the mod floods the compartment and the engine reports it is underwater
+deepseas.drained | With the hole patched and the water taken out the engine runs again
+deepseas.outside-wet | An exhaust that opens outside the hull stays flooded
+deepseas.our-recipes | All of this mod's recipes load beside it
+deepseas.its-recipes | All of its recipes load beside this mod
+deepseas.makes-ours | None of its recipes makes this mod's things
 
 [powergrid] Create: Power Grid
 powergrid.alternator | Its FE Inverter takes the Forge Energy an Alternator makes

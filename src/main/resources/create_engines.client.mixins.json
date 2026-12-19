@@ -11,6 +11,7 @@
     "SoundStopRaceMixin",
     "SoundTickGuardMixin",
     "SoundTickListMixin",
-    "StarvedStreamMixin"
+    "StarvedStreamMixin",
+    "StreamBufferMixin"
   ]
 }

@@ -26,7 +26,7 @@ final class NoteInput {
 				return Params.SILENT;
 		return new Params(finite(p.rpm(), 0, 20000), angles, finite(p.firingShare(), 0, 1), finite(p.load(), 0, 1.3f),
 			finite(p.combustion(), 0, 1), finite(p.size(), 0, 1), finite(p.sharpness(), 0, 1),
-			finite(p.roughness(), 0, 1), clean(p.voice(), angles.length));
+			finite(p.roughness(), 0, 1), clean(p.voice(), angles.length), finite(p.voiceRpm(), 0, 20000));
 	}
 
 	/** A voice the synthesizer can follow: an outlet for every firing, each within range, and sane lengths. */

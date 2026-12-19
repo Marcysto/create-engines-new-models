@@ -74,9 +74,14 @@ public final class ViewerEntries {
 		parts.add(new Part(CEItems.LOW_COMPRESSION_PISTON.asStack(), cylinders, true));
 		parts.add(new Part(CEItems.PISTON_RING.asStack(), cylinders, false));
 		parts.add(new Part(CEItems.CONNECTING_ROD.asStack(), cylinders, false));
+		parts.add(new Part(CEItems.SPLIT_PIN.asStack(), stacks(CEBlocks.CRANK_THROW.asStack(),
+			com.createengines.registry.CECrankBlocks.LIGHT_CRANK_THROW.asStack(),
+			com.createengines.registry.CECrankBlocks.HEAVY_CRANK_THROW.asStack(),
+			com.createengines.registry.CECrankBlocks.BALANCED_CRANK_THROW.asStack()), false));
 		parts.add(new Part(CEItems.FUEL_INJECTOR.asStack(), headsAndRotors, false));
 		parts.add(new Part(CEItems.PRECISION_INJECTOR.asStack(), headsAndRotors, true));
 		parts.add(new Part(CEItems.SPARK_PLUG.asStack(), headsAndRotors, false));
+		parts.add(new Part(CEItems.PLASMA_INJECTION_SYSTEM.asStack(), headsAndRotors, false));
 		parts.add(new Part(CEItems.INJECTOR_ASSIST.asStack(), stacks(CEBlocks.CYLINDER_HEAD.asStack(), CEBlocks.PRECISION_CYLINDER_HEAD.asStack()), false));
 		parts.add(new Part(CEItems.IGNITION_COIL.asStack(), stacks(CEBlocks.CYLINDER_HEAD.asStack(), CEBlocks.PRECISION_CYLINDER_HEAD.asStack(),
 			CEBlocks.ROTOR_HOUSING.asStack()), false));
@@ -102,7 +107,7 @@ public final class ViewerEntries {
 		// decides how much boost it takes
 		if (spec.autoignitionTemp() > com.createengines.registry.CEDataMaps.PILOT_IGNITION_LIMIT)
 			lines.add(CELang.translate(spec.preignitionTemp() >= TAKES_BOOST ? "recipe.fuel.boost.takes" : "recipe.fuel.boost.limited",
-				com.createengines.engine.sim.Thermal.chargeDegrees(spec.preignitionTemp()))
+				com.createengines.config.Temperatures.format(com.createengines.engine.sim.Thermal.chargeDegrees(spec.preignitionTemp())))
 				.component()
 				.copy()
 				.withStyle(ChatFormatting.GRAY));

@@ -66,10 +66,16 @@ public class CylinderHeadBlock extends DirectionalBlock
 	 */
 	public static final BooleanProperty HAS_COIL = BooleanProperty.create("coil");
 
+	/**
+	 * Set with {@link #HAS_SPARK_PLUG} when what is fitted there is a Plasma Injection System, the better plug. A coil does not
+	 * fit on one.
+	 */
+	public static final BooleanProperty PLASMA = BooleanProperty.create("plasma");
+
 	/** In install order, which is the reverse of removal: the coil and the assist come off before the plug and injector they sit on. */
 	private static final Slot[] PARTS =
 		{new Slot(HAS_INJECTOR, CEItems.FUEL_INJECTOR, FINE_INJECTOR, CEItems.PRECISION_INJECTOR),
-			new Slot(HAS_SPARK_PLUG, CEItems.SPARK_PLUG),
+			new Slot(HAS_SPARK_PLUG, CEItems.SPARK_PLUG, PLASMA, CEItems.PLASMA_INJECTION_SYSTEM),
 			new Slot(HAS_ASSIST, CEItems.INJECTOR_ASSIST, HAS_INJECTOR),
 			new Slot(HAS_COIL, CEItems.IGNITION_COIL, HAS_SPARK_PLUG, "needs_plug")};
 
@@ -89,6 +95,7 @@ public class CylinderHeadBlock extends DirectionalBlock
 			.setValue(HAS_SPARK_PLUG, false)
 			.setValue(HAS_ASSIST, false)
 			.setValue(HAS_COIL, false)
+			.setValue(PLASMA, false)
 			.setValue(BlockStateProperties.LIT, false));
 	}
 
@@ -104,7 +111,7 @@ public class CylinderHeadBlock extends DirectionalBlock
 
 	@Override
 	protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-		builder.add(FACING, HAS_INJECTOR, FINE_INJECTOR, HAS_SPARK_PLUG, HAS_ASSIST, HAS_COIL, BlockStateProperties.LIT);
+		builder.add(FACING, HAS_INJECTOR, FINE_INJECTOR, HAS_SPARK_PLUG, HAS_ASSIST, HAS_COIL, PLASMA, BlockStateProperties.LIT);
 	}
 
 	@Override
@@ -141,6 +148,8 @@ public class CylinderHeadBlock extends DirectionalBlock
 		ItemInteractionResult worn = WearService.onHead(stack, level, pos, player, hand);
 		if (worn != ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION)
 			return worn;
+		if (PartInstallation.refusesCoil(stack, level, player, state.getValue(HAS_SPARK_PLUG) && state.getValue(PLASMA)))
+			return ItemInteractionResult.sidedSuccess(level.isClientSide);
 		// A plug fitted keeps the wear it had on the stack
 		double carried = WearService.wearOf(stack);
 		ItemInteractionResult result = PartInstallation.tryInstall(stack, state, level, pos, player, PARTS);
@@ -173,7 +182,8 @@ public class CylinderHeadBlock extends DirectionalBlock
 		super.onPlace(state, level, pos, oldState, movedByPiston);
 		if (EngineGlow.onlyGlowChanged(state, oldState))
 			return;
-		if (!oldState.is(this))
+		// Also when a wrench turns it: pipes beside its newly open faces join, as they do for a newly placed one
+		if (!oldState.is(this) || oldState.getValue(FACING) != state.getValue(FACING))
 			Pipes.attachNeighbours(level, pos, state);
 		EngineTopology.markDirty(level, pos);
 	}

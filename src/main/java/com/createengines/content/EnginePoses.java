@@ -10,6 +10,7 @@ import com.createengines.content.camshaft.CamLobeBlock;
 import com.createengines.content.camshaft.CamshaftBlockEntity;
 import com.createengines.content.crankshaft.CrankThrowBlock;
 import com.createengines.content.crankshaft.CrankshaftBlockEntity;
+import com.createengines.content.crankshaft.SplitPins;
 import com.createengines.content.cylinder.CylinderBlock;
 import com.createengines.content.cylinder.CylinderBlockEntity;
 import com.createengines.content.cylinder.CylinderSeat;
@@ -45,10 +46,35 @@ public final class EnginePoses {
 	public record CylinderPose(Matrix4f piston, Matrix4f rod, boolean showPiston, boolean showRod) {
 	}
 
+	/** How far, blocks, a rod on one of a split pin's two pins is set along the shaft from the middle of the throw: each rod of a split pin's pair sits either side of the middle. */
+	public static final float SPLIT_ROD_SETBACK = 1.5f / 16;
+
+	/** The pins of a throw with a split pin, as {@link #splitPins} poses them: the pin ahead of the throw angle is the high one on the shaft. */
+	public record SplitPinPose(Matrix4f hub, Matrix4f low, Matrix4f high) {
+	}
+
+	/** A throw with a split pin: its hub turns with the throw angle, and each pin half the split angle either side of it. */
+	public static SplitPinPose splitPins(CrankshaftBlockEntity crank, float renderTime) {
+		Axis axis = crank.getBlockState()
+			.getValue(BlockStateProperties.AXIS);
+		float angle = crankAngle(crank, renderTime);
+		float half = (float) crank.splitAngle() / 2;
+		return new SplitPinPose(rotatingPart(axis, angle), rotatingPart(axis, angle - half), rotatingPart(axis, angle + half));
+	}
+
 	public record ValvePose(Matrix4f intake, Matrix4f exhaust) {
 	}
 
 	private EnginePoses() {
+	}
+
+	/** A part modelled as a rotor housing's static models are (shaft upright), turned onto {@code axis} as its block state turns them. */
+	public static Matrix4f housingFrame(Axis axis) {
+		float x = axis == Axis.Y ? 0 : (float) Math.toRadians(90);
+		float y = axis == Axis.X ? (float) Math.toRadians(90) : axis == Axis.Z ? (float) Math.toRadians(180) : 0;
+		return new Matrix4f().translate(0.5f, 0.5f, 0.5f)
+			.rotate(new org.joml.Quaternionf().rotationYXZ(-y, -x, 0))
+			.translate(-0.5f, -0.5f, -0.5f);
 	}
 
 	/** A part modelled along +Y, turned onto {@code axis} and spun by {@code degrees} about it. */
@@ -207,11 +233,16 @@ public final class EnginePoses {
 		// Only the connecting rod ties the piston to the crank: without one it sits where it was dropped
 		boolean connected = crank != null && state.getValue(CylinderBlock.HAS_ROD);
 
+		// A rod on one of a split pin's pins rides that pin, half the split angle round from the throw angle, and sits beside the other's
+		double share = connected && crank.hasSplitPin()
+			? SplitPins.share(at -> cylinder.getLevel()
+				.getBlockState(at), crank.getBlockPos(), cylinder.getBlockPos())
+			: 0;
 		Vector3f pin;
 		if (connected) {
 			Axis axis = crank.getBlockState()
 				.getValue(BlockStateProperties.AXIS);
-			pin = CrankGeometry.featureDirection(axis, crankAngle(crank, renderTime))
+			pin = CrankGeometry.featureDirection(axis, crankAngle(crank, renderTime) + (float) (share * crank.splitAngle()))
 				.mul(CrankGeometry.THROW_RADIUS);
 		} else
 			pin = new Vector3f(bore).mul(CrankGeometry.THROW_RADIUS);
@@ -270,6 +301,15 @@ public final class EnginePoses {
 				rod = new Matrix4f().translate(aside)
 					.mul(rod);
 			}
+		}
+		// Rods that ride the two pins of a split pin lie side by side along the shaft, each over its own pin
+		if (share != 0) {
+			Vector3f along = Direction.get(Direction.AxisDirection.POSITIVE, crank.getBlockState()
+				.getValue(BlockStateProperties.AXIS))
+				.step()
+				.mul((float) share * SPLIT_ROD_SETBACK * 2);
+			rod = new Matrix4f().translate(along)
+				.mul(rod);
 		}
 		return new CylinderPose(piston, rod, state.getValue(CylinderBlock.HAS_PISTON), connected);
 	}

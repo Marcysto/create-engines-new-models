@@ -94,9 +94,23 @@ public record EngineLayout(BlockPos primary, Axis axis, List<Segment> segments, 
 
 	/**
 	 * @param throwAngle this block's own throw angle, as set on it
+	 * @param splitAngle how far this throw's two pins are set round from each other, 0 with no split pin fitted: the rods on
+	 *                   them take half of it each, ahead and behind the throw angle
 	 * @param sense      +1 if this block turns the way the engine's first crank line does, -1 if gearing turns it the other way
 	 */
-	public record Segment(BlockPos pos, boolean isThrow, double throwAngle, int sense, CrankType type) {
+	public record Segment(BlockPos pos, boolean isThrow, double throwAngle, int sense, CrankType type, double splitAngle) {
+
+		public Segment(BlockPos pos, boolean isThrow, double throwAngle, int sense, CrankType type) {
+			this(pos, isThrow, throwAngle, sense, type, 0);
+		}
+
+		/**
+		 * The angle of the pin a cylinder's rod rides: the throw's own, and with a split pin set round from it by
+		 * {@code share} of the split angle (see {@code SplitPins}).
+		 */
+		public double pinAngle(double share) {
+			return throwAngle + share * splitAngle;
+		}
 	}
 
 	/**
@@ -119,20 +133,22 @@ public record EngineLayout(BlockPos primary, Axis axis, List<Segment> segments, 
 	 *                    from the engine's batteries, so it is not a precision part and changes no spec
 	 * @param ignitionCoil the head has a high-energy ignition coil fitted (only ever counted with a spark plug); like the assist it draws
 	 *                    charge from the engine's batteries, so it is not a precision part and changes no spec
+	 * @param plasma      what is fitted as the spark plug is a Plasma Injection System (only ever set with {@code sparkPlug}); it
+	 *                    draws more charge and changes no spec
 	 * @param effects     the ids of the part effects (data files of a pack or an addon, see {@code PartEffects}) that the blocks
 	 *                    of this cylinder add to the ones its {@code precision} bits name; empty for every block this mod makes
 	 */
 	public record Cylinder(BlockPos pos, BlockPos throwPos, Direction bore, double tdcAngle, @Nullable BlockPos head,
 						   @Nullable BlockPos lobe, int camLine, double lobeAngle, int intake, int exhaust,
 						   int faults, boolean sparkPlug, int precision, int sense, double lobeLeaderTdc, int chamber,
-						   List<String> effects, boolean injectorAssist, boolean ignitionCoil) {
+						   List<String> effects, boolean injectorAssist, boolean ignitionCoil, boolean plasma) {
 
 		/** A cylinder built from the parts this mod ships only: no part of a pack's or an addon's own. */
 		public Cylinder(BlockPos pos, BlockPos throwPos, Direction bore, double tdcAngle, @Nullable BlockPos head,
 						@Nullable BlockPos lobe, int camLine, double lobeAngle, int intake, int exhaust, int faults,
 						boolean sparkPlug, int precision, int sense, double lobeLeaderTdc, int chamber) {
 			this(pos, throwPos, bore, tdcAngle, head, lobe, camLine, lobeAngle, intake, exhaust, faults, sparkPlug, precision,
-				sense, lobeLeaderTdc, chamber, List.of(), false, false);
+				sense, lobeLeaderTdc, chamber, List.of(), false, false, false);
 		}
 
 		/** Whether this is one chamber of a Wankel rotor rather than a piston in a bore. */

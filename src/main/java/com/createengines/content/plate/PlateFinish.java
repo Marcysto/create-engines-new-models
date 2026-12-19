@@ -41,7 +41,7 @@ public final class PlateFinish {
 			else
 				face = paint;
 			sound = SoundEvents.DYE_USE;
-			usedUp = true;
+			usedUp = false;
 		} else if (stack.is(Items.WATER_BUCKET)) {
 			face = CasingPaint.NONE;
 			rim = CasingPaint.NONE;

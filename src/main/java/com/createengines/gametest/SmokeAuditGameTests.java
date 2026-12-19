@@ -307,65 +307,32 @@ public class SmokeAuditGameTests {
 		});
 	}
 
-	/** One tuning knob and the value to give it, for the sweep below. */
-	private record Knob(String name, java.util.function.Consumer<Double> set, double min, double max) {
-	}
-
 	/**
 	 * Every numeric tuning setting at both ends of its allowed range, and every switch both ways, with an engine running
 	 * under each. Nothing may throw, go NaN or run away: settings are edited by players in a text file, where a value
 	 * that was never tried is the first one somebody types. In a batch of its own, because the settings are global.
 	 */
-	// 500 ticks for each variant: two for every setting and four combined ones, 66 in all
-	@GameTest(template = "empty", batch = "smoke-tuning", timeoutTicks = 33100)
+	// 500 ticks for each variant: two for every setting and four combined ones, 70 in all
+	@GameTest(template = "empty", batch = "smoke-tuning", timeoutTicks = 35100)
 	public static void everyTuningSettingAtItsExtremesLeavesAnEngineSane(GameTestHelper helper) {
 		SmokeReport report = new SmokeReport("tuning");
 		ServerLevel level = helper.getLevel();
-		List<Knob> knobs = List.of(new Knob("precisionBonus", v -> Tuning.precisionBonus = v, 0, 2),
-			new Knob("boostStrength", v -> Tuning.boostStrength = v, 0, 2),
-			new Knob("rotaryPower", v -> Tuning.rotaryPower = v, 0.25, 2),
-			new Knob("fuelConsumption", v -> Tuning.fuelConsumption = v, 0.05, 20),
-			new Knob("torsionalFlex", v -> Tuning.torsionalFlex = v, 0, 2),
-			new Knob("wearRate", v -> Tuning.wearRate = v, 0, 10),
-			new Knob("revResponse", v -> Tuning.revResponse = v, 0.5, 4),
-			new Knob("coolingBonus", v -> Tuning.coolingBonus = v, 0, 3),
-			new Knob("overheatPenalty", v -> Tuning.overheatPenalty = v, 0, 1),
-			new Knob("heatPerFuel", v -> Tuning.heatPerFuel = v, 0, 10),
-			new Knob("heatRecovery", v -> Tuning.heatRecovery = v, 0.1, 10),
-			new Knob("altitudeStart", v -> Tuning.altitudeStart = v, -64, 100000),
-			new Knob("altitudeScale", v -> Tuning.altitudeScale = v, 1, 100000),
-			new Knob("altitudeFloor", v -> Tuning.altitudeFloor = v, 0.01, 1));
-		List<Knob> switches = List.of(new Knob("forcedInduction", v -> Tuning.forcedInduction = v > 0, 0, 1),
-			new Knob("sparkFouling", v -> Tuning.sparkFouling = v > 0, 0, 1),
-			new Knob("oilDilution", v -> Tuning.oilDilution = v > 0, 0, 1),
-			new Knob("oilAgeing", v -> Tuning.oilAgeing = v > 0, 0, 1),
-			new Knob("engineTemperature", v -> Tuning.engineTemperature = v > 0, 0, 1),
-			new Knob("batteryCold", v -> Tuning.batteryCold = v > 0, 0, 1),
-			new Knob("crankingDraw", v -> Tuning.crankingDraw = v > 0, 0, 1),
-			new Knob("pilotInjection", v -> Tuning.pilotInjection = v > 0, 0, 1),
-			new Knob("rotaryEngines", v -> Tuning.rotaryEngines = v > 0, 0, 1),
-			new Knob("heatRecoveryEnabled", v -> Tuning.heatRecoveryEnabled = v > 0, 0, 1),
-			new Knob("altitudeThinning", v -> Tuning.altitudeThinning = v > 0, 0, 1),
-			new Knob("sableAirPressure", v -> Tuning.sableAirPressure = v > 0, 0, 1),
-			new Knob("biomeIntakeAir", v -> Tuning.biomeIntakeAir = v > 0, 0, 1),
-			new Knob("fuelFire", v -> Tuning.fuelFire = v > 0, 0, 1),
-			new Knob("fuelFireByVolatility", v -> Tuning.fuelFireByVolatility = v > 0, 0, 1),
-			new Knob("meterAllHeads", v -> Tuning.meterAllHeads = v > 0, 0, 1),
-			new Knob("wearMode", v -> Tuning.wearMode = v > 0, 0, 1));
-		// A setting added later must be added above, or this sweep quietly stops being "every setting"
+		List<TuningKnob> knobs = TuningKnob.NUMBERS;
+		List<TuningKnob> switches = TuningKnob.SWITCHES;
+		// A setting added later must be added to TuningKnob, or this sweep quietly stops being "every setting"
 		TreeSet<String> unswept = new TreeSet<>();
 		for (var field : Tuning.class.getDeclaredFields())
 			if (java.lang.reflect.Modifier.isStatic(field.getModifiers()) && !java.lang.reflect.Modifier.isFinal(field.getModifiers())
 				&& !field.isSynthetic())
 				unswept.add(field.getName());
-		for (List<Knob> group : List.of(knobs, switches))
-			for (Knob knob : group)
+		for (List<TuningKnob> group : List.of(knobs, switches))
+			for (TuningKnob knob : group)
 				unswept.remove(knob.name());
 		report.check("tuning", "every Tuning setting is swept", unswept.isEmpty(), "not swept: " + unswept);
 		List<Runnable> variants = new ArrayList<>();
 		List<String> names = new ArrayList<>();
-		for (List<Knob> group : List.of(knobs, switches))
-			for (Knob knob : group)
+		for (List<TuningKnob> group : List.of(knobs, switches))
+			for (TuningKnob knob : group)
 				for (double value : new double[] {knob.min(), knob.max()}) {
 					names.add(knob.name() + "=" + value);
 					variants.add(() -> {
@@ -382,8 +349,8 @@ public class SmokeAuditGameTests {
 			variants.add(() -> {
 				Tuning.reset();
 				java.util.Random mix = new java.util.Random(p);
-				for (List<Knob> group : List.of(knobs, switches))
-					for (Knob knob : group)
+				for (List<TuningKnob> group : List.of(knobs, switches))
+					for (TuningKnob knob : group)
 						knob.set().accept(switch (p) {
 							case 0 -> knob.min();
 							case 1 -> knob.max();
@@ -443,10 +410,6 @@ public class SmokeAuditGameTests {
 		});
 	}
 
-	/** One config setting that is not a {@code Tuning} field, with its range and whether an engine may fail to form at its minimum. */
-	private record ConfigKnob(String name, net.neoforged.neoforge.common.ModConfigSpec.ConfigValue<? extends Number> value, double min,
-							  double max, boolean mayLoseTheEngine) {
-	}
 
 	/**
 	 * The settings the tuning sweep above does not reach: the stress scale, the inertias, bearing friction, the scan limits and
@@ -454,39 +417,12 @@ public class SmokeAuditGameTests {
 	 * limits at their minimum may stop an engine forming at all, which is fine; everything else must run, with finite figures
 	 * and finite speed and stress given to Create. Each value is put back afterwards (they live in the shared config).
 	 */
-	@GameTest(template = "empty", batch = "smoke-config", timeoutTicks = 28000)
+	@GameTest(template = "empty", batch = "smoke-config", timeoutTicks = ConfigSweepBudget.TIMEOUT)
 	public static void everyConfigSettingAtItsExtremesLeavesAnEngineSane(GameTestHelper helper) {
 		SmokeReport report = new SmokeReport("config");
 		ServerLevel level = helper.getLevel();
-		List<ConfigKnob> knobs = List.of(
-			new ConfigKnob("stressPerTorque", com.createengines.config.CEConfig.STRESS_PER_TORQUE, 1, 10000, false),
-			new ConfigKnob("journalInertia", com.createengines.config.CEConfig.JOURNAL_INERTIA, 0, 100, false),
-			new ConfigKnob("throwInertia", com.createengines.config.CEConfig.THROW_INERTIA, 0, 100, false),
-			new ConfigKnob("flywheelInertia", com.createengines.config.CEConfig.FLYWHEEL_INERTIA, 0, 100, false),
-			new ConfigKnob("castFlywheelInertia", com.createengines.config.CEConfig.CAST_FLYWHEEL_INERTIA, 0, 100, false),
-			new ConfigKnob("dualMassPrimaryInertia", com.createengines.config.CEConfig.DUAL_MASS_PRIMARY_INERTIA, 0, 100, false),
-			new ConfigKnob("dualMassSecondaryInertia", com.createengines.config.CEConfig.DUAL_MASS_SECONDARY_INERTIA, 0, 100, false),
-			new ConfigKnob("dualMassResonance", com.createengines.config.CEConfig.DUAL_MASS_RESONANCE, 1, 100000, false),
-			new ConfigKnob("bearingFriction", com.createengines.config.CEConfig.BEARING_FRICTION, 0, 10, false),
-			new ConfigKnob("maxCrankSegments", com.createengines.config.CEConfig.MAX_CRANK_SEGMENTS, 1, 1024, true),
-			new ConfigKnob("maxManifoldBlocks", com.createengines.config.CEConfig.MAX_MANIFOLD_BLOCKS, 1, 4096, true),
-			new ConfigKnob("maxCoupledLines", com.createengines.config.CEConfig.MAX_COUPLED_LINES, 1, 64, true),
-			new ConfigKnob("maxCouplingWalk", com.createengines.config.CEConfig.MAX_COUPLING_WALK, 1, 8192, true),
-			new ConfigKnob("maxBankBatteries", com.createengines.config.CEConfig.MAX_BANK_BATTERIES, 1, 32768, false),
-
-			new ConfigKnob("throttleIdleMin", com.createengines.config.CEConfig.THROTTLE_IDLE_MIN, 5, 100, false),
-			new ConfigKnob("throttleIdleMax", com.createengines.config.CEConfig.THROTTLE_IDLE_MAX, 5, 100, false),
-			new ConfigKnob("throttleWideMin", com.createengines.config.CEConfig.THROTTLE_WIDE_MIN, 5, 100, false),
-			new ConfigKnob("throttleWideMax", com.createengines.config.CEConfig.THROTTLE_WIDE_MAX, 100, 150, false),
-			new ConfigKnob("alternatorEnergy", com.createengines.config.CEConfig.ALTERNATOR_ENERGY, 0, 100, false),
-			new ConfigKnob("rpmScale", com.createengines.config.CEConfig.RPM_SCALE, 0.25, 8, false),
-			new ConfigKnob("wearRate", com.createengines.config.CEConfig.WEAR_RATE, 0, 10, false),
-			new ConfigKnob("pollutionRate", com.createengines.config.CEConfig.POLLUTION_RATE, 0, 10, false),
-			new ConfigKnob("carbonRate", com.createengines.config.CEConfig.CARBON_RATE, 0, 10, false),
-			new ConfigKnob("sulfurRate", com.createengines.config.CEConfig.SULFUR_RATE, 0, 10, false),
-			new ConfigKnob("pollutionAreaCap", com.createengines.config.CEConfig.POLLUTION_AREA_CAP, 0, 100000, false),
-			new ConfigKnob("pollutionEngineCeiling", com.createengines.config.CEConfig.POLLUTION_ENGINE_CEILING, 0, 100000, false));
-		configCoverage(report, knobs);
+		List<ConfigKnob> knobs = ConfigKnob.ALL;
+		ConfigKnob.checkCoverage(report);
 		java.util.Map<ConfigKnob, Number> originals = new java.util.LinkedHashMap<>();
 		for (ConfigKnob knob : knobs)
 			originals.put(knob, knob.value().get());
@@ -498,8 +434,8 @@ public class SmokeAuditGameTests {
 				names.add(knob.name() + "=" + value);
 				mayLose.add(knob.mayLoseTheEngine() && value == knob.min());
 				variants.add(() -> {
-					restore(originals);
-					setValue(knob, value);
+					ConfigKnob.restore(originals);
+					knob.set(value);
 				});
 			}
 		for (int pattern = 0; pattern < 3; pattern++) {
@@ -507,10 +443,10 @@ public class SmokeAuditGameTests {
 			names.add("combined pattern " + p);
 			mayLose.add(true);
 			variants.add(() -> {
-				restore(originals);
+				ConfigKnob.restore(originals);
 				java.util.Random mix = new java.util.Random(p);
 				for (ConfigKnob knob : knobs)
-					setValue(knob, switch (p) {
+					knob.set(switch (p) {
 						case 0 -> knob.min();
 						case 1 -> knob.max();
 						default -> mix.nextBoolean() ? knob.min() : knob.max();
@@ -521,7 +457,7 @@ public class SmokeAuditGameTests {
 		names.add("pollutedIntake on in the dirtiest air");
 		mayLose.add(false);
 		variants.add(() -> {
-			restore(originals);
+			ConfigKnob.restore(originals);
 			com.createengines.config.CEConfig.POLLUTED_INTAKE.set(true);
 			com.createengines.compat.pollution.PollutionCompat.standInForTests(opening -> Long.MAX_VALUE);
 		});
@@ -530,7 +466,7 @@ public class SmokeAuditGameTests {
 			com.createengines.compat.pollution.PollutionCompat.standInForTests(null);
 		};
 		BlockPos at = helper.absolutePos(new BlockPos(0, 1, 0));
-		int perVariant = 500;
+		int perVariant = ConfigSweepBudget.ticksPerVariant(variants.size());
 		boolean[] done = {false};
 		EveryTick.run(helper, () -> {
 			long t = helper.getTick();
@@ -539,7 +475,7 @@ public class SmokeAuditGameTests {
 			if (index >= variants.size()) {
 				if (!done[0]) {
 					done[0] = true;
-					restore(originals);
+					ConfigKnob.restore(originals);
 					cleanAir.run();
 					conclude(helper, report);
 				}
@@ -580,54 +516,5 @@ public class SmokeAuditGameTests {
 						"speed " + crank.getSpeed() + ", capacity " + crank.publishedCapacity());
 			}
 		});
-	}
-
-	/**
-	 * Every setting in the config file is swept: here, or by the tuning sweep because {@code CEConfig.applyTuning} copies it to
-	 * {@link Tuning} (which checks its own fields are all swept). A new setting that is in neither fails by its path.
-	 */
-	private static void configCoverage(SmokeReport report, List<ConfigKnob> knobs) {
-		var config = com.createengines.config.CEConfig.class;
-		java.util.Set<Object> covered = java.util.Collections.newSetFromMap(new java.util.IdentityHashMap<>());
-		for (ConfigKnob knob : knobs)
-			covered.add(knob.value());
-		// Not a number, so no knob: the sweep gives it a variant of its own
-		covered.add(com.createengines.config.CEConfig.POLLUTED_INTAKE);
-		TreeSet<String> tuningNames = new TreeSet<>();
-		for (var field : Tuning.class.getDeclaredFields())
-			tuningNames.add(field.getName()
-				.toLowerCase(java.util.Locale.ROOT));
-		// The finer settings have a sweep of their own, BalanceSweepGameTests, over every Balance field
-		for (var field : com.createengines.engine.sim.Balance.class.getDeclaredFields())
-			tuningNames.add(field.getName()
-				.toLowerCase(java.util.Locale.ROOT));
-		TreeSet<String> missed = new TreeSet<>();
-		for (var entry : com.createengines.config.CEConfig.values()
-			.entrySet()) {
-			String path = entry.getKey();
-			String key = path.substring(path.lastIndexOf('.') + 1)
-				.toLowerCase(java.util.Locale.ROOT);
-			// Two keys are not spelled like their field: the output scale and the switch of heat recovery
-			boolean tuned = tuningNames.contains(key) || path.equals("heat.heatRecoveryOutput");
-			// The pollution switch only gates another mod's gas, which the rates swept here at 0 cover
-			if (!covered.contains(entry.getValue()) && !tuned && !path.equals("exhaust.pollution"))
-				missed.add(path);
-		}
-		report.check("config", "every setting of " + config.getSimpleName() + " is swept", missed.isEmpty(), "not swept: " + missed);
-	}
-
-	@SuppressWarnings({"unchecked", "rawtypes"})
-	private static void setValue(ConfigKnob knob, double value) {
-		var config = (net.neoforged.neoforge.common.ModConfigSpec.ConfigValue) knob.value();
-		if (knob.value() instanceof net.neoforged.neoforge.common.ModConfigSpec.IntValue)
-			config.set((int) Math.round(value));
-		else
-			config.set(value);
-	}
-
-	@SuppressWarnings({"unchecked", "rawtypes"})
-	private static void restore(java.util.Map<ConfigKnob, Number> originals) {
-		for (var entry : originals.entrySet())
-			((net.neoforged.neoforge.common.ModConfigSpec.ConfigValue) entry.getKey().value()).set(entry.getValue());
 	}
 }

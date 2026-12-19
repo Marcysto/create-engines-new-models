@@ -1,5 +1,6 @@
 package com.createengines.content;
 
+import com.createengines.config.CEClientConfig;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Iterator;
@@ -242,6 +243,9 @@ final class EngineRoomScene {
 			float lift = EngineNoteSound.sourceVolume(summary) / OpenExhaust.MUFFLED_VOLUME;
 			float level = fading ? 0 : heard.level / Muffling.volume(summary.muffling()) * ceiling * fill * handover * lift;
 			room.mix.set(s, heard.synth, level);
+			// Without the settling and the ceiling: a fault is a warning
+			room.mix.setFaults(s, fading ? 0 : EngineChorus.reach(heard.distance) * EngineNoteSound.casingVolume(summary)
+				* CEClientConfig.mechanicalVolume() * handover * lift);
 			room.mix.setAir(s, NoteAir.cutoff(heard.distance));
 			// An engine on a moving structure is kept far from where it is, so the middle is taken of where they all really are
 			Vec3 from = SableCompat.worldPosition(heard.crank.getLevel(), source(at));

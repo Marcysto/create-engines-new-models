@@ -747,13 +747,13 @@ public final class ToolScenes {
 		scene.idle(140);
 
 		scene.overlay()
-			.showText(120)
+			.showText(130)
 			.colored(PonderPalette.BLUE)
-			.text("Load is how much of its rating the network asks of it. Temperature gives degrees, or a bar that is full when the block is warm. Engine Boost and Engine Rated Torque are there too, and Engine Fault names what is wrong.")
+			.text("Load is how much of its rating the network asks of it. Temperature gives degrees, in the unit set on the link, or a bar that is full when the block is warm. Engine Boost and Engine Rated Torque are there too, and Engine Fault names what is wrong.")
 			.pointAt(util.vector()
 				.blockSurface(crankPos, Direction.UP))
 			.placeNearTarget();
-		scene.idle(130);
+		scene.idle(140);
 
 		scene.overlay()
 			.showText(100)

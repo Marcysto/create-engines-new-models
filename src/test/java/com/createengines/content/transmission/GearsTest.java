@@ -15,6 +15,35 @@ class GearsTest {
 	}
 
 	@Test
+	void configuredRatiosMoveFirstAndReverseAndTheSpreadBetween() {
+		try {
+			Gears.configure(6, 2);
+			assertEquals(6, Gears.ratio(Gears.FIRST), 1e-9);
+			assertEquals(1, Gears.ratio(Gears.TOP), 1e-9);
+			assertEquals(2, Gears.ratio(Gears.REVERSE), 1e-9);
+			assertEquals(-0.5f, Gears.speedModifier(Gears.REVERSE), 1e-6);
+			for (int gear = Gears.FIRST + 1; gear <= Gears.TOP; gear++)
+				assertTrue(Gears.ratio(gear) < Gears.ratio(gear - 1));
+		} finally {
+			Gears.configure(Gears.DEFAULT_LOWEST_RATIO, Gears.DEFAULT_REVERSE_RATIO);
+		}
+		assertEquals(12, Gears.ratio(Gears.FIRST), 1e-9);
+	}
+
+	@Test
+	void nonsenseRatiosFallBackToTheDefaults() {
+		try {
+			Gears.configure(Double.NaN, -1);
+			assertEquals(Gears.DEFAULT_LOWEST_RATIO, Gears.ratio(Gears.FIRST), 1e-9);
+			assertEquals(Gears.DEFAULT_REVERSE_RATIO, Gears.ratio(Gears.REVERSE), 1e-9);
+			Gears.configure(1, 0);
+			assertEquals(Gears.DEFAULT_LOWEST_RATIO, Gears.ratio(Gears.FIRST), 1e-9);
+		} finally {
+			Gears.configure(Gears.DEFAULT_LOWEST_RATIO, Gears.DEFAULT_REVERSE_RATIO);
+		}
+	}
+
+	@Test
 	void everyGearIsTallerThanTheLastByAboutAQuarter() {
 		for (int gear = Gears.FIRST + 1; gear <= Gears.TOP; gear++) {
 			double step = Gears.ratio(gear - 1) / Gears.ratio(gear);

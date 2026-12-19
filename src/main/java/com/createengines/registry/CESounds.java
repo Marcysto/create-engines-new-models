@@ -103,5 +103,6 @@ public final class CESounds {
 
 	public static void register(IEventBus modEventBus) {
 		SOUNDS.register(modEventBus);
+		CESoundLang.register();
 	}
 }

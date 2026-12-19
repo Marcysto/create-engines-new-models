@@ -1,13 +1,10 @@
 {
   "parent": "block/block",
   "textures": {
-    "pipe": "create_engines:block/black_oxide",
-    "bead": "create_engines:block/cast_iron",
-    "flange": "create_engines:block/cast_iron",
-    "gasket": "create_engines:block/black_oxide",
-    "wrap": "create_engines:block/heat_wrap",
-    "bolt": "create_engines:block/brass",
-    "particle": "create_engines:block/black_oxide"
+    "pipe": "create:block/dark_metal_block",
+    "flange": "create_engines:block/exhaust_flange",
+    "collar": "create:block/industrial_iron_block",
+    "particle": "create:block/dark_metal_block"
   },
   "elements": [
     {
@@ -55,22 +52,22 @@
       ],
       "faces": {
         "north": {
-          "texture": "#flange"
+          "texture": "#collar"
         },
         "south": {
-          "texture": "#flange"
+          "texture": "#collar"
         },
         "east": {
-          "texture": "#flange"
+          "texture": "#collar"
         },
         "west": {
-          "texture": "#flange"
+          "texture": "#collar"
         },
         "up": {
-          "texture": "#flange"
+          "texture": "#collar"
         },
         "down": {
-          "texture": "#flange"
+          "texture": "#collar"
         }
       }
     }

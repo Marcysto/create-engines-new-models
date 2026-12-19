@@ -61,13 +61,48 @@ class RoughnessTest {
 	}
 
 	@Test
-	void lossStartsAboveAFreeRippleAndIsCapped() {
+	void legacyLossStartsAboveAFreeRippleAndIsCapped() {
+		Tuning.smoothRoughness = false;
+		try {
+			assertEquals(0, Roughness.loss(0));
+			assertEquals(0, Roughness.loss(Roughness.FREE_RIPPLE));
+			assertTrue(Roughness.loss(0.1) > 0);
+			assertTrue(Roughness.loss(0.2) > Roughness.loss(0.1));
+			assertEquals(Roughness.MAX_LOSS, Roughness.loss(50), 1e-12);
+			assertEquals(1 - Roughness.MAX_LOSS, Roughness.smoothness(50), 1e-12);
+		} finally {
+			Tuning.smoothRoughness = true;
+		}
+	}
+
+	@Test
+	void theKneeHasNoCornerAndNeverPassesTheCap() {
 		assertEquals(0, Roughness.loss(0));
-		assertEquals(0, Roughness.loss(Roughness.FREE_RIPPLE));
-		assertTrue(Roughness.loss(0.1) > 0);
-		assertTrue(Roughness.loss(0.2) > Roughness.loss(0.1));
-		assertEquals(Roughness.MAX_LOSS, Roughness.loss(50), 1e-12);
-		assertEquals(1 - Roughness.MAX_LOSS, Roughness.smoothness(50), 1e-12);
+		assertEquals(0, Roughness.loss(-1));
+		// A little ripple costs almost nothing, unlike a free zone it is never exactly free
+		assertTrue(Roughness.loss(Roughness.FREE_RIPPLE) > 0 && Roughness.loss(Roughness.FREE_RIPPLE) < 0.015);
+		// Half the cap at the knee, close to the old line through the middle of the range
+		assertEquals(Roughness.MAX_LOSS / 2, Roughness.loss(Roughness.KNEE_RIPPLE), 1e-12);
+		double last = 0;
+		for (double ripple = 0; ripple <= 5; ripple += 0.01) {
+			double loss = Roughness.loss(ripple);
+			assertTrue(loss >= last, "loss never falls as ripple grows at " + ripple);
+			assertTrue(loss <= Roughness.MAX_LOSS, "loss stays under the cap at " + ripple);
+			// no step: the slope never passes about 1.04 (the old line's was 1), so a 0.01 step moves it under 0.0125
+			assertTrue(loss - last < 0.0125, "no corner at " + ripple);
+			last = loss;
+		}
+		assertEquals(Roughness.MAX_LOSS, Roughness.loss(1e6), 1e-6);
+	}
+
+	@Test
+	void theKneeStaysNearTheOldCurveAtTypicalRipples() {
+		for (double ripple : new double[] {0.1, 0.2, 0.3}) {
+			Tuning.smoothRoughness = false;
+			double old = Roughness.loss(ripple);
+			Tuning.smoothRoughness = true;
+			assertEquals(old, Roughness.loss(ripple), 0.06, "ripple " + ripple);
+		}
 	}
 
 	@Test

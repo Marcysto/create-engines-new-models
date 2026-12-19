@@ -183,6 +183,17 @@ public final class WearScenes {
 				.centerOf(2, 2, 3))
 			.placeNearTarget();
 		scene.idle(80);
+
+		// Last, so the lines before it keep their translations
+		scene.overlay()
+			.showText(130)
+			.attachKeyFrame()
+			.colored(PonderPalette.RED)
+			.text("On a diesel, a worn turbo can leak its oil into the intake. The engine burns it and runs away past its governor: starve it of air with a Throttle at its lowest idle stop, or break the intake.")
+			.pointAt(util.vector()
+				.topOf(2, 3, 3))
+			.placeNearTarget();
+		scene.idle(140);
 		scene.markAsFinished();
 	}
 }

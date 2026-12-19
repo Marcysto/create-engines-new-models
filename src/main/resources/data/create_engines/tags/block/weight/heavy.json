@@ -11,6 +11,7 @@
 		"create_engines:battery",
 		"create_engines:large_battery",
 		"create_engines:heavy_starter",
-		"create_engines:transmission"
+		"create_engines:transmission",
+		"create_engines:heavy_crank_throw"
 	]
 }

@@ -145,6 +145,7 @@ final class CrankCoupling {
 		} catch (VirtualMachineError e) {
 			throw e;
 		} catch (Throwable e) {
+			failed("getConnectedNeighbours", e);
 			return List.of();
 		}
 	}
@@ -157,7 +158,16 @@ final class CrankCoupling {
 		} catch (VirtualMachineError e) {
 			throw e;
 		} catch (Throwable e) {
+			failed("getRotationSpeedModifier", e);
 			return 0;
 		}
+	}
+
+	private static final java.util.concurrent.atomic.AtomicBoolean REPORTED = new java.util.concurrent.atomic.AtomicBoolean();
+
+	/** Said once: a walk calls these for every block it passes, and every engine walks again at each revalidation. */
+	private static void failed(String name, Throwable e) {
+		if (REPORTED.compareAndSet(false, true))
+			LOGGER.warn("Create's RotationPropagator.{} threw; the block it failed on is left out of coupled crankshafts (said once)", name, e);
 	}
 }

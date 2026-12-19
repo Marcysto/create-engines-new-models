@@ -60,10 +60,9 @@ public final class MeteringFollow {
 
 	/** The metering dial of the head or rotor housing at {@code pos}, or null if the block is neither. */
 	public static ScrollValueBehaviour dial(Level level, BlockPos pos) {
-		return switch (LoadedBlocks.blockEntity(level, pos)) {
-			case CylinderHeadBlockEntity head -> head.metering;
-			case RotorHousingBlockEntity housing -> housing.metering;
-			case null, default -> null;
-		};
+		var blockEntity = LoadedBlocks.blockEntity(level, pos);
+		if (blockEntity instanceof CylinderHeadBlockEntity head)
+			return head.metering;
+		return blockEntity instanceof RotorHousingBlockEntity housing ? housing.metering : null;
 	}
 }

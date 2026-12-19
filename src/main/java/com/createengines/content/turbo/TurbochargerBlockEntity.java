@@ -202,6 +202,8 @@ public class TurbochargerBlockEntity extends SmartBlockEntity
 			wheelAngle = (wheelAngle + wheelSpeed) % 360;
 			if (status != null && status.antiLag() && level.random.nextInt(2) == 0)
 				antiLagPop();
+			if (showsSealLeak() && status != null && status.spool() > 0.02f)
+				SealLeakEffects.smoke(level, worldPosition, status.outlets());
 			if (loopLevel() > 0.02f && !EngineNoteSound.carryTurbo(engine, this, worldPosition, 0.09f))
 				MachineLoopSound.ensurePlaying(this, worldPosition, CESounds.TURBO_WHISTLE.get(), 0.09f, this);
 			blowOff();
@@ -221,7 +223,9 @@ public class TurbochargerBlockEntity extends SmartBlockEntity
 	/** From a low breath at a slow wheel to a whistle at design speed, climbing well over an octave on the way. */
 	@Override
 	public float loopPitch() {
-		return com.createengines.content.effects.Pitches.turboWhistle(status == null ? 0 : status.spool());
+		float pitch = com.createengines.content.effects.Pitches.turboWhistle(status == null ? 0 : status.spool());
+		// A leaking seal whines above its wheel's own note
+		return showsSealLeak() ? Math.min(2, pitch * 1.25f) : pitch;
 	}
 
 	/** The wheel is slower to come up to its whistle than the gauge is to say so, and it coasts on after the exhaust lets go. */
@@ -390,6 +394,27 @@ public class TurbochargerBlockEntity extends SmartBlockEntity
 		return com.createengines.engine.sim.Tuning.wearMode && failed;
 	}
 
+	// A seal that has given way, passing oil into the intake (see TurboWear.leakShare and SealLeaks)
+	private boolean sealLeak;
+
+	public boolean sealLeaking() {
+		return sealLeak;
+	}
+
+	/** Whether the leak counts now: with the wear mode off it stays saved, and passes no oil. */
+	public boolean showsSealLeak() {
+		return com.createengines.engine.sim.Tuning.wearMode && sealLeak;
+	}
+
+	/** An oil seal gives way: the turbo leaks until it is replaced. */
+	public void startSealLeak() {
+		if (sealLeak)
+			return;
+		sealLeak = true;
+		setChanged();
+		sendData();
+	}
+
 	/** The share of its boost this turbo makes now: all of it with the wear mode off. */
 	public double boostShare() {
 		if (!com.createengines.engine.sim.Tuning.wearMode)
@@ -418,7 +443,7 @@ public class TurbochargerBlockEntity extends SmartBlockEntity
 
 	/** Sets right light wear (see {@link Wear#repairable}). A failed turbo is replaced instead. Returns whether anything changed. */
 	public boolean service() {
-		if (failed || !Wear.repairable(wear))
+		if (failed || sealLeak || !Wear.repairable(wear))
 			return false;
 		wear = Wear.repaired(wear);
 		setChanged();
@@ -429,9 +454,10 @@ public class TurbochargerBlockEntity extends SmartBlockEntity
 	/** The creative Service Kit: as new, a failed turbo too. Returns whether anything changed. */
 	public boolean restore() {
 		boolean wasFailed = failed;
-		if (!wasFailed && wear == 0)
+		if (!wasFailed && !sealLeak && wear == 0)
 			return false;
 		failed = false;
+		sealLeak = false;
 		wear = 0;
 		setChanged();
 		sendData();
@@ -449,6 +475,8 @@ public class TurbochargerBlockEntity extends SmartBlockEntity
 			components.set(com.createengines.registry.CEComponents.WEAR.get(), wear);
 		if (failed)
 			components.set(com.createengines.registry.CEComponents.FAILED.get(), true);
+		if (sealLeak)
+			components.set(com.createengines.registry.CEComponents.SEAL_LEAK.get(), true);
 	}
 
 	@Override
@@ -456,10 +484,12 @@ public class TurbochargerBlockEntity extends SmartBlockEntity
 		super.applyImplicitComponents(components);
 		Double carried = components.get(com.createengines.registry.CEComponents.WEAR.get());
 		boolean broken = Boolean.TRUE.equals(components.get(com.createengines.registry.CEComponents.FAILED.get()));
-		if (carried == null && !broken)
+		boolean leaks = Boolean.TRUE.equals(components.get(com.createengines.registry.CEComponents.SEAL_LEAK.get()));
+		if (carried == null && !broken && !leaks)
 			return;
 		wear = carried == null ? 0 : Wear.clamp(carried);
 		failed = broken;
+		sealLeak = leaks;
 		setChanged();
 		sendData();
 	}
@@ -470,6 +500,7 @@ public class TurbochargerBlockEntity extends SmartBlockEntity
 		super.removeComponentsFromTag(tag);
 		tag.remove("Wear");
 		tag.remove("WearFailed");
+		tag.remove("WearSealLeak");
 	}
 
 	@Override
@@ -479,6 +510,8 @@ public class TurbochargerBlockEntity extends SmartBlockEntity
 			tag.putDouble("Wear", wear);
 		if (failed)
 			tag.putBoolean("WearFailed", true);
+		if (sealLeak)
+			tag.putBoolean("WearSealLeak", true);
 		if (clientPacket && status != null)
 			tag.put("Status", status.write());
 		if (clientPacket && engine != null)
@@ -490,6 +523,7 @@ public class TurbochargerBlockEntity extends SmartBlockEntity
 		super.read(tag, registries, clientPacket);
 		wear = Wear.clamp(tag.getDouble("Wear"));
 		failed = tag.getBoolean("WearFailed");
+		sealLeak = tag.getBoolean("WearSealLeak");
 		// Ponder scenes set the status through plain NBT, so a status is taken from either kind of read
 		if (tag.contains("Status"))
 			status = TurboStatus.read(tag.getCompound("Status"));
@@ -544,6 +578,12 @@ public class TurbochargerBlockEntity extends SmartBlockEntity
 				GoggleLines.add(CELang.translate("goggles.turbo.back_pressure",
 						String.format(Locale.ROOT, "%.2f", current.backPressure() - 1))
 					.style(ChatFormatting.DARK_GRAY), tooltip, 1);
+		}
+		if (showsSealLeak()) {
+			GoggleLines.add(CELang.translate("goggles.wear.turbo_leak")
+				.style(ChatFormatting.RED), tooltip, 1);
+			GoggleLines.add(CELang.translate("goggles.wear.turbo_leak_stop")
+				.style(ChatFormatting.GOLD), tooltip, 2);
 		}
 		if (showsFailed())
 			GoggleLines.add(CELang.translate("goggles.wear.turbo_failed")

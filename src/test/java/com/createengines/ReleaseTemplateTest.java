@@ -1,6 +1,7 @@
 package com.createengines;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.io.IOException;
 import java.nio.file.Files;
@@ -26,5 +27,17 @@ class ReleaseTemplateTest {
 			.filter(line -> !line.stripLeading().startsWith("- " + OPEN_BOX) || line.indexOf(OPEN_BOX) != line.lastIndexOf(OPEN_BOX))
 			.toList();
 		assertEquals(List.of(), stray, "open-box text outside a box would fail the publish check once every box is ticked");
+	}
+
+	/** The publish workflow takes the first line starting with this text as the port's channel. */
+	@Test
+	void thePortChannelLineIsThereOnceForTheAuthorToFill() throws IOException {
+		List<String> lines = Files.readAllLines(Path.of("docs/releases/TEMPLATE.md"))
+			.stream()
+			.filter(line -> line.startsWith("Forge 1.20.1 channel:"))
+			.toList();
+		assertEquals(List.of("Forge 1.20.1 channel:"), lines);
+		assertTrue(Files.readString(Path.of(".github/workflows/publish.yml"))
+			.contains("s/^Forge 1\\.20\\.1 channel://p"), "publish.yml reads the same line the template has");
 	}
 }

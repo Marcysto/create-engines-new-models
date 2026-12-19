@@ -113,7 +113,7 @@ public final class WearKeeper {
 			? housing : null;
 	}
 
-	private static @Nullable CylinderBlockEntity body(Level level, Cylinder cylinder) {
+	static @Nullable CylinderBlockEntity body(Level level, Cylinder cylinder) {
 		return level.isLoaded(cylinder.pos()) && LoadedBlocks.blockEntity(level, cylinder.pos()) instanceof CylinderBlockEntity body
 			? body : null;
 	}
@@ -256,8 +256,34 @@ public final class WearKeeper {
 				smoke(level, pos);
 				return true;
 			}
+			if (!be.sealLeaking() && feedsCompression(layout.turbos()
+				.get(i)
+				.intake()) && roll(level, TurboWear.leakChance(be.wear(), boost, dt)))
+				leak(level, pos, be);
 		}
 		return false;
+	}
+
+	/** Whether any working cylinder on intake network {@code port} lights its charge by compression, so could burn oil in it. */
+	private boolean feedsCompression(int port) {
+		if (port < 0)
+			return false;
+		for (int i = 0; i < models.size(); i++) {
+			CylinderModel model = models.get(i);
+			if (model != null && !model.ported() && !model.ignition.installed() && layout.cylinders()
+				.get(i)
+				.intake() == port)
+				return true;
+		}
+		return false;
+	}
+
+	/** A seal gives: a hiss, and a gout of oil out of the turbo. Nothing is rebuilt; the engine just has more fuel than it asked for. */
+	private static void leak(Level level, BlockPos pos, TurbochargerBlockEntity be) {
+		be.startSealLeak();
+		level.playSound(null, pos, CESounds.TURBO_FAIL.get(), SoundSource.BLOCKS, 0.7f, 1.5f);
+		if (level instanceof ServerLevel server)
+			server.sendParticles(ParticleTypes.SQUID_INK, pos.getX() + 0.5, pos.getY() + 0.7, pos.getZ() + 0.5, 20, 0.3, 0.3, 0.3, 0.05);
 	}
 
 	/** Gives every working cylinder the state its saved wear says. */
@@ -364,7 +390,8 @@ public final class WearKeeper {
 			head.addGasketWear(Wear.gasketWear(head.gasket(), paced, temperature, model.intakePressure, span)
 				* Wear.gasketFuelFactor(model.fuelSupply.fuel()));
 			if (head.getBlockState().getValue(CylinderHeadBlock.HAS_SPARK_PLUG))
-				head.addPlugWear(PlugWear.wear(paced, model.coil.installed(), model.fouling(), span));
+				head.addPlugWear(model.ignition.plasma() ? PlugWear.plasmaWear(paced, span)
+					: PlugWear.wear(paced, model.coil.installed(), model.fouling(), span));
 			model.wear = worn(body, head);
 			if (!piston)
 				body.setDryTime(0);
@@ -414,8 +441,10 @@ public final class WearKeeper {
 			housing.addApexWear(ApexSeals.wear(WearPace.rpm(rpm, EngineController.engineLimit()), temperature, film,
 				WearPace.seconds(dt)));
 		if (first && housing.getBlockState().getValue(RotorHousingBlock.HAS_SPARK_PLUG))
-			housing.addPlugWear(PlugWear.wear(WearPace.rpm(rpm, EngineController.engineLimit()), model.coil.installed(), model.fouling(),
-				WearPace.seconds(dt)));
+			housing.addPlugWear(model.ignition.plasma()
+				? PlugWear.plasmaWear(WearPace.rpm(rpm, EngineController.engineLimit()), WearPace.seconds(dt))
+				: PlugWear.wear(WearPace.rpm(rpm, EngineController.engineLimit()), model.coil.installed(), model.fouling(),
+					WearPace.seconds(dt)));
 		model.wear = rotorState(housing);
 		if (first && rpm >= TURNING_FROM_RPM && roll(level, ApexSeals.failureChance(housing.apexWear(), rpm, dt))) {
 			failApex(level, cylinder, housing);

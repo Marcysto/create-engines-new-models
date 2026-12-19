@@ -68,7 +68,7 @@ public final class EngineController {
 	 * the controller it was running in, so each surviving cylinder keeps its gas.
 	 */
 	public record Motion(double angle, double omega, int direction, double film, double dilution, double condition,
-						 double temperature, @Nullable EngineController source) {
+						 double temperature, boolean motored, @Nullable EngineController source) {
 	}
 
 	static final int SYNC_INTERVAL = 10;
@@ -102,7 +102,7 @@ public final class EngineController {
 	final List<Turbocharger> turbos = new ArrayList<>();
 	/** Parallel to {@link EngineLayout#superchargers()}. */
 	final List<Supercharger> blowers = new ArrayList<>();
-	private final OilSupply oilSupply;
+	final OilSupply oilSupply;
 	/** How many moving parts need oil: crank blocks, plus every piston and rod turning with the crank. */
 	private final double oilParts;
 	/** The wear mode's reader and writer for this engine's cylinders (see {@link WearKeeper}); idle with the mode off. */
@@ -138,7 +138,7 @@ public final class EngineController {
 	/** Ticks left that a heavy starter is still choking the engine; full strength until {@link #COLD_ASSIST_FADE} remain. */
 	int coldAssistTicks;
 	@Nullable BlockPos activeStarter;
-	private final EngineStarters starters;	/** What the spark plugs draw from, told how cold the engine is each tick and drawn on by a starter. */
+	final EngineStarters starters;	/** What the spark plugs draw from, told how cold the engine is each tick and drawn on by a starter. */
 	private final BatteryIgnition ignitionSupply;
 	/** Whether a working cylinder has a spark plug: only a spark engine's starter draws on the batteries. */
 	private final boolean sparkEngine;
@@ -216,7 +216,7 @@ public final class EngineController {
 						.apply(PrecisionParts.spec(cylinder.precision(), cylinder.effects())), CamProfiles.basic(), cylinder.tdcAngle(),
 					camshaft, cylinder.lobeAngle());
 			model.fuelSupply = CylinderFault.NO_INJECTOR.in(cylinder.faults()) ? FuelSupply.NONE : fuelGallery;
-			model.ignition = cylinder.sparkPlug() ? plugs : IgnitionSource.NONE;
+			model.ignition = !cylinder.sparkPlug() ? IgnitionSource.NONE : cylinder.plasma() ? plugs.plasmaIgnition() : plugs;
 			model.assist = cylinder.injectorAssist() && !CylinderFault.NO_INJECTOR.in(cylinder.faults()) ? plugs.assist()
 				: InjectorAssist.NONE;
 			model.coil = cylinder.ignitionCoil() && cylinder.sparkPlug() ? plugs.coil() : IgnitionCoil.NONE;
@@ -224,7 +224,7 @@ public final class EngineController {
 			model.ringSeal = PrecisionParts.ringSeal(cylinder.precision());
 			model.lightingHeat = cylinder.rotary() ? 1 : PrecisionParts.lightingHeat(cylinder.precision());
 			model.crankDrag = cylinder.rotary() ? 0 : PrecisionParts.crankDrag(cylinder.precision());
-			model.throwFriction = CrankLines.friction(layout, cylinder.throwPos());
+			CrankLines.fit(model, layout, cylinder.throwPos());
 			if (cylinder.rotary())
 				PrecisionParts.fitRotor(model, cylinder.precision());
 			// Underwater, nothing gets in or out, wherever the pipes lead
@@ -324,8 +324,8 @@ public final class EngineController {
 			if (level.getBlockEntity(placed.pos()) instanceof NitrousVaporiserBlockEntity vaporiser)
 				sim.addNitrous(new Nitrous(breathingOn(placed.intake(), provided, providedIntake), vaporiser.feed()));
 		for (int i = 0; i < provided.size(); i++) {
-			TorqueSource source = provided.get(i)
-				.source();
+			TorqueSource source = provided.get(i).source();
+			source.setFuelFeed(ProvidedFuelFeed.of(level, layout.heads(), provided.get(i).fuelAt(), fuelGallery));
 			if (source instanceof Breather breather && (providedIntake[i] >= 0 || providedExhaust[i] >= 0))
 				sim.addAttachedSource(breather);
 			else
@@ -349,6 +349,7 @@ public final class EngineController {
 		if (motion != null) {
 			sim.restore(motion.angle(), motion.omega(), motion.direction());
 			heldOmega = motion.omega();
+			ratings.motored = motion.motored();
 			// Rotor chambers repeat every three turns, so carrying only the angle could swap their gas between them
 			if (motion.source() != null)
 				sim.restoreRotary(motion.source().sim.rotaryAngle());
@@ -361,9 +362,7 @@ public final class EngineController {
 			sim.carryMeanSpeed(motion.source().sim);
 			// A rebuilt engine is re-rated from scratch, but until that is done it is still the engine it was: dropping
 			// its rating to nothing for the moment that takes would overstress everything it was driving
-			ratings.torqueCurve = motion.source().ratings.torqueCurve;
-			ratings.rippleCurve = motion.source().ratings.rippleCurve;
-			ratings.rated = motion.source().ratings.rated;
+			ratings.carryFrom(motion.source().ratings);
 		}
 		// A cylinder's gas is not saved, so an engine loaded from disk, or rejoined to the part of itself in an unloaded
 		// chunk, has to keep its speed while its cylinders fill again
@@ -461,7 +460,7 @@ public final class EngineController {
 				.condition(),
 			sim.thermal()
 				.temperature(),
-			this);
+			ratings.motored, this);
 	}
 
 	private static final int AIR_INTERVAL = 20;
@@ -571,8 +570,8 @@ public final class EngineController {
 			: Math.max(0, primary.networkStress() - brakes.stress() - starters.ownStress(primary)) / Math.abs(crankSpeed) / torqueScale;
 		smoothedLoad += (load - smoothedLoad) * 0.1;
 		double maxOmega = EngineSimulation.rpmToOmega(engineLimit());
-		sim.tickCranked(load, maxOmega, floor, floorDirection);
 		oilDrawn = 0;
+		sim.tickCranked(load, maxOmega, floor, floorDirection);
 		sim.lubrication()
 			.update(sim.revolutionsLastTick(), EngineSimulation.TICK, oilParts, oilSupply);
 		oilRate += (oilDrawn / EngineSimulation.TICK * 60 - oilRate) * 0.05;
@@ -672,7 +671,7 @@ public final class EngineController {
 				.get(i);
 			Camshaft camshaft = camshafts.get(i);
 			if (!(LoadedBlocks.blockEntity(level, line.segments()
-				.getFirst()) instanceof CamshaftBlockEntity cam)) {
+				.get(0)) instanceof CamshaftBlockEntity cam)) {
 				camshaft.ratio = 0;
 				continue;
 			}

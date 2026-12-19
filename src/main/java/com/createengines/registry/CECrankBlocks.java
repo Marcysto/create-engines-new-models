@@ -47,6 +47,20 @@ public final class CECrankBlocks {
 		.transform(ModelGen.customItemModel())
 		.register();
 
+	/** A balanced throw: counterweights cancel part of its cylinders' ripple without the mass of a flywheel. */
+	public static final BlockEntry<CrankThrowBlock> BALANCED_CRANK_THROW = REGISTRATE.block("balanced_crank_throw",
+		p -> new CrankThrowBlock(p, CrankType.BALANCED))
+		.transform(CEBlockstates::engineReadouts)
+		.initialProperties(SharedProperties::softMetal)
+		.properties(p -> part(p)
+			.mapColor(MapColor.METAL))
+		.transform(TagGen.pickaxeOnly())
+		.transform(CEBlockstates::casedShaftPart)
+			.blockstate((c, p) -> axisIgnoringPaint(c, p, s -> shaftModel(c, p, s)))
+		.item()
+		.transform(ModelGen.customItemModel())
+		.register();
+
 	public static void register() {
 	}
 

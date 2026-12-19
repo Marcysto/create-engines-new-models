@@ -128,7 +128,8 @@ public final class EngineProviders {
 
 	/** A source a provider returned, with where it breathes (null where it does not). */
 	public record Provided(TorqueSource source, @org.jetbrains.annotations.Nullable BlockPos intakeAt,
-						   @org.jetbrains.annotations.Nullable BlockPos exhaustAt) {
+						   @org.jetbrains.annotations.Nullable BlockPos exhaustAt,
+						   @org.jetbrains.annotations.Nullable BlockPos fuelAt) {
 	}
 
 	/** Gathers what every provider adds to an engine as it is built. */
@@ -148,7 +149,8 @@ public final class EngineProviders {
 					continue;
 				for (TorqueSource source : given)
 					if (source != null)
-						found.add(new Provided(source, provider.intakeAt(source), provider.exhaustAt(source)));
+						found.add(new Provided(source, provider.intakeAt(source), provider.exhaustAt(source),
+							provider.fuelAt(source)));
 			} catch (RuntimeException e) {
 				failures.accept(layout.primary(), e);
 			}

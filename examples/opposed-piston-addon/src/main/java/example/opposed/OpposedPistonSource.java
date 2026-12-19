@@ -3,8 +3,12 @@ package example.opposed;
 import java.util.List;
 
 import com.createengines.engine.sim.AbstractTorqueSource;
+import com.createengines.engine.sim.Chamber;
+import com.createengines.engine.sim.FuelFeed;
 import com.createengines.engine.sim.StatusLine;
 import com.createengines.engine.sim.TorqueSource;
+
+import net.minecraft.core.BlockPos;
 
 /**
  * One opposed-piston two-stroke diesel cylinder: two pistons in one bore, each on a crankshaft of its own, and no head. The pistons
@@ -12,169 +16,146 @@ import com.createengines.engine.sim.TorqueSource;
  * ends they uncover ports in the bore, which let the burnt gas out and fresh air in. So it fires every turn, where a four-stroke
  * cylinder fires every other one.
  *
- * <p>The gas is the usual textbook model, enough to be an engine rather than a motor: adiabatic compression and expansion of what
- * the ports shut in, and the fuel's heat added over a short burn after inner dead centre. Pressure is in atmospheres and volume in
- * the mod's cylinder units, so the work comes out in the simulation's own units.
+ * <p>The source supplies only what is its own, the shape of the bore: the volume the two pistons leave between them, and when they
+ * uncover the ports. The gas, the injection, the lighting by compression, the burn, the cold start and the fuel data all come from
+ * {@link Chamber} (API 1.5), and the diesel from the {@link FuelFeed} the engine gives it (the tank of the block the provider named
+ * with {@code fuelAt}), so it burns any fuel in the mod's fuel data map that compression can light.
  *
- * <p>Plain Java, so it could be tested without a game. {@link #advance} allocates nothing and reads nothing but its own
- * {@link OpposedFuel}.
+ * <p>Plain Java, so it could be tested without a game. {@link #advance} allocates nothing.
  */
 public class OpposedPistonSource extends AbstractTorqueSource {
 
-	private static final double GAMMA = 1.35;
-	/** Swept volume of the two pistons together, and what is left between them at inner dead centre (compression 15). */
-	private static final double SWEPT = 1;
-	private static final double CLEARANCE = SWEPT / 14;
-	/** The ports are uncovered from this many degrees after inner dead centre until this many before the next. */
-	private static final double PORTS_OPEN = 120;
-	private static final double BURN_DEGREES = 40;
-	/** mB of diesel a full shot gives for each unit of air shut in, and the heat each mB releases. */
-	private static final double FUEL_PER_AIR = 1d / 45;
-	private static final double HEAT_PER_MB = 450;
-	/** Share of the burn's heat that leaves by the exhaust ports, in the units of the engine's thermal model. */
-	private static final double EXHAUST_SHARE = 0.08;
-	/** Share of the burn a stone cold block loses. */
-	private static final double COLD_LOSS = 0.2;
+	/** Clearance between the pistons at inner dead centre, as a share of the swept volume (compression 15). */
+	private static final double CLEARANCE = 1 / 14d;
+	/** The ports are uncovered this many degrees either side of outer dead centre. */
+	private static final double PORTS_OPEN = 60;
+	/** The exhaust ports are cut a little higher than the intake ones, so the burnt gas leaves first. */
+	private static final double EXHAUST_EXTRA = 5;
+	/** Injection starts this many degrees before inner dead centre. */
+	private static final double INJECTION_ADVANCE = 8;
 
-	private final OpposedFuel fuel;
+	/**
+	 * The bore over one turn, with the cycle starting and ending at outer dead centre (0 and 360), where the ports are open: so the cycle
+	 * never ends in the middle of a burn. Two pistons in one bore are just one volume: the sum of the room both leave.
+	 */
+	private static final Chamber.Geometry BORE = new Chamber.Geometry() {
+		@Override
+		public double volume(double angle) {
+			return CLEARANCE + (1 + Math.cos(Math.toRadians(angle))) / 2;
+		}
+
+		@Override
+		public double intakeOpening(double angle) {
+			return angle < PORTS_OPEN || angle > 360 - PORTS_OPEN ? 1 : 0;
+		}
+
+		@Override
+		public double exhaustOpening(double angle) {
+			return angle < PORTS_OPEN + EXHAUST_EXTRA || angle > 360 - PORTS_OPEN - EXHAUST_EXTRA ? 1 : 0;
+		}
+	};
+
+	private final OpposedControl control;
+	private final BlockPos cylinder;
 	/** Degrees of crank angle this cylinder runs ahead of the engine's, so several cylinders share the turn out. */
 	private final double phase;
-	private double pressure = 1;
-	private double stepFuel;
-	/** Heat still to be released from the shot now burning, and the shot's full heat. */
-	private double heatPending;
-	private double heatShot;
-	private double heatThisTick;
-	private double heatLastTick;
-	private boolean lit;
-	private boolean everInjected;
+	private final Chamber chamber;
 
-	public OpposedPistonSource(OpposedFuel fuel, double phase) {
+	public OpposedPistonSource(OpposedControl control, BlockPos cylinder, double phase) {
+		this(control, cylinder, phase, newChamber());
+	}
+
+	private OpposedPistonSource(OpposedControl control, BlockPos cylinder, double phase, Chamber chamber) {
 		// Two pistons and rods: about twice the weight and drag of one crude cylinder
 		super(0.4, 0.14, 0.012);
-		this.fuel = fuel;
+		this.control = control;
+		this.cylinder = cylinder;
 		this.phase = phase;
+		this.chamber = chamber;
 	}
 
-	/** Volume between the two pistons, {@code at} degrees after inner dead centre. */
-	private static double volume(double at) {
-		return CLEARANCE + SWEPT * (1 - Math.cos(Math.toRadians(at))) / 2;
+	/** Breathing and burning at the figures of the mod's crude cylinder, with the blower a two-stroke needs to sweep its bore out. */
+	private static Chamber newChamber() {
+		Chamber chamber = new Chamber(BORE, 360, 180 - INJECTION_ADVANCE, Double.NaN, 25, 25, 0.5, 0.016, 0.047);
+		chamber.setScavengePressure(1.3);
+		return chamber;
 	}
 
-	private static boolean open(double at) {
-		return at >= PORTS_OPEN && at < 360 - PORTS_OPEN;
+	/** The block whose tank this cylinder burns from, for the provider's {@code fuelAt}. */
+	public BlockPos cylinder() {
+		return cylinder;
+	}
+
+	@Override
+	public void setFuelFeed(FuelFeed feed) {
+		super.setFuelFeed(feed);
+		chamber.setFuelFeed(feed);
 	}
 
 	@Override
 	public double advance(double angle, double rotaryAngle, int direction, double delta, double dt) {
-		stepFuel = 0;
-		double from = (angle + phase) % 360;
-		double to = from + delta;
-		double v0 = volume(from);
-		double v1 = volume(to);
-		double work;
-		if (open(to % 360)) {
-			// The ports are uncovered: the cylinder is full of whatever the intake gives
-			pressure = airPressure();
-			heatPending = 0;
-			work = (pressure - 1) * (v1 - v0);
-		} else {
-			double after = pressure * Math.pow(v0 / v1, GAMMA);
-			// The exact work of the adiabatic step, less what the air behind the pistons gives back
-			work = (pressure * v0 - after * v1) / (GAMMA - 1) - (v1 - v0);
-			pressure = after;
-		}
-		// Inner dead centre is passed within this step
-		if (to >= 360)
-			inject();
-		if (heatPending > 0) {
-			double heat = Math.min(heatPending, heatShot * delta / BURN_DEGREES);
-			heatPending -= heat;
-			pressure += (GAMMA - 1) * heat / v1;
-			heatThisTick += heat * EXHAUST_SHARE;
-		}
-		return work;
-	}
-
-	/** Air shut in the bore when the ports close. */
-	private double trappedAir() {
-		return airPressure() / airTemperature() * volume(360 - PORTS_OPEN);
-	}
-
-	private void inject() {
-		everInjected = true;
-		stepFuel = fuel.draw(trappedAir() * FUEL_PER_AIR * fuel.throttle());
-		lit = stepFuel > 0;
-		heatShot = stepFuel * HEAT_PER_MB * (1 - COLD_LOSS * coldness());
-		heatPending = heatShot;
+		chamber.setThrottle(control.throttle());
+		chamber.setColdness(coldness());
+		chamber.setIntakeTemperature(airTemperature());
+		// Inner dead centre is where the engine's angle plus this cylinder's phase comes round to 0; the chamber's cycle starts half a turn before it
+		return chamber.step((angle + phase + 180) % 360, delta, dt);
 	}
 
 	@Override
 	public double fuelUsedLastStep() {
-		return stepFuel;
+		return chamber.fuelUsedLastStep();
 	}
 
 	@Override
 	public void endTick() {
-		heatLastTick = heatThisTick;
-		heatThisTick = 0;
+		chamber.endTick();
 	}
 
 	@Override
 	public double exhaustHeatLastTick() {
-		return heatLastTick;
+		return chamber.exhaustHeatLastTick();
 	}
 
 	/** All it takes in burns. Negative while it takes nothing in, so it counts neither for nor against the oil. */
 	@Override
 	public double unburnedFraction() {
-		return lit ? 0 : -1;
+		return chamber.unburnedFraction();
 	}
 
-	/** True only when its last shot lit, which is what makes the engine count as running by itself. */
 	@Override
 	public boolean fired() {
-		return everInjected && lit;
+		return chamber.fired();
 	}
 
-	/**
-	 * The work of two full shots, one a turn over the 720 degrees: each shot's heat times what the expansion from inner dead centre
-	 * to the ports opening gets out of it.
-	 */
 	@Override
 	public double availableWork() {
-		if (fuel.amount() <= 0)
-			return 0;
-		double efficiency = 1 - Math.pow(CLEARANCE / volume(PORTS_OPEN), GAMMA - 1);
-		return 2 * trappedAir() * FUEL_PER_AIR * HEAT_PER_MB * efficiency;
+		return chamber.availableWork();
 	}
 
 	/**
-	 * What the engine's dynamometer measures, and so what this cylinder adds to the stress capacity (API 1.4): the same cylinder
-	 * with a tank of its own, full, and its injectors wide open. Nothing while the tank is dry.
+	 * What the engine's dynamometer measures, and so what this cylinder adds to the stress capacity (API 1.4): the same chamber with its
+	 * injectors wide open and as much of the same fuel as it asks for. Nothing while the tank is dry.
 	 */
 	@Override
 	public TorqueSource ratingCopy() {
-		if (fuel.amount() <= 0)
+		if (fuelFeed().fuelId() == null)
 			return null;
-		OpposedFuel full = new OpposedFuel();
-		full.setAmount(OpposedFuel.CAPACITY);
-		OpposedPistonSource copy = new OpposedPistonSource(full, phase);
-		copy.setIntake(airPressure(), airTemperature());
+		OpposedPistonSource copy = new OpposedPistonSource(control, cylinder, phase, chamber.copy(true));
 		copy.setColdness(coldness());
+		copy.setIntake(airPressure(), airTemperature());
 		return copy;
 	}
 
 	/** The rating only depends on whether there is anything to burn, so the engine measures again when that changes. */
 	@Override
 	public Object ratingState() {
-		return fuel.amount() > 0;
+		return fuelFeed().fuelId() != null;
 	}
 
 	@Override
 	public List<StatusLine> status() {
-		return List.of(fuel.amount() > 0
-			? StatusLine.of("opposed_addon.fuel", StatusLine.Tone.NOTE, String.valueOf((int) Math.ceil(fuel.amount())))
+		return List.of(control.stored() > 0
+			? StatusLine.of("opposed_addon.fuel", StatusLine.Tone.NOTE, String.valueOf(control.stored()))
 			: StatusLine.of("opposed_addon.dry", StatusLine.Tone.BAD));
 	}
 }

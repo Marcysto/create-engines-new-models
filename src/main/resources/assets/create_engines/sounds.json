@@ -1,5 +1,6 @@
 {
   "engine_note": {
+    "subtitle": "subtitles.create_engines.engine_note",
     "sounds": [
       {
         "name": "create_engines:cylinder_fire1",
@@ -9,6 +10,7 @@
     ]
   },
   "advancement_sting": {
+    "subtitle": "subtitles.create_engines.advancement_sting",
     "sounds": [
       {
         "name": "create_engines:cylinder_fire1",
@@ -18,6 +20,7 @@
     ]
   },
   "cylinder_fire": {
+    "subtitle": "subtitles.create_engines.cylinder_fire",
     "sounds": [
       {
         "name": "create_engines:cylinder_fire1",
@@ -34,6 +37,7 @@
     ]
   },
   "starter_whir": {
+    "subtitle": "subtitles.create_engines.starter_whir",
     "sounds": [
       {
         "name": "create_engines:starter_whir",
@@ -43,6 +47,7 @@
     ]
   },
   "starter_engage": {
+    "subtitle": "subtitles.create_engines.starter_engage",
     "sounds": [
       {
         "name": "create_engines:starter_engage",
@@ -51,6 +56,7 @@
     ]
   },
   "starter_release": {
+    "subtitle": "subtitles.create_engines.starter_release",
     "sounds": [
       {
         "name": "create_engines:starter_release",
@@ -59,6 +65,7 @@
     ]
   },
   "nitrous_spray": {
+    "subtitle": "subtitles.create_engines.nitrous_spray",
     "sounds": [
       {
         "name": "create_engines:nitrous_spray",
@@ -67,6 +74,7 @@
     ]
   },
   "nitrous_flow": {
+    "subtitle": "subtitles.create_engines.nitrous_flow",
     "sounds": [
       {
         "name": "create_engines:nitrous_flow",
@@ -75,6 +83,7 @@
     ]
   },
   "nitrous_cutoff": {
+    "subtitle": "subtitles.create_engines.nitrous_cutoff",
     "sounds": [
       {
         "name": "create_engines:nitrous_cutoff",
@@ -83,6 +92,7 @@
     ]
   },
   "turbo_whistle": {
+    "subtitle": "subtitles.create_engines.turbo_whistle",
     "sounds": [
       {
         "name": "create_engines:turbo_whistle",
@@ -91,6 +101,7 @@
     ]
   },
   "turbo_blowoff": {
+    "subtitle": "subtitles.create_engines.turbo_blowoff",
     "sounds": [
       {
         "name": "create_engines:turbo_blowoff",
@@ -235,6 +246,7 @@
     ]
   },
   "supercharger_whine": {
+    "subtitle": "subtitles.create_engines.supercharger_whine",
     "sounds": [
       {
         "name": "create_engines:supercharger_whine",
@@ -243,6 +255,7 @@
     ]
   },
   "engine_catch": {
+    "subtitle": "subtitles.create_engines.engine_catch",
     "sounds": [
       {
         "name": "create_engines:engine_catch",
@@ -259,6 +272,7 @@
     ]
   },
   "engine_stall": {
+    "subtitle": "subtitles.create_engines.engine_stall",
     "sounds": [
       {
         "name": "create_engines:engine_stall",
@@ -275,6 +289,7 @@
     ]
   },
   "engine_catch_hard": {
+    "subtitle": "subtitles.create_engines.engine_catch_hard",
     "sounds": [
       {
         "name": "create_engines:engine_catch_hard",
@@ -291,6 +306,7 @@
     ]
   },
   "engine_stall_lugged": {
+    "subtitle": "subtitles.create_engines.engine_stall_lugged",
     "sounds": [
       {
         "name": "create_engines:engine_stall_lugged",
@@ -307,6 +323,7 @@
     ]
   },
   "engine_stall_starved": {
+    "subtitle": "subtitles.create_engines.engine_stall_starved",
     "sounds": [
       {
         "name": "create_engines:engine_stall_starved",
@@ -323,6 +340,7 @@
     ]
   },
   "engine_settle": {
+    "subtitle": "subtitles.create_engines.engine_settle",
     "sounds": [
       {
         "name": "create_engines:engine_settle",
@@ -339,6 +357,7 @@
     ]
   },
   "exhaust_pop": {
+    "subtitle": "subtitles.create_engines.exhaust_pop",
     "sounds": [
       {
         "name": "create_engines:exhaust_pop1",
@@ -363,6 +382,7 @@
     ]
   },
   "exhaust_spit": {
+    "subtitle": "subtitles.create_engines.exhaust_spit",
     "sounds": [
       {
         "name": "create_engines:exhaust_spit1",
@@ -379,6 +399,7 @@
     ]
   },
   "soot_catch": {
+    "subtitle": "subtitles.create_engines.soot_catch",
     "sounds": [
       {
         "name": "create_engines:soot_catch1",
@@ -395,6 +416,7 @@
     ]
   },
   "flare_whoosh": {
+    "subtitle": "subtitles.create_engines.flare_whoosh",
     "sounds": [
       {
         "name": "create_engines:flare_whoosh1",
@@ -407,6 +429,7 @@
     ]
   },
   "preignition_knock": {
+    "subtitle": "subtitles.create_engines.preignition_knock",
     "sounds": [
       {
         "name": "create_engines:preignition_knock1",
@@ -423,6 +446,7 @@
     ]
   },
   "metal_tick": {
+    "subtitle": "subtitles.create_engines.metal_tick",
     "sounds": [
       {
         "name": "create_engines:metal_tick1",
@@ -439,6 +463,7 @@
     ]
   },
   "engine_clatter": {
+    "subtitle": "subtitles.create_engines.engine_clatter",
     "sounds": [
       {
         "name": "create_engines:engine_clatter",
@@ -447,6 +472,7 @@
     ]
   },
   "intake_roar": {
+    "subtitle": "subtitles.create_engines.intake_roar",
     "sounds": [
       {
         "name": "create_engines:intake_roar",
@@ -455,6 +481,7 @@
     ]
   },
   "bearing_squeal": {
+    "subtitle": "subtitles.create_engines.bearing_squeal",
     "sounds": [
       {
         "name": "create_engines:bearing_squeal",
@@ -463,6 +490,7 @@
     ]
   },
   "rod_thrown": {
+    "subtitle": "subtitles.create_engines.rod_thrown",
     "sounds": [
       {
         "name": "create_engines:rod_thrown1",
@@ -475,6 +503,7 @@
     ]
   },
   "gasket_blow": {
+    "subtitle": "subtitles.create_engines.gasket_blow",
     "sounds": [
       {
         "name": "create_engines:gasket_blow1",
@@ -487,6 +516,7 @@
     ]
   },
   "seize_warning": {
+    "subtitle": "subtitles.create_engines.seize_warning",
     "sounds": [
       {
         "name": "create_engines:seize_warning1",
@@ -499,6 +529,7 @@
     ]
   },
   "piston_seize": {
+    "subtitle": "subtitles.create_engines.piston_seize",
     "sounds": [
       {
         "name": "create_engines:piston_seize1",
@@ -511,6 +542,7 @@
     ]
   },
   "apex_fail": {
+    "subtitle": "subtitles.create_engines.apex_fail",
     "sounds": [
       {
         "name": "create_engines:apex_fail1",
@@ -523,6 +555,7 @@
     ]
   },
   "head_warp": {
+    "subtitle": "subtitles.create_engines.head_warp",
     "sounds": [
       {
         "name": "create_engines:head_warp1",
@@ -535,6 +568,7 @@
     ]
   },
   "turbo_fail": {
+    "subtitle": "subtitles.create_engines.turbo_fail",
     "sounds": [
       {
         "name": "create_engines:turbo_fail1",

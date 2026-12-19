@@ -153,6 +153,19 @@ No known gap.
 | ✅ | All of its recipes load beside this mod |  |
 | ✅ | None of its recipes makes an item or fluid of this mod's |  |
 
+## Create: Cold Sweat
+
+No known gap.
+
+| | Check | Why not |
+|---|---|---|
+| ✅ | An engine runs beside it and Cold Sweat |  |
+| ✅ | Cold Sweat reads a temperature beside a running engine |  |
+| ✅ | A Create tank of this mod's diesel, gasoline, ethanol or plant oil neither warms nor chills a player |  |
+| ✅ | All of this mod's recipes load beside it |  |
+| ✅ | All of Cold Sweat's recipes load beside this mod |  |
+| ✅ | None of its recipes, or Cold Sweat's, makes this mod's things |  |
+
 ## CC: Tweaked
 
 1 known gap.
@@ -202,7 +215,7 @@ No known gap.
 
 ## Pollution of the Realms
 
-1 known gap.
+No known gap.
 
 | | Check | Why not |
 |---|---|---|
@@ -214,7 +227,7 @@ No known gap.
 | ✅ | A Soot Trap cuts the carbon of a rich engine |  |
 | ✅ | A blocked or flooded outlet releases nothing |  |
 | ✅ | An air intake reads the pollution beside it |  |
-| ❌ | A burning Flare Stack puts pollution into the air | the Flare Stack is scenery, and nothing releases gas from it (no automated test) |
+| ✅ | A burning Flare Stack puts pollution into the air |  |
 
 ## Create Aeronautics, with Sable
 
@@ -266,6 +279,20 @@ No known gap.
 | ✅ | An engine sealed in a hull below the water keeps running, dried by the mod itself |  |
 | ✅ | Its Ballast Valve floods the space and the engine reports it is underwater |  |
 | ✅ | With the space emptied again the engine runs |  |
+| ✅ | An exhaust that opens outside the hull stays flooded |  |
+| ✅ | All of this mod's recipes load beside it |  |
+| ✅ | All of its recipes load beside this mod |  |
+| ✅ | None of its recipes makes this mod's things |  |
+
+## Create: Deep Seas
+
+No known gap.
+
+| | Check | Why not |
+|---|---|---|
+| ✅ | An engine sealed in a compartment below the water keeps running, dried by the mod's own scan |  |
+| ✅ | With the hull holed the mod floods the compartment and the engine reports it is underwater |  |
+| ✅ | With the hole patched and the water taken out the engine runs again |  |
 | ✅ | An exhaust that opens outside the hull stays flooded |  |
 | ✅ | All of this mod's recipes load beside it |  |
 | ✅ | All of its recipes load beside this mod |  |

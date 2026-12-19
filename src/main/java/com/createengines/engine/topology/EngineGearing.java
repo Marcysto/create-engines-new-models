@@ -57,7 +57,7 @@ public final class EngineGearing {
 
 		// Every crank line after the first is reached from the first
 		if (lines.size() > 1) {
-			Map<BlockPos, BlockPos> parent = walk(level, lines.getFirst(), limit);
+			Map<BlockPos, BlockPos> parent = walk(level, lines.get(0), limit);
 			for (List<BlockPos> line : lines.subList(1, lines.size())) {
 				List<BlockPos> path = shortest(level, line, parent, engine);
 				if (path == null)
@@ -92,7 +92,7 @@ public final class EngineGearing {
 		for (EngineLayout.Segment segment : layout.segments()) {
 			if (previous == null || previous.distManhattan(segment.pos()) != 1)
 				lines.add(new ArrayList<>());
-			lines.getLast()
+			lines.get(lines.size() - 1)
 				.add(segment.pos());
 			previous = segment.pos();
 		}

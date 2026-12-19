@@ -13,6 +13,9 @@ description: Run the Create Engines release gate and fill in the sign-off record
    It prints the plan (`tools/gate_scope.py`, STABILITY.md 2.0; paste it into the record) and runs its steps: smoke,
    check, the compatibility rows the diff calls for, build, jarServer (needs the server install, docs/SMOKE.md), pitest,
    then runData from an emptied `src/generated`, compared with the checkout. Bump `mod_version` first, or every row runs.
+   Before the copy it translates new text if a translator is configured (STABILITY.md 2.7). That is optional and never
+   fails the gate: copy its `translations` summary into the record, commit what it wrote, and do not chase lines left
+   behind. Do not run the translation audit, or translate by hand, unless the author asks. `--no-translate` sends nothing.
    A failed step does not stop the later ones. Read the printed verdicts; open a log only for a failed step. After a fix:
    `gate --copy gateXYZ --since <commit the run was on> --failed <check>`, not the whole gate.
    Do not edit the checkout while the gate runs, and note the commit or dirty state it ran on.
@@ -27,6 +30,8 @@ description: Run the Create Engines release gate and fill in the sign-off record
      code, no TODO or debug left, docs numbers updated
    - 2.6: only if the diff changes the sound system somewhat significantly (STABILITY.md says what counts): the sound
      bench, at a time agreed with the author; otherwise `n/a` with the reason
+   - The Forge 1.20.1 section (the script does not run it): from `forge1201/`, the commands in `PORT-STATUS.md`, on the
+     same commit. The `Forge 1.20.1 channel:` line is the author's call: ask, do not pick it.
 4. Record what actually ran, with numbers. List every exception with who approved it.
 5. Write the Part 3 hands-on list from the changelog. Never tick Part 3 or sign for the author.
 6. Never tag, or ask for a tag, while a box is open or unexplained. Push and publish only when asked (committing follows CLAUDE.md).

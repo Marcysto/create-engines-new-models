@@ -92,6 +92,14 @@ public final class AeronauticsScenes {
 				.centerOf(2, 6, 5))
 			.placeNearTarget();
 		scene.idle(150);
+
+		scene.overlay()
+			.showText(120)
+			.text("An engine never runs under water. Inside a dry, sealed compartment of a Create: Deep Seas submarine, or a dry space of Create: Atmospherics, it runs, but an intake or exhaust that opens outside the hull is flooded.")
+			.pointAt(util.vector()
+				.centerOf(2, 5, 3))
+			.placeNearTarget();
+		scene.idle(130);
 		scene.markAsFinished();
 	}
 }

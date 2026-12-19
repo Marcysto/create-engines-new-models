@@ -5,8 +5,11 @@ import unittest
 
 import ce_run
 import gate_scope as g
+import port_steps
 
 CONTENT = g.JAVA + 'content/'
+# What every release runs: the main build's core and the Forge 1.20.1 build
+ALWAYS = g.CORE + ['port']
 
 
 def diff(changes, files=None):
@@ -30,11 +33,11 @@ class ReleaseKind(unittest.TestCase):
 class Releases(unittest.TestCase):
     def test_every_release_runs_the_core(self):
         result = g.plan(diff({}), 'patch')
-        self.assertEqual(set(g.CORE), running(result))
+        self.assertEqual(set(ALWAYS), running(result))
 
     def test_a_minor_release_runs_every_row_but_not_the_rest(self):
         result = g.plan(diff({}), 'full')
-        self.assertEqual(set(g.CORE + g.GAMETEST_ROWS + g.CLIENT_ROWS), running(result))
+        self.assertEqual(set(ALWAYS + g.GAMETEST_ROWS + g.CLIENT_ROWS), running(result))
 
     def test_full_runs_everything(self):
         result = g.plan(diff({}), 'patch', full=True)
@@ -42,7 +45,7 @@ class Releases(unittest.TestCase):
 
     def test_a_patch_runs_the_row_of_the_changed_integration(self):
         result = g.plan(diff({g.JAVA + 'compat/jade/EngineJadeProvider.java': ['+int x;']}), 'patch')
-        self.assertEqual(set(g.CORE + ['Jade']), running(result))
+        self.assertEqual(set(ALWAYS + ['Jade']), running(result))
 
     def test_rows_follow_changed_lines(self):
         result = g.plan(diff({CONTENT + 'Exhaust.java': ['+PollutionBridge.add(level);']}), 'patch')
@@ -67,12 +70,12 @@ class Releases(unittest.TestCase):
 
     def test_the_mod_version_alone_runs_no_row(self):
         result = g.plan(diff({'gradle.properties': ['-mod_version=2.5.0', '+mod_version=2.5.1']}), 'patch')
-        self.assertEqual(set(g.CORE), running(result))
+        self.assertEqual(set(ALWAYS), running(result))
 
     def test_docs_and_the_harness_pictures_run_no_row(self):
         result = g.plan(diff({'docs/COMPAT.md': ['+Jade'], g.JAVA + 'client/ShowcaseRunSoundBench.java': ['+SoundEvent']}),
                         'patch')
-        self.assertEqual(set(g.CORE), running(result))
+        self.assertEqual(set(ALWAYS), running(result))
 
 
 class CreateRange(unittest.TestCase):
@@ -130,8 +133,13 @@ class Reruns(unittest.TestCase):
         self.assertEqual({'check', 'pitest'}, self.rerun('src/test/java/com/createengines/engine/sim/ATest.java'))
 
     def test_a_code_fix_runs_pitest_only_for_the_simulation(self):
-        self.assertEqual(set(g.CORE) - {'pitest'}, self.rerun(CONTENT + 'A.java'))
-        self.assertEqual(set(g.CORE), self.rerun(g.JAVA + 'engine/sim/A.java'))
+        self.assertEqual(set(ALWAYS) - {'pitest'}, self.rerun(CONTENT + 'A.java'))
+        self.assertEqual(set(ALWAYS), self.rerun(g.SIM + 'java/com/createengines/engine/sim/A.java'))
+
+    def test_a_port_fix_runs_the_port(self):
+        self.assertIn('port', self.rerun('forge1201/rules.py'))
+        self.assertIn('port', self.rerun('tools/port_steps.py'))
+        self.assertNotIn('port', self.rerun('forge1201/PORT-STATUS.md'))
 
     def test_an_unplaced_file_runs_the_whole_core(self):
         self.assertTrue(set(g.CORE) <= self.rerun('compat/behaviour.txt'))
@@ -166,13 +174,28 @@ class Wiring(unittest.TestCase):
 class GateSteps(unittest.TestCase):
     def test_the_steps_follow_the_plan(self):
         result = g.plan(diff({g.JAVA + 'compat/jade/A.java': ['+x'], g.JAVA + 'compat/sable/B.java': ['+x']}), 'patch')
-        self.assertEqual(['smoke', 'check', 'runGameTestServerSable', 'runGameTestServerAtmospherics', 'clientrows', 'build', 'jarServer',
-                          'pitest', 'data'],
+        self.assertEqual(['smoke', 'check', 'runGameTestServerSable', 'runGameTestServerAtmospherics', 'runGameTestServerDeepSeas',
+                          'clientrows', 'build', 'jarServer',
+                          'pitest', 'data'] + port_steps.GATE,
                          ce_run.gate_steps(result))
         self.assertEqual(['runSmokeAuditJade', '--continue'], ce_run.ALIASES['clientrows'])
 
     def test_a_docs_rerun(self):
         self.assertEqual(['check'], ce_run.gate_steps(g.plan(diff({'docs/A.md': ['+x']}), 'full', since=True)))
+
+
+class PortSteps(unittest.TestCase):
+    def test_every_audit_run_of_the_port_build_is_a_word(self):
+        with open(os.path.join(g.REPO, 'forge1201', 'build.gradle'), encoding='utf-8') as f:
+            verified = set(re.findall(r"run: 'SmokeAudit(\w*)'", f.read()))
+        words = {args[0] for args in port_steps.STEPS.values()}
+        self.assertEqual({'runSmokeAudit' + name for name in verified},
+                         {w for w in words if w.startswith('runSmokeAudit')})
+
+    def test_ci_runs_every_word_that_needs_no_install(self):
+        with open(os.path.join(g.REPO, '.github', 'workflows', 'port.yml'), encoding='utf-8') as f:
+            used = set(port_steps.expand(re.findall(r'\bport(?:-\w+)*\b', f.read())))
+        self.assertEqual(set(), set(port_steps.STEPS) - {'port-jar', 'port-jar-neo', 'port-compile'} - used)
 
 
 class Parsing(unittest.TestCase):

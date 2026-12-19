@@ -1,0 +1,24 @@
+{
+  "required": false,
+  "minVersion": "0.8",
+  "package": "com.createengines.mixin",
+  "compatibilityLevel": "JAVA_17",
+  "refmap": "create_engines.refmap.json",
+  "injectors": {
+    "defaultRequire": 0
+  },
+  "mixins": [
+    "BlockItemCarriedDataMixin",
+    "CreateSpeedToleranceMixin",
+    "GameTestBatchMixin",
+    "GameTestStartMixin",
+    "KineticFlickerAccess",
+    "KineticLentStressMixin",
+    "KineticNetworkLentMixin",
+    "ModConfigSpecMixin",
+    "PlayerAdvancementsMixin"
+  ],
+  "client": [
+    "BasinGoggleMixin"
+  ]
+}

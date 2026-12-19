@@ -463,13 +463,13 @@ public final class AirFuelScenes {
 		scene.world()
 			.setKineticSpeed(cam, 48);
 		scene.overlay()
-			.showText(110)
+			.showText(120)
 			.attachKeyFrame()
-			.text("Redstone opens it, evenly from the idle stop at no signal to wide open at full strength. A lever, comparator or pedal works like a gas pedal.")
+			.text("Redstone opens it, evenly from the idle stop at no signal to wide open at full strength. A lever, button or pressure plate fits on any face of it, and works like a gas pedal.")
 			.pointAt(util.vector()
 				.topOf(3, 3, 2))
 			.placeNearTarget();
-		scene.idle(120);
+		scene.idle(130);
 
 		scene.overlay()
 			.showText(130)
@@ -725,7 +725,7 @@ public final class AirFuelScenes {
 		scene.overlay()
 			.showText(120)
 			.colored(PonderPalette.GREEN)
-			.text("Sugar Mash with a sugar and an apple or any mushroom ferments into 35 mB of Ethanol. Plant Oil with a little Ethanol and bone meal makes more Diesel than the oil it took, with Glycerin on the side.")
+			.text("Sugar Mash with a sugar and an apple or any mushroom ferments into 35 mB of Ethanol. Plant Oil with a little Ethanol or Methanol and bone meal makes more Diesel than the oil it took, with Glycerin on the side.")
 			.pointAt(util.vector()
 				.topOf(3, 2, 3))
 			.placeNearTarget();

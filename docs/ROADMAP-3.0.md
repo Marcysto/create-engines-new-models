@@ -44,6 +44,7 @@ question, not an obstacle ([CLAUDE.md](../CLAUDE.md)).
 | 2.7 | Laughing Gas (working title; was Many Tongues until 2026-12-02) | **The baseline translations** (author, 2026-11-29; moved here from 2.6 on 2026-12-01, below) and **a translation harness** that translates all new and changed text by machine (author, 2026-11-29; placed here rather than in 3.0 by choice, as the author left it open); **nitrous oxide**: a liquid, a vaporiser and a gas in the intake manifolds (author, 2026-11-23; moved from 2.6 on 2026-12-01); **shipped as 2.7.0 (2026-12-03), and 2.7.1 the same day**; nitrous went out whole, but the translations went out unfinished (Russian 491 lines, the other languages none, exception E6); Russian, Chinese and Turkish were completed in 2.8.0 and five languages are still to do | Medium to large |
 | 2.8 | Breathing Room (working title) | **a hi-flow intake and exhaust manifold pair**: drop-in blocks that breathe more at high flow, with the standard manifolds unchanged (author, 2026-12-02, made a pair 2026-12-03; built 2026-12-04); **a dyeable, deeper Maker's Plate**: dye for the face and rim, glow ink, torque on the plate, a stale-stamp note and a performance rating and class from D to X, scored from power and torque (author, 2026-12-02; built 2026-12-03), and plates that join into bigger plates (author, 2026-12-04; built); **shafts and cogwheels geared one to one are part of the engine** for flywheels and alternators, not starters (author, 2026-12-03; built); **differentials**: two engines summed onto one shaft, or one engine split across two loads, open, limited-slip or locked (author, 2026-12-03; splitting and summing blocks, with recipes, models and Ponder pages, built 2026-12-04); **shipped as 2.8.0 (2026-12-06), with 2.8.1 the same day** (a sound crash fix) | Medium |
 | 2.9 | Loose Ends (working title) | **Tier 1, planned (author, 2026-12-06):** the Forge 1.20.1 port (its own release), the dry-engine capacity last case, a Fahrenheit toggle, subtitles for every sound, the rest of the addon API (API 1.5: fuel supply, combustion model, animation), a balanced crank throw block, and used oil into the Flare Stack. **Tier 2, designed, waiting for a yes:** split crank pins, a turbo-damage diesel runaway in wear mode, a benchtop designer. **Lowest priority:** a pinion-and-ring-gear starter; two-strokes (no design, the author is not confident). **Won't do:** two-rod cranks. Also saved: faults heard by ear, the differentials' finish, five missing languages, stale Pocket Sized and Aeronautics rows; proposed | Medium |
+| 2.10 | (no title yet) | **Aeronautics prop wash cools a radiator** (author, 2026-12-16); a **carburetor** that mixes the fuel itself and a **Plasma Injection System**, a better spark plug (author, 2026-12-17); **an `rpmScale` pass** over everything that depends on RPM (author, 2026-12-17) | Medium |
 | 3.0 | Clean Slate | The second breaking cleanup: drop 1.x migrations, regenerate baselines, API 2.0 | Large |
 
 **Shipped so far (tags):** 2.0.0 (2026-11-21), 2.0.1 and 2.0.2 (2026-11-22), 2.1.0 (2026-11-23), 2.2.0 (2026-11-24), 2.3.0 (2026-11-25), 2.4.0 (2026-11-27), 2.5.0 (2026-11-29), 2.5.1 (2026-11-30), 2.6.0 (2026-12-01), 2.7.0 and 2.7.1 (2026-12-03), and 2.8.0 and 2.8.1 (2026-12-06). 2.9 is proposed and
@@ -1072,6 +1073,11 @@ is the pre-ignition knock recording played high at the cylinder.
 - Tests: each fault changes the rendered note at its own firing or crank angle; a sound engine, and any engine with the wear
   mode off, renders sample for sample as before.
 
+**Faults heard by ear: built 2026-12-12 (author, "build faults heard by ear"; in 2.9), not heard in game.** As above, with these
+choices, the author's to change: a rod is heard from 30 percent wear; it knocks at both tops of the crank; the ping
+recording is still played too faint to hear, so its subtitle shows. The server sends each fault's crank angle with the sound
+(`FaultBeats`, `FaultBeat`), and the note plays them apart from its own sample (`NoteFaults`).
+
 **Subtitles (author, 2026-11-26: add to the roadmap; not built).** No sound of the mod has a subtitle, so vanilla's Show
 Subtitles shows nothing for it. Give each sound event one, the warnings (dry seizing, knock, a failing part) first, in words
 that say what is happening. The running note and the other sounds that repeat all the time must not flood the list. Lang keys
@@ -1221,6 +1227,8 @@ On 2026-11-30 `CylinderBlockEntity` gave its goggle lines to `CylinderGoggles` (
 went to `WearReadout` and `ChargeReadout`, which the rotor housing, battery and turbo share) and `SmokeAuditGameTests` its chunk
 audits to `SmokeChunkGameTests` (855 to 633). Both are capped in `FileSizeRatchetTest`. Still over 800: `EngineNoteSynth` (893),
 `client/smoke/SmokeAudit` (820) and `sound_audit.py` (1004).
+
+On 2026-12-10 `SmokeAuditGameTests` gave the config sweep's settings list and helpers to `ConfigKnob` (635 to 553).
 
 Close behind (600 to 800 lines, to watch, not to split yet): `WearGameTests` 794, `CELang` 739, `EngineSimulation` 720,
 `ShowcaseRunSoundBench` 708, `BankBuilderItem` 631, `RotorHousingBlockEntity` 628, `EngineNoteSound` 619, `CylinderModel` 614,
@@ -2381,6 +2389,14 @@ from 2.6. Settled: an exhaust led through the wall on manifolds does not unseal 
 redstone signal and dries when it is taken away. The `outside-wet` check tries an exhaust only. Not done: the pass in a world
 (step 5) with an engine in a dried hull.
 
+### Create: Deep Seas: dry compartments and a test row (author, 2026-12-11; built, in 2.9)
+
+**[Create: Deep Seas](https://modrinth.com/mod/create-deep-seas)** (`create_submarine`, 3.4.8, All Rights Reserved, so it is
+only downloaded to run and its class is reached by name). The Atmospherics fix did not cover it: it registers its dry
+compartments with Sable on the client only, for drawing, and keeps its own list on a server, which the engine now asks too.
+It scans a hull only on a submarine with one of its controller blocks, and floods a holed one with real water. The row
+`deepseas-3.4.8` (`runGameTestServerDeepSeas`) is in `compatMatrix`. Not done: a pass in a world.
+
 ### A Create: Electro Energetics test row (author, 2026-11-30; planned)
 
 **Placed here by the author on 2026-11-30.** What follows was read that day from Modrinth, the metadata in the 1.1.4 jar and the
@@ -2493,6 +2509,15 @@ loads the mod. The version run was 1.21.1-6.0.10-4 (Modrinth version `JiqRu1dV`)
 a world (step 6). A boiler beside the mod has no check yet.
 
 **Open for the author:** whether half speed is the figure.
+
+### Create: Cold Sweat test row (author, 2026-12-12; built)
+
+**Asked for by the author on 2026-12-12** as a matrix row: Create: Cold Sweat 1.1.2 with Cold Sweat 2.4.5, checks
+`create_cold_sweat.*` in `compat-checks.txt`, run by `runGameTestServerColdSweat`, outside `compatMatrix` and the gate.
+Green in one run ([COMPAT.md](COMPAT.md)). Open for the author: whether it joins `compatMatrix`, and whether this mod's
+hot blocks should warm a player (they do not; no check and no gap is listed for it).
+
+**Joined `compatMatrix` and the release gate (the author, 2026-12-12).**
 
 ### Translations: the baseline (author, 2026-11-29; moved from 2.6 to 2.7 on 2026-12-01; planned)
 
@@ -2651,6 +2676,11 @@ the glints come in after the haze. LabPBR `frost_n` and `frost_s` sit beside it.
 Reimagined drew the haze nearly solid white; in the solid pass it looks under the shader pack as it does without one, lit
 and shadowed with the scene. The build and melt times and how far it reaches on a tank are unchanged. `-PshowcaseSet=frost`
 (with `runShowcase` or `runShowcaseShaders`) builds a pumped nitrous rig and photographs it.
+
+**Frost on other mods' tanks, and quicker (2026-12-14, asked for by the author):** `client/render/ColdTanks` finds the cold
+stores. Anything built on Create's tank follows its connection axis, so Create: Connected's Fluid Vessel is frosted lying
+down; another mod's block at least 0.7 of a block each way whose fluid capability shows nitrous on the client is frosted to
+its shape. The scan runs every 4 ticks (was 20), frost builds in 30 ticks (was 60) and melts in 50 (was 100).
 
 **The Nitrous Vaporiser block (2026-12-02, never seen in game, no recipe):** `create_engines:nitrous_vaporiser`, an intake
 core like the intercooler (air through its two ends), a drum with a brass liquid inlet drawn by `generate_models.py`. It holds
@@ -3096,6 +3126,10 @@ that are mine, not the author's: output always turns one way; a stopped engine g
 load; no stall protection beyond the capacity cap. Placeholders as for the splitting block; `SummingDifferentialGameTests`
 use bare cranks with speeds set by hand, so a run with real engines is still owed.
 
+**Summing power conserved (2026-12-12).** A plain input's network is now loaded with what the output takes from it
+(`PlainDraw`, `LentStress` and two mixins), and with the torque dial off the middle the output turns at the share-weighted
+mean, which replaces "speed stays the mean" in the upgrades below.
+
 **Recipes (author approved, 2026-12-04):** the Differential is a brass casing, a large cogwheel, two cogwheels, two brass
 sheets and a shaft; the Summing Differential is a Differential, a precision mechanism, a brass casing and two shafts
 (`DifferentialRecipesTest`). **Open for the author:** whether limited-slip becomes its own upgrade item, and the dial's range and default. **When built:** unit tests of the split in `engine/sim`, GameTests for summing
@@ -3119,15 +3153,16 @@ lowest priority.
 | Tier | Item | Size | Touches `engine/sim`? |
 | --- | --- | --- | --- |
 | 1 | Dry-engine capacity: close the last case (**done 2026-12-07**, tests only) | Small | No (tests; a fix only if a test finds one) |
-| 1 | Temperature unit toggle (Fahrenheit) | Small | No |
+| 1 | Temperature unit toggle (Fahrenheit) (**done 2026-12-09**, client lines; the Display Link stays Celsius) | Small | No |
 | 1 | Subtitles for every sound | Small | No |
-| 1 | Used oil into the Flare Stack | Small | No |
-| 1 | Balanced crank throw block | Medium | Yes: `CrankType`, so pitest |
+| 1 | Used oil into the Flare Stack (**done 2026-12-09**; goggle line 2026-12-11; the refinery page covers it) | Small | No |
+| 1 | Balanced crank throw block (**built 2026-12-11**; not seen in game) | Medium | Yes: `CrankType`, so pitest |
 | 1 | The rest of the addon API (API 1.5) | Large | Yes: opens the combustion code |
 | 1 | Forge 1.20.1 port | Largest, a track of its own | Moves the module, no behaviour |
-| 2 | Split crank pins | Small if the planner already does it, otherwise medium | Maybe |
-| 2 | Turbo damage runaway (wear mode, diesels) | Medium | Yes: `TurboWear`, `Wear` |
-| 2 | Benchtop designer | Answer first; build only if the author sees a gap | No |
+| 2 | Split crank pins (**built 2026-12-11**; not seen in game) | Medium | No |
+| 2 | Differentials, more depth: torque-sensing block (**built 2026-12-11**; not seen in game; Ponder page written), summing upgrades (**built 2026-12-11**, not seen in game), vehicle drivelines (**built 2026-12-12**, not seen in game); new differentials seen in game 2026-12-13 | Medium to large | Yes: `DifferentialSplit`, `DifferentialSum`, so pitest |
+| 2 | Turbo damage runaway (wear mode, diesels) (**done 2026-12-09**) | Medium | Yes: `TurboWear`, `Wear` |
+| 2 | Benchtop designer (**wanted by the author 2026-12-13**: 3D editor, 1/2 to 1/8, looks like the engine, unpacks, other mods' blocks; planned, not started) | Very large, in stages | No, unless `CylinderSpec` or cooling must change inside it (then pitest) |
 | 3 | Pinion and ring gear starter | Medium (models and a hitbox) | No |
 | 3 | Two-strokes | No design, on purpose | |
 | Won't do | Two-rod crank | | |
@@ -3163,6 +3198,10 @@ turns it; the line is still carried once the drive lets go). What nothing tests 
   engine tests run in `CrankLineGameTests`' coupling-off batch.
 
 #### Temperature unit toggle
+
+**Done 2026-12-09 for the client lines** (`units.temperature`, `Temperatures`, the lang lines take one finished string) and the Display Link
+unit choice on the Engine Temperature source. Guard test done 2026-12-11 (`TemperatureLangGuardTest`): no language file has a `°C` or `°F`
+after an argument, except the summary board's `display.engine.temperature` line, which stays Celsius and is named in the test.
 
 Open since 2.4 ("Running Hot"): temperatures are shown in degrees Celsius everywhere; a player who thinks in Fahrenheit has no way
 to change it.
@@ -3238,6 +3277,15 @@ sink** for a player who has more than they want.
 
 #### Balanced crank throw block
 
+**Built 2026-12-11, with the author's answers: a ripple factor (not a reciprocating-mass term), a Crank Throw plus a zinc ingot
+deployed, the model of the heavy throw's pattern with zinc counterweight drums.** The dyno did not support the niche proposed
+below: a cut big enough to win one to three cylinders at 128 to 256 RPM also beat the Heavy-Duty throw at 64 RPM, and the
+Lightweight one stays ahead on two and three cylinders at speed. The author chose to let the balanced throw take the one and
+two cylinder rows from the Heavy-Duty one (cut 0.3, friction 0.0145, inertia 1.15, flex 1); the heavy throw's own numbers did not
+move and it keeps a line of twelve. The tuned figures are in `CrankType`, `CrankNicheTest` and `docs/DESIGN.md` (torsional flex).
+Still open: the pitest re-run, a trailer shot (`ShowcaseRun`), a goggle line for the cut, and hearing it in game. The text below
+is the plan as proposed.
+
 The second tier from the 2.5 "Crank types" plan that did not ship. The author's rule from 2026-11-28 stands: no throw is worse
 everywhere, and `CrankNicheTest` holds each type to being best somewhere. One new block, the **Balanced Crank Throw**: a throw with
 counterweights.
@@ -3295,6 +3343,18 @@ example supplies its own gas, timing, burning and fuel tank. 2.9 gives it the th
   is added, and whether a jar built against 1.4 is kept as a loading test, is open. `docs/API.md`, `docs/ADDONS.md` and the
   changelog are updated with the version.
 - **Compatibility:** a 1.4 addon must load and run unchanged; that is the test of "additive".
+- **Built 2026-12-11 (API 1.5.0):** the four items are in. (1) `EngineApi.crankAngle` and
+  `crankDirection`, the same number `EnginePoses.crankAngle` draws the mod's own crank at. (2) `EngineSourceProvider.fuelAt` and
+  `TorqueSource.setFuelFeed(FuelFeed)`: a head names the engine's gallery, any other block its fluid tank (`BlockFuelSupply`);
+  decided as proposed. (3a) was already done by the earlier split of `CylinderModel` into `Charge`, `Ports` and `Combustion` over
+  `CombustionInputs`; only the result classification moved out (`CycleOutcome`), so `compat/behaviour.txt` and
+  `compat/trajectories.txt` are untouched. (3b) is `engine.sim.Chamber`: geometry (volume and the two openings over a cycle of
+  any length, two pistons as one volume), `setScavengePressure` for a two-stroke's blower, `copy(true)` for the dynamometer.
+  (4) the survey is the table in `docs/API.md`. The opposed-piston example **replaced** its 1.4 version; no 1.4-built jar is kept
+  as a loading test (a 1.4 addon only needs the old `TorqueSource` methods, which are unchanged, and the surface test holds that).
+  **Checked:** the mod's GameTests (the three new `FuelFeedGameTests` pass), the example addon's four GameTests on the new
+  API, the Forge port compile, and pitest at 125 live mutants (limit 127; 127 before this work, measured on the commit before).
+  **Not done:** the example has no renderer, so the animation (`crankAngle`) was not checked in game.
 
 #### Forge 1.20.1 port
 
@@ -3315,20 +3375,199 @@ branch as a record of what worked.
   2.9 is written.
 - **Then re-measure** what `port.py` makes of the current tree (the first count was 301 generated files and 1,175 errors on the old
   one) and put the number here, so the size of the job is known before the waves are committed to.
+- **Progress (2026-12-07):** wave 0 is done, and `forge1201/` is back, taken from the branch onto the current tree. `port.py` now
+  generates **504 files with 1,369 compile errors in 163 of them** (content 707, client 271, registry 208, advancements 114,
+  engine 32, config 19, the rest 18). That is the first layer only: more will show once it compiles. Some errors are there only
+  because JEI, EMI, Curios, the optional-mod packages and the flywheel parts are not in the port's build yet.
+- **Progress, later on 2026-12-07:** the generated tree **compiles with no errors** (499 Java files, 12 of them ported by hand
+  in `forge1201/overlay/`) and the mod **loads on a Forge GameTest server**, so wave 1 is done. A port-only smoke test
+  (`forge1201/porttest/`) places every block (85, with 59 block entities), ticks them 100 times, saves and loads them, moves
+  their data through the item, asks for their capabilities, right-clicks and breaks them: nothing threw. The 8 unit tests and
+  the 3 spike GameTests pass. This is **not** a working mod: it has no assets or data yet beyond the data maps, no client has
+  been started, and no engine has been built or run on it. Most of the code for waves 2 and 3 compiles but their "done when"
+  checks have not been run.
+  - Left for later waves: renderers, particles, the vertex rewrite (1.20.1 wants vertex calls in the format's order), Ponder,
+    sounds and tooltips are unseen (5); the packets have never run against a client, and data maps are not sent to clients of
+    a dedicated server (3); the loot tables' `minecraft:copy_components` must become `create_engines:copy_carried_data` (4);
+    the built jar and its mixin refmap are untested on a real server (8).
+- **Progress, 2026-12-07, wave 2's check:** the first of the mod's own GameTests run on the port: 9 classes taken from the
+  main source by `port.py` (engine, reload, rebuild, fuel and spark, triple rotary, crank lines, starter loop, throttle
+  response, upkeep), with their helpers `TestEngine`, `EngineRigs`, `GameTestConfig` and `EveryTick`. **All 63 required
+  GameTests pass on Forge 1.20.1** with Create 6.0.8: diesel and spark single cylinders, single and triple rotaries, coupled
+  crank lines, an engine saved and loaded while running, starter, throttle and upkeep. Two are not required on the port, each
+  for a stated reason: `creativeTabListsEachItemOnce` is not a GameTest there, since Forge 1.20.1 builds a creative tab only
+  through `ForgeHooksClient`, so it moves to the client checks (5); `fuelsFromOtherModsRunByTheirCommonTags` runs but is
+  optional until the tags are ported (3, 4; 1.20.1's common tags are `forge:`, not `c:`). Found on the way: a crank-line test
+  that switches coupling off for the whole server had no batch of its own, so it could turn coupling off under any coupled
+  test beside it; fixed on master too (its own batch, and the setting put back after it). The port's test server now starts
+  from a new world each run, as 1.20.1 keeps the old one. Still to carry for "every engine": turbo, supercharger,
+  opposed-piston and the battery, wear and blueprint classes, which go with wave 7.
+- **Progress, 2026-12-07, more of wave 2:** 16 more test classes carried (turbo port and stack, induction with the
+  superchargers, offset vee, radial, rotary, battery tiers, depth and priority, wear, wear rate, break and toggle,
+  blueprints, blueprint build and apply), with `StressRigs`, `WhenTicking` and `BlueprintRigs`. **All 245 required
+  GameTests pass, three runs in a row** (the port's own two included). On the way:
+  - **The test world was not flat.** Forge 1.20.1 makes the GameTest world from `server.properties` (a normal world by
+    default), not the flat one vanilla's GameTest server and 1.21's make, so the tests ran underground beside caves of water
+    and lava in whatever biome was there: engines read as underwater and batteries went cold, at random. The run now sets
+    the world flat, and `theTestWorldIsFlat` fails if it is not. The earlier note that fluid blocks from the port's smoke
+    test drowned a neighbour was most likely this too.
+  - **Forge 1.20.1 has no `disableConfigWatcher`**, which the main build's runs use: it read a saved config back on
+    another thread and could put back a setting a test had just flipped. The port's `GameTestConfigWatch` stops watching
+    the mod's config on the GameTest server only.
+  - The blocks' loot tables come from the main build's generated ones through `forge1201/loot.py` (1.20.1's
+    `loot_tables` folder; `copy_components` of wear and failure becomes `create_engines:copy_carried_data`; any other
+    1.21-only function fails the build rather than leave a block that drops nothing). The break-and-place wear tests
+    needed them.
+  - The main build's `GameTestStartMixin` (a test waits until its chunks tick block entities) is ported to 1.20.1's
+    `GameTestInfo`. A survival mock player stays survival (`GameTestPlayers`; 1.20.1 makes only creative ones).
+  - Left for later, each with a reason: `CrossoverGameTests` (needs the advancements, wave 3), `WearRepairGameTests`
+    (Create's deployer recipes and the item capability, waves 3 and 2), the advancement reward loot table (`set_name` is
+    1.21's, wave 3).
+- **Progress, 2026-12-08, the rest of wave 2's server-side tests:** 66 more test classes carried (and 6 helpers), every main GameTest class
+  that names no optional mod, Sable, the engine flywheel parts or the client (brakes, clutch, differentials, governors,
+  radiator, water, nitrous, soot and the can, plates, signals, readouts, the alternator, bank layout, part depth, more
+  wear and blueprint classes, transmission speed, starter casing and more; the list is `KEEP` in `forge1201/port.py`).
+  **All 664 required GameTests pass.** 12 run as optional, each named with the wave that ports what it needs
+  (`OPTIONAL_UNTIL` in `forge1201/rules.py`): 8 need recipes (the reboiler and column take only a fluid a refining
+  recipe names), 4 need the common tags (kerosene and methanol are fuels only through them, and so is flowing fuel:
+  `c:gasoline` lists `flowing_gasoline` while the data map names the source alone, so a falling stream of fuel does not
+  catch yet). On the way:
+  - **Create 6.0.8 broke a transmission at some speeds.** When a new speed spreads, Create 6.0.10 skips a neighbour already
+    within 1e-4 of the speed it would get; 6.0.8 skips it only when exactly equal. A gear ratio there and back is not
+    always exact in float (256 through gear 4 comes back 255.99998), so on 6.0.8 the box's own output read as a second
+    source and Create broke the box. Found by a probe, after Create's propagation code was compared method by method
+    between the two jars. The port's `CreateSpeedToleranceMixin` brings 6.0.10's tolerance back only where one side of
+    the comparison is the mod's block, so Create's own networks are as 6.0.8 has them (approved by the author, 2026-12-08). Recorded in
+    [PORTS.md](PORTS.md), "What may differ".
+  - The GameTests' 1.21 calls on a whole chain (a block state's two uses, a level's block capabilities, an item's data
+    components) are moved by a new transform (`gametest_calls`), with small shims (`GameTestUse`, `GameTestCaps`,
+    `GameTestBiomes`); `TestEnergySinks` and the pollution stand-in are ported by hand.
+  - Still left out, each with its reason: the Sable classes (`EngineHealthGameTests`, `LoadedEdgeGameTests`,
+    `MovedBlockDropGameTests`), `OwnPartGameTests` (`FlywheelSpec`), `CrossoverGameTests` (wave 3), the recipe and
+    deployer classes (wave 3), and the compat, Pocket, tutorial, smoke and stress-world classes (waves 6 and 7).
+- **Progress, 2026-12-08, wave 3 done:** the port ships the mod's recipes (131), advancements (64), tags and loot tables,
+  made from the main build's files by `forge1201/data.py`: 1.20.1's plural folders, a result's `item` for 1.21's `id`,
+  Create 6.0.8's camelCase keys and fluid ingredients, Forge's load conditions, an icon's `item`, and `c:` tags as `forge:`
+  (in the files and in the code that names them). A file in a shape it has not checked fails the build. 9 more test classes
+  carried (crossover, wear repair, gasket, fuel, refining and methanol recipes, the refining column, `/ce` pack commands).
+  **All 749 required GameTests pass**; the 12 that waited on recipes and tags are required again. 3 are optional until wave 4
+  (part_effects files and config presets). On the way:
+  - The port's packets were already on one `SimpleChannel`; `PacketRoundTripGameTests` now sends every registered payload
+    through its encoder and decoder, and fails for a payload with no sample. `DataLoadGameTests` checks every shipped
+    recipe, advancement and loot table loaded, since 1.20.1 skips a bad file with only a log line.
+  - The flywheel parts are left out, so their recipes, loot tables and the smooth-flywheel advancement are too; Full
+    Driveline and Chief Engineer drop that criterion on the port so they can still be earned ([PORTS.md](PORTS.md)).
+  - A mixin added on master (`KineticFlickerAccess`) was missing from the port's mixin config and crashed the test server
+    on first use; `port.py` now fails when the two configs differ.
+  - `CodecFuzzGameTests` is not carried: its subjects are 1.21 codecs the port does not have.
+- **Progress, 2026-12-08, wave 4 done:** the port ships the rest of the data and the assets: structures, cam profiles,
+  part effects and the config presets (the 3 tests waiting on them are required again), NeoForge's furnace fuel map read
+  through Forge's burn time event (soot burns 200 ticks), and lang, models, blockstates, textures, sounds and Ponder scenes
+  through `forge1201/assets.py`, which moves NeoForge's model extensions to Forge's names and fails on a missing model or
+  texture. `StructureFilesGameTests` reads every structure file as 1.20.1 does: all read and name only blocks the port
+  has, but the Cast Flywheel in the flywheel scene (wave 5 drops that page). **All 751 required GameTests pass**, none
+  optional. No client has been started yet (wave 5).
+- **Progress, 2026-12-08, wave 5 done:** a development client runs the port, and **the main build's client audit passes
+  on it**: 2,274 checks, none failed (models of every block state and item, every partial model, names, sounds, particle
+  sheets, every one of the 175 Ponder storyboards played to its end, the running fleet with heap, direct memory, frame
+  times and sound voices tracked, the headphones, the thread churn). Two skips: no battery near the player (the main
+  build skips it too) and the flywheel goggles (left-out parts). Two log warnings, both Forge 47 saying "Correcting" as
+  it writes a new config file, which it does for every mod's.
+  - The client mixins have their own config on the port. Four target 1.20.1 code that is the same; the goggle overlay's
+    is ported by hand, as Create 6.0.8 is handed the screen size rather than asking for it.
+  - The audit is carried by `port.py`, with its rewrites in `forge1201/audit_rules.py`. Its KubeJS, CC: Tweaked, Jade,
+    Curios, JEI and EMI checks stand in as their no-mod path until wave 6. `creativeTabListsEachItemOnce` needs a client
+    on 1.20.1, so the audit runs the same checks (`CreativeTabOnce`).
+  - The flywheel Ponder scene is not shipped. The harnesses are left out of the port's jar, as on the main build.
+  - Not yet: the visual smoke test compiles but has not run, the jar and its refmap are untested (wave 6), and the audit
+    has run once. In that run, the fourth thread churn break took 48 ticks to bring its note back (main: 2), inside the
+    audit's limit.
+- **Progress, 2026-12-08, wave 6's jar:** the jar a player would install (`reobfJar`'s, in SRG names) **runs on a real
+  Forge 1.20.1 server and client** made by Forge's own installer, with Create 6.0.8's released jar and nothing else. On
+  the server (the main build's `JarServer`, now able to take a Forge install), every block is placed and ticks, and the
+  diesel, spark and rotary fixture engines built from console commands turn, before and after a restart. A real client
+  (`forge1201/jar_client.py`, offline) opens that world and closes cleanly, with every mixin applied from the refmap's
+  names but the GameTest-only one, and no mixin, model or mod error in its log. Found on the way:
+  - **The jar would have loaded none of its mixins.** Forge 47 finds a mod's mixin configs only through the jar
+    manifest's `MixinConfigs`, which the build did not write; the dev runs pass them on the command line, so every
+    earlier check passed without it.
+  - The jar shipped the two flywheels' blockstates, so it named blocks it does not register.
+  - Both checks run with Mixin's injection counting, since the mod's configs let an injector that finds no target pass
+    silently, which is just how a wrong refmap entry would look.
+  - `mods.toml` now carries the mod's real name, logo and description; the jar is versioned `2.9.0-rc` as a test build
+    until the author picks the port's number (open question 4).
+  - Not yet: the compat rows (wave 6's second half), how the client looks, and a client joining the dedicated server.
+- **Progress, 2026-12-08, wave 6's first compat row: JEI passes on the port.** The mod's JEI plugin is carried
+  (`forge1201/compat_rules.py`), built against JEI 15.75 for 1.20.1, whose API has nearly all the calls JEI 19's pages
+  use; only Forge's fluid type class and the refining page's recipe type differ. The client audit with JEI loaded passes
+  (2,277 checks), and JEI was given every refining route, fuel and part page. JEI 15.75 needs its config library
+  (`mezz_config`), which a player installs with it. The other rows are still to do.
+- **The waves.** Each ends with the port compiling and its checks passing before the next starts.
+
+| Wave | Work | Done when |
+| --- | --- | --- |
+| 0 | The simulation as its own module; no Java 21-only language or library use in what the port takes. **Done** | Main build and `compat/` baselines untouched; `forge1201` has no language-level error |
+| 1 | Rewrite rules and registry: `DeferredHolder` to `RegistryObject`, `ForgeConfigSpec` and the config bridge, event bus and mod loading, fluids (fluid type and bucket per fuel), the access transformer and the mixin files against 1.20.1 names. One `@Mod` class (the spike's collides with `CreateEngines`) | Registry, config and fluids compile; the mod loads in the GameTest server. **Done** |
+| 2 | Blocks and block entities: `use` in place of `useItemOn` and `useWithoutItem`, no `MapCodec`, save and load without registry lookups, capabilities with `getCapability` and `LazyOptional`, item data components as item NBT, the engine scanner and controller | Every engine builds, runs and saves; the engine GameTests that need nothing client side pass. **Server side done (2026-12-08):** 664 required GameTests pass: 91 of the mod's classes and the port's own; 12 more are optional until waves 3 and 4 |
+| 3 | Networking on a `SimpleChannel`, commands, advancements (1.20.1 classes and JSON), recipes (serializers and JSON), loot tables and tags | Recipes, advancements and loot load; every packet round trips. **Done (2026-12-08):** 749 required GameTests pass |
+| 4 | Data folders renamed by the build to the plural names 1.20.1 wants, `pack.mcmeta`, lang and models as they are. Structure files (Ponder scenes, world fixtures) are 1.21 NBT: regenerate or check each | Data loads with no log error; every structure loads. **Done (2026-12-08):** 751 required GameTests pass; the world fixtures go with their tests in wave 7 |
+| 5 | Client: Flywheel 1.0.6 visuals, partial models, renderers, particles, the engine note and machinery sounds, mixins, tick and frame events, Ponder 1.0.91 pages and tooltips | Client audit on the port passes: models, Ponder sweep, the running fleet, leaks. **Done (2026-12-08):** 2,274 checks pass, none fail |
+| 6 | First the built jar (moved up from wave 8, author, 2026-12-07): it and its mixin refmap run in a normal Forge install, client and server, giving a release candidate jar to test. Then optional mods that exist for 1.20.1, one compat row at a time, as in [PORTS.md](PORTS.md) | The jar loads on both and an engine runs; each row green, red with its cause, or not run  **Jar done (2026-12-08):** `jarServer` and `jarClient` pass on Forge 47.1.33 with Create 6.0.8. Rows: JEI green; the rest not run  **NeoForge 1.20.1 row (2026-12-09):** the same jar passes `jarServer jarClient -Pneoforge` on NeoForge 47.1.106 |
+| 7 | The GameTests carried to the 1.20.1 API and run on the port, then the smoke audits, property, stress and config matrix tests | A "Must pass" row in PORTS.md is green |
+| 8 | Release: its own record in `docs/releases/`, the author's Part 3 boxes, listings, changelog from the real diff, jar named with the Minecraft version | Signed record; the tag is the author's |
+
+- **Excluded until the author says:** the engine flywheel parts (cast, data and dual-mass flywheels, `FlywheelSpec`, the flywheel
+  data map and `SpringPackLag`). They would need `FlywheelSpec` moved into `sim/` first. Create's Flywheel library itself is in.
 - **Not in the port without a decision (1.21 only):** Sable and Aeronautics (whether a 1.20.1 build of either exists was never
   checked), and anything added since the branch that leans on a NeoForge or Create 6.0.10 feature the 1.20.1 build lacks. Each one
   dropped is named in the port's changelog.
 - **Open for the author:** (1) whether wave 0 alone lands in the 2.9 jar's source and the rest follows, or the whole port waits;
-  (2) whether Create 6.0.8 is the floor; (3) the first port release's smallest honest scope (proposed: waves 0 to 5 and 7, so
+  (2) whether Create 6.0.8 is the floor; (3) the first port release's smallest honest scope (proposed: waves 0 to 5, wave 6's jar check and wave 7, so
   every engine builds, runs, saves and its GameTests pass, with the optional-mod rows written "not run" where there is no
   1.20.1 build); (4) the port's version number and jar name (proposed: built from a 2.9.x tag's source, named with the Minecraft
   version, with a record of its own in `docs/releases/`); (5) whether a Fabric port is dropped for good (the plan says so).
 - **The port is its own release** under [STABILITY.md](STABILITY.md): its own signed record, its own gate run on the port, the
   author's Part 3, and a status row that says what it is. The main build's promises stay about the main build.
+- **2026-12-10, asked by the author:** the port publishes from the same tag as the main build, under the same version
+  number (answers open question 4: `X.Y.Z-1.20.1`). Its gate and Part 3 boxes are a section of that release's record, not
+  a record of its own, and the record names its channel.
+- **2026-12-10, the author:** the ports release with 2.9.0, and Create 6.0.8 is the lowest version supported, being the only
+  one tested (answers open question 2; `mods.toml` already asks for `[6.0.8,6.1)`).
+- **2026-12-10, wave 7 done.** The remaining GameTest classes are carried, except those about Sable, the flywheel parts,
+  optional mods not wired up, the tutorial video and 1.21's own codecs; the simulation's tests run on Java 17 (`simTest`).
+  It found two port bugs, both fixed: pipes could not feed the Flare Stack, and a corrupted Flare Stack save threw. The
+  figures of the last run are in `forge1201/PORT-STATUS.md`.
+- **2026-12-12, asked by the author:** the engine flywheel parts are in the port (Cast and Dual-Mass Flywheel, the addon
+  flywheel and its data map, their recipes, Ponder page, advancement and tests), which ends the exclusion above.
+  `FlywheelSpec` did not have to move into `sim/`.
 
 ### Tier 2: a design written, waiting for the author
 
 #### Split crank pins (UnknownUser, "split crankshaft-pins", 2026-12-06)
+
+**Built 2026-12-11, the author's go-ahead, not as designed below** (the author asked for "some kind of modification or attachment to
+any existing throw that lets you modify 2 angles instead of 1"). A **Split Pin** item goes on a cylinder that has a rod (a block state
+`split_pin`, in the parts slots after the rod); the throw gets a second value box, the **Split Pin Angle** in 5 degree steps, shown while
+a rod on it has a pin; that rod's top dead centre is the throw's own less the split angle. `FiringPlanner` chooses the split angles of
+throws that have such a rod, in the smooth style; nothing else changed in the plan, and a plan with none draws the same random numbers
+as before. Nothing in `sim/` moved. Surveyed in `SplitPinPlannerTest`: V-twins at 45, 60, 75 and 90, a V4 and a V6 at 60 and 90 all
+reach even firing on split pins, and the V-twins do not without. Open: the Ponder page and the goggle line for the angle, the model of
+the stub and the item's texture (the author judges both), and whether a throw with three or four rods wants more than one split angle.
+The design as first written follows.
+
+**2026-12-11, later:** the Ponder page is built (`split_pin`, `SplitPinScenes`, held by `SplitPinPonderTest`), and the item is now a
+model of the forged part (two steel half-pins on a cast-iron web, `tools/models/cylinder.py`) in place of the flat texture; the
+author still judges it. Still open: the goggle line for the angle and the stub's model.
+
+**2026-12-11, redone at the author's word** (the pin goes on the throw, not on a cylinder, and it changes how the rods look): the
+Split Pin is now a block state of the four Crank Throws (`split_pin`, removed from both cylinders, which halves their states; the
+throws' states double), fitted and taken off by hand with `PartInstallation`. The throw is drawn as a hub (`tools/models/crank.py`,
+`split_hub`) and two half-length pins each with its web (`split_low`, `split_high`) turned half the split angle either side of the
+throw angle, and the two rods lie side by side along the shaft (`EnginePoses.SPLIT_ROD_SETBACK`); the brass stub is gone. Which rod
+rides which pin is read from the cylinders (`SplitPins`): of exactly two cylinders on the throw, not straight across from each other,
+the one whose bank is ahead rides the pin ahead (+0.5 of the angle) and the other the pin behind (-0.5); else both ride the middle.
+Read from where they stand and not stored, a turned or mirrored blueprint keeps its engine with no change to the angle.
+`FiringPlanner.Cylinder` takes that share in place of a flag. Goggles on a throw and on a cylinder say it (`SplitPinGoggles`).
 
 A V-twin to a V4, and close to a V6, fires unevenly on a plain crank; a split pin offsets the two rods that share a pin by some
 angle so the engine fires evenly. The request is the Ford Essex and Taunus V4s.
@@ -3347,6 +3586,11 @@ angle so the engine fires evenly. The request is the Ford Essex and Taunus V4s.
   for a throw at a new angle.
 
 #### Diesel runaway when the turbo is damaged (CoalDusty, 2026-12-07; wear mode only)
+
+**Done (2026-12-09; the author's go-ahead: "work on diesel runaways").** Built as below with these settled: replacing the turbo is the
+only repair; no separate fuel cut-off; a Throttle's idle stop cannot close fully (5% at least), so on a leaking engine that lowest
+stop with no signal counts as shut. The flow is not proportional to boost below half a bar: it holds there, or an idling engine
+with its fuel shut could not run away. Figures are in [WEAR.md](WEAR.md). Not looked at or listened to in a client.
 
 The post gives only the title. On a real diesel a failing turbo seal lets oil into the intake, the engine burns it as extra fuel
 and the governor cannot stop it, since it does not control that fuel. This is a failure mode, so it exists in wear mode only; with
@@ -3386,6 +3630,253 @@ line, with power falling with size. The largest request, and the one most likely
   Sized. Anything that scales the engine itself breaks the 2.5 note and the Declined entry on stacked or resized cylinders, and is
   not proposed.
 - **Recommended:** answer in the thread that Pocket Sized covers the size and blueprints cover the design; build nothing.
+
+**Plan (author, 2026-12-13): build it.** The author wants small engines that fit compact vehicles, and decided: a **3D editor
+at the bench** (not "build full size and pack"); sizes **1/2, 1/4 and 1/8**; output **above what volume gives** (more than 35% at
+1/2), with the rotary's niche kept some other way; **one engine per casing** (coupled crank lines are not packed together); it
+**looks like the engine**, the running miniature itself, not a casing; it **unpacks to full size**; and **other mods' blocks** work
+in a design (named: Bits 'n' Bobs flanged cogwheels with chains and belts, Create: Connected Fluid Vessels and Item Silos). **Packing
+happens only at the bench, and only an engine packs**, never an ordinary contraption. Revised the same day: the first draft had 35%
+at 1/2, a plain casing, and unpacking, other mods' blocks and where packing happens left open. The bullets above are
+the 2026-12-06 reading and stay as written. Pocket Sized remains the answer for shrinking an engine already standing in the world,
+and the 2.5 note still holds for it; this is a new block beside it. Nothing that exists changes: new blocks and items only, so no
+guard moves. It is not a reopening of the Declined entry on extended or stacked cylinders: no cylinder changes size against its
+rod, the whole design shrinks evenly inside a new block. The Won't-do two-rod crank stays closed.
+
+What a player sees:
+
+- **Engine Bench**, a workbench block. Its screen is a 3D grid: orbit, zoom, slice by layer; blocks are placed, turned and removed
+  with the mouse, taken from the bench's own inventory (free in creative). The bench runs the real scanner on the design, so a
+  design is valid exactly when the same blocks would run in the world. The panel shows what the goggles would (cylinders, firing
+  score, rating and fuel use at the chosen size) and marks the part at fault (no head, no feed). Size chooser: 1/2, 1/4, 1/8.
+- **Saving:** designs are blueprint strings (the existing codec and its server-side import checks), and any blueprint loads into
+  the bench, so an engine first built full size in the world can be packed too. This covers the thread's "save the schematic".
+- **One engine per casing:** one crank line or one rotor line. A design whose lines are geared 1:1 together (one coupled engine in
+  the world) is refused, with the reason; each line is packed alone and coupled outside.
+- **Only engines pack, and only at the bench.** The bench refuses a design in which the scanner finds no working engine, and every
+  block in it must belong to that engine: one of its parts, on the drive line from the crank to the output shaft, on a fluid line
+  to one of its feeds, or (carried blocks) touching one of those. A loose block, or a design that is really a storage box, a farm or
+  a Create contraption with an engine bolted on, is refused and the offending blocks are marked. Nothing else packs: no wrench, item
+  or survival path packs a structure standing in the world.
+- **What a design may hold**, sorted by what a block does, not by which mod it comes from:
+  1. This mod's engine blocks, working as they do in the world.
+  2. Anything Create's rotation propagation joins: shafts, cogs, gearboxes, belts, and other mods' kinetic blocks that join
+     Create's networks, such as Bits 'n' Bobs flanged cogwheels and chain drives. They carry the crank to the output shaft; the
+     ratio is worked out once, at pack time, through Create's own propagation (the reflection `CrankCoupling` already uses), and
+     they turn in the miniature.
+  3. Fluid stores and pipes: any block with the fluid capability (Create tanks, Create: Connected Fluid Vessels) and pipes. Inside
+     a pack, the stores that pipes join to a fuel feed (or to oil or coolant) are its tank; flow is not simulated pipe by pipe. The
+     casing's inlet fills them.
+  4. Everything else is carried, if it touches the engine or one of its lines: drawn in the miniature, saved with its data, given
+     back on unpacking, with no job. An Item Silo is here: it keeps its contents, which cannot be reached while packed.
+
+  Refused: another packed engine (no packs in packs), anything that makes power (motors, steam engines, other mods' generators),
+  contraption and train blocks, and a design whose saved data passes the blueprint cap (1 MiB unpacked, as for imports), which
+  also keeps a pack from compressing storage without limit. The allowed and refused lists are block tags, so packs can extend
+  them.
+- **Ports:** the design's bounding box is the casing. A pipe that reaches the box edge becomes a fluid inlet on that face of the
+  packed engine; an air intake or exhaust outlet on the edge becomes the intake or exhaust port; the shaft that reaches the edge
+  (straight off the crank, or through gears, belts or chains) becomes the output shaft, the thread's open question. A Throttle
+  block in the design takes redstone on that face. No new hose item: a Create pipe connects to the port face.
+- **Making it:** the bench prints an **Engine Plan** item (design plus size). Built by hand at the bench with every part in its
+  inventory, or on a deployer line: a casing on a belt, deployers apply the plan's parts in order (Create's
+  `DeployerRecipeSearchEvent`, present on both loaders), one part per step, the item listing what is left. The result is a
+  **Packed Engine** item that places as a block.
+- **It looks like the engine:** the block is the design in miniature, at its size, running. Still blocks (any mod's models) are
+  baked into one mesh at pack time, the way Create's schematic preview draws a schematic. Moving parts (crank, pistons, rods,
+  cams, turbos, cogs, belts, chains) are drawn by their own renderers at scale and driven by the pack's simulation; Create draws
+  moving contraptions through Flywheel's embedded visuals with a transform, and the pack uses the same with a scale. A part whose
+  renderer misbehaves in the virtual world is drawn still; far away, only the baked mesh is drawn. Smoke, flame and failure
+  particles come out of the scaled ports, smaller. Footprint: the design box times the size, rounded up per axis, at least one
+  block; bigger footprints are a multiblock (1x1x1, 2x1x1, 2x1x2, as the thread asks).
+- **Hitbox:** outline and collision are the design's own shapes, scaled, joined and spread over the multiblock's cells, worked out
+  at pack time and saved. A test holds them to the scaled parts, as `HitboxFitTest` does for the parts themselves. Goggles and the
+  wrench work on any part of it.
+- **Sound and goggles:** the design's own note, quieter and higher as it shrinks (the author judges by ear); the design's readouts.
+- **Wear mode:** parts wear inside it; they are serviced at the bench (the pack goes back in, worn parts are swapped in the
+  editor) or by unpacking it.
+- **Unpacking:** sneak and wrench the pack. If the full-size box is clear and the player could place every block there (each
+  placement goes through the usual place event, so claim mods are honoured), the engine is set down full size with every block's
+  data (wear, paint, fuel, gears, a silo's contents), and the empty casing drops. Otherwise it refuses and names the first blocked
+  spot. Repacking goes through the bench: load the engine's blueprint and assemble again, reusing that casing. Nothing may be made
+  or lost across packing, unpacking and repacking; a test holds that.
+
+**Power, and keeping the rotary's niche.** First figures, none approved, all in one data file so the author can tune after
+playing:
+
+| Size | Output | Fuel per SU | Cooling | Casing | A gasoline four (about 20k SU full size) |
+| --- | --- | --- | --- | --- | --- |
+| 1/2 | 60% | +10% | 50% | brass tier | about 12k SU |
+| 1/4 | 35% | +20% | 25% | precision mechanism tier | about 7k SU |
+| 1/8 | 20% | +35% | 12% | end-game tier | about 4k SU |
+
+That is far denser per block than any full build: a four that fills 72 blocks makes about 4k SU from one block at 1/8. What keeps
+the rotary in its place, proposed together:
+
+- **Rotaries pack too,** at the same figures, so at every size a packed rotary is still the most compact engine for its SU; the
+  niche holds size for size.
+- **Heat.** A pack sheds heat through a smaller surface: its radiators work at the Cooling figure while it makes the Output figure.
+  Under sustained full load it meets the existing soft overheating power loss (no new failure) unless its design carries more
+  cooling than the full-size engine would need. Bursts, as a vehicle drives, are fine; running a factory flat out is not where a
+  pack shines. A full-size rotary has no such limit.
+- **Running costs:** fuel per SU rises as size falls, the casing climbs a tier per size, and repairs need the bench or unpacking.
+- **The check (stage 5):** on the dyno, a 1/2 piston pack must not beat a full-size rotary of the same SU on sustained SU per block
+  at the same fuel. If it does, the Cooling figure moves first.
+
+The simulation is not touched if the scales can be applied from outside: displacement and shot by Output, friction for the fuel
+penalty, where `part_stats` are applied (outside `engine/sim`; the 0.1 floor of `part_stats` does not bind, since the pack's
+multiplier is its own), and the Cooling figure where radiator capacity is handed to the simulation. If `CylinderSpec` refuses the
+smaller scales, or cooling can only be scaled inside `engine/sim`, that is a sim change and needs pitest. Check both first.
+
+Stages (each one ships and commits alone):
+
+0. **Spike, small; it decides the rest.** Run `EngineScanner.scan` and `EngineController` on a catnip `SchematicLevel` (a real
+   `Level`, shipped in Ponder on both loaders: 1.0.82 for NeoForge 1.21.1, 1.0.91 for Forge 1.20.1) holding a design, on the server,
+   with fuel, air and the shaft bridged to the packed block, and walk Create's rotation propagation inside it for a gear ratio. List
+   every place the scanner or the inputs reach outside the wrapped level (neighbour lookups, world fluids, pollution, altitude) and
+   give each an adapter. Done when a GameTest shows a packed one-cylinder design running and publishing its scaled SU.
+1. **Packed Engine and its runtime, no editor yet:** the bench block with a plain blueprint slot (paste a
+   string, press pack) standing in for the editor, so packing is at the bench from the first build; the one-engine and engines-only
+   rules (a contraption, a loose block and a coupled pair are refused, each a test), footprint and multiblock, ports, scaling and heat, the miniature (baked mesh plus this mod's moving parts), hitbox, sound,
+   goggles, save and reload, wear, unpacking. Tests: GameTests (runs; scaled rating; ports feed and exhaust; overheats under
+   sustained load; survives reload; unpacks and repacks with nothing made or lost; wear mode off moves nothing) and unit tests for
+   footprint, scale and outline arithmetic.
+2. **The bench editor:** the 3D view (drawing the `SchematicLevel` as Ponder does), placing and removing from the inventory, the
+   validation panel, the size chooser, blueprint import and export. The server checks every edit (size limit, block tags, as for
+   blueprint imports). Tests: codec round trip, hostile packets, a visual smoke shot.
+3. **Assembly:** by hand at the bench, the deployer line, the plan item, recipes and tier costs, a JEI page.
+4. **Other mods' blocks:** Bits 'n' Bobs flanged cogwheels, chains and belts, Create: Connected Fluid Vessels and Item Silos. A
+   compat test row each (packed, run, unpacked, nothing lost; chains and cogs turn in the miniature), on each loader that mod ships
+   for; then the four kinds above for any block, with the tags as the switch.
+5. **Balance and finish:** tune the table on the dyno against full builds and rotaries, packed and not; sound by ear; a Ponder
+   page; an advancement only if it rewards use (running a 1/8 engine under load, say); the trailer part (`ShowcaseRun` pad and shot,
+   caption, edit, `trailer-parts.txt`); docs (LISTING, README feature list, DATA.md for the scale file and tags, COMPAT.md rows, a
+   guide page); the Forge 1.20.1 build (rules or overlays for its Ponder, Flywheel and Create versions).
+
+**Size:** very large, the biggest 2.9 item after the port. It stays in 2.9 Tier 2 and can ship stage by stage: stages 0 and 1
+alone give small engines from blueprints.
+
+**Open for the author:** the figures; the Discord tag (Planned would fit; tags are the author's to change).
+
+#### Differentials, more depth (author, 2026-12-11; approved in part, Torsen built)
+
+The author asked what more the two 2.8 differentials ([above](#differentials-two-engines-on-one-shaft-one-engine-on-two-loads-author-2026-12-03-proposed))
+could do. Approved: a torque-sensing tier, the four summing upgrades, and the vehicle ideas below (to be expanded and settled
+with the author before building). Every item is a new block or a new option whose default is today's behaviour, so no existing
+build changes ([COMPATIBILITY.md](COMPATIBILITY.md)). Every figure here is a first proposal.
+
+**Decided (author, 2026-12-11): no wear on the driveline.** Wear belongs to engine parts; a clutch pack that wears would be the
+first driveline part to, and the Dual-Mass Flywheel would have to follow. The old plan's "in wear mode the pack wears while it
+slips" (above) is dropped, and so is the "no clutch wear" gap in "Also saved". Heat or failure effects on a slipping clutch are
+not proposed either.
+
+##### A torque-sensing differential (Torsen)
+
+A third differential block, above the brass one in the ladder, whose bias is not a setting but follows the loads, as a Torsen
+gear set does. Today's `DifferentialSplit.split` takes a bias dial; this block computes the bias from the **load ratio** of the
+two sides instead.
+
+- **The law** (`engine/sim`, a new function beside `split`): let the ratio be the heavier side's load over the lighter's, and the
+  **bias ratio** (TBR) the most torque the grippy side may carry over the slipping one. While the ratio is within TBR the
+  sides turn together (bias 1, locked); past it the bias falls as TBR over ratio, so a side that loses its load is let go
+  smoothly, never in a step. Loads are stress per RPM, which does not depend on speed, so the bias cannot feed back on itself.
+- **The dial** is the TBR, a Create value box, 1.5 to 5 (first proposal, default 3). Redstone lock and comparator as the other block;
+  the comparator reads slip by the same law.
+- **Honest limit, shown in Ponder:** a wheel hanging in the air (counted as `AIRBORNE_TORQUE`) gives a ratio far past any TBR,
+  so the grippy side gets TBR times almost nothing. A Torsen helps a wheel that loses some grip, not one lifted off the ground;
+  that is the locker's job (the redstone lock, or the auto-lock build in the vehicle section).
+- **Build:** unit tests of the law (edges: ratio 1, ratio at TBR, a zero load, non-finite input), a GameTest in
+  `DifferentialGameTests` style (loads change, the split follows, no flicker through `FlickerBudget`), pitest, goggle lines,
+  a Ponder scene, recipe, model, hitbox, translations.
+
+##### The summing differential, four upgrades
+
+**Built (2026-12-11), unseen in game.** `DifferentialSum` takes a share, a `Dropped` state and `overrun` (60% / 75%); the block has two dials (torque to engine A 30 to 70, overrun clutch off/on, stacked on the same faces), goggle lines per engine and `summing_share_a` / `summing_share_b` Display Link sources. Tests: `DifferentialSumTest`, `SummingUpgradeGameTests` (held cranks and one real engine). Item 4's tests are written (2026-12-12): `SummingTwoEngineGameTests` (a governed spark engine against a governed diesel, an inline twin against a single, one engine starved mid-run with the clutch off and on) and the save and reload in `SummingUpgradeGameTests`. The Ponder page shows both dials. A starved engine coasts down slowly under a light load (about a minute from 150 RPM) before the output settles at half.
+
+All four are on the existing block, default off or even, so a saved build behaves as before.
+
+1. **Torque bias dial** (value box, 30 to 70% to engine A, default 50). Speed stays the mean; the dial weights the **load**
+   each engine is handed back. At 50 it is today's half and half. The capacity law generalises cleanly: engine *i* carries
+   share *wᵢ* of the output, so the output can carry `min(capA / wA, capB / wB)`, which is `2 × min` at 50/50
+   (`DifferentialSum.outputCapacity` and `engineLoad` take the weight). A big engine takes 70%, a helper 30%.
+2. **Overrun clutch** (an option on the block, default off). Today a stopped engine gives half the other's speed and carries no
+   load, so a stalled or idling partner halves the output. With the clutch on, an engine whose speed falls below a set share of
+   the other's (first proposal 60%, released again at 75% so it does not chatter) is dropped: the output turns at the running
+   engine's speed, its capacity is that engine's alone, and the dropped one is neither driven nor loaded. The engine and its
+   starter are untouched. Changes go through `FlickerBudget`. Goggles say when it is out.
+3. **Load-sharing readout.** Goggles list each engine's speed, its share of the output torque, and whether it is carrying
+   the output or dropped. A Display Link source for each engine's share, so a dashboard can show who is working.
+4. **A test with two real engines.** The 2.8 tests use bare cranks with speeds set by hand. Owed in
+   `SummingDifferentialGameTests`: a spark engine and a diesel (unmatched speeds, one governor each), a big and a small one, one
+   engine starved of fuel mid-run (with and without the clutch), save and reload. The roadmap's open gap in "Also saved" closes
+   with it.
+
+`engine/sim` code changes in `DifferentialSum`, so pitest reruns and `compat/behaviour.txt` and `compat/trajectories.txt` must
+not move (the new arguments default to today's figures).
+
+##### Vehicle drivelines (Offroad, Aeronautics, Sable), expanded
+
+What Offroad can and cannot show the differential is settled above: a wheel's air state and brake are read, ice and surface grip
+are not, and a traction controller block stays dropped. These build on that without reading Offroad's private fields.
+
+1. **A centre differential: all-wheel drive with a torque split.** A real centre differential splits torque unevenly (a planetary
+   gives 40/60 or 30/70), and nothing in the mod does that yet. A **Torque Split** dial (30 to 70%, default 50) on the new block,
+   implemented as a weight on the loads in `DifferentialSplit` before the law runs (50 is today's equal torque). Front and rear
+   axle differentials hang off its two outputs. **Checked 2026-12-11 (author: plan it, verify first):** `DifferentialLoads` follows
+   each network member's `source` chain back to the differential, so wheels behind an axle differential reach the centre one
+   through that axle's block, and their stress counts on the right side; the axle's own shares do not depend on the centre's, so
+   there is no feedback loop, and `ceiling` is per block, so nesting cannot push a block past Create's speed limit. The read of the code
+   says nesting works with no change to the loads. `NestedDifferentialGameTests` (written the same day: a centre
+   differential, a front one with two presses on its west output, one press on its east) holds it to that; it ran in the full
+   GameTest run with no failure of its own, but that run's log keeps no per-test pass record, so rerun it alone before counting it
+   as verified. Known, and faithful to a real open differential: an axle with one side unloaded passes almost no torque, so the
+   centre one sees it as nearly unloaded and sends it speed. **Plan (author, 2026-12-11):** the Torque Split dial, the block's goggle
+   and Ponder lines, and a GameTest of front, centre and rear together.
+2. **A steering input.** Brake steering (a wheel braked by redstone) works but wastes the energy as heat in a brake. A steering
+   differential instead **forces the split**: redstone strength on a left face and on a right face shifts the shares to
+   `1 - s` and `1 + s`, with `s` the strength over 15 times a limit under 1. The shares always add to 2, so the mean speed is the
+   input's, as a differential's is, and the driven side's speed is set rather than found from loads. It sits on top of any tier's
+   law, then runs through `capped` and `settle`. The outputs are a new block (steering differential), because the existing one's
+   faces and its any-face lock must not change. Counter-rotating propellers and tank-style tracks steer by the same signal.
+3. **Props and yaw (Aeronautics, Sable).** A helicopter or twin-prop aircraft with a prop on each output turns by running one faster:
+   the steering input is the yaw control, a Linked Controller key through a redstone link. Two props on one differential also
+   share an engine's torque evenly with no matching, which is the point of the block. Counter-rotation is one gearbox on one side,
+   as Create already does; the `ceiling` rule stops a prop being driven past Create's speed limit.
+4. **An automatic locker, as a build and a Ponder page (author, 2026-12-11: plan it).** The comparator-back-into-the-lock loop already works on the 2.8 block.
+   A Ponder scene showing the three-block build (differential, comparator, repeater or subtractor to set the threshold) costs
+   a scene and nothing else, and answers the dropped traction controller without a new block.
+5. **Dashboards.** A Display Link source for the slip and each side's speed, so a vehicle can show wheel slip on a board.
+
+**Built (2026-12-12), unseen in game.** Item 1 is its own block, the **Centre Differential** (the Differential with a
+torque split dial), not a dial on the Torsen. Item 2 is the **Steering Differential**: the two free faces beside the input
+steer (up, south or east speeds up that side's output), the face opposite the input holds it straight, the dial is the
+limit (10 to 90%, default 50), and with no signal both turn at the input speed. Item 3 is its Ponder page; no code of its
+own. Item 4's loop was already in the Differential's Ponder page. Item 5: `differential_slip`, `differential_speed_a`,
+`differential_speed_b` on every two-output differential; the Summing Differential's share sources, registered but never
+attached to the block, are attached too. Tests: `DrivelineSplitTest`, `VehicleDifferentialGameTests`. Still owed: a
+front, centre and rear build on wheels, and the steering face choice tried in a real vehicle.
+
+**Redesigned (2026-12-12, author: too like the Torsen), before any release.** The block is now the **Center Differential**
+(American spelling, id `center_differential`), laid out as a transfer case: rear output straight through, front output out
+one side, a planetary set in a copper drum, and a viscous coupling (`DifferentialSplit.viscous`, bias `1.5s / (1 + 1.5s)`
+for an unlocked slip `s`) in place of the lock dial. The notes above describe the first build. Unseen in game. The copper drum is now a square
+casing (author: needs to be blocky).
+
+**Ports moved (2026-12-12, author), before any release.** The Center Differential takes the drive in on top and sends it out
+the front and rear faces, opposite each other; the straight-through rear output is gone. A bevel pair takes each output off
+the planetary set. The Torsen's gear train is redrawn with fewer, longer gears.
+
+**Removed (2026-12-12, author: unnecessary), before any release.** The Steering Differential is gone, with its forced split,
+its Ponder page (item 3 with it) and its goggle lines; brake steering on the Differential remains. The Centre Differential
+stays. No steering face choice is owed any more.
+
+**Not proposed:** reading Offroad's surface grip or ice (a compat feature of its own, as above), a transfer case with gear ranges
+(the Transmission was removed on purpose), and any wear on a differential.
+
+**Open for the author:** the Torsen's name, recipe and its place in the ladder (a precision-mechanism block above the brass
+one is the guess); the TBR range and default; whether the steering differential and the Torsen are one block with a mode or two
+blocks; the overrun clutch's two thresholds; and which of the vehicle items (1 to 5) go in first. The whole list adds a Ponder
+page for each new block, goggle lines, hitboxes, recipes, trailer lines, and changelog entries from the real diff.
 
 ### Tier 3: lowest priority
 
@@ -3432,12 +3923,14 @@ These came from earlier versions' plans, checked against the code and the 2.8.1 
 lost. Each is the author's to place; none is given a tier.
 
 - **Faults heard by ear** (2.4; not built). Knock lands on the firing that knocked, a worn rod knocks in time with the crank, a blown
-  gasket chuffs in time with its cylinder; wear mode only, sound only. It could go with the subtitles.
+  gasket chuffs in time with its cylinder; wear mode only, sound only. It could go with the subtitles. **Built 2026-12-12**, not
+  heard in game.
 - **Heat leftovers beyond the toggle:** whether the Radiator's waste heat can warm a basin above it; the Display Link now gives
   degrees where 2.3 gave another number, so a 2.3 board reads differently (the toggle above does not fix that).
-- **Differentials, the unfinished half** (2.8): no sound and no clutch wear; the lock dial stands in for open and limited-slip tiers, so
+- **Differentials, the unfinished half** (2.8): no sound (clutch wear is decided against, 2026-12-11: no wear on the driveline); the
+  lock dial stands in for open and limited-slip tiers, so
   whether limited-slip becomes its own upgrade item, and the dial's range and default, are open; the summing block's tests use bare
-  cranks, so a run with two real engines is owed. The 2.8.0 changelog in [LISTING.md](LISTING.md) still calls them "in progress".
+  cranks; runs with two real engines came with the upgrades (2026-12-12). The deeper plan is under Tier 2, "Differentials, more depth". The 2.8.0 changelog in [LISTING.md](LISTING.md) still calls them "in progress".
 - **Reach** (2.5): WTHIT and The One Probe rows are not built (Jade and Forge Energy into batteries shipped); the Pocket Sized (tested at
   0.32.0, players run 0.40.3) and Aeronautics ([COMPAT.md](COMPAT.md) reads red on 1.2.1; the badge reads 1.3.2, players run 1.3.3)
   rows are stale and need a rerun; the Create: Petrochem world pass is open.
@@ -3468,6 +3961,139 @@ changelog line; anything in `engine/sim` re-runs `pitest` (the balanced throw, t
 model change moves its hitbox in the same commit; the new lines go through the translation harness; and 2.9's trailer is composed
 afresh ([SMOKE.md](SMOKE.md), "The trailer"). Behaviour changes in wear mode only are checked with the mode off to show nothing
 moved. Any change to an existing number needs the author's explicit say-so and goes in the release record's Exceptions.
+
+## 2.10 (author, 2026-12-16; planned)
+
+### Prop wash cools a radiator
+
+**Built 2026-12-18** (`compat/sable/PropWash`, `SableBridge.washToward`, `RadiatorBlockEntity.lookForFan`; setting `heat.propWash`,
+on by default as the author's 2026-12-16 request names the change; `SablePropWashGameTests`, `PropWashTest`). Read from
+Aeronautics 1.3.2's classes: a small propeller's airflow is 0.1 times its RPM at the default config, the Propeller Bearing's
+0.05 times the root of its sail power times RPM, so airflow times 10 stands for the fan's RPM, capped at 256. The wash goes along
+the propeller's facing when its thrust is positive and the other way when negative (the same sign Aeronautics pushes entities
+by). A Propeller Bearing counts only for a radiator in line with its hub, not beside its blades. Not yet seen in game: the
+sign of the wash against the visible blades, and what a bearing's real airflow is.
+
+A radiator counts an Encased Fan blowing at it and its own structure's speed, but a Create Aeronautics propeller right in
+front of it does nothing. It should count as a fan does (author, 2026-12-16).
+
+- **How it is read:** the small propellers and the Propeller Bearing both implement Sable's
+  `dev.ryanhcode.sable.api.block.propeller.BlockEntityPropeller` (`getAirflow`, `getBlockDirection`, `isActive`; read from
+  Aeronautics 1.3.2's classes). Ask through `SableBridge`, so Aeronautics is never named and any other Sable propeller works.
+- **Where:** beside `RadiatorBlockEntity.lookForFan`, same reach and clear-air rule, the strongest source wins and
+  nothing stacks. A propeller counts on the side its wash reaches, which is behind it when pushing and in front when its
+  thrust is reversed.
+- **To settle first, in game:** what `getAirflow` returns at a given RPM, and so how it maps to the fan's RPM scale; and for
+  a Propeller Bearing, whose blades are a contraption a few blocks wide, which cells beside the hub count as in the wash.
+- **Open for the author:** it only ever cools more, but it does change how a build made before it runs. Proposed: a
+  `[compat]` setting, on by default, approved by name and recorded under Exceptions; off by default if not.
+- **Tests:** a GameTest in the Sable run (a hot engine, a propeller blowing at its radiator, then stopped, then facing
+  away), the goggles line naming the source, the radiator's Ponder page, `CONFIG.md` and the changelog.
+
+### Carburetor
+
+An intake part that does the fuel mixing, for an early engine with no injectors to tune and no MAF sensor (author,
+2026-12-17). One feeds every cylinder on its intake network, however many.
+
+- **What it does:** each cylinder gets its shot from the air it drew in, at a fixed 1.15 times balanced, at the moment an
+  injector would have given it, so the cam still times it and compression engines work. The heads on its network need no
+  Fuel Injector. This is the MAF sensor's metering with a fixed, rich target, so the burn code does not change.
+- **No dial.** A mixture setting at 100% would make it a MAF sensor for less.
+- **Costs:** the venturi takes 8% of the intake's flow, the mixture is rich, and there is no precision version or Injector
+  Assist, so the most it can give is the plain injector's limit.
+- **Fuels:** the early ones (author, 2026-12-17): Plant Oil, Used Oil, Diesel, Biodiesel, Gasoline and Kerosene (easier
+  to make than Gasoline, the author). Not Methanol (the author's example), nor Ethanol, the fuels for later builds. An item
+  or fluid tag names what it takes, so a pack or addon can add its own; a fuel it refuses gives no shot, and the goggles say why.
+- **Fuel cut and throttle:** the camshaft's redstone, the Compression Brake, the governors and the Throttle Body work as
+  they do with injectors. It has no throttle of its own.
+- **Fuel:** piped into the carburetor, which shares the engine's gallery with the heads.
+- **Beside other parts:** a head's injector does nothing on a carburetted network, and a MAF sensor there is ignored (the
+  goggles say both). Fuel Metering and the Timing Tool's *Tune fuel* have nothing to set.
+- **Recipe:** andesite casing, fluid pipe, copper and iron sheets; early, beside the Fuel Injector.
+
+### Plasma Injection System
+
+**Built 2026-12-17** (the carburetor and the `rpmScale` pass are not yet).
+
+A better spark plug, for later in the game but not the end of it (author, 2026-12-17).
+
+- **What it does:** takes the Spark Plug's place in a head or Rotor Housing. It burns a charge in 0.75 of the time, lights
+  down to 0.6 of the plug's leanest mixture (equivalence 0.3), and never fouls.
+- **Costs:** 2 sparks a firing against the plug's 1, so one alternator on the crank carries 12 cylinders, against 24 with
+  plugs and 16 with coils. A flat battery stops it as it stops a plug.
+- **Against the Ignition Coil:** the coil stays the cheaper step (burn 0.9, lean limit 0.35, soot mostly burnt through) and
+  does not fit on a Plasma Injection System.
+- **What it is not:** a fuel saving. In the sim a lean charge does less work per mB, so the lean limit buys steadiness under
+  boost and with worn parts, and the gain in power is at high RPM.
+- **Wear mode:** it wears as a plug does, more slowly.
+- **Recipe:** a Spark Plug, two electron tubes and a Precision Mechanism, two to a craft.
+
+### Balance, as measured
+
+A crude straight-four on the dyno, sea level, `sim.jar` of 2026-12-17, with the carburetor stood in for by the MAF metering
+at 1.15 and 0.92 flow, and the plasma burn by a shortened burn time. Peak power against a MAF sensor at 100%:
+
+| | Plant Oil | Diesel | Gasoline |
+|---|---|---|---|
+| Injectors at the default 100% | 74% | 91% | 82% |
+| Carburetor | 72% | 74% | 74% |
+| Injectors at 120% | 94% | 94% | 94% |
+
+- The carburetor's peak is just under an untouched injector's and well under a tuned one's. It is better away from that
+  peak: on gasoline, work a cycle at 64 RPM is 40.6 against 28.9 at the default, and at 192 RPM 16.0 against 14.2.
+- It does about 30% less work per mB than the MAF sensor.
+- On one turbo (0.6 and 1.5 bar; diesel, gasoline, and ethanol before it was left out) it makes 69% to 89% of the MAF engine's peak, never more.
+- A burn of 0.75 is worth a few percent of peak power on gasoline and somewhat under a fifth more work at 256 RPM; the coil's
+  0.9 is worth about 8% there. The lean limit and the battery cost were not simulated.
+
+The author approved this design on 2026-12-17. The numbers are a first pass and are the author's to tune. Not covered: precision parts, rotaries, stacked boost.
+
+### `rpmScale` pass
+
+Everything that depends on RPM has to behave with `power.rpmScale` and a raised `maxRotationSpeed` (author, 2026-12-17). The
+rule is the one [CONFIG.md](CONFIG.md) already states: the engine runs as at 1, and whatever shows or sets a speed uses the
+shaft's.
+
+- **The new parts:** neither has a speed of its own to set. The carburetor meters each cycle's air and the Plasma Injection
+  System draws charge each firing, so both work in engine speed. An alternator on the engine's shaft is geared with it, so
+  the cylinders it carries do not change with the scale.
+- **The audit:** every read of a speed, checked for engine or shaft: governors and both idles, starter, alternator,
+  supercharger (on the shaft and driven apart), differentials, flywheels and the spring pack, wear pace, sound and rev
+  effects, goggles, Dynamometer, Black Box, Display Link, Maker's Plate, Timing Tool, advancements, and what an addon's
+  torque source is handed.
+- **Tests:** one engine at scale 1, 2 and 8 with the limit raised to match gives the same engine-speed behaviour and the same
+  stress, with the new parts and without; and one unscaled engine above 256 RPM.
+- **A fix is a fix:** at scale 1 nothing moves. A change to how a scaled build already runs is listed under Exceptions.
+- **Not in scope:** the documented quirk that other machines on a faster shaft take more stress, which is Create's.
+
+**Audited and tested without the new parts (2026-12-17).** `SpeedPassGameTests` holds a governed engine at 1, 2 and 8, a
+and a starter with its own drive at 8; `SpeedScaleGameTests` keeps the Dynamometer and alternator. An unscaled engine
+past 256 is run by a precision cylinder with `bearingFriction` at 0, which tops out at 258: its speed and capacity are
+checked there, but not a Governor holding it (no small rig has the speed to spare).
+One fault fixed: the least capacity change worth publishing was not geared (list it under Exceptions in the 2.10.0 record).
+With the Plasma Injection System fitted (2026-12-18): `SpeedPassGameTests` runs a governed, plasma-lit engine on a battery at 1, 2 and 8 and holds the engine speed, the SU and the bank. Still to do: the same with the carburetor, once it is built.
+
+The three faults found, as the author decided them (2026-12-17):
+
+- **Governor under redstone:** the floor is 20 RPM of the engine at any scale (it was 20 of the shaft, 2.5 of the engine at 8).
+  The small test engine stalls at that floor at scale 1 too.
+- **Maker's Plate and blueprint:** the scale is saved with the stamp. A blueprint carries it only when it is not 1
+  (format 3, `CEBP3:`), so a default server's strings still open in 2.9; the price is that a blueprint stamped at 1 is
+  read at the server's current scale.
+- **Exhaust, smoke, shake and intake effects:** they stay on shaft speed, as the sound does.
+
+The first and second change builds only where `rpmScale` is not 1: list both under Exceptions in the 2.10.0 record.
+
+### Compatibility and what ships with them
+
+Both are new, so existing builds run as they did and `compat/behaviour.txt` and `trajectories.txt` must not move.
+
+- **Advancements:** one for running each. A carburetted cylinder must not count towards *Dialed In* or the MAF sensor's
+  rows, which its automatic 1.15 would otherwise hand out.
+- **Tests:** sim tests for the figures above (carburetor under MAF and under a tuned injector; plasma against coil),
+  GameTests for each block and item, `HitboxFitTest`, `pitest`, the Forge port.
+- **The rest:** models, goggles, Ponder pages, blueprints and the Bank Builder, wear (plasma), Sable weights, translations,
+  trailer shots, changelog.
 
 ## Known bug, not placed: a dry engine lends capacity while driven (found 2026-12-01)
 

@@ -197,14 +197,15 @@ def copper_panel():
     return rimmed(COPPER, inside)
 
 
-def painted(*pieces):
+def painted(*pieces, metal=None):
     """A tile put together from patches drawn by hand, each given as (column, row, lines). A character is a step of the
-    copper ramp (0 darkest, c lightest)."""
-    rows = [[COPPER[6]] * SIZE for _ in range(SIZE)]
+    copper ramp (0 darkest, c lightest), or of the ramp named."""
+    metal = metal or COPPER
+    rows = [[metal[6]] * SIZE for _ in range(SIZE)]
     for column, row, lines in pieces:
         for y, line in enumerate(lines):
             for x, c in enumerate(line):
-                rows[row + y][column + x] = COPPER[int(c, 16)]
+                rows[row + y][column + x] = metal[int(c, 16)]
     return rows
 
 
@@ -245,6 +246,23 @@ def intake_pipe():
     collar = ("9765",) + ("a876", "9765") + ("8654",) * 4 + ("6543",)
     end = ("99999995",) + ("97777764",) + ("97666664",) * 4 + ("96666654",) + ("54444443",)
     return painted((0, 0, tube), (0, 6, junction), (8, 0, collar), (8, 8, end))
+
+
+def exhaust_flange():
+    """The flange of an exhaust part, after Create's industrial iron: a lit lip, a dark groove and a banded panel, with no
+    rivets. Top left, 9 by 9: its face. Under it, 9 by 2: its edge. flanged() in tools/models/core.py lays them."""
+    face = ("899999998",
+            "922222225",
+            "927767725",
+            "925555625",
+            "926677625",
+            "925555525",
+            "927667725",
+            "922222225",
+            "855555554")
+    edge = ("999999998",
+            "444444443")
+    return painted((0, 0, face), (0, 9, edge), metal=IRON)
 
 
 def intake_bell():
@@ -936,6 +954,7 @@ def main():
         write_png("particle/glow_%d" % index, glow(17 + 11 * index))
     for name, painter in (("brass", brass), ("maker_plate", maker_plate), ("maker_plate_rim", maker_plate_rim), ("maker_plate_enamel", maker_plate_enamel), ("copper", copper), ("copper_panel", copper_panel), ("steel", steel),
                           ("intake_flange", intake_flange), ("intake_pipe", intake_pipe), ("intake_bell", intake_bell),
+                          ("exhaust_flange", exhaust_flange),
                           ("cast_iron", cast_iron), ("black_oxide", black_oxide), ("rivet_plate", rivet_plate),
                           ("enamel_red", enamel_red), ("enamel_blue", enamel_blue), ("flywheel_steel", flywheel_steel), ("flywheel_oxide", flywheel_oxide), ("flywheel_coil", flywheel_coil),
                           ("flywheel_enamel", flywheel_enamel), ("ceramic", ceramic), ("screen", screen), ("column_glow", column_glow), ("heat_wrap", heat_wrap),

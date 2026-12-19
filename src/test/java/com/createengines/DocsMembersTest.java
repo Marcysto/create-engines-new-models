@@ -31,13 +31,14 @@ class DocsMembersTest {
 	/** Every source file's text by its class name. Two files of one name are read as one. */
 	private static Map<String, String> sources() throws IOException {
 		Map<String, String> found = new TreeMap<>();
-		try (Stream<Path> files = Files.walk(Path.of("src"))) {
-			for (Path file : (Iterable<Path>) files.filter(p -> p.toString()
-				.endsWith(".java"))::iterator)
-				found.merge(file.getFileName()
-					.toString()
-					.replace(".java", ""), Files.readString(file), String::concat);
-		}
+		for (String root : new String[] { "src", "sim/src" })
+			try (Stream<Path> files = Files.walk(Path.of(root))) {
+				for (Path file : (Iterable<Path>) files.filter(p -> p.toString()
+					.endsWith(".java"))::iterator)
+					found.merge(file.getFileName()
+						.toString()
+						.replace(".java", ""), Files.readString(file), String::concat);
+			}
 		// The name a KubeJS script knows this one by, which is also the mod's main class
 		found.merge("CreateEngines", found.get("CreateEnginesBinding"), String::concat);
 		return found;

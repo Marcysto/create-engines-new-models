@@ -115,7 +115,8 @@ public class SuperchargerBlockEntity extends KineticBlockEntity implements Engin
 
 	@Override
 	public float loopPitch() {
-		return 0.6f + 1.2f * (float) Math.min(1, shaftRpm() / 200);
+		return com.createengines.content.effects.Pitches.superchargerWhine(shaftRpm(),
+			onEngine() ? boost / (float) Supercharger.FULL_BOOST : 0);
 	}
 
 	/** The blower is a heavy rotor on a belt: it takes a couple of seconds to come up to pitch... */
@@ -231,7 +232,7 @@ public class SuperchargerBlockEntity extends KineticBlockEntity implements Engin
 		drag = com.createengines.content.SavedNumbers.read(tag, "Drag", 0);
 		// No key, or a damaged one, reads as ungeared
 		double saved = tag.getDouble("Gearing");
-		gearing = saved > 0 && Double.isFinite(saved) ? Math.clamp(saved, 0.25, 8) : 1;
+		gearing = saved > 0 && Double.isFinite(saved) ? Math.clamp(saved, 0.25, 12) : 1;
 		primaryPos = NbtUtils.readBlockPos(tag, "Primary")
 			.orElse(null);
 	}

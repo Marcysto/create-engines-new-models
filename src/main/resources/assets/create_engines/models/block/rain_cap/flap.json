@@ -1,11 +1,11 @@
 {
   "parent": "block/block",
   "textures": {
-    "plate": "create_engines:block/steel",
-    "lug": "create_engines:block/cast_iron",
+    "plate": "create:block/industrial_iron_block",
+    "lug": "create:block/industrial_iron_block",
     "pin": "create_engines:block/brass",
-    "tip": "create_engines:block/black_oxide",
-    "particle": "create_engines:block/steel"
+    "tip": "create:block/dark_metal_block",
+    "particle": "create:block/industrial_iron_block"
   },
   "elements": [
     {

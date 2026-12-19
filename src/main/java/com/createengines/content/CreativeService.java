@@ -87,6 +87,7 @@ public final class CreativeService {
 	static ItemStack mend(ItemStack stack) {
 		stack.remove(CEComponents.WEAR.get());
 		stack.remove(CEComponents.FAILED.get());
+		stack.remove(CEComponents.SEAL_LEAK.get());
 		return stack;
 	}
 }

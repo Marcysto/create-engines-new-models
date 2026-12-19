@@ -2,10 +2,10 @@
   "type": "create:compacting",
   "ingredients": [
     {
-      "item": "minecraft:sunflower"
+      "tag": "create_engines:sunflowers"
     },
     {
-      "item": "minecraft:sunflower"
+      "tag": "create_engines:sunflowers"
     }
   ],
   "results": [

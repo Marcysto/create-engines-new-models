@@ -8,13 +8,13 @@
     "F": {
       "item": "create_engines:cast_flywheel"
     },
-    "M": {
-      "item": "create:precision_mechanism"
+    "C": {
+      "item": "create:large_cogwheel"
     }
   },
   "pattern": [
     " BBB ",
-    "FBMBF",
+    "FBCBF",
     " BBB "
   ],
   "result": {

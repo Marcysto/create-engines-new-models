@@ -86,6 +86,23 @@ public class FuelRecipeGameTests {
 		helper.succeed();
 	}
 
+	/** The sunflower press asks for the sunflowers tag, which holds the vanilla flower and no other. */
+	@GameTest(template = "empty")
+	public static void theSunflowerPressTakesTheSunflowersTag(GameTestHelper helper) {
+		Recipe<?> recipe = helper.getLevel()
+			.getRecipeManager()
+			.byKey(CreateEngines.asResource("compacting/plant_oil_sunflowers"))
+			.orElseThrow()
+			.value();
+		helper.assertTrue(recipe.getIngredients()
+			.size() == 2, "Two sunflowers press to oil");
+		for (var ingredient : recipe.getIngredients()) {
+			helper.assertTrue(ingredient.test(new ItemStack(Items.SUNFLOWER)), "A sunflower should press");
+			helper.assertFalse(ingredient.test(new ItemStack(Items.DANDELION)), "A dandelion is no sunflower");
+		}
+		helper.succeed();
+	}
+
 	private static void assertRanksFirst(GameTestHelper helper, String recipe, HeatLevel heat, List<ItemStack> items,
 		FluidStack fluid) {
 		List<Match> matches = matches(helper, heat, items, fluid);

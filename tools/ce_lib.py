@@ -6,6 +6,7 @@
     python tools/ce_lib.py src   BlockEntity -g onChunkUnload  matching source lines with context
     python tools/ce_lib.py code  KineticBlockEntity -m tick    bytecode of a method (Create, Ponder... ship no source)
     python tools/ce_lib.py res   'create/models/block/shaft'   resource paths matching; add --cat to print the first
+    add --port for the Forge 1.20.1 port's libraries (Forge, Create 6.0.8, Ponder, Flywheel) instead of the main build's
     add --jar TEXT to look only in jars whose file name holds TEXT, or to add a mod jar (--jar sable, --jar jade)
 
 CLASS is a simple name or a full one. Versions come from gradle.properties. The class index is cached in the temp folder.
@@ -25,9 +26,20 @@ REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CACHE = os.path.join(tempfile.gettempdir(), 'ce-lib-index.json')
 
 
+# --port: the Forge 1.20.1 port's libraries (forge1201/, in the port worktree beside this checkout or inside this one)
+PORT = None
+
+
+def port_dir():
+    for path in (os.path.join(REPO, 'forge1201'), os.path.join(os.path.dirname(REPO), 'create-engines-port', 'forge1201')):
+        if os.path.isfile(os.path.join(path, 'gradle.properties')):
+            return path
+    sys.exit('--port: no forge1201/ found in this checkout or in ../create-engines-port')
+
+
 def properties():
     out = {}
-    with open(os.path.join(REPO, 'gradle.properties'), encoding='utf-8') as f:
+    with open(os.path.join(PORT or REPO, 'gradle.properties'), encoding='utf-8') as f:
         for line in f:
             if '=' in line and not line.startswith('#'):
                 key, value = line.strip().split('=', 1)
@@ -38,6 +50,19 @@ def properties():
 def jars(wanted=None):
     p = properties()
     home = os.path.join(os.path.expanduser('~'), '.gradle', 'caches', 'modules-2', 'files-2.1')
+    if PORT:
+        mc = p['minecraft_version']
+        artifacts = os.path.join(PORT, 'build', 'moddev', 'artifacts')
+        forge = f'forge-{mc}-{p["forge_version"]}'
+        found = [os.path.join(artifacts, f'{forge}{s}.jar') for s in ('-merged', '-sources')]
+        found.append(os.path.join(artifacts, f'client-extra-{mc}-{p["forge_version"]}.jar'))
+        patterns = [
+            f'com.simibubi.create/create-{mc}/{p["create_version"]}/*/*-slim.jar',
+            f'net.createmod.ponder/Ponder-Forge-{mc}/{p["ponder_version"]}/*/*.jar',
+            f'com.tterrag.registrate/Registrate/{p["registrate_version"]}/*/*.jar',
+            f'dev.engine-room.flywheel/flywheel-forge*{mc}/{p["flywheel_version"]}/*/*.jar',
+        ]
+        return pick(found, patterns, home, wanted)
     artifacts = os.path.join(REPO, 'build', 'moddev', 'artifacts')
     found = [os.path.join(artifacts, f'neoforge-{p["neo_version"]}{s}.jar') for s in ('-merged', '-sources',
                                                                                    '-client-extra-aka-minecraft-resources')]
@@ -48,6 +73,10 @@ def jars(wanted=None):
         f'com.tterrag.registrate/Registrate/{p["registrate_version"]}/*/*.jar',
         f'dev.engine-room.flywheel/flywheel-neoforge*{mc}/{p["flywheel_version"]}/*/*.jar',
     ]
+    return pick(found, patterns, home, wanted)
+
+
+def pick(found, patterns, home, wanted):
     if wanted:
         # Optional mods: any jar in the cache whose name holds the text
         patterns.append('*/*/*/*/*.jar')
@@ -57,9 +86,10 @@ def jars(wanted=None):
     if wanted:
         found = [j for j in found if wanted.lower() in os.path.basename(j).lower()]
     else:
-        found = [j for j in found if not re.search(r'-javadoc|-sources', j) or 'neoforge-' in os.path.basename(j)]
+        found = [j for j in found if not re.search(r'-javadoc|-sources', j) or re.match(r'(neo)?forge-', os.path.basename(j))]
     if not found:
-        sys.exit('no jar matched' if wanted else 'no library jars found: run a Gradle build once')
+        sys.exit('no jar matched' if wanted else 'no library jars found: run a Gradle build once'
+                 + (' in forge1201/' if PORT else ''))
     return found
 
 
@@ -105,7 +135,7 @@ def resolve(index, name, suffix):
                  + ('  (only Minecraft and NeoForge have source: use "api" or "code")' if suffix == '.java' else ''))
     if len(hits) > 1:
         # Prefer the game, NeoForge and Create over same-named library classes
-        preferred = [k for k in hits if k.startswith(('net.minecraft.', 'net.neoforged.', 'com.simibubi.'))]
+        preferred = [k for k in hits if k.startswith(('net.minecraft.', 'net.neoforged.', 'net.minecraftforge.', 'com.simibubi.'))]
         if len(preferred) != 1:
             sys.exit('several classes match, give the full name:\n  ' + '\n  '.join(sorted(hits)))
         return preferred[0], hits[preferred[0]]
@@ -159,7 +189,11 @@ def main():
     parser.add_argument('--jar')
     parser.add_argument('--cat', action='store_true')
     parser.add_argument('--limit', type=int, default=150, help='most lines to print')
+    parser.add_argument('--port', action='store_true', help="the Forge 1.20.1 port's libraries (forge1201/)")
     args = parser.parse_args()
+    global PORT
+    if args.port:
+        PORT = port_dir()
     sys.stdout.reconfigure(errors='replace')
     index = entries(jars(args.jar))
     out = []

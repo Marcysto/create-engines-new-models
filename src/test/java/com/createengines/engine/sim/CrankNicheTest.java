@@ -31,6 +31,7 @@ class CrankNicheTest {
 			CylinderModel model = new CylinderModel(CylinderSpec.CRUDE, CamProfile.BASIC, tdc, cam, tdc / 2 + 180 * revolution);
 			model.fuelSupply = MixtureTest.unlimited(FuelSpec.DIESEL);
 			model.throwFriction = type.friction;
+			model.throwRippleCut = type.rippleCut;
 			list.add(model);
 		}
 		for (CylinderModel model : list)
@@ -84,10 +85,85 @@ class CrankNicheTest {
 	}
 
 	@Test
-	void heavyDutyIsBestOnARoughOneAndALongOne() {
-		best(CrankType.HEAVY, 1, 0, 64);
-		best(CrankType.HEAVY, 2, 0, 64);
+	void heavyDutyIsBestOnALongOne() {
 		best(CrankType.HEAVY, 12, 0, 256);
+	}
+
+	@Test
+	void heavyDutyStillSmoothsARoughOneByMassBetterThanAPlainOrLightThrow() {
+		// A balanced throw now does this job better (below); heavy keeps beating the two that smooth nothing
+		for (int count : new int[] {1, 2})
+			for (CrankType other : new CrankType[] {CrankType.STANDARD, CrankType.LIGHT})
+				assertTrue(rating(count, CrankType.HEAVY, 0, 64) > rating(count, other, 0, 64) * 1.005);
+	}
+
+	@Test
+	void balancedIsBestOnARoughOneOrTwoCylinderEngine() {
+		best(CrankType.BALANCED, 1, 0, 64);
+		best(CrankType.BALANCED, 1, 0, 128);
+		best(CrankType.BALANCED, 1, 0, 256);
+		best(CrankType.BALANCED, 2, 0, 64);
+	}
+
+	@Test
+	void balancedRevsSoonerThanHeavyAndSlowerThanStandard() {
+		for (int count : new int[] {1, 2, 4})
+			assertTrue(ticksToRev(count, CrankType.BALANCED) < ticksToRev(count, CrankType.HEAVY)
+				&& ticksToRev(count, CrankType.BALANCED) > ticksToRev(count, CrankType.STANDARD));
+	}
+
+	@Test
+	void balancedIsNotBestOnALongEngineOrAMiddleOneOrASmoothShortOne() {
+		assertTrue(rating(12, CrankType.HEAVY, 0, 256) > rating(12, CrankType.BALANCED, 0, 256) * 1.005);
+		assertTrue(rating(6, CrankType.STANDARD, 0, 256) > rating(6, CrankType.BALANCED, 0, 256) * 1.005);
+		assertTrue(rating(4, CrankType.LIGHT, FLYWHEELS, 256) > rating(4, CrankType.BALANCED, FLYWHEELS, 256) * 1.005);
+	}
+
+	@Test
+	void balancedCostsMoreFrictionThanStandardAndLessThanHeavy() {
+		assertTrue(CrankType.BALANCED.friction > CrankType.STANDARD.friction && CrankType.BALANCED.friction < CrankType.HEAVY.friction);
+		assertTrue(CrankType.BALANCED.inertia < CrankType.HEAVY.inertia);
+		for (CrankType type : CrankType.values())
+			if (type != CrankType.BALANCED)
+				assertEquals(0.0, type.rippleCut);
+	}
+
+	@Test
+	void theCutScalesWithHowManyThrowsHaveCounterweights() {
+		EngineSimulation sim = build(4, CrankType.STANDARD, 0);
+		assertEquals(0.0, sim.rippleCut());
+		sim.cylinders().get(0).throwRippleCut = CrankType.BALANCED.rippleCut;
+		assertEquals(CrankType.BALANCED.rippleCut / 4, sim.rippleCut(), 1e-12);
+		assertEquals(CrankType.BALANCED.rippleCut, build(4, CrankType.BALANCED, 0).rippleCut(), 1e-12);
+		assertEquals(sim.cylinders().get(0).throwRippleCut, sim.cylinders().get(0).copyOnto(new Camshaft()).throwRippleCut);
+	}
+
+	/** The same engine run free, with only the counterweights' cut changed, so the dynamics are identical. */
+	private static EngineSimulation runFree(double cut, boolean driven) {
+		EngineSimulation sim = build(2, CrankType.STANDARD, 0);
+		for (CylinderModel model : sim.cylinders())
+			model.throwRippleCut = cut;
+		sim.restore(0, EngineSimulation.rpmToOmega(64), 1);
+		sim.trackSwing();
+		for (int i = 0; i < 400; i++)
+			if (driven)
+				sim.tickDriven(EngineSimulation.rpmToOmega(64), 1);
+			else
+				sim.tickFree(0, EngineSimulation.rpmToOmega(256));
+		return sim;
+	}
+
+	@Test
+	void theCutScalesTheRippleTheEngineReportsAndIsRatedOn() {
+		EngineSimulation plain = runFree(0, false);
+		EngineSimulation balanced = runFree(0.3, false);
+		assertTrue(plain.ripple() > 0);
+		assertEquals(plain.ripple() * 0.7, balanced.ripple(), 1e-12);
+		EngineSimulation plainDriven = runFree(0, true);
+		EngineSimulation balancedDriven = runFree(0.3, true);
+		assertTrue(plainDriven.predictedRipple() > 0);
+		assertEquals(plainDriven.predictedRipple() * 0.7, balancedDriven.predictedRipple(), 1e-12);
+		assertEquals(0.3, balanced.rippleCut(), 1e-12);
 	}
 
 	@Test
@@ -119,15 +195,16 @@ class CrankNicheTest {
 	@Test
 	void printTheTable() throws java.io.IOException {
 		StringBuilder table = new StringBuilder("Rating against the standard throw (crude diesel inline), and ticks from 48 to 128 RPM\n");
-		for (double rpm : new double[] {64, 256}) for (double flywheel : new double[] {0, FLYWHEELS})
+		for (double rpm : new double[] {64, 192, 256}) for (double flywheel : new double[] {0, FLYWHEELS})
 			for (int count : new int[] {1, 2, 4, 5, 6, 8, 12}) {
 				double standard = rating(count, CrankType.STANDARD, flywheel, rpm);
-				table.append(String.format(Locale.ROOT, "%3.0f RPM, %2d cylinders, flywheel %.0f: light %+.1f%%, heavy %+.1f%%", rpm, count, flywheel,
+				table.append(String.format(Locale.ROOT, "%3.0f RPM, %2d cylinders, flywheel %.0f: light %+.1f%%, heavy %+.1f%%, balanced %+.1f%%", rpm, count, flywheel,
 					100 * (rating(count, CrankType.LIGHT, flywheel, rpm) / standard - 1),
-					100 * (rating(count, CrankType.HEAVY, flywheel, rpm) / standard - 1)));
+					100 * (rating(count, CrankType.HEAVY, flywheel, rpm) / standard - 1),
+						100 * (rating(count, CrankType.BALANCED, flywheel, rpm) / standard - 1)));
 				if (flywheel == 0 && rpm == 256)
-					table.append(String.format(Locale.ROOT, ", revs light %d standard %d heavy %d", ticksToRev(count, CrankType.LIGHT),
-						ticksToRev(count, CrankType.STANDARD), ticksToRev(count, CrankType.HEAVY)));
+					table.append(String.format(Locale.ROOT, ", revs light %d standard %d balanced %d heavy %d", ticksToRev(count, CrankType.LIGHT),
+						ticksToRev(count, CrankType.STANDARD), ticksToRev(count, CrankType.BALANCED), ticksToRev(count, CrankType.HEAVY)));
 				table.append('\n');
 			}
 		System.out.println(table);

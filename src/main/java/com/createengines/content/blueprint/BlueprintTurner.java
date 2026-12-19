@@ -112,6 +112,8 @@ public final class BlueprintTurner {
 				dials = new TreeMap<>(dials);
 				dials.put("throw_angle", angle);
 			}
+			// A split pin sits half the split angle either side of the throw angle, so the angle between the pins is the same
+			// after any turn or mirror, and only the throw angle above has to be worked out again
 			parts.add(new Blueprint.Part(at[0], part.y(), at[1], part.block(), BlueprintRecorder.changedProperties(turned), dials));
 		}
 		return new Blueprint(blueprint.name(), blueprint.builder(), parts, blueprint.figures());
@@ -142,8 +144,17 @@ public final class BlueprintTurner {
 			.orElse(null);
 		if (from == null || to == null)
 			return null;
-		double degrees = part.dials()
-			.get("throw_angle") * CrankshaftBlockEntity.THROW_ANGLE_STEP;
+		double angle = turnedAngle(from, to, part.dials()
+			.get("throw_angle") * CrankshaftBlockEntity.THROW_ANGLE_STEP, rotation, mirror);
+		double steps = angle / CrankshaftBlockEntity.THROW_ANGLE_STEP;
+		long whole = Math.round(steps);
+		if (Math.abs(steps - whole) > 1e-3)
+			return null;
+		return (int) (whole % (360 / CrankshaftBlockEntity.THROW_ANGLE_STEP));
+	}
+
+	/** A pin at {@code degrees} on a shaft along {@code from}, as it reads on the shaft along {@code to} after the turn, 0 up to 360. */
+	private static double turnedAngle(Axis from, Axis to, double degrees, Rotation rotation, Mirror mirror) {
 		Vector3f pin = CrankGeometry.featureDirection(from, (float) degrees);
 		if (mirror == Mirror.LEFT_RIGHT)
 			pin.z = -pin.z;
@@ -156,10 +167,6 @@ public final class BlueprintTurner {
 			default -> pin;
 		};
 		double angle = CrankGeometry.signedAngle(to, CrankGeometry.restDirection(to), pin);
-		double steps = ((angle % 360) + 360) % 360 / CrankshaftBlockEntity.THROW_ANGLE_STEP;
-		long whole = Math.round(steps);
-		if (Math.abs(steps - whole) > 1e-3)
-			return null;
-		return (int) (whole % (360 / CrankshaftBlockEntity.THROW_ANGLE_STEP));
+		return ((angle % 360) + 360) % 360;
 	}
 }

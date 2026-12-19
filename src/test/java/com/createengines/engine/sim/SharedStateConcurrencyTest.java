@@ -117,6 +117,7 @@ class SharedStateConcurrencyTest {
 					Tuning.heatRecoveryEnabled = random.nextBoolean();
 					Tuning.altitudeThinning = random.nextBoolean();
 					Tuning.sableAirPressure = random.nextBoolean();
+					Tuning.propWash = random.nextBoolean();
 					Tuning.biomeIntakeAir = random.nextBoolean();
 					Tuning.fuelFire = random.nextBoolean();
 					Tuning.altitudeStart = edge(random, -64, 100000);

@@ -14,11 +14,9 @@ import com.simibubi.create.content.kinetics.base.DirectionalAxisKineticBlock;
 import com.simibubi.create.content.kinetics.base.IRotate;
 import com.simibubi.create.content.kinetics.transmission.SplitShaftBlockEntity;
 import com.simibubi.create.foundation.blockEntity.behaviour.BlockEntityBehaviour;
-import com.simibubi.create.foundation.blockEntity.behaviour.ValueBoxTransform;
 import com.simibubi.create.foundation.blockEntity.behaviour.scrollValue.ScrollValueBehaviour;
 import com.simibubi.create.infrastructure.config.AllConfigs;
 
-import net.createmod.catnip.math.VecHelper;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -28,7 +26,6 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.ticks.TickPriority;
 
 /**
@@ -67,19 +64,56 @@ public class DifferentialBlockEntity extends SplitShaftBlockEntity {
 	@Override
 	public void addBehaviours(List<BlockEntityBehaviour> behaviours) {
 		super.addBehaviours(behaviours);
-		lockDial = new ScrollValueBehaviour(CELang.translate("value.differential_lock")
-			.component(), this, new ValueBox()) {
+		lockDial = new ScrollValueBehaviour(CELang.translate(dialKey())
+			.component(), this, new DifferentialValueBox(dialHeight())) {
 			@Override
 			public void setValueSettings(Player player, ValueSettings settings, boolean ctrlDown) {
 				Operators.record(getWorld(), getPos(), player);
 				super.setValueSettings(player, settings, ctrlDown);
 			}
 		};
-		lockDial.between(0, 100);
-		lockDial.value = 0;
-		lockDial.withFormatter(v -> v + "%");
+		lockDial.between(dialMin(), dialMax());
+		lockDial.value = dialDefault();
+		lockDial.withFormatter(this::dialText);
 		lockDial.withCallback(v -> look());
 		behaviours.add(lockDial);
+	}
+
+	/** The dial's name in the language file; a torque-sensing differential's dial is something else. */
+	protected String dialKey() {
+		return "value.differential_lock";
+	}
+
+	protected int dialMin() {
+		return 0;
+	}
+
+	protected int dialMax() {
+		return 100;
+	}
+
+	protected int dialDefault() {
+		return 0;
+	}
+
+	/** How high on its face the dial sits, in pixels. */
+	protected double dialHeight() {
+		return 8;
+	}
+
+	protected String dialText(int value) {
+		return value + "%";
+	}
+
+	/** The split this differential gives for these two loads before any redstone lock: the dial's bias on an open one. */
+	protected Split freeSplit(double leftLoad, double rightLoad) {
+		return DifferentialSplit.split(leftLoad, rightLoad, bias());
+	}
+
+	/** The goggle line for the dial's setting. */
+	protected void addDialLine(List<Component> tooltip) {
+		GoggleLines.add(CELang.translate("goggles.differential.lock", lockDial == null ? 0 : lockDial.getValue())
+			.style(ChatFormatting.DARK_AQUA), tooltip, 1);
 	}
 
 	public Direction input() {
@@ -90,8 +124,41 @@ public class DifferentialBlockEntity extends SplitShaftBlockEntity {
 		return ((IRotate) getBlockState().getBlock()).getRotationAxis(getBlockState());
 	}
 
+	/** The face that gets the {@code left} share. */
+	public Direction outputA() {
+		return Direction.get(Direction.AxisDirection.NEGATIVE, outputs());
+	}
+
+	/** The face that gets the {@code right} share. */
+	public Direction outputB() {
+		return Direction.get(Direction.AxisDirection.POSITIVE, outputs());
+	}
+
+	/** Which way an output turns against the input: as a gearbox turns its output on the positive side. */
+	protected float turn(Direction output) {
+		return input().getAxisDirection() == Direction.AxisDirection.POSITIVE ? -1 : 1;
+	}
+
+	/**
+	 * The split turned at: the one the loads chose, held to what Create allows at the input's speed now. Held here and not
+	 * only at a look, as a change of input speed goes straight through to the outputs before the next one.
+	 */
+	private Split turning() {
+		return DifferentialSplit.capped(split, ceiling());
+	}
+
+	private double ceiling() {
+		return DifferentialSplit.ceiling(getTheoreticalSpeed(), AllConfigs.server().kinetics.maxRotationSpeed.get());
+	}
+
 	public Shares shares() {
-		return new Shares(split.left(), split.right());
+		Split now = turning();
+		return new Shares(now.left(), now.right());
+	}
+
+	/** The speed one side turns at, RPM and unsigned: 0 for a side nothing passes to. */
+	public float sideRpm(Direction.AxisDirection side) {
+		return Math.abs(getSpeed() * getRotationSpeedModifier(Direction.get(side, outputs())));
 	}
 
 	/** 0 open, 1 locked, from the dial. */
@@ -135,25 +202,36 @@ public class DifferentialBlockEntity extends SplitShaftBlockEntity {
 	}
 
 	/** Reads the loads and moves the shares if they should move. */
-	private void look() {
+	void look() {
 		if (level == null || level.isClientSide)
 			return;
 		if (!hasSource() || getSourceFacing() != input()) {
 			publishSignal(0);
+			// Nothing passes, so there are no shares to keep: start level next time, or outputs geared together meanwhile
+			// would be started uneven and Create would break one
+			if (!split.equals(Split.EVEN)) {
+				split = Split.EVEN;
+				setChanged();
+				sendData();
+			}
 			return;
 		}
-		Direction.Axis axis = outputs();
-		DifferentialLoads.Loads loads = DifferentialLoads.read(this, axis);
-		free = DifferentialSplit.split(loads.left(), loads.right(), bias());
+		// The loop that held it level may be gone, and level loads would never ask it to move and find out
+		if (tied && !DifferentialLoads.tied(this)) {
+			tied = false;
+			sendData();
+		}
+		DifferentialLoads.Loads loads = DifferentialLoads.read(this);
+		free = freeSplit(loads.left(), loads.right());
 		publishSignal(DifferentialSplit.signal(free.slip()));
-		Split wanted = signalLocked ? Split.EVEN : DifferentialSplit.capped(free,
-			DifferentialSplit.ceiling(getTheoreticalSpeed(), AllConfigs.server().kinetics.maxRotationSpeed.get()));
-		Split next = DifferentialSplit.settle(split, wanted);
-		if (next.equals(split))
+		Split wanted = signalLocked ? Split.EVEN : DifferentialSplit.capped(free, ceiling());
+		Split now = turning();
+		Split next = DifferentialSplit.settle(now, wanted);
+		if (next.equals(now))
 			return;
 		// Leaving even is only safe while nothing gears the outputs back together
 		if (split.equals(Split.EVEN)) {
-			boolean nowTied = DifferentialLoads.tied(this, input(), axis);
+			boolean nowTied = DifferentialLoads.tied(this);
 			if (nowTied != tied) {
 				tied = nowTied;
 				sendData();
@@ -188,10 +266,9 @@ public class DifferentialBlockEntity extends SplitShaftBlockEntity {
 			return hasSource() && face == getSourceFacing() ? 1 : 0;
 		if (face == in)
 			return 1;
-		if (face.getAxis() != outputs())
-			return 0;
-		float sign = in.getAxisDirection() == Direction.AxisDirection.POSITIVE ? -1 : 1;
-		return sign * (float) (face.getAxisDirection() == Direction.AxisDirection.POSITIVE ? split.right() : split.left());
+		if (face == outputA())
+			return turn(face) * (float) turning().left();
+		return face == outputB() ? turn(face) * (float) turning().right() : 0;
 	}
 
 	@Override
@@ -224,9 +301,10 @@ public class DifferentialBlockEntity extends SplitShaftBlockEntity {
 
 	@Override
 	public boolean addToGoggleTooltip(List<Component> tooltip, boolean isPlayerSneaking) {
-		CELang.translate("goggles.differential")
+		CELang.translate(titleKey())
 			.forGoggles(tooltip);
-		GoggleLines.add(CELang.translate("goggles.differential.shares", percent(split.left()), percent(split.right()))
+		Shares turning = shares();
+		GoggleLines.add(CELang.translate("goggles.differential.shares", percent(turning.left()), percent(turning.right()))
 			.style(ChatFormatting.AQUA), tooltip, 1);
 		if (signalLocked)
 			GoggleLines.add(CELang.translate("goggles.differential.locked")
@@ -235,32 +313,24 @@ public class DifferentialBlockEntity extends SplitShaftBlockEntity {
 			GoggleLines.add(CELang.translate("goggles.differential.tied")
 				.style(ChatFormatting.GOLD), tooltip, 1);
 		else
-			GoggleLines.add(CELang.translate("goggles.differential.lock", lockDial == null ? 0 : lockDial.getValue())
-				.style(ChatFormatting.DARK_AQUA), tooltip, 1);
-		if (isPlayerSneaking) {
-			GoggleLines.add(CELang.translate("goggles.differential.hint")
+			addDialLine(tooltip);
+		if (isPlayerSneaking)
+			GoggleLines.add(CELang.translate(hintKey())
 				.style(ChatFormatting.DARK_GRAY), tooltip, 2);
-		}
 		super.addToGoggleTooltip(tooltip, isPlayerSneaking);
 		return true;
 	}
 
-	private static long percent(double share) {
-		return Math.round(share * 100);
+	protected String hintKey() {
+		return "goggles.differential.hint";
 	}
 
-	/** The dial, on the faces with no shaft. */
-	private static class ValueBox extends ValueBoxTransform.Sided {
+	/** The goggle title. */
+	protected String titleKey() {
+		return "goggles.differential";
+	}
 
-		@Override
-		protected Vec3 getSouthLocation() {
-			return VecHelper.voxelSpace(8, 8, 15.5);
-		}
-
-		@Override
-		protected boolean isSideActive(BlockState state, Direction direction) {
-			return direction != state.getValue(DirectionalAxisKineticBlock.FACING)
-				&& direction.getAxis() != ((IRotate) state.getBlock()).getRotationAxis(state);
-		}
+	private static long percent(double share) {
+		return Math.round(share * 100);
 	}
 }

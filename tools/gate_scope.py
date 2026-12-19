@@ -17,11 +17,13 @@ import sys
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 CORE = ['smoke', 'check', 'build', 'jarServer', 'pitest', 'data']
-GAMETEST_ROWS = ['Pollution', 'Sable', 'Tfmg', 'Energy', 'ElectroEnergetics', 'Atmospherics', 'LowHeated']
+GAMETEST_ROWS = ['Pollution', 'Sable', 'Tfmg', 'Energy', 'ElectroEnergetics', 'Atmospherics', 'DeepSeas',
+                 'LowHeated', 'ColdSweat']
 CLIENT_ROWS = ['FlywheelOff', 'Sodium', 'Emi', 'Kubejs', 'Cc', 'Curios', 'Jade', 'Iris', 'SoundPhysics', 'AmbientSounds']
 MUTATION_SETS = ['server', 'client', 'threads', 'jar', 'crash']
 
 MAIN = 'src/main/'
+SIM = 'sim/src/main/'  # the simulation module: game code for the gate's purposes, and the part pitest mutates
 JAVA = 'src/main/java/com/createengines/'
 # Test harness and picture-taking code: not shipped, so no integration or Create-facing change
 HARNESS = re.compile(r'^' + JAVA + r'(smoke/|client/smoke/|client/ShowcaseRun|client/VisualSmokeTest)')
@@ -40,7 +42,9 @@ ROW_RULES = {
     'ElectroEnergetics': (r'(?i)(energy|energetics|alternator|battery)', r'I?EnergyStorage|Capabilities\.Energy',
                           r'electro_energetics_'),
     'Atmospherics': (r'(?i)(sable|pocket|atmospher)', r'Sable(Sound)?Bridge|SableCompat', r'atmospherics_|sable_|aeronautics_'),
+    'DeepSeas': (r'(?i)(sable|pocket|deep_?seas)', r'Sable(Sound)?Bridge|SableCompat', r'deep_seas_|sable_|aeronautics_'),
     'LowHeated': (r'(?i)(low_?heat|refin|/Heat\w*\.java$)', r'HeatLevel|BlazeBurnerBlock', r'low_heated_'),
+    'ColdSweat': (r'(?i)cold_?sweat', r'ColdSweat', r'cold_sweat_'),
     'FlywheelOff': (RENDER_PATH, RENDER_LINE, r'flywheel_'),
     'Sodium': (RENDER_PATH, RENDER_LINE, r'sodium_'),
     'Iris': (RENDER_PATH, RENDER_LINE, r'iris_|sodium_'),
@@ -103,7 +107,7 @@ def row_reason(diff, row):
     for path in diff.paths:
         if EVERY_ROW_FILE.match(path):
             return f'{path} changed'
-        if not path.startswith((MAIN, 'src/generated/')) or HARNESS.match(path):
+        if not path.startswith((MAIN, SIM, 'src/generated/')) or HARNESS.match(path):
             continue
         if re.search(path_rule, path):
             return f'{path} changed'
@@ -121,7 +125,7 @@ def create_reason(diff):
         if path in ('build.gradle', 'settings.gradle') and any(
                 re.search(CREATE_PACKAGES + r'|create_version|neo_version|ponder|flywheel', l) for l in diff.changed(path)):
             return f'{path} changes how Create or NeoForge is built against'
-        if not path.startswith(MAIN) or HARNESS.match(path) or path.startswith(JAVA + 'gametest/'):
+        if not path.startswith((MAIN, SIM)) or HARNESS.match(path) or path.startswith(JAVA + 'gametest/'):
             continue
         if re.search(r'(?i)mixin|neoforge\.mods\.toml|src/main/templates/', path):
             return f'{path} changed'
@@ -137,6 +141,17 @@ def create_reason(diff):
         for line in diff.changed(path):
             if not line.lstrip().startswith(('//', '*', '/*')) and pattern.search(line):
                 return f'{path} changes code that calls into Create'
+    return None
+
+
+def port_reason(diff, since):
+    """Why the Forge 1.20.1 build is checked (tools/port_steps.py), or None. Every release publishes it."""
+    if not since:
+        return 'every release'
+    for path in diff.paths:
+        if path.startswith((MAIN, SIM, 'src/generated/', 'forge1201/', 'tools/port_', 'build.gradle', 'settings.gradle',
+                            'gradle')) and not is_docs(path):
+            return f'{path} changed'
     return None
 
 
@@ -184,7 +199,7 @@ def core_reasons(diff, since):
     found = {}
     for path in diff.paths:
         why = f'{path} changed'
-        sim = '/engine/sim/' in path
+        sim = '/engine/sim/' in path or path.startswith('sim/')
         if is_docs(path):
             steps = ['check']
         elif path.startswith('src/test/'):
@@ -193,7 +208,7 @@ def core_reasons(diff, since):
             steps = ['check']
         elif path.startswith(JAVA + 'gametest/'):
             steps = ['smoke', 'check', 'build', 'jarServer']
-        elif path.startswith((MAIN, 'src/generated/')):
+        elif path.startswith((MAIN, SIM, 'src/generated/')):
             steps = ['smoke', 'check', 'build', 'jarServer', 'data'] + (['pitest'] if sim else [])
         elif path == 'src/smoke/mutation-ratchet.txt':
             steps = ['pitest']
@@ -212,6 +227,7 @@ def plan(diff, kind, since=False, failed=(), full=False):
     for row in GAMETEST_ROWS + CLIENT_ROWS:
         result[row] = ('full gate' if full else 'not a patch release') if every_row else row_reason(diff, row)
     result['create-range'] = 'full gate' if full else create_reason(diff)
+    result['port'] = 'full gate' if full else port_reason(diff, since)
     mutations = mutation_reasons(diff)
     for name in MUTATION_SETS:
         result['mutations:' + name] = 'full gate' if full else mutations.get(name)

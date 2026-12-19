@@ -52,8 +52,8 @@ public enum CasingPaint implements StringRepresentable {
 
 	/**
 	 * A dye, or a bucket of water, used on a block that holds paint, either as {@link EngineCasingBlock#PAINT} (the plain
-	 * casing blocks) or in a {@link PaintedBlockEntity} (the parts casing is clad onto): the dye tints it and is used up
-	 * outside creative, the water washes it and is kept. Passes for anything else, and for paint that is already on.
+	 * casing blocks) or in a {@link PaintedBlockEntity} (the parts casing is clad onto): the dye tints it and is kept,
+	 * and so is the water that washes it. Passes for anything else, and for paint that is already on.
 	 */
 	public static ItemInteractionResult apply(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player) {
 		CasingPaint paint;
@@ -74,8 +74,6 @@ public enum CasingPaint implements StringRepresentable {
 				held.setCasingPaint(paint);
 			level.playSound(null, pos, paint == NONE ? SoundEvents.BUCKET_EMPTY : SoundEvents.DYE_USE,
 				SoundSource.BLOCKS, 1, 1);
-			if (paint != NONE && !player.isCreative())
-				stack.shrink(1);
 		}
 		return ItemInteractionResult.sidedSuccess(level.isClientSide);
 	}

@@ -38,6 +38,13 @@ public final class CEComponents {
 			.networkSynchronized(net.minecraft.network.codec.ByteBufCodecs.DOUBLE)
 			.build());
 
+	/** Carried by the item of a turbocharger broken while its oil seal was leaking, so breaking and placing it again is no repair. */
+	public static final DeferredHolder<DataComponentType<?>, DataComponentType<Boolean>> SEAL_LEAK =
+		TYPES.register("seal_leak", () -> DataComponentType.<Boolean>builder()
+			.persistent(com.mojang.serialization.Codec.BOOL)
+			.networkSynchronized(net.minecraft.network.codec.ByteBufCodecs.BOOL)
+			.build());
+
 	/**
 	 * Carried by the item of a block that was broken while failed: a cylinder with a thrown rod's wreck in it, or a rotor housing whose apex
 	 * seals have failed, so breaking and placing it again is no repair. Absent on every other stack.

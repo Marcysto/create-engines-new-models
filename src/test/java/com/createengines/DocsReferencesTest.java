@@ -116,13 +116,18 @@ class DocsReferencesTest {
 	@Test
 	void everyTestClassNamedInBackticksIsInTheSource() throws IOException {
 		Set<String> classes = new HashSet<>();
-		for (String root : new String[] { "src/test/java", "src/main/java" })
+		// With the Forge port's own sources (its load and data tests), where the port's docs name them
+		for (String root : new String[] { "src/test/java", "src/main/java", "sim/src/main/java", "forge1201/porttest/java",
+				"forge1201/src/main/java", "forge1201/overlay" }) {
+			if (root.startsWith("forge1201/") && !Files.isDirectory(Path.of(root)))
+				continue;
 			try (Stream<Path> paths = Files.walk(Path.of(root))) {
 				paths.map(p -> p.getFileName()
 					.toString())
 					.filter(n -> n.endsWith(".java"))
 					.forEach(n -> classes.add(n.substring(0, n.length() - 5)));
 			}
+		}
 		Set<String> missing = new TreeSet<>();
 		Pattern name = Pattern.compile("`([A-Z]\\w*(?:Test|Tests))(?:#\\w+)?`");
 		int checked = 0;

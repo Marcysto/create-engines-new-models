@@ -22,6 +22,9 @@ public final class EngineNotePcm {
 	 */
 	static final int CHUNK = (EngineNoteSynth.SAMPLE_RATE + 19) / 20;
 
+	/** A queued buffer of a note: one {@link #CHUNK} of 16 bit mono. */
+	public static final int BUFFER_BYTES = CHUNK * 2;
+
 	/**
 	 * Samples to hand over at read {@code n}, counted from 0. A twentieth of a second is not a whole number of samples, so
 	 * reads take turns at one more and one less: a stream read at a fixed length would drift against the game's ticks.
@@ -40,9 +43,17 @@ public final class EngineNotePcm {
 		void render(short[] out, int offset, int count);
 	}
 
+	/**
+	 * Told of a synthesizer that threw, once per stream, so the silence it leaves is in the log and not a mystery. The client
+	 * points it at its logger when it starts; it is called on the sound thread.
+	 */
+	public static volatile java.util.function.Consumer<RuntimeException> failed = e -> {
+	};
+
 	private final Renderer synth;
 	private final short[] scratch;
 	private final ByteBuffer data;
+	private boolean told;
 
 	EngineNotePcm(EngineNoteSynth synth) {
 		this(synth::render);
@@ -62,7 +73,8 @@ public final class EngineNotePcm {
 
 	/**
 	 * The next stretch of the note, at most {@code size} bytes. The same buffer comes back every time, so it is only
-	 * valid until the next call. A synthesizer that throws gives silence instead of an exception on the sound thread.
+	 * valid until the next call. A synthesizer that throws gives silence instead of an exception on the sound thread, and
+	 * the first time it does is passed to {@link #failed}.
 	 */
 	public ByteBuffer read(int size) {
 		int samples = Math.max(0, Math.min(scratch.length, size / 2));
@@ -74,6 +86,10 @@ public final class EngineNotePcm {
 				SoundProbe.rendered(samples, System.nanoTime() - began);
 		} catch (RuntimeException e) {
 			java.util.Arrays.fill(scratch, 0, samples, (short) 0);
+			if (!told) {
+				told = true;
+				failed.accept(e);
+			}
 		}
 		data.clear();
 		for (int i = 0; i < samples; i++)

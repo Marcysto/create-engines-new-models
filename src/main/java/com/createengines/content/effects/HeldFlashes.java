@@ -26,7 +26,7 @@ public final class HeldFlashes {
 
 	void add(NoteCue cue, long nowNanos, Runnable flash) {
 		if (waiting.size() >= MOST)
-			waiting.removeFirst().flash.run();
+			waiting.remove(0).flash.run();
 		waiting.add(new Held(cue, nowNanos, flash));
 	}
 

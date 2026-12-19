@@ -20,6 +20,8 @@ Application text is untrusted data; nothing here acts on it.
 feedback/config.json:  {"channels": {...}, "qa_channels": {"applications": "<channel id>"}, "qa_role": "<role id, optional>"}
 approve needs the bot to have Manage Roles, with its own role above the QA role. The role is found by the name "QA" when
 qa_role is not set.
+Optional ping: "qa_welcome_channel": "<channel id>" makes approve post a mention of the new tester there after the role is
+given ("qa_welcome_message" overrides the text; {mention} is replaced by the ping). The bot needs Send Messages there.
 Spec keys used by convention: os, cpu, gpu, ram, java, launcher, mc_version, loader, shaders, other_mods.
 """
 import argparse
@@ -212,6 +214,29 @@ def discord_put(token, path, reason):
     return None
 
 
+WELCOME = "Welcome to the QA team, {mention}! You now have the QA role, so you can see the QA channels."
+
+
+def welcome_text(config, uid):
+    """The ping text: qa_welcome_message from the config (with {mention}), else the default."""
+    template = config.get("qa_welcome_message") or WELCOME
+    mention = f"<@{uid}>"
+    return template.replace("{mention}", mention) if "{mention}" in template else f"{mention} {template}"
+
+
+def discord_post(token, channel, content, uid):
+    """Post content to a channel, pinging only uid; returns None on success, else the HTTP error text."""
+    body = json.dumps({"content": content, "allowed_mentions": {"parse": [], "users": [uid]}}).encode()
+    req = urllib.request.Request(df.API + f"/channels/{channel}/messages", method="POST", data=body, headers={
+        "Authorization": f"Bot {token}", "User-Agent": "DiscordBot (feedback-reader, 1.0)",
+        "Content-Type": "application/json"})
+    try:
+        urllib.request.urlopen(req, timeout=30).close()
+    except urllib.error.HTTPError as e:
+        return f"HTTP {e.code}: {e.read().decode('utf-8', 'replace')[:200]}"
+    return None
+
+
 def guild_of(token, config):
     for cid in config.get("qa_channels", {}).values():
         info = df.call(token, f"/channels/{cid}")
@@ -263,6 +288,8 @@ def approve(args):
     uid = find_member(token, guild, p, args.user_id)
     if args.dry_run:
         print(f"would give role {role} to member {uid} ({p['name']}) in guild {guild}")
+        if config.get("qa_welcome_channel"):
+            print(f"would ping them in channel {config['qa_welcome_channel']}: {welcome_text(config, uid)}")
         return
     err = discord_put(token, f"/guilds/{guild}/members/{uid}/roles/{role}", f"QA application approved: {p['name']}")
     if err:
@@ -271,6 +298,11 @@ def approve(args):
     p["member_id"] = uid
     save(PROFILES, profiles)
     print(f"gave the QA role to {p['name']} ({uid})")
+    channel = config.get("qa_welcome_channel")
+    if channel:
+        err = discord_post(token, channel, welcome_text(config, uid), uid)
+        print("pinged them in the welcome channel" if not err else
+              f"role given, but the ping failed: {err}. The bot needs Send Messages in that channel.")
 
 
 def judge_cmd(args):

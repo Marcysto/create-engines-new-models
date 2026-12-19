@@ -3,6 +3,8 @@ package com.createengines.content.refinery;
 import com.createengines.content.PartShapes;
 import com.createengines.engine.sim.ColumnShape.Part;
 import com.createengines.engine.sim.RefiningColumn.Limit;
+import com.createengines.registry.CEBlockEntities;
+import com.simibubi.create.foundation.block.IBE;
 import com.simibubi.create.content.equipment.wrench.IWrenchable;
 
 import net.minecraft.core.BlockPos;
@@ -13,16 +15,18 @@ import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
 /**
- * The chimney a refinery burns its waste gas from. It does nothing but look the part: stood on a Condenser (or on
- * another stack that is), its flame burns only while that column is making product.
+ * The chimney a refinery burns its waste gas from: stood on a Condenser (or on another stack that is), its flame burns
+ * while that column is making product. It also takes used oil by pipe (sides and foot, not the top) and burns it off
+ * at a fixed rate, a disposal sink: the oil is gone and the flame is bigger, with black smoke.
  */
-public class FlareStackBlock extends Block implements IWrenchable {
+public class FlareStackBlock extends Block implements IWrenchable, IBE<FlareStackBlockEntity> {
 
 	public static final BooleanProperty LIT = BooleanProperty.create("lit");
 	private static final int INTERVAL = 10;
@@ -52,7 +56,8 @@ public class FlareStackBlock extends Block implements IWrenchable {
 
 	@Override
 	protected void tick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
-		boolean burning = burning(level, pos);
+		boolean oil = level.getBlockEntity(pos) instanceof FlareStackBlockEntity stack && stack.burn();
+		boolean burning = oil || burning(level, pos);
 		if (burning != state.getValue(LIT))
 			level.setBlock(pos, state.setValue(LIT, burning), Block.UPDATE_ALL);
 		level.scheduleTick(pos, this, INTERVAL);
@@ -76,6 +81,16 @@ public class FlareStackBlock extends Block implements IWrenchable {
 	public void animateTick(BlockState state, Level level, BlockPos pos, RandomSource random) {
 		if (!state.getValue(LIT))
 			return;
+		boolean oil = level.getBlockEntity(pos) instanceof FlareStackBlockEntity stack && stack.oilFlame();
+		// Burning used oil: a bigger flame and thick black smoke
+		if (oil) {
+			for (int i = 0; i < 2; i++)
+				level.addParticle(ParticleTypes.FLAME, pos.getX() + 0.5 + (random.nextDouble() - 0.5) * 0.35,
+					pos.getY() + 0.95 + random.nextDouble() * 0.1, pos.getZ() + 0.5 + (random.nextDouble() - 0.5) * 0.35,
+					0, 0.06, 0);
+			if (random.nextInt(2) == 0)
+				level.addParticle(ParticleTypes.LARGE_SMOKE, pos.getX() + 0.5, pos.getY() + 1.3, pos.getZ() + 0.5, 0, 0.07, 0);
+		}
 		// The flame is only these particles (the model has none): a few sparks a tick, rising from the burner cup
 		for (int i = 0; i < 3; i++)
 			if (random.nextInt(2) == 0)
@@ -89,5 +104,15 @@ public class FlareStackBlock extends Block implements IWrenchable {
 				com.createengines.content.effects.Pitches.near(1, random.nextFloat()), false);
 		if (random.nextInt(6) == 0)
 			level.addParticle(ParticleTypes.SMOKE, pos.getX() + 0.5, pos.getY() + 1.2, pos.getZ() + 0.5, 0, 0.05, 0);
+	}
+
+	@Override
+	public Class<FlareStackBlockEntity> getBlockEntityClass() {
+		return FlareStackBlockEntity.class;
+	}
+
+	@Override
+	public BlockEntityType<? extends FlareStackBlockEntity> getBlockEntityType() {
+		return CEBlockEntities.FLARE_STACK.get();
 	}
 }

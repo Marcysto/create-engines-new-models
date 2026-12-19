@@ -105,4 +105,31 @@ class JarServerTest {
 		assertEquals(1, process.waitFor(), out);
 		assertTrue(out.contains("no NeoForge server install"), out);
 	}
+
+	/** The Forge 1.20.1 port runs the same check against a Forge install, and a missing one is named as Forge's. */
+	@Test
+	void aForgeRunLooksForForgesLibrariesAndCreateFor1201(@TempDir Path folder) throws Exception {
+		var process = new ProcessBuilder(Path.of(System.getProperty("java.home"), "bin", "java").toString(), "-cp",
+			System.getProperty("java.class.path"), JarServer.class.getName(), "--install", folder.resolve("none").toString(),
+			"--jar", "x.jar", "--create", "1", "--work", folder.resolve("work").toString(), "--fixtures", folder.toString(),
+			"--loader", "net/minecraftforge/forge", "--minecraft", "1.20.1")
+			.redirectErrorStream(true).start();
+		String out = new String(process.getInputStream().readAllBytes(), StandardCharsets.UTF_8);
+		assertEquals(1, process.waitFor(), out);
+		assertTrue(out.contains("no Forge server install"), out);
+
+		// An install with Forge's libraries but no Create for 1.20.1 is refused for that, naming the jar it wanted
+		Path install = folder.resolve("forge");
+		Files.createDirectories(install.resolve("libraries/net/minecraftforge/forge/1.20.1-47.1.33"));
+		Files.writeString(install.resolve("eula.txt"), "eula=true\n");
+		Path jar = Files.writeString(folder.resolve("x.jar"), "");
+		process = new ProcessBuilder(Path.of(System.getProperty("java.home"), "bin", "java").toString(), "-cp",
+			System.getProperty("java.class.path"), JarServer.class.getName(), "--install", install.toString(),
+			"--jar", jar.toString(), "--create", "6.0.8-291", "--work", folder.resolve("work").toString(), "--fixtures",
+			folder.toString(), "--loader", "net/minecraftforge/forge", "--minecraft", "1.20.1")
+			.redirectErrorStream(true).start();
+		out = new String(process.getInputStream().readAllBytes(), StandardCharsets.UTF_8);
+		assertEquals(1, process.waitFor(), out);
+		assertTrue(out.contains("no create-1.20.1-6.0.8-291.jar"), out);
+	}
 }

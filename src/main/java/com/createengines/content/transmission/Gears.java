@@ -7,7 +7,7 @@ package com.createengines.content.transmission;
  * where it makes its power while the load, which asks far less torque of the crank in a low gear, turns slowly.
  * <p>
  * The forward gears are spaced evenly in ratio, each about a quarter (23 percent) faster than the last, from twelve
- * turns to one in first to a direct drive in thirteenth.
+ * turns to one in first (the default; {@code transmission.firstGearRatio}) to a direct drive in thirteenth.
  */
 public final class Gears {
 
@@ -20,17 +20,30 @@ public final class Gears {
 	public static final int AUTO = 15;
 	public static final int SETTINGS = 16;
 
-	/** Input turns per output turn in first gear. */
-	private static final double LOWEST_RATIO = 12;
-	private static final double REVERSE_RATIO = 3;
+	/** Input turns per output turn in first gear, by default ({@code transmission.firstGearRatio}). */
+	public static final double DEFAULT_LOWEST_RATIO = 12;
+	/** Input turns per output turn in reverse, by default ({@code transmission.reverseRatio}). */
+	public static final double DEFAULT_REVERSE_RATIO = 3;
 
-	/** Input turns per output turn, by position. Neutral has none. */
-	private static final double[] RATIOS = new double[POSITIONS];
+	/** Input turns per output turn, by position. Neutral has none. Replaced whole by {@link #configure}. */
+	private static volatile double[] ratios = build(DEFAULT_LOWEST_RATIO, DEFAULT_REVERSE_RATIO);
 
-	static {
+	private static double[] build(double lowest, double reverse) {
+		double[] table = new double[POSITIONS];
 		for (int gear = FIRST; gear <= TOP; gear++)
-			RATIOS[gear] = Math.round(LOWEST_RATIO * Math.pow(1 / LOWEST_RATIO, (gear - FIRST) / (double) (TOP - FIRST)) * 100) / 100d;
-		RATIOS[REVERSE] = REVERSE_RATIO;
+			table[gear] = Math.round(lowest * Math.pow(1 / lowest, (gear - FIRST) / (double) (TOP - FIRST)) * 100) / 100d;
+		table[REVERSE] = reverse;
+		return table;
+	}
+
+	/**
+	 * Sets the ratios of first gear and of reverse; the gears between first and the direct thirteenth are spaced evenly in
+	 * ratio as before. Anything not finite or not above 1 for first, or not above 0 for reverse, leaves the default.
+	 */
+	public static void configure(double firstGear, double reverse) {
+		double lowest = Double.isFinite(firstGear) && firstGear > 1 ? firstGear : DEFAULT_LOWEST_RATIO;
+		double back = Double.isFinite(reverse) && reverse > 0 ? reverse : DEFAULT_REVERSE_RATIO;
+		ratios = build(lowest, back);
 	}
 
 	private Gears() {
@@ -51,13 +64,13 @@ public final class Gears {
 		int clamped = clamp(position);
 		if (clamped == NEUTRAL)
 			return 0;
-		float modifier = (float) (1 / RATIOS[clamped]);
+		float modifier = (float) (1 / ratios[clamped]);
 		return clamped == REVERSE ? -modifier : modifier;
 	}
 
 	/** Input turns per output turn, 0 in neutral. */
 	public static double ratio(int position) {
-		return RATIOS[clamp(position)];
+		return ratios[clamp(position)];
 	}
 
 	public static boolean isForward(int position) {

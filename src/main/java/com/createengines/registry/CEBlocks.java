@@ -531,7 +531,7 @@ public final class CEBlocks {
 			.transform(ModelGen.customItemModel())
 			.register();
 
-	/** A chimney with a flame that burns while the column under it is working. Cosmetic. */
+	/** A chimney with a flame that burns while the column under it is working, and burns off used oil piped into it. */
 	public static final BlockEntry<FlareStackBlock> FLARE_STACK =
 		REGISTRATE.block("flare_stack", FlareStackBlock::new)
 			.initialProperties(SharedProperties::softMetal)

@@ -10,6 +10,7 @@ import com.createengines.engine.topology.EngineTopology;
 import com.createengines.registry.CEBlockEntities;
 import com.simibubi.create.content.kinetics.base.RotatedPillarKineticBlock;
 import com.simibubi.create.foundation.block.IBE;
+import com.simibubi.create.foundation.block.ProperWaterloggedBlock;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -28,11 +29,38 @@ import net.minecraft.world.phys.shapes.VoxelShape;
  * its speed, with no lag and no need for exhaust. The price is the stress it puts on the shaft that turns it, so on the
  * crank's own shaft line it comes out of the engine's output.
  */
-public class SuperchargerBlock extends RotatedPillarKineticBlock implements InlineDuct, IBE<SuperchargerBlockEntity> {
+public class SuperchargerBlock extends RotatedPillarKineticBlock
+	implements InlineDuct, IBE<SuperchargerBlockEntity>, ProperWaterloggedBlock {
 
 	public SuperchargerBlock(Properties properties) {
 		super(properties);
+		registerDefaultState(defaultBlockState().setValue(WATERLOGGED, false));
 	}
+
+	@Override
+	protected void createBlockStateDefinition(net.minecraft.world.level.block.state.StateDefinition.Builder<
+		net.minecraft.world.level.block.Block, BlockState> builder) {
+		super.createBlockStateDefinition(builder);
+		builder.add(WATERLOGGED);
+	}
+
+	@Override
+	public BlockState getStateForPlacement(net.minecraft.world.item.context.BlockPlaceContext context) {
+		return withWater(super.getStateForPlacement(context), context);
+	}
+
+	@Override
+	protected net.minecraft.world.level.material.FluidState getFluidState(BlockState state) {
+		return fluidState(state);
+	}
+
+	@Override
+	protected BlockState updateShape(BlockState state, Direction direction, BlockState neighbourState,
+									 net.minecraft.world.level.LevelAccessor level, BlockPos pos, BlockPos neighbourPos) {
+		updateWater(level, state, pos);
+		return super.updateShape(state, direction, neighbourState, level, pos, neighbourPos);
+	}
+
 
 	/** Whether this blower has a variable-ratio drive and tight rotors; the {@link VariableSuperchargerBlock} does. */
 	public boolean variableDrive() {
@@ -69,7 +97,8 @@ public class SuperchargerBlock extends RotatedPillarKineticBlock implements Inli
 	@Override
 	public void onPlace(BlockState state, Level level, BlockPos pos, BlockState oldState, boolean isMoving) {
 		super.onPlace(state, level, pos, oldState, isMoving);
-		if (!oldState.is(this))
+		// Also when a wrench turns it: pipes beside its newly open faces join, as they do for a newly placed one
+		if (!oldState.is(this) || oldState.getValue(AXIS) != state.getValue(AXIS))
 			Pipes.attachNeighbours(level, pos, state);
 		EngineTopology.markDirty(level, pos);
 	}

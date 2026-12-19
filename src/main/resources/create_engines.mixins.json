@@ -9,6 +9,8 @@
   "mixins": [
     "GameTestStartMixin",
     "KineticFlickerAccess",
+    "KineticLentStressMixin",
+    "KineticNetworkLentMixin",
     "ModConfigSpecMixin",
     "PlayerAdvancementsMixin"
   ],

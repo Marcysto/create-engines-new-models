@@ -322,4 +322,19 @@ class BoostSoundsTest {
 		assertEquals(Pitches.turboWhistle(1.2f), Pitches.turboWhistle(5), 0);
 		assertTrue(Pitches.turboWhistle(1.2f) <= 2 && Pitches.turboWhistle(0) >= BoostWhine.LOWEST_PITCH);
 	}
+
+	@Test
+	void theWhineClimbsWithTheShaftAndSurgesWithBoost() {
+		float last = 0;
+		for (double rpm = 0; rpm <= 220; rpm += 10) {
+			float pitch = Pitches.superchargerWhine(rpm, 0.5f);
+			assertTrue(pitch > last);
+			last = pitch;
+		}
+		assertTrue(Pitches.superchargerWhine(220, 0) > 2.1f * Pitches.superchargerWhine(20, 0));
+		assertTrue(Pitches.superchargerWhine(150, 1) > Pitches.superchargerWhine(150, 0) + 0.2f);
+		assertEquals(Pitches.superchargerWhine(220, 1), Pitches.superchargerWhine(900, 5), 0);
+		assertTrue(Pitches.superchargerWhine(900, 5) <= 2 && Pitches.superchargerWhine(-5, -1) >= 0.5f);
+		assertTrue(Pitches.superchargerWhine(Double.NaN, Float.NaN) >= 0.5f);
+	}
 }

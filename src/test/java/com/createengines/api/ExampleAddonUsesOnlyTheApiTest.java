@@ -20,7 +20,7 @@ import org.junit.jupiter.api.Test;
  */
 class ExampleAddonUsesOnlyTheApiTest {
 
-	private static final Set<String> ALLOWED_ENGINE_TYPES = Set.of("TorqueSource", "AbstractTorqueSource", "Breather", "StatusLine");
+	private static final Set<String> ALLOWED_ENGINE_TYPES = Set.of("TorqueSource", "AbstractTorqueSource", "Breather", "StatusLine", "FuelFeed", "Chamber");
 	private static final Pattern IMPORT = Pattern.compile("(?m)^\\s*import\\s+(?:static\\s+)?(com\\.createengines\\.[\\w.]+);");
 
 	@Test

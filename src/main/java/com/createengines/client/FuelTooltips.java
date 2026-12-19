@@ -59,9 +59,17 @@ public final class FuelTooltips {
 			net.minecraft.world.level.Level level = net.minecraft.client.Minecraft.getInstance().level;
 			return level != null && RefiningRecipe.makes(level, fluid);
 		} catch (RuntimeException e) {
+			// A tooltip is drawn every frame: said once, so the log shows the odd recipe without filling up
+			if (!columnCheckFailed) {
+				columnCheckFailed = true;
+				com.mojang.logging.LogUtils.getLogger()
+					.warn("Could not tell whether a refining column makes {}; the fuel tooltip leaves that line out", fluid.getFluid(), e);
+			}
 			return false;
 		}
 	}
+
+	private static boolean columnCheckFailed;
 
 	/** The lines that describe {@code fuel}: a title, its energy, how it is lit, and how it takes a cold start. */
 	public static List<Component> lines(FuelSpec fuel) {

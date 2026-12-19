@@ -448,17 +448,6 @@ public class CylinderBlockEntity extends SmartBlockEntity implements IHaveGoggle
 		SoundProbe.firing(crank == null ? null : crank.primaryPos());
 	}
 
-	/** The wear mode's knock, heard from the piston it is wearing: a high, hard ping on some of the firings that light early. */
-	private void knockPing(int cylinders) {
-		CylinderStatus current = status;
-		if (!Tuning.wearMode || current == null)
-			return;
-		float volume = CEClientConfig.mechanicalVolume();
-		if (volume > 0 && level.random.nextFloat() < ExhaustLook.knockPing(current.preignition(), cylinders))
-			level.playLocalSound(worldPosition, CESounds.PREIGNITION_KNOCK.get(), SoundSource.BLOCKS, 0.5f * volume,
-				com.createengines.content.effects.Pitches.near(1.55f, level.random.nextFloat()), false);
-	}
-
 	/** The bang, and a flash of flame and sparks at the roof of the chamber. */
 	private void ignite() {
 		if (!bangs.allow(level))
@@ -469,13 +458,15 @@ public class CylinderBlockEntity extends SmartBlockEntity implements IHaveGoggle
 		RandomSource random = level.random;
 		CrankshaftBlockEntity throwBlock = crankThrow();
 		EngineSummary engine = throwBlock == null ? null : throwBlock.engineSummary();
-		knockPing(engine == null ? 1 : engine.cylinders());
+
 		float volume = CEClientConfig.bangVolume() * Muffling.volume(engine == null ? 0 : engine.muffling());
 		// With the engine heard through its own exhaust note, or the shared voice of the engines past the nearest few, the bang
 		// is in the note: it comes from the same firing, so it lands with it, which a sample played from here a few tenths of a
 		// second ahead of the stream never would. With the note turned off the bang is back at full
 		boolean inTheNote = throwBlock != null && throwBlock.primaryPos() != null
 			&& EngineNoteSound.heard(throwBlock.primaryPos());
+		KnockPing.firing(level, worldPosition, status, engine == null ? 1 : engine.cylinders(),
+			inTheNote && engine != null && engine.sound().faults().length > 0);
 		if (volume > 0 && !inTheNote)
 			level.playLocalSound(worldPosition, CESounds.CYLINDER_FIRE.get(), SoundSource.BLOCKS, volume,
 				com.createengines.content.effects.Pitches.near(1, random.nextFloat()), false);

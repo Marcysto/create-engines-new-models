@@ -24,6 +24,12 @@ Never search `~/.gradle` with `find` (it takes minutes) and never unzip jars by 
     python tools/ce_lib.py src BlockEntity -m setChanged         Minecraft and NeoForge source
     python tools/ce_lib.py res "create/models/block/shaft" --cat
     python tools/ce_lib.py api SomeClass --jar sable             an optional mod's jar
+    python tools/ce_lib.py --port code GoggleOverlayRenderer -m renderOverlay   the Forge 1.20.1 port's libraries
+
+`--port` reads `forge1201/` (here or in `../create-engines-port`): Forge, Create 6.0.8, Ponder and Flywheel for 1.20.1.
+Create's 1.20.1 jar is in SRG names (`m_85836_`), so look a Minecraft name up in
+`forge1201/build/moddev/artifacts/namedToIntermediate.tsrg`. Check a mixin's targets there before porting it: a mixin
+with `require = 0` that matches nothing fails silently.
 
 ## Edits
 

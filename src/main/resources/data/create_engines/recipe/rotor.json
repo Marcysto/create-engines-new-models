@@ -5,13 +5,16 @@
     "B": {
       "item": "create:brass_sheet"
     },
-    "M": {
-      "item": "create:precision_mechanism"
+    "S": {
+      "item": "create:iron_sheet"
+    },
+    "A": {
+      "item": "create:andesite_alloy"
     }
   },
   "pattern": [
     " B ",
-    "BMB"
+    "SAS"
   ],
   "result": {
     "count": 1,

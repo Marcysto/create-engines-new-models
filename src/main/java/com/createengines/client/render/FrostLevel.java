@@ -7,10 +7,10 @@ package com.createengines.client.render;
  */
 public final class FrostLevel {
 
-	/** Ticks from bare to full frost (three seconds). */
-	public static final float BUILD_TICKS = 60;
+	/** Ticks from bare to full frost (a second and a half). */
+	public static final float BUILD_TICKS = 30;
 	/** Ticks from full frost to bare. Slower than building up: rime lingers. */
-	public static final float MELT_TICKS = 100;
+	public static final float MELT_TICKS = 50;
 
 	private FrostLevel() {
 	}

@@ -7,20 +7,41 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
 import java.util.function.Consumer;
+import java.util.function.ToDoubleFunction;
 
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Test;
 
 /**
- * Verification track item 9, the simulation's share of it: every setting in {@link Tuning} at the ends of its config
- * range, one at a time and in combined extremes, run through the same fuzzed engines and invariants as
+ * Verification track item 9, the simulation's share of it: every setting in {@link Tuning} across its config range, at
+ * several speed ceilings and driven speeds, one at a time and in combined values, run through the same fuzzed engines and invariants as
  * {@link SimStressTest}. The ranges are the ones {@code CEConfig} defines; {@link #rangesMatchTheConfig} keeps the two in
  * step so a widened range cannot dodge the matrix.
  */
 class ConfigMatrixTest {
 
-	private static final double MAX_OMEGA = EngineSimulation.rpmToOmega(256);
 	private static final int SEEDS = 12;
+	/** Speed ceilings, RPM: Create's default, and what a server that raises {@code maxRotationSpeed} can reach. */
+	private static final double[] CEILINGS = {256, 1024, 8000, 32_000};
+	/** Speeds an engine is turned at from outside, RPM. */
+	private static final double[] DRIVEN = {8, 120, 1000, 3000, 8000, 16_000};
+	private static final int COMBINED_PATTERNS = 24;
+
+	/**
+	 * The values a ranged setting is run at: its ends and default, points across the range, and for a positive range the
+	 * same spread evenly on a log scale, where most of a range like 0.05 to 20 lies near the bottom.
+	 */
+	static double[] spread(double min, double max, double fallback) {
+		java.util.TreeSet<Double> values = new java.util.TreeSet<>(List.of(min, max, fallback));
+		for (double share : new double[] {0.01, 0.1, 0.25, 0.5, 0.75, 0.9, 0.99}) {
+			values.add(min + (max - min) * share);
+			if (min > 0)
+				values.add(min * Math.pow(max / min, share));
+		}
+		return values.stream()
+			.mapToDouble(Double::doubleValue)
+			.toArray();
+	}
 
 	/** One numeric setting: how to write it and its config minimum and maximum. */
 	private record Knob(String name, Consumer<Double> set, double min, double max) {
@@ -56,9 +77,11 @@ class ConfigMatrixTest {
 		new Switch("crankingDraw", v -> Tuning.crankingDraw = v),
 		new Switch("pilotInjection", v -> Tuning.pilotInjection = v),
 		new Switch("rotaryEngines", v -> Tuning.rotaryEngines = v),
+		new Switch("smoothRoughness", v -> Tuning.smoothRoughness = v),
 		new Switch("heatRecoveryEnabled", v -> Tuning.heatRecoveryEnabled = v),
 		new Switch("altitudeThinning", v -> Tuning.altitudeThinning = v),
 		new Switch("sableAirPressure", v -> Tuning.sableAirPressure = v),
+		new Switch("propWash", v -> Tuning.propWash = v),
 		new Switch("biomeIntakeAir", v -> Tuning.biomeIntakeAir = v),
 		new Switch("fuelFire", v -> Tuning.fuelFire = v),
 		new Switch("fuelFireByVolatility", v -> Tuning.fuelFireByVolatility = v),
@@ -70,23 +93,30 @@ class ConfigMatrixTest {
 		Tuning.reset();
 	}
 
-	private static void run(String label) {
+	/** Every fuzzed engine, at the ceiling and driven speed that {@code turn} picks, so a long matrix covers them all. */
+	private static void run(String label, int turn) {
 		for (int seed = 0; seed < SEEDS; seed++) {
 			SimStressTest.Rig rig = new SimStressTest.Rig(seed);
-			String where = label + ", " + rig.description;
+			double maxOmega = EngineSimulation.rpmToOmega(CEILINGS[(turn + seed) % CEILINGS.length]);
+			double driven = DRIVEN[(turn + seed) % DRIVEN.length];
+			String where = label + ", ceiling " + Math.round(EngineSimulation.omegaToRpm(maxOmega)) + " RPM, driven at " + driven
+				+ ", " + rig.description;
+			// Past Create's default limit a turbo may run away past its dial, as far as turbos ever go
+			ToDoubleFunction<Turbocharger> mostBoost = turbo -> Math.max(driven, EngineSimulation.omegaToRpm(maxOmega)) > 256 + 1e-6
+				? Turbocharger.MAX_STACK_BOOST : Turbocharger.MAX_LIMIT;
 			int tick = 0;
 			try {
 				for (int i = 0; i < 120; i++, tick++) {
-					rig.engine.tickCranked(0.5, MAX_OMEGA, EngineSimulation.rpmToOmega(i < 60 ? 32 : 0), 1);
-					SimStressTest.check(rig, MAX_OMEGA, false, tick);
+					rig.engine.tickCranked(0.5, maxOmega, EngineSimulation.rpmToOmega(i < 60 ? 32 : 0), 1);
+					SimStressTest.check(rig, maxOmega, false, tick, mostBoost);
 				}
 				for (int i = 0; i < 120; i++, tick++) {
-					rig.engine.tickFree(i % 40 < 20 ? 2 : 0, MAX_OMEGA);
-					SimStressTest.check(rig, MAX_OMEGA, false, tick);
+					rig.engine.tickFree(i % 40 < 20 ? 2 : 0, maxOmega);
+					SimStressTest.check(rig, maxOmega, false, tick, mostBoost);
 				}
 				for (int i = 0; i < 60; i++, tick++) {
-					rig.engine.tickDriven(EngineSimulation.rpmToOmega(120), i % 2 == 0 ? 1 : -1);
-					SimStressTest.check(rig, Double.MAX_VALUE, true, tick);
+					rig.engine.tickDriven(EngineSimulation.rpmToOmega(driven), i % 2 == 0 ? 1 : -1);
+					SimStressTest.check(rig, Double.MAX_VALUE, true, tick, mostBoost);
 				}
 			} catch (AssertionError | RuntimeException e) {
 				throw new AssertionError("config " + where + ": " + e.getMessage(), e);
@@ -95,13 +125,18 @@ class ConfigMatrixTest {
 	}
 
 	@Test
-	void everyNumericSettingAtItsMinimumAndMaximum() {
-		for (Knob knob : KNOBS)
-			for (double value : new double[] {knob.min, knob.max}) {
+	void everyNumericSettingAcrossItsRange() throws Exception {
+		int turn = 0;
+		for (Knob knob : KNOBS) {
+			Tuning.reset();
+			double fallback = Tuning.class.getField(knob.name)
+				.getDouble(null);
+			for (double value : spread(knob.min, knob.max, fallback)) {
 				Tuning.reset();
 				knob.set.accept(value);
-				run(knob.name + " = " + value);
+				run(knob.name + " = " + value, turn++);
 			}
+		}
 	}
 
 	@Test
@@ -109,14 +144,16 @@ class ConfigMatrixTest {
 		for (Switch toggle : SWITCHES) {
 			Tuning.reset();
 			toggle.set.accept(false);
-			run(toggle.name + " off");
+			run(toggle.name + " off", 0);
+			Tuning.reset();
+			toggle.set.accept(true);
+			run(toggle.name + " on", 1);
 		}
 	}
 
 	@Test
-	void combinedExtremes() {
-		List<String> labels = new ArrayList<>();
-		for (int pattern = 0; pattern < 6; pattern++) {
+	void combinedValues() {
+		for (int pattern = 0; pattern < COMBINED_PATTERNS; pattern++) {
 			Tuning.reset();
 			StringBuilder label = new StringBuilder("combined ").append(pattern).append(':');
 			Random random = new Random(pattern);
@@ -125,7 +162,9 @@ class ConfigMatrixTest {
 					case 0 -> knob.min;
 					case 1 -> knob.max;
 					case 2 -> (knob.min + knob.max) / 2;
-					default -> random.nextBoolean() ? knob.min : knob.max;
+					// The first patterns after these sit at the ends, the rest anywhere in the range
+					default -> pattern < 8 ? random.nextBoolean() ? knob.min : knob.max
+						: knob.min + (knob.max - knob.min) * random.nextDouble();
 				};
 				knob.set.accept(value);
 				label.append(' ').append(knob.name).append('=').append(value);
@@ -139,10 +178,8 @@ class ConfigMatrixTest {
 				toggle.set.accept(on);
 				label.append(' ').append(toggle.name).append(on ? "" : " off");
 			}
-			labels.add(label.toString());
-			run(label.toString());
+			run(label.toString(), pattern);
 		}
-		assertEquals(6, labels.size());
 	}
 
 	/** The matrix is only worth anything if it covers every setting there is. */
@@ -169,6 +206,8 @@ class ConfigMatrixTest {
 		java.util.Map.entry("dualMassSecondaryInertia", "sim: dualMassSettingsAtTheirExtremesLeaveAnEngineSound"),
 		java.util.Map.entry("dualMassResonance", "sim: dualMassSettingsAtTheirExtremesLeaveAnEngineSound"),
 		java.util.Map.entry("bearingFriction", "sim: inertiaAndFrictionAtTheConfigExtremesLeaveAnEngineSound"),
+		java.util.Map.entry("firstGearRatio", "GameTest: SmokeAuditGameTests.everyConfigSettingAtItsExtremesLeavesAnEngineSane (the gear table is Gears, tested in GearsTest)"),
+		java.util.Map.entry("reverseRatio", "GameTest: SmokeAuditGameTests.everyConfigSettingAtItsExtremesLeavesAnEngineSane (the gear table is Gears, tested in GearsTest)"),
 		java.util.Map.entry("stressPerTorque", "GameTest: SmokeAuditGameTests.everyConfigSettingAtItsExtremesLeavesAnEngineSane"),
 		java.util.Map.entry("maxCrankSegments", "GameTest: SmokeAuditGameTests.everyConfigSettingAtItsExtremesLeavesAnEngineSane"),
 		java.util.Map.entry("maxManifoldBlocks", "GameTest: SmokeAuditGameTests.everyConfigSettingAtItsExtremesLeavesAnEngineSane"),
@@ -219,8 +258,8 @@ class ConfigMatrixTest {
 	/** A dual-mass flywheel's secondary mass is 0 to 100 and its resonance 1 to 100000 RPM: every corner rates finite. */
 	@Test
 	void dualMassSettingsAtTheirExtremesLeaveAnEngineSound() {
-		for (double secondary : new double[] {0, 0.001, 1.4, 100})
-			for (double resonance : new double[] {1, 48, 100_000}) {
+		for (double secondary : new double[] {0, 0.001, 0.1, 0.45, 1.4, 5, 25, 100})
+			for (double resonance : new double[] {1, 8, 48, 256, 1000, 8000, 100_000}) {
 				Tuning.reset();
 				List<CylinderModel> cylinders = new ArrayList<>();
 				Camshaft cam = new Camshaft();
@@ -265,8 +304,13 @@ class ConfigMatrixTest {
 	 */
 	@Test
 	void inertiaAndFrictionAtTheConfigExtremesLeaveAnEngineSound() {
-		for (double inertia : new double[] {0, 0.001, 0.15, 5, 100, 102_400})
-			for (double friction : new double[] {0, 0.01, 10, 10_240}) {
+		for (double ceiling : CEILINGS)
+			inertiaAndFriction(EngineSimulation.rpmToOmega(ceiling));
+	}
+
+	private static void inertiaAndFriction(double maxOmega) {
+		for (double inertia : new double[] {0, 0.001, 0.15, 1, 5, 25, 100, 1024, 102_400})
+			for (double friction : new double[] {0, 0.001, 0.01, 0.1, 1, 10, 100, 10_240}) {
 				Tuning.reset();
 				List<CylinderModel> cylinders = new ArrayList<>();
 				Camshaft cam = new Camshaft();
@@ -284,12 +328,12 @@ class ConfigMatrixTest {
 					c.resetGas(0);
 				String where = "inertia " + inertia + ", friction " + friction;
 				for (int i = 0; i < 160; i++) {
-					engine.tickCranked(0.5, MAX_OMEGA, EngineSimulation.rpmToOmega(i < 80 ? 32 : 0), 1);
+					engine.tickCranked(0.5, maxOmega, EngineSimulation.rpmToOmega(i < 80 ? 32 : 0), 1);
 					double[] figures = {engine.omega(), engine.netTorque(), engine.indicatedTorque(), engine.fuelRate(),
 						engine.availableTorque(), engine.frictionTorque()};
 					for (double figure : figures)
 						assertTrue(Double.isFinite(figure), where + ": a figure is " + figure + " at tick " + i);
-					assertTrue(engine.rpm() <= 256 + 1e-6, where + ": ran to " + engine.rpm() + " RPM past the ceiling at tick " + i);
+					assertTrue(engine.omega() <= maxOmega * (1 + 1e-9), where + ": ran to " + engine.rpm() + " RPM past the ceiling at tick " + i);
 				}
 			}
 	}

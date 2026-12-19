@@ -33,6 +33,28 @@ CAN_SIDE, CAN_END = [0, 0, 3, 3], [0, 3, 3, 6]
 CAN_UV = {"north": CAN_SIDE, "south": CAN_SIDE, "east": CAN_SIDE, "west": CAN_SIDE, "up": CAN_END, "down": CAN_END}
 
 
+def plasma_elements():
+    """A plasma injection system where a spark plug would be: an iron flange, a brass coil body with its blue winding painted
+    on, a ceramic insulator and two iron electrodes over the top. Chunkier and taller than the plug it replaces."""
+    return [
+        box((2, 16, 10), (6, 17, 14), "terminal"),
+        plasma_body((2.5, 17, 10.5), (5.5, 20, 13.5)),
+        box((3, 20, 11), (5, 21.5, 13), "ceramic"),
+        box((2.75, 21.5, 11.75), (3.5, 23, 12.25), "terminal"),
+        box((4.5, 21.5, 11.75), (5.25, 23, 12.25), "terminal"),
+    ]
+
+
+# The coil body's three-pixel patches, as the coil can's: its side with the blue winding across the middle, and its plain ends
+PLASMA_UV = {"north": CAN_SIDE, "south": CAN_SIDE, "east": CAN_SIDE, "west": CAN_SIDE, "up": CAN_END, "down": CAN_END}
+PLASMA_TEXTURES = {"body": "create_engines:block/plasma_coil"}
+
+
+def plasma_body(a, b):
+    """The coil body of a plasma system standing on the head or in an item: one box, its winding painted on."""
+    return box(a, b, "body", uv=PLASMA_UV)
+
+
 def can(a, b):
     """A wound coil can: one box, its winding band painted on."""
     return box(a, b, "assist", uv=CAN_UV)
@@ -74,6 +96,17 @@ def head():
     write("cylinder_head/block_injector_plug_coil", coiled, base + injector_elements() + [plug[0], plug[2]] + coil)
     write("cylinder_head/block_injector_assist_plug_coil", coiled,
           base + injector_elements() + assist + [plug[0], plug[2]] + coil)
+    plasma = dict(HEAD_TEXTURES, **PLASMA_TEXTURES)
+    write("cylinder_head/block_plasma", plasma, base + plasma_elements())
+    write("cylinder_head/block_injector_plasma", plasma, base + injector_elements() + plasma_elements())
+    write("cylinder_head/block_injector_assist_plasma", dict(plasma, assist=COIL_CAN),
+          base + injector_elements() + assist + plasma_elements())
+    write("cylinder_head/plasma_item",
+          dict(PLASMA_TEXTURES, ceramic=QUARTZ, terminal=IRON, particle=BRASS),
+          [box((5, 0, 5), (11, 2, 11), "terminal"), plasma_body((5.5, 2, 5.5), (10.5, 7, 10.5)),
+           box((6.5, 7, 6.5), (9.5, 10, 9.5), "ceramic"),
+           box((6, 10, 7.5), (7.25, 12.5, 8.5), "terminal"), box((8.75, 10, 7.5), (10, 12.5, 8.5), "terminal"),
+           box((7.5, -3, 7.5), (8.5, 0, 8.5), "terminal")])
     write("cylinder_head/coil_item",
           {"assist": COIL_CAN, "terminal": IRON, "ceramic": QUARTZ, "particle": COIL_CAN},
           [box((5.5, 0, 5.5), (10.5, 3, 10.5), "ceramic"), can((5.4, 2.9, 5.4), (10.6, 8.9, 10.6)),

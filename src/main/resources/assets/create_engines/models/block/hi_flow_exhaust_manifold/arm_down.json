@@ -1,11 +1,11 @@
 {
   "parent": "block/block",
   "textures": {
-    "pipe": "create_engines:block/black_oxide",
-    "flange": "create_engines:block/cast_iron",
-    "wrap": "create_engines:block/heat_wrap",
+    "pipe": "create:block/dark_metal_block",
+    "flange": "create_engines:block/exhaust_flange",
+    "collar": "create:block/industrial_iron_block",
     "band": "create_engines:block/brass",
-    "particle": "create_engines:block/black_oxide"
+    "particle": "create:block/dark_metal_block"
   },
   "elements": [
     {
@@ -53,22 +53,58 @@
       ],
       "faces": {
         "north": {
-          "texture": "#flange"
+          "texture": "#flange",
+          "uv": [
+            0,
+            9,
+            9,
+            11
+          ]
         },
         "south": {
-          "texture": "#flange"
+          "texture": "#flange",
+          "uv": [
+            0,
+            9,
+            9,
+            11
+          ]
         },
         "east": {
-          "texture": "#flange"
+          "texture": "#flange",
+          "uv": [
+            0,
+            9,
+            9,
+            11
+          ]
         },
         "west": {
-          "texture": "#flange"
+          "texture": "#flange",
+          "uv": [
+            0,
+            9,
+            9,
+            11
+          ]
         },
         "up": {
-          "texture": "#flange"
+          "texture": "#flange",
+          "uv": [
+            0,
+            0,
+            9,
+            9
+          ]
         },
         "down": {
-          "texture": "#flange"
+          "texture": "#flange",
+          "uv": [
+            0,
+            0,
+            9,
+            9
+          ]
         }
       }
     },
@@ -85,22 +121,22 @@
       ],
       "faces": {
         "north": {
-          "texture": "#wrap"
+          "texture": "#collar"
         },
         "south": {
-          "texture": "#wrap"
+          "texture": "#collar"
         },
         "east": {
-          "texture": "#wrap"
+          "texture": "#collar"
         },
         "west": {
-          "texture": "#wrap"
+          "texture": "#collar"
         },
         "up": {
-          "texture": "#wrap"
+          "texture": "#collar"
         },
         "down": {
-          "texture": "#wrap"
+          "texture": "#collar"
         }
       }
     },

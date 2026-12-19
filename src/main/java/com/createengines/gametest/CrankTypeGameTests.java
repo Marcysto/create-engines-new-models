@@ -17,7 +17,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
-/** The lightweight and heavy-duty crank throws in a world. */
+/** The lightweight, heavy-duty and balanced crank throws in a world. */
 @GameTestHolder(CreateEngines.MOD_ID)
 @PrefixGameTestTemplate(false)
 public class CrankTypeGameTests {
@@ -32,9 +32,15 @@ public class CrankTypeGameTests {
 		runsOn(helper, CECrankBlocks.HEAVY_CRANK_THROW);
 	}
 
+	@GameTest(template = "empty", timeoutTicks = 900)
+	public static void aBalancedThrowCarriesAnEngine(GameTestHelper helper) {
+		runsOn(helper, CECrankBlocks.BALANCED_CRANK_THROW);
+	}
+
 	@GameTest(template = "empty")
 	public static void everyThrowKeepsItsAngleInABlueprint(GameTestHelper helper) {
-		for (var block : new BlockEntry<?>[] {CEBlocks.CRANK_THROW, CECrankBlocks.LIGHT_CRANK_THROW, CECrankBlocks.HEAVY_CRANK_THROW}) {
+		for (var block : new BlockEntry<?>[] {CEBlocks.CRANK_THROW, CECrankBlocks.LIGHT_CRANK_THROW, CECrankBlocks.HEAVY_CRANK_THROW,
+			CECrankBlocks.BALANCED_CRANK_THROW}) {
 			boolean listed = false;
 			for (String id : EngineDials.blocks())
 				listed |= id.equals(block.getId()

@@ -35,8 +35,7 @@ public class StyledCasingCTBehaviour extends EncasedCTBehaviour {
 
 	@Override
 	public CTSpriteShiftEntry getShift(BlockState state, Direction direction, TextureAtlasSprite sprite) {
-		return state.hasProperty(Encasing.STYLE) ? CESpriteShifts.forStyle(state.getValue(Encasing.STYLE))
-			: own;
+		return state.hasProperty(Encasing.STYLE) ? CESpriteShifts.forStyle(Encasing.styleOf(state)) : own;
 	}
 
 	@Override
@@ -64,7 +63,7 @@ public class StyledCasingCTBehaviour extends EncasedCTBehaviour {
 
 	/** The sheet a block's skin is drawn from: its plate if it is a clad part, else what it registered as its casing. */
 	static CTSpriteShiftEntry skin(BlockState state, CasingConnectivity.Entry entry) {
-		return state.hasProperty(Encasing.STYLE) ? CESpriteShifts.forStyle(state.getValue(Encasing.STYLE))
+		return state.hasProperty(Encasing.STYLE) ? CESpriteShifts.forStyle(Encasing.styleOf(state))
 			: entry.getCasing();
 	}
 }

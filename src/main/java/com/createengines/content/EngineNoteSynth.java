@@ -39,7 +39,13 @@ public final class EngineNoteSynth {
 		 * @param sharpness    how hard each firing cracks, 0 to 1: boost, a hot engine and a hard-worked one crack harder
 	 */
 	public record Params(float rpm, float[] firingAngles, float firingShare, float load, float combustion, float size,
-							 float sharpness, float roughness, Voice voice) {
+							 float sharpness, float roughness, Voice voice, float voiceRpm) {
+
+				/** A voice that rises with the same speed the firings keep. */
+				public Params(float rpm, float[] firingAngles, float firingShare, float load, float combustion, float size,
+							  float sharpness, float roughness, Voice voice) {
+					this(rpm, firingAngles, firingShare, load, combustion, size, sharpness, roughness, voice, rpm);
+				}
 
 			/** An engine of middling size and sharpness. */
 			public Params(float rpm, float[] firingAngles, float firingShare, float load, float combustion) {
@@ -56,12 +62,21 @@ public final class EngineNoteSynth {
 
 		/** The same engine at another speed. */
 		Params atRpm(float speed) {
-			return new Params(speed, firingAngles, firingShare, load, combustion, size, sharpness, roughness, voice);
+			return new Params(speed, firingAngles, firingShare, load, combustion, size, sharpness, roughness, voice, voiceRpm);
+		}
+
+		/**
+		 * The same engine whose voice rises with {@code speed} while its firings keep their own. The firings follow the drawn
+		 * crank, which the engine sends a new speed to only now and then, in steps; the voice follows the engine's own
+		 * speed, which moves smoothly.
+		 */
+		Params voicedAt(float speed) {
+			return new Params(rpm, firingAngles, firingShare, load, combustion, size, sharpness, roughness, voice, speed);
 		}
 
 		/** The same engine working harder or less hard. */
 		Params atLoad(float worked) {
-			return new Params(rpm, firingAngles, firingShare, worked, combustion, size, sharpness, roughness, voice);
+			return new Params(rpm, firingAngles, firingShare, worked, combustion, size, sharpness, roughness, voice, voiceRpm);
 		}
 	}
 
@@ -225,6 +240,8 @@ public final class EngineNoteSynth {
 	private double phase;
 	private int nextEvent;
 	private float rpm;
+	/** The speed the voice's pitch rises with: smoothed as {@link #rpm} is, but from {@link Params#voiceRpm}. */
+	private float voiceRpm;
 	private float load;
 	private float combustion;
 	private final NoteUndertone under = new NoteUndertone();
@@ -238,8 +255,27 @@ public final class EngineNoteSynth {
 	private final NoteWander wander;
 	private float wanderDepth;
 
+	/** Worn and broken parts, heard in time with the cycle but apart from the note's own sample ({@link #fault}). */
+	private final NoteFaults faults;
+	private volatile int[] wantedFaults = NO_FAULTS;
+	private float faultSample;
+
+	/** No faults to be heard: shared, since an empty array cannot be changed. */
+	public static final int[] NO_FAULTS = new int[0];
+
+	/** The engine's faults to be heard, each a {@code FaultBeat}, sorted; from the game thread. */
+	public void setFaults(int[] beats) {
+		wantedFaults = beats;
+	}
+
+	/** The faults' share of the sample {@link #next} last made, -1 to 1: mixed in at a level of their own. */
+	public float fault() {
+		return faultSample;
+	}
+
 	public EngineNoteSynth(int seed) {
 		random = seed == 0 ? 0x2545F491 : seed;
+		faults = new NoteFaults(seed);
 		wander = new NoteWander(seed);
 		for (int o = 0; o < MOST_OUTLETS; o++) {
 			pipes[o] = new ExhaustPipe();
@@ -420,6 +456,7 @@ public final class EngineNoteSynth {
 		correction = 0;
 		nextEvent = NoteFirings.firstAfter(angles, phase);
 		nextJitter = drawJitter(nextEvent);
+		faults.seek(phase);
 	}
 
 	/** Takes up a new aim from the game thread; on the audio thread, once per block of samples. */
@@ -522,7 +559,7 @@ public final class EngineNoteSynth {
 	/** Whether there is nothing left to hear: the engine is quiet and the pipe has stopped ringing. */
 	public boolean isSilent() {
 		for (int o = 0; o < MOST_OUTLETS; o++)
-			if (!blows[o].idle() || o < outlets && !(pipes[o].isSilent() && booms[o].isSilent()))
+			if (!faults.idle() || !blows[o].idle() || o < outlets && !(pipes[o].isSilent() && booms[o].isSilent()))
 				return false;
 		return prepared.params().combustion <= 0 && combustion < 0.001f && raps.idle() && brakes.idle()
 			&& openSystem.isSilent() && shutSystem.isSilent()
@@ -533,7 +570,7 @@ public final class EngineNoteSynth {
 	public void render(short[] out, int offset, int count) {
 		applyLock(System.nanoTime());
 		for (int i = 0; i < count; i++)
-			out[offset + i] = (short) Math.round(Math.clamp(next(), -1f, 1f) * 30000);
+			out[offset + i] = (short) Math.round(Math.clamp(next() + faultSample, -1f, 1f) * 30000);
 	}
 
 	/** One sample, -1 to 1. */
@@ -546,7 +583,7 @@ public final class EngineNoteSynth {
 				if (playing.kind.dies()) {
 					// The crank has stopped: quiet at once, and not back up to speed before the game thread next says so
 					prepared = NotePrepared.of(Params.SILENT, null);
-					rpm = combustion = 0;
+					rpm = voiceRpm = combustion = 0;
 					locked = false;
 					correction = 0;
 					bangs.rest(playing.kind.slam, playing.kind.sigh);
@@ -559,10 +596,11 @@ public final class EngineNoteSynth {
 		NotePrepared state = prepared;
 		Params p = state.params();
 		rpm += (p.rpm - rpm) * FOLLOW;
+		voiceRpm += (p.voiceRpm - voiceRpm) * FOLLOW;
 		load += (p.load - load) * FOLLOW;
 		combustion += (p.combustion - combustion) * FOLLOW;
 		if (playing != null && playing.kind.dies()) {
-			rpm = playing.rpm();
+			rpm = voiceRpm = playing.rpm();
 			combustion = DYING_COMBUSTION;
 		}
 		if (state != taken) {
@@ -582,19 +620,26 @@ public final class EngineNoteSynth {
 				tune(p.size, p.voice);
 		}
 
+		faults.take(wantedFaults, phase);
 		double advance = rpm * 6.0 / SAMPLE_RATE;
 		// Clamped by hand: Math.clamp goes the long way round when both bounds are zero, as they are while nothing turns
 		double trim = Math.min(LOCK_SLEW * advance, Math.max(correction * LOCK_FOLLOW, -LOCK_SLEW * advance));
 		correction -= trim;
 		phase += advance + trim;
 		fireDue(p);
+		if (rpm > 1)
+			faults.strikeDue(phase, combustion, load);
 		if (phase >= CYCLE) {
 			phase %= CYCLE;
 			bed.turned();
 			nextEvent = 0;
 			nextJitter = drawJitter(0);
 			fireDue(p);
+			faults.turned();
+			if (rpm > 1)
+				faults.strikeDue(phase, combustion, load);
 		}
+		faultSample = faults.next();
 
 		float piped = 0;
 		float pipedShut = 0;
@@ -683,7 +728,7 @@ public final class EngineNoteSynth {
 	private float boomShare;
 
 	private void refreshSlow() {
-		rev(NoteRev.of(rpm, topRpm));
+		rev(NoteRev.of(voiceRpm, topRpm));
 		float eventsPerSecond = angles.length * rpm / 120f;
 		firingsASecond = eventsPerSecond;
 		float stretch = Math.clamp(RINGS_ON_BELOW / (eventsPerSecond + 0.01f), 1f, MOST_STRETCH);
@@ -778,6 +823,8 @@ public final class EngineNoteSynth {
 		}
 		raps.clear();
 		brakes.clear();
+		faults.clear();
+		faultSample = 0;
 		nextJitter = 0;
 		exit.clear();
 		dense.clear();
@@ -789,7 +836,7 @@ public final class EngineNoteSynth {
 		gesture = null;
 		locked = false;
 		correction = 0;
-		rpm = load = combustion = 0;
+		rpm = voiceRpm = load = combustion = 0;
 		under.clear();
 		bed.clear();
 		flow.clear();

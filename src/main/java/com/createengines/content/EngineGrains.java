@@ -5,6 +5,9 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.io.UncheckedIOException;
 import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
 
 /**
  * The single firings the engine note is struck from, synthesized offline by {@code tools/engine_grains.py}: the body of the
@@ -62,31 +65,46 @@ final class EngineGrains {
 		int sizes = readInt(in);
 		int loads = readInt(in);
 		int takes = readInt(in);
-		if (!"CEG1".equals(new String(magic, StandardCharsets.US_ASCII)) || rate != EngineNoteSynth.SAMPLE_RATE
+		if (!"CEG2".equals(new String(magic, StandardCharsets.US_ASCII)) || rate != EngineNoteSynth.SAMPLE_RATE
 			|| sizes != SIZES || loads != LOADS || takes != TAKES)
 			throw new IOException("Not the grains this note plays: rate " + rate + ", " + sizes + "x" + loads + "x" + takes);
 		EngineGrains bank = new EngineGrains();
+		List<float[][]> sets = new ArrayList<>();
 		for (float[][][][] ignition : bank.body)
 			for (float[][][] size : ignition)
-				for (float[][] load : size)
-					for (int take = 0; take < TAKES; take++)
-						load[take] = grain(in);
-		for (float[][] size : bank.crack)
-			for (int take = 0; take < TAKES; take++)
-				size[take] = grain(in);
-		for (int take = 0; take < TAKES; take++)
-			bank.knock[take] = grain(in);
+				Collections.addAll(sets, size);
+		Collections.addAll(sets, bank.crack);
+		sets.add(bank.knock);
+		for (float[][] set : sets)
+			for (int take = 0; take < TAKES; take++) {
+				int length = readInt(in);
+				if (length <= 0 || length > GrainBus.LONGEST)
+					throw new IOException("A grain of " + length + " samples");
+				set[take] = new float[length];
+			}
+		samples(in, sets);
 		return bank;
 	}
 
-	private static float[] grain(DataInputStream in) throws IOException {
-		int length = readInt(in);
-		if (length <= 0 || length > GrainBus.LONGEST)
-			throw new IOException("A grain of " + length + " samples");
-		float[] samples = new float[length];
-		for (int i = 0; i < length; i++)
-			samples[i] = Short.reverseBytes(in.readShort()) / 32767f;
-		return samples;
+	/** Each sample is stored as its difference from the one before: every low byte first, then every high byte. */
+	private static void samples(DataInputStream in, List<float[][]> sets) throws IOException {
+		int total = 0;
+		for (float[][] set : sets)
+			for (float[] grain : set)
+				total += grain.length;
+		byte[] low = new byte[total];
+		byte[] high = new byte[total];
+		in.readFully(low);
+		in.readFully(high);
+		int at = 0;
+		for (float[][] set : sets)
+			for (float[] grain : set) {
+				short sample = 0;
+				for (int i = 0; i < grain.length; i++, at++) {
+					sample += (short) (high[at] << 8 | low[at] & 0xff);
+					grain[i] = sample / 32767f;
+				}
+			}
 	}
 
 	private static int readInt(DataInputStream in) throws IOException {

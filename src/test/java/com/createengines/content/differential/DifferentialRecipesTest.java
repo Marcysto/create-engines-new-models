@@ -24,6 +24,13 @@ class DifferentialRecipesTest {
 	}
 
 	@Test
+	void centerDifferentialIsBuiltFromTheDifferential() throws IOException {
+		JsonObject recipe = recipe("center_differential");
+		assertEquals("create_engines:center_differential", recipe.getAsJsonObject("result").get("id").getAsString());
+		assertEquals("create_engines:differential", ingredient(recipe, "D"));
+	}
+
+	@Test
 	void differentialIsBrassGearing() throws IOException {
 		JsonObject recipe = recipe("differential");
 		assertEquals("create_engines:differential", recipe.getAsJsonObject("result").get("id").getAsString());
@@ -33,10 +40,18 @@ class DifferentialRecipesTest {
 	}
 
 	@Test
+	void torsenDifferentialIsBuiltFromTheDifferential() throws IOException {
+		JsonObject recipe = recipe("torsen_differential");
+		assertEquals("create_engines:torsen_differential", recipe.getAsJsonObject("result").get("id").getAsString());
+		assertEquals("create_engines:differential", ingredient(recipe, "D"));
+		assertEquals("create:precision_mechanism", ingredient(recipe, "M"));
+	}
+
+	@Test
 	void summingDifferentialIsBuiltFromTheDifferential() throws IOException {
 		JsonObject recipe = recipe("summing_differential");
 		assertEquals("create_engines:summing_differential", recipe.getAsJsonObject("result").get("id").getAsString());
 		assertEquals("create_engines:differential", ingredient(recipe, "D"));
-		assertEquals("create:precision_mechanism", ingredient(recipe, "M"));
+		assertEquals("create:cogwheel", ingredient(recipe, "C"));
 	}
 }

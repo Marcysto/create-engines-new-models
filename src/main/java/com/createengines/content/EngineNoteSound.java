@@ -14,6 +14,7 @@ import org.slf4j.Logger;
 
 import com.mojang.logging.LogUtils;
 
+import com.createengines.compat.pym.PymCompat;
 import com.createengines.config.CEClientConfig;
 import com.createengines.content.crankshaft.CrankshaftBlockEntity;
 import com.createengines.content.effects.StartStallTake;
@@ -50,7 +51,7 @@ import net.minecraft.world.phys.Vec3;
  * nearest of the rest are mixed into one shared "engine room" voice ({@link EngineRoomScene}), and those past that only
  * make the room fuller. All of them together are held under a ceiling, and an engine held steady settles a little quieter.
  */
-public final class EngineNoteSound extends AbstractTickableSoundInstance {
+public class EngineNoteSound extends AbstractTickableSoundInstance {
 
 	private static final Logger LOGGER = LogUtils.getLogger();
 	private static final Map<BlockPos, EngineNoteSound> PLAYING = new HashMap<>();
@@ -95,7 +96,8 @@ public final class EngineNoteSound extends AbstractTickableSoundInstance {
 	/** Set when a nearer engine needs this voice: the note fades out and its engine joins the shared voice. */
 	private boolean yielding;
 
-	private EngineNoteSound(CrankshaftBlockEntity crank) {
+	/** Protected for the one subclass, {@link PymCompat}'s, which tells Pym the note is not to be stretched. */
+	protected EngineNoteSound(CrankshaftBlockEntity crank) {
 		super(CESounds.ENGINE_NOTE.get(), SoundSource.BLOCKS, SoundInstance.createUnseededRandom());
 		this.crank = crank;
 		this.startedAt = VoiceClock.now();
@@ -138,6 +140,14 @@ public final class EngineNoteSound extends AbstractTickableSoundInstance {
 		SoundManager sounds = Minecraft.getInstance()
 			.getSoundManager();
 		EngineNoteSound current = PLAYING.get(at);
+		// A new block entity at this place means the engine was unloaded and is back. The old note cannot be moved over to it:
+		// on a moving structure Sable bound it to the structure that was unloaded, so it would stay where that was. A fresh one
+		// starts at once, as this is not counted as a voice finishing
+		if (current != null && current.crank != crank) {
+			PLAYING.remove(at);
+			current.stop();
+			current = null;
+		}
 		// A new instance gets a moment to start; one the sound engine declined (master volume at zero, no free streaming
 		// channel) is only tried again after that, not every tick
 		if (current != null && (!VoiceClock.settled(now, current.startedAt) || !current.isStopped() && MachineLoopSound.stillPlaying(sounds, current)))
@@ -158,7 +168,9 @@ public final class EngineNoteSound extends AbstractTickableSoundInstance {
 			return;
 		if (!BUDGET.tryStart(at, now, PLAYING.size() - (PLAYING.containsKey(at) ? 1 : 0)))
 			return;
-		EngineNoteSound note = new EngineNoteSound(crank);
+		EngineNoteSound note = PymCompat.unscaledNote(crank);
+		if (note == null)
+			note = new EngineNoteSound(crank);
 		PLAYING.put(at, note);
 		try {
 			sounds.play(note);
@@ -437,6 +449,7 @@ public final class EngineNoteSound extends AbstractTickableSoundInstance {
 		if (summary == null) {
 			// A broken-up engine has no stall left to play
 			synth.endGesture();
+			synth.setFaults(EngineNoteSynth.NO_FAULTS);
 			synth.set(wanted);
 		} else {
 			drive.drive(synth, crank, summary, reportedPhase, reportedAt);
@@ -457,6 +470,8 @@ public final class EngineNoteSound extends AbstractTickableSoundInstance {
 			shared = false;
 		gain = NoteHandover.noteGain(fade) * casingVolume(summary) * EngineRoomScene.share(at);
 		mix.setGain(gain);
+		// Faults are warnings: the casing and a fade take them, the chorus's settling and ceiling do not
+		mix.setFaultGain(NoteHandover.noteGain(fade) * casingVolume(summary) * CEClientConfig.mechanicalVolume());
 		SoundProbe.level("note", this, volume, pitch);
 		drained = fade <= 0 && !wantedOn && !whining ? drained + 1 : 0;
 		if (drained > DRAIN_TICKS) {
@@ -470,7 +485,7 @@ public final class EngineNoteSound extends AbstractTickableSoundInstance {
 		}
 		// A stream the sound engine has stopped reading is silent while still "active": end it so a fresh one replaces it
 		Stream current = stream;
-		if (current != null && stall.tick(current.reads, System.nanoTime())) {
+		if (current != null && stall.tick(current.handedNanos(), System.nanoTime())) {
 			LOGGER.debug("Engine note at {} stalled: no stream reads for {} ticks, restarting it", at, StreamStallWatch.STALLED_TICKS);
 			if (PLAYING.remove(at, this))
 				lost(VoiceClock.now());
@@ -499,7 +514,7 @@ public final class EngineNoteSound extends AbstractTickableSoundInstance {
 	}
 
 	/** What casing alone takes off a note's volume. The mufflers are in the note itself, as they work on its exhaust alone. */
-	private static float casingVolume(EngineSummary summary) {
+	static float casingVolume(EngineSummary summary) {
 		return summary == null ? 0 : 1 - CLAD_QUIETER * summary.sound()
 			.enclosure();
 	}
@@ -536,7 +551,7 @@ public final class EngineNoteSound extends AbstractTickableSoundInstance {
 	 * the gains the scene sets. Each engine's distance is in its own gain, so the sound engine's own fall-off
 	 * is turned off and the voice sits where most of the room's sound comes from, only for direction. Client only.
 	 */
-	static final class Room extends AbstractTickableSoundInstance {
+	public static class Room extends AbstractTickableSoundInstance {
 
 		private static final float LOUDEST = 0.9f;
 		/** Ticks with every slot empty and faded before the voice ends itself. */
@@ -548,7 +563,8 @@ public final class EngineNoteSound extends AbstractTickableSoundInstance {
 		private final long startedAt;
 		private int idle;
 
-		private Room() {
+		/** Protected for the one subclass, {@link PymCompat}'s, as the note's is. */
+		protected Room() {
 			super(CESounds.ENGINE_NOTE.get(), SoundSource.BLOCKS, SoundInstance.createUnseededRandom());
 			looping = true;
 			delay = 0;
@@ -567,7 +583,9 @@ public final class EngineNoteSound extends AbstractTickableSoundInstance {
 
 		/** Starts the shared voice, or returns null if the sound engine would not take it. */
 		static @Nullable Room start() {
-			Room room = new Room();
+			Room room = PymCompat.unscaledRoom();
+			if (room == null)
+				room = new Room();
 			try {
 				SoundManager sounds = Minecraft.getInstance()
 					.getSoundManager();
@@ -629,7 +647,7 @@ public final class EngineNoteSound extends AbstractTickableSoundInstance {
 			SoundProbe.level("room", this, volume, pitch);
 			idle = mix.isSilent() ? idle + 1 : 0;
 			Stream current = stream;
-			if (idle > IDLE_TICKS || volume <= 0 || current != null && stall.tick(current.reads, System.nanoTime())) {
+			if (idle > IDLE_TICKS || volume <= 0 || current != null && stall.tick(current.handedNanos(), System.nanoTime())) {
 				LOGGER.debug("Shared engine voice ended (idle {}, volume {})", idle, volume);
 				stop();
 			}
@@ -643,6 +661,8 @@ public final class EngineNoteSound extends AbstractTickableSoundInstance {
 
 		private final EngineNotePcm pcm;
 		volatile int reads;
+		private volatile long samples;
+		private static volatile int mostAsked;
 
 		Stream(EngineNotePcm pcm) {
 			this.pcm = pcm;
@@ -656,11 +676,39 @@ public final class EngineNoteSound extends AbstractTickableSoundInstance {
 		@Override
 		public ByteBuffer read(int size) {
 			int read = reads++;
-			if (read == 0)
+			mostAsked = Math.max(mostAsked, size);
+			if (read == 0) {
 				LOGGER.debug("Engine note stream first read: {} samples asked for", size / 2);
+				LOGGER.debug("Engine note stream first read came from: {}", readers());
+			}
 			ByteBuffer made = pcm.read(Math.min(size, EngineNotePcm.lengthOfRead(read) * 2));
+			samples += made.remaining() / 2;
 			SoundProbe.streamRead(this, made.remaining() / 2);
 			return made;
+		}
+
+		/** The first few callers above {@link #read}, so a log shows what reads the stream (another mod may sit between). */
+		private static String readers() {
+			StringBuilder out = new StringBuilder();
+			int kept = 0;
+			for (StackTraceElement frame : new Throwable().getStackTrace()) {
+				if (frame.getClassName().startsWith("com.createengines.content.EngineNoteSound"))
+					continue;
+				out.append(kept == 0 ? "" : " < ").append(frame.getClassName()).append('.').append(frame.getMethodName());
+				if (++kept == 6)
+					break;
+			}
+			return out.toString();
+		}
+
+		/** The most bytes any engine voice has been asked for at once, for the client audit. */
+		public static int mostAsked() {
+			return mostAsked;
+		}
+
+		/** The audio handed over so far, as time to play. */
+		long handedNanos() {
+			return samples * 1_000_000_000L / EngineNoteSynth.SAMPLE_RATE;
 		}
 
 		@Override

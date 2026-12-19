@@ -444,14 +444,14 @@ public final class DrivelineScenes {
 		scene.idle(110);
 
 		scene.overlay()
-			.showText(110)
+			.showText(120)
 			.attachKeyFrame()
 			.colored(PonderPalette.BLUE)
-			.text("With no camshaft, it is stopped by an Exhaust Brake in its exhaust. Other rotors, an Ignition Coil and, in the wear mode, fresh Apex Seals all fit by right-click: see Choosing a Piston.")
+			.text("With no camshaft, it is stopped by an Exhaust Brake in its exhaust. Other rotors fit by right-click (see Choosing a Piston), as do an Injector Assist, an Ignition Coil and, in the wear mode, fresh Apex Seals.")
 			.pointAt(util.vector()
 				.topOf(housing))
 			.placeNearTarget();
-		scene.idle(120);
+		scene.idle(130);
 		scene.markAsFinished();
 	}
 
@@ -495,15 +495,15 @@ public final class DrivelineScenes {
 		scene.idle(120);
 
 		scene.overlay()
-			.showText(100)
+			.showText(120)
 			.attachKeyFrame()
 			.colored(PonderPalette.RED)
-			.text("So a rough engine is rated for less. The more it surges, the more of its torque goes unused: up to two fifths of it. Goggles on the crankshaft show the cost.")
+			.text("So a rough engine is rated for less. The more it surges, the more of its torque goes unused, up to two fifths of it. Goggles on the crankshaft show the cost; sneak with them on to see the likely cause and what to change.")
 			.pointAt(util.vector()
 				.blockSurface(util.grid()
 					.at(2, 1, 2), Direction.NORTH))
 			.placeNearTarget();
-		scene.idle(110);
+		scene.idle(130);
 
 		scene.world()
 			.showSection(flywheel, Direction.EAST);

@@ -57,7 +57,7 @@ class DynamometerEdgesTest {
 		// Up to 64 RPM the 40 point is rated at 40 * 0.6 = 24, and the 30 point at 30: the rating is 30 of a peak of 40
 		assertEquals(0.25, Dynamometer.roughnessLoss(curve, ripples, Dynamometer.speed(3)), EPS);
 		// Up to exactly 48 RPM the rough 40 point is the last one counted, so the rating is 24 of 40
-		assertEquals(0.4, Dynamometer.roughnessLoss(curve, ripples, Dynamometer.speed(2)), EPS);
+		assertEquals(Roughness.loss(0.5), Dynamometer.roughnessLoss(curve, ripples, Dynamometer.speed(2)), EPS);
 		// A hair below it the rough point is out and nothing is rough
 		assertEquals(0, Dynamometer.roughnessLoss(curve, ripples, Dynamometer.speed(2) - 0.5), EPS);
 	}
@@ -70,6 +70,6 @@ class DynamometerEdgesTest {
 		assertEquals(0, Dynamometer.roughnessLoss(curve, ripples, Dynamometer.CRAWL_RPM), EPS, "at the crawl floor the point is left out");
 		assertEquals(0, Dynamometer.roughnessLoss(curve, ripples, Dynamometer.CRAWL_RPM + 10), EPS);
 		// An engine that is itself below the floor is judged by it: 50 * 0.6 = 30 of a peak of 50
-		assertEquals(0.4, Dynamometer.roughnessLoss(new double[] {50}, new double[] {0.5}, Dynamometer.CRAWL_RPM - 1), EPS);
+		assertEquals(Roughness.loss(0.5), Dynamometer.roughnessLoss(new double[] {50}, new double[] {0.5}, Dynamometer.CRAWL_RPM - 1), EPS);
 	}
 }

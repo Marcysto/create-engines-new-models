@@ -2,105 +2,123 @@
 
 ## Work cheaply
 
-- Build and test with `python tools/ce_run.py` (skill `ce-verify`), not raw `gradlew` plus log searching. Iterate with
-  `--tests`; run GameTests, pitest and smoke in the background and wait for the notice, with no sleep loops.
-- Big file: `python tools/ce_outline.py NAME`, then read only the range. Library code: `python tools/ce_lib.py`, never
-  `find` in `~/.gradle` or unzipping jars. Many edits: `python tools/ce_patch.py`, not a new patch script (skill
-  `ce-code-tools`).
+- Build and test with `python tools/ce_run.py` (skill `ce-verify`), not raw `gradlew`. Iterate with `--tests`; run GameTests,
+  pitest and smoke in the background and wait for the notice, no sleep loops.
+- Big file: `python tools/ce_outline.py NAME`, then read only the range. Library code: `python tools/ce_lib.py`, never `find` in
+  `~/.gradle` or unzipping jars. Many edits: `python tools/ce_patch.py`, not a new patch script (skill `ce-code-tools`).
 - Release gate: skill `ce-release-gate`.
 
-## Commit often, keep files small
+## Commits and file size
 
-- Commit each finished, verified piece of work as soon as it is done, with its tests and docs, without waiting to be asked.
-  Do not let several features pile up uncommitted. Stage only your own changes (other sessions may share this checkout).
-- When about 5 local commits are unpushed, push the branch without asking, so all work stays tracked on the remote.
-  Tagging still waits for the author.
-- Do not let files grow to giant sizes. New work goes in a new file or class split by responsibility, not onto the end of a
-  long one. Past about 800 lines, split before adding more. The files that are already too long are listed in
-  [docs/ROADMAP-3.0.md](docs/ROADMAP-3.0.md), "Splitting the giant files".
+- Commit each finished, verified piece (with tests and docs) at once, unasked. Stage only your own changes; other sessions may
+  share this checkout.
+- Commit messages follow Conventional Commits: `type(scope): summary` (`feat`, `fix`, `docs`, `refactor`, `test`, `perf`,
+  `build`, `ci`, `chore`; scope optional; `!` or a `BREAKING CHANGE:` footer for a breaking change).
+- At about 5 unpushed commits, push the branch without asking. Tagging waits for the author.
+- Keep files small: new work goes in a new class split by responsibility; past about 800 lines, split before adding more. Files
+  already too long: [docs/ROADMAP-3.0.md](docs/ROADMAP-3.0.md), "Splitting the giant files".
 
 ## Releases follow the stability contract
 
-Every release (any `vX.Y.Z` tag, patch releases included) follows [docs/STABILITY.md](docs/STABILITY.md). Not optional; hurry
-is no reason to skip it.
+Every release (any `vX.Y.Z` tag, patches included) follows [docs/STABILITY.md](docs/STABILITY.md). Never skip it for speed.
 
-- Every change: new tests with every feature, compatibility rules (no removed or renamed IDs, keys or saved data within a major
-  version: 2.x until 3.0),
-  no quiet exceptions, honest reporting of what actually ran.
-- Starting a release: copy `docs/releases/TEMPLATE.md` to `docs/releases/vX.Y.Z.md`, run the Part 2 gate in a private copy
-  of the checkout, fill in the results, write the Part 3 hands-on list from the changelog for the author.
-- Never tag, or ask for a tag, while a box in the record is open or unexplained. The publish workflow also refuses a
-  release tag without a complete, signed record.
-- The author does the Part 3 boxes and signs. Never tick them on their behalf.
-- Details: [docs/SMOKE.md](docs/SMOKE.md) (smoke harness), [docs/COMPATIBILITY.md](docs/COMPATIBILITY.md) (compatibility rules).
+- Every change: tests with every feature, no removed or renamed IDs, keys or saved data within a major version (2.x until 3.0),
+  no quiet exceptions, honest reporting of what ran.
+- Start: copy `docs/releases/TEMPLATE.md` to `docs/releases/vX.Y.Z.md`, run the Part 2 gate in a private copy of the checkout,
+  fill in results, write the Part 3 hands-on list from the changelog for the author.
+- Never tag, or ask for a tag, while a box in the record is open or unexplained (the publish workflow also refuses). The author
+  does and signs the Part 3 boxes; never tick them.
+- Details: [docs/SMOKE.md](docs/SMOKE.md), [docs/COMPATIBILITY.md](docs/COMPATIBILITY.md).
 
-## Docs keep up with the code
+## Docs move with the code
 
-Docs drift unless they move in the same change as the code. Any change to behaviour, a number, a name, a setting, a
-version or a file updates every page that says it, in the same commit:
+Any change to behaviour, a number, a name, a setting, a version or a file updates every page that says it, in the same commit.
 
-- Before finishing, search `README.md` and `docs/` (not only the obvious page) for each name, number and behaviour the
-  change touched, and fix every hit. `docs/LISTING.md` (the public page and changelog) and the README's feature list
-  count. Release records and dated roadmap entries are history: add to them, never rewrite them.
-- Say a figure once. Other pages link to the page that owns it (the API version is in `docs/API.md`, settings in
-  `docs/CONFIG.md`, wear figures in `docs/WEAR.md`) rather than copy it, so there is one place to go stale.
-- Generated docs (`docs/CONFIG.md` tables, `docs/WEAR.md`) are regenerated, not hand-edited; their tests
-  (`ConfigDocsTest`, `WearTableTest`, `DocsReferencesTest`, `GuideDocsTest`, `AdvancementDocsTest`) must pass.
-- A doc that drifted once gets a test where one is cheap (a generated table, a version read from the code).
-- A doc nobody needs any more (a finished checklist, a superseded plan, an image nothing shows) is deleted, not left to rot.
+- Before finishing, search `README.md` and `docs/` for each name, number and behaviour touched and fix every hit.
+  `docs/LISTING.md` (public page and changelog) and the README feature list count. Release records and dated roadmap entries are
+  history: add, never rewrite.
+- Say a figure once; other pages link to its owner (API version `docs/API.md`, settings `docs/CONFIG.md`, wear `docs/WEAR.md`).
+- Generated docs (`docs/CONFIG.md` tables, `docs/WEAR.md`) are regenerated, not hand-edited. Their tests (`ConfigDocsTest`,
+  `WearTableTest`, `DocsReferencesTest`, `GuideDocsTest`, `AdvancementDocsTest`) must pass.
+- A doc that drifted once gets a cheap test. A doc nobody needs (finished checklist, superseded plan, unused image) is deleted.
 
 ## The trailer keeps up with the mod
 
-A significant new block or item goes in the trailer ([docs/SMOKE.md](docs/SMOKE.md), "The trailer"): a pad and a shot in
-`client/ShowcaseRun`, a caption in `tools/trailer/captions.txt`, a place in the cut in `tools/trailer/edit.txt`, and a line in `src/smoke/trailer-parts.txt` naming the shot.
-`TrailerCoverageTest` fails a part with no line. Mark a part `skip` only with a real reason (inside another part, a variant,
-a tool, a fluid); `later` is an open debt, not a way to pass the test. Captions say only what the mod does.
+A significant new block or item goes in the trailer ([docs/SMOKE.md](docs/SMOKE.md), "The trailer"): a pad and shot in
+`client/ShowcaseRun`, a caption in `tools/trailer/captions.txt`, a place in `tools/trailer/edit.txt`, and a line in
+`src/smoke/trailer-parts.txt` naming the shot (`TrailerCoverageTest` fails a part with no line). Mark a part `skip` only with a
+real reason (inside another part, variant, tool, fluid); `later` is open debt. Captions say only what the mod does.
 
-Each new minor or major version's trailer is composed afresh, so it does not look like the earlier ones: its own opening,
-story, shot order, camera moves, edit and captions, not the last cut with new shots slotted in. It shows off what that
-version adds.
-
-Both forms, long and short, need a tight opening and a concise outro, tuned to each ([docs/SMOKE.md](docs/SMOKE.md),
-"The trailer").
+Each new minor or major version's trailer is composed afresh (own opening, story, shot order, camera moves, edit, captions), not
+the last cut plus new shots. Long and short forms both need a tight opening and concise outro.
 
 ## A model change moves its hitbox
 
-When a block's model changes shape, its selection outline and collision change with it in the same commit (`PartBoxes`,
-held to the model by `HitboxFitTest`, or the block's own shape), and the changelog says the outline moved.
+When a block's model changes shape, its outline and collision change in the same commit (`PartBoxes`, held by `HitboxFitTest`,
+or the block's own shape), and the changelog says the outline moved.
 
 ## When a test, snapshot or ratchet goes red
 
-A red guard is a question: *did I change something I did not mean to?* Default answer: the code is wrong, so fix the code.
-Never make a guard green by loosening it: no wider tolerance, bigger budget, new allow-list line, deleted assertion,
-skipped test or lowered ratchet. A flaky check is fixed or dropped, never given a looser bound. A behaviour-preserving
-refactor (including of `EngineSimulation` and `CylinderModel`) must leave `compat/behaviour.txt` and
-`compat/trajectories.txt` untouched; if they move, the refactor changed behaviour.
+Ask: *did I change something I did not mean to?* Default: the code is wrong, fix the code. Never go green by loosening a guard:
+no wider tolerance, bigger budget, new allow-list line, deleted assertion, skipped test or lowered ratchet. Flaky checks are
+fixed or dropped, never loosened. A behaviour-preserving refactor (including `EngineSimulation` and `CylinderModel`) must leave
+`compat/behaviour.txt` and `compat/trajectories.txt` untouched; if they move, behaviour changed.
 
-## Genuinely intended behaviour changes
+## Intended behaviour changes
 
 When the change is the point (balance pass, retuned sound, redrawn model):
 
-1. **The author decides, not me.** Within a major version (2.x until 3.0) existing builds must run the same ([docs/COMPATIBILITY.md](docs/COMPATIBILITY.md)),
-   so the change goes behind a new block, item or option existing builds do not use. A change that moves existing numbers
-   is for 3.0, or needs the author's explicit say-so naming that change. A red test is never that say-so.
-2. **Move the guards in the same change, by hand, and show the diff.** Guards: `compat/behaviour.txt`,
-   `compat/trajectories.txt` (delete and regenerate with `COMPAT_REGEN=1`, which only adds missing entries),
-   `compat/manifest.txt`, and engine fixtures in `compat/world/` (frozen once a version ships; retired only at a major version).
-   Say in the commit and changelog what moved and by how much, from the real diff.
-3. **Record it.** List the change under Exceptions in `docs/releases/vX.Y.Z.md`, with who approved it.
-4. **Ratchets only move by hand, for a reason.** Coverage floor (`src/smoke/coverage-floor.txt`) and mutation limit
-   (`src/smoke/mutation-ratchet.txt`, from `./gradlew pitest`) change only after measuring. Improvements are written in
-   (floor up, survivor limit down). Moving them the other way is allowed only when the change deleted tested code, and the
-   commit says so. Re-run `pitest` after changing `engine/sim`.
-5. **New behaviour gets new tests**, and new guard entries are appended, never edited.
+1. **The author decides.** Within 2.x existing builds must run the same ([docs/COMPATIBILITY.md](docs/COMPATIBILITY.md)), so put
+   the change behind a new block, item or option. Moving existing numbers is for 3.0, or needs the author's explicit say-so
+   naming that change. A red test is never that say-so.
+2. **Move the guards in the same change, by hand, and show the diff:** `compat/behaviour.txt`, `compat/trajectories.txt` (delete,
+   regenerate with `COMPAT_REGEN=1`, which only adds missing entries), `compat/manifest.txt`, `compat/world/` fixtures (frozen
+   once shipped; retired only at a major version). Commit and changelog say what moved and by how much, from the diff.
+3. **Record it** under Exceptions in `docs/releases/vX.Y.Z.md`, with who approved it.
+4. **Ratchets move only by hand, after measuring:** coverage floor `src/smoke/coverage-floor.txt`, mutation limit
+   `src/smoke/mutation-ratchet.txt` (from `./gradlew pitest`). Improvements get written in; loosening only when the change
+   deleted tested code, and the commit says so. Re-run `pitest` after changing `engine/sim`.
+5. **New behaviour gets new tests**; new guard entries are appended, never edited.
+
+## The simulation stays loader-free
+
+`sim/` is a separate Gradle module shared by every build ([docs/PORTS.md](docs/PORTS.md)). It may not import `net.minecraft`,
+`net.neoforged`, Create, or any `com.createengines` package outside `engine.sim` (`ArchitectureRulesTest`). It compiles for
+Java 17: use `SimMath.clamp`, not `Math.clamp`, and no Java 21 library methods (`getFirst`, `getLast`, `reversed`). A port adds
+code beside it, never inside it, and never edits `compat/behaviour.txt` or `compat/trajectories.txt` to fit. New 2.9 code outside
+`sim/` avoids Java 21-only calls where free to, because the Forge 1.20.1 build is generated from it.
 
 ## Learned from retros
 
-- Read a file (or its range, using `ce_outline.py`) before editing it, and edit only text you have just read. This matters most for `forge1201/rules.py`, the `overlay/` and `porttest/` sources, and `EngineScanner.java`.
-- `grep` exits with 1 when it finds nothing; that is not an error. For searches that may find nothing, add `|| true` or use `grep -c`, so an empty result is not mistaken for a failure.
-- Never `sleep` to wait for the port build to produce `build/ported/...` files. Run the build in the background and wait for its completion notice, then read the files.
-- In Bash, `cd` into the port with its absolute path (`/c/Users/Riley Peel/dev/java/create-engines-port`), not a relative `../` path. Run status checks as separate commands, not one long `&&` chain, so a single failure doesn't hide the rest.
+- Before any Edit, open the file (or its range via `ce_outline.py`) with the Read tool and edit only text just read; `cat`,
+  `rtk read` and `grep` do not count. Matters most for `forge1201/rules.py`, `shim/NbtCompat.java`, `overlay/` and `porttest/`
+  sources, `EngineScanner.java`.
+- If Edit says "String to replace not found", don't retry a guessed variant. Re-read the exact lines (tabs, CRLF) and copy from
+  them, or write a `python tools/ce_patch.py` file (e.g. `StressGameTests.java`).
+- `grep` exits 1 on no match; add `|| true` or use `grep -c` where empty is possible.
+- Never `sleep` for `build/ported/...` files. Run the port build in the background, wait for the notice, then read.
+- Bash: `cd` into the port by absolute path (`/c/Users/Riley Peel/dev/java/create-engines-port`), not `../`. Run status checks
+  as separate commands, not one `&&` chain.
+- Edit port Python (`forge1201/port.py`, `rules.py`) with the Edit tool, not `sed -i`; shell quoting of `'` and `\` causes
+  SyntaxErrors.
+- If the ccx guard blocks a commit or stage because another session (even a dead one) changed a file, don't work around it with
+  partial-hunk patches or `git reset`. Run `rtk proxy git diff -- <file>`; if the changes are leftovers of this work, tell the
+  user and ask once to include them, else `git commit -- <paths>` with only your own paths.
+- After starting a server in `ce-server-test`, check `logs/latest.log` exists (`ls logs`) before grepping it; add `|| true`.
+- A file over its line cap that another session grew (e.g. 771 lines vs cap 756) is not yours to fix: tell the user and leave
+  it. The crankshaft block entity is in `src/main/java/com/createengines/content/crankshaft/`.
+- Audit and command dumps in `$TEMP` (`b*.txt`) or `tool-results/` run 25-50k characters: don't Read them whole. Use `grep -n` for what you need, or Read with `offset` and `limit` (about 200 lines), and don't re-read the same file.
+- In Bash, stay at the repo (or worktree) root: don't `cd` into source folders, because it carries to later calls. Search with `grep -rn PATTERN src/main/java sim/src/main/java` rather than a list of guessed file names, which exits 2 if any one is missing.
+- When parsing PIT `mutations.xml` reports, skip files that fail to parse (`try/except ET.ParseError`): some are empty or still being written.
+- `ce_lib.py api CLASS --jar <jar>` exits 1 with `no jar matched` when `--jar` is a file path: pass a mod name (`--jar sable`), or find the right form with `ce_lib.py api --help` first; don't loop over classes until one call works.
+- To search history, start with `rtk proxy git log --format='%h %ad %s' --date=short -i -E --grep=PATTERN -30`, not `rtk git log --oneline`: the filtered log gets fetched again. Keep the `-30` limit, and add `--stat` only for one chosen commit.
 
 ## Forge port
 
-The Forge 1.20.1 port lives in `../create-engines-port/forge1201`. Keep its progress and next steps in `forge1201/PORT-STATUS.md` and update that file before you stop. When asked to "continue the forge port", read it first instead of rediscovering where things stand.
+Work on the mod only: `forge1201/` generates the 1.20.1 build from `src/main/java`, and CI (`port.yml`) builds and tests it on
+every push. A red port run is part of the change: check with `python tools/ce_run.py port-compile --copy NAME` and fix the
+rewrite rule or overlay, not the main code. After changing a file that has an overlay, carry the change over, then
+`python tools/port_overlays.py --accept PATH`.
+
+For port work itself ("continue the forge port"), read `forge1201/PORT-STATUS.md` first and update it before you stop; the
+worktree is `../create-engines-port`.

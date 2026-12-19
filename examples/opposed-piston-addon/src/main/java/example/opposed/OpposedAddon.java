@@ -25,13 +25,12 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 
 /**
  * A worked example of an <b>engine-type addon</b> for Create: Engine Engineer: an opposed-piston two-stroke diesel. Where the
- * racing addon changes the mod's own cylinder with data, this one brings a cylinder of its own, with its own gas, timing, burning
- * and fuel tank, put on the crank through {@link EngineExtensions} (docs/ADDONS.md, "A provider and a source").
+ * racing addon changes the mod's own cylinder with data, this one brings a cylinder of its own, with its own bore, tank and fuel supply, and the mod's own gas, ignition and burn, put on the crank through {@link EngineExtensions} (docs/ADDONS.md, "A provider and a source").
  *
  * <p>The pieces: {@link OpposedPistonSource} is the engine physics, {@link OpposedPistonProvider} finds the cylinders on an
  * engine, and {@link OpposedCylinderBlock} with its block entity is what the player places and pipes diesel into.
  *
- * <p>It needs API 1.4, where a source can offer itself to the dynamometer and so add stress capacity.
+ * <p>It needs API 1.5: a source can offer itself to the dynamometer (1.4), burns from the tank of a block it names (the engine's fuel feed) and gets its gas, injection and burn from the mod's combustion chamber (1.5).
  */
 @Mod(OpposedAddon.ID)
 public class OpposedAddon {
@@ -59,13 +58,13 @@ public class OpposedAddon {
 				.build(null));
 
 	public OpposedAddon(IEventBus modBus) {
-		if (!ApiVersion.isAtLeast(1, 4))
-			throw new IllegalStateException("This addon needs Create: Engine Engineer with API 1.4 or newer, not " + ApiVersion.VERSION);
+		if (!ApiVersion.isAtLeast(1, 5))
+			throw new IllegalStateException("This addon needs Create: Engine Engineer with API 1.5 or newer, not " + ApiVersion.VERSION);
 		BLOCKS.register(modBus);
 		ITEMS.register(modBus);
 		ENTITIES.register(modBus);
 		modBus.addListener((RegisterCapabilitiesEvent event) -> event
-			.registerBlockEntity(Capabilities.FluidHandler.BLOCK, CYLINDER_ENTITY.get(), (cylinder, side) -> cylinder));
+			.registerBlockEntity(Capabilities.FluidHandler.BLOCK, CYLINDER_ENTITY.get(), (cylinder, side) -> cylinder.tank()));
 		modBus.addListener((BuildCreativeModeTabContentsEvent event) -> {
 			if (event.getTabKey() == CreativeModeTabs.REDSTONE_BLOCKS)
 				event.accept(CYLINDER_ITEM.get());

@@ -34,11 +34,11 @@ import net.minecraft.world.level.chunk.LevelChunk;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.client.event.RenderLevelStageEvent;
-import net.neoforged.neoforge.fluids.FluidStack;
 
 /**
- * Frost on the outside of Create fluid tanks and pipes that hold liquid nitrous oxide. Cosmetic only: it reads them and changes
- * nothing, and no mixin touches Create. A scan every second finds the cold tanks and pipes near the player (at most
+ * Frost on the outside of fluid tanks (Create's and other mods') and Create pipes that hold liquid nitrous oxide. Cosmetic only:
+ * it reads them and changes nothing, and no mixin touches Create. A scan five times a second finds the cold tanks
+ * ({@link ColdTanks}) and pipes near the player (at most
  * {@link #MAX_TANKS} tanks and {@link #MAX_PIPES} pipes, nearest first) and each grows a see-through rime: a soft white
  * haze with crystal glints a hair above it ({@link FrostTexture}), over a tank's sides and top, strongest at the liquid, and
  * over a pipe's body and arms ({@link FrostShape}). Frost builds up from the bottom and melts back over a few seconds
@@ -53,11 +53,16 @@ public final class ColdFrost {
 	public static final int MAX_PIPES = 128;
 	/** How far from the player, in chunks, tanks and pipes are looked for. */
 	private static final int SCAN_CHUNKS = 5;
-	private static final int SCAN_EVERY = 20;
+	private static final int SCAN_EVERY = 4;
+	/** Ticks the liquid line takes to close most of the way to a new level. */
+	private static final float FILL_EASE = 3;
 	private static final ResourceLocation TEXTURE = CreateEngines.asResource("textures/block/frost.png");
 
-	/** A cold block found by a scan. A tank carries its size and fill ({@code width} above 0) so the fill can ease between scans. */
-	private record Cold(BlockPos pos, List<FrostShape.Box> boxes, int width, int height, float fill) {
+	/**
+	 * A cold block found by a scan: what is frosted, how many blocks that rises, and how full it is (negative for a pipe, which
+	 * has no liquid line).
+	 */
+	record Cold(BlockPos pos, List<FrostShape.Box> boxes, float span, float fill) {
 	}
 
 	/** One block's frost: its level, the game time it was last stepped, and what it covers. */
@@ -66,7 +71,9 @@ public final class ColdFrost {
 		float stamp = -1;
 		boolean cold;
 		List<FrostShape.Box> boxes = List.of();
-		int width, height;
+		/** The kind of block entity frosted, so another block put in its place takes no frost from it. */
+		Class<?> kind;
+		float span = 1;
 		float fill = -1, shownFill;
 	}
 
@@ -74,10 +81,6 @@ public final class ColdFrost {
 	private static int countdown;
 
 	private ColdFrost() {
-	}
-
-	private static boolean isNitrous(FluidStack stack) {
-		return CEFluids.isNitrous(stack);
 	}
 
 	public static void onClientTick(ClientTickEvent.Post event) {
@@ -96,6 +99,7 @@ public final class ColdFrost {
 	private static void scan(ClientLevel level, Vec3 eye) {
 		List<Cold> tanks = new ArrayList<>();
 		List<Cold> pipes = new ArrayList<>();
+		List<ColdTanks.Store> others = new ArrayList<>();
 		ChunkPos centre = new ChunkPos(BlockPos.containing(eye));
 		for (int dx = -SCAN_CHUNKS; dx <= SCAN_CHUNKS; dx++)
 			for (int dz = -SCAN_CHUNKS; dz <= SCAN_CHUNKS; dz++) {
@@ -106,22 +110,25 @@ public final class ColdFrost {
 				for (BlockEntity be : chunk.getBlockEntities()
 					.values()) {
 					if (be instanceof FluidTankBlockEntity tank) {
-						if (tank.isController() && isNitrous(tank.getTankInventory()
-							.getFluid()))
-							tanks.add(new Cold(tank.getBlockPos(),
-								List.of(FrostShape.tank(tank.getWidth(), tank.getHeight(), tank.getFillState())), tank.getWidth(),
-								tank.getHeight(), tank.getFillState()));
+						Cold cold = ColdTanks.tank(tank);
+						if (cold != null)
+							tanks.add(cold);
 					} else if (be instanceof FluidPipeBlockEntity || be instanceof StraightPipeBlockEntity) {
 						Set<FrostShape.Face> arms = coldArms(be);
 						if (arms != null)
-							pipes.add(new Cold(be.getBlockPos(), FrostShape.pipe(arms), 0, 0, 0));
+							pipes.add(new Cold(be.getBlockPos(), FrostShape.pipe(arms), 1, -1));
+					} else {
+						ColdTanks.Store store = ColdTanks.other(level, be);
+						if (store != null)
+							others.add(store);
 					}
 				}
 			}
 		for (Rime rime : RIME.values())
 			rime.cold = false;
-		keep(tanks, MAX_TANKS, eye);
-		keep(pipes, MAX_PIPES, eye);
+		tanks.addAll(ColdTanks.join(others));
+		keep(level, tanks, MAX_TANKS, eye);
+		keep(level, pipes, MAX_PIPES, eye);
 	}
 
 	/** The sides a pipe connects on if nitrous flows in it anywhere, or null if it carries none. */
@@ -138,20 +145,21 @@ public final class ColdFrost {
 			arms.add(FrostShape.Face.values()[side.getKey()
 				.ordinal()]);
 			PipeConnection.Flow flow = transport.getFlow(side.getKey());
-			if (flow != null && isNitrous(flow.fluid))
+			if (flow != null && CEFluids.isNitrous(flow.fluid))
 				cold = true;
 		}
 		return cold ? arms : null;
 	}
 
-	private static void keep(List<Cold> found, int most, Vec3 eye) {
+	private static void keep(ClientLevel level, List<Cold> found, int most, Vec3 eye) {
 		found.sort((a, b) -> Double.compare(a.pos.distToCenterSqr(eye), b.pos.distToCenterSqr(eye)));
 		for (Cold cold : found.subList(0, Math.min(most, found.size()))) {
 			Rime rime = RIME.computeIfAbsent(cold.pos, k -> new Rime());
 			rime.cold = true;
 			rime.boxes = cold.boxes;
-			rime.width = cold.width;
-			rime.height = cold.height;
+			rime.span = cold.span;
+			BlockEntity there = level.getBlockEntity(cold.pos);
+			rime.kind = there == null ? null : there.getClass();
 			if (rime.fill < 0)
 				rime.shownFill = cold.fill;
 			rime.fill = cold.fill;
@@ -182,12 +190,13 @@ public final class ColdFrost {
 			float dt = rime.stamp < 0 ? 0 : now - rime.stamp;
 			rime.level = FrostLevel.step(rime.level, rime.cold, dt);
 			rime.stamp = now;
-			// The liquid's level is only read once a second, so the frost line eases to it rather than jumping
-			if (rime.width > 0 && rime.fill >= 0)
-				rime.shownFill += (rime.fill - rime.shownFill) * (1 - (float) Math.exp(-dt / 8f));
-			// A broken tank or pipe takes its frost with it at once; only an emptied one melts slowly
+			// The liquid's level is only read at each scan, so the frost line eases to it rather than jumping
+			if (rime.fill >= 0)
+				rime.shownFill += (rime.fill - rime.shownFill) * (1 - (float) Math.exp(-dt / FILL_EASE));
+			// A broken tank or pipe, or one that joined another tank, takes its frost with it at once; only an emptied one melts
 			BlockEntity there = level.getBlockEntity(entry.getKey());
-			if (!(there instanceof FluidTankBlockEntity || there instanceof FluidPipeBlockEntity || there instanceof StraightPipeBlockEntity)) {
+			if (there == null || there.getClass() != rime.kind
+				|| there instanceof FluidTankBlockEntity part && !part.isController()) {
 				gone.add(entry.getKey());
 				continue;
 			}
@@ -203,15 +212,14 @@ public final class ColdFrost {
 			int light = LightTexture.pack(level.getBrightness(LightLayer.BLOCK, at), level.getBrightness(LightLayer.SKY, at));
 			Painter painter = new Painter(pose.last(), out, at, camera, light);
 			// A tank is frosted over its whole height, strongest where the liquid is and fading out above it
-			boolean tank = rime.width > 0 && rime.fill >= 0;
-			List<FrostShape.Box> boxes = tank ? List.of(FrostShape.tank(rime.width, rime.height, 1f)) : rime.boxes;
+			boolean tank = rime.fill >= 0;
 			painter.level = rime.level;
-			painter.fill = tank ? FrostLevel.plateau(rime.shownFill, rime.height) : -1f;
-			painter.band = tank ? FrostLevel.fade(rime.height) : 1f;
-			painter.span = rime.width > 0 ? rime.height : 1;
+			painter.fill = tank ? FrostLevel.plateau(rime.shownFill, rime.span) : -1f;
+			painter.band = tank ? FrostLevel.fade(rime.span) : 1f;
+			painter.span = rime.span;
 			// The haze first, then the glints a hair above it, so from outside the glints are drawn over the haze
 			for (int layer = 0; layer < FrostTexture.LAYERS; layer++)
-				for (FrostShape.Box box : boxes)
+				for (FrostShape.Box box : rime.boxes)
 					if (box.y1() - box.y0() > 2 * FrostShape.LIFT + 0.01)
 						painter.draw(layer == FrostTexture.GLINT ? box.grow(FrostTexture.GLINT_LIFT) : box, layer);
 		}

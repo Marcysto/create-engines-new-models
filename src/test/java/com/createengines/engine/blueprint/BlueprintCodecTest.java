@@ -59,7 +59,8 @@ class BlueprintCodecTest {
 
 	@Test
 	void theStringNamesItsFormatVersion() throws Exception {
-		assertTrue(BlueprintCodec.encode(sample()).startsWith("CEBP" + Blueprint.FORMAT_VERSION + ":"));
+		// Format 3 is only for figures with a shaft scale (BlueprintFormatTest): everything else stays a string 2.9 opens
+		assertTrue(BlueprintCodec.encode(sample()).startsWith("CEBP2:"));
 	}
 
 	@Test

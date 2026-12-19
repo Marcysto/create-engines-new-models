@@ -268,4 +268,33 @@ class SlidingSpeedTest {
 			mean.turn(10, time.applyAsDouble(j));
 		assertEquals(18, mean.window(), "two quiet ones do");
 	}
+
+	@Test
+	void aClimbIsCarriedForwardToWhereTheCrankIsNow() {
+		// One surge a cycle keeps the whole cycle as the window, which lags most
+		double whole = Math.sqrt(1 - 0.09);
+		Crank crank = new Crank();
+		double[] speed = {60};
+		DoubleUnaryOperator ripple = angle -> speed[0] * (1 + 0.3 * Math.sin(2 * Math.PI * angle / SimMath.CYCLE));
+		for (int i = 0; i < 400; i++)
+			crank.tick(ripple);
+		double worstMean = 0, worstLead = 0;
+		for (int i = 0; i < 100; i++) {
+			speed[0] += 2;
+			crank.tick(ripple);
+			if (i > 20) {
+				worstMean = Math.max(worstMean, Math.abs(crank.mean.rpm() - speed[0] * whole));
+				worstLead = Math.max(worstLead, Math.abs(crank.mean.leadRpm() - speed[0] * whole));
+			}
+		}
+		assertTrue(worstMean > 3, "the plain mean lags a climb: " + worstMean);
+		assertTrue(worstLead < worstMean * 0.6, "the lead cuts the lag: " + worstLead + " against " + worstMean);
+	}
+
+	@Test
+	void aLevelSpeedHasNoLead() {
+		Crank crank = new Crank();
+		crank.run(120, 600);
+		assertEquals(crank.mean.rpm(), crank.mean.leadRpm(), 1e-9);
+	}
 }

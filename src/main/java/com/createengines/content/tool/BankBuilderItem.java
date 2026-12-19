@@ -441,12 +441,17 @@ public class BankBuilderItem extends Item {
 					supplies.giveBack(CEItems.FUEL_INJECTOR.asStack());
 					counts[1]++;
 				}
-				// A plug only if the builder is carrying one: a diesel has none
+				// A plug only if the builder is carrying one: a diesel has none. A precision build takes a plasma system first
 				BlockState plugged = level.getBlockState(headPos);
-				if (plugged.getBlock() instanceof CylinderHeadBlock && !plugged.getValue(CylinderHeadBlock.HAS_SPARK_PLUG)
-					&& supplies.takeExtra(CEItems.SPARK_PLUG.get())) {
-					level.setBlockAndUpdate(headPos, plugged.setValue(CylinderHeadBlock.HAS_SPARK_PLUG, true));
-					counts[0]++;
+				if (plugged.getBlock() instanceof CylinderHeadBlock && !plugged.getValue(CylinderHeadBlock.HAS_SPARK_PLUG)) {
+					Item first = precision ? CEItems.PLASMA_INJECTION_SYSTEM.get() : CEItems.SPARK_PLUG.get();
+					Item second = precision ? CEItems.SPARK_PLUG.get() : CEItems.PLASMA_INJECTION_SYSTEM.get();
+					Item taken = supplies.takeExtra(first) ? first : supplies.takeExtra(second) ? second : null;
+					if (taken != null) {
+						level.setBlockAndUpdate(headPos, plugged.setValue(CylinderHeadBlock.HAS_SPARK_PLUG, true)
+							.setValue(CylinderHeadBlock.PLASMA, taken == CEItems.PLASMA_INJECTION_SYSTEM.get()));
+						counts[0]++;
+					}
 				}
 				// A head with no gasket of its own gets the best new one the builder carries (never a worn one: a worn
 				// part keeps its wear on the item, and the builder would otherwise hand back a new one)

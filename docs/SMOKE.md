@@ -52,6 +52,12 @@ with `--installServer` into a folder, and accept the EULA in that folder yoursel
 a free local port, so the install's own world and mods are not touched. The report is `run/jar-server/report/report.txt`,
 and each boot's log is kept in `run/jar-server/server/logs`. A server that does not stop within 120 seconds fails the run,
 and its thread dump is saved. CI has no install, so this does not run there. No client joins and no player is simulated.
+Each boot must answer `/ce api` (or name the mod in its console) to show the mod loaded, and a boot log that reports a
+mixin injector finding fewer targets than it expects fails the run (it says so only when the JVM is given
+`-Dmixin.debug.countInjections=true`, through `--jvm`).
+
+The Forge 1.20.1 port runs the same check on its own jar, against a Forge 47 install (`--loader` and `--minecraft`), and
+adds a client check of its own; see `forge1201/PORT-STATUS.md`.
 
 ## Reading a result
 
@@ -166,6 +172,8 @@ client audit is the guard.
 * **Readouts are read.** A goggle readout runs only when somebody looks, and one that claims lines it did not write
   crashes the client (the Cast Flywheel, 2.1.0). `ReadoutAudit` reads every one the client holds, and every item tooltip,
   including wear values no one meant to put on a part.
+* **The goggle readout is measured where it is drawn.** `GoggleFitAudit` looks at a running engine through goggles at the
+  largest GUI scale and checks the box on screen, on both loaders: a mixin that misses, or shrinks twice, shows only there.
 * **Both ends of every setting.** Players edit the config file; the value nobody tried is the one somebody types. The
   sweeps check their own coverage against `Tuning`'s fields and `CEConfig.values()`, because by 2.3 the tuning sweep had
   quietly fallen nine settings behind, the wear mode among them.
@@ -322,7 +330,7 @@ python tools/trailer/record.py --post-only  # cuts the last recordings again (ne
 ```
 
 - **What it records.** `ShowcaseRun` with `-PshowcaseSet=trailer` builds walled pads (the five plain engines; a
-  pad with the battery sizes, an ignition coil and an injector assist on every head; a blown inline six; the test-bed four
+  pad with the battery sizes, an injector assist on every head, an ignition coil or a plasma injection system on each; a blown inline six; the test-bed four
   with its instruments; a diesel driving a row of Create machines; a refining column with its flare stack; and the later
   pads below), runs them, goes fullscreen and flies a camera past them for about three minutes of footage, smoothly, every
   frame. The shots are the `Shot` records of `client/ShowcaseRunShots`, in the order of the cut, and every length is a whole
@@ -639,7 +647,8 @@ a test holds it to the lines it names. Adding one is the author's decision.
 * New block, item, fluid, recipe, sound or particle: nothing to do. The audits walk the registries, so new content is
   covered the moment it registers; a gap (no loot table, no translation, no item model) fails on its own. A block that is
   *meant* to have no item or no Ponder page (or an item meant to have no page) goes in `ServerAudit.NO_ITEM` / `PonderAudit.NO_PAGE_NEEDED` with a reason.
-* New setting: add it to the tuning or config sweep in `SmokeAuditGameTests`; the sweep fails and names it until you do.
+* New setting: add it to the tuning sweep in `SmokeAuditGameTests` or the config sweep's list in `ConfigKnob`; the sweep
+  fails and names it until you do.
 * New goggle readout or item tooltip: nothing to do. A readout that only appears in a state the fleet and gallery never
   reach (a failed part, say) is not read; put that state in the fleet or give it its own GameTest.
 * New block entity: it is swept automatically. If its save is legitimately not stable across a load, add the changing key

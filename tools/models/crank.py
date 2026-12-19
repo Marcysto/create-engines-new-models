@@ -1,6 +1,6 @@
 """Crankshaft, throw, camshaft and cam lobe."""
 
-from models.core import AXIS, AXIS_TOP, BRASS, CASING, DARK, IRON, IRON_BLOCK, box, shaft, write
+from models.core import AXIS, AXIS_TOP, BRASS, CASING, DARK, IRON, IRON_BLOCK, ZINC, box, shaft, write
 
 
 # --- crank, throw, cam ---------------------------------------------------------------------------------------------
@@ -53,11 +53,59 @@ def heavy_crank_throw():
     write("heavy_crank_throw/block", textures, elements)
 
 
+def balanced_crank_throw():
+    """The standard throw with its counterweights cast as deep zinc-coloured drums opposite the pin, on slim webs."""
+    textures = {"axis": AXIS, "end": AXIS_TOP, "web": IRON, "pin": IRON_BLOCK, "weight": ZINC, "particle": ZINC}
+    elements = [shaft((6, 0, 6), (10, 3, 10)), shaft((6, 13, 6), (10, 16, 10))]
+    for y0 in (3, 11):
+        elements.append(box((5, y0, 6.5), (11, y0 + 2, 15), "web"))
+    # Each drum reaches further in towards the pin than the standard throw's, which is what balances the swing
+    for y0, y1 in ((3, 6), (10, 13)):
+        elements.append(box((2, y0, 1), (14, y1, 6.5), "weight"))
+    elements.append(box((6, 5, 10), (10, 11, 14), "pin"))
+    write("balanced_crank_throw/block", textures, elements)
+
+
+# The four throws, as the parts a split pin takes apart: the shaft stubs and counterweights that stay turned to the throw
+# angle, then one web and half of the pin for each of the two pins, which turn half the split angle either side of it.
+# name: (textures, shaft ends, web box, web y starts and height, weight boxes, pin box, particle)
+SPLIT_THROWS = {
+    "crank_throw": ({"web": IRON, "pin": IRON_BLOCK, "weight": DARK}, ((3, 13)), ((4.5, 11.5), 2, (3, 11)),
+                    [((2.5, 1, 13.5, 6.5), (3, 2)), ((2.5, 1, 13.5, 6.5), (11, 2))], ((6, 10), (5, 11), (10, 14))),
+    "light_crank_throw": ({"web": IRON_BLOCK, "pin": IRON_BLOCK, "weight": IRON}, ((3.5, 12.5)), ((5.5, 10.5), 1.5, (3.5, 11)),
+                          [((4.5, 3.5, 11.5, 6.5), (3.5, 1.5)), ((4.5, 3.5, 11.5, 6.5), (11, 1.5))],
+                          ((6.5, 9.5), (5, 11), (10.5, 13.5))),
+    "heavy_crank_throw": ({"web": DARK, "pin": IRON_BLOCK, "weight": DARK}, ((3, 13)), ((3.5, 12.5), 3, (3, 10)),
+                          [((1, 1, 15, 6.5), (3, 3)), ((1, 1, 15, 6.5), (10, 3))], ((5.5, 9.5), (6, 10), (10.5, 14.5))),
+    "balanced_crank_throw": ({"web": IRON, "pin": IRON_BLOCK, "weight": ZINC}, ((3, 13)), ((5, 11), 2, (3, 11)),
+                             [((2, 1, 14, 6.5), (3, 3)), ((2, 1, 14, 6.5), (10, 3))], ((6, 10), (5, 11), (10, 14))),
+}
+
+
+def split_throw(name):
+    """A throw a split pin is fitted to: its hub (shaft stubs and counterweights) and the low and high halves of its pin."""
+    textures, ends, (web_x, web_h, web_ys), weights, (pin_x, pin_y, pin_z) = SPLIT_THROWS[name]
+    textures = dict(textures, axis=AXIS, end=AXIS_TOP, particle=textures["web"])
+    low_end, high_start = ends
+    hub = [shaft((6, 0, 6), (10, low_end, 10)), shaft((6, high_start, 6), (10, 16, 10))]
+    for (x0, z0, x1, z1), (y0, height) in weights:
+        hub.append(box((x0, y0, z0), (x1, y0 + height, z1), "weight"))
+    write(name + "/split_hub", textures, hub)
+    middle = (pin_y[0] + pin_y[1]) / 2
+    for half, web_y, pin_from, pin_to in (("low", web_ys[0], pin_y[0], middle), ("high", web_ys[1], middle, pin_y[1])):
+        write(name + "/split_" + half, textures,
+              [box((web_x[0], web_y, 6.5), (web_x[1], web_y + web_h, 15), "web"),
+               box((pin_x[0], pin_from, pin_z[0]), (pin_x[1], pin_to, pin_z[1]), "pin")])
+
+
 def crank_throws():
     """Every kind of crank throw."""
     crank_throw()
     light_crank_throw()
     heavy_crank_throw()
+    balanced_crank_throw()
+    for name in SPLIT_THROWS:
+        split_throw(name)
 
 
 def camshaft():

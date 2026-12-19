@@ -48,7 +48,10 @@ final class EngineReadouts {
 
 	EngineReadouts(EngineController engine) {
 		this.engine = engine;
+		this.faultBeats = new FaultBeats(engine);
 	}
+
+	private final FaultBeats faultBeats;
 
 	float @Nullable [] firingScratch;
 
@@ -111,7 +114,8 @@ final class EngineReadouts {
 		float[] angles = Arrays.copyOf(listed, listedCount);
 		EngineSound sound = new EngineSound(Arrays.copyOf(listedOutlets, listedCount), base.pipes(), base.compression(),
 			base.precision(), engine.exhaust.enclosure, base.muffles(), base.rotary(), engine.brakes.compression())
-			.choked(engine.brakes.chokes(base.outletOf(), base.pipes().length));
+			.choked(engine.brakes.chokes(base.outletOf(), base.pipes().length))
+			.faulted(faultBeats.read());
 		float roughness = (float) (engine.sim.isStopped() ? 0 : Dynamometer.roughnessLoss(engine.ratings.torqueCurve, engine.ratings.rippleCurve, engine.sim.meanRpm()));
 		Diagnosis.Report report = diagnose(state, firing, roughness);
 		return new EngineSummary(state, (float) (engine.shaft.shownRpm() * EngineController.speedScale()), engine.primary.publishedCapacity(),

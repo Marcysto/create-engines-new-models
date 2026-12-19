@@ -20,9 +20,11 @@ final class NoteRev {
 	static final double PER_DOUBLING = 4;
 	/**
 	 * The rise moves in steps of this share of a semitone, so nothing is retuned for less. A sixteenth (6 cents) could be
-	 * heard as stairs on a smooth rev (the author, 2026-12-04); a sixty-fourth (1.6 cents) cannot, and a retune is cheap.
+	 * heard as stairs on a smooth rev (the author, 2026-12-04). A sixty-fourth (1.6 cents) still was, but that was the
+	 * speed it followed moving in steps (see {@code EngineNoteDrive}), not this; a hundred and twenty-eighth (0.8 cents) is
+	 * under what the ear tells apart once the speed is smooth, and a retune is cheap.
 	 */
-	private static final double STEPS = 64;
+	private static final double STEPS = 128;
 
 	private NoteRev() {
 	}

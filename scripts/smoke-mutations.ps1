@@ -25,8 +25,9 @@
   to the first 20,000 engine ticks (all nine EXPECT lines, 13.5 minutes from a fresh copy; unlimited, it passed the task's
   20-minute limit). Verified again 2026-12-01 at the 2.6.0 gate: the server and client sets after two anchors were moved to
   where the code now is (ShaftPublisher, SharedCasingModels) and the slow tick was tied to the 16-engine test, and the
-  threads, jar and crash sets as they were; every EXPECT line appeared. If one stops being caught, a check has been
-  weakened; fix the check, not this list.
+  threads, jar and crash sets as they were; every EXPECT line appeared. Verified 2026-12-13 at the 2.9.0 gate: the server
+  (after Tuning.java's path was moved to sim/), client, threads and crash sets; the jar set did not run (no server
+  install). If one stops being caught, a check has been weakened; fix the check, not this list.
 #>
 param(
     [Parameter(Mandatory = $true)][string]$Copy,
@@ -65,7 +66,7 @@ switch ($Set) {
         $expect += 'EXPECT [perf] 16 engines cost under 2 ms a tick'
         Edit-File "$d\src\main\java\com\createengines\content\battery\BatteryBlockEntity.java" 'float read = tag.getFloat("Charge");' 'if (Float.isNaN(tag.getFloat("Charge"))) throw new IllegalStateException("mutation: bad number"); float read = tag.getFloat("Charge");'
         $expect += 'EXPECT [hostile] battery state 0 NOT_A_NUMBER - IllegalStateException: mutation: bad number'
-        Edit-File "$d\src\main\java\com\createengines\engine\sim\Tuning.java" 'public static volatile boolean wearMode = false;' "public static volatile boolean wearMode = false;`n`tpublic static volatile boolean mutationUnswept = false;"
+        Edit-File "$d\sim\src\main\java\com\createengines\engine\sim\Tuning.java"'public static volatile boolean wearMode = false;' "public static volatile boolean wearMode = false;`n`tpublic static volatile boolean mutationUnswept = false;"
         $expect += 'EXPECT [tuning] every Tuning setting is swept'
         # The server budgets: a speed republished for any change at all, a block marked that is not on the network, and a head
         # sent every few ticks

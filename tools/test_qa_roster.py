@@ -47,5 +47,26 @@ class Role(unittest.TestCase):
                 q.qa_role("t", "g", {})
 
 
+class Welcome(unittest.TestCase):
+    def test_default_text_mentions_the_member(self):
+        self.assertIn("<@42>", q.welcome_text({}, "42"))
+
+    def test_custom_text_replaces_the_placeholder(self):
+        self.assertEqual(q.welcome_text({"qa_welcome_message": "hi {mention}!"}, "42"), "hi <@42>!")
+
+    def test_custom_text_without_placeholder_still_pings(self):
+        self.assertEqual(q.welcome_text({"qa_welcome_message": "welcome"}, "42"), "<@42> welcome")
+
+    def test_post_pings_only_that_user(self):
+        sent = {}
+
+        def fake(req, timeout):
+            sent["body"] = __import__("json").loads(req.data)
+            return mock.MagicMock()
+        with mock.patch.object(q.urllib.request, "urlopen", fake):
+            self.assertIsNone(q.discord_post("t", "c", "hi <@42>", "42"))
+        self.assertEqual(sent["body"]["allowed_mentions"], {"parse": [], "users": ["42"]})
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -31,15 +31,19 @@ tasks.matching { it.name.startsWith('runGameTestServer') }.configureEach {
 configurations.create('dieselGeneratorsRuntime')
 configurations.create('factoryRuntime')
 configurations.create('lowHeatedRuntime')
+configurations.create('coldSweatRuntime')
 dependencies {
     // Modrinth version ids: Create: Diesel Generators 1.21.1-1.3.16 and Create Ultimate Factory 2.2.4
     dieselGeneratorsRuntime('maven.modrinth:create-diesel-generators:yzsE99E2') { transitive = false }
     factoryRuntime('maven.modrinth:create-ultimate-factory:AEMRNsNS') { transitive = false }
     // Create: Low-Heated 1.21.1-6.0.10-4
     lowHeatedRuntime('maven.modrinth:create-low-heated:JiqRu1dV') { transitive = false }
+    // Create: Cold Sweat 1.1.2 and the Cold Sweat 2.4.5 it bridges to Create
+    coldSweatRuntime('maven.modrinth:create-cold-sweat:4B4BwhGn') { transitive = false }
+    coldSweatRuntime('maven.modrinth:cold-sweat:LTu4f6QB') { transitive = false }
 }
 
-def verifyOutput = sourceSets.main.output
+def verifyOutput = sourceSets.main.output + project(':sim').sourceSets.main.output
 def allowlist = file('src/smoke/log-allowlist.txt')
 def kubeScripts = fileTree('src/smoke/kubejs')
 def kubeScriptsDir = file('src/smoke/kubejs')
@@ -54,7 +58,9 @@ def kubeScriptsDir = file('src/smoke/kubejs')
  [name: 'Factory', folder: 'run/gametest-factory', mods: 'factoryRuntime'],
  [name: 'LowHeated', folder: 'run/gametest-low-heated', mods: 'lowHeatedRuntime',
   // Its tests fail rather than pass over when the mod did not load
-  require: 'create_engines.requireLowHeated']].each { row ->
+  require: 'create_engines.requireLowHeated'],
+ [name: 'ColdSweat', folder: 'run/gametest-cold-sweat', mods: 'coldSweatRuntime',
+  require: 'create_engines.requireColdSweat']].each { row ->
     def rowDir = file(row.folder)
     def rowMods = configurations.getByName(row.mods).incoming.files
     def scripts = row.name == 'Kubejs'

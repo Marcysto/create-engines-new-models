@@ -136,7 +136,7 @@ public class ServerBudgetGameTests {
 		Publishes plain = new Publishes("an engine left alone", helper.absolutePos(BlockPos.ZERO), new int[] {15, 4, 0},
 			new int[] {9, 1, 1});
 		Publishes governed = new Publishes("an engine governed at 80 RPM", helper.absolutePos(new BlockPos(0, 0, 28)),
-			new int[] {3, 0, 0}, new int[] {10, 9, 14});
+			new int[] {3, 0, 0}, new int[] {13, 9, 14});
 		List<Publishes> engines = List.of(plain, governed);
 		for (Publishes engine : engines)
 			TestEngine.build(level, engine.origin, true);

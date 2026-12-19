@@ -70,7 +70,7 @@ public final class RefiningColumns {
 		showWork(level, shape, working, WindowTint.AMBER, WindowTint.AMBER);
 	}
 
-	/** The tint of a fluid's windows: our own fluids by name, anything else amber. */
+	/** The tint of a fluid's windows: our own fluids by name, anything else amber (see {@link ColumnWindows}). */
 	public static WindowTint tintOf(net.minecraft.world.level.material.Fluid fluid) {
 		var key = net.minecraft.core.registries.BuiltInRegistries.FLUID.getKey(fluid);
 		return com.createengines.CreateEngines.MOD_ID.equals(key.getNamespace()) ? WindowTint.ofPath(key.getPath()

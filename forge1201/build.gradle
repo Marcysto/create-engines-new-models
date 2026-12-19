@@ -1,0 +1,426 @@
+plugins {
+    id 'java-library'
+    id 'net.neoforged.moddev.legacyforge' version '2.0.148'
+}
+
+version = "${mod_version}-${minecraft_version}"
+group = mod_group_id
+
+base {
+    archivesName = mod_id
+}
+
+java.toolchain.languageVersion = JavaLanguageVersion.of(17)
+
+repositories {
+    mavenCentral()
+    maven { url = 'https://maven.createmod.net' } // Create, Ponder, Flywheel
+    maven { url = 'https://maven.ithundxr.dev/snapshots' } // Registrate
+    maven { url = 'https://maven.minecraftforge.net' }
+    maven { url = 'https://maven.tterrag.com' } // Registrate for 1.20.1
+    maven { // EMI, for the recipe viewer plugin and its compatibility row
+        url = 'https://maven.terraformersmc.com/'
+        content { includeGroup 'dev.emi' }
+    }
+    maven { // The integrations' mods, by Modrinth version id
+        name = 'Modrinth'
+        url = 'https://api.modrinth.com/maven'
+        content { includeGroup 'maven.modrinth' }
+    }
+    maven { // JEI, for the recipe viewer plugin and its compatibility row
+        url = 'https://maven.blamejared.com/'
+        content {
+            includeGroup 'mezz.jei'
+            includeGroup 'net.mezzdev.config' // JEI 15.75's config library, which it requires
+        }
+    }
+}
+
+evaluationDependsOn(':sim')
+
+// -Pneoforge runs the dev environment (GameTests, client audit, compat rows) on NeoForge 47.1.x instead of Forge; each has
+// run folders of its own (suffix -neo), so the Forge reports stay.
+def devSuffix = project.hasProperty('neoforge') ? '-neo' : ''
+legacyForge {
+    enable {
+        if (project.hasProperty('neoforge'))
+            neoForgeVersion = "${minecraft_version}-${neoforge_1201_version}"
+        else
+            forgeVersion = "${minecraft_version}-${forge_version}"
+        // The plugin skips recompiling Minecraft when CI is set, and that jar's parameter names differ: an anonymous
+        // subclass of a player then fails to compile ("variable o is already defined"). CI compiles what we compile.
+        disableRecompilation = false
+    }
+    runs {
+        client {
+            client()
+        }
+        server {
+            server()
+        }
+        gameTestServer {
+            type = 'gameTestServer'
+            // A folder of its own: its world is deleted before every run (below)
+            gameDirectory = project.file('run/gametest' + devSuffix)
+            systemProperty 'forge.enabledGameTestNamespaces', mod_id
+            // Where the compatibility checks are listed (CompatChecks), as every run of the main build is told
+            systemProperty 'create_engines.compatChecks', file('../src/smoke/compat-checks.txt').absolutePath
+            // -Pjfr records the run, with where it allocates, to run/gametest/profile.jfr (for `jfr print`)
+            if (project.hasProperty('jfr'))
+                jvmArgument '-XX:StartFlightRecording=settings=profile,dumponexit=true,filename=profile.jfr'
+        }
+        // The unattended client audit (docs/SMOKE.md), wave 5's check: the main build's, carried by port.py. A game folder
+        // of its own, so it starts from default settings. Needs -Pgenerated.
+        smokeAudit {
+            client()
+            gameDirectory = project.file('run/smoke-client' + devSuffix)
+            systemProperty 'forge.enabledGameTestNamespaces', mod_id
+            systemProperty 'create_engines.smokeAudit', 'true'
+        }
+        // The JEI row: the same audit with JEI loaded (-Pjei puts it on the run's classpath), which also checks JEI found
+        // the mod's plugin and was given every fuel, part and refining page (RecipeViewerAudit). Needs -Pgenerated -Pjei.
+        // The EMI row, the same with EMI loaded (-Pemi)
+        smokeAuditEmi {
+            client()
+            gameDirectory = project.file('run/smoke-client-emi' + devSuffix)
+            systemProperty 'forge.enabledGameTestNamespaces', mod_id
+            systemProperty 'create_engines.smokeAudit', 'true'
+            systemProperty 'create_engines.smokeAudit.requireViewer', 'emi'
+        }
+        // The integration rows (Jade, Curios, CC: Tweaked, KubeJS), each the same audit with that mod loaded (-Pjade, -Pcurios,
+        // -Pcc, -Pkubejs) and IntegrationAudit told which mod the row is for
+        [[name: 'Jade', mod: 'jade'], [name: 'Curios', mod: 'curios'], [name: 'Cc', mod: 'computercraft'],
+         [name: 'Kubejs', mod: 'kubejs']].each { row ->
+            create('smokeAudit' + row.name) {
+                client()
+                gameDirectory = project.file('run/smoke-client-' + row.name.toLowerCase() + devSuffix)
+                systemProperty 'forge.enabledGameTestNamespaces', mod_id
+                systemProperty 'create_engines.smokeAudit', 'true'
+                systemProperty 'create_engines.smokeAudit.requireIntegration', row.mod
+            }
+        }
+        smokeAuditJei {
+            client()
+            gameDirectory = project.file('run/smoke-client-jei' + devSuffix)
+            systemProperty 'forge.enabledGameTestNamespaces', mod_id
+            systemProperty 'create_engines.smokeAudit', 'true'
+            systemProperty 'create_engines.smokeAudit.requireViewer', 'jei'
+        }
+    }
+    mods {
+        "${mod_id}" {
+            sourceSet sourceSets.main
+            sourceSet project(':sim').sourceSets.main
+        }
+    }
+}
+
+dependencies {
+    implementation project(':sim')
+
+    // Create's mixins need it at run time on Forge 1.20.1
+    runtimeOnly 'io.github.llamalad7:mixinextras-forge:0.4.1'
+    compileOnly 'io.github.llamalad7:mixinextras-common:0.4.1'
+
+    modImplementation("com.simibubi.create:create-${minecraft_version}:${create_version}:slim") { transitive = false }
+    modImplementation("net.createmod.ponder:Ponder-Forge-${minecraft_version}:${ponder_version}")
+    modCompileOnly("dev.engine-room.flywheel:flywheel-forge-api-${minecraft_version}:${flywheel_version}")
+    modRuntimeOnly("dev.engine-room.flywheel:flywheel-forge-${minecraft_version}:${flywheel_version}")
+    // JEI's API for the recipe viewer plugin (client/compat/jei); JEI itself is loaded only with -Pjei, for its row
+    modCompileOnly("mezz.jei:jei-${minecraft_version}-common-api:${jei_version}") { transitive = false }
+    modCompileOnly("mezz.jei:jei-${minecraft_version}-forge-api:${jei_version}") { transitive = false }
+    if (project.hasProperty('jei')) {
+        modRuntimeOnly("mezz.jei:jei-${minecraft_version}-forge:${jei_version}") { transitive = false }
+        modRuntimeOnly("net.mezzdev.config:mezz_config-${minecraft_version}-forge:${mezz_config_version}") { transitive = false }
+    }
+    // EMI's API for the recipe viewer plugin (client/compat/emi); EMI itself is loaded only with -Pemi, for its row
+    modCompileOnly("dev.emi:emi-forge:${emi_version}:api") { transitive = false }
+    if (project.hasProperty('emi'))
+        modRuntimeOnly("dev.emi:emi-forge:${emi_version}") { transitive = false }
+    // The integrations (compat/): compiled against, each loaded only with its own flag for its row
+    modCompileOnly("maven.modrinth:jade:${jade_version}") { transitive = false }
+    modCompileOnly("maven.modrinth:curios:${curios_version}") { transitive = false }
+    modCompileOnly("maven.modrinth:cc-tweaked:${cc_version}") { transitive = false }
+    modCompileOnly("maven.modrinth:kubejs:${kubejs_version}") { transitive = false }
+    modCompileOnly("maven.modrinth:rhino:${rhino_version}") { transitive = false }
+    modCompileOnly("maven.modrinth:architectury-api:${architectury_version}") { transitive = false }
+    if (project.hasProperty('jade'))
+        modRuntimeOnly("maven.modrinth:jade:${jade_version}") { transitive = false }
+    if (project.hasProperty('curios'))
+        modRuntimeOnly("maven.modrinth:curios:${curios_version}") { transitive = false }
+    if (project.hasProperty('cc'))
+        modRuntimeOnly("maven.modrinth:cc-tweaked:${cc_version}") { transitive = false }
+    if (project.hasProperty('kubejs')) {
+        modRuntimeOnly("maven.modrinth:kubejs:${kubejs_version}") { transitive = false }
+        modRuntimeOnly("maven.modrinth:rhino:${rhino_version}") { transitive = false }
+        modRuntimeOnly("maven.modrinth:architectury-api:${architectury_version}") { transitive = false }
+    }
+    modImplementation("com.tterrag.registrate:Registrate:${registrate_version}")
+
+    testImplementation 'org.junit.jupiter:junit-jupiter:5.10.2'
+    testImplementation 'com.google.code.gson:gson:2.10.1' // Minecraft brings it in game
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+apply from: 'compat-rows.gradle'
+
+// The mod's data files are the main build's, not copies: one fuel file, one set of numbers.
+tasks.named('processResources') {
+    def props = [mod_id: mod_id, mod_name: mod_name, mod_version: mod_version, mod_license: mod_license]
+    inputs.properties(props)
+    filesMatching('META-INF/mods.toml') { expand(props) }
+    from('../src/main/resources/logo.png')
+    from('../src/main/resources/kubejs.plugins.txt') // KubeJS finds the mod's plugin by this file
+    from('../src/main/resources/data/create_engines/data_maps') { into 'data/create_engines/data_maps' }
+    // The balance presets /ce preset applies, read from the jar
+    from('../src/main/resources/config_presets') { into 'config_presets' }
+    // The spike's GameTests' empty templates (with the generated tree, data.py ships every structure): plain air, so the
+    // 1.21 files load as they are; 1.20.1 wants the folder plural
+    if (!project.hasProperty('generated')) {
+        from('../src/main/resources/data/create_engines/structure') {
+            include 'empty.nbt', 'empty_large.nbt'
+            into 'data/create_engines/structures'
+        }
+    }
+}
+
+test {
+    useJUnitPlatform()
+}
+
+tasks.named('jar', Jar) {
+    from project(':sim').sourceSets.main.output
+    // As the main build's jar: the harnesses (GameTests, smoke audits, the port's own tests) are for development only, and
+    // CreateEnginesClient registers the client ones by name so a jar without them starts
+    exclude 'com/createengines/gametest/**', 'com/createengines/smoke/**', 'com/createengines/client/smoke/**',
+        'com/createengines/client/VisualSmokeTest*', 'com/createengines/client/ShowcaseRun*', 'com/createengines/forge/porttest/**'
+    // Forge 47 finds a mod's mixin configs only through this attribute (the dev runs pass them on the command line, so they
+    // work without it; a real install would load none of the mixins)
+    if (project.hasProperty('generated'))
+        manifest.attributes('MixinConfigs': "${mod_id}.mixins.json,${mod_id}.client.mixins.json")
+}
+
+// The mod's source is the main build's, rewritten for 1.20.1 by port.py; overlay/ holds the files ported by hand, and
+// src/main/java the port's own code (the stand-ins for 1.21 types, and the spike until the whole mod runs).
+tasks.register('portSources', Exec) {
+    inputs.dir('../src/main/java')
+    inputs.dir('overlay')
+    inputs.files('port.py', 'rules.py', 'audit_rules.py', 'compat_rules.py', 'transforms.py', 'gametest_skip.py')
+    outputs.dir('build/ported/java')
+    commandLine 'python', 'port.py'
+}
+
+// Opt in with -Pgenerated until the generated tree compiles (ROADMAP, Forge 1.20.1 port): the spike builds without it.
+tasks.register('portAllowlist') {
+    description = "The main build's log allow-list plus the port's own (log-allowlist-port.txt)."
+    def out = layout.buildDirectory.file('log-allowlist.txt')
+    inputs.files('../src/smoke/log-allowlist.txt', 'log-allowlist-port.txt')
+    outputs.file(out)
+    doLast {
+        out.get().asFile.text = file('../src/smoke/log-allowlist.txt').text + '\n' + file('log-allowlist-port.txt').text
+    }
+}
+if (project.hasProperty('generated')) {
+    sourceSets.main.java.srcDir 'build/ported/java'
+    // The whole mod's smoke GameTest (porttest/), which needs the generated tree
+    sourceSets.main.java.srcDir 'porttest/java'
+    sourceSets.main.resources.srcDir 'porttest/resources'
+    // The mixins name classes of the generated tree, so their config goes in only with it
+    sourceSets.main.resources.srcDir 'resources'
+    legacyForge.accessTransformers.from('resources/META-INF/accesstransformer.cfg')
+    mixin {
+        add sourceSets.main, "${mod_id}.refmap.json"
+        config "${mod_id}.mixins.json"
+        config "${mod_id}.client.mixins.json"
+    }
+    dependencies { annotationProcessor 'org.spongepowered:mixin:0.8.5:processor' }
+    // The spike has an @Mod class and blocks of its own; the whole mod replaces it
+    sourceSets.main.java.exclude 'com/createengines/forge/*Spike*', 'com/createengines/forge/CreateEnginesForge.java',
+        'com/createengines/forge/TankFuel.java', 'com/createengines/forge/PackData.java', 'com/createengines/forge/FuelData.java',
+        'com/createengines/forge/gametest/**'
+    tasks.named('compileJava') {
+        dependsOn 'portSources'
+        options.compilerArgs << '-Xmaxerrs' << '100000'
+    }
+    // The mod's recipes, advancements, tags and loot tables, from the main build's by data.py (1.20.1's folders and JSON,
+    // forge: for c:); the loot function and ingredient they name are the mod's, so they go in only with the generated tree
+    tasks.register('portData', Exec) {
+        inputs.dir('../src/main/resources/data')
+        inputs.dir('../src/generated/resources/data')
+        inputs.files('data.py', 'loot.py')
+        outputs.dir('build/ported/data/data')
+        commandLine 'python', 'data.py', 'build/ported/data'
+    }
+    // The client assets (lang, models, blockstates, textures, sounds, Ponder scenes), from the main build's by assets.py
+    // (NeoForge's model extensions under Forge's names)
+    tasks.register('portAssets', Exec) {
+        inputs.dir('../src/main/resources/assets')
+        inputs.dir('../src/generated/resources/assets')
+        inputs.file('assets.py')
+        outputs.dir('build/ported/assets/assets')
+        commandLine 'python', 'assets.py', 'build/ported/assets'
+    }
+    tasks.named('processResources') {
+        dependsOn 'portData', 'portAssets'
+        from('build/ported/data')
+        from('build/ported/assets')
+    }
+}
+
+// Wave 7's property, config matrix, stress, performance budget and baseline tests: the main build's tests of the shared
+// simulation, run on the port's Java 17, from the repository root as the main build runs them. Only the Java 21 calls in
+// them are rewritten. SimMathTest is left out: it compares SimMath.clamp with Java 21's Math.clamp.
+if (project.hasProperty('generated')) {
+    tasks.register('portSimTests', Sync) {
+        from('../src/test/java') {
+            include 'com/createengines/engine/sim/**'
+            exclude '**/SimMathTest.java'
+        }
+        into layout.buildDirectory.dir('ported/test')
+        filteringCharset = 'UTF-8'
+        filter { String line ->
+            line.replace('.getFirst()', '.get(0)').replace('.threadId()', '.getId()')
+                    .replaceAll(/\bMath\.clamp\(/, 'com.createengines.engine.sim.SimMath.clamp(')
+        }
+    }
+    sourceSets {
+        simTest {
+            java.srcDir layout.buildDirectory.dir('ported/test')
+            compileClasspath += sourceSets.main.output + sourceSets.main.compileClasspath
+            runtimeClasspath += sourceSets.main.output + sourceSets.main.runtimeClasspath
+        }
+    }
+    configurations.simTestImplementation.extendsFrom configurations.testImplementation
+    configurations.simTestRuntimeOnly.extendsFrom configurations.testRuntimeOnly
+    tasks.named('compileSimTestJava') {
+        dependsOn 'portSimTests'
+        options.encoding = 'UTF-8'
+    }
+    tasks.register('simTest', Test) {
+        group = 'verification'
+        description = "The main build's tests of the shared simulation, on Java 17."
+        testClassesDirs = sourceSets.simTest.output.classesDirs
+        classpath = sourceSets.simTest.runtimeClasspath
+        useJUnitPlatform()
+        workingDir = file('..')
+    }
+}
+
+// 1.20.1's GameTest server keeps its world between runs, so a block or fluid left by one run is under the next one's
+// tests (the 1.21 server starts from a new world each time). Start every run from a new world, as the main build does.
+// Forge 1.20.1 also makes that world from server.properties, a normal one by default, where the tests sit underground
+// beside caves of water and lava in whatever biome is there; vanilla's GameTest server, and 1.21's, make a flat one.
+tasks.matching { it.name == 'runGameTestServer' }.configureEach {
+    doFirst {
+        project.file("run/gametest${devSuffix}/world").deleteDir()
+        project.file("run/gametest${devSuffix}/logs/latest.log").delete()
+        def properties = project.file("run/gametest${devSuffix}/server.properties")
+        def lines = properties.exists() ? properties.readLines().findAll { !it.startsWith('level-type=') && !it.startsWith('generator-settings=') } : []
+        properties.parentFile.mkdirs()
+        properties.text = (lines + ['level-type=minecraft\\:flat', 'generator-settings={}']).join('\n') + '\n'
+    }
+}
+
+// The client audit's verdict, as the main build's verifyClientSmoke: the game cannot judge its own run (it does not see
+// errors printed while it shuts down, and a crash leaves no report), so SmokeVerify, plain Java, reads what the run left.
+// The log is held to the main build's allow-list; a line only the port logs goes in a list of the port's own, with its cause.
+if (project.hasProperty('generated')) {
+    // The plain audit and each compatibility row's (the same audit with one optional mod loaded)
+    [[run: 'SmokeAudit', dir: 'run/smoke-client' + devSuffix], [run: 'SmokeAuditJei', dir: 'run/smoke-client-jei' + devSuffix],
+     [run: 'SmokeAuditEmi', dir: 'run/smoke-client-emi' + devSuffix],
+     [run: 'SmokeAuditJade', dir: 'run/smoke-client-jade' + devSuffix, flag: 'jade'], [run: 'SmokeAuditCurios', dir: 'run/smoke-client-curios' + devSuffix, flag: 'curios'],
+     [run: 'SmokeAuditCc', dir: 'run/smoke-client-cc' + devSuffix, flag: 'cc'], [run: 'SmokeAuditKubejs', dir: 'run/smoke-client-kubejs' + devSuffix, flag: 'kubejs']].each { row ->
+        def verify = 'verify' + row.run.replace('SmokeAudit', 'ClientSmoke')
+        tasks.register(verify, JavaExec) {
+            group = 'verification'
+            description = "Fails unless the last run${row.run} completed with no failed checks and a clean log."
+            classpath = sourceSets.main.output + project(':sim').sourceSets.main.output
+            mainClass = 'com.createengines.smoke.SmokeVerify'
+            args '--run', 'client', '--dir', file("${row.dir}/smoke/client").path,
+                    '--log', file("${row.dir}/logs/latest.log").path, '--allow', layout.buildDirectory.file('log-allowlist.txt').get().asFile.path
+            dependsOn 'classes', 'portAllowlist'
+        }
+        // A run that dies before it writes anything must not be judged by the last run's report, so each starts without it
+        def smokeClientDir = file(row.dir)
+        tasks.matching { it.name == 'run' + row.run }.configureEach {
+            timeout = java.time.Duration.ofMinutes(30)
+            finalizedBy verify
+            if (row.run == 'SmokeAuditJei' && !project.hasProperty('jei'))
+                doFirst { throw new GradleException('the JEI row needs -Pjei, which loads JEI') }
+            if (row.run == 'SmokeAuditEmi' && !project.hasProperty('emi'))
+                doFirst { throw new GradleException('the EMI row needs -Pemi, which loads EMI') }
+            if (row.flag && !project.hasProperty(row.flag))
+                doFirst { throw new GradleException("the ${row.run} row needs -P${row.flag}, which loads the mod") }
+            doFirst {
+                new File(smokeClientDir, 'smoke').deleteDir()
+                new File(smokeClientDir, 'crash-reports').deleteDir()
+                new File(smokeClientDir, 'logs/latest.log').delete()
+            }
+        }
+    }
+}
+
+// Wave 6's server check: the main build's JarServer against a Forge 1.20.1 server install (the same layout as NeoForge's),
+// with the built jar and Create's released jar (the -all one players install, which carries Flywheel, Ponder and
+// Registrate). Make the install once with Forge's installer (--installServer), put Create's jar in its mods folder and accept
+// the EULA there yourself; nothing is downloaded here. -PserverInstall=DIR, default ../../ce-server-test/forge1201-server.
+//
+// The NeoForge 1.20.1 row (-Pneoforge): the same jar against NeoForge 47's installs (its installer's --installServer and
+// --installClient into ../../ce-server-test/neoforge1201-server and neoforge1201-client; -PserverInstall and -PclientInstall
+// still override). NeoForge 47 keeps Forge's packages, so the jar is the same one; only the loader folder and the client's
+// version folder differ. It writes to run/jar-server-neo and run/jar-client-neo, so Forge's reports stay.
+def neoRow = project.hasProperty('neoforge')
+def rowSuffix = neoRow ? '-neo' : ''
+def rowLoaderName = neoRow ? "NeoForge ${neoforge_1201_version}" : "Forge ${forge_version}"
+def rowServerInstall = neoRow ? '../../ce-server-test/neoforge1201-server' : '../../ce-server-test/forge1201-server'
+def rowClientInstall = neoRow ? '../../ce-server-test/neoforge1201-client' : '../../ce-server-test/forge1201-client'
+if (project.hasProperty('generated')) {
+    tasks.register('jarServer', JavaExec) {
+        group = 'verification'
+        description = "Boots a ${rowLoaderName} 1.20.1 server from the built jar, builds engines on it, restarts it and checks them."
+        classpath = sourceSets.main.output + project(':sim').sourceSets.main.output
+        mainClass = 'com.createengines.smoke.JarServer'
+        // The server runs on the JVM this task runs on: Forge 47 wants 17
+        javaLauncher = javaToolchains.launcherFor { languageVersion = JavaLanguageVersion.of(17) }
+        args '--install', file(providers.gradleProperty('serverInstall').getOrElse(rowServerInstall)).path,
+                // reobfJar's, in the names a real install runs (the jar task's, in build/devlibs, is in Mojang's)
+                '--jar', file("build/libs/${base.archivesName.get()}-${version}.jar").path,
+                '--create', create_version,
+                '--loader', neoRow ? 'net/neoforged/forge' : 'net/minecraftforge/forge',
+                '--minecraft', minecraft_version,
+                // An injector whose target the refmap does not resolve says so (the configs' defaultRequire 0 would hide it)
+                '--jvm', '-Dmixin.debug.countInjections=true',
+                '--work', file("run/jar-server${rowSuffix}").path,
+                '--fixtures', file('../src/test/resources/compat/world').path,
+                '--allow', layout.buildDirectory.file('log-allowlist.txt').get().asFile.path
+        timeout = java.time.Duration.ofMinutes(20)
+        dependsOn 'classes', 'reobfJar', 'portAllowlist'
+    }
+}
+
+// Wave 6's client check (jar_client.py): the built jar in a real Forge client made by Forge's installer (--installClient into
+// -PclientInstall=DIR, default ../../ce-server-test/forge1201-client), offline, opening the world jarServer built. It fails
+// unless the game reaches the world, every mixin applies from the refmap's names and the log is clean.
+if (project.hasProperty('generated')) {
+    tasks.register('jarClient', Exec) {
+        group = 'verification'
+        description = "Opens the jar server world in a real ${rowLoaderName} 1.20.1 client with the built jar; checks mixins and the log."
+        dependsOn 'reobfJar'
+        mustRunAfter 'jarServer'
+        def install = file(providers.gradleProperty('clientInstall').getOrElse(rowClientInstall))
+        def serverInstall = file(providers.gradleProperty('serverInstall').getOrElse(rowServerInstall))
+        def java17 = javaToolchains.launcherFor { languageVersion = JavaLanguageVersion.of(17) }
+        // The installer names the loader's version folder 1.20.1-forge-<version> for NeoForge 47 too
+        def loaderVersion = "${minecraft_version}-forge-${neoRow ? neoforge_1201_version : forge_version}"
+        commandLine 'python', 'jar_client.py', '--install', install.path,
+                '--jar', file("build/libs/${base.archivesName.get()}-${version}.jar").path,
+                '--create', new File(serverInstall, "mods/create-${minecraft_version}-${create_version}.jar").path,
+                '--world', file("run/jar-server${rowSuffix}/server/world").path, '--work', file("run/jar-client${rowSuffix}").path,
+                '--loader-version', loaderVersion
+        doFirst {
+            if (!file("run/jar-server${rowSuffix}/server/world").isDirectory())
+                throw new GradleException('no jar server world: run jarServer first')
+            args '--java', java17.get().executablePath.asFile.path
+        }
+    }
+}

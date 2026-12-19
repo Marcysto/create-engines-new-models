@@ -67,12 +67,12 @@ public final class EngineBlueprintPolicy implements BlueprintPolicy {
 	@Override
 	public int dialMin(String block, String dial) {
 		EngineDials.Dial found = EngineDials.find(block, dial);
-		return found == null ? Integer.MAX_VALUE : found.min();
+		return found == null ? EngineFittings.min(block, dial) : found.min();
 	}
 
 	@Override
 	public int dialMax(String block, String dial) {
 		EngineDials.Dial found = EngineDials.find(block, dial);
-		return found == null ? Integer.MIN_VALUE : found.max();
+		return found == null ? EngineFittings.max(block, dial) : found.max();
 	}
 }

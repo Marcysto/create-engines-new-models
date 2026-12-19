@@ -44,6 +44,7 @@ final class RatingKey {
 			key.add(step(model.fuelTrim, 20));
 			key.add(step(model.airMatch, 20));
 			key.add(model.ignition.installed() && model.ignition.powered());
+			key.add(model.ignition.plasma());
 			key.add(model.assist.installed() && model.assist.powered());
 			key.add(model.coil.installed() && model.coil.powered());
 			key.add(step(model.wear.seal(), 20));
@@ -82,6 +83,7 @@ final class RatingKey {
 			key.add(step(model.fuelTrim, 20));
 			key.add(step(model.airMatch, 20));
 			key.add(model.ignition.installed());
+			key.add(model.ignition.plasma());
 			key.add(model.assist.installed());
 			key.add(model.coil.installed());
 			// The gasket and rod the cylinder holds, as new

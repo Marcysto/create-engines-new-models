@@ -6,6 +6,7 @@ import com.createengines.content.rotor.RotorHousingBlock;
 import com.createengines.content.cylinder.CylinderBlock;
 import com.createengines.engine.sim.Wear;
 
+import net.minecraft.core.Direction;
 import net.minecraft.world.level.block.state.BlockState;
 
 import dev.engine_room.flywheel.lib.model.baked.PartialModel;
@@ -16,6 +17,14 @@ public final class CEPartialModels {
 	public static final PartialModel CRANK_THROW = block("crank_throw/block");
 	public static final PartialModel LIGHT_CRANK_THROW = block("light_crank_throw/block");
 	public static final PartialModel HEAVY_CRANK_THROW = block("heavy_crank_throw/block");
+	public static final PartialModel BALANCED_CRANK_THROW = block("balanced_crank_throw/block");
+	/**
+	 * A throw with a split pin fitted, in parts: the hub (shaft stubs and counterweights) turns with the throw angle, and the
+	 * low and high halves of the pin, each with its web, half the split angle either side of it. Standard, light, heavy, balanced.
+	 */
+	private static final PartialModel[] SPLIT_HUBS = splitParts("hub");
+	private static final PartialModel[] SPLIT_LOWS = splitParts("low");
+	private static final PartialModel[] SPLIT_HIGHS = splitParts("high");
 	public static final PartialModel CAMSHAFT = block("camshaft/block");
 	public static final PartialModel CAM_LOBE = block("cam_lobe/block");
 	/** A lobe set's shaft, collars and spacers, and then its three lobes, each turned on its own. */
@@ -44,6 +53,10 @@ public final class CEPartialModels {
 	public static final PartialModel HEAD_BLOWN_GASKET = block("cylinder_head/blown_gasket");
 	public static final PartialModel HEAD_WARPED = block("cylinder_head/warped");
 	public static final PartialModel CYLINDER_WRECK = block("cylinder/wreck");
+	/** A rotor housing's Plasma Injection System, drawn over the plug its static model shows. */
+	public static final PartialModel ROTOR_PLASMA = block("rotor_housing/plasma");
+	/** The injector assist on a housing's injector; block entity data, so drawn as a part and not by the blockstate. */
+	public static final PartialModel ROTOR_ASSIST = block("rotor_housing/assist");
 	/** A failed set of apex seals, sprung out of a rotor housing, in the frame of a housing whose shaft stands upright. */
 	public static final PartialModel ROTOR_WRECK = block("rotor_housing/wreck");
 	/** A scorched band and a ring of heat colour, drawn at a seized piston's own pose. */
@@ -72,7 +85,34 @@ public final class CEPartialModels {
 			case STANDARD -> CRANK_THROW;
 			case LIGHT -> LIGHT_CRANK_THROW;
 			case HEAVY -> HEAVY_CRANK_THROW;
+			case BALANCED -> BALANCED_CRANK_THROW;
 		};
+	}
+
+	/** What turns with the throw angle in a throw with a split pin fitted: its shaft stubs and counterweights, with no pin. */
+	public static PartialModel splitHub(BlockState state) {
+		return SPLIT_HUBS[((CrankThrowBlock) state.getBlock()).crankType()
+			.ordinal()];
+	}
+
+	/** The pin of a throw with a split pin that sits lower on the shaft, in the throw's own kind. */
+	public static PartialModel splitLow(BlockState state) {
+		return SPLIT_LOWS[((CrankThrowBlock) state.getBlock()).crankType()
+			.ordinal()];
+	}
+
+	/** The pin of a throw with a split pin that sits higher on the shaft. */
+	public static PartialModel splitHigh(BlockState state) {
+		return SPLIT_HIGHS[((CrankThrowBlock) state.getBlock()).crankType()
+			.ordinal()];
+	}
+
+	private static PartialModel[] splitParts(String part) {
+		String[] names = {"crank_throw", "light_crank_throw", "heavy_crank_throw", "balanced_crank_throw"};
+		PartialModel[] models = new PartialModel[names.length];
+		for (int i = 0; i < names.length; i++)
+			models[i] = block(names[i] + "/split_" + part);
+		return models;
 	}
 
 	/** The model a cylinder draws for the rod fitted in it. */
@@ -119,6 +159,26 @@ public final class CEPartialModels {
 				case LOW -> 2;
 			};
 		};
+	}
+
+	/** The center differential's planetary set, drawn lying flat (axis up) like Create's cogwheels, at full size. */
+	public static final PartialModel CENTER_DIFFERENTIAL_RING = block("center_differential/ring");
+	public static final PartialModel CENTER_DIFFERENTIAL_CARRIER = block("center_differential/carrier");
+	public static final PartialModel CENTER_DIFFERENTIAL_HUB = block("center_differential/hub");
+	/** The torsen's few-toothed gears, drawn lying flat (axis up) at full size: brass side gears, steel element gears. */
+	public static final PartialModel TORSEN_SIDE_GEAR = block("torsen_differential/side_gear");
+	public static final PartialModel TORSEN_ELEMENT_GEAR = block("torsen_differential/element_gear");
+
+	/** A hot exhaust pipe's glow along each open end, by {@link Direction#ordinal()}: on a thin pipe and on a Hi-flow one. */
+	public static final PartialModel[] EXHAUST_GLOW = glow("exhaust_manifold");
+	public static final PartialModel[] HI_FLOW_EXHAUST_GLOW = glow("hi_flow_exhaust_manifold");
+
+	private static PartialModel[] glow(String pipe) {
+		Direction[] directions = Direction.values();
+		PartialModel[] models = new PartialModel[directions.length];
+		for (int i = 0; i < directions.length; i++)
+			models[i] = block(pipe + "/glow_" + directions[i].getName());
+		return models;
 	}
 
 	private static PartialModel block(String path) {

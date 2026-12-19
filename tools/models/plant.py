@@ -58,11 +58,11 @@ def refinery():
             elements.append(box(frame_lo, frame_hi, "band"))
             elements.append(box(lo, hi, "glass"))
         if name == "active":
-            # The lit glass is pale and takes the colour of the fluid in it (tint index 0, set by the block's tint)
+            # The lit glass is pale and takes the colour of the fluid in it (tint index 1, so break particles, which use index 0, stay plain)
             for element in elements:
                 for face in element["faces"].values():
                     if face["texture"] == "#glass":
-                        face["tintindex"] = 0
+                        face["tintindex"] = 1
         write("column_section/" + name, {"plate": RIVETED, "band": IRON_BLOCK, "glass": glass, "particle": RIVETED},
               elements)
     write_item("column_section/item", "column_section/block")

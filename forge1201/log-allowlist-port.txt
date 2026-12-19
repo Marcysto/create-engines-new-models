@@ -1,0 +1,7 @@
+# Log lines only the port's runs produce, each with its cause. Joined to ../src/smoke/log-allowlist.txt for the port's checks
+# (build/log-allowlist.txt, made by the portAllowlist task).
+
+# Only in the EMI compatibility row. EMI 1.1.24 for 1.20.1 registers its built-in brewing pages under synthetic ids with no
+# leading '/', then logs an ERROR for each when it looks them up in the recipe manager (800 of them, all vanilla potions:
+# emi:brewing/...). Its own plugin and its own message; none of it concerns this mod's pages, which the audit counts apart.
+\[EMI\] Recipe emi:brewing/item/[a-z0-9_/.\-]+ not present in recipe manager\. Consider prefixing its path with '/' if it is synthetic\.$

@@ -10,6 +10,7 @@ import com.createengines.CreateEngines;
 import com.createengines.client.SoundStopRace;
 import com.createengines.client.StarvedStreams;
 import com.createengines.client.VisualSmokeTest;
+import com.createengines.content.EngineNotePcm;
 import com.createengines.content.EngineNoteSound;
 import com.createengines.content.crankshaft.CrankshaftBlockEntity;
 import com.createengines.engine.EngineState;
@@ -244,6 +245,10 @@ final class ThreadChurnAudit {
 		report.check("threads", "every sound reload went through the stop race fix",
 			SoundStopRace.count() - racesBefore >= HITCH,
 			"the mixin on SoundEngine.stopAll ran " + (SoundStopRace.count() - racesBefore) + " times");
+		// A reader that fills whatever is asked of it would otherwise queue seconds of the engine (StreamBufferMixin)
+		report.check("threads", "engine voices are read a chunk at a time",
+			EngineNoteSound.Stream.mostAsked() == EngineNotePcm.BUFFER_BYTES,
+			"asked for " + EngineNoteSound.Stream.mostAsked() + " bytes at once");
 		report.check("threads", "an engine note is playing after the churn", noteCount() > 0, "none after " + t + " ticks");
 		report.check("threads", "the client hitched under a playing note", brokeAt[HITCH] >= 0,
 			"the heard engine had no note on any running tick from " + SOUND_BREAKS[HITCH] + " to " + CHURN);

@@ -133,7 +133,7 @@ public class BlueprintTurnGameTests {
 		return null;
 	}
 
-	private static void turnedCopiesScanAlike(GameTestHelper helper, BlockPos click) throws BlueprintException {
+	static void turnedCopiesScanAlike(GameTestHelper helper, BlockPos click) throws BlueprintException {
 		ServerLevel level = helper.getLevel();
 		BlueprintRecorder.Result result = BlueprintRecorder.record(level, helper.absolutePos(click), "Turn", "t");
 		if (!result.ok())

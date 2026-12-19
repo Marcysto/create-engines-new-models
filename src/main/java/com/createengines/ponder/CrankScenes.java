@@ -124,7 +124,17 @@ public final class CrankScenes {
 		scene.overlay()
 			.showText(110)
 			.colored(PonderPalette.BLUE)
-			.text("A Heavy Crank Throw, a block of iron deployed onto one, smooths one or two cylinders on a slow network and stays stiff to sixteen throws, but drags more and is slow to rev.")
+			.text("A Heavy Crank Throw, a block of iron deployed onto one, smooths a rough engine by mass and stays stiff to sixteen throws, so it suits a long line, but it drags more and is slow to rev.")
+			.pointAt(util.vector()
+				.blockSurface(util.grid()
+					.at(4, 1, 3), Direction.NORTH))
+			.placeNearTarget();
+		scene.idle(120);
+
+		scene.overlay()
+			.showText(110)
+			.colored(PonderPalette.BLUE)
+			.text("A Balanced Crank Throw, a zinc ingot deployed onto one, has counterweights that cancel part of its cylinders' ripple without a flywheel's mass. It suits one or two cylinders that must also rev, at a little more friction.")
 			.pointAt(util.vector()
 				.blockSurface(util.grid()
 					.at(4, 1, 3), Direction.NORTH))
@@ -319,7 +329,7 @@ public final class CrankScenes {
 		scene.overlay()
 			.showText(130)
 			.attachKeyFrame()
-			.text("A Cam Lobe touching a cylinder head, or the cylinder block below it, opens its valves and fires its injector as the camshaft turns. Keep the camshaft unbroken: a plain Shaft between its blocks leaves the lobes cut off from it with no cam.")
+			.text("A Cam Lobe touching a cylinder head, or the cylinder block below it, opens its valves and fires its injector as the camshaft turns. Keep the camshaft line unbroken: lobes beyond a plain Shaft are cut off from it and time nothing.")
 			.pointAt(util.vector()
 				.blockSurface(util.grid()
 					.at(2, 3, 3), Direction.WEST))
@@ -735,14 +745,14 @@ public final class CrankScenes {
 		scene.idle(110);
 
 		scene.overlay()
-			.showText(100)
+			.showText(120)
 			.attachKeyFrame()
 			.colored(PonderPalette.GREEN)
-			.text("It is also how a big engine stays stiff. A long crank twists under load: past eight plain throws on one crankshaft (five Light, sixteen Heavy) it costs rating, about 2.5 percent a throw.")
+			.text("It is also how a big engine stays stiff. A long crank twists under load: past eight plain or Balanced throws on one crankshaft (five Light, sixteen Heavy) it costs rating, about 2.5 percent a throw.")
 			.pointAt(util.vector()
 				.topOf(3, 4, 3))
 			.placeNearTarget();
-		scene.idle(110);
+		scene.idle(130);
 
 		scene.overlay()
 			.showText(150)
@@ -752,6 +762,26 @@ public final class CrankScenes {
 				.topOf(3, 4, 3))
 			.placeNearTarget();
 		scene.idle(160);
+
+		scene.overlay()
+			.showText(120)
+			.attachKeyFrame()
+			.text("A V whose bank angle does not suit its cylinder count cannot fire evenly on one pin. Right-click a Split Pin onto a cylinder with a rod and that rod rides a second pin on its throw. Sneak with an empty hand to take it off.")
+			.pointAt(util.vector()
+				.blockSurface(util.grid()
+					.at(2, 3, 3), Direction.WEST))
+			.placeNearTarget();
+		scene.idle(130);
+
+		scene.overlay()
+			.showText(120)
+			.colored(PonderPalette.BLUE)
+			.text("The throw's Split Pin Angle, a second value panel in 5° steps, sets how far round that pin sits. A V-twin at 45, 60, 75 or 90°, or a V4 or V6 at 60 or 90°, then fires evenly; the Timing Tool's smooth style sets it for you.")
+			.pointAt(util.vector()
+				.blockSurface(util.grid()
+					.at(2, 2, 3), Direction.WEST))
+			.placeNearTarget();
+		scene.idle(130);
 		scene.markAsFinished();
 	}
 }

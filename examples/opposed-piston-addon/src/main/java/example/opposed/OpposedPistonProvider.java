@@ -32,10 +32,11 @@ public class OpposedPistonProvider implements EngineSourceProvider {
 	public List<TorqueSource> sourcesFor(Level level, EngineBuild build) {
 		List<OpposedCylinderBlockEntity> cylinders = cylinders(level, build);
 		List<TorqueSource> sources = new ArrayList<>();
-		// A new source each time, holding the tank that stays with the block
+		// A new source each time, holding the control that stays with the block
 		for (int i = 0; i < cylinders.size(); i++)
 			sources.add(new OpposedPistonSource(cylinders.get(i)
-				.fuel(), i * 360d / cylinders.size()));
+				.control(), cylinders.get(i)
+					.getBlockPos(), i * 360d / cylinders.size()));
 		return sources;
 	}
 
@@ -69,6 +70,12 @@ public class OpposedPistonProvider implements EngineSourceProvider {
 		return BuiltInRegistries.BLOCK.getKey(level.getBlockState(pos)
 			.getBlock())
 			.equals(CRANK_THROW);
+	}
+
+	/** Each cylinder burns from its own tank: the engine hands its source a feed on that block's fluid handler (API 1.5). */
+	@Override
+	public BlockPos fuelAt(TorqueSource source) {
+		return source instanceof OpposedPistonSource opposed ? opposed.cylinder() : null;
 	}
 
 	/** Placing or breaking a cylinder beside a crank has the engine ask again. */

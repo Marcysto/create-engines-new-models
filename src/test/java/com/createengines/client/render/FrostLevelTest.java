@@ -15,13 +15,13 @@ class FrostLevelTest {
 			level = FrostLevel.step(level, true, 1);
 			ticks++;
 		}
-		assertTrue(ticks >= 60 && ticks <= 61, "build ticks " + ticks);
+		assertTrue(ticks >= 30 && ticks <= 31, "build ticks " + ticks);
 		int melt = 0;
 		while (level > 0 && melt < 1000) {
 			level = FrostLevel.step(level, false, 1);
 			melt++;
 		}
-		assertTrue(melt >= 100 && melt <= 101, "melt ticks " + melt);
+		assertTrue(melt >= 50 && melt <= 51, "melt ticks " + melt);
 		assertTrue(melt > ticks);
 	}
 

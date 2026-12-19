@@ -80,6 +80,13 @@ public final class EnginePartRenderers {
 		protected void render(CrankshaftBlockEntity be, float renderTime, PoseStack ms, MultiBufferSource buffer,
 							  int light) {
 			BlockState state = be.getBlockState();
+			if (be.hasSplitPin()) {
+				EnginePoses.SplitPinPose pins = EnginePoses.splitPins(be, renderTime);
+				draw(CEPartialModels.splitHub(state), state, pins.hub(), ms, buffer, light);
+				draw(CEPartialModels.splitLow(state), state, pins.low(), ms, buffer, light);
+				draw(CEPartialModels.splitHigh(state), state, pins.high(), ms, buffer, light);
+				return;
+			}
 			draw(CEPartialModels.crank(state), state, EnginePoses.rotatingPart(state.getValue(BlockStateProperties.AXIS),
 				EnginePoses.crankAngle(be, renderTime)), ms, buffer, light);
 		}
@@ -149,6 +156,12 @@ public final class EnginePartRenderers {
 				EnginePoses.crankAngle(be, renderTime)), ms, buffer, light);
 			if (state.getValue(RotorHousingBlock.HAS_ROTOR))
 				draw(CEPartialModels.rotors()[CEPartialModels.rotorIndex(state)], state, EnginePoses.rotor(be, renderTime), ms,
+					buffer, light);
+			if (state.getValue(RotorHousingBlock.HAS_SPARK_PLUG) && be.hasPlasma())
+				draw(CEPartialModels.ROTOR_PLASMA, state, EnginePoses.housingFrame(state.getValue(BlockStateProperties.AXIS)), ms,
+					buffer, light);
+			if (state.getValue(RotorHousingBlock.HAS_INJECTOR) && be.hasAssist())
+				draw(CEPartialModels.ROTOR_ASSIST, state, EnginePoses.housingFrame(state.getValue(BlockStateProperties.AXIS)), ms,
 					buffer, light);
 			if (be.showsApexFailed())
 				draw(CEPartialModels.ROTOR_WRECK, state, EnginePoses.axisFrame(state.getValue(BlockStateProperties.AXIS)), ms,

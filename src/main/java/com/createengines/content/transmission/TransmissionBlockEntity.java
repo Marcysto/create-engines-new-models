@@ -216,13 +216,16 @@ public class TransmissionBlockEntity extends SplitShaftBlockEntity {
 	}
 
 	/**
-	 * Whether a shift now would risk Create breaking a block of the line. The whole network is looked at, not only the
-	 * blocks beside the box: past a second box in a row, the shafts are stopped by both boxes' shifts.
+	 * Whether a shift now would risk Create breaking a block of the line, or leave the box on a stale side because a neighbour
+	 * or the source is in an unloaded chunk ({@link ShiftSafety}). The whole network is looked at, not only the blocks beside
+	 * the box: past a second box in a row, the shafts are stopped by both boxes' shifts.
 	 */
 	private boolean lineTooBusy() {
+		Direction.Axis axis = getBlockState().getValue(BlockStateProperties.AXIS);
+		if (!ShiftSafety.lineLoaded(level::isLoaded, worldPosition, axis, hasSource() ? source : null))
+			return true;
 		if (FlickerBudget.busy(this))
 			return true;
-		Direction.Axis axis = getBlockState().getValue(BlockStateProperties.AXIS);
 		for (Direction.AxisDirection end : Direction.AxisDirection.values()) {
 			BlockPos beside = worldPosition.relative(Direction.fromAxisAndDirection(axis, end));
 			if (level.isLoaded(beside) && level.getBlockEntity(beside) instanceof KineticBlockEntity next

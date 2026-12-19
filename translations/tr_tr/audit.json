@@ -20,7 +20,7 @@
   "advancement.create_engines.builder.camshaft.desc": {
     "by": "claude",
     "h": "3078e3e939ac",
-    "t": "d5a008e15828",
+    "t": "81629de70d08",
     "verdict": "ok"
   },
   "advancement.create_engines.builder.coupled_cranks": {
@@ -116,13 +116,13 @@
   "advancement.create_engines.builder.rotary_engine": {
     "by": "claude",
     "h": "5813eccbed38",
-    "t": "9941cff85857",
+    "t": "0c680b0a9965",
     "verdict": "ok"
   },
   "advancement.create_engines.builder.rotary_engine.desc": {
     "by": "claude",
     "h": "58e1f29e7608",
-    "t": "e8217263c5a0",
+    "t": "4850806ef425",
     "verdict": "ok"
   },
   "advancement.create_engines.builder.sixteen_cylinders": {
@@ -242,7 +242,7 @@
   "advancement.create_engines.driveline.transmission.desc": {
     "by": "claude",
     "h": "7635834a8a9a",
-    "t": "5b8d8a8748dc",
+    "t": "0e874c2a32df",
     "verdict": "ok"
   },
   "advancement.create_engines.first_light.alive": {
@@ -338,7 +338,7 @@
   "advancement.create_engines.first_light.warmed_up.desc": {
     "by": "claude",
     "h": "9f40d5eb936f",
-    "t": "913fa392dc10",
+    "t": "e0e37a3edbe9",
     "verdict": "ok"
   },
   "advancement.create_engines.fuel.closed_loop": {
@@ -635,7 +635,7 @@
   "advancement.create_engines.power.supercharger.desc": {
     "by": "claude",
     "h": "52574452420e",
-    "t": "7ea02434a4f1",
+    "t": "484cdadb0ea7",
     "verdict": "ok"
   },
   "advancement.create_engines.power.turbocharger": {
@@ -830,6 +830,12 @@
     "t": "d6cc4c7e9437",
     "verdict": "ok"
   },
+  "block.create_engines.balanced_crank_throw": {
+    "by": "claude",
+    "h": "5cef55dab7e0",
+    "t": "dca1afad27ee",
+    "verdict": "ok"
+  },
   "block.create_engines.battery": {
     "by": "claude",
     "h": "dfcb7c1619d5",
@@ -864,6 +870,12 @@
     "by": "claude",
     "h": "7080c17e4331",
     "t": "643d9f5ee324",
+    "verdict": "ok"
+  },
+  "block.create_engines.center_differential": {
+    "by": "claude",
+    "h": "d2fba12d0e71",
+    "t": "2df6312d3a92",
     "verdict": "ok"
   },
   "block.create_engines.column_section": {
@@ -1292,6 +1304,12 @@
     "t": "47f1dd37caf7",
     "verdict": "ok"
   },
+  "block.create_engines.torsen_differential": {
+    "by": "claude",
+    "h": "f673274cd242",
+    "t": "99ee3ee40362",
+    "verdict": "ok"
+  },
   "block.create_engines.transmission": {
     "by": "claude",
     "h": "3e10134259ab",
@@ -1439,7 +1457,7 @@
   "create_engines.blueprint.frame.full": {
     "by": "claude",
     "h": "926900ffd263",
-    "t": "ed1006860779",
+    "t": "1fcc14a49407",
     "verdict": "ok"
   },
   "create_engines.blueprint.import.button": {
@@ -1904,6 +1922,24 @@
     "t": "88b625037c64",
     "verdict": "ok"
   },
+  "create_engines.display_source.differential_slip": {
+    "by": "claude",
+    "h": "45c1060d87d7",
+    "t": "53c7fdfdf512",
+    "verdict": "ok"
+  },
+  "create_engines.display_source.differential_speed_a": {
+    "by": "claude",
+    "h": "e17590fb9af7",
+    "t": "35c2c8d8a2e1",
+    "verdict": "ok"
+  },
+  "create_engines.display_source.differential_speed_b": {
+    "by": "claude",
+    "h": "c1637e8beb67",
+    "t": "dded38fc4cf6",
+    "verdict": "ok"
+  },
   "create_engines.display_source.engine_boost": {
     "by": "claude",
     "h": "60a5fb5b8c2a",
@@ -1973,10 +2009,40 @@
     "t": "a7797484679b",
     "verdict": "ok"
   },
+  "create_engines.display_source.summing_share_a": {
+    "by": "claude",
+    "h": "907d14531ef7",
+    "t": "4f3b2a5a8d93",
+    "verdict": "ok"
+  },
+  "create_engines.display_source.summing_share_b": {
+    "by": "claude",
+    "h": "0184643aba08",
+    "t": "04a1076608dd",
+    "verdict": "ok"
+  },
   "create_engines.display_source.sump_levels": {
     "by": "claude",
     "h": "ef34864d089b",
     "t": "67e3dcb2f621",
+    "verdict": "ok"
+  },
+  "create_engines.display_source.temperature_unit": {
+    "by": "claude",
+    "h": "4e545960f1bf",
+    "t": "ef0128065b4d",
+    "verdict": "ok"
+  },
+  "create_engines.display_source.temperature_unit.celsius": {
+    "by": "claude",
+    "h": "11c4350690a3",
+    "t": "11c4350690a3",
+    "verdict": "ok"
+  },
+  "create_engines.display_source.temperature_unit.fahrenheit": {
+    "by": "claude",
+    "h": "cdbe25c7551b",
+    "t": "cdbe25c7551b",
     "verdict": "ok"
   },
   "create_engines.display_source.transmission_gear": {
@@ -2246,7 +2312,7 @@
   "create_engines.goggles.cause.no_cam": {
     "by": "claude",
     "h": "93186303da99",
-    "t": "aede2ce25322",
+    "t": "835cce05989c",
     "verdict": "ok"
   },
   "create_engines.goggles.cause.no_exhaust": {
@@ -2307,6 +2373,24 @@
     "by": "claude",
     "h": "d409425f5eed",
     "t": "e97b12e7d1cc",
+    "verdict": "ok"
+  },
+  "create_engines.goggles.center_differential": {
+    "by": "claude",
+    "h": "d2fba12d0e71",
+    "t": "2df6312d3a92",
+    "verdict": "ok"
+  },
+  "create_engines.goggles.center_differential.hint": {
+    "by": "claude",
+    "h": "d9aaed7bad00",
+    "t": "ccb413a97a2b",
+    "verdict": "ok"
+  },
+  "create_engines.goggles.center_differential.split": {
+    "by": "claude",
+    "h": "f8820acba5cd",
+    "t": "3c1a2c3c7253",
     "verdict": "ok"
   },
   "create_engines.goggles.column.catalyst": {
@@ -2469,10 +2553,13 @@
     "verdict": "ok"
   },
   "create_engines.goggles.compression": {
-    "by": "claude",
-    "h": "6f276f8631ba",
-    "t": "3df55eab9fda",
-    "verdict": "ok"
+    "fix": "Karışım sıcaklığı: %1$s (yakıt %2$s sıcaklıkta tutuşur)",
+    "h": "340f1c4b85e9",
+    "severity": "major",
+    "t": "0332d6765062",
+    "verdict": "fixed",
+    "was": "Şarj sıcaklığı: %1$s (yakıt %2$s'de tutuşur)",
+    "why": "the earlier reading was more accurate"
   },
   "create_engines.goggles.compression_brake": {
     "by": "claude",
@@ -2490,14 +2577,13 @@
     "why": "\"Rölanti\" misused for the brake being inactive."
   },
   "create_engines.goggles.compression_brake.hint": {
-    "by": "claude",
-    "fix": "Yakıt kesildiğinde, her piston sıkıştırma zamanının tepe noktasına ulaştığında egzoz valflerini açar, böylece motor daha çabuk durur ve başka bir şey tarafından döndürülerek ağa yük bindirir. Rotorun valfleri yoktur: bir Egzoz Freni kullanın",
+    "fix": "Yakıt kesildiğinde her piston kompresyon strokunun tepesine ulaşırken egzoz supaplarını açar, böylece motor daha çabuk durur ve başka bir şey tarafından döndürüldüğünde ağa yük bindirir. Rotorun supapları yoktur: bir Egzoz Freni kullanın",
     "h": "96fd5346dc42",
-    "person": false,
-    "severity": "minor",
-    "t": "6431b0f39b5f",
-    "verdict": "fix",
-    "why": "\"strok\" is untranslated jargon; use \"zaman\"."
+    "severity": "major",
+    "t": "0d0a67700a2b",
+    "verdict": "fixed",
+    "was": "Yakıt kesildiğinde supapları her piston kompresyon strokunun tepesine ulaştıkça açar, böylece motor daha çabuk durur ve başka bir şey tarafından döndürüldüğünde ağa yük bindirir. Rotorun supapları yoktur: bir Egzoz Freni kullanın",
+    "why": "exhaust valves"
   },
   "create_engines.goggles.compression_condenser": {
     "by": "claude",
@@ -2663,8 +2749,8 @@
   },
   "create_engines.goggles.differential.tied": {
     "by": "claude",
-    "h": "4cf3d09335a6",
-    "t": "d6b7dbdf6a23",
+    "h": "08d853662da0",
+    "t": "ab81d85a3665",
     "verdict": "ok"
   },
   "create_engines.goggles.dual_mass": {
@@ -2811,7 +2897,7 @@
   "create_engines.goggles.exhaust_brake.hint": {
     "by": "claude",
     "h": "2e6b4366e920",
-    "t": "edab12f59fce",
+    "t": "aceb3fa909fc",
     "verdict": "ok"
   },
   "create_engines.goggles.exhaust_brake.no_rotors": {
@@ -2986,6 +3072,30 @@
     "by": "claude",
     "h": "5f79e810a7f9",
     "t": "4f668813a95e",
+    "verdict": "ok"
+  },
+  "create_engines.goggles.flare_stack": {
+    "by": "claude",
+    "h": "0a0bc977473f",
+    "t": "ed879d7a97e2",
+    "verdict": "ok"
+  },
+  "create_engines.goggles.flare_stack.burning": {
+    "by": "claude",
+    "h": "edfb92e7f8d6",
+    "t": "219ac4e2004f",
+    "verdict": "ok"
+  },
+  "create_engines.goggles.flare_stack.hint": {
+    "by": "claude",
+    "h": "b29acfb7a911",
+    "t": "28a0beb0d8fa",
+    "verdict": "ok"
+  },
+  "create_engines.goggles.flare_stack.idle": {
+    "by": "claude",
+    "h": "9028d28d21ca",
+    "t": "080aa2a951b7",
     "verdict": "ok"
   },
   "create_engines.goggles.flex": {
@@ -3391,10 +3501,13 @@
     "verdict": "ok"
   },
   "create_engines.goggles.intake_temperature": {
-    "by": "claude",
-    "h": "9490234e758f",
-    "t": "b0f72c0eaaa8",
-    "verdict": "ok"
+    "fix": "Emiş havası: %1$s",
+    "h": "072e71b3966c",
+    "severity": "major",
+    "t": "a1a1cdd48329",
+    "verdict": "fixed",
+    "was": "Hava girişi: %1$s",
+    "why": "the earlier reading was more accurate"
   },
   "create_engines.goggles.load": {
     "by": "claude",
@@ -3435,7 +3548,7 @@
   "create_engines.goggles.lubrication.thinned.hint": {
     "by": "claude",
     "h": "9c162b88fd73",
-    "t": "5a24524deb54",
+    "t": "31361c484799",
     "verdict": "ok"
   },
   "create_engines.goggles.maf": {
@@ -3573,7 +3686,7 @@
   "create_engines.goggles.oil_condition.hint": {
     "by": "claude",
     "h": "a338b70a6b58",
-    "t": "7885f0308843",
+    "t": "0fb02d061485",
     "verdict": "ok"
   },
   "create_engines.goggles.oil_filtered": {
@@ -3609,7 +3722,7 @@
   "create_engines.goggles.piston.high": {
     "by": "claude",
     "h": "07305ecfd3da",
-    "t": "8e70c6f621f5",
+    "t": "16d4413ca22c",
     "verdict": "ok"
   },
   "create_engines.goggles.piston.low": {
@@ -3883,10 +3996,13 @@
     "verdict": "ok"
   },
   "create_engines.goggles.recorder.replay.figures": {
-    "by": "claude",
-    "h": "69ecfbbbe217",
-    "t": "91f240c1bbbb",
-    "verdict": "ok"
+    "fix": "O zaman: %1$s, %2$s RPM, yük %3$s%%, %4$s",
+    "h": "978fa6fea12e",
+    "severity": "major",
+    "t": "1c4128a10b3e",
+    "verdict": "fixed",
+    "was": "Şu anda: %1$s, %2$s RPM, yük %3$s%%, %4$s",
+    "why": "the earlier reading was more accurate"
   },
   "create_engines.goggles.recorder.replay.hint": {
     "by": "claude",
@@ -3961,10 +4077,13 @@
     "verdict": "ok"
   },
   "create_engines.goggles.recorder.warmth": {
-    "by": "claude",
-    "h": "867b0e636116",
-    "t": "3202b631365c",
-    "verdict": "ok"
+    "fix": "Sıcaklık %1$s  şu an %2$s",
+    "h": "ac50ad68a607",
+    "severity": "major",
+    "t": "7b214877c5c0",
+    "verdict": "fixed",
+    "was": "Sıcaklık: %1$s, şu anda: %2$s",
+    "why": "the earlier reading was more accurate"
   },
   "create_engines.goggles.recorder.wear": {
     "by": "claude",
@@ -4041,6 +4160,36 @@
     "t": "5efa406aabb9",
     "verdict": "ok"
   },
+  "create_engines.goggles.roughness.few_cylinders": {
+    "by": "claude",
+    "h": "e4ada243397c",
+    "t": "b86dcb199b7e",
+    "verdict": "ok"
+  },
+  "create_engines.goggles.roughness.light": {
+    "fix": "Ateşlemeler eşit aralıklı, ancak motor aradaki boşlukları aşamayacak kadar hafif. Krankın şaft hattına bir volan ekleyin",
+    "h": "ca4deeded72f",
+    "severity": "major",
+    "t": "e967a6ad6cbc",
+    "verdict": "fixed",
+    "was": "Eşit aralıklarla yerleştirilmişler ancak araları aşmak için çok hafifler. Krankın şaft hattına bir volan ekleyin",
+    "why": "firings are spaced, not parts"
+  },
+  "create_engines.goggles.roughness.misfiring": {
+    "by": "claude",
+    "h": "3c6de23af3c4",
+    "t": "03974ebe1ffd",
+    "verdict": "ok"
+  },
+  "create_engines.goggles.roughness.uneven": {
+    "fix": "Ateşlemeler eşit aralıklı değil. Kam veya krank kolu açılarını eşitleyin ya da ateşlemeleri yayan bir ateşleme sırası kullanın",
+    "h": "166ceb414acd",
+    "severity": "major",
+    "t": "03e87409dfac",
+    "verdict": "fixed",
+    "was": "Ateşlemeler eşitsiz aralıklarla yerleştirilmiş. Krank veya eksantrik mili açılarını eşitleyin veya ateşleme sırasını kullanarak bunları dağıtın",
+    "why": "cam or throw angles"
+  },
   "create_engines.goggles.rpm": {
     "by": "claude",
     "h": "87d7dd45c359",
@@ -4090,6 +4239,36 @@
     "by": "claude",
     "h": "6b23717a37a6",
     "t": "364dc0b19d68",
+    "verdict": "ok"
+  },
+  "create_engines.goggles.split_pin": {
+    "by": "claude",
+    "h": "dbb581678b37",
+    "t": "eb8f9f1a10c0",
+    "verdict": "ok"
+  },
+  "create_engines.goggles.split_pin.idle": {
+    "by": "claude",
+    "h": "7831df5abe9d",
+    "t": "623006859f59",
+    "verdict": "ok"
+  },
+  "create_engines.goggles.split_pin.rod.ahead": {
+    "by": "claude",
+    "h": "68bfbf716af2",
+    "t": "d8c9dfea7c93",
+    "verdict": "ok"
+  },
+  "create_engines.goggles.split_pin.rod.behind": {
+    "by": "claude",
+    "h": "fcffe3d58f07",
+    "t": "2b7ea3ec0aee",
+    "verdict": "ok"
+  },
+  "create_engines.goggles.split_pin.rod.centre": {
+    "by": "claude",
+    "h": "5d5a818cd825",
+    "t": "f2ada4598a13",
     "verdict": "ok"
   },
   "create_engines.goggles.spring_pack": {
@@ -4239,10 +4418,34 @@
     "t": "a58d91920937",
     "verdict": "ok"
   },
+  "create_engines.goggles.summing_differential.bias": {
+    "by": "claude",
+    "h": "ef32660f12bf",
+    "t": "75bc5158ca7b",
+    "verdict": "ok"
+  },
+  "create_engines.goggles.summing_differential.clutch": {
+    "by": "claude",
+    "h": "916d96351706",
+    "t": "e1ad555206f3",
+    "verdict": "ok"
+  },
+  "create_engines.goggles.summing_differential.engine": {
+    "by": "claude",
+    "h": "5c79d09ec09a",
+    "t": "fcf8e47df589",
+    "verdict": "ok"
+  },
+  "create_engines.goggles.summing_differential.engine_dropped": {
+    "by": "claude",
+    "h": "c55bfe01f2a2",
+    "t": "ba15631c3950",
+    "verdict": "ok"
+  },
   "create_engines.goggles.summing_differential.hint": {
     "by": "claude",
-    "h": "26460b710e16",
-    "t": "c68835179a99",
+    "h": "32ffdeb449ea",
+    "t": "e23c7876a198",
     "verdict": "ok"
   },
   "create_engines.goggles.summing_differential.loads": {
@@ -4320,7 +4523,7 @@
   "create_engines.goggles.supercharger.bypass": {
     "by": "claude",
     "h": "6c2596aafc4b",
-    "t": "08ccfb14c5f9",
+    "t": "15a6ab7e59a4",
     "verdict": "ok"
   },
   "create_engines.goggles.supercharger.dumping": {
@@ -4337,13 +4540,9 @@
   },
   "create_engines.goggles.supercharger.hint": {
     "by": "claude",
-    "fix": "Takviye, şaft hızının 1,25 üssü ile orantılıdır, anındadır ve egzoza ihtiyaç duymaz: 128 RPM hızında 0,9 bar ve yarı hızda zaten bunun yüzde 40 kadarı. Onu döndürme işi şaft üzerinde strestir, bu yüzden istediğiniz takviyeye göre dişli oranını ayarlayın. Redstone bypassı tamamen açar. Değişken Sürüşlü Süperşarj, şaft yavaşken rotorlarını aşırı hızlandırır, böylece daha erken takviye yapar, dönmek için daha az güç harcar ve daha soğuk çalışır",
     "h": "dd0dad3db2d2",
-    "person": false,
-    "severity": "minor",
-    "t": "5314459a3071",
-    "verdict": "fix",
-    "why": "'dişli ayarlayın' is unidiomatic; it means set the gear ratio."
+    "t": "a7e7818623b5",
+    "verdict": "ok"
   },
   "create_engines.goggles.supercharger.limit": {
     "by": "claude",
@@ -4360,7 +4559,7 @@
   "create_engines.goggles.supercharger.overdrive": {
     "by": "claude",
     "h": "0767e55e6033",
-    "t": "9bec682b012d",
+    "t": "2b2ef91eb402",
     "verdict": "ok"
   },
   "create_engines.goggles.supercharger.speed": {
@@ -4376,34 +4575,46 @@
     "verdict": "ok"
   },
   "create_engines.goggles.temperature.cold": {
-    "by": "claude",
-    "h": "f5c51adc7674",
-    "t": "30264210d58a",
-    "verdict": "ok"
+    "fix": "%1$s Soğuk: ısınana kadar sürtünme yapar",
+    "h": "8a0a38c80787",
+    "severity": "major",
+    "t": "ab84b738c94f",
+    "verdict": "fixed",
+    "was": "%1$s Soğuk: ısınana kadar sürtünme yaratır",
+    "why": "the earlier reading was more accurate"
   },
   "create_engines.goggles.temperature.cool": {
-    "by": "claude",
-    "h": "d15b080f305c",
-    "t": "e3b48008a170",
-    "verdict": "ok"
+    "fix": "%1$s  Serin: daha iyi nefes alır",
+    "h": "562e6607edf1",
+    "severity": "major",
+    "t": "4030930c5e0e",
+    "verdict": "fixed",
+    "was": "%1$s Serin: daha iyi hava akışı sağlar",
+    "why": "the earlier reading was more accurate"
   },
   "create_engines.goggles.temperature.cooling": {
-    "by": "claude",
-    "h": "4aacba904272",
-    "t": "a02e90d63c35",
-    "verdict": "ok"
+    "fix": "%1$s  Soğuyor",
+    "h": "8eb494aee745",
+    "severity": "major",
+    "t": "106d8a1b3a60",
+    "verdict": "fixed",
+    "was": "%1$s Soğutuluyor",
+    "why": "the earlier reading was more accurate"
   },
   "create_engines.goggles.temperature.cooling.hint": {
     "by": "claude",
     "h": "4f7cb493613d",
-    "t": "85961e00f6d5",
+    "t": "9c5cdd669a6b",
     "verdict": "ok"
   },
   "create_engines.goggles.temperature.critical": {
-    "by": "claude",
-    "h": "b06b2fdf751e",
-    "t": "be731b118f7a",
-    "verdict": "ok"
+    "fix": "%1$s  Kritik: soğutun",
+    "h": "08175b695277",
+    "severity": "major",
+    "t": "c2f42eba43e3",
+    "verdict": "fixed",
+    "was": "%1$s Kritik: soğutun",
+    "why": "the earlier reading was more accurate"
   },
   "create_engines.goggles.temperature.hint": {
     "by": "claude",
@@ -4413,15 +4624,18 @@
   },
   "create_engines.goggles.temperature.hot": {
     "by": "claude",
-    "h": "8d256848e5fb",
-    "t": "9fe7693a4c90",
+    "h": "64836a210432",
+    "t": "4d3f0b82a614",
     "verdict": "ok"
   },
   "create_engines.goggles.temperature.overheating": {
-    "by": "claude",
-    "h": "8d4da857a82d",
-    "t": "bca3f9588d53",
-    "verdict": "ok"
+    "fix": "%1$s  Aşırı Isınma: güç kaybediyor",
+    "h": "f0b187010223",
+    "severity": "major",
+    "t": "f054176d16b4",
+    "verdict": "fixed",
+    "was": "%1$s  Aşırı ısınma: güç kaybı",
+    "why": "the earlier reading was more accurate"
   },
   "create_engines.goggles.temperature.preheated": {
     "by": "claude",
@@ -4431,8 +4645,8 @@
   },
   "create_engines.goggles.temperature.warm": {
     "by": "claude",
-    "h": "d07253924416",
-    "t": "1e2bc1cedbca",
+    "h": "7fdde66685ef",
+    "t": "baa36ea3f96f",
     "verdict": "ok"
   },
   "create_engines.goggles.throttle": {
@@ -4459,7 +4673,7 @@
   "create_engines.goggles.timing": {
     "by": "claude",
     "h": "90d586e58330",
-    "t": "f4b693f84b6f",
+    "t": "d3dbdcda6a8f",
     "verdict": "ok"
   },
   "create_engines.goggles.timing.early": {
@@ -4484,6 +4698,24 @@
     "by": "claude",
     "h": "0c17df939a4d",
     "t": "3b06eb9bba81",
+    "verdict": "ok"
+  },
+  "create_engines.goggles.torsen_differential": {
+    "by": "claude",
+    "h": "aa78a9901e72",
+    "t": "9cc952a3b9ca",
+    "verdict": "ok"
+  },
+  "create_engines.goggles.torsen_differential.hint": {
+    "by": "claude",
+    "h": "31148704f51f",
+    "t": "576edbe0b12b",
+    "verdict": "ok"
+  },
+  "create_engines.goggles.torsen_differential.ratio": {
+    "by": "claude",
+    "h": "4e05e5951eab",
+    "t": "d2a08e5a545d",
     "verdict": "ok"
   },
   "create_engines.goggles.transmission": {
@@ -4777,13 +5009,13 @@
   "create_engines.goggles.wear.rod.heavy": {
     "by": "claude",
     "h": "35a4558b8bb0",
-    "t": "b305cf18f571",
+    "t": "b8aa84f819c8",
     "verdict": "ok"
   },
   "create_engines.goggles.wear.rod.light": {
     "by": "claude",
     "h": "d69b0769d2d8",
-    "t": "6f4da8a7f548",
+    "t": "8d2d8402627e",
     "verdict": "ok"
   },
   "create_engines.goggles.wear.seized": {
@@ -4812,6 +5044,21 @@
     "h": "118e8666ff1e",
     "t": "1fbb09a4c263",
     "verdict": "ok"
+  },
+  "create_engines.goggles.wear.turbo_leak": {
+    "by": "claude",
+    "h": "cb5b044f625d",
+    "t": "585f32620d50",
+    "verdict": "ok"
+  },
+  "create_engines.goggles.wear.turbo_leak_stop": {
+    "fix": "Havasını kesin: bir Gaz Kelebeğini en düşük rölanti konumuna kapatın veya emme hattını sökün",
+    "h": "031d6ce29372",
+    "severity": "major",
+    "t": "ef532cb771e9",
+    "verdict": "fixed",
+    "was": "Hava akışını kes: bir Gaz Kelebeğini en düşük rölanti konumuna getirin veya emişi kapatın",
+    "why": "break the intake"
   },
   "create_engines.jade.engine.boost": {
     "by": "claude",
@@ -4966,7 +5213,7 @@
   "create_engines.ponder.airflow.text_3": {
     "by": "claude",
     "h": "5d6142ee7875",
-    "t": "00a8f0c95248",
+    "t": "6e265a41569e",
     "verdict": "ok"
   },
   "create_engines.ponder.airflow.text_4": {
@@ -5023,7 +5270,7 @@
   "create_engines.ponder.bank_builder.text_3": {
     "by": "claude",
     "h": "61f32f2ce135",
-    "t": "a41b20788882",
+    "t": "a2b4327bb451",
     "verdict": "ok"
   },
   "create_engines.ponder.bank_builder.text_4": {
@@ -5101,7 +5348,7 @@
   "create_engines.ponder.battery_sizes.text_6": {
     "by": "claude",
     "h": "43fe167431ef",
-    "t": "b2bcb77acbce",
+    "t": "41eedbdb8ebd",
     "verdict": "ok"
   },
   "create_engines.ponder.battery_sizes.text_7": {
@@ -5255,13 +5502,10 @@
     "verdict": "ok"
   },
   "create_engines.ponder.camshaft.text_1": {
-    "fix": "Bir silindir kapağına veya altındaki silindir bloğuna temas eden bir Kam Çıkıntısı, kam şaftı döndükçe supaplarını açar ve enjektörünü ateşler. Kam şaftını kesintisiz tutun: Blokları arasındaki düz bir Şaft, çıkıntıları kam olmadan kesik bırakır.",
-    "h": "a007d4be0aa0",
-    "severity": "major",
-    "t": "101e5fba4aff",
-    "verdict": "fixed",
-    "was": "Bir silindir kapağına veya altındaki silindir bloğuna temas eden bir Kam Çıkıntısı, kam şaftı döndükçe vanalarını açar ve enjektörünü ateşler. Kam şaftını kesintisiz tutun: Blokları arasındaki düz bir Şaft, çıkıntıları kam olmadan kesik bırakır.",
-    "why": "An engine valve is 'supap'; 'vana' is a tap or plumbing valve."
+    "by": "claude",
+    "h": "48c3fbdf328e",
+    "t": "31bc5ee1c662",
+    "verdict": "ok"
   },
   "create_engines.ponder.camshaft.text_2": {
     "by": "claude",
@@ -5303,6 +5547,30 @@
     "by": "claude",
     "h": "bd62144ee000",
     "t": "81f2fed9bbc6",
+    "verdict": "ok"
+  },
+  "create_engines.ponder.center_differential.header": {
+    "by": "claude",
+    "h": "5517809343c2",
+    "t": "ed5bdbe8bae2",
+    "verdict": "ok"
+  },
+  "create_engines.ponder.center_differential.text_1": {
+    "by": "claude",
+    "h": "a38c298edfd8",
+    "t": "92eb630e7ecb",
+    "verdict": "ok"
+  },
+  "create_engines.ponder.center_differential.text_2": {
+    "by": "claude",
+    "h": "e1788d8ad916",
+    "t": "0bc995ec5b96",
+    "verdict": "ok"
+  },
+  "create_engines.ponder.center_differential.text_3": {
+    "by": "claude",
+    "h": "18e0ec422f9b",
+    "t": "03130423a4e2",
     "verdict": "ok"
   },
   "create_engines.ponder.choosing_a_fuel.header": {
@@ -5387,18 +5655,27 @@
     "verdict": "ok"
   },
   "create_engines.ponder.compact_v.text_6": {
-    "fix": "Büyük bir motorun sert kalması da bu sayededir. Uzun bir krank yük altında bükülür: Tek bir krank şaftı üzerindeki sekiz düz krank kolunu (beş Hafif, on altı Ağır) geçtikten sonra, krank kolu başına yaklaşık yüzde 2,5 güç değerine mal olur.",
-    "h": "80ffc3cf8ef7",
-    "severity": "minor",
-    "t": "f2fb35c7a6f6",
-    "verdict": "fixed",
-    "was": "Büyük bir motorun sert kalması da bu sayededir. Uzun bir krank yük altında bükülür: Tek bir krank şaftı üzerindeki sekiz düz krank kolunu (beş Hafif, on altı Ağır) geçtikten sonra, krank kolu başına yaklaşık yüzde 2.5 güç değerine mal olur.",
-    "why": "Turkish uses a decimal comma."
+    "by": "claude",
+    "h": "17ba2279e932",
+    "t": "5df3b7d4678e",
+    "verdict": "ok"
   },
   "create_engines.ponder.compact_v.text_7": {
     "by": "claude",
     "h": "a6d6e0739352",
     "t": "0905dab0e901",
+    "verdict": "ok"
+  },
+  "create_engines.ponder.compact_v.text_8": {
+    "by": "claude",
+    "h": "3257044a5490",
+    "t": "69c6776c90ee",
+    "verdict": "ok"
+  },
+  "create_engines.ponder.compact_v.text_9": {
+    "by": "claude",
+    "h": "e1ef837077fb",
+    "t": "73386386242b",
     "verdict": "ok"
   },
   "create_engines.ponder.compression.header": {
@@ -5409,8 +5686,8 @@
   },
   "create_engines.ponder.compression.text_1": {
     "by": "claude",
-    "h": "ca141faf8717",
-    "t": "c7c7f366107e",
+    "h": "89374b3b49be",
+    "t": "98511622d8f3",
     "verdict": "ok"
   },
   "create_engines.ponder.compression.text_2": {
@@ -5440,14 +5717,17 @@
   "create_engines.ponder.compression.text_5": {
     "by": "claude",
     "h": "5a625c8e437c",
-    "t": "f6d1689a92b0",
+    "t": "0ee4dd666ee0",
     "verdict": "ok"
   },
   "create_engines.ponder.compression.text_6": {
-    "by": "claude",
+    "fix": "Takılı bir pistona en fazla üç Piston Sekmanı ile sağ tıklayın. Her biri dolguyu biraz daha iyi sızdırmaz hale getirerek biraz daha güç kazandırır. Asla aşınmazlar. Biyel kolu dışarıdayken çıkarmak için boş elle çömelin.",
     "h": "c0c162f3b14f",
-    "t": "5a72e810f16e",
-    "verdict": "ok"
+    "severity": "major",
+    "t": "2e4f4cadcbaa",
+    "verdict": "fixed",
+    "was": "En fazla üç Piston Sekmanı takılmış bir pistona sağ tıklayın. Her biri biraz daha fazla güç için dolguyu biraz daha iyi sızdırmaz hale getirir. Asla aşınmazlar. Biyel kolu dışarıdayken, çıkarmak için boş elle çömelin.",
+    "why": "right-click the piston with the rings"
   },
   "create_engines.ponder.compression_brake.header": {
     "by": "claude",
@@ -5509,7 +5789,7 @@
   "create_engines.ponder.coupled_cranks.text_2": {
     "by": "claude",
     "h": "35d25e8e80c7",
-    "t": "c2a6bcd9922e",
+    "t": "03d84eb8d387",
     "verdict": "ok"
   },
   "create_engines.ponder.coupled_cranks.text_3": {
@@ -5575,7 +5855,7 @@
   "create_engines.ponder.crankshaft.text_6": {
     "by": "claude",
     "h": "941d53fc27e7",
-    "t": "c25dbc7759d0",
+    "t": "908ccd8f01e9",
     "verdict": "ok"
   },
   "create_engines.ponder.crankshaft.text_7": {
@@ -5586,8 +5866,14 @@
   },
   "create_engines.ponder.crankshaft.text_8": {
     "by": "claude",
-    "h": "958e6add6145",
-    "t": "35b4225ccd30",
+    "h": "d0ddc818efa8",
+    "t": "6fdc330edf99",
+    "verdict": "ok"
+  },
+  "create_engines.ponder.crankshaft.text_9": {
+    "by": "claude",
+    "h": "f9d93d2c874c",
+    "t": "6d79dd77233a",
     "verdict": "ok"
   },
   "create_engines.ponder.cylinder.header": {
@@ -5662,13 +5948,13 @@
   "create_engines.ponder.differential.header": {
     "by": "claude",
     "h": "d78816d95cb1",
-    "t": "50fa1186780d",
+    "t": "8939a7aaa279",
     "verdict": "ok"
   },
   "create_engines.ponder.differential.text_1": {
     "by": "claude",
     "h": "4d4ca316df89",
-    "t": "aba6e491fcb3",
+    "t": "a7ae9e9fc20f",
     "verdict": "ok"
   },
   "create_engines.ponder.differential.text_10": {
@@ -5784,8 +6070,8 @@
   },
   "create_engines.ponder.electric_parts.text_2": {
     "by": "claude",
-    "h": "c33abcd50977",
-    "t": "6456f5815591",
+    "h": "6eadb5bfd5c6",
+    "t": "7b1b56a6cb24",
     "verdict": "ok"
   },
   "create_engines.ponder.electric_parts.text_3": {
@@ -5822,10 +6108,13 @@
     "verdict": "ok"
   },
   "create_engines.ponder.engine_casing.text_2": {
-    "by": "claude",
+    "fix": "Motor Kaplaması, bir motorun çevresine kapak yapmak için kullanılan bir plakadır. Motorun çalışma şeklini hiçbir şekilde değiştirmez. Yan yana duran kaplama tek bir plaka olarak bağlanır, istediğiniz gibi kaplayın.",
     "h": "e9c0a783daed",
-    "t": "087eede0537e",
-    "verdict": "ok"
+    "severity": "minor",
+    "t": "8be07c3df21f",
+    "verdict": "fixed",
+    "was": "Motor Kaplaması, bir motora bir kapak inşa etmek için kullanılan bir plakedir. Motorun çalışma şeklini hiçbir şekilde değiştirmez. Kaplamalar yan yana bağlanarak tek bir plakayı oluşturur, bu nedenle istediğiniz gibi kaplayın.",
+    "why": "typo"
   },
   "create_engines.ponder.engine_casing.text_3": {
     "by": "claude",
@@ -5879,13 +6168,10 @@
     "verdict": "ok"
   },
   "create_engines.ponder.engine_readouts.text_4": {
-    "fix": "Yük, ağın derecelendirmesinden ne kadar istediğidir. Sıcaklık derece veya blok sıcak olduğunda dolu olan bir çubuk verir. Motor Takviye Basıncı ve Motor Derecelendirilmiş Torku da oradadır ve Motor Arızası neyin yanlış olduğunu adlandırır.",
-    "h": "e42d6c6d1f0f",
-    "severity": "major",
-    "t": "eeee3c820b5a",
-    "verdict": "fixed",
-    "was": "Yük, ağın derecelendirmesinden ne kadar istediğidir. Sıcaklık derece veya blok sıcak olduğunda dolu olan bir çubuk verir. Motor Süperşarjı ve Motor Derecelendirilmiş Torku da oradadır ve Motor Arızası neyin yanlış olduğunu adlandırır.",
-    "why": "Boost is intake pressure, not the supercharger; use 'takviye basıncı'."
+    "by": "claude",
+    "h": "0e27f145302e",
+    "t": "e424e85ea8c6",
+    "verdict": "ok"
   },
   "create_engines.ponder.engine_readouts.text_5": {
     "by": "claude",
@@ -5908,13 +6194,13 @@
   "create_engines.ponder.exhaust_brake.text_1": {
     "by": "claude",
     "h": "f0c33d66a121",
-    "t": "bd9268a7f4bd",
+    "t": "2beb00487dc6",
     "verdict": "ok"
   },
   "create_engines.ponder.exhaust_brake.text_2": {
     "by": "claude",
     "h": "86a80345c2bf",
-    "t": "0ad4876171b4",
+    "t": "9bea4496ec71",
     "verdict": "ok"
   },
   "create_engines.ponder.exhaust_brake.text_3": {
@@ -5932,7 +6218,7 @@
   "create_engines.ponder.firing_order.text_1": {
     "by": "claude",
     "h": "75e09c63f217",
-    "t": "c10d49e35d51",
+    "t": "872e65e0a747",
     "verdict": "ok"
   },
   "create_engines.ponder.firing_order.text_10": {
@@ -6031,13 +6317,13 @@
   "create_engines.ponder.flywheel.text_1": {
     "by": "claude",
     "h": "4bad9f03290d",
-    "t": "10e8eb93c0f0",
+    "t": "40f37223987d",
     "verdict": "ok"
   },
   "create_engines.ponder.flywheel.text_2": {
     "by": "claude",
-    "h": "ecd6ad1c7357",
-    "t": "b2735da1bb63",
+    "h": "af46f4006766",
+    "t": "15d159e57731",
     "verdict": "ok"
   },
   "create_engines.ponder.flywheel.text_3": {
@@ -6099,8 +6385,8 @@
   },
   "create_engines.ponder.fuels.text_4": {
     "by": "claude",
-    "h": "e58b38c2be64",
-    "t": "c508213446b1",
+    "h": "fc04e5462028",
+    "t": "f1b15513fff5",
     "verdict": "ok"
   },
   "create_engines.ponder.fuels.text_5": {
@@ -6141,13 +6427,9 @@
   },
   "create_engines.ponder.governor.text_1": {
     "by": "claude",
-    "fix": "Bir motorun hızı yüküne bağlıdır: Yükünü bırakırsanız aşırı devire çıkar, yüklerseniz yavaşlar. Sürdüğü her şey o an hangi hızdaysa o hızda çalışır.",
     "h": "da51e04750bd",
-    "person": false,
-    "severity": "minor",
-    "t": "4fdf2510d5a3",
-    "verdict": "fix",
-    "why": "'Yarışır' is a literal 'races'; an unloaded engine over-revs."
+    "t": "4f23e1f001a3",
+    "verdict": "ok"
   },
   "create_engines.ponder.governor.text_2": {
     "by": "claude",
@@ -6292,8 +6574,8 @@
   },
   "create_engines.ponder.heat_exchanger.text_9": {
     "by": "claude",
-    "h": "36b679a6a480",
-    "t": "c933eabb4c43",
+    "h": "d6881e86b0b8",
+    "t": "514034d86cc1",
     "verdict": "ok"
   },
   "create_engines.ponder.heavy_starter.header": {
@@ -6506,7 +6788,7 @@
   "create_engines.ponder.maf_sensor.text_4": {
     "by": "claude",
     "h": "b8fa44e85605",
-    "t": "d196cc1b0224",
+    "t": "7299fb7b1682",
     "verdict": "ok"
   },
   "create_engines.ponder.maf_sensor.text_5": {
@@ -6574,13 +6856,9 @@
   },
   "create_engines.ponder.maker_plate.text_8": {
     "by": "claude",
-    "fix": "Yan yana duran plakalar, çerçeveli tasarıların yaptığı gibi, tam bir dikdörtgen oluşturduklarında 8'e 8'e kadar daha büyük tek bir plakada birleşir. İsim ve rakamlar üzerine yayılır ve herhangi bir parçadaki boya hepsini renklendirir.",
     "h": "8c0474496053",
-    "person": false,
-    "severity": "major",
-    "t": "c8769ddb7976",
-    "verdict": "fix",
-    "why": "'Finishes all of it' is mistranslated as 'hepsini bitirir'; the dye colours the whole plate."
+    "t": "48a776f16c67",
+    "verdict": "ok"
   },
   "create_engines.ponder.methanol_synthesis.header": {
     "by": "claude",
@@ -6636,7 +6914,7 @@
   "create_engines.ponder.mixture.text_1": {
     "by": "claude",
     "h": "f1e66b67e015",
-    "t": "95d574be564e",
+    "t": "eaeb263e7a4d",
     "verdict": "ok"
   },
   "create_engines.ponder.mixture.text_2": {
@@ -6666,7 +6944,7 @@
   "create_engines.ponder.mixture.text_6": {
     "by": "claude",
     "h": "32519c7a9aae",
-    "t": "7c8a4d1cfed7",
+    "t": "c74796eeb2f0",
     "verdict": "ok"
   },
   "create_engines.ponder.mixture.text_7": {
@@ -6726,6 +7004,12 @@
     "t": "53c1ffab8d04",
     "verdict": "ok"
   },
+  "create_engines.ponder.moving_engine.text_5": {
+    "by": "claude",
+    "h": "30173d02b310",
+    "t": "669cd51301a0",
+    "verdict": "ok"
+  },
   "create_engines.ponder.muffler.header": {
     "by": "claude",
     "h": "8cb639a0f01d",
@@ -6753,7 +7037,7 @@
   "create_engines.ponder.muffler.text_4": {
     "by": "claude",
     "h": "820d75d507df",
-    "t": "eaa829167809",
+    "t": "e4067b888991",
     "verdict": "ok"
   },
   "create_engines.ponder.nitrous_chain.header": {
@@ -6855,7 +7139,7 @@
   "create_engines.ponder.precision_parts.text_3": {
     "by": "claude",
     "h": "a98c5cf5ad7d",
-    "t": "b403c1370243",
+    "t": "42591ac1d523",
     "verdict": "ok"
   },
   "create_engines.ponder.precision_parts.text_4": {
@@ -6876,7 +7160,7 @@
   "create_engines.ponder.radiator.text_1": {
     "by": "claude",
     "h": "358a16854153",
-    "t": "c823d6d35b85",
+    "t": "7f8694820426",
     "verdict": "ok"
   },
   "create_engines.ponder.radiator.text_2": {
@@ -6887,8 +7171,8 @@
   },
   "create_engines.ponder.radiator.text_3": {
     "by": "claude",
-    "h": "3395e5eadb48",
-    "t": "b333c14058e8",
+    "h": "2fc75e347f5a",
+    "t": "bab26340ff31",
     "verdict": "ok"
   },
   "create_engines.ponder.radiator.text_4": {
@@ -6923,8 +7207,8 @@
   },
   "create_engines.ponder.radiator.text_8": {
     "by": "claude",
-    "h": "1d810e9f9215",
-    "t": "ae33477e18ad",
+    "h": "a3baa069f0e6",
+    "t": "0f28884f4063",
     "verdict": "ok"
   },
   "create_engines.ponder.rain_cap.header": {
@@ -6998,11 +7282,17 @@
   },
   "create_engines.ponder.refinery.text_5": {
     "by": "claude",
-    "h": "f75adfb36988",
-    "t": "dbec3b7ffac9",
+    "h": "b5e6bec400c6",
+    "t": "37e98d997d01",
     "verdict": "ok"
   },
   "create_engines.ponder.refinery.text_6": {
+    "by": "claude",
+    "h": "f74d44b630d8",
+    "t": "2f1b29070d1d",
+    "verdict": "ok"
+  },
+  "create_engines.ponder.refinery.text_7": {
     "by": "claude",
     "h": "bb4d20a452ee",
     "t": "ee96a0d1635b",
@@ -7023,7 +7313,7 @@
   "create_engines.ponder.refinery_lean.text_2": {
     "by": "claude",
     "h": "fdb23acf5787",
-    "t": "ea74f81a0eab",
+    "t": "79a8d4a059e7",
     "verdict": "ok"
   },
   "create_engines.ponder.refinery_lean.text_3": {
@@ -7094,8 +7384,8 @@
   },
   "create_engines.ponder.rotor.text_8": {
     "by": "claude",
-    "h": "7a3a03c152bf",
-    "t": "9cf4f127ac49",
+    "h": "0a009d32533c",
+    "t": "bebe8c55241b",
     "verdict": "ok"
   },
   "create_engines.ponder.soot_trap.header": {
@@ -7194,13 +7484,61 @@
   "create_engines.ponder.spark.text_8": {
     "by": "claude",
     "h": "369cb6ceaf44",
-    "t": "81a423d5868c",
+    "t": "1fc582a7afd0",
     "verdict": "ok"
   },
   "create_engines.ponder.spark.text_9": {
     "by": "claude",
     "h": "64caf60eecd5",
     "t": "9d63c449e7b0",
+    "verdict": "ok"
+  },
+  "create_engines.ponder.split_pin.header": {
+    "by": "claude",
+    "h": "4a066cd9049c",
+    "t": "11e7ce008ac1",
+    "verdict": "ok"
+  },
+  "create_engines.ponder.split_pin.text_1": {
+    "by": "claude",
+    "h": "efe1d13ac74b",
+    "t": "c10e0cc9c0a8",
+    "verdict": "ok"
+  },
+  "create_engines.ponder.split_pin.text_2": {
+    "by": "claude",
+    "h": "77d64487333a",
+    "t": "ca84e328ab65",
+    "verdict": "ok"
+  },
+  "create_engines.ponder.split_pin.text_3": {
+    "by": "claude",
+    "h": "2e60cd2aac57",
+    "t": "6de84b56add2",
+    "verdict": "ok"
+  },
+  "create_engines.ponder.split_pin.text_4": {
+    "by": "claude",
+    "h": "b4d59f886de8",
+    "t": "c846323aef05",
+    "verdict": "ok"
+  },
+  "create_engines.ponder.split_pin.text_5": {
+    "by": "claude",
+    "h": "a70cfda41ee3",
+    "t": "e4fcea203db4",
+    "verdict": "ok"
+  },
+  "create_engines.ponder.split_pin.text_6": {
+    "by": "claude",
+    "h": "38eb65a55254",
+    "t": "ba124f8b5bfa",
+    "verdict": "ok"
+  },
+  "create_engines.ponder.split_pin.text_7": {
+    "by": "claude",
+    "h": "7894f3cf6305",
+    "t": "3e1a3ef2f76b",
     "verdict": "ok"
   },
   "create_engines.ponder.starter.header": {
@@ -7284,13 +7622,31 @@
   "create_engines.ponder.summing_differential.text_4": {
     "by": "claude",
     "h": "a96b4ff374e4",
-    "t": "976ed17ee964",
+    "t": "823eab420a6e",
     "verdict": "ok"
   },
   "create_engines.ponder.summing_differential.text_5": {
     "by": "claude",
     "h": "28f2caa351b2",
     "t": "91b20f107c9f",
+    "verdict": "ok"
+  },
+  "create_engines.ponder.summing_differential.text_6": {
+    "by": "claude",
+    "h": "a266d3796910",
+    "t": "a035cad5794a",
+    "verdict": "ok"
+  },
+  "create_engines.ponder.summing_differential.text_7": {
+    "by": "claude",
+    "h": "7e2af64ec94b",
+    "t": "52d28ff76fe7",
+    "verdict": "ok"
+  },
+  "create_engines.ponder.summing_differential.text_8": {
+    "by": "claude",
+    "h": "856918701cc9",
+    "t": "1422bf8e8690",
     "verdict": "ok"
   },
   "create_engines.ponder.sump.header": {
@@ -7363,13 +7719,10 @@
     "why": "\"drags a little more\" is rendered as \"sürükler\" and \"spent charge\" is unclear; it means more friction from worn oil."
   },
   "create_engines.ponder.sump.text_7": {
-    "fix": "Kullanılmış Yağ boruyla uzaklaştırılmalıdır yoksa değişim durur. Zayıf bir yakıt olarak yakın, pişirip tekrar yağa dönüştürün, kömürleştirip odun kömürü yapın veya bırakın gitsin: Haznede Yakıt Yapımı kısmına bakın.",
-    "h": "9ba8509b2e2d",
-    "severity": "major",
-    "t": "c568726495ac",
-    "verdict": "fixed",
-    "was": "Kullanılmış Yağ boruyla uzaklaştırılmalıdır yoksa değişim durur. Zayıf bir yakıt olarak yakın, pişirip tekrar yağa dönüştürün, kömürleştirip meşe odunu kömürü yapın veya bırakın gitsin: Haznede Yakıt Yapımı kısmına bakın.",
-    "why": "\"charcoal\" is rendered as \"meşe odunu kömürü\" (oak charcoal), which is wrong."
+    "by": "claude",
+    "h": "3a35373db028",
+    "t": "4ca2d9c2d69f",
+    "verdict": "ok"
   },
   "create_engines.ponder.sump.text_8": {
     "by": "claude",
@@ -7426,14 +7779,13 @@
     "why": "\"Its goggles\" misreads goggles as owned by the supercharger."
   },
   "create_engines.ponder.supercharger.text_14": {
-    "by": "claude",
-    "fix": "Bu stres düşüldükten sonra, aynı sınırda bir Turboşarj'a yakın boost yapar; Değişken Sürüşlü Süperşarj da Değişken Geometrili Turboşarj'a yakın boost yapar: hangisinin daha iyi olduğuna göre değil, motorun nasıl kullanıldığına göre seçin.",
+    "fix": "O stres düşüldüğünde, aynı limitte bir Turboşarj kadar güç üretir; Değişken Tahrikli Süperşarj da Değişken Geometrili Turboşarj kadar: hangisi daha iyi diye değil, motorun nasıl kullanıldığına göre seçin.",
     "h": "dd9d950fe446",
-    "person": false,
-    "severity": "major",
-    "t": "7c2eaa3060e6",
-    "verdict": "fix",
-    "why": "\"Net of that stress\" is a calque and \"about\" is lost; it means roughly the same boost as the turbo."
+    "severity": "critical",
+    "t": "d64b8fbc74a2",
+    "verdict": "fixed",
+    "was": "Net stresi, bir Turboşarjın aynı limitte yaptığı kadardır ve Değişken Tahrikli Süperşarj da Değişken Geometrili Turboşarjın yaptığı kadardır: hangisinin daha iyi olduğuna göre değil motorun nasıl kullanıldığına göre seçin.",
+    "why": "Net of that stress was read as net stress"
   },
   "create_engines.ponder.supercharger.text_2": {
     "by": "claude",
@@ -7450,13 +7802,13 @@
   "create_engines.ponder.supercharger.text_4": {
     "by": "claude",
     "h": "70c62f12e8a1",
-    "t": "6c8dcfd61dfd",
+    "t": "391efe15eefd",
     "verdict": "ok"
   },
   "create_engines.ponder.supercharger.text_5": {
     "by": "claude",
     "h": "217d4193a0b3",
-    "t": "d45a123d6d18",
+    "t": "45c2a7cca576",
     "verdict": "ok"
   },
   "create_engines.ponder.supercharger.text_6": {
@@ -7476,8 +7828,8 @@
   },
   "create_engines.ponder.supercharger.text_8": {
     "by": "claude",
-    "h": "26fe775cc586",
-    "t": "b876c47b9d5a",
+    "h": "6c326a0dd201",
+    "t": "15829d7de094",
     "verdict": "ok"
   },
   "create_engines.ponder.supercharger.text_9": {
@@ -7498,7 +7850,7 @@
   "create_engines.ponder.throttle.text_1": {
     "by": "claude",
     "h": "519d1c8a040c",
-    "t": "b2d241be109b",
+    "t": "754915ee79cd",
     "verdict": "ok"
   },
   "create_engines.ponder.throttle.text_10": {
@@ -7513,25 +7865,25 @@
   "create_engines.ponder.throttle.text_2": {
     "by": "claude",
     "h": "a3396a840d46",
-    "t": "e9dc6600497f",
+    "t": "fe18e8a9b0e2",
     "verdict": "ok"
   },
   "create_engines.ponder.throttle.text_3": {
     "by": "claude",
     "h": "1654b76fa367",
-    "t": "5f6940eb1336",
+    "t": "bd5aa9cca422",
     "verdict": "ok"
   },
   "create_engines.ponder.throttle.text_4": {
     "by": "claude",
-    "h": "77d5069bb3db",
-    "t": "83be4270f9c0",
+    "h": "1ae7da35cb58",
+    "t": "983185f33036",
     "verdict": "ok"
   },
   "create_engines.ponder.throttle.text_5": {
     "by": "claude",
     "h": "ea752554fa09",
-    "t": "8ba306486fab",
+    "t": "8ce150665a09",
     "verdict": "ok"
   },
   "create_engines.ponder.throttle.text_6": {
@@ -7544,21 +7896,24 @@
     "why": "\"emme hattı\" is inconsistent with \"hava giriş hattı\" used elsewhere."
   },
   "create_engines.ponder.throttle.text_7": {
-    "by": "claude",
+    "fix": "Daha az hava daha az güç demektir: gazı kısılmış bir motor daha yavaş çalışır ve daha az torku artar. Supap neredeyse kapalıyken piston, havayı supaptan çekmek için kazandığından fazlasını harcar.",
     "h": "a03b5af04f63",
-    "t": "0acd1d4c6a05",
-    "verdict": "ok"
+    "severity": "major",
+    "t": "8dbe28f7ef7f",
+    "verdict": "fixed",
+    "was": "Daha az hava daha az güç demektir: gazı kısılmış bir motor daha yavaş çalışır ve harcayacak daha az torku olur. Neredeyse kapalıyken piston, kazandığından fazlasını havalandırma supabından çekerek harcar.",
+    "why": "pumping loss through the throttle valve"
   },
   "create_engines.ponder.throttle.text_8": {
     "by": "claude",
     "h": "27d56cd33ed2",
-    "t": "f67bc044f7d7",
+    "t": "eff0f16c8170",
     "verdict": "ok"
   },
   "create_engines.ponder.throttle.text_9": {
     "by": "claude",
     "h": "02c7b4488834",
-    "t": "8b80b8bcfc40",
+    "t": "22532a3eedf3",
     "verdict": "ok"
   },
   "create_engines.ponder.timing_tool.header": {
@@ -7582,7 +7937,7 @@
   "create_engines.ponder.timing_tool.text_3": {
     "by": "claude",
     "h": "9a7b087811a5",
-    "t": "7da5f9ddb6ec",
+    "t": "1701bb9473bf",
     "verdict": "ok"
   },
   "create_engines.ponder.timing_tool.text_4": {
@@ -7595,15 +7950,66 @@
     "why": "\"böyle söyler\" is unnatural for \"says so\"."
   },
   "create_engines.ponder.timing_tool.text_5": {
-    "by": "claude",
+    "fix": "Ayar moduna alındığında hiçbir zamanlama yapmaz. Çalışan bir motorda kullanıldığında her enjektörün Yakıt Dozajını motorun o anki hızında dengeli bir karışıma ayarlar, bu nedenle motoru önce çalışma hızında ve yükünde çalıştırın.",
     "h": "8d0134677ac0",
-    "t": "d34da6a35eb6",
-    "verdict": "ok"
+    "severity": "major",
+    "t": "e98abe1fda2e",
+    "verdict": "fixed",
+    "was": "Ayarlandığında hiçbir şeyi zamanlamaz. Çalışan bir motorda kullanıldığında, her enjektörün Yakıt Dozajını motorun döndüğü hızdaki dengeli bir karışıma ayarlar, bu nedenle önce çalışma hızında ve yükünde çalıştırın.",
+    "why": "set to tune mode"
   },
   "create_engines.ponder.timing_tool.text_6": {
     "by": "claude",
     "h": "ad12a0aa75b7",
     "t": "11f938737a4a",
+    "verdict": "ok"
+  },
+  "create_engines.ponder.torsen_differential.header": {
+    "by": "claude",
+    "h": "8ca860232c24",
+    "t": "ac33d0c03090",
+    "verdict": "ok"
+  },
+  "create_engines.ponder.torsen_differential.text_1": {
+    "by": "claude",
+    "h": "d2bbd0e9ea10",
+    "t": "66cf04a5f5de",
+    "verdict": "ok"
+  },
+  "create_engines.ponder.torsen_differential.text_2": {
+    "by": "claude",
+    "h": "d99297c519db",
+    "t": "a8aac0df0b53",
+    "verdict": "ok"
+  },
+  "create_engines.ponder.torsen_differential.text_3": {
+    "by": "claude",
+    "h": "66b6e97e3637",
+    "t": "941384533dbd",
+    "verdict": "ok"
+  },
+  "create_engines.ponder.torsen_differential.text_4": {
+    "by": "claude",
+    "h": "9a44d6efc867",
+    "t": "5139e59ce739",
+    "verdict": "ok"
+  },
+  "create_engines.ponder.torsen_differential.text_5": {
+    "by": "claude",
+    "h": "995fda9aeb90",
+    "t": "aee02338be45",
+    "verdict": "ok"
+  },
+  "create_engines.ponder.torsen_differential.text_6": {
+    "by": "claude",
+    "h": "c72db939e35c",
+    "t": "c4f0ff4efd5d",
+    "verdict": "ok"
+  },
+  "create_engines.ponder.torsen_differential.text_7": {
+    "by": "claude",
+    "h": "99536b883d28",
+    "t": "c7620f007acc",
     "verdict": "ok"
   },
   "create_engines.ponder.transmission.header": {
@@ -7642,7 +8048,7 @@
   "create_engines.ponder.transmission.text_4": {
     "by": "claude",
     "h": "cb8975f3046e",
-    "t": "3c9603032f2a",
+    "t": "a727d70daa9b",
     "verdict": "ok"
   },
   "create_engines.ponder.transmission.text_5": {
@@ -7785,29 +8191,62 @@
   },
   "create_engines.ponder.troubleshooting_start.text_6": {
     "by": "claude",
-    "h": "0f1f030e32e3",
-    "t": "0c032c123009",
+    "h": "e19037055e48",
+    "t": "e9874e0ff7e0",
     "verdict": "ok"
   },
   "create_engines.ponder.troubleshooting_start.text_7": {
     "by": "claude",
-    "h": "fcfbae02f2b3",
-    "t": "f5ce6b7897aa",
+    "h": "9a91ba989c04",
+    "t": "f5450b985008",
     "verdict": "ok"
   },
   "create_engines.ponder.troubleshooting_start.text_8": {
-    "fix": "Soğuk: soğuk bir blok sürtünme yaratır ve zayıf yanar, en kötüsü etanol ve sıkılmış yağ, en iyisi benzin. Ona biraz gaz verin ve bir dakika bekleyin ya da Egzoz Isı Değiştiricisinin yanına bir Blaze Ocağı yerleştirin, böylece çalıştırıldığında zaten sıcak olur.",
-    "h": "b9b01eccfcf7",
-    "severity": "major",
-    "t": "5bb5dc833a82",
-    "verdict": "fixed",
-    "was": "Soğuk: soğuk bir blok sürükler ve zayıf bir şekilde yanar, en kötüsü etanol ve sıkılmış yağ, en iyisi benzin. Ona biraz gaz verin ve bir dakika bekleyin ya da Heat Exchanger'ının yanına bir Blaze Ocağı park edin, böylece çalıştırıldığında zaten sıcaktır.",
-    "why": "Heat Exchanger is left in English (the mod calls it Egzoz Isı Değiştiricisi), and \"sürükler\" misrenders drag."
+    "by": "claude",
+    "h": "7632971c446d",
+    "t": "dd6693d3954d",
+    "verdict": "ok"
   },
   "create_engines.ponder.troubleshooting_start.text_9": {
     "by": "claude",
     "h": "74699322ba4c",
     "t": "479c9255b375",
+    "verdict": "ok"
+  },
+  "create_engines.ponder.turbo_piped.header": {
+    "by": "claude",
+    "h": "cf69b327eb7a",
+    "t": "1d89ae5b887b",
+    "verdict": "ok"
+  },
+  "create_engines.ponder.turbo_piped.text_1": {
+    "by": "claude",
+    "h": "1a5474b24250",
+    "t": "10604b9f5759",
+    "verdict": "ok"
+  },
+  "create_engines.ponder.turbo_piped.text_2": {
+    "by": "claude",
+    "h": "a28e17575c14",
+    "t": "5f62d6e8b15a",
+    "verdict": "ok"
+  },
+  "create_engines.ponder.turbo_piped.text_3": {
+    "by": "claude",
+    "h": "5337807adec4",
+    "t": "bbba679acc2f",
+    "verdict": "ok"
+  },
+  "create_engines.ponder.turbo_piped.text_4": {
+    "by": "claude",
+    "h": "4c43457eabf6",
+    "t": "56501f2bc48a",
+    "verdict": "ok"
+  },
+  "create_engines.ponder.turbo_piped.text_5": {
+    "by": "claude",
+    "h": "9bfb4812b0ca",
+    "t": "ab5aecfd7bbb",
     "verdict": "ok"
   },
   "create_engines.ponder.turbo_tuning.header": {
@@ -7843,8 +8282,41 @@
   "create_engines.ponder.turbo_tuning.text_5": {
     "by": "claude",
     "h": "f2d74f92698e",
-    "t": "4c01c0d7f046",
+    "t": "75324095b8e1",
     "verdict": "ok"
+  },
+  "create_engines.ponder.turbo_twin.header": {
+    "by": "claude",
+    "h": "1c9a4aa26f97",
+    "t": "3b07b1b96411",
+    "verdict": "ok"
+  },
+  "create_engines.ponder.turbo_twin.text_1": {
+    "by": "claude",
+    "h": "7287ddc9f86b",
+    "t": "2625e5a7b0b8",
+    "verdict": "ok"
+  },
+  "create_engines.ponder.turbo_twin.text_2": {
+    "by": "claude",
+    "h": "5201ddf81a67",
+    "t": "ec760f1600d1",
+    "verdict": "ok"
+  },
+  "create_engines.ponder.turbo_twin.text_3": {
+    "by": "claude",
+    "h": "b9d179b8b1b9",
+    "t": "1e21ccb0fe7d",
+    "verdict": "ok"
+  },
+  "create_engines.ponder.turbo_twin.text_4": {
+    "fix": "Aynı hatta arka arkaya yerleştirilen turbolar ise basınçlarını katlar: Süperşarjlar, Ara Soğutucular ve Üst Üste Boost bölümüne bakın.",
+    "h": "ce91e434af1a",
+    "severity": "major",
+    "t": "2e3040efb42e",
+    "verdict": "fixed",
+    "was": "Aynı hatta arka arkaya yerleştirilen turbolar ise basınçlarını katlar: Süperşarjlar, Ara Soğutucular ve Katmanlı Takviye bölümlerine bakın.",
+    "why": "page title does not match its header"
   },
   "create_engines.ponder.turbocharger.header": {
     "by": "claude",
@@ -7876,6 +8348,12 @@
     "t": "5d455120d761",
     "verdict": "ok"
   },
+  "create_engines.ponder.turbocharger.text_13": {
+    "by": "claude",
+    "h": "d3165fae25b3",
+    "t": "e51fc41a1a5b",
+    "verdict": "ok"
+  },
   "create_engines.ponder.turbocharger.text_2": {
     "fix": "Egzoz boruları türbin yüzüne ve yanlarına bağlanır. Burada kapağın egzozu doğrudan türbinin içine üfler ve bir Egzoz Çıkışı onu uzaklaştırır.",
     "h": "361ada3d6308",
@@ -7903,7 +8381,7 @@
   "create_engines.ponder.turbocharger.text_5": {
     "by": "claude",
     "h": "e64282d19a7e",
-    "t": "313878ae49af",
+    "t": "8433d33842c3",
     "verdict": "ok"
   },
   "create_engines.ponder.turbocharger.text_6": {
@@ -7923,13 +8401,9 @@
   },
   "create_engines.ponder.turbocharger.text_8": {
     "by": "claude",
-    "fix": "Turboşarj üzerindeki bir redstone sinyali wastegate'i tamamen açar ve bir blow-off valfi gibi boost'u tahliye eder. Boruda boost varken ayağınızı gazdan çekmek de aynı şeyi yapar.",
     "h": "98da1dd39a34",
-    "person": false,
-    "severity": "major",
-    "t": "9a29d94183bb",
-    "verdict": "fix",
-    "why": "\"blow-off valve\" is rendered as \"blöf valfi\" (bluff valve)."
+    "t": "146a3f0db75f",
+    "verdict": "ok"
   },
   "create_engines.ponder.turbocharger.text_9": {
     "by": "claude",
@@ -8020,19 +8494,24 @@
   },
   "create_engines.ponder.wear_and_tear.text_13": {
     "by": "claude",
-    "fix": "Bir pistonu yağsız birkaç dakika çalıştırın ve sıkışır, dövme bir piston çok daha sonra: silindir kilitlenir ve krankı frenler, piston da kötü aşınmış kalır. Bir Bakım Kiti onu çıkarır.",
     "h": "596623e6ca9c",
-    "person": false,
-    "severity": "major",
-    "t": "855d0d2c468e",
-    "verdict": "fix",
-    "why": "\"drags on the crank\" is rendered as \"krankı sürükler\"; it means it loads the crank with friction."
+    "t": "6d515f649bd7",
+    "verdict": "ok"
   },
   "create_engines.ponder.wear_and_tear.text_14": {
     "by": "claude",
     "h": "d312403c1f07",
     "t": "aa90309ac547",
     "verdict": "ok"
+  },
+  "create_engines.ponder.wear_and_tear.text_15": {
+    "fix": "Bir dizelde, aşınmış bir turbo yağını emişe kaçırabilir. Motor bunu yakar ve regülatörünü aşarak kontrolden çıkar: bir Gaz Kelebeğini en düşük rölanti konumuna kapatarak havasını kesin ya da emme hattını sökün.",
+    "h": "dfd0aff70603",
+    "severity": "major",
+    "t": "6e60aef1687f",
+    "verdict": "fixed",
+    "was": "Bir dizelde, aşınmış bir turbo, yağını emişe kaçırabilir. Motor bunu yakar ve regülatörünün ötesine geçer: bir Gaz Kelebeğini en düşük rölanti konumuna getirerek veya emişi kapatarak hava akışını kesin.",
+    "why": "break the intake; runaway"
   },
   "create_engines.ponder.wear_and_tear.text_2": {
     "fix": "Pistonlar, kollar ve kapak contaları motor ne kadar hızlı dönerse, ne kadar sıcak çalışırsa ve ne kadar az yağı varsa o kadar hızlı aşınır, contalar da boost altında daha hızlı aşınır. Vuruntu, yani boost yüzünden bir bujili motorun şarjının erken tutuşması, pistonları daha da hızlı aşındırır.",
@@ -8081,13 +8560,9 @@
   },
   "create_engines.ponder.wear_and_tear.text_8": {
     "by": "claude",
-    "fix": "Kit tutan bir Konuşlandırıcı kayıştaki, haznedeki veya tezgâhtaki parçalara bakım yapar. Contasını çıkarmak için elinizde kitle bir kapağa eğilerek kullanın. Yaratıcı Bakım Kiti her şeyi, arızaları da onarır ve asla tükenmez.",
     "h": "107eed918aa4",
-    "person": false,
-    "severity": "minor",
-    "t": "8d7d859e3fd0",
-    "verdict": "fix",
-    "why": "\"kitle eğilin\" does not say to sneak-use the kit on a head."
+    "t": "cc53b3bd917b",
+    "verdict": "ok"
   },
   "create_engines.ponder.wear_and_tear.text_9": {
     "by": "claude",
@@ -8096,22 +8571,22 @@
     "verdict": "ok"
   },
   "create_engines.recipe.fuel.boost.limited": {
-    "fix": "Boost altında erken tutuşur, %1$s°C şarj sıcaklığının üzerinde",
-    "h": "c7fef7193a7b",
-    "severity": "minor",
-    "t": "431d9f1e3811",
+    "fix": "Boost altında erken tutuşur, %1$s şarj sıcaklığının üzerinde",
+    "h": "49d5e222286f",
+    "severity": "major",
+    "t": "a3c6551b80c1",
     "verdict": "fixed",
-    "was": "Şarj sıcaklığı %1$s°C üzerindeyken boost altında erken ateşler",
-    "why": "\"ateşler\" (fires) is not \"lights\"; other fuel lines say \"tutuşur\"."
+    "was": "Boost altında erken tutuşur, %1$s°C şarj sıcaklığının üzerinde.",
+    "why": "the earlier reading was more accurate"
   },
   "create_engines.recipe.fuel.boost.takes": {
-    "fix": "Sert boost'a dayanır: yalnızca %1$s°C şarj sıcaklığının üzerinde erken tutuşur",
-    "h": "a5aef2b471f4",
-    "severity": "minor",
-    "t": "0a76ff8ac868",
+    "fix": "Sert boost'a dayanır: yalnızca %1$s şarj sıcaklığının üzerinde erken tutuşur",
+    "h": "95b609b409a4",
+    "severity": "major",
+    "t": "8c923401d75b",
     "verdict": "fixed",
-    "was": "Sert boost alır: yalnızca %1$s°C şarj sıcaklığının üzerinde erken ateşler",
-    "why": "\"ateşler\" (fires) is not \"lights\"; other fuel lines say \"tutuşur\"."
+    "was": "Aşırı boost alıyor: sadece %1$s°C şarj sıcaklığının üzerinde erken tutuşur",
+    "why": "the earlier reading was more accurate"
   },
   "create_engines.recipe.fuels.title": {
     "by": "claude",
@@ -8128,7 +8603,7 @@
   "create_engines.recipe.part.install": {
     "by": "claude",
     "h": "9e1fd4e4047e",
-    "t": "8cb2aad3c133",
+    "t": "aafa4900a9cf",
     "verdict": "ok"
   },
   "create_engines.recipe.part.precision": {
@@ -8238,13 +8713,9 @@
   },
   "create_engines.tool.bank_builder.hint": {
     "by": "claude",
-    "fix": "Bir krank kolunda kullanın: taşıdığınız piston, kol, enjektör ve bujilerle krank şaftının her kolunun o yüzüne bir silindir ve kapak yerleştirir; Kam Şaftı ve Kam Çıkıntısı taşıyorsanız sıranın yanına bir kam hattı da kurar. Düzeni, ardından standart ve hassas parçalar arasındaki seçimi değiştirmek için eğilerek kullanın: hassas bir yapı standart parçaların yerine hassas parçaları da takar",
     "h": "a88e3c37a69c",
-    "person": false,
-    "severity": "major",
-    "t": "b3d8bcd6099a",
-    "verdict": "fix",
-    "why": "The sentence is badly scrambled: the actions and conditions are out of order and hard to follow."
+    "t": "28a87c2ede51",
+    "verdict": "ok"
   },
   "create_engines.tool.bank_builder.layout": {
     "by": "claude",
@@ -8321,7 +8792,7 @@
   "create_engines.tool.timing_tool.hint": {
     "by": "claude",
     "h": "cbfe1f3aba3f",
-    "t": "cf35007496dd",
+    "t": "314a6ab2f9b0",
     "verdict": "ok"
   },
   "create_engines.tool.timing_tool.no_cylinders": {
@@ -8441,7 +8912,7 @@
   "create_engines.tooltip.blueprint.again": {
     "by": "claude",
     "h": "43636be13ec0",
-    "t": "b3c314a55cdd",
+    "t": "5c61574fb319",
     "verdict": "ok"
   },
   "create_engines.tooltip.blueprint.blank": {
@@ -8453,7 +8924,7 @@
   "create_engines.tooltip.blueprint.copy": {
     "by": "claude",
     "h": "0d8dd04e3901",
-    "t": "2c8a6c6f545e",
+    "t": "e8b964ff059f",
     "verdict": "ok"
   },
   "create_engines.tooltip.blueprint.export": {
@@ -8655,10 +9126,22 @@
     "verdict": "ok"
   },
   "create_engines.tooltip.jerry_can.pour": {
-    "by": "claude",
+    "fix": "Yere bir kova dolusu dökmek için bir blok üzerinde çömelip kullanın",
     "h": "b7900e62894a",
-    "t": "00907cf2d4f7",
-    "verdict": "ok"
+    "severity": "minor",
+    "t": "bff1c892a5f3",
+    "verdict": "fixed",
+    "was": "Bir kovasını yere dökmek için bir blok üzerinde çömelin ve kullanın",
+    "why": "a bucketful"
+  },
+  "create_engines.tooltip.part.balanced_crank_throw": {
+    "fix": "Karşı ağırlıklar, bir volanın kütlesi olmadan silindirlerinin dalgalanmasını %%30 oranında engeller: En çok yüksek devir yapması gereken pürüzlü, bir veya iki silindirli motorlarda işe yarar. Biraz daha fazla sürtünme sağlar",
+    "h": "0fc6c0a525e0",
+    "severity": "major",
+    "t": "6834a7414338",
+    "verdict": "fixed",
+    "was": "Karsı ağırlıklar, bir volanın kütlesi olmadan silindirlerinin dalgalanmasını %%30 oranında engeller: En çok yüksek devir yapması gereken pürüzlü, bir veya iki silindirli motorlarda işe yarar. Biraz daha fazla sürtünme sağlar",
+    "why": "typo"
   },
   "create_engines.tooltip.part.crank_throw": {
     "by": "claude",
@@ -8668,8 +9151,8 @@
   },
   "create_engines.tooltip.part.heavy_crank_throw": {
     "by": "claude",
-    "h": "b1d774900dcd",
-    "t": "8c030a4fec1c",
+    "h": "a4a34bcc1fa4",
+    "t": "1262b83cb25b",
     "verdict": "ok"
   },
   "create_engines.tooltip.part.high_compression_piston": {
@@ -8717,7 +9200,13 @@
   "create_engines.tooltip.part.precision_rotor": {
     "by": "claude",
     "h": "57d0553468df",
-    "t": "885fb47258f0",
+    "t": "0a2d7dbd39ac",
+    "verdict": "ok"
+  },
+  "create_engines.tooltip.part.split_pin": {
+    "by": "claude",
+    "h": "4bb09e4ce3ac",
+    "t": "2e81a324652a",
     "verdict": "ok"
   },
   "create_engines.tooltip.rod.heavy": {
@@ -8774,7 +9263,7 @@
   "create_engines.value.fuel_metering": {
     "by": "claude",
     "h": "49e9fb1ba8f9",
-    "t": "67896d5e077f",
+    "t": "5fc090d7ebce",
     "verdict": "ok"
   },
   "create_engines.value.governed_speed": {
@@ -8900,6 +9389,12 @@
     "t": "f7922ec83b99",
     "verdict": "ok"
   },
+  "create_engines.value.split_angle": {
+    "by": "claude",
+    "h": "0a9bd2b80ba8",
+    "t": "3168f1bf57b0",
+    "verdict": "ok"
+  },
   "create_engines.value.spring_pack": {
     "by": "claude",
     "h": "00b73d04a15e",
@@ -8922,6 +9417,18 @@
     "by": "claude",
     "h": "b32386fd2fbd",
     "t": "4455c21f39e4",
+    "verdict": "ok"
+  },
+  "create_engines.value.summing_bias": {
+    "by": "claude",
+    "h": "b651e27af59e",
+    "t": "6514edf74a6e",
+    "verdict": "ok"
+  },
+  "create_engines.value.summing_clutch": {
+    "by": "claude",
+    "h": "384ef80ea572",
+    "t": "57872b900f18",
     "verdict": "ok"
   },
   "create_engines.value.sump_signal": {
@@ -8970,6 +9477,18 @@
     "by": "claude",
     "h": "423e5201cebf",
     "t": "abbdd8bd1cdc",
+    "verdict": "ok"
+  },
+  "create_engines.value.torque_split": {
+    "by": "claude",
+    "h": "395983bba682",
+    "t": "3fb0a714a9d4",
+    "verdict": "ok"
+  },
+  "create_engines.value.torsen_differential_ratio": {
+    "by": "claude",
+    "h": "adff9e1384cb",
+    "t": "42d5d9d5146f",
     "verdict": "ok"
   },
   "emi.category.create_engines.fuels": {
@@ -9101,7 +9620,7 @@
   "item.create_engines.butterfly_valve": {
     "by": "claude",
     "h": "78e55b3d252f",
-    "t": "ffeb0ed89a36",
+    "t": "950f107d3bcf",
     "verdict": "ok"
   },
   "item.create_engines.cardboard_gasket": {
@@ -9362,6 +9881,12 @@
     "t": "054d183d3c73",
     "verdict": "ok"
   },
+  "item.create_engines.split_pin": {
+    "by": "claude",
+    "h": "301a25d39640",
+    "t": "e057308a9dc5",
+    "verdict": "ok"
+  },
   "item.create_engines.stock_gasket": {
     "by": "claude",
     "h": "ab8de951a07c",
@@ -9398,10 +9923,256 @@
     "t": "a8ba83051549",
     "verdict": "ok"
   },
+  "itemGroup.create_engines.section.airflow": {
+    "by": "claude",
+    "h": "2f183817f623",
+    "t": "921588731e56",
+    "verdict": "ok"
+  },
+  "itemGroup.create_engines.section.casings": {
+    "by": "claude",
+    "h": "78bb0d929e57",
+    "t": "161810f7b403",
+    "verdict": "ok"
+  },
+  "itemGroup.create_engines.section.engine": {
+    "by": "claude",
+    "h": "8e75ebbdb215",
+    "t": "b25a14f2be99",
+    "verdict": "ok"
+  },
+  "itemGroup.create_engines.section.fuel": {
+    "by": "claude",
+    "h": "b65c77214dda",
+    "t": "e6a43755a440",
+    "verdict": "ok"
+  },
+  "itemGroup.create_engines.section.other": {
+    "by": "claude",
+    "h": "f97e9da0e3b8",
+    "t": "6cceb6797962",
+    "verdict": "ok"
+  },
+  "itemGroup.create_engines.section.parts": {
+    "by": "claude",
+    "h": "7ecc864c7263",
+    "t": "5d890a9923b8",
+    "verdict": "ok"
+  },
+  "itemGroup.create_engines.section.tools": {
+    "by": "claude",
+    "h": "c0e7836bfb62",
+    "t": "9d246f877b96",
+    "verdict": "ok"
+  },
   "plugin_create_engines": {
     "by": "claude",
     "h": "a8ba83051549",
     "t": "a8ba83051549",
+    "verdict": "ok"
+  },
+  "subtitles.create_engines.advancement_sting": {
+    "by": "claude",
+    "h": "576a6565b90e",
+    "t": "4ce36d3fe338",
+    "verdict": "ok"
+  },
+  "subtitles.create_engines.apex_fail": {
+    "by": "claude",
+    "h": "e35c4638173a",
+    "t": "377060900065",
+    "verdict": "ok"
+  },
+  "subtitles.create_engines.bearing_squeal": {
+    "by": "claude",
+    "h": "77fb049b6a90",
+    "t": "b2eec4254ef0",
+    "verdict": "ok"
+  },
+  "subtitles.create_engines.cylinder_fire": {
+    "by": "claude",
+    "h": "4fc98642ee48",
+    "t": "a753b50d7e7a",
+    "verdict": "ok"
+  },
+  "subtitles.create_engines.engine_catch": {
+    "by": "claude",
+    "h": "5220e939c91a",
+    "t": "0c6273abe13f",
+    "verdict": "ok"
+  },
+  "subtitles.create_engines.engine_catch_hard": {
+    "by": "claude",
+    "h": "15d2fd1e1e7b",
+    "t": "918435d789ad",
+    "verdict": "ok"
+  },
+  "subtitles.create_engines.engine_clatter": {
+    "by": "claude",
+    "h": "019bfcaf8bf4",
+    "t": "090da78e3135",
+    "verdict": "ok"
+  },
+  "subtitles.create_engines.engine_note": {
+    "by": "claude",
+    "h": "613781c7c822",
+    "t": "bb172a0b1a5e",
+    "verdict": "ok"
+  },
+  "subtitles.create_engines.engine_settle": {
+    "by": "claude",
+    "h": "3fb4bd6d0402",
+    "t": "4955318c2456",
+    "verdict": "ok"
+  },
+  "subtitles.create_engines.engine_stall": {
+    "by": "claude",
+    "h": "5b7e5a5600fa",
+    "t": "5e2d9706f5d5",
+    "verdict": "ok"
+  },
+  "subtitles.create_engines.engine_stall_lugged": {
+    "by": "claude",
+    "h": "cb32aba61923",
+    "t": "a7d8be5f8040",
+    "verdict": "ok"
+  },
+  "subtitles.create_engines.engine_stall_starved": {
+    "by": "claude",
+    "h": "129c70a6f08b",
+    "t": "dbb3c08eb1fb",
+    "verdict": "ok"
+  },
+  "subtitles.create_engines.exhaust_pop": {
+    "by": "claude",
+    "h": "2e2328b5df28",
+    "t": "5ba2accb4ae8",
+    "verdict": "ok"
+  },
+  "subtitles.create_engines.exhaust_spit": {
+    "by": "claude",
+    "h": "6f80a3995fd0",
+    "t": "8f30f386d0b9",
+    "verdict": "ok"
+  },
+  "subtitles.create_engines.flare_whoosh": {
+    "by": "claude",
+    "h": "0f5e9374c888",
+    "t": "870a771321fc",
+    "verdict": "ok"
+  },
+  "subtitles.create_engines.gasket_blow": {
+    "by": "claude",
+    "h": "0bdc4f9f8c89",
+    "t": "86330a8201c5",
+    "verdict": "ok"
+  },
+  "subtitles.create_engines.head_warp": {
+    "by": "claude",
+    "h": "508e12c83141",
+    "t": "45559aa0754f",
+    "verdict": "ok"
+  },
+  "subtitles.create_engines.intake_roar": {
+    "by": "claude",
+    "h": "f86769ae782b",
+    "t": "cbc949d4e165",
+    "verdict": "ok"
+  },
+  "subtitles.create_engines.metal_tick": {
+    "by": "claude",
+    "h": "ffbdde3579ef",
+    "t": "a96626f3317a",
+    "verdict": "ok"
+  },
+  "subtitles.create_engines.nitrous_cutoff": {
+    "by": "claude",
+    "h": "4dca53c86f91",
+    "t": "e688699d6da5",
+    "verdict": "ok"
+  },
+  "subtitles.create_engines.nitrous_flow": {
+    "by": "claude",
+    "h": "9001aa6a3b76",
+    "t": "c467ae8243d6",
+    "verdict": "ok"
+  },
+  "subtitles.create_engines.nitrous_spray": {
+    "by": "claude",
+    "h": "3b841f96f4f3",
+    "t": "9234506b8d24",
+    "verdict": "ok"
+  },
+  "subtitles.create_engines.piston_seize": {
+    "by": "claude",
+    "h": "49e0dc61ba56",
+    "t": "1d5dbe32975f",
+    "verdict": "ok"
+  },
+  "subtitles.create_engines.preignition_knock": {
+    "by": "claude",
+    "h": "c1cbe5261a17",
+    "t": "9b7af0916ed3",
+    "verdict": "ok"
+  },
+  "subtitles.create_engines.rod_thrown": {
+    "by": "claude",
+    "h": "96d0b46524d0",
+    "t": "799dc95e0972",
+    "verdict": "ok"
+  },
+  "subtitles.create_engines.seize_warning": {
+    "by": "claude",
+    "h": "4ef5104320fc",
+    "t": "60fa9f4e1947",
+    "verdict": "ok"
+  },
+  "subtitles.create_engines.soot_catch": {
+    "by": "claude",
+    "h": "50cdc9b3e974",
+    "t": "6e4102a7d3c7",
+    "verdict": "ok"
+  },
+  "subtitles.create_engines.starter_engage": {
+    "by": "claude",
+    "h": "1c909aec15fd",
+    "t": "01f540d31ae1",
+    "verdict": "ok"
+  },
+  "subtitles.create_engines.starter_release": {
+    "by": "claude",
+    "h": "75b7121109ee",
+    "t": "2a0edb404bda",
+    "verdict": "ok"
+  },
+  "subtitles.create_engines.starter_whir": {
+    "by": "claude",
+    "h": "7008fe7457c6",
+    "t": "3bdf7612c262",
+    "verdict": "ok"
+  },
+  "subtitles.create_engines.supercharger_whine": {
+    "by": "claude",
+    "h": "329f2d369cb2",
+    "t": "deeb73fa427e",
+    "verdict": "ok"
+  },
+  "subtitles.create_engines.turbo_blowoff": {
+    "by": "claude",
+    "h": "1b47f1bf12cc",
+    "t": "491c57e07611",
+    "verdict": "ok"
+  },
+  "subtitles.create_engines.turbo_fail": {
+    "by": "claude",
+    "h": "518bbfe7e17c",
+    "t": "823da8485b3e",
+    "verdict": "ok"
+  },
+  "subtitles.create_engines.turbo_whistle": {
+    "by": "claude",
+    "h": "33557e227baf",
+    "t": "b4f60ed17812",
     "verdict": "ok"
   },
   "tag.block.create_engines.weight.flywheel": {

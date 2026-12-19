@@ -48,10 +48,19 @@ public abstract class RotatingPartVisual<T extends KineticBlockEntity> extends A
 		animate();
 	}
 
+	/** Whether something this part draws beside itself has changed since {@link #placed}, though the angle has not. */
+	protected boolean extrasChanged() {
+		return false;
+	}
+
+	/** Called whenever the part is posed, with the angle it was posed at, for a visual that draws more than the one part. */
+	protected void placed(float angle) {
+	}
+
 	private void animate() {
 		float angle = angle(AnimationTickHolder.getRenderTime(level));
 		// A part that has not turned since the last frame (a stopped engine) keeps its pose and is not re-uploaded
-		if (posed && Float.floatToRawIntBits(angle) == Float.floatToRawIntBits(lastAngle))
+		if (posed && Float.floatToRawIntBits(angle) == Float.floatToRawIntBits(lastAngle) && !extrasChanged())
 			return;
 		posed = true;
 		lastAngle = angle;
@@ -59,6 +68,7 @@ public abstract class RotatingPartVisual<T extends KineticBlockEntity> extends A
 			.translate(getVisualPosition())
 			.mul(EnginePoses.rotatingPart(axis, angle))
 			.setChanged();
+		placed(angle);
 	}
 
 	@Override

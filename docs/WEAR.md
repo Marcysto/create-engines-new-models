@@ -94,8 +94,13 @@ A warped head loses 15% of every burn until it is replaced.
 ## Spark plugs and turbochargers
 
 A plug lasts 4 hours at the reference speed (a coil wears it 1.5 times as fast, soot up to 2 times). From 0.35 wear it misses sparks, up to 40% of them spent. It never fails outright.
+A Plasma Injection System wears 0.5 times as fast as a plug with no coil or soot.
 A turbocharger lasts 6 hours at 0.5 bar of boost on warm, clean oil, loses up to 30% of its boost, and past half worn can fail,
 after which it makes none until it is replaced.
+
+On an engine with no spark plug it can instead lose an oil seal, 0.5 times as likely as failing. Each injection then also
+takes up to 150% of the largest shot in the engine's own oil (100% on a spent turbo at up to 0.5 bar), which nothing meters:
+the engine runs away until it is starved of air or oil. Only a new turbocharger cures it.
 
 ## Knock
 

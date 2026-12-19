@@ -229,7 +229,7 @@ public final class StartingOilScenes {
 		scene.overlay()
 			.showText(120)
 			.colored(PonderPalette.RED)
-			.text("Used Oil has to be piped away or the exchange stops. Burn it as a poor fuel, cook it back into oil, coke it into charcoal, or let it go: see Making Fuel in a Basin.")
+			.text("Used Oil has to be piped away or the exchange stops. Burn it as a poor fuel, cook it back into oil or coke it into charcoal (see Making Fuel in a Basin), or burn it off in a Flare Stack.")
 			.pointAt(util.vector()
 				.blockSurface(sumpPos, Direction.EAST))
 			.placeNearTarget();

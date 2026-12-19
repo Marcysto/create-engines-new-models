@@ -116,14 +116,14 @@ public final class TroubleshootingScenes {
 			.hideSection(battery, Direction.UP);
 		scene.idle(15);
 		scene.overlay()
-			.showText(100)
+			.showText(125)
 			.attachKeyFrame()
 			.colored(PonderPalette.RED)
-			.text("No spark: gasoline, kerosene, ethanol and methanol will not light by compression alone. A Spark Plug needs a charged Battery touching the engine. Goggles say \"The spark plug is not firing\".")
+			.text("No spark: gasoline, kerosene, ethanol and methanol will not light by compression alone. A Spark Plug needs a charged Battery touching the engine, or diesel in an Oil Sump gives a pilot shot instead. Goggles say \"The spark plug is not firing\".")
 			.pointAt(util.vector()
 				.topOf(1, 2, 3))
 			.placeNearTarget();
-		scene.idle(110);
+		scene.idle(135);
 		scene.world()
 			.showSection(battery, Direction.DOWN);
 		scene.idle(15);
@@ -132,21 +132,21 @@ public final class TroubleshootingScenes {
 			.showText(120)
 			.attachKeyFrame()
 			.colored(PonderPalette.BLUE)
-			.text("Nothing turning it: a dead engine has to be cranked, by a Starter or a Hand Crank on its crankshaft, fast enough for the charge to heat and the cam to open the valves. A pilot shot of diesel stands in for a plug.")
+			.text("Nothing turning it: a dead engine has to be cranked, by a Starter or a Hand Crank on its crankshaft, fast enough for the charge to heat and the cam to open the valves. A Starter turns a spark engine from a charged Battery alone.")
 			.pointAt(util.vector()
 				.topOf(3, 1, 3))
 			.placeNearTarget();
 		scene.idle(130);
 
 		scene.overlay()
-			.showText(120)
+			.showText(125)
 			.attachKeyFrame()
 			.colored(PonderPalette.GREEN)
-			.text("Cold: a cold block drags and burns weakly, ethanol and pressed oil worst of all, gasoline best. Give it a little throttle and a minute, or park a Blaze Burner against its Heat Exchanger so it is already warm when it is started.")
+			.text("Cold: a cold block drags and burns weakly, ethanol and pressed oil worst of all, gasoline best. Give it a little throttle and a minute, or park a Blaze Burner or lit campfire against its Heat Exchanger so it is already warm when it is started.")
 			.pointAt(util.vector()
 				.topOf(cylinder))
 			.placeNearTarget();
-		scene.idle(130);
+		scene.idle(135);
 
 		scene.overlay()
 			.showText(100)

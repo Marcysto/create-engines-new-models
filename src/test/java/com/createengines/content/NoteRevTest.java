@@ -109,6 +109,23 @@ class NoteRevTest {
 		assertEquals(idle, ringing(synth, 80), 0.005 * idle);
 	}
 
+	/** Where the first pipe rings after a second with the firings at {@code firing} RPM and the voice at {@code voice}. */
+	private static double ringingVoiced(float firing, float voice) {
+		EngineNoteSynth synth = new EngineNoteSynth(7);
+		synth.set(new EngineNoteSynth.Params(firing, new float[] {0, 180, 360, 540}, 1, 0.5f, 1, 0.5f, 0.5f, 0,
+			EngineNoteSynth.Voice.PLAIN, voice));
+		for (int i = 0; i < 2 * RATE; i++)
+			synth.next();
+		return synth.pipeNote(0);
+	}
+
+	@Test
+	void theVoiceRisesWithItsOwnSpeedAndNotWithTheFiringsSteppedOne() {
+		// The firings keep the drawn crank's speed, which moves in steps; the pitch follows the engine's smooth one
+		assertEquals(ringingVoiced(100, 150), ringingVoiced(180, 150), 0.001 * ringingVoiced(100, 150));
+		assertTrue(ringingVoiced(150, 100) < 0.97 * ringingVoiced(150, 200));
+	}
+
 	@Test
 	void aRunningEnginesPipesFollowTheWorldsLimit() {
 		double usual = ringing(new EngineNoteSynth(7), 64);

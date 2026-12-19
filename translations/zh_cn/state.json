@@ -1,5 +1,142 @@
 {
-  "human_seen": {},
+  "human_seen": {
+    "subtitles.create_engines.advancement_sting": {
+      "h": "576a6565b90e",
+      "t": "26eed4174957"
+    },
+    "subtitles.create_engines.apex_fail": {
+      "h": "e35c4638173a",
+      "t": "0fad1c2a3e65"
+    },
+    "subtitles.create_engines.bearing_squeal": {
+      "h": "77fb049b6a90",
+      "t": "3997f33b2006"
+    },
+    "subtitles.create_engines.cylinder_fire": {
+      "h": "4fc98642ee48",
+      "t": "ee0d710c8fe7"
+    },
+    "subtitles.create_engines.engine_catch": {
+      "h": "5220e939c91a",
+      "t": "78edaa1db52e"
+    },
+    "subtitles.create_engines.engine_catch_hard": {
+      "h": "15d2fd1e1e7b",
+      "t": "eb7523f8d2a1"
+    },
+    "subtitles.create_engines.engine_clatter": {
+      "h": "019bfcaf8bf4",
+      "t": "aee44f344c8b"
+    },
+    "subtitles.create_engines.engine_note": {
+      "h": "613781c7c822",
+      "t": "6abb29a4f3d5"
+    },
+    "subtitles.create_engines.engine_settle": {
+      "h": "3fb4bd6d0402",
+      "t": "7e11eb95523b"
+    },
+    "subtitles.create_engines.engine_stall": {
+      "h": "5b7e5a5600fa",
+      "t": "c5d3ae5af9a8"
+    },
+    "subtitles.create_engines.engine_stall_lugged": {
+      "h": "cb32aba61923",
+      "t": "58a08d9acce4"
+    },
+    "subtitles.create_engines.engine_stall_starved": {
+      "h": "129c70a6f08b",
+      "t": "313ce45170ad"
+    },
+    "subtitles.create_engines.exhaust_pop": {
+      "h": "2e2328b5df28",
+      "t": "b34d19d8b351"
+    },
+    "subtitles.create_engines.exhaust_spit": {
+      "h": "6f80a3995fd0",
+      "t": "0c9749530a02"
+    },
+    "subtitles.create_engines.flare_whoosh": {
+      "h": "0f5e9374c888",
+      "t": "9a2c3d26b85d"
+    },
+    "subtitles.create_engines.gasket_blow": {
+      "h": "0bdc4f9f8c89",
+      "t": "858584ee3186"
+    },
+    "subtitles.create_engines.head_warp": {
+      "h": "508e12c83141",
+      "t": "e25e9e25d56d"
+    },
+    "subtitles.create_engines.intake_roar": {
+      "h": "f86769ae782b",
+      "t": "a2750b9b23f4"
+    },
+    "subtitles.create_engines.metal_tick": {
+      "h": "ffbdde3579ef",
+      "t": "51eef38e9706"
+    },
+    "subtitles.create_engines.nitrous_cutoff": {
+      "h": "4dca53c86f91",
+      "t": "3e744cf6f336"
+    },
+    "subtitles.create_engines.nitrous_flow": {
+      "h": "9001aa6a3b76",
+      "t": "1b25980b4c96"
+    },
+    "subtitles.create_engines.nitrous_spray": {
+      "h": "3b841f96f4f3",
+      "t": "fcbdbd4d1cd7"
+    },
+    "subtitles.create_engines.piston_seize": {
+      "h": "49e0dc61ba56",
+      "t": "ce1b40f8783d"
+    },
+    "subtitles.create_engines.preignition_knock": {
+      "h": "c1cbe5261a17",
+      "t": "50a5a1be6b9e"
+    },
+    "subtitles.create_engines.rod_thrown": {
+      "h": "96d0b46524d0",
+      "t": "500c28a2505e"
+    },
+    "subtitles.create_engines.seize_warning": {
+      "h": "4ef5104320fc",
+      "t": "3e646a53e227"
+    },
+    "subtitles.create_engines.soot_catch": {
+      "h": "50cdc9b3e974",
+      "t": "b7d537472b17"
+    },
+    "subtitles.create_engines.starter_engage": {
+      "h": "1c909aec15fd",
+      "t": "be0e49d1d53c"
+    },
+    "subtitles.create_engines.starter_release": {
+      "h": "75b7121109ee",
+      "t": "e238599e8397"
+    },
+    "subtitles.create_engines.starter_whir": {
+      "h": "7008fe7457c6",
+      "t": "a8bc03bc424e"
+    },
+    "subtitles.create_engines.supercharger_whine": {
+      "h": "329f2d369cb2",
+      "t": "6d779be40f1a"
+    },
+    "subtitles.create_engines.turbo_blowoff": {
+      "h": "1b47f1bf12cc",
+      "t": "0fc6f51644e0"
+    },
+    "subtitles.create_engines.turbo_fail": {
+      "h": "518bbfe7e17c",
+      "t": "43c3b6b0913b"
+    },
+    "subtitles.create_engines.turbo_whistle": {
+      "h": "33557e227baf",
+      "t": "2b5377b3e183"
+    }
+  },
   "machine": {
     "advancement.create_engines.builder.bank_builder": {
       "h": "a1798fa3a044",
@@ -297,6 +434,14 @@
       "h": "a252ec5b7e34",
       "t": "运行一台发动机，使其排气流经排气热交换器产生足够的高温，并可在放置于其上的工作盆中完成加热配方。"
     },
+    "advancement.create_engines.fuel.plasma": {
+      "h": "13b7289b3f95",
+      "t": "物质第四态"
+    },
+    "advancement.create_engines.fuel.plasma.desc": {
+      "h": "dffa822b778d",
+      "t": "运行一台由等离子喷射系统点燃燃料的发动机。"
+    },
     "advancement.create_engines.fuel.smoke_signals": {
       "h": "2d512bbba0c2",
       "t": "烟雾信号"
@@ -533,6 +678,10 @@
       "h": "7d559d572d9e",
       "t": "发电机"
     },
+    "block.create_engines.balanced_crank_throw": {
+      "h": "5cef55dab7e0",
+      "t": "平衡曲拐"
+    },
     "block.create_engines.battery": {
       "h": "dfcb7c1619d5",
       "t": "电池"
@@ -556,6 +705,10 @@
     "block.create_engines.catalyst_section": {
       "h": "7080c17e4331",
       "t": "催化剂段"
+    },
+    "block.create_engines.center_differential": {
+      "h": "d2fba12d0e71",
+      "t": "中央差速器"
     },
     "block.create_engines.column_section": {
       "h": "d61092d57616",
@@ -840,6 +993,10 @@
     "block.create_engines.throttle": {
       "h": "289e3f2205c8",
       "t": "节气门"
+    },
+    "block.create_engines.torsen_differential": {
+      "h": "f673274cd242",
+      "t": "托森差速器"
     },
     "block.create_engines.transmission": {
       "h": "3e10134259ab",
@@ -1237,6 +1394,18 @@
       "h": "5eb00cd9949d",
       "t": "电池电量"
     },
+    "create_engines.display_source.differential_slip": {
+      "h": "45c1060d87d7",
+      "t": "差速器：转速差"
+    },
+    "create_engines.display_source.differential_speed_a": {
+      "h": "e17590fb9af7",
+      "t": "差速器：西/北/前侧转速"
+    },
+    "create_engines.display_source.differential_speed_b": {
+      "h": "c1637e8beb67",
+      "t": "差速器：东/南/后侧转速"
+    },
     "create_engines.display_source.engine_boost": {
       "h": "60a5fb5b8c2a",
       "t": "发动机增压"
@@ -1281,9 +1450,21 @@
       "h": "684f3536ca77",
       "t": "发动机磨损"
     },
+    "create_engines.display_source.summing_share_a": {
+      "h": "907d14531ef7",
+      "t": "汇流差速器：发动机A份额"
+    },
+    "create_engines.display_source.summing_share_b": {
+      "h": "0184643aba08",
+      "t": "汇流差速器：发动机B份额"
+    },
     "create_engines.display_source.sump_levels": {
       "h": "ef34864d089b",
       "t": "油底壳液位"
+    },
+    "create_engines.display_source.temperature_unit": {
+      "h": "4e545960f1bf",
+      "t": "单位"
     },
     "create_engines.display_source.transmission_gear": {
       "h": "5e2338e8b624",
@@ -1493,6 +1674,18 @@
       "h": "d409425f5eed",
       "t": "发动机部分浸入水中，无法在该处燃烧：请将进气、排气和缸体移出水面"
     },
+    "create_engines.goggles.center_differential": {
+      "h": "d2fba12d0e71",
+      "t": "中央差速器"
+    },
+    "create_engines.goggles.center_differential.hint": {
+      "h": "d9aaed7bad00",
+      "t": "全轮驱动系统的分动箱。动力从顶部输入，由前侧面和后侧面输出，两端转向相同；使用扳手点击其中任意一端可对调前后。调节拨盘可让前端获得百分之三十到百分之七十的扭矩。粘性联轴器会在前后转速差增大时加大锁止力度，而任何红石信号都会将其完全锁止"
+    },
+    "create_engines.goggles.center_differential.split": {
+      "h": "f8820acba5cd",
+      "t": "扭矩分配：%1$s%% 前，%2$s%% 后；联轴器锁定度：%3$s%%"
+    },
     "create_engines.goggles.column.catalyst": {
       "h": "e7df83014be4",
       "t": "催化剂：%1$s x %2$s"
@@ -1598,8 +1791,8 @@
       "t": "精馏塔，%1$s×%2$s 格宽，%3$s 节高"
     },
     "create_engines.goggles.compression": {
-      "h": "6f276f8631ba",
-      "t": "混合气温度：%1$s°C（燃油引燃温度为 %2$s°C）"
+      "h": "340f1c4b85e9",
+      "t": "混合气温度：%1$s（燃油引燃温度为 %2$s）"
     },
     "create_engines.goggles.compression_brake": {
       "h": "144905a5379b",
@@ -1714,8 +1907,8 @@
       "t": "两侧转速分别为输入转速的 %1$s%% 和 %2$s%%"
     },
     "create_engines.goggles.differential.tied": {
-      "h": "4cf3d09335a6",
-      "t": "保持锁止：其两个输出端通过齿轮联接在了一起"
+      "h": "08d853662da0",
+      "t": "保持锁定：某一输出端已通过齿轮传动比连回另一输出端或输入端"
     },
     "create_engines.goggles.dual_mass": {
       "h": "cf41b44d8596",
@@ -1917,6 +2110,22 @@
       "h": "5f79e810a7f9",
       "t": "点火间隔：%1$s"
     },
+    "create_engines.goggles.flare_stack": {
+      "h": "0a0bc977473f",
+      "t": "火炬塔"
+    },
+    "create_engines.goggles.flare_stack.burning": {
+      "h": "edfb92e7f8d6",
+      "t": "燃烧废机油：%1$s mB/秒"
+    },
+    "create_engines.goggles.flare_stack.hint": {
+      "h": "b29acfb7a911",
+      "t": "管道接入侧面或底部的废机油会被彻底烧掉，无论火炬塔是否在塔身上点燃。它不需要其他东西，也不从顶部消耗"
+    },
+    "create_engines.goggles.flare_stack.idle": {
+      "h": "9028d28d21ca",
+      "t": "无废机油可烧"
+    },
     "create_engines.goggles.flex": {
       "h": "e35e6140e33f",
       "t": "扭转形变：额定值的 -%1$s%%（%2$s 个曲拐）"
@@ -2037,6 +2246,14 @@
       "h": "c549298d793d",
       "t": "除燃料外还需机油：用于润滑整台发动机。油底壳无需占用表面即可达到同样效果"
     },
+    "create_engines.goggles.head.plasma": {
+      "h": "16ae4ebf1179",
+      "t": "已安装等离子喷射系统"
+    },
+    "create_engines.goggles.head.plasma.hint": {
+      "h": "de155c55e59b",
+      "t": "相比火花塞，每次点火消耗双倍电池电量，但燃烧速度更快、能点燃更稀薄的混合气且永不会积碳。无法在其上安装点火线圈"
+    },
     "create_engines.goggles.head.spark_plug": {
       "h": "5bf3fa41b562",
       "t": "已安装火花塞"
@@ -2133,6 +2350,10 @@
       "h": "ec11de9db1a6",
       "t": "%1$s hp / %2$s hp"
     },
+    "create_engines.goggles.ignition.plasma": {
+      "h": "069c6a1e897e",
+      "t": "等离子点火"
+    },
     "create_engines.goggles.ignition.spark": {
       "h": "6fc425ed0fc8",
       "t": "火花点火"
@@ -2174,8 +2395,8 @@
       "t": "在每条进气管路中安装空气滤清器可挽回大部分损失，或将进气口移至空气更清洁的地方"
     },
     "create_engines.goggles.intake_temperature": {
-      "h": "9490234e758f",
-      "t": "进气温度：%1$s°C"
+      "h": "072e71b3966c",
+      "t": "进气温度：%1$s"
     },
     "create_engines.goggles.load": {
       "h": "cff13d432bf1",
@@ -2498,8 +2719,8 @@
       "t": "当时发动机故障：%1$s"
     },
     "create_engines.goggles.recorder.replay.figures": {
-      "h": "69ecfbbbe217",
-      "t": "当时：%1$s，%2$s RPM，负载 %3$s%%，%4$s°C"
+      "h": "978fa6fea12e",
+      "t": "当时：%1$s，%2$s RPM，负载 %3$s%%，%4$s"
     },
     "create_engines.goggles.recorder.replay.hint": {
       "h": "ff6e5a820edc",
@@ -2550,8 +2771,8 @@
       "t": "状态    %1$s"
     },
     "create_engines.goggles.recorder.warmth": {
-      "h": "867b0e636116",
-      "t": "温度    %1$s  当前 %2$s°C"
+      "h": "ac50ad68a607",
+      "t": "温度    %1$s  当前 %2$s"
     },
     "create_engines.goggles.recorder.wear": {
       "h": "50d0b4479cba",
@@ -2601,6 +2822,22 @@
       "h": "0ec62c52d219",
       "t": "运转不平稳损失了 %1$s%% 的额定输出"
     },
+    "create_engines.goggles.roughness.few_cylinders": {
+      "h": "e4ada243397c",
+      "t": "气缸数量较少：每个脉冲占周期的大部分。增加气缸或飞轮。"
+    },
+    "create_engines.goggles.roughness.light": {
+      "h": "ca4deeded72f",
+      "t": "点火间隔均匀，但转动惯量太小，撑不过两次点火之间的空档。在曲轴的传动轴线上加装飞轮。"
+    },
+    "create_engines.goggles.roughness.misfiring": {
+      "h": "3c6de23af3c4",
+      "t": "有些气缸没有工作，所以其他气缸会集中工作。找到效率低的气缸。"
+    },
+    "create_engines.goggles.roughness.uneven": {
+      "h": "166ceb414acd",
+      "t": "点火时间间隔不均匀。调整凸轮或曲拐的角度，或者使用能均匀分布点火时间的点火顺序。"
+    },
     "create_engines.goggles.rpm": {
       "h": "87d7dd45c359",
       "t": "%1$s RPM"
@@ -2632,6 +2869,26 @@
     "create_engines.goggles.speed": {
       "h": "6b23717a37a6",
       "t": "速度："
+    },
+    "create_engines.goggles.split_pin": {
+      "h": "dbb581678b37",
+      "t": "分体销：双销夹角 %1$s°"
+    },
+    "create_engines.goggles.split_pin.idle": {
+      "h": "7831df5abe9d",
+      "t": "无效果：曲拐上需要恰好有两根连杆，且不能呈直线相对"
+    },
+    "create_engines.goggles.split_pin.rod.ahead": {
+      "h": "68bfbf716af2",
+      "t": "随分体销位于曲拐角前方"
+    },
+    "create_engines.goggles.split_pin.rod.behind": {
+      "h": "fcffe3d58f07",
+      "t": "随分体销位于曲拐角后方"
+    },
+    "create_engines.goggles.split_pin.rod.centre": {
+      "h": "5d5a818cd825",
+      "t": "曲拐的分体销对此连杆无效果"
     },
     "create_engines.goggles.spring_pack": {
       "h": "6d4f245147c9",
@@ -2729,9 +2986,25 @@
       "h": "8be9fb8cf02e",
       "t": "汇流差速器"
     },
+    "create_engines.goggles.summing_differential.bias": {
+      "h": "ef32660f12bf",
+      "t": "扭矩分配：%1$s%% 发动机A，%2$s%% 发动机B"
+    },
+    "create_engines.goggles.summing_differential.clutch": {
+      "h": "916d96351706",
+      "t": "超越离合器开启：发动机转速低于另一台的60%%时将被脱开，恢复至75%%以上时重新结合"
+    },
+    "create_engines.goggles.summing_differential.engine": {
+      "h": "5c79d09ec09a",
+      "t": "发动机 %1$s：%2$s RPM，承担输出的 %3$s%%"
+    },
+    "create_engines.goggles.summing_differential.engine_dropped": {
+      "h": "c55bfe01f2a2",
+      "t": "发动机 %1$s：%2$s RPM，已被超越离合器脱开"
+    },
     "create_engines.goggles.summing_differential.hint": {
-      "h": "26460b710e16",
-      "t": "将两根曲轴的端部各对准两侧面；单根传动杆为输出端。输出端以两台发动机转速的平均值旋转，每台发动机承担其一半的扭矩。发动机彼此独立，各自拥有节气门和调速器"
+      "h": "32ffdeb449ea",
+      "t": "将两根曲轴的末端分别对接两个侧面；单传动杆为输出端。输出端转速为两台发动机转速的平均值，每台发动机承担其一半扭矩；调盘可调整该份额，将扭矩的百分之三十至百分之七十分配给发动机A（负向侧），并以相同方式加权平均转速。超越离合器会在某一发动机转速远低于另一台时将其脱开。两台发动机保持独立，各有独立的节气门和调速器"
     },
     "create_engines.goggles.summing_differential.loads": {
       "h": "5b440615e3e5",
@@ -2818,44 +3091,44 @@
       "t": "工作在其增压极限的 %1$s%%"
     },
     "create_engines.goggles.temperature.cold": {
-      "h": "f5c51adc7674",
-      "t": "%1$s°C  冷机：预热前阻力较大"
+      "h": "8a0a38c80787",
+      "t": "%1$s  冷机：预热前阻力较大"
     },
     "create_engines.goggles.temperature.cool": {
-      "h": "d15b080f305c",
-      "t": "%1$s°C  凉机：进气效果更佳"
+      "h": "562e6607edf1",
+      "t": "%1$s  凉机：进气效果更佳"
     },
     "create_engines.goggles.temperature.cooling": {
-      "h": "4aacba904272",
-      "t": "%1$s°C  冷却中"
+      "h": "8eb494aee745",
+      "t": "%1$s  冷却中"
     },
     "create_engines.goggles.temperature.cooling.hint": {
       "h": "4f7cb493613d",
       "t": "冷机运转阻力大且燃料燃烧不良，压榨油和乙醇表现最差，汽油适应性最好"
     },
     "create_engines.goggles.temperature.critical": {
-      "h": "b06b2fdf751e",
-      "t": "%1$s°C  危险高温：请立即降温"
+      "h": "08175b695277",
+      "t": "%1$s  危险高温：请立即降温"
     },
     "create_engines.goggles.temperature.hint": {
       "h": "038eda657b57",
       "t": "通过管道向油底壳注入冷却液或水可以为其降温，处于凉态的发动机可获得动力加成。过热的发动机绝不会受损"
     },
     "create_engines.goggles.temperature.hot": {
-      "h": "8d256848e5fb",
-      "t": "%1$s°C  热机"
+      "h": "64836a210432",
+      "t": "%1$s  热机"
     },
     "create_engines.goggles.temperature.overheating": {
-      "h": "8d4da857a82d",
-      "t": "%1$s°C  过热：动力下降"
+      "h": "f0b187010223",
+      "t": "%1$s  过热：动力下降"
     },
     "create_engines.goggles.temperature.preheated": {
       "h": "5f10d30121e7",
       "t": "由接触热交换器的热源加热"
     },
     "create_engines.goggles.temperature.warm": {
-      "h": "d07253924416",
-      "t": "%1$s°C  适温"
+      "h": "7fdde66685ef",
+      "t": "%1$s  适温"
     },
     "create_engines.goggles.throttle": {
       "h": "911004c06065",
@@ -2888,6 +3161,18 @@
     "create_engines.goggles.timing.unlocked": {
       "h": "0c17df939a4d",
       "t": "漂移中：凸轮传动比非 1:2"
+    },
+    "create_engines.goggles.torsen_differential": {
+      "h": "aa78a9901e72",
+      "t": "感应扭矩式差速器"
+    },
+    "create_engines.goggles.torsen_differential.hint": {
+      "h": "31148704f51f",
+      "t": "动力由单传动杆轴面输入，从其两侧的轴面输出。当较重负载在较轻负载的偏置比范围内时，两侧保持锁定结合；超出范围后，有抓地力的一侧会平滑释放，因此失去部分抓地力的车轮损失的动力比开放式差速器更少。悬空的车轮会超出任何偏置比。红石信号会将其完全锁定。比较器可读取两侧的转速差异程度"
+    },
+    "create_engines.goggles.torsen_differential.ratio": {
+      "h": "4e05e5951eab",
+      "t": "偏置比 %1$s:1，感应偏置 %2$s%%（100为完全锁定）"
     },
     "create_engines.goggles.transmission": {
       "h": "3e10134259ab",
@@ -3041,6 +3326,10 @@
       "h": "8b1246742dca",
       "t": "重度磨损：只能通过更换新电池修复。容量降低，但仍可工作"
     },
+    "create_engines.goggles.wear.heavy_plasma": {
+      "h": "32ebdd48409b",
+      "t": "严重磨损：唯有更换新品才能解决，如此磨损会导致点火缺火"
+    },
     "create_engines.goggles.wear.heavy_plug": {
       "h": "beca533704a6",
       "t": "重度磨损：只能通过更换新火花塞修复，磨损严重的火花塞会出现缺火"
@@ -3064,6 +3353,10 @@
     "create_engines.goggles.wear.piston": {
       "h": "dfdf9e049af9",
       "t": "活塞磨损：%1$s%%"
+    },
+    "create_engines.goggles.wear.plasma": {
+      "h": "403dc554c344",
+      "t": "等离子喷射系统磨损度：%1$s%%"
     },
     "create_engines.goggles.wear.plug": {
       "h": "3184d570f025",
@@ -3096,6 +3389,14 @@
     "create_engines.goggles.wear.turbo_failed": {
       "h": "118e8666ff1e",
       "t": "涡轮增压器故障：更换前将无法产生增压"
+    },
+    "create_engines.goggles.wear.turbo_leak": {
+      "h": "cb5b044f625d",
+      "t": "涡轮密封泄漏：正在燃烧机油"
+    },
+    "create_engines.goggles.wear.turbo_leak_stop": {
+      "h": "031d6ce29372",
+      "t": "切断它的空气：将节气门关到最低怠速限位，或拆断进气管路"
     },
     "create_engines.jade.engine.boost": {
       "h": "4c384a80d7cd",
@@ -3148,6 +3449,10 @@
     "create_engines.part.needs_plug": {
       "h": "be6ab427ffdd",
       "t": "请先安装火花塞：线圈需安装在其上"
+    },
+    "create_engines.part.no_coil_on_plasma": {
+      "h": "857349264245",
+      "t": "点火线圈无法安装在等离子喷射系统上"
     },
     "create_engines.part.rings_full": {
       "h": "bc968dc58083",
@@ -3366,8 +3671,8 @@
       "t": "使用凸轮轴设置发动机正时"
     },
     "create_engines.ponder.camshaft.text_1": {
-      "h": "a007d4be0aa0",
-      "t": "凸轮轴旋转时，接触气缸盖或其下方气缸体的凸轮会开启气门并触发喷油器做功。请确保凸轮轴连续不断：在其方块之间插入普通传动杆会使凸轮与其断开，失去凸轮驱动效果。"
+      "h": "48c3fbdf328e",
+      "t": "当凸轮轴旋转时，触及气缸盖或下方气缸缸体上的凸轮会打开其气阀并触发喷油器。请保持凸轮轴轴线连贯：穿过普通传动杆之外的凸轮将切断连接且无法进行正时控制。"
     },
     "create_engines.ponder.camshaft.text_2": {
       "h": "cbbce3fa24f1",
@@ -3392,6 +3697,22 @@
     "create_engines.ponder.camshaft.text_7": {
       "h": "bd62144ee000",
       "t": "拥有两条凸轮轴管线的发动机（如每条缸列各有一根凸轮轴的 V 型或水平对置发动机）需要在每条管线上都输入信号。传感器自身的输出信号不算在内。"
+    },
+    "create_engines.ponder.center_differential.header": {
+      "h": "5517809343c2",
+      "t": "配备中央差速器的全轮驱动"
+    },
+    "create_engines.ponder.center_differential.text_1": {
+      "h": "a38c298edfd8",
+      "t": "中央差速器是全轮驱动系统的分动箱。动力从顶部输入，并向前后两端输出。使用扳手点击任意一端可对调前后方向。"
+    },
+    "create_engines.ponder.center_differential.text_2": {
+      "h": "e1788d8ad916",
+      "t": "调盘用于控制扭矩分配：可向前侧分配百分之三十至百分之七十的扭矩。在负载相同时，分配到更多扭矩的输出端转速更快。"
+    },
+    "create_engines.ponder.center_differential.text_3": {
+      "h": "18e0ec422f9b",
+      "t": "黏性联轴器用于将其锁定，前后转速差越大，锁定力度越强：它允许转湾时产生微小转速差，并在某一端失去抓地力时保持咬合。红石信号可将其完全锁定。"
     },
     "create_engines.ponder.choosing_a_fuel.header": {
       "h": "41bcb7c8016a",
@@ -3442,20 +3763,28 @@
       "t": "每增加两个气缸，就添加一个两侧各带一个气缸的曲拐：六个曲拐便可组成一台 V12 发动机。"
     },
     "create_engines.ponder.compact_v.text_6": {
-      "h": "80ffc3cf8ef7",
-      "t": "这也是大型发动机保持刚度的方法。长曲轴在负载下会发生扭曲：单根曲轴上超过八个普通曲拐（轻型为五个，重型为十六个）后就会损失额定值，每个曲拐约损失百分之二点五。"
+      "h": "17ba2279e932",
+      "t": "这也是大型发动机保持刚性的方式。长曲轴在负载下会扭曲：在同一曲轴上超过八个普通或平衡曲拐（轻型为五个，重型为十六个）会降低额定性能，每个曲拐约损失百分之二点五。"
     },
     "create_engines.ponder.compact_v.text_7": {
       "h": "a6d6e0739352",
       "t": "V12 发动机只有六个曲拐，毫无性能损失，而直列十二缸则有十二个曲拐。以 1:1 齿轮相连的曲轴算作独立的管线。"
+    },
+    "create_engines.ponder.compact_v.text_8": {
+      "h": "3257044a5490",
+      "t": "如果 V 型引擎的缸列夹角不匹配其气缸数，就无法在单个销上平稳点火。拿着分体销右键点击带有连杆的气缸，该连杆就会随其曲拐上的第二个销运动。空手潜行可将其取下。"
+    },
+    "create_engines.ponder.compact_v.text_9": {
+      "h": "e1ef837077fb",
+      "t": "曲拐的分体销角度是第二个数值面板（步长 5°），用于设置该销偏转的距离。45°、60°、75° 或 90° 的 V 型双缸，或者 60° 或 90° 的 V4 或 V6 就能平稳点火；正时工具的平滑模式会自动为你设置好。"
     },
     "create_engines.ponder.compression.header": {
       "h": "0be2e176c409",
       "t": "选择活塞"
     },
     "create_engines.ponder.compression.text_1": {
-      "h": "ca141faf8717",
-      "t": "发动机活塞是基础款式。使用精密构件制作的锻造活塞更轻、阻力更小，且在磨损模式下寿命要长得多。以下两种活塞均由其制成。"
+      "h": "89374b3b49be",
+      "t": "发动机活塞是基础活塞。使用精密构件制作的锻造活塞更轻、阻力更小，且在磨损模式下寿命长得多。接下来的两种活塞均由它制成。"
     },
     "create_engines.ponder.compression.text_2": {
       "h": "4932758be095",
@@ -3558,8 +3887,12 @@
       "t": "普通曲拐是全能选手，最适合 6 到 8 个曲拐的管线。通过动力锯切割制成的轻型曲拐摩擦阻力最小、提速最快，但在超过 5 个曲拐时会发生形变。"
     },
     "create_engines.ponder.crankshaft.text_8": {
-      "h": "958e6add6145",
-      "t": "重型曲拐（用机械手将铁块装配上去制成）可让低速网络下的一个或两个气缸运行更平稳，并在多达十六个曲拐时仍能保持刚度，但阻力更大且提速更慢。"
+      "h": "d0ddc818efa8",
+      "t": "重型曲拐是用铁块施加到曲拐上制成的，它通过质量平抑粗暴发动机的波动，且能维持多达十六个曲拐的刚度，非常适合长缸列，但阻力更大且提速较慢。"
+    },
+    "create_engines.ponder.crankshaft.text_9": {
+      "h": "f9d93d2c874c",
+      "t": "平衡曲拐是用锌锭施加到曲拐上制成的，配有平衡重，无需飞轮的质量即可抵消其气缸的部分扭矩脉动。它适合需要高转速的一到二缸发动机，但会增加少许摩擦阻力。"
     },
     "create_engines.ponder.cylinder.header": {
       "h": "3df0d841707d",
@@ -3678,8 +4011,8 @@
       "t": "气缸盖的两个附加配件需要消耗电池电量。两者均为增益效果：在没有富余电量时，缸盖的运作状态与未安装时完全相同。"
     },
     "create_engines.ponder.electric_parts.text_2": {
-      "h": "c33abcd50977",
-      "t": "将喷油器辅助器右击安装到装有喷油器的缸盖上，每次喷油消耗 100 FE 使燃油雾化更细腻：点火更早、燃烧更快，且喷油器在其极限状态下能多输送一半的油量。请在拆卸喷油器之前先将其取下。"
+      "h": "6eadb5bfd5c6",
+      "t": "拿着喷油器辅助器右键点击装有喷油器的缸盖或转子壳体，每次喷射消耗 100 FE 来将燃料雾化得更细：点火更快、燃烧更迅速，并且喷油器在极限状态下的通过量提升一半。请在拆卸喷油器前先将其拆下。"
     },
     "create_engines.ponder.electric_parts.text_3": {
       "h": "c91f6d08220f",
@@ -3690,8 +4023,12 @@
       "t": "更强的火花可以点燃更稀薄的混合气，使气体燃烧稍快一些，并能烧尽可能污染普通火花塞的烟灰。"
     },
     "create_engines.ponder.electric_parts.text_5": {
-      "h": "8ff20b1f412e",
-      "t": "两者都仅从非备用电池中取电，因此对电池使用扳手可保留供起动机和火花塞使用的电量。佩戴护目镜查看缸盖会显示已安装的部件；测功机仅在缸列有多余电量时才会对其进行评估。"
+      "h": "e4074512ab06",
+      "t": "等离子喷射系统可以替代火花塞：燃烧更快、混合气更稀薄且无烟灰，每次点火消耗 400 FE（火花塞为 200 FE）。无法在其上安装点火线圈。"
+    },
+    "create_engines.ponder.electric_parts.text_6": {
+      "h": "50e3a204c1e1",
+      "t": "助力与线圈仅从非备用电池中汲取电量，因此对电池使用扳手可为其保留电量供起动机和火花塞使用。佩戴护目镜看向缸盖可查看已安装的部件；测功机仅在电池有多余电量时才会对其进行测定。"
     },
     "create_engines.ponder.engine_casing.header": {
       "h": "3736ca80c202",
@@ -3738,8 +4075,8 @@
       "t": "“发动机转速”为辉光管提供 RPM 数据，“发动机马力”提供其功率。“发动机负载”、“机油状况”、“平稳度”和“磨损”各显示为百分比或进度条。"
     },
     "create_engines.ponder.engine_readouts.text_4": {
-      "h": "e42d6c6d1f0f",
-      "t": "“负载”是指动力网络索取的负荷占其额定负荷的比例。“温度”显示度数，或在方块变热时显示满格进度条。此外还有“发动机增压”和“发动机额定扭矩”，而“发动机故障”则会指出具体问题所在。"
+      "h": "0e27f145302e",
+      "t": "负载是指网络向其索取额定功率的比例。温度显示具体度数（单位取决于连接设置），或者显示一个当方块变热时填满的进度条。发动机增压和发动机额定扭矩也会显示在这里，而发动机故障会列出具体问题。"
     },
     "create_engines.ponder.engine_readouts.text_5": {
       "h": "1640689ecc24",
@@ -3838,8 +4175,8 @@
       "t": "做功冲程会猛烈推动曲轴，而其间的其他冲程只会产生阻力。转速在每个循环中都会剧烈波动，但 Create 动力网络需要的是平稳的扭矩，而非脉冲式的冲击。"
     },
     "create_engines.ponder.flywheel.text_2": {
-      "h": "ecd6ad1c7357",
-      "t": "因此，运转颠簸的发动机额定值会降低。转速波动越厉害，被白白浪费的扭矩就越多：最高可达五分之二。佩戴护目镜查看曲轴可显示这一损失。"
+      "h": "af46f4006766",
+      "t": "因此，运转粗暴的发动机额定功率较低。引擎脉动越剧烈，未利用的扭矩就越多，最高可达五分之二。戴着工程师护目镜看向曲轴会显示损失；戴着护目镜潜行可查看可能的原因及修改建议。"
     },
     "create_engines.ponder.flywheel.text_3": {
       "h": "78e8e5984663",
@@ -3878,8 +4215,8 @@
       "t": "在烈焰人燃烧室或排气热交换器上加热时，工作盆可将植物油与煤炭炼制成柴油。随后柴油可与烈焰粉裂化为汽油，或与荧石粉裂化为煤油。"
     },
     "create_engines.ponder.fuels.text_4": {
-      "h": "e58b38c2be64",
-      "t": "糖醪与 1 份糖和 1 个苹果或任意蘑菇可发酵成 35 mB 乙醇。植物油与少量乙醇和骨粉可制成多于所消耗植物油量的柴油，并副产甘油。"
+      "h": "fc04e5462028",
+      "t": "糖醪由糖和苹果或任意蘑菇发酵成 35 mB 的乙醇。植物油加上少许乙醇或甲醇以及骨粉可以制出比消耗的油脂更多的柴油，并副产甘油。"
     },
     "create_engines.ponder.fuels.text_5": {
       "h": "fa5b194703d8",
@@ -3994,8 +4331,8 @@
       "t": "换用流体储罐则可作为以同样方式加热的锅炉：被引燃相当于一级锅炉，沸腾相当于两级锅炉。在其上方安装机械动力蒸汽引擎，其产生的动力便能与发动机叠加：利用本会从烟囱排走的废热实现联合循环。"
     },
     "create_engines.ponder.heat_exchanger.text_9": {
-      "h": "36b679a6a480",
-      "t": "热传递也是双向的：在热交换器旁放置烈焰人燃烧室可以在冷机启动前预热发动机缸体，从而使其更容易点火。"
+      "h": "d6881e86b0b8",
+      "t": "热量也可以反向作用：在热交换器旁放置烈焰人燃烧室、点燃的营火、火、熔岩或岩浆块，可以在启动前预热寒冷的发动机缸体，使其更容易着火。"
     },
     "create_engines.ponder.heavy_starter.header": {
       "h": "f12e6420e2c8",
@@ -4257,6 +4594,10 @@
       "h": "fde0fcd3c721",
       "t": "发动机对外界产生的作用发生在结构实际所在之处：排气与烟雾、雨水落在灼热缸盖上蒸发产生的蒸汽、电池带来的寒冷，以及通过“真实污染（Pollution of the Realms）”经由排气管排放的气体。"
     },
+    "create_engines.ponder.moving_engine.text_5": {
+      "h": "30173d02b310",
+      "t": "发动机绝不能在水下运行。在《Create: Deep Seas》潜艇的干燥密封舱内，或《Create: Atmospherics》的干燥空间内，它可以运行，但开在船壳外的进气或排气会被淹没。"
+    },
     "create_engines.ponder.muffler.header": {
       "h": "8cb639a0f01d",
       "t": "排气消音"
@@ -4354,8 +4695,8 @@
       "t": "温度过高则会导致过热：从 140°C 开始，每次燃烧都会损失部分热量，在 165°C 时损失高达四分之一的动力。随着发动机冷却，动力会逐渐恢复。在关闭磨损模式时，不会损坏部件。"
     },
     "create_engines.ponder.radiator.text_3": {
-      "h": "3395e5eadb48",
-      "t": "较冷的发动机进气更充沛。油底壳中的水或发动机冷却液能够带走热量，但会在此过程中被消耗；散热器则能循环保留冷却液。"
+      "h": "2fc75e347f5a",
+      "t": "温度更低的发动机呼吸更顺畅，有两种降温方法。在油底壳中加入水或发动机冷却液可以带走热量并在过程中被消耗；散热器则能保留其冷却液。"
     },
     "create_engines.ponder.radiator.text_4": {
       "h": "895a0299f079",
@@ -4374,8 +4715,8 @@
       "t": "置于其上方的工作盆或锅炉可以利用废热：只要散热器散发的热量足够，即可算作普通加热源。但它绝不会达到超级加热状态。"
     },
     "create_engines.ponder.radiator.text_8": {
-      "h": "1d810e9f9215",
-      "t": "若要热机启动发动机，可在其排气管路中的排气热交换器旁放置烈焰人燃烧室：在发动机打火前它就能预热缸体。"
+      "h": "a3baa069f0e6",
+      "t": "若要预热启动发动机，可在排气管路的排气热交换器旁放置烈焰人燃烧室、点燃的营火或其他热源：它会在发动机点火前预热缸体。"
     },
     "create_engines.ponder.rain_cap.header": {
       "h": "fc6630e249fd",
@@ -4422,10 +4763,14 @@
       "t": "每条路线都会消耗一种催化剂：柴油消耗煤炭，汽油消耗烈焰粉，煤油消耗萤石粉，乙醇消耗下界疣，粗制甲醇消耗原木。可直接手动交给再沸器，或用漏斗喂入。"
     },
     "create_engines.ponder.refinery.text_5": {
-      "h": "f75adfb36988",
-      "t": "工作时观察窗会发光。催化剂和基座下方的热源决定了精炼路线，更高更宽的塔运行速度更快，且产出高于在工作盆中处理同等原料。冷凝器上的火炬塔在运行时会持续燃烧，仅作装饰。"
+      "h": "b5e6bec400c6",
+      "t": "当它工作时视窗会发光。催化剂和底座下方的热量决定了路线，更宽更高的塔身运行更快，且产出多于工作盆中的同种原料。"
     },
     "create_engines.ponder.refinery.text_6": {
+      "h": "f74d44b630d8",
+      "t": "冷凝器上的火炬塔会在塔身运行时燃烧。管道接入其侧面或底部的废机油会被彻底烧掉，速度为每秒 50 mB，无论火炬塔是否在塔身上点燃。"
+    },
+    "create_engines.ponder.refinery.text_7": {
       "h": "bb4d20a452ee",
       "t": "佩戴护目镜看向任意部件均可获知停机原因：缺少原料、温度过低、缺少催化剂或产物已满。"
     },
@@ -4482,8 +4827,8 @@
       "t": "在活塞气缸因转速过高而通气受阻的高转速区间，转子依然能够顺畅呼吸，因此它很适合高转速运转。但产生同等功率它所消耗的燃料和机油要比活塞发动机更多。"
     },
     "create_engines.ponder.rotor.text_8": {
-      "h": "7a3a03c152bf",
-      "t": "由于没有凸轮轴，需要通过在其排气管上安装排气制动器来使其熄火停机。其他转子、点火线圈以及在磨损模式下的新顶端密封片均可通过右键安装：详见“选择活塞”。"
+      "h": "0a009d32533c",
+      "t": "在没有凸轮轴的情况下，它由排气管路中的排气制动器止动。其他转子可以通过右键点击安装（参见“选择活塞”），喷油器辅助器、点火线圈以及在磨损模式下的全新顶端密封片也是如此。"
     },
     "create_engines.ponder.soot_trap.header": {
       "h": "2f9ff0dfc90d",
@@ -4549,6 +4894,38 @@
       "h": "64caf60eecd5",
       "t": "混合气过浓运转会使火花塞积碳结垢，导致其失火，直到积碳烧尽为止。在火花塞上安装点火线圈可以烧除积碳：详见“消耗电量”。"
     },
+    "create_engines.ponder.split_pin.header": {
+      "h": "4a066cd9049c",
+      "t": "安装分体销"
+    },
+    "create_engines.ponder.split_pin.text_1": {
+      "h": "efe1d13ac74b",
+      "t": "同一个曲拐上的两个气缸，一个缸列垂直放置，另一个向北开孔，组成一个 90° 的 V 型双缸。两条连杆都随曲拐的这一个销运动，因此它们的活塞会在相差四分之一圈时达到顶峰。"
+    },
+    "create_engines.ponder.split_pin.text_2": {
+      "h": "77d64487333a",
+      "t": "四冲程气缸每 720° 点火一次，因此这两个气缸只能相隔 270° 和 450° 点火：一次短间隔，接着一次长间隔。只要它们共用一个销，任何曲拐或凸轮设置都无法将其平抑。"
+    },
+    "create_engines.ponder.split_pin.text_3": {
+      "h": "2e60cd2aac57",
+      "t": "拿着分体销右键点击曲拐。现在曲拐拥有两个销，各占一半长度，两条连杆沿轴线并排随各自的销运动。"
+    },
+    "create_engines.ponder.split_pin.text_4": {
+      "h": "b4d59f886de8",
+      "t": "现在曲拐在其曲拐角下方显示第二个数值框：分体销角度（步长 5°）。它决定了两个销相隔多远（在曲拐角两侧各占一半），从而使一个连杆的上止点后移，另一个前移。"
+    },
+    "create_engines.ponder.split_pin.text_5": {
+      "h": "a70cfda41ee3",
+      "t": "在这里调整到四分之一转，两个活塞同时达到峰值，凸轮将它们分别以一个完整的转角启动：一个每 360° 启动一次，尽可能均匀，就像两个气缸一样。"
+    },
+    "create_engines.ponder.split_pin.text_6": {
+      "h": "38eb65a55254",
+      "t": "正时工具的“平滑”模式会随曲拐和凸轮一起选择分体销角度。它的其他模式则保持原样。"
+    },
+    "create_engines.ponder.split_pin.text_7": {
+      "h": "7894f3cf6305",
+      "t": "V4 或 V6 的工作原理相同，配有一对气缸的每个曲拐上都有一个销。只有一个气缸或两个呈直线相对的气缸的曲拐无法从中获益。空手潜行可取下分体销。"
+    },
     "create_engines.ponder.starter.header": {
       "h": "fc1b619aa65c",
       "t": "启动发动机"
@@ -4605,6 +4982,18 @@
       "h": "28f2caa351b2",
       "t": "其侧面不伸出传动轴，因此两台发动机始终保留在各自独立的动力网络中。"
     },
+    "create_engines.ponder.summing_differential.text_6": {
+      "h": "a266d3796910",
+      "t": "两个面板位于没有传动杆的轴面上。上方的是扭矩调盘：它可将输出扭矩的百分之三十至百分之七十分配给位于西侧或北侧的发动机A，其余分配给另一台发动机。在以大发动机为主、小发动机为辅时可设置为70。"
+    },
+    "create_engines.ponder.summing_differential.text_7": {
+      "h": "7e2af64ec94b",
+      "t": "下方的是超越离合器，默认关闭。它会在一台发动机转速低于另一台的百分之六十时将其脱开，直到恢复至百分之七十五以上，此时仅由另一台发动机运行。若没有它，停转的发动机将无法提供动力，导致带载输出端熄火。"
+    },
+    "create_engines.ponder.summing_differential.text_8": {
+      "h": "856918701cc9",
+      "t": "戴着佩戴工程师眼镜时可以看到每台发动机的转速、扭矩份额以及是否已被脱开。显示链接器可以读取任意一台发动机的份额。"
+    },
     "create_engines.ponder.sump.header": {
       "h": "44588cc3819c",
       "t": "油底壳"
@@ -4646,8 +5035,8 @@
       "t": "机油会随使用而劣化变质，劣化的机油会产生稍大的阻力。在油底壳的数值面板上设置换油：劣化的机油会作为废机油被排出，同时管道注入的新鲜机油会取而代之。"
     },
     "create_engines.ponder.sump.text_7": {
-      "h": "9ba8509b2e2d",
-      "t": "废机油必须通过管道排出，否则换油就会停止。可以将其作为劣质燃料燃烧、重新熬炼回机油、焦化成木炭，或者直接排掉：详见《在工作盆中制作燃料》。"
+      "h": "3a35373db028",
+      "t": "废机油必须通过管道抽走，否则热交换会停止。可以将其作为劣质燃料烧掉，煮回机油，炼成木炭（参见“在工作盆中制备燃料”），或者在火炬塔中烧掉。"
     },
     "create_engines.ponder.sump.text_8": {
       "h": "8939b9f3783c",
@@ -4710,8 +5099,8 @@
       "t": "冷却后的空气密度更高，因此在相同增压值下能装入更多空气，且初始温度较低的混合气在点火前更不易自燃。中冷器芯体会造成约百分之四的增压压力损失。"
     },
     "create_engines.ponder.supercharger.text_8": {
-      "h": "26fe775cc586",
-      "t": "串联级联复合：空气依次流经各个压缩机，其压力因此成倍叠加，同时每个涡轮都会增加排气背压。涡轮的废气旁通阀会检测该进气压力，因此串联的涡轮会维持所有涡轮中设定的最高上限。"
+      "h": "6c326a0dd201",
+      "t": "串联的多级会产生复合增压：空气依次穿过每个增压器，因此它们的压力会相乘，并且每个涡轮都会增加排气背压。但涡轮的废气旁通阀会读取整体进气量，因此叠放的涡轮只会保持其中设置的最高极限。"
     },
     "create_engines.ponder.supercharger.text_9": {
       "h": "9f77eb8b2d84",
@@ -4738,8 +5127,8 @@
       "t": "怠速限位可通过数值面板进行设定，即无信号时阀门的常开开度：范围从5%%到100%%，步进为5%%，初始值为20%%。若发动机需要强劲的怠速，请将其调高；若仅需维持勉强运转，请将其调低。"
     },
     "create_engines.ponder.throttle.text_4": {
-      "h": "77d5069bb3db",
-      "t": "红石信号会将其打开，从无信号时的怠速限位平滑过渡到全强度时的全开状态。拉杆、比较器或踏板的作用就如同油门踏板。"
+      "h": "1ae7da35cb58",
+      "t": "红石信号会将其打开，无信号时处于怠速止动状态，满信号强度时完全打开。拉杆、按钮或压力板可以安装在它的任意面上，作用类似于油门踏板。"
     },
     "create_engines.ponder.throttle.text_5": {
       "h": "ea752554fa09",
@@ -4788,6 +5177,38 @@
     "create_engines.ponder.timing_tool.text_6": {
       "h": "ad12a0aa75b7",
       "t": "燃油已由MAF传感器或闭合油门齿条控制的缸盖将保持不变。高于调校转速时，混合气会再次偏浓。"
+    },
+    "create_engines.ponder.torsen_differential.header": {
+      "h": "8ca860232c24",
+      "t": "感应扭矩式差速器"
+    },
+    "create_engines.ponder.torsen_differential.text_1": {
+      "h": "d2bbd0e9ea10",
+      "t": "感应扭矩式差速器是一种能自行决定抓地力的差速器。它会读取两侧的负载，无需调盘或红石信号来指示其锁定程度。"
+    },
+    "create_engines.ponder.torsen_differential.text_2": {
+      "h": "d99297c519db",
+      "t": "当较重一侧的负载在较轻一侧的偏置比范围内时，两侧会锁定在一起同步旋转。车轮共同分担驱动力，任何一轮都不会独自空转。"
+    },
+    "create_engines.ponder.torsen_differential.text_3": {
+      "h": "66b6e97e3637",
+      "t": "超出偏置比后，抓地力会平滑下降，绝不会突然中断。失去部分负载的一侧转速会略微加快，另一侧则会等幅放慢。完全无负载的一侧会像开放式差速器一样被彻底释放。"
+    },
+    "create_engines.ponder.torsen_differential.text_4": {
+      "h": "9a44d6efc867",
+      "t": "面板用于设置偏置比，范围从1.5:1到5:1。偏置比越高，越能在较大的负载差下保持两侧锁定。"
+    },
+    "create_engines.ponder.torsen_differential.text_5": {
+      "h": "995fda9aeb90",
+      "t": "它无法对悬空的车轮起作用。悬空的车轮几乎没有负载，超出了任何偏置比，因此它会高速空转，而着地的车轮几乎得不到动力。它能帮助失去部分抓地力的车轮，但帮不了彻底离开地面的车轮。"
+    },
+    "create_engines.ponder.torsen_differential.text_6": {
+      "h": "c72db939e35c",
+      "t": "这就是红石锁定的作用。在空置轴面上施加任意强度的红石信号都会将其完全锁定，就像普通差速器一样，无论负载如何。"
+    },
+    "create_engines.ponder.torsen_differential.text_7": {
+      "h": "99536b883d28",
+      "t": "旁边的比较器可以读取若不锁定时的两侧转速差异程度，就像在差速器上一样，因此你可以用它来控制自定义的锁定机制。戴着佩戴工程师眼镜时可以看到偏置比及其提供的抓地力。"
     },
     "create_engines.ponder.transmission.header": {
       "h": "46a3d8ea2eaf",
@@ -4890,20 +5311,44 @@
       "t": "缺少排气：燃烧后的废气必须有排出通道。排气口被遮挡或没入水中，与根本没有排气管一样会导致气缸停转。"
     },
     "create_engines.ponder.troubleshooting_start.text_6": {
-      "h": "0f1f030e32e3",
-      "t": "缺少电火花：汽油、煤油、乙醇和甲醇无法单靠压燃点火。火花塞需要与发动机相连的充好电的电池。护目镜会提示“火花塞未点火”。"
+      "h": "e19037055e48",
+      "t": "无火花：汽油、煤油、乙醇和甲醇无法仅靠压缩点燃。火花塞需要触及发动机的已充电电池，或者可以在油底壳中使用柴油作为引燃喷射。护目镜会提示“火花塞未点火”。"
     },
     "create_engines.ponder.troubleshooting_start.text_7": {
-      "h": "fcfbae02f2b3",
-      "t": "没有外力驱动：停转的发动机必须通过曲轴上的起动机或手摇曲柄进行盘车，达到足够转速使混合气升温且凸轮打开气门。柴油引燃可替代火花塞。"
+      "h": "9a91ba989c04",
+      "t": "无转动源：熄火的发动机必须通过起动机或曲轴上的手摇曲柄带动旋转，且速度要足够快，以便混合气发热并且凸轮打开气阀。起动机仅靠已充电电池就能带动机油发动机。"
     },
     "create_engines.ponder.troubleshooting_start.text_8": {
-      "h": "b9b01eccfcf7",
-      "t": "低温：冰冷的气缸体阻力大且燃烧微弱，乙醇和压榨油表现最差，汽油最好。稍开节气门并等待片刻，或在热交换器旁放置烈焰人燃烧室，使其在启动前即已预热。"
+      "h": "7632971c446d",
+      "t": "过冷：寒冷的缸体阻力大且燃烧微弱，乙醇和压榨植物油表现最差，汽油最好。稍微踩一点节气门并等待一分钟，或者在排气热交换器旁放置烈焰人燃烧室或点燃的营火，以便在启动时就已经变暖。"
     },
     "create_engines.ponder.troubleshooting_start.text_9": {
       "h": "74699322ba4c",
       "t": "缺少活塞、连杆或缸盖，或者气缸未安装在曲拐上，都会导致该气缸彻底失效。戴护目镜看气缸会明确列出缺失的部件。"
+    },
+    "create_engines.ponder.turbo_piped.header": {
+      "h": "cf69b327eb7a",
+      "t": "连接涡轮增压器管道"
+    },
+    "create_engines.ponder.turbo_piped.text_1": {
+      "h": "1a5474b24250",
+      "t": "涡轮增压器无需直接接触缸盖或气口。在这里，排气歧管将两个缸盖的废气汇集到涡轮端面，因此歧管上的每个气缸都能驱动同一个叶轮。"
+    },
+    "create_engines.ponder.turbo_piped.text_2": {
+      "h": "a28e17575c14",
+      "t": "废气从侧面（此处为顶部）排出，新鲜空气从压气机入口端进入。排气口和进气口可以连接任意长度的管道。"
+    },
+    "create_engines.ponder.turbo_piped.text_3": {
+      "h": "5337807adec4",
+      "t": "增压后的空气从另一个侧面排出并流向缸盖。涡轮端面只接收废气，压气机端面只接收进气，而四个侧面则可连接任何接过来的管道。"
+    },
+    "create_engines.ponder.turbo_piped.text_4": {
+      "h": "4c43457eabf6",
+      "t": "将涡轮增压器远离缸盖放置可以为管道腾出空间。在压气机和缸盖之间安装中冷器可以冷却进气。"
+    },
+    "create_engines.ponder.turbo_piped.text_5": {
+      "h": "9bfb4812b0ca",
+      "t": "只有连接关系重要，形状并不影响。缸盖也可以直接螺栓固定到压气机端或涡轮端，另一端则通过管道连接。"
     },
     "create_engines.ponder.turbo_tuning.header": {
       "h": "fa2931ac6b92",
@@ -4929,6 +5374,26 @@
       "h": "f2d74f92698e",
       "t": "可变截面涡轮增压器由涡轮增压器与精密构件制成。机械增压器对应的升级版本为可变驱动机械增压器：详见《机械增压器、中冷器与多级增压》。"
     },
+    "create_engines.ponder.turbo_twin.header": {
+      "h": "1c9a4aa26f97",
+      "t": "双涡轮增压器"
+    },
+    "create_engines.ponder.turbo_twin.text_1": {
+      "h": "7287ddc9f86b",
+      "t": "一台发动机可以配备多个涡轮增压器。在这里，每个缸盖的废气分别驱动各自的涡轮增压器。"
+    },
+    "create_engines.ponder.turbo_twin.text_2": {
+      "h": "5201ddf81a67",
+      "t": "两个压气机并联接入同一条进气管道：每个气缸获得它们的平均增压压力，而且两个较小的叶轮比一个大叶轮起压更快。"
+    },
+    "create_engines.ponder.turbo_twin.text_3": {
+      "h": "b9d179b8b1b9",
+      "t": "如果为每个涡轮增压器提供独立的进气管道（例如分别连至 V 型发动机的一个缸列），则每个涡轮增压器仅为其对应的气缸增压。"
+    },
+    "create_engines.ponder.turbo_twin.text_4": {
+      "h": "ce91e434af1a",
+      "t": "在同一管道中前后串联的涡轮增压器则会叠加增压压力：详见机械增压器、中冷器与多级增压。"
+    },
     "create_engines.ponder.turbocharger.header": {
       "h": "0ad69b2b0957",
       "t": "强制进气"
@@ -4948,6 +5413,10 @@
     "create_engines.ponder.turbocharger.text_12": {
       "h": "a7a6abbf50e2",
       "t": "机械增压器在其他工况下同样值得选用：无需等待排气即可瞬时建立增压。何时改选机械增压器请参阅其对应页面。"
+    },
+    "create_engines.ponder.turbocharger.text_13": {
+      "h": "d3165fae25b3",
+      "t": "将两个气口直接用螺栓固定上去，只是连接涡轮增压器最简短的方式。接下来的几页将展示由歧管和管道供气的涡轮增压器，以及双涡轮增压布局。"
     },
     "create_engines.ponder.turbocharger.text_2": {
       "h": "361ada3d6308",
@@ -5033,6 +5502,10 @@
       "h": "d312403c1f07",
       "t": "保持机油充足并确保发动机冷却良好，护目镜会在出现险情前发出警示。"
     },
+    "create_engines.ponder.wear_and_tear.text_15": {
+      "h": "dfd0aff70603",
+      "t": "在柴油发动机上，磨损的涡轮可能将机油漏进进气管路。发动机会烧掉机油并突破调速器的限制飞车：将节气门关到最低怠速限位切断空气，或拆断进气管路。"
+    },
     "create_engines.ponder.wear_and_tear.text_2": {
       "h": "5cdd8fdcd658",
       "t": "发动机转速越高、温度越高、机油越少，活塞、连杆和气缸盖垫片的磨损就越快，而在增压下垫片磨损尤甚。爆震（增压导致火花塞点火式发动机的混合气提前自燃）会使活塞磨损更加剧烈。"
@@ -5066,12 +5539,12 @@
       "t": "严重磨损的垫片可能会冲毁：其下方的气缸将冒烟停机，直至换上新垫片。"
     },
     "create_engines.recipe.fuel.boost.limited": {
-      "h": "c7fef7193a7b",
-      "t": "增压下容易过早自燃，混合气温度阈值：%1$s°C"
+      "h": "49d5e222286f",
+      "t": "增压下容易过早自燃，混合气温度阈值：%1$s"
     },
     "create_engines.recipe.fuel.boost.takes": {
-      "h": "a5aef2b471f4",
-      "t": "耐受高增压：混合气温度超过%1$s°C时才会过早自燃"
+      "h": "95b609b409a4",
+      "t": "耐受高增压：混合气温度超过%1$s时才会过早自燃"
     },
     "create_engines.recipe.fuels.title": {
       "h": "cd55a9e82486",
@@ -5429,13 +5902,17 @@
       "h": "b7900e62894a",
       "t": "潜行对准方块使用可将一桶此液体倾倒在地面上"
     },
+    "create_engines.tooltip.part.balanced_crank_throw": {
+      "h": "0fc6c0a525e0",
+      "t": "配重可以抵消 30%% 的气缸震动，而无需飞轮的质量：最适合用于粗糙的单缸或双缸发动机，并且需要高转速。摩擦力会略有增加。"
+    },
     "create_engines.tooltip.part.crank_throw": {
       "h": "99c4456b66dc",
       "t": "全能型：最适合6到8个曲拐的轴系"
     },
     "create_engines.tooltip.part.heavy_crank_throw": {
-      "h": "b1d774900dcd",
-      "t": "可平抑低速动力网络中一至两个气缸的波动；刚性可支撑多达16个曲拐。摩擦阻力较大，提速较慢"
+      "h": "a4a34bcc1fa4",
+      "t": "通过质量平抑粗暴的发动机；维持多达 16 个曲拐的刚度，适合长缸列。摩擦阻力更大，提速较慢"
     },
     "create_engines.tooltip.part.high_compression_piston": {
       "h": "7a9b352fec50",
@@ -5468,6 +5945,10 @@
     "create_engines.tooltip.part.precision_rotor": {
       "h": "57d0553468df",
       "t": "更轻量，阻力更小。为涡轮或热交换器提供更多排气"
+    },
+    "create_engines.tooltip.part.split_pin": {
+      "h": "4bb09e4ce3ac",
+      "t": "安装在曲拐上：曲拐将获得两个销，由分体销角度隔开，其上 V 型的两条连杆并排各随一个销运动，使 V 型平稳点火"
     },
     "create_engines.tooltip.rod.heavy": {
       "h": "70baf55b1c37",
@@ -5504,6 +5985,10 @@
     "create_engines.value.fuel_metering": {
       "h": "49e9fb1ba8f9",
       "t": "燃油计量"
+    },
+    "create_engines.value.gear": {
+      "h": "d6eaec65e742",
+      "t": "齿轮"
     },
     "create_engines.value.governed_speed": {
       "h": "f39ac27ea4c4",
@@ -5585,6 +6070,10 @@
       "h": "9a085dd854f0",
       "t": "运动"
     },
+    "create_engines.value.split_angle": {
+      "h": "0a9bd2b80ba8",
+      "t": "分体销角度"
+    },
     "create_engines.value.spring_pack": {
       "h": "00b73d04a15e",
       "t": "弹簧组"
@@ -5600,6 +6089,14 @@
     "create_engines.value.spring_pack.stiff": {
       "h": "b32386fd2fbd",
       "t": "硬 %1$s"
+    },
+    "create_engines.value.summing_bias": {
+      "h": "b651e27af59e",
+      "t": "分配至发动机A的扭矩"
+    },
+    "create_engines.value.summing_clutch": {
+      "h": "384ef80ea572",
+      "t": "超越离合器"
     },
     "create_engines.value.sump_signal": {
       "h": "f225ca9acdef",
@@ -5632,6 +6129,14 @@
     "create_engines.value.throw_angle": {
       "h": "423e5201cebf",
       "t": "曲拐角度"
+    },
+    "create_engines.value.torque_split": {
+      "h": "395983bba682",
+      "t": "扭矩分配"
+    },
+    "create_engines.value.torsen_differential_ratio": {
+      "h": "adff9e1384cb",
+      "t": "偏置比"
     },
     "emi.category.create_engines.fuels": {
       "h": "cd55a9e82486",
@@ -5865,6 +6370,10 @@
       "h": "9a88ac34d13c",
       "t": "植物油桶"
     },
+    "item.create_engines.plasma_injection_system": {
+      "h": "ae78c91de4fe",
+      "t": "等离子喷射系统"
+    },
     "item.create_engines.precision_injector": {
       "h": "7625dacbd2f6",
       "t": "精密喷油器"
@@ -5893,6 +6402,10 @@
       "h": "6275a5bdd70c",
       "t": "火花塞"
     },
+    "item.create_engines.split_pin": {
+      "h": "301a25d39640",
+      "t": "分体销"
+    },
     "item.create_engines.stock_gasket": {
       "h": "ab8de951a07c",
       "t": "原厂垫片"
@@ -5916,6 +6429,34 @@
     "itemGroup.create_engines.main": {
       "h": "a8ba83051549",
       "t": "Create: Engine Engineer"
+    },
+    "itemGroup.create_engines.section.airflow": {
+      "h": "2f183817f623",
+      "t": "气流与冷却"
+    },
+    "itemGroup.create_engines.section.casings": {
+      "h": "78bb0d929e57",
+      "t": "机壳"
+    },
+    "itemGroup.create_engines.section.engine": {
+      "h": "8e75ebbdb215",
+      "t": "发动机"
+    },
+    "itemGroup.create_engines.section.fuel": {
+      "h": "b65c77214dda",
+      "t": "燃料与精炼"
+    },
+    "itemGroup.create_engines.section.other": {
+      "h": "f97e9da0e3b8",
+      "t": "其他"
+    },
+    "itemGroup.create_engines.section.parts": {
+      "h": "7ecc864c7263",
+      "t": "发动机部件"
+    },
+    "itemGroup.create_engines.section.tools": {
+      "h": "c0e7836bfb62",
+      "t": "动力与工具"
     },
     "plugin_create_engines": {
       "h": "a8ba83051549",
@@ -5984,6 +6525,10 @@
     "tag.item.create_engines.ferments_mash": {
       "h": "a4d6202127fe",
       "t": "醪液原料"
+    },
+    "tag.item.create_engines.sunflowers": {
+      "h": "5d4ac5019865",
+      "t": "向日葵"
     },
     "tag.item.curios.head": {
       "h": "9dff3aa63aa7",

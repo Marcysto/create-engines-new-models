@@ -23,10 +23,12 @@ public class CEPonderPlugin implements PonderPlugin {
 		PonderSceneRegistrationHelper<ItemProviderEntry<?, ?>> scenes = helper.withKeyFunction(RegistryEntry::getId);
 
 		scenes.forComponents(CEBlocks.CRANKSHAFT, CEBlocks.CRANK_THROW, com.createengines.registry.CECrankBlocks.LIGHT_CRANK_THROW,
-				com.createengines.registry.CECrankBlocks.HEAVY_CRANK_THROW)
+				com.createengines.registry.CECrankBlocks.HEAVY_CRANK_THROW,
+				com.createengines.registry.CECrankBlocks.BALANCED_CRANK_THROW)
 			.addStoryBoard("crankshaft", CrankScenes::crankshaft);
 		scenes.forComponents(CEBlocks.CRANKSHAFT, CEBlocks.CRANK_THROW, com.createengines.registry.CECrankBlocks.LIGHT_CRANK_THROW,
-				com.createengines.registry.CECrankBlocks.HEAVY_CRANK_THROW)
+				com.createengines.registry.CECrankBlocks.HEAVY_CRANK_THROW,
+				com.createengines.registry.CECrankBlocks.BALANCED_CRANK_THROW)
 			.addStoryBoard("coupled_cranks", DrivelineScenes::coupledCranks);
 		// The injector's own page is about metering it; it is registered ahead of the cylinder scene so it comes first
 		scenes.forComponents(CEItems.FUEL_INJECTOR)
@@ -38,7 +40,10 @@ public class CEPonderPlugin implements PonderPlugin {
 			.addStoryBoard("camshaft", CrankScenes::camshaft);
 		scenes.forComponents(CEBlocks.CAMSHAFT, CEBlocks.CAM_LOBE)
 			.addStoryBoard("firing_order", CrankScenes::firingOrder);
-		scenes.forComponents(CEBlocks.CAM_LOBE, CEBlocks.CYLINDER, CEBlocks.CYLINDER_HEAD, CEBlocks.CRANK_THROW)
+		// The Split Pin's own page comes before the V page that also names it
+		scenes.forComponents(CEItems.SPLIT_PIN)
+			.addStoryBoard("split_pin", SplitPinScenes::splitPin);
+		scenes.forComponents(CEItems.SPLIT_PIN, CEBlocks.CAM_LOBE, CEBlocks.CYLINDER, CEBlocks.CYLINDER_HEAD, CEBlocks.CRANK_THROW)
 			.addStoryBoard("compact_v", CrankScenes::compactV);
 		scenes.forComponents(CEBlocks.INTAKE_MANIFOLD, CEBlocks.EXHAUST_MANIFOLD, CEBlocks.AIR_INTAKE,
 				CEBlocks.EXHAUST_OUTLET)
@@ -50,6 +55,10 @@ public class CEPonderPlugin implements PonderPlugin {
 			.addStoryBoard("airflow", HiFlowScenes::hiFlow);
 		scenes.forComponents(com.createengines.registry.CEDrivelineBlocks.DIFFERENTIAL)
 			.addStoryBoard("differential", DifferentialScenes::differential);
+		scenes.forComponents(com.createengines.registry.CEDrivelineBlocks.TORSEN_DIFFERENTIAL)
+			.addStoryBoard("torsen_differential", DifferentialScenes::torsen);
+		scenes.forComponents(com.createengines.registry.CEDrivelineBlocks.CENTER_DIFFERENTIAL)
+			.addStoryBoard("center_differential", VehicleDifferentialScenes::center);
 		scenes.forComponents(com.createengines.registry.CEDrivelineBlocks.SUMMING_DIFFERENTIAL)
 			.addStoryBoard("summing_differential", DifferentialScenes::summing);
 		scenes.forComponents(CEBlocks.THROTTLE)
@@ -87,7 +96,7 @@ public class CEPonderPlugin implements PonderPlugin {
 			.addStoryBoard("spark", AirFuelScenes::spark);
 		scenes.forComponents(CEBlocks.BATTERY, CEBlocks.DRY_CELL, CEBlocks.LARGE_BATTERY)
 			.addStoryBoard("spark", BatteryScenes::batterySizes);
-		scenes.forComponents(CEItems.INJECTOR_ASSIST, CEItems.IGNITION_COIL, CEBlocks.CYLINDER_HEAD)
+		scenes.forComponents(CEItems.INJECTOR_ASSIST, CEItems.IGNITION_COIL, CEItems.PLASMA_INJECTION_SYSTEM, CEBlocks.CYLINDER_HEAD)
 			.addStoryBoard("spark", BatteryScenes::electricParts);
 		scenes.forComponents(CEBlocks.STARTER)
 			.addStoryBoard("starter", StartingOilScenes::starter);
@@ -98,7 +107,9 @@ public class CEPonderPlugin implements PonderPlugin {
 		scenes.forComponents(CEBlocks.CRANKSHAFT, CEBlocks.CYLINDER, CEBlocks.EXHAUST_OUTLET)
 			.addStoryBoard("spark", TroubleshootingScenes::runningBadly);
 		scenes.forComponents(CEBlocks.TURBOCHARGER)
-			.addStoryBoard("turbocharger", InductionScenes::turbocharger);
+			.addStoryBoard("turbocharger", InductionScenes::turbocharger)
+			.addStoryBoard("turbo_piped", InductionScenes::turboPiped)
+			.addStoryBoard("turbo_twin", InductionScenes::turboTwin);
 		scenes.forComponents(CEBlocks.SUPERCHARGER, CEBlocks.VARIABLE_SUPERCHARGER, CEBlocks.INTERCOOLER)
 			.addStoryBoard("supercharger", InductionScenes::supercharger);
 		scenes.forComponents(CEBlocks.TURBOCHARGER)
@@ -144,6 +155,9 @@ public class CEPonderPlugin implements PonderPlugin {
 			.addStoryBoard("black_box", ToolScenes::blackBox);
 		scenes.forComponents(CEBlocks.VARIABLE_TURBOCHARGER, CEBlocks.TURBOCHARGER)
 			.addStoryBoard("turbo_tuning", InductionScenes::turboTuning);
+		scenes.forComponents(CEBlocks.VARIABLE_TURBOCHARGER)
+			.addStoryBoard("turbo_piped", InductionScenes::turboPiped)
+			.addStoryBoard("turbo_twin", InductionScenes::turboTwin);
 		scenes.forComponents(CEBlocks.MUFFLER)
 			.addStoryBoard("muffler", ExhaustCasingScenes::muffler);
 		scenes.forComponents(CEBlocks.RAIN_CAP)
@@ -156,7 +170,9 @@ public class CEPonderPlugin implements PonderPlugin {
 			.addStoryBoard("rain_cap", WearScenes::wearAndTear);
 		scenes.forComponents(CEBlocks.CRANKSHAFT, CEBlocks.CAST_FLYWHEEL, CEBlocks.DUAL_MASS_FLYWHEEL, CEBlocks.TURBOCHARGER, CEBlocks.ROTOR_HOUSING)
 			.addStoryBoard("rain_cap", AeronauticsScenes::movingEngine);
-		scenes.forComponents(CECasingBlocks.ENGINE_CASING)
+		// Every casing style opens the page (the clad shafts and cogwheels have no item, so no page of their own)
+		scenes.forComponents(CECasingBlocks.ENGINE_CASING, CECasingBlocks.ENGINE_RIVETED_CASING, CECasingBlocks.ENGINE_LOUVRED_CASING,
+				CECasingBlocks.ENGINE_WINDOW_CASING)
 			.addStoryBoard("engine_casing", ExhaustCasingScenes::engineCasing);
 		scenes.forComponents(CEBlocks.CRANKSHAFT, CEBlocks.CRANK_THROW, CEBlocks.ROTOR_HOUSING)
 			.addStoryBoard("engine_readouts", ToolScenes::engineReadouts);

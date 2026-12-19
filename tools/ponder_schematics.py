@@ -258,6 +258,68 @@ write_schematic("turbocharger", (7, 6, 7), [
     (1, 2, 3, "minecraft:redstone_block", {}),
 ])
 
+# A turbo away from the heads, with neither port on it: a manifold into its turbine face, air to its compressor face, and
+# both outlets leaving by side faces
+write_schematic("turbo_piped", (7, 6, 7), [
+    (1, 1, 3, ce("crankshaft"), axis("x")),
+    (2, 1, 3, ce("crank_throw"), axis("x")),
+    (3, 1, 3, ce("crank_throw"), axis("x")),
+    (4, 1, 3, ce("crankshaft"), axis("x")),
+    (2, 2, 3, ce("cylinder"), cylinder("up")),
+    (3, 2, 3, ce("cylinder"), cylinder("up")),
+    (2, 3, 3, ce("cylinder_head"), head("up")),
+    (3, 3, 3, ce("cylinder_head"), head("up")),
+    (2, 4, 3, ce("cam_lobe"), axis("x")),
+    (3, 4, 3, ce("cam_lobe"), axis("x")),
+    (1, 4, 3, ce("camshaft"), axis("x")),
+    (4, 4, 3, ce("camshaft"), axis("x")),
+    (2, 3, 4, ce("exhaust_manifold"), pipe("north", "east")),
+    (3, 3, 4, ce("exhaust_manifold"), pipe("north", "west", "east")),
+    (4, 3, 4, ce("turbocharger"), facing("east")),
+    (4, 4, 4, ce("exhaust_manifold"), pipe("down", "up")),
+    (4, 5, 4, ce("exhaust_outlet"), facing("up")),
+    (5, 3, 4, ce("intake_manifold"), pipe("west", "east")),
+    (6, 3, 4, ce("air_intake"), facing("east")),
+    # The charge pipe; the scene later puts an intercooler in place of its first length
+    (4, 3, 3, ce("intake_manifold"), pipe("south", "north")),
+    (4, 3, 2, ce("intake_manifold"), pipe("south", "west")),
+    (3, 3, 2, ce("intake_manifold"), pipe("east", "west", "south")),
+    (2, 3, 2, ce("intake_manifold"), pipe("east", "south")),
+])
+
+# Twin turbos: one on each head's exhaust, both compressors feeding one intake pipe
+write_schematic("turbo_twin", (7, 6, 7), [
+    (1, 1, 3, ce("crankshaft"), axis("x")),
+    (2, 1, 3, ce("crank_throw"), axis("x")),
+    (3, 1, 3, ce("crankshaft"), axis("x")),
+    (4, 1, 3, ce("crank_throw"), axis("x")),
+    (5, 1, 3, ce("crankshaft"), axis("x")),
+    (2, 2, 3, ce("cylinder"), cylinder("up")),
+    (4, 2, 3, ce("cylinder"), cylinder("up")),
+    (2, 3, 3, ce("cylinder_head"), head("up")),
+    (4, 3, 3, ce("cylinder_head"), head("up")),
+    (2, 4, 3, ce("cam_lobe"), axis("x")),
+    (4, 4, 3, ce("cam_lobe"), axis("x")),
+    (1, 4, 3, ce("camshaft"), axis("x")),
+    (3, 4, 3, ce("camshaft"), axis("x")),
+    (5, 4, 3, ce("camshaft"), axis("x")),
+    (2, 3, 4, ce("turbocharger"), facing("south")),
+    (4, 3, 4, ce("turbocharger"), facing("south")),
+    (2, 4, 4, ce("exhaust_outlet"), facing("up")),
+    (4, 4, 4, ce("exhaust_outlet"), facing("up")),
+    (2, 3, 5, ce("air_intake"), facing("south")),
+    (4, 3, 5, ce("air_intake"), facing("south")),
+    (1, 3, 4, ce("intake_manifold"), pipe("east", "north")),
+    (1, 3, 3, ce("intake_manifold"), pipe("south", "north")),
+    (1, 3, 2, ce("intake_manifold"), pipe("south", "east")),
+    (2, 3, 2, ce("intake_manifold"), pipe("west", "south", "east")),
+    (3, 3, 2, ce("intake_manifold"), pipe("west", "east")),
+    (4, 3, 2, ce("intake_manifold"), pipe("west", "south", "east")),
+    (5, 3, 2, ce("intake_manifold"), pipe("west", "south")),
+    (5, 3, 3, ce("intake_manifold"), pipe("north", "south")),
+    (5, 3, 4, ce("intake_manifold"), pipe("north", "west")),
+])
+
 write_schematic("supercharger", (7, 6, 7), [
     (1, 1, 3, ce("crankshaft"), axis("x")),
     (2, 1, 3, ce("crank_throw"), axis("x")),
@@ -265,13 +327,13 @@ write_schematic("supercharger", (7, 6, 7), [
     (2, 2, 3, ce("cylinder"), cylinder("up")),
     (2, 3, 3, ce("cylinder_head"), head("up")),
     (1, 3, 3, ce("exhaust_outlet"), facing("west")),
-    # The blower is bolted to the head's north face, with its shaft along X, and an intercooler and the air intake
-    # in line beyond it
-    (2, 3, 2, ce("supercharger"), axis("x")),
-    (2, 3, 1, ce("intercooler"), axis("z")),
+    # Air runs south from the intake through the blower (shaft along X) to the head. The pipe between blower and head is
+    # where the scene later fits the intercooler, after the compressor
+    (2, 3, 2, ce("intake_manifold"), pipe("north", "south")),
+    (2, 3, 1, ce("supercharger"), axis("x")),
     (2, 3, 0, ce("air_intake"), facing("north")),
-    (3, 3, 2, "create:shaft", {"axis": "x", "waterlogged": "false"}),
-    (4, 3, 2, "create:creative_motor", facing("west")),
+    (3, 3, 1, "create:shaft", {"axis": "x", "waterlogged": "false"}),
+    (4, 3, 1, "create:creative_motor", facing("west")),
     (2, 4, 3, ce("cam_lobe"), axis("x")),
     (1, 4, 3, ce("camshaft"), axis("x")),
     (3, 4, 3, ce("camshaft"), axis("x")),
@@ -301,6 +363,36 @@ write_schematic("differential", (7, 3, 5), [
     (6, 1, 2, "create:flywheel", {"axis": "x", "waterlogged": "false"}),
     # A lever on top locks it
     (3, 2, 2, "minecraft:lever", {"face": "floor", "facing": "north", "powered": "false"}),
+])
+
+write_schematic("torsen_differential", (7, 3, 5), [
+    # The differential's layout with the torque-sensing block: drive in at the north face, a flywheel on each output
+    (3, 1, 0, "create:creative_motor", facing("south")),
+    (3, 1, 1, "create:shaft", {"axis": "z", "waterlogged": "false"}),
+    (3, 1, 2, ce("torsen_differential"), {"facing": "north", "axis_along_first_coordinate": "true"}),
+    (2, 1, 2, "create:shaft", {"axis": "x", "waterlogged": "false"}),
+    (1, 1, 2, "create:shaft", {"axis": "x", "waterlogged": "false"}),
+    (4, 1, 2, "create:shaft", {"axis": "x", "waterlogged": "false"}),
+    (5, 1, 2, "create:shaft", {"axis": "x", "waterlogged": "false"}),
+    (0, 1, 2, "create:flywheel", {"axis": "x", "waterlogged": "false"}),
+    (6, 1, 2, "create:flywheel", {"axis": "x", "waterlogged": "false"}),
+    (3, 2, 2, "minecraft:lever", {"face": "floor", "facing": "north", "powered": "false"}),
+])
+
+write_schematic("center_differential", (7, 4, 5), [
+    # A transfer case: drive in from above, the front output out to the east and the rear one to the west
+    (3, 3, 2, "create:creative_motor", facing("down")),
+    (3, 2, 2, "create:shaft", {"axis": "y", "waterlogged": "false"}),
+    (3, 1, 2, ce("center_differential"),
+     {"facing": "up", "axis_along_first_coordinate": "true", "flipped": "false"}),
+    (2, 1, 2, "create:shaft", {"axis": "x", "waterlogged": "false"}),
+    (1, 1, 2, "create:shaft", {"axis": "x", "waterlogged": "false"}),
+    (0, 1, 2, "create:flywheel", {"axis": "x", "waterlogged": "false"}),
+    (4, 1, 2, "create:shaft", {"axis": "x", "waterlogged": "false"}),
+    (5, 1, 2, "create:shaft", {"axis": "x", "waterlogged": "false"}),
+    (6, 1, 2, "create:flywheel", {"axis": "x", "waterlogged": "false"}),
+    # A lever beside it locks it
+    (3, 1, 1, "minecraft:lever", {"face": "floor", "facing": "north", "powered": "false"}),
 ])
 
 write_schematic("summing_differential", (7, 3, 5), [
@@ -383,6 +475,25 @@ for x in range(2, 4):
         (x, 1, 1, ce("exhaust_outlet"), facing("down")),
     ]
 write_schematic("compact_v", (6, 6, 6), compact_v)
+
+# The Split Pin page: a 90 degree V-twin on one Crank Throw, laid out as the compact V's first throw. The scene fits the pin
+split_pin = [
+    (1, 2, 3, ce("crankshaft"), axis("x")),
+    (2, 2, 3, ce("crank_throw"), axis("x")),
+    (3, 2, 3, ce("crankshaft"), axis("x")),
+    (1, 3, 2, ce("camshaft"), axis("x")),
+    (2, 3, 2, ce("cam_lobe"), axis("x")),
+    (3, 3, 2, ce("camshaft"), axis("x")),
+    (2, 3, 3, ce("cylinder"), cylinder("up")),
+    (2, 4, 3, ce("cylinder_head"), head("up")),
+    (2, 4, 2, ce("air_intake"), facing("north")),
+    (2, 4, 4, ce("exhaust_outlet"), facing("south")),
+    (2, 2, 2, ce("cylinder"), cylinder("north")),
+    (2, 2, 1, ce("cylinder_head"), head("north")),
+    (2, 3, 1, ce("air_intake"), facing("up")),
+    (2, 1, 1, ce("exhaust_outlet"), facing("down")),
+]
+write_schematic("split_pin", (5, 6, 5), split_pin)
 
 
 # A MAF sensor in the intake run

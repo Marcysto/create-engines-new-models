@@ -1,8 +1,8 @@
-"""Writes the textures of the pistons, the Wankel rotor and the oil filter, drawn the way tools/generate_textures.py draws the metals.
+"""Writes the textures of the pistons, the Wankel rotor, the oil filter and the plasma coil, drawn the way tools/generate_textures.py draws the metals.
 
 Run from the repository root: python tools/part_textures.py
 """
-from generate_textures import CERAMIC, OXIDE, RED, SIZE, STEEL, hashed, pick, write_png
+from generate_textures import BLUE, BRASS, CERAMIC, OXIDE, RED, SIZE, STEEL, hashed, pick, write_png
 
 # Rows of a piston's side, counted down from the top of its crown (y 6): one pixel to a row
 GROOVES = (1, 3)
@@ -110,6 +110,21 @@ def oil_filter_base():
     return [[pixel(x, y) for x in range(SIZE)] for y in range(SIZE)]
 
 
+def plasma_coil():
+    """The Plasma Injection System's coil body, the way coil_can draws a wound can. The models show a three-pixel patch of it:
+    rows 0 to 2 are the side, a lit brass lid, the blue winding and a shaded foot, and rows 3 to 5 the plain brass end."""
+    winding = (6, 5, 4)
+
+    def pixel(x, y):
+        if y == 1:
+            return pick(BLUE, winding[x % 3])
+        if y < 3:
+            return pick(BRASS, 9 if y == 0 else 5.5 - 0.8 * (x % 3 == 2))
+        return pick(BRASS, 7 - (x % 3) * 0.7 - (y % 3) * 0.7)
+
+    return [[pixel(x, y) for x in range(SIZE)] for y in range(SIZE)]
+
+
 def main():
     for name, rows in (
             ("piston_steel", piston_side(STEEL, 7.5)), ("piston_forged", piston_side(OXIDE, 5.0)),
@@ -120,7 +135,7 @@ def main():
             # Dark under the walls, a soft shine in the bottom of the bowl
             ("piston_dish", piston_crown(STEEL, (7.0, 6.0, 3.5, 1.5, 1.0, 1.0, 1.0, 1.0))),
             ("rotor_face", rotor_face()), ("rotor_flank", rotor_flank()),
-            ("oil_filter_can", oil_filter_can()), ("oil_filter_base", oil_filter_base())):
+            ("oil_filter_can", oil_filter_can()), ("plasma_coil", plasma_coil()), ("oil_filter_base", oil_filter_base())):
         write_png("block/" + name, rows)
 
 

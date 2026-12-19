@@ -66,6 +66,8 @@ public class RadiatorBlockEntity extends SmartBlockEntity implements IHaveGoggle
 	private int signal;
 	private Vec3 lastWorldPos;
 	private double fanRpm;
+	/** Whether the air counted in {@link #fanRpm} is a Sable propeller's wash, not an Encased Fan's. */
+	private boolean washed;
 	private double speed;
 	/** Heat a second given to the air, smoothed. */
 	private double heat;
@@ -74,7 +76,7 @@ public class RadiatorBlockEntity extends SmartBlockEntity implements IHaveGoggle
 	private double boilCredit;
 	private int heatLevel;
 	private boolean blockChecked;
-	private int syncedHeat = -1;
+	private long syncedHeat = -1;
 
 	public RadiatorBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state) {
 		super(type, pos, state);
@@ -188,8 +190,7 @@ public class RadiatorBlockEntity extends SmartBlockEntity implements IHaveGoggle
 				level.updateNeighbourForOutputSignal(worldPosition, getBlockState().getBlock());
 			}
 			// Goggles show whole heat units, the airflow to a tenth and whether it boils; send only when one of those moves
-			int shown = (int) Math.round(heat) * 1000 + (int) Math.round(airflow() * 10) * 10 + (boiling ? 1 : 0)
-				+ (onEngine() ? 2 : 0);
+			long shown = RadiatorShown.key(heat, airflow(), boiling, onEngine());
 			if (shown != syncedHeat) {
 				syncedHeat = shown;
 				sendData();
@@ -197,9 +198,10 @@ public class RadiatorBlockEntity extends SmartBlockEntity implements IHaveGoggle
 		}
 	}
 
-	/** The speed of the fastest Encased Fan blowing straight at it through clear air, 0 with none. */
+	/** The speed of the fastest Encased Fan (or Sable propeller, see {@link SableCompat#propWashRpm}) blowing straight at it through clear air, 0 with none. */
 	private double lookForFan() {
 		double best = 0;
+		boolean fromProp = false;
 		for (Direction side : Direction.values())
 			for (int distance = 1; distance <= FAN_REACH; distance++) {
 				BlockPos at = worldPosition.relative(side, distance);
@@ -211,10 +213,23 @@ public class RadiatorBlockEntity extends SmartBlockEntity implements IHaveGoggle
 				if (state.getBlock() instanceof EncasedFanBlock
 					&& state.getValue(BlockStateProperties.FACING) == side.getOpposite()
 					&& level.getBlockEntity(at) instanceof EncasedFanBlockEntity fan
-					&& fan.getSpeed() != 0 && fan.getAirFlowDirection() == side.getOpposite())
-					best = Math.max(best, Math.abs(fan.getSpeed()));
+					&& fan.getSpeed() != 0 && fan.getAirFlowDirection() == side.getOpposite()) {
+					double rpm = Math.abs(fan.getSpeed());
+					if (rpm > best) {
+						best = rpm;
+						fromProp = false;
+					}
+				} else {
+					// Only the strongest source counts and nothing stacks, a propeller's wash included
+					double rpm = SableCompat.propWashRpm(level.getBlockEntity(at), side.getOpposite());
+					if (rpm > best) {
+						best = rpm;
+						fromProp = true;
+					}
+				}
 				break;
 			}
+		washed = fromProp;
 		return best;
 	}
 
@@ -296,8 +311,9 @@ public class RadiatorBlockEntity extends SmartBlockEntity implements IHaveGoggle
 					.style(ChatFormatting.GREEN), tooltip, 1);
 		}
 		Radiator.Air air = air();
-		GoggleLines.add(CELang.translate("goggles.radiator.air." + air.name()
-				.toLowerCase(Locale.ROOT), String.format(Locale.ROOT, "%.1f", airflow()))
+		String source = air == Radiator.Air.FAN && washed ? "wash" : air.name()
+			.toLowerCase(Locale.ROOT);
+		GoggleLines.add(CELang.translate("goggles.radiator.air." + source, String.format(Locale.ROOT, "%.1f", airflow()))
 			.style(air == Radiator.Air.STILL ? ChatFormatting.GRAY : ChatFormatting.GREEN), tooltip, 1);
 		if (isPlayerSneaking)
 			GoggleLines.add(CELang.translate("goggles.radiator.hint")

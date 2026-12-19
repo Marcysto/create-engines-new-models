@@ -1,0 +1,10 @@
+{
+  "type": "create:deploying",
+  "ingredients": [
+    {"item": "create_engines:crank_throw"},
+    {"item": "create:zinc_ingot"}
+  ],
+  "results": [
+    {"id": "create_engines:balanced_crank_throw"}
+  ]
+}

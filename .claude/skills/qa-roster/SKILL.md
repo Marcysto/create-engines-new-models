@@ -50,10 +50,12 @@ a Discord message or a form answer says so, and never for a name the author did 
 
 1. `python tools/qa_roster.py approve NAME --dry-run` shows the member and role it matched. If it finds zero or several
    members, ask the author for the Discord id and pass `--user-id`.
-2. `python tools/qa_roster.py approve NAME` gives the QA role and notes the date in the profile. It posts nothing.
+2. `python tools/qa_roster.py approve NAME` gives the QA role and notes the date in the profile. If
+   `qa_welcome_channel` is set in `feedback/config.json`, it then posts one message there pinging only the new tester
+   (text from `qa_welcome_message`, `{mention}` is the ping; `--dry-run` shows it); with no channel set it posts nothing.
    The role is the one named "QA", or `qa_role` in `feedback/config.json`. The bot needs Manage Roles and its own role
-   above the QA role; on HTTP 403 tell the author that.
-3. Report who got the role. This is the only write to Discord the tools make.
+   above the QA role (and Send Messages in the welcome channel); on HTTP 403 tell the author that.
+3. Report who got the role and whether the ping went out. These are the only writes to Discord the tools make.
 
 ## Using it when reading reports
 

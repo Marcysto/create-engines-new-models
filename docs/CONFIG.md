@@ -10,7 +10,7 @@ modpack, presets, checking what the game is really using) see [PACKS.md](PACKS.m
 | File | Where | What it is |
 |---|---|---|
 | `create_engines-v2-server.toml` | `config/`, or `serverconfig/` inside a **world** | How engines behave. The file in `config/` serves every world; a copy of it in a world's `serverconfig/` takes its place for that world, so one world can differ. |
-| `create_engines-v2-client.toml` | `config/` | A player's own effects: particles and sound volumes. Costs one player's frame rate and nobody else's. |
+| `create_engines-v2-client.toml` | `config/` | A player's own effects, sound volumes and the temperature unit. Costs one player's frame rate and nobody else's. |
 
 A modpack that wants its own starting values puts a copy of the server file in the game folder's **`defaultconfigs/`** (the
 same file name). NeoForge copies it into `config/` when there is no file there yet, so it never overwrites one that already
@@ -30,17 +30,18 @@ just stop doing that job.
 <!-- generated:server-index -->
 | Section | What is in it | Settings |
 |---|---|---|
-| [`[power]`](#power) | Engine strength and shaft speed: how much stress an engine gives and what its parts are worth. | `stressPerTorque`, `precisionBonus`, `roughnessPenalty`, `rpmScale`, `rotaryEngines`, `rotaryPower` |
+| [`[power]`](#power) | Engine strength and shaft speed: how much stress an engine gives and what its parts are worth. | `stressPerTorque`, `precisionBonus`, `roughnessPenalty`, `smoothRoughness`, `rpmScale`, `rotaryEngines`, `rotaryPower` |
 | [`[crankshaft]`](#crankshaft) | Crankshaft and flywheels: their weight and friction set how fast engines rev and how smoothly they run. | `revResponse`, `torsionalFlex`, `journalInertia`, `throwInertia`, `bearingFriction`, `flywheelInertia`, `castFlywheelInertia`, `dualMassPrimaryInertia`, `dualMassSecondaryInertia`, `dualMassResonance` |
 | [`[fuel]`](#fuel) | Fuel use and metering, pilot injection, the refinery and fuel spilled in the world. | `fuelConsumption`, `meterAllHeads`, `pilotInjection`, `refiningSpeed`, `fuelFire`, `fuelFireByVolatility` |
 | [`[induction]`](#induction) | Turbochargers, superchargers and intercoolers. | `forcedInduction`, `boostStrength`, `turboResponse`, `turboBackPressure`, `antiLagFuel`, `intercooling`, `superchargerStress`, `nitrousGain`, `nitrousUse` |
-| [`[heat]`](#heat) | Warming up, cooling, overheating, radiators and the Exhaust Heat Exchanger. | `engineTemperature`, `heatPerFuel`, `coldFriction`, `coolingBonus`, `overheatPenalty`, `coolantUse`, `radiatorStrength`, `heatRecovery`, `heatRecoveryOutput` |
+| [`[heat]`](#heat) | Warming up, cooling, overheating, radiators and the Exhaust Heat Exchanger. | `engineTemperature`, `heatPerFuel`, `coldFriction`, `coolingBonus`, `overheatPenalty`, `coolantUse`, `radiatorStrength`, `propWash`, `heatRecovery`, `heatRecoveryOutput` |
 | [`[oil]`](#oil) | Engine oil: how fast it is used, ages and thins, and what running short of it costs. | `oilUse`, `dryFriction`, `oilAgeing`, `oilAgeRate`, `oilDilution`, `oilDilutionRate` |
 | [`[electrical]`](#electrical) | Spark plugs, batteries, starting and alternators. | `sparkFouling`, `sparkFoulingRate`, `sparkCost`, `batteryCold`, `batteryColdLoss`, `crankingDraw`, `crankingDrawRate`, `electricStarterSpeed`, `starterStress`, `alternatorCharge`, `alternatorStress`, `alternatorEnergy` |
 | [`[exhaust]`](#exhaust) | What leaves the exhaust: soot, and air pollution with Pollution of the Realms installed. | `sootYield`, `pollution`, `pollutionRate`, `carbonRate`, `sulfurRate`, `pollutionAreaCap`, `pollutionEngineCeiling`, `pollutedIntake` |
 | [`[altitude]`](#altitude) | The thinner air high up. | `altitudeThinning`, `sableAirPressure`, `altitudeStart`, `altitudeScale`, `altitudeFloor`, `biomeIntakeAir` |
 | [`[wear]`](#wear) | The opt-in wear and tear mode (wearMode). Nothing else in this section does anything while the mode is off. | `wearMode`, `wearRate`, `pistonWear`, `rodWear`, `gasketWear`, `sealWear`, `turboWear`, `plugWear`, `knockWear`, `batteryWear`, `failureChance`, `seizeRate` |
 | [`[limits]`](#limits) | How far the engine scanner looks, and what a Throttle Body's dials offer. Bigger builds need bigger limits and cost more to scan. | `maxCrankSegments`, `maxManifoldBlocks`, `maxCoupledLines`, `maxCouplingWalk`, `maxBankBatteries`, `throttleIdleMin`, `throttleIdleMax`, `throttleWideMin`, `throttleWideMax` |
+| [`[transmission]`](#transmission) | The transmission block's gear ratios: input turns per output turn. | `firstGearRatio`, `reverseRatio` |
 <!-- /generated:server-index -->
 
 <!-- generated:server-settings -->
@@ -53,7 +54,8 @@ Engine strength and shaft speed: how much stress an engine gives and what its pa
 | `stressPerTorque` | `78.7` | 1.0 to 10000.0 | Stress Capacity (SU per RPM) produced by one unit of simulated engine torque. A crude single cylinder makes roughly 0.4 units at moderate speed. Calibrated so a tuned straight-12 on gasoline (about 60k SU at its best speed) is several times a Create steam engine (16k SU), which it costs far more to build and fuel. |
 | `precisionBonus` | `1.0` | 0.0 to 2.0 | How far each precision part (cylinder, head, forged piston, injector) moves a cylinder away from the crude one. 0 makes them cosmetic, 2 doubles their effect. It scales the high and low compression pistons and rotors the same way. |
 | `roughnessPenalty` | `1.0` | 0.0 to 2.0 | The rating an engine loses for uneven running. 0 rates rough engines as smooth ones. |
-| `rpmScale` | `1.0` | 0.25 to 8.0 | Turns every engine's shaft this many times as fast, with its stress capacity per RPM divided to match: an engine giving 10k SU at 256 RPM gives the same 10k SU at 512 RPM at 2. It climbs through the speeds that much faster too. The engine itself runs as at 1, on the same fuel. Speeds shown and set on the engine are the shaft's. Above 1, Create's maxRotationSpeed needs raising to match (512 for 2 from the default 256): the scale only goes as far as that limit divided by 256, and at 256 it does nothing. Machines on the shaft turn faster and so ask for more SU, as behind any gearing. The engine's own alternators and superchargers are geared with it instead. |
+| `smoothRoughness` | `true` | on or off | Rate rough running by a smooth curve: a little speed ripple costs almost nothing and the loss eases toward 40%. Off, the older curve: free up to 4% ripple, then a straight line to a 40% cap. |
+| `rpmScale` | `1.0` | 0.25 to 12.0 | Turns every engine's shaft this many times as fast, with its stress capacity per RPM divided to match: an engine giving 10k SU at 256 RPM gives the same 10k SU at 512 RPM at 2. It climbs through the speeds that much faster too. The engine itself runs as at 1, on the same fuel. Speeds shown and set on the engine are the shaft's. Above 1, Create's maxRotationSpeed needs raising to match (512 for 2 from the default 256): the scale only goes as far as that limit divided by 256, and at 256 it does nothing. Machines on the shaft turn faster and so ask for more SU, as behind any gearing. The engine's own alternators and superchargers are geared with it instead. |
 | `rotaryEngines` | `true` | on or off | Rotor housings run. Off, they sit inert and say so in the goggles. |
 | `rotaryPower` | `1.0` | 0.25 to 2.0 | Scales a Wankel rotor chamber's swept volume, and so its power and thirst. Rotary engines are tuned as a niche (compact and smooth but thirsty, weak at low speed); raising this shifts that balance. |
 
@@ -116,6 +118,7 @@ Warming up, cooling, overheating, radiators and the Exhaust Heat Exchanger.
 | `overheatPenalty` | `1.0` | 0.0 to 1.0 | Scales the power an overheating engine loses: from 140 degrees each burn gets less done, up to the most it loses (about a quarter) at 165 degrees, and it comes back as the engine cools. Nothing breaks or stops. 0 turns the loss off. |
 | `coolantUse` | `1.0` | 0.05 to 10.0 | Coolant used to carry off the same heat, and boiled off by a radiator. |
 | `radiatorStrength` | `1.0` | 0.1 to 10.0 | Heat a Radiator sheds. |
+| `propWash` | `true` | on or off | With Sable (Create Aeronautics) installed, a propeller blowing straight at a Radiator through clear air cools it as an Encased Fan does, at the strength of the fan with the same RPM; the strongest source counts and none stack. Off, only fans and the radiator's own speed do. Without Sable it does nothing. |
 | `heatRecovery` | `true` | on or off | Exhaust Heat Exchangers take heat from the exhaust and warm basins. |
 | `heatRecoveryOutput` | `1.0` | 0.1 to 10.0 | Scales the heat an Exhaust Heat Exchanger takes from an engine's exhaust. Create's basins need a heated or superheated source below them, and the exchanger gets there only with enough exhaust heat, so lower values need a bigger engine. |
 
@@ -192,7 +195,7 @@ The opt-in wear and tear mode (wearMode). Nothing else in this section does anyt
 | `gasketWear` | `1.0` | 0.0 to 10.0 | How fast head gaskets wear in the wear mode, on top of wearRate. 0 stops it. |
 | `sealWear` | `1.0` | 0.0 to 10.0 | How fast a rotor's apex seals wear in the wear mode, on top of wearRate. 0 stops it. |
 | `turboWear` | `1.0` | 0.0 to 10.0 | How fast turbochargers wear in the wear mode, on top of wearRate. 0 stops it. |
-| `plugWear` | `1.0` | 0.0 to 10.0 | How fast spark plugs wear in the wear mode, on top of wearRate. 0 stops it. |
+| `plugWear` | `1.0` | 0.0 to 10.0 | How fast spark plugs and plasma injection systems wear in the wear mode, on top of wearRate. 0 stops it. |
 | `knockWear` | `1.0` | 0.0 to 10.0 | The extra piston wear a knocking engine takes in the wear mode. 0 makes knock harmless to pistons. |
 | `batteryWear` | `1.0` | 0.0 to 10.0 | How fast drawing charge wears a battery in the wear mode, on top of wearRate. 0 stops it. |
 | `failureChance` | `1.0` | 0.0 to 10.0 | The chance that a badly worn rod, gasket, apex seal set or turbo fails. 0 means worn parts never fail. |
@@ -213,6 +216,15 @@ How far the engine scanner looks, and what a Throttle Body's dials offer. Bigger
 | `throttleIdleMax` | `100` | 5 to 100 | Largest idle stop a Throttle Body's value box offers, as a percent open (a multiple of 5). Never below throttleIdleMin: if it is, the minimum is used. |
 | `throttleWideMin` | `100` | 5 to 100 | Smallest wide-open bore a Throttle Body's value box offers, as a percent of the plain intake (a multiple of 5). 100 is the plain intake; lower lets a throttle body pinch the intake even at full signal. |
 | `throttleWideMax` | `150` | 100 to 150 | Largest wide-open bore a Throttle Body's value box offers, as a percent of the plain intake (a multiple of 5). 150 is the most the simulation allows; lower it to forbid oversized bores. Never below throttleWideMin. |
+
+### `[transmission]`
+
+The transmission block's gear ratios: input turns per output turn.
+
+| Setting | Default | Range | What it does |
+|---|---|---|---|
+| `firstGearRatio` | `12.0` | 1.5 to 40.0 | Input turns per output turn in first gear. The thirteen forward gears are spaced evenly in ratio from this down to a direct drive (1) in thirteenth, so a larger number makes a lower first gear and a wider spread. Auto mode follows. |
+| `reverseRatio` | `3.0` | 0.5 to 40.0 | Input turns per output turn in reverse (the output turns the other way). |
 <!-- /generated:server-settings -->
 
 ### `[meta]`
@@ -240,6 +252,8 @@ setting to tune, so it is not in the generated tables.
   in force is never more than `maxRotationSpeed` / 256 (nor less than 1 when set above 1). An engine that ran past 256 RPM
   under a raised limit needs that limit multiplied by the scale to keep all of its range. What shows or sets a speed on an
   engine (goggles, Dynamometer, governor, Black Box, Display Link, sound) uses shaft speed; advancements judge the engine's own.
+  Exhaust, smoke, shake and intake effects follow the shaft too, as the sound does. The least a redstone signal turns a
+  Governor down to is 20 RPM of the engine (160 of the shaft at 8).
   A Starter's input, and a supercharger driven by a separate shaft, act on the engine as at 1; a motor, supercharger or the
   engine's own alternator on the engine's shaft is geared with it, so an alternator takes and makes what it does at 1.
 - **A known quirk of `rpmScale`: machines on the shaft cost more.** A faster shaft carries the same total SU, but whatever it
@@ -309,6 +323,14 @@ How loud each part of an engine is. Looks are in [effects].
 | `engineNote` | `1.0` | 0.0 to 2.0 | Volume of the engine's exhaust note, made up from its speed and firing order as it runs. 0 mutes it, and each cylinder's bang plays at full volume instead. |
 | `mechanical` | `1.0` | 0.0 to 2.0 | Volume of an engine's own noises besides its exhaust: the squeal of dry bearings, the cough as it catches and dies, and hot metal ticking as it cools. 0 mutes them. |
 | `boost` | `1.0` | 0.0 to 2.0 | Volume of turbocharger whistle and blow-off and the supercharger whine. 0 mutes them. |
+
+### `[units]`
+
+How numbers are shown to you.
+
+| Setting | Default | Range | What it does |
+|---|---|---|---|
+| `temperature` | `CELSIUS` | one of the names in the description | The unit temperatures are shown in: goggles, the Black Box and the recipe viewers. CELSIUS or FAHRENHEIT. Only the text changes; the API and saved data stay in Celsius. A Display Link's Engine Temperature source has its own unit choice in the link's settings. |
 <!-- /generated:client-settings -->
 
 ## From older versions

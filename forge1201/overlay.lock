@@ -1,0 +1,16 @@
+# Written by tools/port_overlays.py --accept: the main file each overlay was last matched to
+f8b95efcf5ffdab4 com/createengines/advancement/CETriggers.java
+7742d7b59f6da173 com/createengines/advancement/EventTrigger.java
+21544cec04708f3c com/createengines/api/PartBlocks.java
+4088ef90352b9ddf com/createengines/client/mixin/GoggleOverlayMixin.java
+669eaf173e7bd6d8 com/createengines/compat/computercraft/ComputerCraftCompat.java
+c3f2579a09b2e2cb com/createengines/compat/pym/PymCompat.java
+a1ffc48ddad46ea5 com/createengines/compat/sable/SableCompat.java
+2f35d43f1fdf89a8 com/createengines/content/NewPartIngredient.java
+05d5fbb1060dda71 com/createengines/content/refinery/RefiningRecipe.java
+ea78f136efb3d58b com/createengines/gametest/CompatStructure.java
+201e4dfe0f8da826 com/createengines/gametest/TestEnergySinks.java
+a93c6dd920532182 com/createengines/gametest/WatchingPlayer.java
+fce77ea8384e9390 com/createengines/mixin/GameTestStartMixin.java
+0827a94265ee7bc9 com/createengines/registry/CEComponents.java
+040c1bfe9574e0ad com/createengines/registry/CERecipes.java

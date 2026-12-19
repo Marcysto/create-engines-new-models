@@ -154,11 +154,19 @@ public final class RefineryScenes {
 			.showText(130)
 			.attachKeyFrame()
 			.colored(PonderPalette.BLUE)
-			.text("While it works the sight windows glow. The catalyst and the heat under the base pick the route, a wider and taller column runs faster, and it gives more than the same feed in a basin. A Flare Stack on a Condenser burns while it runs, for looks.")
+			.text("While it works the sight windows glow. The catalyst and the heat under the base pick the route, a wider and taller column runs faster, and it gives more than the same feed in a basin.")
 			.pointAt(util.vector()
 				.topOf(2, 6, 2))
 			.placeNearTarget();
 		scene.idle(140);
+
+		scene.overlay()
+			.showText(100)
+			.text("A Flare Stack on a Condenser burns while the column runs. Used Oil piped into its sides or foot is burned off for good, 50 mB a second, lit on a column or not.")
+			.pointAt(util.vector()
+				.topOf(2, 6, 2))
+			.placeNearTarget();
+		scene.idle(110);
 
 		scene.overlay()
 			.showText(110)

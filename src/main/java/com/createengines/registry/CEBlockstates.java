@@ -158,6 +158,10 @@ final class CEBlockstates {
 		boolean plug = s.getValue(CylinderHeadBlock.HAS_SPARK_PLUG);
 		boolean assist = injector && s.getValue(CylinderHeadBlock.HAS_ASSIST);
 		boolean coil = plug && s.getValue(CylinderHeadBlock.HAS_COIL);
+		if (plug && s.getValue(CylinderHeadBlock.PLASMA))
+			return assist ? AssetLookup.partialBaseModel(c, p, "injector_assist", "plasma")
+				: injector ? AssetLookup.partialBaseModel(c, p, "injector", "plasma")
+				: AssetLookup.partialBaseModel(c, p, "plasma");
 		if (assist)
 			return plug ? (coil ? AssetLookup.partialBaseModel(c, p, "injector_assist", "plug", "coil")
 				: AssetLookup.partialBaseModel(c, p, "injector_assist", "plug"))
@@ -302,18 +306,6 @@ final class CEBlockstates {
 				.condition(ManifoldBlock.CONNECTIONS.get(direction), true)
 				.condition(Encasing.ENCASED, false)
 				.end();
-		// An exhaust pipe on a run hotter than it takes glows faintly along its flanges and wrapping (2.8)
-		if (context.get()
-			.defaultBlockState()
-			.hasProperty(com.createengines.content.airflow.ExhaustManifoldBlock.HOT))
-			for (Direction direction : Direction.values())
-				builder.part()
-					.modelFile(pipeModel(provider, name, "glow_" + direction.getName()))
-					.addModel()
-					.condition(ManifoldBlock.CONNECTIONS.get(direction), true)
-					.condition(com.createengines.content.airflow.ExhaustManifoldBlock.HOT, true)
-					.condition(Encasing.ENCASED, false)
-					.end();
 		// Last, so the pipe is first: a multipart breaks in its first part's particles (SharedCasingModels gives a cased state
 		// the casing's)
 		for (CasingStyle style : new CasingStyle[] {CasingStyle.PLAIN, CasingStyle.RIVETED, CasingStyle.LOUVRED})

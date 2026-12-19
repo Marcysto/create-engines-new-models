@@ -37,7 +37,10 @@ import java.util.zip.ZipFile;
  * accepted {@code eula.txt} are used: the run happens in a folder of its own, so the install's world and mods are never
  * touched. This build never accepts the EULA itself.
  *
- * <p>Arguments: {@code --install DIR --jar MOD_JAR --create CREATE_VERSION --work DIR --fixtures DIR [--allow FILE]}.
+ * <p>Arguments: {@code --install DIR --jar MOD_JAR --create CREATE_VERSION --work DIR --fixtures DIR [--allow FILE]
+ * [--loader LIBRARY_DIR] [--minecraft VERSION] [--jvm ARG]}. The loader and version default to NeoForge
+ * ({@code net/neoforged/neoforge}) and 1.21.1; the Forge 1.20.1 port passes {@code net/minecraftforge/forge} and 1.20.1,
+ * whose installs are laid out the same. {@code --jvm} adds one argument to the server's JVM, after the install's own.
  * Pure Java with no Minecraft imports.
  */
 public final class JarServer {
@@ -51,6 +54,10 @@ public final class JarServer {
 	private static final Pattern NUMBER = Pattern.compile("has the following block data: (-?[0-9.E]+)f?");
 
 	private final SmokeReport report = new SmokeReport("jar server");
+	/** The loader's folder under the install's {@code libraries}, which holds one folder per installed version. */
+	private String loaderDir = "net/neoforged/neoforge";
+	private String minecraft = "1.21.1";
+	private String extraJvm = "";
 
 	private JarServer() {
 	}
@@ -87,8 +94,11 @@ public final class JarServer {
 		Path jar = Path.of(options.get("--jar"));
 		Path work = Path.of(options.get("--work"));
 		Path server = work.resolve("server");
+		loaderDir = options.getOrDefault("--loader", loaderDir);
+		minecraft = options.getOrDefault("--minecraft", minecraft);
+		extraJvm = options.getOrDefault("--jvm", extraJvm);
 		String neo = prepare(install, jar, options.get("--create"), server);
-		report.pass("server", "NeoForge " + neo + ", Create " + options.get("--create") + ", " + jar.getFileName());
+		report.pass("server", loaderName() + " " + neo + ", Create " + options.get("--create") + ", " + jar.getFileName());
 
 		List<Placed> blocks = grid(blockIds(jar));
 		if (blocks.isEmpty())
@@ -130,11 +140,16 @@ public final class JarServer {
 				}
 			}
 			Thread.sleep(15_000);
-			for (Placed block : blocks)
-				if (console.isThere(block))
+			for (Placed block : blocks) {
+				// Liquid nitrous oxide never lies in the world (BoilingLiquidBlock): for it, staying is the fault
+				boolean boilsOff = block.id.equals("nitrous_oxide");
+				if (console.isThere(block)) {
 					survivors.add(block);
-				else
+					if (boilsOff)
+						report.fail("place", block.id, "lay where it was put instead of boiling off");
+				} else if (!boilsOff)
 					report.warn("place", block.id, "did not stay where it was put (it may need support)");
+			}
 			report.pass("place", survivors.size() + " of " + blocks.size() + " blocks placed and ticking for 15 s");
 			checkEngines(console, "first boot", engineNames, cranks);
 			console.command("save-all flush");
@@ -169,13 +184,22 @@ public final class JarServer {
 		}
 	}
 
+	/** The loader's name as its users know it, from its library folder. */
+	String loaderName() {
+		return switch (loaderDir) {
+			case "net/neoforged/neoforge" -> "NeoForge";
+			case "net/minecraftforge/forge" -> "Forge";
+			default -> loaderDir;
+		};
+	}
+
 	/** Makes the run folder: the install's libraries (copied once), this jar and Create alone in mods, and a new world. */
 	private String prepare(Path install, Path jar, String createVersion, Path server) throws IOException {
 		Path libraries = install.resolve("libraries");
-		Path neoDir = libraries.resolve("net/neoforged/neoforge");
+		Path neoDir = libraries.resolve(loaderDir);
 		if (!Files.isDirectory(neoDir))
-			throw new IllegalStateException("no NeoForge server install at " + install.toAbsolutePath()
-				+ ": run the NeoForge installer with --installServer into a folder, accept the EULA there, and pass -PserverInstall=FOLDER");
+			throw new IllegalStateException("no " + loaderName() + " server install at " + install.toAbsolutePath()
+				+ ": run the " + loaderName() + " installer with --installServer into a folder, accept the EULA there, and pass -PserverInstall=FOLDER");
 		if (!Files.isRegularFile(jar))
 			throw new IllegalStateException("no mod jar at " + jar);
 		Path eula = install.resolve("eula.txt");
@@ -189,25 +213,27 @@ public final class JarServer {
 		}
 		Path create = null;
 		for (Path folder : new Path[] {install.resolve("mods"), install.resolveSibling("dl")}) {
-			Path candidate = folder.resolve("create-1.21.1-" + createVersion + ".jar");
+			Path candidate = folder.resolve("create-" + minecraft + "-" + createVersion + ".jar");
 			if (Files.isRegularFile(candidate)) {
 				create = candidate;
 				break;
 			}
 		}
 		if (create == null)
-			throw new IllegalStateException("no create-1.21.1-" + createVersion + ".jar in the install's mods folder or ../dl");
+			throw new IllegalStateException("no create-" + minecraft + "-" + createVersion + ".jar in the install's mods folder or ../dl");
 
 		for (String stale : List.of("world", "mods", "config", "logs", "crash-reports", "defaultconfigs"))
 			delete(server.resolve(stale));
 		Files.createDirectories(server.resolve("mods"));
-		if (!Files.isDirectory(server.resolve("libraries/net/neoforged/neoforge/" + neo)))
+		if (!Files.isDirectory(server.resolve("libraries/" + loaderDir + "/" + neo)))
 			copyTree(libraries, server.resolve("libraries"));
 		Files.copy(jar, server.resolve("mods").resolve(jar.getFileName()), StandardCopyOption.REPLACE_EXISTING);
 		Files.copy(create, server.resolve("mods").resolve(create.getFileName()), StandardCopyOption.REPLACE_EXISTING);
 		Files.copy(eula, server.resolve("eula.txt"), StandardCopyOption.REPLACE_EXISTING);
 		Path jvmArgs = install.resolve("user_jvm_args.txt");
-		Files.writeString(server.resolve("user_jvm_args.txt"), Files.isRegularFile(jvmArgs) ? Files.readString(jvmArgs) : "");
+		String installArgs = Files.isRegularFile(jvmArgs) ? Files.readString(jvmArgs) : "";
+		Files.writeString(server.resolve("user_jvm_args.txt"), extraJvm.isEmpty() ? installArgs
+			: installArgs + (installArgs.isEmpty() || installArgs.endsWith("\n") ? "" : "\n") + extraJvm + "\n");
 		int port;
 		try (ServerSocket socket = new ServerSocket(0)) {
 			port = socket.getLocalPort();
@@ -229,13 +255,14 @@ public final class JarServer {
 		String argsName = System.getProperty("os.name").startsWith("Windows") ? "win_args.txt" : "unix_args.txt";
 		String java = Path.of(System.getProperty("java.home"), "bin", "java").toString();
 		Process process = new ProcessBuilder(java, "@user_jvm_args.txt",
-			"@libraries/net/neoforged/neoforge/" + neo + "/" + argsName, "nogui")
+			"@libraries/" + loaderDir + "/" + neo + "/" + argsName, "nogui")
 			.directory(server.toFile()).redirectErrorStream(true).start();
 		Console console = new Console(process);
 		try {
 			String start = console.readUntil("Done (", 300);
-			if (!start.contains("(create_engines)") && !start.contains("create_engines"))
-				report.fail("boot", which, "the mod list does not name create_engines");
+			// Forge 47's console names no mod at boot, so the mod's own command is asked as well: only a loaded mod answers it
+			if (!start.contains("create_engines") && !console.command("ce api").contains("Create: Engine Engineer API"))
+				report.fail("boot", which, "the mod list does not name create_engines, and /ce api does not answer");
 			report.pass("boot", "the " + which + " boot reached Done");
 			session.play(console);
 			console.send("stop");
@@ -265,7 +292,15 @@ public final class JarServer {
 		LogScanner scanner = new LogScanner();
 		if (allow != null && Files.exists(allow))
 			scanner.configure(Files.readString(allow, StandardCharsets.UTF_8));
-		LogScanner.report(scanner.scan(Files.readAllLines(kept, StandardCharsets.ISO_8859_1)), report);
+		List<String> lines = Files.readAllLines(kept, StandardCharsets.ISO_8859_1);
+		LogScanner.report(scanner.scan(lines), report);
+		// With -Dmixin.debug.countInjections=true (--jvm), an injector that found fewer targets than it expects says so: in a
+		// jar, that is a target its refmap did not resolve, which the mod's configs (defaultRequire 0) would otherwise let pass
+		for (String line : lines)
+			if ((line.contains("Injection warning") || line.contains("Injection validation failed")
+					|| line.contains("Critical injection failure"))
+					&& (line.contains("create_engines") || line.contains("createengines")))
+				report.fail("mixin", which, line.strip());
 	}
 
 	/** Where a server that would not stop was stuck, so a failure can be told from a slow machine. */

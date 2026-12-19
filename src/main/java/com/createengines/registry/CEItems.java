@@ -63,6 +63,11 @@ public final class CEItems {
 		.model((c, p) -> p.generated(c, p.modLoc("item/piston_ring")))
 		.register();
 
+	/** Goes on a fitted rod: that rod rides the throw's second pin, set apart from the first by the throw's split angle. */
+	public static final ItemEntry<Item> SPLIT_PIN = REGISTRATE.item("split_pin", Item::new)
+		.model((c, p) -> p.withExistingParent(c.getName(), p.modLoc("block/cylinder/split_pin_item")))
+		.register();
+
 	/** A common-rail injector that atomises the fuel finely: a precision part for a head. */
 	public static final ItemEntry<Item> PRECISION_INJECTOR = REGISTRATE.item("precision_injector", Item::new)
 		.model((c, p) -> p.withExistingParent(c.getName(), p.modLoc("block/cylinder_head/precision_injector_item")))
@@ -84,6 +89,15 @@ public final class CEItems {
 	 */
 	public static final ItemEntry<Item> IGNITION_COIL = REGISTRATE.item("ignition_coil", Item::new)
 		.model((c, p) -> p.withExistingParent(c.getName(), p.modLoc("block/cylinder_head/coil_item")))
+		.register();
+
+	/**
+	 * A better spark plug: it takes the plug's place in a head or a rotor housing, burns a charge faster, lights a leaner
+	 * mixture and never fouls, for twice the battery charge (see {@code PlasmaIgnition}).
+	 */
+	public static final ItemEntry<Item> PLASMA_INJECTION_SYSTEM = REGISTRATE.item("plasma_injection_system",
+			p -> (Item) new com.createengines.content.WornPartItem(p))
+		.model((c, p) -> p.withExistingParent(c.getName(), p.modLoc("block/cylinder_head/plasma_item")))
 		.register();
 
 	/**

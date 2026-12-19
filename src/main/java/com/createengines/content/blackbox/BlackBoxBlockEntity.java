@@ -308,8 +308,8 @@ public class BlackBoxBlockEntity extends SmartBlockEntity implements IHaveGoggle
 		return warmth / 100.0 * com.createengines.engine.sim.Thermal.NORMAL;
 	}
 
-	private static int degrees(int warmth) {
-		return com.createengines.engine.sim.Thermal.degrees(temperature(warmth));
+	private static String degrees(int warmth) {
+		return com.createengines.config.Temperatures.format(com.createengines.engine.sim.Thermal.degrees(temperature(warmth)));
 	}
 
 	@Override

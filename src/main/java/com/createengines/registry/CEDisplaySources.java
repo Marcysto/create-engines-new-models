@@ -3,6 +3,8 @@ package com.createengines.registry;
 import static com.createengines.CreateEngines.REGISTRATE;
 
 import com.createengines.content.display.BatteryDisplaySource;
+import com.createengines.content.display.DifferentialSlipDisplaySource;
+import com.createengines.content.display.DifferentialSpeedDisplaySource;
 import com.createengines.content.display.EngineBoostDisplaySource;
 import com.createengines.content.display.EngineFaultDisplaySource;
 import com.createengines.content.display.EngineFillDisplaySource;
@@ -12,6 +14,7 @@ import com.createengines.content.display.EngineSpeedDisplaySource;
 import com.createengines.content.display.EngineStatusDisplaySource;
 import com.createengines.content.display.EngineTorqueDisplaySource;
 import com.createengines.content.display.SumpDisplaySource;
+import com.createengines.content.display.SummingShareDisplaySource;
 import com.createengines.content.display.TransmissionGearDisplaySource;
 import com.simibubi.create.api.behaviour.display.DisplaySource;
 import com.tterrag.registrate.util.entry.RegistryEntry;
@@ -59,6 +62,25 @@ public final class CEDisplaySources {
 			.register();
 	public static final RegistryEntry<DisplaySource, BatteryDisplaySource> BATTERY_CHARGE =
 		REGISTRATE.displaySource("battery_charge", BatteryDisplaySource::new)
+			.register();
+
+	/** What share of a Summing Differential's output each of its two engines carries, as a percentage or a bar. */
+	public static final RegistryEntry<DisplaySource, SummingShareDisplaySource> SUMMING_SHARE_A =
+		REGISTRATE.displaySource("summing_share_a", () -> new SummingShareDisplaySource(net.minecraft.core.Direction.AxisDirection.NEGATIVE))
+			.register();
+	public static final RegistryEntry<DisplaySource, SummingShareDisplaySource> SUMMING_SHARE_B =
+		REGISTRATE.displaySource("summing_share_b", () -> new SummingShareDisplaySource(net.minecraft.core.Direction.AxisDirection.POSITIVE))
+			.register();
+
+	/** How far a split differential's sides differ, and the speed of each, for a dashboard. A is the negative (west or north) side. */
+	public static final RegistryEntry<DisplaySource, DifferentialSlipDisplaySource> DIFFERENTIAL_SLIP =
+		REGISTRATE.displaySource("differential_slip", DifferentialSlipDisplaySource::new)
+			.register();
+	public static final RegistryEntry<DisplaySource, DifferentialSpeedDisplaySource> DIFFERENTIAL_SPEED_A =
+		REGISTRATE.displaySource("differential_speed_a", () -> new DifferentialSpeedDisplaySource(net.minecraft.core.Direction.AxisDirection.NEGATIVE))
+			.register();
+	public static final RegistryEntry<DisplaySource, DifferentialSpeedDisplaySource> DIFFERENTIAL_SPEED_B =
+		REGISTRATE.displaySource("differential_speed_b", () -> new DifferentialSpeedDisplaySource(net.minecraft.core.Direction.AxisDirection.POSITIVE))
 			.register();
 
 	public static final RegistryEntry<DisplaySource, EngineFaultDisplaySource> ENGINE_FAULT =

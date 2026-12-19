@@ -5,7 +5,7 @@
     python tools/translate.py --lang zh_cn --fake     a free trial with the fake translator
     python tools/translate.py --keys 'create_engines.goggles.dyno.*' --lang ru_ru    redo only those lines
     python tools/translate.py --build                 rebuild the shipped files from the sources; no translator, no cost
-    python tools/translate.py --check [--strict]      the offline check the release gate and CI run
+    python tools/translate.py --check [--strict]      the offline check CI runs; the release gate reports --strict
     python tools/translate.py --audit export --lang zh_cn    batches for Claude to audit; then --audit ingest, apply, report
     python tools/translate.py --export zh_cn          a sheet of key, English and translation to fix in a spreadsheet
 
@@ -30,7 +30,7 @@ def parse(argv):
     p.add_argument('--confirm-chars', type=int, default=-1, help='the character count --full printed, to go ahead')
     p.add_argument('--build', action='store_true', help='rebuild the shipped files from the sources only')
     p.add_argument('--check', action='store_true', help='check the committed files; send nothing')
-    p.add_argument('--strict', action='store_true', help='with --check: anything not up to date is a problem (the release gate)')
+    p.add_argument('--strict', action='store_true', help='with --check: anything not up to date is a problem')
     p.add_argument('--adopt', action='store_true',
                    help='keep lines typed straight into a shipped lang file as your own (in human.json), then rebuild it')
     p.add_argument('--vocabulary', action='store_true',

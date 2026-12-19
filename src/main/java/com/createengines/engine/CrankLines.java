@@ -38,6 +38,21 @@ final class CrankLines {
 		return 0;
 	}
 
+	/** Gives a cylinder what the kind of its throw adds: friction, and the ripple the counterweights cancel. */
+	static void fit(com.createengines.engine.sim.CylinderModel model, EngineLayout layout, BlockPos throwPos) {
+		model.throwFriction = friction(layout, throwPos);
+		model.throwRippleCut = rippleCut(layout, throwPos);
+	}
+
+	/** The share of its cylinder's ripple the counterweights of the throw at {@code throwPos} cancel; nothing for a rotor's eccentric. */
+	static double rippleCut(EngineLayout layout, BlockPos throwPos) {
+		for (EngineLayout.Segment segment : layout.segments())
+			if (segment.pos()
+				.equals(throwPos))
+				return segment.type().rippleCut;
+		return 0;
+	}
+
 	private static boolean[] throwFlags(EngineLayout layout) {
 		List<EngineLayout.Segment> segments = layout.segments();
 		boolean[] isThrow = new boolean[segments.size()];

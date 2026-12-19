@@ -165,4 +165,37 @@ class PonderCoverageTest {
 		assertFalse(page(lang(), "airflow").contains("comfortably serves two"),
 			"one opening for two heads is about two thirds of full breathing in 2.0");
 	}
+
+	/**
+	 * What 2.8 and 2.9 changed that the pages had not caught up with (the 2.9 Ponder audit): used oil burned off in a Flare Stack,
+	 * biodiesel from methanol, a campfire or other heat warming an exchanger, an Injector Assist on a rotor housing, a lever on a
+	 * throttle, the °F readout, the sneak hint on a rough engine, the Balanced throw's flex, the Split Pin and a sealed submarine
+	 * compartment.
+	 */
+	@Test
+	void everyPageSaysWhatChangedInTwoPointEightAndNine() throws IOException {
+		Map<String, String> lang = lang();
+		List<String> missing = new ArrayList<>();
+		says(lang, "refinery", missing, "Used Oil piped into its sides or foot");
+		says(lang, "sump", missing, "Flare Stack");
+		says(lang, "fuels", missing, "Ethanol or Methanol and bone meal");
+		says(lang, "heat_exchanger", missing, "lit campfire");
+		says(lang, "radiator", missing, "lit campfire");
+		says(lang, "electric_parts", missing, "head or Rotor Housing");
+		says(lang, "rotor", missing, "Injector Assist");
+		says(lang, "throttle", missing, "pressure plate");
+		says(lang, "engine_readouts", missing, "in the unit set on the link");
+		says(lang, "flywheel", missing, "sneak with them on");
+		says(lang, "compact_v", missing, "plain or Balanced throws", "Split Pin", "Split Pin Angle");
+		says(lang, "moving_engine", missing, "Create: Deep Seas");
+		says(lang, "troubleshooting_start", missing, "pilot shot instead");
+		assertTrue(missing.isEmpty(), "Ponder pages that no longer say what 2.8 and 2.9 changed: " + missing);
+	}
+
+	/** A Flare Stack burns used oil since 2.9.0, so the refinery page must not call it only for looks. */
+	@Test
+	void theRefineryPageDoesNotCallTheFlareStackOnlyForLooks() throws IOException {
+		assertFalse(page(lang(), "refinery").contains("burns while it runs, for looks"),
+			"a Flare Stack burns used oil piped into it");
+	}
 }

@@ -48,7 +48,7 @@ public final class CESpriteShifts {
 		throw new IllegalStateException("The cog behaviour is only made on the client");
 	};
 
-	/** The sheet a part clad in a plate draws: the window plate is drawn by its own models, so it keeps the plain one. */
+	/** The sheet a part clad in a plate draws; a windowed part's window faces draw the window sheet (see {@code Encasing.styleOf}). */
 	public static CTSpriteShiftEntry forStyle(CasingStyle style) {
 		return switch (style) {
 			case RIVETED -> ENGINE_RIVETED_CASING;

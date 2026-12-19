@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:sunflower",
+    { "id": "#c:sunflowers", "required": false },
+    { "id": "#c:flowers/sunflower", "required": false },
+    { "id": "#c:crops/sunflower", "required": false }
+  ]
+}

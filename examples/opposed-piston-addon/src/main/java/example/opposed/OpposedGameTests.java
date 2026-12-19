@@ -112,7 +112,8 @@ public class OpposedGameTests {
 
 	private static int diesel(GameTestHelper helper) {
 		return ((OpposedCylinderBlockEntity) helper.getLevel()
-			.getBlockEntity(helper.absolutePos(CYLINDER))).getFluidInTank(0)
+			.getBlockEntity(helper.absolutePos(CYLINDER))).tank()
+				.getFluidInTank(0)
 				.getAmount();
 	}
 
@@ -149,9 +150,7 @@ public class OpposedGameTests {
 		// The crankshaft's goggles list a line from each added source: one cylinder, one line
 		helper.runAtTickTime(40, () -> {
 			helper.assertTrue(view(helper).isPresent(), "an engine of two bare cranks and the addon's cylinder");
-			helper.assertTrue(((IFluidHandler) helper.getLevel()
-				.getBlockEntity(helper.absolutePos(CYLINDER))).getFluidInTank(0)
-					.getAmount() < 1000, "cranked, so the cylinder on the crank has injected");
+			helper.assertTrue(diesel(helper) < 1000, "cranked, so the cylinder on the crank has injected");
 			helper.setBlock(CYLINDER, Blocks.AIR);
 		});
 		// Time for the engine to be rated again, a speed a tick
@@ -169,7 +168,7 @@ public class OpposedGameTests {
 		fill(helper, CYLINDER, "engine_oil", 100);
 		helper.assertTrue(diesel(helper) == 0, "oil is refused");
 		fill(helper, CYLINDER, "diesel", 5000);
-		helper.assertTrue(diesel(helper) == OpposedFuel.CAPACITY, "diesel up to the brim: " + diesel(helper));
+		helper.assertTrue(diesel(helper) == OpposedControl.CAPACITY, "diesel up to the brim: " + diesel(helper));
 		helper.succeed();
 	}
 }

@@ -4,7 +4,7 @@
 
 CHANGES.patch (write it to the scratchpad with the Write tool; no escaping, quotes and apostrophes are plain text):
 
-    @@file src/main/java/com/createengines/engine/sim/Wear.java
+    @@file sim/src/main/java/com/createengines/engine/sim/Wear.java
     @@old
     	public static final double SEIZE_AFTER = 20;
     @@new

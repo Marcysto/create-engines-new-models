@@ -42,11 +42,14 @@ public class CreateEnginesClient {
 		modEventBus.addListener(CreateEnginesClient::registerRenderers);
 		modEventBus.addListener(CreateEnginesClient::registerCasingColours);
 		modEventBus.addListener(CreateEnginesClient::registerColumnColours);
+		com.createengines.content.refinery.ColumnWindows.colourOf = com.createengines.client.FluidColours::of;
 		modEventBus.addListener(com.createengines.client.SharedCasingModels::onModifyBakingResult);
 		modEventBus.addListener(net.neoforged.bus.api.EventPriority.LOWEST, com.createengines.client.SharedCasingModels::caseParticles);
 		NeoForge.EVENT_BUS.addListener(FuelTooltips::onTooltip);
 		NeoForge.EVENT_BUS.addListener(com.createengines.client.PartTooltips::onTooltip);
 		NeoForge.EVENT_BUS.addListener(com.createengines.client.BuildPreview::onRender);
+		NeoForge.EVENT_BUS.addListener(com.createengines.client.CreativeSectionHeaders::beforeRender);
+		NeoForge.EVENT_BUS.addListener(com.createengines.client.CreativeSectionHeaders::drawHeaders);
 		NeoForge.EVENT_BUS.addListener(com.createengines.client.ShaftClock::onRenderFrame);
 		NeoForge.EVENT_BUS.addListener(com.createengines.client.render.ColdFrost::onRender);
 		NeoForge.EVENT_BUS.addListener(com.createengines.client.render.ColdFrost::onClientTick);
@@ -55,7 +58,15 @@ public class CreateEnginesClient {
 		NeoForge.EVENT_BUS.addListener(com.createengines.client.CameraRumble::onCameraAngles);
 		com.createengines.content.effects.RumbleReports.member = com.createengines.client.CameraRumble::member;
 		com.createengines.content.effects.RumbleReports.engine = com.createengines.client.CameraRumble::engine;
+		com.createengines.content.EngineNotePcm.failed = e -> com.mojang.logging.LogUtils.getLogger()
+			.error("A synthesized sound threw and plays silence from here on", e);
 		NeoForge.EVENT_BUS.addListener(CreateEnginesClient::onLoggingOut);
+		// A dimension change unloads the client's world without logging out
+		NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.level.LevelEvent.Unload event) -> {
+			if (event.getLevel()
+				.isClientSide())
+				forgetWorld();
+		});
 		NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.client.event.ClientTickEvent.Post event) ->
 			com.createengines.content.effects.EngineEffects.tickFlashes());
 		// What the engine notes, loops and starter whirs are aged and rested by
@@ -103,8 +114,17 @@ public class CreateEnginesClient {
 			event.enqueueWork(com.createengines.client.compat.CuriosClient::register);
 	}
 
-	/** The sound engine drops every voice when the world closes; forget ours too, or they keep that world's machines alive. */
 	private static void onLoggingOut(ClientPlayerNetworkEvent.LoggingOut event) {
+		forgetWorld();
+	}
+
+	/**
+	 * The sound engine drops every voice when the world closes, and on a dimension change too; forget ours as well, or they
+	 * keep that world's machines alive. A dimension change also drops the old world's block entities without telling them,
+	 * so their window paint goes here.
+	 */
+	private static void forgetWorld() {
+		com.createengines.content.refinery.ColumnWindows.clearAll();
 		com.createengines.content.EngineNoteSound.clear();
 		com.createengines.content.effects.EngineEffects.clearFlashes();
 		com.createengines.content.MachineLoopSound.clear();
@@ -138,6 +158,10 @@ public class CreateEnginesClient {
 			int colour = com.createengines.engine.sim.WindowTint
 				.byOrdinal(state.getValue(com.createengines.content.refinery.ColumnSectionBlock.TINT))
 				.colour();
+			// A fluid with no tint of its own leaves the state amber; the column says what colour it really is
+			Integer painted = pos == null ? null : com.createengines.content.refinery.ColumnWindows.paintedAt(pos);
+			if (painted != null)
+				colour = painted;
 			// Bright enough to read as lit even for a dark oil
 			int r = (colour >> 16 & 0xFF), g = (colour >> 8 & 0xFF), b = (colour & 0xFF);
 			return (r + (255 - r) / 4) << 16 | (g + (255 - g) / 4) << 8 | (b + (255 - b) / 4);

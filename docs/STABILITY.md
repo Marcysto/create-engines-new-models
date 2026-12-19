@@ -89,6 +89,10 @@ Every release runs `smoke`, `check`, `build`, `jarServer`, `pitest`, `runData`, 
 checks. The checks below run only when the diff since the last release can break them. Approved by the author on
 2026-11-29, so that a small release does not wait hours.
 
+Every release also runs the Forge 1.20.1 build, since the tag publishes it: build, GameTests, client audit, optional-mod
+rows and the jar on Forge and NeoForge (the `port` words in `tools/port_steps.py`, added to the gate on 2026-12-10).
+CI's `port.yml` runs all but the jar checks on every push.
+
 | Check | Runs when |
 |---|---|
 | Compatibility rows (`compatMatrix`, and the Pollution and Sable GameTests) | every row on a major or minor release; on a patch release, a row only if the diff touches that integration (the sound mods: sound code; Flywheel off, Sodium, Iris: client rendering). A change to the build, Create, NeoForge, the log allow-list or the log checking runs every row |
@@ -115,9 +119,6 @@ the commit each result ran on.
       lifecycle sweep, the 16-engine fleet and every tuning setting at both ends.
 - [ ] `./gradlew runSmokeAudit --offline`: every model, sprite, translation, sound and particle; the whole Ponder sweep;
       the fleet run with heap, direct memory, voices and frame-time trends; the walk-away-and-back.
-- [ ] `python tools/translate.py --check --strict`: every machine language is translated up to date with the English, with
-      nothing stale, rejected or set aside ([TRANSLATING.md](TRANSLATING.md)). Run `python tools/translate.py` first when it is
-      not; it translates only what is missing or stale, never everything (`--full` needs the author's yes).
 - [ ] Log check: no ERROR, no stack trace, no `OutOfMemoryError`, no missing model, texture, sound or recipe message,
       no crash report, nothing not on the allowlist.
 - [ ] `./gradlew pitest --offline`: live mutants (survived plus no coverage) within `src/smoke/mutation-ratchet.txt`. The
@@ -199,6 +200,18 @@ says `n/a` and names the sound changes there were, or says there were none.
       (`--compare`), a worse one explained or fixed. It needs the author's machine with its speakers on and nothing else
       playing, so Claude agrees a time with the author before starting it.
 
+### 2.7 Translations (optional, never holds a release)
+
+Made optional by the author on 2026-12-11, so that a translator's daily limit or the cost of an audit never blocks a tag.
+It has no box. The record's `Translations` line says where the languages stand.
+
+- The gate translates what is missing or stale when a translator is configured ([TRANSLATING.md](TRANSLATING.md), "The
+  translator"), before it makes its private copy; commit what it wrote with the release. `--no-translate` sends nothing.
+  A used-up allowance or a server that is off leaves lines behind, which show English, and the gate goes on. It never
+  translates everything (`--full` needs the author's yes).
+- The audit of new lines by Claude runs only when the author asks for it.
+- Broken translation files are still a failure: CI runs `python tools/translate.py --check`.
+
 ---
 
 ## Part 3. Hands-on pass (the author, about 10 minutes)
@@ -260,10 +273,11 @@ too big or a check is missing, and Claude says so.
 - [ ] The author merges the PR (it is the author's merge, not an agent's).
 - [ ] `python tools/release_art.py --apply` run before the tag (docs/SMOKE.md, "The gallery pictures"): the gallery, Ponder and listing
       pictures retaken, the diff of `docs/images` looked at and committed.
-- [ ] Tag `vX.Y.Z` on the merged commit. The tag runs `publish.yml` (Modrinth and CurseForge) and `gallery.yml`.
-- [ ] Confirm the workflow succeeded on **both** sites. **Do not rerun a partial success**: `fail-mode: skip` would upload
+- [ ] Tag `vX.Y.Z` on the merged commit. The tag runs `publish.yml` (Modrinth and CurseForge, the 1.21.1 jar and
+      the Forge 1.20.1 one) and `gallery.yml`.
+- [ ] Confirm the workflow succeeded on **both** sites, for **both** jars. **Do not rerun a partial success**: `fail-mode: skip` would upload
       twice to the site that worked.
-- [ ] `gh release create` with the jar from the run's artifacts and the changelog section.
+- [ ] The GitHub release (made by the workflow) holds both jars and the changelog section.
 - [ ] CurseForge gallery images replaced by hand if the screenshots changed. CurseForge holds new files for review, so
       a file not yet public is not a failed upload.
 - [ ] Download the **published** jar from the site and check it is the file that was tested (same size, same hash as
@@ -328,6 +342,9 @@ How the contract is kept to:
 - **The publish workflow refuses a release tag** (`vX.Y.Z`, not alpha, beta or rc) unless that file exists, has no
   unticked `[ ]` box, and has a name under "Signed off". A skipped box is either ticked, marked `n/a` with a reason, or
   listed under Exceptions with a reason. Prototype and pre-release builds are not gated.
+- **The record covers the Forge 1.20.1 build too**, with its own boxes, and names its channel (`release`, `beta`, `alpha`
+  or `skip`); the workflow refuses a release tag whose record names none. A port with a red "Must pass" row
+  ([PORTS.md](PORTS.md)) is never `release`. While the port is experimental its channel is `beta`.
 - **Claude starts every release by copying the template**, works down Part 2, writes the Part 3 list for the author from
   the changelog, and does not tag, or ask the author to merge for a tag, with boxes open. The project's `CLAUDE.md`
   tells every session this.

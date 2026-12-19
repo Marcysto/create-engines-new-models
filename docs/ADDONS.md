@@ -184,12 +184,13 @@ read the engine's torque in the goggles.
 | `advance(...)` | the work done in the step. **Runs for every source on every step**: do not allocate, do not lock, and never touch the world |
 | `availableWork()` | the work you would do over a whole 720 degree cycle with everything wide open. It is how the engine reports the torque it *could* deliver |
 | `fuelUsedLastStep()` | fuel taken in during the last `advance`, never negative; 0 if you burn none |
-| `unburnedFraction()` | the share of the fuel the last cycle took in and did not burn, 0 to 1; **negative if you took none**, so you count neither for nor against the oil |
+| `unburnedFraction()` | the share of the fuel the last cycle took in that did not burn and was not still burning when it ended (a slow burn at speed is late, not wasted), 0 to 1; **negative if you took none**, so you count neither for nor against the oil |
 | `fired()` | whether the last cycle lit its charge. It is what makes an engine count as **running under its own power**; an engine that nothing says has fired is cranking or coasting, not running. Return true only for a source that really does what a cylinder does |
 | `exhaustHeatLastTick()` | heat put into the exhaust in the last whole tick, in the units of the engine's thermal model. 0 for most |
 | `endTick()` | close the tick's accounting |
 | `setColdness`, `setDirection`, `setIntake` | what the engine tells you (all optional to use; `AbstractTorqueSource` keeps them for you) |
 | `status()` | goggle lines (below), read on the server about once a second |
+| `setFuelFeed(feed)` | the fuel the engine gives you, from the block your provider's `fuelAt` names (API 1.5, "Fuel" below); `AbstractTorqueSource` keeps it for you as `fuelFeed()` |
 | `ratingCopy()`, `ratingState()` | what the source adds to the engine's stress capacity (API 1.4, "Stress capacity" below); nothing unless you override them |
 
 A source is stepped from **one thread** (the server thread, from the engine's tick) so it needs no locking. If you display
@@ -296,11 +297,72 @@ A listener that throws is logged and ignored; it never stops an engine's tick. M
 new ones may be added (ignore a name you do not know), and one may be posted again for the same milestone after a rebuild or a
 reload.
 
+## Animation
+
+On the client (API 1.5), a renderer or visual of your own turns its pistons and linkages by the same number the mod's parts use:
+
+```java
+float angle = EngineApi.crankAngle(level, crankPos, renderTime);   // degrees, 0 up to 360; NaN if no crankshaft block is there
+int turning = EngineApi.crankDirection(level, crankPos);          // 1, -1, or 0 standing still
+```
+
+`crankPos` is a crankshaft block of the engine (a source's own position when it is attached to the crank). `renderTime` is the
+game time plus the partial tick, as in a block entity renderer. The angle includes the block's throw angle, so two cranks set
+apart show their phase lead. Nothing is allocated per call. Check `ApiVersion.isAtLeast(1, 5)` first if your addon also runs on 1.4.
+
+## Fuel
+
+A source that burns fuel says where it takes it (API 1.5): `EngineSourceProvider.fuelAt(source)` returns a block of the engine, and
+the engine hands the source a `FuelFeed` through `setFuelFeed` when it is built (`FuelFeed.NONE` if you name no block).
+
+```java
+@Override public BlockPos fuelAt(TorqueSource source) { return ((MySource) source).tankBlock(); }
+// in the source, while burning:
+double given = fuelFeed().draw(wanted);   // what it was really given, 0 when dry or the chunk is not loaded
+String fuel = fuelFeed().fuelId();         // "create_engines:diesel", or null with none; energyPerMb() is its energy
+```
+
+- If the block is one of the mod's cylinder heads, the feed is the engine's shared **fuel gallery**: the fuel piped into any head.
+- Otherwise it is the block's **fluid handler** (`Capabilities.FluidHandler.BLOCK`, any side), which is how an engine made only of
+  addon parts is fuelled: give the block a tank. Only fluids in the `fuel` data map are taken, one at a time. The engine drains
+  whole millibuckets and keeps the fraction, so a draw of 0.02 mB is fine. A tank that a pipe can also drain from is a tank.
+- The server's fuel consumption setting applies to every draw, so your source costs what a cylinder does for the same fuel.
+- `draw` returns less than asked when the tank runs short, which is also how a source learns it is out of fuel.
+
+## A combustion chamber
+
+A source that only has a different **shape** can leave the burning to the mod. `engine.sim.Chamber` (API 1.5) is what a cylinder
+runs on, with the cylinder's parts taken away: you give it the volume of the gas and the opening of the intake and exhaust over one
+cycle, and it does the gas, the injection, lighting by compression (or a spark plug), the burn, cold starts, pre-ignition, soot,
+boost and intercooling, and every fuel in the data map.
+
+```java
+Chamber chamber = new Chamber(geometry, 360, injectionAngle, Double.NaN, 25, 25, 0.5, 0.016, 0.047);
+// advance():   chamber.setThrottle(rack); chamber.setColdness(coldness()); return chamber.step(cycleAngle, delta, dt);
+// setFuelFeed: chamber.setFuelFeed(feed);      // the feed the engine gave you
+// ratingCopy:  chamber.copy(true)              // the same chamber with all the fuel it asks for
+```
+
+- **Geometry** is three functions of the cycle angle: `volume` (swept volume 1 is an ordinary cylinder; never zero) and
+  `intakeOpening` and `exhaustOpening`, 0 to 1. Two pistons in one bore are one volume, the sum of the room both leave.
+- **The cycle** is `cycleDegrees` long: 720 for a four-stroke, 360 for a two-stroke or a uniflow opposed-piston cylinder, which
+  fires every turn. Start the cycle where the ports are open, so it never ends in the middle of a burn (a cycle's end drops the
+  fuel still unburnt). The mod adds no two-stroke of its own; this is how an addon brings one.
+- **Scavenging.** With both ports open at once the burnt gas is only swept out if the intake pushes harder than the exhaust holds:
+  `setScavengePressure(1.3)` is the blower or crankcase pump of a two-stroke. Boost from the engine's compressors
+  (`setIntakePressure`, forwarded from a `Breather`) counts when it is higher.
+- **Figures** are the simulation's own (see "Scale" above). The mod's crude cylinder's are a start: flows 25 a second, ignition
+  delay 0.016 s, burn 0.047 s, a full shot 0.5 mB.
+- It reports back what a source answers: `fuelUsedLastStep`, `fired`, `unburnedFraction`, `availableWork`, `exhaustHeatLastTick`
+  and `endTick`. It allocates nothing in `step`.
+
+The example addon's Opposed Cylinder is exactly this: its source is the shape of the bore and nothing else.
+
 ## An engine type of your own
 
 [examples/opposed-piston-addon](../examples/opposed-piston-addon) is a separate mod built on everything above: an opposed-piston
-two-stroke diesel between two geared crankshafts, with its own physics, its own block and fuel tank, a rating copy so it adds
-stress capacity, and GameTests that run it. It needs API 1.4, and the same test holds it to the public API as holds the racing
+two-stroke diesel between two geared crankshafts, with its own bore (the mod does the burning), its own block and fuel tank, a rating copy so it adds
+stress capacity, and GameTests that run it. It needs API 1.5, and the same test holds it to the public API as holds the racing
 addon to it. Copy it to start an addon that is more than a retuned part.
 
 ## A cylinder of your own
@@ -341,7 +403,7 @@ A flywheel with no entry adds nothing. The example addon's Racing Flywheel does 
 
 | | |
 |---|---|
-| **Frozen** (in 2.x only added to; version in [API.md](API.md)) | `com.createengines.api.*`, `engine.sim.TorqueSource`, `AbstractTorqueSource`, `Breather`, `StatusLine`; the `fuel`, `part_stats`, `part_effect` and `flywheel` data maps and the `part_effects` and `cam_profiles` data formats; the KubeJS and CC names |
+| **Frozen** (in 2.x only added to; version in [API.md](API.md)) | `com.createengines.api.*`, `engine.sim.TorqueSource`, `AbstractTorqueSource`, `Breather`, `StatusLine`, `FuelFeed`, `Chamber`; the `fuel`, `part_stats`, `part_effect` and `flywheel` data maps and the `part_effects` and `cam_profiles` data formats; the KubeJS and CC names |
 | **Internal** | everything else: `engine.*`, `content.*`, the registries and the config classes. They may change in any release |
 
 `ApiSurfaceTest` reads every public declaration of the frozen types from the source and fails the build if one disappears or

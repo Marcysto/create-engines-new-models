@@ -52,6 +52,8 @@ public final class CEConfig {
 	public static final ModConfigSpec.DoubleValue REV_RESPONSE;
 	public static final ModConfigSpec.DoubleValue ALTERNATOR_ENERGY;
 	public static final ModConfigSpec.DoubleValue RPM_SCALE;
+	public static final ModConfigSpec.DoubleValue FIRST_GEAR_RATIO;
+	public static final ModConfigSpec.DoubleValue REVERSE_RATIO;
 
 	public static final ModConfigSpec.BooleanValue FORCED_INDUCTION;
 	public static final ModConfigSpec.BooleanValue SPARK_FOULING;
@@ -62,7 +64,9 @@ public final class CEConfig {
 	public static final ModConfigSpec.BooleanValue CRANKING_DRAW;
 	public static final ModConfigSpec.BooleanValue PILOT_INJECTION;
 	public static final ModConfigSpec.BooleanValue ROTARY_ENGINES;
+	public static final ModConfigSpec.BooleanValue SMOOTH_ROUGHNESS;
 	public static final ModConfigSpec.BooleanValue HEAT_RECOVERY_ENABLED;
+	public static final ModConfigSpec.BooleanValue PROP_WASH;
 
 	public static final ModConfigSpec.BooleanValue ALTITUDE_THINNING;
 	public static final ModConfigSpec.BooleanValue SABLE_AIR_PRESSURE;
@@ -102,6 +106,7 @@ public final class CEConfig {
 				"  [altitude]   thin air high up",
 				"  [wear]       the opt-in wear mode and every wear rate",
 				"  [limits]     largest builds, throttle dial ranges",
+				"  [transmission] first gear and reverse ratios",
 				"A switch turned off never destroys blocks: the machines just stop doing that job.",
 				"carriedOver below is set once the older file has been read. Leave it alone.")
 			.push("meta");
@@ -124,6 +129,10 @@ public final class CEConfig {
 		value("power.roughnessPenalty", builder.comment(
 				"The rating an engine loses for uneven running. 0 rates rough engines as smooth ones.")
 			.defineInRange("roughnessPenalty", 1.0, 0.0, 2.0));
+		SMOOTH_ROUGHNESS = value("power.smoothRoughness", builder.comment(
+				"Rate rough running by a smooth curve: a little speed ripple costs almost nothing and the loss eases toward 40%.",
+				"Off, the older curve: free up to 4% ripple, then a straight line to a 40% cap.")
+			.define("smoothRoughness", true));
 		RPM_SCALE = value("power.rpmScale", builder.comment(
 				"Turns every engine's shaft this many times as fast, with its stress capacity per RPM divided to match: an",
 				"engine giving 10k SU at 256 RPM gives the same 10k SU at 512 RPM at 2. It climbs through the speeds that much",
@@ -131,7 +140,7 @@ public final class CEConfig {
 				"Above 1, Create's maxRotationSpeed needs raising to match (512 for 2 from the default 256): the scale only goes",
 				"as far as that limit divided by 256, and at 256 it does nothing. Machines on the shaft turn faster and so ask",
 				"for more SU, as behind any gearing. The engine's own alternators and superchargers are geared with it instead.")
-			.defineInRange("rpmScale", 1.0, 0.25, 8.0));
+			.defineInRange("rpmScale", 1.0, 0.25, 12.0));
 		ROTARY_ENGINES = value("power.rotaryEngines", builder.comment("Rotor housings run. Off, they sit inert and say so in the goggles.")
 			.define("rotaryEngines", true));
 		ROTARY_POWER = value("power.rotaryPower", builder.comment(
@@ -269,6 +278,11 @@ public final class CEConfig {
 		value("heat.radiatorStrength", builder.comment(
 				"Heat a Radiator sheds.")
 			.defineInRange("radiatorStrength", 1.0, 0.1, 10.0));
+		PROP_WASH = value("heat.propWash", builder.comment(
+				"With Sable (Create Aeronautics) installed, a propeller blowing straight at a Radiator through clear air cools it",
+				"as an Encased Fan does, at the strength of the fan with the same RPM; the strongest source counts and none stack.",
+				"Off, only fans and the radiator's own speed do. Without Sable it does nothing.")
+			.define("propWash", true));
 		HEAT_RECOVERY_ENABLED = value("heat.heatRecovery",
 			builder.comment("Exhaust Heat Exchangers take heat from the exhaust and warm basins.")
 				.define("heatRecovery", true));
@@ -449,7 +463,7 @@ public final class CEConfig {
 				"How fast turbochargers wear in the wear mode, on top of wearRate. 0 stops it.")
 			.defineInRange("turboWear", 1.0, 0.0, 10.0));
 		value("wear.plugWear", builder.comment(
-				"How fast spark plugs wear in the wear mode, on top of wearRate. 0 stops it.")
+				"How fast spark plugs and plasma injection systems wear in the wear mode, on top of wearRate. 0 stops it.")
 			.defineInRange("plugWear", 1.0, 0.0, 10.0));
 		value("wear.knockWear", builder.comment(
 				"The extra piston wear a knocking engine takes in the wear mode. 0 makes knock harmless to pistons.")
@@ -501,6 +515,17 @@ public final class CEConfig {
 				"Largest wide-open bore a Throttle Body's value box offers, as a percent of the plain intake (a multiple of 5).",
 				"150 is the most the simulation allows; lower it to forbid oversized bores. Never below throttleWideMin.")
 			.defineInRange("throttleWideMax", 150, 100, 150));
+		builder.pop();
+
+		builder.comment("The transmission block's gear ratios: input turns per output turn.")
+			.push("transmission");
+		FIRST_GEAR_RATIO = value("transmission.firstGearRatio", builder.comment(
+				"Input turns per output turn in first gear. The thirteen forward gears are spaced evenly in ratio from this down to a",
+				"direct drive (1) in thirteenth, so a larger number makes a lower first gear and a wider spread. Auto mode follows.")
+			.defineInRange("firstGearRatio", 12.0, 1.5, 40.0));
+		REVERSE_RATIO = value("transmission.reverseRatio", builder.comment(
+				"Input turns per output turn in reverse (the output turns the other way).")
+			.defineInRange("reverseRatio", 3.0, 0.5, 40.0));
 		builder.pop();
 
 		CEBalanceConfig.collect(BY_PATH);
@@ -559,7 +584,9 @@ public final class CEConfig {
 		Tuning.crankingDraw = CRANKING_DRAW.get();
 		Tuning.pilotInjection = PILOT_INJECTION.get();
 		Tuning.rotaryEngines = ROTARY_ENGINES.get();
+		Tuning.smoothRoughness = SMOOTH_ROUGHNESS.get();
 		Tuning.heatRecoveryEnabled = HEAT_RECOVERY_ENABLED.get();
+		Tuning.propWash = PROP_WASH.get();
 		Tuning.altitudeThinning = ALTITUDE_THINNING.get();
 		Tuning.sableAirPressure = SABLE_AIR_PRESSURE.get();
 		Tuning.biomeIntakeAir = BIOME_INTAKE_AIR.get();
@@ -571,6 +598,7 @@ public final class CEConfig {
 		Tuning.altitudeStart = ALTITUDE_START.get();
 		Tuning.altitudeScale = ALTITUDE_SCALE.get();
 		Tuning.altitudeFloor = ALTITUDE_FLOOR.get();
+		com.createengines.content.transmission.Gears.configure(FIRST_GEAR_RATIO.get(), REVERSE_RATIO.get());
 		CEBalanceConfig.apply();
 		// The throttle dial ranges come from the config, so the blueprint table is rebuilt on the next read
 		com.createengines.content.blueprint.EngineDials.invalidate();

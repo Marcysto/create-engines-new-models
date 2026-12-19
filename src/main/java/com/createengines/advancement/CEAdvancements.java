@@ -158,6 +158,9 @@ public final class CEAdvancements {
 		on("fuel/spark_plug", "fuel/diesel", () -> CEItems.SPARK_PLUG.get(), AdvancementType.TASK,
 			Milestone.SPARK_ENGINE, "Spark of Genius",
 			"Run an engine whose fuel is lit by a Spark Plug, with a Battery to supply the sparks.");
+		on("fuel/plasma", "fuel/spark_plug", () -> CEItems.PLASMA_INJECTION_SYSTEM.get(), AdvancementType.TASK,
+			Milestone.PLASMA_ENGINE, "Fourth State of Matter",
+			"Run an engine whose fuel is lit by a Plasma Injection System.");
 		on("fuel/ethanol", "fuel/spark_plug", () -> CEFluids.ETHANOL.getBucket().orElseThrow(), AdvancementType.TASK,
 			Milestone.ETHANOL_BURNED, "Home Brew",
 			"Run a spark engine on Ethanol, fermented from crops and distilled in a heated basin. Its autoignition point is so high that boost will not light it early.");

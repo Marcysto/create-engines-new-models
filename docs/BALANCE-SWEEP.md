@@ -122,9 +122,9 @@ Electricity is not priced: the injector assist and ignition coil show the charge
 | Plant oil | 18754 | 1.14 | 96 | 3.33 | 5631 | 1407683 |
 | Biodiesel | 20202 | 1.23 | 96 | 3.14 | 6437 | — |
 | Diesel | 23019 | 1.40 | 96 | 3.15 | 7319 | 1341859 |
-| Kerosene | 49626 | 3.03 | 128 | 4.15 | 11967 | 1366845 |
-| Naphtha | 51194 | 3.12 | 128 | 4.44 | 11533 | — |
-| Gasoline | 54822 | 3.35 | 128 | 4.29 | 12764 | 836364 |
+| Kerosene | 49626 | 3.03 | 128 | 4.15 | 11958 | 1365766 |
+| Naphtha | 51194 | 3.12 | 128 | 4.43 | 11556 | — |
+| Gasoline | 54822 | 3.35 | 128 | 4.29 | 12778 | 837286 |
 | Ethanol | 52781 | 3.22 | 112 | 6.41 | 8229 | 155441 |
 | Methanol | 54664 | 3.34 | 128 | 9.34 | 5851 | 81295 |
 
@@ -317,19 +317,19 @@ Electricity is not priced: the injector assist and ignition coil show the charge
 | Plant oil | 33070 | 2.02 | 144 | 5.01 | 6604 | 1650998 |
 | Biodiesel | 35473 | 2.17 | 176 | 5.37 | 6601 | — |
 | Diesel | 40241 | 2.46 | 176 | 5.38 | 7481 | 1371432 |
-| Kerosene | 83053 | 5.07 | 176 | 5.95 | 13967 | 1595178 |
-| Naphtha | 86178 | 5.26 | 192 | 6.67 | 12917 | — |
-| Gasoline | 90755 | 5.54 | 192 | 6.47 | 14024 | 918891 |
-| Ethanol | 87912 | 5.37 | 176 | 9.90 | 8882 | 167775 |
-| Methanol | 91018 | 5.56 | 192 | 14.09 | 6458 | 89732 |
+| Kerosene | 83007 | 5.07 | 192 | 6.25 | 13285 | 1517307 |
+| Naphtha | 85872 | 5.24 | 192 | 6.69 | 12833 | — |
+| Gasoline | 91325 | 5.57 | 176 | 6.15 | 14859 | 973598 |
+| Ethanol | 87770 | 5.36 | 192 | 10.37 | 8467 | 159936 |
+| Methanol | 90943 | 5.55 | 192 | 14.04 | 6477 | 89993 |
 
 ## Precision / 2 turbos / compression
 
 | Fuel | Power (SU) | Steam engines | Best RPM | Fuel (mB/s) | Economy | Work per cost |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Plant oil | 59063 | 3.60 | 176 | 5.74 | 10295 | 2573732 |
-| Biodiesel | 62835 | 3.84 | 176 | 5.42 | 11583 | — |
-| Diesel | 70137 | 4.28 | 176 | 5.43 | 12926 | 2369727 |
+| Plant oil | 59065 | 3.61 | 176 | 5.76 | 10255 | 2563717 |
+| Biodiesel | 62840 | 3.84 | 176 | 5.41 | 11608 | — |
+| Diesel | 70134 | 4.28 | 176 | 5.42 | 12945 | 2373215 |
 | Kerosene | — | — | — | — | — | — |
 | Naphtha | — | — | — | — | — | — |
 | Gasoline | — | — | — | — | — | — |
@@ -340,14 +340,14 @@ Electricity is not priced: the injector assist and ignition coil show the charge
 
 | Fuel | Power (SU) | Steam engines | Best RPM | Fuel (mB/s) | Pilot diesel (mB/s) | Economy | Work per cost |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Plant oil | 59063 | 3.60 | 176 | 5.74 | 0.00 | 10295 | 2573732 |
-| Biodiesel | 62835 | 3.84 | 176 | 5.42 | 0.00 | 11583 | — |
-| Diesel | 70137 | 4.28 | 176 | 5.43 | 0.00 | 12926 | 2369727 |
-| Kerosene | 79006 | 4.82 | 176 | 5.94 | 0.48 | 13306 | 1447568 |
-| Naphtha | 81278 | 4.96 | 176 | 6.37 | 0.51 | 12767 | — |
-| Gasoline | 86457 | 5.28 | 176 | 6.14 | 0.49 | 14086 | 897293 |
-| Ethanol | 83368 | 5.09 | 176 | 9.90 | 0.79 | 8425 | 157835 |
-| Methanol | 86108 | 5.26 | 176 | 13.38 | 1.07 | 6436 | 88882 |
+| Plant oil | 59065 | 3.61 | 176 | 5.76 | 0.00 | 10255 | 2563717 |
+| Biodiesel | 62840 | 3.84 | 176 | 5.41 | 0.00 | 11608 | — |
+| Diesel | 70134 | 4.28 | 176 | 5.42 | 0.00 | 12945 | 2373215 |
+| Kerosene | 78998 | 4.82 | 176 | 5.94 | 0.48 | 13291 | 1446005 |
+| Naphtha | 81588 | 4.98 | 176 | 6.36 | 0.51 | 12830 | — |
+| Gasoline | 86667 | 5.29 | 176 | 6.15 | 0.49 | 14094 | 897841 |
+| Ethanol | 83331 | 5.09 | 176 | 9.92 | 0.79 | 8399 | 157356 |
+| Methanol | 86108 | 5.26 | 176 | 13.41 | 1.07 | 6421 | 88687 |
 
 ## Precision / Supercharger / spark
 
@@ -456,7 +456,7 @@ the author. Biodiesel and naphtha have no cost, so they cannot lead on it.
 | Precision / 1 turbo / spark | Gasoline | Gasoline | Plant oil |
 | Precision / 1 turbo / compression | Diesel | Diesel | Plant oil |
 | Precision / 1 turbo / pilot shot | Gasoline | Gasoline | Plant oil |
-| Precision / 2 turbos / spark | Methanol | Gasoline | Plant oil |
+| Precision / 2 turbos / spark | Gasoline | Gasoline | Plant oil |
 | Precision / 2 turbos / compression | Diesel | Diesel | Plant oil |
 | Precision / 2 turbos / pilot shot | Gasoline | Gasoline | Plant oil |
 | Precision / Supercharger / spark | Gasoline | Gasoline | Plant oil |
@@ -551,32 +551,32 @@ applies, but at the turbochargers' default boost it seldom binds; the assist's m
 | Plant oil | 33070 | +4.6% | +2.1% | +5.8% | -7.1% | 1397 |
 | Biodiesel | 35473 | +4.6% | +2.3% | +5.8% | +5.8% | 1397 |
 | Diesel | 40241 | +4.5% | +2.2% | +5.6% | +5.6% | 1396 |
-| Kerosene | 83053 | +4.1% | +2.3% | +5.7% | -2.7% | 1645 |
-| Naphtha | 86178 | +3.8% | +1.3% | +5.9% | +5.6% | 1528 |
-| Gasoline | 90755 | +4.8% | +2.3% | +6.5% | +2.7% | 1652 |
-| Ethanol | 87912 | +4.6% | +2.3% | +6.6% | -2.0% | 1651 |
-| Methanol | 91018 | +4.8% | +2.3% | +7.1% | +7.3% | 1528 |
+| Kerosene | 83007 | +4.2% | +2.1% | +6.0% | +2.5% | 1646 |
+| Naphtha | 85872 | +3.6% | +1.9% | +5.8% | +2.6% | 1642 |
+| Gasoline | 91325 | +3.5% | +2.0% | +5.5% | -3.2% | 1649 |
+| Ethanol | 87770 | +4.8% | +2.6% | +6.6% | +2.9% | 1647 |
+| Methanol | 90943 | +5.0% | +2.4% | +7.2% | +6.9% | 1527 |
 
 ### Precision / 2 turbos / compression
 
 | Fuel | Power (SU) | Assist | Coil | Both | Economy with both | Charge with both (FE/s) |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Plant oil | 59063 | +5.1% | +0.0% | +5.1% | +4.8% | 700 |
-| Biodiesel | 62835 | +4.3% | +0.0% | +4.3% | +4.4% | 701 |
-| Diesel | 70137 | +4.3% | +0.0% | +4.3% | +4.8% | 697 |
+| Plant oil | 59065 | +5.1% | +0.0% | +5.1% | +5.1% | 701 |
+| Biodiesel | 62840 | +4.5% | +0.0% | +4.5% | +4.7% | 698 |
+| Diesel | 70134 | +4.7% | +0.0% | +4.7% | +4.5% | 701 |
 
 ### Precision / 2 turbos / pilot shot
 
 | Fuel | Power (SU) | Assist | Coil | Both | Economy with both | Charge with both (FE/s) |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Plant oil | 59063 | +5.1% | +0.0% | +5.1% | +4.8% | 700 |
-| Biodiesel | 62835 | +4.3% | +0.0% | +4.3% | +4.4% | 701 |
-| Diesel | 70137 | +4.3% | +0.0% | +4.3% | +4.8% | 697 |
-| Kerosene | 79006 | +5.8% | +0.0% | +5.8% | +5.8% | 698 |
-| Naphtha | 81278 | +5.9% | +0.0% | +5.9% | +5.9% | 699 |
-| Gasoline | 86457 | +6.0% | +0.0% | +6.0% | +5.8% | 699 |
-| Ethanol | 83368 | +6.2% | +0.0% | +6.2% | +6.3% | 699 |
-| Methanol | 86108 | +7.0% | +0.0% | +7.0% | +6.8% | 700 |
+| Plant oil | 59065 | +5.1% | +0.0% | +5.1% | +5.1% | 701 |
+| Biodiesel | 62840 | +4.5% | +0.0% | +4.5% | +4.7% | 698 |
+| Diesel | 70134 | +4.7% | +0.0% | +4.7% | +4.5% | 701 |
+| Kerosene | 78998 | +5.4% | +0.0% | +5.4% | +5.4% | 699 |
+| Naphtha | 81588 | +5.7% | +0.0% | +5.7% | +5.3% | 702 |
+| Gasoline | 86667 | +5.7% | +0.0% | +5.7% | +5.6% | 699 |
+| Ethanol | 83331 | +6.2% | +0.0% | +6.2% | +6.2% | 702 |
+| Methanol | 86108 | +6.7% | +0.0% | +6.7% | +6.7% | 701 |
 
 ### Precision / Supercharger / spark
 
@@ -688,7 +688,7 @@ refused, in the last third of the run; the assist raises the limit 1.5 times. Ch
 | Diesel | 59163 | 0% | 61935 | 0% | +4.7% | 904 |
 | Kerosene | 136330 | 0% | 141177 | 0% | +3.6% | 836 |
 | Naphtha | 139371 | 0% | 145812 | 0% | +4.6% | 836 |
-| Gasoline | 149083 | 0% | 155399 | 0% | +4.2% | 834 |
+| Gasoline | 149083 | 0% | 155399 | 0% | +4.2% | 835 |
 | Ethanol | 141041 | 1% | 150778 | 0% | +6.9% | 836 |
 | Methanol | 136167 | 0% | 153273 | 0% | +12.6% | 837 |
 
@@ -696,14 +696,14 @@ refused, in the last third of the run; the assist raises the limit 1.5 times. Ch
 
 | Fuel | Power (SU) | Held back | With assist (SU) | Held back | Gain | Assist charge (FE/s) |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Plant oil | 64479 | 1% | 68056 | 0% | +5.5% | 835 |
-| Biodiesel | 68743 | 2% | 71847 | 0% | +4.5% | 830 |
-| Diesel | 77998 | 0% | 80803 | 0% | +3.6% | 836 |
-| Kerosene | 151808 | 12% | 165653 | 0% | +9.1% | 759 |
-| Naphtha | 151493 | 13% | 173175 | 0% | +14.3% | 1018 |
-| Gasoline | 160956 | 18% | 184231 | 0% | +14.5% | 851 |
-| Ethanol | 143478 | 19% | 175143 | 0% | +22.1% | 956 |
-| Methanol | 135272 | 20% | 180269 | 0% | +33.3% | 838 |
+| Plant oil | 64162 | 0% | 67713 | 0% | +5.5% | 705 |
+| Biodiesel | 68366 | 0% | 71388 | 0% | +4.4% | 824 |
+| Diesel | 77993 | 0% | 83063 | 0% | +6.5% | 821 |
+| Kerosene | 148924 | 13% | 164384 | 0% | +10.4% | 764 |
+| Naphtha | 148876 | 13% | 169666 | 0% | +14.0% | 911 |
+| Gasoline | 160186 | 16% | 184091 | 0% | +14.9% | 877 |
+| Ethanol | 149897 | 17% | 182188 | 0% | +21.5% | 992 |
+| Methanol | 133284 | 20% | 182679 | 0% | +37.1% | 838 |
 
 ## Steps between neighbours
 
@@ -713,7 +713,7 @@ What each step up buys on gasoline with spark ignition, so a step that buys litt
 | --- | ---: | ---: | ---: |
 | Crude to precision parts | 29916 | 51087 | +70.8% |
 | Precision: naturally aspirated to 1 turbo | 51087 | 88305 | +72.9% |
-| Precision: naturally aspirated to 2 turbos | 51087 | 90755 | +77.6% |
+| Precision: naturally aspirated to 2 turbos | 51087 | 91325 | +78.8% |
 | Precision: naturally aspirated to supercharger | 51087 | 82542 | +61.6% |
 | Precision: naturally aspirated to turbo + intercooler | 51087 | 97020 | +89.9% |
 | Precision: add an injector assist | 51087 | 52801 | +3.4% |

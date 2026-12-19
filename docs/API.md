@@ -1,4 +1,4 @@
-# Public API (frozen at 2.0, API version 1.4.0)
+# Public API (frozen at 2.0, API version 1.5.0)
 
 The API has its own version, `com.createengines.api.ApiVersion`, which follows semantic versioning and is not the mod's number.
 
@@ -16,6 +16,16 @@ The API has its own version, `com.createengines.api.ApiVersion`, which follows s
 - **Added in 1.1:** `PartBlocks` (make and register a cylinder or head block of your own, and read which part effect a block names) and
   `EngineBuilding` (time a cam lobe from code). They exist so that an addon names nothing of this mod outside `com.createengines.api`:
   anything an addon needs that is not here is a gap in the API to be filled with a new public surface, never an import of an internal class.
+- **Added in 1.5:** three pieces for an engine made of an addon's own sources (see [ADDONS.md](ADDONS.md)).
+  - *Animation:* `EngineApi.crankAngle(level, pos, renderTime)` and `crankDirection(level, pos)`: on the client, the angle at which
+    the mod itself draws the crankshaft block at `pos` (0 up to 360, in step with the engine and with the phase lead between two
+    cranks; NaN with no crank there) and which way it turns.
+  - *Fuel supply:* `EngineSourceProvider.fuelAt(source)` names a block, and `TorqueSource.setFuelFeed(FuelFeed)` gives the source
+    the engine's fuel gallery (a head) or the block's fluid tank, with the fuel's id and energy and a `draw` that says how much it was
+    really given. `FuelFeed` is in the frozen surface.
+  - *Combustion model:* `engine.sim.Chamber`: a source supplies only its geometry over a cycle of its own length (360 degrees
+    for a two-stroke, two pistons in one chamber) and gets the mod's gas, ignition and burn, fuels, boost, cold starts and
+    pre-ignition. `Chamber` and its `Geometry` are in the frozen surface; `CylinderModel`, `Combustion` and `FuelSpec` are not.
 - **Added in 1.4:** `TorqueSource.ratingCopy()` and `ratingState()`: a source offers a copy of itself to the dynamometer, and so
   adds stress capacity (see [ADDONS.md](ADDONS.md), "Stress capacity").
 - **Added in 1.3:** an optional `heat_factor` in the `fuel` data map: how much heat burning the fuel puts into the block (1 by default).
@@ -32,6 +42,25 @@ and every provider registered.
 
 Everything else (`engine.*`, `content.*`, the registries, the config classes) is internal and may change in any release.
 Internals that used to sit on public classes were moved out in 2.0 (`engine.EngineProviders`).
+
+## What an engine made only of addon sources still lacks
+
+Surveyed in 2.9, from the code, before anything more is added. Checked means the code was read; "not in game" means no engine of this
+kind was seen doing it.
+
+| Part of an engine | Addon sources get | Lacks |
+|---|---|---|
+| Running state | `fired()` makes it Running (1.4); `EngineApi.viewAt` and the events work | `EngineView.cylinders` counts the mod's cylinders only, so it reads 0 (a firing source is counted in `firing` only when there are no mod cylinders) |
+| Stress capacity | `ratingCopy()` (1.4) | nothing |
+| Fuel | `fuelAt` and `FuelFeed` (1.5); the fuel rate | a fuel gallery shared with the mod's heads only when the named block is a head |
+| Combustion | `Chamber` (1.5) | knock and soot readouts: `Chamber.takeSoot()` exists but nothing collects it, and a chamber has no knock figure |
+| Sound | the engine's own is silent: `EngineNoteSound` plays only when the summary has firing angles, which come from cam-timed mod cylinders | firing angles for a source |
+| Wear | none: `WearKeeper` works on the mod's cylinders and parts | any wear of an addon's source |
+| Heat | exhaust heat (`exhaustHeatLastTick`) warms the block and spins turbos | nothing |
+| Readouts | `status()` lines on the crankshaft goggles | Display Link, Black Box and CC peripheral lines per source |
+| Animation | `crankAngle` and `crankDirection` (1.5) | none; a renderer is the addon's own |
+
+Each lacks line is a gap to fill with a new public surface when an addon needs it, not a defect of 1.5.
 
 ## How it is kept frozen
 

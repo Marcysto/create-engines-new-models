@@ -88,6 +88,9 @@ public final class BlueprintSchematic {
 		String file = base + ".nbt";
 		for (int copy = 2; Files.exists(directory.resolve(file)) && copy < 1000; copy++)
 			file = base + "_" + copy + ".nbt";
+		// Every name up to the limit is taken: refuse rather than overwrite a player's earlier schematic
+		if (Files.exists(directory.resolve(file)))
+			return null;
 		NbtIo.writeCompressed(structure, directory.resolve(file));
 		return file;
 	}

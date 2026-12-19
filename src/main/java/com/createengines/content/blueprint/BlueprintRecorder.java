@@ -183,9 +183,10 @@ public final class BlueprintRecorder {
 		for (Property<?> property : state.getProperties())
 			// A battery's lamp strip shows what it holds, and its joins what touches it: a blueprint carries neither
 			// A pipe or tank standing in water is not a different build from one on dry land
-			if (!BatteryBlock.isOnlyForLooks(state, property) && !(property == BlockStateProperties.WATERLOGGED
-				&& EngineAttachments.isFluidSystem(state)) && !state.getValue(property)
+			if (!BatteryBlock.isOnlyForLooks(state, property) && property != BlockStateProperties.WATERLOGGED
+				&& !state.getValue(property)
 				.equals(standard.getValue(property)))
+
 				changed.put(property.getName(), valueName(state, property));
 		return changed;
 	}
@@ -196,12 +197,12 @@ public final class BlueprintRecorder {
 
 	private static Map<String, Integer> dials(Level level, BlockPos pos, String id) {
 		Map<String, Integer> values = new TreeMap<>();
-		List<EngineDials.Dial> dials = EngineDials.of(id);
-		if (dials.isEmpty())
-			return values;
 		BlockEntity entity = level.getBlockEntity(pos);
 		if (entity == null)
 			return values;
+		// The rod and gasket a player fitted, which are not on the block state
+		EngineFittings.read(entity, values);
+		List<EngineDials.Dial> dials = EngineDials.of(id);
 		for (EngineDials.Dial dial : dials) {
 			ScrollValueBehaviour behaviour = dial.on(entity);
 			if (behaviour != null)

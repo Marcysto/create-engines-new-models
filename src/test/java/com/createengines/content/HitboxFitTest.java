@@ -188,6 +188,9 @@ class HitboxFitTest {
 		assertCovers("cam_lobe", PartBoxes.CAM_LOBE, lobes);
 		List<double[]> web = elements("crank_throw/block").stream().filter(p -> p[1] >= 3 && p[4] <= 13).toList();
 		assertCovers("crank_throw", PartBoxes.CRANK_THROW, web);
+		// The other kinds of throw sweep the same disc: a balanced one's drums and webs stay inside it too
+		for (String kind : new String[] {"light_crank_throw", "heavy_crank_throw", "balanced_crank_throw"})
+			assertCovers(kind, PartBoxes.CRANK_THROW, elements(kind + "/block").stream().filter(p -> p[1] >= 3 && p[4] <= 13).toList());
 	}
 
 	@Test

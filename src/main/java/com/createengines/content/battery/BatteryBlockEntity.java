@@ -486,7 +486,9 @@ public class BatteryBlockEntity extends SmartBlockEntity implements IHaveGoggleI
 		if (clientPacket) {
 			float rateRead = tag.getFloat("Rate");
 			rate = Float.isFinite(rateRead) ? rateRead : 0;
-		}
+		} else
+			// What was saved may be stale or absent (a block entity's data can load after its first tick): look at the air again next tick
+			ticks = 0;
 		primaryPos = NbtUtils.readBlockPos(tag, "Primary")
 			.orElse(null);
 	}

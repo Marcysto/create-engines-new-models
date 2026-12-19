@@ -119,4 +119,29 @@ public final class PollutionCompat {
 			LOGGER.warn("Pollution of the Realms did not take our gas; engines will not release any this session", e);
 		}
 	}
+
+	/**
+	 * Releases gas from the top of an open flame (a Flare Stack burning used oil) into the air above it. The same area cap and
+	 * failure rule as {@link #release}; a stack under water or with fluid on its top releases nothing.
+	 */
+	public static void releaseAbove(Level level, BlockPos stack, int carbon, int sulfur) {
+		if (!(level instanceof ServerLevel) || (carbon <= 0 && sulfur <= 0) || !active())
+			return;
+		BlockPos mouth = stack.above();
+		if (!level.getFluidState(stack).isEmpty() || !level.getFluidState(mouth).isEmpty())
+			return;
+		try {
+			int cap = CEConfig.POLLUTION_AREA_CAP.get();
+			if (cap > 0 && AIR.get(level)
+				.full(stack.immutable(), level.getGameTime(), cap, () -> PollutionBridge.airHolds(level, mouth)))
+				return;
+			PollutionBridge.release(level, stack, Direction.UP, carbon, sulfur);
+			if (cap > 0)
+				AIR.get(level)
+					.added(stack, (long) Math.max(0, carbon) + Math.max(0, sulfur));
+		} catch (LinkageError | RuntimeException e) {
+			broken = true;
+			LOGGER.warn("Pollution of the Realms did not take our gas; flare stacks will not release any this session", e);
+		}
+	}
 }

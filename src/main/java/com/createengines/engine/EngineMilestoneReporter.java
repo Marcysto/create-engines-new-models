@@ -154,6 +154,7 @@ final class EngineMilestoneReporter {
 		boolean camTimed = false;
 		boolean piped = false;
 		boolean throttled = false;
+		boolean plasma = false;
 		int precision = 0;
 		for (int i = 0; i < engine.models.size(); i++) {
 			CylinderModel model = engine.models.get(i);
@@ -166,7 +167,9 @@ final class EngineMilestoneReporter {
 			piped |= placed.intake() >= 0 && placed.exhaust() >= 0;
 			throttled |= placed.intake() >= 0 && engine.portOpening[placed.intake()] < EngineMilestones.THROTTLING;
 			precision |= placed.precision();
+			plasma |= model.ignition.plasma();
 		}
+		award(level, EngineMilestones.reachedPlasma(state == EngineState.RUNNING && plasma));
 		Fluid fuel = engine.fuels.fluid();
 		boolean rotorHousing = false;
 		for (Cylinder placed : engine.layout.cylinders())

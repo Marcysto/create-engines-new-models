@@ -19,6 +19,9 @@ and failures. Do not run `gradlew` by hand and then grep the log.
 | Dedicated server from the built jar | `python tools/ce_run.py jarServer --copy NAME` |
 | Everything unattended | `python tools/ce_run.py smoke --copy NAME` |
 | Re-read the last results | `python tools/ce_run.py parse gametest --copy NAME` |
+| Does the change port to 1.20.1 | `python tools/ce_run.py port-compile --copy NAME` |
+| 1.20.1 build, GameTests, client audit | `python tools/ce_run.py port --copy NAME` (`port-rows`, `port-jar`, `port-jar-neo` for the rest) |
+| A hand-ported file fell behind | `python tools/port_overlays.py`: carry the main file's change into `forge1201/overlay/`, then `--accept PATH` |
 
 Python is `/c/Python315/python.exe` from Git Bash (plain `python3` there is the Store stub).
 

@@ -158,7 +158,7 @@ public class StarterCasingGameTests {
 
 	/**
 	 * The three casings take a dye and a bucket of water washes it off. The paint is only looks: the block stays the
-	 * same block, a dye is used up outside creative, and a dye that is already on does nothing.
+	 * same block, the dye is not used up, and a dye that is already on does nothing.
 	 */
 	@GameTest(template = "empty", timeoutTicks = 100)
 	public static void casingTakesDyeAndWashesClean(GameTestHelper helper) {
@@ -179,12 +179,12 @@ public class StarterCasingGameTests {
 			helper.assertTrue(helper.getBlockState(pos)
 				.getValue(com.createengines.content.EngineCasingBlock.PAINT) == com.createengines.content.CasingPaint.RED,
 				"Red dye should turn " + casings.get(i) + " red");
-			helper.assertTrue(dye.getCount() == 1, "One dye is used up");
+			helper.assertTrue(dye.getCount() == 2, "The dye is kept");
 			helper.assertTrue(helper.getBlockState(pos)
 				.is(casings.get(i)), "It is still the same casing");
 
 			dye(helper, player, pos, dye);
-			helper.assertTrue(dye.getCount() == 1, "A dye already on is not wasted");
+			helper.assertTrue(dye.getCount() == 2, "A dye already on is not wasted");
 
 			net.minecraft.world.item.ItemStack water = new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.WATER_BUCKET);
 			dye(helper, player, pos, water);
@@ -222,7 +222,7 @@ public class StarterCasingGameTests {
 			dye(helper, player, pos, dye);
 			helper.assertTrue(dyeOf(helper, pos) == com.createengines.content.CasingPaint.BLUE,
 				"Blue dye should tint the casing on " + clad[i]);
-			helper.assertTrue(dye.getCount() == 1, "One dye is used up on " + clad[i]);
+			helper.assertTrue(dye.getCount() == 2, "The dye is kept on " + clad[i]);
 			dye(helper, player, pos, new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.WATER_BUCKET));
 			helper.assertTrue(dyeOf(helper, pos) == com.createengines.content.CasingPaint.NONE,
 				"Water should wash " + clad[i]);
