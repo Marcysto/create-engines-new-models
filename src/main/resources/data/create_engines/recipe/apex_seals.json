@@ -8,13 +8,13 @@
     "I": {
       "item": "create:iron_sheet"
     },
-    "M": {
-      "item": "create:precision_mechanism"
+    "C": {
+      "item": "create:copper_sheet"
     }
   },
   "pattern": [
     "IBI",
-    " M "
+    " C "
   ],
   "result": {
     "count": 1,
