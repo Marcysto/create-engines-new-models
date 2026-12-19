@@ -13,6 +13,10 @@ import com.createengines.registry.CEBlocks;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.neoforged.neoforge.fluids.FluidStack;
+import net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction;
+import com.createengines.content.head.CylinderHeadBlockEntity;
+import com.createengines.registry.CEFluids;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.world.level.block.Blocks;
@@ -24,7 +28,7 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 @PrefixGameTestTemplate(false)
 public class CarburetorGameTests {
 
-	private static void fit(GameTestHelper helper, boolean carburetor) {
+	static void fit(GameTestHelper helper, boolean carburetor) {
 		buildSingleCylinder(helper, true);
 		helper.setBlock(HEAD, helper.getBlockState(HEAD)
 			.setValue(CylinderHeadBlock.HAS_INJECTOR, false));
@@ -61,6 +65,47 @@ public class CarburetorGameTests {
 				"The shot should be held near 1.15 times balanced: " + status);
 			CarburetorBlockEntity carburetor = helper.getBlockEntity(intake);
 			helper.assertTrue(carburetor.onEngine(), "The carburetor should belong to the engine");
+			helper.succeed();
+		});
+	}
+
+	/** The carburetor takes 8% of the intake's flow: the cylinder's intake factor is the plain intake's, times 0.92. */
+	@GameTest(template = "empty", timeoutTicks = 400)
+	public static void aCarburetorTakesEightPercentOfTheFlow(GameTestHelper helper) {
+		fit(helper, true);
+		helper.runAtTickTime(60, () -> {
+			var crank = (com.createengines.content.crankshaft.CrankshaftBlockEntity) helper.getBlockEntity(PRIMARY);
+			var controller = crank.controller();
+			helper.assertTrue(controller.carburetted[0], "The cylinder should be carburetted");
+			double plain = controller.layout()
+				.ports()
+				.get(controller.layout()
+					.cylinders()
+					.get(0)
+					.intake())
+				.breathing();
+			double factor = ((com.createengines.engine.sim.CylinderModel) controller.sources()
+				.get(0)).intakeFactor;
+			helper.assertTrue(Math.abs(factor - plain * 0.92) < 1e-6,
+				"The intake should be 0.92 of the plain flow: " + factor + " against " + plain);
+			helper.succeed();
+		});
+	}
+
+	/** A fuel the carburetor refuses (methanol) gives no shot. */
+	@GameTest(template = "empty", timeoutTicks = 900)
+	public static void aCarburetorRefusesAFuelItDoesNotTake(GameTestHelper helper) {
+		fit(helper, true);
+		CylinderHeadBlockEntity head = helper.getBlockEntity(HEAD);
+		head.tank()
+			.drain(1000, FluidAction.EXECUTE);
+		head.tank()
+			.fill(new FluidStack(CEFluids.METHANOL.get()
+				.getSource(), 250), FluidAction.EXECUTE);
+		BlockPos intake = TestEngine.AIR_INTAKE;
+		helper.runAtTickTime(600, () -> {
+			CylinderStatus status = cylinder(helper);
+			helper.assertTrue(status.result() != CycleResult.FIRED, "Methanol should give the carburetor no shot: " + status);
 			helper.succeed();
 		});
 	}

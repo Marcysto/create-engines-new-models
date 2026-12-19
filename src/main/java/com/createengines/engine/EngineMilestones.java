@@ -248,6 +248,14 @@ public final class EngineMilestones {
 		return reached;
 	}
 
+	/** A running engine with a cylinder fed by a Carburetor. */
+	public static Set<Milestone> reachedCarburetor(boolean runningOnCarburetor) {
+		Set<Milestone> reached = EnumSet.noneOf(Milestone.class);
+		if (runningOnCarburetor)
+			reached.add(Milestone.CARBURETOR_ENGINE);
+		return reached;
+	}
+
 	/** A running engine with a cylinder burning on a Plasma Injection System. */
 	public static Set<Milestone> reachedPlasma(boolean runningOnPlasma) {
 		Set<Milestone> reached = EnumSet.noneOf(Milestone.class);

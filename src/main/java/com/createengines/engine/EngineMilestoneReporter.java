@@ -98,7 +98,8 @@ final class EngineMilestoneReporter {
 			sparkFiring |= model.ignition.installed();
 			CycleStats cycle = model.lastCycle();
 			rich |= cycle.rich();
-			balanced &= !cycle.rich() && Mixture.balanced(cycle.equivalence);
+			// A carburetor's fixed mixture is no tuning, so a carburetted cylinder never counts as dialed in
+			balanced &= !engine.carburetted[i] && !cycle.rich() && Mixture.balanced(cycle.equivalence);
 		}
 		float boost = 0;
 		boolean dumping = false;
@@ -155,6 +156,7 @@ final class EngineMilestoneReporter {
 		boolean piped = false;
 		boolean throttled = false;
 		boolean plasma = false;
+		boolean carburetted = false;
 		int precision = 0;
 		for (int i = 0; i < engine.models.size(); i++) {
 			CylinderModel model = engine.models.get(i);
@@ -168,8 +170,10 @@ final class EngineMilestoneReporter {
 			throttled |= placed.intake() >= 0 && engine.portOpening[placed.intake()] < EngineMilestones.THROTTLING;
 			precision |= placed.precision();
 			plasma |= model.ignition.plasma();
+			carburetted |= engine.carburetted[i];
 		}
 		award(level, EngineMilestones.reachedPlasma(state == EngineState.RUNNING && plasma));
+		award(level, EngineMilestones.reachedCarburetor(state == EngineState.RUNNING && carburetted));
 		Fluid fuel = engine.fuels.fluid();
 		boolean rotorHousing = false;
 		for (Cylinder placed : engine.layout.cylinders())

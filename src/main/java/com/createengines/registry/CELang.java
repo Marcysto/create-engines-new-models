@@ -128,6 +128,8 @@ public final class CELang {
 		raw("goggles.maf.target", "Holding the mixture to: %1$s%% of balanced");
 		raw("goggles.carburetor", "Carburetor");
 		raw("goggles.carburetor.mixture", "Holding the mixture to: %1$s%% of balanced, not adjustable");
+		raw("goggles.carburetor.refused", "This fuel does not mix in a carburetor: no shot is given");
+		raw("goggles.carburetor.overrides", "A head's Fuel Injector on this intake is overruled");
 		raw("goggles.carburetor.hint", "Mixes the fuel for every cylinder on this intake from the air it drew in, so the heads need no Fuel Injector. An injector or a MAF sensor on the same intake does nothing");
 		raw("goggles.maf.hint",
 			"Sets each injector's shot from the air its cylinder drew in, trimming a shot that is too big and topping up one that is too small, up to the most the injector can give. Fuel Metering no longer applies");
@@ -607,6 +609,7 @@ public final class CELang {
 		raw("recipe.refining.catalyst", "1 per %1$s mB of feed");
 		raw("recipe.refining.catalyst.tooltip", "Catalyst: one is used up for every %1$s mB of feed");
 		// Names for the tags this mod defines, which recipe viewers show where a recipe accepts "any of these"
+		REGISTRATE.addRawLang("tag.fluid.create_engines.carburetor_fuels", "Carburetor Fuels");
 		REGISTRATE.addRawLang("tag.fluid.c.biodiesel", "Biodiesel");
 		REGISTRATE.addRawLang("tag.fluid.c.diesel", "Diesel");
 		REGISTRATE.addRawLang("tag.fluid.c.ethanol", "Ethanol");

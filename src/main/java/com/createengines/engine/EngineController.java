@@ -144,6 +144,7 @@ public final class EngineController {
 	private final boolean sparkEngine;
 	/** The fuel gallery shared by every head, for telling which fuel the engine burns. */
 	final GalleryFuelSupply fuels;
+	/** Per cylinder, whether a carburetor sits in its intake. */ public final boolean[] carburetted;
 
 	/** Everything on this engine's crank: its cylinders, then whatever packs and addons added. */
 	public List<TorqueSource> sources() {
@@ -170,7 +171,7 @@ public final class EngineController {
 
 		// Every head's tank feeds every injector, so fuel piped into any one head runs the whole engine
 		GalleryFuelSupply fuelGallery = new GalleryFuelSupply(level, layout.heads());
-		fuels = fuelGallery;
+		fuels = fuelGallery; carburetted = CarburettedSupply.scan(layout, level::getBlockState);
 		oilSupply = new PanFirstOilSupply(new SumpOilSupply(level, layout.sumps()), new GalleryOilSupply(level, layout.heads()),
 			mb -> oilDrawn += mb);
 
@@ -215,7 +216,7 @@ public final class EngineController {
 				: new CylinderModel(CEDataMaps.partStats(PrecisionParts.has(cylinder.precision(), PrecisionParts.BORE))
 						.apply(PrecisionParts.spec(cylinder.precision(), cylinder.effects())), CamProfiles.basic(), cylinder.tdcAngle(),
 					camshaft, cylinder.lobeAngle());
-			model.fuelSupply = CylinderFault.NO_INJECTOR.in(cylinder.faults()) ? FuelSupply.NONE : fuelGallery;
+			model.fuelSupply = CylinderFault.NO_INJECTOR.in(cylinder.faults()) ? FuelSupply.NONE : carburetted[models.size()] ? new CarburettedSupply(fuelGallery) : fuelGallery;
 			model.ignition = !cylinder.sparkPlug() ? IgnitionSource.NONE : cylinder.plasma() ? plugs.plasmaIgnition() : plugs;
 			model.assist = cylinder.injectorAssist() && !CylinderFault.NO_INJECTOR.in(cylinder.faults()) ? plugs.assist()
 				: InjectorAssist.NONE;

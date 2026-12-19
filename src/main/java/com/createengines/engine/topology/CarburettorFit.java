@@ -9,17 +9,25 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.block.state.BlockState;
 
 /** A carburetor in a cylinder's intake mixes its fuel itself, so the head needs no injector: its missing-injector fault is dropped. */
-final class CarburettorFit {
+public final class CarburettorFit {
+
+	/** What the carburetor's venturi leaves of the intake's flow: it takes 8%. */
+	public static final double FLOW = 0.92;
 
 	private CarburettorFit() {}
 
-	static int apply(int faults, List<EngineLayout.PortNetwork> ports, int intake, Function<BlockPos, BlockState> state) {
+	/** Whether a carburetor sits on the intake network at index {@code intake} (none if negative). */
+	public static boolean in(List<EngineLayout.PortNetwork> ports, int intake, Function<BlockPos, BlockState> state) {
 		if (intake >= 0)
 			for (BlockPos pos : ports.get(intake)
 				.sensors())
 				if (state.apply(pos)
 					.getBlock() instanceof CarburetorBlock)
-					return faults & ~CylinderFault.NO_INJECTOR.bit();
-		return faults;
+					return true;
+		return false;
+	}
+
+	static int apply(int faults, List<EngineLayout.PortNetwork> ports, int intake, Function<BlockPos, BlockState> state) {
+		return in(ports, intake, state) ? faults & ~CylinderFault.NO_INJECTOR.bit() : faults;
 	}
 }

@@ -239,6 +239,10 @@ public final class CEDataMaps {
 	public static final TagKey<Fluid> NAPHTHA = common("naphtha");
 	public static final TagKey<Fluid> PLANT_OIL = common("plantoil");
 
+	/** The fuels a Carburetor takes: the early ones, so a pack or addon adds its own by tagging them. */
+	public static final TagKey<Fluid> CARBURETOR_FUELS =
+		TagKey.create(Registries.FLUID, ResourceLocation.fromNamespaceAndPath(com.createengines.CreateEngines.MOD_ID, "carburetor_fuels"));
+
 	/**
 	 * A fuel's properties: its entry in the fuel data map if it has one, and otherwise those of the common fluid tag it is
 	 * in, so any mod's diesel, gasoline, ethanol, kerosene or plant oil runs an engine without a datapack. A data map entry wins, so a

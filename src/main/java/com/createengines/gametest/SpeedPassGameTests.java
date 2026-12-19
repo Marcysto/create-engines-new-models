@@ -129,6 +129,40 @@ public class SpeedPassGameTests {
 		}
 	}
 
+	/**
+	 * The same governed engine fed by a Carburetor with no Fuel Injector, at 1, 2 and 8: it meters each cycle's air, so it works
+	 * in engine speed and runs at the same engine speed and offers the same SU at each.
+	 */
+	@GameTest(template = "empty", batch = "rpm-pass-carburetor", timeoutTicks = 2400)
+	public static void aCarburettedEngineRunsTheSameAtOneTwoAndEight(GameTestHelper helper) {
+		Runnable restore = scaled(1);
+		CarburetorGameTests.fit(helper, true);
+		helper.setBlock(GOVERNOR, CEBlocks.GOVERNOR.getDefaultState());
+		govern(helper, HELD);
+		helper.runAtTickTime(100, () -> helper.setBlock(TestEngine.STARTER_POWER, Blocks.AIR));
+		double[] su = new double[SCALES.length];
+		for (int i = 0; i < SCALES.length; i++) {
+			int stage = i;
+			helper.runAtTickTime(STAGE * (i + 1), () -> {
+				int scale = SCALES[stage];
+				CrankshaftBlockEntity crank = helper.getBlockEntity(TestEngine.PRIMARY);
+				float shaft = Math.abs(crank.getGeneratedSpeed());
+				float capacity = crank.publishedCapacity();
+				su[stage] = shaft * capacity;
+				String at = "at " + scale + ": shaft " + shaft + ", capacity " + capacity;
+				check(helper, restore, Math.abs(shaft / scale - HELD) <= 0.08 * HELD, "the carburetted engine speed " + at);
+				check(helper, restore, capacity > 0 && su[0] > 0 && Math.abs(su[stage] / su[0] - 1) <= 0.1, "SU " + su[0] + " as at 1, " + su[stage] + " " + at);
+				if (stage == SCALES.length - 1) {
+					restore.run();
+					helper.succeed();
+					return;
+				}
+				set(SCALES[stage + 1]);
+				govern(helper, HELD * SCALES[stage + 1]);
+			});
+		}
+	}
+
 	/** A Starter with a drive of its own is not geared: its engine is cranked at that speed, and the shaft shows it scaled. */
 	@GameTest(template = "empty", batch = "rpm-pass-starter", timeoutTicks = 200)
 	public static void aStarterWithItsOwnDriveCranksTheEngineAtItsSpeed(GameTestHelper helper) {

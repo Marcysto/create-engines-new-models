@@ -155,6 +155,9 @@ public final class CEAdvancements {
 			Milestone.DIESEL_BURNED, "Rudolf's Recipe", "Run an engine on Diesel, which lights readily under compression.");
 		on("fuel/gasoline", "fuel/diesel", () -> CEFluids.GASOLINE.getBucket().orElseThrow(), AdvancementType.TASK,
 			Milestone.GASOLINE_BURNED, "Refined Taste", "Run an engine on Gasoline. It will not light by compression, so it needs a spark.");
+		on("fuel/carburetor", "fuel/diesel", () -> CEBlocks.CARBURETOR.get(), AdvancementType.TASK,
+			Milestone.CARBURETOR_ENGINE, "Poor Man's Injection",
+			"Run an engine whose fuel is mixed by a Carburetor, with no Fuel Injector in its heads.");
 		on("fuel/spark_plug", "fuel/diesel", () -> CEItems.SPARK_PLUG.get(), AdvancementType.TASK,
 			Milestone.SPARK_ENGINE, "Spark of Genius",
 			"Run an engine whose fuel is lit by a Spark Plug, with a Battery to supply the sparks.");

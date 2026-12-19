@@ -24,6 +24,8 @@ public class CarburetorBlockEntity extends SensorBlockEntity {
 	private float charge;
 	private float cut;
 	private float added;
+	private boolean refused;
+	private boolean overrides;
 
 	public CarburetorBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state) {
 		super(type, pos, state);
@@ -35,14 +37,16 @@ public class CarburetorBlockEntity extends SensorBlockEntity {
 	}
 
 	/** What the engine saw this tick: see {@link MafSensorBlockEntity#reading}. */
-	public void reading(float charge, float cut, float added) {
+	public void reading(float charge, float cut, float added, boolean refused, boolean overrides) {
 		heard();
-		boolean changed = !onEngine || Math.abs(charge - this.charge) > 0.005f || Math.abs(cut - this.cut) > 0.005f
+		boolean changed = !onEngine || refused != this.refused || overrides != this.overrides || Math.abs(charge - this.charge) > 0.005f || Math.abs(cut - this.cut) > 0.005f
 			|| Math.abs(added - this.added) > 0.005f;
 		onEngine = true;
 		this.charge = charge;
 		this.cut = cut;
 		this.added = added;
+		this.refused = refused;
+		this.overrides = overrides;
 		if (changed)
 			displayChanged();
 	}
@@ -55,6 +59,8 @@ public class CarburetorBlockEntity extends SensorBlockEntity {
 		charge = 0;
 		cut = 0;
 		added = 0;
+		refused = false;
+		overrides = false;
 		displayChanged();
 	}
 
@@ -65,6 +71,8 @@ public class CarburetorBlockEntity extends SensorBlockEntity {
 		tag.putFloat("Charge", charge);
 		tag.putFloat("Cut", cut);
 		tag.putFloat("Added", added);
+		tag.putBoolean("Refused", refused);
+		tag.putBoolean("Overrides", overrides);
 	}
 
 	@Override
@@ -74,6 +82,8 @@ public class CarburetorBlockEntity extends SensorBlockEntity {
 		charge = com.createengines.content.SavedNumbers.read(tag, "Charge", 0);
 		cut = com.createengines.content.SavedNumbers.read(tag, "Cut", 0);
 		added = com.createengines.content.SavedNumbers.read(tag, "Added", 0);
+		refused = tag.getBoolean("Refused");
+		overrides = tag.getBoolean("Overrides");
 	}
 
 	@Override
@@ -93,6 +103,12 @@ public class CarburetorBlockEntity extends SensorBlockEntity {
 				GoggleLines.add(CELang.translate("goggles.maf.adding", Math.round(added * 100))
 					.style(ChatFormatting.GREEN), tooltip, 1);
 		}
+		if (onEngine && refused)
+			GoggleLines.add(CELang.translate("goggles.carburetor.refused")
+				.style(ChatFormatting.RED), tooltip, 1);
+		if (onEngine && overrides)
+			GoggleLines.add(CELang.translate("goggles.carburetor.overrides")
+				.style(ChatFormatting.GOLD), tooltip, 1);
 		GoggleLines.add(CELang.translate("goggles.carburetor.mixture", Math.round(MIXTURE * 100))
 			.style(ChatFormatting.DARK_AQUA), tooltip, 1);
 		if (isPlayerSneaking)

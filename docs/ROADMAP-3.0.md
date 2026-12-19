@@ -3992,10 +3992,11 @@ front of it does nothing. It should count as a fan does (author, 2026-12-16).
 
 ### Carburetor
 
-**Built in part 2026-12-19:** the block, its goggles and recipe, the fixed 1.15 mixture, no Fuel Injector needed on its network,
-and the overruling of a MAF sensor beside it (`CarburetorGameTests`). Still to do: the 8% flow cost, the fuel tag and the goggles
-line for a fuel it refuses, the goggles note for an injector it overrides, Ponder page, trailer shot, advancement, the carburetor
-in `SpeedPassGameTests`, and the Forge port check.
+**Built 2026-12-19:** the block, its goggles and recipe, the fixed 1.15 mixture, no Fuel Injector needed on its network, the
+overruling of a MAF sensor beside it, the 8% flow cost, the `create_engines:carburetor_fuels` tag with the goggles line for a refused
+fuel, the goggles note for an overruled injector, the *Poor Man's Injection* advancement (a carburetted cylinder counts for neither
+*Dialed In* nor the MAF rows), Ponder, and the carburetor in `SpeedPassGameTests` (`CarburetorGameTests`). Still to do: the trailer
+shot (`later` in `trailer-parts.txt`, with the 2.10 trailer) and the Forge port check.
 
 An intake part that does the fuel mixing, for an early engine with no injectors to tune and no MAF sensor (author,
 2026-12-17). One feeds every cylinder on its intake network, however many.
@@ -4018,7 +4019,7 @@ An intake part that does the fuel mixing, for an early engine with no injectors 
 
 ### Plasma Injection System
 
-**Built 2026-12-17** (the carburetor and the `rpmScale` pass are not yet).
+**Built 2026-12-17** (the `rpmScale` pass is not yet).
 
 A better spark plug, for later in the game but not the end of it (author, 2026-12-17).
 
@@ -4076,7 +4077,7 @@ and a starter with its own drive at 8; `SpeedScaleGameTests` keeps the Dynamomet
 past 256 is run by a precision cylinder with `bearingFriction` at 0, which tops out at 258: its speed and capacity are
 checked there, but not a Governor holding it (no small rig has the speed to spare).
 One fault fixed: the least capacity change worth publishing was not geared (list it under Exceptions in the 2.10.0 record).
-With the Plasma Injection System fitted (2026-12-18): `SpeedPassGameTests` runs a governed, plasma-lit engine on a battery at 1, 2 and 8 and holds the engine speed, the SU and the bank. Still to do: the same with the carburetor, once it is built.
+With the Plasma Injection System fitted (2026-12-18): `SpeedPassGameTests` runs a governed, plasma-lit engine on a battery at 1, 2 and 8 and holds the engine speed, the SU and the bank. The carburetor is held the same way (2026-12-19).
 
 The three faults found, as the author decided them (2026-12-17):
 

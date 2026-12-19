@@ -211,7 +211,11 @@ that changes how an existing engine behaves says so in its changelog. More on
   injectors to tune. Every cylinder on its intake network gets its shot from the air it drew in at a fixed 1.15 times
   balanced, when an injector would have given it, so the heads on it need no Fuel Injector. It has no dial, and it overrules
   a MAF sensor on the same intake. Goggles show the air charge and how far each shot was moved. Recipe: an iron sheet, a fluid
-  pipe and a copper sheet over an andesite casing. No saved data of an existing block changes.
+  pipe and a copper sheet over an andesite casing. The venturi takes 8% of the intake's flow, and it takes only the early
+  fuels (used oil, plant oil, diesel, biodiesel, gasoline and kerosene; a pack adds one by tagging it
+  `create_engines:carburetor_fuels`): any other gives no shot, and the goggles say so, and say when a head's injector is
+  overruled. Cylinders it feeds do not count for *Dialed In* or a MAF sensor's advancements. No saved data of an existing block changes.
+- New, advancement **Poor Man's Injection**: run an engine whose fuel is mixed by a Carburetor.
 - New, advancement **Fourth State of Matter**: run an engine lit by a Plasma Injection System.
 - Changed, **backfires burble**: a backfire's follow-up bangs are now a run of up to four (mostly none to two) at uneven gaps,
   each softer than the last by a different amount, and the weaker ones are smaller, rounder bangs with the thud a little off
