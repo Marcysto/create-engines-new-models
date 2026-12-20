@@ -40,5 +40,6 @@ record TuningKnob(String name, Consumer<Double> set, double min, double max) {
 		new TuningKnob("fuelFireByVolatility", v -> Tuning.fuelFireByVolatility = v > 0, 0, 1),
 		new TuningKnob("meterAllHeads", v -> Tuning.meterAllHeads = v > 0, 0, 1),
 		new TuningKnob("smoothRoughness", v -> Tuning.smoothRoughness = v > 0, 0, 1),
+		new TuningKnob("quickThrottle", v -> Tuning.quickThrottle = v > 0, 0, 1),
 		new TuningKnob("wearMode", v -> Tuning.wearMode = v > 0, 0, 1));
 }

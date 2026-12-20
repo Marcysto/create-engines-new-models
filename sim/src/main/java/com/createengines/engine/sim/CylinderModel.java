@@ -82,6 +82,10 @@ public final class CylinderModel implements Breather {
 	/** What this cylinder's worn parts cost it, only with the wear mode on (see {@link Wear}); none leaves it as it always was. */
 	public Wear.State wear = Wear.NONE;
 	public double intakeFactor = 1;
+	/** How open the throttle was while this cylinder last drew air in, for {@link Tuning#quickThrottle}. */
+	private double airDrawnWith = 1;
+	/** What the cylinder held, and the pressure it held it at, while its intake valve was last open: {@link Tuning#quickThrottle}'s ceiling. */
+	private double molesDrawn, pressureDrawn;
 	/** Share of the shot a throttle body's linkage lets through; 1 where there is no throttle. */
 	public double fuelTrim = 1;
 	/**
@@ -347,6 +351,9 @@ public final class CylinderModel implements Breather {
 		copy.throwFriction = throwFriction;
 		copy.throwRippleCut = throwRippleCut;
 		copy.intakeFactor = intakeFactor;
+		copy.airDrawnWith = airDrawnWith;
+		copy.molesDrawn = molesDrawn;
+		copy.pressureDrawn = pressureDrawn;
 		copy.fuelTrim = fuelTrim;
 		copy.pilotSupply = pilotSupply;
 		copy.airMatch = airMatch;
@@ -594,6 +601,8 @@ public final class CylinderModel implements Breather {
 			ports.exchangeIntake(charge, v1, spec.intakeFlow() * intakeCurve.at(mid) * intakeFactor * governedAir(), dt,
 				push, intakeTemperature, combustion.evaporativeCooling());
 			combustion.breathed(charge.fresh * charge.moles - freshBefore);
+			if (Tuning.quickThrottle)
+				topUp(mid, v1, intakePressure);
 			double exhaustLift = exhaustCurve.at(mid);
 			if (brake != 0)
 				exhaustLift += CompressionBrake.lift(mid, brake);
@@ -623,6 +632,31 @@ public final class CylinderModel implements Breather {
 		if (camWrapped || travelSinceCycle >= SimMath.CYCLE)
 			finishCycle();
 		return work;
+	}
+
+	/**
+	 * With {@link Tuning#quickThrottle}, a throttle opened further while the air is trapped and not yet lit (intake closed,
+	 * before the spark) lets the rest of the cycle's breathing in, as air already past the valve would be drawn along: the
+	 * charge grows in proportion to the opening, up to what the wider throttle would have drawn.
+	 */
+	private void topUp(double mid, double volume, double manifoldPressure) {
+		double open = intakeFactor * governedAir();
+		if (intakeCurve.at(mid) > 0) {
+			airDrawnWith = open;
+			molesDrawn = charge.moles;
+			pressureDrawn = charge.pressure(volume);
+			return;
+		}
+		if (mid < profile.intakeClose() || mid >= profile.spark() || combustion.burning() || !(airDrawnWith > 0) || open <= airDrawnWith)
+			return;
+		// No fuller than the intake itself would have filled it: what it held at the pressure it was drawn to, at the intake's
+		double room = pressureDrawn > 0 ? molesDrawn * Math.max(1, manifoldPressure / pressureDrawn) - charge.moles : 0;
+		double add = Math.min(charge.moles * (open / airDrawnWith - 1), room);
+		airDrawnWith = open;
+		if (!(add > 0))
+			return;
+		charge.fresh = (charge.moles * charge.fresh + add) / (charge.moles + add);
+		charge.moles += add;
 	}
 
 	/** How open the governor leaves the intake: a spark engine is throttled, a compression engine breathes freely. */

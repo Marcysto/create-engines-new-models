@@ -179,6 +179,12 @@ that changes how an existing engine behaves says so in its changelog. More on
 
 ## Changelog for 2.10.0
 
+- New option, **`crankshaft.quickThrottle`** (default off, so existing builds run as before): an engine answers a throttle that
+  opens further within the cycle. With it on, a cylinder whose intake valve has shut and which has not yet fired takes in the
+  air the wider throttle would have let it draw, no more than the intake itself fills it to, so the first rise in speed comes
+  sooner after the signal (in the test four, 11 ticks instead of 20 from a nearly closed throttle, 13 instead of 19 from a third
+  open). It cannot remove the rest of the delay, which is the crank's weight and the next firing. An engine already breathing
+  freely, a steady throttle and a closing throttle are unchanged.
 - Changed (existing engines sound different at idle), **a throttled engine sounds harder than an idling one**: the engine
   note's level was held so even that the same engine at idle and at full load differed by about a decibel at one speed.
   The note now follows the load: an engine running under 10% load is turned down by about 5 dB, and the level rises
