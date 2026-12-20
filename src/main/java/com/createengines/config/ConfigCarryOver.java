@@ -34,7 +34,7 @@ public final class ConfigCarryOver {
 	 * default. A new setting goes here, never in {@link #REGROUP}.
 	 */
 	public static final Set<String> ADDED_SINCE_REGROUP = Set.of("altitude.biomeIntakeAir", "induction.nitrousGain", "induction.nitrousUse", "heat.propWash",
-		"power.smoothRoughness", "transmission.firstGearRatio", "transmission.reverseRatio");
+		"power.smoothRoughness", "transmission.firstGearRatio", "transmission.reverseRatio", "crankshaft.quickThrottle");
 
 	/** A 1.x server key to its key now. */
 	public static final Map<String, String> SERVER = new LinkedHashMap<>();
