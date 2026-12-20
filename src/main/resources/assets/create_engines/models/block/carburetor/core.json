@@ -47,14 +47,46 @@
     },
     {
       "from": [
-        5.05,
-        12,
-        5.05
+        3.75,
+        11.5,
+        3.75
       ],
       "to": [
-        10.95,
-        13.95,
-        10.95
+        12.25,
+        12.25,
+        12.25
+      ],
+      "faces": {
+        "north": {
+          "texture": "#dark"
+        },
+        "south": {
+          "texture": "#dark"
+        },
+        "east": {
+          "texture": "#dark"
+        },
+        "west": {
+          "texture": "#dark"
+        },
+        "up": {
+          "texture": "#dark"
+        },
+        "down": {
+          "texture": "#dark"
+        }
+      }
+    },
+    {
+      "from": [
+        4.5,
+        12.25,
+        4.5
+      ],
+      "to": [
+        11.5,
+        14.25,
+        11.5
       ],
       "faces": {
         "north": {
@@ -79,8 +111,40 @@
     },
     {
       "from": [
+        5.5,
+        14.25,
+        5.5
+      ],
+      "to": [
+        10.5,
+        15,
+        10.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#bead"
+        },
+        "south": {
+          "texture": "#bead"
+        },
+        "east": {
+          "texture": "#bead"
+        },
+        "west": {
+          "texture": "#bead"
+        },
+        "up": {
+          "texture": "#bead"
+        },
+        "down": {
+          "texture": "#bead"
+        }
+      }
+    },
+    {
+      "from": [
         7,
-        13.95,
+        15,
         7
       ],
       "to": [
@@ -106,6 +170,38 @@
         },
         "down": {
           "texture": "#plug"
+        }
+      }
+    },
+    {
+      "from": [
+        11.5,
+        12.75,
+        7
+      ],
+      "to": [
+        12.75,
+        13.75,
+        9
+      ],
+      "faces": {
+        "north": {
+          "texture": "#bead"
+        },
+        "south": {
+          "texture": "#bead"
+        },
+        "east": {
+          "texture": "#bead"
+        },
+        "west": {
+          "texture": "#bead"
+        },
+        "up": {
+          "texture": "#bead"
+        },
+        "down": {
+          "texture": "#bead"
         }
       }
     }

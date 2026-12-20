@@ -234,7 +234,7 @@ that changes how an existing engine behaves says so in its changelog. More on
   pipe and a copper sheet over an andesite casing. The venturi takes 8% of the intake's flow, and it takes only the early
   fuels (used oil, plant oil, diesel, biodiesel, gasoline and kerosene; a pack adds one by tagging it
   `create_engines:carburetor_fuels`): any other gives no shot, and the goggles say so, and say when a head's injector is
-  overruled. Cylinders it feeds do not count for *Dialed In* or a MAF sensor's advancements. No saved data of an existing block changes.
+  overruled. Cylinders it feeds do not count for *Dialed In* or a MAF sensor's advancements. No saved data of an existing block changes. It is drawn as a carburettor: a steel throat under a dark top plate, a wider brass float bowl with a copper lid, a red choke stem and a fuel inlet on one side, and its outline follows that.
 - New, **dyeable casing in a Create copycat**: a dye used on a copycat that is copying an Engine Casing tints the copy, and a
   bucket of water washes it, just as on the casing itself. The dye is kept. A copycat of any other block is unchanged.
 - New, advancement **Poor Man's Injection**: run an engine whose fuel is mixed by a Carburetor.
