@@ -304,9 +304,6 @@ that changes how an existing engine behaves says so in its changelog. More on
   how an existing build with a differential on Offroad wheels drives in a corner**; before, the sides only parted
   for a brake or a wheel in the air. Also fixed: the differential was meant to watch its wheel mounts every tick (2.10.0)
   but never kept the list, so it still only noticed a wheel leaving the ground at its fifth-of-a-second look.
-
-## Changelog for 2.9.3
-
 - Fixed (existing builds are affected, approved by the author), **free energy from a dry engine's flywheel**: another
   mod's motor, a water wheel or any other drive could wind up an engine with no fuel at no cost in stress, and the engine
   then carried machines or a generator while it coasted down. An engine now carries nothing on speed something else gave
