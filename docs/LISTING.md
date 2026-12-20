@@ -286,6 +286,9 @@ that changes how an existing engine behaves says so in its changelog. More on
   ms in Pym 0.8.5's stretcher, none at equal scale), on top of the seventh of a second the note is already made ahead for.
   The note and the shared room voice now tell Pym they have no scale, so it passes them through, and their pitch no longer
   follows the size of the structure or the listener. Sound only; no saved data or setting moves.
+- Fixed, **engine note still seconds late on a scaled structure with Pym**: Pym wraps the engine's stream even when it
+  leaves the audio alone, so the short-buffer fix did not recognise the stream and the game queued about a second of audio
+  ahead. It now sees the engine stream inside the wrapper.
 
 - Changed, **a differential follows each wheel's ground speed in a corner** (Create Aeronautics' Offroad wheels on a moving
   structure): an open differential lets each side turn as fast as its wheels roll, so on a turn the outside wheels now spin
