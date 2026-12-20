@@ -2469,10 +2469,6 @@
       "h": "bb5888f9fe18",
       "t": "Air forcé : %1$sx le refroidissement d'air stagnant"
     },
-    "create_engines.goggles.radiator.air.still": {
-      "h": "90708d20700b",
-      "t": "Air stagnant : un ventilateur enchâssé soufflant dessus, ou la vitesse sur une structure en mouvement, dissipe davantage"
-    },
     "create_engines.goggles.radiator.basin": {
       "h": "47697065b9bb",
       "t": "Assez chaud pour chauffer un bassin ou une chaudière au-dessus"
@@ -4568,10 +4564,6 @@
     "create_engines.ponder.radiator.text_5": {
       "h": "4e706b75f717",
       "t": "Remplissez-le d'eau ou de liquide de refroidissement, au seau ou par tuyau. Le circuit fonctionne en boucle fermée : rien ne se consomme sauf en cas de surchauffe critique du moteur, où le fluide se met à bouillir."
-    },
-    "create_engines.ponder.radiator.text_6": {
-      "h": "f75d72eb0519",
-      "t": "Il dissipe davantage si de l'air le traverse. Pointez un ventilateur enchâssé dans sa direction, jusqu'à deux blocs d'air de distance, ou montez le moteur sur une structure mobile Aeronautics."
     },
     "create_engines.ponder.radiator.text_7": {
       "h": "f9ef941fb471",

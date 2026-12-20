@@ -4,6 +4,7 @@ import java.util.List;
 
 import com.createengines.content.WearService;
 import com.createengines.content.cylinder.CylinderBlockEntity;
+import com.createengines.engine.topology.CylinderFault;
 import com.createengines.engine.LoadedBlocks;
 import com.createengines.engine.sim.Tuning;
 import com.createengines.engine.sim.Wear;
@@ -403,10 +404,15 @@ public class CylinderHeadBlockEntity extends SmartBlockEntity implements IHaveGo
 				.fuelCut())
 			GoggleLines.add(CELang.translate("goggles.fuel_cut")
 				.style(ChatFormatting.GOLD), tooltip, 1);
-		if (!state.getValue(CylinderHeadBlock.HAS_INJECTOR))
-			GoggleLines.add(CELang.translate("goggles.head.no_injector")
-				.style(ChatFormatting.GOLD), tooltip, 1);
-		else {
+		if (!state.getValue(CylinderHeadBlock.HAS_INJECTOR)) {
+			// The scan drops the missing-injector fault when a carburetor mixes the fuel for this cylinder's intake
+			boolean carburetted = LoadedBlocks.blockEntity(level, worldPosition.relative(state.getValue(CylinderHeadBlock.FACING)
+				.getOpposite())) instanceof CylinderBlockEntity cylinder && cylinder.status() != null
+				&& !CylinderFault.NO_INJECTOR.in(cylinder.status()
+					.faults());
+			GoggleLines.add(CELang.translate(carburetted ? "goggles.head.carburetted" : "goggles.head.no_injector")
+				.style(carburetted ? ChatFormatting.GRAY : ChatFormatting.GOLD), tooltip, 1);
+		} else {
 			GoggleLines.add(CELang.translate("goggles.head.metering", Math.round(meteringFraction() * 100))
 				.style(ChatFormatting.AQUA), tooltip, 1);
 			if (isPlayerSneaking)

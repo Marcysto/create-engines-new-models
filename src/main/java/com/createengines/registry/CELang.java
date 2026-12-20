@@ -433,6 +433,7 @@ public final class CELang {
 
 		raw("goggles.head", "Cylinder Head");
 		raw("goggles.head.no_injector", "Right-click with a Fuel Injector to install");
+		raw("goggles.head.carburetted", "A Carburetor mixes the fuel; right-click with a Fuel Injector to install one instead");
 		raw("goggles.head.oil", "Takes Engine Oil as well as fuel: it lubricates the whole engine. An Oil Sump does the same without using a face");
 		raw("goggles.head.metering", "Fuel metering: %1$s%%");
 		raw("goggles.head.metering.hint", "Too much fuel runs rich and wastes it, too little runs lean. Breathing falls as the engine speeds up");

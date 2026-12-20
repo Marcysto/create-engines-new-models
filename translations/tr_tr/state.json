@@ -2606,10 +2606,6 @@
       "h": "bb5888f9fe18",
       "t": "Dinamik hava: durgun hava soğutmasının %1$sx katı"
     },
-    "create_engines.goggles.radiator.air.still": {
-      "h": "90708d20700b",
-      "t": "Durgun hava: ona üfleyen bir Muhafazalı Fan veya hareketli bir yapı üzerindeki hız daha fazla ısı atar"
-    },
     "create_engines.goggles.radiator.basin": {
       "h": "47697065b9bb",
       "t": "Üstündeki bir hazneyi veya kazanı ısıtacak kadar sıcak"
@@ -4705,10 +4701,6 @@
     "create_engines.ponder.radiator.text_5": {
       "h": "4e706b75f717",
       "t": "Kova veya boru ile su veya Motor Soğutucusu ile doldurun. Döngü kapalıdır: Motor kritik derecede ısınıp kaynamaya başlayana kadar hiçbir şey tüketilmez."
-    },
-    "create_engines.ponder.radiator.text_6": {
-      "h": "f75d72eb0519",
-      "t": "İçinden hava geçerken daha fazla ısı atar. Ona iki blok hava uzaklığa kadar Muhafazalı Fan doğrultun veya motoru hareketli bir Aeronautics yapısında taşıyın."
     },
     "create_engines.ponder.radiator.text_7": {
       "h": "f9ef941fb471",

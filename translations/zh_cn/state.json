@@ -2606,10 +2606,6 @@
       "h": "bb5888f9fe18",
       "t": "冲压气流：静止空气冷却效果的 %1$s 倍"
     },
-    "create_engines.goggles.radiator.air.still": {
-      "h": "90708d20700b",
-      "t": "静止空气：使用鼓风机吹拂，或在移动结构上依靠速度可散发更多热量"
-    },
     "create_engines.goggles.radiator.basin": {
       "h": "47697065b9bb",
       "t": "温度足以加热其上方的工作盆或锅炉"
@@ -4705,10 +4701,6 @@
     "create_engines.ponder.radiator.text_5": {
       "h": "4e706b75f717",
       "t": "用水桶或管道注入水或发动机冷却液。该循环是封闭的：除非发动机达到极限高温导致冷却液沸腾，否则不会发生消耗。"
-    },
-    "create_engines.ponder.radiator.text_6": {
-      "h": "f75d72eb0519",
-      "t": "有气流穿过时其散热效果更佳。用鼓风机正对它吹风（距离最多两格空气），或将发动机安装在移动的 Aeronautics 结构上。"
     },
     "create_engines.ponder.radiator.text_7": {
       "h": "f9ef941fb471",

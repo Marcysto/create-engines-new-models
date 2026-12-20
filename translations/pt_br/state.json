@@ -2469,10 +2469,6 @@
       "h": "bb5888f9fe18",
       "t": "Ar forçado: %1$sx o resfriamento de ar parado"
     },
-    "create_engines.goggles.radiator.air.still": {
-      "h": "90708d20700b",
-      "t": "Ar parado: um Ventilador Revestido soprando nele, ou a velocidade em uma estrutura móvel, dissipa mais"
-    },
     "create_engines.goggles.radiator.basin": {
       "h": "47697065b9bb",
       "t": "Quente o suficiente para aquecer uma bacia ou caldeira sobre ele"
@@ -4568,10 +4564,6 @@
     "create_engines.ponder.radiator.text_5": {
       "h": "4e706b75f717",
       "t": "Encha-o com água ou Líquido de Arrefecimento, por balde ou cano. O circuito é fechado: nada é consumido a menos que o motor fique criticamente quente, momento em que começa a ferver."
-    },
-    "create_engines.ponder.radiator.text_6": {
-      "h": "f75d72eb0519",
-      "t": "Ele dissipa mais com o ar passando por ele. Aponte um Ventilador Revestido para ele, a até dois blocos de ar de distância, ou carregue o motor em uma estrutura móvel do Aeronautics."
     },
     "create_engines.ponder.radiator.text_7": {
       "h": "f9ef941fb471",
