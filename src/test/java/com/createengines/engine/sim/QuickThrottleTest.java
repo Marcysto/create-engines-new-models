@@ -64,12 +64,13 @@ class QuickThrottleTest {
 	}
 
 	@Test
-	void offByDefault() {
-		assertTrue(!Tuning.quickThrottle);
+	void onByDefault() {
+		assertTrue(Tuning.quickThrottle);
 	}
 
 	@Test
 	void anEngineAnswersAnOpeningThrottleSooner() {
+		Tuning.quickThrottle = false;
 		int slow = ticksToRise(0.3, 0.01), quick;
 		Tuning.quickThrottle = true;
 		quick = ticksToRise(0.3, 0.01);

@@ -162,8 +162,8 @@ public final class CEConfig {
 		QUICK_THROTTLE = value("crankshaft.quickThrottle", builder.comment(
 				"A throttle opened further tops up the air already trapped in a cylinder, up to what its intake would have drawn,",
 				"so an engine starts answering the throttle within the cycle instead of the next one. Off, a cylinder keeps the air",
-				"it drew while the throttle was still shut, as in every version before 2.10.")
-			.define("quickThrottle", false));
+				"it drew while the throttle was still shut, as every version before 2.10 ran.")
+			.define("quickThrottle", true));
 		TORSIONAL_FLEX = value("crankshaft.torsionalFlex", builder.comment(
 				"Scales the rating an engine loses to a long crankshaft: past 8 throws on one unbroken",
 				"crank line it falls by 2.5 percent a throw at 1.0. A vee or flat has half as many throws as cylinders,",

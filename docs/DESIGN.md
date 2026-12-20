@@ -1824,7 +1824,7 @@ ticks instead of 10, on a network of up to 100 blocks (each speed is a full prop
 the same way: fuel rack 21 to 13, throttle body 41 to 13; the governor stays at 21, as its own smoothing of the measured
 speed, not the shaft, is what it waits on. A governed engine pumped between two speeds left no flicker on the shafts behind it
 (`FlickerBudgetGameTests.aRevvingEngineLeavesNoFlickerBehind`), and the quick climb that once broke a throw no longer does.
-Since 2.10.0 the option `crankshaft.quickThrottle` (off by default) shortens what the sim itself waits on: a cylinder whose
+Since 2.10.0 the option `crankshaft.quickThrottle` (on by default, the author's say-so; off is the 2.9 response) shortens what the sim itself waits on: a cylinder whose
 intake valve has shut and which has not yet fired takes in the extra air a throttle opened further would have let it draw, up to
 what its intake fills it to (the moles it held at the pressure it was drawn to, scaled to the intake's pressure), so a throttle
 opened mid-cycle reaches the next firing instead of the one after. On the test four, ticks until the quick speed rose 1%:

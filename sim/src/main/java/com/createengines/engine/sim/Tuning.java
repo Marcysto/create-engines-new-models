@@ -30,7 +30,7 @@ public final class Tuning {
 	public static volatile double revResponse = 1;
 
 	/** {@code crankshaft.quickThrottle}: a throttle opened further tops up air already trapped in a cylinder, see {@link CylinderModel}. */
-	public static volatile boolean quickThrottle = false;
+	public static volatile boolean quickThrottle = true;
 
 	public static volatile boolean forcedInduction = true;
 	public static volatile boolean sparkFouling = true;
@@ -94,7 +94,7 @@ public final class Tuning {
 		heatPerFuel = 1;
 		torsionalFlex = 1;
 		revResponse = 1;
-		quickThrottle = false;
+		quickThrottle = true;
 		forcedInduction = true;
 		sparkFouling = true;
 		oilDilution = true;
