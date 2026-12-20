@@ -192,6 +192,13 @@ that changes how an existing engine behaves says so in its changelog. More on
   still pulls an axle that loses its grip back toward the other; its torque split dial still tilts the speeds, with the corner
   added on top. Nothing changes when no wheel is on a moving structure, a
   wheel is braked or in the air, or the car is nearly at rest.
+- New, **a Jerry Can can be set down**: right-click a block with one and it stands there as a block, facing you. It keeps
+  its fuel: a full can placed is full, and breaking it drops a can with the same fluid in it. A bucket or any fluid item
+  fills or empties it by right-click, and pipes, Spouts and Item Drains see it as a four-bucket tank on every side. Sneaking
+  with a can that holds a bucket or more still pours it on the ground as before; a can with less sets down. The item, its ID
+  `jerry_can`, its name key and its saved `can_fluid` are unchanged; new IDs are the block and block entity `jerry_can`.
+- Changed, **the Jerry Can is redrawn** to fit Create's chunky look: a plain red slab with one steel strap, a solid handle and a
+  brass spout cap, without the thin pressed ribs. The set-down block's outline is a quarter pixel wider to wrap the strap.
 - New, **prop wash cools a Radiator**: with Create Aeronautics (Sable) installed, a propeller or Propeller Bearing blowing
   straight at a Radiator through clear air, within the same three blocks as an Encased Fan, counts as a fan of the same RPM
   (a small propeller at 128 RPM cools like a fan at 128). A Propeller Bearing blows a disc as wide as its farthest sail,
@@ -262,6 +269,16 @@ that changes how an existing engine behaves says so in its changelog. More on
   ms in Pym 0.8.5's stretcher, none at equal scale), on top of the seventh of a second the note is already made ahead for.
   The note and the shared room voice now tell Pym they have no scale, so it passes them through, and their pitch no longer
   follows the size of the structure or the listener. Sound only; no saved data or setting moves.
+
+- Changed, **a differential follows each wheel's ground speed in a corner** (Create Aeronautics' Offroad wheels on a moving
+  structure): an open differential lets each side turn as fast as its wheels roll, so on a turn the outside wheels now spin
+  up and the inside ones slow, as a car's does, whichever way the wheels are steered or which end is steered (front, rear or
+  all-wheel). It reads how fast the structure carries each wheel along the way that wheel rolls, from Sable, so it needs no
+  setting and no forward direction. The lock dial still locks toward even, a brake signal, a wheel in the air or a
+  structure at rest leave the loads to decide as before, and the Torsen and Center Differentials are unchanged. **This moves
+  how an existing build with a differential on Offroad wheels drives in a corner**; before, the sides only parted
+  for a brake or a wheel in the air. Also fixed: the differential was meant to watch its wheel mounts every tick (2.10.0)
+  but never kept the list, so it still only noticed a wheel leaving the ground at its fifth-of-a-second look.
 
 ## Changelog for 2.9.3
 

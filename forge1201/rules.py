@@ -355,6 +355,9 @@ FILE_RULES = [
     ('com/createengines/registry/CEBlockstates.java',
      r'(?s)\.apply\(net\.minecraft\.world\.level\.storage\.loot\.functions\.CopyComponentsFunction.*?FAILED\.get\(\)\)\)',
      '.apply(' + SHIM + 'CopyCarriedData.builder())'),
+    ('com/createengines/registry/CEBlockstates.java',
+     r'(?s)\.apply\(net\.minecraft\.world\.level\.storage\.loot\.functions\.CopyComponentsFunction[^;]*?CAN_FLUID\.get\(\)\)\)',
+     '.apply(' + SHIM + 'CopyCarriedData.builder())'),
 
     # the jerry can
     ('com/createengines/content/jerrycan/JerryCanItem.java', r'import net\.minecraftforge\.fluids\.SimpleFluidContent;\n', ''),
@@ -369,6 +372,10 @@ FILE_RULES = [
     ('com/createengines/content/jerrycan/JerryCanItem.java', r'(?=\t/\*\* What a can holds, capped)',
      '\t@Override\n\tpublic net.minecraftforge.common.capabilities.ICapabilityProvider initCapabilities(ItemStack stack,\n'
      '\t\tnet.minecraft.nbt.CompoundTag nbt) {\n\t\treturn handler(stack);\n\t}\n\n'),
+    # the placed jerry can: the component holds a plain fluid stack on the port
+    ('com/createengines/content/jerrycan/JerryCanBlockEntity.java', r'import net\.minecraftforge\.fluids\.SimpleFluidContent;\n', ''),
+    ('com/createengines/content/jerrycan/JerryCanBlockEntity.java', r'SimpleFluidContent content = ', 'FluidStack content = '),
+    ('com/createengines/content/jerrycan/JerryCanBlockEntity.java', r'SimpleFluidContent\.copyOf\(', 'java.util.Objects.requireNonNull('),
     ('com/createengines/ponder/RefineryScenes.java', r'import net\.minecraftforge\.fluids\.SimpleFluidContent;\n', ''),
     ('com/createengines/ponder/RefineryScenes.java', r'SimpleFluidContent\.copyOf\(', 'java.util.Objects.requireNonNull('),
 

@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "create_engines:block/jerry_can/item",
+      "y": 270
+    },
+    "facing=north": {
+      "model": "create_engines:block/jerry_can/item",
+      "y": 180
+    },
+    "facing=south": {
+      "model": "create_engines:block/jerry_can/item"
+    },
+    "facing=west": {
+      "model": "create_engines:block/jerry_can/item",
+      "y": 90
+    }
+  }
+}
