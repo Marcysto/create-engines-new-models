@@ -17,7 +17,8 @@ import net.minecraft.world.level.block.state.BlockState;
 
 /**
  * A {@link TorsenDifferentialBlock}'s shares. Its dial is the bias ratio (the most torque the grippy side may carry over the
- * slipping one, in tenths: 15 is 1.5 to 1), and the bias follows the loads by {@link DifferentialSplit#torsen}. Everything else
+ * slipping one, in tenths: 15 is 1.5 to 1), and the bias follows the loads by {@link DifferentialSplit#torsen}, and what it holds the sides to is how fast
+ * their wheels roll along the ground, so a corner is let through. Everything else
  * (the looks, the redstone lock, the comparator, saving) is the {@link DifferentialBlockEntity}'s.
  */
 public class TorsenDifferentialBlockEntity extends DifferentialBlockEntity {
@@ -44,18 +45,13 @@ public class TorsenDifferentialBlockEntity extends DifferentialBlockEntity {
 	}
 
 	@Override
-	protected boolean followsGround() {
-		return false;
-	}
-
-	@Override
-	protected Split freeSplit(double leftLoad, double rightLoad) {
-		double now = DifferentialSplit.torsenBias(leftLoad, rightLoad, biasRatio());
+	protected Split freeSplit(DifferentialLoads.Loads loads) {
+		double now = DifferentialSplit.torsenBias(loads.left(), loads.right(), biasRatio());
 		if (Math.abs(now - sensed) >= 0.01) {
 			sensed = now;
 			sendData();
 		}
-		return DifferentialSplit.torsen(leftLoad, rightLoad, biasRatio());
+		return DifferentialSplit.torsen(loads.left(), loads.right(), biasRatio(), loads.groundLeft(), loads.groundRight());
 	}
 
 	@Override

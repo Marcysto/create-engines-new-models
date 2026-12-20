@@ -19,7 +19,7 @@ import net.minecraft.world.level.block.state.BlockState;
 /**
  * A {@link CenterDifferentialBlock}'s shares: side A is the front output, side B the rear one. Its one dial is the share
  * of the torque the front gets, 30 to 70%, and it has no lock dial: a viscous coupling locks it harder the faster the
- * two differ ({@link DifferentialSplit#viscous}).
+ * two differ ({@link DifferentialSplit#viscous}), and it holds the axles to how fast their wheels roll, so a corner is let through.
  */
 public class CenterDifferentialBlockEntity extends DifferentialBlockEntity {
 
@@ -55,18 +55,13 @@ public class CenterDifferentialBlockEntity extends DifferentialBlockEntity {
 	}
 
 	@Override
-	protected boolean followsGround() {
-		return false;
-	}
-
-	@Override
-	protected Split freeSplit(double frontLoad, double rearLoad) {
-		double now = DifferentialSplit.viscousBias(frontLoad, rearLoad, toFront() / 100d);
+	protected Split freeSplit(DifferentialLoads.Loads loads) {
+		double now = DifferentialSplit.viscousBias(loads.left(), loads.right(), toFront() / 100d);
 		if (Math.abs(now - coupled) >= 0.01) {
 			coupled = now;
 			sendData();
 		}
-		return DifferentialSplit.viscous(frontLoad, rearLoad, toFront() / 100d);
+		return DifferentialSplit.viscous(loads.left(), loads.right(), toFront() / 100d, loads.groundLeft(), loads.groundRight());
 	}
 
 	@Override

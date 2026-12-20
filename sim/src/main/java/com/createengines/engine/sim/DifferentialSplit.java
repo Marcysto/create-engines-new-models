@@ -50,14 +50,40 @@ public final class DifferentialSplit {
 	public static Split split(double leftLoad, double rightLoad, double bias) {
 		double l = clean(leftLoad);
 		double r = clean(rightLoad);
+		return mix(l, r, bias, 1, 1);
+	}
+
+	/**
+	 * The open split by the loads blended with a locked one at {@code lockedLeft} and {@code lockedRight}: how far each side
+	 * turns when held (both 1 for a plain lock, the sides' rolling shares for one that lets a corner through).
+	 */
+	private static Split mix(double l, double r, double bias, double lockedLeft, double lockedRight) {
 		double b = Double.isFinite(bias) ? Math.max(0, Math.min(1, bias)) : 0;
 		double total = l + r;
 		if (!(total > 0) || !Double.isFinite(total))
-			return Split.EVEN;
+			return new Split(share(lockedLeft), share(lockedRight));
 		// Open: the sides share twice the input, the lighter side taking more
 		double openLeft = 2 * r / total;
 		double openRight = 2 * l / total;
-		return new Split(share((1 - b) * openLeft + b), share((1 - b) * openRight + b));
+		return new Split(share((1 - b) * openLeft + b * lockedLeft), share((1 - b) * openRight + b * lockedRight));
+	}
+
+	/**
+	 * The shares a body turns its sides at when they hold to the ground: each side's ground speed over their mean. Even
+	 * (1, 1) when a speed is unknown (NaN or negative), or the body is at rest or creeping (under {@link #GROUND_MIN} added).
+	 */
+	public static Split rolling(double leftGround, double rightGround) {
+		if (!steers(leftGround, rightGround))
+			return Split.EVEN;
+		double total = leftGround + rightGround;
+		return new Split(2 * leftGround / total, 2 * rightGround / total);
+	}
+
+	/** Whether two ground speeds are known and the body moving enough for their ratio to mean something. */
+	private static boolean steers(double leftGround, double rightGround) {
+		boolean known = Double.isFinite(leftGround) && Double.isFinite(rightGround) && leftGround >= 0 && rightGround >= 0;
+		double total = known ? leftGround + rightGround : 0;
+		return total >= GROUND_MIN && Double.isFinite(total);
 	}
 
 	/** The least and most share of the torque a center differential's dial sends to the negative side; 0.5 is equal torque. */
@@ -85,6 +111,18 @@ public final class DifferentialSplit {
 	 */
 	public static Split viscous(double leftLoad, double rightLoad, double toLeft) {
 		return split(leftLoad, rightLoad, viscousBias(leftLoad, rightLoad, toLeft), toLeft);
+	}
+
+	/**
+	 * {@link #viscous} for a body that is moving. The open part follows how fast the axles' wheels roll (see {@link #rolling}),
+	 * so a corner, where the outer axle travels the longer arc, is let through; the coupling still grips on the loads, so an axle
+	 * that loses its grip is pulled back toward the other's speed and not let run away. Unknown ground speeds, or a body at rest,
+	 * give {@link #viscous}. In a corner the torque split has no say in the open part, as the ground sets it.
+	 */
+	public static Split viscous(double leftLoad, double rightLoad, double toLeft, double leftGround, double rightGround) {
+		double t = torqueShare(toLeft);
+		return split(clean(leftLoad) * (2 * (1 - t)), clean(rightLoad) * (2 * t), viscousBias(leftLoad, rightLoad, toLeft),
+			leftGround, rightGround);
 	}
 
 	/**
@@ -123,6 +161,17 @@ public final class DifferentialSplit {
 	 */
 	public static Split torsen(double leftLoad, double rightLoad, double tbr) {
 		return split(leftLoad, rightLoad, torsenBias(leftLoad, rightLoad, tbr));
+	}
+
+	/**
+	 * {@link #torsen} for a body that is moving. Within the bias ratio the gear set holds the sides to how fast their wheels roll
+	 * (see {@link #rolling}) and not to an even speed, as a real one lets the inner wheel turn slower in a corner while it still
+	 * shifts torque to the grippy side. Past the ratio the slipping side is let go as before. Unknown ground speeds, or a body at
+	 * rest, give {@link #torsen}.
+	 */
+	public static Split torsen(double leftLoad, double rightLoad, double tbr, double leftGround, double rightGround) {
+		Split hold = rolling(leftGround, rightGround);
+		return mix(clean(leftLoad), clean(rightLoad), torsenBias(leftLoad, rightLoad, tbr), hold.left(), hold.right());
 	}
 
 	/** The bias {@link #torsen} blends with: 1 within the bias ratio, {@code tbr / ratio} past it, 0 for a side with no load. */
@@ -258,14 +307,11 @@ public final class DifferentialSplit {
 	 * @param rightGround the right side's
 	 */
 	public static Split split(double leftLoad, double rightLoad, double bias, double leftGround, double rightGround) {
-		boolean known = Double.isFinite(leftGround) && Double.isFinite(rightGround) && leftGround >= 0 && rightGround >= 0;
-		double total = known ? leftGround + rightGround : 0;
-		if (!(total >= GROUND_MIN) || !Double.isFinite(total))
+		if (!steers(leftGround, rightGround))
 			return split(leftLoad, rightLoad, bias);
+		Split rolling = rolling(leftGround, rightGround);
 		double b = Double.isFinite(bias) ? Math.max(0, Math.min(1, bias)) : 0;
-		double openLeft = 2 * leftGround / total;
-		double openRight = 2 * rightGround / total;
-		return new Split(share((1 - b) * openLeft + b), share((1 - b) * openRight + b));
+		return new Split(share((1 - b) * rolling.left() + b), share((1 - b) * rolling.right() + b));
 	}
 
 	private static double clean(double load) {

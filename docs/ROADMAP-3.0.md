@@ -3125,11 +3125,21 @@ mount, the tyre's plane; a pick) and takes it along the wheel's rolling directio
 vertical and turned by Offroad's `chasingYaw` (read by name, as `extension` is); `DifferentialSplit.split(..., leftGround,
 rightGround)` gives each side the share its wheels roll at, over the sum. Not used (loads decide) when no wheel is on a
 structure, a wheel is braked or in the air, or the two sides together are under `GROUND_MIN` (0.2 blocks a second). The
-Torsen and Center Differentials keep their own laws. On by default by the author's say-so (2026-12-20) though it moves how
+Torsen and Center Differentials follow it in their own way (below). On by default by the author's say-so (2026-12-20) though it moves how
 existing Offroad cars corner; the new release record needs this under Exceptions. Unit-tested (`DifferentialSplitTest`) and
 `OffroadDifferentialGameTests.aWheelOnAMovingStructureRollsAtTheSpeedItIsCarriedAt` checks the Sable reading against a driven
 and a spun structure. Not checked: tyres of different radius (the ratio assumes equal wheels), and the ground speed under a
 wheel that slips.
+
+**Torsen and Center follow the ground too (2026-12-20, unseen on a real wheeled build).** The author asked for more depth in
+both. Before, they kept their own laws and ignored the wheels, so a Torsen within its bias ratio locked to an even speed and a
+corner scrubbed the inner tyre. `DifferentialSplit.rolling(leftGround, rightGround)` is each side's ground speed over their
+mean (even when unknown or at rest). `torsen(..., leftGround, rightGround)` blends the load-open split with the rolling shares
+by the Torsen bias, in place of even: balanced loads roll at the ground speeds, a side past the bias ratio is let go as
+before. `viscous(..., leftGround, rightGround)` uses the ground-following open split with the coupling's bias toward even, so
+a corner passes and an axle losing its grip is held back; in a corner the torque split dial has no say in the open part (a
+pick, to keep the law simple). With no ground reading both give exactly the old results (`CornerDrivelineTest`). The block
+entities override `freeSplit(Loads)`; `followsGround` stays for the plain Differential. Not run in game.
 
 **Summing built (2026-12-04, unseen in game).** A second block, `SummingDifferentialBlock` (`content/differential`), because
 a split shaft cannot sum: both its input faces would join the engines' networks into one. Only the output face carries a

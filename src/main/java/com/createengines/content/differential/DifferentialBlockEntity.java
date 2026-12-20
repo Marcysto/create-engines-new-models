@@ -116,13 +116,13 @@ public class DifferentialBlockEntity extends SplitShaftBlockEntity {
 	 * The split for what the last look read: by the loads, and while a moving structure carries the wheels, by how fast each side's
 	 * wheels roll along the ground (see {@link DifferentialSplit#split(double, double, double, double, double)}).
 	 */
-	private Split freeSplit(DifferentialLoads.Loads loads) {
+	protected Split freeSplit(DifferentialLoads.Loads loads) {
 		if (!followsGround())
 			return freeSplit(loads.left(), loads.right());
 		return DifferentialSplit.split(loads.left(), loads.right(), bias(), loads.groundLeft(), loads.groundRight());
 	}
 
-	/** Whether a corner changes the split: for the sides of an axle, as a car's differential does; not a centre differential's. */
+	/** Whether a corner changes the open split: for the sides of an axle, as a car's differential does. */
 	protected boolean followsGround() {
 		return true;
 	}

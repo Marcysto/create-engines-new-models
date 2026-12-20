@@ -179,6 +179,14 @@ that changes how an existing engine behaves says so in its changelog. More on
 
 ## Changelog for 2.10.0
 
+- Changed (existing Offroad cars corner differently), **differentials follow the wheels through a corner**: with Create
+  Aeronautics (Sable) and Offroad, a car's wheels no longer scrub when it turns. A Differential splits its speed by how fast
+  each side's wheels roll along the ground, so the outside wheel turns faster and the inside slower whatever the loads (a
+  lock still locks). The **Torsen Differential** now holds its sides to those rolling speeds instead of an even speed while
+  the loads are within its bias ratio, so it grips and still corners; a side that loses its load past the ratio is let go
+  as before. The **Center Differential**'s open part follows the axles' rolling speeds the same way, and its viscous coupling
+  still pulls an axle that loses its grip back toward the other. Nothing changes when no wheel is on a moving structure, a
+  wheel is braked or in the air, or the car is nearly at rest.
 - New, **prop wash cools a Radiator**: with Create Aeronautics (Sable) installed, a propeller or Propeller Bearing blowing
   straight at a Radiator through clear air, within the same three blocks as an Encased Fan, counts as a fan of the same RPM
   (a small propeller at 128 RPM cools like a fan at 128). A Propeller Bearing blows a disc as wide as its farthest sail,
