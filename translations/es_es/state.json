@@ -761,6 +761,10 @@
       "h": "3ca10d94f52a",
       "t": "Interfriador"
     },
+    "block.create_engines.jerry_can": {
+      "h": "3a6a3c4eb6c7",
+      "t": "Bidón"
+    },
     "block.create_engines.kerosene": {
       "h": "1d58e770b71c",
       "t": "Queroseno"
@@ -3024,10 +3028,6 @@
     "create_engines.goggles.torsen_differential": {
       "h": "aa78a9901e72",
       "t": "Diferencial de sensor de par"
-    },
-    "create_engines.goggles.torsen_differential.hint": {
-      "h": "31148704f51f",
-      "t": "La fuerza entra por la cara con el eje único y sale por las dos caras a ambos lados de este. Los lados permanecen bloqueados entre sí mientras la carga mayor esté dentro de la relación de sesgo de la más ligera; más allá de esta, el lado con agarre se suelta progresivamente, por lo que una rueda que pierde algo de agarre pierde menos que en un diferencial abierto. Una rueda suspendida en el aire supera cualquier relación. Cualquier señal de redstone lo bloquea. Un comparador lee cuánto difieren los lados"
     },
     "create_engines.goggles.torsen_differential.ratio": {
       "h": "4e05e5951eab",

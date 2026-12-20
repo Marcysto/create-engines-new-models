@@ -761,6 +761,10 @@
       "h": "3ca10d94f52a",
       "t": "Intercooler"
     },
+    "block.create_engines.jerry_can": {
+      "h": "3a6a3c4eb6c7",
+      "t": "Nourrice à carburant"
+    },
     "block.create_engines.kerosene": {
       "h": "1d58e770b71c",
       "t": "Kérosène"
@@ -3024,10 +3028,6 @@
     "create_engines.goggles.torsen_differential": {
       "h": "aa78a9901e72",
       "t": "Différentiel à sensibilité au couple"
-    },
-    "create_engines.goggles.torsen_differential.hint": {
-      "h": "31148704f51f",
-      "t": "L'entraînement entre par la face dotée d'un seul rotor et ressort par les deux faces situées de chaque côté. Les côtés restent verrouillés ensemble tant que la charge la plus lourde reste dans le rapport d'adhérence de la plus légère ; au-delà, le côté adhérent est relâché progressivement, de sorte qu'une roue qui perd un peu d'adhérence en perd moins que sur un différentiel ouvert. Une roue suspendue dans les airs dépasse n'importe quel rapport. Tout signal de Redstone le verrouille. Un comparateur lit l'écart entre les côtés"
     },
     "create_engines.goggles.torsen_differential.ratio": {
       "h": "4e05e5951eab",

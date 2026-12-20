@@ -898,6 +898,10 @@
       "h": "3ca10d94f52a",
       "t": "中冷器"
     },
+    "block.create_engines.jerry_can": {
+      "h": "3a6a3c4eb6c7",
+      "t": "便携油桶"
+    },
     "block.create_engines.kerosene": {
       "h": "1d58e770b71c",
       "t": "煤油"
@@ -3161,10 +3165,6 @@
     "create_engines.goggles.torsen_differential": {
       "h": "aa78a9901e72",
       "t": "感应扭矩式差速器"
-    },
-    "create_engines.goggles.torsen_differential.hint": {
-      "h": "31148704f51f",
-      "t": "动力由单传动杆轴面输入，从其两侧的轴面输出。当较重负载在较轻负载的偏置比范围内时，两侧保持锁定结合；超出范围后，有抓地力的一侧会平滑释放，因此失去部分抓地力的车轮损失的动力比开放式差速器更少。悬空的车轮会超出任何偏置比。红石信号会将其完全锁定。比较器可读取两侧的转速差异程度"
     },
     "create_engines.goggles.torsen_differential.ratio": {
       "h": "4e05e5951eab",

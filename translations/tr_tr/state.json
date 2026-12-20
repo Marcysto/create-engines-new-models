@@ -898,6 +898,10 @@
       "h": "3ca10d94f52a",
       "t": "Ara Soğutucu"
     },
+    "block.create_engines.jerry_can": {
+      "h": "3a6a3c4eb6c7",
+      "t": "Bidon"
+    },
     "block.create_engines.kerosene": {
       "h": "1d58e770b71c",
       "t": "Gaz Yağı"
@@ -3161,10 +3165,6 @@
     "create_engines.goggles.torsen_differential": {
       "h": "aa78a9901e72",
       "t": "Tork Hissedici Diferansiyel"
-    },
-    "create_engines.goggles.torsen_differential.hint": {
-      "h": "31148704f51f",
-      "t": "Tahrik, tek şaftlı yüzeyden girer ve her iki yanındaki iki yüzeyden çıkar. Daha ağır yük hafif olanın sapma oranı dahilinde kaldığı sürece yanlar kilitli kalır; bu oran aşıldığında yol tutuşu olan taraf kademeli olarak serbest bırakılır, böylece yol tutuşunu biraz kaybeden bir tekerlek açık bir diferansiyeldekinden daha az kayıp yaşar. Havada asılı kalan bir tekerlek tüm oranları aşar. Herhangi bir kızıltaş sinyali kilitler. Bir karşılaştırıcı, yanların ne kadar farklılaştığını okur"
     },
     "create_engines.goggles.torsen_differential.ratio": {
       "h": "4e05e5951eab",

@@ -761,6 +761,10 @@
       "h": "3ca10d94f52a",
       "t": "Intercooler"
     },
+    "block.create_engines.jerry_can": {
+      "h": "3a6a3c4eb6c7",
+      "t": "Galão de Combustível"
+    },
     "block.create_engines.kerosene": {
       "h": "1d58e770b71c",
       "t": "Querosene"
@@ -3024,10 +3028,6 @@
     "create_engines.goggles.torsen_differential": {
       "h": "aa78a9901e72",
       "t": "Diferencial Sensível ao Torque"
-    },
-    "create_engines.goggles.torsen_differential.hint": {
-      "h": "31148704f51f",
-      "t": "A força entra pela face com o eixo único e sai pelas duas faces em ambos os lados dela. Os lados permanecem bloqueados juntos enquanto a carga mais pesada estiver dentro da razão de torque do lado mais leve; além disso, o lado com aderência é liberado suavemente, de modo que uma roda que perde alguma aderência perde menos do que em um diferencial aberto. Uma roda suspensa no ar está além de qualquer razão. Qualquer sinal de redstone o bloqueia. Um comparador lê o quanto os lados diferem"
     },
     "create_engines.goggles.torsen_differential.ratio": {
       "h": "4e05e5951eab",
