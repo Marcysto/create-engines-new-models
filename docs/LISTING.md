@@ -215,6 +215,8 @@ that changes how an existing engine behaves says so in its changelog. More on
   fuels (used oil, plant oil, diesel, biodiesel, gasoline and kerosene; a pack adds one by tagging it
   `create_engines:carburetor_fuels`): any other gives no shot, and the goggles say so, and say when a head's injector is
   overruled. Cylinders it feeds do not count for *Dialed In* or a MAF sensor's advancements. No saved data of an existing block changes.
+- New, **dyeable casing in a Create copycat**: a dye used on a copycat that is copying an Engine Casing tints the copy, and a
+  bucket of water washes it, just as on the casing itself. The dye is kept. A copycat of any other block is unchanged.
 - New, advancement **Poor Man's Injection**: run an engine whose fuel is mixed by a Carburetor.
 - New, advancement **Fourth State of Matter**: run an engine lit by a Plasma Injection System.
 - Changed, **backfires burble**: a backfire's follow-up bangs are now a run of up to four (mostly none to two) at uneven gaps,

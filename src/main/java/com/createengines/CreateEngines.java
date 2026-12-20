@@ -89,6 +89,7 @@ public class CreateEngines {
 		NeoForge.EVENT_BUS.addListener(Operators::onBlockPlaced);
 		NeoForge.EVENT_BUS.addListener(Operators::onBlockUsed);
 		NeoForge.EVENT_BUS.addListener(com.createengines.content.plate.PlateFinish::onRightClickBlock);
+		NeoForge.EVENT_BUS.addListener(com.createengines.content.CopycatPaint::onRightClickBlock);
 		NeoForge.EVENT_BUS.addListener(Operators::onBlockBroken);
 	}
 
