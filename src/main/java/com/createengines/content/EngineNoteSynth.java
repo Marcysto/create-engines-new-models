@@ -697,7 +697,8 @@ public final class EngineNoteSynth {
 		// Before the levelling, which brings the whole back up where much of it was one tone
 		open = dense.tame(open, phase * angles.length / CYCLE);
 		open = slam.next(open, 1 - firingMuffle);
-		float out = exit.next(open, shut, toneShare * Math.min(1f, combustion * 2), listening.most > 0.001f, dense.lift());
+		float out = exit.next(open, shut, toneShare * Math.min(1f, combustion * 2), listening.most > 0.001f, dense.lift(),
+			NoteThrottle.gain(load, combustion));
 		if (!Float.isFinite(out)) {
 			reset();
 			return 0;
@@ -900,7 +901,7 @@ public final class EngineNoteSynth {
 		boolean compression = p.voice().ignition() == Ignition.COMPRESSION;
 		strikeBlow(firingOutlet, compression, p.size, lit ? p.load() : 0, strength * burn * BODY_WEIGHT);
 		// A hard-worked cylinder empties with more of a rush than an idling one
-		flow.breathe(firingOutlet, strength * burn * BODY_WEIGHT * (lit ? 0.55f + 0.45f * Math.min(1f, p.load()) : 0.3f));
+		flow.breathe(firingOutlet, strength * burn * BODY_WEIGHT * (lit ? 0.4f + 0.6f * Math.min(1f, p.load()) : 0.3f));
 		if (depth > 0)
 			booms[firingOutlet].strike(strength * burn);
 		if (lit && compression) {
@@ -918,7 +919,7 @@ public final class EngineNoteSynth {
 			under.thump((0.92f + 0.16f * (NoteFirings.cylinderGain(index) - 0.88f) / 0.24f) * (1.22f - 0.44f * p.size) * run
 				* revved);
 			// A small, hot cylinder cracks harder than a big, cool one, and the grains by size crack higher
-			float crack = strength * (CRACK_FLOOR + (1 - CRACK_FLOOR) * p.sharpness) * (0.7f + 0.3f * Math.min(1f, p.load)) * burn;
+			float crack = strength * (CRACK_FLOOR + (1 - CRACK_FLOOR) * p.sharpness) * (0.5f + 0.5f * Math.min(1f, p.load)) * burn;
 			crackTake = NoteFirings.nextTake(crackTake, unitNoise());
 			raps.strike(grains.crack(NoteFirings.sizeSet(p.size), crackTake), crack * crackShare * CRACK_WEIGHT * (1 - DEEP_SOFTER * depth),
 				listening.muffled[firingOutlet]);

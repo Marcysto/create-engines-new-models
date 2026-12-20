@@ -917,6 +917,15 @@ spec instead was rejected: config screens look for a `ModConfigSpec`. The table 
     separate rise past 256, the uneven banks' late take-up and the boom and thump staying past 256 are gone. The author
     also asked for a plainer rise: not done, as 5 semitones or more per doubling leaves a muffled slow four silent for
     one 20 ms window (`NoteContinuityTest`). Not heard in game.
+- **Throttle sounds harder than idle (2026-12-20).** `NoteExit` levels the note over about 0.3 s, which also levelled away
+  the gap between idling and working: at one speed they differed by about a decibel in level and 5 in the high band.
+  Real engines open up with the throttle (the intake and exhaust flow follows the load), so now the load, smoothed as before
+  by the synthesizer, sets a plain gain after the clip (`NoteThrottle`: 0.55 at 10% load or less, 1 by 90%, eased like a
+  throttle plate, and only for an engine that is burning, so coasting, cranking and exhaust-braking engines are left as they
+  were). A gain after the clip leaves peaks and the dense engines' headroom alone. The crack of each firing now scales
+  0.5 to 1 with load and the gas rush 0.4 to 1, and the idle sharpness is 0.2 (`EngineNoteSound.sharpness`). Measured with
+  the test's render, loaded against idle: 5.2 to 6.5 dB louder, 11.7 to 14 dB brighter (it was 0 to 1.2 and 5 to 6). Held by `ThrottleAggressionTest`. First
+  tried as a gain before the clip: it saturated the muffled path and moved `EngineNoteTimingTest`, so it is last.
 - **Dense engines (2026-11-28).** The author found many cylinders at high revs, above all with `rpmScale`, one rough,
   airy tone no louder than a modest engine, with a whistle. Offline renders: past about 30 firings a second the level
   stayed near -10 dB, up to 70% of the sound was not periodic with the engine's cycle, and one firing harmonic on a

@@ -71,6 +71,16 @@ final class NoteExit {
 	 *                takes it away with the rest
 	 */
 	float next(float open, float shut, float follow, boolean muffled, float lift) {
+		return next(open, shut, follow, muffled, lift, 1);
+	}
+
+	/**
+	 * As above, with the level turned by how hard the engine is working ({@link NoteThrottle}). It is applied to what leaves
+	 * the clip and the filters, so it is a plain gain: no nonlinearity sees it, and a turned-down idle can not clip.
+	 *
+	 * @param throttle the multiple of the level, 1 for no change
+	 */
+	float next(float open, float shut, float follow, boolean muffled, float lift, float throttle) {
 		float mix = open + shut;
 		power += (mix * mix - power) * LEVEL_FOLLOW;
 		float boost = Math.clamp(TARGET_POWER / (power + 1e-6f), 0.25f, MOST_BOOST * MOST_BOOST);
@@ -87,6 +97,7 @@ final class NoteExit {
 			out = NoteMath.tanh(straight.next(mix * levelled * lift));
 			muffledOne = muffledTwo = 0;
 		}
+		out *= throttle;
 		if (dullAmount < 1) {
 			dull = Denormals.flush(dull + dullAmount * (out - dull));
 			out = dull;

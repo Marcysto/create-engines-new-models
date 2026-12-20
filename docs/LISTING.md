@@ -179,6 +179,13 @@ that changes how an existing engine behaves says so in its changelog. More on
 
 ## Changelog for 2.10.0
 
+- Changed (existing engines sound different at idle), **a throttled engine sounds harder than an idling one**: the engine
+  note's level was held so even that the same engine at idle and at full load differed by about a decibel at one speed.
+  The note now follows the load: an engine running under 10% load is turned down by about 5 dB, and the level rises
+  smoothly to what it was by 90% load, so full load is as loud as before and only idle is quieter. Load also brings in more
+  of the crack of each firing and the rush of gas down the pipes, and an idling engine cracks softer than it did, so at the
+  same speed a loaded engine is 5 to 6.5 dB louder and 12 to 14 dB brighter than an idling one (it was 0 to 1 and 5 to 6). Coasting,
+  cranking and braking engines and dense engines at full load are unchanged. No ID, key or setting changed.
 - New, **a preload dial on the Torsen Differential**: a second value box, 0 (default, as before) to 16 stress per RPM,
   the torque each side always carries before the gear set senses a load. A small difference between the sides, as on
   uneven ground, then counts for less, so the bias and the shares stay steady instead of twitching with every bump; a big
