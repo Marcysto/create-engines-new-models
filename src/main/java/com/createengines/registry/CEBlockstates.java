@@ -318,6 +318,17 @@ final class CEBlockstates {
 				.end();
 	}
 
+	/** The placed jerry can: the item's model, turned to face the way it was set down. */
+	static <T extends com.createengines.content.jerrycan.JerryCanBlock> void jerryCanBlockstate(DataGenContext<Block, T> c,
+		RegistrateBlockstateProvider p) {
+		var model = p.models().getExistingFile(p.modLoc("block/jerry_can/item"));
+		p.getVariantBuilder(c.get())
+			.forAllStates(s -> net.neoforged.neoforge.client.model.generators.ConfiguredModel.builder()
+				.modelFile(model)
+				.rotationY(southTurn(s.getValue(com.createengines.content.jerrycan.JerryCanBlock.FACING)))
+				.build());
+	}
+
 	/** A block that drops itself, its item keeping what the wear mode has done to it (see {@code CEComponents.WEAR} and {@code FAILED}). */
 	static <B extends Block> void keepsWear(com.tterrag.registrate.providers.loot.RegistrateBlockLootTables tables, B block) {
 		tables.add(block, net.minecraft.world.level.storage.loot.LootTable.lootTable()
@@ -329,6 +340,18 @@ final class CEBlockstates {
 						.copyComponents(net.minecraft.world.level.storage.loot.functions.CopyComponentsFunction.Source.BLOCK_ENTITY)
 						.include(CEComponents.WEAR.get())
 						.include(CEComponents.FAILED.get())))));
+	}
+
+	/** A jerry can drops as a can holding what it held. */
+	static <B extends Block> void keepsCanFluid(com.tterrag.registrate.providers.loot.RegistrateBlockLootTables tables, B block) {
+		tables.add(block, net.minecraft.world.level.storage.loot.LootTable.lootTable()
+			.withPool(net.minecraft.world.level.storage.loot.LootPool.lootPool()
+				.setRolls(net.minecraft.world.level.storage.loot.providers.number.ConstantValue.exactly(1))
+				.when(net.minecraft.world.level.storage.loot.predicates.ExplosionCondition.survivesExplosion())
+				.add(net.minecraft.world.level.storage.loot.entries.LootItem.lootTableItem(CEItems.JERRY_CAN.get())
+					.apply(net.minecraft.world.level.storage.loot.functions.CopyComponentsFunction
+						.copyComponents(net.minecraft.world.level.storage.loot.functions.CopyComponentsFunction.Source.BLOCK_ENTITY)
+						.include(CEComponents.CAN_FLUID.get())))));
 	}
 
 	/**

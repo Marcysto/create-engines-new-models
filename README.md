@@ -91,7 +91,7 @@ The **Refining Column** is a multiblock that makes the same fuels more efficient
 wide, on a Blaze Burner or heat exchanger (or more slowly on a Create: Low-Heated Basic Burner), with Column Sections above
 and Condensers on top. Its routes are the data recipe type `create_engines:refining`, so packs can add their own. A
 **Flare Stack** burns off used oil, a **Soot Trap** catches soot from a rich exhaust, and a **Jerry Can** carries four
-buckets.
+buckets and can be set down as a tank.
 
 One **oil sump** against the engine takes oil, coolant and pilot fuel from any face. Oil ages: a spent charge adds some
 drag but damages nothing, the sump's Oil Exchange dial lets a running engine change its own oil, and an Oil Filter slows

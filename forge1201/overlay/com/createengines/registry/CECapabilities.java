@@ -8,6 +8,7 @@ import com.createengines.CreateEngines;
 import com.createengines.content.alternator.AlternatorBlockEntity;
 import com.createengines.content.battery.BatteryBlockEntity;
 import com.createengines.content.head.CylinderHeadBlockEntity;
+import com.createengines.content.jerrycan.JerryCanBlockEntity;
 import com.createengines.content.muffler.SootTrapBlockEntity;
 import com.createengines.content.radiator.RadiatorBlockEntity;
 import com.createengines.content.refinery.ColumnPortBlockEntity;
@@ -40,6 +41,8 @@ public final class CECapabilities {
 			provider.add(ForgeCapabilities.FLUID_HANDLER, side -> head.fluidCapability());
 		else if (be instanceof RotorHousingBlockEntity housing)
 			provider.add(ForgeCapabilities.FLUID_HANDLER, side -> housing.fluidCapability());
+		else if (be instanceof JerryCanBlockEntity can)
+			provider.add(ForgeCapabilities.FLUID_HANDLER, side -> can.fluidCapability());
 		else if (be instanceof SumpBlockEntity sump)
 			provider.add(ForgeCapabilities.FLUID_HANDLER, side -> sump.fluidCapability());
 		else if (be instanceof RadiatorBlockEntity radiator)

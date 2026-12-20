@@ -209,7 +209,7 @@ public final class CEItems {
 		.register();
 
 	/** Four buckets of one fluid in one item, for carrying fuel where there is no pipe. */
-	public static final ItemEntry<JerryCanItem> JERRY_CAN = REGISTRATE.item("jerry_can", JerryCanItem::new)
+	public static final ItemEntry<JerryCanItem> JERRY_CAN = REGISTRATE.item("jerry_can", p -> new JerryCanItem(CEJerryCanBlocks.JERRY_CAN.get(), p))
 		.model((c, p) -> p.withExistingParent(c.getName(), p.modLoc("block/jerry_can/item")))
 		.register();
 

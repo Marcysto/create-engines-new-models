@@ -248,4 +248,25 @@ public class SootAndCanGameTests {
 			helper.fail("the bar must stay on the scale, was " + bar);
 		helper.succeed();
 	}
+
+	@GameTest(template = "empty")
+	public static void aPlacedJerryCanKeepsItsFuelAndDropsItBack(GameTestHelper helper) {
+		BlockPos at = new BlockPos(2, 2, 2);
+		helper.setBlock(at, com.createengines.registry.CEJerryCanBlocks.JERRY_CAN.getDefaultState());
+		var be = (com.createengines.content.jerrycan.JerryCanBlockEntity) helper.getBlockEntity(at);
+		var tank = helper.getLevel()
+			.getCapability(Capabilities.FluidHandler.BLOCK, helper.absolutePos(at), Direction.UP);
+		if (tank == null)
+			helper.fail("a placed can should be a tank to pipes");
+		if (tank.fill(fs(CEFluids.DIESEL.getSource(), 9000), IFluidHandler.FluidAction.EXECUTE) != JerryCanItem.CAPACITY)
+			helper.fail("a placed can takes its capacity and no more");
+		BlockPos world = helper.absolutePos(at);
+		var drops = net.minecraft.world.level.block.Block.getDrops(helper.getBlockState(at), helper.getLevel(), world, be);
+		if (drops.size() != 1 || !drops.get(0).is(CEItems.JERRY_CAN.get()))
+			helper.fail("a broken can drops a can, dropped " + drops);
+		if (JerryCanItem.contents(drops.get(0))
+			.getAmount() != JerryCanItem.CAPACITY)
+			helper.fail("a broken can should carry its fuel into the item");
+		helper.succeed();
+	}
 }
