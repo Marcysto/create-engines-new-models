@@ -22,6 +22,8 @@ final class ShaftPublisher {
 	private static final int INTERVAL = 10;
 	/** The least ticks just after a throttle change, where the flicker a speed costs the line is handed back. */
 	private static final int QUICK_INTERVAL = 5;
+	/** Ticks between summaries for the sound while a throttle change settles. */
+	private static final int SUMMARY_INTERVAL = 2;
 	/** Members a network may have for the quick interval: a speed is a full propagation, and a big one costs ms. */
 	private static final int QUICK_MEMBERS = 100;
 	/** The least change worth sending, as a share of the speed last sent. */
@@ -47,6 +49,15 @@ final class ShaftPublisher {
 
 	boolean eager() {
 		return shown.eager();
+	}
+
+	/**
+	 * Whether the sound is to be told the engine's summary this tick, outside the regular sync: while a throttle change settles,
+	 * with each new speed and every {@link #SUMMARY_INTERVAL} ticks between, since the load the note follows starts rising long
+	 * before a speed is worth sending. A summary that has not changed is not sent.
+	 */
+	boolean summaryDue(int ticks, boolean sent) {
+		return eager() && (sent || ticks % SUMMARY_INTERVAL == 0);
 	}
 
 	/** The engine speed to show and to send, RPM: the quicker mean just after a throttle change, the steadier one otherwise. */

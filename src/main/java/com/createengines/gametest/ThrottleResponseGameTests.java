@@ -91,6 +91,39 @@ public class ThrottleResponseGameTests {
 	}
 
 	/**
+	 * The note follows the engine's summary, which used to go out only with a new shaft speed or every 10 ticks: a stabbed
+	 * throttle was heard as late as the first speed worth sending. Now it goes out every couple of ticks while one settles.
+	 */
+	@GameTest(template = "empty", timeoutTicks = 700, batch = "throttle-response")
+	public static void aStabbedThrottleIsHeardWithinTicks(GameTestHelper helper) {
+		TestEngine.buildSpark(helper.getLevel(), helper.absolutePos(BlockPos.ZERO), true);
+		BlockPos body = TestEngine.AIR_INTAKE;
+		helper.setBlock(body, Blocks.AIR);
+		helper.setBlock(body, EngineRigs.placePipe(helper, CEBlocks.THROTTLE.get(), body));
+		helper.setBlock(body.west(), CEBlocks.AIR_INTAKE.getDefaultState()
+			.setValue(PortOpeningBlock.FACING, Direction.WEST));
+		BlockPos at = body.above();
+		helper.runAtTickTime(1, () -> signal(helper, at, 6));
+		helper.runAtTickTime(300, () -> helper.setBlock(TestEngine.STARTER_POWER, Blocks.AIR));
+		Object[] before = new Object[1];
+		helper.runAtTickTime(CHANGE, () -> {
+			CrankshaftBlockEntity crank = helper.getBlockEntity(TestEngine.PRIMARY);
+			before[0] = crank.summary();
+			helper.assertTrue(before[0] != null, "The engine should have a summary before it is stabbed");
+			signal(helper, at, 15);
+		});
+		EveryTick.run(helper, () -> {
+			long since = helper.getTick() - CHANGE;
+			CrankshaftBlockEntity crank = helper.getBlockEntity(TestEngine.PRIMARY);
+			if (since <= 0 || crank.summary() == before[0])
+				return;
+			CreateEngines.LOGGER.info("[throttleresponse] summary: {} ticks to change", since);
+			helper.assertTrue(since <= 4, "the note was told " + since + " ticks after the stab, at most 4");
+			helper.succeed();
+		});
+	}
+
+	/**
 	 * An evenly firing twin: its crank surges twice a cycle, so the shaft is told the mean over half a cycle, which lags half
 	 * as much as the single's whole cycle. Measured 23 ticks with the whole cycle, 20 with the half.
 	 */

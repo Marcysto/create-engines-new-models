@@ -606,8 +606,8 @@ public final class EngineController {
 		brakes.apply(level, torqueScale);
 		if (ticks % SYNC_INTERVAL == 0)
 			readouts.syncDiagnostics(level, torqueScale);
-		else if (sent && shaft.eager())
-			// The sound follows the summary: after a throttle change it is told with the shaft
+		else if (shaft.summaryDue(ticks, sent))
+			// The sound follows the summary: after a throttle change it is told with the shaft and every few ticks between
 			primary.updateSummary(readouts.summary(readouts.state(), torqueScale));
 	}
 
