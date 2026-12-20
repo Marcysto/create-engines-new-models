@@ -149,12 +149,29 @@ public final class EngineEffects {
 		}
 
 		float roll = random.nextFloat();
-		if (roll < look.pop())
+		if (roll < look.pop() && backfireAllowed(level, primary))
 			afterfire(level, primary, outlet.at, outlet.normal,
 				ExhaustLook.BACKFIRE_LOUDNESS * Muffling.volume(engine == null ? 0 : engine.muffling()), 1, () -> {
 				}, status.flame());
 		else if (roll < look.pop() + look.flame())
 			ExhaustFire.flames(level, outlet.at, outlet.normal, look.flame() > 0.4f ? 4 : 2, 0.13 + 0.1 * look.flame(), status.flame());
+	}
+
+	/** Ticks an engine's cylinders stay quiet after one backfires: only anti-lag (at the turbo) makes them constant. */
+	private static final long BACKFIRE_GAP = 60;
+	private static final java.util.Map<Long, Long> NEXT_BACKFIRE = new java.util.HashMap<>();
+
+	/** One backfire per engine every {@link #BACKFIRE_GAP} ticks, so a rich or misfiring engine cannot crackle nonstop. */
+	private static boolean backfireAllowed(Level level, @Nullable BlockPos primary) {
+		long now = level.getGameTime();
+		long key = primary == null ? Long.MIN_VALUE : primary.asLong();
+		Long next = NEXT_BACKFIRE.get(key);
+		if (next != null && now < next && next - now <= BACKFIRE_GAP)
+			return false;
+		if (NEXT_BACKFIRE.size() > 256)
+			NEXT_BACKFIRE.clear();
+		NEXT_BACKFIRE.put(key, now + BACKFIRE_GAP);
+		return true;
 	}
 
 	/** A slow single's firing, as a ring of puffs that travels out of the pipe and widens as it goes. */
