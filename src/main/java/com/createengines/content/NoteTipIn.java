@@ -3,7 +3,7 @@ package com.createengines.content;
 /**
  * The bark of an engine whose throttle is stabbed. A real engine does not only get steadily louder with the pedal: the
  * moment the throttle plate opens the intake gulps and the exhaust snaps, a few tenths of a second of extra edge before
- * the revs catch up. This watches how fast the load is rising and turns the note up a little, then lets go. A load that
+ * the revs catch up. This watches how fast the load is rising and turns the note up, then lets go. A load that
  * falls or holds does nothing. Pure Java; the sound thread alone uses it, a sample at a time.
  */
 final class NoteTipIn {
@@ -11,10 +11,10 @@ final class NoteTipIn {
 	/** A load rising this many times its whole range a second is a full stab. */
 	static final float FULL_STAB = 6f;
 	/** The most the level is turned up, as a multiple, and the ceiling of the whole level after it. */
-	static final float MOST = 0.3f;
-	static final float CEILING = 1.12f;
+	static final float MOST = 0.45f;
+	static final float CEILING = 1.18f;
 	/** How long the bark takes to die away to a third, in seconds. */
-	private static final float RELEASE = 0.3f;
+	private static final float RELEASE = 0.45f;
 	private static final float LET_GO = (float) Math.exp(-1.0 / (RELEASE * EngineNoteSynth.SAMPLE_RATE));
 
 	private float last = Float.NaN;

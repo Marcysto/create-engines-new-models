@@ -923,12 +923,12 @@ spec instead was rejected: config screens look for a `ModConfigSpec`. The table 
   by the synthesizer, sets a plain gain after the clip (`NoteThrottle`: 0.55 at 10% load or less, 1 by 90%, eased like a
   throttle plate, and only for an engine that is burning, so coasting, cranking and exhaust-braking engines are left as they
   were). A gain after the clip leaves peaks and the dense engines' headroom alone. The crack of each firing now scales
-  0.5 to 1 with load and the gas rush 0.4 to 1, and the idle sharpness is 0.2 (`EngineNoteSound.sharpness`). Measured with
-  the test's render, loaded against idle: 5.2 to 6.5 dB louder, 11.7 to 14 dB brighter (it was 0 to 1.2 and 5 to 6). Held by `ThrottleAggressionTest`. First
+  0.4 to 1.1 with load and the gas rush 0.3 to 1.1 (a second pass the same day: first 0.5 to 1 and 0.4 to 1), and the idle sharpness is 0.15, 0.7 at full load (`EngineNoteSound.sharpness`). Measured with
+  the test's render, loaded against idle: 5.3 to 6.5 dB louder, 13 to 16.6 dB brighter (it was 0 to 1.2 and 5 to 6); full-load peaks 0.77 to 0.89. Held by `ThrottleAggressionTest`. First
   tried as a gain before the clip: it saturated the muffled path and moved `EngineNoteTimingTest`, so it is last.
 - **Tip-in bark (2026-12-20).** A stabbed throttle barks before the revs catch up. `NoteTipIn` watches how fast the smoothed
-  load rises (6 full ranges a second is a full stab) and turns the level up by as much as 30% (ceiling 1.12, never pulling
-  down a level already above it), letting go over about 0.3 s. A held or falling load is untouched, so every steady render is
+  load rises (6 full ranges a second is a full stab) and turns the level up by as much as 45% (ceiling 1.18, never pulling
+  down a level already above it) and each firing's crack by 60%, letting go over about 0.45 s (first 30%, 1.12 and 0.3 s). A held or falling load is untouched, so every steady render is
   as before. Held by `NoteTipInTest`.
 - **Dense engines (2026-11-28).** The author found many cylinders at high revs, above all with `rpmScale`, one rough,
   airy tone no louder than a modest engine, with a whistle. Offline renders: past about 30 firings a second the level
