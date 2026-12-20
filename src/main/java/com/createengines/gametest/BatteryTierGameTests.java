@@ -189,7 +189,8 @@ public class BatteryTierGameTests {
 			.getChunk(first).getPos().x != helper.getLevel()
 				.getChunk(first.east(13)).getPos().x, "The row really crosses a chunk border");
 		BatteryBlockEntity head = helper.getBlockEntity(new BlockPos(border - 7, 1, z));
-		helper.assertTrue(head.bank().size() == 14, "The row is one bank of 14: " + head.bank().size());
+		helper.assertTrue(head.bank().size() == 14, "The row is one bank of 14: " + head.bank().size()
+			+ " " + head.bank().stream().map(b -> helper.relativePos(b.getBlockPos()).toShortString()).toList());
 		String early = badJoin(helper, border - 8, border + 7, z - 1, z + 5, 0, 2);
 		helper.assertTrue(early == null, "Joins right after placing, across the border: " + early);
 		helper.runAtTickTime(60, () -> {
