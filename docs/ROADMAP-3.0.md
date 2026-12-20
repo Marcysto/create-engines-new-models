@@ -3141,6 +3141,16 @@ a corner passes and an axle losing its grip is held back; in a corner the torque
 pick, to keep the law simple). With no ground reading both give exactly the old results (`CornerDrivelineTest`). The block
 entities override `freeSplit(Loads)`; `followsGround` stays for the plain Differential. Not run in game.
 
+**Torsen preload and a torque split that survives a corner (2026-12-20, author asked for both; unseen in game).** The first cut of
+the Center Differential's corner dropped the torque split dial whenever a ground speed was known, so a moving car ignored it.
+`viscous(..., leftGround, rightGround)` now keeps the dial's load weighting and adds the corner on top (the outer axle gains and
+the inner loses what the rolling shares differ from even), so it equals the at-rest split when the ground speeds are equal. The
+Torsen gets a second dial, **preload** (`SecondDial`, key `PreloadDial`, 0 to `MAX_PRELOAD` 16 stress per RPM, default 0 so a
+saved build is unchanged): `torsen(..., preload, ...)` and `torsenBias(..., preload)` add it to each side's load before the same
+law runs, so a small imbalance reads nearer even and the bias does not twitch on uneven ground. 16 is about one wheel mount's torque,
+my pick. The bias-ratio dial's value box moves from 8 to 11.5 pixels up to make room (Ponder points at the block, not the box).
+No GameTest yet; the sim law is unit-tested (`CornerDrivelineTest`).
+
 **Summing built (2026-12-04, unseen in game).** A second block, `SummingDifferentialBlock` (`content/differential`), because
 a split shaft cannot sum: both its input faces would join the engines' networks into one. Only the output face carries a
 shaft; the two side faces take the ends of two crankshafts, which it reads without connecting. Its block entity is a

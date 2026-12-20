@@ -7,6 +7,10 @@ import com.createengines.engine.sim.DifferentialSplit;
 import com.createengines.engine.sim.DifferentialSplit.Split;
 import com.createengines.registry.CELang;
 
+import com.simibubi.create.foundation.blockEntity.behaviour.BehaviourType;
+import com.simibubi.create.foundation.blockEntity.behaviour.BlockEntityBehaviour;
+import com.simibubi.create.foundation.blockEntity.behaviour.scrollValue.ScrollValueBehaviour;
+
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
@@ -26,12 +30,39 @@ public class TorsenDifferentialBlockEntity extends DifferentialBlockEntity {
 	public static final int MIN_DIAL = (int) Math.round(DifferentialSplit.MIN_TBR * 10);
 	public static final int MAX_DIAL = (int) Math.round(DifferentialSplit.MAX_TBR * 10);
 	public static final int DEFAULT_DIAL = 30;
+	public static final int MAX_PRELOAD = (int) DifferentialSplit.MAX_PRELOAD;
+
+	private static final BehaviourType<ScrollValueBehaviour> PRELOAD_TYPE = new BehaviourType<>("torsen_preload");
+
+	/** The preload, 0 (default: none) to {@link #MAX_PRELOAD}, in stress per RPM: what the gear set carries on each side before it senses a load. */
+	public ScrollValueBehaviour preloadDial;
 
 	/** The bias the last look found, for goggles; 1 until it has looked. */
 	private double sensed = 1;
 
 	public TorsenDifferentialBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state) {
 		super(type, pos, state);
+	}
+
+	@Override
+	public void addBehaviours(List<BlockEntityBehaviour> behaviours) {
+		super.addBehaviours(behaviours);
+		preloadDial = new SecondDial(CELang.translate("value.torsen_preload")
+			.component(), this, new DifferentialValueBox(4.5), PRELOAD_TYPE, "PreloadDial");
+		preloadDial.between(0, MAX_PRELOAD);
+		preloadDial.value = 0;
+		preloadDial.withCallback(v -> look());
+		behaviours.add(preloadDial);
+	}
+
+	@Override
+	protected double dialHeight() {
+		return 11.5;
+	}
+
+	/** The preload the second dial sets, stress per RPM. */
+	public double preload() {
+		return preloadDial == null ? 0 : preloadDial.getValue();
 	}
 
 	/** The bias ratio the dial sets. */
@@ -46,12 +77,13 @@ public class TorsenDifferentialBlockEntity extends DifferentialBlockEntity {
 
 	@Override
 	protected Split freeSplit(DifferentialLoads.Loads loads) {
-		double now = DifferentialSplit.torsenBias(loads.left(), loads.right(), biasRatio());
+		double now = DifferentialSplit.torsenBias(loads.left(), loads.right(), biasRatio(), preload());
 		if (Math.abs(now - sensed) >= 0.01) {
 			sensed = now;
 			sendData();
 		}
-		return DifferentialSplit.torsen(loads.left(), loads.right(), biasRatio(), loads.groundLeft(), loads.groundRight());
+		return DifferentialSplit.torsen(loads.left(), loads.right(), biasRatio(), preload(), loads.groundLeft(),
+			loads.groundRight());
 	}
 
 	@Override
@@ -83,6 +115,9 @@ public class TorsenDifferentialBlockEntity extends DifferentialBlockEntity {
 	protected void addDialLine(List<Component> tooltip) {
 		GoggleLines.add(CELang.translate("goggles.torsen_differential.ratio", String.format("%.1f", biasRatio()),
 			Math.round(sensed * 100)).style(ChatFormatting.DARK_AQUA), tooltip, 1);
+		if (preload() > 0)
+			GoggleLines.add(CELang.translate("goggles.torsen_differential.preload", (int) preload())
+				.style(ChatFormatting.DARK_AQUA), tooltip, 1);
 	}
 
 	@Override

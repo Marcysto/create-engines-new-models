@@ -114,15 +114,23 @@ public final class DifferentialSplit {
 	}
 
 	/**
-	 * {@link #viscous} for a body that is moving. The open part follows how fast the axles' wheels roll (see {@link #rolling}),
-	 * so a corner, where the outer axle travels the longer arc, is let through; the coupling still grips on the loads, so an axle
-	 * that loses its grip is pulled back toward the other's speed and not let run away. Unknown ground speeds, or a body at rest,
-	 * give {@link #viscous}. In a corner the torque split has no say in the open part, as the ground sets it.
+	 * {@link #viscous} for a body that is moving. The torque split still sets the open part as it does at rest, and the corner
+	 * is added on top: the outer axle gains and the inner loses what their wheels' rolling speeds differ by (see
+	 * {@link #rolling}), so a corner is let through and the dial still counts. The coupling still grips on the loads, so an axle
+	 * that loses its grip is pulled back toward the other's speed. Unknown ground speeds, or a body at rest, give
+	 * {@link #viscous}; straight on, with equal ground speeds, it is the same.
 	 */
 	public static Split viscous(double leftLoad, double rightLoad, double toLeft, double leftGround, double rightGround) {
+		if (!steers(leftGround, rightGround))
+			return viscous(leftLoad, rightLoad, toLeft);
 		double t = torqueShare(toLeft);
-		return split(clean(leftLoad) * (2 * (1 - t)), clean(rightLoad) * (2 * t), viscousBias(leftLoad, rightLoad, toLeft),
-			leftGround, rightGround);
+		double l = clean(leftLoad) * (2 * (1 - t));
+		double r = clean(rightLoad) * (2 * t);
+		double total = l + r;
+		double openLeft = total > 0 && Double.isFinite(total) ? 2 * r / total : 1;
+		double corner = rolling(leftGround, rightGround).left() - 1;
+		double b = viscousBias(leftLoad, rightLoad, toLeft);
+		return new Split(share((1 - b) * (openLeft + corner) + b), share((1 - b) * (2 - openLeft - corner) + b));
 	}
 
 	/**
@@ -172,6 +180,32 @@ public final class DifferentialSplit {
 	public static Split torsen(double leftLoad, double rightLoad, double tbr, double leftGround, double rightGround) {
 		Split hold = rolling(leftGround, rightGround);
 		return mix(clean(leftLoad), clean(rightLoad), torsenBias(leftLoad, rightLoad, tbr), hold.left(), hold.right());
+	}
+
+	/** The most preload a torque-sensing differential's second dial gives: about one wheel mount's torque, stress per RPM. */
+	public static final double MAX_PRELOAD = 16;
+
+	/**
+	 * {@link #torsen} with a preload: a torque (stress per RPM) the gear set always carries on each side, as a real one's
+	 * preloaded friction does. A small difference between the sides then counts for less, so on uneven ground the bias and the
+	 * shares stay steady instead of twitching with every bump; a big difference still opens it up. Zero is {@link #torsen}.
+	 *
+	 * @param preload held between 0 and {@link #MAX_PRELOAD}; non-finite reads as 0
+	 */
+	public static Split torsen(double leftLoad, double rightLoad, double tbr, double preload, double leftGround,
+							   double rightGround) {
+		double p = preloaded(preload);
+		return torsen(clean(leftLoad) + p, clean(rightLoad) + p, tbr, leftGround, rightGround);
+	}
+
+	/** {@link #torsenBias} with a preload on each side. */
+	public static double torsenBias(double leftLoad, double rightLoad, double tbr, double preload) {
+		double p = preloaded(preload);
+		return torsenBias(clean(leftLoad) + p, clean(rightLoad) + p, tbr);
+	}
+
+	private static double preloaded(double preload) {
+		return Double.isFinite(preload) ? Math.max(0, Math.min(MAX_PRELOAD, preload)) : 0;
 	}
 
 	/** The bias {@link #torsen} blends with: 1 within the bias ratio, {@code tbr / ratio} past it, 0 for a side with no load. */

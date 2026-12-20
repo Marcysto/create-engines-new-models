@@ -22,8 +22,10 @@ final class CEDrivelineLang {
 		raw("value.torsen_differential_ratio", "Bias ratio");
 		raw("goggles.torsen_differential", "Torque-Sensing Differential");
 		raw("goggles.torsen_differential.ratio", "Bias ratio %1$s:1, sensed bias %2$s%% (100 locked)");
+		raw("value.torsen_preload", "Preload");
+		raw("goggles.torsen_differential.preload", "Preload %1$s: a small difference between the sides does not move the bias");
 		raw("goggles.torsen_differential.hint",
-			"Drive goes in at the face with the single shaft and out of the two faces on either side of it. The sides stay locked together while the heavier load is within the bias ratio of the lighter, and past it the grippy side is let go smoothly, so a wheel that loses some grip loses less than on an open differential. A wheel hanging in the air is past any ratio. Any redstone signal locks it. A comparator reads how far the sides differ");
+			"Drive goes in at the face with the single shaft and out of the two faces on either side of it. The sides stay locked together while the heavier load is within the bias ratio of the lighter, and past it the grippy side is let go smoothly, so a wheel that loses some grip loses less than on an open differential. A wheel hanging in the air is past any ratio. The second dial is a preload: a torque each side always carries, so a small difference between the sides, as on uneven ground, does not move the bias. Any redstone signal locks it. A comparator reads how far the sides differ");
 		raw("goggles.center_differential", "Center Differential");
 		raw("value.torque_split", "Torque split");
 		raw("goggles.center_differential.split", "Torque split: %1$s%% front, %2$s%% rear; coupling %3$s%% locked");

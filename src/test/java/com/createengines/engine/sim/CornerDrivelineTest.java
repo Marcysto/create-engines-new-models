@@ -81,12 +81,67 @@ class CornerDrivelineTest {
 	}
 
 	@Test
-	void aViscousCouplingPullsALosingAxleBackTowardEvenInACorner() {
-		// The rear lost its load: the coupling grips, so the split sits nearer even than the rolling shares alone
-		Split rolling = DifferentialSplit.rolling(11, 9);
-		Split s = DifferentialSplit.viscous(8, 0.5, 0.5, 11, 9);
-		assertTrue(Math.abs(s.left() - 1) < Math.abs(rolling.left() - 1), s + " vs rolling " + rolling);
-		assertTrue(s.left() > s.right(), "the corner is still let through: " + s);
+	void theTorqueSplitStillCountsStraightOnAndInACorner() {
+		// Straight on (equal ground speeds) it is just what it is at rest; in a corner the dial still tilts the split
+		assertEquals(DifferentialSplit.viscous(8, 8, 0.7), DifferentialSplit.viscous(8, 8, 0.7, 9, 9));
+		Split even = DifferentialSplit.viscous(8, 8, 0.5, 9.5, 8.5);
+		Split tilted = DifferentialSplit.viscous(8, 8, 0.7, 9.5, 8.5);
+		assertTrue(tilted.left() > even.left(), tilted + " vs " + even);
+		assertTrue(tilted.left() > tilted.right(), "the corner is still let through: " + tilted);
+	}
+
+	@Test
+	void aViscousCornerKeepsTheSidesSummingToTwice() {
+		Split s = DifferentialSplit.viscous(8, 8, 0.5, 9.5, 8.5);
+		assertEquals(2.0, s.left() + s.right(), DifferentialSplit.STEP);
+	}
+
+	@Test
+	void aViscousCornerAddsTheCornerToWhatTheLoadsAsk() {
+		// Equal loads ask for even; the corner then moves the sides by their rolling difference
+		Split s = DifferentialSplit.viscous(8, 8, 0.5, 11, 9);
+		assertEquals(DifferentialSplit.rolling(11, 9).left(), s.left(), DifferentialSplit.STEP);
+	}
+
+	@Test
+	void noPreloadIsTheTorsenItWas() {
+		for (double[] loads : new double[][] {{8, 8}, {8, 4}, {8, 1}, {8, 0}, {0, 0}, {1, 20}}) {
+			assertEquals(DifferentialSplit.torsen(loads[0], loads[1], 3), DifferentialSplit.torsen(loads[0], loads[1], 3, 0, Double.NaN, Double.NaN));
+			assertEquals(DifferentialSplit.torsenBias(loads[0], loads[1], 3), DifferentialSplit.torsenBias(loads[0], loads[1], 3, 0));
+			assertEquals(DifferentialSplit.torsen(loads[0], loads[1], 3, 11, 9), DifferentialSplit.torsen(loads[0], loads[1], 3, 0, 11, 9));
+		}
+	}
+
+	@Test
+	void aPreloadKeepsASmallDifferenceFromMovingTheBias() {
+		// Loads of 1 and 4 are past a ratio of 3; a preload of 4 makes them 5 and 8, within it: held locked
+		assertTrue(DifferentialSplit.torsenBias(1, 4, 3) < 1);
+		assertEquals(1, DifferentialSplit.torsenBias(1, 4, 3, 4));
+		assertEquals(DifferentialSplit.Split.EVEN, DifferentialSplit.torsen(1, 4, 3, 4, Double.NaN, Double.NaN));
+	}
+
+	@Test
+	void aPreloadStillLetsGoOfABigDifference() {
+		double bias = DifferentialSplit.torsenBias(0, 256, 3, 16);
+		assertTrue(bias < 0.5, "an airborne wheel is still let go: " + bias);
+		var s = DifferentialSplit.torsen(256, 0, 3, 16, Double.NaN, Double.NaN);
+		assertTrue(s.left() < 1 && s.right() > 1, s.toString());
+	}
+
+	@Test
+	void preloadIsHeldInRangeAndSurvivesHostileInput() {
+		assertEquals(DifferentialSplit.torsenBias(2, 9, 3, DifferentialSplit.MAX_PRELOAD), DifferentialSplit.torsenBias(2, 9, 3, 1e9));
+		assertEquals(DifferentialSplit.torsenBias(2, 9, 3, 0), DifferentialSplit.torsenBias(2, 9, 3, -5));
+		assertEquals(DifferentialSplit.torsenBias(2, 9, 3, 0), DifferentialSplit.torsenBias(2, 9, 3, Double.NaN));
+		double[] values = {0, 1, 8, 1e9, Double.NaN, Double.POSITIVE_INFINITY, -4};
+		for (double l : values)
+			for (double r : values)
+				for (double p : values) {
+					double bias = DifferentialSplit.torsenBias(l, r, 3, p);
+					assertTrue(bias >= 0 && bias <= 1, l + " " + r + " " + p + " " + bias);
+					var s = DifferentialSplit.torsen(l, r, 3, p, 9, 11);
+					assertTrue(s.left() >= DifferentialSplit.CREEP && s.right() <= DifferentialSplit.MOST, s.toString());
+				}
 	}
 
 	@Test
