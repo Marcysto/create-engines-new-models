@@ -3115,6 +3115,22 @@ author's (open question above); the added stress only steers the split, it is ne
 (`DifferentialSplitTest`) and in `OffroadDifferentialGameTests` (the `runGameTestServerSable` row: braked side slows, the other
 speeds up, release evens out; passes at once without Offroad). Not seen on a real wheeled build.
 
+**Differential follows ground speed in a corner (2026-12-20, unseen on a real wheeled build).** The author asked for wheel
+steering to work realistically with the differential. Offroad steers each wheel mount on its own (a redstone signal on the
+two sides beside it, read as the difference, turning the wheel up to about 30 degrees, in the mount's own frame), and a
+mount does not know which end of the car it is on, so the inside wheel cannot be told from the angle: the same mounts built
+the other way round give the opposite answer. So the open split now follows how fast Sable says the structure carries each
+side's wheels along the way they roll: `SableCompat.rollSpeed` reads `Sable.HELPER.getVelocity` at the wheel (0.75 beyond the
+mount, the tyre's plane; a pick) and takes it along the wheel's rolling direction, the mount's axle crossed with the
+vertical and turned by Offroad's `chasingYaw` (read by name, as `extension` is); `DifferentialSplit.split(..., leftGround,
+rightGround)` gives each side the share its wheels roll at, over the sum. Not used (loads decide) when no wheel is on a
+structure, a wheel is braked or in the air, or the two sides together are under `GROUND_MIN` (0.2 blocks a second). The
+Torsen and Center Differentials keep their own laws. On by default by the author's say-so (2026-12-20) though it moves how
+existing Offroad cars corner; the new release record needs this under Exceptions. Unit-tested (`DifferentialSplitTest`) and
+`OffroadDifferentialGameTests.aWheelOnAMovingStructureRollsAtTheSpeedItIsCarriedAt` checks the Sable reading against a driven
+and a spun structure. Not checked: tyres of different radius (the ratio assumes equal wheels), and the ground speed under a
+wheel that slips.
+
 **Summing built (2026-12-04, unseen in game).** A second block, `SummingDifferentialBlock` (`content/differential`), because
 a split shaft cannot sum: both its input faces would join the engines' networks into one. Only the output face carries a
 shaft; the two side faces take the ends of two crankshafts, which it reads without connecting. Its block entity is a

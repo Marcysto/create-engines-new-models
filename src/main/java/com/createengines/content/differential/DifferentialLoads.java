@@ -10,6 +10,7 @@ import java.util.Set;
 
 import org.jetbrains.annotations.Nullable;
 
+import com.createengines.compat.sable.SableCompat;
 import com.createengines.engine.LoadedBlocks;
 import com.createengines.engine.sim.DifferentialSplit;
 import com.simibubi.create.content.kinetics.KineticNetwork;
@@ -41,11 +42,17 @@ final class DifferentialLoads {
 	 * @param left  the torque output A's side asks for (stress per RPM at that face)
 	 * @param right output B's
 	 * @param mounts the Offroad wheel mounts on either side, for the differential to watch between looks
+	 * @param groundLeft  how fast the wheels on output A's side roll along the ground, blocks a second, or NaN when not known (no
+	 *                    moving structure, or a wheel in the air or braked, which the loads must decide)
+	 * @param groundRight output B's
 	 */
-	record Loads(double left, double right, List<KineticBlockEntity> mounts) {
+	record Loads(double left, double right, List<KineticBlockEntity> mounts, double groundLeft, double groundRight) {
 
-		static final Loads NONE = new Loads(0, 0, List.of());
+		static final Loads NONE = new Loads(0, 0, List.of(), Double.NaN, Double.NaN);
 	}
+
+	/** How far a wheel sits beyond its mount, blocks: the tyre's plane, which is where the ground speed is taken. */
+	private static final double WHEEL_REACH = 0.75;
 
 	private DifferentialLoads() {
 	}
@@ -60,6 +67,11 @@ final class DifferentialLoads {
 		double leftStress = 0;
 		double rightStress = 0;
 		List<KineticBlockEntity> mounts = new ArrayList<>();
+		double leftGround = 0;
+		double rightGround = 0;
+		int leftWheels = 0;
+		int rightWheels = 0;
+		boolean groundKnown = true;
 		for (Map.Entry<KineticBlockEntity, Float> member : network.members.entrySet()) {
 			KineticBlockEntity be = member.getKey();
 			if (be == differential || be.isRemoved() || member.getValue() == null)
@@ -71,6 +83,20 @@ final class DifferentialLoads {
 			if (!Double.isFinite(stress))
 				continue;
 			if (OffroadWheel.isMount(be)) {
+				mounts.add(be);
+				// Held back or hanging, a wheel does not roll with the ground, so the loads decide for the whole axle
+				double rolling = be.getLevel().getSignal(be.getBlockPos().above(), Direction.UP) > 0 || OffroadWheel.airborne(be)
+					? Double.NaN
+					: SableCompat.rollSpeed(be, face, OffroadWheel.yaw(be), WHEEL_REACH);
+				if (Double.isNaN(rolling))
+					groundKnown = false;
+				else if (face == differential.outputB()) {
+					rightGround += rolling;
+					rightWheels++;
+				} else {
+					leftGround += rolling;
+					leftWheels++;
+				}
 				// A wheel in the air spins freely and asks for nothing, so an open differential would send it all the speed and
 				// strand the wheel that grips. It is held down hard instead: it creeps and the grounded side drives.
 				if (OffroadWheel.airborne(be)) {
@@ -88,7 +114,9 @@ final class DifferentialLoads {
 		DifferentialBlockEntity.Shares shares = differential.shares();
 		double left = torque(leftStress, input * shares.left());
 		double right = torque(rightStress, input * shares.right());
-		return new Loads(left, right, mounts);
+		boolean ground = groundKnown && leftWheels > 0 && rightWheels > 0;
+		return new Loads(left, right, mounts, ground ? leftGround / leftWheels : Double.NaN,
+			ground ? rightGround / rightWheels : Double.NaN);
 	}
 
 	private static double torque(double stress, double speed) {

@@ -41,7 +41,7 @@ public class OffroadDifferentialGameTests {
 	private static final BlockPos LEFT_MOUNT = LEFT.west();
 	private static final BlockPos RIGHT_MOUNT = RIGHT.east();
 
-	private static Block mount() {
+	static Block mount() {
 		return BuiltInRegistries.BLOCK.getOptional(ResourceLocation.parse("offroad:wheel_mount"))
 			.orElse(null);
 	}
@@ -82,7 +82,7 @@ public class OffroadDifferentialGameTests {
 	}
 
 	/** A mount turning on the X axis with its shaft end towards {@code shaft}: it takes its drive on one face only. */
-	private static BlockState mountTowards(GameTestHelper helper, Block mount, BlockPos at, Direction shaft) {
+	static BlockState mountTowards(GameTestHelper helper, Block mount, BlockPos at, Direction shaft) {
 		for (Direction facing : Direction.Plane.HORIZONTAL) {
 			BlockState state = mount.defaultBlockState()
 				.setValue(HorizontalKineticBlock.HORIZONTAL_FACING, facing);

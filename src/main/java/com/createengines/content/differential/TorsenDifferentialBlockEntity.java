@@ -44,6 +44,11 @@ public class TorsenDifferentialBlockEntity extends DifferentialBlockEntity {
 	}
 
 	@Override
+	protected boolean followsGround() {
+		return false;
+	}
+
+	@Override
 	protected Split freeSplit(double leftLoad, double rightLoad) {
 		double now = DifferentialSplit.torsenBias(leftLoad, rightLoad, biasRatio());
 		if (Math.abs(now - sensed) >= 0.01) {

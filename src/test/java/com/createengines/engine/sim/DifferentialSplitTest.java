@@ -185,6 +185,54 @@ class DifferentialSplitTest {
 	}
 
 	@Test
+	void aWheelRollsAtTheSpeedOfItsPointAlongItsDirection() {
+		assertEquals(10, DifferentialSplit.groundSpeed(new double[] {0, 0, 10}, new double[] {0, 0, 1}), 1e-9);
+		assertEquals(10, DifferentialSplit.groundSpeed(new double[] {0, 0, -10}, new double[] {0, 0, 3}), 1e-9, "unsigned, any length");
+		assertEquals(0, DifferentialSplit.groundSpeed(new double[] {10, 0, 0}, new double[] {0, 0, 1}), 1e-9, "sideways is not rolling");
+	}
+
+	@Test
+	void aSteeredWheelOnlyCountsWhatRollsAlongItsOwnDirection() {
+		// Turned 60 degrees from the way the body goes: it rolls cos(60) of the body's speed
+		double[] turned = {Math.sin(Math.PI / 3), 0, Math.cos(Math.PI / 3)};
+		assertEquals(5, DifferentialSplit.groundSpeed(new double[] {0, 0, 10}, turned), 1e-9);
+	}
+
+	@Test
+	void hostileGroundSpeedInputsReadAsNoSpeed() {
+		assertEquals(0, DifferentialSplit.groundSpeed(new double[] {Double.NaN, 0, 0}, new double[] {1, 0, 0}), 0);
+		assertEquals(0, DifferentialSplit.groundSpeed(new double[] {1, 0, 0}, new double[] {0, 0, 0}), 0);
+		assertEquals(0, DifferentialSplit.groundSpeed(new double[] {1, 0, 0}, new double[] {Double.NaN, 0, 0}), 0);
+		assertEquals(0, DifferentialSplit.groundSpeed(new double[] {Double.POSITIVE_INFINITY, 0, 0}, new double[] {1, 0, 0}), 0);
+	}
+
+	@Test
+	void anOpenDifferentialFollowsTheGroundSpeedsNotTheLoads() {
+		// Equal loads would give an even split; the outside wheel rolling faster takes the speed, the inside slows
+		var split = DifferentialSplit.split(8, 8, 0, 11.5, 8.5);
+		assertTrue(split.left() > 1 && split.right() < 1, "the outside speeds up and the inside slows: " + split);
+		assertEquals(2.0, split.left() + split.right(), 0.1, "the sides still share twice the input");
+		assertEquals(11.5 / 8.5, split.left() / split.right(), 0.1);
+	}
+
+	@Test
+	void groundSpeedsAreIgnoredAtRestOrWhenUnknown() {
+		var byLoads = DifferentialSplit.split(1, 7, 0);
+		assertEquals(byLoads, DifferentialSplit.split(1, 7, 0, 0.01, 0.0));
+		assertEquals(byLoads, DifferentialSplit.split(1, 7, 0, Double.NaN, 5));
+		assertEquals(byLoads, DifferentialSplit.split(1, 7, 0, -1, 5));
+		assertEquals(byLoads, DifferentialSplit.split(1, 7, 0, Double.POSITIVE_INFINITY, 5));
+	}
+
+	@Test
+	void aLockStillLocksWhateverTheGroundSpeeds() {
+		assertEquals(DifferentialSplit.Split.EVEN, DifferentialSplit.split(8, 8, 1, 20, 3));
+		var half = DifferentialSplit.split(8, 8, 0.5, 20, 3);
+		var open = DifferentialSplit.split(8, 8, 0, 20, 3);
+		assertTrue(half.slip() < open.slip(), "limited slip narrows the difference: " + half + " vs " + open);
+	}
+
+	@Test
 	void aHangingWheelThatReportsNoMoreThanAGroundedOneStillCounts() {
 		// Seen in game: both mounts reported the same stress, so a plain multiple left the sides level (16.00 and 16.00)
 		double rpm = 32;

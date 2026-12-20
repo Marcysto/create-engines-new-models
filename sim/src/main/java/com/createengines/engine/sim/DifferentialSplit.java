@@ -225,6 +225,49 @@ public final class DifferentialSplit {
 		return BRAKE_TORQUE * Math.max(0, Math.min(15, signal)) / 15d * speed;
 	}
 
+	/**
+	 * The least ground speed (both sides added, in whatever unit the caller measures in; blocks per second) at which the sides'
+	 * ground speeds steer the split. Under it the body is at rest or creeping, and a ratio of two tiny numbers is noise.
+	 */
+	public static final double GROUND_MIN = 0.2;
+
+	/**
+	 * The speed a wheel's contact point moves along its rolling direction, which is the speed the wheel must turn at to roll
+	 * without scrubbing.
+	 *
+	 * @param velocity the point's velocity in the world, as the moving structure carries it (its spin included)
+	 * @param roll     the wheel's rolling direction, any length but zero
+	 * @return unsigned; 0 for anything non-finite or a zero direction
+	 */
+	public static double groundSpeed(double[] velocity, double[] roll) {
+		double length = Math.sqrt(roll[0] * roll[0] + roll[1] * roll[1] + roll[2] * roll[2]);
+		if (!(length > 0) || !Double.isFinite(length))
+			return 0;
+		double along = Math.abs(velocity[0] * roll[0] + velocity[1] * roll[1] + velocity[2] * roll[2]) / length;
+		return Double.isFinite(along) ? along : 0;
+	}
+
+	/**
+	 * {@link #split} for a body that is moving: an open differential lets each side turn as fast as its wheels roll along the
+	 * ground, which in a corner is faster on the outside (it travels the longer arc) and slower on the inside, whatever the
+	 * loads. So the open part follows the sides' ground speeds, {@code left} and {@code right}, when they are known and the
+	 * body is moving; the dial's bias then locks toward even as it does for the loads. Unknown ground speeds (NaN or
+	 * negative: a wheel in the air or braked, or no moving structure), or a body at rest, leave the loads to decide.
+	 *
+	 * @param leftGround  the left side's wheels' ground speed, or NaN if not known
+	 * @param rightGround the right side's
+	 */
+	public static Split split(double leftLoad, double rightLoad, double bias, double leftGround, double rightGround) {
+		boolean known = Double.isFinite(leftGround) && Double.isFinite(rightGround) && leftGround >= 0 && rightGround >= 0;
+		double total = known ? leftGround + rightGround : 0;
+		if (!(total >= GROUND_MIN) || !Double.isFinite(total))
+			return split(leftLoad, rightLoad, bias);
+		double b = Double.isFinite(bias) ? Math.max(0, Math.min(1, bias)) : 0;
+		double openLeft = 2 * leftGround / total;
+		double openRight = 2 * rightGround / total;
+		return new Split(share((1 - b) * openLeft + b), share((1 - b) * openRight + b));
+	}
+
 	private static double clean(double load) {
 		return Double.isFinite(load) ? Math.max(0, load) : 0;
 	}

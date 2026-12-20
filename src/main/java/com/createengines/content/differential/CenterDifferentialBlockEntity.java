@@ -55,6 +55,11 @@ public class CenterDifferentialBlockEntity extends DifferentialBlockEntity {
 	}
 
 	@Override
+	protected boolean followsGround() {
+		return false;
+	}
+
+	@Override
 	protected Split freeSplit(double frontLoad, double rearLoad) {
 		double now = DifferentialSplit.viscousBias(frontLoad, rearLoad, toFront() / 100d);
 		if (Math.abs(now - coupled) >= 0.01) {
