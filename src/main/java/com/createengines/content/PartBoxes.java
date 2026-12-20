@@ -147,7 +147,7 @@ public final class PartBoxes {
 
 	/** One arm of a Hi-flow Intake Manifold, drawn running up: the wide tube, its brass band and the broad flange at the block's face. */
 	public static final double[][] WIDE_INTAKE_ARM = {
-		{4.5, 12.25, 4.5, 11.5, 14.25, 11.5},
+		{4.5, 12, 4.5, 11.5, 14, 11.5},
 		{4.1, 12.8, 4.1, 11.9, 13.6, 11.9},
 		{3, 14, 3, 13, 16, 13}};
 
