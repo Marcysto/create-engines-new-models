@@ -548,8 +548,9 @@ and regular rattles are what made the first takes sound like a cartoon (`Failure
   `turbo_whistle`, a one-second seamless loop: a core tone at 2 kHz that drifts a little, with bright overtones at 4 and
   6 kHz, a narrow band of noise that makes it breathe, a hollow note an octave down and a wide rush of air that reaches
   to the top (the high end is the first recording's, kept at the author's request). `supercharger_whine`, the same length,
-  made to be heard for as long as a shaft turns: the lobes' tone at 520 Hz with soft overtones, a growl of copies 48 Hz
-  either side, a low thrum, a soft whir of air and a trace of the drive gears' mesh near 1.4 kHz (the author preferred it
+  made to be heard for as long as a shaft turns: the lobes' tone at 520 Hz with fuller overtones up to 2.1 kHz (the metallic scream of a
+  supercharged Hemi, reworked 2026-12-20), a growl of copies 48 Hz
+  either side, a low thrum, a soft whir of air, the intake breathing in near 800 Hz and a trace of the drive gears' mesh near 1.4 kHz (the author preferred it
   to a close stack of overtones with no tone of its own). `turbo_blowoff`, three takes under the one sound ID, is air
   alone: a full rush, most of it between 400 and 1500 Hz with a hiss over it, cut off below 220 Hz (a thump at the bottom
   was heard as a kick drum, and a thin hiss alone as a shaker), that within a fifth of a second is fluttering as the
