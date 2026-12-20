@@ -525,8 +525,8 @@ that changes how an existing engine behaves says so in its changelog. More on
   ticks where it trailed by 9. Single-cylinder engines, uneven firing orders and engines with a dead cylinder keep the whole
   cycle and answer as before. Torque, stress capacity and steady speed are unchanged.
 - **Changed, hot exhaust glow (looks only):** the glow on an exhaust run hotter than its pipes take now fades in over 3
-  seconds instead of appearing at once. A pipe already hot when you come across it shows its full glow, and it still goes
-  out at once. The glow is no longer drawn more than 192 blocks away.
+  seconds instead of appearing at once, and fades out over the same time when the run cools instead of going out at once. A
+  pipe already hot when you come across it shows its full glow. The glow is no longer drawn more than 192 blocks away.
 - New, **the Torque-Sensing Differential**: the Differential with a bias that follows the loads instead of a
   dial, as a Torsen gear set does. It has a dark casing and its own train of two long side gears with a pair of long element gears above and
   below them. While the heavier side's load is within the bias ratio of the lighter side's, the sides
