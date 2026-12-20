@@ -23,7 +23,7 @@ class ThrottleAggressionTest {
 	/** Level and the level of what is above the fundamental (a first difference), in dB, and the peak. */
 	private static double[] measure(int cylinders, float rpm, float load) {
 		EngineNoteSynth synth = new EngineNoteSynth(7);
-		float sharpness = 0.2f + 0.45f * Math.min(load, 1f);
+		float sharpness = 0.15f + 0.55f * Math.min(load, 1f);
 		synth.set(new Params(rpm, angles(cylinders), 1, load, 1, 0.5f, sharpness));
 		for (int i = 0; i < 2 * RATE; i++)
 			synth.next();
@@ -50,7 +50,7 @@ class ThrottleAggressionTest {
 				double[] full = measure(cylinders, rpm, FULL);
 				String at = cylinders + " cylinders at " + rpm + " RPM";
 				assertTrue(full[0] - idle[0] >= 5, "Throttle is not louder than idle at " + at + ": " + (full[0] - idle[0]) + " dB");
-				assertTrue(full[1] - idle[1] >= 10, "Throttle is not brighter than idle at " + at + ": " + (full[1] - idle[1]) + " dB");
+				assertTrue(full[1] - idle[1] >= 12, "Throttle is not brighter than idle at " + at + ": " + (full[1] - idle[1]) + " dB");
 				assertTrue(full[2] < 0.95, "Throttle runs into the clip at " + at + ": " + full[2]);
 			}
 		}

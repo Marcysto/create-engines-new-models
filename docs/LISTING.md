@@ -191,8 +191,11 @@ that changes how an existing engine behaves says so in its changelog. More on
   The note now follows the load: an engine running under 10% load is turned down by about 5 dB, and the level rises
   smoothly to what it was by 90% load, so full load is as loud as before and only idle is quieter. Load also brings in more
   of the crack of each firing and the rush of gas down the pipes, and an idling engine cracks softer than it did, so at the
-  same speed a loaded engine is 5 to 6.5 dB louder and 12 to 14 dB brighter than an idling one (it was 0 to 1 and 5 to 6). Coasting,
-  cranking and braking engines and dense engines at full load are unchanged. Stabbing the throttle also makes the note bark for about a third of a second before it settles. No ID, key or setting changed.
+  same speed a loaded engine is 5 to 6.5 dB louder and 13 to 16.6 dB brighter than an idling one (it was 0 to 1 and 5 to 6). Coasting,
+  cranking and braking engines and dense engines at full load are unchanged. Stabbing the throttle also makes the note bark, louder and with a harder crack, for about half a second before it settles. No ID, key or setting changed.
+- Changed (sound only), **the supercharger whines like a supercharged Hemi**: the whine keeps its 520 Hz lobe tone but now has fuller
+  overtones up to 2.1 kHz, the metallic scream of a Hellcat's blower, and the intake breathes in under it. Same loudness
+  ceiling, still rounded and steady, no wobble. No ID, key or setting changes.
 - New, **a preload dial on the Torsen Differential**: a second value box, 0 (default, as before) to 16 stress per RPM,
   the torque each side always carries before the gear set senses a load. A small difference between the sides, as on
   uneven ground, then counts for less, so the bias and the shares stay steady instead of twitching with every bump; a big
@@ -532,8 +535,8 @@ that changes how an existing engine behaves says so in its changelog. More on
   ticks where it trailed by 9. Single-cylinder engines, uneven firing orders and engines with a dead cylinder keep the whole
   cycle and answer as before. Torque, stress capacity and steady speed are unchanged.
 - **Changed, hot exhaust glow (looks only):** the glow on an exhaust run hotter than its pipes take now fades in over 3
-  seconds instead of appearing at once. A pipe already hot when you come across it shows its full glow, and it still goes
-  out at once. The glow is no longer drawn more than 192 blocks away.
+  seconds instead of appearing at once, and fades out over the same time when the run cools instead of going out at once. A
+  pipe already hot when you come across it shows its full glow. The glow is no longer drawn more than 192 blocks away.
 - New, **the Torque-Sensing Differential**: the Differential with a bias that follows the loads instead of a
   dial, as a Torsen gear set does. It has a dark casing and its own train of two long side gears with a pair of long element gears above and
   below them. While the heavier side's load is within the bias ratio of the lighter side's, the sides

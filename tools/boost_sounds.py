@@ -54,14 +54,14 @@ def turbo_loop():
 
 
 # The blower's lobe tone and its soft overtones, and the growl: copies of them 48 Hz either side
-LOBES = ((520, 1.0, 0.0), (1040, 0.28, 0.31), (1560, 0.08, 0.67))
+LOBES = ((520, 1.0, 0.0), (1040, 0.4, 0.31), (1560, 0.17, 0.67), (2080, 0.05, 0.12))
 GROWL = ((472, 0.14, 0.55), (568, 0.11, 0.23), (992, 0.05, 0.79), (1088, 0.04, 0.45))
 # The drive gears' mesh, which is no multiple of the lobe tone, kept far under it
 MESH = ((1361, 0.05, 0.9),)
 
 
 def supercharger_loop():
-    """A roots blower, made to be lived with: it plays as long as its shaft turns. A rounded tone at the rate its lobes
+    """A roots blower in the way of a supercharged Hemi's, made to be lived with: it plays as long as its shaft turns. A rounded tone at the rate its lobes
     pass, with little above it, tied exactly to the shaft; under it a low thrum, and round it a soft whir of air and a
     trace of the gears. At the game's pitch 1 the whine sits at 520 Hz."""
     rng = np.random.default_rng(5)
@@ -73,7 +73,9 @@ def supercharger_loop():
     sing = noise_band(rng, n, 520, 90)
     overtone = noise_band(rng, n, 1040, 170)
     whir = noise_band(rng, n, 1500, 1500)
-    mix = 0.25 * whine + 0.17 * thrum + 0.07 * sing + 0.04 * overtone + 0.1 * whir
+    # The blower breathing in through the throttle body, which a supercharged V8 has under its whine; it swells slowly
+    inhale = noise_band(rng, n, 800, 500) * (0.85 + 0.15 * tone(t, 2, 0.4))
+    mix = 0.25 * whine + 0.17 * thrum + 0.07 * sing + 0.04 * overtone + 0.1 * whir + 0.06 * inhale
     return loop(mix, 1.35)
 
 

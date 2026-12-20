@@ -13,7 +13,7 @@ class NoteTipInTest {
 
 	private static Params at(float load) {
 		float[] angles = {0, 180, 360, 540};
-		return new Params(128, angles, 1, load, 1, 0.5f, 0.2f + 0.45f * Math.min(load, 1f));
+		return new Params(128, angles, 1, load, 1, 0.5f, 0.15f + 0.55f * Math.min(load, 1f));
 	}
 
 	private static double rms(EngineNoteSynth synth, double seconds, double[] peak) {
@@ -42,8 +42,8 @@ class NoteTipInTest {
 		stabbed.set(at(1f));
 		double[] peak = new double[1];
 		double barking = rms(stabbed, 0.3, peak);
-		assertTrue(barking > steady * 1.05, "A stab should bark over full load: " + barking + " against " + steady);
-		assertTrue(peak[0] < 1.15, "The bark stays near full scale: " + peak[0]);
+		assertTrue(barking > steady * 1.08, "A stab should bark over full load: " + barking + " against " + steady);
+		assertTrue(peak[0] < 1.25, "The bark stays near full scale: " + peak[0]);
 		rms(stabbed, 2, new double[1]);
 		double after = rms(stabbed, 1, new double[1]);
 		assertEquals(steady, after, steady * 0.15, "The bark dies away to the steady level");
@@ -77,5 +77,24 @@ class NoteTipInTest {
 		assertTrue(tip.next(load, 1f) > 1f, "A fast rise barks");
 		// An engine already above the ceiling is not pulled down by it
 		assertEquals(1.3f, tip.next(load, 1.3f), 1e-6);
+	}
+
+	@Test
+	void aSnappedShutThrottleDipsThenRecovers() {
+		NoteTipIn tip = new NoteTipIn();
+		float load = 1f;
+		for (int i = 0; i < RATE / 10; i++)
+			tip.next(load, 0.8f);
+		float lowest = 1f;
+		for (int i = 0; i < RATE / 10; i++) {
+			load = Math.max(0.1f, load - 0.9f / (RATE / 10f));
+			lowest = Math.min(lowest, tip.next(load, 0.8f));
+		}
+		assertTrue(lowest < 0.8f * 0.85f, "A lift-off dips the level: " + lowest);
+		assertEquals(0f, tip.bark(), 1e-6);
+		float after = 0;
+		for (int i = 0; i < 2 * RATE; i++)
+			after = tip.next(load, 0.8f);
+		assertEquals(0.8f, after, 1e-3);
 	}
 }

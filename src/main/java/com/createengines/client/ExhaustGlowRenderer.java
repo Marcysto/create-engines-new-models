@@ -2,7 +2,6 @@ package com.createengines.client;
 
 import com.createengines.content.Encasing;
 import com.createengines.content.airflow.ExhaustManifoldBlock;
-import com.createengines.content.airflow.GlowFade;
 import com.createengines.content.airflow.ManifoldBlock;
 import com.createengines.content.airflow.ManifoldBlockEntity;
 import com.createengines.registry.CEPartialModels;
@@ -20,7 +19,8 @@ import net.minecraft.core.Direction;
 import net.minecraft.world.level.block.state.BlockState;
 
 /**
- * The faint glow of a hot exhaust pipe, thin or Hi-flow, fading in after the pipe turns hot ({@link GlowFade}). Drawn here
+ * The faint glow of a hot exhaust pipe, thin or Hi-flow, fading in after the pipe turns hot and out after it cools
+ * ({@link com.createengines.content.airflow.GlowFade}). Drawn here
  * rather than in the chunk's block model, which can only put it on or take it off at once.
  */
 public class ExhaustGlowRenderer<T extends ManifoldBlockEntity> extends SafeBlockEntityRenderer<T> {
@@ -36,10 +36,10 @@ public class ExhaustGlowRenderer<T extends ManifoldBlockEntity> extends SafeBloc
 	@Override
 	protected void renderSafe(T be, float partialTicks, PoseStack ms, MultiBufferSource buffer, int light, int overlay) {
 		BlockState state = be.getBlockState();
-		if (!(state.getBlock() instanceof ExhaustManifoldBlock pipe) || !state.getValue(ExhaustManifoldBlock.HOT)
-			|| state.getValue(Encasing.ENCASED))
+		if (!(state.getBlock() instanceof ExhaustManifoldBlock pipe) || state.getValue(Encasing.ENCASED))
 			return;
-		int alpha = Math.round(255 * GlowFade.opacity(be.glowAge(partialTicks)));
+		// Not only while hot: after it cools the glow is still drawn here as it eases out
+		int alpha = Math.round(255 * be.glowOpacity(partialTicks));
 		if (alpha <= 0)
 			return;
 		PartialModel[] models = pipe.wide() ? CEPartialModels.HI_FLOW_EXHAUST_GLOW : CEPartialModels.EXHAUST_GLOW;

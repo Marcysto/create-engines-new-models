@@ -249,6 +249,8 @@ public final class EngineNoteSynth {
 	private final NoteBangs bangs = new NoteBangs();
 	private final NoteExit exit = new NoteExit();
 	private final NoteTipIn tipIn = new NoteTipIn();
+	/** How much more each firing cracks at the height of a tip-in bark. */
+	private static final float TIP_CRACK = 0.6f;
 	private final NoteBed bed = new NoteBed();
 	private float firingsASecond;
 	private int random;
@@ -903,7 +905,7 @@ public final class EngineNoteSynth {
 		boolean compression = p.voice().ignition() == Ignition.COMPRESSION;
 		strikeBlow(firingOutlet, compression, p.size, lit ? p.load() : 0, strength * burn * BODY_WEIGHT);
 		// A hard-worked cylinder empties with more of a rush than an idling one
-		flow.breathe(firingOutlet, strength * burn * BODY_WEIGHT * (lit ? 0.4f + 0.6f * Math.min(1f, p.load()) : 0.3f));
+		flow.breathe(firingOutlet, strength * burn * BODY_WEIGHT * (lit ? 0.3f + 0.8f * Math.min(1f, p.load()) : 0.3f));
 		if (depth > 0)
 			booms[firingOutlet].strike(strength * burn);
 		if (lit && compression) {
@@ -921,7 +923,7 @@ public final class EngineNoteSynth {
 			under.thump((0.92f + 0.16f * (NoteFirings.cylinderGain(index) - 0.88f) / 0.24f) * (1.22f - 0.44f * p.size) * run
 				* revved);
 			// A small, hot cylinder cracks harder than a big, cool one, and the grains by size crack higher
-			float crack = strength * (CRACK_FLOOR + (1 - CRACK_FLOOR) * p.sharpness) * (0.5f + 0.5f * Math.min(1f, p.load)) * burn;
+			float crack = strength * (CRACK_FLOOR + (1 - CRACK_FLOOR) * p.sharpness) * (0.4f + 0.7f * Math.min(1f, p.load)) * (1 + TIP_CRACK * tipIn.bark()) * burn;
 			crackTake = NoteFirings.nextTake(crackTake, unitNoise());
 			raps.strike(grains.crack(NoteFirings.sizeSet(p.size), crackTake), crack * crackShare * CRACK_WEIGHT * (1 - DEEP_SOFTER * depth),
 				listening.muffled[firingOutlet]);

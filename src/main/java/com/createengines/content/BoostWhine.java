@@ -81,14 +81,14 @@ final class BoostWhine {
 		return NoteMath.tanh(TURBO_DRIVE * mix);
 	}
 
-	/** The air singing along with the blower's first two tones, and its soft whir. */
-	private static final int[][] BLOWER_BANDS = {{520, 90, 2}, {1040, 170, 2}, {1500, 1500, 2}};
+	/** The air singing along with the blower's first two tones, its soft whir and the breath of the intake under them. */
+	private static final int[][] BLOWER_BANDS = {{520, 90, 2}, {1040, 170, 2}, {1500, 1500, 2}, {800, 500, 2}};
 	/**
 	 * The blower's tones, each its hertz, level and starting turn: the lobes' whine and its soft overtones, the growl
 	 * 48 Hz either side of the first two, and a trace of the drive gears' mesh.
 	 */
 	private static final float[][] BLOWER_TONES = {
-		{520, 1f, 0f}, {1040, 0.28f, 0.31f}, {1560, 0.08f, 0.67f},
+		{520, 1f, 0f}, {1040, 0.4f, 0.31f}, {1560, 0.17f, 0.67f}, {2080, 0.05f, 0.12f},
 		{472, 0.14f, 0.55f}, {568, 0.11f, 0.23f}, {992, 0.05f, 0.79f}, {1088, 0.04f, 0.45f},
 		{1361, 0.05f, 0.9f}};
 
@@ -101,7 +101,8 @@ final class BoostWhine {
 			whine += partial[1] * tone(hz, hz / 520f * wander + partial[2], pitch);
 		}
 		float thrum = tone(87, 0.11f, pitch) + 0.6f * tone(174, 0.62f, pitch) + 0.3f * tone(261, 0.35f, pitch);
-		float mix = 0.25f * whine + 0.17f * thrum + 0.07f * band(0) + 0.04f * band(1) + 0.1f * band(2);
+		float mix = 0.25f * whine + 0.17f * thrum + 0.07f * band(0) + 0.04f * band(1) + 0.1f * band(2)
+			+ 0.06f * band(3) * (0.85f + 0.15f * sine(2, 0.4f));
 		return NoteMath.tanh(BLOWER_DRIVE * mix) * BLOWER_LEVEL;
 	}
 

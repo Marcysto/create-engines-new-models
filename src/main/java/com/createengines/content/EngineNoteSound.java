@@ -543,7 +543,7 @@ public class EngineNoteSound extends AbstractTickableSoundInstance {
 
 	/** An idling, naturally aspirated engine cracks softly; load and boost make each firing hit harder. */
 	static float sharpness(float load, float boost) {
-		return Mth.clamp(0.2f + 0.45f * Math.min(load, 1f) + 0.5f * Mth.clamp(boost, 0, 1), 0, 1);
+		return Mth.clamp(0.15f + 0.55f * Math.min(load, 1f) + 0.5f * Mth.clamp(boost, 0, 1), 0, 1);
 	}
 
 	/**
