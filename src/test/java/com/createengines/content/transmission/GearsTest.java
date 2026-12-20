@@ -117,4 +117,59 @@ class GearsTest {
 		assertTrue(Gears.isForward(Gears.FIRST) && Gears.isForward(Gears.TOP));
 		assertTrue(!Gears.isForward(Gears.NEUTRAL) && !Gears.isForward(Gears.REVERSE));
 	}
+
+	@Test
+	void ratiosThatWouldOverflowAFloatOrTheTableFallBackToTheDefaults() {
+		try {
+			// 1/1e-300 is past a float: the reverse output would turn infinitely fast
+			Gears.configure(6, 1e-300);
+			assertEquals(Gears.DEFAULT_REVERSE_RATIO, Gears.ratio(Gears.REVERSE), 1e-9);
+			assertTrue(Float.isFinite(Gears.speedModifier(Gears.REVERSE)));
+			// A first gear this tall has a speed of nothing as a float, which would read as neutral
+			Gears.configure(1e300, 3);
+			assertEquals(Gears.DEFAULT_LOWEST_RATIO, Gears.ratio(Gears.FIRST), 1e-9);
+			Gears.configure(Double.POSITIVE_INFINITY, Double.POSITIVE_INFINITY);
+			assertEquals(Gears.DEFAULT_LOWEST_RATIO, Gears.ratio(Gears.FIRST), 1e-9);
+			assertEquals(Gears.DEFAULT_REVERSE_RATIO, Gears.ratio(Gears.REVERSE), 1e-9);
+			// The edges of what is taken are taken
+			Gears.configure(Gears.MAX_RATIO, Gears.MIN_REVERSE_RATIO);
+			assertEquals(Gears.MAX_RATIO, Gears.ratio(Gears.FIRST), 1e-9);
+			assertEquals(Gears.MIN_REVERSE_RATIO, Gears.ratio(Gears.REVERSE), 1e-9);
+			for (int gear = Gears.FIRST; gear <= Gears.TOP; gear++)
+				assertTrue(Gears.speedModifier(gear) > 0, "Gear " + gear);
+		} finally {
+			Gears.configure(Gears.DEFAULT_LOWEST_RATIO, Gears.DEFAULT_REVERSE_RATIO);
+		}
+	}
+
+	@Test
+	void everyConfigurableFirstGearGivesFiniteDistinctlyOrderedRatios() {
+		try {
+			for (double first : new double[] {1.5, 2, 12, 40}) {
+				Gears.configure(first, 3);
+				assertEquals(1, Gears.ratio(Gears.TOP), 1e-9);
+				for (int gear = Gears.FIRST + 1; gear <= Gears.TOP; gear++)
+					assertTrue(Gears.ratio(gear) <= Gears.ratio(gear - 1), "First " + first + ", gear " + gear);
+			}
+		} finally {
+			Gears.configure(Gears.DEFAULT_LOWEST_RATIO, Gears.DEFAULT_REVERSE_RATIO);
+		}
+	}
+
+	@Test
+	void positionsOutOfRangeAreKeptInRangeForRatioAndSpeed() {
+		assertEquals(0, Gears.ratio(-5), 0);
+		assertEquals(Gears.ratio(Gears.REVERSE), Gears.ratio(500), 0);
+		assertEquals(0f, Gears.speedModifier(-1), 0);
+		assertTrue(Gears.speedModifier(Integer.MAX_VALUE) < 0);
+		assertEquals("N", Gears.label(-1));
+		assertEquals("A", Gears.label(Integer.MAX_VALUE));
+		assertEquals(0, Gears.clampSetting(-9));
+	}
+
+	@Test
+	void anOldBlocksUnknownPositionsBecomeNeutral() {
+		assertEquals(Gears.NEUTRAL, Gears.fromLegacy(6));
+		assertEquals(Gears.NEUTRAL, Gears.fromLegacy(-1));
+	}
 }

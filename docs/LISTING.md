@@ -223,6 +223,10 @@ that changes how an existing engine behaves says so in its changelog. More on
   propeller is reversed; the strongest source counts and nothing stacks. The goggles read "Prop wash" and the Radiator's
   Ponder page names it. It only ever cools more, so a build made before it can run cooler beside a propeller; setting
   `heat.propWash` to false in the server config puts that back. Nothing else moved.
+- Fixed, **a Transmission turned with a wrench after an engine drove it passes drive again**: it remembered the end the engine drove it
+  from, and after the turn that face was no end of its shaft, so it refused every drive it was given (and for good if the block beside
+  the old end was a shaft). It now forgets an end that is off its shaft. The Transmission ratio settings also refuse values that would
+  overflow a speed (a first gear past 1000 to 1, a reverse under 0.01 to 1); the config ranges are narrower, so no setting changes.
 - Fixed, **a Transmission waits to shift while a block beside it or its source is in an unloaded chunk**: a shift takes the box
   off the network and puts it back a tick later, and Create can only detach what is loaded, so on a busy server the box could
   come back attached to a stale side and turn its line with nothing driving it. Reported on a server by SilverThorn. It tries
