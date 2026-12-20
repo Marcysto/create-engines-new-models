@@ -184,6 +184,8 @@ that changes how an existing engine behaves says so in its changelog. More on
   fills or empties it by right-click, and pipes, Spouts and Item Drains see it as a four-bucket tank on every side. Sneaking
   with a can that holds a bucket or more still pours it on the ground as before; a can with less sets down. The item, its ID
   `jerry_can`, its name key and its saved `can_fluid` are unchanged; new IDs are the block and block entity `jerry_can`.
+- Changed, **the Jerry Can is redrawn** to fit Create's chunky look: a plain red slab with one steel strap, a solid handle and a
+  brass spout cap, without the thin pressed ribs. The set-down block's outline is a quarter pixel wider to wrap the strap.
 - New, **prop wash cools a Radiator**: with Create Aeronautics (Sable) installed, a propeller or Propeller Bearing blowing
   straight at a Radiator through clear air, within the same three blocks as an Encased Fan, counts as a fan of the same RPM
   (a small propeller at 128 RPM cools like a fan at 128). A Propeller Bearing blows a disc as wide as its farthest sail,

@@ -35,7 +35,7 @@ public class JerryCanBlock extends Block implements EntityBlock, IWrenchable {
 
 	public static final DirectionProperty FACING = BlockStateProperties.HORIZONTAL_FACING;
 	private static final net.createmod.catnip.math.VoxelShaper SHAPE = net.createmod.catnip.math.VoxelShaper
-		.forHorizontal(Block.box(3, 0, 5.5, 13, 15, 10.5), Direction.SOUTH);
+		.forHorizontal(Block.box(2.75, 0, 5.25, 13.25, 15, 10.75), Direction.SOUTH);
 
 	public JerryCanBlock(Properties properties) {
 		super(properties);
