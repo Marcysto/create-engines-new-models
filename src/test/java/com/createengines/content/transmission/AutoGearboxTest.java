@@ -216,4 +216,52 @@ class AutoGearboxTest {
 				assertEquals(AutoGearbox.next(AutoGearbox.Profile.NORMAL, gear, u, LONG, true),
 					AutoGearbox.next(AutoGearbox.Profile.NORMAL, gear, u, LONG));
 	}
+
+	@Test
+	void anUnreadableLoadHoldsTheGearInsteadOfShifting() {
+		for (AutoGearbox.Profile profile : AutoGearbox.Profile.values())
+			for (int gear = Gears.FIRST; gear <= Gears.TOP; gear++)
+				assertEquals(gear, AutoGearbox.next(profile, gear, Double.NaN, LONG), profile + " gear " + gear);
+	}
+
+	@Test
+	void anInfiniteLoadDropsToFirstAndTopNeverClimbsPastItself() {
+		for (AutoGearbox.Profile profile : AutoGearbox.Profile.values()) {
+			assertEquals(Gears.FIRST, AutoGearbox.next(profile, Gears.TOP, Double.POSITIVE_INFINITY, LONG));
+			assertEquals(Gears.TOP, AutoGearbox.next(profile, Gears.TOP, 0, LONG));
+			assertEquals(Gears.TOP, AutoGearbox.next(profile, Gears.TOP, -1, LONG));
+		}
+	}
+
+	@Test
+	void aClockThatRanBackwardsWaitsRatherThanShifting() {
+		// A negative time since the last shift is under every wait
+		for (AutoGearbox.Profile profile : AutoGearbox.Profile.values()) {
+			assertEquals(5, AutoGearbox.next(profile, 5, 0.1, -50));
+			assertEquals(5, AutoGearbox.next(profile, 5, 5, -50));
+		}
+	}
+
+	@Test
+	void everyNonForwardGearStartsFromFirstOnEveryProfile() {
+		for (AutoGearbox.Profile profile : AutoGearbox.Profile.values()) {
+			assertEquals(Gears.FIRST, AutoGearbox.next(profile, Gears.NEUTRAL, 5, 0));
+			assertEquals(Gears.FIRST, AutoGearbox.next(profile, Gears.REVERSE, 0, 0));
+			assertEquals(Gears.FIRST, AutoGearbox.next(profile, 99, 0, 0));
+		}
+	}
+
+	@Test
+	void anOverloadInFirstStaysInFirstAtAnySize() {
+		for (AutoGearbox.Profile profile : AutoGearbox.Profile.values())
+			assertEquals(Gears.FIRST, AutoGearbox.next(profile, Gears.FIRST, 1e9, LONG));
+	}
+
+	@Test
+	void theSettledTestIsRelativeAndSafeAtTheEdges() {
+		assertTrue(AutoGearbox.isSettled(0.2, 0.21), "Under one rpm the allowance is a share of one rpm, not of nothing");
+		assertTrue(!AutoGearbox.isSettled(0.2, 0.9));
+		assertTrue(!AutoGearbox.isSettled(0, 5));
+		assertTrue(AutoGearbox.isSettled(-100, -101), "Reverse-turning engines compare by size");
+	}
 }
