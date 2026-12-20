@@ -184,8 +184,8 @@ that changes how an existing engine behaves says so in its changelog. More on
   The note now follows the load: an engine running under 10% load is turned down by about 5 dB, and the level rises
   smoothly to what it was by 90% load, so full load is as loud as before and only idle is quieter. Load also brings in more
   of the crack of each firing and the rush of gas down the pipes, and an idling engine cracks softer than it did, so at the
-  same speed a loaded engine is 5 to 6.5 dB louder and 12 to 14 dB brighter than an idling one (it was 0 to 1 and 5 to 6). Coasting,
-  cranking and braking engines and dense engines at full load are unchanged. Stabbing the throttle also makes the note bark for about a third of a second before it settles. No ID, key or setting changed.
+  same speed a loaded engine is 5 to 6.5 dB louder and 13 to 16.6 dB brighter than an idling one (it was 0 to 1 and 5 to 6). Coasting,
+  cranking and braking engines and dense engines at full load are unchanged. Stabbing the throttle also makes the note bark, louder and with a harder crack, for about half a second before it settles. No ID, key or setting changed.
 - Changed (sound only), **the supercharger whines like a supercharged Hemi**: the whine keeps its 520 Hz lobe tone but now has fuller
   overtones up to 2.1 kHz, the metallic scream of a Hellcat's blower, and the intake breathes in under it. Same loudness
   ceiling, still rounded and steady, no wobble. No ID, key or setting changes.
