@@ -40,10 +40,11 @@ final class DifferentialLoads {
 	/**
 	 * @param left  the torque output A's side asks for (stress per RPM at that face)
 	 * @param right output B's
+	 * @param mounts the Offroad wheel mounts on either side, for the differential to watch between looks
 	 */
-	record Loads(double left, double right) {
+	record Loads(double left, double right, List<KineticBlockEntity> mounts) {
 
-		static final Loads NONE = new Loads(0, 0);
+		static final Loads NONE = new Loads(0, 0, List.of());
 	}
 
 	private DifferentialLoads() {
@@ -58,6 +59,7 @@ final class DifferentialLoads {
 		Map<BlockPos, Direction> entries = new HashMap<>();
 		double leftStress = 0;
 		double rightStress = 0;
+		List<KineticBlockEntity> mounts = new ArrayList<>();
 		for (Map.Entry<KineticBlockEntity, Float> member : network.members.entrySet()) {
 			KineticBlockEntity be = member.getKey();
 			if (be == differential || be.isRemoved() || member.getValue() == null)
@@ -86,7 +88,7 @@ final class DifferentialLoads {
 		DifferentialBlockEntity.Shares shares = differential.shares();
 		double left = torque(leftStress, input * shares.left());
 		double right = torque(rightStress, input * shares.right());
-		return new Loads(left, right);
+		return new Loads(left, right, mounts);
 	}
 
 	private static double torque(double stress, double speed) {

@@ -55,6 +55,8 @@ public class DifferentialBlockEntity extends SplitShaftBlockEntity {
 	private boolean tied;
 	private int signal;
 	private int lookTicks;
+	/** Offroad wheel mounts found by the last look: watched every tick, as a wheel can leave and regain the ground between looks. */
+	private java.util.List<com.simibubi.create.content.kinetics.base.KineticBlockEntity> mounts = java.util.List.of();
 	/** What the last look read from the network, in words, for goggles while sneaking. */
 
 	public DifferentialBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state) {
@@ -177,7 +179,11 @@ public class DifferentialBlockEntity extends SplitShaftBlockEntity {
 	@Override
 	public void tick() {
 		super.tick();
-		if (level == null || level.isClientSide || ++lookTicks < LOOK_INTERVAL)
+		if (level == null || level.isClientSide)
+			return;
+		for (int i = 0; i < mounts.size(); i++)
+			OffroadWheel.airborne(mounts.get(i));
+		if (++lookTicks < LOOK_INTERVAL)
 			return;
 		lookTicks = 0;
 		look();
@@ -222,6 +228,7 @@ public class DifferentialBlockEntity extends SplitShaftBlockEntity {
 			sendData();
 		}
 		DifferentialLoads.Loads loads = DifferentialLoads.read(this);
+		mounts = loads.mounts();
 		free = freeSplit(loads.left(), loads.right());
 		publishSignal(DifferentialSplit.signal(free.slip()));
 		Split wanted = signalLocked ? Split.EVEN : DifferentialSplit.capped(free, ceiling());
