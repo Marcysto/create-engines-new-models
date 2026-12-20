@@ -248,6 +248,7 @@ public final class EngineNoteSynth {
 	/** The one-offs played in this note's own stream: backfires, spits and a stopped crank rocking to rest. */
 	private final NoteBangs bangs = new NoteBangs();
 	private final NoteExit exit = new NoteExit();
+	private final NoteTipIn tipIn = new NoteTipIn();
 	private final NoteBed bed = new NoteBed();
 	private float firingsASecond;
 	private int random;
@@ -698,7 +699,7 @@ public final class EngineNoteSynth {
 		open = dense.tame(open, phase * angles.length / CYCLE);
 		open = slam.next(open, 1 - firingMuffle);
 		float out = exit.next(open, shut, toneShare * Math.min(1f, combustion * 2), listening.most > 0.001f, dense.lift(),
-			NoteThrottle.gain(load, combustion));
+			tipIn.next(load, NoteThrottle.gain(load, combustion)));
 		if (!Float.isFinite(out)) {
 			reset();
 			return 0;
@@ -828,6 +829,7 @@ public final class EngineNoteSynth {
 		faultSample = 0;
 		nextJitter = 0;
 		exit.clear();
+		tipIn.clear();
 		dense.clear();
 		slam.clear();
 		firingMuffle = 0;

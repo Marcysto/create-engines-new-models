@@ -926,6 +926,10 @@ spec instead was rejected: config screens look for a `ModConfigSpec`. The table 
   0.5 to 1 with load and the gas rush 0.4 to 1, and the idle sharpness is 0.2 (`EngineNoteSound.sharpness`). Measured with
   the test's render, loaded against idle: 5.2 to 6.5 dB louder, 11.7 to 14 dB brighter (it was 0 to 1.2 and 5 to 6). Held by `ThrottleAggressionTest`. First
   tried as a gain before the clip: it saturated the muffled path and moved `EngineNoteTimingTest`, so it is last.
+- **Tip-in bark (2026-12-20).** A stabbed throttle barks before the revs catch up. `NoteTipIn` watches how fast the smoothed
+  load rises (6 full ranges a second is a full stab) and turns the level up by as much as 30% (ceiling 1.12, never pulling
+  down a level already above it), letting go over about 0.3 s. A held or falling load is untouched, so every steady render is
+  as before. Held by `NoteTipInTest`.
 - **Dense engines (2026-11-28).** The author found many cylinders at high revs, above all with `rpmScale`, one rough,
   airy tone no louder than a modest engine, with a whistle. Offline renders: past about 30 firings a second the level
   stayed near -10 dB, up to 70% of the sound was not periodic with the engine's cycle, and one firing harmonic on a
