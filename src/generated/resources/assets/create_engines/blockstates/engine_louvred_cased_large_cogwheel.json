@@ -2,53 +2,65 @@
   "variants": {
     "axis=x,bottom_shaft=false,top_shaft=false": {
       "model": "create_engines:block/engine_louvred_cased_large_cogwheel/block",
+      "uvlock": true,
       "x": 90,
       "y": 90
     },
     "axis=x,bottom_shaft=false,top_shaft=true": {
       "model": "create_engines:block/engine_louvred_cased_large_cogwheel/block_top",
+      "uvlock": true,
       "x": 90,
       "y": 90
     },
     "axis=x,bottom_shaft=true,top_shaft=false": {
       "model": "create_engines:block/engine_louvred_cased_large_cogwheel/block_bottom",
+      "uvlock": true,
       "x": 90,
       "y": 90
     },
     "axis=x,bottom_shaft=true,top_shaft=true": {
       "model": "create_engines:block/engine_louvred_cased_large_cogwheel/block_top_bottom",
+      "uvlock": true,
       "x": 90,
       "y": 90
     },
     "axis=y,bottom_shaft=false,top_shaft=false": {
-      "model": "create_engines:block/engine_louvred_cased_large_cogwheel/block"
+      "model": "create_engines:block/engine_louvred_cased_large_cogwheel/block",
+      "uvlock": true
     },
     "axis=y,bottom_shaft=false,top_shaft=true": {
-      "model": "create_engines:block/engine_louvred_cased_large_cogwheel/block_top"
+      "model": "create_engines:block/engine_louvred_cased_large_cogwheel/block_top",
+      "uvlock": true
     },
     "axis=y,bottom_shaft=true,top_shaft=false": {
-      "model": "create_engines:block/engine_louvred_cased_large_cogwheel/block_bottom"
+      "model": "create_engines:block/engine_louvred_cased_large_cogwheel/block_bottom",
+      "uvlock": true
     },
     "axis=y,bottom_shaft=true,top_shaft=true": {
-      "model": "create_engines:block/engine_louvred_cased_large_cogwheel/block_top_bottom"
+      "model": "create_engines:block/engine_louvred_cased_large_cogwheel/block_top_bottom",
+      "uvlock": true
     },
     "axis=z,bottom_shaft=false,top_shaft=false": {
       "model": "create_engines:block/engine_louvred_cased_large_cogwheel/block",
+      "uvlock": true,
       "x": 90,
       "y": 180
     },
     "axis=z,bottom_shaft=false,top_shaft=true": {
       "model": "create_engines:block/engine_louvred_cased_large_cogwheel/block_top",
+      "uvlock": true,
       "x": 90,
       "y": 180
     },
     "axis=z,bottom_shaft=true,top_shaft=false": {
       "model": "create_engines:block/engine_louvred_cased_large_cogwheel/block_bottom",
+      "uvlock": true,
       "x": 90,
       "y": 180
     },
     "axis=z,bottom_shaft=true,top_shaft=true": {
       "model": "create_engines:block/engine_louvred_cased_large_cogwheel/block_top_bottom",
+      "uvlock": true,
       "x": 90,
       "y": 180
     }

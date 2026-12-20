@@ -179,6 +179,7 @@ that changes how an existing engine behaves says so in its changelog. More on
 
 ## Changelog for 2.10.0
 
+- Fixed (looks only), **casing on a crankshaft, camshaft, cased shaft or cogwheel drew its borders in the wrong places**: these parts turn their model onto the shaft's axis, which turned the casing texture with it, so Create's connected textures picked tiles for the wrong sides, leaving a border where casing joined and no border where it ended (a cased shaft beside a clad cylinder or plain casing showed the wrong corner piece). The texture now stays upright on every face, as on a plain casing block. No ID, key or saved data changes, and the outline is unchanged.
 - Changed (existing engines answer a throttle sooner; the author approved moving this), **an engine answers a throttle that
   opens further within the cycle**: a cylinder whose intake valve has shut and which has not yet fired takes in the air the
   wider throttle would have let it draw, no more than the intake itself fills it to, so the first rise in speed comes sooner

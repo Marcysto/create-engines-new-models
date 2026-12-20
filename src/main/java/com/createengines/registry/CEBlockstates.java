@@ -102,10 +102,17 @@ final class CEBlockstates {
 		p.getVariantBuilder(c.get())
 			.forAllStatesExcept(state -> {
 				Direction.Axis axis = state.getValue(RotatedPillarKineticBlock.AXIS);
+				// A casing model is drawn with connected textures, which Create reads with the texture upright on every
+				// face. Turning the model onto its axis would turn the texture with it and put the borders in the wrong
+				// places, so the texture stays locked to the world (a bare part's model is not drawn that way).
+				boolean casing = c.get() instanceof com.createengines.content.EngineCasedShaftBlock
+					|| c.get() instanceof com.createengines.content.EngineCasedCogwheelBlock
+					|| state.hasProperty(Encasing.ENCASED) && state.getValue(Encasing.ENCASED);
 				return net.neoforged.neoforge.client.model.generators.ConfiguredModel.builder()
 					.modelFile(model.apply(state))
 					.rotationX(axis == Direction.Axis.Y ? 0 : 90)
 					.rotationY(axis == Direction.Axis.X ? 90 : axis == Direction.Axis.Z ? 180 : 0)
+					.uvLock(casing)
 					.build();
 			}, ignored.toArray(new net.minecraft.world.level.block.state.properties.Property<?>[0]));
 	}
