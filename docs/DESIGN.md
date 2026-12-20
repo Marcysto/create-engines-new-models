@@ -930,6 +930,8 @@ spec instead was rejected: config screens look for a `ModConfigSpec`. The table 
   load rises (6 full ranges a second is a full stab) and turns the level up by as much as 45% (ceiling 1.18, never pulling
   down a level already above it) and each firing's crack by 60%, letting go over about 0.45 s (first 30%, 1.12 and 0.3 s). A held or falling load is untouched, so every steady render is
   as before. Held by `NoteTipInTest`.
+  A lift-off now does the opposite (2026-12-20): a load falling 4 full ranges a second dips the level by up to 28%, recovering over
+  about 0.3 s, as an intake chokes when the throttle snaps shut. It only turns the level down, so it cannot clip.
 - **Dense engines (2026-11-28).** The author found many cylinders at high revs, above all with `rpmScale`, one rough,
   airy tone no louder than a modest engine, with a whistle. Offline renders: past about 30 firings a second the level
   stayed near -10 dB, up to 70% of the sound was not periodic with the engine's cycle, and one firing harmonic on a

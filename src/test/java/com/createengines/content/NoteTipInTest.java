@@ -78,4 +78,23 @@ class NoteTipInTest {
 		// An engine already above the ceiling is not pulled down by it
 		assertEquals(1.3f, tip.next(load, 1.3f), 1e-6);
 	}
+
+	@Test
+	void aSnappedShutThrottleDipsThenRecovers() {
+		NoteTipIn tip = new NoteTipIn();
+		float load = 1f;
+		for (int i = 0; i < RATE / 10; i++)
+			tip.next(load, 0.8f);
+		float lowest = 1f;
+		for (int i = 0; i < RATE / 10; i++) {
+			load = Math.max(0.1f, load - 0.9f / (RATE / 10f));
+			lowest = Math.min(lowest, tip.next(load, 0.8f));
+		}
+		assertTrue(lowest < 0.8f * 0.85f, "A lift-off dips the level: " + lowest);
+		assertEquals(0f, tip.bark(), 1e-6);
+		float after = 0;
+		for (int i = 0; i < 2 * RATE; i++)
+			after = tip.next(load, 0.8f);
+		assertEquals(0.8f, after, 1e-3);
+	}
 }
