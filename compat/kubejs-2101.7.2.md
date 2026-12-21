@@ -4,11 +4,11 @@
 something you never use, or something only the test machine runs into. And 100% does not mean you will see none: a score
 covers only what its checks try, not every way of playing the two together.
 
-[The run that made this score](https://github.com/Marcysto/create-engines-new-models/actions/runs/50484097250), with its logs and reports.
+[The run that made this score](https://github.com/Marcysto/create-engines-new-models/actions/runs/50795167256), with its logs and reports.
 
 ## Failed GameTests
 
 ~~~text
-adrycellisnotwornbythecoldbutaplainbatteryis failed at 4675990, -60, 1185915! Both are in the cold: 0.0
-dryenginerunsslowerthananoiledone failed at 4675923, -60, 1189473! A dry engine should top out well below an oiled one's 150+: EngineSummary[state=RUNNING, rpm=406.20865, availableTorque=3.590726, loadTorque=0.0, fuelPerMinute=19.906176, ripple=0.12924406, firing=1, cylinders=1, inertia=0.65, lubrication=0.0, starterEngaged=false, firingAngles=[F@31aa7afc, lines=1, thinning=0.0, roughness=0.385461 ...
+adrycellisnotwornbythecoldbutaplainbatteryis failed at -5649296, -60, -4258371! Both are in the cold: 0.0
+dryenginerunsslowerthananoiledone failed at -5649363, -60, -4254813! A dry engine should top out well below an oiled one's 150+: EngineSummary[state=RUNNING, rpm=406.20865, availableTorque=3.590726, loadTorque=0.0, fuelPerMinute=19.906176, ripple=0.12924406, firing=1, cylinders=1, inertia=0.65, lubrication=0.0, starterEngaged=false, firingAngles=[F@3dbb067a, lines=1, thinning=0.0, roughness=0.3854 ...
 ~~~
