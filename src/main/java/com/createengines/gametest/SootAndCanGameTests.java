@@ -17,11 +17,15 @@ import net.minecraft.core.Direction.Axis;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.material.Fluid;
+import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
@@ -232,6 +236,32 @@ public class SootAndCanGameTests {
 		if (JerryCanItem.contents(can.getContainer())
 			.getAmount() != 3000 - moved)
 			helper.fail("the can should keep the rest");
+		helper.succeed();
+	}
+
+	/** Sneak-use pours like a bucket, so adventure mode stops it like a bucket. */
+	@GameTest(template = "empty")
+	public static void aCanPoursOnlyForAPlayerWhoMayBuild(GameTestHelper helper) {
+		BlockPos floor = new BlockPos(3, 1, 3);
+		helper.setBlock(floor, Blocks.STONE);
+		Player player = helper.makeMockPlayer(GameType.SURVIVAL);
+		player.moveTo(helper.absoluteVec(new Vec3(3.5, 2, 3.5)));
+		player.setXRot(90);
+		player.setShiftKeyDown(true);
+		ItemStack can = can(fs(CEFluids.DIESEL.getSource(), 3000)).getContainer();
+		player.setItemInHand(InteractionHand.MAIN_HAND, can);
+		player.getAbilities().mayBuild = false;
+		can.use(helper.getLevel(), player, InteractionHand.MAIN_HAND);
+		helper.assertBlockPresent(Blocks.AIR, floor.above());
+		helper.assertTrue(JerryCanItem.contents(player.getMainHandItem())
+			.getAmount() == 3000, "nothing poured, nothing lost");
+		player.getAbilities().mayBuild = true;
+		can.use(helper.getLevel(), player, InteractionHand.MAIN_HAND);
+		helper.assertTrue(helper.getLevel()
+			.getFluidState(helper.absolutePos(floor.above()))
+			.getType() == CEFluids.DIESEL.getSource(), "a bucket of it on the floor");
+		helper.assertTrue(JerryCanItem.contents(player.getMainHandItem())
+			.getAmount() == 2000, "a bucket less for one who may build");
 		helper.succeed();
 	}
 

@@ -105,7 +105,8 @@ public class JerryCanItem extends BlockItem {
 			return net.minecraft.world.InteractionResultHolder.pass(stack);
 		net.minecraft.core.BlockPos at = hit.getBlockPos()
 			.relative(hit.getDirection());
-		if (!level.mayInteract(player, at))
+		// The second is what stops a bucket in adventure mode
+		if (!level.mayInteract(player, at) || !player.mayUseItemAt(at, hit.getDirection(), stack))
 			return net.minecraft.world.InteractionResultHolder.fail(stack);
 		FluidStack bucket = held.copyWithAmount(BUCKET);
 		var handler = net.neoforged.neoforge.fluids.FluidUtil.getFluidHandler(stack);
