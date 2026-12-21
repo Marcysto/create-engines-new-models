@@ -309,6 +309,12 @@ that changes how an existing engine behaves says so in its changelog. More on
   then carried machines or a generator while it coasted down. An engine now carries nothing on speed something else gave
   it, until it has fired again, so its line reads overstressed instead. An engine that runs out of fuel still carries its
   line as it winds down. A build that used a dry engine as a flywheel store needs a real source. Reported by jl.
+- Changed (effects only), **a backfire is at most one per engine every 60 ticks (3 s)**: a rich or misfiring engine used to be able to crackle nonstop; only a turbo's anti-lag keeps the cylinders firing without that gap.
+- Changed (existing builds can be affected), **an overstressed line lifts only once its engine clears the load by 15%**: while a network is overstressed the engine offers 1/1.15 of its rating, so the line stops cycling (rev up, rating steps up, load returns, slow down, rating steps down, overstressed again, seen at `power.rpmScale` 12). A load that was only just inside the rating takes slightly longer to lift.
+- Changed (sound only), **the engine note hears a throttle change within ticks**: for 3 s after a throttle change the engine's sound summary goes out every 2 ticks instead of waiting for a new shaft speed or the 10-tick beat, so a stab of the throttle is heard at once.
+- Fixed (display only), **the shown speed dipped about 2% after a throttle change**: the quicker mean shown for 60 ticks was switched at once to the steadier one, which lags a climb or fall; its lead now fades out over 100 ticks. It reaches the shaft, goggles and readouts; the simulation does not move.
+- Fixed, **a battery's cold could read zero for up to 40 ticks after its data loaded**: a block entity's data can load after its first tick and its read then set the cold to the saved value (0 when none). The battery now looks at the air again on the next tick.
+- Fixed (looks only), **the injector assist on a rotor housing was not drawn**: it is block entity data there, so the block's model never showed it; it is now a partial model, as the Plasma Injection System is.
 
 ## Changelog for 2.9.2
 
