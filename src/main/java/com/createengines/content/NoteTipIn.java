@@ -45,11 +45,6 @@ final class NoteTipIn {
 		return bark;
 	}
 
-	/** How deep the lift-off dip is now, 0 to 1. */
-	float dip() {
-		return dip;
-	}
-
 	void clear() {
 		last = Float.NaN;
 		bark = 0;

@@ -345,7 +345,7 @@ public class ColumnPortBlockEntity extends SmartBlockEntity implements IHaveGogg
 			boolean wanted = feedFluid.getAmount() > 0 && room > 0;
 			RefiningColumn.Step step = recipe.bed() && wanted && !beds.ready(level, shape)
 				? new RefiningColumn.Step(0, 0, 0, Limit.NO_BED)
-				: recipe.compression() && wanted && !condensers.compress(level, shape, true)
+				: recipe.compression() && wanted && !condensers.compress(level, shape)
 					? new RefiningColumn.Step(0, 0, 0, Limit.NO_COMPRESSION)
 					: column.tick(sim, shape.width(), shape.height(), heat, feedFluid.getAmount(), room, items);
 			if (recipe.bed())

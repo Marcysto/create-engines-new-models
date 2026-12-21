@@ -22,34 +22,22 @@ import java.util.Arrays;
 public record EngineSound(int[] outlets, float[] pipes, boolean compression, float precision, float enclosure,
 	float[] muffles, boolean rotary, float brake, float[] chokes, int[] faults) {
 
-	/** A shape with nothing worn to be heard. */
-	public EngineSound(int[] outlets, float[] pipes, boolean compression, float precision, float enclosure,
-		float[] muffles, boolean rotary, float brake, float[] chokes) {
-		this(outlets, pipes, compression, precision, enclosure, muffles, rotary, brake, chokes, new int[0]);
-	}
-
 	/** The same shape with these faults to be heard. */
 	public EngineSound faulted(int[] beats) {
 		return Arrays.equals(beats, faults) ? this
 			: new EngineSound(outlets, pipes, compression, precision, enclosure, muffles, rotary, brake, chokes, beats);
 	}
 
-	/** A shape with no exhaust brake shut. */
+	/** A shape with no exhaust brake shut and nothing worn to be heard. */
 	public EngineSound(int[] outlets, float[] pipes, boolean compression, float precision, float enclosure,
 		float[] muffles, boolean rotary, float brake) {
-		this(outlets, pipes, compression, precision, enclosure, muffles, rotary, brake, new float[0]);
+		this(outlets, pipes, compression, precision, enclosure, muffles, rotary, brake, new float[0], new int[0]);
 	}
 
 	/** A shape with no brake on. */
 	public EngineSound(int[] outlets, float[] pipes, boolean compression, float precision, float enclosure,
 		float[] muffles, boolean rotary) {
 		this(outlets, pipes, compression, precision, enclosure, muffles, rotary, 0);
-	}
-
-	/** A piston engine's shape. */
-	public EngineSound(int[] outlets, float[] pipes, boolean compression, float precision, float enclosure,
-		float[] muffles) {
-		this(outlets, pipes, compression, precision, enclosure, muffles, false);
 	}
 
 	/** The same shape, of rotor housings or not. */
@@ -79,9 +67,11 @@ public record EngineSound(int[] outlets, float[] pipes, boolean compression, flo
 			: new EngineSound(outlets, pipes, compression, precision, enclosure, muffles, rotary, brake, held, faults);
 	}
 
-	/** A shape whose outlets say nothing about mufflers: the engine's share of them is heard on all alike. */
+	/**
+	 * A piston engine's shape whose outlets say nothing about mufflers: the engine's share of them is heard on all alike.
+	 */
 	public EngineSound(int[] outlets, float[] pipes, boolean compression, float precision, float enclosure) {
-		this(outlets, pipes, compression, precision, enclosure, new float[0]);
+		this(outlets, pipes, compression, precision, enclosure, new float[0], false);
 	}
 
 	public static final int MOST_OUTLETS = 4;
@@ -201,7 +191,7 @@ public record EngineSound(int[] outlets, float[] pipes, boolean compression, flo
 		for (int i = 0; i < muffles.length; i++)
 			muffles[i] = Math.clamp(muffleHundredths[i] / 100f, 0f, 1f);
 		return new EngineSound(shape.outlets, shape.pipes, compression, shape.precision, shape.enclosure,
-			muffles);
+			muffles, false);
 	}
 
 	/** Each outlet's muffling in hundredths, as it is synced. */

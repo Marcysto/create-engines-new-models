@@ -199,15 +199,9 @@ public final class EngineEffects {
 	/**
 	 * Unburned fuel going off in a hot pipe: a crack, a burst of flame and a scatter of sparks, out along {@code normal}.
 	 * The crack is one of the engine's bangs, so it follows that volume setting. The note of the engine whose primary
-	 * crankshaft is at {@code primary} plays it if it can, so it rings that engine's pipe.
+	 * crankshaft is at {@code primary} plays it if it can, so it rings that engine's pipe. {@code alsoShown} runs along with the
+	 * flash, for fire the same bang shows somewhere else.
 	 */
-	public static void afterfire(Level level, @Nullable BlockPos primary, Vec3 at, Vec3 normal, float loudness,
-		float pitch) {
-		afterfire(level, primary, at, normal, loudness, pitch, () -> {
-		});
-	}
-
-	/** As above, with {@code alsoShown} run along with the flash, for fire the same bang shows somewhere else. */
 	public static void afterfire(Level level, @Nullable BlockPos primary, Vec3 at, Vec3 normal, float loudness,
 		float pitch, Runnable alsoShown) {
 		afterfire(level, primary, at, normal, loudness, pitch, alsoShown, FlameKind.GASOLINE);

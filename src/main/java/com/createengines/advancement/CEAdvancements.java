@@ -376,16 +376,4 @@ public final class CEAdvancements {
 	public static boolean isQuiet(String id) {
 		return QUIET.contains(id);
 	}
-
-	/** The IDs of every advancement the mod defines, for tests. */
-	public static List<String> ids() {
-		return ROWS.stream()
-			.map(Row::id)
-			.toList();
-	}
-
-	/** How many advancements the mod defines, for tests. */
-	public static int count() {
-		return ROWS.size();
-	}
 }

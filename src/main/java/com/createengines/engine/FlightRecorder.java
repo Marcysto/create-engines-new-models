@@ -136,14 +136,9 @@ public final class FlightRecorder {
 	public record Readout(int span, int[] rpm, int[] load, int[] warmth, int[] states, List<Event> events, int[] wear,
 						  float wearRate) {
 
-		/** A readout from before the wear rate: there is none. */
-		public Readout(int span, int[] rpm, int[] load, int[] warmth, int[] states, List<Event> events, int[] wear) {
-			this(span, rpm, load, warmth, states, events, wear, -1f);
-		}
-
-		/** A readout from before the wear total: no wear columns. */
+		/** A readout from before the wear total: no wear columns, and no wear rate. */
 		public Readout(int span, int[] rpm, int[] load, int[] warmth, int[] states, List<Event> events) {
-			this(span, rpm, load, warmth, states, events, new int[0]);
+			this(span, rpm, load, warmth, states, events, new int[0], -1f);
 		}
 
 		public static final Readout EMPTY = new Readout(0, new int[0], new int[0], new int[0], new int[0], List.of());

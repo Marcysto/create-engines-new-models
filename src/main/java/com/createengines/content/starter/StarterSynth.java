@@ -83,11 +83,6 @@ public final class StarterSynth {
 		wantedLevel = Float.isFinite(level) ? Math.max(0, Math.min(1, level)) : 0;
 	}
 
-	/** Whether it has wound down to nothing and been asked for nothing more. */
-	public boolean isSilent() {
-		return spin <= 0.001f && level <= 0.001f && wantedLevel <= 0 && !wantedMeshed;
-	}
-
 	/** How many compression strokes it has played, for tests. */
 	double strokes() {
 		return stroke;

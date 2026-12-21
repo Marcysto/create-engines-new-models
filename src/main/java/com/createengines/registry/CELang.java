@@ -23,10 +23,6 @@ public final class CELang {
 		return builder().translate(key, args);
 	}
 
-	public static LangBuilder text(String text) {
-		return builder().text(text);
-	}
-
 	public static void register() {
 		// Ponder scene text is written in the scenes; datagen collects it into the lang file
 		REGISTRATE.addDataGenerator(ProviderType.LANG, provider -> {

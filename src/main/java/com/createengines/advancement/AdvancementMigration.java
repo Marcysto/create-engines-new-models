@@ -32,10 +32,6 @@ public final class AdvancementMigration {
 
 	private static final Map<String, List<Credit>> TABLE = new LinkedHashMap<>();
 
-	/** The 1.x capstones, whose earned milestones carry over under the same names. */
-	private static final Set<String> CAPSTONES = Set.of("master_builder", "power_plant", "fine_tuner", "full_driveline",
-		"closed_loop", "service_record", "chief_engineer");
-
 	static {
 		// Rows that stayed in the tab, under their track
 		for (String id : List.of("crankshaft", "cylinder", "starter", "alive", "warmed_up", "sump", "stalled", "flooded"))
@@ -148,11 +144,6 @@ public final class AdvancementMigration {
 		if (credits == null)
 			throw new IllegalArgumentException("No entry for the 1.x advancement " + legacyId);
 		return credits;
-	}
-
-	/** Whether {@code legacyId} was a 1.x capstone, for tests. */
-	public static boolean wasCapstone(String legacyId) {
-		return CAPSTONES.contains(legacyId);
 	}
 
 	/**

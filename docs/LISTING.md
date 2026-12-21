@@ -193,6 +193,8 @@ that changes how an existing engine behaves says so in its changelog. More on
 - Changed (speed only), **less work for the server**: a Summing Differential sends its readout when it changes, not every few
   ticks; a Catalyst Port with nothing to refine no longer searches the recipes every tick, and one that is working
   picks up a changed recipe within two seconds of a data pack reload; the basin hint looks at mixing recipes only.
+- Changed (code only), **less code to carry**: methods and constructors that nothing called were taken out. Nothing a player
+  sees or a world saves changes.
 
 ## Changelog for 2.10.0
 
