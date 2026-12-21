@@ -70,7 +70,7 @@ public final class BlueprintBuilder {
 	 * @param placed blocks placed
 	 * @param lines  the first few things that stopped it, ready to show: positions or "3 x Cylinder"
 	 */
-	public record Result(Status status, int placed, List<String> lines) {
+	public record Result(Status status, int placed, List<Component> lines) {
 
 		static Result of(Status status) {
 			return new Result(status, 0, List.of());
@@ -156,7 +156,7 @@ public final class BlueprintBuilder {
 				.isWithinBounds(placement.pos))
 				return Result.of(Status.UNLOADED);
 
-		List<String> lines = new ArrayList<>();
+		List<Component> lines = new ArrayList<>();
 		for (Placement placement : placements) {
 			BlockState there = level.getBlockState(placement.pos);
 			boolean taken = !(there.isAir() || there.canBeReplaced()) || isOccupied(player, level, placement);
@@ -180,7 +180,8 @@ public final class BlueprintBuilder {
 			List<ItemStack> cost = EngineFittings.cost(placement.state, placement.part.dials());
 			if (cost == null) {
 				if (!free) {
-					lines.add(placement.part.block());
+					lines.add(placement.state.getBlock()
+						.getName());
 					return new Result(Status.UNBUILDABLE, 0, lines);
 				}
 				continue;
@@ -193,8 +194,8 @@ public final class BlueprintBuilder {
 			for (Need need : needs.values()) {
 				int carried = carried(player, need.sample);
 				if (carried < need.count && lines.size() < MAX_LINES)
-					lines.add((need.count - carried) + " x " + need.sample.getHoverName()
-						.getString());
+					lines.add(Component.literal((need.count - carried) + " x ")
+						.append(need.sample.getHoverName()));
 			}
 			if (!lines.isEmpty())
 				return new Result(Status.MISSING, 0, lines);
@@ -327,8 +328,8 @@ public final class BlueprintBuilder {
 		}
 	}
 
-	private static String at(BlockPos pos) {
-		return pos.getX() + ", " + pos.getY() + ", " + pos.getZ();
+	private static Component at(BlockPos pos) {
+		return Component.literal(pos.toShortString());
 	}
 
 	/** Tells the player how a build went. */
@@ -362,8 +363,9 @@ public final class BlueprintBuilder {
 	}
 
 	private static void list(Player player, Result result) {
-		for (String line : result.lines())
-			tell(player, Component.literal("  " + line), ChatFormatting.GRAY, false);
+		for (Component line : result.lines())
+			tell(player, Component.literal("  ")
+				.append(line), ChatFormatting.GRAY, false);
 	}
 
 	private static void tell(Player player, Component message, ChatFormatting colour, boolean overlay) {

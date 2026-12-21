@@ -186,6 +186,10 @@ that changes how an existing engine behaves says so in its changelog. More on
   engine left its alternators switched off, so turning them from something else charged nothing until the engine was whole again.
 - Fixed, **a Jerry Can poured where its player may not build**: in adventure mode a can in hand still poured its fluid out into
   the world. It now asks the same permission as a bucket.
+- Fixed, **text that stayed English on a server**: what a blueprint could not build and why, why a blueprint would not import,
+  what a Catalyst Port holds and the grade of a gasket were put into words by the server, so players of a dedicated
+  server read them in English whatever their language. The Turbocharger's anti-lag dial and the Summing Differential's
+  clutch dial can now be translated too.
 
 ## Changelog for 2.10.0
 

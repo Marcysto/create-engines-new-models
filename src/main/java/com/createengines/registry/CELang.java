@@ -59,6 +59,9 @@ public final class CELang {
 		raw("value.maf_target", "Mixture Target");
 		raw("value.boost_limit", "Boost Limit");
 		raw("value.anti_lag", "Anti-Lag");
+		raw("value.anti_lag.level", "Level %1$s");
+		raw("value.on", "On");
+		raw("value.off", "Off");
 		raw("value.governed_speed", "Governed Speed");
 		raw("value.governed_speed.exact", "Exact RPM");
 		raw("value.governed_speed.coarse", "RPM in fives");

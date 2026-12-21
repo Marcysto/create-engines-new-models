@@ -23,6 +23,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.network.chat.contents.TranslatableContents;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -100,6 +101,13 @@ public class BlueprintBuildGameTests {
 		if (result.status() != BlueprintBuilder.Status.MISSING || result.lines()
 			.isEmpty())
 			helper.fail("an empty inventory should be missing parts: " + result);
+		// The server does not know the player's language: the names have to reach the client as names, not as English
+		if (result.lines()
+			.stream()
+			.anyMatch(line -> line.getSiblings()
+				.stream()
+				.noneMatch(part -> part.getContents() instanceof TranslatableContents)))
+			helper.fail("each missing part's name should be translated by the client: " + result);
 		if (blocksAt(helper, recorded) != 0)
 			helper.fail("a refused build placed blocks");
 		// One part short is still refused, and takes nothing

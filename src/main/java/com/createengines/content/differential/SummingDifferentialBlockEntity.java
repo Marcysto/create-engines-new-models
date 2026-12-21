@@ -97,7 +97,8 @@ public class SummingDifferentialBlockEntity extends GeneratingKineticBlockEntity
 			.component(), this, new DifferentialValueBox(4.5), CLUTCH_TYPE, "ClutchDial");
 		clutchDial.between(0, 1);
 		clutchDial.value = 0;
-		clutchDial.withFormatter(v -> v == 1 ? "On" : "Off");
+		clutchDial.withFormatter(v -> CELang.translate(v == 1 ? "value.on" : "value.off")
+			.string());
 		clutchDial.withCallback(v -> lookTicks = LOOK_INTERVAL);
 		behaviours.add(biasDial);
 		behaviours.add(clutchDial);

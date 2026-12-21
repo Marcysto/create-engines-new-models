@@ -1,5 +1,7 @@
 package com.createengines.content;
 
+import java.util.Locale;
+
 import com.createengines.content.battery.BatteryBlockEntity;
 import com.createengines.content.rotor.RotorHousingBlockEntity;
 import com.createengines.content.cylinder.CylinderBlock;
@@ -9,6 +11,7 @@ import com.createengines.engine.LoadedBlocks;
 import com.createengines.engine.sim.Wear;
 import com.createengines.registry.CEComponents;
 import com.createengines.registry.CEItems;
+import com.createengines.registry.CELang;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
@@ -142,7 +145,9 @@ public final class WearService {
 						.placeItemBackInInventory(old);
 				if (!player.isCreative())
 					stack.shrink(1);
-				done(level, pos, player, "message.wear.gasket_fitted", tier.name().charAt(0) + tier.name().substring(1).toLowerCase(java.util.Locale.ROOT));
+				done(level, pos, player, "message.wear.gasket_fitted", CELang.translate("goggles.wear.gasket." + tier.name()
+				.toLowerCase(Locale.ROOT))
+				.component());
 			} else if (player.isShiftKeyDown()) {
 				// Sneaking with a kit takes the fitted gasket out, with its wear, to be repaired or replaced; it costs no use of the kit
 				ItemStack out = head.removeGasket();

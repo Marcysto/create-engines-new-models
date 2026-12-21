@@ -8,6 +8,7 @@ import com.simibubi.create.foundation.block.IBE;
 
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
+import net.minecraft.network.chat.Component;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
@@ -53,10 +54,7 @@ public class ColumnPortBlock extends Block implements IWrenchable, IBE<ColumnPor
 				if (moved > 0) {
 					level.playSound(null, pos, SoundEvents.ITEM_FRAME_ADD_ITEM, SoundSource.BLOCKS, 0.8f, 1f);
 					ItemStack held = port.heldCatalyst();
-					player.displayClientMessage(CELang.translate("goggles.column.catalyst", held.getCount(), held.getHoverName()
-						.getString())
-						.style(ChatFormatting.YELLOW)
-						.component(), true);
+					player.displayClientMessage(holds(held), true);
 				} else {
 					// The slot is full, or holds a different catalyst: say so instead of doing nothing
 					player.displayClientMessage(CELang.translate("column.catalyst.refused")
@@ -72,6 +70,13 @@ public class ColumnPortBlock extends Block implements IWrenchable, IBE<ColumnPor
 		if (!level.isClientSide)
 			FluidUtil.interactWithFluidHandler(player, hand, level, pos, hit.getDirection());
 		return ItemInteractionResult.sidedSuccess(level.isClientSide);
+	}
+
+	/** What the slot holds now. The item's name goes as a component: turned to text here it would be in the server's language. */
+	private static Component holds(ItemStack catalyst) {
+		return CELang.translate("goggles.column.catalyst", catalyst.getCount(), catalyst.getHoverName())
+			.style(ChatFormatting.YELLOW)
+			.component();
 	}
 
 	/** An empty hand (or any item that is not catalyst or a fluid container) on a Reboiler takes the catalyst back out. */
@@ -90,10 +95,7 @@ public class ColumnPortBlock extends Block implements IWrenchable, IBE<ColumnPor
 				level.playSound(null, pos, SoundEvents.ITEM_FRAME_REMOVE_ITEM, SoundSource.BLOCKS, 0.8f, 1f);
 				ItemStack held = port.heldCatalyst();
 				if (!held.isEmpty())
-					player.displayClientMessage(CELang.translate("goggles.column.catalyst", held.getCount(), held.getHoverName()
-						.getString())
-						.style(ChatFormatting.YELLOW)
-						.component(), true);
+					player.displayClientMessage(holds(held), true);
 			}
 		}
 		return net.minecraft.world.InteractionResult.sidedSuccess(level.isClientSide);

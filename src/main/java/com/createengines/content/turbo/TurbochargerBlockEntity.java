@@ -153,7 +153,7 @@ public class TurbochargerBlockEntity extends SmartBlockEntity
 		};
 		antiLag.between(0, Turbocharger.MAX_ANTI_LAG);
 		antiLag.value = 0;
-		antiLag.withFormatter(v -> v == 0 ? "Off" : "Level " + v);
+		antiLag.withFormatter(v -> (v == 0 ? CELang.translate("value.off") : CELang.translate("value.anti_lag.level", v)).string());
 		behaviours.add(antiLag);
 	}
 
