@@ -38,6 +38,26 @@ public class RecorderGameTests {
 		});
 	}
 
+	/** An engine warming up drifts slower than the dyno's step between two looks, and the goggles must still follow it. */
+	@GameTest(template = "empty", timeoutTicks = 1000)
+	public static void aDynamometersGogglesFollowAnEngineThatDrifts(GameTestHelper helper) {
+		buildSingleCylinder(helper, true);
+		BlockPos at = new BlockPos(2, 2, 1);
+		helper.setBlock(at, CEBlocks.DYNO.getDefaultState());
+		helper.runAtTickTime(300, () -> helper.setBlock(STARTER_POWER, Blocks.AIR));
+		DynoBlockEntity.Readout[] shown = new DynoBlockEntity.Readout[1];
+		EveryTick.run(helper, () -> {
+			DynoBlockEntity dyno = helper.getBlockEntity(at);
+			if (SentBlocks.marked(helper.getLevel(), helper.absolutePos(at)))
+				shown[0] = dyno.readout();
+			var now = dyno.readout();
+			helper.assertTrue(now == null || !now.differsFrom(shown[0]),
+				"the goggles are behind the dyno at tick " + helper.getTick() + ": " + now + ", not " + shown[0]);
+			if (helper.getTick() == 900)
+				helper.succeed();
+		});
+	}
+
 	/** A flight recorder set against an engine keeps its speed, and logs the start. */
 	@GameTest(template = "empty", timeoutTicks = 1100)
 	public static void aFlightRecorderLogsAnEnginesLife(GameTestHelper helper) {

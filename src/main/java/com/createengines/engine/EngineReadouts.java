@@ -367,6 +367,10 @@ final class EngineReadouts {
 		for (EngineLayout.Inline blower : engine.layout.superchargers())
 			if (LoadedBlocks.blockEntity(level, blower.pos()) instanceof SuperchargerBlockEntity be)
 				be.detachFromEngine();
+		// Nothing cranks a stopped engine, on batteries or otherwise: whatever still turns its alternators may charge from them
+		for (BlockPos pos : engine.layout.alternators())
+			if (LoadedBlocks.blockEntity(level, pos) instanceof AlternatorBlockEntity alternator)
+				alternator.setBatteryCranked(false);
 		// An exhaust run that is no longer being worked puts its glow out
 		engine.manifolds.cool(level);
 	}

@@ -3,7 +3,8 @@ package com.createengines.content.airflow;
 import java.util.List;
 
 import com.createengines.content.GoggleLines;
-
+import com.createengines.content.SavedNumbers;
+import com.createengines.content.SentReading;
 import com.createengines.registry.CELang;
 import com.simibubi.create.foundation.blockEntity.behaviour.BehaviourType;
 import com.simibubi.create.foundation.blockEntity.behaviour.BlockEntityBehaviour;
@@ -31,6 +32,8 @@ public class MafSensorBlockEntity extends SensorBlockEntity {
 	private static final BehaviourType<ScrollValueBehaviour> TARGET_TYPE = new BehaviourType<>("maf_target");
 	/** Goggles say the sensor is cutting or adding once it moves at least this share of the shot. */
 	private static final float SHIFT_SHOWN = 0.02f;
+	/** Half the percent goggles round to: as little as a reading may move before they are told. */
+	static final float SENT_STEP = 0.005f;
 
 	public ScrollValueBehaviour target;
 
@@ -38,6 +41,7 @@ public class MafSensorBlockEntity extends SensorBlockEntity {
 	private float charge;
 	private float cut;
 	private float added;
+	private final SentReading sent = new SentReading(SENT_STEP, SENT_STEP, SENT_STEP);
 
 	public MafSensorBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state) {
 		super(type, pos, state);
@@ -77,16 +81,19 @@ public class MafSensorBlockEntity extends SensorBlockEntity {
 	 */
 	public void reading(float charge, float cut, float added) {
 		heard();
-		boolean changed = !onEngine || Math.abs(charge - this.charge) > 0.005f || Math.abs(cut - this.cut) > 0.005f
-			|| Math.abs(added - this.added) > 0.005f;
+		if (!onEngine || sent.outOfDate(charge, cut, added))
+			displayChanged();
 		onEngine = true;
 		this.charge = charge;
 		this.cut = cut;
 		this.added = added;
 		// Older versions saved a redstone output: dropping it tells whatever it left powered to look again
 		setSignal(0);
-		if (changed)
-			displayChanged();
+	}
+
+	@Override
+	protected void sent() {
+		sent.sent(charge, cut, added);
 	}
 
 	@Override
@@ -114,9 +121,9 @@ public class MafSensorBlockEntity extends SensorBlockEntity {
 	protected void read(CompoundTag tag, HolderLookup.Provider registries, boolean clientPacket) {
 		super.read(tag, registries, clientPacket);
 		onEngine = tag.getBoolean("OnEngine");
-		charge = com.createengines.content.SavedNumbers.read(tag, "Charge", 0);
-		cut = com.createengines.content.SavedNumbers.read(tag, "Cut", 0);
-		added = com.createengines.content.SavedNumbers.read(tag, "Added", 0);
+		charge = SavedNumbers.read(tag, "Charge", 0);
+		cut = SavedNumbers.read(tag, "Cut", 0);
+		added = SavedNumbers.read(tag, "Added", 0);
 	}
 
 	@Override

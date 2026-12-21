@@ -3,6 +3,8 @@ package com.createengines.content.airflow;
 import java.util.List;
 
 import com.createengines.content.GoggleLines;
+import com.createengines.content.SavedNumbers;
+import com.createengines.content.SentReading;
 import com.createengines.registry.CELang;
 
 import net.minecraft.ChatFormatting;
@@ -26,6 +28,8 @@ public class CarburetorBlockEntity extends SensorBlockEntity {
 	private float added;
 	private boolean refused;
 	private boolean overrides;
+	private final SentReading sent = new SentReading(MafSensorBlockEntity.SENT_STEP, MafSensorBlockEntity.SENT_STEP,
+		MafSensorBlockEntity.SENT_STEP);
 
 	public CarburetorBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state) {
 		super(type, pos, state);
@@ -39,16 +43,19 @@ public class CarburetorBlockEntity extends SensorBlockEntity {
 	/** What the engine saw this tick: see {@link MafSensorBlockEntity#reading}. */
 	public void reading(float charge, float cut, float added, boolean refused, boolean overrides) {
 		heard();
-		boolean changed = !onEngine || refused != this.refused || overrides != this.overrides || Math.abs(charge - this.charge) > 0.005f || Math.abs(cut - this.cut) > 0.005f
-			|| Math.abs(added - this.added) > 0.005f;
+		if (!onEngine || refused != this.refused || overrides != this.overrides || sent.outOfDate(charge, cut, added))
+			displayChanged();
 		onEngine = true;
 		this.charge = charge;
 		this.cut = cut;
 		this.added = added;
 		this.refused = refused;
 		this.overrides = overrides;
-		if (changed)
-			displayChanged();
+	}
+
+	@Override
+	protected void sent() {
+		sent.sent(charge, cut, added);
 	}
 
 	@Override
@@ -79,9 +86,9 @@ public class CarburetorBlockEntity extends SensorBlockEntity {
 	protected void read(CompoundTag tag, HolderLookup.Provider registries, boolean clientPacket) {
 		super.read(tag, registries, clientPacket);
 		onEngine = tag.getBoolean("OnEngine");
-		charge = com.createengines.content.SavedNumbers.read(tag, "Charge", 0);
-		cut = com.createengines.content.SavedNumbers.read(tag, "Cut", 0);
-		added = com.createengines.content.SavedNumbers.read(tag, "Added", 0);
+		charge = SavedNumbers.read(tag, "Charge", 0);
+		cut = SavedNumbers.read(tag, "Cut", 0);
+		added = SavedNumbers.read(tag, "Added", 0);
 		refused = tag.getBoolean("Refused");
 		overrides = tag.getBoolean("Overrides");
 	}

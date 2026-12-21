@@ -71,7 +71,8 @@ public class DynoBlockEntity extends SmartBlockEntity implements IHaveGoggleInfo
 			return best;
 		}
 
-		boolean differsFrom(@Nullable Readout other) {
+		/** Whether this has moved far enough from {@code other} for the goggles to show it. */
+		public boolean differsFrom(@Nullable Readout other) {
 			if (other == null || other.torque.length != torque.length || complete != other.complete
 				|| Math.abs(current - other.current) >= 1 || Math.abs(rated - other.rated) > 0.01f * Math.max(1, other.rated))
 				return true;
@@ -111,6 +112,8 @@ public class DynoBlockEntity extends SmartBlockEntity implements IHaveGoggleInfo
 	}
 
 	private @Nullable Readout readout;
+	/** What the goggles were last sent: a curve or a speed that drifts slowly is measured against this, not the last reading. */
+	private @Nullable Readout sent;
 	/** The last whole curve seen, held until the engine's curve starts to be measured again. */
 	private @Nullable Readout lastComplete;
 	/** The run before the one on show: what the dyno compares the new curve against. */
@@ -141,7 +144,7 @@ public class DynoBlockEntity extends SmartBlockEntity implements IHaveGoggleInfo
 		if (level == null || level.isClientSide || ++ticks % INTERVAL != 0)
 			return;
 		Readout next = measure();
-		boolean changed = next == null ? readout != null : next.differsFrom(readout);
+		boolean changed = next == null ? sent != null : next.differsFrom(sent);
 		readout = next;
 		if (next != null && next.complete)
 			lastComplete = next;
@@ -152,8 +155,10 @@ public class DynoBlockEntity extends SmartBlockEntity implements IHaveGoggleInfo
 			changed = true;
 			setChanged();
 		}
-		if (changed)
+		if (changed) {
+			sent = next;
 			sendData();
+		}
 		int signalNow = signalFor(next);
 		if (signalNow != signal) {
 			signal = signalNow;

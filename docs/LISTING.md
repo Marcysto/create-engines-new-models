@@ -177,6 +177,14 @@ that changes how an existing engine behaves says so in its changelog. More on
 - [Design notes](https://github.com/R-unic/create-engines/blob/master/docs/DESIGN.md): how the simulation works
 ```
 
+## Changelog for 2.10.1
+
+- Fixed, **goggle readings that stopped following a slow change**: the Engine Governor, MAF Sensor, Carburetor, Supercharger
+  and Dynamometer compared each reading with the one just before it instead of the one the goggles last showed, so an engine
+  that drifted slowly could go on drifting with the goggles still on the old figure. They now follow it however slowly it moves.
+- Fixed, **an alternator that made nothing after its engine broke**: broken or split while its batteries were cranking it, an
+  engine left its alternators switched off, so turning them from something else charged nothing until the engine was whole again.
+
 ## Changelog for 2.10.0
 
 - Fixed (looks only), **casing on a crankshaft, camshaft, cased shaft or cogwheel drew its borders in the wrong places**: these parts turn their model onto the shaft's axis, which turned the casing texture with it, so Create's connected textures picked tiles for the wrong sides, leaving a border where casing joined and no border where it ended (a cased shaft beside a clad cylinder or plain casing showed the wrong corner piece). The texture now stays upright on every face, as on a plain casing block. No ID, key or saved data changes, and the outline is unchanged.

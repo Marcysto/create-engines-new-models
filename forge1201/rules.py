@@ -464,10 +464,10 @@ FILE_RULES = [
     ('com/createengines/gametest/HarnessGameTests.java', r'import net\.minecraftforge\.fml\.loading\.FMLConfig;\n', ''),
     ('com/createengines/gametest/SmokeChunkGameTests.java', r'\bLoadedEdgeGameTests\.ticking\(', 'ChunkTicking.ticking('),
     # 1.20.1 keeps a chunk's holder and a test's bounds to itself; both are read in the dev run only, by their own names
-    ('com/createengines/gametest/ServerBudgetGameTests.java',
+    ('com/createengines/gametest/SentBlocks.java',
      r'level\.getChunkSource\(\)\.chunkMap\.getVisibleChunkIfPresent\(ChunkPos\.asLong\(cx, cz\)\)',
      'visibleChunk(level, ChunkPos.asLong(cx, cz))'),
-    ('com/createengines/gametest/ServerBudgetGameTests.java',
+    ('com/createengines/gametest/SentBlocks.java',
      r'\t/\*\* The positions the chunks over',
      '\tprivate static ChunkHolder visibleChunk(ServerLevel level, long pos) throws ReflectiveOperationException {\n'
      '\t\tvar method = net.minecraft.server.level.ChunkMap.class.getDeclaredMethod("getVisibleChunkIfPresent", long.class);\n'
