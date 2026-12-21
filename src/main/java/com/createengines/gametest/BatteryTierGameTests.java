@@ -153,11 +153,17 @@ public class BatteryTierGameTests {
 		});
 	}
 
-	/** The x, relative to the test, of the nearest chunk border east of the structure's origin (a multiple of 16 in the world). */
+	/**
+	 * The x, relative to the test, of a chunk border east of the structure's origin (a multiple of 16 in the world), at least 8
+	 * in, so the rows laid across it (7 west to 6 east of the border, one more scanned) stay inside this test's own structure.
+	 * The nearest border can sit a block or two from the origin; there the row would reach into the neighbouring test's
+	 * batteries and join them, which wrongly failed the Forge 1.20.1 run, where the structures land at other offsets.
+	 */
 	private static int chunkBorderX(GameTestHelper helper) {
 		int origin = helper.absolutePos(BlockPos.ZERO)
 			.getX();
-		return Math.floorDiv(origin, 16) * 16 + 16 - origin;
+		int border = Math.floorDiv(origin, 16) * 16 + 16 - origin;
+		return border < 8 ? border + 16 : border;
 	}
 
 	/** A row of 14 batteries (the length of the bank in the author's screenshot, which was of Large Batteries) laid across a chunk border, in the given order of x offsets from the border. */
