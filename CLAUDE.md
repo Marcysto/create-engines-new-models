@@ -114,6 +114,7 @@ code beside it, never inside it, and never edits `compat/behaviour.txt` or `comp
 - To search history, start with `rtk proxy git log --format='%h %ad %s' --date=short -i -E --grep=PATTERN -30`, not `rtk git log --oneline`: the filtered log gets fetched again. Keep the `-30` limit, and add `--stat` only for one chosen commit.
 - `tools/ce_run.py` rejects Gradle `-P...` flags ("unrecognized arguments"). Run `python tools/ce_run.py --help` to see how to pass a property before the first try; do not retry with a different `-P` spelling.
 - For PNG/image scripts use `/c/Python312/python.exe` (it has Pillow and numpy); the default `python` has no PIL. Without Pillow, check pixels with the zlib/struct decoder only for 8-bit RGB(A) PNGs.
+- `ls` exits 2 when any path or glob is missing, even with `2>/dev/null`. When probing optional files (gate or smoke `run/*/report/report.txt`, guessed class names), end that `ls` with `|| true` so the rest of the call isn't reported as failed.
 
 ## Forge port
 
