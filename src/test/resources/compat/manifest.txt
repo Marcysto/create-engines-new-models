@@ -18,6 +18,7 @@ data:data/create_engines/loot_table/blocks/battery.json	96106b0e28a7e6357781054f
 data:data/create_engines/loot_table/blocks/black_box.json	b8eacbf2315f3b5d94408a94c888d18e03382600
 data:data/create_engines/loot_table/blocks/cam_lobe.json	a0eca0540c90bd7c82c9b97958727e49ba48c38d
 data:data/create_engines/loot_table/blocks/camshaft.json	0a79f51aa0546d69eff349a3032bdd735119d717
+data:data/create_engines/loot_table/blocks/carburetor.json	1797964f2751729a86f594d4943b411c3e06e89d
 data:data/create_engines/loot_table/blocks/cast_flywheel.json	ccce2b517b9fb7756614fdd89c501bb95d8b8e55
 data:data/create_engines/loot_table/blocks/catalyst_section.json	37632c84209a8b317fac0b73b4b6dcd7a5c6d049
 data:data/create_engines/loot_table/blocks/center_differential.json	2a4f584758da82fc156fb58f900e26703a415d24
@@ -62,6 +63,7 @@ data:data/create_engines/loot_table/blocks/hi_flow_exhaust_manifold.json	2b8a28f
 data:data/create_engines/loot_table/blocks/hi_flow_intake_manifold.json	4c4a6173b93e3a4347c4092e2b0cdd0fe0ee1aaa
 data:data/create_engines/loot_table/blocks/intake_manifold.json	ca901293ed17f24b76bd7bd164614a94ff21aef2
 data:data/create_engines/loot_table/blocks/intercooler.json	eb140f399ac429e74c4cbcc583cbe763f2f19229
+data:data/create_engines/loot_table/blocks/jerry_can.json	79ab05556789e98c8ce484b7b44f91e161250e84
 data:data/create_engines/loot_table/blocks/large_battery.json	fa592fc6e418eb72245c2624385bc6f5aa04f4bb
 data:data/create_engines/loot_table/blocks/light_crank_throw.json	e6a9bc4f358d7271300f148e880f07aab4956460
 data:data/create_engines/loot_table/blocks/maf_sensor.json	a987ca9024d0a1d4b8b78f4fe2017a5e160e6746
@@ -100,6 +102,7 @@ data:data/create_engines/recipe/brake_rocker.json	272497aa62316364cb133933ce52dd
 data:data/create_engines/recipe/butterfly_valve.json	1b05eab470ef680309bf98d34ae3b9f01cdcc3b7
 data:data/create_engines/recipe/cam_lobe.json	e72c7abebe2e0936ba530ad40b407d4132b99919
 data:data/create_engines/recipe/camshaft.json	4940d592647424d85913bb57af49f7b22b29869d
+data:data/create_engines/recipe/carburetor.json	34a32df7575ebb5920e2a89c8ef6f4b6f0e32a4b
 data:data/create_engines/recipe/cardboard_gasket.json	b4e48124b35db694684342fa3c1a49195bc020bf
 data:data/create_engines/recipe/cast_flywheel.json	f49f07bfa9672c97930bfeab844a183426144b10
 data:data/create_engines/recipe/catalyst_section.json	5f8236ba917a8cda7e596432fa5a097be195c2af
@@ -228,6 +231,7 @@ data:data/create_engines/tags/block/weight/flywheel.json
 data:data/create_engines/tags/block/weight/heavy.json
 data:data/create_engines/tags/block/weight/light.json
 data:data/create_engines/tags/block/weight/medium.json
+data:data/create_engines/tags/fluid/carburetor_fuels.json
 data:data/create_engines/tags/fluid/coolants.json
 data:data/create_engines/tags/fluid/lubricants.json
 data:data/create_engines/tags/fluid/poor_lubricants.json
@@ -325,6 +329,12 @@ nbt:CamshaftBlockEntity:Primary
 nbt:CamshaftBlockEntity:Rack
 nbt:CamshaftBlockEntity:Ratio
 nbt:CamshaftBlockEntity:Timing
+nbt:CarburetorBlockEntity:Added
+nbt:CarburetorBlockEntity:Charge
+nbt:CarburetorBlockEntity:Cut
+nbt:CarburetorBlockEntity:OnEngine
+nbt:CarburetorBlockEntity:Overrides
+nbt:CarburetorBlockEntity:Refused
 nbt:CastFlywheelBlockEntity:SpringPackSetting
 nbt:CenterDifferentialBlockEntity:Coupled
 nbt:ColumnPortBlockEntity:BaseX
@@ -343,6 +353,8 @@ nbt:ColumnPortBlockEntity:Rate
 nbt:ColumnPortBlockEntity:Size
 nbt:ColumnPortBlockEntity:Width
 nbt:ColumnPortBlockEntity:WrongCatalyst
+nbt:ColumnWindows:WindowFeed
+nbt:ColumnWindows:WindowProduct
 nbt:CompatComputer:ComputerId
 nbt:CompatComputer:On
 nbt:CompatComputer:battery
@@ -363,6 +375,7 @@ nbt:CrankshaftBlockEntity:EngineCapacity
 nbt:CrankshaftBlockEntity:EngineSpeed
 nbt:CrankshaftBlockEntity:Film
 nbt:CrankshaftBlockEntity:Motion
+nbt:CrankshaftBlockEntity:Motored
 nbt:CrankshaftBlockEntity:Omega
 nbt:CrankshaftBlockEntity:Primary
 nbt:CrankshaftBlockEntity:Sense
@@ -408,6 +421,8 @@ nbt:DifferentialBlockEntity:SignalLocked
 nbt:DifferentialBlockEntity:Tied
 nbt:DifferentialGameTests:LeftShare
 nbt:DifferentialGameTests:RightShare
+nbt:DryCarryGameTests:Motion
+nbt:DryCarryGameTests:Motored
 nbt:DynoBlockEntity:Complete
 nbt:DynoBlockEntity:Current
 nbt:DynoBlockEntity:Previous
@@ -503,6 +518,7 @@ nbt:JadeTooltipGameTests:Running
 nbt:JadeTooltipGameTests:Status
 nbt:JadeTooltipGameTests:boost
 nbt:JadeTooltipGameTests:health
+nbt:JerryCanBlockEntity:Tank
 nbt:LeaningColumnGameTests:Height
 nbt:LeaningColumnGameTests:Lean
 nbt:LeaningColumnGameTests:Width
@@ -516,7 +532,9 @@ nbt:MakerPlateBlockEntity:Figures
 nbt:MakerPlateBlockEntity:Glow
 nbt:MakerPlateBlockEntity:Name
 nbt:MakerPlateBlockEntity:Reference
+nbt:MakerPlateBlockEntity:ReferenceScale
 nbt:MakerPlateBlockEntity:Rim
+nbt:MakerPlateBlockEntity:Scale
 nbt:MakerPlateBlockEntity:Stale
 nbt:MovedBlockDropGameTests:Plan
 nbt:NitrousVaporiserBlockEntity:Feeding
@@ -757,6 +775,7 @@ reg:block:battery
 reg:block:black_box
 reg:block:cam_lobe
 reg:block:camshaft
+reg:block:carburetor
 reg:block:cast_flywheel
 reg:block:catalyst_section
 reg:block:center_differential
@@ -792,6 +811,7 @@ reg:block:hi_flow_exhaust_manifold
 reg:block:hi_flow_intake_manifold
 reg:block:intake_manifold
 reg:block:intercooler
+reg:block:jerry_can
 reg:block:large_battery
 reg:block:light_crank_throw
 reg:block:maf_sensor
@@ -820,6 +840,7 @@ reg:blockEntity:alternator
 reg:blockEntity:battery
 reg:blockEntity:black_box
 reg:blockEntity:camshaft
+reg:blockEntity:carburetor
 reg:blockEntity:cast_flywheel
 reg:blockEntity:center_differential
 reg:blockEntity:column_port
@@ -841,6 +862,7 @@ reg:blockEntity:framed_blueprint
 reg:blockEntity:governor
 reg:blockEntity:heat_exchanger
 reg:blockEntity:hi_flow_manifold
+reg:blockEntity:jerry_can
 reg:blockEntity:maf_sensor
 reg:blockEntity:maker_plate
 reg:blockEntity:manifold
