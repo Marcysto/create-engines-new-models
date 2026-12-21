@@ -12,6 +12,7 @@ import com.createengines.registry.CELang;
 import com.simibubi.create.content.kinetics.RotationPropagator;
 import com.simibubi.create.content.kinetics.base.DirectionalAxisKineticBlock;
 import com.simibubi.create.content.kinetics.base.IRotate;
+import com.simibubi.create.content.kinetics.base.KineticBlockEntity;
 import com.simibubi.create.content.kinetics.transmission.SplitShaftBlockEntity;
 import com.simibubi.create.foundation.blockEntity.behaviour.BlockEntityBehaviour;
 import com.simibubi.create.foundation.blockEntity.behaviour.scrollValue.ScrollValueBehaviour;
@@ -56,8 +57,7 @@ public class DifferentialBlockEntity extends SplitShaftBlockEntity {
 	private int signal;
 	private int lookTicks;
 	/** Offroad wheel mounts found by the last look: watched every tick, as a wheel can leave and regain the ground between looks. */
-	private java.util.List<com.simibubi.create.content.kinetics.base.KineticBlockEntity> mounts = java.util.List.of();
-	/** What the last look read from the network, in words, for goggles while sneaking. */
+	private List<KineticBlockEntity> mounts = List.of();
 
 	public DifferentialBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state) {
 		super(type, pos, state);

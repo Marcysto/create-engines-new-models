@@ -1,9 +1,16 @@
 package com.createengines.engine;
 
+import com.createengines.compat.pollution.PollutionCompat;
+import com.createengines.compat.sable.SableCompat;
+import com.createengines.content.airflow.PortKind;
+import com.createengines.content.airflow.PortOpeningBlock;
 import com.createengines.engine.sim.Altitude;
-
+import com.createengines.engine.sim.BiomeAir;
+import com.createengines.engine.sim.IntakeAir;
+import com.createengines.engine.sim.Tuning;
 import com.createengines.engine.topology.EngineLayout;
 import com.createengines.engine.topology.EngineLayout.Cylinder;
+import com.createengines.engine.topology.EngineTopology;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.Level;
@@ -35,22 +42,22 @@ final class EngineAmbient {
 	 */
 	void readIntakeAir() {
 		Level level = engine.primary.getLevel();
-		if (level == null || !com.createengines.compat.pollution.PollutionCompat.pollutedIntake()) {
+		if (level == null || !PollutionCompat.pollutedIntake()) {
 			intakeLoss = 0;
 			return;
 		}
-		long full = com.createengines.compat.pollution.PollutionCompat.dirtiestAir();
+		long full = PollutionCompat.dirtiestAir();
 		double lost = 0;
 		int lines = 0;
 		for (EngineLayout.PortNetwork network : engine.layout.ports()) {
-			if (network.kind() != com.createengines.content.airflow.PortKind.INTAKE || network.outlets()
+			if (network.kind() != PortKind.INTAKE || network.outlets()
 				.isEmpty())
 				continue;
 			double dirt = 0;
 			for (BlockPos opening : network.outlets())
-				dirt += com.createengines.engine.sim.IntakeAir.dirt(
-					com.createengines.compat.pollution.PollutionCompat.gasAtMouth(level, opening), full);
-			lost += com.createengines.engine.sim.IntakeAir.loss(dirt / network.outlets()
+				dirt += IntakeAir.dirt(
+					PollutionCompat.gasAtMouth(level, opening), full);
+			lost += IntakeAir.loss(dirt / network.outlets()
 				.size(), network.filtering());
 			lines++;
 		}
@@ -59,17 +66,17 @@ final class EngineAmbient {
 
 	/** The air density where the engine is, from its height alone (or Sable's pressure). */
 	double heightDensity() {
-		if (!com.createengines.engine.sim.Tuning.altitudeThinning)
+		if (!Tuning.altitudeThinning)
 			return 1;
 		Level level = engine.primary.getLevel();
-		if (level != null && com.createengines.engine.sim.Tuning.sableAirPressure) {
+		if (level != null && Tuning.sableAirPressure) {
 			// With Sable the air is as thick as its own pressure says where the engine is, so a plane's ceiling is Sable's
-			double pressure = com.createengines.compat.sable.SableCompat.airPressure(level, engine.primary.getBlockPos());
+			double pressure = SableCompat.airPressure(level, engine.primary.getBlockPos());
 			if (!Double.isNaN(pressure))
 				return pressure;
 		}
 		return Altitude.density(level == null ? engine.primary.getBlockPos()
-			.getY() : com.createengines.compat.sable.SableCompat.worldY(level, engine.primary.getBlockPos()));
+			.getY() : SableCompat.worldY(level, engine.primary.getBlockPos()));
 	}
 
 	/** The air at the intakes in degrees Celsius, or {@link EngineSummary#NO_AIR_READING} while the biome's air is not read. */
@@ -82,14 +89,14 @@ final class EngineAmbient {
 	 */
 	double readBiomeAir() {
 		Level level = engine.primary.getLevel();
-		if (level == null || !com.createengines.engine.sim.Tuning.biomeIntakeAir) {
+		if (level == null || !Tuning.biomeIntakeAir) {
 			intakeCelsius = EngineSummary.NO_AIR_READING;
 			return 1;
 		}
 		double sum = 0;
 		int read = 0;
 		for (EngineLayout.PortNetwork network : engine.layout.ports()) {
-			if (network.kind() != com.createengines.content.airflow.PortKind.INTAKE)
+			if (network.kind() != PortKind.INTAKE)
 				continue;
 			for (BlockPos opening : network.outlets()) {
 				double degrees = celsiusAt(level, opening);
@@ -101,9 +108,9 @@ final class EngineAmbient {
 		}
 		double degrees = read == 0 ? celsiusAt(level, engine.primary.getBlockPos()) : sum / read;
 		if (Double.isNaN(degrees))
-			degrees = com.createengines.engine.sim.BiomeAir.REFERENCE_CELSIUS;
+			degrees = BiomeAir.REFERENCE_CELSIUS;
 		intakeCelsius = (float) degrees;
-		return com.createengines.engine.sim.BiomeAir.chargeTemperature(degrees);
+		return BiomeAir.chargeTemperature(degrees);
 	}
 
 	/**
@@ -112,8 +119,8 @@ final class EngineAmbient {
 	 */
 	void followBiomeAir(Level level) {
 		boolean read = intakeCelsius != EngineSummary.NO_AIR_READING;
-		if (read != com.createengines.engine.sim.Tuning.biomeIntakeAir
-			|| read && com.createengines.compat.sable.SableCompat.onStructure(level, engine.primary.getBlockPos()))
+		if (read != Tuning.biomeIntakeAir
+			|| read && SableCompat.onStructure(level, engine.primary.getBlockPos()))
 			engine.sim.setAirTemperature(readBiomeAir());
 	}
 
@@ -122,10 +129,10 @@ final class EngineAmbient {
 	 * cell, from a loaded chunk: {@code level.getBiome} blends with the cells round it, which at a chunk's edge loads the next.
 	 */
 	private static double celsiusAt(Level level, BlockPos pos) {
-		BlockPos where = com.createengines.compat.sable.SableCompat.worldBlockPos(level, pos);
+		BlockPos where = SableCompat.worldBlockPos(level, pos);
 		if (!level.isLoaded(where))
 			return Double.NaN;
-		return com.createengines.engine.sim.BiomeAir.celsius(level.getNoiseBiome(net.minecraft.core.QuartPos.fromBlock(where.getX()),
+		return BiomeAir.celsius(level.getNoiseBiome(net.minecraft.core.QuartPos.fromBlock(where.getX()),
 				net.minecraft.core.QuartPos.fromBlock(where.getY()), net.minecraft.core.QuartPos.fromBlock(where.getZ()))
 			.value()
 			.getBaseTemperature());
@@ -142,13 +149,13 @@ final class EngineAmbient {
 	 * any engine. Off a structure this costs one check.
 	 */
 	void watchWorldWater(Level level) {
-		if (!com.createengines.compat.sable.SableCompat.onStructure(level, engine.primary.getBlockPos())) {
+		if (!SableCompat.onStructure(level, engine.primary.getBlockPos())) {
 			worldWaterKnown = false;
 			return;
 		}
 		int now = worldWater(level);
 		if (worldWaterKnown && now != lastWorldWater)
-			com.createengines.engine.topology.EngineTopology.markDirty(level, engine.primary.getBlockPos());
+			EngineTopology.markDirty(level, engine.primary.getBlockPos());
 		lastWorldWater = now;
 		worldWaterKnown = true;
 	}
@@ -156,14 +163,14 @@ final class EngineAmbient {
 	int worldWater(Level level) {
 		int hash = 1;
 		for (Cylinder cylinder : engine.layout.cylinders()) {
-			hash = 31 * hash + (com.createengines.compat.sable.SableCompat.wetInWorld(level, cylinder.pos())
-				|| cylinder.head() != null && com.createengines.compat.sable.SableCompat.wetInWorld(level, cylinder.head()) ? 1 : 0);
+			hash = 31 * hash + (SableCompat.wetInWorld(level, cylinder.pos())
+				|| cylinder.head() != null && SableCompat.wetInWorld(level, cylinder.head()) ? 1 : 0);
 		}
 		for (var network : engine.layout.ports())
 			for (BlockPos outlet : network.outlets()) {
 				var state = level.getBlockState(outlet);
-				hash = 31 * hash + (state.getBlock() instanceof com.createengines.content.airflow.PortOpeningBlock
-					&& com.createengines.content.airflow.PortOpeningBlock.isFlooded(level, outlet, state) ? 1 : 0);
+				hash = 31 * hash + (state.getBlock() instanceof PortOpeningBlock
+					&& PortOpeningBlock.isFlooded(level, outlet, state) ? 1 : 0);
 			}
 		return hash;
 	}

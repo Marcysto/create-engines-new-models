@@ -284,30 +284,11 @@ final class EngineReadouts {
 		for (int i = 0; i < engine.models.size(); i++) {
 			Cylinder cylinder = engine.layout.cylinders()
 				.get(i);
-			if (cylinder.rotary()) {
-				if (LoadedBlocks.blockEntity(level, cylinder.pos()) instanceof RotorHousingBlockEntity housing)
-					housing.updateChamber(cylinder.chamber(), status(cylinder, engine.models.get(i)));
-				continue;
-			}
-			if (!(LoadedBlocks.blockEntity(level, cylinder.pos()) instanceof CylinderBlockEntity be))
-				continue;
-			CylinderModel model = engine.models.get(i);
-			CycleStats last = model == null ? null : model.lastCycle();
-			float timing = Float.NaN;
-			if (model != null && model.camshaft() != null && model.camshaft()
-				.isPhaseLocked())
-				timing = (float) model.timingError(engine.sim.direction());
-			FuelSpec fuel = model == null ? null : model.fuelSupply.fuel();
-			float charge = last == null || last.fuelInjected <= 0 ? Float.NaN : (float) last.compressionTemp;
-			List<BlockPos> outlets = engine.exhaust.openings(cylinder.exhaust());
-			be.updateStatus(new CylinderStatus(engine.layout.primary(), engine.faultsOf(cylinder),
-				last == null ? com.createengines.engine.sim.CycleResult.NONE : last.result, last != null && last.rich(),
-				(float) cylinder.tdcAngle(), timing, charge, fuel == null ? Float.NaN : (float) fuel.autoignitionTemp(),
-				cylinder.lobe(), outlets, last != null && last.lean(),
-				last == null || last.equivalence <= 0 ? Float.NaN : (float) last.equivalence, cylinder.sparkPlug(),
-				model == null ? 0 : (float) model.fouling(), model == null ? 0 : (float) model.lobeShift(),
-				engine.exhaust.openings(cylinder.intake()), last == null ? 0 : (float) last.preignition, engine.inputs.fuelCut(cylinder),
-				engine.exhaust.muffled(cylinder.exhaust()), InjectorHint.of(model), FlameKind.of(fuel)));
+			BlockEntity be = LoadedBlocks.blockEntity(level, cylinder.pos());
+			if (cylinder.rotary() && be instanceof RotorHousingBlockEntity housing)
+				housing.updateChamber(cylinder.chamber(), status(cylinder, engine.models.get(i)));
+			else if (!cylinder.rotary() && be instanceof CylinderBlockEntity body)
+				body.updateStatus(status(cylinder, engine.models.get(i)));
 		}
 
 		for (BlockPos pos : engine.layout.batteries())
@@ -385,18 +366,27 @@ final class EngineReadouts {
 		}
 	}
 
-	/** What a rotor chamber shows through goggles and effects. */
+	/**
+	 * What a cylinder or a rotor chamber shows through goggles and effects. A chamber has no cam: no timing, lobe or lobe shift,
+	 * and no rack to cut its fuel.
+	 */
 	CylinderStatus status(Cylinder cylinder, @Nullable CylinderModel model) {
+		boolean piston = !cylinder.rotary();
 		CycleStats last = model == null ? null : model.lastCycle();
+		float timing = Float.NaN;
+		if (piston && model != null && model.camshaft() != null && model.camshaft()
+			.isPhaseLocked())
+			timing = (float) model.timingError(engine.sim.direction());
 		FuelSpec fuel = model == null ? null : model.fuelSupply.fuel();
 		List<BlockPos> outlets = engine.exhaust.openings(cylinder.exhaust());
 		return new CylinderStatus(engine.layout.primary(), engine.faultsOf(cylinder),
 			last == null ? CycleResult.NONE : last.result, last != null && last.rich(), (float) cylinder.tdcAngle(),
-			Float.NaN, last == null || last.fuelInjected <= 0 ? Float.NaN : (float) last.compressionTemp,
-			fuel == null ? Float.NaN : (float) fuel.autoignitionTemp(), null, outlets, last != null && last.lean(),
-			last == null || last.equivalence <= 0 ? Float.NaN : (float) last.equivalence, cylinder.sparkPlug(),
-			model == null ? 0 : (float) model.fouling(), 0, engine.exhaust.openings(cylinder.intake()),
-			last == null ? 0 : (float) last.preignition, false, engine.exhaust.muffled(cylinder.exhaust()), InjectorHint.of(model),
+			timing, last == null || last.fuelInjected <= 0 ? Float.NaN : (float) last.compressionTemp,
+			fuel == null ? Float.NaN : (float) fuel.autoignitionTemp(), piston ? cylinder.lobe() : null, outlets,
+			last != null && last.lean(), last == null || last.equivalence <= 0 ? Float.NaN : (float) last.equivalence,
+			cylinder.sparkPlug(), model == null ? 0 : (float) model.fouling(), piston && model != null ? (float) model.lobeShift() : 0,
+			engine.exhaust.openings(cylinder.intake()), last == null ? 0 : (float) last.preignition,
+			piston && engine.inputs.fuelCut(cylinder), engine.exhaust.muffled(cylinder.exhaust()), InjectorHint.of(model),
 			FlameKind.of(fuel));
 	}
 

@@ -12,6 +12,7 @@ import com.createengines.engine.Signals;
 import com.createengines.engine.topology.EngineMember;
 import com.createengines.engine.sim.HeatRecovery;
 import com.createengines.engine.sim.Radiator;
+import com.createengines.engine.sim.TankSignal;
 import com.createengines.engine.sim.Tuning;
 import com.createengines.registry.CEFluids;
 import com.createengines.registry.CELang;
@@ -102,8 +103,7 @@ public class RadiatorBlockEntity extends SmartBlockEntity implements IHaveGoggle
 
 	/** What a comparator reads: 0 for an empty loop, 1 to 15 as it fills, 15 only when it is full. */
 	public int comparatorSignal() {
-		int amount = tank().getFluidAmount();
-		return amount <= 0 ? 0 : 1 + (int) (14L * Math.min(amount, CAPACITY) / CAPACITY);
+		return TankSignal.of(tank().getFluidAmount(), CAPACITY);
 	}
 
 	/** How well the coolant in the loop carries heat: 0 when it is empty. */
@@ -267,24 +267,15 @@ public class RadiatorBlockEntity extends SmartBlockEntity implements IHaveGoggle
 							continue;
 						BlockEntity entity = level.getBlockEntity(at);
 						double rpm = SableCompat.propWashRpm(entity, side.getOpposite());
-						if (rpm <= best || !PropWash.reaches(a, b, SableCompat.propWashRadius(entity)))
-							continue;
-						if (clearBetween(side, distance))
+						if (rpm > best && PropWash.reaches(a, b, SableCompat.propWashRadius(entity)))
 							best = rpm;
 					}
+				// Everything straight out from here to the propeller's distance has to be clear, so the first block ends it
 				if (!level.getBlockState(column).isAir())
 					break;
 			}
 		}
 		return best;
-	}
-
-	/** Whether the {@code distance - 1} blocks straight out from it on {@code side} are all air. */
-	private boolean clearBetween(Direction side, int distance) {
-		for (int k = 1; k < distance; k++)
-			if (!level.getBlockState(worldPosition.relative(side, k)).isAir())
-				return false;
-		return true;
 	}
 
 	/** How fast a moving structure is carrying it, blocks a second; 0 off one. */
