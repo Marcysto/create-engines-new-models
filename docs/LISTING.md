@@ -194,8 +194,9 @@ that changes how an existing engine behaves says so in its changelog. More on
   ticks; a Catalyst Port with nothing to refine no longer searches the recipes every tick, and one that is working
   picks up a changed recipe within two seconds of a data pack reload; the basin hint looks at mixing recipes only.
 - Changed (code only), **less code to carry**: methods and constructors that nothing called were taken out, a cylinder's and a
-  rotor chamber's goggle status are worked out in one place, and three tanks share one comparator formula. Nothing a player
-  sees or a world saves changes.
+  rotor chamber's goggle status are worked out in one place, three tanks share one comparator formula, and the JEI refinery
+  page draws its arrow with JEI's current call in place of one marked for removal. Nothing a player sees or a world saves
+  changes.
 
 ## Changelog for 2.10.0
 
