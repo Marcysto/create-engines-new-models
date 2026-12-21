@@ -1,5 +1,8 @@
 package com.createengines.content.refinery;
 
+import java.util.ArrayList;
+import java.util.List;
+
 import com.createengines.engine.sim.ColumnShape;
 import com.createengines.engine.sim.Tuning;
 
@@ -23,15 +26,14 @@ public final class BedLink {
 	public boolean ready(Level level, ColumnShape.Result shape) {
 		if (!shape.formed())
 			return false;
-		boolean found = false;
-		for (BlockPos at : positions(shape)) {
-			if (!level.isLoaded(at))
-				continue;
-			BlockState state = level.getBlockState(at);
-			if (CatalystSectionBlock.works(state))
-				found = true;
-		}
-		return found;
+		// Asked every tick of a running route, so it stops at the first and makes no list of the body
+		BlockPos.MutableBlockPos at = new BlockPos.MutableBlockPos();
+		for (int layer = 1; layer <= shape.height(); layer++)
+			for (int x = shape.layerX(layer); x < shape.layerX(layer) + shape.width(); x++)
+				for (int z = shape.layerZ(layer); z < shape.layerZ(layer) + shape.width(); z++)
+					if (level.isLoaded(at.set(x, shape.y() + layer, z)) && CatalystSectionBlock.works(level.getBlockState(at)))
+						return true;
+		return false;
 	}
 
 	/** Feed has passed through: in the wear mode, takes a step of wear off the most worn working bed each {@link #FEED_PER_STEP} mB. */
@@ -59,8 +61,8 @@ public final class BedLink {
 		}
 	}
 
-	private static java.util.List<BlockPos> positions(ColumnShape.Result shape) {
-		java.util.List<BlockPos> out = new java.util.ArrayList<>();
+	private static List<BlockPos> positions(ColumnShape.Result shape) {
+		List<BlockPos> out = new ArrayList<>();
 		for (int layer = 1; layer <= shape.height(); layer++)
 			for (int x = shape.layerX(layer); x < shape.layerX(layer) + shape.width(); x++)
 				for (int z = shape.layerZ(layer); z < shape.layerZ(layer) + shape.width(); z++)

@@ -57,6 +57,8 @@ public class SummingDifferentialBlockEntity extends GeneratingKineticBlockEntity
 	private float shareShownA = 0.5f;
 	private float shareShownB = 0.5f;
 	private DifferentialSum.Dropped dropped = DifferentialSum.Dropped.NONE;
+	/** What clients were last sent, so a look that changes none of it sends nothing. */
+	private Readout sent;
 	private int lookTicks;
 	/** What a side that is not an engine is charged. */
 	private final PlainDraw drawA;
@@ -262,7 +264,16 @@ public class SummingDifferentialBlockEntity extends GeneratingKineticBlockEntity
 		}
 		shareShownA = shown(shownA, impact, share, droppedA, droppedB);
 		shareShownB = shown(shownB, impact, 1 - share, droppedB, droppedA);
-		sendData();
+		Readout now = new Readout(Math.round(shownA * 10d), Math.round(shownB * 10d), Math.round(shareShownA * 100),
+			Math.round(shareShownB * 100), dropped, capacity);
+		if (!now.equals(sent)) {
+			sent = now;
+			sendData();
+		}
+	}
+
+	/** What the goggles show, as finely as they show it: the loads to a tenth and the shares in percent. */
+	private record Readout(long loadA, long loadB, int shareA, int shareB, DifferentialSum.Dropped dropped, float capacity) {
 	}
 
 	/** What a plain input can spare; nothing for one on the output's own network, which would be feeding itself. */

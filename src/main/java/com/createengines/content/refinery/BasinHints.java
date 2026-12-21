@@ -8,6 +8,8 @@ import com.createengines.content.GoggleLines;
 import com.createengines.engine.sim.ColumnAdvantage;
 import com.createengines.engine.sim.Heat;
 import com.createengines.registry.CELang;
+import com.simibubi.create.AllRecipeTypes;
+import com.simibubi.create.content.kinetics.mixer.MixingRecipe;
 import com.simibubi.create.content.processing.basin.BasinBlockEntity;
 import com.simibubi.create.content.processing.recipe.ProcessingRecipe;
 import com.simibubi.create.foundation.blockEntity.behaviour.fluid.SmartFluidTankBehaviour;
@@ -107,12 +109,12 @@ public final class BasinHints {
 	 */
 	private static double basinYield(Level level, FluidStack feed, RefiningRecipe route) {
 		double best = 0;
-		RecipeType<?> mixing = com.simibubi.create.AllRecipeTypes.MIXING.getType();
+		// Only the mixing recipes: the goggles ask every frame, and a modpack has tens of thousands of other ones
+		RecipeType<MixingRecipe> mixing = AllRecipeTypes.MIXING.getType();
 		for (RecipeHolder<?> holder : level.getRecipeManager()
-			.getRecipes()) {
+			.getAllRecipesFor(mixing)) {
 			Recipe<?> recipe = holder.value();
-			if (!(recipe instanceof ProcessingRecipe<?, ?> processing)
-				|| processing.getType() != mixing)
+			if (!(recipe instanceof ProcessingRecipe<?, ?> processing))
 				continue;
 			List<SizedFluidIngredient> in = processing.getFluidIngredients();
 			List<FluidStack> out = processing.getFluidResults();

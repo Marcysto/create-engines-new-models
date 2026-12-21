@@ -7,7 +7,7 @@ f8b95efcf5ffdab4 com/createengines/advancement/CETriggers.java
 c3f2579a09b2e2cb com/createengines/compat/pym/PymCompat.java
 95608d35f236d2d6 com/createengines/compat/sable/SableCompat.java
 2f35d43f1fdf89a8 com/createengines/content/NewPartIngredient.java
-05d5fbb1060dda71 com/createengines/content/refinery/RefiningRecipe.java
+66b8f4add4f158ac com/createengines/content/refinery/RefiningRecipe.java
 ea78f136efb3d58b com/createengines/gametest/CompatStructure.java
 201e4dfe0f8da826 com/createengines/gametest/TestEnergySinks.java
 a93c6dd920532182 com/createengines/gametest/WatchingPlayer.java

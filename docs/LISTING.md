@@ -190,6 +190,9 @@ that changes how an existing engine behaves says so in its changelog. More on
   what a Catalyst Port holds and the grade of a gasket were put into words by the server, so players of a dedicated
   server read them in English whatever their language. The Turbocharger's anti-lag dial and the Summing Differential's
   clutch dial can now be translated too.
+- Changed (speed only), **less work for the server**: a Summing Differential sends its readout when it changes, not every few
+  ticks; a Catalyst Port with nothing to refine no longer searches the recipes every tick, and one that is working
+  picks up a changed recipe within two seconds of a data pack reload; the basin hint looks at mixing recipes only.
 
 ## Changelog for 2.10.0
 
