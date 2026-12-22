@@ -3839,6 +3839,11 @@ Stages (each one ships and commits alone):
      any generator that is not one of the engine's own parts: a creative motor on the drive line is the test) or a loose block. The
      test engine's own creative motor is a generator too, so a design is built without it; the pack starts the engine itself.
      The test template's barrier wall is not a design. The 1 MiB cap is held where the design is saved, below.
+   - **A design as a pack keeps it** (`PackedDesign`, `PackedDesignGameTests`): every block's final state and full block entity data
+     (head fuel and the rest come back), counted from the design's lowest corner, saved as one NBT compound and rebuilt into a
+     `SchematicLevel` by setting final states first and loading data second, as the spike found it must be. A design read back scans
+     as the same engine. Capped at 1 MiB of NBT and 32768 blocks; reading refuses, whole and with `IllegalArgumentException`, an
+     unregistered or badly named block, a place outside the size, a bad size, too many blocks or too much data (a test per case).
    - Still to do in stage 1: the bench block with its blueprint slot, the packed block and its block entity (scan, adopt layout
      with the crank turning, tick, publish the scaled SU, heat and cooling through `Radiator.Supply`), ports, the miniature,
      hitbox, sound, goggles, save and reload, wear, unpacking and repacking.
