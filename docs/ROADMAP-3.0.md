@@ -3826,6 +3826,10 @@ Stages (each one ships and commits alone):
    goggles, save and reload, wear, unpacking. Tests: GameTests (runs; scaled rating; ports feed and exhaust; overheats under
    sustained load; survives reload; unpacks and repacks with nothing made or lost; wear mode off moves nothing) and unit tests for
    footprint, scale and outline arithmetic.
+   **Started 2026-12-22.** Done so far, each with its tests:
+   - **Sizes and footprint** (`PackSize`, `PackSizeTest`): 1/2, 1/4 and 1/8 with the first-proposal figures of the table above in
+     one place, and a design box's footprint (each edge divided by the size, rounded up, never below one block). The 8x3x3 four of
+     the thread stands in 4x2x2 cells at 1/2, 2x1x1 at 1/4 and 1x1x1 at 1/8.
 2. **The bench editor:** the 3D view (drawing the `SchematicLevel` as Ponder does), placing and removing from the inventory, the
    validation panel, the size chooser, blueprint import and export. The server checks every edit (size limit, block tags, as for
    blueprint imports). Tests: codec round trip, hostile packets, a visual smoke shot.
