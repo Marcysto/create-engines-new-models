@@ -743,11 +743,6 @@ public final class EngineController {
 		return ratings.asNew.figures();
 	}
 
-	/** How thick the air this engine breathes is right now (1 at sea level), as the world around it says. */
-	public double ambientDensity() {
-		return sim.ambientDensity();
-	}
-
 	/** Tells the engine how thick its air is, as {@code EngineAmbient} does on a moving structure. */
 	public void setAmbientDensityForTests(double density) {
 		sim.setAmbientDensity(density);

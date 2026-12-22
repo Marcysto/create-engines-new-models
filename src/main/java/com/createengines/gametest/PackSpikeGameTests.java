@@ -7,6 +7,7 @@ import java.util.Map;
 
 import com.createengines.content.camshaft.CamshaftBlockEntity;
 import com.createengines.content.crankshaft.CrankshaftBlockEntity;
+import com.createengines.engine.EngineAirProbe;
 import com.createengines.engine.EngineAnchor;
 import com.createengines.engine.EngineController;
 import com.createengines.engine.EngineState;
@@ -191,8 +192,8 @@ public class PackSpikeGameTests {
 
 			// Without an anchor the engine reads its own cell, which is at sea level here
 			crank.adoptLayout(layout, null);
-			helper.assertTrue(crank.controller().ambientDensity() == 1,
-				"Air at the design cell should be full: " + crank.controller().ambientDensity());
+			helper.assertTrue(EngineAirProbe.ambientDensity(crank.controller()) == 1,
+				"Air at the design cell should be full: " + EngineAirProbe.ambientDensity(crank.controller()));
 			crank.releaseEngine();
 
 			BlockPos high = helper.absolutePos(new BlockPos(0, 0, 0)).atY(300);
@@ -201,8 +202,8 @@ public class PackSpikeGameTests {
 			// The engine reads the middle of the block, as it does for a Sable structure
 			double expected = Altitude.density(300.5);
 			helper.assertTrue(expected < 1, "A block at 300 should have thin air: " + expected);
-			helper.assertTrue(Math.abs(crank.controller().ambientDensity() - expected) < 1e-9,
-				"The engine should breathe the air at its anchor, " + expected + ", not " + crank.controller().ambientDensity());
+			helper.assertTrue(Math.abs(EngineAirProbe.ambientDensity(crank.controller()) - expected) < 1e-9,
+				"The engine should breathe the air at its anchor, " + expected + ", not " + EngineAirProbe.ambientDensity(crank.controller()));
 			for (int i = 0; i < 30; i++)
 				crank.tick();
 			float celsius = crank.summary() == null ? EngineSummary.NO_AIR_READING : crank.summary().intakeCelsius();
