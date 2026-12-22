@@ -3781,9 +3781,29 @@ Stages (each one ships and commits alone):
      `adoptLayout` with a scanned layout, hosts an `EngineController`, and ticks 40 times by hand with a summary and no exception.
    - `EngineTopology` is bound to the server level (`WorldAttached`, `LevelTickEvent`), and a design level is never ticked, so a pack
      has to scan, adopt the layout and tick its own crank itself: it cannot lean on the world's topology index.
-   - **Still open:** the engine actually running (fuel, air and a starter or input shaft bridged in), publishing its scaled SU
-     through the kinetic network, the gear ratio read through Create's propagation, and the list of the controller's reaches
-     outside the level (pollution, altitude, biome air, fluids, effects). The stage is not done until a GameTest shows that.
+   - **2026-12-22, the engine runs in a design level.** A one-cylinder diesel copied into a `SchematicLevel`, given a crank already
+     turning and ticked by hand, reaches `RUNNING` on its own fuel and air and offers stress capacity (`aDesignEngineRunsOnItsOwn`).
+     What it took, each a thing stage 1 must keep:
+     - **A design level has no chunks.** Its chunk source answers every lookup with an empty chunk, so `LoadedBlocks.blockEntity`
+       found nothing and the cylinders saw no fuel (cause `NO_FUEL` with 250 mB in the head). `LoadedBlocks` now falls back to
+       `level.getBlockEntity` for a `SchematicLevel`; every other reach uses `isLoaded`, which already answers yes there. This is
+       the only adapter the controller needed.
+     - **No neighbour updates.** `setBlock` in a design level does not re-derive a state from its neighbours, so a chain drive
+       placed by hand is not joined to the next. A pack fills its level from a blueprint's final states (the test copies them from
+       an engine built in the world, with block entity data), never by placing.
+     - **Gear ratios** are read through Create's propagation in a level nothing ticks: `GearRatios.from` (the walk `CrankCoupling`
+       makes, returning each block's signed speed against the crank) gives the cam half the crank's speed. The pack sets each
+       kinetic block's speed from it every tick (`setSpeed`), since no network does; the controller reads the cam through
+       `getTheoreticalSpeed`.
+     - **Starting.** No network runs inside, so a starter or the creative motor in a design does nothing, and the test engine's
+       starter was left engaged by its redstone block (`CRANKING`, never `RUNNING`) until that block was removed. The pack starts
+       the engine by handing `adoptLayout` a `Motion` with the crank already turning; its own starter will do the same.
+     - **Not read yet:** pollution, Sable and biome air were off in the run, so their reaches (all in `EngineAmbient`, which reads
+       the design level's own height and biome) are untested here; the pack must give the engine the world position and biome of
+       the block, not of the far-off design cell. Publishing through the real kinetic network of the world, and scaling by size,
+       are stage 1: nothing here reaches the world yet.
+   - **Done when** a GameTest shows a packed one-cylinder design running and publishing its scaled SU. The running half is done;
+     the scaled SU is not, since it needs the packed block that stage 1 builds.
 1. **Packed Engine and its runtime, no editor yet:** the bench block with a plain blueprint slot (paste a
    string, press pack) standing in for the editor, so packing is at the bench from the first build; the one-engine and engines-only
    rules (a contraption, a loose block and a coupled pair are refused, each a test), footprint and multiblock, ports, scaling and heat, the miniature (baked mesh plus this mod's moving parts), hitbox, sound,

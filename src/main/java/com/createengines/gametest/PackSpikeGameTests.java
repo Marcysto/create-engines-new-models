@@ -1,9 +1,19 @@
 package com.createengines.gametest;
 
 import com.createengines.CreateEngines;
+import java.util.List;
+import java.util.Map;
+
+import com.createengines.content.camshaft.CamshaftBlockEntity;
 import com.createengines.content.crankshaft.CrankshaftBlockEntity;
+import com.createengines.engine.EngineController;
+import com.createengines.engine.EngineState;
+import com.createengines.engine.EngineSummary;
+import com.createengines.engine.sim.EngineSimulation;
+import com.createengines.engine.sim.Thermal;
 import com.createengines.engine.topology.EngineLayout;
 import com.createengines.engine.topology.EngineScanner;
+import com.createengines.engine.topology.GearRatios;
 
 import net.createmod.catnip.levelWrappers.SchematicLevel;
 import net.minecraft.core.BlockPos;
@@ -24,7 +34,7 @@ public class PackSpikeGameTests {
 	private static final BlockPos FAR = new BlockPos(1_000_000, 64, 1_000_000);
 
 	/** The same engine, built in a design level far away, scans to the same shape as built in the world. */
-	@GameTest(template = "empty")
+	@GameTest(template = "empty", batch = "pack-spike")
 	public static void aDesignLevelScansLikeTheWorld(GameTestHelper helper) {
 		TestEngine.build(helper.getLevel(), helper.absolutePos(BlockPos.ZERO), true);
 		EngineLayout real = EngineScanner.scan(helper.getLevel(), helper.absolutePos(TestEngine.PRIMARY));
@@ -51,7 +61,7 @@ public class PackSpikeGameTests {
 	 * What a pack's own tick would do: adopt the scanned layout on the design's crank and tick it by hand, since a design
 	 * level is never ticked by the server. Nothing may throw, and the engine must report a summary.
 	 */
-	@GameTest(template = "empty")
+	@GameTest(template = "empty", batch = "pack-spike")
 	public static void aDesignCrankHostsAnEngineAndTicks(GameTestHelper helper) {
 		SchematicLevel design = new SchematicLevel(FAR, helper.getLevel());
 		TestEngine.build(design, FAR, true);
@@ -68,6 +78,84 @@ public class PackSpikeGameTests {
 		for (int i = 0; i < 40; i++)
 			crank.tick();
 		helper.assertTrue(crank.summary() != null, "The hosted engine should report a summary");
+		helper.succeed();
+	}
+
+	/**
+	 * A design level does not run neighbour updates, so a block whose state follows its neighbours (a chain drive joined to the
+	 * next) keeps the state it was placed with. A design is therefore filled the way a blueprint fills it: with the final states
+	 * and data of an engine built in the world.
+	 */
+	private static void copyEngine(GameTestHelper helper, SchematicLevel design) {
+		BlockPos from = helper.absolutePos(BlockPos.ZERO);
+		TestEngine.build(helper.getLevel(), from, true);
+		for (int x = 0; x <= 7; x++)
+			for (int y = 0; y <= 6; y++)
+				for (int z = 0; z <= 6; z++) {
+					BlockPos offset = new BlockPos(x, y, z);
+					var state = helper.getLevel().getBlockState(from.offset(offset));
+					if (state.isAir())
+						continue;
+					BlockPos at = FAR.offset(offset);
+					design.setBlock(at, state, 3);
+					var source = helper.getLevel().getBlockEntity(from.offset(offset));
+					var target = design.getBlockEntity(at);
+					if (source != null && target != null)
+						target.loadWithComponents(source.saveWithFullMetadata(helper.getLevel().registryAccess()),
+							helper.getLevel().registryAccess());
+				}
+	}
+
+	/** The speed of the cam against the crank, read through Create's rotation propagation in a level that never ticks. */
+	@GameTest(template = "empty", batch = "pack-spike")
+	public static void aDesignsGearRatioIsReadThroughCreate(GameTestHelper helper) {
+		SchematicLevel design = new SchematicLevel(FAR, helper.getLevel());
+		copyEngine(helper, design);
+		EngineLayout layout = EngineScanner.scan(design, FAR.offset(TestEngine.PRIMARY));
+		helper.assertTrue(layout != null, "The design should scan");
+		List<BlockPos> crankLine = layout.segments().stream().map(EngineLayout.Segment::pos).toList();
+		Map<BlockPos, Float> ratios = GearRatios.from(design, crankLine, 64);
+		BlockPos lobe = layout.camLines().get(0).segments().get(0);
+		Float ratio = ratios.get(lobe);
+		helper.assertTrue(ratio != null, "The cam should be joined to the crank through the gearing: " + ratios.keySet());
+		helper.assertTrue(Math.abs(Math.abs(ratio) - 0.5f) < 1e-3, "The cam should turn at half the crank, not " + ratio);
+		helper.succeed();
+	}
+
+	/**
+	 * A design engine started the way a pack's own starter will (a crank already turning), with the cam's speed set from the
+	 * gear ratio, runs on its own fuel and air, and publishes a speed and a capacity.
+	 */
+	@GameTest(template = "empty", batch = "pack-spike", timeoutTicks = 600)
+	public static void aDesignEngineRunsOnItsOwn(GameTestHelper helper) {
+		SchematicLevel design = new SchematicLevel(FAR, helper.getLevel());
+		copyEngine(helper, design);
+		// The test engine's starter is switched on by a redstone block; a pack has no starter running until it is told to
+		design.removeBlock(FAR.offset(TestEngine.STARTER_POWER), false);
+		BlockPos primary = FAR.offset(TestEngine.PRIMARY);
+		EngineLayout layout = EngineScanner.scan(design, primary);
+		helper.assertTrue(layout != null, "The design should scan");
+		CrankshaftBlockEntity crank = (CrankshaftBlockEntity) design.getBlockEntity(primary);
+		EngineController.Motion spinning = new EngineController.Motion(0, EngineSimulation.rpmToOmega(300), 1, 1, 0, 1,
+			Thermal.NORMAL, false, null);
+		var head = (com.createengines.content.head.CylinderHeadBlockEntity) design.getBlockEntity(FAR.offset(TestEngine.HEAD));
+		int fuelBefore = head.tank().getFluidAmount();
+		helper.assertTrue(fuelBefore > 0, "The design's head should hold the fuel it was copied with: " + fuelBefore);
+		crank.adoptLayout(layout, spinning);
+
+		List<BlockPos> crankLine = layout.segments().stream().map(EngineLayout.Segment::pos).toList();
+		Map<BlockPos, Float> ratios = GearRatios.from(design, crankLine, 64);
+		CamshaftBlockEntity cam = (CamshaftBlockEntity) design.getBlockEntity(layout.camLines().get(0).segments().get(0));
+		float ratio = ratios.get(cam.getBlockPos());
+		for (int i = 0; i < 400; i++) {
+			cam.setSpeed(crank.getTheoreticalSpeed() * ratio);
+			crank.tick();
+		}
+		EngineSummary summary = crank.summary();
+		helper.assertTrue(summary != null, "The engine should report a summary");
+		helper.assertTrue(summary.state() == EngineState.RUNNING, "The engine should run on its own: " + summary
+			+ ", fuel " + fuelBefore + " -> " + head.tank().getFluidAmount() + ", crank speed " + crank.getTheoreticalSpeed() + ", capacity " + crank.publishedCapacity());
+		helper.assertTrue(crank.publishedCapacity() > 0, "The engine should offer capacity: " + crank.publishedCapacity());
 		helper.succeed();
 	}
 }
