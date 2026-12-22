@@ -465,6 +465,10 @@ public final class VisualSmokeTest {
 			if (minecraft.screen instanceof TitleScreen || minecraft.screen instanceof AccessibilityOnboardingScreen) {
 				worldRequested = true;
 				minecraft.options.pauseOnLostFocus = false;
+				// No tutorial toast: one that comes up after the churn's resource reload draws glyphs for the first time and has
+				// crashed the client in vanilla's font code ("Image is not allocated"), in a different row each time
+				minecraft.options.tutorialStep = net.minecraft.client.tutorial.TutorialSteps.NONE;
+				minecraft.getTutorial().setStep(net.minecraft.client.tutorial.TutorialSteps.NONE);
 				createWorld(minecraft);
 			}
 			return;
