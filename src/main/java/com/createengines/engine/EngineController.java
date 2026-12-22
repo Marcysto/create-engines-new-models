@@ -197,6 +197,9 @@ public final class EngineController {
 		double idleViscous = 0;
 		double parts = layout.segments()
 			.size();
+		// A packed engine's size, from its anchor; an engine built in the world is full size
+		EngineScale size = primary.anchor() != null ? primary.anchor()
+			.scale() : EngineScale.FULL;
 		for (Cylinder cylinder : layout.cylinders()) {
 			if (CylinderFault.disables(faultsOf(cylinder))) {
 				models.add(null);
@@ -211,10 +214,10 @@ public final class EngineController {
 			Camshaft camshaft = cylinder.camLine() >= 0 ? camshafts.get(cylinder.camLine()) : null;
 			// A rotor's ports are cut in its housing, so it needs no camshaft to time them
 			CylinderModel model = cylinder.rotary()
-				? CylinderModel.rotary(CEDataMaps.rotaryStats().apply(PrecisionParts.rotarySpec(cylinder.precision())), CamProfiles.rotary(),
+				? CylinderModel.rotary(size.apply(CEDataMaps.rotaryStats().apply(PrecisionParts.rotarySpec(cylinder.precision()))), CamProfiles.rotary(),
 					cylinder.tdcAngle(), cylinder.chamber())
-				: new CylinderModel(CEDataMaps.partStats(PrecisionParts.has(cylinder.precision(), PrecisionParts.BORE))
-						.apply(PrecisionParts.spec(cylinder.precision(), cylinder.effects())), CamProfiles.basic(), cylinder.tdcAngle(),
+				: new CylinderModel(size.apply(CEDataMaps.partStats(PrecisionParts.has(cylinder.precision(), PrecisionParts.BORE))
+						.apply(PrecisionParts.spec(cylinder.precision(), cylinder.effects()))), CamProfiles.basic(), cylinder.tdcAngle(),
 					camshaft, cylinder.lobeAngle());
 			model.fuelSupply = CylinderFault.NO_INJECTOR.in(cylinder.faults()) ? FuelSupply.NONE : carburetted[models.size()] ? new CarburettedSupply(fuelGallery) : fuelGallery;
 			model.ignition = !cylinder.sparkPlug() ? IgnitionSource.NONE : cylinder.plasma() ? plugs.plasmaIgnition() : plugs;
@@ -343,7 +346,7 @@ public final class EngineController {
 			.setTemperature(motion == null ? 0 : motion.temperature());
 		sim.setCoolant(coolant);
 		sim.setRadiators(layout.radiators()
-			.isEmpty() ? com.createengines.engine.sim.Radiator.NONE : new RadiatorBank(level, layout.radiators()));
+			.isEmpty() ? com.createengines.engine.sim.Radiator.NONE : size.cool(new RadiatorBank(level, layout.radiators())));
 		sim.setThermalLive(true);
 		sim.setAmbientDensity(ambient.airDensity());
 		sim.setAirTemperature(ambient.readBiomeAir());

@@ -1,0 +1,130 @@
+package com.createengines.content.pack;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Map;
+
+import org.jetbrains.annotations.Nullable;
+
+import com.createengines.content.crankshaft.CrankshaftBlockEntity;
+import com.createengines.engine.EngineAnchor;
+import com.createengines.engine.EngineController;
+import com.createengines.engine.EngineSummary;
+import com.createengines.engine.sim.EngineSimulation;
+import com.createengines.engine.sim.Thermal;
+import com.createengines.engine.topology.EngineLayout;
+import com.createengines.engine.topology.GearRatios;
+
+import com.simibubi.create.content.kinetics.base.KineticBlockEntity;
+
+import net.createmod.catnip.levelWrappers.SchematicLevel;
+import net.minecraft.core.BlockPos;
+import net.minecraft.world.level.Level;
+
+/**
+ * A design running as a packed engine (benchtop designer, docs/ROADMAP-3.0.md): the design filled into its own level, the real
+ * scanner's engine hosted on the design's crank, and everything the world would have done for it done here instead. A design
+ * level is never ticked by the server, so the pack ticks the crank itself (stage 0's findings, in the roadmap entry):
+ * <ul>
+ * <li>the engine is scanned once and given to the crank with {@code adoptLayout}, its crank already turning, since no network
+ * runs inside to start it;</li>
+ * <li>every kinetic block of the drive line is given its speed from the crank's, through the ratios Create's own propagation
+ * gives ({@link GearRatios}), since no network sets them;</li>
+ * <li>the world around the engine (air, biome, pollution) is read at the block the pack stands in, and the size is applied to
+ * the cylinders and the radiators, both through an {@link EngineAnchor}.</li>
+ * </ul>
+ * What it offers the world is {@link #speed} and {@link #capacity}; the packed block publishes them to its own network. A pack
+ * does not save here: the design (and with it every block's data) is what the packed block stores.
+ */
+public final class PackedEngine {
+
+	/** Where the design level's cells are: far from every loaded chunk, so nothing in it is also in the world. */
+	public static final BlockPos CORNER = new BlockPos(1_000_000, 64, 1_000_000);
+
+	/** Revolutions a minute a pack's crank is turning at when it starts: what its own starter will do. */
+	public static final double STARTING_RPM = 300;
+
+	/** Most kinetic blocks looked through for the drive line, as the bench's check does. */
+	private static final int DRIVE_LIMIT = PackRules.DRIVE_LIMIT;
+
+	private final SchematicLevel design;
+	private final PackSize size;
+	private final CrankshaftBlockEntity crank;
+	private final Map<BlockPos, Float> ratios;
+	private final List<KineticBlockEntity> driven = new ArrayList<>();
+
+	private PackedEngine(SchematicLevel design, PackSize size, CrankshaftBlockEntity crank, Map<BlockPos, Float> ratios) {
+		this.design = design;
+		this.size = size;
+		this.crank = crank;
+		this.ratios = ratios;
+		for (BlockPos pos : ratios.keySet())
+			if (!pos.equals(crank.getBlockPos()) && design.getBlockEntity(pos) instanceof KineticBlockEntity be)
+				driven.add(be);
+	}
+
+	/**
+	 * Fills a design level with the design and starts its engine, at {@code size}, standing at {@code anchor} in {@code world}.
+	 *
+	 * @return the running pack, or null if the design holds no working engine (the bench refuses those before it packs)
+	 */
+	public static @Nullable PackedEngine start(Level world, BlockPos anchor, PackedDesign design, PackSize size) {
+		SchematicLevel level = design.build(world, CORNER);
+		List<BlockPos> blocks = new ArrayList<>(design.entries()
+			.size());
+		for (PackedDesign.Entry entry : design.entries())
+			blocks.add(CORNER.offset(entry.offset()));
+		PackRules.Result verdict = PackRules.check(level, blocks);
+		EngineLayout layout = verdict.layout();
+		if (!verdict.accepted() || layout == null
+			|| !(level.getBlockEntity(layout.primary()) instanceof CrankshaftBlockEntity crank))
+			return null;
+
+		crank.anchorTo(new EngineAnchor(world, anchor, size.scale()));
+		EngineController.Motion spinning = new EngineController.Motion(0, EngineSimulation.rpmToOmega(STARTING_RPM), 1, 1, 0, 1,
+			Thermal.NORMAL, false, null);
+		crank.adoptLayout(layout, spinning);
+		List<BlockPos> crankLine = layout.segments()
+			.stream()
+			.map(EngineLayout.Segment::pos)
+			.toList();
+		return new PackedEngine(level, size, crank, GearRatios.from(level, crankLine, DRIVE_LIMIT));
+	}
+
+	/** One tick of the engine: the drive line follows the crank, then the crank runs the engine. */
+	public void tick() {
+		float turning = crank.getTheoreticalSpeed();
+		for (KineticBlockEntity be : driven)
+			be.setSpeed(turning * ratios.get(be.getBlockPos()));
+		crank.tick();
+	}
+
+	public PackSize size() {
+		return size;
+	}
+
+	/** The design level the engine runs in. */
+	public SchematicLevel level() {
+		return design;
+	}
+
+	/** The engine's crankshaft, the primary of the engine hosted in the design. */
+	public CrankshaftBlockEntity crank() {
+		return crank;
+	}
+
+	/** What the engine reports, or null before its first tick. */
+	public @Nullable EngineSummary summary() {
+		return crank.summary();
+	}
+
+	/** The speed the crank turns at, in rotations a minute (signed), as it would offer to a network. */
+	public float speed() {
+		return crank.getTheoreticalSpeed();
+	}
+
+	/** The stress capacity the engine offers at that speed, as it would offer to a network. */
+	public float capacity() {
+		return crank.publishedCapacity();
+	}
+}

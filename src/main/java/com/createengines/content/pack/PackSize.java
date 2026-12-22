@@ -1,5 +1,7 @@
 package com.createengines.content.pack;
 
+import com.createengines.engine.EngineScale;
+
 /**
  * The three sizes a design is packed at (benchtop designer, docs/ROADMAP-3.0.md) and what each does to the engine inside. The
  * figures are the author's first proposal, none approved, and they live here and nowhere else so that tuning them after playing
@@ -27,6 +29,12 @@ public enum PackSize {
 		this.output = output;
 		this.fuel = fuel;
 		this.cooling = cooling;
+	}
+
+	/** What this size does to the engine inside: output and fuel penalty on the cylinders' swept volume and friction, cooling on the radiators.
+	 * Friction scales with the output (a smaller cylinder rubs less) and with the fuel penalty on top (it rubs more per SU). */
+	public EngineScale scale() {
+		return new EngineScale(output, output * fuel, cooling);
 	}
 
 	/** The edge of a design box is divided by this: 2, 4 or 8. */

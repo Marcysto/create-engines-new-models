@@ -3844,9 +3844,20 @@ Stages (each one ships and commits alone):
      `SchematicLevel` by setting final states first and loading data second, as the spike found it must be. A design read back scans
      as the same engine. Capped at 1 MiB of NBT and 32768 blocks; reading refuses, whole and with `IllegalArgumentException`, an
      unregistered or badly named block, a place outside the size, a bad size, too many blocks or too much data (a test per case).
-   - Still to do in stage 1: the bench block with its blueprint slot, the packed block and its block entity (scan, adopt layout
-     with the crank turning, tick, publish the scaled SU, heat and cooling through `Radiator.Supply`), ports, the miniature,
-     hitbox, sound, goggles, save and reload, wear, unpacking and repacking.
+   - **A design running at a size** (`PackedEngine`, `EngineScale`, `PackedEngineGameTests`, `EngineScaleTest`): the runtime the
+     packed block will tick. It fills a design level from a `PackedDesign`, asks `PackRules` for the engine, hands the crank an
+     `EngineAnchor` (now carrying an `EngineScale`) and adopts the layout with the crank already turning (300 rpm), then each
+     tick sets the drive line's speeds from the crank's through `GearRatios` and ticks the crank. A design with no accepted
+     engine does not start. The size reaches the engine from outside `engine/sim`: `EngineController` applies `EngineScale` to
+     each cylinder's spec (swept volume and shot by the output, both frictions by output times the fuel penalty, as
+     `PackSize.scale()` gives them) and wraps the radiators so quality scales by the cooling share and the boil each radiator is
+     told is scaled back to the heat it really shed (the `boiled` point the spike found). An engine in the world has the full
+     scale, which hands back the same spec and supply, so no existing build changes. Tests: at 1/2, 1/4 and 1/8 the design runs
+     and offers less capacity each step; two packs of one design keep their own fuel; arithmetic of the scale and the radiator
+     wrapper. Heat under sustained load is shown with the packed block, where it can be run for long.
+   - Still to do in stage 1: the bench block with its blueprint slot, the packed block and its block entity (tick the runtime,
+     publish its speed and capacity to the world's network, save and load the design), ports, the miniature, hitbox, sound,
+     goggles, wear, unpacking and repacking.
 2. **The bench editor:** the 3D view (drawing the `SchematicLevel` as Ponder does), placing and removing from the inventory, the
    validation panel, the size chooser, blueprint import and export. The server checks every edit (size limit, block tags, as for
    blueprint imports). Tests: codec round trip, hostile packets, a visual smoke shot.
