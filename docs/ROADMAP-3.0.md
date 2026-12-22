@@ -3773,6 +3773,17 @@ Stages (each one ships and commits alone):
    with fuel, air and the shaft bridged to the packed block, and walk Create's rotation propagation inside it for a gear ratio. List
    every place the scanner or the inputs reach outside the wrapped level (neighbour lookups, world fluids, pollution, altitude) and
    give each an adapter. Done when a GameTest shows a packed one-cylinder design running and publishing its scaled SU.
+   **Started 2026-12-21** (`PackSpikeGameTests`, passing on NeoForge 1.21.1). Found so far:
+   - `EngineScanner.scan` on a plain `SchematicLevel` anchored a million blocks from any loaded chunk gives the same cylinder, crank
+     segment, port, cam line, head and member counts as the same engine built in the world, and is not `incomplete`. The level's
+     cells read as loaded wherever the anchor is, so no `isLoaded` adapter is needed.
+   - The design's crankshaft block entity belongs to the design level (`getLevel()` is the `SchematicLevel`), takes
+     `adoptLayout` with a scanned layout, hosts an `EngineController`, and ticks 40 times by hand with a summary and no exception.
+   - `EngineTopology` is bound to the server level (`WorldAttached`, `LevelTickEvent`), and a design level is never ticked, so a pack
+     has to scan, adopt the layout and tick its own crank itself: it cannot lean on the world's topology index.
+   - **Still open:** the engine actually running (fuel, air and a starter or input shaft bridged in), publishing its scaled SU
+     through the kinetic network, the gear ratio read through Create's propagation, and the list of the controller's reaches
+     outside the level (pollution, altitude, biome air, fluids, effects). The stage is not done until a GameTest shows that.
 1. **Packed Engine and its runtime, no editor yet:** the bench block with a plain blueprint slot (paste a
    string, press pack) standing in for the editor, so packing is at the bench from the first build; the one-engine and engines-only
    rules (a contraption, a loose block and a coupled pair are refused, each a test), footprint and multiblock, ports, scaling and heat, the miniature (baked mesh plus this mod's moving parts), hitbox, sound,
