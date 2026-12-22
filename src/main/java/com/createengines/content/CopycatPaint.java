@@ -1,5 +1,6 @@
 package com.createengines.content;
 
+import com.createengines.compat.copycats.CopycatsPlusCompat;
 import com.simibubi.create.content.decoration.copycat.CopycatBlock;
 import com.simibubi.create.content.decoration.copycat.CopycatBlockEntity;
 
@@ -11,11 +12,12 @@ import net.minecraft.world.item.DyeItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 
 /**
- * Dyeing an Engine Casing that a Create copycat is copying: the copycat keeps the casing as its material, so a dye (or a
+ * Dyeing an Engine Casing that a Create copycat (or a Create: Copycats+ one, see {@link CopycatsPlusCompat}) is copying: the copycat keeps the casing as its material, so a dye (or a
  * bucket of water) used on the copycat changes the {@link EngineCasingBlock#PAINT} of that material, and the copy is tinted
  * exactly as the casing itself would be. A dye is kept, as it is on the casing.
  */
@@ -46,17 +48,26 @@ public final class CopycatPaint {
 			paint = CasingPaint.NONE;
 		else
 			return false;
-		if (!(level.getBlockState(pos).getBlock() instanceof CopycatBlock)
-			|| !(level.getBlockEntity(pos) instanceof CopycatBlockEntity copycat))
+		BlockEntity be = level.getBlockEntity(pos);
+		boolean changed;
+		if (level.getBlockState(pos).getBlock() instanceof CopycatBlock && be instanceof CopycatBlockEntity copycat)
+			changed = paintCreate(copycat, paint, !level.isClientSide);
+		else
+			changed = be != null && CopycatsPlusCompat.paint(be, paint, !level.isClientSide);
+		if (!changed)
 			return false;
+		if (!level.isClientSide)
+			level.playSound(null, pos, paint == CasingPaint.NONE ? SoundEvents.BUCKET_EMPTY : SoundEvents.DYE_USE,
+				SoundSource.BLOCKS, 1, 1);
+		return true;
+	}
+
+	private static boolean paintCreate(CopycatBlockEntity copycat, CasingPaint paint, boolean apply) {
 		BlockState material = copycat.getMaterial();
 		if (!material.hasProperty(EngineCasingBlock.PAINT) || material.getValue(EngineCasingBlock.PAINT) == paint)
 			return false;
-		if (!level.isClientSide) {
+		if (apply)
 			copycat.setMaterial(material.setValue(EngineCasingBlock.PAINT, paint));
-			level.playSound(null, pos, paint == CasingPaint.NONE ? SoundEvents.BUCKET_EMPTY : SoundEvents.DYE_USE,
-				SoundSource.BLOCKS, 1, 1);
-		}
 		return true;
 	}
 }
