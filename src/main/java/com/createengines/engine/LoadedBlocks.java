@@ -19,6 +19,19 @@ public final class LoadedBlocks {
 	}
 
 	/**
+	 * Whether the chunk holding {@code pos} is loaded, as {@code Level.isLoaded} says, but allocating nothing. The level's own
+	 * answer goes through {@code ServerChunkCache.hasChunk}, which builds a {@code ChunkPos} (24 bytes) for every call: the JIT
+	 * drops it only when it inlines the whole chain, so a block asking each tick allocated or not as the compiler happened to
+	 * go (the alternator's allocation test failed now and then on it). A design level holds all of its blocks.
+	 */
+	public static boolean isLoaded(Level level, BlockPos pos) {
+		if (level instanceof SchematicLevel)
+			return level.isLoaded(pos);
+		return !level.isOutsideBuildHeight(pos) && level.getChunkSource()
+			.getChunkNow(pos.getX() >> 4, pos.getZ() >> 4) != null;
+	}
+
+	/**
 	 * The block entity at {@code pos}, or null if there is none or its chunk is not loaded. One chunk lookup, which
 	 * answers both questions: asking {@code isLoaded} and then {@code getBlockEntity} looked the chunk up twice, and
 	 * this runs a dozen times per engine per tick.
