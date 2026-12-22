@@ -1,15 +1,20 @@
 package com.createengines.gametest;
 
 import com.createengines.CreateEngines;
+import com.createengines.config.CEConfig;
 import java.util.List;
 import java.util.Map;
 
 import com.createengines.content.camshaft.CamshaftBlockEntity;
 import com.createengines.content.crankshaft.CrankshaftBlockEntity;
+import com.createengines.engine.EngineAnchor;
 import com.createengines.engine.EngineController;
 import com.createengines.engine.EngineState;
 import com.createengines.engine.EngineSummary;
+import com.createengines.engine.sim.Altitude;
+import com.createengines.engine.sim.BiomeAir;
 import com.createengines.engine.sim.EngineSimulation;
+import com.createengines.engine.sim.Tuning;
 import com.createengines.engine.sim.Thermal;
 import com.createengines.engine.topology.EngineLayout;
 import com.createengines.engine.topology.EngineScanner;
@@ -17,6 +22,7 @@ import com.createengines.engine.topology.GearRatios;
 
 import net.createmod.catnip.levelWrappers.SchematicLevel;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.QuartPos;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.neoforged.neoforge.gametest.GameTestHolder;
@@ -157,5 +163,58 @@ public class PackSpikeGameTests {
 			+ ", fuel " + fuelBefore + " -> " + head.tank().getFluidAmount() + ", crank speed " + crank.getTheoreticalSpeed() + ", capacity " + crank.publishedCapacity());
 		helper.assertTrue(crank.publishedCapacity() > 0, "The engine should offer capacity: " + crank.publishedCapacity());
 		helper.succeed();
+	}
+
+	private static void setBiomeAir(boolean on) {
+		CEConfig.BIOME_INTAKE_AIR.set(on);
+		CEConfig.BIOME_INTAKE_AIR.save();
+		CEConfig.applyTuning();
+	}
+
+	/**
+	 * An engine in a design level reads the world at its anchor, the block the pack stands in, not at the far-off design cell:
+	 * its air thins with the anchor's height, and (with the setting on) takes the anchor's biome for its intake air.
+	 */
+	@GameTest(template = "empty", batch = "pack-spike", timeoutTicks = 200)
+	public static void aDesignEngineReadsTheWorldAtItsAnchor(GameTestHelper helper) {
+		boolean thinning = Tuning.altitudeThinning;
+		try {
+			Tuning.altitudeThinning = true;
+			// Through the config and saved, as the biome air tests do: a config saved by an earlier test is read back mid-test
+			setBiomeAir(true);
+			SchematicLevel design = new SchematicLevel(FAR, helper.getLevel());
+			copyEngine(helper, design);
+			BlockPos primary = FAR.offset(TestEngine.PRIMARY);
+			EngineLayout layout = EngineScanner.scan(design, primary);
+			helper.assertTrue(layout != null, "The design should scan");
+			CrankshaftBlockEntity crank = (CrankshaftBlockEntity) design.getBlockEntity(primary);
+
+			// Without an anchor the engine reads its own cell, which is at sea level here
+			crank.adoptLayout(layout, null);
+			helper.assertTrue(crank.controller().ambientDensity() == 1,
+				"Air at the design cell should be full: " + crank.controller().ambientDensity());
+			crank.releaseEngine();
+
+			BlockPos high = helper.absolutePos(new BlockPos(0, 0, 0)).atY(300);
+			crank.anchorTo(new EngineAnchor(helper.getLevel(), high));
+			crank.adoptLayout(layout, null);
+			// The engine reads the middle of the block, as it does for a Sable structure
+			double expected = Altitude.density(300.5);
+			helper.assertTrue(expected < 1, "A block at 300 should have thin air: " + expected);
+			helper.assertTrue(Math.abs(crank.controller().ambientDensity() - expected) < 1e-9,
+				"The engine should breathe the air at its anchor, " + expected + ", not " + crank.controller().ambientDensity());
+			for (int i = 0; i < 30; i++)
+				crank.tick();
+			float celsius = crank.summary() == null ? EngineSummary.NO_AIR_READING : crank.summary().intakeCelsius();
+			float world = (float) BiomeAir.celsius(helper.getLevel()
+				.getNoiseBiome(QuartPos.fromBlock(high.getX()), QuartPos.fromBlock(high.getY()), QuartPos.fromBlock(high.getZ()))
+				.value()
+				.getBaseTemperature());
+			helper.assertTrue(Math.abs(celsius - world) < 0.01f, "The intake air should be the anchor's biome, " + world + ", not " + celsius);
+			helper.succeed();
+		} finally {
+			Tuning.altitudeThinning = thinning;
+			setBiomeAir(false);
+		}
 	}
 }

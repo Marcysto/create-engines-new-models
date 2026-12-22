@@ -485,7 +485,7 @@ public final class EngineController {
 		} else if (ticks % AIR_INTERVAL == 0 && (ambient.intakeLoss > 0 || com.createengines.compat.pollution.PollutionCompat.pollutedIntake()))
 			sim.setAmbientDensity(ambient.airDensity());
 		if (ticks % AIR_INTERVAL == 0)
-			ambient.followBiomeAir(level);
+			ambient.followBiomeAir();
 		// SU per RPM of the shaft for each unit of torque: a faster shaft carries the same SU in less per RPM
 		double torqueScale = CEConfig.STRESS_PER_TORQUE.get() / speedScale();
 
@@ -741,6 +741,11 @@ public final class EngineController {
 	/** The engine's figures as built and as new, or null while measured ({@link AsNewRating}); asking keeps them measured. */
 	public @Nullable PlateFigures asNewFigures() {
 		return ratings.asNew.figures();
+	}
+
+	/** How thick the air this engine breathes is right now (1 at sea level), as the world around it says. */
+	public double ambientDensity() {
+		return sim.ambientDensity();
 	}
 
 	/** Tells the engine how thick its air is, as {@code EngineAmbient} does on a moving structure. */

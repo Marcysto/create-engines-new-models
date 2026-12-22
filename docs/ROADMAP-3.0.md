@@ -3798,12 +3798,28 @@ Stages (each one ships and commits alone):
      - **Starting.** No network runs inside, so a starter or the creative motor in a design does nothing, and the test engine's
        starter was left engaged by its redstone block (`CRANKING`, never `RUNNING`) until that block was removed. The pack starts
        the engine by handing `adoptLayout` a `Motion` with the crank already turning; its own starter will do the same.
-     - **Not read yet:** pollution, Sable and biome air were off in the run, so their reaches (all in `EngineAmbient`, which reads
-       the design level's own height and biome) are untested here; the pack must give the engine the world position and biome of
-       the block, not of the far-off design cell. Publishing through the real kinetic network of the world, and scaling by size,
-       are stage 1: nothing here reaches the world yet.
-   - **Done when** a GameTest shows a packed one-cylinder design running and publishing its scaled SU. The running half is done;
-     the scaled SU is not, since it needs the packed block that stage 1 builds.
+     - **Not read yet:** publishing through the real kinetic network of the world is stage 1: nothing here reaches the world yet.
+   - **2026-12-22, the reaches outside the design level, each with its adapter.** An engine reads the world in three places
+     (`EngineAmbient` and `EngineExhaust`), all of which would have read the far-off design cell. `EngineAnchor` (the level and
+     block the pack stands in) now answers all three: a crank given one with `anchorTo` before `adoptLayout` takes its air
+     thickness from the anchor's height (Sable's pressure included), its intake temperature from the anchor's biome, and its
+     intake dirt and exhaust pollution at the anchor. No anchor, no change: an engine in the world reads its own cell as before
+     (`aDesignEngineReadsTheWorldAtItsAnchor`). Not an adapter yet, left for stage 1 because each belongs to the packed block: the
+     wet check (`watchWorldWater` reads Sable on the design cell, so a pack on a Sable structure is not seen to go under;
+     the pack block's own water test is what stops it, "never runs underwater"), and the rebuild path (`EngineController.tick`
+     asks `EngineTopology.rebuild` of the world's index, which a design level is not in: a pack rescans itself).
+   - **2026-12-22, scaling needs no change to `engine/sim`.** Both questions the plan said to check first are answered:
+     - `PartStats.apply` takes any scale (the 0.1 floor is the data map codec's, not the arithmetic's), so a pack hands each
+       cylinder displacement, fuel per shot and friction scales by the Output figure; a four-cylinder crude engine's dyno peak follows it
+       (`PackScaleTest`: 0.60, 0.35 and 0.20 land within a tenth of the share, the 1/8 at 0.187 because pumping loss does not
+       scale; stage 5 sets the Output figures to land the shares they promise). `CylinderSpec` refuses nothing.
+     - Cooling goes through `Radiator.Supply`, which `RadiatorBank` implements outside the sim: a pack wraps it and scales
+       `quality`. `Radiator.shed` is linear in quality, so a 12% quality sheds 12%. One thing to handle in stage 1: `boiled`
+       divides by quality, so a scaled quality boils more coolant per heat shed; the wrapper scales what `ran` reports back to
+       match, or the pack's coolant is not a tank at all and nothing boils.
+   - **Done when** a GameTest shows a packed one-cylinder design running and publishing its scaled SU. The running half is done,
+     and the scale is shown in the simulation; publishing the scaled SU needs the packed block that stage 1 builds, so that half
+     moves there.
 1. **Packed Engine and its runtime, no editor yet:** the bench block with a plain blueprint slot (paste a
    string, press pack) standing in for the editor, so packing is at the bench from the first build; the one-engine and engines-only
    rules (a contraption, a loose block and a coupled pair are refused, each a test), footprint and multiblock, ports, scaling and heat, the miniature (baked mesh plus this mod's moving parts), hitbox, sound,

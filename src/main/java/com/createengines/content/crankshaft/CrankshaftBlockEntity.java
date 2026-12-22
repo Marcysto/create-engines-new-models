@@ -15,6 +15,7 @@ import com.createengines.content.effects.EngineEffects;
 import com.createengines.content.effects.MechanicalNoise;
 import com.createengines.config.CEClientConfig;
 import com.createengines.engine.Diagnosis;
+import com.createengines.engine.EngineAnchor;
 import com.createengines.engine.EngineController;
 import com.createengines.engine.EngineState;
 import com.createengines.engine.EngineSummary;
@@ -270,6 +271,18 @@ public class CrankshaftBlockEntity extends GeneratingKineticBlockEntity implemen
 			return;
 		controller = new EngineController(this, controller.layout(), controller.motion());
 		setPrimary(worldPosition, 1);
+	}
+
+	/** Where the engine really is when this crank sits in a design level; null for an engine built in the world. */
+	private @Nullable EngineAnchor anchor;
+
+	/** Set before {@link #adoptLayout}: the engine reads its world (air, biome, pollution) at this anchor from then on. */
+	public void anchorTo(@Nullable EngineAnchor anchor) {
+		this.anchor = anchor;
+	}
+
+	public @Nullable EngineAnchor anchor() {
+		return anchor;
 	}
 
 	/** The engine this crankshaft hosts, if it is the primary of a built one. */

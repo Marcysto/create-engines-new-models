@@ -24,6 +24,23 @@ final class EngineAmbient {
 		this.engine = engine;
 	}
 
+	/** The level the world around the engine is read in: its anchor's (a packed engine), else its own. */
+	private Level worldLevel() {
+		EngineAnchor anchor = engine.primary.anchor();
+		return anchor != null ? anchor.level() : engine.primary.getLevel();
+	}
+
+	/** The cell the world around the engine is read at: the anchor's block (a packed engine), else the crank's own. */
+	private BlockPos worldPos() {
+		EngineAnchor anchor = engine.primary.anchor();
+		return anchor != null ? anchor.pos() : engine.primary.getBlockPos();
+	}
+
+	/** Where an opening is read: the anchor's block for a packed engine, whose design cells are no place in the world. */
+	private BlockPos readingAt(BlockPos opening) {
+		return engine.primary.anchor() != null ? worldPos() : opening;
+	}
+
 	/**
 	 * How thick the air is where this engine really is. On a moving structure (Sable) that is its height in the world, not its
 	 * plot's, and it changes as the structure climbs, so it is read again every {@link #AIR_INTERVAL} ticks.
@@ -41,7 +58,7 @@ final class EngineAmbient {
 	 * lines that open to the air. The reading of each mouth is cached, so this is cheap to ask for often.
 	 */
 	void readIntakeAir() {
-		Level level = engine.primary.getLevel();
+		Level level = worldLevel();
 		if (level == null || !PollutionCompat.pollutedIntake()) {
 			intakeLoss = 0;
 			return;
@@ -56,7 +73,7 @@ final class EngineAmbient {
 			double dirt = 0;
 			for (BlockPos opening : network.outlets())
 				dirt += IntakeAir.dirt(
-					PollutionCompat.gasAtMouth(level, opening), full);
+					PollutionCompat.gasAtMouth(level, readingAt(opening)), full);
 			lost += IntakeAir.loss(dirt / network.outlets()
 				.size(), network.filtering());
 			lines++;
@@ -68,15 +85,15 @@ final class EngineAmbient {
 	double heightDensity() {
 		if (!Tuning.altitudeThinning)
 			return 1;
-		Level level = engine.primary.getLevel();
+		Level level = worldLevel();
+		BlockPos at = worldPos();
 		if (level != null && Tuning.sableAirPressure) {
 			// With Sable the air is as thick as its own pressure says where the engine is, so a plane's ceiling is Sable's
-			double pressure = SableCompat.airPressure(level, engine.primary.getBlockPos());
+			double pressure = SableCompat.airPressure(level, at);
 			if (!Double.isNaN(pressure))
 				return pressure;
 		}
-		return Altitude.density(level == null ? engine.primary.getBlockPos()
-			.getY() : SableCompat.worldY(level, engine.primary.getBlockPos()));
+		return Altitude.density(level == null ? at.getY() : SableCompat.worldY(level, at));
 	}
 
 	/** The air at the intakes in degrees Celsius, or {@link EngineSummary#NO_AIR_READING} while the biome's air is not read. */
@@ -88,7 +105,7 @@ final class EngineAmbient {
 	 * {@link #followBiomeAir}.
 	 */
 	double readBiomeAir() {
-		Level level = engine.primary.getLevel();
+		Level level = worldLevel();
 		if (level == null || !Tuning.biomeIntakeAir) {
 			intakeCelsius = EngineSummary.NO_AIR_READING;
 			return 1;
@@ -99,14 +116,14 @@ final class EngineAmbient {
 			if (network.kind() != PortKind.INTAKE)
 				continue;
 			for (BlockPos opening : network.outlets()) {
-				double degrees = celsiusAt(level, opening);
+				double degrees = celsiusAt(level, readingAt(opening));
 				if (!Double.isNaN(degrees)) {
 					sum += degrees;
 					read++;
 				}
 			}
 		}
-		double degrees = read == 0 ? celsiusAt(level, engine.primary.getBlockPos()) : sum / read;
+		double degrees = read == 0 ? celsiusAt(level, worldPos()) : sum / read;
 		if (Double.isNaN(degrees))
 			degrees = BiomeAir.REFERENCE_CELSIUS;
 		intakeCelsius = (float) degrees;
@@ -117,10 +134,10 @@ final class EngineAmbient {
 	 * Reads the air again only when it can have changed without the engine being rebuilt: the setting was switched, or the engine
 	 * is on a moving structure (Sable), which carries it from one biome to another.
 	 */
-	void followBiomeAir(Level level) {
+	void followBiomeAir() {
 		boolean read = intakeCelsius != EngineSummary.NO_AIR_READING;
 		if (read != Tuning.biomeIntakeAir
-			|| read && SableCompat.onStructure(level, engine.primary.getBlockPos()))
+			|| read && SableCompat.onStructure(worldLevel(), worldPos()))
 			engine.sim.setAirTemperature(readBiomeAir());
 	}
 
