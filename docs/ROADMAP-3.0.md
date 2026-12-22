@@ -3830,6 +3830,18 @@ Stages (each one ships and commits alone):
    - **Sizes and footprint** (`PackSize`, `PackSizeTest`): 1/2, 1/4 and 1/8 with the first-proposal figures of the table above in
      one place, and a design box's footprint (each edge divided by the size, rounded up, never below one block). The 8x3x3 four of
      the thread stands in 4x2x2 cells at 1/2, 2x1x1 at 1/4 and 1x1x1 at 1/8.
+   - **What may be packed** (`PackRules`, `PackRulesGameTests`): the bench's check, run through the real scanner. Every block of a
+     design gets a role: *engine* (the scanner's own members), *drive* (joined to the crank by Create's propagation, read through
+     `GearRatios`), *fluid* (`EngineAttachments`, the pipes, pumps, valves, tanks and Black Boxes the blueprint already finds),
+     *carried* (touching one of those, one step and no further, so a chain of loose blocks never joins in), or *loose*. A design is
+     refused, with the reason and the blocks to mark, when it holds no working engine, more than one engine (the first listed stays,
+     the second's blocks are marked), a coupled pair (`lines > 1`), a refused block (the `create_engines:pack_refused` block tag, or
+     any generator that is not one of the engine's own parts: a creative motor on the drive line is the test) or a loose block. The
+     test engine's own creative motor is a generator too, so a design is built without it; the pack starts the engine itself.
+     The test template's barrier wall is not a design. The 1 MiB cap is held where the design is saved, below.
+   - Still to do in stage 1: the bench block with its blueprint slot, the packed block and its block entity (scan, adopt layout
+     with the crank turning, tick, publish the scaled SU, heat and cooling through `Radiator.Supply`), ports, the miniature,
+     hitbox, sound, goggles, save and reload, wear, unpacking and repacking.
 2. **The bench editor:** the 3D view (drawing the `SchematicLevel` as Ponder does), placing and removing from the inventory, the
    validation panel, the size chooser, blueprint import and export. The server checks every edit (size limit, block tags, as for
    blueprint imports). Tests: codec round trip, hostile packets, a visual smoke shot.

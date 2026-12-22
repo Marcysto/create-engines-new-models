@@ -628,6 +628,8 @@ public final class CELang {
 		REGISTRATE.addRawLang("tag.block.create_engines.weight.heavy", "Heavy Engine Blocks");
 		REGISTRATE.addRawLang("tag.block.create_engines.weight.medium", "Medium Engine Blocks");
 		REGISTRATE.addRawLang("tag.block.create_engines.weight.light", "Light Engine Blocks");
+		// Blocks the benchtop designer never packs (data/create_engines/tags/block/pack_refused.json)
+		REGISTRATE.addRawLang("tag.block.create_engines.pack_refused", "Blocks That Never Pack");
 		// Curios' own tag, which the headphones join to fit its head slot (data/curios/tags/item/head.json)
 		REGISTRATE.addRawLang("tag.item.curios.head", "Head Curios");
 		raw("goggles.column.rate", "Making %1$s mB of product a second");
