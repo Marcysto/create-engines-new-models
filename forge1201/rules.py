@@ -328,9 +328,6 @@ FILE_RULES = [
      '\t\t\t\tsetup.enqueueWork(com.createengines.compat.computercraft.ComputerCraftCompat::register));'),
     ('com/createengines/registry/CEBlockEntities.java', r'(?s)\s*public static void registerCapabilities\(.*?\n\t\}', ''),
     ('com/createengines/registry/CEBlockEntities.java', r'import net\.minecraftforge\.capabilities\.RegisterCapabilitiesEvent;\n', ''),
-    # 1.20.1's Level.isLoaded allocates on each call; the alternator's allocation test measures it six times a tick
-    ('com/createengines/content/alternator/TouchingBatteries.java', r'!level\.isLoaded\(pos\)',
-     'level.getChunkSource().getChunkNow(pos.getX() >> 4, pos.getZ() >> 4) == null'),
     ('com/createengines/content/alternator/AlternatorBlockEntity.java', r'level\.getCapability\(',
      SHIM + 'BlockCapabilityCache.get(level, '),
     ('com/createengines/content/head/CylinderHeadBlockEntity.java',
