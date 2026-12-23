@@ -9,6 +9,8 @@ import com.createengines.content.CopycatPaint;
 import com.createengines.content.EngineCasingBlock;
 import com.createengines.registry.CECasingBlocks;
 
+import java.util.List;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.gametest.framework.GameTest;
@@ -54,9 +56,12 @@ public class CopycatsPlusGameTests {
 		BlockPos pos = helper.absolutePos(AT);
 		helper.assertTrue(CopycatPaint.apply(new ItemStack(Items.RED_DYE), helper.getLevel(), pos)
 			&& copycat.getMaterial().getValue(EngineCasingBlock.PAINT) == CasingPaint.RED, "red tints the copied casing");
+		CompatChecks.passed("copycats.block-dye");
 		helper.assertTrue(!CopycatPaint.apply(new ItemStack(Items.RED_DYE), helper.getLevel(), pos), "the same dye again passes");
+		CompatChecks.passed("copycats.block-same-dye");
 		helper.assertTrue(CopycatPaint.apply(new ItemStack(Items.WATER_BUCKET), helper.getLevel(), pos)
 			&& copycat.getMaterial().getValue(EngineCasingBlock.PAINT) == CasingPaint.NONE, "water washes it");
+		CompatChecks.passed("copycats.block-wash");
 		helper.succeed();
 	}
 
@@ -74,11 +79,49 @@ public class CopycatsPlusGameTests {
 			.iterator()
 			.next();
 		multi.setMaterial(part, CECasingBlocks.ENGINE_CASING.getDefaultState());
-		helper.assertTrue(CopycatPaint.apply(new ItemStack(Items.BLUE_DYE), helper.getLevel(), helper.absolutePos(AT))
+		BlockPos pos = helper.absolutePos(AT);
+		helper.assertTrue(CopycatPaint.apply(new ItemStack(Items.BLUE_DYE), helper.getLevel(), pos)
 			&& multi.getMaterialItemStorage()
 				.getMaterialMap()
 				.get(part)
 				.getValue(EngineCasingBlock.PAINT) == CasingPaint.BLUE, "blue tints the casing on that part");
+		CompatChecks.passed("copycats.slab-dye");
 		helper.succeed();
+	}
+
+	@GameTest(template = "empty")
+	public static void aDyeAndWaterReachEveryCasingInAMultiStateCopycat(GameTestHelper helper) {
+		if (!loaded(helper))
+			return;
+		Block block = BuiltInRegistries.BLOCK.get(ResourceLocation.fromNamespaceAndPath("copycats", "copycat_slab"));
+		helper.setBlock(AT, block);
+		IMultiStateCopycatBlockEntity multi = (IMultiStateCopycatBlockEntity) helper.getBlockEntity(AT);
+		List<String> parts = List.copyOf(multi.getMaterialItemStorage()
+			.getAllProperties());
+		helper.assertTrue(parts.size() > 1, "the slab copycat keeps several materials, not " + parts.size());
+		for (String part : parts)
+			multi.setMaterial(part, CECasingBlocks.ENGINE_CASING.getDefaultState());
+		BlockPos pos = helper.absolutePos(AT);
+		helper.assertTrue(CopycatPaint.apply(new ItemStack(Items.GREEN_DYE), helper.getLevel(), pos), "green tints the slab");
+		helper.assertTrue(everyPart(multi, parts, CasingPaint.GREEN), "green is on every part: " + paints(multi, parts));
+		CompatChecks.passed("copycats.slab-every-part");
+		helper.assertTrue(CopycatPaint.apply(new ItemStack(Items.WATER_BUCKET), helper.getLevel(), pos), "water washes the slab");
+		helper.assertTrue(everyPart(multi, parts, CasingPaint.NONE), "every part is washed: " + paints(multi, parts));
+		CompatChecks.passed("copycats.slab-wash");
+		helper.succeed();
+	}
+
+	private static boolean everyPart(IMultiStateCopycatBlockEntity multi, List<String> parts, CasingPaint paint) {
+		return paints(multi, parts).stream()
+			.allMatch(found -> found == paint);
+	}
+
+	private static List<CasingPaint> paints(IMultiStateCopycatBlockEntity multi, List<String> parts) {
+		return parts.stream()
+			.map(part -> multi.getMaterialItemStorage()
+				.getMaterialMap()
+				.get(part)
+				.getValue(EngineCasingBlock.PAINT))
+			.toList();
 	}
 }

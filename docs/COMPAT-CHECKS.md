@@ -312,6 +312,20 @@ No known gap.
 | ✅ | All of its recipes load beside this mod |  |
 | ✅ | None of its recipes makes this mod's things |  |
 
+## Create: Copycats+
+
+No known gap, and not everything is tested.
+
+| | Check | Why not |
+|---|---|---|
+| ✅ | A dye tints an Engine Casing copied by a Copycat Block |  |
+| ✅ | The same dye on it again changes nothing |  |
+| ✅ | A bucket of water washes the dye off that casing |  |
+| ✅ | A dye tints an Engine Casing copied by a Copycat Slab, which keeps several materials |  |
+| ✅ | A dye tints every Engine Casing in a copycat that keeps several |  |
+| ✅ | A bucket of water washes the dye off every casing in it |  |
+| ❔ | The dye is kept when the world is saved and loaded | no test saves and reloads a copycat |
+
 ## Iris
 
 No known gap, and not everything is tested.
