@@ -111,17 +111,23 @@ public class CopycatsPlusGameTests {
 		helper.succeed();
 	}
 
-	private static boolean everyPart(IMultiStateCopycatBlockEntity multi, List<String> parts, CasingPaint paint) {
+	// The helpers take Object, cast inside and use no lambda over the cast value: a Copycats+ type in a method signature (a lambda's
+	// included) makes the class unloadable where the mod is absent (GameTestHooks reads every declared method's signature), which
+	// would fail the whole GameTest run, not just this row
+
+	private static boolean everyPart(Object multi, List<String> parts, CasingPaint paint) {
 		return paints(multi, parts).stream()
 			.allMatch(found -> found == paint);
 	}
 
-	private static List<CasingPaint> paints(IMultiStateCopycatBlockEntity multi, List<String> parts) {
-		return parts.stream()
-			.map(part -> multi.getMaterialItemStorage()
+	private static List<CasingPaint> paints(Object state, List<String> parts) {
+		IMultiStateCopycatBlockEntity multi = (IMultiStateCopycatBlockEntity) state;
+		List<CasingPaint> found = new java.util.ArrayList<>();
+		for (String part : parts)
+			found.add(multi.getMaterialItemStorage()
 				.getMaterialMap()
 				.get(part)
-				.getValue(EngineCasingBlock.PAINT))
-			.toList();
+				.getValue(EngineCasingBlock.PAINT));
+		return found;
 	}
 }
