@@ -57,6 +57,7 @@ public class CreateEngines {
 		com.createengines.registry.CERefineryBlocks.register();
 		com.createengines.registry.CEAirflowBlocks.register();
 		com.createengines.registry.CEDrivelineBlocks.register();
+		com.createengines.registry.CEPackBlocks.register();
 		CEItems.register();
 		CEFluids.register();
 		CEBlockEntities.register();

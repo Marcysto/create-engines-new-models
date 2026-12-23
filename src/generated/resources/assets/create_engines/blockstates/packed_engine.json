@@ -1,0 +1,30 @@
+{
+  "variants": {
+    "facing=down": {
+      "model": "create_engines:block/packed_engine/block",
+      "x": 180
+    },
+    "facing=east": {
+      "model": "create_engines:block/packed_engine/block",
+      "x": 90,
+      "y": 90
+    },
+    "facing=north": {
+      "model": "create_engines:block/packed_engine/block",
+      "x": 90
+    },
+    "facing=south": {
+      "model": "create_engines:block/packed_engine/block",
+      "x": 90,
+      "y": 180
+    },
+    "facing=up": {
+      "model": "create_engines:block/packed_engine/block"
+    },
+    "facing=west": {
+      "model": "create_engines:block/packed_engine/block",
+      "x": 90,
+      "y": 270
+    }
+  }
+}

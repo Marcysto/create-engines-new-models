@@ -28,7 +28,7 @@ public class PackedEngineGameTests {
 
 	private static final int TICKS = 400;
 
-	private static PackedDesign design(GameTestHelper helper) {
+	static PackedDesign design(GameTestHelper helper) {
 		TestEngine.build(helper.getLevel(), helper.absolutePos(BlockPos.ZERO), true);
 		helper.setBlock(TestEngine.MOTOR, Blocks.AIR);
 		List<BlockPos> blocks = new ArrayList<>();

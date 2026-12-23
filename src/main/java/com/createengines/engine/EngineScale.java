@@ -1,5 +1,7 @@
 package com.createengines.engine;
 
+import org.jetbrains.annotations.Nullable;
+
 import com.createengines.engine.sim.CylinderSpec;
 import com.createengines.engine.sim.PartStats;
 import com.createengines.engine.sim.Radiator;
@@ -21,6 +23,11 @@ public record EngineScale(double output, double friction, double cooling) {
 	public EngineScale {
 		if (!(output > 0 && output <= 1) || !(friction > 0) || !(cooling > 0 && cooling <= 1))
 			throw new IllegalArgumentException("A scale needs output and cooling in (0, 1] and a positive friction: " + output + ", " + friction + ", " + cooling);
+	}
+
+	/** The size of the engine standing at {@code anchor}: a packed engine's own, and full size for an engine built in the world (no anchor). */
+	public static EngineScale of(@Nullable EngineAnchor anchor) {
+		return anchor == null ? FULL : anchor.scale();
 	}
 
 	public boolean isFull() {

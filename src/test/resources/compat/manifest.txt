@@ -70,6 +70,7 @@ data:data/create_engines/loot_table/blocks/maf_sensor.json	a987ca9024d0a1d4b8b78
 data:data/create_engines/loot_table/blocks/maker_plate.json	e9f250566c609adbba83e7eac8716e2a45262eb9
 data:data/create_engines/loot_table/blocks/muffler.json	200c1c89d2c4aa040e8749b66a3dad5759bc4d64
 data:data/create_engines/loot_table/blocks/nitrous_vaporiser.json	392655478c7325ce01ea10cb3bb6af1819b20228
+data:data/create_engines/loot_table/blocks/packed_engine.json	1381cca4de7ace2e11c02de70276c1376af09296
 data:data/create_engines/loot_table/blocks/precision_cylinder.json	0a0c4e53304a78d08c8c74397fb279cdeab54b85
 data:data/create_engines/loot_table/blocks/precision_cylinder_head.json	8ca861870ed73ac27189d2571e077e4c3084a2ac
 data:data/create_engines/loot_table/blocks/radiator.json	e241a4884a4cf75216a76f17bfc412ccf89cf2fa
@@ -227,6 +228,7 @@ data:data/create_engines/recipe/turbocharger.json	a3afd0032c177ee755e99fc91d07ec
 data:data/create_engines/recipe/variable_governor.json	915d8cbcff302239b5ff0100a8e4c812f80197c9
 data:data/create_engines/recipe/variable_supercharger.json	c6cb4cef88276cb23e7ad2d328b15891aaa97f8c
 data:data/create_engines/recipe/variable_turbocharger.json	f0c5c0e0e569cbdd3066f679f655fdbd4cf3e11a
+data:data/create_engines/tags/block/pack_refused.json
 data:data/create_engines/tags/block/weight/flywheel.json
 data:data/create_engines/tags/block/weight/heavy.json
 data:data/create_engines/tags/block/weight/light.json
@@ -542,6 +544,17 @@ nbt:Operators:Entries
 nbt:Operators:Player
 nbt:Operators:Pos
 nbt:Operators:Time
+nbt:PackedDesign:Name
+nbt:PackedDesignGameTests:Name
+nbt:PackedDesignGameTests:blocks
+nbt:PackedDesignGameTests:padding
+nbt:PackedDesignGameTests:pos
+nbt:PackedDesignGameTests:size
+nbt:PackedDesignGameTests:state
+nbt:PackedEngineBlockEntity:Design
+nbt:PackedEngineBlockEntity:PackCapacity
+nbt:PackedEngineBlockEntity:PackSize
+nbt:PackedEngineBlockEntity:PackSpeed
 nbt:PaintMigration:Name
 nbt:PaintMigration:Properties
 nbt:PaintMigration:Y
@@ -721,6 +734,7 @@ prop:RotorHousingBlock:spark_plug
 reg:CEComponents:blueprint
 reg:CEComponents:can_fluid
 reg:CEComponents:failed
+reg:CEComponents:packed_design
 reg:CEComponents:seal_leak
 reg:CEComponents:wear
 reg:CECreativeTabs:main
@@ -818,6 +832,7 @@ reg:block:maf_sensor
 reg:block:maker_plate
 reg:block:muffler
 reg:block:nitrous_vaporiser
+reg:block:packed_engine
 reg:block:precision_cylinder
 reg:block:precision_cylinder_head
 reg:block:radiator
@@ -867,6 +882,7 @@ reg:blockEntity:maf_sensor
 reg:blockEntity:maker_plate
 reg:blockEntity:manifold
 reg:blockEntity:nitrous_vaporiser
+reg:blockEntity:packed_engine
 reg:blockEntity:radiator
 reg:blockEntity:rain_cap
 reg:blockEntity:rotor_housing

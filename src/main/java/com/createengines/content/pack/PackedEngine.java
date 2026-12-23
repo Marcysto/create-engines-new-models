@@ -52,9 +52,12 @@ public final class PackedEngine {
 	private final CrankshaftBlockEntity crank;
 	private final Map<BlockPos, Float> ratios;
 	private final List<KineticBlockEntity> driven = new ArrayList<>();
+	private final List<BlockPos> blocks;
 
-	private PackedEngine(SchematicLevel design, PackSize size, CrankshaftBlockEntity crank, Map<BlockPos, Float> ratios) {
+	private PackedEngine(SchematicLevel design, List<BlockPos> blocks, PackSize size, CrankshaftBlockEntity crank,
+		Map<BlockPos, Float> ratios) {
 		this.design = design;
+		this.blocks = blocks;
 		this.size = size;
 		this.crank = crank;
 		this.ratios = ratios;
@@ -88,7 +91,7 @@ public final class PackedEngine {
 			.stream()
 			.map(EngineLayout.Segment::pos)
 			.toList();
-		return new PackedEngine(level, size, crank, GearRatios.from(level, crankLine, DRIVE_LIMIT));
+		return new PackedEngine(level, blocks, size, crank, GearRatios.from(level, crankLine, DRIVE_LIMIT));
 	}
 
 	/** One tick of the engine: the drive line follows the crank, then the crank runs the engine. */
@@ -101,6 +104,14 @@ public final class PackedEngine {
 
 	public PackSize size() {
 		return size;
+	}
+
+	/**
+	 * The design as it stands now, every block's data as it has run (fuel, wear, heat): what the packed block saves, so a pack
+	 * that is unloaded and loaded again carries on, not starts afresh.
+	 */
+	public PackedDesign snapshot() {
+		return PackedDesign.capture(design, blocks);
 	}
 
 	/** The design level the engine runs in. */

@@ -1,0 +1,179 @@
+package com.createengines.content.pack;
+
+import org.jetbrains.annotations.Nullable;
+
+import com.createengines.content.SavedNumbers;
+import com.createengines.registry.CEComponents;
+import com.simibubi.create.content.kinetics.base.GeneratingKineticBlockEntity;
+
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.Tag;
+import net.minecraft.tags.FluidTags;
+import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraft.world.level.block.state.BlockState;
+
+/**
+ * A packed engine standing in the world (benchtop designer, docs/ROADMAP-3.0.md): it holds a {@link PackedDesign} and its
+ * {@link PackSize}, runs them as a {@link PackedEngine} on the server, and offers the engine's speed and stress capacity to the
+ * kinetic network on its output face, as a crankshaft does. What it saves is the design as it has run, so a pack that is
+ * unloaded or reloaded carries on with its fuel and wear.
+ * <p>
+ * A pack never runs underwater, whatever its pipes join: submerged, it offers nothing and its engine is not ticked.
+ */
+public class PackedEngineBlockEntity extends GeneratingKineticBlockEntity {
+
+	private @Nullable PackedDesign design;
+	private PackSize size = PackSize.HALF;
+	/** The running engine, built from {@link #design} on the first server tick; never saved, the design is. */
+	private @Nullable PackedEngine engine;
+	/** The design holds no working engine (or could not be read): it is kept as it is, and does nothing. */
+	private boolean refused;
+
+	private float publishedSpeed;
+	private float publishedCapacity;
+
+	public PackedEngineBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state) {
+		super(type, pos, state);
+	}
+
+	/** Puts a design in this block, at a size, replacing what it held; it starts running on the next tick. */
+	public void pack(PackedDesign design, PackSize size) {
+		this.design = design;
+		this.size = size;
+		this.engine = null;
+		this.refused = false;
+		setChanged();
+		sendData();
+	}
+
+	public @Nullable PackedDesign design() {
+		return design;
+	}
+
+	public PackSize size() {
+		return size;
+	}
+
+	/** The engine running inside, or null before its first tick, when it holds none, or on the client. */
+	public @Nullable PackedEngine engine() {
+		return engine;
+	}
+
+	/** Whether the design it holds has no engine that can run, so it sits idle. */
+	public boolean refused() {
+		return refused;
+	}
+
+	@Override
+	public void tick() {
+		super.tick();
+		if (level == null || level.isClientSide || design == null || refused)
+			return;
+		if (level.getFluidState(worldPosition)
+			.is(FluidTags.WATER)) {
+			offer(0, 0);
+			return;
+		}
+		if (engine == null) {
+			engine = PackedEngine.start(level, worldPosition, design, size);
+			if (engine == null) {
+				refused = true;
+				return;
+			}
+		}
+		engine.tick();
+		offer(engine.speed(), engine.capacity());
+	}
+
+	private void offer(float speed, float capacity) {
+		if (capacity != publishedCapacity) {
+			publishedCapacity = capacity;
+			if (hasNetwork() && publishedSpeed != 0)
+				notifyStressCapacityChange(calculateAddedStressCapacity());
+		}
+		if (speed != publishedSpeed) {
+			publishedSpeed = speed;
+			updateGeneratedRotation();
+		}
+	}
+
+	@Override
+	public float getGeneratedSpeed() {
+		return publishedSpeed;
+	}
+
+	@Override
+	public float calculateAddedStressCapacity() {
+		lastCapacityProvided = publishedCapacity;
+		return publishedCapacity;
+	}
+
+	/** The design as it has run and its size, the one tag a save and the packed block's item both hold. Null when it holds none. */
+	private @Nullable CompoundTag packedTag() {
+		if (design == null)
+			return null;
+		CompoundTag tag = new CompoundTag();
+		tag.put("Design", (engine != null ? engine.snapshot() : design).save());
+		tag.putInt("PackSize", size.ordinal());
+		return tag;
+	}
+
+	/** Takes a design and size from {@link #packedTag}'s form; a damaged or oversized one leaves the block idle, not crashed. */
+	private void readPacked(CompoundTag tag, HolderLookup.Provider registries) {
+		int saved = tag.getInt("PackSize");
+		size = saved >= 0 && saved < PackSize.values().length ? PackSize.values()[saved] : PackSize.HALF;
+		engine = null;
+		refused = false;
+		try {
+			design = tag.contains("Design", Tag.TAG_COMPOUND) ? PackedDesign.load(tag.getCompound("Design"), registries) : null;
+		} catch (IllegalArgumentException e) {
+			design = null;
+		}
+	}
+
+	// The block's item keeps the design, so breaking a pack and placing it again loses nothing
+
+	@Override
+	protected void collectImplicitComponents(net.minecraft.core.component.DataComponentMap.Builder components) {
+		super.collectImplicitComponents(components);
+		CompoundTag packed = packedTag();
+		if (packed != null)
+			components.set(CEComponents.PACKED_DESIGN.get(), packed);
+	}
+
+	@Override
+	protected void applyImplicitComponents(DataComponentInput components) {
+		super.applyImplicitComponents(components);
+		CompoundTag packed = components.get(CEComponents.PACKED_DESIGN.get());
+		if (packed == null || level == null)
+			return;
+		readPacked(packed, level.registryAccess());
+		setChanged();
+		sendData();
+	}
+
+	@Override
+	protected void write(CompoundTag tag, HolderLookup.Provider registries, boolean clientPacket) {
+		tag.putFloat("PackSpeed", publishedSpeed);
+		tag.putFloat("PackCapacity", publishedCapacity);
+		tag.putInt("PackSize", size.ordinal());
+		CompoundTag packed = clientPacket ? null : packedTag();
+		if (packed != null)
+			tag.put("Design", packed.get("Design"));
+		super.write(tag, registries, clientPacket);
+	}
+
+	@Override
+	protected void read(CompoundTag tag, HolderLookup.Provider registries, boolean clientPacket) {
+		publishedSpeed = SavedNumbers.read(tag, "PackSpeed", 0);
+		publishedCapacity = SavedNumbers.read(tag, "PackCapacity", 0);
+		if (clientPacket) {
+			int saved = tag.getInt("PackSize");
+			size = saved >= 0 && saved < PackSize.values().length ? PackSize.values()[saved] : PackSize.HALF;
+		} else if (tag.contains("Design", Tag.TAG_COMPOUND))
+			readPacked(tag, registries);
+		super.read(tag, registries, clientPacket);
+	}
+}

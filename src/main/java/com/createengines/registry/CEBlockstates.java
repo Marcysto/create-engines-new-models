@@ -349,6 +349,18 @@ final class CEBlockstates {
 						.include(CEComponents.FAILED.get())))));
 	}
 
+	/** A packed engine drops as its item holding the design as it has run (see {@code CEComponents.PACKED_DESIGN}). */
+	static <B extends Block> void keepsDesign(com.tterrag.registrate.providers.loot.RegistrateBlockLootTables tables, B block) {
+		tables.add(block, net.minecraft.world.level.storage.loot.LootTable.lootTable()
+			.withPool(net.minecraft.world.level.storage.loot.LootPool.lootPool()
+				.setRolls(net.minecraft.world.level.storage.loot.providers.number.ConstantValue.exactly(1))
+				.when(net.minecraft.world.level.storage.loot.predicates.ExplosionCondition.survivesExplosion())
+				.add(net.minecraft.world.level.storage.loot.entries.LootItem.lootTableItem(block)
+					.apply(net.minecraft.world.level.storage.loot.functions.CopyComponentsFunction
+						.copyComponents(net.minecraft.world.level.storage.loot.functions.CopyComponentsFunction.Source.BLOCK_ENTITY)
+						.include(CEComponents.PACKED_DESIGN.get())))));
+	}
+
 	/** A jerry can drops as a can holding what it held. */
 	static <B extends Block> void keepsCanFluid(com.tterrag.registrate.providers.loot.RegistrateBlockLootTables tables, B block) {
 		tables.add(block, net.minecraft.world.level.storage.loot.LootTable.lootTable()

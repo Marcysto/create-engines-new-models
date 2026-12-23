@@ -195,11 +195,8 @@ public final class EngineController {
 		double idleInertia = 0;
 		double idleStatic = 0;
 		double idleViscous = 0;
-		double parts = layout.segments()
-			.size();
-		// A packed engine's size, from its anchor; an engine built in the world is full size
-		EngineScale size = primary.anchor() != null ? primary.anchor()
-			.scale() : EngineScale.FULL;
+		double parts = layout.segments().size();
+		EngineScale size = EngineScale.of(primary.anchor());
 		for (Cylinder cylinder : layout.cylinders()) {
 			if (CylinderFault.disables(faultsOf(cylinder))) {
 				models.add(null);

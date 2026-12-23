@@ -115,7 +115,7 @@ class SableWeightsTest {
 		"engine_riveted_cased_large_cogwheel", "engine_riveted_cased_shaft", "engine_riveted_casing",
 		"engine_window_cased_cogwheel", "engine_window_cased_large_cogwheel", "engine_window_cased_shaft", "engine_window_casing",
 		"flare_stack", "framed_blueprint",
-		"intercooler", "maker_plate", "muffler", "nitrous_vaporiser", "precision_cylinder_head", "radiator",
+		"intercooler", "maker_plate", "muffler", "nitrous_vaporiser", "packed_engine", "precision_cylinder_head", "radiator",
 		"reboiler", "soot_trap", "starter", "summing_differential", "torsen_differential");
 
 	/** Fluids have a blockstate but are not parts, so they are not weighed here. */

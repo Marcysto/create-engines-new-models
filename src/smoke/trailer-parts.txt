@@ -140,3 +140,4 @@ incomplete_hi_flow_intake_manifold: skip - the half-made Hi-flow Intake Manifold
 incomplete_hi_flow_exhaust_manifold: skip - the half-made Hi-flow Exhaust Manifold of its sequenced assembly, an intermediate, not a part
 wood_liquor: skip - fluid
 catalyst_section: skip - a variant of the Column Section, shown in the column's shots
+packed_engine: later - the benchtop designer is a 3.0 headline: a design packed at half size running beside the full-size engine it came from (stage 5 of docs/ROADMAP-3.0.md)

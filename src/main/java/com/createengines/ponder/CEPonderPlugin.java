@@ -61,6 +61,8 @@ public class CEPonderPlugin implements PonderPlugin {
 			.addStoryBoard("center_differential", VehicleDifferentialScenes::center);
 		scenes.forComponents(com.createengines.registry.CEDrivelineBlocks.SUMMING_DIFFERENTIAL)
 			.addStoryBoard("summing_differential", DifferentialScenes::summing);
+		scenes.forComponents(com.createengines.registry.CEPackBlocks.PACKED_ENGINE)
+			.addStoryBoard("blueprint", PackScenes::packedEngine);
 		scenes.forComponents(CEBlocks.THROTTLE)
 			.addStoryBoard("throttle", AirFuelScenes::throttle);
 		scenes.forComponents(CEBlocks.MAF_SENSOR)

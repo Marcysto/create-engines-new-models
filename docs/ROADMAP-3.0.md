@@ -3855,9 +3855,23 @@ Stages (each one ships and commits alone):
      scale, which hands back the same spec and supply, so no existing build changes. Tests: at 1/2, 1/4 and 1/8 the design runs
      and offers less capacity each step; two packs of one design keep their own fuel; arithmetic of the scale and the radiator
      wrapper. Heat under sustained load is shown with the packed block, where it can be run for long.
-   - Still to do in stage 1: the bench block with its blueprint slot, the packed block and its block entity (tick the runtime,
-     publish its speed and capacity to the world's network, save and load the design), ports, the miniature, hitbox, sound,
-     goggles, wear, unpacking and repacking.
+   - **The packed block** (`PackedEngineBlock`, `PackedEngineBlockEntity`, `CEPackBlocks`, `PackedBlockGameTests`): a directional
+     kinetic block with its shaft on the face it points at, holding a `PackedDesign` and a size. On the server it starts a
+     `PackedEngine` on its first tick, ticks it, and offers the engine's speed and capacity to the network on its output face as a
+     crankshaft does (`aPackedBlockTurnsTheShaftOnItsFace`: a Create shaft against it turns at its speed). It saves the design as it
+     has run, through `PackedEngine.snapshot` (fuel and wear come back, `aPackedBlockKeepsWhatItBurntThroughASave`), and reading a
+     damaged or oversized save leaves it idle, not crashed. It is waterloggable and a waterlogged pack offers nothing and is not
+     ticked (`aWaterloggedPackDoesNotRun`), which is the pack block's own water test the spike left for stage 1. A design with no
+     working engine sits idle (`refused`). For now the output speed is the crank's: the output shaft through gears, belts or
+     chains, and which face it is on, come with ports. Breaking it drops its item holding the design
+     as it has run (the `create_engines:packed_design` data component, set from the block entity's implicit components and copied by
+     its loot table), and placing that item restores design and size (`aBrokenPackDropsItsDesignAndPlacingItBringsItBack`), so
+     nothing is lost on a break. The item is last in the creative tab, empty and doing nothing: nothing else makes one until the bench does (stage 3 gives the
+     Engine Plan and the finished Packed Engine their recipes). It has a short Ponder page (`PackScenes`, on the Blueprint's
+     base plate), which `PonderIndexTest` asks of every item; stage 5 rewrites it once the bench exists. The model is a
+     placeholder full-cube casing (so its shape is the default full block); the miniature replaces it.
+   - Still to do in stage 1: the bench block with its blueprint slot, footprints bigger than one block (multiblock), ports, the
+     miniature, hitbox, sound, goggles, wear, unpacking and repacking.
 2. **The bench editor:** the 3D view (drawing the `SchematicLevel` as Ponder does), placing and removing from the inventory, the
    validation panel, the size chooser, blueprint import and export. The server checks every edit (size limit, block tags, as for
    blueprint imports). Tests: codec round trip, hostile packets, a visual smoke shot.
