@@ -543,21 +543,25 @@ and regular rattles are what made the first takes sound like a cartoon (`Failure
 
 ### Turbo and supercharger sounds, and torsional flex (2026-11-02)
 
-- **Sounds** (reworked 2026-11-26). Synthesized by `tools/generate_sounds.py` (which falls back to ffmpeg's libvorbis
-  when there is no libsndfile, and takes sound names to regenerate only those), these three from `tools/boost_sounds.py`.
-  `turbo_whistle`, a one-second seamless loop: a core tone at 2 kHz that drifts a little, with bright overtones at 4 and
-  6 kHz, a narrow band of noise that makes it breathe, a hollow note an octave down and a wide rush of air that reaches
-  to the top (the high end is the first recording's, kept at the author's request). `supercharger_whine`, the same length,
-  made to be heard for as long as a shaft turns: the lobes' tone at 520 Hz with fuller overtones up to 2.1 kHz (the metallic scream of a
-  supercharged Hemi, reworked 2026-12-20), a growl of copies 48 Hz
-  either side, a low thrum, a soft whir of air, the intake breathing in near 800 Hz and a trace of the drive gears' mesh near 1.4 kHz (the author preferred it
-  to a close stack of overtones with no tone of its own). `turbo_blowoff`, three takes under the one sound ID, is air
-  alone: a full rush, most of it between 400 and 1500 Hz with a hiss over it, cut off below 220 Hz (a thump at the bottom
-  was heard as a kick drum, and a thin hiss alone as a shaker), that within a fifth of a second is fluttering as the
-  compressor surges. The flutter is that one stream swelling and easing, soft at both ends and never shut off (hard,
-  separate bursts were heard as parts striking). Under the air the wheel whines, a little: a thin tone falling from
-  3.3 kHz toward 1.5 kHz, sagging and swelling with each surge, some 12 to 17 dB under the rush.
-  The takes start at 18 to 25 swells a second and slow toward 10.5 to 14.
+- **Sounds** (reworked 2026-11-26, and set beside recordings 2026-12-23). Synthesized by `tools/generate_sounds.py` (which
+  falls back to ffmpeg's libvorbis when there is no libsndfile, and takes sound names to regenerate only those), these
+  three from `tools/boost_sounds.py`. The recordings, from Freesound, were only measured; none ships.
+  `turbo_whistle`, a one-second seamless loop, sits at 2 kHz. A real whistle stands only about 10 dB out of the breath round it and
+  flickers by 2 to 3 dB from moment to moment; the old one stood 39 dB out, 72% of it one still tone, which is a beep. So
+  its note now strays and flickers, much of it is a narrow band of singing air, the shaft's other orders buzz faintly either side
+  (1.33 to 2.67 kHz), and the wide rush of air over it is chopped by the blades. The high end the author asked to keep is
+  that rush and an overtone at 4 kHz. `supercharger_whine`, the same length, is made to be heard for as long as a
+  shaft turns: the lobes' tone at 520 Hz with fuller overtones up to 2.1 kHz (the metallic scream of a
+  supercharged Hemi, reworked 2026-12-20), a growl of copies 48 Hz either side, a low thrum, the intake breathing in near
+  800 Hz and a trace of the drive gears' mesh near 1.4 kHz (the author preferred it to a close stack of overtones with no
+  tone of its own). Its whir of air is now let go a lobeful at a time, so hiss and tone are one machine, and the belt pulls a
+  little unevenly. `turbo_blowoff`, three takes under the one sound ID, is a compressor surging, as the author asked
+  for ("a flutter like compressor blades"): the charge bursts back out through the wheel in soft pulses, starting at 20 to
+  27 a second and slowing toward 10 to 13. As in the recording it was set beside, the top of the sound opens and shuts with each pulse
+  far more than its body, and in every pulse the blades are heard as a breathy note, some 120 Hz wide, stepping down
+  from 4.4 kHz toward 2.9 as the wheel slows; the stalled wheel tears the air once a turn. What the author had rejected is
+  still kept out: nothing below 220 Hz (a thump was heard as a kick drum), body and hiss both (a thin hiss was a shaker),
+  no pure tone, and the stream is never shut off (hard, separate bursts were heard as parts striking).
   `MachineLoopSound` (client only, like `StarterWhirSound`) plays a loop for any block entity that implements `LoopSource`:
   it fades in and out and takes its volume and pitch from `loopLevel()` and `loopPitch()` every tick. The turbo's loop level
   eases in from 6 percent of its wheel speed and its pitch is 0.4 plus 0.7 times that speed, up to 1.24
@@ -569,8 +573,8 @@ and regular rattles are what made the first takes sound like a cartoon (`Failure
   first plays in full, the next two at 0.5 and 0.3, and the rest not at all (`BlowOffCrowdTest`). Anti-lag pops are the
   backfire (`afterfire`), quieter and higher, at half the rate of the particles. The client config `boostVolume` scales the
   whistle, whine and blow-off; `bangVolume` still scales the pops. The sounds are checked from spectrograms and tests
-  (`BoostSoundsTest`). The author heard a first version of the rework and rejected parts of it; what followed it has not
-  been heard. If one is off, adjust its constants and regenerate it by name. A change to a loop goes into `BoostWhine` too.
+  (`BoostSoundsTest`; its check on the wheel's falling whine follows the blades' note since 2026-12-23, the one check that moved). The
+  author heard a first version of the 2026-11-26 rework and rejected parts of it; the 2026-12-23 one has not been heard yet. If one is off, adjust its constants and regenerate it by name. A change to a loop goes into `BoostWhine` too.
 - **Torsional flex** (`engine.sim.Torsion`). The rating loses `0.025` per throw beyond eight on a crank line (it was 0.045 to at most 0.45 until 2026-11-02, when a V24 and V30
   were rated below a V16; now at most 0.35),
   and an engine with several lines loses the average of the lines' losses weighted by their throws, so a short line

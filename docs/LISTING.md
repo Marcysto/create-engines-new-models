@@ -186,6 +186,10 @@ that changes how an existing engine behaves says so in its changelog. More on
   screams, a crossplane V8 snarls, a four rasps. Each firing of a slow engine is a cough of gas instead of a tick, a diesel
   clatters instead of ticking on one note, and the steady hum under fast engines is gone. Existing engines sound different;
   nothing else about them changes. No ID, key or setting changed.
+- Changed, **turbos and superchargers breathe**: a turbo's whistle was close to a pure tone and is now singing air, never quite
+  still, with the blades chopping the rush round it; a supercharger's whir comes a lobeful at a time under the same whine.
+  Letting off the throttle, or opening a wastegate, now makes the compressor flutter: a quick run of soft bursts that slows
+  down, with the blades heard in each one, dropping as the wheel runs down. There are three takes. No ID or setting changed.
 - Fixed, **goggle readings that stopped following a slow change**: the Engine Governor, MAF Sensor, Carburetor, Supercharger
   and Dynamometer compared each reading with the one just before it instead of the one the goggles last showed, so an engine
   that drifted slowly could go on drifting with the goggles still on the old figure. They now follow it however slowly it moves.
