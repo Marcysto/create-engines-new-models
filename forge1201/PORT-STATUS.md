@@ -133,7 +133,10 @@ No limit was changed. If one fails again, record the figure here and look for th
 ## Next
 
 1. At 2.9.0: the release record's port section, and the author's hands-on checks of the port.
-2. Not run: Cold Sweat (2.4.5 for 1.20.1 does not get through loading in the dev server: its data names absent mods' items),
+2. Create: Copycats+ is not carried (2026-12-23): its compat code came to the main build on 2026-12-21 and stopped the port
+   compiling. A dye works on Create's own copycats here, not on Copycats+ ones. To carry it: its 1.20.1 jar in
+   `compat-rows.gradle`, `compat/copycats/` in `compat_rules.KEEP`, and the two rules and the skip line taken out.
+3. Not run: Cold Sweat (2.4.5 for 1.20.1 does not get through loading in the dev server: its data names absent mods' items),
    TFMG's own engines on this mod's fuels (the rig builds the 1.21 engines), Sodium, Iris, Sound Physics, AmbientSounds; the
    compat rows on NeoForge; the visual smoke test (compiles, no run config); pitest (the main build's covers `sim/`).
 

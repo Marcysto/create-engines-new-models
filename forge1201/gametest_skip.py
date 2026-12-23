@@ -22,4 +22,5 @@ _skip('needs Sable, which has no 1.20.1 build',
       'OffroadRollGameTests', 'SableGameTests', 'SableIntakeGameTests', 'SablePropWashGameTests', 'SableTestSupport', 'SpeedFreezeSableGameTests', 'SubmergedHull')
 _skip('drives the tutorial video, recorded on the main build only',
       'TutorialGameTests', 'TutorialHotbar', 'TutorialParts', 'TutorialScript', 'TutorialSteps')
+_skip('Create: Copycats+ is not carried yet: its 1.20.1 build is untried here (see compat_rules.py)', 'CopycatsPlusGameTests')
 _skip('fuzzes 1.21 codecs the port does not have', 'CodecFuzzGameTests')
