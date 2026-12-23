@@ -172,7 +172,6 @@ public final class EngineNoteSynth {
 	private static final float BODY_WEIGHT = 110f;
 	private static final float CRACK_WEIGHT = 105f;
 	private static final float CRACK_FLOOR = 0.12f;
-	private static final float KNOCK_WEIGHT = 120f;
 	/** The weight of a compression release's body in its pipe, under what {@link NoteBrakes} makes of it. */
 	private static final float RELEASE_BODY = 70f;
 	/** Firings a second at which the crack has faded to half: on each of a hundred a second it would only hiss. */
@@ -739,8 +738,7 @@ public final class EngineNoteSynth {
 		// steeply, or it would ring on what differs between them and blur the engine's rhythm
 		float crowd = eventsPerSecond / BOOMS_BEFORE_PILE_UP;
 		boomShare = taken == null ? 0 : taken.depth() * (1 - heardAs.thin()) / (1 + crowd * crowd * crowd * crowd);
-		float knocks = eventsPerSecond / KNOCK_FADE_AT;
-		knockShare = Math.max(KNOCK_FLOOR, 1 / (1 + knocks * knocks));
+		raps.pace(eventsPerSecond);
 		// No two firings alike: a little apart in time and strength, more at idle, on a rough engine and with crude parts
 		Params p = prepared.params();
 		raps.ignition(p.voice().ignition() == Ignition.COMPRESSION);
@@ -788,13 +786,8 @@ public final class EngineNoteSynth {
 	/** The latest a firing's variation may make it, in seconds: too little to be heard against the flash it belongs to. */
 	static final float MOST_LATE = 0.006f;
 
-	private float knockShare = 1;
 	/** How much of the crack and knock is heard, 0 to 1. */
 	private float highShare = 1;
-
-	/** Firings a second at which the knock has faded to half, and the share of it a fast diesel keeps. */
-	private static final float KNOCK_FADE_AT = 40;
-	private static final float KNOCK_FLOOR = 0.15f;
 
 	/** Back to a quiet, stopped engine, if the arithmetic ever goes wrong. */
 	private void reset() {
@@ -891,7 +884,7 @@ public final class EngineNoteSynth {
 			// A braked cylinder has no fuel to knock
 			float knock = strength * burn * (0.6f + 0.6f * (1 - Math.min(1f, p.load()))) * (1 - brake);
 			knockTake = NoteFirings.nextTake(knockTake, unitNoise());
-			raps.strike(grains.knock(knockTake), knock * knockShare * KNOCK_WEIGHT, listening.muffled[firingOutlet]);
+			raps.knock(grains.knock(knockTake), knock, listening.muffled[firingOutlet], p.voice().pipe(firingOutlet));
 		}
 		if (lit) {
 			slam.strike(strength * burn);
@@ -903,8 +896,8 @@ public final class EngineNoteSynth {
 			// A small, hot cylinder cracks harder than a big, cool one, and the grains by size crack higher
 			float crack = strength * (CRACK_FLOOR + (1 - CRACK_FLOOR) * p.sharpness) * (0.4f + 0.7f * Math.min(1f, p.load)) * (1 + TIP_CRACK * tipIn.bark()) * burn;
 			crackTake = NoteFirings.nextTake(crackTake, unitNoise());
-			raps.strike(grains.crack(NoteFirings.sizeSet(p.size), crackTake), crack * crackShare * CRACK_WEIGHT * (1 - DEEP_SOFTER * depth),
-				listening.muffled[firingOutlet]);
+			raps.crack(grains.crack(NoteFirings.sizeSet(p.size), crackTake), crack * crackShare * CRACK_WEIGHT * (1 - DEEP_SOFTER * depth),
+				listening.muffled[firingOutlet], p.voice().pipe(firingOutlet));
 		}
 	}
 

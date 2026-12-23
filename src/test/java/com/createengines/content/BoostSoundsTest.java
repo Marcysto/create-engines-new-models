@@ -69,7 +69,7 @@ class BoostSoundsTest {
 	}
 
 	/** A radix-2 Fourier transform, in place. */
-	private static void transform(double[] real, double[] imaginary) {
+	static void transform(double[] real, double[] imaginary) {
 		int size = real.length;
 		for (int i = 1, j = 0; i < size; i++) {
 			int bit = size >> 1;
@@ -279,7 +279,7 @@ class BoostSoundsTest {
 					power[k] += one[k] / all / TAKES.length;
 			}
 			// The note the generator gives the blades then (boost_sounds.py)
-			double wheel = 2900 + 1500 * Math.exp(-moment / 0.4);
+			double wheel = 2100 + 1100 * Math.exp(-moment / 0.4);
 			double bin = RECORDED / (double) size;
 			int peak = (int) (0.9 * wheel / bin);
 			for (int k = peak; k * bin < 1.1 * wheel; k++)

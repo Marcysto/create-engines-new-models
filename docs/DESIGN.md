@@ -559,7 +559,8 @@ and regular rattles are what made the first takes sound like a cartoon (`Failure
   for ("a flutter like compressor blades"): the charge bursts back out through the wheel in soft pulses, starting at 20 to
   27 a second and slowing toward 10 to 13. As in the recording it was set beside, the top of the sound opens and shuts with each pulse
   far more than its body, and in every pulse the blades are heard as a breathy note, some 120 Hz wide, stepping down
-  from 4.4 kHz toward 2.9 as the wheel slows; the stalled wheel tears the air once a turn. What the author had rejected is
+  from 3.2 kHz toward 2.1 as the wheel slows (it was 4.4 to 2.9, heard as high pitched; the air
+  and hiss round it came down with it); the stalled wheel tears the air once a turn. What the author had rejected is
   still kept out: nothing below 220 Hz (a thump was heard as a kick drum), body and hiss both (a thin hiss was a shaker),
   no pure tone, and the stream is never shut off (hard, separate bursts were heard as parts striking).
   `MachineLoopSound` (client only, like `StarterWhirSound`) plays a loop for any block entity that implements `LoopSource`:
@@ -958,6 +959,10 @@ spec instead was rejected: config screens look for a `ModConfigSpec`. The table 
   - *Crack.* A jet's hiss falls in pitch as the cylinder empties, so the crack is now noise dropping from about 5 kHz to
     900 Hz and breaking up as it goes, about twice as long, instead of one narrow band. It has halved by 40 firings a second (was 20).
   - *Knock.* A diesel's rings four modes of the block, from 1.15 to 3.3 kHz, in a mix of its own each time. It was one tone at 2.7 kHz.
+    It then crackled: a supercharged diesel V6 with long manifolds was too bright below its top speed (the author,
+    2026-12-23). The knock is now quieter (weight 120 to 90), has halved by 28 firings a second (was 40) and keeps a tenth
+    on a fast engine; and a run longer than a middling one takes off up to 55% of a knock or crack (`NoteRaps`), which do
+    not ring the pipes and so had ignored its length.
   - *Under it.* The thump is halved by 160 firings a second and the tone by 350, and the boom falls to a third in 58 ms.
   - *Measured offline*, dB of the whole at 92% of top speed and full load, 1.25 to 2.5 and 2.5 to 5 kHz: V10 -25 and -34
     before, -12 and -20 now (three recorded, -7 to -11 and -5 to -18); V12 -16 and -32 before, -8 and -14 now (three, -7 to

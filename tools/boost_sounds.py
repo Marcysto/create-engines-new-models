@@ -108,7 +108,7 @@ def supercharger_loop():
 # Each take: its noise, how fast the flutter starts and where it slows to (swells a second), and when it sets in
 TAKES = (
     dict(seed=19, quick=23.5, slow=11.0, onset=0.035),
-    dict(seed=23, quick=27.5, slow=13.0, onset=0.03),
+    dict(seed=37, quick=27.5, slow=13.0, onset=0.03),
     dict(seed=41, quick=20.0, slow=9.5, onset=0.045),
 )
 # The blow-off is cut off below this, so that its body never turns into a thud
@@ -116,8 +116,8 @@ AIR_FLOOR_HZ = 220
 # How much of each part still gets out between one swell and the next: its top all but closes, its body hardly moves
 TOP_BETWEEN, AIR_BETWEEN, BODY_BETWEEN = 0.2, 0.27, 0.4
 # The note of the compressor's blades going by, in hertz: where it starts, where it is falling to and how fast (seconds)
-BLADES_FROM = 4400
-BLADES_TO = 2900
+BLADES_FROM = 3200
+BLADES_TO = 2100
 BLADES_FALL = 0.4
 # How loud the blades are; they are breath and not a tone, and under the air
 BLADES = 1.45
@@ -182,15 +182,15 @@ def turbo_blowoff(seed, quick, slow, onset):
 
     pressure = 0.55 * np.exp(-t / 0.3) + 0.45 * np.exp(-t / 0.07)
     lasting = 0.35 * pressure + 0.65 * np.exp(-t / 0.3)
-    hiss = unit(band(rng.standard_normal(n), 3000, 10000, 2)) * pressure
-    air = unit(band(rng.standard_normal(n), 1100, 3600, 2)) * lasting * torn
-    body = unit(band(rng.standard_normal(n), 360, 1300, 2)) * lasting * torn
+    hiss = unit(band(rng.standard_normal(n), 2200, 7500, 2)) * pressure
+    air = unit(band(rng.standard_normal(n), 850, 2700, 2)) * lasting * torn
+    body = unit(band(rng.standard_normal(n), 300, 1000, 2)) * lasting * torn
     # The hollow voice of the pipe it is shoved back up
-    pipe = unit(band(rng.standard_normal(n), 520, 760, 1)) * lasting
+    pipe = unit(band(rng.standard_normal(n), 400, 600, 1)) * lasting
 
-    mix = (0.115 * hiss + BLADES * 0.1 * breath * lasting) * stream(TOP_BETWEEN, 1.7)
+    mix = (0.095 * hiss + BLADES * 0.1 * breath * lasting) * stream(TOP_BETWEEN, 1.7)
     mix = mix + 0.15 * air * stream(AIR_BETWEEN, 1.4) + (0.2 * body + 0.08 * pipe) * stream(BODY_BETWEEN, 1.2)
-    mix = lowpass(highpass(np.tanh(1.1 * mix * rise), AIR_FLOOR_HZ, 4), 12000, 2)
+    mix = lowpass(highpass(np.tanh(1.1 * mix * rise), AIR_FLOOR_HZ, 4), 9500, 2)
     mix *= np.clip((n - np.arange(n)) / (0.12 * SR), 0, 1)
     return finish(mix)
 
