@@ -531,7 +531,8 @@ public class CrankshaftBlockEntity extends GeneratingKineticBlockEntity implemen
 		return engine != null || kinetics || split;
 	}
 
-	private static void addEngineTooltip(List<Component> tooltip, EngineSummary engine, boolean isPlayerSneaking) {
+	/** The goggle readout of an engine's figures: what a crankshaft shows, and what a packed engine shows for the engine inside. */
+	public static void addEngineTooltip(List<Component> tooltip, EngineSummary engine, boolean isPlayerSneaking) {
 		CELang.translate("goggles.engine")
 			.forGoggles(tooltip);
 		ChatFormatting stateColour = switch (engine.state()) {

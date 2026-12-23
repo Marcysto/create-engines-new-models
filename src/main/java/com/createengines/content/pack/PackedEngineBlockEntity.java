@@ -1,16 +1,24 @@
 package com.createengines.content.pack;
 
+import java.util.List;
+
 import org.jetbrains.annotations.Nullable;
 
+import com.createengines.content.GoggleLines;
 import com.createengines.content.SavedNumbers;
+import com.createengines.content.crankshaft.CrankshaftBlockEntity;
+import com.createengines.engine.EngineSummary;
+import com.createengines.registry.CELang;
 import com.createengines.registry.CEComponents;
 import com.simibubi.create.content.kinetics.base.GeneratingKineticBlockEntity;
 
+import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.Tag;
+import net.minecraft.network.chat.Component;
 import net.minecraft.tags.FluidTags;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
@@ -35,6 +43,8 @@ public class PackedEngineBlockEntity extends GeneratingKineticBlockEntity {
 
 	private float publishedSpeed;
 	private float publishedCapacity;
+	/** What the engine inside reports: kept on the server as it changes and sent to the client, for the goggles. */
+	private @Nullable EngineSummary summary;
 
 	/** One handler for each face and one for none, made once: see {@link PackedFluidPort}. */
 	private final PackedFluidPort[] ports = new PackedFluidPort[7];
@@ -88,6 +98,11 @@ public class PackedEngineBlockEntity extends GeneratingKineticBlockEntity {
 			offer(0, 0);
 			return;
 		}
+		if (engine != null && engine.stale()) {
+			// The wear mode was switched: start again from what it has run, as a rebuilt engine in the world would carry on
+			design = engine.snapshot();
+			engine = null;
+		}
 		if (engine == null) {
 			engine = PackedEngine.start(level, worldPosition, design, size);
 			if (engine == null) {
@@ -97,6 +112,16 @@ public class PackedEngineBlockEntity extends GeneratingKineticBlockEntity {
 		}
 		engine.tick();
 		offer(engine.speed(), engine.capacity());
+		EngineSummary reported = engine.summary();
+		if (reported != null && (summary == null || reported.differsFrom(summary))) {
+			summary = reported;
+			sendData();
+		}
+	}
+
+	/** What the engine inside reported last: on the client, what the server sent. Null before the engine's first tick. */
+	public @Nullable EngineSummary summary() {
+		return summary;
 	}
 
 	private void offer(float speed, float capacity) {
@@ -183,6 +208,8 @@ public class PackedEngineBlockEntity extends GeneratingKineticBlockEntity {
 		CompoundTag packed = clientPacket ? null : packedTag();
 		if (packed != null)
 			tag.put("Design", packed.get("Design"));
+		if (clientPacket && summary != null)
+			tag.put("Summary", summary.write());
 		super.write(tag, registries, clientPacket);
 	}
 
@@ -195,6 +222,28 @@ public class PackedEngineBlockEntity extends GeneratingKineticBlockEntity {
 			size = saved >= 0 && saved < PackSize.values().length ? PackSize.values()[saved] : PackSize.HALF;
 		} else if (tag.contains("Design", Tag.TAG_COMPOUND))
 			readPacked(tag, registries);
+		if (clientPacket)
+			summary = tag.contains("Summary", Tag.TAG_COMPOUND) ? EngineSummary.read(tag.getCompound("Summary")) : null;
 		super.read(tag, registries, clientPacket);
+	}
+
+	// Goggles
+
+	@Override
+	public boolean addToGoggleTooltip(List<Component> tooltip, boolean isPlayerSneaking) {
+		if (design == null)
+			return false;
+		CELang.translate("goggles.pack", EngineBench.sizeName(size))
+			.forGoggles(tooltip);
+		GoggleLines.add(CELang.translate("goggles.pack.figures", Math.round(size.output() * 100), Math.round((size.fuel() - 1) * 100),
+			Math.round(size.cooling() * 100))
+			.style(ChatFormatting.GRAY), tooltip, 1);
+		if (refused)
+			GoggleLines.add(CELang.translate("goggles.pack.refused")
+				.style(ChatFormatting.RED), tooltip, 1);
+		else if (summary != null)
+			CrankshaftBlockEntity.addEngineTooltip(tooltip, summary, isPlayerSneaking);
+		super.addToGoggleTooltip(tooltip, isPlayerSneaking);
+		return true;
 	}
 }

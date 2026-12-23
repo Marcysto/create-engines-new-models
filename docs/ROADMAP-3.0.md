@@ -3907,7 +3907,21 @@ Stages (each one ships and commits alone):
      (Create tanks and Connected Fluid Vessels count at stage 4), the Throttle's redstone face, intake and exhaust ports as faces,
      and the shaft leaving through the block's facing (the design keeps the way it was built, so the block's `FACING` still names
      the shaft face and a design whose shaft leaves elsewhere is not turned to match).
-   - Still to do in stage 1: footprints bigger than one block (multiblock), the miniature, hitbox, sound, goggles, wear. Repacking at the bench waits for the editor (stage 2): a plain Blueprint cannot
+   - **Goggles and wear** (`PackedEngineBlockEntity`, `PackWearGameTests`). Goggles on a pack show its size and what the size
+     does (output, extra fuel, cooling, from `PackSize`), then the engine's own readout, the one a crankshaft shows
+     (`CrankshaftBlockEntity.addEngineTooltip`, now public), then Create's kinetic lines. The pack keeps the engine's
+     `EngineSummary` as it changes and sends it in the client update (the design itself is never sent), so goggles need no
+     second source of truth; a design with no engine says so, and a pack with no design claims no readout (a claim with no
+     lines crashes Create's overlay, so the client audit holds that). Wear needed no code: the parts inside a pack wear through
+     the same `WearKeeper` as in the world, at the world's rates (the pack's size does not scale wear), the wear is part of the
+     design a pack saves, and with the mode off nothing moves. One thing did need code: an engine reads the wear mode once, when it
+     is built, and asks the world's topology index to rebuild it when the mode is switched, which a design level is not in, so a
+     pack whose mode was switched would have stopped for good. `PackedEngine.stale` says so and the packed block starts the pack
+     again from its own snapshot (the "a pack rescans itself" item of the spike). Tests: a pack carries on when the mode is
+     switched; parts wear in wear mode and a pack started from the saved
+     design carries the same total; nothing wears with the mode off; the update a client gets holds the figures and the size
+     and not the design. Servicing worn parts waits for the editor (stage 2): at the bench, or by unpacking.
+   - Still to do in stage 1: footprints bigger than one block (multiblock), the miniature, hitbox, sound. Repacking at the bench waits for the editor (stage 2): a plain Blueprint cannot
      carry a running engine's fuel and wear back in.
 2. **The bench editor:** the 3D view (drawing the `SchematicLevel` as Ponder does), placing and removing from the inventory, the
    validation panel, the size chooser, blueprint import and export. The server checks every edit (size limit, block tags, as for

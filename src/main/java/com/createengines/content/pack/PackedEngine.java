@@ -16,6 +16,7 @@ import com.createengines.engine.EngineController;
 import com.createengines.engine.EngineSummary;
 import com.createengines.engine.sim.EngineSimulation;
 import com.createengines.engine.sim.Thermal;
+import com.createengines.engine.sim.Tuning;
 import com.createengines.engine.topology.EngineLayout;
 import com.createengines.engine.topology.GearRatios;
 
@@ -62,6 +63,8 @@ public final class PackedEngine {
 	private final List<BlockPos> blocks;
 	private final PackPorts ports;
 	private @Nullable IFluidHandler fluids;
+	/** The wear mode the engine was built under: its controller reads each part's faults once, when it is built. */
+	private final boolean builtWithWear = Tuning.wearMode;
 
 	private PackedEngine(SchematicLevel design, List<BlockPos> blocks, PackSize size, CrankshaftBlockEntity crank,
 		Map<BlockPos, Float> ratios, PackPorts ports) {
@@ -138,6 +141,15 @@ public final class PackedEngine {
 		for (KineticBlockEntity be : driven)
 			be.setSpeed(turning * ratios.get(be.getBlockPos()));
 		crank.tick();
+	}
+
+	/**
+	 * Whether the wear mode has been switched since this engine was built. An engine in the world is then rebuilt by the world's
+	 * topology index; a design level is in none, so the packed block starts the pack again from {@link #snapshot} instead, and until
+	 * it does the engine does nothing.
+	 */
+	public boolean stale() {
+		return builtWithWear != Tuning.wearMode;
 	}
 
 	public PackSize size() {

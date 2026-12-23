@@ -543,6 +543,9 @@ public final class CELang {
 		raw("bench.refused.coupled_lines", "%1$s is a coupled engine, geared 1:1 to another crank line: pack each line alone. The other line's blocks:");
 		raw("bench.refused.refused_blocks", "%1$s holds blocks that cannot be packed (motors, other generators, contraptions, packed engines):");
 		raw("bench.refused.loose_blocks", "%1$s holds blocks that belong to no engine:");
+		raw("goggles.pack", "Packed engine, %1$s size");
+		raw("goggles.pack.figures", "Makes %1$s%% of the output, burns %2$s%% more fuel per SU, sheds %3$s%% of the heat");
+		raw("goggles.pack.refused", "The design holds no working engine, so it sits idle");
 		raw("pack.unpacked", "Set the engine down at full size: %1$s blocks");
 		raw("pack.unpack.empty", "This casing holds no engine");
 		raw("pack.unpack.unloaded", "Part of the space the engine needs is not loaded or is outside the world");

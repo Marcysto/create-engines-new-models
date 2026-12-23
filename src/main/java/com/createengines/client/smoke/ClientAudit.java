@@ -62,6 +62,7 @@ public final class ClientAudit {
 		ServerAudit.guard(report, "particles", "sprite sheets", () -> particles(report));
 		ServerAudit.guard(report, "models", "battery joins on the client", () -> batteryJoins(report));
 		ServerAudit.guard(report, "gui", "flywheel goggles", () -> flywheelGoggles(report));
+		ServerAudit.guard(report, "gui", "packed engine goggles", () -> packGoggles(report));
 		ServerAudit.guard(report, "gui", "item tooltips", () -> ReadoutAudit.itemTooltips(report));
 		ServerAudit.guard(report, "tab", "creative tab", () -> creativeTab(report));
 		ServerAudit.guard(report, "compat", "viewer pages", () -> viewerPages(report));
@@ -153,6 +154,17 @@ public final class ClientAudit {
 		boolean packClaimed = pack.addToGoggleTooltip(packLines, false);
 		report.check("gui", "a Dual-Mass Flywheel's goggles show its spring pack", packClaimed && !packLines.isEmpty(),
 			"claimed " + packClaimed + " with " + packLines.size() + " lines");
+	}
+
+	/** A packed engine that holds no design has nothing to say, and Create crashes on a readout claimed with no lines. */
+	private static void packGoggles(SmokeReport report) {
+		var block = com.createengines.registry.CEPackBlocks.PACKED_ENGINE.get();
+		var empty = (com.createengines.content.pack.PackedEngineBlockEntity) block.newBlockEntity(net.minecraft.core.BlockPos.ZERO,
+			block.defaultBlockState());
+		List<net.minecraft.network.chat.Component> lines = new ArrayList<>();
+		boolean claimed = empty.addToGoggleTooltip(lines, false);
+		report.check("gui", "an empty packed engine claims no goggle readout", !claimed && lines.isEmpty(),
+			"claimed " + claimed + " with " + lines.size() + " lines");
 	}
 
 	/** The fuel and part pages the recipe viewers show, whether or not a viewer is installed: every shipped fuel has one. */
