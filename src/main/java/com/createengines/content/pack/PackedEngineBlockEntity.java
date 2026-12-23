@@ -7,12 +7,14 @@ import com.createengines.registry.CEComponents;
 import com.simibubi.create.content.kinetics.base.GeneratingKineticBlockEntity;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.Tag;
 import net.minecraft.tags.FluidTags;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
+import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 
 /**
  * A packed engine standing in the world (benchtop designer, docs/ROADMAP-3.0.md): it holds a {@link PackedDesign} and its
@@ -34,8 +36,13 @@ public class PackedEngineBlockEntity extends GeneratingKineticBlockEntity {
 	private float publishedSpeed;
 	private float publishedCapacity;
 
+	/** One handler for each face and one for none, made once: see {@link PackedFluidPort}. */
+	private final PackedFluidPort[] ports = new PackedFluidPort[7];
+
 	public PackedEngineBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state) {
 		super(type, pos, state);
+		for (int i = 0; i < ports.length; i++)
+			ports[i] = new PackedFluidPort(i == 6 ? null : Direction.values()[i], () -> engine);
 	}
 
 	/** Puts a design in this block, at a size, replacing what it held; it starts running on the next tick. */
@@ -59,6 +66,11 @@ public class PackedEngineBlockEntity extends GeneratingKineticBlockEntity {
 	/** The engine running inside, or null before its first tick, when it holds none, or on the client. */
 	public @Nullable PackedEngine engine() {
 		return engine;
+	}
+
+	/** The fluid handler of one face (null is the unsided one), for the capability: see {@link PackedFluidPort}. */
+	public IFluidHandler fluidCapability(@Nullable Direction side) {
+		return ports[side == null ? 6 : side.ordinal()];
 	}
 
 	/** Whether the design it holds has no engine that can run, so it sits idle. */

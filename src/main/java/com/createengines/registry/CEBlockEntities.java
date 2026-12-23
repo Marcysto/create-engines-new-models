@@ -357,6 +357,7 @@ public final class CEBlockEntities {
 			(be, side) -> be.fluidCapability());
 		event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, ROTOR_HOUSING.get(),
 			(be, side) -> be.fluidCapability());
+		event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, PACKED_ENGINE.get(), (be, side) -> be.fluidCapability(side));
 		event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, SUMP.get(), (be, side) -> be.fluidCapability());
 		event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, RADIATOR.get(), (be, side) -> be.fluidCapability());
 		event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, NITROUS_VAPORISER.get(), (be, side) -> be.fluidCapability(side));

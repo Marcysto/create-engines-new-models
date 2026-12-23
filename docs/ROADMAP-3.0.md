@@ -3895,8 +3895,19 @@ Stages (each one ships and commits alone):
      full tank); the blocks taken from the world again are the same box and blocks and the bench's check still accepts them
      (repacking loses and makes nothing); an engine unpacked and given its motor starts and runs in the world; a stone in the box,
      and a vetoed place event, each refuse, name the cell and change nothing; an empty casing is not unpacked.
-   - Still to do in stage 1: footprints bigger than one block (multiblock), ports (fuel in, the output shaft through gears), the
-     miniature, hitbox, sound, goggles, wear. Repacking at the bench waits for the editor (stage 2): a plain Blueprint cannot
+   - **Ports: fuel in, the output shaft through gears** (`PackPorts`, `PackedFluidPort`, `PackPortsGameTests`). The design's
+     bounding box is the casing. A pipe, pump, valve or tank on its edge and open outwards makes that face a fluid inlet; a design
+     with no such pipe (a blueprint holds none unless the engine had them) takes fluid on every face, so a pack can always be
+     fuelled. The packed block answers the fluid capability on each face with one handler made once (a capability answered `null`
+     is remembered, so the handler answers with whatever the pack holds then) that fills every head, rotor housing, oil pan and
+     radiator of the design as one: fuel, oil and coolant each go where the engine takes them in the world, with no flow
+     simulated pipe by pipe. The output shaft is the drive-line block whose shaft leaves the box, preferring one past the engine's
+     own blocks (the end of a gear train or chain; a cam's shaft end is never it) to the crank's own end; the pack offers the
+     crank's speed times that block's ratio through Create's propagation. Not done: stores that pipes join as the pack's tank
+     (Create tanks and Connected Fluid Vessels count at stage 4), the Throttle's redstone face, intake and exhaust ports as faces,
+     and the shaft leaving through the block's facing (the design keeps the way it was built, so the block's `FACING` still names
+     the shaft face and a design whose shaft leaves elsewhere is not turned to match).
+   - Still to do in stage 1: footprints bigger than one block (multiblock), the miniature, hitbox, sound, goggles, wear. Repacking at the bench waits for the editor (stage 2): a plain Blueprint cannot
      carry a running engine's fuel and wear back in.
 2. **The bench editor:** the 3D view (drawing the `SchematicLevel` as Ponder does), placing and removing from the inventory, the
    validation panel, the size chooser, blueprint import and export. The server checks every edit (size limit, block tags, as for

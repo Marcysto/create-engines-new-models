@@ -7,6 +7,10 @@ import java.util.Map;
 import org.jetbrains.annotations.Nullable;
 
 import com.createengines.content.crankshaft.CrankshaftBlockEntity;
+import com.createengines.content.head.CylinderHeadBlockEntity;
+import com.createengines.content.radiator.RadiatorBlockEntity;
+import com.createengines.content.rotor.RotorHousingBlockEntity;
+import com.createengines.content.sump.SumpBlockEntity;
 import com.createengines.engine.EngineAnchor;
 import com.createengines.engine.EngineController;
 import com.createengines.engine.EngineSummary;
@@ -16,10 +20,13 @@ import com.createengines.engine.topology.EngineLayout;
 import com.createengines.engine.topology.GearRatios;
 
 import com.simibubi.create.content.kinetics.base.KineticBlockEntity;
+import com.simibubi.create.foundation.fluid.CombinedTankWrapper;
 
 import net.createmod.catnip.levelWrappers.SchematicLevel;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 
 /**
  * A design running as a packed engine (benchtop designer, docs/ROADMAP-3.0.md): the design filled into its own level, the real
@@ -53,9 +60,12 @@ public final class PackedEngine {
 	private final Map<BlockPos, Float> ratios;
 	private final List<KineticBlockEntity> driven = new ArrayList<>();
 	private final List<BlockPos> blocks;
+	private final PackPorts ports;
+	private @Nullable IFluidHandler fluids;
 
 	private PackedEngine(SchematicLevel design, List<BlockPos> blocks, PackSize size, CrankshaftBlockEntity crank,
-		Map<BlockPos, Float> ratios) {
+		Map<BlockPos, Float> ratios, PackPorts ports) {
+		this.ports = ports;
 		this.design = design;
 		this.blocks = blocks;
 		this.size = size;
@@ -91,7 +101,35 @@ public final class PackedEngine {
 			.stream()
 			.map(EngineLayout.Segment::pos)
 			.toList();
-		return new PackedEngine(level, blocks, size, crank, GearRatios.from(level, crankLine, DRIVE_LIMIT));
+		Map<BlockPos, Float> ratios = GearRatios.from(level, crankLine, DRIVE_LIMIT);
+		return new PackedEngine(level, blocks, size, crank, ratios, PackPorts.find(level, blocks, ratios, crankLine, layout.members()));
+	}
+
+	/** Where the design meets the world: the faces that take fluid and the shaft the pack turns. */
+	public PackPorts ports() {
+		return ports;
+	}
+
+	/**
+	 * What fills the engine's tanks: every head, rotor housing, oil pan and radiator of the design as one, so fuel, oil and coolant
+	 * each go where the engine would take them in the world. No flow is simulated pipe by pipe.
+	 */
+	public IFluidHandler fluids() {
+		if (fluids == null) {
+			List<IFluidHandler> holders = new ArrayList<>();
+			for (BlockEntity be : design.getBlockEntities())
+				if (be instanceof CylinderHeadBlockEntity head)
+					holders.add(head.fluidCapability());
+				else if (be instanceof RotorHousingBlockEntity housing)
+					holders.add(housing.fluidCapability());
+			for (BlockEntity be : design.getBlockEntities())
+				if (be instanceof SumpBlockEntity sump)
+					holders.add(sump.fluidCapability());
+				else if (be instanceof RadiatorBlockEntity radiator)
+					holders.add(radiator.fluidCapability());
+			fluids = new CombinedTankWrapper(holders.toArray(IFluidHandler[]::new));
+		}
+		return fluids;
 	}
 
 	/** One tick of the engine: the drive line follows the crank, then the crank runs the engine. */
@@ -129,9 +167,12 @@ public final class PackedEngine {
 		return crank.summary();
 	}
 
-	/** The speed the crank turns at, in rotations a minute (signed), as it would offer to a network. */
+	/**
+	 * The speed the output shaft turns at, in rotations a minute (signed), as the pack offers it to a network: the crank's, through
+	 * the gears, belts or chains between it and the shaft that leaves the design ({@link PackPorts}).
+	 */
 	public float speed() {
-		return crank.getTheoreticalSpeed();
+		return crank.getTheoreticalSpeed() * ports.ratio();
 	}
 
 	/** The stress capacity the engine offers at that speed, as it would offer to a network. */
