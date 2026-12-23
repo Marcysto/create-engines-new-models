@@ -535,6 +535,14 @@ public final class CELang {
 		raw("blueprint.build.missing", "You are missing parts for %1$s:");
 		raw("blueprint.build.unbuildable", "%1$s cannot be built by hand: place it yourself");
 		raw("blueprint.build.unloaded", "Part of the site is not loaded or is outside the world");
+		raw("bench.packed", "Packed %1$s at %2$s size");
+		raw("bench.size", "Packs at %1$s size");
+		raw("bench.too_big", "That design is too big to pack");
+		raw("bench.refused.no_engine", "%1$s holds no working engine, so there is nothing to pack");
+		raw("bench.refused.several_engines", "%1$s holds more than one engine: pack each alone. The second one's blocks:");
+		raw("bench.refused.coupled_lines", "%1$s is a coupled engine, geared 1:1 to another crank line: pack each line alone. The other line's blocks:");
+		raw("bench.refused.refused_blocks", "%1$s holds blocks that cannot be packed (motors, other generators, contraptions, packed engines):");
+		raw("bench.refused.loose_blocks", "%1$s holds blocks that belong to no engine:");
 		raw("blueprint.exported", "Wrote the schematic %1$s");
 		raw("blueprint.export.failed", "The schematic could not be written");
 		raw("tooltip.blueprint.paste", "Use it in the air to paste a blueprint someone shared");

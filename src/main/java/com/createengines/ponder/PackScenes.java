@@ -19,6 +19,42 @@ public final class PackScenes {
 	private PackScenes() {
 	}
 
+	public static void bench(SceneBuilder builder, SceneBuildingUtil util) {
+		CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+		scene.title("engine_bench", "Packing an Engine");
+		scene.configureBasePlate(0, 0, 6);
+		scene.world()
+			.showSection(util.select()
+				.layer(0), Direction.UP);
+
+		BlockPos bench = util.grid()
+			.at(3, 1, 3);
+		scene.world()
+			.setBlock(bench, CEPackBlocks.ENGINE_BENCH.getDefaultState(), false);
+		scene.world()
+			.showSection(util.select()
+				.position(bench), Direction.DOWN);
+		scene.idle(20);
+
+		scene.overlay()
+			.showText(130)
+			.attachKeyFrame()
+			.text("The Engine Bench is where an engine is packed. Use a recorded Blueprint on it and it packs that engine into a Packed Engine, taking the parts from you.")
+			.pointAt(util.vector()
+				.topOf(bench))
+			.placeNearTarget();
+		scene.idle(140);
+
+		scene.overlay()
+			.showText(130)
+			.attachKeyFrame()
+			.text("Use it with an empty hand to choose the size: half, a quarter or an eighth. Only one engine packs at a time, and a design with anything in it that is not part of that engine is refused, with the blocks named.")
+			.pointAt(util.vector()
+				.topOf(bench))
+			.placeNearTarget();
+		scene.idle(140);
+	}
+
 	public static void packedEngine(SceneBuilder builder, SceneBuildingUtil util) {
 		CreateSceneBuilder scene = new CreateSceneBuilder(builder);
 		scene.title("packed_engine", "A Whole Engine in One Block");

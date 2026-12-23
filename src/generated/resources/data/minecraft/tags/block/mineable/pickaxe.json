@@ -78,6 +78,7 @@
     "create_engines:summing_differential",
     "create_engines:torsen_differential",
     "create_engines:center_differential",
-    "create_engines:packed_engine"
+    "create_engines:packed_engine",
+    "create_engines:engine_bench"
   ]
 }

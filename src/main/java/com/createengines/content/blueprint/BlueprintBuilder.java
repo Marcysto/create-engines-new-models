@@ -1,14 +1,12 @@
 package com.createengines.content.blueprint;
 
 import java.util.ArrayList;
-import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
 import org.jetbrains.annotations.Nullable;
 
 import com.createengines.content.BuildPermission;
-import com.createengines.content.WearService;
 import com.createengines.engine.blueprint.Blueprint;
 import com.createengines.engine.blueprint.BlueprintCodec;
 import com.createengines.engine.blueprint.BlueprintException;
@@ -174,33 +172,19 @@ public final class BlueprintBuilder {
 		if (!lines.isEmpty())
 			return new Result(Status.PROTECTED, 0, lines);
 
-		Map<String, Need> needs = new LinkedHashMap<>();
+		PartPayment bill = new PartPayment();
 		boolean free = player.isCreative();
-		for (Placement placement : placements) {
-			List<ItemStack> cost = EngineFittings.cost(placement.state, placement.part.dials());
-			if (cost == null) {
-				if (!free) {
-					lines.add(placement.state.getBlock()
-						.getName());
-					return new Result(Status.UNBUILDABLE, 0, lines);
-				}
-				continue;
+		for (Placement placement : placements)
+			if (!bill.add(placement.state, placement.part.dials()) && !free) {
+				lines.add(placement.state.getBlock()
+					.getName());
+				return new Result(Status.UNBUILDABLE, 0, lines);
 			}
-			for (ItemStack stack : cost)
-				needs.computeIfAbsent(key(stack), k -> new Need(stack.copyWithCount(1)))
-					.count += stack.getCount();
-		}
 		if (!free) {
-			for (Need need : needs.values()) {
-				int carried = carried(player, need.sample);
-				if (carried < need.count && lines.size() < MAX_LINES)
-					lines.add(Component.literal((need.count - carried) + " x ")
-						.append(need.sample.getHoverName()));
-			}
+			lines = bill.missing(player, MAX_LINES);
 			if (!lines.isEmpty())
 				return new Result(Status.MISSING, 0, lines);
-			for (Need need : needs.values())
-				take(player, need.sample, need.count);
+			bill.take(player);
 		}
 
 		for (Placement placement : placements)
@@ -222,15 +206,6 @@ public final class BlueprintBuilder {
 		VoxelShape shape = placement.state.getCollisionShape(level, placement.pos);
 		return !shape.isEmpty() && !level.isUnobstructed(player, shape.move(placement.pos.getX(), placement.pos.getY(),
 			placement.pos.getZ()));
-	}
-
-	private static final class Need {
-		final ItemStack sample;
-		int count;
-
-		Need(ItemStack sample) {
-			this.sample = sample;
-		}
 	}
 
 	/** The block state a part describes: the block's default with the recorded properties set. Null if it is not valid. */
@@ -275,53 +250,22 @@ public final class BlueprintBuilder {
 		return stacks;
 	}
 
-	private static String key(ItemStack stack) {
-		return stack.getItem()
-			.toString();
-	}
-
-	/** The blueprint builds new parts, so a worn or wrecked one does not pay for one: that would be a free repair. */
-	private static boolean pays(ItemStack held, ItemStack sample) {
-		return ItemStack.isSameItem(held, sample) && WearService.isNew(held);
-	}
-
-	private static int carried(Player player, ItemStack sample) {
-		int total = 0;
-		for (int slot = 0; slot < player.getInventory()
-			.getContainerSize(); slot++) {
-			ItemStack held = player.getInventory()
-				.getItem(slot);
-			if (pays(held, sample))
-				total += held.getCount();
-		}
-		return total;
-	}
-
-	private static void take(Player player, ItemStack sample, int count) {
-		int left = count;
-		for (int slot = 0; slot < player.getInventory()
-			.getContainerSize() && left > 0; slot++) {
-			ItemStack held = player.getInventory()
-				.getItem(slot);
-			if (!pays(held, sample))
-				continue;
-			int used = Math.min(left, held.getCount());
-			held.shrink(used);
-			left -= used;
-		}
-	}
-
 	private static void setDials(Level level, Placement placement) {
-		if (placement.part.dials()
+		setDials(level, placement.pos, placement.part);
+	}
+
+	/** Gives the block at {@code pos} its fittings and every dial the blueprint recorded for {@code part}. */
+	public static void setDials(Level level, BlockPos pos, Blueprint.Part part) {
+		if (part.dials()
 			.isEmpty())
 			return;
-		BlockEntity entity = level.getBlockEntity(placement.pos);
+		BlockEntity entity = level.getBlockEntity(pos);
 		if (entity == null)
 			return;
-		EngineFittings.apply(entity, placement.part.dials());
-		for (Map.Entry<String, Integer> dial : placement.part.dials()
+		EngineFittings.apply(entity, part.dials());
+		for (Map.Entry<String, Integer> dial : part.dials()
 			.entrySet()) {
-			EngineDials.Dial found = EngineDials.find(placement.part.block(), dial.getKey());
+			EngineDials.Dial found = EngineDials.find(part.block(), dial.getKey());
 			var behaviour = found == null ? null : found.on(entity);
 			if (behaviour != null)
 				behaviour.setValue(dial.getValue());

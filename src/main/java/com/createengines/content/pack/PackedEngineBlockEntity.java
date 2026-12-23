@@ -112,10 +112,13 @@ public class PackedEngineBlockEntity extends GeneratingKineticBlockEntity {
 
 	/** The design as it has run and its size, the one tag a save and the packed block's item both hold. Null when it holds none. */
 	private @Nullable CompoundTag packedTag() {
-		if (design == null)
-			return null;
+		return design == null ? null : packedTag(engine != null ? engine.snapshot() : design, size);
+	}
+
+	/** The tag form of a design at a size, which the bench puts on a new Packed Engine item and {@link #readPacked} reads. */
+	public static CompoundTag packedTag(PackedDesign design, PackSize size) {
 		CompoundTag tag = new CompoundTag();
-		tag.put("Design", (engine != null ? engine.snapshot() : design).save());
+		tag.put("Design", design.save());
 		tag.putInt("PackSize", size.ordinal());
 		return tag;
 	}

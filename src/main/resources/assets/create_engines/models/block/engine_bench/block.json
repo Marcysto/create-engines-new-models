@@ -1,0 +1,23 @@
+{
+  "parent": "block/block",
+  "textures": {
+    "casing": "create:block/brass_casing",
+    "top": "create_engines:block/black_oxide",
+    "particle": "create:block/brass_casing"
+  },
+  "elements": [
+    {
+      "name": "Bench",
+      "from": [0, 0, 0],
+      "to": [16, 16, 16],
+      "faces": {
+        "north": {"texture": "#casing", "uv": [0, 0, 16, 16], "cullface": "north"},
+        "east": {"texture": "#casing", "uv": [0, 0, 16, 16], "cullface": "east"},
+        "south": {"texture": "#casing", "uv": [0, 0, 16, 16], "cullface": "south"},
+        "west": {"texture": "#casing", "uv": [0, 0, 16, 16], "cullface": "west"},
+        "up": {"texture": "#top", "uv": [0, 0, 16, 16], "cullface": "up"},
+        "down": {"texture": "#casing", "uv": [0, 0, 16, 16], "cullface": "down"}
+      }
+    }
+  ]
+}

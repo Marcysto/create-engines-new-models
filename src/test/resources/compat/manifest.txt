@@ -34,6 +34,7 @@ data:data/create_engines/loot_table/blocks/differential.json	8d1be2298b440203efa
 data:data/create_engines/loot_table/blocks/dry_cell.json	91f77fa152099f44a065cc544a6b0ab9e193ff12
 data:data/create_engines/loot_table/blocks/dual_mass_flywheel.json	f5c88f47e31a8638059e18e8831c66f80b721085
 data:data/create_engines/loot_table/blocks/dyno.json	90d6bd48b115bd5aab5f04229b2571f38a639cc8
+data:data/create_engines/loot_table/blocks/engine_bench.json	c7dc2a42a76768a641e8a38f8c320af0f72ab452
 data:data/create_engines/loot_table/blocks/engine_cased_cogwheel.json	33514fcbecf2ae2d36955d3c981c59ebb28dca61
 data:data/create_engines/loot_table/blocks/engine_cased_large_cogwheel.json	9dec2988095dc37c8eb96e3e7bd55f085f16c75f
 data:data/create_engines/loot_table/blocks/engine_cased_shaft.json	ccad8dabb7a47d1ec3124b4f480c5ca794d48cfe
@@ -432,6 +433,8 @@ nbt:DynoBlockEntity:Rated
 nbt:DynoBlockEntity:Readout
 nbt:DynoBlockEntity:Rpm
 nbt:DynoBlockEntity:Torque
+nbt:EngineBenchGameTests:Design
+nbt:EngineBenchGameTests:PackSize
 nbt:EngineGameTests:OilExchange
 nbt:EngineGameTests:ScrollValue
 nbt:EngineGameTests:SoundEnclosure
@@ -717,6 +720,7 @@ prop:CylinderHeadBlock:spark_plug
 prop:Encasing:casing_style
 prop:Encasing:encased
 prop:Encasing:windowed
+prop:EngineBenchBlock:size
 prop:EngineCasingBlock:paint
 prop:ExhaustManifoldBlock:hot
 prop:FlareStackBlock:lit
@@ -805,6 +809,7 @@ reg:block:differential
 reg:block:dry_cell
 reg:block:dual_mass_flywheel
 reg:block:dyno
+reg:block:engine_bench
 reg:block:engine_cased_cogwheel
 reg:block:engine_cased_large_cogwheel
 reg:block:engine_cased_shaft

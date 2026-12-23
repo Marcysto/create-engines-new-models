@@ -3,6 +3,7 @@ package com.createengines.registry;
 import static com.createengines.CreateEngines.REGISTRATE;
 import static com.createengines.registry.CEBlockstates.*;
 
+import com.createengines.content.pack.EngineBenchBlock;
 import com.createengines.content.pack.PackedEngineBlock;
 import com.simibubi.create.foundation.data.AssetLookup;
 import com.simibubi.create.foundation.data.BlockStateGen;
@@ -28,6 +29,20 @@ public final class CEPackBlocks {
 			.transform(TagGen.pickaxeOnly())
 			.blockstate((c, p) -> BlockStateGen.directionalBlockIgnoresWaterlogged(c, p, s -> AssetLookup.partialBaseModel(c, p)))
 			.loot(CEBlockstates::keepsDesign)
+			.item()
+			.transform(ModelGen.customItemModel())
+			.register();
+
+	/** Where a design is packed: a recorded Blueprint used on it packs that engine at the size it is set to. */
+	public static final BlockEntry<EngineBenchBlock> ENGINE_BENCH =
+		REGISTRATE.block("engine_bench", EngineBenchBlock::new)
+			.initialProperties(SharedProperties::softMetal)
+			.properties(p -> p.mapColor(MapColor.METAL))
+			.transform(TagGen.pickaxeOnly())
+			.blockstate((c, p) -> p.getVariantBuilder(c.get())
+				.forAllStates(state -> net.neoforged.neoforge.client.model.generators.ConfiguredModel.builder()
+					.modelFile(AssetLookup.partialBaseModel(c, p))
+					.build()))
 			.item()
 			.transform(ModelGen.customItemModel())
 			.register();

@@ -110,7 +110,7 @@ class SableWeightsTest {
 	private static final Set<String> DEFAULT_WEIGHT = Set.of("air_filter", "balanced_crank_throw", "black_box", "cam_lobe", "camshaft",
 		"catalyst_section", "center_differential", "column_section", "compression_brake", "compression_condenser", "condenser",
 		"crank_throw", "cylinder_head", "differential", "dyno", "engine_cased_cogwheel", "engine_cased_large_cogwheel",
-		"engine_cased_shaft", "engine_casing", "engine_louvred_cased_cogwheel", "engine_louvred_cased_large_cogwheel",
+		"engine_bench", "engine_cased_shaft", "engine_casing", "engine_louvred_cased_cogwheel", "engine_louvred_cased_large_cogwheel",
 		"engine_louvred_cased_shaft", "engine_louvred_casing", "engine_riveted_cased_cogwheel",
 		"engine_riveted_cased_large_cogwheel", "engine_riveted_cased_shaft", "engine_riveted_casing",
 		"engine_window_cased_cogwheel", "engine_window_cased_large_cogwheel", "engine_window_cased_shaft", "engine_window_casing",

@@ -3870,7 +3870,20 @@ Stages (each one ships and commits alone):
      Engine Plan and the finished Packed Engine their recipes). It has a short Ponder page (`PackScenes`, on the Blueprint's
      base plate), which `PonderIndexTest` asks of every item; stage 5 rewrites it once the bench exists. The model is a
      placeholder full-cube casing (so its shape is the default full block); the miniature replaces it.
-   - Still to do in stage 1: the bench block with its blueprint slot, footprints bigger than one block (multiblock), ports, the
+   - **The Engine Bench** (`EngineBenchBlock`, `EngineBench`, `PartPayment`, `EngineBenchGameTests`): the only place a design is
+     packed. Use a recorded Blueprint on it and it lays the blueprint's blocks out in a design level (final states, then each
+     block's dials, as the builder sets them), asks `PackRules` whether they are one engine and nothing else, takes the parts from
+     the player (a creative player pays nothing; the bill is the one the blueprint builder pays, now `PartPayment`, shared, so
+     a worn part does not pay) and hands back a Packed Engine item holding the design at the bench's size. Use it with an empty
+     hand to cycle the size 1/2, 1/4, 1/8 (the `size` block state). It stands in for the editor: stage 2 replaces the blueprint in
+     the hand, and stage 3 the parts in the pockets, with the plan item and deployers. A refused pack takes nothing and names
+     why and the blocks at fault (no engine, several, a coupled pair, refused blocks, loose blocks; each in the lang file),
+     and a design over the 1 MiB or block cap is refused. A blueprint holds only the engine's own parts, so a pack made from one
+     starts with no fuel: it takes fuel through the ports, still to do. Tests: a creative player packs at each size and the item
+     starts and runs; a survival player pays for every part, one short is refused and takes nothing; a lone cylinder (no engine),
+     two engines and damaged text are each refused with the reason; the block cycles its size and packs what it is used with at
+     that size. Placeholder full-cube model (art is stage 5); it has a Ponder page (`PackScenes.bench`).
+   - Still to do in stage 1: footprints bigger than one block (multiblock), ports (fuel in, the output shaft through gears), the
      miniature, hitbox, sound, goggles, wear, unpacking and repacking.
 2. **The bench editor:** the 3D view (drawing the `SchematicLevel` as Ponder does), placing and removing from the inventory, the
    validation panel, the size chooser, blueprint import and export. The server checks every edit (size limit, block tags, as for
