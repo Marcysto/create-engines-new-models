@@ -3883,8 +3883,21 @@ Stages (each one ships and commits alone):
      starts and runs; a survival player pays for every part, one short is refused and takes nothing; a lone cylinder (no engine),
      two engines and damaged text are each refused with the reason; the block cycles its size and packs what it is used with at
      that size. Placeholder full-cube model (art is stage 5); it has a Ponder page (`PackScenes.bench`).
+   - **Unpacking** (`PackUnpacker`, `PackUnpackGameTests`): sneak and wrench a pack (`PackedEngineBlock.onSneakWrenched`; an empty
+     casing is picked up as any wrenched block is). The design's box is laid out with its lowest corner where the pack stands and
+     its axes the world's (a turn to the pack's facing is not done: the design keeps the way it was built), every block with its
+     final state set without neighbour updates and then its whole saved data as the pack had run it (fuel burnt down, wear),
+     minus the speed, source and network a design level wrote, which Create works out again. It is all or nothing: a box not
+     loaded, a cell that is not air or replaceable or has a mob or player in a solid block's place, or a cell the player may
+     not build in (spawn protection, then the ordinary place event for claim mods) refuses with the first five cells named, and
+     nothing changes, takes or hands back. On success the pack goes without a drop and the empty casing goes to the player's
+     inventory (or their feet). Tests: every block returns in its state and the head keeps the fuel it had burnt down to (not a
+     full tank); the blocks taken from the world again are the same box and blocks and the bench's check still accepts them
+     (repacking loses and makes nothing); an engine unpacked and given its motor starts and runs in the world; a stone in the box,
+     and a vetoed place event, each refuse, name the cell and change nothing; an empty casing is not unpacked.
    - Still to do in stage 1: footprints bigger than one block (multiblock), ports (fuel in, the output shaft through gears), the
-     miniature, hitbox, sound, goggles, wear, unpacking and repacking.
+     miniature, hitbox, sound, goggles, wear. Repacking at the bench waits for the editor (stage 2): a plain Blueprint cannot
+     carry a running engine's fuel and wear back in.
 2. **The bench editor:** the 3D view (drawing the `SchematicLevel` as Ponder does), placing and removing from the inventory, the
    validation panel, the size chooser, blueprint import and export. The server checks every edit (size limit, block tags, as for
    blueprint imports). Tests: codec round trip, hostile packets, a visual smoke shot.

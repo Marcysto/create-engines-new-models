@@ -543,7 +543,11 @@ public final class CELang {
 		raw("bench.refused.coupled_lines", "%1$s is a coupled engine, geared 1:1 to another crank line: pack each line alone. The other line's blocks:");
 		raw("bench.refused.refused_blocks", "%1$s holds blocks that cannot be packed (motors, other generators, contraptions, packed engines):");
 		raw("bench.refused.loose_blocks", "%1$s holds blocks that belong to no engine:");
-		raw("blueprint.exported", "Wrote the schematic %1$s");
+		raw("pack.unpacked", "Set the engine down at full size: %1$s blocks");
+		raw("pack.unpack.empty", "This casing holds no engine");
+		raw("pack.unpack.unloaded", "Part of the space the engine needs is not loaded or is outside the world");
+		raw("pack.unpack.blocked", "The engine needs more room. Something is in the way at:");
+		raw("blueprint.exported","Wrote the schematic %1$s");
 		raw("blueprint.export.failed", "The schematic could not be written");
 		raw("tooltip.blueprint.paste", "Use it in the air to paste a blueprint someone shared");
 		raw("tooltip.blueprint.copy", "Sneak and use it in the air to copy it as text to share");

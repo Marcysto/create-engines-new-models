@@ -9,7 +9,11 @@ import com.simibubi.create.foundation.block.ProperWaterloggedBlock;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.item.context.BlockPlaceContext;
+import net.minecraft.world.item.context.UseOnContext;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.Block;
@@ -63,6 +67,21 @@ public class PackedEngineBlock extends DirectionalKineticBlock implements IBE<Pa
 	@Override
 	public boolean hasShaftTowards(LevelReader world, BlockPos pos, BlockState state, Direction face) {
 		return face == state.getValue(FACING);
+	}
+
+	/**
+	 * Sneak and wrench sets the engine down at full size (see {@link PackUnpacker}). A pack holding nothing is an empty casing and
+	 * is picked up as any wrenched block is.
+	 */
+	@Override
+	public InteractionResult onSneakWrenched(BlockState state, UseOnContext context) {
+		Level level = context.getLevel();
+		if (!(level.getBlockEntity(context.getClickedPos()) instanceof PackedEngineBlockEntity pack) || pack.currentDesign() == null
+			|| context.getPlayer() == null)
+			return super.onSneakWrenched(state, context);
+		if (level instanceof ServerLevel server)
+			PackUnpacker.report(context.getPlayer(), PackUnpacker.unpack(context.getPlayer(), server, context.getClickedPos()));
+		return InteractionResult.sidedSuccess(level.isClientSide);
 	}
 
 	@Override
