@@ -242,6 +242,8 @@ public final class EngineNoteSynth {
 	private final NoteUndertone under = new NoteUndertone();
 	/** The one-offs played in this note's own stream: backfires, spits and a stopped crank rocking to rest. */
 	private final NoteBangs bangs = new NoteBangs();
+	private final NoteBurbles burbles;
+	private volatile float bangLevel = 1;
 	private final NoteExit exit = new NoteExit();
 	private final NoteTipIn tipIn = new NoteTipIn();
 	/** How much more each firing cracks at the height of a tip-in bark. */
@@ -275,6 +277,7 @@ public final class EngineNoteSynth {
 		random = seed == 0 ? 0x2545F491 : seed;
 		faults = new NoteFaults(seed);
 		wander = new NoteWander(seed);
+		burbles = new NoteBurbles(seed);
 		tune(0.5f, Voice.PLAIN);
 	}
 
@@ -507,6 +510,11 @@ public final class EngineNoteSynth {
 	/** Plays a backfire or a spit in this note, from the game thread: see {@link NoteBangs}. */
 	NoteCue bang(NoteBangs.Kind kind, float strength, float pitch) {
 		return bangs.ask(kind, strength, pitch);
+	}
+
+	/** How loud the player has bangs, 0 for none, which the overrun's pops follow as backfires do; from the game thread. */
+	public void setBangLevel(float level) {
+		bangLevel = level > 0 ? Math.min(level, 2) : 0;
 	}
 
 	/** Whether a stalled engine's crank is still rocking to rest. */
@@ -756,6 +764,8 @@ public final class EngineNoteSynth {
 		highShare = (1 - 0.8f * listening.far) * (1 - 0.7f * clad);
 		exit.dulledBy(clad, listening.far);
 		bangs.dulledBy(clad, listening.far);
+		burbles.follow(SLOW_EVERY / (float) SAMPLE_RATE, load, rpm / Math.max(1, topRpm),
+			p.voice().ignition() == Ignition.SPARK && brakes.idle() && combustion > 0.1f && gesture == null);
 	}
 
 	/** Firings a second at which the rushes of gas have begun to run together, and each is turned down. */
@@ -814,6 +824,7 @@ public final class EngineNoteSynth {
 		shutSystem.clear();
 		shutBody.clear();
 		bangs.clear();
+		burbles.clear();
 	}
 
 	/** Strikes every firing whose crank angle the cycle has now reached. */
@@ -837,6 +848,9 @@ public final class EngineNoteSynth {
 	private void fire(int index, Params p) {
 		firingOutlet = index < outletOf.length ? outletOf[index] : 0;
 		bangs.fired(exhaust.note(firingOutlet), listening.muffled[firingOutlet]);
+		float left = burbles.fired() * bangLevel * (1 - listening.muffled[firingOutlet]);
+		if (left > 0)
+			bangs.burble(exhaust.note(firingOutlet), listening.muffled[firingOutlet], left);
 		// Up to strengthSpread weaker than the cylinder's best, a fifth on a smooth engine at load
 		float strength = NoteFirings.cylinderGain(index) * (1 + 0.15f - strengthSpread * 0.5f * (noise() + 1));
 		float[] lope = taken.lope();

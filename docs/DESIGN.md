@@ -755,8 +755,10 @@ spec instead was rejected: config screens look for a `ModConfigSpec`. The table 
   - Tests: `NoteBrakesTest`, `BrakeBarkTest`, `ExhaustBrakeGameTests.theNoteIsToldHowFarTheBladeIsShut`.
 - **One-shots in the note (sound plan step 3, 2026-11-26).**
   - *Backfire and spit.* An engine with a note plays them in its own stream (`NoteBangs`). A backfire is a big blow-down
-    that opens over 6 ms, a soft crack, dull burning gas (130 to 1100 Hz, down the pipe and straight from the mouth) and a
-    thud that drops from above the pipe's note to under it, then none, one or two weaker ones 55 to 155 ms apart. A spit is
+    that opens over 8 ms, a soft crack, burning gas (down the pipe and straight from the mouth) and a thud, all of it struck
+    again, weaker, 8 to 16 ms later as the blast comes back out of the pipe, then none to four more bangs at uneven gaps. Set beside
+    recordings on 2026-12-23: the thud had been a sine sweeping down, which is an electronic drum, and is now mostly a shove of low
+    noise under the pipe's note; the gas darkens from 1900 to 600 Hz and is torn into lumps. A spit is
     a small blow-down and one soft breath that darkens from 2600 to 650 Hz. Neither clips, and little of either is above
     3 kHz (retuned 2026-11-27: the author found them too sharp, wrong in character and late; the backfire had risen in
     0.3 ms into hard clipping and over half the spit was above 2 kHz). They have a pipe and a last stage of their own, so
@@ -766,6 +768,11 @@ spec instead was rejected: config screens look for a `ModConfigSpec`. The table 
     a quarter of a second after it is asked for, and its flame and sparks wait for it: the sound thread says on the bang's
     cue (`NoteCue`) when it is heard, and `content.effects.HeldFlashes` shows them then, to within a tick, or after half a
     second if the note was lost. An engine without a note plays `exhaust_pop` or `exhaust_spit` at once, with its flash.
+  - *Burble* (`NoteBurbles`, 2026-12-23). A spark engine that lifts off after most of a second of hard work (over 0.55 load) above 0.55 of the shaft's
+    top speed burns what fuel is left in the pipe: a ragged run of small pops, made as a backfire is and landing on
+    firings, thinning out over 0.8 to 1.7 s. There is at least 4 s from one to the next, back on the throttle ends it, and
+    a muffler, a diesel or a brake has none. The bang volume scales it. It is sound only: no flame, so the limit of one
+    backfire an engine every 60 ticks is as it was.
   - *A stall's end.* When the wind-down ends, the note rocks its own crank to rest, three blow-downs and a sigh, as hard as
     that kind of stall fetches up (`EngineNoteGesture.Kind.slam`, `sigh`). `engine_settle` plays only if the note was lost
     part way through. A note started on the same tick as a catch comes in at once, not faded, and the note is now started
@@ -777,7 +784,7 @@ spec instead was rejected: config screens look for a `ModConfigSpec`. The table 
     against a capture from the game.
   - *Pitch.* A one-off strays at most 3% either way from its pitch (`content.effects.Pitches`). Pitches that tell you
     something (the take a catch or stall picks, how near a dry piston is to seizing) are as they were.
-  - Tests: `NoteBangsTest`, `NoteBangShapeTest`, `HeldFlashesTest`, `SoundAssetsTest`.
+  - Tests: `NoteBangsTest`, `NoteBangShapeTest`, `NoteBurblesTest`, `HeldFlashesTest`, `SoundAssetsTest`.
 - **The air around the note (sound plan step 4, 2026-11-26; walls and rooms taken out 2026-11-27).** It works on what a
   note's stream and the room voice play, after everything else, so the synthesizer is as it was. Recorded sounds and loops
   are left to the game. Within 8 blocks the stream is sample for sample what it was.

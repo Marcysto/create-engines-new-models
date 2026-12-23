@@ -190,6 +190,10 @@ that changes how an existing engine behaves says so in its changelog. More on
   still, with the blades chopping the rush round it; a supercharger's whir comes a lobeful at a time under the same whine.
   Letting off the throttle, or opening a wastegate, now makes the compressor flutter: a quick run of soft bursts that slows
   down, with the blades heard in each one, dropping as the wheel runs down. There are three takes. No ID or setting changed.
+- Changed, **backfires tear instead of thud**: a backfire is a double blast with a ragged, darkening tail, where it had a falling
+  note like a drum machine's under it. New with it, an unmuffled spark engine **burbles on the overrun**: let go of the
+  throttle after working it hard at speed and it pops and crackles for a second or so as the revs drop. It follows the
+  bang volume, shows no extra flame, and comes at most once every four seconds. Diesels and muffled engines do not.
 - Fixed, **goggle readings that stopped following a slow change**: the Engine Governor, MAF Sensor, Carburetor, Supercharger
   and Dynamometer compared each reading with the one just before it instead of the one the goggles last showed, so an engine
   that drifted slowly could go on drifting with the goggles still on the old figure. They now follow it however slowly it moves.

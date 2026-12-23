@@ -134,8 +134,9 @@ temperature, oil, boost, rated torque, fault and gear and a battery's charge, an
 
 The exhaust note is generated from the engine's speed, firing order and build. A V-twin lopes, a six hums, a crossplane V8
 burbles where a flat-plane one does not, a diesel knocks and a dead cylinder limps. Open exhausts are louder and raspier
-than muffled ones, slow big engines hit hard on each firing, and a passing engine shifts in pitch. Turbos whistle, blow off
-and crackle. Exhaust smoke shows the mixture: a thin haze when right, black when rich, white while the block is cold.
+than muffled ones, slow big engines hit hard on each firing, and a passing engine shifts in pitch. Turbos whistle and
+flutter as you lift off, and an open exhaust burbles on the overrun. Exhaust smoke shows the mixture: a
+thin haze when right, black when rich, white while the block is cold.
 
 A **Muffler** quiets the note without costing power. **Noise-cancelling headphones** muffle the world for the wearer.
 **Engine Casing** clads cylinders, pipes, cams, shafts and cogwheels in plain, riveted, louvred or window styles and any
