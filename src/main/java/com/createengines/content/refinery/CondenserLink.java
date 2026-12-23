@@ -26,12 +26,10 @@ final class CondenserLink {
 	private int since = INTERVAL;
 
 	/**
-	 * One tick of the link for a route that needs compression: asks every condenser at the column to load its shaft while there is
-	 * gas to condense, and says whether one of them is turning fast enough to do it.
-	 *
-	 * @param wanted whether there is feed and room for product, so compressing would make something
+	 * One tick of the link for a route that needs compression and has feed and room for product: asks every condenser at the
+	 * column to load its shaft, and says whether one of them is turning fast enough to compress the gas.
 	 */
-	boolean compress(Level level, ColumnShape.Result shape, boolean wanted) {
+	boolean compress(Level level, ColumnShape.Result shape) {
 		if (++since >= INTERVAL) {
 			since = 0;
 			look(level, shape);
@@ -43,17 +41,10 @@ final class CondenserLink {
 				found.remove(i);
 				continue;
 			}
-			if (wanted)
-				unit.demand();
+			unit.demand();
 			ready |= unit.ready();
 		}
 		return ready;
-	}
-
-	/** Forgets what was found, for a column that is rebuilt. */
-	void reset() {
-		found.clear();
-		since = INTERVAL;
 	}
 
 	private void look(Level level, ColumnShape.Result shape) {

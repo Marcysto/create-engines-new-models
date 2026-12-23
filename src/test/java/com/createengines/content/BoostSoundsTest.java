@@ -69,7 +69,7 @@ class BoostSoundsTest {
 	}
 
 	/** A radix-2 Fourier transform, in place. */
-	private static void transform(double[] real, double[] imaginary) {
+	static void transform(double[] real, double[] imaginary) {
 		int size = real.length;
 		for (int i = 1, j = 0; i < size; i++) {
 			int bit = size >> 1;
@@ -127,6 +127,53 @@ class BoostSoundsTest {
 		assertTrue(top > 0.012, "Only " + top + " of the turbo is above 8 kHz");
 		double whistle = share(made, LIVE, 1900, 2100);
 		assertTrue(whistle > 0.4, "Only " + whistle + " of the turbo is at its whistle");
+	}
+
+	/** How strong the 2 kHz of the whistle is over a stretch, by how much of it stays in step with a pure tone. */
+	private static double inStep(float[] samples, int from, int length) {
+		double real = 0;
+		double imaginary = 0;
+		for (int i = from; i < from + length; i++) {
+			double turn = 2 * Math.PI * 2000 * i / LIVE;
+			real += samples[i] * Math.cos(turn);
+			imaginary += samples[i] * Math.sin(turn);
+		}
+		return Math.hypot(real, imaginary) / length;
+	}
+
+	/** A real whistle is singing breath that never holds still: one that keeps step with a pure tone is a beep. */
+	@Test
+	void theWhistleIsABreathAndNotABeep() {
+		float[] made = live(BoostWhine.Kind.TURBO, 4);
+		int moment = LIVE / 50;
+		double sum = 0;
+		double squares = 0;
+		int moments = made.length / moment;
+		for (int m = 0; m < moments; m++) {
+			double level = inStep(made, m * moment, moment);
+			sum += level;
+			squares += level * level;
+		}
+		double mean = sum / moments;
+		double flicker = Math.sqrt(squares / moments - mean * mean) / mean;
+		assertTrue(flicker > 0.2, "From one fiftieth of a second to the next the whistle changes only by " + flicker);
+		double held = 0;
+		for (int second = 0; second < 4; second++)
+			held += inStep(made, second * LIVE, LIVE) / 4;
+		assertTrue(held < 0.75 * mean, "Over a second the whistle keeps " + held / mean + " of its strength in one tone");
+	}
+
+	/** The voices follow whatever pitch and for however long: no sample is wild, and none is not a number. */
+	@Test
+	void theLiveVoicesStayWithinTheirLevelAtAnyPitch() {
+		for (BoostWhine.Kind kind : BoostWhine.Kind.values()) {
+			BoostWhine voice = new BoostWhine(kind, 11);
+			for (int i = 0; i < 30 * LIVE; i++) {
+				float pitch = i % LIVE < LIVE / 2 ? BoostWhine.LOWEST_PITCH : BoostWhine.HIGHEST_PITCH;
+				float sample = voice.next(pitch);
+				assertTrue(Math.abs(sample) <= 1, kind + " at " + i + ": " + sample);
+			}
+		}
 	}
 
 	/** The blower is heard for as long as its shaft turns, so it stays rounded: very little of it is up where it bites. */
@@ -214,11 +261,11 @@ class BoostSoundsTest {
 	}
 
 	/**
-	 * The wheel is heard running down: a tone that falls in pitch stands out of the air, and only a little of one, so that
-	 * it is not a whistle. The three takes whine alike, so they are looked at together, which evens out the noise.
+	 * The compressor's blades are heard slowing: a note that falls in pitch stands out of the air, and only a little of one, so
+	 * that it is not a whistle. The three takes slow alike, so they are looked at together, which evens out the noise.
 	 */
 	@Test
-	void eachBlowOffHasALittleWhineThatFalls() throws IOException {
+	void theBladesAreHeardSlowingUnderTheAir() throws IOException {
 		int size = 2048;
 		for (double moment : new double[] {0.35, 0.5, 0.65}) {
 			double[] power = new double[size / 2];
@@ -231,8 +278,8 @@ class BoostSoundsTest {
 				for (int k = 0; k < power.length; k++)
 					power[k] += one[k] / all / TAKES.length;
 			}
-			// The pitch the generator gives the wheel then (boost_sounds.py)
-			double wheel = 1500 + 1800 * Math.exp(-moment / 0.45);
+			// The note the generator gives the blades then (boost_sounds.py)
+			double wheel = 2100 + 1100 * Math.exp(-moment / 0.4);
 			double bin = RECORDED / (double) size;
 			int peak = (int) (0.9 * wheel / bin);
 			for (int k = peak; k * bin < 1.1 * wheel; k++)
@@ -248,6 +295,41 @@ class BoostSoundsTest {
 			for (int k = peak - 2; k <= peak + 2; k++)
 				itsShare += power[k];
 			assertTrue(itsShare < 0.25, "At " + moment + " s the whine is " + itsShare + " of all that is heard");
+		}
+	}
+
+	/** The power between two frequencies in the 12 ms round a sample: short enough to see into one gap of the flutter. */
+	private static double moment(float[] sound, int middle, double low, double high) {
+		int size = 512;
+		double[] real = new double[size];
+		double[] imaginary = new double[size];
+		for (int i = 0; i < size; i++)
+			real[i] = sound[middle - size / 2 + i] * (0.5 - 0.5 * Math.cos(2 * Math.PI * i / size));
+		transform(real, imaginary);
+		double power = 0;
+		for (int k = (int) Math.ceil(low * size / RECORDED); k * RECORDED / (double) size < high; k++)
+			power += real[k] * real[k] + imaginary[k] * imaginary[k];
+		return power;
+	}
+
+	/** As recorded: when a compressor surges, the top of the sound opens and shuts with it and the body hardly moves. */
+	@Test
+	void theTopOfTheFlutterOpensAndShutsMoreThanItsBody() throws IOException {
+		for (String take : TAKES) {
+			float[] sound = recording(take);
+			double[] low = new double[2];
+			double[] high = new double[2];
+			List<Double> at = chuffs(sound);
+			for (int i = 0; i + 1 < Math.min(8, at.size()); i++) {
+				int peak = (int) (at.get(i) * RECORDED);
+				int gap = (int) ((at.get(i) + at.get(i + 1)) / 2 * RECORDED);
+				for (int side = 0; side < 2; side++) {
+					low[side] += moment(sound, side == 0 ? peak : gap, 300, 1200);
+					high[side] += moment(sound, side == 0 ? peak : gap, 3000, 12000);
+				}
+			}
+			assertTrue(high[0] / high[1] > 1.4 * low[0] / low[1],
+				take + ": its top moves " + high[0] / high[1] + " times, its body " + low[0] / low[1]);
 		}
 	}
 

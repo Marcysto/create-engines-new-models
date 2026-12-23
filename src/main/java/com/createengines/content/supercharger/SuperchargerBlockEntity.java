@@ -10,6 +10,8 @@ import com.createengines.content.EngineNoteSound;
 import com.createengines.content.GoggleLines;
 import com.createengines.content.LoopSource;
 import com.createengines.content.MachineLoopSound;
+import com.createengines.content.SavedNumbers;
+import com.createengines.content.SentReading;
 import com.createengines.engine.Signals;
 import com.createengines.engine.sim.Supercharger;
 import com.createengines.engine.sim.Turbocharger;
@@ -57,6 +59,8 @@ public class SuperchargerBlockEntity extends KineticBlockEntity implements Engin
 	private float boost;
 	private float bypass;
 	private float drag;
+	/** The boost, bypass and cylinders fed the goggles were last sent. */
+	private final SentReading sent = new SentReading(0.01f, 0.05f, 1);
 
 	public SuperchargerBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state) {
 		super(type, pos, state);
@@ -174,8 +178,7 @@ public class SuperchargerBlockEntity extends KineticBlockEntity implements Engin
 	public void updateBlower(BlockPos primary, int cylinders, float boost, float bypass) {
 		float next = cylinders * STRESS_PER_CYLINDER * (float) Math.min(1.7, boost / Supercharger.FULL_BOOST)
 			* (variableDrive() ? (float) Supercharger.VARIABLE_DRAG : 1) * (float) Balance.superchargerStress / (float) gearing;
-		boolean changed = !primary.equals(primaryPos) || cylinders != served || Math.abs(boost - this.boost) >= 0.01f
-			|| Math.abs(bypass - this.bypass) >= 0.05f;
+		boolean changed = !primary.equals(primaryPos) || sent.outOfDate(boost, bypass, cylinders);
 		primaryPos = primary;
 		served = cylinders;
 		this.boost = boost;
@@ -185,8 +188,10 @@ public class SuperchargerBlockEntity extends KineticBlockEntity implements Engin
 			if (hasNetwork())
 				getOrCreateNetwork().updateStressFor(this, calculateStressApplied());
 		}
-		if (changed)
+		if (changed) {
+			sent.sent(boost, bypass, cylinders);
 			sendData();
+		}
 	}
 
 	@Override
@@ -204,6 +209,7 @@ public class SuperchargerBlockEntity extends KineticBlockEntity implements Engin
 		boost = 0;
 		bypass = 0;
 		drag = 0;
+		sent.sent(0, 0, 0);
 		gearing = 1;
 		if (hasNetwork())
 			getOrCreateNetwork().updateStressFor(this, 0);
@@ -227,9 +233,9 @@ public class SuperchargerBlockEntity extends KineticBlockEntity implements Engin
 	protected void read(CompoundTag tag, HolderLookup.Provider registries, boolean clientPacket) {
 		super.read(tag, registries, clientPacket);
 		served = tag.getInt("Served");
-		boost = com.createengines.content.SavedNumbers.read(tag, "Boost", 0);
-		bypass = com.createengines.content.SavedNumbers.read(tag, "Bypass", 0);
-		drag = com.createengines.content.SavedNumbers.read(tag, "Drag", 0);
+		boost = SavedNumbers.read(tag, "Boost", 0);
+		bypass = SavedNumbers.read(tag, "Bypass", 0);
+		drag = SavedNumbers.read(tag, "Drag", 0);
 		// No key, or a damaged one, reads as ungeared
 		double saved = tag.getDouble("Gearing");
 		gearing = saved > 0 && Double.isFinite(saved) ? Math.clamp(saved, 0.25, 12) : 1;

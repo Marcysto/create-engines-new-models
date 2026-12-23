@@ -3,7 +3,10 @@ package com.createengines.gametest;
 import java.util.ArrayList;
 import java.util.List;
 
+import org.joml.Vector3d;
+
 import dev.ryanhcode.sable.api.SubLevelAssemblyHelper;
+import dev.ryanhcode.sable.api.physics.handle.RigidBodyHandle;
 import dev.ryanhcode.sable.companion.math.BoundingBox3i;
 import dev.ryanhcode.sable.companion.math.BoundingBox3ic;
 import dev.ryanhcode.sable.sublevel.ServerSubLevel;
@@ -63,6 +66,18 @@ final class SableTestSupport {
 		BoundingBox3ic plot = sub.getPlot()
 			.getBoundingBox();
 		return new Held(new BlockPos(plot.minX(), plot.minY(), plot.minZ()), new BlockPos(plot.maxX(), plot.maxY(), plot.maxZ()), worldY);
+	}
+
+	/**
+	 * Sets the structure's speed and spin outright (blocks a second; radians a second about the vertical), as asked every tick, so
+	 * that gravity builds up nothing between asks.
+	 */
+	static void drive(ServerLevel level, Held held, double vx, double vy, double vz, double spin) {
+		if (!(structure(level, held) instanceof ServerSubLevel sub))
+			return;
+		RigidBodyHandle body = RigidBodyHandle.of(sub);
+		body.addLinearAndAngularVelocity(new Vector3d(vx, vy, vz).sub(body.getLinearVelocity(new Vector3d())),
+			new Vector3d(0, spin, 0).sub(body.getAngularVelocity(new Vector3d())));
 	}
 
 	/** The structure whose plot holds {@code held}, as Sable's own object, or null once it is gone. */

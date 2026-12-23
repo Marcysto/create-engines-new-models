@@ -149,12 +149,29 @@ public final class EngineEffects {
 		}
 
 		float roll = random.nextFloat();
-		if (roll < look.pop())
+		if (roll < look.pop() && backfireAllowed(level, primary))
 			afterfire(level, primary, outlet.at, outlet.normal,
 				ExhaustLook.BACKFIRE_LOUDNESS * Muffling.volume(engine == null ? 0 : engine.muffling()), 1, () -> {
 				}, status.flame());
 		else if (roll < look.pop() + look.flame())
 			ExhaustFire.flames(level, outlet.at, outlet.normal, look.flame() > 0.4f ? 4 : 2, 0.13 + 0.1 * look.flame(), status.flame());
+	}
+
+	/** Ticks an engine's cylinders stay quiet after one backfires: only anti-lag (at the turbo) makes them constant. */
+	private static final long BACKFIRE_GAP = 60;
+	private static final java.util.Map<Long, Long> NEXT_BACKFIRE = new java.util.HashMap<>();
+
+	/** One backfire per engine every {@link #BACKFIRE_GAP} ticks, so a rich or misfiring engine cannot crackle nonstop. */
+	private static boolean backfireAllowed(Level level, @Nullable BlockPos primary) {
+		long now = level.getGameTime();
+		long key = primary == null ? Long.MIN_VALUE : primary.asLong();
+		Long next = NEXT_BACKFIRE.get(key);
+		if (next != null && now < next && next - now <= BACKFIRE_GAP)
+			return false;
+		if (NEXT_BACKFIRE.size() > 256)
+			NEXT_BACKFIRE.clear();
+		NEXT_BACKFIRE.put(key, now + BACKFIRE_GAP);
+		return true;
 	}
 
 	/** A slow single's firing, as a ring of puffs that travels out of the pipe and widens as it goes. */
@@ -182,15 +199,9 @@ public final class EngineEffects {
 	/**
 	 * Unburned fuel going off in a hot pipe: a crack, a burst of flame and a scatter of sparks, out along {@code normal}.
 	 * The crack is one of the engine's bangs, so it follows that volume setting. The note of the engine whose primary
-	 * crankshaft is at {@code primary} plays it if it can, so it rings that engine's pipe.
+	 * crankshaft is at {@code primary} plays it if it can, so it rings that engine's pipe. {@code alsoShown} runs along with the
+	 * flash, for fire the same bang shows somewhere else.
 	 */
-	public static void afterfire(Level level, @Nullable BlockPos primary, Vec3 at, Vec3 normal, float loudness,
-		float pitch) {
-		afterfire(level, primary, at, normal, loudness, pitch, () -> {
-		});
-	}
-
-	/** As above, with {@code alsoShown} run along with the flash, for fire the same bang shows somewhere else. */
 	public static void afterfire(Level level, @Nullable BlockPos primary, Vec3 at, Vec3 normal, float loudness,
 		float pitch, Runnable alsoShown) {
 		afterfire(level, primary, at, normal, loudness, pitch, alsoShown, FlameKind.GASOLINE);

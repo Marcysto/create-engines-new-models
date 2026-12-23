@@ -18,6 +18,7 @@ import net.minecraft.core.HolderLookup;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.ExtraCodecs;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Ingredient;
@@ -97,15 +98,6 @@ public final class RefiningRecipe implements Recipe<RefiningRecipe.NoInput> {
 	private final boolean compression;
 	private final boolean bed;
 
-	public RefiningRecipe(SizedFluidIngredient feed, FluidStack product, Heat heat, double speed, Optional<Catalyst> catalyst) {
-		this(feed, product, heat, speed, catalyst, false, false);
-	}
-
-	public RefiningRecipe(SizedFluidIngredient feed, FluidStack product, Heat heat, double speed, Optional<Catalyst> catalyst,
-						  boolean compression) {
-		this(feed, product, heat, speed, catalyst, compression, false);
-	}
-
 	public RefiningRecipe(SizedFluidIngredient feed, FluidStack product, Heat heat, double speed, Optional<Catalyst> catalyst,
 						  boolean compression, boolean bed) {
 		this.compression = compression;
@@ -184,6 +176,15 @@ public final class RefiningRecipe implements Recipe<RefiningRecipe.NoInput> {
 			.max(Comparator.<RecipeHolder<RefiningRecipe>>comparingInt(r -> r.value().heat.ordinal())
 				.thenComparingDouble(r -> r.value().route().yield())
 				.thenComparing(r -> r.id().toString(), Comparator.reverseOrder()));
+	}
+
+	/** The route of this name as the data packs have it now, or null when they no longer have it or it no longer takes this feed at this heat. */
+	@Nullable
+	public static RecipeHolder<RefiningRecipe> renewed(Level level, ResourceLocation id, FluidStack feed, Heat baseHeat) {
+		for (RecipeHolder<RefiningRecipe> route : level.getRecipeManager().getAllRecipesFor(CERecipes.REFINING.get()))
+			if (route.id().equals(id))
+				return route.value().feed.ingredient().test(feed) && baseHeat.satisfies(route.value().heat) ? route : null;
+		return null;
 	}
 
 	/** Whether any route takes this fluid as feed, at any heat. */

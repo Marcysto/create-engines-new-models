@@ -13,6 +13,7 @@ import com.createengines.content.effects.GlowParticleOptions;
 import com.createengines.content.effects.Pitches;
 import com.createengines.content.airflow.IntakeCoreBlock;
 import com.createengines.engine.sim.Nitrous;
+import com.createengines.engine.sim.TankSignal;
 import com.createengines.registry.CEFluids;
 import com.createengines.registry.CELang;
 import com.createengines.registry.CESounds;
@@ -208,8 +209,7 @@ public class NitrousVaporiserBlockEntity extends SmartBlockEntity implements IHa
 
 	/** What a comparator reads: 0 when empty, 1 to 15 as it fills, 15 only when full. */
 	public int comparatorSignal() {
-		int amount = tank().getFluidAmount();
-		return amount <= 0 ? 0 : 1 + (int) (14L * Math.min(amount, CAPACITY) / CAPACITY);
+		return TankSignal.of(tank().getFluidAmount(), CAPACITY);
 	}
 
 	@Override

@@ -13,6 +13,8 @@ import sys
 
 # What the main build's tables copy, and so what copy_carried_data must stand for: the block entities carry exactly these
 CARRIED = {'create_engines:wear', 'create_engines:failed'}
+# A jerry can's table copies its fluid alone
+CARRIED_CAN = {'create_engines:can_fluid'}
 # Functions and conditions 1.20.1 reads as they are
 KNOWN_1201 = {'minecraft:survives_explosion', 'minecraft:explosion_decay', 'minecraft:set_count', 'minecraft:copy_name',
               'minecraft:match_tool', 'minecraft:block_state_property'}
@@ -21,7 +23,7 @@ KNOWN_1201 = {'minecraft:survives_explosion', 'minecraft:explosion_decay', 'mine
 def port_function(function, where):
     name = function.get('function')
     if name == 'minecraft:copy_components':
-        if function.get('source') != 'block_entity' or set(function.get('include', [])) != CARRIED or 'exclude' in function:
+        if function.get('source') != 'block_entity' or set(function.get('include', [])) not in (CARRIED, CARRIED_CAN) or 'exclude' in function:
             sys.exit(f'loot.py: {where} copies {function}, not the wear and failure state copy_carried_data stands for')
         if 'conditions' in function:
             sys.exit(f'loot.py: {where} has a condition on its copy_components, which the port does not carry over')

@@ -1,0 +1,23 @@
+{
+  "parent": "block/block",
+  "textures": {
+    "casing": "create:block/brass_casing",
+    "port": "create_engines:block/black_oxide",
+    "particle": "create:block/brass_casing"
+  },
+  "elements": [
+    {
+      "name": "Casing",
+      "from": [0, 0, 0],
+      "to": [16, 16, 16],
+      "faces": {
+        "north": {"texture": "#casing", "uv": [0, 0, 16, 16]},
+        "east": {"texture": "#casing", "uv": [0, 0, 16, 16]},
+        "south": {"texture": "#port", "uv": [0, 0, 16, 16]},
+        "west": {"texture": "#casing", "uv": [0, 0, 16, 16]},
+        "up": {"texture": "#casing", "uv": [0, 0, 16, 16]},
+        "down": {"texture": "#casing", "uv": [0, 0, 16, 16]}
+      }
+    }
+  ]
+}

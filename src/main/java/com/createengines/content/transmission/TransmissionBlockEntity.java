@@ -133,6 +133,17 @@ public class TransmissionBlockEntity extends SplitShaftBlockEntity {
 		return shiftProfile == null ? AutoGearbox.Profile.NORMAL : AutoGearbox.Profile.fromSetting(shiftProfile.getValue());
 	}
 
+	/** The end an engine drives this from, or null while none has (see {@link InputEnd}). */
+	public @Nullable Direction inputEnd() {
+		return inputFace;
+	}
+
+	/** Sets the end an engine drives this from; for a test to stand in for the engine. */
+	public void rememberInputEnd(@Nullable Direction face) {
+		inputFace = face;
+		setChanged();
+	}
+
 	/** The gear in use now. */
 	public int gear() {
 		return gear;
@@ -248,6 +259,11 @@ public class TransmissionBlockEntity extends SplitShaftBlockEntity {
 
 	/** Remembers the end an engine drives this from, and forgets it when nothing shaft-like is left there. */
 	private void trackInput() {
+		if (inputFace != null && !InputEnd.onShaft(inputFace, getBlockState().getValue(BlockStateProperties.AXIS))) {
+			// Turned with a wrench since the engine drove it: the remembered end is no longer on the shaft
+			inputFace = null;
+			setChanged();
+		}
 		if (inputFace != null) {
 			BlockPos beside = worldPosition.relative(inputFace);
 			if (!level.isLoaded(beside))
@@ -316,7 +332,8 @@ public class TransmissionBlockEntity extends SplitShaftBlockEntity {
 	@Override
 	public float getRotationSpeedModifier(Direction face) {
 		if (hasSource() && face != getSourceFacing())
-			return inputFace != null && getSourceFacing() != inputFace ? 0 : Gears.speedModifier(gear);
+			return InputEnd.refuses(inputFace, getBlockState().getValue(BlockStateProperties.AXIS), getSourceFacing()) ? 0
+				: Gears.speedModifier(gear);
 		return 1;
 	}
 

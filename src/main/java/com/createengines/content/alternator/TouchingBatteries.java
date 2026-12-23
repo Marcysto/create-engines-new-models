@@ -4,6 +4,7 @@ import org.jetbrains.annotations.Nullable;
 
 import com.createengines.content.battery.BatteryBlock;
 import com.createengines.content.battery.BatteryBlockEntity;
+import com.createengines.engine.LoadedBlocks;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.Level;
@@ -20,7 +21,7 @@ final class TouchingBatteries {
 	/** The battery at {@code pos}, which is the neighbour on face {@code side}, or null if there is none loaded. */
 	@Nullable
 	BatteryBlockEntity at(Level level, BlockPos pos, int side) {
-		if (!level.isLoaded(pos) || !(level.getBlockState(pos)
+		if (!LoadedBlocks.isLoaded(level, pos) || !(level.getBlockState(pos)
 			.getBlock() instanceof BatteryBlock)) {
 			kept[side] = null;
 			return null;

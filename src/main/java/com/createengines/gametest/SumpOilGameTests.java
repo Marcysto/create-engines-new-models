@@ -295,8 +295,11 @@ public class SumpOilGameTests {
 		helper.succeed();
 	}
 
-	/** Oil is what lets an engine reach its speed: the same engine, dry, tops out far lower. */
-	@GameTest(template = "empty", timeoutTicks = 1300)
+	/**
+	 * Oil is what lets an engine reach its speed: the same engine, dry, tops out far lower. Alone in its batch: a neighbouring
+	 * test's engine or shaft on the grid can touch the rig and turn it, which a dry engine's top speed cannot tell from its own.
+	 */
+	@GameTest(template = "empty", timeoutTicks = 1300, batch = "dry-engine-alone")
 	public static void dryEngineRunsSlowerThanAnOiledOne(GameTestHelper helper) {
 		TestEngine.build(helper.getLevel(), helper.absolutePos(BlockPos.ZERO), true, false);
 		helper.runAtTickTime(300, () -> helper.setBlock(STARTER_POWER, Blocks.AIR));

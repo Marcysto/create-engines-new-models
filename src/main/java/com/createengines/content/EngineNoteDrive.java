@@ -1,5 +1,6 @@
 package com.createengines.content;
 
+import com.createengines.config.CEClientConfig;
 import com.createengines.config.CEConfig;
 import com.createengines.content.crankshaft.CrankshaftBlockEntity;
 import com.createengines.engine.EngineSummary;
@@ -74,6 +75,7 @@ final class EngineNoteDrive {
 		synth.set(smooth(ahead(wanted.atRpm(told + (own - told) * tone)
 			.voicedAt(own), now), now));
 		synth.setMuffling(summary.muffling());
+		synth.setBangLevel(CEClientConfig.bangVolume());
 		synth.setFaults(summary.sound().faults());
 		if (tone == 0 && !Double.isNaN(phase) && EngineChorus.followsDrawing(summary.rpm(), drawn))
 			synth.sight(phase, seenAt);

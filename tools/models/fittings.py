@@ -161,20 +161,19 @@ def soot():
 
 
 def jerry_can():
-    """A jerry can: a red slab with a handle across the top, a spout and a cap, and pressed ribs on its faces."""
-    textures = {"body": RED, "rib": IRON_BLOCK, "handle": DARK, "cap": BRASS, "particle": RED}
+    """A jerry can: a chunky red slab with a sloped-in shoulder, one steel strap round its middle, a solid handle and a brass
+    spout cap on top. The outline in JerryCanBlock matches (2.75..13.25, 0..15, 5.25..10.75)."""
+    textures = {"body": RED, "strap": IRON_BLOCK, "handle": DARK, "cap": BRASS, "particle": RED}
     elements = [
-        box((3, 0, 5.5), (13, 11, 10.5), "body"),
-        box((4.5, 11, 6.5), (11.5, 12, 9.5), "body"),
-        box((5, 12, 7), (6.5, 15, 9), "handle"),
-        box((9.5, 12, 7), (11, 15, 9), "handle"),
-        box((5, 15, 7), (11, 16, 9), "handle"),
-        box((11.5, 9.5, 7.2), (14.5, 12.5, 8.8), "cap"),
-        box((12.5, 12.5, 6.8), (15, 13.5, 9.2), "cap"),
+        box((3, 0, 5.5), (13, 10, 10.5), "body"),
+        box((4, 10, 6), (12, 11, 10), "body"),
+        # Strap: one band all the way round the body
+        box((2.75, 3, 5.25), (13.25, 5, 10.75), "strap"),
+        # Handle: two posts and a bar, with a hand-sized gap under it
+        box((4, 11, 7), (5.5, 13, 9), "handle"),
+        box((7.5, 11, 7), (9, 13, 9), "handle"),
+        box((4, 13, 7), (9, 15, 9), "handle"),
+        # Spout: a brass cap seated on the shoulder
+        box((10, 11, 7), (12.5, 13, 9), "cap"),
     ]
-    # Pressed ribs: a pair of bands and a cross on each broad face
-    for z0, z1 in ((5.2, 5.5), (10.5, 10.8)):
-        elements.append(box((4, 2, z0), (12, 3, z1), "rib"))
-        elements.append(box((4, 8, z0), (12, 9, z1), "rib"))
-        elements.append(box((7.5, 3, z0), (8.5, 8, z1), "rib"))
     write("jerry_can/item", textures, elements)

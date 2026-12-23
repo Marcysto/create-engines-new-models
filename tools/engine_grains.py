@@ -8,8 +8,9 @@ Three kinds, a set of eight takes each so no firing need repeat the one before:
 
 * body: the blow-down as the exhaust valve opens (a pressure that shoves out fast and sucks back, a chirp falling as the
   cylinder empties) and the rush of burning gas behind it. By ignition (spark, compression), cylinder size and load.
-* crack: the flame front, a short bright snap. By cylinder size; the note fades it out as firings run together.
-* knock: compression ignition's double rap. One set.
+* crack: the gas tearing out as the valve cracks open, a cough of noise that starts bright and drops. By cylinder size; the
+  note fades it out as firings run together.
+* knock: compression ignition's double rap, ringing the block's several modes. One set.
 
 The file: b"CEG2", then little-endian int32 rate, sizes, loads, takes, then every grain's int32 length, then the samples of
 all of them as int16 differences from the sample before (from zero at each grain's start, wrapping), all their low bytes and
@@ -79,27 +80,54 @@ def body(rng, compression, size, load):
     return grain / np.sqrt(np.sum(grain ** 2)) * (1 + 0.12 * load)
 
 
+def falling_noise(rng, length, top, low, seconds, floor):
+    """Noise whose top falls from ``top`` to ``low`` as the gas slows, with nothing under ``floor``."""
+    x = signal.sosfilt(signal.butter(2, floor, "highpass", fs=SR, output="sos"), rng.standard_normal(length))
+    t = np.arange(length) / SR
+    share = 1 - np.exp(-2 * np.pi * (low + (top - low) * np.exp(-t / seconds)) / SR)
+    for _ in range(2):
+        held = 0.0
+        out = np.empty(length)
+        for i in range(length):
+            held += share[i] * (x[i] - held)
+            out[i] = held
+        x = out
+    return x
+
+
 def crack(rng, size):
+    """The gas tearing out as the valve cracks open. A jet's hiss sits where its speed over its width puts it, so it starts
+    bright and drops as the cylinder empties: a cough with a front to it, where one narrow band of noise was a tick."""
     big = size / 2
-    fall = jitter(rng, 0.0035 + 0.0050 * big)
+    fall = jitter(rng, 0.0065 + 0.0060 * big)
     length = int((fall * 5 + 0.004) * SR)
     t = np.arange(length) / SR
-    centre = jitter(rng, 3300 - 1500 * big, 0.18)
-    snap = band(rng.standard_normal(length), centre * 0.62, min(centre * 1.7, SR * 0.45))
+    snap = falling_noise(rng, length, jitter(rng, 5200 - 2200 * big, 0.1), jitter(rng, 900 - 350 * big, 0.1),
+                         jitter(rng, 0.004 + 0.003 * big), 260 - 90 * big)
+    # Torn, not smooth: past its first moment the jet breaks up into lumps a few thousandths of a second long
+    lumps = signal.sosfilt(signal.butter(1, 260, fs=SR, output="sos"), rng.standard_normal(length))
+    snap *= np.clip(1 + 0.6 * rise(t - 0.002, 0.004) * lumps / np.std(lumps), 0.15, 2.5)
     snap *= rise(t, 0.0012) * np.exp(-t / fall)
     snap = fade_out(snap)
     return snap / np.sqrt(np.sum(snap ** 2))
 
 
+# Where a struck engine block rings, in hertz, how loud each is and how long it takes to fall to a third. One of them alone,
+# as it was, made every diesel tick on the same note
+BLOCK_MODES = ((1150, 0.55, 0.0034), (1750, 0.8, 0.0029), (2500, 0.75, 0.0023), (3300, 0.5, 0.0017))
+
+
 def knock(rng):
-    length = int(0.014 * SR)
+    """The charge lighting all at once: a double rap that sets the whole block ringing, no two alike."""
+    length = int(0.018 * SR)
     t = np.arange(length) / SR
     grain = np.zeros(length)
-    note = jitter(rng, 2700, 0.07)
-    for delay, strength in ((0.0, 1.0), (jitter(rng, 0.0013), 0.55)):
+    modes = [(jitter(rng, hz, 0.09), weight * rng.uniform(0.5, 1.5), jitter(rng, fall, 0.25)) for hz, weight, fall in BLOCK_MODES]
+    hiss = unit(band(rng.standard_normal(length), 1000, 4200))
+    for delay, strength in ((0.0, 1.0), (jitter(rng, 0.0016, 0.3), 0.55)):
         s = np.clip(t - delay, 0, None)
-        ring = 0.6 * np.sin(2 * np.pi * note * s) + unit(band(rng.standard_normal(length), 1900, 3900))
-        grain += strength * ring * rise(s, 0.0008) * np.exp(-s / 0.0022) * (t >= delay)
+        ring = sum(weight * np.sin(2 * np.pi * hz * s) * np.exp(-s / fall) for hz, weight, fall in modes) / 1.6
+        grain += strength * (ring + 0.8 * hiss * np.exp(-s / 0.0024)) * rise(s, 0.0008) * (t >= delay)
     grain = fade_out(grain, 0.002)
     return grain / np.sqrt(np.sum(grain ** 2))
 

@@ -28,4 +28,13 @@ class PropWashTest {
 		assertEquals(PropWash.MAX_RPM, PropWash.rpm(1e9));
 		assertEquals(PropWash.MAX_RPM, PropWash.rpm(Double.POSITIVE_INFINITY));
 	}
+
+	@Test
+	void aWideWashReachesBesideItsAxisAndANarrowOneDoesNot() {
+		assertEquals(true, PropWash.reaches(2, 0, 2.5));
+		assertEquals(true, PropWash.reaches(2, 2, 3));
+		assertEquals(false, PropWash.reaches(2, 2, 2.5));
+		assertEquals(false, PropWash.reaches(1, 0, 0));
+		assertEquals(false, PropWash.reaches(1, 0, Double.NaN));
+	}
 }

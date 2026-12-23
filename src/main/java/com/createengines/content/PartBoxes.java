@@ -170,6 +170,15 @@ public final class PartBoxes {
 		{5, 12, 5, 11, 14, 11},
 		{6, 13.95, 8, 10, 16, 12.5}};
 
+	/** Carburetor body: the tube, its top plate, the float bowl with its lid, the choke stem and the fuel inlet. */
+	public static final double[][] CARBURETOR_BODY = {
+		{4, 4, 4, 12, 12, 12},
+		{3.75, 11.5, 3.75, 12.25, 12.25, 12.25},
+		{4.5, 12.25, 4.5, 11.5, 14.25, 11.5},
+		{5.5, 14.25, 5.5, 10.5, 15, 10.5},
+		{7, 15, 7, 9, 15.95, 9},
+		{11.5, 12.75, 7, 12.75, 13.75, 9}};
+
 	/** Heat exchanger body: the drum, its two fins and the cap on top. */
 	public static final double[][] EXCHANGER_BODY = {
 		{4, 4, 4, 12, 12, 12},

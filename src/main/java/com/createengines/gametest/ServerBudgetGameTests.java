@@ -1,6 +1,5 @@
 package com.createengines.gametest;
 
-import java.lang.reflect.Field;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.LinkedHashSet;
@@ -20,15 +19,11 @@ import com.simibubi.create.content.fluids.tank.FluidTankBlockEntity;
 import com.simibubi.create.content.kinetics.KineticNetwork;
 import com.simibubi.create.content.kinetics.base.KineticBlockEntity;
 
-import it.unimi.dsi.fastutil.shorts.ShortSet;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction.Axis;
-import net.minecraft.core.SectionPos;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
-import net.minecraft.server.level.ChunkHolder;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
@@ -176,32 +171,6 @@ public class ServerBudgetGameTests {
 	// Network size: one publish sends every block of the network, and nothing else
 	// ---------------------------------------------------------------------------------------------------------------
 
-	/** The positions the chunks over {@code from} to {@code to} will send as changed. */
-	private static Set<BlockPos> markedToSend(ServerLevel level, BlockPos from, BlockPos to) {
-		try {
-			Field field = ChunkHolder.class.getDeclaredField("changedBlocksPerSection");
-			field.setAccessible(true);
-			Set<BlockPos> marked = new HashSet<>();
-			for (int cx = from.getX() >> 4; cx <= to.getX() >> 4; cx++)
-				for (int cz = from.getZ() >> 4; cz <= to.getZ() >> 4; cz++) {
-					ChunkHolder holder = level.getChunkSource().chunkMap.getVisibleChunkIfPresent(ChunkPos.asLong(cx, cz));
-					if (holder == null)
-						continue;
-					ShortSet[] sections = (ShortSet[]) field.get(holder);
-					for (int i = 0; i < sections.length; i++) {
-						if (sections[i] == null)
-							continue;
-						SectionPos section = SectionPos.of(new ChunkPos(cx, cz), level.getSectionYFromSectionIndex(i));
-						for (short local : sections[i])
-							marked.add(section.relativeToBlockPos(local));
-					}
-				}
-			return marked;
-		} catch (ReflectiveOperationException e) {
-			throw new IllegalStateException(e);
-		}
-	}
-
 	private static Set<BlockPos> networkOf(KineticBlockEntity be) {
 		KineticNetwork network = be.getOrCreateNetwork();
 		Set<BlockPos> positions = new LinkedHashSet<>();
@@ -243,9 +212,9 @@ public class ServerBudgetGameTests {
 			Set<BlockPos> network = networkOf(crank);
 			helper.assertTrue(network.size() > 64, "The cogwheels should be on the engine's network: " + network.size() + " blocks");
 			BlockPos far = origin.offset(20, 12, 20);
-			Set<BlockPos> before = markedToSend(level, origin.offset(-2, 0, -2), far);
+			Set<BlockPos> before = SentBlocks.marked(level, origin.offset(-2, 0, -2), far);
 			crank.publishSpeed(crank.getGeneratedSpeed() + 2);
-			Set<BlockPos> after = markedToSend(level, origin.offset(-2, 0, -2), far);
+			Set<BlockPos> after = SentBlocks.marked(level, origin.offset(-2, 0, -2), far);
 			Set<BlockPos> missed = new HashSet<>(network);
 			missed.removeAll(after);
 			Set<BlockPos> extra = new HashSet<>(after);

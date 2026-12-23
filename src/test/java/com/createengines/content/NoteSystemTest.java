@@ -30,7 +30,7 @@ class NoteSystemTest {
 
 	/** How strong what is left long after one pulse is, beside the pulse, with firings said to come this often. */
 	private static double tail(float firingsASecond) {
-		NoteSystem system = new NoteSystem(3);
+		NoteSystem system = new NoteSystem(3, false);
 		system.pace(firingsASecond);
 		NoteTimbre timbre = timbre(EngineNoteVoicing.lope(even(4), new int[0]), false);
 		double pulse = 0;
@@ -54,7 +54,7 @@ class NoteSystemTest {
 
 	@Test
 	void theChambersAndRoarDieAway() {
-		NoteSystem system = new NoteSystem(3);
+		NoteSystem system = new NoteSystem(3, false);
 		system.pace(0);
 		NoteTimbre timbre = timbre(EngineNoteVoicing.lope(even(4), new int[0]), false);
 		for (int i = 0; i < RATE / 10; i++)

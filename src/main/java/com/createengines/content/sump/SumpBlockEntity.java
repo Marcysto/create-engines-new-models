@@ -5,6 +5,7 @@ import java.util.List;
 import org.jetbrains.annotations.Nullable;
 
 import com.createengines.content.GoggleLines;
+import com.createengines.engine.sim.TankSignal;
 import com.createengines.engine.topology.EngineMember;
 import com.createengines.registry.CEDataMaps;
 import com.createengines.registry.CEFluids;
@@ -136,8 +137,7 @@ public class SumpBlockEntity extends SmartBlockEntity implements IHaveGoggleInfo
 			case 3 -> pilotTank();
 			default -> tank();
 		};
-		int amount = selected.getFluidAmount();
-		return amount <= 0 ? 0 : 1 + (int) (14L * Math.min(amount, selected.getCapacity()) / selected.getCapacity());
+		return TankSignal.of(selected.getFluidAmount(), selected.getCapacity());
 	}
 
 	/** Whether this pan is feeding an engine, which is what makes reading it worth an advancement. */

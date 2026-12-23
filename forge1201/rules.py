@@ -301,8 +301,8 @@ FILE_RULES = [
      r'level\.getRecipeManager\(\)\s*\.getAllRecipesFor\(com\.createengines\.registry\.CERecipes\.REFINING\.get\(\)\)',
      'RefiningRecipe.all(level)'),
     ('com/createengines/content/refinery/BasinHints.java',
-     r'for \(RecipeHolder<\?> holder : level\.getRecipeManager\(\)\s*\.getRecipes\(\)\) \{\s*Recipe<\?> recipe = holder\.value\(\);',
-     'for (Recipe<?> recipe : level.getRecipeManager()\n\t\t\t.getRecipes()) {'),
+     r'for \(RecipeHolder<\?> holder : level\.getRecipeManager\(\)\s*\.getAllRecipesFor\(mixing\)\) \{\s*Recipe<\?> recipe = holder\.value\(\);',
+     'for (Recipe<?> recipe : level.getRecipeManager()\n\t\t\t.getAllRecipesFor(mixing)) {'),
     ('com/createengines/content/refinery/BasinHints.java', r'ProcessingRecipe<\?, \?>', 'ProcessingRecipe<?>'),
     ('com/createengines/content/refinery/BasinHints.java', r'import [\w.]*SizedFluidIngredient;\n', ''),
     ('com/createengines/content/refinery/BasinHints.java', r'List<SizedFluidIngredient>',
@@ -328,9 +328,6 @@ FILE_RULES = [
      '\t\t\t\tsetup.enqueueWork(com.createengines.compat.computercraft.ComputerCraftCompat::register));'),
     ('com/createengines/registry/CEBlockEntities.java', r'(?s)\s*public static void registerCapabilities\(.*?\n\t\}', ''),
     ('com/createengines/registry/CEBlockEntities.java', r'import net\.minecraftforge\.capabilities\.RegisterCapabilitiesEvent;\n', ''),
-    # 1.20.1's Level.isLoaded allocates on each call; the alternator's allocation test measures it six times a tick
-    ('com/createengines/content/alternator/TouchingBatteries.java', r'!level\.isLoaded\(pos\)',
-     'level.getChunkSource().getChunkNow(pos.getX() >> 4, pos.getZ() >> 4) == null'),
     ('com/createengines/content/alternator/AlternatorBlockEntity.java', r'level\.getCapability\(',
      SHIM + 'BlockCapabilityCache.get(level, '),
     ('com/createengines/content/head/CylinderHeadBlockEntity.java',
@@ -355,6 +352,9 @@ FILE_RULES = [
     ('com/createengines/registry/CEBlockstates.java',
      r'(?s)\.apply\(net\.minecraft\.world\.level\.storage\.loot\.functions\.CopyComponentsFunction.*?FAILED\.get\(\)\)\)',
      '.apply(' + SHIM + 'CopyCarriedData.builder())'),
+    ('com/createengines/registry/CEBlockstates.java',
+     r'(?s)\.apply\(net\.minecraft\.world\.level\.storage\.loot\.functions\.CopyComponentsFunction[^;]*?CAN_FLUID\.get\(\)\)\)',
+     '.apply(' + SHIM + 'CopyCarriedData.builder())'),
 
     # the jerry can
     ('com/createengines/content/jerrycan/JerryCanItem.java', r'import net\.minecraftforge\.fluids\.SimpleFluidContent;\n', ''),
@@ -369,6 +369,10 @@ FILE_RULES = [
     ('com/createengines/content/jerrycan/JerryCanItem.java', r'(?=\t/\*\* What a can holds, capped)',
      '\t@Override\n\tpublic net.minecraftforge.common.capabilities.ICapabilityProvider initCapabilities(ItemStack stack,\n'
      '\t\tnet.minecraft.nbt.CompoundTag nbt) {\n\t\treturn handler(stack);\n\t}\n\n'),
+    # the placed jerry can: the component holds a plain fluid stack on the port
+    ('com/createengines/content/jerrycan/JerryCanBlockEntity.java', r'import net\.minecraftforge\.fluids\.SimpleFluidContent;\n', ''),
+    ('com/createengines/content/jerrycan/JerryCanBlockEntity.java', r'SimpleFluidContent content = ', 'FluidStack content = '),
+    ('com/createengines/content/jerrycan/JerryCanBlockEntity.java', r'SimpleFluidContent\.copyOf\(', 'java.util.Objects.requireNonNull('),
     ('com/createengines/ponder/RefineryScenes.java', r'import net\.minecraftforge\.fluids\.SimpleFluidContent;\n', ''),
     ('com/createengines/ponder/RefineryScenes.java', r'SimpleFluidContent\.copyOf\(', 'java.util.Objects.requireNonNull('),
 
@@ -457,10 +461,10 @@ FILE_RULES = [
     ('com/createengines/gametest/HarnessGameTests.java', r'import net\.minecraftforge\.fml\.loading\.FMLConfig;\n', ''),
     ('com/createengines/gametest/SmokeChunkGameTests.java', r'\bLoadedEdgeGameTests\.ticking\(', 'ChunkTicking.ticking('),
     # 1.20.1 keeps a chunk's holder and a test's bounds to itself; both are read in the dev run only, by their own names
-    ('com/createengines/gametest/ServerBudgetGameTests.java',
+    ('com/createengines/gametest/SentBlocks.java',
      r'level\.getChunkSource\(\)\.chunkMap\.getVisibleChunkIfPresent\(ChunkPos\.asLong\(cx, cz\)\)',
      'visibleChunk(level, ChunkPos.asLong(cx, cz))'),
-    ('com/createengines/gametest/ServerBudgetGameTests.java',
+    ('com/createengines/gametest/SentBlocks.java',
      r'\t/\*\* The positions the chunks over',
      '\tprivate static ChunkHolder visibleChunk(ServerLevel level, long pos) throws ReflectiveOperationException {\n'
      '\t\tvar method = net.minecraft.server.level.ChunkMap.class.getDeclaredMethod("getVisibleChunkIfPresent", long.class);\n'

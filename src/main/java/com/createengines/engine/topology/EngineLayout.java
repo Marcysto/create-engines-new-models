@@ -100,10 +100,6 @@ public record EngineLayout(BlockPos primary, Axis axis, List<Segment> segments, 
 	 */
 	public record Segment(BlockPos pos, boolean isThrow, double throwAngle, int sense, CrankType type, double splitAngle) {
 
-		public Segment(BlockPos pos, boolean isThrow, double throwAngle, int sense, CrankType type) {
-			this(pos, isThrow, throwAngle, sense, type, 0);
-		}
-
 		/**
 		 * The angle of the pin a cylinder's rod rides: the throw's own, and with a split pin set round from it by
 		 * {@code share} of the split angle (see {@code SplitPins}).
@@ -143,14 +139,6 @@ public record EngineLayout(BlockPos primary, Axis axis, List<Segment> segments, 
 						   int faults, boolean sparkPlug, int precision, int sense, double lobeLeaderTdc, int chamber,
 						   List<String> effects, boolean injectorAssist, boolean ignitionCoil, boolean plasma) {
 
-		/** A cylinder built from the parts this mod ships only: no part of a pack's or an addon's own. */
-		public Cylinder(BlockPos pos, BlockPos throwPos, Direction bore, double tdcAngle, @Nullable BlockPos head,
-						@Nullable BlockPos lobe, int camLine, double lobeAngle, int intake, int exhaust, int faults,
-						boolean sparkPlug, int precision, int sense, double lobeLeaderTdc, int chamber) {
-			this(pos, throwPos, bore, tdcAngle, head, lobe, camLine, lobeAngle, intake, exhaust, faults, sparkPlug, precision,
-				sense, lobeLeaderTdc, chamber, List.of(), false, false, false);
-		}
-
 		/** Whether this is one chamber of a Wankel rotor rather than a piston in a bore. */
 		public boolean rotary() {
 			return chamber >= 0;
@@ -184,44 +172,6 @@ public record EngineLayout(BlockPos primary, Axis axis, List<Segment> segments, 
 							  List<BlockPos> mufflers, List<BlockPos> traps, int run, List<BlockPos> airFilters,
 							  List<BlockPos> exhaustBrakes, List<BlockPos> vaporisers, PipeBore bore, List<BlockPos> pipes) {
 
-		/** A line of standard pipe only. */
-		public PortNetwork(PortKind kind, int openings, int flooded, int heads, List<BlockPos> outlets,
-						   List<BlockPos> throttles, List<BlockPos> sensors, List<BlockPos> turbos,
-						   List<BlockPos> superchargers, List<BlockPos> intercoolers, Set<BlockPos> parallel,
-						   List<BlockPos> mufflers, List<BlockPos> traps, int run, List<BlockPos> airFilters,
-						   List<BlockPos> exhaustBrakes, List<BlockPos> vaporisers) {
-			this(kind, openings, flooded, heads, outlets, throttles, sensors, turbos, superchargers, intercoolers, parallel, mufflers,
-				traps, run, airFilters, exhaustBrakes, vaporisers, PipeBore.THIN, List.of());
-		}
-
-		/** A line with no nitrous vaporiser in it. */
-		public PortNetwork(PortKind kind, int openings, int flooded, int heads, List<BlockPos> outlets,
-						   List<BlockPos> throttles, List<BlockPos> sensors, List<BlockPos> turbos,
-						   List<BlockPos> superchargers, List<BlockPos> intercoolers, Set<BlockPos> parallel,
-						   List<BlockPos> mufflers, List<BlockPos> traps, int run, List<BlockPos> airFilters,
-						   List<BlockPos> exhaustBrakes) {
-			this(kind, openings, flooded, heads, outlets, throttles, sensors, turbos, superchargers, intercoolers, parallel, mufflers,
-				traps, run, airFilters, exhaustBrakes, List.of());
-		}
-
-		/** A line with no exhaust brake in it. */
-		public PortNetwork(PortKind kind, int openings, int flooded, int heads, List<BlockPos> outlets,
-						   List<BlockPos> throttles, List<BlockPos> sensors, List<BlockPos> turbos,
-						   List<BlockPos> superchargers, List<BlockPos> intercoolers, Set<BlockPos> parallel,
-						   List<BlockPos> mufflers, List<BlockPos> traps, int run, List<BlockPos> airFilters) {
-			this(kind, openings, flooded, heads, outlets, throttles, sensors, turbos, superchargers, intercoolers, parallel, mufflers,
-				traps, run, airFilters, List.of());
-		}
-
-		/** A line with no air filter in it. */
-		public PortNetwork(PortKind kind, int openings, int flooded, int heads, List<BlockPos> outlets,
-						   List<BlockPos> throttles, List<BlockPos> sensors, List<BlockPos> turbos,
-						   List<BlockPos> superchargers, List<BlockPos> intercoolers, Set<BlockPos> parallel,
-						   List<BlockPos> mufflers, List<BlockPos> traps, int run) {
-			this(kind, openings, flooded, heads, outlets, throttles, sensors, turbos, superchargers, intercoolers, parallel, mufflers,
-				traps, run, List.of());
-		}
-
 		/** What the air filters in this line are worth: nothing with none, less with a branch that goes round every one. */
 		public IntakeAir.Filter filtering() {
 			if (airFilters.isEmpty())
@@ -229,13 +179,16 @@ public record EngineLayout(BlockPos primary, Axis axis, List<Segment> segments, 
 			return parallel.containsAll(airFilters) ? IntakeAir.Filter.BYPASSED : IntakeAir.Filter.INLINE;
 		}
 
-		/** A line whose length nobody measured: as long as its openings. */
+		/**
+		 * A line whose length nobody measured, as long as its openings: standard pipe with no air filter, exhaust brake or nitrous
+		 * vaporiser in it.
+		 */
 		public PortNetwork(PortKind kind, int openings, int flooded, int heads, List<BlockPos> outlets,
 						   List<BlockPos> throttles, List<BlockPos> sensors, List<BlockPos> turbos,
 						   List<BlockPos> superchargers, List<BlockPos> intercoolers, Set<BlockPos> parallel,
 						   List<BlockPos> mufflers, List<BlockPos> traps) {
 			this(kind, openings, flooded, heads, outlets, throttles, sensors, turbos, superchargers, intercoolers, parallel, mufflers,
-				traps, Math.max(1, outlets.size()));
+				traps, Math.max(1, outlets.size()), List.of(), List.of(), List.of(), PipeBore.THIN, List.of());
 		}
 
 		/** How well the line breathes: {@link #flowFactor()} times how much more its pipe carries ({@link PipeBore}); above 1 only with Hi-flow pipe. */

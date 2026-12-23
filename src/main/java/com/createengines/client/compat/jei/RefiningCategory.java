@@ -113,7 +113,7 @@ public class RefiningCategory implements IRecipeCategory<RecipeHolder<RefiningRe
 
 	@Override
 	public void createRecipeExtras(IRecipeExtrasBuilder builder, RecipeHolder<RefiningRecipe> holder, IFocusGroup focuses) {
-		builder.addRecipeArrow().setPosition(53, 7);
+		builder.addRecipeArrowWidget().setPosition(53, 7);
 	}
 
 	@Override

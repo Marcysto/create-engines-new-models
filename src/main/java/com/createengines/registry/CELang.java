@@ -23,10 +23,6 @@ public final class CELang {
 		return builder().translate(key, args);
 	}
 
-	public static LangBuilder text(String text) {
-		return builder().text(text);
-	}
-
 	public static void register() {
 		// Ponder scene text is written in the scenes; datagen collects it into the lang file
 		REGISTRATE.addDataGenerator(ProviderType.LANG, provider -> {
@@ -59,6 +55,9 @@ public final class CELang {
 		raw("value.maf_target", "Mixture Target");
 		raw("value.boost_limit", "Boost Limit");
 		raw("value.anti_lag", "Anti-Lag");
+		raw("value.anti_lag.level", "Level %1$s");
+		raw("value.on", "On");
+		raw("value.off", "Off");
 		raw("value.governed_speed", "Governed Speed");
 		raw("value.governed_speed.exact", "Exact RPM");
 		raw("value.governed_speed.coarse", "RPM in fives");
@@ -126,6 +125,11 @@ public final class CELang {
 		raw("goggles.maf.adding", "Adding %1$s%% to each shot to match the air");
 		raw("goggles.maf.within", "Every shot already matches the air");
 		raw("goggles.maf.target", "Holding the mixture to: %1$s%% of balanced");
+		raw("goggles.carburetor", "Carburetor");
+		raw("goggles.carburetor.mixture", "Holding the mixture to: %1$s%% of balanced, not adjustable");
+		raw("goggles.carburetor.refused", "This fuel does not mix in a carburetor: no shot is given");
+		raw("goggles.carburetor.overrides", "A head's Fuel Injector on this intake is overruled");
+		raw("goggles.carburetor.hint", "Mixes the fuel for every cylinder on this intake from the air it drew in, so the heads need no Fuel Injector. An injector or a MAF sensor on the same intake does nothing");
 		raw("goggles.maf.hint",
 			"Sets each injector's shot from the air its cylinder drew in, trimming a shot that is too big and topping up one that is too small, up to the most the injector can give. Fuel Metering no longer applies");
 
@@ -428,6 +432,7 @@ public final class CELang {
 
 		raw("goggles.head", "Cylinder Head");
 		raw("goggles.head.no_injector", "Right-click with a Fuel Injector to install");
+		raw("goggles.head.carburetted", "A Carburetor mixes the fuel; right-click with a Fuel Injector to install one instead");
 		raw("goggles.head.oil", "Takes Engine Oil as well as fuel: it lubricates the whole engine. An Oil Sump does the same without using a face");
 		raw("goggles.head.metering", "Fuel metering: %1$s%%");
 		raw("goggles.head.metering.hint", "Too much fuel runs rich and wastes it, too little runs lean. Breathing falls as the engine speeds up");
@@ -530,7 +535,22 @@ public final class CELang {
 		raw("blueprint.build.missing", "You are missing parts for %1$s:");
 		raw("blueprint.build.unbuildable", "%1$s cannot be built by hand: place it yourself");
 		raw("blueprint.build.unloaded", "Part of the site is not loaded or is outside the world");
-		raw("blueprint.exported", "Wrote the schematic %1$s");
+		raw("bench.packed", "Packed %1$s at %2$s size");
+		raw("bench.size", "Packs at %1$s size");
+		raw("bench.too_big", "That design is too big to pack");
+		raw("bench.refused.no_engine", "%1$s holds no working engine, so there is nothing to pack");
+		raw("bench.refused.several_engines", "%1$s holds more than one engine: pack each alone. The second one's blocks:");
+		raw("bench.refused.coupled_lines", "%1$s is a coupled engine, geared 1:1 to another crank line: pack each line alone. The other line's blocks:");
+		raw("bench.refused.refused_blocks", "%1$s holds blocks that cannot be packed (motors, other generators, contraptions, packed engines):");
+		raw("bench.refused.loose_blocks", "%1$s holds blocks that belong to no engine:");
+		raw("goggles.pack", "Packed engine, %1$s size");
+		raw("goggles.pack.figures", "Makes %1$s%% of the output, burns %2$s%% more fuel per SU, sheds %3$s%% of the heat");
+		raw("goggles.pack.refused", "The design holds no working engine, so it sits idle");
+		raw("pack.unpacked", "Set the engine down at full size: %1$s blocks");
+		raw("pack.unpack.empty", "This casing holds no engine");
+		raw("pack.unpack.unloaded", "Part of the space the engine needs is not loaded or is outside the world");
+		raw("pack.unpack.blocked", "The engine needs more room. Something is in the way at:");
+		raw("blueprint.exported","Wrote the schematic %1$s");
 		raw("blueprint.export.failed", "The schematic could not be written");
 		raw("tooltip.blueprint.paste", "Use it in the air to paste a blueprint someone shared");
 		raw("tooltip.blueprint.copy", "Sneak and use it in the air to copy it as text to share");
@@ -604,6 +624,7 @@ public final class CELang {
 		raw("recipe.refining.catalyst", "1 per %1$s mB of feed");
 		raw("recipe.refining.catalyst.tooltip", "Catalyst: one is used up for every %1$s mB of feed");
 		// Names for the tags this mod defines, which recipe viewers show where a recipe accepts "any of these"
+		REGISTRATE.addRawLang("tag.fluid.create_engines.carburetor_fuels", "Carburetor Fuels");
 		REGISTRATE.addRawLang("tag.fluid.c.biodiesel", "Biodiesel");
 		REGISTRATE.addRawLang("tag.fluid.c.diesel", "Diesel");
 		REGISTRATE.addRawLang("tag.fluid.c.ethanol", "Ethanol");
@@ -622,6 +643,8 @@ public final class CELang {
 		REGISTRATE.addRawLang("tag.block.create_engines.weight.heavy", "Heavy Engine Blocks");
 		REGISTRATE.addRawLang("tag.block.create_engines.weight.medium", "Medium Engine Blocks");
 		REGISTRATE.addRawLang("tag.block.create_engines.weight.light", "Light Engine Blocks");
+		// Blocks the benchtop designer never packs (data/create_engines/tags/block/pack_refused.json)
+		REGISTRATE.addRawLang("tag.block.create_engines.pack_refused", "Blocks That Never Pack");
 		// Curios' own tag, which the headphones join to fit its head slot (data/curios/tags/item/head.json)
 		REGISTRATE.addRawLang("tag.item.curios.head", "Head Curios");
 		raw("goggles.column.rate", "Making %1$s mB of product a second");

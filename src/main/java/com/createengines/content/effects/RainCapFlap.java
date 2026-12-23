@@ -40,11 +40,6 @@ public final class RainCapFlap {
 		return Math.toDegrees(angle);
 	}
 
-	/** The share of its full opening the flap stands at, 0 for shut and 1 at its stop. */
-	public double lift(double now) {
-		return degrees(now) / MAX_DEGREES;
-	}
-
 	private void advance(double now) {
 		if (at == Double.NEGATIVE_INFINITY) {
 			at = now;

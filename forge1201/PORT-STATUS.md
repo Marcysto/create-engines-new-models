@@ -103,7 +103,9 @@ Read this first when asked to "continue the forge port". The plan, the waves and
 - 1.20.1's packets are larger (positions as compounds, `ForgeCaps`), so `ServerBudgetGameTests` holds the port's own byte
   figures (`rules.py`); its packet counts are no higher than the main build's and the main build's limits are unchanged.
 - `shim/StrictFields`: 1.20.1's `optionalFieldOf` reads a bad value as absent, so `CEDataMaps` is made strict.
-- `shim/BlockCapabilityCache` uses `getChunkNow`: `Level.isLoaded` allocates on 1.20.1.
+- `shim/BlockCapabilityCache` uses `getChunkNow`: `Level.isLoaded` allocates on 1.20.1. It allocates on 1.21.1 too (a `ChunkPos`
+  in `ServerChunkCache.hasChunk`, which the JIT sometimes removes), so the main build's `LoadedBlocks.isLoaded` asks `getChunkNow`
+  and the alternator's rule for it is gone (2026-12-22).
 - The stress walk's dropped items are swept after each state: 1.20.1 ticks ~72,000 of them until the server falls far behind.
 - The alternator allocated 64 bytes a tick on Java 17 (two list iterators); its loops are indexed now, in the main build too.
 
@@ -131,7 +133,10 @@ No limit was changed. If one fails again, record the figure here and look for th
 ## Next
 
 1. At 2.9.0: the release record's port section, and the author's hands-on checks of the port.
-2. Not run: Cold Sweat (2.4.5 for 1.20.1 does not get through loading in the dev server: its data names absent mods' items),
+2. Create: Copycats+ is not carried (2026-12-23): its compat code came to the main build on 2026-12-21 and stopped the port
+   compiling. A dye works on Create's own copycats here, not on Copycats+ ones. To carry it: its 1.20.1 jar in
+   `compat-rows.gradle`, `compat/copycats/` in `compat_rules.KEEP`, and the two rules and the skip line taken out.
+3. Not run: Cold Sweat (2.4.5 for 1.20.1 does not get through loading in the dev server: its data names absent mods' items),
    TFMG's own engines on this mod's fuels (the rig builds the 1.21 engines), Sodium, Iris, Sound Physics, AmbientSounds; the
    compat rows on NeoForge; the visual smoke test (compiles, no run config); pitest (the main build's covers `sim/`).
 

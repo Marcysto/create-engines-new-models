@@ -50,6 +50,7 @@ public final class CEConfig {
 	public static final ModConfigSpec.DoubleValue HEAT_PER_FUEL;
 	public static final ModConfigSpec.DoubleValue TORSIONAL_FLEX;
 	public static final ModConfigSpec.DoubleValue REV_RESPONSE;
+	public static final ModConfigSpec.BooleanValue QUICK_THROTTLE;
 	public static final ModConfigSpec.DoubleValue ALTERNATOR_ENERGY;
 	public static final ModConfigSpec.DoubleValue RPM_SCALE;
 	public static final ModConfigSpec.DoubleValue FIRST_GEAR_RATIO;
@@ -158,6 +159,11 @@ public final class CEConfig {
 				"most of all at idle, so a rough engine is rated for less stress and may want more flywheel. 1 leaves engines",
 				"as they are, below 1 makes them lazier.")
 			.defineInRange("revResponse", 1.0, 0.5, 4.0));
+		QUICK_THROTTLE = value("crankshaft.quickThrottle", builder.comment(
+				"A throttle opened further tops up the air already trapped in a cylinder, up to what its intake would have drawn,",
+				"so an engine starts answering the throttle within the cycle instead of the next one. Off, a cylinder keeps the air",
+				"it drew while the throttle was still shut, as every version before 2.10 ran.")
+			.define("quickThrottle", true));
 		TORSIONAL_FLEX = value("crankshaft.torsionalFlex", builder.comment(
 				"Scales the rating an engine loses to a long crankshaft: past 8 throws on one unbroken",
 				"crank line it falls by 2.5 percent a throw at 1.0. A vee or flat has half as many throws as cylinders,",
@@ -280,7 +286,8 @@ public final class CEConfig {
 			.defineInRange("radiatorStrength", 1.0, 0.1, 10.0));
 		PROP_WASH = value("heat.propWash", builder.comment(
 				"With Sable (Create Aeronautics) installed, a propeller blowing straight at a Radiator through clear air cools it",
-				"as an Encased Fan does, at the strength of the fan with the same RPM; the strongest source counts and none stack.",
+				"as an Encased Fan does, at the strength of the fan with the same RPM; a Propeller Bearing's wash is as wide as its sails.",
+				"The strongest source counts and none stack.",
 				"Off, only fans and the radiator's own speed do. Without Sable it does nothing.")
 			.define("propWash", true));
 		HEAT_RECOVERY_ENABLED = value("heat.heatRecovery",
@@ -575,6 +582,7 @@ public final class CEConfig {
 		Tuning.heatPerFuel = HEAT_PER_FUEL.get();
 		Tuning.torsionalFlex = TORSIONAL_FLEX.get();
 		Tuning.revResponse = REV_RESPONSE.get();
+		Tuning.quickThrottle = QUICK_THROTTLE.get();
 		Tuning.forcedInduction = FORCED_INDUCTION.get();
 		Tuning.sparkFouling = SPARK_FOULING.get();
 		Tuning.oilDilution = OIL_DILUTION.get();

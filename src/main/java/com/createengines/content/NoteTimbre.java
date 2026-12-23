@@ -50,8 +50,8 @@ record NoteTimbre(float lowHz, float lowGain, float highHz, float highGain, floa
 		new Kind(8, new NoteTimbre(350, 1.8f, 1750, 0.85f, 0.65f, 0.9f, 0.4f, 1.15f, 0.9f, 1900)),
 		new Kind(10, new NoteTimbre(450, 2f, 1900, 0.8f, 0.55f, 0.75f, 0.3f, 1.2f, 0.85f, 2050)),
 		// Twelve wail, high and silken
-		new Kind(12, new NoteTimbre(300, 1f, 750, 2.2f, 0.8f, 0.4f, 0.2f, 1.25f, 0.65f, 1250)),
-		new Kind(16, new NoteTimbre(580, 2f, 1300, 1.2f, 0.55f, 0.45f, 0.25f, 1.2f, 0.8f, 1450)),
+		new Kind(12, new NoteTimbre(220, 1f, 1000, 2.2f, 0.55f, 0.4f, 0.2f, 1.2f, 0.65f, 1250)),
+		new Kind(16, new NoteTimbre(500, 1.6f, 1300, 1.2f, 0.55f, 0.45f, 0.25f, 1f, 0.8f, 1450)),
 	};
 
 	/**
@@ -95,7 +95,7 @@ record NoteTimbre(float lowHz, float lowGain, float highHz, float highGain, floa
 	}
 
 	/** Banks that fire unevenly burble: deep and thick, with the top off. */
-	private static final NoteTimbre BURBLE = new NoteTimbre(92, 1.9f, 420, 0.75f, 0.65f, 0.6f, 0.65f, 1f, 0.9f, 1700, true, 0);
+	private static final NoteTimbre BURBLE = new NoteTimbre(92, 1.9f, 420, 0.75f, 0.65f, 0.6f, 0.65f, 1f, 0.9f, 1400, true, 0);
 	/** A rotary buzzes and tears, with hardly any thump. */
 	private static final NoteTimbre ROTARY = new NoteTimbre(380, 2.4f, 1700, 2.2f, 0.6f, 0.55f, 0.2f, 1.5f, 0.45f, 3000);
 	/** How much runs of unequal length thicken a note, as unequal headers give a flat four its rumble. */

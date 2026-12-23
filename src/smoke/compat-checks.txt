@@ -207,6 +207,15 @@ powergrid.our-recipes | All of this mod's recipes load beside it
 powergrid.its-recipes | All of its recipes load beside this mod
 powergrid.makes-ours | None of its recipes makes this mod's things
 
+[copycats] Create: Copycats+
+copycats.block-dye | A dye tints an Engine Casing copied by a Copycat Block
+copycats.block-same-dye | The same dye on it again changes nothing
+copycats.block-wash | A bucket of water washes the dye off that casing
+copycats.slab-dye | A dye tints an Engine Casing copied by a Copycat Slab, which keeps several materials
+copycats.slab-every-part | A dye tints every Engine Casing in a copycat that keeps several
+copycats.slab-wash | A bucket of water washes the dye off every casing in it
+copycats.saved | The dye is kept when the world is saved and loaded | untested: no test saves and reloads a copycat
+
 [iris] Iris
 iris.shaders | Engines draw correctly under a shader pack | untested: no run loads a shader pack
 

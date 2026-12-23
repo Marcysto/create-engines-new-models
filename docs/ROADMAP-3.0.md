@@ -43,9 +43,9 @@ question, not an obstacle ([CLAUDE.md](../CLAUDE.md)).
 | 2.6 | Stop and Go (working title) | A **compression brake** that lets an engine hold a network back, and **intake air from the biome** as an option, off by default (author, 2026-11-29); a **Create: Power Grid test row** (author, 2026-11-29); **engines in the dry hulls of Create: Atmospherics** (author, 2026-11-29) (biome air, Power Grid and the dry hulls moved to 2.5.1 and built, author, 2026-11-30); a **Variable Governor** that redstone moves between a low and a high idle (author, 2026-11-30); **a throttle that takes hold sooner** (author, 2026-11-30); an **Exhaust Brake** that stops and brakes rotaries (author, 2026-11-30); a **Create: Electro Energetics test row** and a **Create: Atmospherics test row** (author, 2026-11-30); a **Create: Low-Heated test row** (author, 2026-12-01; built, as is the reboiler support); the brakes, the governor and the throttle are built too; the baseline translations moved to 2.7 (author, 2026-12-01); **shipped as 2.6.0 (2026-12-01)** | Medium to large |
 | 2.7 | Laughing Gas (working title; was Many Tongues until 2026-12-02) | **The baseline translations** (author, 2026-11-29; moved here from 2.6 on 2026-12-01, below) and **a translation harness** that translates all new and changed text by machine (author, 2026-11-29; placed here rather than in 3.0 by choice, as the author left it open); **nitrous oxide**: a liquid, a vaporiser and a gas in the intake manifolds (author, 2026-11-23; moved from 2.6 on 2026-12-01); **shipped as 2.7.0 (2026-12-03), and 2.7.1 the same day**; nitrous went out whole, but the translations went out unfinished (Russian 491 lines, the other languages none, exception E6); Russian, Chinese and Turkish were completed in 2.8.0 and five languages are still to do | Medium to large |
 | 2.8 | Breathing Room (working title) | **a hi-flow intake and exhaust manifold pair**: drop-in blocks that breathe more at high flow, with the standard manifolds unchanged (author, 2026-12-02, made a pair 2026-12-03; built 2026-12-04); **a dyeable, deeper Maker's Plate**: dye for the face and rim, glow ink, torque on the plate, a stale-stamp note and a performance rating and class from D to X, scored from power and torque (author, 2026-12-02; built 2026-12-03), and plates that join into bigger plates (author, 2026-12-04; built); **shafts and cogwheels geared one to one are part of the engine** for flywheels and alternators, not starters (author, 2026-12-03; built); **differentials**: two engines summed onto one shaft, or one engine split across two loads, open, limited-slip or locked (author, 2026-12-03; splitting and summing blocks, with recipes, models and Ponder pages, built 2026-12-04); **shipped as 2.8.0 (2026-12-06), with 2.8.1 the same day** (a sound crash fix) | Medium |
-| 2.9 | Loose Ends (working title) | **Tier 1, planned (author, 2026-12-06):** the Forge 1.20.1 port (its own release), the dry-engine capacity last case, a Fahrenheit toggle, subtitles for every sound, the rest of the addon API (API 1.5: fuel supply, combustion model, animation), a balanced crank throw block, and used oil into the Flare Stack. **Tier 2, designed, waiting for a yes:** split crank pins, a turbo-damage diesel runaway in wear mode, a benchtop designer. **Lowest priority:** a pinion-and-ring-gear starter; two-strokes (no design, the author is not confident). **Won't do:** two-rod cranks. Also saved: faults heard by ear, the differentials' finish, five missing languages, stale Pocket Sized and Aeronautics rows; proposed | Medium |
+| 2.9 | Loose Ends (working title) | **Tier 1, planned (author, 2026-12-06):** the Forge 1.20.1 port (its own release), the dry-engine capacity last case, a Fahrenheit toggle, subtitles for every sound, the rest of the addon API (API 1.5: fuel supply, combustion model, animation), a balanced crank throw block, and used oil into the Flare Stack. **Tier 2, designed, waiting for a yes:** split crank pins, a turbo-damage diesel runaway in wear mode (the benchtop designer moved to 3.0 on 2026-12-20). **Lowest priority:** a pinion-and-ring-gear starter; two-strokes (no design, the author is not confident). **Won't do:** two-rod cranks. Also saved: faults heard by ear, the differentials' finish, five missing languages, stale Pocket Sized and Aeronautics rows; proposed | Medium |
 | 2.10 | (no title yet) | **Aeronautics prop wash cools a radiator** (author, 2026-12-16); a **carburetor** that mixes the fuel itself and a **Plasma Injection System**, a better spark plug (author, 2026-12-17); **an `rpmScale` pass** over everything that depends on RPM (author, 2026-12-17) | Medium |
-| 3.0 | Clean Slate | The second breaking cleanup: drop 1.x migrations, regenerate baselines, API 2.0 | Large |
+| 3.0 | Clean Slate | The second breaking cleanup: drop 1.x migrations, regenerate baselines, API 2.0; **the benchtop designer** (author, 2026-12-20) | Large |
 
 **Shipped so far (tags):** 2.0.0 (2026-11-21), 2.0.1 and 2.0.2 (2026-11-22), 2.1.0 (2026-11-23), 2.2.0 (2026-11-24), 2.3.0 (2026-11-25), 2.4.0 (2026-11-27), 2.5.0 (2026-11-29), 2.5.1 (2026-11-30), 2.6.0 (2026-12-01), 2.7.0 and 2.7.1 (2026-12-03), and 2.8.0 and 2.8.1 (2026-12-06). 2.9 is proposed and
 not started, and 3.0 is not started; 2.3.1 was dropped by the author on 2026-11-25 and its fixes go out in 2.4. Each shipped release has its sign-off record in [releases](releases), which lists what the machine gate did not see in a running
@@ -3115,6 +3115,42 @@ author's (open question above); the added stress only steers the split, it is ne
 (`DifferentialSplitTest`) and in `OffroadDifferentialGameTests` (the `runGameTestServerSable` row: braked side slows, the other
 speeds up, release evens out; passes at once without Offroad). Not seen on a real wheeled build.
 
+**Differential follows ground speed in a corner (2026-12-20, unseen on a real wheeled build).** The author asked for wheel
+steering to work realistically with the differential. Offroad steers each wheel mount on its own (a redstone signal on the
+two sides beside it, read as the difference, turning the wheel up to about 30 degrees, in the mount's own frame), and a
+mount does not know which end of the car it is on, so the inside wheel cannot be told from the angle: the same mounts built
+the other way round give the opposite answer. So the open split now follows how fast Sable says the structure carries each
+side's wheels along the way they roll: `SableCompat.rollSpeed` reads `Sable.HELPER.getVelocity` at the wheel (0.75 beyond the
+mount, the tyre's plane; a pick) and takes it along the wheel's rolling direction, the mount's axle crossed with the
+vertical and turned by Offroad's `chasingYaw` (read by name, as `extension` is); `DifferentialSplit.split(..., leftGround,
+rightGround)` gives each side the share its wheels roll at, over the sum. Not used (loads decide) when no wheel is on a
+structure, a wheel is braked or in the air, or the two sides together are under `GROUND_MIN` (0.2 blocks a second). The
+Torsen and Center Differentials follow it in their own way (below). On by default by the author's say-so (2026-12-20) though it moves how
+existing Offroad cars corner; the new release record needs this under Exceptions. Unit-tested (`DifferentialSplitTest`) and
+`OffroadDifferentialGameTests.aWheelOnAMovingStructureRollsAtTheSpeedItIsCarriedAt` checks the Sable reading against a driven
+and a spun structure. Not checked: tyres of different radius (the ratio assumes equal wheels), and the ground speed under a
+wheel that slips.
+
+**Torsen and Center follow the ground too (2026-12-20, unseen on a real wheeled build).** The author asked for more depth in
+both. Before, they kept their own laws and ignored the wheels, so a Torsen within its bias ratio locked to an even speed and a
+corner scrubbed the inner tyre. `DifferentialSplit.rolling(leftGround, rightGround)` is each side's ground speed over their
+mean (even when unknown or at rest). `torsen(..., leftGround, rightGround)` blends the load-open split with the rolling shares
+by the Torsen bias, in place of even: balanced loads roll at the ground speeds, a side past the bias ratio is let go as
+before. `viscous(..., leftGround, rightGround)` uses the ground-following open split with the coupling's bias toward even, so
+a corner passes and an axle losing its grip is held back; in a corner the torque split dial has no say in the open part (a
+pick, to keep the law simple). With no ground reading both give exactly the old results (`CornerDrivelineTest`). The block
+entities override `freeSplit(Loads)`; `followsGround` stays for the plain Differential. Not run in game.
+
+**Torsen preload and a torque split that survives a corner (2026-12-20, author asked for both; unseen in game).** The first cut of
+the Center Differential's corner dropped the torque split dial whenever a ground speed was known, so a moving car ignored it.
+`viscous(..., leftGround, rightGround)` now keeps the dial's load weighting and adds the corner on top (the outer axle gains and
+the inner loses what the rolling shares differ from even), so it equals the at-rest split when the ground speeds are equal. The
+Torsen gets a second dial, **preload** (`SecondDial`, key `PreloadDial`, 0 to `MAX_PRELOAD` 16 stress per RPM, default 0 so a
+saved build is unchanged): `torsen(..., preload, ...)` and `torsenBias(..., preload)` add it to each side's load before the same
+law runs, so a small imbalance reads nearer even and the bias does not twitch on uneven ground. 16 is about one wheel mount's torque,
+my pick. The bias-ratio dial's value box moves from 8 to 11.5 pixels up to make room (Ponder points at the block, not the box).
+No GameTest yet; the sim law is unit-tested (`CornerDrivelineTest`).
+
 **Summing built (2026-12-04, unseen in game).** A second block, `SummingDifferentialBlock` (`content/differential`), because
 a split shaft cannot sum: both its input faces would join the engines' networks into one. Only the output face carries a
 shaft; the two side faces take the ends of two crankshafts, which it reads without connecting. Its block entity is a
@@ -3162,7 +3198,7 @@ lowest priority.
 | 2 | Split crank pins (**built 2026-12-11**; not seen in game) | Medium | No |
 | 2 | Differentials, more depth: torque-sensing block (**built 2026-12-11**; not seen in game; Ponder page written), summing upgrades (**built 2026-12-11**, not seen in game), vehicle drivelines (**built 2026-12-12**, not seen in game); new differentials seen in game 2026-12-13 | Medium to large | Yes: `DifferentialSplit`, `DifferentialSum`, so pitest |
 | 2 | Turbo damage runaway (wear mode, diesels) (**done 2026-12-09**) | Medium | Yes: `TurboWear`, `Wear` |
-| 2 | Benchtop designer (**wanted by the author 2026-12-13**: 3D editor, 1/2 to 1/8, looks like the engine, unpacks, other mods' blocks; planned, not started) | Very large, in stages | No, unless `CylinderSpec` or cooling must change inside it (then pitest) |
+| 3.0 | Benchtop designer (**wanted by the author 2026-12-13; moved to 3.0 on 2026-12-20**: 3D editor, 1/2 to 1/8, looks like the engine, unpacks, other mods' blocks; planned, not started) | Very large, in stages | No, unless `CylinderSpec` or cooling must change inside it (then pitest) |
 | 3 | Pinion and ring gear starter | Medium (models and a hitbox) | No |
 | 3 | Two-strokes | No design, on purpose | |
 | Won't do | Two-rod crank | | |
@@ -3631,6 +3667,8 @@ line, with power falling with size. The largest request, and the one most likely
   not proposed.
 - **Recommended:** answer in the thread that Pocket Sized covers the size and blueprints cover the design; build nothing.
 
+**Moved to 3.0 (author, 2026-12-20).** It is built in the 3.0 release, not 2.9 or 2.10; see "3.0 Clean Slate". Nothing here changes except the version.
+
 **Plan (author, 2026-12-13): build it.** The author wants small engines that fit compact vehicles, and decided: a **3D editor
 at the bench** (not "build full size and pack"); sizes **1/2, 1/4 and 1/8**; output **above what volume gives** (more than 35% at
 1/2), with the rotary's niche kept some other way; **one engine per casing** (coupled crank lines are not packed together); it
@@ -3735,12 +3773,156 @@ Stages (each one ships and commits alone):
    with fuel, air and the shaft bridged to the packed block, and walk Create's rotation propagation inside it for a gear ratio. List
    every place the scanner or the inputs reach outside the wrapped level (neighbour lookups, world fluids, pollution, altitude) and
    give each an adapter. Done when a GameTest shows a packed one-cylinder design running and publishing its scaled SU.
+   **Started 2026-12-21** (`PackSpikeGameTests`, passing on NeoForge 1.21.1). Found so far:
+   - `EngineScanner.scan` on a plain `SchematicLevel` anchored a million blocks from any loaded chunk gives the same cylinder, crank
+     segment, port, cam line, head and member counts as the same engine built in the world, and is not `incomplete`. The level's
+     cells read as loaded wherever the anchor is, so no `isLoaded` adapter is needed.
+   - The design's crankshaft block entity belongs to the design level (`getLevel()` is the `SchematicLevel`), takes
+     `adoptLayout` with a scanned layout, hosts an `EngineController`, and ticks 40 times by hand with a summary and no exception.
+   - `EngineTopology` is bound to the server level (`WorldAttached`, `LevelTickEvent`), and a design level is never ticked, so a pack
+     has to scan, adopt the layout and tick its own crank itself: it cannot lean on the world's topology index.
+   - **2026-12-22, the engine runs in a design level.** A one-cylinder diesel copied into a `SchematicLevel`, given a crank already
+     turning and ticked by hand, reaches `RUNNING` on its own fuel and air and offers stress capacity (`aDesignEngineRunsOnItsOwn`).
+     What it took, each a thing stage 1 must keep:
+     - **A design level has no chunks.** Its chunk source answers every lookup with an empty chunk, so `LoadedBlocks.blockEntity`
+       found nothing and the cylinders saw no fuel (cause `NO_FUEL` with 250 mB in the head). `LoadedBlocks` now falls back to
+       `level.getBlockEntity` for a `SchematicLevel`; every other reach uses `isLoaded`, which already answers yes there. This is
+       the only adapter the controller needed.
+     - **No neighbour updates.** `setBlock` in a design level does not re-derive a state from its neighbours, so a chain drive
+       placed by hand is not joined to the next. A pack fills its level from a blueprint's final states (the test copies them from
+       an engine built in the world, with block entity data), never by placing.
+     - **Gear ratios** are read through Create's propagation in a level nothing ticks: `GearRatios.from` (the walk `CrankCoupling`
+       makes, returning each block's signed speed against the crank) gives the cam half the crank's speed. The pack sets each
+       kinetic block's speed from it every tick (`setSpeed`), since no network does; the controller reads the cam through
+       `getTheoreticalSpeed`.
+     - **Starting.** No network runs inside, so a starter or the creative motor in a design does nothing, and the test engine's
+       starter was left engaged by its redstone block (`CRANKING`, never `RUNNING`) until that block was removed. The pack starts
+       the engine by handing `adoptLayout` a `Motion` with the crank already turning; its own starter will do the same.
+     - **Not read yet:** publishing through the real kinetic network of the world is stage 1: nothing here reaches the world yet.
+   - **2026-12-22, the reaches outside the design level, each with its adapter.** An engine reads the world in three places
+     (`EngineAmbient` and `EngineExhaust`), all of which would have read the far-off design cell. `EngineAnchor` (the level and
+     block the pack stands in) now answers all three: a crank given one with `anchorTo` before `adoptLayout` takes its air
+     thickness from the anchor's height (Sable's pressure included), its intake temperature from the anchor's biome, and its
+     intake dirt and exhaust pollution at the anchor. No anchor, no change: an engine in the world reads its own cell as before
+     (`aDesignEngineReadsTheWorldAtItsAnchor`). Not an adapter yet, left for stage 1 because each belongs to the packed block: the
+     wet check (`watchWorldWater` reads Sable on the design cell, so a pack on a Sable structure is not seen to go under;
+     the pack block's own water test is what stops it, "never runs underwater"), and the rebuild path (`EngineController.tick`
+     asks `EngineTopology.rebuild` of the world's index, which a design level is not in: a pack rescans itself).
+   - **2026-12-22, scaling needs no change to `engine/sim`.** Both questions the plan said to check first are answered:
+     - `PartStats.apply` takes any scale (the 0.1 floor is the data map codec's, not the arithmetic's), so a pack hands each
+       cylinder displacement, fuel per shot and friction scales by the Output figure; a four-cylinder crude engine's dyno peak follows it
+       (`PackScaleTest`: 0.60, 0.35 and 0.20 land within a tenth of the share, the 1/8 at 0.187 because pumping loss does not
+       scale; stage 5 sets the Output figures to land the shares they promise). `CylinderSpec` refuses nothing.
+     - Cooling goes through `Radiator.Supply`, which `RadiatorBank` implements outside the sim: a pack wraps it and scales
+       `quality`. `Radiator.shed` is linear in quality, so a 12% quality sheds 12%. One thing to handle in stage 1: `boiled`
+       divides by quality, so a scaled quality boils more coolant per heat shed; the wrapper scales what `ran` reports back to
+       match, or the pack's coolant is not a tank at all and nothing boils.
+   - **Done when** a GameTest shows a packed one-cylinder design running and publishing its scaled SU. The running half is done,
+     and the scale is shown in the simulation; publishing the scaled SU needs the packed block that stage 1 builds, so that half
+     moves there.
 1. **Packed Engine and its runtime, no editor yet:** the bench block with a plain blueprint slot (paste a
    string, press pack) standing in for the editor, so packing is at the bench from the first build; the one-engine and engines-only
    rules (a contraption, a loose block and a coupled pair are refused, each a test), footprint and multiblock, ports, scaling and heat, the miniature (baked mesh plus this mod's moving parts), hitbox, sound,
    goggles, save and reload, wear, unpacking. Tests: GameTests (runs; scaled rating; ports feed and exhaust; overheats under
    sustained load; survives reload; unpacks and repacks with nothing made or lost; wear mode off moves nothing) and unit tests for
    footprint, scale and outline arithmetic.
+   **Started 2026-12-22.** Done so far, each with its tests:
+   - **Sizes and footprint** (`PackSize`, `PackSizeTest`): 1/2, 1/4 and 1/8 with the first-proposal figures of the table above in
+     one place, and a design box's footprint (each edge divided by the size, rounded up, never below one block). The 8x3x3 four of
+     the thread stands in 4x2x2 cells at 1/2, 2x1x1 at 1/4 and 1x1x1 at 1/8.
+   - **What may be packed** (`PackRules`, `PackRulesGameTests`): the bench's check, run through the real scanner. Every block of a
+     design gets a role: *engine* (the scanner's own members), *drive* (joined to the crank by Create's propagation, read through
+     `GearRatios`), *fluid* (`EngineAttachments`, the pipes, pumps, valves, tanks and Black Boxes the blueprint already finds),
+     *carried* (touching one of those, one step and no further, so a chain of loose blocks never joins in), or *loose*. A design is
+     refused, with the reason and the blocks to mark, when it holds no working engine, more than one engine (the first listed stays,
+     the second's blocks are marked), a coupled pair (`lines > 1`), a refused block (the `create_engines:pack_refused` block tag, or
+     any generator that is not one of the engine's own parts: a creative motor on the drive line is the test) or a loose block. The
+     test engine's own creative motor is a generator too, so a design is built without it; the pack starts the engine itself.
+     The test template's barrier wall is not a design. The 1 MiB cap is held where the design is saved, below.
+   - **A design as a pack keeps it** (`PackedDesign`, `PackedDesignGameTests`): every block's final state and full block entity data
+     (head fuel and the rest come back), counted from the design's lowest corner, saved as one NBT compound and rebuilt into a
+     `SchematicLevel` by setting final states first and loading data second, as the spike found it must be. A design read back scans
+     as the same engine. Capped at 1 MiB of NBT and 32768 blocks; reading refuses, whole and with `IllegalArgumentException`, an
+     unregistered or badly named block, a place outside the size, a bad size, too many blocks or too much data (a test per case).
+   - **A design running at a size** (`PackedEngine`, `EngineScale`, `PackedEngineGameTests`, `EngineScaleTest`): the runtime the
+     packed block will tick. It fills a design level from a `PackedDesign`, asks `PackRules` for the engine, hands the crank an
+     `EngineAnchor` (now carrying an `EngineScale`) and adopts the layout with the crank already turning (300 rpm), then each
+     tick sets the drive line's speeds from the crank's through `GearRatios` and ticks the crank. A design with no accepted
+     engine does not start. The size reaches the engine from outside `engine/sim`: `EngineController` applies `EngineScale` to
+     each cylinder's spec (swept volume and shot by the output, both frictions by output times the fuel penalty, as
+     `PackSize.scale()` gives them) and wraps the radiators so quality scales by the cooling share and the boil each radiator is
+     told is scaled back to the heat it really shed (the `boiled` point the spike found). An engine in the world has the full
+     scale, which hands back the same spec and supply, so no existing build changes. Tests: at 1/2, 1/4 and 1/8 the design runs
+     and offers less capacity each step; two packs of one design keep their own fuel; arithmetic of the scale and the radiator
+     wrapper. Heat under sustained load is shown with the packed block, where it can be run for long.
+   - **The packed block** (`PackedEngineBlock`, `PackedEngineBlockEntity`, `CEPackBlocks`, `PackedBlockGameTests`): a directional
+     kinetic block with its shaft on the face it points at, holding a `PackedDesign` and a size. On the server it starts a
+     `PackedEngine` on its first tick, ticks it, and offers the engine's speed and capacity to the network on its output face as a
+     crankshaft does (`aPackedBlockTurnsTheShaftOnItsFace`: a Create shaft against it turns at its speed). It saves the design as it
+     has run, through `PackedEngine.snapshot` (fuel and wear come back, `aPackedBlockKeepsWhatItBurntThroughASave`), and reading a
+     damaged or oversized save leaves it idle, not crashed. It is waterloggable and a waterlogged pack offers nothing and is not
+     ticked (`aWaterloggedPackDoesNotRun`), which is the pack block's own water test the spike left for stage 1. A design with no
+     working engine sits idle (`refused`). For now the output speed is the crank's: the output shaft through gears, belts or
+     chains, and which face it is on, come with ports. Breaking it drops its item holding the design
+     as it has run (the `create_engines:packed_design` data component, set from the block entity's implicit components and copied by
+     its loot table), and placing that item restores design and size (`aBrokenPackDropsItsDesignAndPlacingItBringsItBack`), so
+     nothing is lost on a break. The item is last in the creative tab, empty and doing nothing: nothing else makes one until the bench does (stage 3 gives the
+     Engine Plan and the finished Packed Engine their recipes). It has a short Ponder page (`PackScenes`, on the Blueprint's
+     base plate), which `PonderIndexTest` asks of every item; stage 5 rewrites it once the bench exists. The model is a
+     placeholder full-cube casing (so its shape is the default full block); the miniature replaces it.
+   - **The Engine Bench** (`EngineBenchBlock`, `EngineBench`, `PartPayment`, `EngineBenchGameTests`): the only place a design is
+     packed. Use a recorded Blueprint on it and it lays the blueprint's blocks out in a design level (final states, then each
+     block's dials, as the builder sets them), asks `PackRules` whether they are one engine and nothing else, takes the parts from
+     the player (a creative player pays nothing; the bill is the one the blueprint builder pays, now `PartPayment`, shared, so
+     a worn part does not pay) and hands back a Packed Engine item holding the design at the bench's size. Use it with an empty
+     hand to cycle the size 1/2, 1/4, 1/8 (the `size` block state). It stands in for the editor: stage 2 replaces the blueprint in
+     the hand, and stage 3 the parts in the pockets, with the plan item and deployers. A refused pack takes nothing and names
+     why and the blocks at fault (no engine, several, a coupled pair, refused blocks, loose blocks; each in the lang file),
+     and a design over the 1 MiB or block cap is refused. A blueprint holds only the engine's own parts, so a pack made from one
+     starts with no fuel: it takes fuel through the ports, still to do. Tests: a creative player packs at each size and the item
+     starts and runs; a survival player pays for every part, one short is refused and takes nothing; a lone cylinder (no engine),
+     two engines and damaged text are each refused with the reason; the block cycles its size and packs what it is used with at
+     that size. Placeholder full-cube model (art is stage 5); it has a Ponder page (`PackScenes.bench`).
+   - **Unpacking** (`PackUnpacker`, `PackUnpackGameTests`): sneak and wrench a pack (`PackedEngineBlock.onSneakWrenched`; an empty
+     casing is picked up as any wrenched block is). The design's box is laid out with its lowest corner where the pack stands and
+     its axes the world's (a turn to the pack's facing is not done: the design keeps the way it was built), every block with its
+     final state set without neighbour updates and then its whole saved data as the pack had run it (fuel burnt down, wear),
+     minus the speed, source and network a design level wrote, which Create works out again. It is all or nothing: a box not
+     loaded, a cell that is not air or replaceable or has a mob or player in a solid block's place, or a cell the player may
+     not build in (spawn protection, then the ordinary place event for claim mods) refuses with the first five cells named, and
+     nothing changes, takes or hands back. On success the pack goes without a drop and the empty casing goes to the player's
+     inventory (or their feet). Tests: every block returns in its state and the head keeps the fuel it had burnt down to (not a
+     full tank); the blocks taken from the world again are the same box and blocks and the bench's check still accepts them
+     (repacking loses and makes nothing); an engine unpacked and given its motor starts and runs in the world; a stone in the box,
+     and a vetoed place event, each refuse, name the cell and change nothing; an empty casing is not unpacked.
+   - **Ports: fuel in, the output shaft through gears** (`PackPorts`, `PackedFluidPort`, `PackPortsGameTests`). The design's
+     bounding box is the casing. A pipe, pump, valve or tank on its edge and open outwards makes that face a fluid inlet; a design
+     with no such pipe (a blueprint holds none unless the engine had them) takes fluid on every face, so a pack can always be
+     fuelled. The packed block answers the fluid capability on each face with one handler made once (a capability answered `null`
+     is remembered, so the handler answers with whatever the pack holds then) that fills every head, rotor housing, oil pan and
+     radiator of the design as one: fuel, oil and coolant each go where the engine takes them in the world, with no flow
+     simulated pipe by pipe. The output shaft is the drive-line block whose shaft leaves the box, preferring one past the engine's
+     own blocks (the end of a gear train or chain; a cam's shaft end is never it) to the crank's own end; the pack offers the
+     crank's speed times that block's ratio through Create's propagation. Not done: stores that pipes join as the pack's tank
+     (Create tanks and Connected Fluid Vessels count at stage 4), the Throttle's redstone face, intake and exhaust ports as faces,
+     and the shaft leaving through the block's facing (the design keeps the way it was built, so the block's `FACING` still names
+     the shaft face and a design whose shaft leaves elsewhere is not turned to match).
+   - **Goggles and wear** (`PackedEngineBlockEntity`, `PackWearGameTests`). Goggles on a pack show its size and what the size
+     does (output, extra fuel, cooling, from `PackSize`), then the engine's own readout, the one a crankshaft shows
+     (`CrankshaftBlockEntity.addEngineTooltip`, now public), then Create's kinetic lines. The pack keeps the engine's
+     `EngineSummary` as it changes and sends it in the client update (the design itself is never sent), so goggles need no
+     second source of truth; a design with no engine says so, and a pack with no design claims no readout (a claim with no
+     lines crashes Create's overlay, so the client audit holds that). Wear needed no code: the parts inside a pack wear through
+     the same `WearKeeper` as in the world, at the world's rates (the pack's size does not scale wear), the wear is part of the
+     design a pack saves, and with the mode off nothing moves. One thing did need code: an engine reads the wear mode once, when it
+     is built, and asks the world's topology index to rebuild it when the mode is switched, which a design level is not in, so a
+     pack whose mode was switched would have stopped for good. `PackedEngine.stale` says so and the packed block starts the pack
+     again from its own snapshot (the "a pack rescans itself" item of the spike). Tests: a pack carries on when the mode is
+     switched; parts wear in wear mode and a pack started from the saved
+     design carries the same total; nothing wears with the mode off; the update a client gets holds the figures and the size
+     and not the design. Servicing worn parts waits for the editor (stage 2): at the bench, or by unpacking.
+   - Still to do in stage 1: footprints bigger than one block (multiblock), the miniature, hitbox, sound. Repacking at the bench waits for the editor (stage 2): a plain Blueprint cannot
+     carry a running engine's fuel and wear back in.
 2. **The bench editor:** the 3D view (drawing the `SchematicLevel` as Ponder does), placing and removing from the inventory, the
    validation panel, the size chooser, blueprint import and export. The server checks every edit (size limit, block tags, as for
    blueprint imports). Tests: codec round trip, hostile packets, a visual smoke shot.
@@ -3992,6 +4174,12 @@ front of it does nothing. It should count as a fan does (author, 2026-12-16).
 
 ### Carburetor
 
+**Built 2026-12-19:** the block, its goggles and recipe, the fixed 1.15 mixture, no Fuel Injector needed on its network, the
+overruling of a MAF sensor beside it, the 8% flow cost, the `create_engines:carburetor_fuels` tag with the goggles line for a refused
+fuel, the goggles note for an overruled injector, the *Poor Man's Injection* advancement (a carburetted cylinder counts for neither
+*Dialed In* nor the MAF rows), Ponder, and the carburetor in `SpeedPassGameTests` (`CarburetorGameTests`). Still to do: the trailer
+shot (`later` in `trailer-parts.txt`, with the 2.10 trailer) and the Forge port check.
+
 An intake part that does the fuel mixing, for an early engine with no injectors to tune and no MAF sensor (author,
 2026-12-17). One feeds every cylinder on its intake network, however many.
 
@@ -4013,7 +4201,7 @@ An intake part that does the fuel mixing, for an early engine with no injectors 
 
 ### Plasma Injection System
 
-**Built 2026-12-17** (the carburetor and the `rpmScale` pass are not yet).
+**Built 2026-12-17** (the `rpmScale` pass is not yet).
 
 A better spark plug, for later in the game but not the end of it (author, 2026-12-17).
 
@@ -4071,7 +4259,7 @@ and a starter with its own drive at 8; `SpeedScaleGameTests` keeps the Dynamomet
 past 256 is run by a precision cylinder with `bearingFriction` at 0, which tops out at 258: its speed and capacity are
 checked there, but not a Governor holding it (no small rig has the speed to spare).
 One fault fixed: the least capacity change worth publishing was not geared (list it under Exceptions in the 2.10.0 record).
-With the Plasma Injection System fitted (2026-12-18): `SpeedPassGameTests` runs a governed, plasma-lit engine on a battery at 1, 2 and 8 and holds the engine speed, the SU and the bank. Still to do: the same with the carburetor, once it is built.
+With the Plasma Injection System fitted (2026-12-18): `SpeedPassGameTests` runs a governed, plasma-lit engine on a battery at 1, 2 and 8 and holds the engine speed, the SU and the bank. The carburetor is held the same way (2026-12-19).
 
 The three faults found, as the author decided them (2026-12-17):
 
@@ -4164,7 +4352,7 @@ reviewed change with the author's decision on each line. **Candidates, collected
 - **Revisit what stayed on hold:** variable valve timing (only if a dyno sweep shows it pays), the throttle body decision, the basin
   recipes against the refinery numbers, and the dual-mass flywheel's numbers after a year of players.
 
-**3.0 gets a headline feature, not yet chosen** (the author, 2026-11-21: "it should", but none is named yet). It goes here as its
+**The benchtop designer is planned for 3.0 (author, 2026-12-20)**, pushed there from the tier 2 list; its design is under "Benchtop designer for smaller motors" above. It is new blocks and items only, so it does not depend on the cleanup. **3.0 gets a headline feature, not yet chosen** (the author, 2026-11-21: "it should", but none is named yet). It goes here as its
 own section once the author picks it, and it is picked early enough that 2.x can lay any groundwork it needs (for example an API
 piece or a data format) without breaking anything. Until then 3.0 is only the cleanup above.
 

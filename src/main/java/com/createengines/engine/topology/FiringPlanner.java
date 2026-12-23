@@ -92,9 +92,6 @@ public final class FiringPlanner {
 	 */
 	public record Plan(double[] throwAngles, double[] fireAngles, double[] lobeAngles, int[] order, double deviation,
 					   double[] splitAngles) {
-		public Plan(double[] throwAngles, double[] fireAngles, double[] lobeAngles, int[] order, double deviation) {
-			this(throwAngles, fireAngles, lobeAngles, order, deviation, new double[throwAngles.length]);
-		}
 		public boolean even() {
 			return deviation < 0.5;
 		}

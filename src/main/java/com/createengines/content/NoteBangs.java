@@ -7,7 +7,7 @@ import java.util.concurrent.atomic.AtomicReference;
  * backfire, the spit of a charge that boost lit early, and the crank rocking to rest at the end of a stall. A backfire or a
  * spit waits for the engine's next firing and goes out of that firing's outlet, so one from a long run sounds like that run;
  * with nothing firing it goes at once. They have a pipe and a last stage of their own, so a bang does not turn the note
- * down. The game thread asks; the sound thread does the rest, allocating nothing. Pure Java, so it is tested.
+ * down. The small pops of the overrun ({@link NoteBurbles}) go off here too. The game thread asks; the sound thread does the rest, allocating nothing. Pure Java, so it is tested.
  */
 final class NoteBangs {
 
@@ -43,32 +43,51 @@ final class NoteBangs {
 	private static final float[] ROCK_FORCE = {0.5f, 0.26f, 0.11f};
 
 	/**
-	 * The burning gas of a backfire: dull noise that takes a few thousandths of a second to open, so it lands as a bang
-	 * and not as a click, and is gone in about a tenth of a second.
+	 * The burning gas of a backfire: noise that takes a few thousandths of a second to open, so it lands as a bang and not
+	 * as a click, and is gone in about a tenth of a second, darkening as it burns out and torn into lumps on the way.
 	 */
-	private static final float FLAME_POLE = pole(1100);
+	private static final float FLAME_FIRST = pole(1900);
+	private static final float FLAME_LAST = pole(600);
+	private static final float FLAME_DARKENS = fall(0.03);
+	private static final float LUMPS_POLE = pole(110);
+	/** Brings the lumps to about 0.6 either way, and the least and the most of the flame they leave. */
+	private static final float LUMPS = 10;
+	private static final float LEAST_LUMP = 0.2f;
+	private static final float MOST_LUMP = 2.2f;
 	private static final float FLAME_FLOOR_POLE = pole(130);
 	private static final float FLAME_RISE = pole(65);
-	private static final float FLAME_FALL = fall(0.032);
+	private static final float FLAME_FALL = fall(0.042);
 	/** The thud of the gas going off at the mouth drops from above the pipe's note to under it. */
 	private static final double THUD_LOW = 0.6;
 	private static final double THUD_DROP = 0.7;
 	private static final float THUD_DROPS = fall(0.014);
 	private static final float THUD_RISE = pole(55);
 	private static final float THUD_FALL = fall(0.045);
+	/** The thud is mostly a shove of low noise: a sine sweeping down by itself is an electronic drum. */
+	private static final float THUD_TONE = 0.45f;
+	/** The noise is held under this many times the pipe's note, and brought to the strength of the sine. */
+	private static final double THUD_TOP = 1.6;
+	private static final float THUD_NOISE = 1.35f;
+	/**
+	 * Every bang is two: the blast that went back up the pipe comes out again, weaker, a hundredth of a second or so on
+	 * (how soon at least and how much later, in samples, and how hard beside the first).
+	 */
+	private static final int SECOND_AFTER = (int) (0.008 * RATE);
+	private static final int SECOND_SPREAD = (int) (0.008 * RATE);
+	private static final float SECOND_FORCE = 0.6f;
 	/**
 	 * A backfire often goes off again, as unburned fuel keeps arriving in a hot pipe: a burble of up to four more, each
 	 * softer than the last and at uneven gaps (how long after, in samples, and how hard beside the first).
 	 */
-	private static final int[] AGAIN_AFTER = {(int) (0.05 * RATE), (int) (0.06 * RATE), (int) (0.075 * RATE),
-		(int) (0.09 * RATE)};
-	private static final int AGAIN_SPREAD = (int) (0.07 * RATE);
+	private static final int[] AGAIN_AFTER = {(int) (0.05 * RATE), (int) (0.055 * RATE), (int) (0.065 * RATE),
+		(int) (0.075 * RATE)};
+	private static final int AGAIN_SPREAD = (int) (0.12 * RATE);
 	private static final float[] AGAIN_FORCE = {0.5f, 0.34f, 0.22f, 0.12f};
 	/** How far each one's strength strays from its place in the run, and how far the thud's pitch does. */
-	private static final float AGAIN_UNEVEN = 0.45f;
+	private static final float AGAIN_UNEVEN = 0.6f;
 	private static final double THUD_UNEVEN = 0.12;
 	/** How long a bang's blow-down takes to open fully: on its own edge it is a click. */
-	private static final float OPENS = 1 / (0.006f * RATE);
+	private static final float OPENS = 1 / (0.008f * RATE);
 	private static final float JET_FLOOR_POLE = pole(220);
 	/** The spit's breath starts fairly bright, far under a hiss, and darkens. */
 	private static final float JET_FIRST = pole(2600);
@@ -82,6 +101,8 @@ final class NoteBangs {
 	private static final float SIGH_POLE = pole(900);
 	private static final float SIGH_FALL = fall(0.22);
 	private static final float SILENT = 0.0005f;
+	/** A pop of the overrun weaker than this, by a muffler or the volume, is not worth a pipe of its own. */
+	private static final float FAINTEST = 0.02f;
 
 	private static float pole(double hz) {
 		return (float) (1 - Math.exp(-2 * Math.PI * hz / RATE));
@@ -111,11 +132,20 @@ final class NoteBangs {
 	private float flameLow;
 	private float flameSoft;
 	private float flameFloor;
+	private float flameBright;
+	private float lumps;
 	private float thudDrive;
 	private float thud;
 	private float thudHigh;
 	private double thudPhase;
 	private double thudNote;
+	private float thudLow;
+	private float thudSoft;
+	private float thudShare;
+	private float thudGain;
+	/** Samples until the latest bang's second blast, and how hard it is. */
+	private int secondIn;
+	private float secondStrength;
 	/** Samples until the backfire goes off again, how many more times it does, and how many it already has. */
 	private int againIn;
 	private int againLeft;
@@ -241,6 +271,21 @@ final class NoteBangs {
 	}
 
 	/**
+	 * A little of the overrun's fuel going off with a firing ({@link NoteBurbles}), out of a pipe ringing at {@code note}
+	 * hertz. No cue: nothing is seen of it.
+	 */
+	void burble(double note, float muffle, float strength) {
+		if (!(strength > FAINTEST) || rest >= 0)
+			return;
+		if (!sounding) {
+			lastNote = note;
+			lastMuffle = muffle;
+			tune(1);
+		}
+		goOff(Math.min(strength, 1), Math.min(strength, 0.6f));
+	}
+
+	/**
 	 * One charge going off in the pipe. {@code share} is its strength against the first bang's: a small one is a smaller
 	 * grain, not just the big one turned down, and its thud sits a little off the pipe's note.
 	 */
@@ -253,8 +298,13 @@ final class NoteBangs {
 		raps.strike(grains.crack(size, take), strength * POP_CRACK);
 		flameDrive += strength * POP_FLAME;
 		thudDrive += strength * POP_THUD;
+		flameBright = 1;
+		secondIn = SECOND_AFTER + (int) (unit() * SECOND_SPREAD);
+		secondStrength = strength * SECOND_FORCE * (1 + 0.3f * white());
 		thudHigh = 1;
 		thudNote = pipe.note() * (share >= 1 ? 1 : 1 + THUD_UNEVEN * white());
+		thudShare = pole(THUD_TOP * thudNote);
+		thudGain = THUD_NOISE / (float) Math.sqrt(thudShare);
 	}
 
 	/** The next sample, -1 to 1, to be added to the note. */
@@ -296,15 +346,24 @@ final class NoteBangs {
 			goOff(againStrength * share, share);
 			againIn = --againLeft > 0 ? AGAIN_AFTER[againDone] + (int) (unit() * unit() * AGAIN_SPREAD) : 0;
 		}
+		if (secondIn > 0 && --secondIn == 0) {
+			take = NoteFirings.nextTake(take, unit());
+			blows.strike(grains.body(false, 1, EngineGrains.LOADS - 1, take), secondStrength * POP_BODY);
+			raps.strike(grains.crack(1, take), secondStrength * POP_CRACK);
+			flameDrive += secondStrength * POP_FLAME;
+		}
 		float mouth = 0;
 		if (flameDrive > SILENT || flame > SILENT) {
 			flameDrive *= FLAME_FALL;
 			flame += FLAME_RISE * (flameDrive - flame);
 			// Two poles, so little of it is left up where a noise turns into a hiss
-			flameLow += FLAME_POLE * (white() - flameLow);
-			flameSoft += FLAME_POLE * (flameLow - flameSoft);
+			float cutoff = FLAME_LAST + (FLAME_FIRST - FLAME_LAST) * flameBright;
+			flameBright = Denormals.flush(flameBright * FLAME_DARKENS);
+			flameLow += cutoff * (white() - flameLow);
+			flameSoft += cutoff * (flameLow - flameSoft);
 			flameFloor += FLAME_FLOOR_POLE * (flameSoft - flameFloor);
-			float gas = (flameSoft - flameFloor) * flame;
+			lumps += LUMPS_POLE * (white() - lumps);
+			float gas = (flameSoft - flameFloor) * flame * Math.clamp(1 + LUMPS * lumps, LEAST_LUMP, MOST_LUMP);
 			into += gas;
 			mouth = gas * POP_MOUTH;
 		} else
@@ -317,7 +376,9 @@ final class NoteBangs {
 			thudPhase += 2 * Math.PI * thudNote * (THUD_LOW + THUD_DROP * thudHigh) / RATE;
 			if (thudPhase > 2 * Math.PI)
 				thudPhase -= 2 * Math.PI;
-			out += NoteMath.sin(thudPhase) * thud;
+			thudLow += thudShare * (white() - thudLow);
+			thudSoft += thudShare * (thudLow - thudSoft);
+			out += (THUD_TONE * NoteMath.sin(thudPhase) + thudGain * thudSoft) * thud;
 		} else
 			thudDrive = thud = 0;
 		if (jetDrive > SILENT || jet > SILENT) {
@@ -340,7 +401,7 @@ final class NoteBangs {
 		} else
 			fizz = 0;
 		tail = Math.max(Math.abs(out), tail * 0.999f);
-		if (blows.idle() && raps.idle() && againLeft == 0 && flame == 0 && thud == 0 && jet == 0 && fizz == 0 && rest < 0
+		if (blows.idle() && raps.idle() && againLeft == 0 && secondIn == 0 && flame == 0 && thud == 0 && jet == 0 && fizz == 0 && rest < 0
 			&& pipe.isSilent() && tail < SILENT) {
 			sounding = false;
 			pipe.clear();
@@ -363,10 +424,11 @@ final class NoteBangs {
 		exit.clear();
 		rest = -1;
 		started = null;
-		againIn = againLeft = againDone = 0;
+		againIn = againLeft = againDone = secondIn = 0;
 		opened = 1;
 		flameDrive = flame = flameLow = flameSoft = flameFloor = thudDrive = thud = thudHigh = againStrength = 0;
 		thudPhase = thudNote = 0;
+		flameBright = lumps = thudLow = thudSoft = secondStrength = 0;
 		jetDrive = jet = jetBright = jetLow = jetSoft = jetFloor = fizz = fizzIn = fizzFloor = 0;
 		sigh = sighLow = tail = 0;
 		waited = 0;

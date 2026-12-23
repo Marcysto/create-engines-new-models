@@ -55,6 +55,16 @@ public final class CEComponents {
 			.networkSynchronized(net.minecraft.network.codec.ByteBufCodecs.BOOL)
 			.build());
 
+	/**
+	 * Carried by the item of a packed engine (benchtop designer, docs/ROADMAP-3.0.md): the design as it has run and its size, in the
+	 * form {@code PackedEngineBlockEntity} saves it, so breaking a pack and placing it again loses nothing.
+	 */
+	public static final DeferredHolder<DataComponentType<?>, DataComponentType<net.minecraft.nbt.CompoundTag>> PACKED_DESIGN =
+		TYPES.register("packed_design", () -> DataComponentType.<net.minecraft.nbt.CompoundTag>builder()
+			.persistent(net.minecraft.nbt.CompoundTag.CODEC)
+			.networkSynchronized(net.minecraft.network.codec.ByteBufCodecs.COMPOUND_TAG)
+			.build());
+
 	private CEComponents() {
 	}
 

@@ -268,7 +268,8 @@ final class EngineExhaust {
 		if (outlets.isEmpty())
 			return;
 		for (BlockPos outlet : outlets)
-			com.createengines.compat.pollution.PollutionCompat.release(level, outlet, carbon / outlets.size()
+			com.createengines.compat.pollution.PollutionCompat.release(engine.primary.anchor() != null ? engine.primary.anchor().level() : level,
+				engine.primary.anchor() != null ? engine.primary.anchor().pos() : outlet, carbon / outlets.size()
 				+ (outlet.equals(outlets.get(0)) ? carbon % outlets.size() : 0), sulfur / outlets.size()
 					+ (outlet.equals(outlets.get(0)) ? sulfur % outlets.size() : 0));
 	}

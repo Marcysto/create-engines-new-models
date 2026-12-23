@@ -561,7 +561,7 @@ public final class EngineScanner {
 			else if (kind == PortKind.EXHAUST && draft.exhaust < 0)
 				draft.exhaust = tracer.portNetwork(neighbour, kind);
 		}
-		draft.faults |= portFaults(draft);
+		draft.faults = CarburettorFit.apply(draft.faults | portFaults(draft), ports, draft.intake, this::state);
 
 		List<CylinderDraft> chambers = new ArrayList<>();
 		int count = CylinderFault.NO_ROTOR.in(draft.faults) || CylinderFault.ROTARY_DISABLED.in(draft.faults) ? 1
@@ -647,7 +647,7 @@ public final class EngineScanner {
 			} else if (level.getBlockEntity(draft.lobe) instanceof CamshaftBlockEntity lobe)
 				draft.lobeAngle = lobe.lobeAngle();
 		}
-		draft.faults |= portFaults(draft);
+		draft.faults = CarburettorFit.apply(draft.faults | portFaults(draft), ports, draft.intake, this::state);
 		return draft;
 	}
 

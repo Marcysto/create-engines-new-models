@@ -12,6 +12,7 @@
     "create_engines:intake_manifold",
     "create_engines:throttle",
     "create_engines:maf_sensor",
+    "create_engines:carburetor",
     "create_engines:heat_exchanger",
     "create_engines:governor",
     "create_engines:exhaust_manifold",
@@ -69,12 +70,15 @@
     "create_engines:exhaust_brake",
     "create_engines:nitrous_vaporiser",
     "create_engines:compression_condenser",
+    "create_engines:jerry_can",
     "create_engines:catalyst_section",
     "create_engines:hi_flow_intake_manifold",
     "create_engines:hi_flow_exhaust_manifold",
     "create_engines:differential",
     "create_engines:summing_differential",
     "create_engines:torsen_differential",
-    "create_engines:center_differential"
+    "create_engines:center_differential",
+    "create_engines:packed_engine",
+    "create_engines:engine_bench"
   ]
 }

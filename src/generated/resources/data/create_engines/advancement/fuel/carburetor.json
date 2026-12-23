@@ -1,0 +1,29 @@
+{
+  "parent": "create_engines:fuel/diesel",
+  "criteria": {
+    "fuel/carburetor": {
+      "conditions": {
+        "event": "carburetor_engine"
+      },
+      "trigger": "create_engines:event"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancement.create_engines.fuel.carburetor.desc"
+    },
+    "icon": {
+      "count": 1,
+      "id": "create_engines:carburetor"
+    },
+    "title": {
+      "translate": "advancement.create_engines.fuel.carburetor"
+    }
+  },
+  "requirements": [
+    [
+      "fuel/carburetor"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

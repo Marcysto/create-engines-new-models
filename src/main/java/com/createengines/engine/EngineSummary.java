@@ -54,79 +54,33 @@ public record EngineSummary(EngineState state, float rpm, float availableTorque,
 	/** {@link #intakeCelsius} while the air at the intakes is not read. Below absolute zero, so no air is ever this. */
 	public static final float NO_AIR_READING = -1000;
 
-	/** The summary as it was before the air at the intakes had a temperature of its own: none is read. */
+	/**
+	 * The summary as it was before the wear total: none of it, nor of the failures, the build's sound (a plain note) or the air
+	 * at the intakes (clean, and not read).
+	 */
 	public EngineSummary(EngineState state, float rpm, float availableTorque, float loadTorque, float fuelPerMinute,
 						 float ripple, int firing, int cylinders, float inertia, float lubrication,
 						 boolean starterEngaged, float[] firingAngles, int lines, float thinning, float roughness,
 						 float condition, float temperature, float coolantRate, boolean pilot, boolean filtered,
 						 float flex, int longestLine, Diagnosis.Health health, Diagnosis.Cause cause, float muffling, float boost,
-						 List<StatusLine> sourceLines, float oilPerMinute, float wear, long failures, EngineSound sound,
-						 float intakeDirt) {
+						 List<StatusLine> sourceLines, float oilPerMinute) {
 		this(state, rpm, availableTorque, loadTorque, fuelPerMinute, ripple, firing, cylinders, inertia, lubrication,
 			starterEngaged, firingAngles, lines, thinning, roughness, condition, temperature, coolantRate, pilot, filtered,
-			flex, longestLine, health, cause, muffling, boost, sourceLines, oilPerMinute, wear, failures, sound, intakeDirt,
+			flex, longestLine, health, cause, muffling, boost, sourceLines, oilPerMinute, -1f, 0, EngineSound.NONE, 0,
 			NO_AIR_READING);
 	}
 
-	/** The summary as it was before engines breathed polluted air: clean. */
+	/** The summary as it was before oil use was shown: no oil is being used. */
 	public EngineSummary(EngineState state, float rpm, float availableTorque, float loadTorque, float fuelPerMinute,
 						 float ripple, int firing, int cylinders, float inertia, float lubrication,
 						 boolean starterEngaged, float[] firingAngles, int lines, float thinning, float roughness,
 						 float condition, float temperature, float coolantRate, boolean pilot, boolean filtered,
 						 float flex, int longestLine, Diagnosis.Health health, Diagnosis.Cause cause, float muffling, float boost,
-						 List<StatusLine> sourceLines, float oilPerMinute, float wear, long failures, EngineSound sound) {
+						 List<StatusLine> sourceLines) {
 		this(state, rpm, availableTorque, loadTorque, fuelPerMinute, ripple, firing, cylinders, inertia, lubrication,
 			starterEngaged, firingAngles, lines, thinning, roughness, condition, temperature, coolantRate, pilot, filtered,
-			flex, longestLine, health, cause, muffling, boost, sourceLines, oilPerMinute, wear, failures, sound, 0);
+			flex, longestLine, health, cause, muffling, boost, sourceLines, 0);
 	}
-
-		/** The summary as it was before the build's sound was synced: a plain note. */
-		public EngineSummary(EngineState state, float rpm, float availableTorque, float loadTorque, float fuelPerMinute,
-							 float ripple, int firing, int cylinders, float inertia, float lubrication,
-							 boolean starterEngaged, float[] firingAngles, int lines, float thinning, float roughness,
-							 float condition, float temperature, float coolantRate, boolean pilot, boolean filtered,
-							 float flex, int longestLine, Diagnosis.Health health, Diagnosis.Cause cause, float muffling, float boost,
-							 List<StatusLine> sourceLines, float oilPerMinute, float wear, long failures) {
-			this(state, rpm, availableTorque, loadTorque, fuelPerMinute, ripple, firing, cylinders, inertia, lubrication,
-				starterEngaged, firingAngles, lines, thinning, roughness, condition, temperature, coolantRate, pilot, filtered,
-				flex, longestLine, health, cause, muffling, boost, sourceLines, oilPerMinute, wear, failures, EngineSound.NONE);
-		}
-
-		/** The summary as it was before failures were counted: none have failed. */
-		public EngineSummary(EngineState state, float rpm, float availableTorque, float loadTorque, float fuelPerMinute,
-							 float ripple, int firing, int cylinders, float inertia, float lubrication,
-							 boolean starterEngaged, float[] firingAngles, int lines, float thinning, float roughness,
-							 float condition, float temperature, float coolantRate, boolean pilot, boolean filtered,
-							 float flex, int longestLine, Diagnosis.Health health, Diagnosis.Cause cause, float muffling, float boost,
-							 List<StatusLine> sourceLines, float oilPerMinute, float wear) {
-			this(state, rpm, availableTorque, loadTorque, fuelPerMinute, ripple, firing, cylinders, inertia, lubrication,
-				starterEngaged, firingAngles, lines, thinning, roughness, condition, temperature, coolantRate, pilot, filtered,
-				flex, longestLine, health, cause, muffling, boost, sourceLines, oilPerMinute, wear, 0);
-		}
-
-		/** The summary as it was before the wear total: there is none. */
-		public EngineSummary(EngineState state, float rpm, float availableTorque, float loadTorque, float fuelPerMinute,
-							 float ripple, int firing, int cylinders, float inertia, float lubrication,
-							 boolean starterEngaged, float[] firingAngles, int lines, float thinning, float roughness,
-							 float condition, float temperature, float coolantRate, boolean pilot, boolean filtered,
-							 float flex, int longestLine, Diagnosis.Health health, Diagnosis.Cause cause, float muffling, float boost,
-							 List<StatusLine> sourceLines, float oilPerMinute) {
-			this(state, rpm, availableTorque, loadTorque, fuelPerMinute, ripple, firing, cylinders, inertia, lubrication,
-				starterEngaged, firingAngles, lines, thinning, roughness, condition, temperature, coolantRate, pilot, filtered,
-				flex, longestLine, health, cause, muffling, boost, sourceLines, oilPerMinute, -1f);
-		}
-
-		/** The summary as it was before oil use was shown: no oil is being used. */
-		public EngineSummary(EngineState state, float rpm, float availableTorque, float loadTorque, float fuelPerMinute,
-							 float ripple, int firing, int cylinders, float inertia, float lubrication,
-							 boolean starterEngaged, float[] firingAngles, int lines, float thinning, float roughness,
-							 float condition, float temperature, float coolantRate, boolean pilot, boolean filtered,
-							 float flex, int longestLine, Diagnosis.Health health, Diagnosis.Cause cause, float muffling, float boost,
-							 List<StatusLine> sourceLines) {
-			this(state, rpm, availableTorque, loadTorque, fuelPerMinute, ripple, firing, cylinders, inertia, lubrication,
-				starterEngaged, firingAngles, lines, thinning, roughness, condition, temperature, coolantRate, pilot, filtered,
-				flex, longestLine, health, cause, muffling, boost, sourceLines, 0);
-		}
 
 	public static final EngineSummary EMPTY =
 		new EngineSummary(EngineState.STALLED, 0, 0, 0, 0, 0, 0, 0, 0, 0, false, new float[0], 1, 0, 0, 1, 0, 0,

@@ -8,22 +8,30 @@ import com.createengines.config.CEClientConfig;
 import com.createengines.content.ChargeReadout;
 import com.createengines.content.EffectRate;
 import com.createengines.content.EngineNoteSound;
-import com.createengines.content.SoundProbe;
+import com.createengines.content.EnginePoses;
 import com.createengines.content.GoggleLines;
+import com.createengines.content.PartCompression;
+import com.createengines.content.SoundProbe;
 import com.createengines.content.WearReadout;
 import com.createengines.content.crankshaft.CrankshaftBlockEntity;
 import com.createengines.content.effects.EngineEffects;
+import com.createengines.content.effects.GlowParticleOptions;
+import com.createengines.content.effects.Pitches;
 import com.createengines.content.head.CylinderHeadBlockEntity;
 import com.createengines.content.head.GalleryMember;
+import com.createengines.content.head.HeadTanks;
+import com.createengines.content.head.MeteringFollow;
 import com.createengines.engine.CylinderStatus;
 import com.createengines.engine.EngineSummary;
-import com.createengines.engine.sim.Muffling;
 import com.createengines.engine.sim.CamProfile;
 import com.createengines.engine.sim.CycleResult;
 import com.createengines.engine.sim.CylinderModel;
+import com.createengines.engine.sim.Muffling;
+import com.createengines.engine.sim.Tuning;
 import com.createengines.engine.sim.Wear;
 import com.createengines.engine.topology.CylinderFault;
 import com.createengines.engine.topology.EngineTopology;
+import com.createengines.registry.CEComponents;
 import com.createengines.registry.CEDataMaps;
 import com.createengines.registry.CEFluids;
 import com.createengines.registry.CELang;
@@ -33,7 +41,6 @@ import com.simibubi.create.foundation.blockEntity.behaviour.BlockEntityBehaviour
 import com.simibubi.create.foundation.blockEntity.behaviour.ValueBoxTransform;
 import com.simibubi.create.foundation.blockEntity.behaviour.fluid.SmartFluidTankBehaviour;
 import com.simibubi.create.foundation.blockEntity.behaviour.scrollValue.ScrollValueBehaviour;
-import com.createengines.content.head.HeadTanks;
 import com.simibubi.create.foundation.fluid.SmartFluidTank;
 
 import net.createmod.catnip.animation.AnimationTickHolder;
@@ -148,7 +155,7 @@ public class RotorHousingBlockEntity extends CrankshaftBlockEntity implements Ga
 		metering.between(CylinderHeadBlockEntity.MIN_METERING, CylinderHeadBlockEntity.MAX_METERING);
 		metering.value = CylinderHeadBlockEntity.DEFAULT_METERING;
 		metering.withFormatter(v -> v * CylinderHeadBlockEntity.METERING_STEP + "%");
-		metering.withCallback(v -> com.createengines.content.head.MeteringFollow.onChanged(level, worldPosition, v));
+		metering.withCallback(v -> MeteringFollow.onChanged(level, worldPosition, v));
 		behaviours.add(metering);
 	}
 
@@ -202,7 +209,7 @@ public class RotorHousingBlockEntity extends CrankshaftBlockEntity implements Ga
 		setChanged();
 		sendData();
 		if (level != null)
-			com.createengines.engine.topology.EngineTopology.markDirty(level, worldPosition);
+			EngineTopology.markDirty(level, worldPosition);
 	}
 
 	/** How worn the spark plug in this housing is, 0 new to 1 spent (see {@code PlugWear}); saved only once there is some. */
@@ -242,7 +249,7 @@ public class RotorHousingBlockEntity extends CrankshaftBlockEntity implements Ga
 
 	/** Whether the failed seals count now: with the wear mode off the failure stays saved, and is neither shown nor stops anything. */
 	public boolean showsApexFailed() {
-		return com.createengines.engine.sim.Tuning.wearMode && apexFailed;
+		return Tuning.wearMode && apexFailed;
 	}
 
 	/**
@@ -304,16 +311,16 @@ public class RotorHousingBlockEntity extends CrankshaftBlockEntity implements Ga
 	protected void collectImplicitComponents(net.minecraft.core.component.DataComponentMap.Builder components) {
 		super.collectImplicitComponents(components);
 		if (apexWear > 0)
-			components.set(com.createengines.registry.CEComponents.WEAR.get(), apexWear);
+			components.set(CEComponents.WEAR.get(), apexWear);
 		if (apexFailed)
-			components.set(com.createengines.registry.CEComponents.FAILED.get(), true);
+			components.set(CEComponents.FAILED.get(), true);
 	}
 
 	@Override
 	protected void applyImplicitComponents(DataComponentInput components) {
 		super.applyImplicitComponents(components);
-		Double carried = components.get(com.createengines.registry.CEComponents.WEAR.get());
-		boolean failed = Boolean.TRUE.equals(components.get(com.createengines.registry.CEComponents.FAILED.get()));
+		Double carried = components.get(CEComponents.WEAR.get());
+		boolean failed = Boolean.TRUE.equals(components.get(CEComponents.FAILED.get()));
 		if (carried == null && !failed)
 			return;
 		apexWear = carried == null ? 0 : Wear.clamp(carried);
@@ -378,7 +385,7 @@ public class RotorHousingBlockEntity extends CrankshaftBlockEntity implements Ga
 		setChanged();
 		sendData();
 		if (level != null)
-			com.createengines.engine.topology.EngineTopology.markDirty(level, worldPosition);
+			EngineTopology.markDirty(level, worldPosition);
 	}
 
 	@Override
@@ -452,7 +459,7 @@ public class RotorHousingBlockEntity extends CrankshaftBlockEntity implements Ga
 			return;
 		}
 		float renderTime = AnimationTickHolder.getRenderTime(level);
-		double shaft = Math.abs(com.createengines.content.EnginePoses.drawnShaft(this, renderTime));
+		double shaft = Math.abs(EnginePoses.drawnShaft(this, renderTime));
 		for (int chamber = 0; chamber < chambers.length; chamber++) {
 			CylinderStatus current = chambers[chamber];
 			double cycle = (shaft % CylinderModel.ROTARY_CYCLE) * CylinderModel.ROTARY_SCALE
@@ -500,7 +507,7 @@ public class RotorHousingBlockEntity extends CrankshaftBlockEntity implements Ga
 		if (!bangs[chamber].allow(level))
 			return;
 		if (level.getNearestPlayer(worldPosition.getX() + 0.5, worldPosition.getY() + 0.5, worldPosition.getZ() + 0.5, 48,
-			com.createengines.content.effects.EngineEffects.SPECTATORS_TOO) == null)
+			EngineEffects.SPECTATORS_TOO) == null)
 			return;
 		RandomSource random = level.random;
 		EngineSummary engine = engineSummary();
@@ -509,7 +516,7 @@ public class RotorHousingBlockEntity extends CrankshaftBlockEntity implements Ga
 		boolean inTheNote = primaryPos() != null && EngineNoteSound.heard(primaryPos());
 		if (volume > 0 && !inTheNote)
 			level.playLocalSound(worldPosition, CESounds.CYLINDER_FIRE.get(), SoundSource.BLOCKS, volume,
-				com.createengines.content.effects.Pitches.near(1.13f, random.nextFloat()), false);
+				Pitches.near(1.13f, random.nextFloat()), false);
 		// Photosensitive mode: the bang is heard, but the flash it comes with is left out
 		if (!CEClientConfig.particles() || CEClientConfig.photosensitive())
 			return;
@@ -521,10 +528,10 @@ public class RotorHousingBlockEntity extends CrankshaftBlockEntity implements Ga
 			double dy = (random.nextDouble() - 0.5) * 0.04;
 			double dz = (random.nextDouble() - 0.5) * 0.04;
 			if (i < 2)
-				level.addParticle(com.createengines.content.effects.GlowParticleOptions.fire(0xFFFFFF, 0xFFB44A, 0.12f, 0.9f,
+				level.addParticle(GlowParticleOptions.fire(0xFFFFFF, 0xFFB44A, 0.12f, 0.9f,
 					1.5f, 5), x, y, z, dx, dy, dz);
 			else if (i < 5)
-				level.addParticle(com.createengines.content.effects.GlowParticleOptions.fire(0xFFD680, 0xE0420A, 0.15f, 0.65f,
+				level.addParticle(GlowParticleOptions.fire(0xFFD680, 0xE0420A, 0.15f, 0.65f,
 					1.3f, 9), x, y, z, dx, dy, dz);
 			else
 				level.addParticle(ParticleTypes.ELECTRIC_SPARK, x, y, z, dx * 1.5, dy * 1.5, dz * 1.5);
@@ -589,7 +596,7 @@ public class RotorHousingBlockEntity extends CrankshaftBlockEntity implements Ga
 				GoggleLines.add(CELang.translate(fault.langKey())
 					.style(fault.disablesCylinder ? ChatFormatting.RED : ChatFormatting.GOLD), tooltip, 1);
 
-		if (state.getValue(RotorHousingBlock.COMPRESSION) != com.createengines.content.PartCompression.STANDARD)
+		if (state.getValue(RotorHousingBlock.COMPRESSION) != PartCompression.STANDARD)
 			GoggleLines.add(CELang.translate("goggles.rotor." + state.getValue(RotorHousingBlock.COMPRESSION)
 					.getSerializedName())
 				.style(ChatFormatting.AQUA), tooltip, 1);
@@ -635,7 +642,7 @@ public class RotorHousingBlockEntity extends CrankshaftBlockEntity implements Ga
 			GoggleLines.add(CELang.translate("goggles.head.oil")
 				.style(ChatFormatting.GRAY), tooltip, 1);
 		int worn = (int) Math.round(apexWear * 100);
-		if (com.createengines.engine.sim.Tuning.wearMode && !apexFailed && worn >= 5) {
+		if (Tuning.wearMode && !apexFailed && worn >= 5) {
 			GoggleLines.add(CELang.translate("goggles.wear.apex", worn)
 				.style(WearReadout.colour(apexWear)), tooltip, 1);
 			if (isPlayerSneaking)

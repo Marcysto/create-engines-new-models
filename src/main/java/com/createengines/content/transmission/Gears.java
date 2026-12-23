@@ -25,6 +25,11 @@ public final class Gears {
 	/** Input turns per output turn in reverse, by default ({@code transmission.reverseRatio}). */
 	public static final double DEFAULT_REVERSE_RATIO = 3;
 
+	/** The largest ratio taken: past it a gear's speed rounds to nothing as a float and the table's rounding overflows (NaN fails every bound). */
+	public static final double MAX_RATIO = 1000;
+	/** The smallest reverse ratio taken: below it the reverse output would turn faster than a float can say. */
+	public static final double MIN_REVERSE_RATIO = 0.01;
+
 	/** Input turns per output turn, by position. Neutral has none. Replaced whole by {@link #configure}. */
 	private static volatile double[] ratios = build(DEFAULT_LOWEST_RATIO, DEFAULT_REVERSE_RATIO);
 
@@ -38,11 +43,12 @@ public final class Gears {
 
 	/**
 	 * Sets the ratios of first gear and of reverse; the gears between first and the direct thirteenth are spaced evenly in
-	 * ratio as before. Anything not finite or not above 1 for first, or not above 0 for reverse, leaves the default.
+	 * ratio as before. Anything not above 1 (or past {@link #MAX_RATIO}) for first, or outside {@link #MIN_REVERSE_RATIO} to
+	 * {@link #MAX_RATIO} for reverse, leaves the default.
 	 */
 	public static void configure(double firstGear, double reverse) {
-		double lowest = Double.isFinite(firstGear) && firstGear > 1 ? firstGear : DEFAULT_LOWEST_RATIO;
-		double back = Double.isFinite(reverse) && reverse > 0 ? reverse : DEFAULT_REVERSE_RATIO;
+		double lowest = firstGear > 1 && firstGear <= MAX_RATIO ? firstGear : DEFAULT_LOWEST_RATIO;
+		double back = reverse >= MIN_REVERSE_RATIO && reverse <= MAX_RATIO ? reverse : DEFAULT_REVERSE_RATIO;
 		ratios = build(lowest, back);
 	}
 

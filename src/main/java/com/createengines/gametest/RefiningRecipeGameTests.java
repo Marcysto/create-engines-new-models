@@ -133,6 +133,22 @@ public class RefiningRecipeGameTests {
 		helper.succeed();
 	}
 
+	/** A running column asks for its route again now and then, so a reloaded data pack reaches it. */
+	@GameTest(template = "empty")
+	public static void aRunningRouteIsRenewedFromTheDataPacks(GameTestHelper helper) {
+		FluidStack oil = of(CEFluids.PLANT_OIL.getSource(), 1000);
+		var running = RefiningRecipe.find(helper.getLevel(), oil, Heat.HEATED)
+			.orElseThrow();
+		var renewed = RefiningRecipe.renewed(helper.getLevel(), running.id(), oil, Heat.HEATED);
+		helper.assertTrue(renewed != null && renewed.value() == running.value(), "the route as the recipe manager has it now: " + renewed);
+		helper.assertTrue(RefiningRecipe.renewed(helper.getLevel(), CreateEngines.asResource("refining/gone"), oil, Heat.HEATED) == null,
+			"a route a reload took away is over");
+		helper.assertTrue(RefiningRecipe.renewed(helper.getLevel(), running.id(), of(CEFluids.GASOLINE.getSource(), 1000), Heat.HEATED) == null,
+			"and so is one that no longer takes what is in the tank");
+		helper.assertTrue(RefiningRecipe.renewed(helper.getLevel(), running.id(), oil, Heat.NONE) == null, "or now asks for more heat");
+		helper.succeed();
+	}
+
 	@GameTest(template = "empty")
 	public static void aFluidNoRouteTakesFindsNothing(GameTestHelper helper) {
 		if (RefiningRecipe.find(helper.getLevel(), of(CEFluids.GASOLINE.getSource(), 1000), Heat.SUPERHEATED).isPresent())

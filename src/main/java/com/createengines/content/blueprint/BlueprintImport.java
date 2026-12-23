@@ -115,7 +115,7 @@ public final class BlueprintImport {
 			case REFUSED -> player.displayClientMessage(CELang.translate("blueprint.import.refused", CELang.translate(
 				"blueprint.refusal." + result.reason()
 					.toLowerCase(java.util.Locale.ROOT))
-				.string())
+				.component())
 				.component()
 				.copy()
 				.withStyle(ChatFormatting.RED), true);

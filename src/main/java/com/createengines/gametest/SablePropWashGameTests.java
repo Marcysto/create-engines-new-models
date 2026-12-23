@@ -90,7 +90,8 @@ public class SablePropWashGameTests {
 		});
 	}
 
-	@GameTest(template = "empty", timeoutTicks = LOOKED + 20, batch = BATCH)
+	/** Its own batch: it turns a global setting off, and tests of one batch run side by side, so the others would read it off too. */
+	@GameTest(template = "empty", timeoutTicks = LOOKED + 20, batch = "propwash-off")
 	public static void withPropWashOffAPropellerDoesNothingToARadiator(GameTestHelper helper) {
 		Tuning.propWash = false;
 		RadiatorBlockEntity radiator = rig(helper, false);
@@ -103,6 +104,47 @@ public class SablePropWashGameTests {
 		helper.runAtTickTime(LOOKED, () -> {
 			Tuning.propWash = true;
 			helper.assertTrue(reversed.airflow() == 1, "still air with the setting off: " + reversed.airflow());
+			helper.succeed();
+		});
+	}
+
+	/**
+	 * A Propeller Bearing's wash is a disc as wide as its sails: a radiator beside its axis but inside the sails is cooled, on the
+	 * side the wash goes to (which of the two is not named, as for the small propeller: exactly one of them must be).
+	 */
+	@GameTest(template = "empty", timeoutTicks = LOOKED + 60, batch = BATCH)
+	public static void aPropellerBearingCoolsARadiatorBesideItsAxisWithinItsSails(GameTestHelper helper) {
+		Block bearing = block("aeronautics:propeller_bearing");
+		Block sail = block("create:white_sail");
+		Block motor = block("create:creative_motor");
+		if (!SableCompat.installed() || bearing == net.minecraft.world.level.block.Blocks.AIR) {
+			helper.succeed();
+			return;
+		}
+		BlockPos at = new BlockPos(1, 4, 4);
+		helper.setBlock(at, bearing.defaultBlockState()
+			.setValue(BlockStateProperties.FACING, Direction.NORTH));
+		helper.setBlock(at.south(), motor.defaultBlockState()
+			.setValue(BlockStateProperties.FACING, Direction.NORTH));
+		// A row of sails out from the axis, two blocks of clear air from either radiator's own column
+		for (int x = 1; x <= 4; x++)
+			helper.setBlock(new BlockPos(x, 4, 3), sail.defaultBlockState());
+		BlockPos behind = new BlockPos(3, 4, 5);
+		BlockPos ahead = new BlockPos(3, 4, 1);
+		helper.setBlock(behind, CEBlocks.RADIATOR.getDefaultState());
+		helper.setBlock(ahead, CEBlocks.RADIATOR.getDefaultState());
+		helper.runAtTickTime(10, () -> ((com.simibubi.create.content.contraptions.bearing.MechanicalBearingBlockEntity) helper
+			.getBlockEntity(at)).assemble());
+		helper.runAtTickTime(LOOKED + 20L, () -> {
+			var entity = helper.getBlockEntity(at);
+			RadiatorBlockEntity back = helper.getBlockEntity(behind);
+			RadiatorBlockEntity front = helper.getBlockEntity(ahead);
+			String state = "rpm north " + SableCompat.propWashRpm(entity, Direction.NORTH) + " south "
+				+ SableCompat.propWashRpm(entity, Direction.SOUTH) + " radius " + SableCompat.propWashRadius(entity) + " behind " + back.airflow() + " ahead " + front.airflow()
+				+ " " + (entity instanceof dev.ryanhcode.sable.api.block.propeller.BlockEntityPropeller p
+					? "thrust " + p.getThrust() + " airflow " + p.getAirflow() + " active " + p.isActive() : "no propeller");
+			helper.assertTrue((back.airflow() > 1) != (front.airflow() > 1),
+				"the wash is on exactly one side of the bearing, off its axis but inside its sails: " + state);
 			helper.succeed();
 		});
 	}

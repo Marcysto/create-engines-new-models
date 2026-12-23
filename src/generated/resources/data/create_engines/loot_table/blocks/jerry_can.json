@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "bonus_rolls": 0.0,
+      "conditions": [
+        {
+          "condition": "minecraft:survives_explosion"
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "functions": [
+            {
+              "function": "minecraft:copy_components",
+              "include": [
+                "create_engines:can_fluid"
+              ],
+              "source": "block_entity"
+            }
+          ],
+          "name": "create_engines:jerry_can"
+        }
+      ],
+      "rolls": 1.0
+    }
+  ],
+  "random_sequence": "create_engines:blocks/jerry_can"
+}

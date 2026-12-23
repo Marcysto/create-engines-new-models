@@ -7,7 +7,7 @@ import com.createengines.registry.CELang;
 
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
-import net.minecraft.world.item.Item;
+import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 import net.neoforged.neoforge.fluids.FluidStack;
@@ -19,15 +19,27 @@ import net.neoforged.neoforge.fluids.capability.templates.FluidHandlerItemStack;
  * fluid the way a bucket does for every tank, Create Spouts and Item Drains included, because it is an ordinary fluid
  * container item. It stacks to one.
  */
-public class JerryCanItem extends Item {
+public class JerryCanItem extends BlockItem {
 
 	/** What a can holds, mB: four buckets. */
 	public static final int CAPACITY = 4000;
 	private static final int BAR = 13;
 	private static final int BUCKET = 1000;
 
-	public JerryCanItem(Properties properties) {
-		super(properties.stacksTo(1));
+	public JerryCanItem(net.minecraft.world.level.block.Block block, Properties properties) {
+		super(block, properties.stacksTo(1));
+	}
+
+	/**
+	 * A click sets the can down. A sneak-click with a bucket or more in it pours instead (see {@link #use}), so the one way
+	 * to spill stays a deliberate one; a can with less than a bucket in it still sets down when sneaking.
+	 */
+	@Override
+	public net.minecraft.world.InteractionResult useOn(net.minecraft.world.item.context.UseOnContext context) {
+		var player = context.getPlayer();
+		if (player != null && player.isShiftKeyDown() && contents(context.getItemInHand()).getAmount() >= BUCKET)
+			return net.minecraft.world.InteractionResult.PASS;
+		return super.useOn(context);
 	}
 
 	/** The fluid handler for a can; registered as the item's fluid capability. */
@@ -44,6 +56,18 @@ public class JerryCanItem extends Item {
 		if (held.getAmount() > CAPACITY)
 			held.setAmount(CAPACITY);
 		return held;
+	}
+
+	/** Keeps the item's own name key (and its translations), not the block's that a block item would take. */
+	@Override
+	public String getDescriptionId() {
+		return net.minecraft.Util.makeDescriptionId("item",
+			net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(this));
+	}
+
+	@Override
+	public String getDescriptionId(ItemStack stack) {
+		return getDescriptionId();
 	}
 
 	@Override
@@ -81,7 +105,8 @@ public class JerryCanItem extends Item {
 			return net.minecraft.world.InteractionResultHolder.pass(stack);
 		net.minecraft.core.BlockPos at = hit.getBlockPos()
 			.relative(hit.getDirection());
-		if (!level.mayInteract(player, at))
+		// The second is what stops a bucket in adventure mode
+		if (!level.mayInteract(player, at) || !player.mayUseItemAt(at, hit.getDirection(), stack))
 			return net.minecraft.world.InteractionResultHolder.fail(stack);
 		FluidStack bucket = held.copyWithAmount(BUCKET);
 		var handler = net.neoforged.neoforge.fluids.FluidUtil.getFluidHandler(stack);

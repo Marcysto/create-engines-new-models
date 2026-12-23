@@ -898,6 +898,10 @@
       "h": "3ca10d94f52a",
       "t": "Ara Soğutucu"
     },
+    "block.create_engines.jerry_can": {
+      "h": "3a6a3c4eb6c7",
+      "t": "Bidon"
+    },
     "block.create_engines.kerosene": {
       "h": "1d58e770b71c",
       "t": "Gaz Yağı"
@@ -2606,10 +2610,6 @@
       "h": "bb5888f9fe18",
       "t": "Dinamik hava: durgun hava soğutmasının %1$sx katı"
     },
-    "create_engines.goggles.radiator.air.still": {
-      "h": "90708d20700b",
-      "t": "Durgun hava: ona üfleyen bir Muhafazalı Fan veya hareketli bir yapı üzerindeki hız daha fazla ısı atar"
-    },
     "create_engines.goggles.radiator.basin": {
       "h": "47697065b9bb",
       "t": "Üstündeki bir hazneyi veya kazanı ısıtacak kadar sıcak"
@@ -3165,10 +3165,6 @@
     "create_engines.goggles.torsen_differential": {
       "h": "aa78a9901e72",
       "t": "Tork Hissedici Diferansiyel"
-    },
-    "create_engines.goggles.torsen_differential.hint": {
-      "h": "31148704f51f",
-      "t": "Tahrik, tek şaftlı yüzeyden girer ve her iki yanındaki iki yüzeyden çıkar. Daha ağır yük hafif olanın sapma oranı dahilinde kaldığı sürece yanlar kilitli kalır; bu oran aşıldığında yol tutuşu olan taraf kademeli olarak serbest bırakılır, böylece yol tutuşunu biraz kaybeden bir tekerlek açık bir diferansiyeldekinden daha az kayıp yaşar. Havada asılı kalan bir tekerlek tüm oranları aşar. Herhangi bir kızıltaş sinyali kilitler. Bir karşılaştırıcı, yanların ne kadar farklılaştığını okur"
     },
     "create_engines.goggles.torsen_differential.ratio": {
       "h": "4e05e5951eab",
@@ -4705,10 +4701,6 @@
     "create_engines.ponder.radiator.text_5": {
       "h": "4e706b75f717",
       "t": "Kova veya boru ile su veya Motor Soğutucusu ile doldurun. Döngü kapalıdır: Motor kritik derecede ısınıp kaynamaya başlayana kadar hiçbir şey tüketilmez."
-    },
-    "create_engines.ponder.radiator.text_6": {
-      "h": "f75d72eb0519",
-      "t": "İçinden hava geçerken daha fazla ısı atar. Ona iki blok hava uzaklığa kadar Muhafazalı Fan doğrultun veya motoru hareketli bir Aeronautics yapısında taşıyın."
     },
     "create_engines.ponder.radiator.text_7": {
       "h": "f9ef941fb471",

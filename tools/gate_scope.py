@@ -17,7 +17,7 @@ import sys
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 CORE = ['smoke', 'check', 'build', 'jarServer', 'pitest', 'data']
-GAMETEST_ROWS = ['Pollution', 'Sable', 'Tfmg', 'Energy', 'ElectroEnergetics', 'Atmospherics', 'DeepSeas',
+GAMETEST_ROWS = ['Pollution', 'Sable', 'Tfmg', 'Copycats', 'Energy', 'ElectroEnergetics', 'Atmospherics', 'DeepSeas',
                  'LowHeated', 'ColdSweat']
 CLIENT_ROWS = ['FlywheelOff', 'Sodium', 'Emi', 'Kubejs', 'Cc', 'Curios', 'Jade', 'Iris', 'SoundPhysics', 'AmbientSounds']
 MUTATION_SETS = ['server', 'client', 'threads', 'jar', 'crash']
@@ -38,6 +38,7 @@ ROW_RULES = {
     'Pollution': (r'(?i)pollution', r'Pollution(Bridge|Compat|Probe)', r'pollution_|endertech_'),
     'Sable': (r'(?i)(sable|pocket)', r'Sable(Sound)?Bridge|SableCompat', r'sable_|aeronautics_'),
     'Tfmg': (r'(?i)(tfmg|/data/[^/]+/(tags/fluid|data_maps)/|Fuel\w*\.java$)', r'(?i)tfmg', r'tfmg_'),
+    'Copycats': (r'(?i)copycat', r'(?i)copycats?plus|CopycatsPlus', r'copycats_'),
     'Energy': (r'(?i)(energy|alternator|battery)', r'I?EnergyStorage|Capabilities\.Energy', r'create_additions_'),
     'ElectroEnergetics': (r'(?i)(energy|energetics|alternator|battery)', r'I?EnergyStorage|Capabilities\.Energy',
                           r'electro_energetics_'),

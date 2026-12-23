@@ -216,6 +216,11 @@ def core(style):
                 # the electronics housing and its plug, kept just inside the arm that can run up through them
                 box((5.05, 12, 5.05), (10.95, 13.95, 10.95), "dark"),
                 box((6, 13.95, 8), (10, 15.95, 12.45), "plug")]
+    if style == "carb":
+        return [box((4, 4, 4), (12, 12, 12), "body"),
+                # the float bowl, and the choke stem standing out of it, kept just inside the arm that can run up through them
+                box((5.05, 12, 5.05), (10.95, 13.95, 10.95), "bowl"),
+                box((7, 13.95, 7), (9, 15.95, 9), "plug")]
     if style == "brake":
         return [box((4, 4, 4), (12, 12, 12), "body"),
                 # the actuator on the spindle, with its lever and red cap, and the spindle's end underneath; the actuator
@@ -245,7 +250,7 @@ def heat_glow():
 # The two axes of the block each face shows across and down its texture
 FACE_AXES = {"north": (0, 1), "south": (0, 1), "east": (2, 1), "west": (2, 1), "up": (0, 2), "down": (0, 2)}
 # The styles whose arms are the intake's cast copper
-INTAKE_STYLES = ("intake", "throttle", "maf", "wide_intake")
+INTAKE_STYLES = ("intake", "throttle", "maf", "carb", "wide_intake")
 # A Hi-flow pipe's tube, junction node and tee collar, each as its low edge in pixels (the high edge is 16 less it)
 WIDE = {"wide_intake": (4.5, 4, 3.5), "wide_exhaust": (4, 3.5, 3)}
 
@@ -292,6 +297,9 @@ PIPE_STYLES = {
                               "particle": IRON_BLOCK}),
     "maf_sensor": ("maf", {"pipe": INTAKE_PIPE, "bead": COPPER, "flange": INTAKE_FLANGE, "gasket": DARK, "body": BRASS,
                            "dark": DARK, "plug": RED, "bolt": BRASS, "particle": BRASS}),
+    "carburetor": ("carb", {"pipe": INTAKE_PIPE, "bead": COPPER, "flange": INTAKE_FLANGE, "gasket": DARK,
+                            "body": IRON_BLOCK, "bowl": BRASS, "dark": DARK, "plug": RED, "bolt": BRASS,
+                            "particle": IRON_BLOCK}),
     "exhaust_brake": ("brake", {"pipe": DARK_METAL, "bead": DARK_METAL, "flange": EXHAUST_FLANGE, "collar": INDUSTRIAL,
                                 "body": INDUSTRIAL, "can": BRASS, "grip": RED, "bolt": BRASS,
                                 "particle": DARK_METAL}),

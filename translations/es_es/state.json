@@ -761,6 +761,10 @@
       "h": "3ca10d94f52a",
       "t": "Interfriador"
     },
+    "block.create_engines.jerry_can": {
+      "h": "3a6a3c4eb6c7",
+      "t": "Bidón"
+    },
     "block.create_engines.kerosene": {
       "h": "1d58e770b71c",
       "t": "Queroseno"
@@ -2469,10 +2473,6 @@
       "h": "bb5888f9fe18",
       "t": "Aire dinámico: %1$sx la refrigeración en aire estático"
     },
-    "create_engines.goggles.radiator.air.still": {
-      "h": "90708d20700b",
-      "t": "Aire estático: un Ventilador revestido soplando hacia él, o la velocidad en una estructura móvil, disipa más"
-    },
     "create_engines.goggles.radiator.basin": {
       "h": "47697065b9bb",
       "t": "Bastante caliente para calentar una cuenca o una caldera encima de él"
@@ -3028,10 +3028,6 @@
     "create_engines.goggles.torsen_differential": {
       "h": "aa78a9901e72",
       "t": "Diferencial de sensor de par"
-    },
-    "create_engines.goggles.torsen_differential.hint": {
-      "h": "31148704f51f",
-      "t": "La fuerza entra por la cara con el eje único y sale por las dos caras a ambos lados de este. Los lados permanecen bloqueados entre sí mientras la carga mayor esté dentro de la relación de sesgo de la más ligera; más allá de esta, el lado con agarre se suelta progresivamente, por lo que una rueda que pierde algo de agarre pierde menos que en un diferencial abierto. Una rueda suspendida en el aire supera cualquier relación. Cualquier señal de redstone lo bloquea. Un comparador lee cuánto difieren los lados"
     },
     "create_engines.goggles.torsen_differential.ratio": {
       "h": "4e05e5951eab",
@@ -4568,10 +4564,6 @@
     "create_engines.ponder.radiator.text_5": {
       "h": "4e706b75f717",
       "t": "Llénalo con agua o Refrigerante de motor, con un cubo o por tubería. El circuito es cerrado: no se consume nada a menos que el motor alcance una temperatura crítica, momento en el que empieza a hervir."
-    },
-    "create_engines.ponder.radiator.text_6": {
-      "h": "f75d72eb0519",
-      "t": "Disipa más calor con aire pasando a través de él. Apunta un Ventilador revestido hacia él, a una distancia de hasta dos bloques de aire, o transporta el motor en una estructura móvil de Aeronautics."
     },
     "create_engines.ponder.radiator.text_7": {
       "h": "f9ef941fb471",

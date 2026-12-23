@@ -5,6 +5,7 @@ import java.util.List;
 import java.util.Map;
 
 import com.createengines.content.airflow.HeatExchangerBlockEntity;
+import com.createengines.content.airflow.CarburetorBlockEntity;
 import com.createengines.content.airflow.MafSensorBlockEntity;
 import com.createengines.content.airflow.PortKind;
 import com.createengines.content.airflow.ThrottleBlockEntity;
@@ -110,7 +111,8 @@ final class EngineInputs {
 				.get(i);
 			int port = placed.intake();
 			if (model != null && port >= 0) {
-				model.intakeFactor = CylinderFault.SUBMERGED.in(placed.faults()) ? 0 : engine.flow(port) * engine.portOpening[port];
+				model.intakeFactor = CylinderFault.SUBMERGED.in(placed.faults()) ? 0
+					: engine.flow(port) * engine.portOpening[port] * (engine.carburetted[i] ? com.createengines.engine.topology.CarburettorFit.FLOW : 1);
 				model.fuelTrim = Throttle.fuelTrim(engine.portOpening[port]);
 			}
 		}
@@ -322,6 +324,20 @@ final class EngineInputs {
 		return set;
 	}
 
+	/** Whether a head on intake network {@code port} has an injector of its own, which a carburetor there overrules. */
+	private boolean overridden(Level level, int port) {
+		for (EngineLayout.Cylinder placed : engine.layout.cylinders())
+			if (placed.intake() == port && placed.head() != null) {
+				var state = level.getBlockState(placed.head());
+				if (state.hasProperty(com.createengines.content.head.CylinderHeadBlock.HAS_INJECTOR)
+					&& state.getValue(com.createengines.content.head.CylinderHeadBlock.HAS_INJECTOR)
+					|| state.hasProperty(com.createengines.content.rotor.RotorHousingBlock.HAS_INJECTOR)
+						&& state.getValue(com.createengines.content.rotor.RotorHousingBlock.HAS_INJECTOR))
+					return true;
+			}
+		return false;
+	}
+
 	/**
 	 * The mixture the leanest MAF sensor in a cylinder's intake holds its shot to, as an equivalence ratio, or 0 where
 	 * there is none.
@@ -334,9 +350,14 @@ final class EngineInputs {
 		if (port >= 0)
 			for (BlockPos pos : engine.layout.ports()
 				.get(port)
-				.sensors())
-				if (LoadedBlocks.blockEntity(level, pos) instanceof MafSensorBlockEntity maf)
+				.sensors()) {
+				var be = LoadedBlocks.blockEntity(level, pos);
+				// A carburetor mixes the fuel for its whole intake at its one rich mixture; a MAF sensor beside it is ignored
+				if (be instanceof CarburetorBlockEntity)
+					return CarburetorBlockEntity.MIXTURE;
+				if (be instanceof MafSensorBlockEntity maf)
 					target = target == 0 ? maf.targetMixture() : Math.min(target, maf.targetMixture());
+			}
 		return target;
 	}
 
@@ -442,7 +463,15 @@ final class EngineInputs {
 				if (!intake && LoadedBlocks.blockEntity(level, pos) instanceof HeatExchangerBlockEntity)
 					exchangers++;
 			float heatShare = exchangers == 0 ? 0 : (float) (heat / EngineSimulation.TICK / exchangers);
-			if (intake) {
+			// Only a MAF sensor that holds the shot counts: a carburetor on the intake overrules it, and is no sensor's work
+			boolean mafHolds = false;
+			boolean carburettor = false;
+			for (BlockPos pos : network.sensors()) {
+				var be = LoadedBlocks.blockEntity(level, pos);
+				mafHolds |= be instanceof MafSensorBlockEntity;
+				carburettor |= be instanceof CarburetorBlockEntity;
+			}
+			if (intake && mafHolds && !carburettor) {
 				mafReading |= breathing > 0;
 				mafTrimming |= breathing > 0 && meanCut >= EngineMilestones.MAF_TRIMMING;
 				mafEnriching |= breathing > 0 && meanAdded >= EngineMilestones.MAF_ENRICHING;
@@ -451,6 +480,8 @@ final class EngineInputs {
 				var be = LoadedBlocks.blockEntity(level, pos);
 				if (be instanceof MafSensorBlockEntity maf && intake)
 					maf.reading(meanCharge, meanCut, meanAdded);
+				else if (be instanceof CarburetorBlockEntity carburetor && intake)
+					carburetor.reading(meanCharge, meanCut, meanAdded, CarburettedSupply.refuses(engine.fuels), overridden(level, port));
 				else if (be instanceof HeatExchangerBlockEntity exchanger && !intake) {
 					preheat = Math.max(preheat, exchanger.externalHeat());
 					exchanger.reading(heatShare);

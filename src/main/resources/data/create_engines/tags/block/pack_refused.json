@@ -1,0 +1,121 @@
+{
+	"replace": false,
+	"values": [
+		{
+			"id": "create:mechanical_bearing",
+			"required": false
+		},
+		{
+			"id": "create:windmill_bearing",
+			"required": false
+		},
+		{
+			"id": "create:clockwork_bearing",
+			"required": false
+		},
+		{
+			"id": "create:mechanical_piston",
+			"required": false
+		},
+		{
+			"id": "create:sticky_mechanical_piston",
+			"required": false
+		},
+		{
+			"id": "create:piston_extension_pole",
+			"required": false
+		},
+		{
+			"id": "create:gantry_carriage",
+			"required": false
+		},
+		{
+			"id": "create:gantry_shaft",
+			"required": false
+		},
+		{
+			"id": "create:rope_pulley",
+			"required": false
+		},
+		{
+			"id": "create:elevator_pulley",
+			"required": false
+		},
+		{
+			"id": "create:cart_assembler",
+			"required": false
+		},
+		{
+			"id": "create:contraption_controls",
+			"required": false
+		},
+		{
+			"id": "create:mechanical_harvester",
+			"required": false
+		},
+		{
+			"id": "create:mechanical_plough",
+			"required": false
+		},
+		{
+			"id": "create:mechanical_drill",
+			"required": false
+		},
+		{
+			"id": "create:mechanical_saw",
+			"required": false
+		},
+		{
+			"id": "create:steam_engine",
+			"required": false
+		},
+		{
+			"id": "create:water_wheel",
+			"required": false
+		},
+		{
+			"id": "create:large_water_wheel",
+			"required": false
+		},
+		{
+			"id": "create:hand_crank",
+			"required": false
+		},
+		{
+			"id": "create:creative_motor",
+			"required": false
+		},
+		{
+			"id": "create:track_station",
+			"required": false
+		},
+		{
+			"id": "create:track_signal",
+			"required": false
+		},
+		{
+			"id": "create:track_observer",
+			"required": false
+		},
+		{
+			"id": "create:train_door",
+			"required": false
+		},
+		{
+			"id": "create:train_trapdoor",
+			"required": false
+		},
+		{
+			"id": "create:portable_storage_interface",
+			"required": false
+		},
+		{
+			"id": "create:portable_fluid_interface",
+			"required": false
+		},
+		{
+			"id": "create_engines:packed_engine",
+			"required": false
+		}
+	]
+}

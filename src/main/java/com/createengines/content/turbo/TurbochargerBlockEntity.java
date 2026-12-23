@@ -8,18 +8,26 @@ import org.jetbrains.annotations.Nullable;
 import com.createengines.config.CEClientConfig;
 import com.createengines.content.EffectRate;
 import com.createengines.content.EngineNoteSound;
+import com.createengines.content.GoggleLines;
 import com.createengines.content.LoopSource;
 import com.createengines.content.MachineLoopSound;
+import com.createengines.content.WearReadout;
 import com.createengines.content.effects.BlowOffCrowd;
 import com.createengines.content.effects.EngineEffects;
+import com.createengines.content.effects.ExhaustFire;
+import com.createengines.content.effects.ExhaustLook;
 import com.createengines.content.effects.GasParticleOptions;
+import com.createengines.content.effects.Pitches;
 import com.createengines.content.effects.VentJet;
 import com.createengines.engine.Signals;
 import com.createengines.engine.TurboStatus;
+import com.createengines.engine.sim.Tuning;
+import com.createengines.engine.sim.TurboWear;
 import com.createengines.engine.sim.Turbocharger;
+import com.createengines.engine.sim.Wear;
 import com.createengines.engine.topology.EngineMember;
-import com.createengines.content.GoggleLines;
-import com.createengines.content.WearReadout;
+import com.createengines.engine.topology.EngineTopology;
+import com.createengines.registry.CEComponents;
 import com.createengines.registry.CELang;
 import com.createengines.registry.CESounds;
 import com.simibubi.create.api.equipment.goggles.IHaveGoggleInformation;
@@ -32,8 +40,6 @@ import com.simibubi.create.foundation.blockEntity.behaviour.scrollValue.ScrollVa
 import net.createmod.catnip.math.VecHelper;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
-import com.createengines.engine.sim.TurboWear;
-import com.createengines.engine.sim.Wear;
 import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
@@ -153,7 +159,7 @@ public class TurbochargerBlockEntity extends SmartBlockEntity
 		};
 		antiLag.between(0, Turbocharger.MAX_ANTI_LAG);
 		antiLag.value = 0;
-		antiLag.withFormatter(v -> v == 0 ? "Off" : "Level " + v);
+		antiLag.withFormatter(v -> (v == 0 ? CELang.translate("value.off") : CELang.translate("value.anti_lag.level", v)).string());
 		behaviours.add(antiLag);
 	}
 
@@ -223,7 +229,7 @@ public class TurbochargerBlockEntity extends SmartBlockEntity
 	/** From a low breath at a slow wheel to a whistle at design speed, climbing well over an octave on the way. */
 	@Override
 	public float loopPitch() {
-		float pitch = com.createengines.content.effects.Pitches.turboWhistle(status == null ? 0 : status.spool());
+		float pitch = Pitches.turboWhistle(status == null ? 0 : status.spool());
 		// A leaking seal whines above its wheel's own note
 		return showsSealLeak() ? Math.min(2, pitch * 1.25f) : pitch;
 	}
@@ -277,7 +283,7 @@ public class TurbochargerBlockEntity extends SmartBlockEntity
 		if (share > 0)
 			level.playLocalSound(worldPosition, CESounds.TURBO_BLOWOFF.get(), SoundSource.BLOCKS,
 				volume * share * CEClientConfig.boostVolume(),
-				com.createengines.content.effects.Pitches.near(pitch, level.random.nextFloat()), false);
+				Pitches.near(pitch, level.random.nextFloat()), false);
 	}
 
 	/**
@@ -357,7 +363,7 @@ public class TurbochargerBlockEntity extends SmartBlockEntity
 			.add(out.scale(0.6));
 		if (popRate.allow(level)) {
 			List<BlockPos> outlets = status.outlets();
-			EngineEffects.afterfire(level, engine, at, out, com.createengines.content.effects.ExhaustLook.ANTI_LAG_LOUDNESS, 1.25f,
+			EngineEffects.afterfire(level, engine, at, out, ExhaustLook.ANTI_LAG_LOUDNESS, 1.25f,
 				() -> EngineEffects.flamesFromOutlet(level, outlets, 4, 0.2));
 			return;
 		}
@@ -365,7 +371,7 @@ public class TurbochargerBlockEntity extends SmartBlockEntity
 			return;
 		var random = level.random;
 		if (random.nextBoolean()) {
-			com.createengines.content.effects.ExhaustFire.flames(level, at, out, 1, 0.1);
+			ExhaustFire.flames(level, at, out, 1, 0.1);
 			EngineEffects.flamesFromOutlet(level, status.outlets(), 1, 0.13);
 		} else
 			level.addParticle(new GasParticleOptions(0.25f, 0.25f, 0.25f, 0.6f, 0.5f, 0.6f, 24), at.x, at.y, at.z,
@@ -391,7 +397,7 @@ public class TurbochargerBlockEntity extends SmartBlockEntity
 
 	/** Whether the failure counts now: with the wear mode off it stays saved, and is neither shown nor takes any boost. */
 	public boolean showsFailed() {
-		return com.createengines.engine.sim.Tuning.wearMode && failed;
+		return Tuning.wearMode && failed;
 	}
 
 	// A seal that has given way, passing oil into the intake (see TurboWear.leakShare and SealLeaks)
@@ -403,7 +409,7 @@ public class TurbochargerBlockEntity extends SmartBlockEntity
 
 	/** Whether the leak counts now: with the wear mode off it stays saved, and passes no oil. */
 	public boolean showsSealLeak() {
-		return com.createengines.engine.sim.Tuning.wearMode && sealLeak;
+		return Tuning.wearMode && sealLeak;
 	}
 
 	/** An oil seal gives way: the turbo leaks until it is replaced. */
@@ -417,7 +423,7 @@ public class TurbochargerBlockEntity extends SmartBlockEntity
 
 	/** The share of its boost this turbo makes now: all of it with the wear mode off. */
 	public double boostShare() {
-		if (!com.createengines.engine.sim.Tuning.wearMode)
+		if (!Tuning.wearMode)
 			return 1;
 		return failed ? 0 : TurboWear.boostShare(wear);
 	}
@@ -438,7 +444,7 @@ public class TurbochargerBlockEntity extends SmartBlockEntity
 		failed = true;
 		setChanged();
 		sendData();
-		com.createengines.engine.topology.EngineTopology.wearChanged(level, worldPosition);
+		EngineTopology.wearChanged(level, worldPosition);
 	}
 
 	/** Sets right light wear (see {@link Wear#repairable}). A failed turbo is replaced instead. Returns whether anything changed. */
@@ -462,7 +468,7 @@ public class TurbochargerBlockEntity extends SmartBlockEntity
 		setChanged();
 		sendData();
 		if (wasFailed)
-			com.createengines.engine.topology.EngineTopology.wearChanged(level, worldPosition);
+			EngineTopology.wearChanged(level, worldPosition);
 		return true;
 	}
 
@@ -472,19 +478,19 @@ public class TurbochargerBlockEntity extends SmartBlockEntity
 	protected void collectImplicitComponents(net.minecraft.core.component.DataComponentMap.Builder components) {
 		super.collectImplicitComponents(components);
 		if (wear > 0)
-			components.set(com.createengines.registry.CEComponents.WEAR.get(), wear);
+			components.set(CEComponents.WEAR.get(), wear);
 		if (failed)
-			components.set(com.createengines.registry.CEComponents.FAILED.get(), true);
+			components.set(CEComponents.FAILED.get(), true);
 		if (sealLeak)
-			components.set(com.createengines.registry.CEComponents.SEAL_LEAK.get(), true);
+			components.set(CEComponents.SEAL_LEAK.get(), true);
 	}
 
 	@Override
 	protected void applyImplicitComponents(DataComponentInput components) {
 		super.applyImplicitComponents(components);
-		Double carried = components.get(com.createengines.registry.CEComponents.WEAR.get());
-		boolean broken = Boolean.TRUE.equals(components.get(com.createengines.registry.CEComponents.FAILED.get()));
-		boolean leaks = Boolean.TRUE.equals(components.get(com.createengines.registry.CEComponents.SEAL_LEAK.get()));
+		Double carried = components.get(CEComponents.WEAR.get());
+		boolean broken = Boolean.TRUE.equals(components.get(CEComponents.FAILED.get()));
+		boolean leaks = Boolean.TRUE.equals(components.get(CEComponents.SEAL_LEAK.get()));
 		if (carried == null && !broken && !leaks)
 			return;
 		wear = carried == null ? 0 : Wear.clamp(carried);
@@ -588,7 +594,7 @@ public class TurbochargerBlockEntity extends SmartBlockEntity
 		if (showsFailed())
 			GoggleLines.add(CELang.translate("goggles.wear.turbo_failed")
 				.style(ChatFormatting.RED), tooltip, 1);
-		else if (com.createengines.engine.sim.Tuning.wearMode && wear > 0) {
+		else if (Tuning.wearMode && wear > 0) {
 			GoggleLines.add(CELang.translate("goggles.wear.turbo", Math.round(wear * 100))
 				.style(WearReadout.colour(wear)), tooltip, 1);
 			if (isPlayerSneaking && (Wear.repairable(wear) || wear > Wear.REPAIRABLE))

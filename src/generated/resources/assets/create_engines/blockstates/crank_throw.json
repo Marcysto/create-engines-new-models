@@ -22,21 +22,25 @@
     },
     "axis=x,casing_style=louvred,encased=true,split_pin=false,windowed=false": {
       "model": "create_engines:block/engine_louvred_casing/encased",
+      "uvlock": true,
       "x": 90,
       "y": 90
     },
     "axis=x,casing_style=louvred,encased=true,split_pin=false,windowed=true": {
       "model": "create_engines:block/engine_casing/window",
+      "uvlock": true,
       "x": 90,
       "y": 90
     },
     "axis=x,casing_style=louvred,encased=true,split_pin=true,windowed=false": {
       "model": "create_engines:block/engine_louvred_casing/encased",
+      "uvlock": true,
       "x": 90,
       "y": 90
     },
     "axis=x,casing_style=louvred,encased=true,split_pin=true,windowed=true": {
       "model": "create_engines:block/engine_casing/window",
+      "uvlock": true,
       "x": 90,
       "y": 90
     },
@@ -62,21 +66,25 @@
     },
     "axis=x,casing_style=plain,encased=true,split_pin=false,windowed=false": {
       "model": "create_engines:block/engine_casing/encased",
+      "uvlock": true,
       "x": 90,
       "y": 90
     },
     "axis=x,casing_style=plain,encased=true,split_pin=false,windowed=true": {
       "model": "create_engines:block/engine_casing/window",
+      "uvlock": true,
       "x": 90,
       "y": 90
     },
     "axis=x,casing_style=plain,encased=true,split_pin=true,windowed=false": {
       "model": "create_engines:block/engine_casing/encased",
+      "uvlock": true,
       "x": 90,
       "y": 90
     },
     "axis=x,casing_style=plain,encased=true,split_pin=true,windowed=true": {
       "model": "create_engines:block/engine_casing/window",
+      "uvlock": true,
       "x": 90,
       "y": 90
     },
@@ -102,21 +110,25 @@
     },
     "axis=x,casing_style=riveted,encased=true,split_pin=false,windowed=false": {
       "model": "create_engines:block/engine_riveted_casing/encased",
+      "uvlock": true,
       "x": 90,
       "y": 90
     },
     "axis=x,casing_style=riveted,encased=true,split_pin=false,windowed=true": {
       "model": "create_engines:block/engine_casing/window",
+      "uvlock": true,
       "x": 90,
       "y": 90
     },
     "axis=x,casing_style=riveted,encased=true,split_pin=true,windowed=false": {
       "model": "create_engines:block/engine_riveted_casing/encased",
+      "uvlock": true,
       "x": 90,
       "y": 90
     },
     "axis=x,casing_style=riveted,encased=true,split_pin=true,windowed=true": {
       "model": "create_engines:block/engine_casing/window",
+      "uvlock": true,
       "x": 90,
       "y": 90
     },
@@ -133,16 +145,20 @@
       "model": "create_engines:block/crank_throw/block"
     },
     "axis=y,casing_style=louvred,encased=true,split_pin=false,windowed=false": {
-      "model": "create_engines:block/engine_louvred_casing/encased"
+      "model": "create_engines:block/engine_louvred_casing/encased",
+      "uvlock": true
     },
     "axis=y,casing_style=louvred,encased=true,split_pin=false,windowed=true": {
-      "model": "create_engines:block/engine_casing/window"
+      "model": "create_engines:block/engine_casing/window",
+      "uvlock": true
     },
     "axis=y,casing_style=louvred,encased=true,split_pin=true,windowed=false": {
-      "model": "create_engines:block/engine_louvred_casing/encased"
+      "model": "create_engines:block/engine_louvred_casing/encased",
+      "uvlock": true
     },
     "axis=y,casing_style=louvred,encased=true,split_pin=true,windowed=true": {
-      "model": "create_engines:block/engine_casing/window"
+      "model": "create_engines:block/engine_casing/window",
+      "uvlock": true
     },
     "axis=y,casing_style=plain,encased=false,split_pin=false,windowed=false": {
       "model": "create_engines:block/crank_throw/block"
@@ -157,16 +173,20 @@
       "model": "create_engines:block/crank_throw/block"
     },
     "axis=y,casing_style=plain,encased=true,split_pin=false,windowed=false": {
-      "model": "create_engines:block/engine_casing/encased"
+      "model": "create_engines:block/engine_casing/encased",
+      "uvlock": true
     },
     "axis=y,casing_style=plain,encased=true,split_pin=false,windowed=true": {
-      "model": "create_engines:block/engine_casing/window"
+      "model": "create_engines:block/engine_casing/window",
+      "uvlock": true
     },
     "axis=y,casing_style=plain,encased=true,split_pin=true,windowed=false": {
-      "model": "create_engines:block/engine_casing/encased"
+      "model": "create_engines:block/engine_casing/encased",
+      "uvlock": true
     },
     "axis=y,casing_style=plain,encased=true,split_pin=true,windowed=true": {
-      "model": "create_engines:block/engine_casing/window"
+      "model": "create_engines:block/engine_casing/window",
+      "uvlock": true
     },
     "axis=y,casing_style=riveted,encased=false,split_pin=false,windowed=false": {
       "model": "create_engines:block/crank_throw/block"
@@ -181,16 +201,20 @@
       "model": "create_engines:block/crank_throw/block"
     },
     "axis=y,casing_style=riveted,encased=true,split_pin=false,windowed=false": {
-      "model": "create_engines:block/engine_riveted_casing/encased"
+      "model": "create_engines:block/engine_riveted_casing/encased",
+      "uvlock": true
     },
     "axis=y,casing_style=riveted,encased=true,split_pin=false,windowed=true": {
-      "model": "create_engines:block/engine_casing/window"
+      "model": "create_engines:block/engine_casing/window",
+      "uvlock": true
     },
     "axis=y,casing_style=riveted,encased=true,split_pin=true,windowed=false": {
-      "model": "create_engines:block/engine_riveted_casing/encased"
+      "model": "create_engines:block/engine_riveted_casing/encased",
+      "uvlock": true
     },
     "axis=y,casing_style=riveted,encased=true,split_pin=true,windowed=true": {
-      "model": "create_engines:block/engine_casing/window"
+      "model": "create_engines:block/engine_casing/window",
+      "uvlock": true
     },
     "axis=z,casing_style=louvred,encased=false,split_pin=false,windowed=false": {
       "model": "create_engines:block/crank_throw/block",
@@ -214,21 +238,25 @@
     },
     "axis=z,casing_style=louvred,encased=true,split_pin=false,windowed=false": {
       "model": "create_engines:block/engine_louvred_casing/encased",
+      "uvlock": true,
       "x": 90,
       "y": 180
     },
     "axis=z,casing_style=louvred,encased=true,split_pin=false,windowed=true": {
       "model": "create_engines:block/engine_casing/window",
+      "uvlock": true,
       "x": 90,
       "y": 180
     },
     "axis=z,casing_style=louvred,encased=true,split_pin=true,windowed=false": {
       "model": "create_engines:block/engine_louvred_casing/encased",
+      "uvlock": true,
       "x": 90,
       "y": 180
     },
     "axis=z,casing_style=louvred,encased=true,split_pin=true,windowed=true": {
       "model": "create_engines:block/engine_casing/window",
+      "uvlock": true,
       "x": 90,
       "y": 180
     },
@@ -254,21 +282,25 @@
     },
     "axis=z,casing_style=plain,encased=true,split_pin=false,windowed=false": {
       "model": "create_engines:block/engine_casing/encased",
+      "uvlock": true,
       "x": 90,
       "y": 180
     },
     "axis=z,casing_style=plain,encased=true,split_pin=false,windowed=true": {
       "model": "create_engines:block/engine_casing/window",
+      "uvlock": true,
       "x": 90,
       "y": 180
     },
     "axis=z,casing_style=plain,encased=true,split_pin=true,windowed=false": {
       "model": "create_engines:block/engine_casing/encased",
+      "uvlock": true,
       "x": 90,
       "y": 180
     },
     "axis=z,casing_style=plain,encased=true,split_pin=true,windowed=true": {
       "model": "create_engines:block/engine_casing/window",
+      "uvlock": true,
       "x": 90,
       "y": 180
     },
@@ -294,21 +326,25 @@
     },
     "axis=z,casing_style=riveted,encased=true,split_pin=false,windowed=false": {
       "model": "create_engines:block/engine_riveted_casing/encased",
+      "uvlock": true,
       "x": 90,
       "y": 180
     },
     "axis=z,casing_style=riveted,encased=true,split_pin=false,windowed=true": {
       "model": "create_engines:block/engine_casing/window",
+      "uvlock": true,
       "x": 90,
       "y": 180
     },
     "axis=z,casing_style=riveted,encased=true,split_pin=true,windowed=false": {
       "model": "create_engines:block/engine_riveted_casing/encased",
+      "uvlock": true,
       "x": 90,
       "y": 180
     },
     "axis=z,casing_style=riveted,encased=true,split_pin=true,windowed=true": {
       "model": "create_engines:block/engine_casing/window",
+      "uvlock": true,
       "x": 90,
       "y": 180
     }

@@ -152,7 +152,9 @@ public final class EngineDials {
 		add(t, com.createengines.registry.CEDrivelineBlocks.TORSEN_DIFFERENTIAL, new Dial("lock",
 			com.createengines.content.differential.TorsenDifferentialBlockEntity.MIN_DIAL,
 			com.createengines.content.differential.TorsenDifferentialBlockEntity.MAX_DIAL,
-			e -> ((com.createengines.content.differential.DifferentialBlockEntity) e).lockDial));
+			e -> ((com.createengines.content.differential.DifferentialBlockEntity) e).lockDial),
+			new Dial("preload", 0, com.createengines.content.differential.TorsenDifferentialBlockEntity.MAX_PRELOAD,
+				e -> ((com.createengines.content.differential.TorsenDifferentialBlockEntity) e).preloadDial));
 		add(t, com.createengines.registry.CEDrivelineBlocks.CENTER_DIFFERENTIAL, new Dial("torque_split",
 			com.createengines.content.differential.CenterDifferentialBlockEntity.MIN_DIAL,
 			com.createengines.content.differential.CenterDifferentialBlockEntity.MAX_DIAL,

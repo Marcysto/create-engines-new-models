@@ -128,7 +128,7 @@ def check_capabilities():
     here would take no pipe, funnel or wire (as the Flare Stack did)."""
     registry = read(os.path.join(MAIN, BASE, 'registry', 'CEBlockEntities.java'))
     attached = read(os.path.join(OVERLAY, BASE, 'registry', 'CECapabilities.java'))
-    classes = {name: cls for cls, name in re.findall(r'BlockEntityEntry<(\w+)>\s+(\w+)\s*=', registry)}
+    classes = {name: cls.rsplit('.', 1)[-1] for cls, name in re.findall(r'BlockEntityEntry<([\w.]+)>\s+(\w+)\s*=', registry)}
     for name in re.findall(r'registerBlockEntity\(Capabilities\.\w+\.BLOCK,\s*(\w+)\.get\(\)', registry):
         if not re.search(r'instanceof ' + classes[name] + r'\b', attached):
             sys.exit(f'port.py: the main build gives {classes[name]} a capability, overlay CECapabilities does not')

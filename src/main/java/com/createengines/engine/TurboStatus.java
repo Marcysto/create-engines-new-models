@@ -33,23 +33,13 @@ public record TurboStatus(float spool, float boost, float wastegate, float backP
 	}
 
 	public TurboStatus(float spool, float boost, float wastegate, float backPressure, float charge,
-					   boolean compressor, boolean turbine, float vanes, boolean antiLag, float heat) {
-		this(spool, boost, wastegate, backPressure, charge, compressor, turbine, vanes, antiLag, heat, false);
-	}
-
-	public TurboStatus(float spool, float boost, float wastegate, float backPressure, float charge,
 					   boolean compressor, boolean turbine, float vanes, boolean antiLag) {
-		this(spool, boost, wastegate, backPressure, charge, compressor, turbine, vanes, antiLag, 0);
+		this(spool, boost, wastegate, backPressure, charge, compressor, turbine, vanes, antiLag, 0, false);
 	}
 
 	public TurboStatus(float spool, float boost, float wastegate, float backPressure, boolean compressor,
 					   boolean turbine) {
 		this(spool, boost, wastegate, backPressure, boost, compressor, turbine, 0, false);
-	}
-
-	public TurboStatus(float spool, float boost, float wastegate, float backPressure, float charge,
-					   boolean compressor, boolean turbine) {
-		this(spool, boost, wastegate, backPressure, charge, compressor, turbine, 0, false);
 	}
 
 	public CompoundTag write() {

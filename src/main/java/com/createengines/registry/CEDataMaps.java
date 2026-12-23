@@ -35,17 +35,13 @@ public final class CEDataMaps {
 								 double chargeCooling, double sootFactor, double preignitionTemp,
 								 java.util.Optional<Double> sulfur, double flammability, double heatFactor) {
 
-		/** A fuel that heats the block as every fuel did before {@code heat_factor} existed. */
-		public FuelProperties(double energyPerMb, double autoignitionTemp, double airPerMb, double coldSensitivity,
-							  double chargeCooling, double sootFactor, double preignitionTemp, java.util.Optional<Double> sulfur,
-							  double flammability) {
-			this(energyPerMb, autoignitionTemp, airPerMb, coldSensitivity, chargeCooling, sootFactor, preignitionTemp, sulfur, flammability, 1);
-		}
-
-		/** A fuel that burns in a spill the way every fuel did before {@code flammability} existed. */
+		/**
+		 * A fuel that burns in a spill and heats the block the way every fuel did before {@code flammability} and
+		 * {@code heat_factor} existed.
+		 */
 		public FuelProperties(double energyPerMb, double autoignitionTemp, double airPerMb, double coldSensitivity,
 							  double chargeCooling, double sootFactor, double preignitionTemp, java.util.Optional<Double> sulfur) {
-			this(energyPerMb, autoignitionTemp, airPerMb, coldSensitivity, chargeCooling, sootFactor, preignitionTemp, sulfur, 1);
+			this(energyPerMb, autoignitionTemp, airPerMb, coldSensitivity, chargeCooling, sootFactor, preignitionTemp, sulfur, 1, 1);
 		}
 
 		public static final Codec<FuelProperties> CODEC = RecordCodecBuilder.create(i -> i.group(
@@ -238,6 +234,10 @@ public final class CEDataMaps {
 	public static final TagKey<Fluid> METHANOL = common("methanol");
 	public static final TagKey<Fluid> NAPHTHA = common("naphtha");
 	public static final TagKey<Fluid> PLANT_OIL = common("plantoil");
+
+	/** The fuels a Carburetor takes: the early ones, so a pack or addon adds its own by tagging them. */
+	public static final TagKey<Fluid> CARBURETOR_FUELS =
+		TagKey.create(Registries.FLUID, ResourceLocation.fromNamespaceAndPath(com.createengines.CreateEngines.MOD_ID, "carburetor_fuels"));
 
 	/**
 	 * A fuel's properties: its entry in the fuel data map if it has one, and otherwise those of the common fluid tag it is
