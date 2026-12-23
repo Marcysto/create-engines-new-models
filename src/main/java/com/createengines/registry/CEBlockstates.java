@@ -102,10 +102,17 @@ final class CEBlockstates {
 		p.getVariantBuilder(c.get())
 			.forAllStatesExcept(state -> {
 				Direction.Axis axis = state.getValue(RotatedPillarKineticBlock.AXIS);
+				// A casing model is drawn with connected textures, which Create reads with the texture upright on every
+				// face. Turning the model onto its axis would turn the texture with it and put the borders in the wrong
+				// places, so the texture stays locked to the world (a bare part's model is not drawn that way).
+				boolean casing = c.get() instanceof com.createengines.content.EngineCasedShaftBlock
+					|| c.get() instanceof com.createengines.content.EngineCasedCogwheelBlock
+					|| state.hasProperty(Encasing.ENCASED) && state.getValue(Encasing.ENCASED);
 				return net.neoforged.neoforge.client.model.generators.ConfiguredModel.builder()
 					.modelFile(model.apply(state))
 					.rotationX(axis == Direction.Axis.Y ? 0 : 90)
 					.rotationY(axis == Direction.Axis.X ? 90 : axis == Direction.Axis.Z ? 180 : 0)
+					.uvLock(casing)
 					.build();
 			}, ignored.toArray(new net.minecraft.world.level.block.state.properties.Property<?>[0]));
 	}
@@ -318,6 +325,17 @@ final class CEBlockstates {
 				.end();
 	}
 
+	/** The placed jerry can: the item's model, turned to face the way it was set down. */
+	static <T extends com.createengines.content.jerrycan.JerryCanBlock> void jerryCanBlockstate(DataGenContext<Block, T> c,
+		RegistrateBlockstateProvider p) {
+		var model = p.models().getExistingFile(p.modLoc("block/jerry_can/item"));
+		p.getVariantBuilder(c.get())
+			.forAllStates(s -> net.neoforged.neoforge.client.model.generators.ConfiguredModel.builder()
+				.modelFile(model)
+				.rotationY(southTurn(s.getValue(com.createengines.content.jerrycan.JerryCanBlock.FACING)))
+				.build());
+	}
+
 	/** A block that drops itself, its item keeping what the wear mode has done to it (see {@code CEComponents.WEAR} and {@code FAILED}). */
 	static <B extends Block> void keepsWear(com.tterrag.registrate.providers.loot.RegistrateBlockLootTables tables, B block) {
 		tables.add(block, net.minecraft.world.level.storage.loot.LootTable.lootTable()
@@ -329,6 +347,30 @@ final class CEBlockstates {
 						.copyComponents(net.minecraft.world.level.storage.loot.functions.CopyComponentsFunction.Source.BLOCK_ENTITY)
 						.include(CEComponents.WEAR.get())
 						.include(CEComponents.FAILED.get())))));
+	}
+
+	/** A packed engine drops as its item holding the design as it has run (see {@code CEComponents.PACKED_DESIGN}). */
+	static <B extends Block> void keepsDesign(com.tterrag.registrate.providers.loot.RegistrateBlockLootTables tables, B block) {
+		tables.add(block, net.minecraft.world.level.storage.loot.LootTable.lootTable()
+			.withPool(net.minecraft.world.level.storage.loot.LootPool.lootPool()
+				.setRolls(net.minecraft.world.level.storage.loot.providers.number.ConstantValue.exactly(1))
+				.when(net.minecraft.world.level.storage.loot.predicates.ExplosionCondition.survivesExplosion())
+				.add(net.minecraft.world.level.storage.loot.entries.LootItem.lootTableItem(block)
+					.apply(net.minecraft.world.level.storage.loot.functions.CopyComponentsFunction
+						.copyComponents(net.minecraft.world.level.storage.loot.functions.CopyComponentsFunction.Source.BLOCK_ENTITY)
+						.include(CEComponents.PACKED_DESIGN.get())))));
+	}
+
+	/** A jerry can drops as a can holding what it held. */
+	static <B extends Block> void keepsCanFluid(com.tterrag.registrate.providers.loot.RegistrateBlockLootTables tables, B block) {
+		tables.add(block, net.minecraft.world.level.storage.loot.LootTable.lootTable()
+			.withPool(net.minecraft.world.level.storage.loot.LootPool.lootPool()
+				.setRolls(net.minecraft.world.level.storage.loot.providers.number.ConstantValue.exactly(1))
+				.when(net.minecraft.world.level.storage.loot.predicates.ExplosionCondition.survivesExplosion())
+				.add(net.minecraft.world.level.storage.loot.entries.LootItem.lootTableItem(CEItems.JERRY_CAN.get())
+					.apply(net.minecraft.world.level.storage.loot.functions.CopyComponentsFunction
+						.copyComponents(net.minecraft.world.level.storage.loot.functions.CopyComponentsFunction.Source.BLOCK_ENTITY)
+						.include(CEComponents.CAN_FLUID.get())))));
 	}
 
 	/**

@@ -65,6 +65,10 @@ public abstract class SensorBlockEntity extends SmartBlockEntity implements IHav
 		unsent = true;
 	}
 
+	/** The reading as it is now is on its way to clients, so later ones are compared with this one. */
+	protected void sent() {
+	}
+
 	@Override
 	public void tick() {
 		super.tick();
@@ -77,6 +81,7 @@ public abstract class SensorBlockEntity extends SmartBlockEntity implements IHav
 		if (unsent && sinceSync >= SYNC_INTERVAL) {
 			unsent = false;
 			sinceSync = 0;
+			sent();
 			sendData();
 		}
 	}

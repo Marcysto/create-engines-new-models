@@ -12,6 +12,7 @@ import com.createengines.registry.CELang;
 import com.simibubi.create.content.kinetics.RotationPropagator;
 import com.simibubi.create.content.kinetics.base.DirectionalAxisKineticBlock;
 import com.simibubi.create.content.kinetics.base.IRotate;
+import com.simibubi.create.content.kinetics.base.KineticBlockEntity;
 import com.simibubi.create.content.kinetics.transmission.SplitShaftBlockEntity;
 import com.simibubi.create.foundation.blockEntity.behaviour.BlockEntityBehaviour;
 import com.simibubi.create.foundation.blockEntity.behaviour.scrollValue.ScrollValueBehaviour;
@@ -55,7 +56,8 @@ public class DifferentialBlockEntity extends SplitShaftBlockEntity {
 	private boolean tied;
 	private int signal;
 	private int lookTicks;
-	/** What the last look read from the network, in words, for goggles while sneaking. */
+	/** Offroad wheel mounts found by the last look: watched every tick, as a wheel can leave and regain the ground between looks. */
+	private List<KineticBlockEntity> mounts = List.of();
 
 	public DifferentialBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state) {
 		super(type, pos, state);
@@ -108,6 +110,21 @@ public class DifferentialBlockEntity extends SplitShaftBlockEntity {
 	/** The split this differential gives for these two loads before any redstone lock: the dial's bias on an open one. */
 	protected Split freeSplit(double leftLoad, double rightLoad) {
 		return DifferentialSplit.split(leftLoad, rightLoad, bias());
+	}
+
+	/**
+	 * The split for what the last look read: by the loads, and while a moving structure carries the wheels, by how fast each side's
+	 * wheels roll along the ground (see {@link DifferentialSplit#split(double, double, double, double, double)}).
+	 */
+	protected Split freeSplit(DifferentialLoads.Loads loads) {
+		if (!followsGround())
+			return freeSplit(loads.left(), loads.right());
+		return DifferentialSplit.split(loads.left(), loads.right(), bias(), loads.groundLeft(), loads.groundRight());
+	}
+
+	/** Whether a corner changes the open split: for the sides of an axle, as a car's differential does. */
+	protected boolean followsGround() {
+		return true;
 	}
 
 	/** The goggle line for the dial's setting. */
@@ -177,7 +194,11 @@ public class DifferentialBlockEntity extends SplitShaftBlockEntity {
 	@Override
 	public void tick() {
 		super.tick();
-		if (level == null || level.isClientSide || ++lookTicks < LOOK_INTERVAL)
+		if (level == null || level.isClientSide)
+			return;
+		for (int i = 0; i < mounts.size(); i++)
+			OffroadWheel.airborne(mounts.get(i));
+		if (++lookTicks < LOOK_INTERVAL)
 			return;
 		lookTicks = 0;
 		look();
@@ -222,7 +243,8 @@ public class DifferentialBlockEntity extends SplitShaftBlockEntity {
 			sendData();
 		}
 		DifferentialLoads.Loads loads = DifferentialLoads.read(this);
-		free = freeSplit(loads.left(), loads.right());
+		mounts = loads.mounts();
+		free = freeSplit(loads);
 		publishSignal(DifferentialSplit.signal(free.slip()));
 		Split wanted = signalLocked ? Split.EVEN : DifferentialSplit.capped(free, ceiling());
 		Split now = turning();

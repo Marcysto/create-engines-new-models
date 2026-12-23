@@ -8,8 +8,8 @@ package com.createengines.content;
 final class NoteBoom {
 
 	private static final int RATE = EngineNoteSynth.SAMPLE_RATE;
-	/** Seconds in which the boom falls to about a third: longer than a V8's idling firings are apart on one bank. */
-	private static final double RING = 0.07;
+	/** Seconds in which the boom falls to about a third: a rumble that carries to the next firing and no hum after it. */
+	private static final double RING = 0.058;
 	private double fall = Math.exp(-1 / (RING * RATE));
 	private double stretched = 1;
 	private double note;

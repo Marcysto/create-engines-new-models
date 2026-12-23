@@ -1,6 +1,6 @@
 package com.createengines.client.compat.jei;
 
-import java.util.List;
+
 
 import org.jetbrains.annotations.Nullable;
 
@@ -92,10 +92,5 @@ public class FuelCategory implements IRecipeCategory<ViewerEntries.Fuel> {
 				graphics.drawString(font, wrapped, 3, y, TEXT_COLOR, false);
 				y += 9;
 			}
-	}
-
-	/** The pages of the viewer, as a list for the plugin to hand over. */
-	static List<ViewerEntries.Fuel> entries() {
-		return ViewerEntries.fuels();
 	}
 }

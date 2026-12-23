@@ -1,11 +1,18 @@
 package com.createengines.gametest;
 
 import com.createengines.CreateEngines;
+import com.createengines.content.alternator.AlternatorBlockEntity;
+import com.createengines.content.battery.BatteryBlockEntity;
+import com.createengines.content.airflow.CarburetorBlockEntity;
 import com.createengines.content.airflow.HeatExchangerBlockEntity;
+import com.createengines.content.airflow.MafSensorBlockEntity;
 import com.createengines.content.airflow.ManifoldBlock;
 import com.createengines.content.airflow.PortOpeningBlock;
 import com.createengines.content.crankshaft.CrankshaftBlockEntity;
+import com.createengines.content.governor.GovernorBlockEntity;
+import com.createengines.content.head.CylinderHeadBlockEntity;
 import com.createengines.content.rotor.RotorHousingBlockEntity;
+import com.createengines.content.supercharger.SuperchargerBlockEntity;
 import com.createengines.content.turbo.TurbochargerBlock;
 import com.createengines.content.turbo.TurbochargerBlockEntity;
 import com.createengines.engine.EngineState;
@@ -13,6 +20,8 @@ import com.createengines.engine.EngineSummary;
 import com.createengines.engine.sim.HeatRecovery;
 import com.createengines.registry.CEBlocks;
 import com.simibubi.create.AllBlocks;
+import com.simibubi.create.content.kinetics.motor.CreativeMotorBlock;
+import com.simibubi.create.content.kinetics.motor.CreativeMotorBlockEntity;
 import com.simibubi.create.content.processing.burner.BlazeBurnerBlock;
 import com.simibubi.create.content.processing.burner.BlazeBurnerBlock.HeatLevel;
 
@@ -22,6 +31,7 @@ import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
+import net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
@@ -94,6 +104,75 @@ public class StaleReadingGameTests {
 			helper.assertTrue(exchanger.heat() > 5.5f, "it should have warmed through by now: " + exchanger.heat());
 			helper.assertTrue(Math.abs(exchanger.sentHeatForTests() - exchanger.heat()) < 0.3f, "the goggles should show the heat it has, "
 				+ exchanger.heat() + ", not " + exchanger.sentHeatForTests());
+			helper.succeed();
+		});
+	}
+
+	/**
+	 * Drifts slower than a readout's step, for long enough to add up to many of them. A send is looked for after the readings: the
+	 * end of a tick sends and forgets what was marked, and the supercharger is marked here, where the engine would tell it.
+	 */
+	@GameTest(template = "empty", timeoutTicks = 300)
+	public static void theGogglesAreSentAReadingThatDriftsSlowly(GameTestHelper helper) {
+		BlockPos governorAt = new BlockPos(1, 2, 2);
+		BlockPos mafAt = new BlockPos(3, 2, 2);
+		BlockPos carburetorAt = new BlockPos(5, 2, 2);
+		BlockPos superchargerAt = new BlockPos(7, 2, 2);
+		helper.setBlock(governorAt, CEBlocks.GOVERNOR.getDefaultState());
+		helper.setBlock(mafAt, CEBlocks.MAF_SENSOR.getDefaultState());
+		helper.setBlock(carburetorAt, CEBlocks.CARBURETOR.getDefaultState());
+		helper.setBlock(superchargerAt, CEBlocks.SUPERCHARGER.getDefaultState());
+		BlockPos[] parts = {governorAt, mafAt, carburetorAt, superchargerAt};
+		int[] lastSent = new int[parts.length];
+		EveryTick.run(helper, () -> {
+			int t = (int) helper.getTick();
+			helper.<GovernorBlockEntity>getBlockEntity(governorAt)
+				.reading(80 + t * 0.1f, 0.5f, 80);
+			helper.<MafSensorBlockEntity>getBlockEntity(mafAt)
+				.reading(0.4f + t * 0.001f, 0, 0);
+			helper.<CarburetorBlockEntity>getBlockEntity(carburetorAt)
+				.reading(0.4f + t * 0.001f, 0, 0, false, false);
+			helper.<SuperchargerBlockEntity>getBlockEntity(superchargerAt)
+				.updateBlower(helper.absolutePos(governorAt), 1, 0.4f + t * 0.001f, 0);
+			for (int i = 0; i < parts.length; i++)
+				if (SentBlocks.marked(helper.getLevel(), helper.absolutePos(parts[i])))
+					lastSent[i] = t;
+			if (t == 200) {
+				for (int i = 0; i < parts.length; i++)
+					helper.assertTrue(t - lastSent[i] <= 25, helper.getBlockState(parts[i]) + " still drifts, but was last sent at tick " + lastSent[i]);
+				helper.succeed();
+			}
+		});
+	}
+
+	/** Its alternator makes nothing while the batteries crank it, and must not go on making nothing once the engine is broken. */
+	@GameTest(template = "empty", timeoutTicks = 500)
+	public static void aBrokenEnginesAlternatorChargesForWhateverTurnsIt(GameTestHelper helper) {
+		TestEngine.buildSpark(helper.getLevel(), helper.absolutePos(BlockPos.ZERO), true);
+		helper.<CylinderHeadBlockEntity>getBlockEntity(TestEngine.HEAD)
+			.tank()
+			.drain(1000, FluidAction.EXECUTE);
+		helper.setBlock(TestEngine.MOTOR, Blocks.AIR);
+		helper.<BatteryBlockEntity>getBlockEntity(TestEngine.BATTERY)
+			.charge(BatteryBlockEntity.CAPACITY * 0.25f);
+		helper.runAtTickTime(200, () -> {
+			AlternatorBlockEntity alternator = helper.getBlockEntity(TestEngine.ALTERNATOR);
+			helper.assertTrue(alternator.getSpeed() != 0 && alternator.energyPerTick() == 0,
+				"the batteries crank the engine, and its alternator makes nothing of them: " + alternator.getSpeed() + " RPM, "
+					+ alternator.energyPerTick() + " FE");
+			breakCrank(helper);
+		});
+		helper.runAtTickTime(260, () -> {
+			helper.assertTrue(summary(helper).state() == EngineState.BROKEN, "a shaft in the crank line breaks the engine: " + summary(helper));
+			BlockPos motor = new BlockPos(5, 2, 2);
+			helper.setBlock(motor, AllBlocks.CREATIVE_MOTOR.getDefaultState()
+				.setValue(CreativeMotorBlock.FACING, Direction.WEST));
+			helper.<CreativeMotorBlockEntity>getBlockEntity(motor).generatedSpeed.setValue(64);
+		});
+		helper.runAtTickTime(380, () -> {
+			AlternatorBlockEntity alternator = helper.getBlockEntity(TestEngine.ALTERNATOR);
+			helper.assertTrue(alternator.getSpeed() != 0 && alternator.energyPerTick() > 0,
+				"turned by the motor, the alternator should make energy: " + alternator.getSpeed() + " RPM, " + alternator.energyPerTick() + " FE");
 			helper.succeed();
 		});
 	}

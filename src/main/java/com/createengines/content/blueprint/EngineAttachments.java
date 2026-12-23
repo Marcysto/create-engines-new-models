@@ -182,7 +182,7 @@ public final class EngineAttachments {
 	}
 
 	/** Whether the pipe, pump or valve at {@code pos} can pass fluid through its {@code side} face. A tank has no such restriction. */
-	private static boolean opensTowards(Level level, BlockPos pos, BlockState state, Direction side) {
+	public static boolean opensTowards(Level level, BlockPos pos, BlockState state, Direction side) {
 		if (AllBlocks.FLUID_TANK.has(state))
 			return true;
 		FluidTransportBehaviour transport = BlockEntityBehaviour.get(level, pos, FluidTransportBehaviour.TYPE);

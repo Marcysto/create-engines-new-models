@@ -243,6 +243,43 @@ public final class SableCompat {
 		}
 	}
 
+	/**
+	 * How far from its axis the wash of the propeller at {@code entity} reaches, in blocks (a Propeller Bearing's sails make a disc);
+	 * 0 when only the line in front of it is blown, or the setting is off. Asked only after {@link #propWashRpm} found air.
+	 */
+	public static double propWashRadius(net.minecraft.world.level.block.entity.BlockEntity entity) {
+		if (!com.createengines.engine.sim.Tuning.propWash || washBroken || entity == null || !installed())
+			return 0;
+		try {
+			return SableBridge.washRadius(entity);
+		} catch (LinkageError | RuntimeException e) {
+			washBroken = true;
+			LOGGER.warn("Sable did not answer how wide a propeller blows; radiators will ignore propellers this session", e);
+			return 0;
+		}
+	}
+
+	/** Set when Sable could not say how fast a wheel rolls, so the answer is not asked again this session. */
+	private static boolean rollBroken;
+
+	/**
+	 * How fast a wheel on the mount {@code mount} rolls along the ground, in blocks a second (unsigned): what a moving structure's
+	 * own motion makes of it, from {@code outward} (the way the wheel sits from the mount), the wheel's steering {@code yaw}
+	 * (radians, about the vertical) and its {@code reach} from the mount. NaN when the mount is not on a moving structure, there is
+	 * no Sable, or Sable did not answer; a failure turns this off for the session.
+	 */
+	public static double rollSpeed(net.minecraft.world.level.block.entity.BlockEntity mount, Direction outward, double yaw, double reach) {
+		if (rollBroken || !(mount instanceof com.simibubi.create.content.kinetics.base.KineticBlockEntity kinetic) || !installed())
+			return Double.NaN;
+		try {
+			return SableBridge.rollSpeed(kinetic, outward, yaw, reach);
+		} catch (LinkageError | RuntimeException e) {
+			rollBroken = true;
+			LOGGER.warn("Sable did not answer how fast a wheel rolls; differentials will split by load alone this session", e);
+			return Double.NaN;
+		}
+	}
+
 	/** The height in the world of the block at {@code pos}, which is {@code pos.getY()} off a moving structure. */
 	public static double worldY(Level level, BlockPos pos) {
 		return worldPosition(level, pos).y;

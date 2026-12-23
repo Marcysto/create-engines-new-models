@@ -292,11 +292,21 @@ public class ColumnPortBlockEntity extends SmartBlockEntity implements IHaveGogg
 		}
 		FluidStack feedFluid = feedTank().getFluid();
 		ItemStack heldCatalyst = catalyst.getStackInSlot(0);
+		boolean due = ++sinceRoute >= ROUTE_INTERVAL;
+		if (due) {
+			sinceRoute = 0;
+			if (route != null) {
+				// The data packs may have been reloaded since it was picked: run what the recipe says now, if it is still there
+				route = RefiningRecipe.renewed(level, route.id(), feedFluid, heat);
+				if (route == null)
+					column.reset();
+			}
+		}
 		// An empty slot keeps the route it was running (a column that used its last glowstone does not flip to the gasoline route)
 		boolean keepRoute = heldCatalyst.isEmpty() && route != null;
-		if (route == null || routeFeed == null || !FluidStack.isSameFluidSameComponents(routeFeed, feedFluid) || routeHeat != heat
-			|| (!heldCatalyst.isEmpty() && routeCatalyst != heldCatalyst.getItem())
-			|| (++sinceRoute >= ROUTE_INTERVAL && !keepRoute)) {
+		boolean newCatalyst = !keepRoute && routeCatalyst != heldCatalyst.getItem();
+		if (routeFeed == null || !FluidStack.isSameFluidSameComponents(routeFeed, feedFluid) || routeHeat != heat || newCatalyst
+			|| due && !keepRoute) {
 			sinceRoute = 0;
 			Optional<RecipeHolder<RefiningRecipe>> found = feedFluid.isEmpty() ? Optional.empty()
 				: RefiningRecipe.find(level, feedFluid, heat, heldCatalyst);
@@ -335,7 +345,7 @@ public class ColumnPortBlockEntity extends SmartBlockEntity implements IHaveGogg
 			boolean wanted = feedFluid.getAmount() > 0 && room > 0;
 			RefiningColumn.Step step = recipe.bed() && wanted && !beds.ready(level, shape)
 				? new RefiningColumn.Step(0, 0, 0, Limit.NO_BED)
-				: recipe.compression() && wanted && !condensers.compress(level, shape, true)
+				: recipe.compression() && wanted && !condensers.compress(level, shape)
 					? new RefiningColumn.Step(0, 0, 0, Limit.NO_COMPRESSION)
 					: column.tick(sim, shape.width(), shape.height(), heat, feedFluid.getAmount(), room, items);
 			if (recipe.bed())

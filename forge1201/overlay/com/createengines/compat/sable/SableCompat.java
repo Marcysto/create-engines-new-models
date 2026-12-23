@@ -51,4 +51,16 @@ public final class SableCompat {
 	public static double worldY(Level level, BlockPos pos) {
 		return worldPosition(level, pos).y;
 	}
+
+	public static double propWashRpm(net.minecraft.world.level.block.entity.BlockEntity entity, net.minecraft.core.Direction toward) {
+		return 0;
+	}
+
+	public static double propWashRadius(net.minecraft.world.level.block.entity.BlockEntity entity) {
+		return 0;
+	}
+
+	public static double rollSpeed(net.minecraft.world.level.block.entity.BlockEntity mount, net.minecraft.core.Direction outward, double yaw, double reach) {
+		return Double.NaN;
+	}
 }

@@ -898,6 +898,10 @@
       "h": "3ca10d94f52a",
       "t": "中冷器"
     },
+    "block.create_engines.jerry_can": {
+      "h": "3a6a3c4eb6c7",
+      "t": "便携油桶"
+    },
     "block.create_engines.kerosene": {
       "h": "1d58e770b71c",
       "t": "煤油"
@@ -2606,10 +2610,6 @@
       "h": "bb5888f9fe18",
       "t": "冲压气流：静止空气冷却效果的 %1$s 倍"
     },
-    "create_engines.goggles.radiator.air.still": {
-      "h": "90708d20700b",
-      "t": "静止空气：使用鼓风机吹拂，或在移动结构上依靠速度可散发更多热量"
-    },
     "create_engines.goggles.radiator.basin": {
       "h": "47697065b9bb",
       "t": "温度足以加热其上方的工作盆或锅炉"
@@ -3165,10 +3165,6 @@
     "create_engines.goggles.torsen_differential": {
       "h": "aa78a9901e72",
       "t": "感应扭矩式差速器"
-    },
-    "create_engines.goggles.torsen_differential.hint": {
-      "h": "31148704f51f",
-      "t": "动力由单传动杆轴面输入，从其两侧的轴面输出。当较重负载在较轻负载的偏置比范围内时，两侧保持锁定结合；超出范围后，有抓地力的一侧会平滑释放，因此失去部分抓地力的车轮损失的动力比开放式差速器更少。悬空的车轮会超出任何偏置比。红石信号会将其完全锁定。比较器可读取两侧的转速差异程度"
     },
     "create_engines.goggles.torsen_differential.ratio": {
       "h": "4e05e5951eab",
@@ -4705,10 +4701,6 @@
     "create_engines.ponder.radiator.text_5": {
       "h": "4e706b75f717",
       "t": "用水桶或管道注入水或发动机冷却液。该循环是封闭的：除非发动机达到极限高温导致冷却液沸腾，否则不会发生消耗。"
-    },
-    "create_engines.ponder.radiator.text_6": {
-      "h": "f75d72eb0519",
-      "t": "有气流穿过时其散热效果更佳。用鼓风机正对它吹风（距离最多两格空气），或将发动机安装在移动的 Aeronautics 结构上。"
     },
     "create_engines.ponder.radiator.text_7": {
       "h": "f9ef941fb471",

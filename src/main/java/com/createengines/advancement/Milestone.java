@@ -126,7 +126,9 @@ public enum Milestone {
 	// A heavy starter gets a cold engine going
 	COLD_START,
 	// A Plasma Injection System in a spark plug's place
-	PLASMA_ENGINE;
+	PLASMA_ENGINE,
+	// A Carburetor mixing the fuel for a running engine
+	CARBURETOR_ENGINE;
 
 	/** The name the advancement's criterion carries. */
 	public String id() {

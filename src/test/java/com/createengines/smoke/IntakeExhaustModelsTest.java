@@ -53,7 +53,7 @@ class IntakeExhaustModelsTest {
 	void noArmOfAPipeFittingSharesAPlaneWithItsCore() throws IOException {
 		List<String> all = new ArrayList<>();
 		for (String part : new String[] {"intake_manifold", "exhaust_manifold", "throttle", "maf_sensor",
-			"heat_exchanger"}) {
+			"carburetor", "heat_exchanger"}) {
 			List<Box> core = boxes(part, "core");
 			for (String direction : new String[] {"north", "south", "east", "west", "up", "down"}) {
 				List<Box> both = new ArrayList<>(core);
@@ -68,7 +68,7 @@ class IntakeExhaustModelsTest {
 	/** Copper pipe that joins the intake wears the intake's own textures, laid in patches, not plain copper. */
 	@Test
 	void theIntakePipesWearTheirOwnTextures() throws IOException {
-		for (String part : new String[] {"intake_manifold", "throttle", "maf_sensor"}) {
+		for (String part : new String[] {"intake_manifold", "throttle", "maf_sensor", "carburetor"}) {
 			String arm = Files.readString(MODELS.resolve(part).resolve("arm_east.json"));
 			assertTrue(arm.contains("\"pipe\": \"create_engines:block/intake_pipe\""), part);
 			assertTrue(arm.contains("\"flange\": \"create_engines:block/intake_flange\""), part);

@@ -126,7 +126,7 @@ HIGH_QUALITY = {"exhaust_pop%d" % i: 0.8 for i in range(1, 6)}
 HIGH_QUALITY.update({"exhaust_spit%d" % i: 0.8 for i in range(1, 4)})
 HIGH_QUALITY.update({name: 0.8 for name in start_stall_sounds.SOUNDS})
 HIGH_QUALITY.update({name: 0.8 for name in failure_sounds.SOUNDS})
-HIGH_QUALITY.update({name: 0.8 for name in boost_sounds.SOUNDS if name.startswith("turbo_blowoff")})
+HIGH_QUALITY.update({name: 0.8 for name in boost_sounds.SOUNDS})
 HIGH_QUALITY.update({name: 0.8 for name in nitrous_sounds.SOUNDS})
 
 

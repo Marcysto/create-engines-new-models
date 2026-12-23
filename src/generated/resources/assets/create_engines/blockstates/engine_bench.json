@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "size=0": {
+      "model": "create_engines:block/engine_bench/block"
+    },
+    "size=1": {
+      "model": "create_engines:block/engine_bench/block"
+    },
+    "size=2": {
+      "model": "create_engines:block/engine_bench/block"
+    }
+  }
+}

@@ -63,6 +63,8 @@ GameTest server and rewrites the server toml in a loop, flipping `Tuning` toggle
 - Run something every tick with `EveryTick.run(helper, task)`, never `helper.onEachTick`: the vanilla method costs the square
   of the timeout (`GameTestTickingTest` fails it).
 - The unit test classpath has no Minecraft: keep sim, recorder and synth classes free of `net.minecraft` imports.
+- To see whether a block was sent (`SentBlocks.marked`), look in the same task that called `sendData`: the server sends and
+  forgets the marks before the next task runs. A block entity's own tick marks it before the test's task looks.
 - A forced chunk far from the test area ticks only once the chunks round it are generated and its entities read, both on
   other threads: in a full batch that took 319 ticks once. Start a far test's clock when its chunk ticks
   (`LoadedEdgeGameTests.ticking`), never at a fixed tick or when it is merely loaded (`hasChunk`).

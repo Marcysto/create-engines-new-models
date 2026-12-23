@@ -180,6 +180,30 @@ public class SummingDifferentialGameTests {
 		});
 	}
 
+	/** It looks at its inputs twice a second, and with nothing changed that is no reason to send anything. */
+	@GameTest(template = "empty", timeoutTicks = 300)
+	public static void aSteadyOutputSendsNothing(GameTestHelper helper) {
+		build(helper, 40, 80, 10, 10);
+		int[] sent = new int[2];
+		EveryTick.run(helper, () -> {
+			long t = helper.getTick();
+			if (t < 150)
+				return;
+			if (t == 200) {
+				CrankshaftBlockEntity a = helper.getBlockEntity(A);
+				helper.assertTrue(a.outsideLoad() > 0, "loaded, or this proves nothing");
+				helper.assertTrue(sent[0] == 0, "nothing changed, but it was sent " + sent[0] + " times in 50 ticks");
+				a.holdForTests(40, 1);
+			}
+			if (SentBlocks.marked(helper.getLevel(), helper.absolutePos(DIFF)))
+				sent[t < 200 ? 0 : 1]++;
+			if (t == 230) {
+				helper.assertTrue(sent[1] > 0, "a weaker engine changes what it shows, which is sent");
+				helper.succeed();
+			}
+		});
+	}
+
 	private static void build(GameTestHelper helper, float speedA, float speedB, float capacityA, float capacityB) {
 		helper.setBlock(DIFF, CEDrivelineBlocks.SUMMING_DIFFERENTIAL.getDefaultState()
 			.setValue(DirectionalAxisKineticBlock.FACING, Direction.NORTH)

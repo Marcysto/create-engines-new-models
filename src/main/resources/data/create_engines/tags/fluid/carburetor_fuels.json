@@ -1,0 +1,10 @@
+{
+  "values": [
+    "create_engines:used_oil",
+    {"id": "#c:plantoil", "required": false},
+    {"id": "#c:diesel", "required": false},
+    {"id": "#c:biodiesel", "required": false},
+    {"id": "#c:gasoline", "required": false},
+    {"id": "#c:kerosene", "required": false}
+  ]
+}

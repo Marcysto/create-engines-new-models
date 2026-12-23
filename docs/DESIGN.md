@@ -528,7 +528,7 @@ faces; and anything that needs doing regularly (an oil change) can be automated 
   out. The `anOilSumpOilsTheWholeEngine` GameTest now checks gasoline instead of water, which a pan takes as coolant.
 - **Radiator (2.4).** `engine/sim/Radiator`: each one sheds `160 x quality x (T - 0.4) x airflow` HU/s from the whole block (not per
   cylinder), together never more than would bring the block to the thermostat in one tick. Airflow is 1 in still air, plus up to 1.5 from an
-  Encased Fan blowing at it, or a Sable propeller's wash (Create Aeronautics; `compat/sable/PropWash`: its airflow times 10 as the fan's RPM, so a small propeller counts as a fan at its own RPM; the stronger source counts, nothing stacks; `heat.propWash`), all of it at 256 RPM and up to 2 from the structure's speed (all of it at 20 blocks a second), capped at 3. It
+  Encased Fan blowing at it, or a Sable propeller's wash (Create Aeronautics; `compat/sable/PropWash`: its airflow times 10 as the fan's RPM, so a small propeller counts as a fan at its own RPM; a Propeller Bearing blows a disc as wide as its farthest sail, found up to 6 blocks beside the line, a small propeller only the line; the stronger source counts, nothing stacks; `heat.propWash`), all of it at 256 RPM and up to 2 from the structure's speed (all of it at 20 blocks a second), capped at 3. It
   boils coolant (0.15 mB per HU at the best quality) only at `Wear.CRITICAL`, in both modes. Its basin heat is its smoothed shed
   times `heatRecoveryOutput`, with the exchanger's thresholds and its on switch, capped at heated, for basins and boilers alike. A heat exchanger does not count a radiator
   beside it as an outside heat source.
@@ -543,20 +543,26 @@ and regular rattles are what made the first takes sound like a cartoon (`Failure
 
 ### Turbo and supercharger sounds, and torsional flex (2026-11-02)
 
-- **Sounds** (reworked 2026-11-26). Synthesized by `tools/generate_sounds.py` (which falls back to ffmpeg's libvorbis
-  when there is no libsndfile, and takes sound names to regenerate only those), these three from `tools/boost_sounds.py`.
-  `turbo_whistle`, a one-second seamless loop: a core tone at 2 kHz that drifts a little, with bright overtones at 4 and
-  6 kHz, a narrow band of noise that makes it breathe, a hollow note an octave down and a wide rush of air that reaches
-  to the top (the high end is the first recording's, kept at the author's request). `supercharger_whine`, the same length,
-  made to be heard for as long as a shaft turns: the lobes' tone at 520 Hz with soft overtones, a growl of copies 48 Hz
-  either side, a low thrum, a soft whir of air and a trace of the drive gears' mesh near 1.4 kHz (the author preferred it
-  to a close stack of overtones with no tone of its own). `turbo_blowoff`, three takes under the one sound ID, is air
-  alone: a full rush, most of it between 400 and 1500 Hz with a hiss over it, cut off below 220 Hz (a thump at the bottom
-  was heard as a kick drum, and a thin hiss alone as a shaker), that within a fifth of a second is fluttering as the
-  compressor surges. The flutter is that one stream swelling and easing, soft at both ends and never shut off (hard,
-  separate bursts were heard as parts striking). Under the air the wheel whines, a little: a thin tone falling from
-  3.3 kHz toward 1.5 kHz, sagging and swelling with each surge, some 12 to 17 dB under the rush.
-  The takes start at 18 to 25 swells a second and slow toward 10.5 to 14.
+- **Sounds** (reworked 2026-11-26, and set beside recordings 2026-12-23). Synthesized by `tools/generate_sounds.py` (which
+  falls back to ffmpeg's libvorbis when there is no libsndfile, and takes sound names to regenerate only those), these
+  three from `tools/boost_sounds.py`. The recordings, from Freesound, were only measured; none ships.
+  `turbo_whistle`, a one-second seamless loop, sits at 2 kHz. A real whistle stands only about 10 dB out of the breath round it and
+  flickers by 2 to 3 dB from moment to moment; the old one stood 39 dB out, 72% of it one still tone, which is a beep. So
+  its note now strays and flickers, much of it is a narrow band of singing air, the shaft's other orders buzz faintly either side
+  (1.33 to 2.67 kHz), and the wide rush of air over it is chopped by the blades. The high end the author asked to keep is
+  that rush and an overtone at 4 kHz. `supercharger_whine`, the same length, is made to be heard for as long as a
+  shaft turns: the lobes' tone at 520 Hz with fuller overtones up to 2.1 kHz (the metallic scream of a
+  supercharged Hemi, reworked 2026-12-20), a growl of copies 48 Hz either side, a low thrum, the intake breathing in near
+  800 Hz and a trace of the drive gears' mesh near 1.4 kHz (the author preferred it to a close stack of overtones with no
+  tone of its own). Its whir of air is now let go a lobeful at a time, so hiss and tone are one machine, and the belt pulls a
+  little unevenly. `turbo_blowoff`, three takes under the one sound ID, is a compressor surging, as the author asked
+  for ("a flutter like compressor blades"): the charge bursts back out through the wheel in soft pulses, starting at 20 to
+  27 a second and slowing toward 10 to 13. As in the recording it was set beside, the top of the sound opens and shuts with each pulse
+  far more than its body, and in every pulse the blades are heard as a breathy note, some 120 Hz wide, stepping down
+  from 3.2 kHz toward 2.1 as the wheel slows (it was 4.4 to 2.9, heard as high pitched; the air
+  and hiss round it came down with it); the stalled wheel tears the air once a turn. What the author had rejected is
+  still kept out: nothing below 220 Hz (a thump was heard as a kick drum), body and hiss both (a thin hiss was a shaker),
+  no pure tone, and the stream is never shut off (hard, separate bursts were heard as parts striking).
   `MachineLoopSound` (client only, like `StarterWhirSound`) plays a loop for any block entity that implements `LoopSource`:
   it fades in and out and takes its volume and pitch from `loopLevel()` and `loopPitch()` every tick. The turbo's loop level
   eases in from 6 percent of its wheel speed and its pitch is 0.4 plus 0.7 times that speed, up to 1.24
@@ -568,8 +574,8 @@ and regular rattles are what made the first takes sound like a cartoon (`Failure
   first plays in full, the next two at 0.5 and 0.3, and the rest not at all (`BlowOffCrowdTest`). Anti-lag pops are the
   backfire (`afterfire`), quieter and higher, at half the rate of the particles. The client config `boostVolume` scales the
   whistle, whine and blow-off; `bangVolume` still scales the pops. The sounds are checked from spectrograms and tests
-  (`BoostSoundsTest`). The author heard a first version of the rework and rejected parts of it; what followed it has not
-  been heard. If one is off, adjust its constants and regenerate it by name. A change to a loop goes into `BoostWhine` too.
+  (`BoostSoundsTest`; its check on the wheel's falling whine follows the blades' note since 2026-12-23, the one check that moved). The
+  author heard a first version of the 2026-11-26 rework and rejected parts of it; the 2026-12-23 one has not been heard yet. If one is off, adjust its constants and regenerate it by name. A change to a loop goes into `BoostWhine` too.
 - **Torsional flex** (`engine.sim.Torsion`). The rating loses `0.025` per throw beyond eight on a crank line (it was 0.045 to at most 0.45 until 2026-11-02, when a V24 and V30
   were rated below a V16; now at most 0.35),
   and an engine with several lines loses the average of the lines' losses weighted by their throws, so a short line
@@ -692,7 +698,7 @@ spec instead was rejected: config screens look for a `ModConfigSpec`. The table 
   knock, chuff and rumble, and the single pipe echo described elsewhere in this section. The note is made at 32 kHz.
   - *Grains.* `tools/engine_grains.py` synthesizes single firings into `assets/create_engines/engine_grains.bin` (176
     grains, 500 kB, nothing recorded): the blow-down's body by ignition, 3 cylinder sizes and 3 loads, the flame front's
-    crack by size, and a diesel's double knock, 8 takes of each. `EngineGrains` reads them once; they are stored as differences
+    crack by size, and a diesel's double knock, 8 takes of each (the crack and knock were remade on 2026-12-23, below). `EngineGrains` reads them once; they are stored as differences
     between samples, low bytes first, which packs to about 200 kB in the jar. A firing strikes the
     same take of the two loads either side of its own, never the take its outlet struck last (`nextTake`). Strikes are
     overlapped into a ring (`GrainBus`), so a sample costs the same however many firings overlap.
@@ -750,8 +756,10 @@ spec instead was rejected: config screens look for a `ModConfigSpec`. The table 
   - Tests: `NoteBrakesTest`, `BrakeBarkTest`, `ExhaustBrakeGameTests.theNoteIsToldHowFarTheBladeIsShut`.
 - **One-shots in the note (sound plan step 3, 2026-11-26).**
   - *Backfire and spit.* An engine with a note plays them in its own stream (`NoteBangs`). A backfire is a big blow-down
-    that opens over 6 ms, a soft crack, dull burning gas (130 to 1100 Hz, down the pipe and straight from the mouth) and a
-    thud that drops from above the pipe's note to under it, then none, one or two weaker ones 55 to 155 ms apart. A spit is
+    that opens over 8 ms, a soft crack, burning gas (down the pipe and straight from the mouth) and a thud, all of it struck
+    again, weaker, 8 to 16 ms later as the blast comes back out of the pipe, then none to four more bangs at uneven gaps. Set beside
+    recordings on 2026-12-23: the thud had been a sine sweeping down, which is an electronic drum, and is now mostly a shove of low
+    noise under the pipe's note; the gas darkens from 1900 to 600 Hz and is torn into lumps. A spit is
     a small blow-down and one soft breath that darkens from 2600 to 650 Hz. Neither clips, and little of either is above
     3 kHz (retuned 2026-11-27: the author found them too sharp, wrong in character and late; the backfire had risen in
     0.3 ms into hard clipping and over half the spit was above 2 kHz). They have a pipe and a last stage of their own, so
@@ -761,6 +769,11 @@ spec instead was rejected: config screens look for a `ModConfigSpec`. The table 
     a quarter of a second after it is asked for, and its flame and sparks wait for it: the sound thread says on the bang's
     cue (`NoteCue`) when it is heard, and `content.effects.HeldFlashes` shows them then, to within a tick, or after half a
     second if the note was lost. An engine without a note plays `exhaust_pop` or `exhaust_spit` at once, with its flash.
+  - *Burble* (`NoteBurbles`, 2026-12-23). A spark engine that lifts off after most of a second of hard work (over 0.55 load) above 0.55 of the shaft's
+    top speed burns what fuel is left in the pipe: a ragged run of small pops, made as a backfire is and landing on
+    firings, thinning out over 0.8 to 1.7 s. There is at least 4 s from one to the next, back on the throttle ends it, and
+    a muffler, a diesel or a brake has none. The bang volume scales it. It is sound only: no flame, so the limit of one
+    backfire an engine every 60 ticks is as it was.
   - *A stall's end.* When the wind-down ends, the note rocks its own crank to rest, three blow-downs and a sigh, as hard as
     that kind of stall fetches up (`EngineNoteGesture.Kind.slam`, `sigh`). `engine_settle` plays only if the note was lost
     part way through. A note started on the same tick as a catch comes in at once, not faded, and the note is now started
@@ -772,7 +785,7 @@ spec instead was rejected: config screens look for a `ModConfigSpec`. The table 
     against a capture from the game.
   - *Pitch.* A one-off strays at most 3% either way from its pitch (`content.effects.Pitches`). Pitches that tell you
     something (the take a catch or stall picks, how near a dry piston is to seizing) are as they were.
-  - Tests: `NoteBangsTest`, `NoteBangShapeTest`, `HeldFlashesTest`, `SoundAssetsTest`.
+  - Tests: `NoteBangsTest`, `NoteBangShapeTest`, `NoteBurblesTest`, `HeldFlashesTest`, `SoundAssetsTest`.
 - **The air around the note (sound plan step 4, 2026-11-26; walls and rooms taken out 2026-11-27).** It works on what a
   note's stream and the room voice play, after everything else, so the synthesizer is as it was. Recorded sounds and loops
   are left to the game. Within 8 blocks the stream is sample for sample what it was.
@@ -794,7 +807,7 @@ spec instead was rejected: config screens look for a `ModConfigSpec`. The table 
   - *Size.* `EngineNoteVoicing.size` now takes a sixth off for each doubling of the cylinder count, not a quarter: 1 for
     a single, 0.83 a twin, 0.67 a four, 0.5 a V8, 0.33 for sixteen.
   - *Boom.* Each outlet has a slow resonance (`NoteBoom`) near 55 Hz, a little lower on a longer run, which every firing
-    sets going and which falls to about a third in 70 ms. How much a build has is `EngineNoteVoicing.depth`: none up to
+    sets going and which falls to about a third in 58 ms (70 until 2026-12-23). How much a build has is `EngineNoteVoicing.depth`: none up to
     two cylinders, half at four, all from eight. It is there to carry one firing to the next, so it goes steeply as
     firings pass about 28 a second.
   - *Lope.* A firing is as strong as its own outlet's wait for it, within 0.7 to 1.35 (`EngineNoteVoicing.lope`). An
@@ -917,6 +930,49 @@ spec instead was rejected: config screens look for a `ModConfigSpec`. The table 
     separate rise past 256, the uneven banks' late take-up and the boom and thump staying past 256 are gone. The author
     also asked for a plainer rise: not done, as 5 semitones or more per doubling leaves a muffled slow four silent for
     one 20 ms window (`NoteContinuityTest`). Not heard in game.
+- **Throttle sounds harder than idle (2026-12-20).** `NoteExit` levels the note over about 0.3 s, which also levelled away
+  the gap between idling and working: at one speed they differed by about a decibel in level and 5 in the high band.
+  Real engines open up with the throttle (the intake and exhaust flow follows the load), so now the load, smoothed as before
+  by the synthesizer, sets a plain gain after the clip (`NoteThrottle`: 0.55 at 10% load or less, 1 by 90%, eased like a
+  throttle plate, and only for an engine that is burning, so coasting, cranking and exhaust-braking engines are left as they
+  were). A gain after the clip leaves peaks and the dense engines' headroom alone. The crack of each firing now scales
+  0.4 to 1.1 with load and the gas rush 0.3 to 1.1 (a second pass the same day: first 0.5 to 1 and 0.4 to 1), and the idle sharpness is 0.15, 0.7 at full load (`EngineNoteSound.sharpness`). Measured with
+  the test's render, loaded against idle: 5.3 to 6.5 dB louder, 13 to 16.6 dB brighter (it was 0 to 1.2 and 5 to 6); full-load peaks 0.77 to 0.89. Held by `ThrottleAggressionTest`. First
+  tried as a gain before the clip: it saturated the muffled path and moved `EngineNoteTimingTest`, so it is last.
+- **Tip-in bark (2026-12-20).** A stabbed throttle barks before the revs catch up. `NoteTipIn` watches how fast the smoothed
+  load rises (6 full ranges a second is a full stab) and turns the level up by as much as 45% (ceiling 1.18, never pulling
+  down a level already above it) and each firing's crack by 60%, letting go over about 0.45 s (first 30%, 1.12 and 0.3 s). A held or falling load is untouched, so every steady render is
+  as before. Held by `NoteTipInTest`.
+  A lift-off now does the opposite (2026-12-20): a load falling 4 full ranges a second dips the level by up to 28%, recovering over
+  about 0.3 s, as an intake chokes when the throttle snaps shut. It only turns the level down, so it cannot clip.
+- **Firings set beside recordings (2026-12-23).** The author asked for firings that sound less electronic, tuned to real
+  engines. Twelve openly licensed recordings from Wikimedia Commons (crossplane and flat-plane V8s, V10s, V12s, a V6) and
+  some from Freesound (straight fours, a six-cylinder diesel, slow stationary and motorcycle singles) were measured, and
+  none ships. Against them the note was dull and it hummed: revved out, what lay from 1.25 to 5 kHz was 10 to 20 dB
+  weaker than the recordings', the V10 was close to a pure sine, and a steady hum near 100 Hz lay under every fast engine.
+  - *Leaning waves* (`NoteShock`). A strong wave in a pipe steepens: its hot crest outruns its trough. Each outlet's wave
+    now does, by up to 46 samples of travel at full load, less at idle, with soft cylinders and through a muffler. The
+    brightness is harmonics of the firing itself, not noise laid on it, and it grows with the throttle.
+  - *Two roll-offs* (`NoteSystem`). The pulse is let through 4.5 times higher than the roar, which keeps the old one, so the
+    top is in step with the firings and the gaps are no hissier. After a muffler both roll off as before, and its
+    chambers smear the pulse more.
+  - *Crack.* A jet's hiss falls in pitch as the cylinder empties, so the crack is now noise dropping from about 5 kHz to
+    900 Hz and breaking up as it goes, about twice as long, instead of one narrow band. It has halved by 40 firings a second (was 20).
+  - *Knock.* A diesel's rings four modes of the block, from 1.15 to 3.3 kHz, in a mix of its own each time. It was one tone at 2.7 kHz.
+    It then crackled: a supercharged diesel V6 with long manifolds was too bright below its top speed (the author,
+    2026-12-23). The knock is now quieter (weight 120 to 90), has halved by 28 firings a second (was 40) and keeps a tenth
+    on a fast engine; and a run longer than a middling one takes off up to 55% of a knock or crack (`NoteRaps`), which do
+    not ring the pipes and so had ignored its length.
+  - *Under it.* The thump is halved by 160 firings a second and the tone by 350, and the boom falls to a third in 58 ms.
+  - *Measured offline*, dB of the whole at 92% of top speed and full load, 1.25 to 2.5 and 2.5 to 5 kHz: V10 -25 and -34
+    before, -12 and -20 now (three recorded, -7 to -11 and -5 to -18); V12 -16 and -32 before, -8 and -14 now (three, -7 to
+    -11 and -8 to -13); crossplane V8 -19 and -26 before, -14 and -18 now (three, -11 to -21 and -15 to -25); V6 -27 and
+    -40 before, -16 and -21 now (one, -13 and -16). An idle is still duller than the recordings, as the throttle has to be
+    heard opening (`ThrottleAggressionTest`). At 256 RPM a firing is a cough across the middle, no longer a tick over a hum.
+  - What each outlet does moved out of `EngineNoteSynth` into `NoteOutlets`. The most costly voice measured 521 of its 600 ns a sample.
+  - It changes how existing builds sound, at the author's request: a release exception to record for the next release.
+    Not heard by the author yet; the sound bench was not run.
+  - Tests: `NoteShockTest`; the earlier note tests kept every limit they had.
 - **Dense engines (2026-11-28).** The author found many cylinders at high revs, above all with `rpmScale`, one rough,
   airy tone no louder than a modest engine, with a whistle. Offline renders: past about 30 firings a second the level
   stayed near -10 dB, up to 70% of the sound was not periodic with the engine's cycle, and one firing harmonic on a
@@ -1606,7 +1662,7 @@ streamed sound clicks when the filter goes on mid-sound is still to be listened 
   and passes with it.
 - **Short engine buffers** (`client.mixin.StreamBufferMixin`, 2.9.2). The game asks a stream for a second of audio; an
   engine voice is asked for one 50 ms chunk instead, so a reader that fills the whole buffer cannot queue seconds of it.
-  The note's clock and "heard at once" both count on that short queue.
+  The note's clock and "heard at once" both count on that short queue. Pym wraps every streamed sound in its own stretching stream even at scale 1, so the mixin finds the engine stream inside such a wrapper (`content.StreamWrappers`, held by `StreamWrappersTest`); a plain `instanceof` missed it on scaled structures and the buffers grew back to seconds (reported against 2.10.0-rc.2).
   The debug log says what the voice was asked for: "stream first read" gives the bytes asked and the callers above it, and the mixin logs the size it replaced. A player's log whose first read is not 1600 samples means something else sets the size.
 - **Starved engine voices** (`client.mixin.StarvedStreamMixin`, 2026-12-03, for 2.8.0, not part of the headphones). The sound engine keeps a stream four
   reads ahead (a fifth of a second for an engine note) and tops it up once a client tick, so a longer hitch plays the queue out and OpenAL stops the
@@ -1811,6 +1867,11 @@ ticks instead of 10, on a network of up to 100 blocks (each speed is a full prop
 the same way: fuel rack 21 to 13, throttle body 41 to 13; the governor stays at 21, as its own smoothing of the measured
 speed, not the shaft, is what it waits on. A governed engine pumped between two speeds left no flicker on the shafts behind it
 (`FlickerBudgetGameTests.aRevvingEngineLeavesNoFlickerBehind`), and the quick climb that once broke a throw no longer does.
+Since 2.10.0 the option `crankshaft.quickThrottle` (on by default, the author's say-so; off is the 2.9 response) shortens what the sim itself waits on: a cylinder whose
+intake valve has shut and which has not yet fired takes in the extra air a throttle opened further would have let it draw, up to
+what its intake fills it to (the moles it held at the pressure it was drawn to, scaled to the intake's pressure), so a throttle
+opened mid-cycle reaches the next firing instead of the one after. On the test four, ticks until the quick speed rose 1%:
+20 to 11 from a nearly closed throttle, 19 to 13 from a third open; an engine already breathing freely is unchanged.
 Also since 2.9.0, the quicker mean is taken over the shortest stretch of the cycle that still cancels the crank's ripple,
 not always the whole cycle. An evenly firing engine's crank surges once per firing, so half a cycle cancels a twin's ripple and
 a quarter a four's; that mean lags two and four times less. `SlidingSpeed` works this out from the crank itself: after each

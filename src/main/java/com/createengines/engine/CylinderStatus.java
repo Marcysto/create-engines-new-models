@@ -61,15 +61,6 @@ public record CylinderStatus(BlockPos primary, int faults, CycleResult result, b
 			mixture, sparkPlug, fouling, lobeShift, intakeInlets, preignition, fuelCut, exhaustMuffle, InjectorHint.NONE);
 	}
 
-	/** A cylinder with nothing said about a muffler: an open exhaust. */
-	public CylinderStatus(BlockPos primary, int faults, CycleResult result, boolean rich, float tdcAngle,
-						  float timingError, float chargeTemp, float ignitionTemp, @Nullable BlockPos lobe,
-						  List<BlockPos> exhaustOutlets, boolean lean, float mixture, boolean sparkPlug,
-						  float fouling, float lobeShift, List<BlockPos> intakeInlets, float preignition, boolean fuelCut) {
-		this(primary, faults, result, rich, tdcAngle, timingError, chargeTemp, ignitionTemp, lobe, exhaustOutlets, lean,
-			mixture, sparkPlug, fouling, lobeShift, intakeInlets, preignition, fuelCut, 0);
-	}
-
 	/** Where the flame sits in the {@code Result} int: the cycle result in the low byte, the flame kind above it. */
 	private static final int FLAME_SHIFT = 8;
 	private static final int RESULT_MASK = (1 << FLAME_SHIFT) - 1;

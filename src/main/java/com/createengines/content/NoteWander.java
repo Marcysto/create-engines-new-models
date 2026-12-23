@@ -62,8 +62,4 @@ final class NoteWander {
 		random ^= random << 5;
 		return random / (float) Integer.MAX_VALUE * UNIT;
 	}
-
-	void clear() {
-		slow = quick = 0;
-	}
 }

@@ -144,6 +144,7 @@ public final class EngineController {
 	private final boolean sparkEngine;
 	/** The fuel gallery shared by every head, for telling which fuel the engine burns. */
 	final GalleryFuelSupply fuels;
+	/** Per cylinder, whether a carburetor sits in its intake. */ public final boolean[] carburetted;
 
 	/** Everything on this engine's crank: its cylinders, then whatever packs and addons added. */
 	public List<TorqueSource> sources() {
@@ -170,7 +171,7 @@ public final class EngineController {
 
 		// Every head's tank feeds every injector, so fuel piped into any one head runs the whole engine
 		GalleryFuelSupply fuelGallery = new GalleryFuelSupply(level, layout.heads());
-		fuels = fuelGallery;
+		fuels = fuelGallery; carburetted = CarburettedSupply.scan(layout, level::getBlockState);
 		oilSupply = new PanFirstOilSupply(new SumpOilSupply(level, layout.sumps()), new GalleryOilSupply(level, layout.heads()),
 			mb -> oilDrawn += mb);
 
@@ -194,8 +195,8 @@ public final class EngineController {
 		double idleInertia = 0;
 		double idleStatic = 0;
 		double idleViscous = 0;
-		double parts = layout.segments()
-			.size();
+		double parts = layout.segments().size();
+		EngineScale size = EngineScale.of(primary.anchor());
 		for (Cylinder cylinder : layout.cylinders()) {
 			if (CylinderFault.disables(faultsOf(cylinder))) {
 				models.add(null);
@@ -210,12 +211,12 @@ public final class EngineController {
 			Camshaft camshaft = cylinder.camLine() >= 0 ? camshafts.get(cylinder.camLine()) : null;
 			// A rotor's ports are cut in its housing, so it needs no camshaft to time them
 			CylinderModel model = cylinder.rotary()
-				? CylinderModel.rotary(CEDataMaps.rotaryStats().apply(PrecisionParts.rotarySpec(cylinder.precision())), CamProfiles.rotary(),
+				? CylinderModel.rotary(size.apply(CEDataMaps.rotaryStats().apply(PrecisionParts.rotarySpec(cylinder.precision()))), CamProfiles.rotary(),
 					cylinder.tdcAngle(), cylinder.chamber())
-				: new CylinderModel(CEDataMaps.partStats(PrecisionParts.has(cylinder.precision(), PrecisionParts.BORE))
-						.apply(PrecisionParts.spec(cylinder.precision(), cylinder.effects())), CamProfiles.basic(), cylinder.tdcAngle(),
+				: new CylinderModel(size.apply(CEDataMaps.partStats(PrecisionParts.has(cylinder.precision(), PrecisionParts.BORE))
+						.apply(PrecisionParts.spec(cylinder.precision(), cylinder.effects()))), CamProfiles.basic(), cylinder.tdcAngle(),
 					camshaft, cylinder.lobeAngle());
-			model.fuelSupply = CylinderFault.NO_INJECTOR.in(cylinder.faults()) ? FuelSupply.NONE : fuelGallery;
+			model.fuelSupply = CylinderFault.NO_INJECTOR.in(cylinder.faults()) ? FuelSupply.NONE : carburetted[models.size()] ? new CarburettedSupply(fuelGallery) : fuelGallery;
 			model.ignition = !cylinder.sparkPlug() ? IgnitionSource.NONE : cylinder.plasma() ? plugs.plasmaIgnition() : plugs;
 			model.assist = cylinder.injectorAssist() && !CylinderFault.NO_INJECTOR.in(cylinder.faults()) ? plugs.assist()
 				: InjectorAssist.NONE;
@@ -342,7 +343,7 @@ public final class EngineController {
 			.setTemperature(motion == null ? 0 : motion.temperature());
 		sim.setCoolant(coolant);
 		sim.setRadiators(layout.radiators()
-			.isEmpty() ? com.createengines.engine.sim.Radiator.NONE : new RadiatorBank(level, layout.radiators()));
+			.isEmpty() ? com.createengines.engine.sim.Radiator.NONE : size.cool(new RadiatorBank(level, layout.radiators())));
 		sim.setThermalLive(true);
 		sim.setAmbientDensity(ambient.airDensity());
 		sim.setAirTemperature(ambient.readBiomeAir());
@@ -484,7 +485,7 @@ public final class EngineController {
 		} else if (ticks % AIR_INTERVAL == 0 && (ambient.intakeLoss > 0 || com.createengines.compat.pollution.PollutionCompat.pollutedIntake()))
 			sim.setAmbientDensity(ambient.airDensity());
 		if (ticks % AIR_INTERVAL == 0)
-			ambient.followBiomeAir(level);
+			ambient.followBiomeAir();
 		// SU per RPM of the shaft for each unit of torque: a faster shaft carries the same SU in less per RPM
 		double torqueScale = CEConfig.STRESS_PER_TORQUE.get() / speedScale();
 
@@ -605,8 +606,8 @@ public final class EngineController {
 		brakes.apply(level, torqueScale);
 		if (ticks % SYNC_INTERVAL == 0)
 			readouts.syncDiagnostics(level, torqueScale);
-		else if (sent && shaft.eager())
-			// The sound follows the summary: after a throttle change it is told with the shaft
+		else if (shaft.summaryDue(ticks, sent))
+			// The sound follows the summary: after a throttle change it is told with the shaft and every few ticks between
 			primary.updateSummary(readouts.summary(readouts.state(), torqueScale));
 	}
 

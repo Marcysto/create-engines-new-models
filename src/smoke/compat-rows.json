@@ -89,6 +89,13 @@
       "runs": [{"task": "runGameTestServerPocket", "dir": "run/gametest-pocket"}]
     },
     {
+      "id": "copycats-3.0.11",
+      "label": "Copycats+ 3.0.11",
+      "checks": ["copycats"],
+      "loads": {"copycats": "3.0.11"},
+      "runs": [{"task": "runGameTestServerCopycats", "dir": "run/gametest-copycats"}]
+    },
+    {
       "id": "electroenergetics-1.1.4",
       "label": "Electro Energetics 1.1.4",
       "checks": ["electroenergetics"],

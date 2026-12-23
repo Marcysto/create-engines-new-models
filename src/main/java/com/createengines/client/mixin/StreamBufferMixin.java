@@ -12,6 +12,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 import com.createengines.content.EngineNotePcm;
 import com.createengines.content.EngineNoteSound;
+import com.createengines.content.StreamWrappers;
 import com.mojang.blaze3d.audio.Channel;
 
 import net.minecraft.client.sounds.AudioStream;
@@ -34,6 +35,14 @@ public abstract class StreamBufferMixin {
 	@Unique
 	private boolean createEngines$told;
 
+	/** The stream last looked at and whether it is an engine voice, possibly inside another mod's wrapper. */
+	@Unique
+	@Nullable
+	private AudioStream createEngines$checked;
+
+	@Unique
+	private boolean createEngines$engine;
+
 	@Shadow
 	private int streamingBufferSize;
 
@@ -44,7 +53,11 @@ public abstract class StreamBufferMixin {
 	/** Set after {@code attachBufferStream} has chosen its size and before anything is read with it. */
 	@Inject(method = "pumpBuffers", at = @At("HEAD"))
 	private void createEngines$oneChunkBuffers(int readCount, CallbackInfo callback) {
-		if (stream instanceof EngineNoteSound.Stream) {
+		if (stream != createEngines$checked) {
+			createEngines$checked = stream;
+			createEngines$engine = StreamWrappers.holds(stream, EngineNoteSound.Stream.class);
+		}
+		if (createEngines$engine) {
 			if (!createEngines$told) {
 				createEngines$told = true;
 				CREATE_ENGINES$LOGGER.debug("Engine voice buffer size was {} bytes, now {}", streamingBufferSize,

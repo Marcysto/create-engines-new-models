@@ -464,7 +464,7 @@ public final class VisualSmokeTest {
 		if (!worldRequested) {
 			if (minecraft.screen instanceof TitleScreen || minecraft.screen instanceof AccessibilityOnboardingScreen) {
 				worldRequested = true;
-				minecraft.options.pauseOnLostFocus = false;
+				com.createengines.client.smoke.SmokeOptions.apply(minecraft);
 				createWorld(minecraft);
 			}
 			return;

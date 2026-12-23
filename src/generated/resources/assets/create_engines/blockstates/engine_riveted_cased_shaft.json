@@ -2,14 +2,17 @@
   "variants": {
     "axis=x": {
       "model": "create_engines:block/engine_riveted_cased_shaft/block",
+      "uvlock": true,
       "x": 90,
       "y": 90
     },
     "axis=y": {
-      "model": "create_engines:block/engine_riveted_cased_shaft/block"
+      "model": "create_engines:block/engine_riveted_cased_shaft/block",
+      "uvlock": true
     },
     "axis=z": {
       "model": "create_engines:block/engine_riveted_cased_shaft/block",
+      "uvlock": true,
       "x": 90,
       "y": 180
     }

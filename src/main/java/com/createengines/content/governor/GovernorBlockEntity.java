@@ -3,6 +3,8 @@ package com.createengines.content.governor;
 import java.util.List;
 
 import com.createengines.content.GoggleLines;
+import com.createengines.content.SavedNumbers;
+import com.createengines.content.SentReading;
 import com.createengines.engine.EngineController;
 import com.createengines.engine.Signals;
 import com.createengines.engine.sim.Governor;
@@ -61,6 +63,7 @@ public class GovernorBlockEntity extends SmartBlockEntity implements IHaveGoggle
 	private float position = 1;
 	/** The speed it was holding when the engine last told it, which a redstone signal may have turned down. */
 	private float held;
+	private final SentReading sent = new SentReading(1, 0.02f, 1);
 	private int sinceSync = SYNC_INTERVAL;
 	private boolean unsent;
 
@@ -133,14 +136,12 @@ public class GovernorBlockEntity extends SmartBlockEntity implements IHaveGoggle
 
 	/** Called by the engine every tick with the crank's speed, where the rack is and the speed being held. */
 	public void reading(float rpm, float position, float held) {
-		boolean changed = !onEngine || Math.abs(position - this.position) >= 0.02f || Math.abs(rpm - this.rpm) >= 1
-			|| Math.abs(held - this.held) >= 1;
+		unsent |= !onEngine || sent.outOfDate(rpm, position, held);
 		onEngine = true;
 		this.rpm = rpm;
 		this.position = position;
 		this.held = held;
 		updateSignal(Governor.signal(position));
-		unsent |= changed;
 	}
 
 	@Override
@@ -179,6 +180,7 @@ public class GovernorBlockEntity extends SmartBlockEntity implements IHaveGoggle
 		if (unsent && sinceSync >= SYNC_INTERVAL) {
 			unsent = false;
 			sinceSync = 0;
+			sent.sent(rpm, position, held);
 			sendData();
 		}
 	}
@@ -199,9 +201,9 @@ public class GovernorBlockEntity extends SmartBlockEntity implements IHaveGoggle
 		super.read(tag, registries, clientPacket);
 		signal = tag.getInt("Signal");
 		onEngine = tag.getBoolean("OnEngine");
-		rpm = com.createengines.content.SavedNumbers.read(tag, "Rpm", 0);
-		position = com.createengines.content.SavedNumbers.read(tag, "Position", 1);
-		held = com.createengines.content.SavedNumbers.read(tag, "Held", 0);
+		rpm = SavedNumbers.read(tag, "Rpm", 0);
+		position = SavedNumbers.read(tag, "Position", 1);
+		held = SavedNumbers.read(tag, "Held", 0);
 		// Saved before the target was exact: its value is in steps of 5 RPM
 		if (target != null && tag.contains("ScrollValue") && !tag.contains(EXACT_KEY))
 			target.value = Mth.clamp(target.value * COARSE_STEP, MIN_TARGET, MAX_TARGET);

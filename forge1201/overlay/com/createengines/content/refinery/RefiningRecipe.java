@@ -173,6 +173,15 @@ public final class RefiningRecipe implements Recipe<Container> {
 				.thenComparing(r -> r.id().toString(), Comparator.reverseOrder()));
 	}
 
+	/** The route of this name as the data packs have it now, or null when they no longer have it or it no longer takes this feed at this heat. */
+	@Nullable
+	public static RecipeHolder<RefiningRecipe> renewed(Level level, ResourceLocation id, FluidStack feed, Heat baseHeat) {
+		for (RecipeHolder<RefiningRecipe> route : all(level))
+			if (route.id().equals(id))
+				return route.value().feed.ingredient().test(feed) && baseHeat.satisfies(route.value().heat) ? route : null;
+		return null;
+	}
+
 	/** Whether any route takes this fluid as feed, at any heat. */
 	public static boolean takesFeed(Level level, FluidStack feed) {
 		return !feed.isEmpty() && all(level).stream()

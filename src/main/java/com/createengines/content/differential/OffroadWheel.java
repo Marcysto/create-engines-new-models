@@ -17,6 +17,7 @@ final class OffroadWheel {
 	/** Offroad's suspension reach; the server sets a mount's {@code extension} to exactly this each physics step it finds no ground. */
 	private static final double HANGING = 0.65;
 	private static final String EXTENSION = "extension";
+	private static final String YAW = "chasingYaw";
 
 	private OffroadWheel() {
 	}
@@ -56,8 +57,25 @@ final class OffroadWheel {
 		}
 	}
 
-	/** What a block entity class is: an Offroad mount or not, and the field its reach is read from (null if unreadable). */
-	private record Mount(boolean is, @org.jetbrains.annotations.Nullable Field extension) {
+	/**
+	 * How far a mount has steered its wheel about the vertical, radians, counterclockwise seen from above: Offroad's {@code chasingYaw},
+	 * which both sides of the game update every tick. 0 for anything else, or if the field cannot be read.
+	 */
+	static double yaw(KineticBlockEntity be) {
+		Mount mount = MOUNTS.get(be.getClass());
+		if (mount.yaw() == null)
+			return 0;
+		try {
+			double yaw = mount.yaw()
+				.getDouble(be);
+			return Double.isFinite(yaw) ? yaw : 0;
+		} catch (ReflectiveOperationException | RuntimeException unreadable) {
+			return 0;
+		}
+	}
+
+	/** What a block entity class is: an Offroad mount or not, and the fields its reach and steering are read from (null if unreadable). */
+	private record Mount(boolean is, @org.jetbrains.annotations.Nullable Field extension, @org.jetbrains.annotations.Nullable Field yaw) {
 	}
 
 	/**
@@ -70,19 +88,19 @@ final class OffroadWheel {
 			for (Class<?> at = type; at != null && at != KineticBlockEntity.class; at = at.getSuperclass())
 				if (at.getName()
 					.equals(MOUNT))
-					return new Mount(true, extension(at));
-			return new Mount(false, null);
+					return new Mount(true, field(at, EXTENSION), field(at, YAW));
+			return new Mount(false, null, null);
 		}
 	};
 
-	private static @org.jetbrains.annotations.Nullable Field extension(Class<?> mount) {
+	private static @org.jetbrains.annotations.Nullable Field field(Class<?> mount, String name) {
 		try {
-			Field extension = mount.getDeclaredField(EXTENSION);
-			extension.setAccessible(true);
-			return extension;
+			Field field = mount.getDeclaredField(name);
+			field.setAccessible(true);
+			return field;
 		} catch (ReflectiveOperationException | RuntimeException unreadable) {
 			com.mojang.logging.LogUtils.getLogger()
-				.warn("Offroad's wheel mount has no readable '{}' field; a differential cannot tell its wheels in the air", EXTENSION,
+				.warn("Offroad's wheel mount has no readable '{}' field; a differential cannot tell its wheels in the air or steered", name,
 					unreadable);
 			return null;
 		}

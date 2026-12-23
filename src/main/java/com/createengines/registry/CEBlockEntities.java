@@ -4,6 +4,7 @@ import static com.createengines.CreateEngines.REGISTRATE;
 
 import com.createengines.content.EnginePartRenderers;
 import com.createengines.content.airflow.HeatExchangerBlockEntity;
+import com.createengines.content.airflow.CarburetorBlockEntity;
 import com.createengines.content.airflow.MafSensorBlockEntity;
 import com.createengines.content.airflow.ThrottleBlockEntity;
 import com.createengines.content.alternator.AlternatorBlockEntity;
@@ -47,6 +48,7 @@ import com.createengines.content.plate.MakerPlateRenderer;
 import com.createengines.content.raincap.RainCapBlockEntity;
 import com.createengines.content.muffler.SootTrapBlockEntity;
 import com.createengines.content.refinery.FlareStackBlockEntity;
+import com.createengines.content.jerrycan.JerryCanBlockEntity;
 import com.createengines.content.jerrycan.JerryCanItem;
 import com.createengines.content.raincap.RainCapRenderer;
 import com.createengines.content.turbo.TurbochargerRenderer;
@@ -121,6 +123,11 @@ public final class CEBlockEntities {
 		.validBlocks(CEBlocks.MAF_SENSOR)
 		.register();
 
+	public static final BlockEntityEntry<CarburetorBlockEntity> CARBURETOR = REGISTRATE
+		.blockEntity("carburetor", CarburetorBlockEntity::new)
+		.validBlocks(CEBlocks.CARBURETOR)
+		.register();
+
 	public static final BlockEntityEntry<HeatExchangerBlockEntity> HEAT_EXCHANGER = REGISTRATE
 		.blockEntity("heat_exchanger", HeatExchangerBlockEntity::new)
 		.validBlocks(CEBlocks.HEAT_EXCHANGER)
@@ -192,6 +199,11 @@ public final class CEBlockEntities {
 	public static final BlockEntityEntry<SumpBlockEntity> SUMP = REGISTRATE
 		.blockEntity("sump", SumpBlockEntity::new)
 		.validBlocks(CEBlocks.SUMP)
+		.register();
+
+	public static final BlockEntityEntry<JerryCanBlockEntity> JERRY_CAN = REGISTRATE
+		.blockEntity("jerry_can", JerryCanBlockEntity::new)
+		.validBlocks(CEJerryCanBlocks.JERRY_CAN)
 		.register();
 
 	public static final BlockEntityEntry<NitrousVaporiserBlockEntity> NITROUS_VAPORISER = REGISTRATE
@@ -290,6 +302,11 @@ public final class CEBlockEntities {
 		.renderer(() -> com.createengines.client.SummingDifferentialRenderer::new)
 		.register();
 
+	public static final BlockEntityEntry<com.createengines.content.pack.PackedEngineBlockEntity> PACKED_ENGINE = REGISTRATE
+		.blockEntity("packed_engine", com.createengines.content.pack.PackedEngineBlockEntity::new)
+		.validBlocks(CEPackBlocks.PACKED_ENGINE)
+		.register();
+
 	/** The blocks Create puts in its own casings, as ours: a shaft or cog clad in Engine Casing. */
 	public static final BlockEntityEntry<com.createengines.content.PaintedShaftBlockEntity> ENCASED_SHAFT = REGISTRATE
 		.blockEntity("engine_cased_shaft", com.createengines.content.PaintedShaftBlockEntity::new)
@@ -340,11 +357,13 @@ public final class CEBlockEntities {
 			(be, side) -> be.fluidCapability());
 		event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, ROTOR_HOUSING.get(),
 			(be, side) -> be.fluidCapability());
+		event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, PACKED_ENGINE.get(), (be, side) -> be.fluidCapability(side));
 		event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, SUMP.get(), (be, side) -> be.fluidCapability());
 		event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, RADIATOR.get(), (be, side) -> be.fluidCapability());
 		event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, NITROUS_VAPORISER.get(), (be, side) -> be.fluidCapability(side));
 		event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, COLUMN_PORT.get(), (be, side) -> be.fluidCapability());
 		event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, COLUMN_PORT.get(), (be, side) -> be.itemCapability());
+		event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, JERRY_CAN.get(), (be, side) -> be.fluidCapability());
 		event.registerItem(Capabilities.FluidHandler.ITEM, (stack, context) -> JerryCanItem.handler(stack),
 			CEItems.JERRY_CAN.get());
 		event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, FLARE_STACK.get(), (be, side) -> be.fluidCapability(side));

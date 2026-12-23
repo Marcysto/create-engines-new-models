@@ -15,6 +15,7 @@ import com.createengines.content.effects.EngineEffects;
 import com.createengines.content.effects.MechanicalNoise;
 import com.createengines.config.CEClientConfig;
 import com.createengines.engine.Diagnosis;
+import com.createengines.engine.EngineAnchor;
 import com.createengines.engine.EngineController;
 import com.createengines.engine.EngineState;
 import com.createengines.engine.EngineSummary;
@@ -272,6 +273,18 @@ public class CrankshaftBlockEntity extends GeneratingKineticBlockEntity implemen
 		setPrimary(worldPosition, 1);
 	}
 
+	/** Where the engine really is when this crank sits in a design level; null for an engine built in the world. */
+	private @Nullable EngineAnchor anchor;
+
+	/** Set before {@link #adoptLayout}: the engine reads its world (air, biome, pollution) at this anchor from then on. */
+	public void anchorTo(@Nullable EngineAnchor anchor) {
+		this.anchor = anchor;
+	}
+
+	public @Nullable EngineAnchor anchor() {
+		return anchor;
+	}
+
 	/** The engine this crankshaft hosts, if it is the primary of a built one. */
 	public @Nullable EngineController controller() {
 		return controller;
@@ -518,7 +531,8 @@ public class CrankshaftBlockEntity extends GeneratingKineticBlockEntity implemen
 		return engine != null || kinetics || split;
 	}
 
-	private static void addEngineTooltip(List<Component> tooltip, EngineSummary engine, boolean isPlayerSneaking) {
+	/** The goggle readout of an engine's figures: what a crankshaft shows, and what a packed engine shows for the engine inside. */
+	public static void addEngineTooltip(List<Component> tooltip, EngineSummary engine, boolean isPlayerSneaking) {
 		CELang.translate("goggles.engine")
 			.forGoggles(tooltip);
 		ChatFormatting stateColour = switch (engine.state()) {

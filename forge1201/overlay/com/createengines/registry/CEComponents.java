@@ -7,6 +7,7 @@ import com.createengines.content.blueprint.RecordedBlueprint;
 import com.createengines.forge.shim.DataComponentType;
 import com.mojang.serialization.Codec;
 
+import net.minecraft.nbt.CompoundTag;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.fluids.FluidStack;
 
@@ -30,6 +31,9 @@ public final class CEComponents {
 
 	/** Carried by the item of a turbocharger broken while its oil seal was leaking, so breaking and placing it again is no repair. */
 	public static final Supplier<DataComponentType<Boolean>> SEAL_LEAK = component("seal_leak", Codec.BOOL);
+
+	/** Carried by the item of a packed engine: the design as it has run and its size. */
+	public static final Supplier<DataComponentType<CompoundTag>> PACKED_DESIGN = component("packed_design", CompoundTag.CODEC);
 
 	private CEComponents() {
 	}

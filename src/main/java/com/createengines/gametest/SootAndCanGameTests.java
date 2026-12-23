@@ -17,11 +17,15 @@ import net.minecraft.core.Direction.Axis;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.material.Fluid;
+import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
@@ -235,6 +239,32 @@ public class SootAndCanGameTests {
 		helper.succeed();
 	}
 
+	/** Sneak-use pours like a bucket, so adventure mode stops it like a bucket. */
+	@GameTest(template = "empty")
+	public static void aCanPoursOnlyForAPlayerWhoMayBuild(GameTestHelper helper) {
+		BlockPos floor = new BlockPos(3, 1, 3);
+		helper.setBlock(floor, Blocks.STONE);
+		Player player = helper.makeMockPlayer(GameType.SURVIVAL);
+		player.moveTo(helper.absoluteVec(new Vec3(3.5, 2, 3.5)));
+		player.setXRot(90);
+		player.setShiftKeyDown(true);
+		ItemStack can = can(fs(CEFluids.DIESEL.getSource(), 3000)).getContainer();
+		player.setItemInHand(InteractionHand.MAIN_HAND, can);
+		player.getAbilities().mayBuild = false;
+		can.use(helper.getLevel(), player, InteractionHand.MAIN_HAND);
+		helper.assertBlockPresent(Blocks.AIR, floor.above());
+		helper.assertTrue(JerryCanItem.contents(player.getMainHandItem())
+			.getAmount() == 3000, "nothing poured, nothing lost");
+		player.getAbilities().mayBuild = true;
+		can.use(helper.getLevel(), player, InteractionHand.MAIN_HAND);
+		helper.assertTrue(helper.getLevel()
+			.getFluidState(helper.absolutePos(floor.above()))
+			.getType() == CEFluids.DIESEL.getSource(), "a bucket of it on the floor");
+		helper.assertTrue(JerryCanItem.contents(player.getMainHandItem())
+			.getAmount() == 2000, "a bucket less for one who may build");
+		helper.succeed();
+	}
+
 	@GameTest(template = "empty")
 	public static void aDamagedOverfullCanReadsAsAtMostItsCapacity(GameTestHelper helper) {
 		ItemStack stack = new ItemStack(CEItems.JERRY_CAN.get());
@@ -246,6 +276,27 @@ public class SootAndCanGameTests {
 		int bar = ((JerryCanItem) stack.getItem()).getBarWidth(stack);
 		if (bar < 0 || bar > 13)
 			helper.fail("the bar must stay on the scale, was " + bar);
+		helper.succeed();
+	}
+
+	@GameTest(template = "empty")
+	public static void aPlacedJerryCanKeepsItsFuelAndDropsItBack(GameTestHelper helper) {
+		BlockPos at = new BlockPos(2, 2, 2);
+		helper.setBlock(at, com.createengines.registry.CEJerryCanBlocks.JERRY_CAN.getDefaultState());
+		var be = (com.createengines.content.jerrycan.JerryCanBlockEntity) helper.getBlockEntity(at);
+		var tank = helper.getLevel()
+			.getCapability(Capabilities.FluidHandler.BLOCK, helper.absolutePos(at), Direction.UP);
+		if (tank == null)
+			helper.fail("a placed can should be a tank to pipes");
+		if (tank.fill(fs(CEFluids.DIESEL.getSource(), 9000), IFluidHandler.FluidAction.EXECUTE) != JerryCanItem.CAPACITY)
+			helper.fail("a placed can takes its capacity and no more");
+		BlockPos world = helper.absolutePos(at);
+		var drops = net.minecraft.world.level.block.Block.getDrops(helper.getBlockState(at), helper.getLevel(), world, be);
+		if (drops.size() != 1 || !drops.get(0).is(CEItems.JERRY_CAN.get()))
+			helper.fail("a broken can drops a can, dropped " + drops);
+		if (JerryCanItem.contents(drops.get(0))
+			.getAmount() != JerryCanItem.CAPACITY)
+			helper.fail("a broken can should carry its fuel into the item");
 		helper.succeed();
 	}
 }

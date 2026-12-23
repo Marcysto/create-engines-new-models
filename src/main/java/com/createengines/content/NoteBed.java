@@ -21,7 +21,7 @@ final class NoteBed {
 	private static final float BED = 0.13f;
 	private static final float BREATH = 0.09f;
 	private static final float PUFF = 0.07f;
-	private static final float SWELL = 0.07f;
+	private static final float SWELL = 0.055f;
 	/** Where the bed's top rolls off beside an open engine, and behind mufflers, casing or distance. */
 	private static final float CLEAR = pole(900);
 	private static final float DULLED = pole(300);

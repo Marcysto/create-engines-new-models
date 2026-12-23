@@ -111,6 +111,7 @@ covers only what its checks try, not every way of playing the two together.
 | Create: The Factory Must Grow | [![TFMG 1.3.3a](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FR-unic%2Fcreate-engines%2Fbadges%2Fcompat%2Ftfmg-1.3.3a.json)](https://github.com/R-unic/create-engines/blob/badges/compat/tfmg-1.3.3a.md) |
 | Create: Petrochem | [![Petrochem 1.3.3](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FR-unic%2Fcreate-engines%2Fbadges%2Fcompat%2Fpetrochem-1.3.3.json)](https://github.com/R-unic/create-engines/blob/badges/compat/petrochem-1.3.3.md) |
 | Create: Pocket Sized | [![Pocket Sized 0.32.0](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FR-unic%2Fcreate-engines%2Fbadges%2Fcompat%2Fpocket-0.32.0.json)](https://github.com/R-unic/create-engines/blob/badges/compat/pocket-0.32.0.md) |
+| Create: Copycats+ | [![Copycats+ 3.0.11](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FR-unic%2Fcreate-engines%2Fbadges%2Fcompat%2Fcopycats-3.0.11.json)](https://github.com/R-unic/create-engines/blob/badges/compat/copycats-3.0.11.md) |
 | Create: Electro Energetics | [![Electro Energetics 1.1.4](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FR-unic%2Fcreate-engines%2Fbadges%2Fcompat%2Felectroenergetics-1.1.4.json)](https://github.com/R-unic/create-engines/blob/badges/compat/electroenergetics-1.1.4.md) |
 | Create: Atmospherics | [![Atmospherics 2.1.0](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FR-unic%2Fcreate-engines%2Fbadges%2Fcompat%2Fatmospherics-2.1.0.json)](https://github.com/R-unic/create-engines/blob/badges/compat/atmospherics-2.1.0.md) |
 | Create: Deep Seas | [![Deep Seas 3.4.8](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FR-unic%2Fcreate-engines%2Fbadges%2Fcompat%2Fdeepseas-3.4.8.json)](https://github.com/R-unic/create-engines/blob/badges/compat/deepseas-3.4.8.md) |
@@ -177,14 +178,94 @@ that changes how an existing engine behaves says so in its changelog. More on
 - [Design notes](https://github.com/R-unic/create-engines/blob/master/docs/DESIGN.md): how the simulation works
 ```
 
+## Changelog for 3.0.0
+
+- Changed, **engines sound like engines**: every firing is remade against recordings of real ones (crossplane and flat-plane
+  V8s, V6s, V10s, V12s, fours, diesels and slow singles; none of them is in the mod). An engine worked hard now blares, with
+  an edge that comes from the firings themselves and opens with the throttle, where it used to hum: a revving V10 or V12
+  screams, a crossplane V8 snarls, a four rasps. Each firing of a slow engine is a cough of gas instead of a tick, a diesel
+  clatters instead of ticking on one note, and the steady hum under fast engines is gone. A long exhaust takes the edge off
+  a diesel's knock and a spark engine's crack. Existing engines sound different;
+  nothing else about them changes. No ID, key or setting changed.
+- Changed, **turbos and superchargers breathe**: a turbo's whistle was close to a pure tone and is now singing air, never quite
+  still, with the blades chopping the rush round it; a supercharger's whir comes a lobeful at a time under the same whine.
+  Letting off the throttle, or opening a wastegate, now makes the compressor flutter: a quick run of soft bursts that slows
+  down, with the blades heard in each one, dropping as the wheel runs down. There are three takes. No ID or setting changed.
+- Changed, **backfires tear instead of thud**: a backfire is a double blast with a ragged, darkening tail, where it had a falling
+  note like a drum machine's under it. New with it, an unmuffled spark engine **burbles on the overrun**: let go of the
+  throttle after working it hard at speed and it pops and crackles for a second or so as the revs drop. It follows the
+  bang volume, shows no extra flame, and comes at most once every four seconds. Diesels and muffled engines do not.
+- Fixed, **goggle readings that stopped following a slow change**: the Engine Governor, MAF Sensor, Carburetor, Supercharger
+  and Dynamometer compared each reading with the one just before it instead of the one the goggles last showed, so an engine
+  that drifted slowly could go on drifting with the goggles still on the old figure. They now follow it however slowly it moves.
+- Fixed, **an alternator that made nothing after its engine broke**: broken or split while its batteries were cranking it, an
+  engine left its alternators switched off, so turning them from something else charged nothing until the engine was whole again.
+- Fixed, **a Jerry Can poured where its player may not build**: in adventure mode a can in hand still poured its fluid out into
+  the world. It now asks the same permission as a bucket.
+- Fixed, **dye on a Create: Copycats+ copycat**: 2.10.0 made a dye tint an Engine Casing inside a Create copycat, but a copycat from Create: Copycats+ (single-material and multi-state ones alike, every casing in it) ignored it. A dye now tints the casing it copies, a bucket of water washes it, and the dye is kept. Copycats+ is optional and nothing changes without it. Minecraft 1.21.1 build only for now.
+- Fixed, **text that stayed English on a server**: what a blueprint could not build and why, why a blueprint would not import,
+  what a Catalyst Port holds and the grade of a gasket were put into words by the server, so players of a dedicated
+  server read them in English whatever their language. The Turbocharger's anti-lag dial and the Summing Differential's
+  clutch dial can now be translated too.
+- Changed (speed only), **less work for the server**: a Summing Differential sends its readout when it changes, not every few
+  ticks; a Catalyst Port with nothing to refine no longer searches the recipes every tick, and one that is working
+  picks up a changed recipe within two seconds of a data pack reload; the basin hint looks at mixing recipes only.
+- Changed (code only), **less code to carry**: methods and constructors that nothing called were taken out, a cylinder's and a
+  rotor chamber's goggle status are worked out in one place, three tanks share one comparator formula, and the JEI refinery
+  page draws its arrow with JEI's current call in place of one marked for removal. Nothing a player sees or a world saves
+  changes.
+
 ## Changelog for 2.10.0
 
+- Fixed (looks only), **casing on a crankshaft, camshaft, cased shaft or cogwheel drew its borders in the wrong places**: these parts turn their model onto the shaft's axis, which turned the casing texture with it, so Create's connected textures picked tiles for the wrong sides, leaving a border where casing joined and no border where it ended (a cased shaft beside a clad cylinder or plain casing showed the wrong corner piece). The texture now stays upright on every face, as on a plain casing block. No ID, key or saved data changes, and the outline is unchanged.
+- Changed (existing engines answer a throttle sooner; the author approved moving this), **an engine answers a throttle that
+  opens further within the cycle**: a cylinder whose intake valve has shut and which has not yet fired takes in the air the
+  wider throttle would have let it draw, no more than the intake itself fills it to, so the first rise in speed comes sooner
+  after the signal (in the test four, 11 ticks instead of 20 from a nearly closed throttle, 13 instead of 19 from a third
+  open). It cannot remove the rest of the delay, which is the crank's weight and the next firing. An engine already breathing
+  freely, a steady throttle and a closing throttle are unchanged, and so is every steady-state figure. New option
+  `crankshaft.quickThrottle` (default on); turn it off for the 2.9 response exactly.
+- Changed (existing engines sound different at idle), **a throttled engine sounds harder than an idling one**: the engine
+  note's level was held so even that the same engine at idle and at full load differed by about a decibel at one speed.
+  The note now follows the load: an engine running under 10% load is turned down by about 5 dB, and the level rises
+  smoothly to what it was by 90% load, so full load is as loud as before and only idle is quieter. Load also brings in more
+  of the crack of each firing and the rush of gas down the pipes, and an idling engine cracks softer than it did, so at the
+  same speed a loaded engine is 5 to 6.5 dB louder and 13 to 16.6 dB brighter than an idling one (it was 0 to 1 and 5 to 6). Coasting,
+  cranking and braking engines and dense engines at full load are unchanged. Stabbing the throttle also makes the note bark, louder and with a harder crack, for about half a second before it settles. No ID, key or setting changed.
+- Changed (sound only), **the supercharger whines like a supercharged Hemi**: the whine keeps its 520 Hz lobe tone but now has fuller
+  overtones up to 2.1 kHz, the metallic scream of a Hellcat's blower, and the intake breathes in under it. Same loudness
+  ceiling, still rounded and steady, no wobble. No ID, key or setting changes.
+- New, **a preload dial on the Torsen Differential**: a second value box, 0 (default, as before) to 16 stress per RPM,
+  the torque each side always carries before the gear set senses a load. A small difference between the sides, as on
+  uneven ground, then counts for less, so the bias and the shares stay steady instead of twitching with every bump; a big
+  difference, such as a wheel off the ground, is still let go. The bias-ratio dial moves up a little to make room.
+- Changed (existing Offroad cars corner differently), **differentials follow the wheels through a corner**: with Create
+  Aeronautics (Sable) and Offroad, a car's wheels no longer scrub when it turns. A Differential splits its speed by how fast
+  each side's wheels roll along the ground, so the outside wheel turns faster and the inside slower whatever the loads (a
+  lock still locks). The **Torsen Differential** now holds its sides to those rolling speeds instead of an even speed while
+  the loads are within its bias ratio, so it grips and still corners; a side that loses its load past the ratio is let go
+  as before. The **Center Differential**'s open part follows the axles' rolling speeds the same way, and its viscous coupling
+  still pulls an axle that loses its grip back toward the other; its torque split dial still tilts the speeds, with the corner
+  added on top. Nothing changes when no wheel is on a moving structure, a
+  wheel is braked or in the air, or the car is nearly at rest.
+- New, **a Jerry Can can be set down**: right-click a block with one and it stands there as a block, facing you. It keeps
+  its fuel: a full can placed is full, and breaking it drops a can with the same fluid in it. A bucket or any fluid item
+  fills or empties it by right-click, and pipes, Spouts and Item Drains see it as a four-bucket tank on every side. Sneaking
+  with a can that holds a bucket or more still pours it on the ground as before; a can with less sets down. The item, its ID
+  `jerry_can`, its name key and its saved `can_fluid` are unchanged; new IDs are the block and block entity `jerry_can`.
+- Changed, **the Jerry Can is redrawn** to fit Create's chunky look: a plain red slab with one steel strap, a solid handle and a
+  brass spout cap, without the thin pressed ribs. The set-down block's outline is a quarter pixel wider to wrap the strap.
 - New, **prop wash cools a Radiator**: with Create Aeronautics (Sable) installed, a propeller or Propeller Bearing blowing
   straight at a Radiator through clear air, within the same three blocks as an Encased Fan, counts as a fan of the same RPM
-  (a small propeller at 128 RPM cools like a fan at 128). It counts on the side its wash goes to, which turns round when the
+  (a small propeller at 128 RPM cools like a fan at 128). A Propeller Bearing blows a disc as wide as its farthest sail,
+  so a Radiator beside the bearing's axis but inside its sails is cooled too, not only one dead in line. It counts on the side its wash goes to, which turns round when the
   propeller is reversed; the strongest source counts and nothing stacks. The goggles read "Prop wash" and the Radiator's
   Ponder page names it. It only ever cools more, so a build made before it can run cooler beside a propeller; setting
   `heat.propWash` to false in the server config puts that back. Nothing else moved.
+- Fixed, **a Transmission turned with a wrench after an engine drove it passes drive again**: it remembered the end the engine drove it
+  from, and after the turn that face was no end of its shaft, so it refused every drive it was given (and for good if the block beside
+  the old end was a shaft). It now forgets an end that is off its shaft. The Transmission ratio settings also refuse values that would
+  overflow a speed (a first gear past 1000 to 1, a reverse under 0.01 to 1); the config ranges are narrower, so no setting changes.
 - Fixed, **a Transmission waits to shift while a block beside it or its source is in an unloaded chunk**: a shift takes the box
   off the network and puts it back a tick later, and Create can only detach what is loaded, so on a busy server the box could
   come back attached to a stale side and turn its line with nothing driving it. Reported on a server by SilverThorn. It tries
@@ -206,6 +287,17 @@ that changes how an existing engine behaves says so in its changelog. More on
   cylinders. An Ignition Coil does not fit on it. In wear mode it wears half as fast as a plug. Recipe: a Spark Plug between
   two electron tubes over a Precision Mechanism, two to a craft. New head state `plasma` (default false) and Rotor Housing
   saved key `Plasma`, so built engines are unchanged.
+- New, **Carburetor** (`create_engines:carburetor`): an intake pipe that mixes the fuel itself, for an early engine with no
+  injectors to tune. Every cylinder on its intake network gets its shot from the air it drew in at a fixed 1.15 times
+  balanced, when an injector would have given it, so the heads on it need no Fuel Injector. It has no dial, and it overrules
+  a MAF sensor on the same intake. Goggles show the air charge and how far each shot was moved. Recipe: an iron sheet, a fluid
+  pipe and a copper sheet over an andesite casing. The venturi takes 8% of the intake's flow, and it takes only the early
+  fuels (used oil, plant oil, diesel, biodiesel, gasoline and kerosene; a pack adds one by tagging it
+  `create_engines:carburetor_fuels`): any other gives no shot, and the goggles say so, and say when a head's injector is
+  overruled. Cylinders it feeds do not count for *Dialed In* or a MAF sensor's advancements. No saved data of an existing block changes. It is drawn as a carburettor: a steel throat under a dark top plate, a wider brass float bowl with a copper lid, a red choke stem and a fuel inlet on one side, and its outline follows that.
+- New, **dyeable casing in a Create copycat**: a dye used on a copycat that is copying an Engine Casing tints the copy, and a
+  bucket of water washes it, just as on the casing itself. The dye is kept. A copycat of any other block is unchanged.
+- New, advancement **Poor Man's Injection**: run an engine whose fuel is mixed by a Carburetor.
 - New, advancement **Fourth State of Matter**: run an engine lit by a Plasma Injection System.
 - Changed, **backfires burble**: a backfire's follow-up bangs are now a run of up to four (mostly none to two) at uneven gaps,
   each softer than the last by a different amount, and the weaker ones are smaller, rounder bangs with the thud a little off
@@ -237,14 +329,30 @@ that changes how an existing engine behaves says so in its changelog. More on
   ms in Pym 0.8.5's stretcher, none at equal scale), on top of the seventh of a second the note is already made ahead for.
   The note and the shared room voice now tell Pym they have no scale, so it passes them through, and their pitch no longer
   follows the size of the structure or the listener. Sound only; no saved data or setting moves.
+- Fixed, **engine note still seconds late on a scaled structure with Pym**: Pym wraps the engine's stream even when it
+  leaves the audio alone, so the short-buffer fix did not recognise the stream and the game queued about a second of audio
+  ahead. It now sees the engine stream inside the wrapper.
 
-## Changelog for 2.9.3
-
+- Changed, **a differential follows each wheel's ground speed in a corner** (Create Aeronautics' Offroad wheels on a moving
+  structure): an open differential lets each side turn as fast as its wheels roll, so on a turn the outside wheels now spin
+  up and the inside ones slow, as a car's does, whichever way the wheels are steered or which end is steered (front, rear or
+  all-wheel). It reads how fast the structure carries each wheel along the way that wheel rolls, from Sable, so it needs no
+  setting and no forward direction. The lock dial still locks toward even, a brake signal, a wheel in the air or a
+  structure at rest leave the loads to decide as before, and the Torsen and Center Differentials are unchanged. **This moves
+  how an existing build with a differential on Offroad wheels drives in a corner**; before, the sides only parted
+  for a brake or a wheel in the air. Also fixed: the differential was meant to watch its wheel mounts every tick (2.10.0)
+  but never kept the list, so it still only noticed a wheel leaving the ground at its fifth-of-a-second look.
 - Fixed (existing builds are affected, approved by the author), **free energy from a dry engine's flywheel**: another
   mod's motor, a water wheel or any other drive could wind up an engine with no fuel at no cost in stress, and the engine
   then carried machines or a generator while it coasted down. An engine now carries nothing on speed something else gave
   it, until it has fired again, so its line reads overstressed instead. An engine that runs out of fuel still carries its
   line as it winds down. A build that used a dry engine as a flywheel store needs a real source. Reported by jl.
+- Changed (effects only), **a backfire is at most one per engine every 60 ticks (3 s)**: a rich or misfiring engine used to be able to crackle nonstop; only a turbo's anti-lag keeps the cylinders firing without that gap.
+- Changed (existing builds can be affected), **an overstressed line lifts only once its engine clears the load by 15%**: while a network is overstressed the engine offers 1/1.15 of its rating, so the line stops cycling (rev up, rating steps up, load returns, slow down, rating steps down, overstressed again, seen at `power.rpmScale` 12). A load that was only just inside the rating takes slightly longer to lift.
+- Changed (sound only), **the engine note hears a throttle change within ticks**: for 3 s after a throttle change the engine's sound summary goes out every 2 ticks instead of waiting for a new shaft speed or the 10-tick beat, so a stab of the throttle is heard at once.
+- Fixed (display only), **the shown speed dipped about 2% after a throttle change**: the quicker mean shown for 60 ticks was switched at once to the steadier one, which lags a climb or fall; its lead now fades out over 100 ticks. It reaches the shaft, goggles and readouts; the simulation does not move.
+- Fixed, **a battery's cold could read zero for up to 40 ticks after its data loaded**: a block entity's data can load after its first tick and its read then set the cold to the saved value (0 when none). The battery now looks at the air again on the next tick.
+- Fixed (looks only), **the injector assist on a rotor housing was not drawn**: it is block entity data there, so the block's model never showed it; it is now a partial model, as the Plasma Injection System is.
 
 ## Changelog for 2.9.2
 
@@ -476,8 +584,8 @@ that changes how an existing engine behaves says so in its changelog. More on
   ticks where it trailed by 9. Single-cylinder engines, uneven firing orders and engines with a dead cylinder keep the whole
   cycle and answer as before. Torque, stress capacity and steady speed are unchanged.
 - **Changed, hot exhaust glow (looks only):** the glow on an exhaust run hotter than its pipes take now fades in over 3
-  seconds instead of appearing at once. A pipe already hot when you come across it shows its full glow, and it still goes
-  out at once. The glow is no longer drawn more than 192 blocks away.
+  seconds instead of appearing at once, and fades out over the same time when the run cools instead of going out at once. A
+  pipe already hot when you come across it shows its full glow. The glow is no longer drawn more than 192 blocks away.
 - New, **the Torque-Sensing Differential**: the Differential with a bias that follows the loads instead of a
   dial, as a Torsen gear set does. It has a dark casing and its own train of two long side gears with a pair of long element gears above and
   below them. While the heavier side's load is within the bias ratio of the lighter side's, the sides

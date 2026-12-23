@@ -1,0 +1,93 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "create_engines:block/carburetor/core"
+      },
+      "when": {
+        "encased": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "create_engines:block/carburetor/arm_down"
+      },
+      "when": {
+        "down": "true",
+        "encased": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "create_engines:block/carburetor/arm_up"
+      },
+      "when": {
+        "encased": "false",
+        "up": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "create_engines:block/carburetor/arm_north"
+      },
+      "when": {
+        "encased": "false",
+        "north": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "create_engines:block/carburetor/arm_south"
+      },
+      "when": {
+        "encased": "false",
+        "south": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "create_engines:block/carburetor/arm_west"
+      },
+      "when": {
+        "encased": "false",
+        "west": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "create_engines:block/carburetor/arm_east"
+      },
+      "when": {
+        "east": "true",
+        "encased": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "create_engines:block/engine_casing/block"
+      },
+      "when": {
+        "casing_style": "plain",
+        "encased": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "create_engines:block/engine_riveted_casing/block"
+      },
+      "when": {
+        "casing_style": "riveted",
+        "encased": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "create_engines:block/engine_louvred_casing/block"
+      },
+      "when": {
+        "casing_style": "louvred",
+        "encased": "true"
+      }
+    }
+  ]
+}

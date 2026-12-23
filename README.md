@@ -91,7 +91,7 @@ The **Refining Column** is a multiblock that makes the same fuels more efficient
 wide, on a Blaze Burner or heat exchanger (or more slowly on a Create: Low-Heated Basic Burner), with Column Sections above
 and Condensers on top. Its routes are the data recipe type `create_engines:refining`, so packs can add their own. A
 **Flare Stack** burns off used oil, a **Soot Trap** catches soot from a rich exhaust, and a **Jerry Can** carries four
-buckets.
+buckets and can be set down as a tank.
 
 One **oil sump** against the engine takes oil, coolant and pilot fuel from any face. Oil ages: a spent charge adds some
 drag but damages nothing, the sump's Oil Exchange dial lets a running engine change its own oil, and an Oil Filter slows
@@ -115,6 +115,7 @@ something else is turning.
 - A 13-gear transmission with an Auto mode and Economy, Normal and Sport shift profiles.
 - Differentials: open, limited-slip, torque-sensing, a planetary Center Differential with a torque split, and a Summing
   Differential for two engines on one load.
+- A Carburetor that mixes the fuel for every head on its intake, so a crude engine needs no injectors.
 - MAF sensors and governors, including a Variable Governor that takes redstone as a hand throttle.
 - Starters, batteries (which join into banks) and alternators, with Forge Energy in and out.
 
@@ -133,8 +134,9 @@ temperature, oil, boost, rated torque, fault and gear and a battery's charge, an
 
 The exhaust note is generated from the engine's speed, firing order and build. A V-twin lopes, a six hums, a crossplane V8
 burbles where a flat-plane one does not, a diesel knocks and a dead cylinder limps. Open exhausts are louder and raspier
-than muffled ones, slow big engines hit hard on each firing, and a passing engine shifts in pitch. Turbos whistle, blow off
-and crackle. Exhaust smoke shows the mixture: a thin haze when right, black when rich, white while the block is cold.
+than muffled ones, slow big engines hit hard on each firing, and a passing engine shifts in pitch. Turbos whistle and
+flutter as you lift off, and an open exhaust burbles on the overrun. Exhaust smoke shows the mixture: a
+thin haze when right, black when rich, white while the block is cold.
 
 A **Muffler** quiets the note without costing power. **Noise-cancelling headphones** muffle the world for the wearer.
 **Engine Casing** clads cylinders, pipes, cams, shafts and cogwheels in plain, riveted, louvred or window styles and any
@@ -190,6 +192,7 @@ covers only what its checks try, not every way of playing the two together.
 | Create: The Factory Must Grow | [![TFMG 1.3.3a](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FR-unic%2Fcreate-engines%2Fbadges%2Fcompat%2Ftfmg-1.3.3a.json)](https://github.com/R-unic/create-engines/blob/badges/compat/tfmg-1.3.3a.md) |
 | Create: Petrochem | [![Petrochem 1.3.3](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FR-unic%2Fcreate-engines%2Fbadges%2Fcompat%2Fpetrochem-1.3.3.json)](https://github.com/R-unic/create-engines/blob/badges/compat/petrochem-1.3.3.md) |
 | Create: Pocket Sized | [![Pocket Sized 0.32.0](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FR-unic%2Fcreate-engines%2Fbadges%2Fcompat%2Fpocket-0.32.0.json)](https://github.com/R-unic/create-engines/blob/badges/compat/pocket-0.32.0.md) |
+| Create: Copycats+ | [![Copycats+ 3.0.11](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FR-unic%2Fcreate-engines%2Fbadges%2Fcompat%2Fcopycats-3.0.11.json)](https://github.com/R-unic/create-engines/blob/badges/compat/copycats-3.0.11.md) |
 | Create: Electro Energetics | [![Electro Energetics 1.1.4](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FR-unic%2Fcreate-engines%2Fbadges%2Fcompat%2Felectroenergetics-1.1.4.json)](https://github.com/R-unic/create-engines/blob/badges/compat/electroenergetics-1.1.4.md) |
 | Create: Atmospherics | [![Atmospherics 2.1.0](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FR-unic%2Fcreate-engines%2Fbadges%2Fcompat%2Fatmospherics-2.1.0.json)](https://github.com/R-unic/create-engines/blob/badges/compat/atmospherics-2.1.0.md) |
 | Create: Deep Seas | [![Deep Seas 3.4.8](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FR-unic%2Fcreate-engines%2Fbadges%2Fcompat%2Fdeepseas-3.4.8.json)](https://github.com/R-unic/create-engines/blob/badges/compat/deepseas-3.4.8.md) |
