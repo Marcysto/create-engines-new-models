@@ -1,10 +1,10 @@
-# CC: Tweaked 1.120.2: 90.4% (19/21)
+# CC: Tweaked 1.120.2: 80.9% (17/21)
 
 **A score is not a verdict on your game.** Below 100% does not mean you will see a problem: what failed may be
 something you never use, or something only the test machine runs into. And 100% does not mean you will see none: a score
 covers only what its checks try, not every way of playing the two together.
 
-[The run that made this score](https://github.com/Marcysto/create-engines-new-models/actions/runs/50795167256), with its logs and reports.
+[The run that made this score](https://github.com/Marcysto/create-engines-new-models/actions/runs/51443272806), with its logs and reports.
 
 ## Failed checks
 
@@ -12,8 +12,19 @@ covers only what its checks try, not every way of playing the two together.
 A computer reads a transmission's gear: a transmission offers a computer no method
 ~~~
 
-## Failed GameTests
+## Failed in the client audit
 
 ~~~text
-dryenginerunsslowerthananoiledone failed at -934974, -60, 13822812! A dry engine should top out well below an oiled one's 150+: EngineSummary[state=RUNNING, rpm=406.20865, availableTorque=3.590726, loadTorque=0.0, fuelPerMinute=19.906176, ripple=0.12924406, firing=1, cylinders=1, inertia=0.65, lubrication=0.0, starterEngaged=false, firingAngles=[F@5407d678, lines=1, thinning=0.0, roughness=0.38546 ...
+[models] block jerry_can - state Block{create_engines:jerry_can}[facing=north] has a face with the missing texture (down)
+[models] block jerry_can - state Block{create_engines:jerry_can}[facing=north] has the missing texture as its break-particle sprite
+[models] item jerry_can - has a face with the missing texture
+[render] gallery_0 has no missing-texture pink - 0.069% of the frame is the missing-texture colour
+[render] gallery_1 has no missing-texture pink - 0.086% of the frame is the missing-texture colour
+~~~
+
+## Errors in the log
+
+~~~text
+[23Dec2026 21:50:17.107] [Worker-Main-3/WARN] [net.minecraft.client.resources.model.ModelBakery/]: Unable to load model: 'create_engines:block/jerry_can/item' referenced from: create_engines:block/jerry_can/item: java.io.FileNotFoundException: create_engines:models/block/jerry_can/item.json
+[23Dec2026 21:52:04.162] [Worker-Main-1/WARN] [net.minecraft.client.resources.model.ModelBakery/]: Unable to load model: 'create_engines:block/jerry_can/item' referenced from: create_engines:block/jerry_can/item: java.io.FileNotFoundException: create_engines:models/block/jerry_can/item.json
 ~~~

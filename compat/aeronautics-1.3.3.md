@@ -1,18 +1,30 @@
-# Aeronautics 1.3.3: 94.7% (18/19)
+# Aeronautics 1.3.3: 78.9% (15/19)
 
 **A score is not a verdict on your game.** Below 100% does not mean you will see a problem: what failed may be
 something you never use, or something only the test machine runs into. And 100% does not mean you will see none: a score
 covers only what its checks try, not every way of playing the two together.
 
-[The run that made this score](https://github.com/Marcysto/create-engines-new-models/actions/runs/50795167256), with its logs and reports.
+[The run that made this score](https://github.com/Marcysto/create-engines-new-models/actions/runs/51443272806), with its logs and reports.
+
+## Failed in the client audit
+
+~~~text
+[models] block jerry_can - state Block{create_engines:jerry_can}[facing=north] has a face with the missing texture (down)
+[models] block jerry_can - state Block{create_engines:jerry_can}[facing=north] has the missing texture as its break-particle sprite
+[models] item jerry_can - has a face with the missing texture
+[render] gallery_0 has no missing-texture pink - 0.070% of the frame is the missing-texture colour
+[render] gallery_1 has no missing-texture pink - 0.085% of the frame is the missing-texture colour
+~~~
 
 ## Failed GameTests
 
 ~~~text
-arevvedrotarywithatransmissioncarriedintoastructurekeepsbothsidescurrent failed at -944365, -60, 11945065! At tick 1585 the engine stopped: engine 0.0 rpm, STALLED
-arevvedrotarywithaloopcarriedintoastructureisneverdrivenbyit failed at -944312, -60, 11945065! At tick 1585 the engine stopped: engine 0.0 rpm, STALLED
-arevvedrotarycarriedintoastructurekeepsitsshaftcurrent failed at -944418, -60, 11945119! At tick 1585 the engine stopped: engine 0.0 rpm, STALLED
-adrycellisnotwornbythecoldbutaplainbatteryis failed at -944203, -60, 11945119! Both are in the cold: 0.0
-apropellerblowingataradiatorcoolsitandflippingitmovesthewash failed at -944334, -60, 11945341! the wash is on exactly one side of a propeller, got false then false when reversed; first thrust 15.999995231628418 airflow 1.5999995470046926 active true facing north airflow 1.0, then thrust -15.999995231628418 airflow -1.5999995470046926 active true facing north motor -16.0
-dryenginerunsslowerthananoiledone failed at -944270, -60, 11948677! A dry engine should top out well below an oiled one's 150+: EngineSummary[state=RUNNING, rpm=406.20865, availableTorque=3.590726, loadTorque=0.0, fuelPerMinute=19.906176, ripple=0.12924406, firing=1, cylinders=1, inertia=0.65, lubrication=0.0, starterEngaged=false, firingAngles=[F@652642af, lines=1, thinning=0.0, roughness=0.38546 ...
+adesignenginereadstheworldatitsanchor failed at -14236610, -60, -12914076! Air at the design cell should be full: 0.9860938450892236
+~~~
+
+## Errors in the log
+
+~~~text
+[23Dec2026 21:35:54.132] [Worker-Main-2/WARN] [net.minecraft.client.resources.model.ModelBakery/]: Unable to load model: 'create_engines:block/jerry_can/item' referenced from: create_engines:block/jerry_can/item: java.io.FileNotFoundException: create_engines:models/block/jerry_can/item.json
+[23Dec2026 21:37:52.736] [Worker-Main-3/WARN] [net.minecraft.client.resources.model.ModelBakery/]: Unable to load model: 'create_engines:block/jerry_can/item' referenced from: create_engines:block/jerry_can/item: java.io.FileNotFoundException: create_engines:models/block/jerry_can/item.json
 ~~~
