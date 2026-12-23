@@ -6,7 +6,9 @@
 #   textures/block/piston_steel.png
 models/block/air_intake/*
 models/block/intake_manifold/*
+models/block/black_box
 textures/block/intake_core.png
 models/block/cylinder_head/*
 textures/block/copper_casing.png
 textures/block/cast_iron.png
+textures/block/intake_manifold.png

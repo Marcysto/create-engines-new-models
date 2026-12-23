@@ -3,45 +3,21 @@
 	"credit": "Made with Blockbench",
 	"parent": "block/block",
 	"textures": {
-		"particle": "create_engines:block/copper_panel",
-		"pipe": "create_engines:block/copper_panel",
-		"bead": "create_engines:block/copper"
+		"4": "create_engines:block/intake_core",
+		"particle": "create_engines:block/copper_panel"
 	},
 	"elements": [
 		{
-			"from": [4.5, 5, 5],
-			"to": [11.5, 11, 11],
+			"from": [3, 3, 3],
+			"to": [13, 13, 13],
+			"rotation": {"angle": 0, "axis": "y", "origin": [-2, -2, -2]},
 			"faces": {
-				"north": {"uv": [4.5, 5, 11.5, 11], "texture": "#pipe"},
-				"east": {"uv": [5, 5, 11, 11], "texture": "#pipe"},
-				"south": {"uv": [4.5, 5, 11.5, 11], "texture": "#pipe"},
-				"west": {"uv": [5, 5, 11, 11], "texture": "#pipe"},
-				"up": {"uv": [4.5, 5, 11.5, 11], "texture": "#pipe"},
-				"down": {"uv": [4.5, 5, 11.5, 11], "texture": "#pipe"}
-			}
-		},
-		{
-			"from": [4.25, 4.25, 4.25],
-			"to": [11.75, 11.75, 11.75],
-			"faces": {
-				"north": {"uv": [4.25, 4.25, 11.75, 11.75], "texture": "#bead"},
-				"east": {"uv": [4.25, 4.25, 11.75, 11.75], "texture": "#bead"},
-				"south": {"uv": [4.25, 4.25, 11.75, 11.75], "texture": "#bead"},
-				"west": {"uv": [4.25, 4.25, 11.75, 11.75], "texture": "#bead"},
-				"up": {"uv": [4.25, 4.25, 11.75, 11.75], "texture": "#bead"},
-				"down": {"uv": [4.25, 4.25, 11.75, 11.75], "texture": "#bead"}
-			}
-		},
-		{
-			"from": [6.5, 4, 4],
-			"to": [9.5, 12, 12],
-			"faces": {
-				"north": {"uv": [6.5, 4, 9.5, 12], "texture": "#bead"},
-				"east": {"uv": [4, 4, 12, 12], "texture": "#bead"},
-				"south": {"uv": [6.5, 4, 9.5, 12], "texture": "#bead"},
-				"west": {"uv": [4, 4, 12, 12], "texture": "#bead"},
-				"up": {"uv": [6.5, 4, 9.5, 12], "texture": "#bead"},
-				"down": {"uv": [6.5, 4, 9.5, 12], "texture": "#bead"}
+				"north": {"uv": [3, 3, 13, 13], "texture": "#4"},
+				"east": {"uv": [3, 3, 13, 13], "texture": "#4"},
+				"south": {"uv": [3, 3, 13, 13], "texture": "#4"},
+				"west": {"uv": [3, 3, 13, 13], "texture": "#4"},
+				"up": {"uv": [3, 3, 13, 13], "texture": "#4"},
+				"down": {"uv": [3, 3, 13, 13], "texture": "#4"}
 			}
 		}
 	]

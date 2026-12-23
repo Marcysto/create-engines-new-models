@@ -3,61 +3,34 @@
 	"credit": "Made with Blockbench",
 	"parent": "block/block",
 	"textures": {
-		"bead": "create_engines:block/copper",
-		"gasket": "create_engines:block/black_oxide",
-		"particle": "create_engines:block/cast_iron"
+		"1": "create_engines:block/intake_manifold",
+		"particle": "create_engines:block/intake_manifold"
 	},
 	"elements": [
-		{
-			"from": [5, 11, 5],
-			"to": [11, 14, 11],
-			"rotation": {"angle": 0, "axis": "y", "origin": [8, 8, 8]},
-			"faces": {
-				"north": {"uv": [5, 11, 11, 14], "rotation": 180, "texture": "#bead"},
-				"east": {"uv": [5, 11, 11, 14], "rotation": 180, "texture": "#bead"},
-				"south": {"uv": [5, 11, 11, 14], "rotation": 180, "texture": "#bead"},
-				"west": {"uv": [5, 11, 11, 14], "rotation": 180, "texture": "#bead"},
-				"up": {"uv": [5, 5, 11, 11], "rotation": 180, "texture": "#bead"},
-				"down": {"uv": [5, 5, 11, 11], "rotation": 180, "texture": "#bead"}
-			}
-		},
 		{
 			"from": [3, 14, 3],
 			"to": [13, 16, 13],
 			"rotation": {"angle": 0, "axis": "y", "origin": [8, 8, 8]},
 			"faces": {
-				"north": {"uv": [3, 12, 13, 14], "rotation": 180, "texture": "#bead"},
-				"east": {"uv": [3, 12, 13, 14], "rotation": 180, "texture": "#bead"},
-				"south": {"uv": [3, 12, 13, 14], "rotation": 180, "texture": "#bead"},
-				"west": {"uv": [3, 12, 13, 14], "rotation": 180, "texture": "#bead"},
-				"up": {"uv": [3, 3, 13, 13], "rotation": 180, "texture": "#bead"},
-				"down": {"uv": [3, 3, 13, 13], "rotation": 180, "texture": "#bead"}
-			}
-		},
-		{
-			"from": [4, 13, 4],
-			"to": [12, 14, 12],
-			"rotation": {"angle": 0, "axis": "y", "origin": [8, 8, 8]},
-			"faces": {
-				"north": {"uv": [4, 13, 12, 14], "rotation": 180, "texture": "#gasket"},
-				"east": {"uv": [4, 13, 12, 14], "rotation": 180, "texture": "#gasket"},
-				"south": {"uv": [4, 13, 12, 14], "rotation": 180, "texture": "#gasket"},
-				"west": {"uv": [4, 13, 12, 14], "rotation": 180, "texture": "#gasket"},
-				"up": {"uv": [4, 4, 12, 12], "rotation": 180, "texture": "#gasket"},
-				"down": {"uv": [4, 4, 12, 12], "rotation": 180, "texture": "#gasket"}
+				"north": {"uv": [0, 0, 10, 2], "rotation": 180, "texture": "#1"},
+				"east": {"uv": [0, 0, 10, 2], "rotation": 180, "texture": "#1"},
+				"south": {"uv": [0, 0, 10, 2], "rotation": 180, "texture": "#1"},
+				"west": {"uv": [0, 0, 10, 2], "texture": "#1"},
+				"up": {"uv": [3, 3, 13, 13], "rotation": 270, "texture": "#1"},
+				"down": {"uv": [0, 6, 10, 16], "rotation": 90, "texture": "#1"}
 			}
 		},
 		{
 			"from": [4, 10, 4],
-			"to": [12, 11, 12],
+			"to": [12, 14, 12],
 			"rotation": {"angle": 0, "axis": "y", "origin": [8, 8, 8]},
 			"faces": {
-				"north": {"uv": [4, 10, 12, 11], "rotation": 180, "texture": "#bead"},
-				"east": {"uv": [4, 10, 12, 11], "rotation": 180, "texture": "#bead"},
-				"south": {"uv": [4, 10, 12, 11], "rotation": 180, "texture": "#bead"},
-				"west": {"uv": [4, 10, 12, 11], "rotation": 180, "texture": "#bead"},
-				"up": {"uv": [4, 4, 12, 12], "rotation": 180, "texture": "#bead"},
-				"down": {"uv": [4, 4, 12, 12], "rotation": 180, "texture": "#bead"}
+				"north": {"uv": [1, 8, 5, 16], "rotation": 90, "texture": "#1"},
+				"east": {"uv": [1, 8, 5, 16], "rotation": 90, "texture": "#1"},
+				"south": {"uv": [1, 8, 5, 16], "rotation": 90, "texture": "#1"},
+				"west": {"uv": [1, 8, 5, 16], "rotation": 90, "texture": "#1"},
+				"up": {"uv": [0, 0, 8, 8], "rotation": 180, "texture": "#1"},
+				"down": {"uv": [0, 0, 8, 8], "texture": "#1"}
 			}
 		}
 	]

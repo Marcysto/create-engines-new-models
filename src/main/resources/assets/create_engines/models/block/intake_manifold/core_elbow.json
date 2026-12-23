@@ -3,21 +3,21 @@
 	"credit": "Made with Blockbench",
 	"parent": "block/block",
 	"textures": {
-		"bead": "create_engines:block/copper",
+		"4": "create_engines:block/intake_core",
 		"particle": "create_engines:block/copper_panel"
 	},
 	"elements": [
 		{
-			"from": [4, 4, 4],
-			"to": [12.001, 12.001, 12.001],
-			"rotation": {"angle": 0, "axis": "y", "origin": [-0.25, -0.25, -0.25]},
+			"from": [3, 3, 3],
+			"to": [13, 13, 13],
+			"rotation": {"angle": 0, "axis": "y", "origin": [-2, -2, -2]},
 			"faces": {
-				"north": {"uv": [4, 4, 12, 12], "texture": "#bead"},
-				"east": {"uv": [4, 4, 12, 12], "texture": "#bead"},
-				"south": {"uv": [4, 4, 12, 12], "texture": "#bead"},
-				"west": {"uv": [4, 4, 12, 12], "texture": "#bead"},
-				"up": {"uv": [4, 4, 12, 12], "texture": "#bead"},
-				"down": {"uv": [4, 4, 12, 12], "texture": "#bead"}
+				"north": {"uv": [3, 3, 13, 13], "texture": "#4"},
+				"east": {"uv": [3, 3, 13, 13], "texture": "#4"},
+				"south": {"uv": [3, 3, 13, 13], "texture": "#4"},
+				"west": {"uv": [3, 3, 13, 13], "texture": "#4"},
+				"up": {"uv": [3, 3, 13, 13], "texture": "#4"},
+				"down": {"uv": [3, 3, 13, 13], "texture": "#4"}
 			}
 		}
 	]

@@ -1,157 +1,24 @@
 {
-  "parent": "block/block",
-  "textures": {
-    "pipe": "create_engines:block/intake_pipe",
-    "bead": "create_engines:block/copper",
-    "flange": "create_engines:block/intake_flange",
-    "gasket": "create_engines:block/black_oxide",
-    "bolt": "create_engines:block/brass",
-    "particle": "create_engines:block/copper"
-  },
-  "elements": [
-    {
-      "from": [
-        5,
-        4.5,
-        5
-      ],
-      "to": [
-        11,
-        11.5,
-        11
-      ],
-      "faces": {
-        "north": {
-          "texture": "#pipe",
-          "uv": [
-            0,
-            0,
-            7,
-            6
-          ],
-          "rotation": 90
-        },
-        "south": {
-          "texture": "#pipe",
-          "uv": [
-            0,
-            0,
-            7,
-            6
-          ],
-          "rotation": 90
-        },
-        "east": {
-          "texture": "#pipe",
-          "uv": [
-            0,
-            0,
-            7,
-            6
-          ],
-          "rotation": 90
-        },
-        "west": {
-          "texture": "#pipe",
-          "uv": [
-            0,
-            0,
-            7,
-            6
-          ],
-          "rotation": 90
-        },
-        "up": {
-          "texture": "#pipe",
-          "uv": [
-            0,
-            6,
-            7,
-            13
-          ]
-        },
-        "down": {
-          "texture": "#pipe",
-          "uv": [
-            0,
-            6,
-            7,
-            13
-          ]
-        }
-      }
-    },
-    {
-      "from": [
-        4,
-        6,
-        4
-      ],
-      "to": [
-        12,
-        10,
-        12
-      ],
-      "faces": {
-        "north": {
-          "texture": "#pipe",
-          "uv": [
-            8,
-            0,
-            12,
-            8
-          ],
-          "rotation": 90
-        },
-        "south": {
-          "texture": "#pipe",
-          "uv": [
-            8,
-            0,
-            12,
-            8
-          ],
-          "rotation": 90
-        },
-        "east": {
-          "texture": "#pipe",
-          "uv": [
-            8,
-            0,
-            12,
-            8
-          ],
-          "rotation": 90
-        },
-        "west": {
-          "texture": "#pipe",
-          "uv": [
-            8,
-            0,
-            12,
-            8
-          ],
-          "rotation": 90
-        },
-        "up": {
-          "texture": "#pipe",
-          "uv": [
-            8,
-            8,
-            16,
-            16
-          ]
-        },
-        "down": {
-          "texture": "#pipe",
-          "uv": [
-            8,
-            8,
-            16,
-            16
-          ]
-        }
-      }
-    }
-  ]
+	"format_version": "26.3",
+	"credit": "Made with Blockbench",
+	"parent": "block/block",
+	"textures": {
+		"4": "create_engines:block/intake_core",
+		"particle": "create_engines:block/copper_panel"
+	},
+	"elements": [
+		{
+			"from": [3, 3, 3],
+			"to": [13, 13, 13],
+			"rotation": {"angle": 0, "axis": "y", "origin": [-2, -2, -2]},
+			"faces": {
+				"north": {"uv": [3, 3, 13, 13], "texture": "#4"},
+				"east": {"uv": [3, 3, 13, 13], "texture": "#4"},
+				"south": {"uv": [3, 3, 13, 13], "texture": "#4"},
+				"west": {"uv": [3, 3, 13, 13], "texture": "#4"},
+				"up": {"uv": [3, 3, 13, 13], "texture": "#4"},
+				"down": {"uv": [3, 3, 13, 13], "texture": "#4"}
+			}
+		}
+	]
 }
