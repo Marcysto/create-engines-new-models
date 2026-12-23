@@ -5,8 +5,9 @@ package com.createengines.content;
  * engine falls only some 10 dB between firings, where pipes struck one firing at a time fall silent. Two things fill the
  * space. The <i>chambers</i> after the pipes spread each pulse over a few hundredths of a second down paths of unrelated
  * lengths, so no pipe is heard ringing one clean note by itself. The <i>roar</i> is the gas still tearing through the
- * system: uneven low noise that swells with the pulses and is still dying when the next arrives. What is left is then
- * rolled off at the top, as a long exhaust does. Each stream (the open outlets, the muffled ones) has one of its own.
+ * system: uneven low noise that swells with the pulses and is still dying when the next arrives. Both are then rolled off at
+ * the top, as a long exhaust does, the roar well before the pulse: recordings of real engines are bright in step with their
+ * firings and dull between them, and one roll-off for both left either a hum or a hiss. Each stream (the open outlets, the muffled ones) has one of its own.
  * Pure Java; the sound thread alone uses it.
  */
 final class NoteSystem {
@@ -40,6 +41,11 @@ final class NoteSystem {
 	/** How much of the pulse is heard as it left the pipes, and how much by way of the chambers. */
 	private static final float DIRECT = 0.8f;
 	private static final float SPREAD = 0.45f;
+	/** The same after a muffler, whose own chambers smear a pulse out before anything leaves them. */
+	private static final float MUFFLED_DIRECT = 0.45f;
+	private static final float MUFFLED_SPREAD = 0.7f;
+	private final float direct;
+	private final float spreading;
 
 	/** The band most of the roar is in, the higher one that gives it its grain, and how much of that there is. */
 	private static final float ROAR_TOP = pole(420);
@@ -88,6 +94,13 @@ final class NoteSystem {
 	private float topOne;
 	private float topTwo;
 	private float topAmount = 1;
+	/** How many times higher than the roar the pulse rolls off, straight out of a pipe and after a muffler. */
+	private static final float OPEN_EDGE = 4.5f;
+	private static final float MUFFLED_EDGE = 1f;
+	private final float edge;
+	private float edgeOne;
+	private float edgeTwo;
+	private float edgeAmount = 1;
 	private NoteTimbre tuned;
 	private float bend = 1;
 	/** The roar's band as it is bent: it fills most of what lies between firings, and left still it hid the rest rising. */
@@ -107,7 +120,11 @@ final class NoteSystem {
 	}
 	private int random;
 
-	NoteSystem(int seed) {
+	/** @param muffled whether what it is given has come through mufflers */
+	NoteSystem(int seed, boolean muffled) {
+		edge = muffled ? MUFFLED_EDGE : OPEN_EDGE;
+		direct = muffled ? MUFFLED_DIRECT : DIRECT;
+		spreading = muffled ? MUFFLED_SPREAD : SPREAD;
 		random = seed;
 	}
 
@@ -135,11 +152,12 @@ final class NoteSystem {
 		if (timbre != tuned) {
 			tuned = timbre;
 			topAmount = pole(timbre.topHz() * bend);
+			edgeAmount = pole(timbre.topHz() * bend * edge);
 		}
 		float spread = in;
 		for (Chamber chamber : chambers)
 			spread = chamber.next(spread);
-		float pulse = in * DIRECT + spread * SPREAD;
+		float pulse = in * direct + spread * spreading;
 
 		float square = pulse * pulse;
 		power = square > power ? power + SWELL * (square - power) : power * release;
@@ -164,9 +182,11 @@ final class NoteSystem {
 		strength = Denormals.flush(strength + EASE * ((float) Math.sqrt(Math.max(power, FLOOR_SHARE * usual)) - strength));
 		float roar = noise * strength * ROAR_GAIN * (BARE_GAIN + (1 - BARE_GAIN) * covered) * timbre.roar() * kept;
 
-		topOne = Denormals.flush(topOne + topAmount * (pulse + roar - topOne));
+		topOne = Denormals.flush(topOne + topAmount * (roar - topOne));
 		topTwo = Denormals.flush(topTwo + topAmount * (topOne - topTwo));
-		return topTwo;
+		edgeOne = Denormals.flush(edgeOne + edgeAmount * (pulse - edgeOne));
+		edgeTwo = Denormals.flush(edgeTwo + edgeAmount * (edgeOne - edgeTwo));
+		return edgeTwo + topTwo;
 	}
 
 	/** Whether the chambers and the roar have died away. */
@@ -177,6 +197,6 @@ final class NoteSystem {
 	void clear() {
 		for (Chamber chamber : chambers)
 			chamber.clear();
-		power = usual = strength = roarTop = roarFloor = rasp = flutter = topOne = topTwo = 0;
+		power = usual = strength = roarTop = roarFloor = rasp = flutter = topOne = topTwo = edgeOne = edgeTwo = 0;
 	}
 }

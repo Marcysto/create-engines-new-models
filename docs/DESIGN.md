@@ -693,7 +693,7 @@ spec instead was rejected: config screens look for a `ModConfigSpec`. The table 
   knock, chuff and rumble, and the single pipe echo described elsewhere in this section. The note is made at 32 kHz.
   - *Grains.* `tools/engine_grains.py` synthesizes single firings into `assets/create_engines/engine_grains.bin` (176
     grains, 500 kB, nothing recorded): the blow-down's body by ignition, 3 cylinder sizes and 3 loads, the flame front's
-    crack by size, and a diesel's double knock, 8 takes of each. `EngineGrains` reads them once; they are stored as differences
+    crack by size, and a diesel's double knock, 8 takes of each (the crack and knock were remade on 2026-12-23, below). `EngineGrains` reads them once; they are stored as differences
     between samples, low bytes first, which packs to about 200 kB in the jar. A firing strikes the
     same take of the two loads either side of its own, never the take its outlet struck last (`nextTake`). Strikes are
     overlapped into a ring (`GrainBus`), so a sample costs the same however many firings overlap.
@@ -795,7 +795,7 @@ spec instead was rejected: config screens look for a `ModConfigSpec`. The table 
   - *Size.* `EngineNoteVoicing.size` now takes a sixth off for each doubling of the cylinder count, not a quarter: 1 for
     a single, 0.83 a twin, 0.67 a four, 0.5 a V8, 0.33 for sixteen.
   - *Boom.* Each outlet has a slow resonance (`NoteBoom`) near 55 Hz, a little lower on a longer run, which every firing
-    sets going and which falls to about a third in 70 ms. How much a build has is `EngineNoteVoicing.depth`: none up to
+    sets going and which falls to about a third in 58 ms (70 until 2026-12-23). How much a build has is `EngineNoteVoicing.depth`: none up to
     two cylinders, half at four, all from eight. It is there to carry one firing to the next, so it goes steeply as
     firings pass about 28 a second.
   - *Lope.* A firing is as strong as its own outlet's wait for it, within 0.7 to 1.35 (`EngineNoteVoicing.lope`). An
@@ -933,6 +933,30 @@ spec instead was rejected: config screens look for a `ModConfigSpec`. The table 
   as before. Held by `NoteTipInTest`.
   A lift-off now does the opposite (2026-12-20): a load falling 4 full ranges a second dips the level by up to 28%, recovering over
   about 0.3 s, as an intake chokes when the throttle snaps shut. It only turns the level down, so it cannot clip.
+- **Firings set beside recordings (2026-12-23).** The author asked for firings that sound less electronic, tuned to real
+  engines. Twelve openly licensed recordings from Wikimedia Commons (crossplane and flat-plane V8s, V10s, V12s, a V6) and
+  some from Freesound (straight fours, a six-cylinder diesel, slow stationary and motorcycle singles) were measured, and
+  none ships. Against them the note was dull and it hummed: revved out, what lay from 1.25 to 5 kHz was 10 to 20 dB
+  weaker than the recordings', the V10 was close to a pure sine, and a steady hum near 100 Hz lay under every fast engine.
+  - *Leaning waves* (`NoteShock`). A strong wave in a pipe steepens: its hot crest outruns its trough. Each outlet's wave
+    now does, by up to 46 samples of travel at full load, less at idle, with soft cylinders and through a muffler. The
+    brightness is harmonics of the firing itself, not noise laid on it, and it grows with the throttle.
+  - *Two roll-offs* (`NoteSystem`). The pulse is let through 4.5 times higher than the roar, which keeps the old one, so the
+    top is in step with the firings and the gaps are no hissier. After a muffler both roll off as before, and its
+    chambers smear the pulse more.
+  - *Crack.* A jet's hiss falls in pitch as the cylinder empties, so the crack is now noise dropping from about 5 kHz to
+    900 Hz and breaking up as it goes, about twice as long, instead of one narrow band. It has halved by 40 firings a second (was 20).
+  - *Knock.* A diesel's rings four modes of the block, from 1.15 to 3.3 kHz, in a mix of its own each time. It was one tone at 2.7 kHz.
+  - *Under it.* The thump is halved by 160 firings a second and the tone by 350, and the boom falls to a third in 58 ms.
+  - *Measured offline*, dB of the whole at 92% of top speed and full load, 1.25 to 2.5 and 2.5 to 5 kHz: V10 -25 and -34
+    before, -12 and -20 now (three recorded, -7 to -11 and -5 to -18); V12 -16 and -32 before, -8 and -14 now (three, -7 to
+    -11 and -8 to -13); crossplane V8 -19 and -26 before, -14 and -18 now (three, -11 to -21 and -15 to -25); V6 -27 and
+    -40 before, -16 and -21 now (one, -13 and -16). An idle is still duller than the recordings, as the throttle has to be
+    heard opening (`ThrottleAggressionTest`). At 256 RPM a firing is a cough across the middle, no longer a tick over a hum.
+  - What each outlet does moved out of `EngineNoteSynth` into `NoteOutlets`. The most costly voice measured 521 of its 600 ns a sample.
+  - It changes how existing builds sound, at the author's request: a release exception to record for the next release.
+    Not heard by the author yet; the sound bench was not run.
+  - Tests: `NoteShockTest`; the earlier note tests kept every limit they had.
 - **Dense engines (2026-11-28).** The author found many cylinders at high revs, above all with `rpmScale`, one rough,
   airy tone no louder than a modest engine, with a whistle. Offline renders: past about 30 firings a second the level
   stayed near -10 dB, up to 70% of the sound was not periodic with the engine's cycle, and one firing harmonic on a

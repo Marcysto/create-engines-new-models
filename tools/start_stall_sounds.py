@@ -13,7 +13,7 @@ from sound_dsp import finish
 # EngineNoteSynth.java's weights, at the scale it plays at
 SCALE = 0.07
 BODY_WEIGHT = 110
-CRACK_WEIGHT = 100
+CRACK_WEIGHT = 105
 THUMP_WEIGHT = 0.35
 # NoteBangs.java's
 ROCK_BODY = 170

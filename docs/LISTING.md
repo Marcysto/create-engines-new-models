@@ -180,6 +180,12 @@ that changes how an existing engine behaves says so in its changelog. More on
 
 ## Changelog for 3.0.0
 
+- Changed, **engines sound like engines**: every firing is remade against recordings of real ones (crossplane and flat-plane
+  V8s, V6s, V10s, V12s, fours, diesels and slow singles; none of them is in the mod). An engine worked hard now blares, with
+  an edge that comes from the firings themselves and opens with the throttle, where it used to hum: a revving V10 or V12
+  screams, a crossplane V8 snarls, a four rasps. Each firing of a slow engine is a cough of gas instead of a tick, a diesel
+  clatters instead of ticking on one note, and the steady hum under fast engines is gone. Existing engines sound different;
+  nothing else about them changes. No ID, key or setting changed.
 - Fixed, **goggle readings that stopped following a slow change**: the Engine Governor, MAF Sensor, Carburetor, Supercharger
   and Dynamometer compared each reading with the one just before it instead of the one the goggles last showed, so an engine
   that drifted slowly could go on drifting with the goggles still on the old figure. They now follow it however slowly it moves.
