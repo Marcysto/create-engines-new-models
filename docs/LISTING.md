@@ -227,7 +227,9 @@ changes how an existing engine behaves says so in its changelog. More on
   In the wear mode a tired pack is serviced on the designer: load it, and the designer counts its worn parts and names each
   one, what has failed and whether a Service Kit or a new part sets it right. Kits and parts work on the build as they do on
   an engine in the world, for the same cost, and it packs again in the casing it came in.
-  A fluid tank that pipes join to the engine is the pack's fuel tank. Gears, chain drives and belts of any mod that turns
+  Tanks and item vaults set together join into one, as in the
+  world. A fluid tank that pipes join to the engine is the pack's fuel tank, and its fuel is what the designer rates and
+  tries out the engine on. Gears, chain drives and belts of any mod that turns
   with Create work inside a pack, among them the flanged cogwheels and chains of Create: Bits 'n' Bobs, and so do Create:
   Connected's Fluid Vessels (as tanks) and Item Silos, which keep what they hold.
   Every pack also takes a **pack casing** of its size, crafted from brass, with a precision mechanism for each smaller step and

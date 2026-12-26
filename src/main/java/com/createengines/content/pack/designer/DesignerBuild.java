@@ -120,6 +120,7 @@ public final class DesignerBuild {
 		// Blocks set down all at once are not each to be heard
 		level.open(null);
 		design.fill(level, DesignerGrid.at(corner), world);
+		DesignerMultiblocks.join(level, blocks());
 		level.open(heard);
 	}
 

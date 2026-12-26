@@ -172,6 +172,7 @@ public final class DesignerLinks {
 			if (!segment.equals(at) && design.getBlockEntity(segment) instanceof BeltBlockEntity be && be.hasPulley())
 				pulleys.add(segment);
 		var axis = belt.isEmpty() ? null : ((BeltBlock) AllBlocks.BELT.get()).getRotationAxis(design.getBlockState(at));
+		DesignerMultiblocks.leaving(design, at);
 		drops.addAll(DesignerHands.breakOff(world, design, at, origin, player));
 		for (BlockPos segment : belt)
 			if (!segment.equals(at))

@@ -25,6 +25,8 @@ import com.createengines.registry.CEComponents;
 import com.createengines.registry.CEFluids;
 import com.createengines.registry.CEItems;
 import com.createengines.registry.CEPackBlocks;
+import com.simibubi.create.AllBlocks;
+import com.simibubi.create.content.fluids.tank.FluidTankBlockEntity;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -35,6 +37,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.fluids.FluidStack;
@@ -221,6 +224,36 @@ public class DesignerEditorGameTests {
 		helper.assertTrue(standing(designer, beside).getValue(PortOpeningBlock.FACING) == Direction.EAST,
 			"Turned to face away: " + standing(designer, beside));
 		helper.assertTrue(open(designer, CELL, Direction.EAST), "and the pipe opens to it: " + standing(designer, CELL));
+		helper.succeed();
+	}
+
+	private static FluidTankBlockEntity tank(BenchtopDesignerBlockEntity designer, BlockPos cell) {
+		return (FluidTankBlockEntity) designer.build()
+			.level()
+			.getBlockEntity(DesignerGrid.at(cell));
+	}
+
+	@GameTest(template = "empty_large", timeoutTicks = 200)
+	public static void tanksJoinOnTheDesignerAndKeepTheirFluidApartAgain(GameTestHelper helper) {
+		BenchtopDesignerBlockEntity designer = designer(helper);
+		Player player = player(helper, GameType.CREATIVE);
+		Held held = new Held();
+		held.stack = AllBlocks.FLUID_TANK.asStack();
+		edit(helper, player, designer, DesignerEditor.Op.USE, CELL, Direction.UP, held);
+		tank(designer, CELL).getTankInventory()
+			.fill(new FluidStack(Fluids.WATER, 3000), FluidAction.EXECUTE);
+		edit(helper, player, designer, DesignerEditor.Op.USE, CELL, Direction.UP, held);
+		FluidTankBlockEntity upper = tank(designer, CELL.above());
+		helper.assertTrue(upper.getController()
+			.equals(tank(designer, CELL).getBlockPos()) && tank(designer, CELL).getHeight() == 2,
+			"A tank set on a tank is one tank with it: " + upper.getController());
+
+		edit(helper, player, designer, DesignerEditor.Op.TAKE_BLOCK, CELL, Direction.UP, held);
+		upper = tank(designer, CELL.above());
+		helper.assertTrue(upper.isController() && upper.getHeight() == 1, "The one left stands alone: " + upper.getController());
+		helper.assertTrue(upper.getTankInventory()
+			.getFluidAmount() == 3000, "and has the fluid: " + upper.getTankInventory()
+				.getFluidAmount());
 		helper.succeed();
 	}
 

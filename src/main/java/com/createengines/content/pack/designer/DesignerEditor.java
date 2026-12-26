@@ -279,5 +279,6 @@ public final class DesignerEditor {
 			else
 				design.setBlock(at, settled, 3);
 		}
+		DesignerMultiblocks.join(design, build.blocks());
 	}
 }

@@ -205,6 +205,8 @@ public final class DesignerCommands {
 			design.setBlock(origin.offset(part.x(), part.y(), part.z()), BlueprintBuilder.stateOf(part), 3);
 		for (Blueprint.Part part : blueprint.parts())
 			BlueprintBuilder.setDials(design, origin.offset(part.x(), part.y(), part.z()), part);
+		DesignerMultiblocks.join(design, designer.build()
+			.blocks());
 		designer.changed();
 		return true;
 	}
