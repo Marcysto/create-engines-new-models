@@ -7,6 +7,7 @@ import java.util.function.Consumer;
 import java.util.function.Supplier;
 
 import com.createengines.CreateEngines;
+import com.createengines.content.cylinder.CylinderBlockEntity;
 import com.createengines.content.head.CylinderHeadBlockEntity;
 import com.createengines.content.blueprint.PartPayment;
 import com.createengines.content.pack.PackSize;
@@ -15,6 +16,7 @@ import com.createengines.content.pack.PackedEngine;
 import com.createengines.content.pack.PackedEngineBlockEntity;
 import com.createengines.content.pack.assembly.PackPlan;
 import com.createengines.content.pack.designer.BenchtopDesignerBlockEntity;
+import com.createengines.engine.sim.Tuning;
 import com.createengines.gametest.TestEngine;
 import com.createengines.registry.CEBlocks;
 import com.createengines.registry.CEFluids;
@@ -128,17 +130,20 @@ final class VisualSmokeTestDesigner {
 
 		tabs(start + 356);
 		rowsAndDraft(start + 800);
+		worn(start + 900);
 
 		// The sizes a player's window gives: the smallest scaled screen there is, and a full high definition one
-		STEPS.add(new Step(start + 940, () -> Minecraft.getInstance()
+		STEPS.add(new Step(start + 1040, () -> Minecraft.getInstance()
 			.getWindow()
 			.setWindowed(1280, 720)));
-		STEPS.add(new Step(start + 960, () -> shot("designer_1280")));
-		STEPS.add(new Step(start + 962, () -> Minecraft.getInstance()
+		over(start + 1045, 190, 10);
+		STEPS.add(new Step(start + 1060, () -> shot("designer_1280")));
+		STEPS.add(new Step(start + 1062, () -> Minecraft.getInstance()
 			.getWindow()
 			.setWindowed(640, 480)));
-		STEPS.add(new Step(start + 980, () -> shot("designer_640")));
-		STEPS.add(new Step(start + 990, () -> Minecraft.getInstance()
+		over(start + 1067, 190, 10);
+		STEPS.add(new Step(start + 1080, () -> shot("designer_640")));
+		STEPS.add(new Step(start + 1090, () -> Minecraft.getInstance()
 			.stop()));
 	}
 
@@ -210,6 +215,50 @@ final class VisualSmokeTestDesigner {
 		over(start + 88, 300, 9);
 		click(start + 90, 0);
 		STEPS.add(new Step(start + 96, () -> shot("designer_draft_bag")));
+	}
+
+	/** An engine that has run a while in the wear mode: worn parts pointed at and listed, then a thrown rod. */
+	private static void worn(int start) {
+		STEPS.add(new Step(start, () -> withDesigner(designer -> {
+			Tuning.wearMode = true;
+			designer.build()
+				.clear();
+			// Out of the draft the pictures before were of
+			com.createengines.content.pack.designer.DesignerCommands.draft(player(designer.getLevel()
+				.getServer()), designer, false);
+			load(designer, pos -> false);
+			wear(designer, 0.24, 0.62, false);
+		})));
+		press(start + 4, org.lwjgl.glfw.GLFW.GLFW_KEY_F);
+		// The head: its gasket is the light wear, and later it is what the rod went through
+		over(start + 6, 101, 64);
+		STEPS.add(new Step(start + 70, () -> shot("designer_worn")));
+		over(start + 72, 260, 60);
+		STEPS.add(new Step(start + 78, () -> shot("designer_tip_worn")));
+		STEPS.add(new Step(start + 80, () -> withDesigner(designer -> wear(designer, 0.24, 0.62, true))));
+		over(start + 82, 101, 64);
+		STEPS.add(new Step(start + 96, () -> shot("designer_rod_thrown")));
+		STEPS.add(new Step(start + 98, () -> Tuning.wearMode = false));
+	}
+
+	private static void wear(BenchtopDesignerBlockEntity designer, double light, double heavy, boolean thrown) {
+		for (BlockPos pos : designer.build()
+			.blocks()) {
+			var entity = designer.build()
+				.level()
+				.getBlockEntity(pos);
+			if (entity instanceof CylinderBlockEntity body) {
+				body.fitPiston(light);
+				body.fitRod(heavy);
+				if (thrown)
+					body.throwRod();
+			} else if (entity instanceof CylinderHeadBlockEntity head) {
+				head.addGasketWear(light);
+				if (thrown)
+					head.breakHead();
+			}
+		}
+		designer.changed();
 	}
 
 	/** Where a place on the designer's screen, from its corner, is on the whole screen. */

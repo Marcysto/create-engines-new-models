@@ -120,6 +120,9 @@ No limit was changed. If one fails again, record the figure here and look for th
   move it in the world. Reproduced on 8fd65a78 with nine empty `empty_large` tests added, so it is older than the tests that
   exposed it (`PackCasingGameTests`). Passes on NeoForge 1.21.1 with the same tests. The starter runaway fix (b8bfc412)
   appears not to hold at every position on the port; cause not looked into yet.
+- `aShaftPutBackIntoARevvingLineTurnsAtTheCurrentSpeed`: "At tick 1507 the engine stopped: engine 0.0 rpm, STALLED", in 1 of 3
+  full runs on 2026-12-26, and once before at the same tick (`docs/releases/v2.9.2.md`, exception 7). No failure is recorded on
+  NeoForge 1.21.1. Cause not found; the same tick both times is worth following up.
 - `aSourceOnATowerBurnsOutAboveAFlame` failed once (NeoForge, 2026-12-09). 200 copies on each loader all passed; not
   reproduced, cause not found.
 - The crowd's wall time a tick read 2.6 to 3.1 ms in some full Forge runs, and 1.2 ms in the last two. It is a wall-clock

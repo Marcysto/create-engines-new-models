@@ -4052,6 +4052,18 @@ Stages (each one ships and commits alone):
      (`DesignerDraft`). It cannot be packed and drops nothing when the designer is broken; leaving it with something built
      buys every part as a printed plan counts them.
 
+   **Servicing in the wear mode (2026-12-26).** The plan's last open piece: "parts wear inside it; they are serviced at the
+   designer". Kits and new parts already worked on the build, being the player's own hand on it, but nothing said that
+   anything was worn: an engine with a thrown rod read "Ready to pack" and only made less power.
+   - `DesignerWear` reads the worn and failed parts off the blocks, on either side, since a block tells a client its wear for
+     the goggles; no packet changed. Wear a Service Kit cannot bring lower (up to 10 percent) is not counted.
+   - A failure is the verdict and is marked in the view; worn parts are a row in the pane, listed with their cure when it is
+     pointed at, and named under the view when the block is (`DesignerWearText`).
+   - Fixed on the way: a gasket or rod fitted on the designer, or a part failing in a pack, put the design's level in the
+     engines' table of levels, which keeps it for the session (`EngineTopology.untracked`); hints ran off the top of a small
+     window (`DesignerHintPlace`); an open designer kept its figures when the wear mode was switched.
+   - Tests: `DesignerWearGameTests`, `DesignerHintPlaceTest`.
+
 **Size:** very large, the biggest 2.9 item after the port. It stays in 2.9 Tier 2 and can ship stage by stage: stages 0 and 1
 alone give small engines from blueprints.
 

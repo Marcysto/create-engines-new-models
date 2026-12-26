@@ -36,6 +36,34 @@ final class CEDesignerLang {
 		status();
 		screen();
 		dynoAndRun();
+		wear();
+	}
+
+	/** The parts that want servicing in the wear mode, short enough for the line under the view. */
+	private static void wear() {
+		raw("designer.screen.worn", "Worn parts");
+		raw("designer.wear.worn", "%1$s %2$s%% worn");
+		raw("designer.wear.worn.many", "%1$s x %2$s, up to %3$s%% worn");
+		raw("designer.wear.many", "%1$s x %2$s");
+		raw("designer.wear.use_kit", "%1$s: use a Service Kit");
+		raw("designer.wear.fit_new", "%1$s: fit a new one");
+		raw("designer.wear.more", "And %1$s more kinds");
+		raw("designer.wear.piston", "Piston");
+		raw("designer.wear.rod", "Connecting rod");
+		raw("designer.wear.gasket", "Gasket");
+		raw("designer.wear.plug", "Spark plug");
+		raw("designer.wear.plasma", "Plasma system");
+		raw("designer.wear.seals", "Apex seals");
+		raw("designer.wear.turbo", "Turbocharger");
+		raw("designer.wear.battery", "Battery");
+		raw("designer.wear.rod_thrown", "Rod thrown");
+		raw("designer.wear.piston_seized", "Piston seized");
+		raw("designer.wear.head_broken", "Head broken");
+		raw("designer.wear.head_warped", "Head warped");
+		raw("designer.wear.gasket_blown", "Gasket blown");
+		raw("designer.wear.seals_failed", "Apex seals failed");
+		raw("designer.wear.turbo_failed", "Turbocharger failed");
+		raw("designer.wear.turbo_leaking", "Turbo seal leaking");
 	}
 
 	private static void dynoAndRun() {

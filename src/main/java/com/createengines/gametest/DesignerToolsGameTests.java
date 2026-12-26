@@ -53,7 +53,7 @@ public class DesignerToolsGameTests {
 	private static final int MENU = 7;
 
 	/** A player with the designer open, who asks as their screen would. */
-	private static final class Bench {
+	static final class Bench {
 
 		final GameTestHelper helper;
 		final BenchtopDesignerBlockEntity designer;

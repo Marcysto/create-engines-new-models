@@ -9,6 +9,7 @@ import com.createengines.config.Temperatures;
 import com.createengines.content.pack.PackSize;
 import com.createengines.content.pack.designer.DesignerReport;
 import com.createengines.content.pack.designer.DesignerRun;
+import com.createengines.content.pack.designer.DesignerWear;
 import com.createengines.engine.sim.Thermal;
 import com.createengines.content.plate.MakerPlateBlockEntity;
 import com.createengines.engine.topology.CylinderFault;
@@ -70,7 +71,7 @@ final class DesignerPanel {
 		return faults(report.faultsIn(cell));
 	}
 
-	private static Verdict verdict(DesignerReport report) {
+	private static Verdict verdict(DesignerReport report, List<DesignerWear> wear) {
 		if (report.empty())
 			return new Verdict(label("empty"), DesignerSkin.DIM);
 		if (!report.packs())
@@ -78,6 +79,10 @@ final class DesignerPanel {
 				.name()
 				.toLowerCase(Locale.ROOT))
 				.component(), DesignerSkin.WARN);
+		// Before what is missing: a wreck has to come out before the parts it destroyed can go in
+		Component failed = DesignerWearText.failures(wear);
+		if (failed != null)
+			return new Verdict(failed, DesignerSkin.WARN);
 		List<Component> faults = faults(report.faults());
 		if (!faults.isEmpty())
 			return new Verdict(faults.size() == 1 ? faults.get(0) : label("faults", faults.get(0), faults.size() - 1), DesignerSkin.WARN);
@@ -93,7 +98,7 @@ final class DesignerPanel {
 			.component(), DesignerSkin.GOOD);
 	}
 
-	private static List<Row> rows(DesignerReport report, PackSize size, int[] box) {
+	private static List<Row> rows(DesignerReport report, PackSize size, int[] box, List<DesignerWear> wear) {
 		List<Row> rows = new ArrayList<>();
 		if (report.empty())
 			return rows;
@@ -108,6 +113,8 @@ final class DesignerPanel {
 				rows.add(new Row(label("flat_out"), Component.literal(Math.round(run.held() * 100) + "%")));
 			rows.add(new Row(label("fuel"), label("per_minute", fuel(report))));
 		}
+		if (!wear.isEmpty())
+			rows.add(new Row(label("worn"), Component.literal(Integer.toString(wear.size()))));
 		if (box != null) {
 			int[] cells = size.footprint(box[0], box[1], box[2]);
 			rows.add(new Row(label("casing"), Component.literal(cells[0] + "x" + cells[1] + "x" + cells[2])));
@@ -143,10 +150,10 @@ final class DesignerPanel {
 		return label("side." + side.getName());
 	}
 
-	void render(GuiGraphics graphics, Font font, DesignerReport report, PackSize size, int[] box) {
+	void render(GuiGraphics graphics, Font font, DesignerReport report, PackSize size, int[] box, List<DesignerWear> wear) {
 		DesignerSkin.sunk(graphics, x, y, width, height);
-		Verdict verdict = verdict(report);
-		List<Row> rows = rows(report, size, box);
+		Verdict verdict = verdict(report, wear);
+		List<Row> rows = rows(report, size, box, wear);
 		int at = y + PAD, bottom = y + height - PAD, room = width - 2 * PAD;
 		int lines = 0;
 		for (FormattedCharSequence part : font.split(verdict.text(), room)) {
@@ -172,16 +179,17 @@ final class DesignerPanel {
 	}
 
 	/** Everything the pane says, in full. */
-	List<Component> tooltip(DesignerReport report, PackSize size, int[] box) {
+	List<Component> tooltip(DesignerReport report, PackSize size, int[] box, List<DesignerWear> wear) {
 		List<Component> said = new ArrayList<>();
 		if (report.empty())
 			return said;
-		said.add(verdict(report).text());
+		said.add(verdict(report, wear).text());
 		List<Component> faults = faults(report.faults());
 		if (faults.size() > 1)
 			for (Component fault : faults)
 				said.add(Component.literal(" - ")
 					.append(fault));
+		said.addAll(DesignerWearText.lines(wear));
 		if (box != null) {
 			int[] cells = size.footprint(box[0], box[1], box[2]);
 			said.add(label("tip.casing", box[0] + "x" + box[1] + "x" + box[2], cells[0] + "x" + cells[1] + "x" + cells[2]));

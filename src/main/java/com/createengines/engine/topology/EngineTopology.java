@@ -54,10 +54,16 @@ public final class EngineTopology {
 	private final Map<BlockPos, EngineLayout> layouts = new HashMap<>();
 	private int ticks;
 
+	/**
+	 * Whether a level has engines to keep track of: a server's own. A design level (a pack, the benchtop designer) is never ticked, so it
+	 * has none, and a table entry for it would hold it, blocks and all, for the rest of the session.
+	 */
+	private static boolean untracked(@Nullable LevelAccessor level) {
+		return level == null || level.isClientSide() || level instanceof DesignLevel;
+	}
+
 	public static void markDirty(@Nullable LevelAccessor level, BlockPos pos) {
-		// A design level (a pack, the benchtop designer) is never ticked, so it has no engines to keep track of, and a table
-		// entry for it would hold it, blocks and all, until the world unloads
-		if (level == null || level.isClientSide() || level instanceof DesignLevel)
+		if (untracked(level))
 			return;
 		TOPOLOGIES.get(level).dirty.add(pos.immutable());
 	}
@@ -82,7 +88,7 @@ public final class EngineTopology {
 	 * engine is built and a layout that came back unchanged would keep its old controller, and with it the old faults.
 	 */
 	public static void wearChanged(@Nullable Level level, BlockPos pos) {
-		if (level == null || level.isClientSide())
+		if (untracked(level))
 			return;
 		markDirty(level, pos);
 		rebuildNear(level, pos, WEAR_REACH);
@@ -93,7 +99,7 @@ public final class EngineTopology {
 	 * unlike {@link #rebuildNear} it looks at no other engine, so every engine can ask in the same tick.
 	 */
 	public static void rebuild(Level level, BlockPos primary) {
-		if (!level.isClientSide())
+		if (!untracked(level))
 			TOPOLOGIES.get(level).rebuilds.add(primary.immutable());
 	}
 
@@ -103,7 +109,7 @@ public final class EngineTopology {
 	 * plain rescan would not do it, because an engine whose layout came back unchanged keeps its controller.
 	 */
 	public static void rebuildNear(Level level, BlockPos pos, int reach) {
-		if (level.isClientSide())
+		if (untracked(level))
 			return;
 		EngineTopology topology = TOPOLOGIES.get(level);
 		for (EngineLayout layout : topology.layouts.values())
@@ -137,7 +143,7 @@ public final class EngineTopology {
 
 	/** A block of the kinetic network was placed or broken at {@code pos}: engines within reach look at their gearing again. */
 	public static void gearingChanged(LevelAccessor level, BlockPos pos, BlockState state) {
-		if (level.isClientSide() || !(state.getBlock() instanceof IRotate))
+		if (untracked(level) || !(state.getBlock() instanceof IRotate))
 			return;
 		EngineTopology topology = TOPOLOGIES.get(level);
 		for (BlockPos primary : topology.layouts.keySet())

@@ -19,6 +19,7 @@ import net.minecraft.server.level.ServerPlayer;
 import com.createengines.content.rotor.RotorHousingBlockEntity;
 import com.createengines.engine.EngineController;
 import com.createengines.engine.sim.PlateFigures;
+import com.createengines.engine.sim.Tuning;
 import com.createengines.engine.topology.EngineLayout;
 import com.mojang.logging.LogUtils;
 import com.simibubi.create.foundation.blockEntity.SmartBlockEntity;
@@ -65,6 +66,8 @@ public class BenchtopDesignerBlockEntity extends SmartBlockEntity {
 	private DesignerReport report = DesignerReport.EMPTY;
 	/** The report has been worked out from the build that stands now. */
 	private boolean reported;
+	/** The wear mode it was worked out under, which decides whether wear and failures count. */
+	private boolean reportedWithWear;
 
 	/** The design being run only to be measured, while a screen is open; thrown away once it has been. */
 	private @Nullable DesignerMeasuring measuring;
@@ -157,6 +160,10 @@ public class BenchtopDesignerBlockEntity extends SmartBlockEntity {
 	public void watch() {
 		if (watched <= 0 && !reported)
 			report();
+		else if (reported && reportedWithWear != Tuning.wearMode) {
+			assess();
+			sendData();
+		}
 		watched = WATCHED_FOR;
 		if (measuring == null && !rated && report.packs() && report.fuelled())
 			startMeasuring();
@@ -165,6 +172,7 @@ public class BenchtopDesignerBlockEntity extends SmartBlockEntity {
 	/** Works the report out from the build as it stands. */
 	private void assess() {
 		reported = true;
+		reportedWithWear = Tuning.wearMode;
 		stopMeasuring();
 		stopTrial();
 		rated = false;

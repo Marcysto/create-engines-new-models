@@ -53,7 +53,8 @@ its size: it runs, shows itself in miniature, takes redstone on its faces, makes
 unpacks to full size with a sneak and wrench. A tank piped to the engine is the pack's fuel tank, and other mods' cogwheels, chains, tanks and silos (Create:
 Bits 'n' Bobs, Create: Connected) work inside it. Build on the designer's own 3D grid, belts and chains included, with undo, a preview of each block,
 rows drawn by dragging and the engine's torque, power and fuel use worked out before you pack it, or load a Blueprint.
-Its dyno tab draws the curves at all three sizes, its run tab lets you try the engine under load before packing, and draft mode designs with parts you have not made yet. Every pack
+Its dyno tab draws the curves at all three sizes, its run tab lets you try the engine under load before packing, and draft mode designs with parts you have not made yet.
+In the wear mode it names the worn and broken parts of a pack loaded onto it, to be mended there. Every pack
 takes a pack casing of its size, and the designer prints an **Engine Plan** that a line of Deployers can build the same
 pack from, part by part.
 

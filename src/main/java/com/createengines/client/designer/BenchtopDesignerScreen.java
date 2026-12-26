@@ -25,6 +25,7 @@ import com.createengines.content.pack.designer.DesignerLinks;
 import com.createengines.content.pack.designer.DesignerPlacing;
 import com.createengines.content.pack.designer.DesignerReport;
 import com.createengines.content.pack.designer.DesignerTurns;
+import com.createengines.content.pack.designer.DesignerWear;
 import com.createengines.content.pack.designer.DraftPalette;
 import com.createengines.registry.CEDataMaps;
 import com.createengines.registry.CELang;
@@ -39,7 +40,7 @@ import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.core.BlockPos;
 
 import net.minecraft.network.chat.Component;
-import net.minecraft.util.FormattedCharSequence;
+
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.BlockItem;
@@ -84,6 +85,8 @@ public class BenchtopDesignerScreen extends AbstractContainerScreen<BenchtopDesi
 	private DesignerLayers layers;
 	private final List<DesignerButton> buttons = new ArrayList<>();
 	private int drawn = -1;
+	/** The parts of the build that want servicing, worst first. */
+	private List<DesignerWear> wear = List.of();
 	private int sure;
 	private Mode mode = Mode.BUILD;
 	private DesignerDyno dyno;
@@ -319,6 +322,7 @@ public class BenchtopDesignerScreen extends AbstractContainerScreen<BenchtopDesi
 			boolean first = drawn < 0;
 			drawn = designer().sent();
 			view.show(DesignerBuild.view(designer().seen(), minecraft.level));
+			wear = DesignerWear.of(view.build());
 			// A design loaded onto an empty designer is brought into view; one being built is left where the player has it
 			if (!first && !stood && designer().report()
 				.cylinders() > 0)
@@ -381,7 +385,7 @@ public class BenchtopDesignerScreen extends AbstractContainerScreen<BenchtopDesi
 			parts.render(graphics, mouseX, mouseY);
 		DesignerSkin.sunk(graphics, view.x, view.y, view.width, view.height);
 		layers.render(graphics);
-		panel.render(graphics, font, report, designer().packSize(), view.box());
+		panel.render(graphics, font, report, designer().packSize(), view.box(), wear);
 		if (mode == Mode.DYNO) {
 			dyno.render(graphics, font, report, designer().packSize());
 			DesignerNotes.render(graphics, font, view.x, view.y, view.width);
@@ -400,13 +404,19 @@ public class BenchtopDesignerScreen extends AbstractContainerScreen<BenchtopDesi
 		DesignerEditor.Aim aim = drawing || pressed >= 0 && moved > DRAG && row == null ? null : row != null ? row.aim : aim(mouseX, mouseY);
 		List<DesignerPlacing> ghosts = drawing ? rowGhosts(row) : ghost(placing(aim));
 		List<BlockPos> marked = new ArrayList<>();
+		boolean asked = panel.holds(mouseX, mouseY);
 		// A half-built engine is one long list of what is not there yet: nothing is marked until there is an engine to speak of
 		if (report.reason() != PackRules.Reason.NO_ENGINE) {
 			marked.addAll(report.offenders());
 			marked.addAll(report.faulty());
+			// What has failed is a fault; what is only worn is shown when the pane that counts it is pointed at
+			for (DesignerWear part : wear)
+				if (asked || part.kind()
+					.failure())
+					marked.add(part.cell());
 		}
 		view.render(graphics, font, new DesignerViewport.Marks(aim == null ? null : aim.cell(), ghosts,
-			drawing && ghosts.isEmpty() ? row.cells() : List.of(), marked, panel.holds(mouseX, mouseY), designer().linked()));
+			drawing && ghosts.isEmpty() ? row.cells() : List.of(), marked, asked, designer().linked()));
 		caption(graphics, aim, ghosts.isEmpty() ? null : ghosts.get(0), drawing ? row.length() : 1);
 		DesignerNotes.render(graphics, font, view.x, view.y, view.width);
 	}
@@ -464,7 +474,16 @@ public class BenchtopDesignerScreen extends AbstractContainerScreen<BenchtopDesi
 					text = text.copy()
 						.append(": ")
 						.append(faults.get(0));
-				Component dials = dials(aim.cell());
+				DesignerWear part = DesignerWearText.worstIn(wear, aim.cell());
+				// Ctrl is held to set a dial, so its reading takes the line then
+				Component dials = part == null || hasControlDown() ? dials(aim.cell()) : null;
+				if (part != null && !hasControlDown() && (faults.isEmpty() || part.kind()
+					.failure())) {
+					text = DesignerWearText.said(part);
+					if (!part.kit() || part.kind()
+						.failure())
+						colour = DesignerSkin.WARN;
+				}
 				if (dials != null)
 					text = text.copy()
 						.append(" - ")
@@ -527,20 +546,14 @@ public class BenchtopDesignerScreen extends AbstractContainerScreen<BenchtopDesi
 		if (search.visible && parts.holds(mouseX, mouseY))
 			said = parts.tooltip(mouseX, mouseY);
 		else if (panel.holds(mouseX, mouseY))
-			said = panel.tooltip(designer().report(), designer().packSize(), view.box());
+			said = panel.tooltip(designer().report(), designer().packSize(), view.box(), wear);
 		else if (said.isEmpty() && mode == Mode.DYNO && view.holds(mouseX, mouseY))
 			said = dyno.tooltip(designer().report(), designer().packSize(), mouseX, mouseY);
 		else if (layers.holds(mouseX, mouseY))
 			said = List.of(layers.hint(mouseY));
 		else if (hoveredSlot != null && !hoveredSlot.hasItem() && hoveredSlot.index < BenchtopDesignerBlockEntity.STASH_SLOTS)
 			said = List.of(label("tip.stash"));
-		List<FormattedCharSequence> lines = new ArrayList<>();
-		for (Component each : said)
-			for (String part : each.getString()
-				.split("\n"))
-				lines.addAll(font.split(Component.literal(part), 200));
-		if (!lines.isEmpty())
-			graphics.renderTooltip(font, lines, mouseX, mouseY);
+		DesignerHint.render(graphics, font, said, mouseX, mouseY);
 	}
 
 	@Override

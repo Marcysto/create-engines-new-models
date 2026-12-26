@@ -224,6 +224,9 @@ changes how an existing engine behaves says so in its changelog. More on
   A Blueprint or a Packed Engine can be loaded onto it, and the build can be recorded into a Blueprint. Using a
   recorded Blueprint on the designer itself still packs it at once. Only one working engine packs, with nothing in the design
   that is not part of it.
+  In the wear mode a tired pack is serviced on the designer: load it, and the designer counts its worn parts and names each
+  one, what has failed and whether a Service Kit or a new part sets it right. Kits and parts work on the build as they do on
+  an engine in the world, for the same cost, and it packs again in the casing it came in.
   A fluid tank that pipes join to the engine is the pack's fuel tank. Gears, chain drives and belts of any mod that turns
   with Create work inside a pack, among them the flanged cogwheels and chains of Create: Bits 'n' Bobs, and so do Create:
   Connected's Fluid Vessels (as tanks) and Item Silos, which keep what they hold.
