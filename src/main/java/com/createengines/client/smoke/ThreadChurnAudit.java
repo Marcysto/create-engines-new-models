@@ -20,6 +20,7 @@ import com.createengines.smoke.SmokeReport;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.BlockPos;
+import net.minecraft.network.chat.Component;
 import net.minecraft.world.level.block.Blocks;
 import net.neoforged.neoforge.client.event.RenderFrameEvent;
 import net.neoforged.neoforge.common.NeoForge;
@@ -197,8 +198,10 @@ final class ThreadChurnAudit {
 					dataReloads.incrementAndGet();
 				});
 		}
-		if (t == RESOURCE_RELOAD)
+		if (t == RESOURCE_RELOAD) {
 			resources = minecraft.reloadResourcePacks();
+			resources.thenRun(ThreadChurnAudit::forgetCachedFont);
+		}
 		if (t == CHURN)
 			VisualSmokeTest.server(server -> {
 				for (int i : REBUILT) {
@@ -274,6 +277,18 @@ final class ThreadChurnAudit {
 		// A leak of a stream buffer per replaced voice or per reload shows here; the limit is the fleet run's
 		report.check("threads", "direct memory did not climb through the churn", grown < 16, "grew " + grown + " MB");
 		CreateEngines.LOGGER.info("Thread churn done: {} breaks, {} server ticks, {} frames", breaks.get(), serverTicks, frames);
+	}
+
+	/**
+	 * Create wraps an item's description with the client's font, and the game builds tooltips on worker threads to fill its
+	 * search index, which the data reloads here start. One that asks for a font while the resource reload is replacing them
+	 * can leave the closed one cached in {@code FontManager}, and the next new character drawn with it crashes in vanilla's
+	 * code ("Image is not allocated"), in a different compatibility row each time. Asking for another font drops that
+	 * cache. The race is not this mod's, and not one the audit is looking for.
+	 */
+	private static void forgetCachedFont() {
+		Minecraft.getInstance().font.width(Component.literal("a")
+			.withStyle(style -> style.withFont(Minecraft.ALT_FONT)));
 	}
 
 	/** Stalls the client thread, which tops up the sound engine's streams, for longer than their queues last. */

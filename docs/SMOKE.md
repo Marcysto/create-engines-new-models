@@ -39,8 +39,8 @@ pauses a singleplayer game, so no engine ticks under it, and on a busy machine i
 is what made this check flaky before 2.8.0). Through the stall the heard engine has to keep the very note it had, played on
 by `StarvedStreamMixin` after its queue ran dry, not one started in its place; the stall waits for the game to be running,
 past the churn's end if need be. The server thread has to tick more than half as often as the client did while the game ran:
-paused ticks are left out, as the server is paused too. No toast comes up in a smoke client (`SmokeOptions`): one drawn after
-the resource reload has crashed Minecraft's own font code. Every sound reload has to go through the fix
+paused ticks are left out, as the server is paused too. After the resource reload the audit drops Minecraft's cached font: a
+tooltip built on a worker thread during the reload can leave a closed one there, which crashes the game. Every sound reload has to go through the fix
 for Minecraft's sound stop race (`SoundStopRaceMixin`), and the engines, both threads,
 the voice counts and direct memory have to be sound afterwards. An exception on
 any thread fails the log check. A pass does not prove there is no race: it gives one many chances to happen. Nothing is
