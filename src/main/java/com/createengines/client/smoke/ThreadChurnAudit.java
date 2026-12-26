@@ -79,6 +79,8 @@ final class ThreadChurnAudit {
 	private int starvedBefore;
 	private int serverStart;
 	private int serverTicks = -1;
+	/** Client ticks of those the server was counted over that the game was paused, and the server with it. */
+	private int serverPaused;
 	private int frames;
 	private int racesBefore;
 	private int rendererResets;
@@ -111,6 +113,8 @@ final class ThreadChurnAudit {
 		}
 		if (t > 0 && t % 100 == 0)
 			refuel();
+		if (t > 0 && t <= CHURN + 100 && minecraft.isPaused())
+			serverPaused++;
 		int[] voices = voices();
 		streamingPeak = Math.max(streamingPeak, voices[2]);
 		staticPeak = Math.max(staticPeak, voices[0]);
@@ -146,8 +150,9 @@ final class ThreadChurnAudit {
 			if (t == SOUND_BREAKS[i])
 				brokeAt[i] = t;
 		// Held until the game runs and the heard engine has its note, as a paused game has paused its voices and a hitch
-		// with nothing playing would prove nothing
-		if (brokeAt[HITCH] < 0 && t >= SOUND_BREAKS[HITCH] && t < CHURN && !paused && EngineNoteSound.voiceFor(primary(HEARD)) != null)
+		// with nothing playing would prove nothing. However late that is: on a slow machine the resource reload's pause can
+		// outlast the churn itself
+		if (brokeAt[HITCH] < 0 && t >= SOUND_BREAKS[HITCH] && !paused && EngineNoteSound.voiceFor(primary(HEARD)) != null)
 			hitch(t);
 		var sounds = minecraft.getSoundManager();
 		if (t == SOUND_BREAKS[0] || t == SOUND_BREAKS[4])
@@ -228,8 +233,12 @@ final class ThreadChurnAudit {
 			breaks.get() >= 60 && rebuilds.get() >= 60 && dataReloads.get() >= 3 && rendererResets >= 20,
 			"broken " + breaks.get() + ", rebuilt " + rebuilds.get() + ", data reloads " + dataReloads.get()
 				+ ", renderer resets " + rendererResets);
-		report.check("threads", "the server thread kept ticking through the churn", serverTicks > (CHURN + 100) / 2,
-			serverTicks + " server ticks in " + (CHURN + 100) + " client ticks");
+		// Against the ticks the game ran: the integrated server is paused under the resource reload's loading screen, and
+		// how long that lasts is the machine's speed, not the server thread's health
+		int running = CHURN + 100 - serverPaused;
+		report.metric("thread churn: client ticks the game was paused while the server was counted", serverPaused, "");
+		report.check("threads", "the server thread kept ticking through the churn", serverTicks > running / 2,
+			serverTicks + " server ticks in " + running + " client ticks the game ran (" + serverPaused + " paused)");
 		report.check("threads", "the client kept drawing through the churn", frames > 200, frames + " frames");
 		report.check("threads", "the resource reload under running engines finished",
 			resources != null && resources.isDone() && !resources.isCompletedExceptionally(),
@@ -251,7 +260,7 @@ final class ThreadChurnAudit {
 			"asked for " + EngineNoteSound.Stream.mostAsked() + " bytes at once");
 		report.check("threads", "an engine note is playing after the churn", noteCount() > 0, "none after " + t + " ticks");
 		report.check("threads", "the client hitched under a playing note", brokeAt[HITCH] >= 0,
-			"the heard engine had no note on any running tick from " + SOUND_BREAKS[HITCH] + " to " + CHURN);
+			"the heard engine had no note on any running tick from " + SOUND_BREAKS[HITCH] + " to " + t);
 		for (int i = 0; i < SOUND_BREAKS.length; i++)
 			if (brokeAt[i] >= 0 && ranSince[i] < RECOVERY)
 				report.check("threads", "the window after " + SOUND_BREAK_NAMES[i] + " ran out", false,
@@ -291,7 +300,10 @@ final class ThreadChurnAudit {
 			after == null ? "it has no note " + HITCH_JUDGED + " ticks after" : "its note was replaced, so it was dropped");
 	}
 
+	/** Whether the hitch has happened and every break's window is over; until then the audit goes on, up to its limit. */
 	private boolean allJudged() {
+		if (brokeAt[HITCH] < 0)
+			return false;
 		for (int i = 0; i < SOUND_BREAKS.length; i++)
 			if (brokeAt[i] >= 0 && ranSince[i] < RECOVERY)
 				return false;
