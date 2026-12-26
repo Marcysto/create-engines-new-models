@@ -220,7 +220,8 @@ changes how an existing engine behaves says so in its changelog. More on
   Tool work on the build. A Mechanical Belt goes on with a click on each of its two shafts, and a chain of Create: Bits 'n' Bobs
   with a click on each cogwheel and on the first again; both cost what they do in the world and come off whole. Placing and
   breaking are heard at the designer. Undo and redo go back up to 32 steps, handing parts back and taking them again. The view turns, moves and
-  zooms, can be cut to one layer, and stays where you left it; the ? button lists the controls.
+  zooms, can be cut to one layer, and stays where you left it. A window with the room gets a bigger view, JEI or EMI
+  keep their list beside the editor, and the ? button shows every control on one card, building and view apart.
   A Blueprint or a Packed Engine can be loaded onto it, and the build can be recorded into a Blueprint. Using a
   recorded Blueprint on the designer itself still packs it at once. Only one working engine packs, with nothing in the design
   that is not part of it.
