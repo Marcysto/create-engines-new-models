@@ -407,7 +407,7 @@ public final class EngineEffects {
 	public static void rockDust(Level level, BlockPos block, @Nullable EngineSummary engine) {
 		if (engine == null || !CEClientConfig.particles() || !CEClientConfig.engineShake() || !(engine.state() == EngineState.RUNNING
 			|| engine.state() == EngineState.OVERLOADED) || !nearViewer(level, block)
-			|| level.random.nextFloat() >= EngineRock.dustChance(engine.roughness()))
+			|| level.random.nextFloat() >= EngineRock.dustChance(engine.roughness()) * CEClientConfig.engineShakeStrength())
 			return;
 		RandomSource random = level.random;
 		// Off a face with air against it, picked from a random start: dust inside or behind other blocks is never seen

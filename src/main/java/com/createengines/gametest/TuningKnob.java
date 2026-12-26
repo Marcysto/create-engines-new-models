@@ -38,6 +38,7 @@ record TuningKnob(String name, Consumer<Double> set, double min, double max) {
 		new TuningKnob("biomeIntakeAir", v -> Tuning.biomeIntakeAir = v > 0, 0, 1),
 		new TuningKnob("fuelFire", v -> Tuning.fuelFire = v > 0, 0, 1),
 		new TuningKnob("fuelFireByVolatility", v -> Tuning.fuelFireByVolatility = v > 0, 0, 1),
+		new TuningKnob("fuelFireLeavesFire", v -> Tuning.fuelFireLeavesFire = v > 0, 0, 1),
 		new TuningKnob("meterAllHeads", v -> Tuning.meterAllHeads = v > 0, 0, 1),
 		new TuningKnob("smoothRoughness", v -> Tuning.smoothRoughness = v > 0, 0, 1),
 		new TuningKnob("quickThrottle", v -> Tuning.quickThrottle = v > 0, 0, 1),

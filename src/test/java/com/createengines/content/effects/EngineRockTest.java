@@ -39,6 +39,22 @@ class EngineRockTest {
 	}
 
 	@Test
+	void thePlayersShakeStrengthScalesTheStrayAndNothingElseDoes() {
+		float[] usual = EngineRock.stray(0.3f, 40, 3);
+		float[] one = EngineRock.stray(0.3f, 40, 3, 1);
+		float[] twice = EngineRock.stray(0.3f, 40, 3, 2);
+		for (int i = 0; i < 2; i++) {
+			assertEquals(usual[i], one[i], 0, "1 is how it always shook");
+			assertEquals(usual[i] * 2, twice[i], 1e-6);
+		}
+		for (float none : new float[] {0, -1, Float.NaN, Float.POSITIVE_INFINITY}) {
+			float[] stray = EngineRock.stray(0.3f, 40, 3, none);
+			assertEquals(0, stray[0], 0);
+			assertEquals(0, stray[1], 0);
+		}
+	}
+
+	@Test
 	void theBuckFollowsTheCrankAndCylindersAreOutOfStepWithEachOther() {
 		float[] first = EngineRock.stray(0.3f, 40, 0);
 		float[] again = EngineRock.stray(0.3f, 40, 0);

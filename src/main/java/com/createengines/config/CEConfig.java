@@ -74,6 +74,7 @@ public final class CEConfig {
 	public static final ModConfigSpec.BooleanValue BIOME_INTAKE_AIR;
 	public static final ModConfigSpec.BooleanValue FUEL_FIRE;
 	public static final ModConfigSpec.BooleanValue FUEL_FIRE_BY_VOLATILITY;
+	public static final ModConfigSpec.BooleanValue FUEL_FIRE_LEAVES_FIRE;
 	public static final ModConfigSpec.BooleanValue METER_ALL_HEADS;
 	public static final ModConfigSpec.BooleanValue WEAR_MODE;
 	public static final ModConfigSpec.DoubleValue WEAR_RATE;
@@ -225,6 +226,10 @@ public final class CEConfig {
 				"slower, and diesel, biodiesel, kerosene and plant oil are slow to catch and spread. Only fuel lying in the world",
 				"is affected, never an engine's tank or a running engine. Off, every spilled fuel burns alike. Needs fuelFire.")
 			.define("fuelFireByVolatility", true));
+		FUEL_FIRE_LEAVES_FIRE = value("fuel.fuelFireLeavesFire", builder.comment(
+				"A burning spill leaves real fire where the fuel lay, which can spread to whatever will burn. Off, lit fuel is",
+				"used up and leaves nothing behind, so a spill burns away without setting a build alight. Needs fuelFire.")
+			.define("fuelFireLeavesFire", true));
 		builder.pop();
 
 		builder.comment("Turbochargers, superchargers and intercoolers.")
@@ -603,6 +608,7 @@ public final class CEConfig {
 		Tuning.biomeIntakeAir = BIOME_INTAKE_AIR.get();
 		Tuning.fuelFire = FUEL_FIRE.get();
 		Tuning.fuelFireByVolatility = FUEL_FIRE_BY_VOLATILITY.get();
+		Tuning.fuelFireLeavesFire = FUEL_FIRE_LEAVES_FIRE.get();
 		Tuning.meterAllHeads = METER_ALL_HEADS.get();
 		Tuning.wearMode = WEAR_MODE.get();
 		Tuning.wearRate = WEAR_RATE.get();

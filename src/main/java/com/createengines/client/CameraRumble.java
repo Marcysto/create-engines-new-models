@@ -91,8 +91,9 @@ public final class CameraRumble {
 		if (felt <= 0.0005f)
 			return;
 		double seconds = (now % 20000 + event.getPartialTick()) / 20.0;
-		event.setRoll(event.getRoll() + EngineRumble.roll(felt, seconds));
-		event.setPitch(event.getPitch() + EngineRumble.pitch(felt, seconds));
+		double strength = CEClientConfig.cameraRumbleStrength();
+		event.setRoll(event.getRoll() + EngineRumble.adjusted(EngineRumble.roll(felt, seconds), strength));
+		event.setPitch(event.getPitch() + EngineRumble.adjusted(EngineRumble.pitch(felt, seconds), strength));
 	}
 
 	/** The strongest engine felt this tick; engines not heard from for a moment are forgotten. */

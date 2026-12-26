@@ -18,6 +18,16 @@ class EngineRumbleTest {
 	}
 
 	@Test
+	void thePlayersStrengthScalesTheShake() {
+		float roll = EngineRumble.roll(1, 0.3);
+		assertEquals(roll, EngineRumble.adjusted(roll, 1), 0, "1 is how it always shook");
+		assertEquals(roll * 3, EngineRumble.adjusted(roll, 3), 1e-6);
+		for (double none : new double[] {0, -2, Double.NaN, Double.POSITIVE_INFINITY})
+			assertEquals(0, EngineRumble.adjusted(roll, none), 0);
+		assertEquals(0, EngineRumble.adjusted(Float.NaN, 1), 0);
+	}
+
+	@Test
 	void aBigSlowDieselUnderLoadIsFeltInFull() {
 		assertEquals(1, bigDiesel(1), 1e-6);
 	}

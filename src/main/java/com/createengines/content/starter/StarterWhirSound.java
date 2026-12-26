@@ -7,6 +7,7 @@ import java.util.concurrent.CompletableFuture;
 
 import javax.sound.sampled.AudioFormat;
 
+import com.createengines.config.CEClientConfig;
 import com.createengines.content.EngineNotePcm;
 import com.createengines.content.LoopSanity;
 import com.createengines.content.MachineLoopSound;
@@ -62,7 +63,6 @@ public final class StarterWhirSound extends AbstractTickableSoundInstance {
 			.hashCode());
 		looping = true;
 		delay = 0;
-		volume = 1;
 		pitch = 1;
 		BlockPos at = starter.getBlockPos();
 		x = at.getX() + 0.5;
@@ -77,7 +77,7 @@ public final class StarterWhirSound extends AbstractTickableSoundInstance {
 	 */
 	public static void ensurePlaying(StarterBlockEntity starter) {
 		Minecraft minecraft = Minecraft.getInstance();
-		if (minecraft.level == null || !near(starter.getBlockPos()))
+		if (minecraft.level == null || !near(starter.getBlockPos()) || CEClientConfig.starterVolume() <= 0)
 			return;
 		SoundManager sounds = minecraft.getSoundManager();
 		long now = VoiceClock.now();
@@ -129,6 +129,8 @@ public final class StarterWhirSound extends AbstractTickableSoundInstance {
 
 	/** Tells the synthesizer what it is cranking; returns whether the pinion is in mesh. */
 	private boolean update() {
+		// Read each tick, so a changed setting is heard on the next one
+		volume = CEClientConfig.starterVolume();
 		boolean heard = near(starter.getBlockPos());
 		boolean turning = starter.isTurning() && heard;
 		int cylinders = 4;
@@ -156,9 +158,10 @@ public final class StarterWhirSound extends AbstractTickableSoundInstance {
 
 	private static void oneShot(StarterBlockEntity starter, SoundEvent sound, float volume) {
 		Minecraft minecraft = Minecraft.getInstance();
-		if (minecraft.level == null || !near(starter.getBlockPos()))
+		float setting = CEClientConfig.starterVolume();
+		if (minecraft.level == null || !near(starter.getBlockPos()) || setting <= 0)
 			return;
-		minecraft.level.playLocalSound(starter.getBlockPos(), sound, SoundSource.BLOCKS, volume,
+		minecraft.level.playLocalSound(starter.getBlockPos(), sound, SoundSource.BLOCKS, volume * setting,
 			0.95f + 0.1f * minecraft.level.random.nextFloat(), false);
 	}
 

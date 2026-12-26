@@ -40,10 +40,12 @@ final class PackBlowers {
 	PackBlowers(PackedEngineBlockEntity pack) {
 		this.pack = pack;
 		whistle = new Loop(() -> TurbochargerBlockEntity.whistleLevel(boost.spool()),
-			() -> TurbochargerBlockEntity.whistlePitch(boost.spool(), boost.has(PackBoost.LEAKING)), 0.06f, 0.03f, true);
+			() -> TurbochargerBlockEntity.whistlePitch(boost.spool(), boost.has(PackBoost.LEAKING)), 0.06f, 0.03f, true,
+			CEClientConfig::turboVolume);
 		whine = new Loop(() -> SuperchargerBlockEntity.whineLevel(boost.blower()),
-			() -> Pitches.superchargerWhine(boost.blower(), boost.blowerBoost() / (float) Supercharger.FULL_BOOST), 0.045f, 0.025f, true);
-		flow = new Loop(() -> boost.has(PackBoost.FEEDING) ? 1 : 0, () -> 1, 0.25f, 0.2f, false);
+			() -> Pitches.superchargerWhine(boost.blower(), boost.blowerBoost() / (float) Supercharger.FULL_BOOST), 0.045f, 0.025f, true,
+			CEClientConfig::superchargerVolume);
+		flow = new Loop(() -> boost.has(PackBoost.FEEDING) ? 1 : 0, () -> 1, 0.25f, 0.2f, false, CEClientConfig::boostVolume);
 	}
 
 	/** One client tick, by what the server last sent. */
@@ -88,13 +90,20 @@ final class PackBlowers {
 		private final float spinUp;
 		private final float spinDown;
 		private final boolean coasts;
+		private final DoubleSupplier volume;
 
-		Loop(DoubleSupplier level, DoubleSupplier pitch, float spinUp, float spinDown, boolean coasts) {
+		Loop(DoubleSupplier level, DoubleSupplier pitch, float spinUp, float spinDown, boolean coasts, DoubleSupplier volume) {
 			this.level = level;
 			this.pitch = pitch;
 			this.spinUp = spinUp;
 			this.spinDown = spinDown;
 			this.coasts = coasts;
+			this.volume = volume;
+		}
+
+		@Override
+		public float loopVolume() {
+			return (float) volume.getAsDouble();
 		}
 
 		@Override

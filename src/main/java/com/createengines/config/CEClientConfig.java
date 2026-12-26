@@ -19,6 +19,13 @@ public final class CEClientConfig {
 	public static final ModConfigSpec.BooleanValue EXHAUST_FLAMES;
 	public static final ModConfigSpec.BooleanValue HEAT_STEAM;
 	public static final ModConfigSpec.BooleanValue CAMERA_RUMBLE;
+	public static final ModConfigSpec.DoubleValue CAMERA_RUMBLE_STRENGTH;
+	public static final ModConfigSpec.DoubleValue ENGINE_SHAKE_STRENGTH;
+	public static final ModConfigSpec.BooleanValue CHAMBER_GAS;
+	public static final ModConfigSpec.BooleanValue EXHAUST_GLOW;
+	public static final ModConfigSpec.DoubleValue TURBO_VOLUME;
+	public static final ModConfigSpec.DoubleValue SUPERCHARGER_VOLUME;
+	public static final ModConfigSpec.DoubleValue STARTER_VOLUME;
 	public static final ModConfigSpec.DoubleValue BANG_VOLUME;
 	public static final ModConfigSpec.DoubleValue EFFECT_DENSITY;
 	public static final ModConfigSpec.DoubleValue BOOST_VOLUME;
@@ -52,6 +59,17 @@ public final class CEClientConfig {
 		CAMERA_RUMBLE = value("effects.cameraRumble", builder.comment("Standing beside a big, slow engine under load, the view shakes very slightly. Vanilla's",
 				"Distortion Effects slider scales it, and at 0 there is none. Off, the view stays still.")
 			.define("cameraRumble", true));
+		CAMERA_RUMBLE_STRENGTH = value("effects.cameraRumbleStrength", builder.comment("How hard the view shakes beside a big engine: 2 is twice the default shake, 0 none.",
+				"Needs cameraRumble. Distortion Effects still scales it.")
+			.defineInRange("cameraRumbleStrength", 1.0, 0.0, 3.0));
+		ENGINE_SHAKE_STRENGTH = value("effects.engineShakeStrength", builder.comment("How far a rough engine's pistons slap about, and how much dust they shake off: 2 is twice the default.",
+				"Needs engineShake.")
+			.defineInRange("engineShakeStrength", 1.0, 0.0, 2.0));
+		CHAMBER_GAS = value("effects.chamberGas", builder.comment("The gas, fire and smoke shown moving inside each cylinder. Off, the bores are empty; the bang, the exhaust",
+				"and the other particles stay. Needs particles.")
+			.define("chamberGas", true));
+		EXHAUST_GLOW = value("effects.exhaustGlow", builder.comment("The glow of a hot exhaust pipe. Off, pipes look the same hot or cold.")
+			.define("exhaustGlow", true));
 		builder.pop();
 		builder.comment("How loud each part of an engine is. Looks are in [effects].")
 			.push("volume");
@@ -65,6 +83,12 @@ public final class CEClientConfig {
 			.defineInRange("mechanical", 1.0, 0.0, 2.0));
 		BOOST_VOLUME = value("volume.boost", builder.comment("Volume of turbocharger whistle and blow-off and the supercharger whine. 0 mutes them.")
 			.defineInRange("boost", 1.0, 0.0, 2.0));
+		TURBO_VOLUME = value("volume.turbo", builder.comment("Volume of turbochargers alone (whistle, blow-off and wastegate), on top of boost. 0 mutes them.")
+			.defineInRange("turbo", 1.0, 0.0, 2.0));
+		SUPERCHARGER_VOLUME = value("volume.supercharger", builder.comment("Volume of the supercharger whine alone, on top of boost. 0 mutes it.")
+			.defineInRange("supercharger", 1.0, 0.0, 2.0));
+		STARTER_VOLUME = value("volume.starter", builder.comment("Volume of a Starter: its pinion and the whir as it cranks. 0 mutes it.")
+			.defineInRange("starter", 1.0, 0.0, 1.0));
 		builder.pop();
 		builder.comment("How numbers are shown to you.")
 			.push("units");
@@ -121,6 +145,44 @@ public final class CEClientConfig {
 	/** Whether the view shakes very slightly beside a big engine; see the setting's comment. */
 	public static boolean cameraRumble() {
 		return CAMERA_RUMBLE.get();
+	}
+
+	/** How many times the default shake the view is given. */
+	public static double cameraRumbleStrength() {
+		return CAMERA_RUMBLE_STRENGTH.get();
+	}
+
+	/** How many times the default a rough engine bucks: 0 when it is switched off. */
+	public static float engineShakeStrength() {
+		return engineShake() ? ENGINE_SHAKE_STRENGTH.get()
+			.floatValue() : 0;
+	}
+
+	/** Whether the inside of a cylinder is drawn: never without particles. */
+	public static boolean chamberGas() {
+		return particles() && CHAMBER_GAS.get();
+	}
+
+	/** Whether a hot exhaust pipe glows. */
+	public static boolean exhaustGlow() {
+		return EXHAUST_GLOW.get();
+	}
+
+	/** A turbocharger's volume: its own setting over {@code volume.boost}. */
+	public static float turboVolume() {
+		return boostVolume() * TURBO_VOLUME.get()
+			.floatValue();
+	}
+
+	/** A supercharger's volume, the same way. */
+	public static float superchargerVolume() {
+		return boostVolume() * SUPERCHARGER_VOLUME.get()
+			.floatValue();
+	}
+
+	public static float starterVolume() {
+		return STARTER_VOLUME.get()
+			.floatValue();
 	}
 
 	public static float bangVolume() {

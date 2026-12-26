@@ -35,7 +35,15 @@ public final class EngineRock {
 	 * @param phase      a number that tells this cylinder from its neighbours, any value
 	 */
 	public static float[] stray(float roughness, float crankAngle, int phase) {
-		float reach = strength(roughness) * MOST_STRAY;
+		return stray(roughness, crankAngle, phase, 1);
+	}
+
+	/**
+	 * The same, {@code amount} times as far: the player's {@code effects.engineShakeStrength}. Still for an amount that is
+	 * not a positive number.
+	 */
+	public static float[] stray(float roughness, float crankAngle, int phase, float amount) {
+		float reach = strength(roughness) * MOST_STRAY * (amount > 0 && Float.isFinite(amount) ? amount : 0);
 		if (reach == 0)
 			return new float[] {0, 0};
 		double angle = Math.toRadians(crankAngle);

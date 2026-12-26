@@ -289,7 +289,7 @@ public final class EnginePoses {
 		if (connected && crank.engineSummary() != null && com.createengines.config.CEClientConfig.engineShake()) {
 			float[] stray = EngineRock.stray(crank.engineSummary()
 				.roughness(), crankAngle(crank, renderTime), (int) cylinder.getBlockPos()
-					.asLong());
+					.asLong(), com.createengines.config.CEClientConfig.engineShakeStrength());
 			if (stray[0] != 0 || stray[1] != 0) {
 				Vector3f first = new Vector3f(bore).cross(Math.abs(bore.y) > 0.5f ? new Vector3f(1, 0, 0) : UP)
 					.normalize();

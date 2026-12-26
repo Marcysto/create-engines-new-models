@@ -111,15 +111,29 @@ public class FuelLiquidBlock extends LiquidBlock {
 		// while a flame is still beside it, so it lights, but later and with gaps, while gasoline lights at once
 		double chance = SpillFire.catchChance(flammability(state));
 		if (chance < 1 && random.nextDouble() >= chance) {
-			if (touchesIgnition(level, pos))
+			// With no fire left behind, the neighbour that lit this one is gone: a lit block keeps trying on its own
+			if (!Tuning.fuelFireLeavesFire || touchesIgnition(level, pos))
 				level.scheduleTick(pos, this, spreadDelay(state));
 			return;
 		}
 		burnAway(level, pos);
 	}
 
-	/** Turns this block of fuel to flame, and lights any fuel next to it. */
+	/** Uses up this block of fuel, to flame unless {@code fuel.fuelFireLeavesFire} is off, and lights any fuel next to it. */
 	private static void burnAway(ServerLevel level, BlockPos pos) {
+		if (Tuning.fuelFireLeavesFire)
+			setAflame(level, pos);
+		else
+			level.setBlock(pos, Blocks.AIR.defaultBlockState(), Block.UPDATE_ALL);
+		for (Direction direction : Direction.values()) {
+			BlockPos next = pos.relative(direction);
+			BlockState neighbour = level.getBlockState(next);
+			if (burns(neighbour))
+				level.scheduleTick(next, neighbour.getBlock(), spreadDelay(neighbour));
+		}
+	}
+
+	private static void setAflame(ServerLevel level, BlockPos pos) {
 		BlockState fire = BaseFireBlock.getState(level, pos);
 		// Fire cannot stand on falling liquid, so there it is placed without a neighbour update: it stays as a flame
 		// until its own first tick takes it away, instead of vanishing the instant it is set.
@@ -129,11 +143,5 @@ public class FuelLiquidBlock extends LiquidBlock {
 			.isAir() && Blocks.FIRE.defaultBlockState()
 				.canSurvive(level, above))
 			level.setBlock(above, BaseFireBlock.getState(level, above), Block.UPDATE_ALL);
-		for (Direction direction : Direction.values()) {
-			BlockPos next = pos.relative(direction);
-			BlockState neighbour = level.getBlockState(next);
-			if (burns(neighbour))
-				level.scheduleTick(next, neighbour.getBlock(), spreadDelay(neighbour));
-		}
 	}
 }

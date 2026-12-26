@@ -86,6 +86,11 @@ public final class EngineRumble {
 		return (float) (MOST_DEGREES * PITCH_SHARE * clamp01(felt) * Math.sin(Math.PI * 2 * 9.1 * t + 0.7));
 	}
 
+	/** A roll or pitch at the player's {@code effects.cameraRumbleStrength}; nothing for a strength that is not a positive number. */
+	public static float adjusted(float degrees, double strength) {
+		return strength > 0 && Double.isFinite(strength) && Float.isFinite(degrees) ? (float) (degrees * strength) : 0;
+	}
+
 	/** 0 at or below 0, 1 at or above 1, and an S-curve between. */
 	private static float smooth(float x) {
 		float c = clamp01(x);

@@ -293,6 +293,12 @@ changes how an existing engine behaves says so in its changelog. More on
 - Fixed, **a Jerry Can poured where its player may not build**: in adventure mode a can in hand still poured its fluid out into
   the world. It now asks the same permission as a bucket.
 - Changed, **empty Jerry Cans stack**: empty cans stack to 16 like empty buckets; a can with fluid in it still stacks to one.
+- New, **more settings**, whose defaults keep the mod looking, sounding and behaving as it did without them. Client:
+  `effects.cameraRumbleStrength` and `effects.engineShakeStrength` turn the view's rumble and a rough engine's piston slap
+  up or down; `effects.chamberGas` can stop drawing the gas and fire inside cylinders while keeping the other particles;
+  `effects.exhaustGlow` can stop hot pipes glowing; and `volume.turbo`, `volume.supercharger` and `volume.starter` set
+  those sounds on their own. Server: with `fuel.fuelFireLeavesFire` off, lit spilled fuel is used up without leaving fire
+  behind, so a spill cannot set a build alight.
 - Fixed, **dye on a Create: Copycats+ copycat**: 2.10.0 made a dye tint an Engine Casing inside a Create copycat, but a copycat from Create: Copycats+ (single-material and multi-state ones alike, every casing in it) ignored it. A dye now tints the casing it copies, a bucket of water washes it, and the dye is kept. Copycats+ is optional and nothing changes without it.
 - Fixed, **text that stayed English on a server**: what a blueprint could not build and why, why a blueprint would not import,
   what a Catalyst Port holds and the grade of a gasket were put into words by the server, so players of a dedicated

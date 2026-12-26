@@ -34,18 +34,21 @@ public final class BoostSounds {
 	 */
 	public static void valve(Level level, BlockPos at, BlowOffValve.Act act, BlowOffValve valve, float boost, float loudness, float pitch) {
 		if (act == BlowOffValve.Act.OPENS)
-			play(level, at, BLOW_OFFS, CESounds.TURBO_BLOWOFF.get(), BlowOffValve.loudness(valve.held()) * loudness, pitch);
+			play(level, at, BLOW_OFFS, CESounds.TURBO_BLOWOFF.get(), CEClientConfig.turboVolume(),
+				BlowOffValve.loudness(valve.held()) * loudness, pitch);
 		else if (act == BlowOffValve.Act.CHUFFS)
-			play(level, at, CHUFFS, CESounds.TURBO_BLOWOFF.get(), BlowOffValve.chuffLoudness(boost) * loudness, CHUFF_PITCH * pitch);
+			play(level, at, CHUFFS, CESounds.TURBO_BLOWOFF.get(), CEClientConfig.turboVolume(),
+				BlowOffValve.chuffLoudness(boost) * loudness, CHUFF_PITCH * pitch);
 	}
 
 	/** A nitrous spray opening, or shutting. */
 	public static void spray(Level level, BlockPos at, boolean opens, float loudness, float pitch) {
-		play(level, at, SPRAYS, (opens ? CESounds.NITROUS_SPRAY : CESounds.NITROUS_CUTOFF).get(), loudness, pitch);
+		play(level, at, SPRAYS, (opens ? CESounds.NITROUS_SPRAY : CESounds.NITROUS_CUTOFF).get(), CEClientConfig.boostVolume(),
+			loudness, pitch);
 	}
 
-	private static void play(Level level, BlockPos at, BlowOffCrowd crowd, SoundEvent sound, float volume, float pitch) {
-		float setting = CEClientConfig.boostVolume();
+	/** @param setting the player's volume for this kind of sound */
+	private static void play(Level level, BlockPos at, BlowOffCrowd crowd, SoundEvent sound, float setting, float volume, float pitch) {
 		if (setting <= 0)
 			return;
 		float share = crowd.share(level.getGameTime(), at.getX(), at.getY(), at.getZ());

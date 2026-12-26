@@ -1,5 +1,6 @@
 package com.createengines.client;
 
+import com.createengines.config.CEClientConfig;
 import com.createengines.content.Encasing;
 import com.createengines.content.airflow.ExhaustManifoldBlock;
 import com.createengines.content.airflow.ManifoldBlock;
@@ -36,7 +37,8 @@ public class ExhaustGlowRenderer<T extends ManifoldBlockEntity> extends SafeBloc
 	@Override
 	protected void renderSafe(T be, float partialTicks, PoseStack ms, MultiBufferSource buffer, int light, int overlay) {
 		BlockState state = be.getBlockState();
-		if (!(state.getBlock() instanceof ExhaustManifoldBlock pipe) || state.getValue(Encasing.ENCASED))
+		if (!(state.getBlock() instanceof ExhaustManifoldBlock pipe) || state.getValue(Encasing.ENCASED)
+			|| !CEClientConfig.exhaustGlow())
 			return;
 		// Not only while hot: after it cools the glow is still drawn here as it eases out
 		int alpha = Math.round(255 * be.glowOpacity(partialTicks));

@@ -32,7 +32,7 @@ just stop doing that job.
 |---|---|---|
 | [`[power]`](#power) | Engine strength and shaft speed: how much stress an engine gives and what its parts are worth. | `stressPerTorque`, `precisionBonus`, `roughnessPenalty`, `smoothRoughness`, `rpmScale`, `rotaryEngines`, `rotaryPower` |
 | [`[crankshaft]`](#crankshaft) | Crankshaft and flywheels: their weight and friction set how fast engines rev and how smoothly they run. | `revResponse`, `quickThrottle`, `torsionalFlex`, `journalInertia`, `throwInertia`, `bearingFriction`, `flywheelInertia`, `castFlywheelInertia`, `dualMassPrimaryInertia`, `dualMassSecondaryInertia`, `dualMassResonance` |
-| [`[fuel]`](#fuel) | Fuel use and metering, pilot injection, the refinery and fuel spilled in the world. | `fuelConsumption`, `meterAllHeads`, `pilotInjection`, `refiningSpeed`, `fuelFire`, `fuelFireByVolatility` |
+| [`[fuel]`](#fuel) | Fuel use and metering, pilot injection, the refinery and fuel spilled in the world. | `fuelConsumption`, `meterAllHeads`, `pilotInjection`, `refiningSpeed`, `fuelFire`, `fuelFireByVolatility`, `fuelFireLeavesFire` |
 | [`[induction]`](#induction) | Turbochargers, superchargers and intercoolers. | `forcedInduction`, `boostStrength`, `turboResponse`, `turboBackPressure`, `antiLagFuel`, `intercooling`, `superchargerStress`, `nitrousGain`, `nitrousUse` |
 | [`[heat]`](#heat) | Warming up, cooling, overheating, radiators and the Exhaust Heat Exchanger. | `engineTemperature`, `heatPerFuel`, `coldFriction`, `coolingBonus`, `overheatPenalty`, `coolantUse`, `radiatorStrength`, `propWash`, `heatRecovery`, `heatRecoveryOutput` |
 | [`[oil]`](#oil) | Engine oil: how fast it is used, ages and thins, and what running short of it costs. | `oilUse`, `dryFriction`, `oilAgeing`, `oilAgeRate`, `oilDilution`, `oilDilutionRate` |
@@ -89,6 +89,7 @@ Fuel use and metering, pilot injection, the refinery and fuel spilled in the wor
 | `refiningSpeed` | `1.0` | 0.1 to 10.0 | Feed a refining column passes each tick. |
 | `fuelFire` | `true` | on or off | Liquid fuel lying in the world burns: fire, lava or burning fuel beside a pool lights it, and it burns off in a wave through the pool, leaving fire where it was. Off, fuel on the ground only lies there as before. |
 | `fuelFireByVolatility` | `true` | on or off | A spill's fire follows the fuel: gasoline and methanol light surely and burn off in a quick wave, ethanol a little slower, and diesel, biodiesel, kerosene and plant oil are slow to catch and spread. Only fuel lying in the world is affected, never an engine's tank or a running engine. Off, every spilled fuel burns alike. Needs fuelFire. |
+| `fuelFireLeavesFire` | `true` | on or off | A burning spill leaves real fire where the fuel lay, which can spread to whatever will burn. Off, lit fuel is used up and leaves nothing behind, so a spill burns away without setting a build alight. Needs fuelFire. |
 
 ### `[induction]`
 
@@ -313,6 +314,10 @@ What an engine looks like: particles, flashes, shake and steam. Volumes are in [
 | `exhaustFlames` | `true` | on or off | Flames, sparks and backfire fireballs at exhaust and intake openings. Off, smoke and sound stay. |
 | `heatSteam` | `true` | on or off | Rain boiling off a hot engine, steam from an overheating one and the shimmer over a dry-cooled one. |
 | `cameraRumble` | `true` | on or off | Standing beside a big, slow engine under load, the view shakes very slightly. Vanilla's Distortion Effects slider scales it, and at 0 there is none. Off, the view stays still. |
+| `cameraRumbleStrength` | `1.0` | 0.0 to 3.0 | How hard the view shakes beside a big engine: 2 is twice the default shake, 0 none. Needs cameraRumble. Distortion Effects still scales it. |
+| `engineShakeStrength` | `1.0` | 0.0 to 2.0 | How far a rough engine's pistons slap about, and how much dust they shake off: 2 is twice the default. Needs engineShake. |
+| `chamberGas` | `true` | on or off | The gas, fire and smoke shown moving inside each cylinder. Off, the bores are empty; the bang, the exhaust and the other particles stay. Needs particles. |
+| `exhaustGlow` | `true` | on or off | The glow of a hot exhaust pipe. Off, pipes look the same hot or cold. |
 
 ### `[volume]`
 
@@ -324,6 +329,9 @@ How loud each part of an engine is. Looks are in [effects].
 | `engineNote` | `1.0` | 0.0 to 2.0 | Volume of the engine's exhaust note, made up from its speed and firing order as it runs. 0 mutes it, and each cylinder's bang plays at full volume instead. |
 | `mechanical` | `1.0` | 0.0 to 2.0 | Volume of an engine's own noises besides its exhaust: the squeal of dry bearings, the cough as it catches and dies, and hot metal ticking as it cools. 0 mutes them. |
 | `boost` | `1.0` | 0.0 to 2.0 | Volume of turbocharger whistle and blow-off and the supercharger whine. 0 mutes them. |
+| `turbo` | `1.0` | 0.0 to 2.0 | Volume of turbochargers alone (whistle, blow-off and wastegate), on top of boost. 0 mutes them. |
+| `supercharger` | `1.0` | 0.0 to 2.0 | Volume of the supercharger whine alone, on top of boost. 0 mutes it. |
+| `starter` | `1.0` | 0.0 to 1.0 | Volume of a Starter: its pinion and the whir as it cranks. 0 mutes it. |
 
 ### `[units]`
 

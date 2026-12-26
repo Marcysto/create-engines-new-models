@@ -414,7 +414,7 @@ public class CylinderBlockEntity extends SmartBlockEntity implements IHaveGoggle
 	 */
 	public @Nullable Chamber chamber(float renderTime) {
 		CylinderStatus current = status;
-		if (level == null || current == null || current.lobe() == null || !CEClientConfig.particles())
+		if (level == null || current == null || current.lobe() == null || !CEClientConfig.chamberGas())
 			return null;
 		if (!(LoadedBlocks.blockEntity(level, current.lobe()) instanceof CamshaftBlockEntity lobe)
 			|| lobe.getTheoreticalSpeed() == 0)
@@ -471,7 +471,7 @@ public class CylinderBlockEntity extends SmartBlockEntity implements IHaveGoggle
 			level.playLocalSound(worldPosition, CESounds.CYLINDER_FIRE.get(), SoundSource.BLOCKS, volume,
 				com.createengines.content.effects.Pitches.near(1, random.nextFloat()), false);
 		// Photosensitive mode: the bang is heard, but the flash it comes with is left out
-		if (!CEClientConfig.particles() || CEClientConfig.photosensitive())
+		if (!CEClientConfig.chamberGas() || CEClientConfig.photosensitive())
 			return;
 		Direction bore = getBlockState().getValue(CylinderBlock.FACING);
 		Vec3 along = Vec3.atLowerCornerOf(bore.getNormal());
@@ -499,7 +499,7 @@ public class CylinderBlockEntity extends SmartBlockEntity implements IHaveGoggle
 	 * last cycle's result, and a blocked valve shows nothing moving through it.
 	 */
 	private void tickChamber(CylinderStatus current, double cycle, float renderTime) {
-		if (!CEClientConfig.particles())
+		if (!CEClientConfig.chamberGas())
 			return;
 		if (level.getNearestPlayer(worldPosition.getX() + 0.5, worldPosition.getY() + 0.5, worldPosition.getZ() + 0.5,
 			24, com.createengines.content.effects.EngineEffects.SPECTATORS_TOO) == null)

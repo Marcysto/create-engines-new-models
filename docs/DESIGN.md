@@ -573,7 +573,8 @@ and regular rattles are what made the first takes sound like a cartoon (`Failure
   one for wastegate chuffs) keeps many valves from adding up: of those within 10 ticks and 16 blocks of each other, the
   first plays in full, the next two at 0.5 and 0.3, and the rest not at all (`BlowOffCrowdTest`). Anti-lag pops are the
   backfire (`afterfire`), quieter and higher, at half the rate of the particles. The client config `boostVolume` scales the
-  whistle, whine and blow-off; `bangVolume` still scales the pops. The sounds are checked from spectrograms and tests
+  whistle, whine and blow-off, with `volume.turbo` (whistle and blow-off) and `volume.supercharger` (whine) on top of it;
+  `bangVolume` still scales the pops. The sounds are checked from spectrograms and tests
   (`BoostSoundsTest`; its check on the wheel's falling whine follows the blades' note since 2026-12-23, the one check that moved). The
   author heard a first version of the 2026-11-26 rework and rejected parts of it; the 2026-12-23 one has not been heard yet. If one is off, adjust its constants and regenerate it by name. A change to a loop goes into `BoostWhine` too.
 - **Torsional flex** (`engine.sim.Torsion`). The rating loses `0.025` per throw beyond eight on a crank line (it was 0.045 to at most 0.45 until 2026-11-02, when a V24 and V30
@@ -1810,7 +1811,7 @@ Both asked for by the author on 2026-11-29 from a list of new ideas; the rumble 
   roughness (0.75 to 1) and kind (a spark engine 0.6 of a diesel), only while burning. The strongest engine counts, not the sum.
   It settles a seventh of the way each tick, is scaled by Distortion Effects, and rolls the view by at most 0.12 degrees (two sines,
   7.3 and 11.7 Hz) with a pitch nod of 0.4 of that, added in `ViewportEvent.ComputeCameraAngles`; the crosshair does not move enough
-  to matter. Off with `effects.cameraRumble`.
+  to matter. Off with `effects.cameraRumble`; the player's `effects.cameraRumbleStrength` (0 to 3) multiplies the roll and nod.
 - **Not done:** neither has been heard or seen in game, and the figures above are first guesses for the author to tune.
 
 ## 1. The one idea everything hangs on

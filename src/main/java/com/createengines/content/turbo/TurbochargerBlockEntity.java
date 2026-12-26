@@ -242,6 +242,11 @@ public class TurbochargerBlockEntity extends SmartBlockEntity
 		return true;
 	}
 
+	@Override
+	public float loopVolume() {
+		return CEClientConfig.turboVolume();
+	}
+
 	/**
 	 * The blow-off valve: it opens when redstone opens the wastegate fully, and when the engine lifts off the throttle with
 	 * boost still in the pipe (as a real valve does when the throttle plate shuts against a spinning compressor), and the

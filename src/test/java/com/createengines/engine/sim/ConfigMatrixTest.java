@@ -86,6 +86,7 @@ class ConfigMatrixTest {
 		new Switch("biomeIntakeAir", v -> Tuning.biomeIntakeAir = v),
 		new Switch("fuelFire", v -> Tuning.fuelFire = v),
 		new Switch("fuelFireByVolatility", v -> Tuning.fuelFireByVolatility = v),
+		new Switch("fuelFireLeavesFire", v -> Tuning.fuelFireLeavesFire = v),
 		new Switch("meterAllHeads", v -> Tuning.meterAllHeads = v),
 		new Switch("wearMode", v -> Tuning.wearMode = v));
 

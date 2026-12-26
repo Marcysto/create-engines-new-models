@@ -61,6 +61,8 @@ public final class Tuning {
 	public static volatile boolean fuelFire = true;
 	/** Whether a spill's fire follows the fuel: gasoline and methanol catch and burn off fast, diesel-class fuels slowly, see {@link SpillFire}. */
 	public static volatile boolean fuelFireByVolatility = true;
+	/** {@code fuel.fuelFireLeavesFire}: whether burning spilled fuel leaves fire blocks behind, or is only used up. */
+	public static volatile boolean fuelFireLeavesFire = true;
 	/** Whether setting one head's fuel metering sets every other head of its engine to the same figure, see {@code MeteringFollow}. */
 	public static volatile boolean meterAllHeads = false;
 	/** Whether pistons, rods and head gaskets wear, and can fail, see {@link Wear}. Off, nothing wears and nothing here runs. */
@@ -112,6 +114,7 @@ public final class Tuning {
 		biomeIntakeAir = true;
 		fuelFire = true;
 		fuelFireByVolatility = true;
+		fuelFireLeavesFire = true;
 		meterAllHeads = false;
 		wearMode = false;
 		wearRate = 1;

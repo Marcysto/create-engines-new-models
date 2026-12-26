@@ -142,6 +142,11 @@ public class SuperchargerBlockEntity extends KineticBlockEntity implements Engin
 		return true;
 	}
 
+	@Override
+	public float loopVolume() {
+		return com.createengines.config.CEClientConfig.superchargerVolume();
+	}
+
 	/** Whether this is a variable-drive blower, with a variable-ratio drive and tight rotors. */
 	public boolean variableDrive() {
 		return getBlockState().getBlock() instanceof SuperchargerBlock block && block.variableDrive();

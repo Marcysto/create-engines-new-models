@@ -181,9 +181,10 @@ grouped into `[power]`, `[crankshaft]`, `[fuel]`, `[induction]`, `[heat]`, `[oil
 `[altitude]`, `[wear]` and `[limits]`; [docs/CONFIG.md](docs/CONFIG.md) lists every setting with its default and range.
 Turning a feature off never removes blocks. Settings from earlier versions are moved over on first load.
 
-The client config (`create_engines-v2-client.toml`) covers `[effects]` `particles`, `density` and `photosensitive`,
-`[volume]` `bang`, `engineNote`, `mechanical` and `boost`, and `[units]` `temperature`. `photosensitive` removes everything
-that flashes or flickers.
+The client config (`create_engines-v2-client.toml`) covers `[effects]` (particles and their density, `photosensitive`,
+camera rumble, engine shake, the gas in cylinders and the glow of hot pipes), `[volume]` (the bang, the exhaust note, the
+engine's own noises, boost, turbo, supercharger and starter) and `[units]` `temperature`. `photosensitive` removes
+everything that flashes or flickers.
 
 ## Compatibility scores
 
