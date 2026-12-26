@@ -109,13 +109,13 @@ code beside it, never inside it, and never edits `compat/behaviour.txt` or `comp
 - A file over its line cap that another session grew (e.g. 771 lines vs cap 756) is not yours to fix: tell the user and leave
   it. The crankshaft block entity is in `src/main/java/com/createengines/content/crankshaft/`.
 - Audit and command dumps in `$TEMP` (`b*.txt`) or `tool-results/` run 25-50k characters: don't Read them whole. Use `grep -n` for what you need, or Read with `offset` and `limit` (about 200 lines), and don't re-read the same file.
-- In Bash, stay at the repo (or worktree) root: don't `cd` into source folders, because it carries to later calls. Search with `grep -rn PATTERN src/main/java sim/src/main/java` rather than a list of guessed file names, which exits 2 if any one is missing.
 - When parsing PIT `mutations.xml` reports, skip files that fail to parse (`try/except ET.ParseError`): some are empty or still being written.
 - `ce_lib.py api CLASS --jar <jar>` exits 1 with `no jar matched` when `--jar` is a file path: pass a mod name (`--jar sable`), or find the right form with `ce_lib.py api --help` first; don't loop over classes until one call works.
 - To search history, start with `rtk proxy git log --format='%h %ad %s' --date=short -i -E --grep=PATTERN -30`, not `rtk git log --oneline`: the filtered log gets fetched again. Keep the `-30` limit, and add `--stat` only for one chosen commit.
-- `tools/ce_run.py` rejects Gradle `-P...` flags ("unrecognized arguments"). Run `python tools/ce_run.py --help` to see how to pass a property before the first try; do not retry with a different `-P` spelling.
-- For PNG/image scripts use `/c/Python312/python.exe` (it has Pillow and numpy); the default `python` has no PIL. Without Pillow, check pixels with the zlib/struct decoder only for 8-bit RGB(A) PNGs.
 - `ls` exits 2 when any path or glob is missing, even with `2>/dev/null`. When probing optional files (gate or smoke `run/*/report/report.txt`, guessed class names), end that `ls` with `|| true` so the rest of the call isn't reported as failed.
+- When `ce_patch.py` reports `found 0`, Read the lines it points to and fix that one block from them (or use Edit for it). Don't rewrite the patch file with inline Python or heredocs.
+- `tools/ce_lib.py` subcommands are `find`, `api`, `src`, `code`, `res` (there is no `source`): for one's options run `python tools/ce_lib.py src --help`.
+- Doc lines are long, so limit searches over `docs/` and `README.md`: list files with `grep -rlE` first, then `grep -nE PATTERN FILE | cut -c1-200 | head -60`.
 
 ## Forge port
 
