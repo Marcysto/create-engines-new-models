@@ -247,7 +247,7 @@ public final class PackScenes {
 		scene.overlay()
 			.showText(120)
 			.attachKeyFrame()
-			.text("Sneak and wrench it to set the engine down full size again, with its empty casing handed back.")
+			.text("Hold a wrench on it to see where the full engine would stand, then sneak and wrench it to set it down. Right-click it with an empty hand to see how to use it.")
 			.pointAt(util.vector()
 				.topOf(pack))
 			.placeNearTarget();

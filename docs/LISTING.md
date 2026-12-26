@@ -197,7 +197,10 @@ changes how an existing engine behaves says so in its changelog. More on
   in miniature, its tanks filling and emptying, takes fuel from a pipe and turns a shaft. It makes 60, 35 or 20 percent of the full engine's output, burns
   10, 20 or 35 percent more fuel for each SU and sheds only 24, 15 or 9 percent of the heat the full engine would, from its
   block and its radiators, so a pack of precision parts worked hard overheats and gives up some of that output. Sneak and
-  wrench a pack to set the engine down again at full size, with its fuel and wear as they were.
+  wrench a pack to set the engine down again at full size, with its fuel and wear as they were. It reaches away from you, so
+  walk round the pack to turn where it goes: with a wrench in hand the space is outlined, anything in the way in red. Right-click
+  a pack with an empty hand to be told how to start, feed, control and unpack it; its goggles and item tooltips say what it
+  unpacks to. With no room at all, load the pack onto the designer and clear it to get the parts back.
   Oil and coolant pipe into any face of a pack, whatever side its fuel pipe is on, and a pump on any face draws off the used
   oil of an Oil Sump in the design and nothing else. A bucket or Jerry Can pours in by hand, and an empty Jerry Can takes the
   used oil out.

@@ -111,6 +111,21 @@ public class PackedEngineBlock extends DirectionalKineticBlock implements IBE<Pa
 			player, hand);
 	}
 
+	/** An empty hand on any cell of a pack is told how to use it ({@link PackGuide}). */
+	@Override
+	protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
+		return explain(level, level.getBlockEntity(pos) instanceof PackedEngineBlockEntity pack ? pack : null, player);
+	}
+
+	static InteractionResult explain(Level level, @Nullable PackedEngineBlockEntity pack, Player player) {
+		// The client is never sent the design, only how it looks
+		if (pack == null || (level.isClientSide ? pack.view() == null : pack.design() == null))
+			return InteractionResult.PASS;
+		if (!level.isClientSide)
+			PackGuide.explain(player, pack);
+		return InteractionResult.sidedSuccess(level.isClientSide);
+	}
+
 	/**
 	 * A bucket or can used on any cell of a pack pours into it or draws off its used oil, as at an oil sump, whichever face it
 	 * is clicked on: a hand is not a pipe. A container is never emptied into the world beside the pack, but an empty bucket

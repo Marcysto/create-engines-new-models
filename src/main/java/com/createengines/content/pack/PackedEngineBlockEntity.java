@@ -666,6 +666,13 @@ public class PackedEngineBlockEntity extends GeneratingKineticBlockEntity implem
 					.style(ChatFormatting.GOLD), tooltip, 1);
 		}
 		super.addToGoggleTooltip(tooltip, isPlayerSneaking);
+		PackGuide.goggles(tooltip, design != null ? design : view.seen());
 		return true;
+	}
+
+	/** Whether a starter stands against the casing, by the engine's last look. */
+	boolean starterFitted() {
+		return !starters.starters()
+			.isEmpty();
 	}
 }

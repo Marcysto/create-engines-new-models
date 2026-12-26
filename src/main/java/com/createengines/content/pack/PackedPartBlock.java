@@ -123,6 +123,11 @@ public class PackedPartBlock extends Block implements IBE<PackedPartBlockEntity>
 	}
 
 	@Override
+	protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
+		return PackedEngineBlock.explain(level, packOf(level, pos), player);
+	}
+
+	@Override
 	public InteractionResult onWrenched(BlockState state, UseOnContext context) {
 		return InteractionResult.PASS;
 	}

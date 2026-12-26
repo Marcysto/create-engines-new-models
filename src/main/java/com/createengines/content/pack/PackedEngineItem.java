@@ -1,10 +1,12 @@
 package com.createengines.content.pack;
 
+import java.util.List;
 import java.util.Map;
 
 import org.jetbrains.annotations.Nullable;
 
 import com.createengines.content.BuildPermission;
+import com.createengines.content.pack.assembly.PackPlan;
 import com.createengines.registry.CEComponents;
 import com.createengines.registry.CELang;
 import com.createengines.registry.CEPackBlocks;
@@ -14,12 +16,14 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.Tag;
+import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
@@ -34,6 +38,36 @@ public class PackedEngineItem extends BlockItem {
 
 	public PackedEngineItem(Block block, Properties properties) {
 		super(block, properties);
+	}
+
+	/** What it is, the room it takes placed and unpacked, and how to run and unpack it. */
+	@Override
+	public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltip, TooltipFlag flag) {
+		super.appendHoverText(stack, context, tooltip, flag);
+		describe(stack, tooltip);
+	}
+
+	/** Adds the tooltip's lines for {@code stack}, which need nothing of the tooltip they are asked for. */
+	public static void describe(ItemStack stack, List<Component> tooltip) {
+		CompoundTag packed = stack.get(CEComponents.PACKED_DESIGN.get());
+		BlockPos full = packed == null ? null : PackedDesign.sizeOf(packed.getCompound("Design"));
+		if (full == null) {
+			tooltip.add(line("tooltip.pack.empty", ChatFormatting.GRAY));
+			return;
+		}
+		PackSize size = PackPlan.size(packed);
+		int[] cells = size.footprint(full.getX(), full.getY(), full.getZ());
+		tooltip.add(line("tooltip.pack.size", ChatFormatting.GOLD, BenchtopDesigner.sizeName(size),
+			cells[0] + " x " + cells[1] + " x " + cells[2], full.getX() + " x " + full.getY() + " x " + full.getZ()));
+		tooltip.add(line("tooltip.pack.run", ChatFormatting.GRAY));
+		tooltip.add(line("tooltip.pack.unpack", ChatFormatting.GRAY));
+	}
+
+	private static Component line(String key, ChatFormatting colour, Object... args) {
+		return CELang.translate(key, args)
+			.component()
+			.copy()
+			.withStyle(colour);
 	}
 
 	/** The casing's parts are this item too: what a pick, or anything asking for a block's item, gets for any cell. */

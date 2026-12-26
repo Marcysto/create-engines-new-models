@@ -37,6 +37,7 @@ final class CEDesignerLang {
 		screen();
 		dynoAndRun();
 		wear();
+		CEPackLang.register();
 	}
 
 	/** The parts that want servicing in the wear mode, short enough for the line under the view. */

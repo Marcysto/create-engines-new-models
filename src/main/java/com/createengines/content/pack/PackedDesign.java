@@ -144,6 +144,12 @@ public final class PackedDesign {
 		return design;
 	}
 
+	/** The edges of a saved design, read without loading its blocks, or null if the tag holds none that reads. */
+	static @Nullable BlockPos sizeOf(CompoundTag tag) {
+		int[] edges = tag.getIntArray(SIZE);
+		return edges.length == 3 && edges[0] > 0 && edges[1] > 0 && edges[2] > 0 ? new BlockPos(edges[0], edges[1], edges[2]) : null;
+	}
+
 	/** The design as the NBT a packed block stores. */
 	public CompoundTag save() {
 		CompoundTag tag = new CompoundTag();

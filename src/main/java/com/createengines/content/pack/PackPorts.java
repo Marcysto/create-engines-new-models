@@ -28,7 +28,8 @@ import net.minecraft.world.level.block.state.BlockState;
  * is preferred to the crank's own end; its ratio to the crank sets the speed the pack offers. A design with none offers the
  * crank's speed.</li>
  * </ul>
- * Faces are the design's own, which is the world's (a pack is not turned to the way it faces; see {@link PackUnpacker}).
+ * Faces are the design's own, which is the world's (a pack is not turned to the way it faces, and {@link PackUnpacker} sets it down
+ * unturned).
  *
  * @param inlets the faces that take fuel
  * @param output the block of the drive line the shaft leaves from, or null if none leaves the box

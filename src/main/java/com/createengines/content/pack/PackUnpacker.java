@@ -19,13 +19,11 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
-import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.phys.shapes.VoxelShape;
 
 /**
  * Setting a packed engine down at full size (benchtop designer, docs/ROADMAP-3.0.md, stage 1): sneak and wrench the pack. The
- * design's box is laid out in the world with its lowest corner at the pack casing's, every block with the final state and the
- * whole of the data it had as the pack ran (fuel, wear, paint, gears), and the empty casing is handed back.
+ * design's box is laid out in the world where {@link PackUnpackPlan} says, every block with the final state and the whole of the
+ * data it had as the pack ran (fuel, wear, paint, gears), and the empty casing is handed back.
  * <p>
  * It is all or nothing. The whole box has to be clear (air or replaceable, nobody standing in a solid block's place) and the
  * player has to be allowed to build in every cell, asked through the ordinary place event so claim mods are honoured; if not,
@@ -80,29 +78,20 @@ public final class PackUnpacker {
 		if (design == null)
 			return Result.of(Status.EMPTY);
 
-		// The design's lowest corner is the casing's, which the pack need not stand in
-		BlockPos corner = pack.casing() == null ? at : pack.casing()
-			.corner(at);
+		PackUnpackPlan plan = PackUnpackPlan.of(pack.casing(), at, design.size(), player.getLookAngle());
+		BlockPos corner = plan.corner();
 		List<Placement> placements = new ArrayList<>(design.entries()
 			.size());
 		for (PackedDesign.Entry entry : design.entries())
 			placements.add(new Placement(corner.offset(entry.offset()), entry));
 		placements.sort(Comparator.comparingInt((Placement p) -> p.pos.getY()));
 
-		for (Placement placement : placements)
-			if (!level.isLoaded(placement.pos) || level.isOutsideBuildHeight(placement.pos) || !level.getWorldBorder()
-				.isWithinBounds(placement.pos))
-				return Result.of(Status.UNLOADED);
+		if (!plan.loaded(level, design))
+			return Result.of(Status.UNLOADED);
 
 		List<Component> lines = new ArrayList<>();
-		for (Placement placement : placements) {
-			if (placement.pos.equals(at) || pack.isPart(placement.pos))
-				continue;
-			BlockState there = level.getBlockState(placement.pos);
-			boolean taken = !(there.isAir() || there.canBeReplaced()) || isOccupied(player, level, placement);
-			if (taken && lines.size() < MAX_LINES)
-				lines.add(at(placement.pos));
-		}
+		for (BlockPos taken : plan.inTheWay(player, level, pack, design, MAX_LINES))
+			lines.add(at(taken));
 		if (!lines.isEmpty())
 			return new Result(Status.BLOCKED, 0, lines);
 
@@ -156,14 +145,6 @@ public final class PackUnpacker {
 	private record Placement(BlockPos pos, PackedDesign.Entry entry) {
 	}
 
-	/** Whether a mob, another player or a vehicle stands where a solid block of the engine would go. The unpacker is not counted. */
-	private static boolean isOccupied(Player player, ServerLevel level, Placement placement) {
-		VoxelShape shape = placement.entry.state()
-			.getCollisionShape(level, placement.pos);
-		return !shape.isEmpty() && !level.isUnobstructed(player, shape.move(placement.pos.getX(), placement.pos.getY(),
-			placement.pos.getZ()));
-	}
-
 	private static Component at(BlockPos pos) {
 		return Component.literal(pos.toShortString());
 	}
@@ -181,6 +162,8 @@ public final class PackUnpacker {
 				tell(player, CELang.translate("pack.unpack.blocked")
 					.component(), ChatFormatting.RED, true);
 				list(player, result);
+				tell(player, CELang.translate("pack.unpack.blocked.hint")
+					.component(), ChatFormatting.GOLD, false);
 			}
 			case PROTECTED -> {
 				tell(player, CELang.translate("blueprint.build.protected")

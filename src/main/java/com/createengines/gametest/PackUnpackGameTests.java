@@ -6,13 +6,16 @@ import java.util.function.Consumer;
 
 import com.createengines.CreateEngines;
 import com.createengines.content.head.CylinderHeadBlockEntity;
+import com.createengines.content.pack.BenchtopDesigner;
 import com.createengines.content.pack.PackCasing;
 import com.createengines.content.pack.PackRules;
 import com.createengines.content.pack.PackSize;
+import com.createengines.content.pack.PackUnpackPlan;
 import com.createengines.content.pack.PackUnpacker;
 import com.createengines.content.pack.PackedDesign;
 import com.createengines.content.pack.PackedEngine;
 import com.createengines.content.pack.PackedEngineBlockEntity;
+import com.createengines.content.pack.PackedEngineItem;
 import com.createengines.engine.EngineState;
 import com.createengines.registry.CEComponents;
 import com.createengines.registry.CEPackBlocks;
@@ -26,12 +29,15 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.level.BlockEvent;
 import net.neoforged.neoforge.gametest.GameTestHolder;
@@ -69,11 +75,16 @@ public class PackUnpackGameTests {
 	 * unpacking it sets the design down there.
 	 */
 	static PackedEngineBlockEntity standingPack(GameTestHelper helper, PackedDesign design, PackSize size) {
+		return standingPack(helper, design, size, PACK);
+	}
+
+	/** {@link #standingPack} with the casing's lowest corner at {@code corner}. */
+	private static PackedEngineBlockEntity standingPack(GameTestHelper helper, PackedDesign design, PackSize size, BlockPos corner) {
 		for (int x = 0; x <= 8; x++)
 			for (int y = 0; y <= 7; y++)
 				for (int z = 0; z <= 6; z++)
 					helper.setBlock(new BlockPos(x, y, z), Blocks.AIR);
-		BlockPos at = PACK.offset(PackedEngine.casing(level(helper), design, size)
+		BlockPos at = corner.offset(PackedEngine.casing(level(helper), design, size)
 			.shaft());
 		helper.setBlock(at, CEPackBlocks.PACKED_ENGINE.getDefaultState()
 			.setValue(DirectionalKineticBlock.FACING, Direction.EAST)
@@ -269,6 +280,88 @@ public class PackUnpackGameTests {
 			helper.assertTrue(helper.getBlockState(someCellOutsideTheCasing(pack.casing(), design))
 				.isAir(), "No block was placed");
 			helper.assertTrue(!holdsCasing(player), "No casing is handed back");
+			helper.succeed();
+		});
+	}
+
+	/** The box holds the casing and reaches the way the player looks; along one axis alone it keeps the casing's corner. */
+	@GameTest(template = "empty_large", batch = "pack-unpack")
+	public static void theBoxAPackUnpacksIntoReachesTheWayThePlayerLooks(GameTestHelper helper) {
+		BlockPos pack = new BlockPos(10, 64, -5);
+		BlockPos full = new BlockPos(5, 4, 3);
+		PackCasing casing = new PackCasing(new BlockPos(3, 2, 2), new BlockPos(2, 0, 1), null);
+		BlockPos low = casing.corner(pack);
+		// Five wide against a casing three wide: two more to the west. Three deep against two: one more to the north
+		double[][] looks = {{1, 1}, {-1, 1}, {1, -1}, {-1, -1}, {-0.0, 1}, {-1, 0}};
+		BlockPos[] corners = {low, low.offset(-2, 0, 0), low.offset(0, 0, -1), low.offset(-2, 0, -1), low, low.offset(-2, 0, 0)};
+		for (int i = 0; i < looks.length; i++) {
+			PackUnpackPlan plan = PackUnpackPlan.of(casing, pack, full, new Vec3(looks[i][0], -0.5, looks[i][1]));
+			helper.assertTrue(plan.corner()
+				.equals(corners[i]), "Look " + looks[i][0] + ", " + looks[i][1] + " puts the corner at " + plan.corner());
+			BlockPos past = plan.corner()
+				.offset(plan.size());
+			for (BlockPos cell : casing.positions(pack))
+				helper.assertTrue(cell.getX() >= plan.corner()
+					.getX() && cell.getX() < past.getX() && cell.getZ() >= plan.corner()
+						.getZ()
+					&& cell.getZ() < past.getZ(), "Casing cell " + cell + " is outside the box from " + plan.corner());
+		}
+		helper.assertTrue(PackUnpackPlan.of(null, pack, full, new Vec3(-1, 0, -1))
+			.corner()
+			.equals(pack.offset(-4, 0, -2)), "A pack with no casing stands in its own cell");
+		helper.succeed();
+	}
+
+	@GameTest(template = "empty_large", batch = "pack-unpack", timeoutTicks = 400)
+	public static void aPlayerLookingNorthWestSetsTheEngineDownThatWay(GameTestHelper helper) {
+		PackedDesign design = PackedEngineGameTests.design(helper);
+		PackCasing casing = PackedEngine.casing(level(helper), design, PackSize.HALF);
+		// The casing stands in the far corner of the box the design fills from PACK, so reaching north and west lands it there
+		BlockPos corner = PACK.offset(design.size()
+			.getX()
+			- casing.cells()
+				.getX(), 0,
+			design.size()
+				.getZ()
+				- casing.cells()
+					.getZ());
+		PackedEngineBlockEntity pack = standingPack(helper, design, PackSize.HALF, corner);
+		Player player = helper.makeMockPlayer(GameType.CREATIVE);
+		player.setYRot(135);
+		player.setYHeadRot(135);
+		helper.runAfterDelay(10, () -> {
+			PackedDesign before = pack.currentDesign();
+			PackUnpacker.Result result = PackUnpacker.unpack(player, level(helper), pack.getBlockPos());
+			helper.assertTrue(result.status() == PackUnpacker.Status.UNPACKED, "It unpacks: " + result);
+			for (PackedDesign.Entry entry : before.entries())
+				helper.assertTrue(helper.getBlockState(PACK.offset(entry.offset()))
+					.equals(entry.state()), "Block " + entry.offset() + " reaches away from the player, found "
+						+ helper.getBlockState(PACK.offset(entry.offset())));
+			helper.succeed();
+		});
+	}
+
+	@GameTest(template = "empty_large", batch = "pack-unpack", timeoutTicks = 400)
+	public static void anEmptyHandIsToldHowToUseAPackAndItsItemSaysTheRoomItTakes(GameTestHelper helper) {
+		PackedEngineBlockEntity pack = testPack(helper, PackSize.HALF);
+		Player player = helper.makeMockPlayer(GameType.SURVIVAL);
+		helper.runAfterDelay(10, () -> {
+			BlockPos at = pack.getBlockPos();
+			BlockHitResult hit = new BlockHitResult(Vec3.atCenterOf(at), Direction.UP, at, false);
+			helper.assertTrue(level(helper).getBlockState(at)
+				.useWithoutItem(level(helper), player, hit)
+				.consumesAction(), "An empty hand on a pack is answered");
+			helper.assertTrue(pack.currentDesign() != null, "And the pack stays");
+			List<Component> lines = new ArrayList<>();
+			ItemStack item = BenchtopDesigner.packedItem(pack.currentDesign(), PackSize.HALF, pack.casing());
+			PackedEngineItem.describe(item, lines);
+			BlockPos full = pack.currentDesign()
+				.size();
+			helper.assertTrue(lines.size() == 3 && lines.get(0)
+				.getContents()
+				.toString()
+				.contains(full.getX() + " x " + full.getY() + " x " + full.getZ()),
+				"The item says what it unpacks to and how: " + lines);
 			helper.succeed();
 		});
 	}

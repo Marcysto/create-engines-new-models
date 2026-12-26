@@ -3740,6 +3740,10 @@ What a player sees:
   data (wear, paint, fuel, gears, a silo's contents), and the empty casing drops. Otherwise it refuses and names the first blocked
   spot. Repacking goes through the designer: load the engine's blueprint and assemble again, reusing that casing. Nothing may be made
   or lost across packing, unpacking and repacking; a test holds that.
+  *2026-12-26 (author asked for it to be clearer how a pack works and how to unpack one):* the full-size box holds the casing
+  and reaches away from the player (`PackUnpackPlan`), and is outlined, blockers in red, while a wrench is held on a pack
+  (`PackUnpackPreview`). An empty-hand right-click says how to start, feed, control and unpack it (`PackGuide`), and the
+  goggles and item tooltips name the unpack and the room it takes. With no room, the designer's Clear gives the parts back.
 
 **Power, and keeping the rotary's niche.** First figures, none approved, all in one data file so the author can tune after
 playing:
