@@ -109,7 +109,6 @@ code beside it, never inside it, and never edits `compat/behaviour.txt` or `comp
 - A file over its line cap that another session grew (e.g. 771 lines vs cap 756) is not yours to fix: tell the user and leave
   it. The crankshaft block entity is in `src/main/java/com/createengines/content/crankshaft/`.
 - Audit and command dumps in `$TEMP` (`b*.txt`) or `tool-results/` run 25-50k characters: don't Read them whole. Use `grep -n` for what you need, or Read with `offset` and `limit` (about 200 lines), and don't re-read the same file.
-- When parsing PIT `mutations.xml` reports, skip files that fail to parse (`try/except ET.ParseError`): some are empty or still being written.
 - `ce_lib.py api CLASS --jar <jar>` exits 1 with `no jar matched` when `--jar` is a file path: pass a mod name (`--jar sable`), or find the right form with `ce_lib.py api --help` first; don't loop over classes until one call works.
 - To search history, start with `rtk proxy git log --format='%h %ad %s' --date=short -i -E --grep=PATTERN -30`, not `rtk git log --oneline`: the filtered log gets fetched again. Keep the `-30` limit, and add `--stat` only for one chosen commit.
 - `ls` exits 2 when any path or glob is missing, even with `2>/dev/null`. When probing optional files (gate or smoke `run/*/report/report.txt`, guessed class names), end that `ls` with `|| true` so the rest of the call isn't reported as failed.
