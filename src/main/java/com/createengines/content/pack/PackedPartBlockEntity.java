@@ -27,7 +27,7 @@ public class PackedPartBlockEntity extends BlockEntity {
 	public PackedPartBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state) {
 		super(type, pos, state);
 		for (int i = 0; i < ports.length; i++)
-			ports[i] = new PackedFluidPort(i == 6 ? null : Direction.values()[i], this::engine);
+			ports[i] = new PackedFluidPort(i == 6 ? null : Direction.values()[i], this::holder);
 	}
 
 	/** Sets the pack this part belongs to. */
@@ -58,10 +58,10 @@ public class PackedPartBlockEntity extends BlockEntity {
 		return ports[side == null ? 6 : side.ordinal()];
 	}
 
-	private @Nullable PackedEngine engine() {
+	private @Nullable PackedEngineBlockEntity holder() {
 		BlockPos at = pack();
 		return level != null && at != null && level.isLoaded(at) && level.getBlockEntity(at) instanceof PackedEngineBlockEntity pack
-			? pack.engine()
+			? pack
 			: null;
 	}
 

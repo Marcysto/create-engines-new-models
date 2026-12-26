@@ -17,17 +17,25 @@ import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 final class PackedFluidPort implements IFluidHandler {
 
 	private final @Nullable Direction side;
-	private final Supplier<@Nullable PackedEngine> engine;
+	private final Supplier<@Nullable PackedEngineBlockEntity> pack;
 
-	PackedFluidPort(@Nullable Direction side, Supplier<@Nullable PackedEngine> engine) {
+	PackedFluidPort(@Nullable Direction side, Supplier<@Nullable PackedEngineBlockEntity> pack) {
 		this.side = side;
-		this.engine = engine;
+		this.pack = pack;
 	}
 
 	private @Nullable IFluidHandler open() {
-		PackedEngine running = engine.get();
+		PackedEngineBlockEntity holder = pack.get();
+		PackedEngine running = holder == null ? null : holder.engine();
 		return running != null && running.ports()
 			.takesFluidOn(side) ? running.fluids() : null;
+	}
+
+	/** The tanks are in the design's own level, which saves nothing: the pack's chunk has to be told that they moved. */
+	private void moved(FluidAction action, int amount) {
+		PackedEngineBlockEntity holder = amount > 0 && action.execute() ? pack.get() : null;
+		if (holder != null)
+			holder.keep();
 	}
 
 	@Override
@@ -57,18 +65,24 @@ final class PackedFluidPort implements IFluidHandler {
 	@Override
 	public int fill(FluidStack resource, FluidAction action) {
 		IFluidHandler tanks = open();
-		return tanks == null ? 0 : tanks.fill(resource, action);
+		int filled = tanks == null ? 0 : tanks.fill(resource, action);
+		moved(action, filled);
+		return filled;
 	}
 
 	@Override
 	public FluidStack drain(FluidStack resource, FluidAction action) {
 		IFluidHandler tanks = open();
-		return tanks == null ? FluidStack.EMPTY : tanks.drain(resource, action);
+		FluidStack drained = tanks == null ? FluidStack.EMPTY : tanks.drain(resource, action);
+		moved(action, drained.getAmount());
+		return drained;
 	}
 
 	@Override
 	public FluidStack drain(int maxDrain, FluidAction action) {
 		IFluidHandler tanks = open();
-		return tanks == null ? FluidStack.EMPTY : tanks.drain(maxDrain, action);
+		FluidStack drained = tanks == null ? FluidStack.EMPTY : tanks.drain(maxDrain, action);
+		moved(action, drained.getAmount());
+		return drained;
 	}
 }

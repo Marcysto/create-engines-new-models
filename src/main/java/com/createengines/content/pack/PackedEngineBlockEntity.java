@@ -3,6 +3,7 @@ package com.createengines.content.pack;
 import java.util.List;
 
 import org.jetbrains.annotations.Nullable;
+import org.slf4j.Logger;
 
 import com.createengines.advancement.Achievements;
 import com.createengines.advancement.Milestone;
@@ -16,6 +17,7 @@ import com.createengines.registry.CEDataMaps;
 import com.createengines.registry.CELang;
 import com.createengines.registry.CEComponents;
 import com.createengines.registry.CEPackBlocks;
+import com.mojang.logging.LogUtils;
 import com.simibubi.create.content.kinetics.base.GeneratingKineticBlockEntity;
 import com.simibubi.create.foundation.block.ProperWaterloggedBlock;
 
@@ -49,6 +51,10 @@ import net.neoforged.neoforge.fluids.capability.IFluidHandler;
  */
 public class PackedEngineBlockEntity extends GeneratingKineticBlockEntity {
 
+	private static final Logger LOGGER = LogUtils.getLogger();
+	/** Ticks between marks on the chunk while the engine turns, as an engine in the world has. */
+	private static final int KEEP_EVERY = 10;
+
 	private @Nullable PackedDesign design;
 	private PackSize size = PackSize.HALF;
 	/** The cells the pack stands in; null with no design. */
@@ -57,6 +63,8 @@ public class PackedEngineBlockEntity extends GeneratingKineticBlockEntity {
 	private @Nullable PackedEngine engine;
 	/** The design holds no working engine (or could not be read): it is kept as it is, and does nothing. */
 	private boolean refused;
+	/** It has been said in the log that this pack's data is over the cap. */
+	private boolean overfull;
 
 	private float publishedSpeed;
 	private float publishedCapacity;
@@ -82,7 +90,7 @@ public class PackedEngineBlockEntity extends GeneratingKineticBlockEntity {
 	public PackedEngineBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state) {
 		super(type, pos, state);
 		for (int i = 0; i < ports.length; i++)
-			ports[i] = new PackedFluidPort(i == 6 ? null : Direction.values()[i], () -> engine);
+			ports[i] = new PackedFluidPort(i == 6 ? null : Direction.values()[i], () -> this);
 	}
 
 	private void stopEngine() {
@@ -193,10 +201,17 @@ public class PackedEngineBlockEntity extends GeneratingKineticBlockEntity {
 		if (casing == null || casing.volume() == 1)
 			return level.getFluidState(worldPosition)
 				.is(FluidTags.WATER);
-		for (BlockPos pos : casing.positions(worldPosition))
-			if (level.getFluidState(pos)
-				.is(FluidTags.WATER))
-				return true;
+		if (casing.volume() > PackSize.MAX_CELLS)
+			return false;
+		// Asked every tick, so it makes no list of the cells
+		BlockPos corner = casing.corner(worldPosition);
+		BlockPos cells = casing.cells();
+		for (int x = 0; x < cells.getX(); x++)
+			for (int y = 0; y < cells.getY(); y++)
+				for (int z = 0; z < cells.getZ(); z++)
+					if (level.getFluidState(beside.setWithOffset(corner, x, y, z))
+						.is(FluidTags.WATER))
+						return true;
 		return false;
 	}
 
@@ -269,7 +284,7 @@ public class PackedEngineBlockEntity extends GeneratingKineticBlockEntity {
 		}
 		if (engine != null && engine.stale()) {
 			// The wear mode was switched: start again from what it has run, as a rebuilt engine in the world would carry on
-			design = engine.snapshot();
+			design = asRun(engine);
 			stopEngine();
 		}
 		if (engine == null) {
@@ -313,8 +328,19 @@ public class PackedEngineBlockEntity extends GeneratingKineticBlockEntity {
 		}
 		if (changed)
 			sendData();
+		if (changed || crankSpeed != 0 && level.getGameTime() % KEEP_EVERY == 0)
+			keep();
 		if (size == PackSize.EIGHTH && level.getGameTime() % 20 == 0 && working(reported))
 			Achievements.award(level, List.of(worldPosition), Milestone.POCKET_POWER);
+	}
+
+	/**
+	 * What the engine burns, wears and is filled with is in the design's own level, which marks nothing in the world: without this
+	 * the chunk would be saved as it was loaded, and the pack go back to that.
+	 */
+	void keep() {
+		if (level != null && !level.isClientSide)
+			level.blockEntityChanged(worldPosition);
 	}
 
 	/** Whether the engine runs with at least half the load it can carry: a pack that is put to use, not just started. */
@@ -323,7 +349,7 @@ public class PackedEngineBlockEntity extends GeneratingKineticBlockEntity {
 			&& engine.loadTorque() >= 0.5f * engine.availableTorque();
 	}
 
-	/** Where the cells beside the casing are read from, moved for each: the signals are asked every tick. */
+	/** Where the casing's cells and those beside it are read from, moved for each: water and signals are asked for every tick. */
 	private final BlockPos.MutableBlockPos beside = new BlockPos.MutableBlockPos();
 
 	/** The strongest redstone signal any cell of the casing receives on its {@code face} side. */
@@ -381,7 +407,24 @@ public class PackedEngineBlockEntity extends GeneratingKineticBlockEntity {
 
 	/** The design as it stands now, every block's data as it has run; the one a save, a break and unpacking all take. Null when it holds none. */
 	public @Nullable PackedDesign currentDesign() {
-		return design == null ? null : engine != null ? engine.snapshot() : design;
+		if (design != null && engine != null)
+			design = asRun(engine);
+		return design;
+	}
+
+	/**
+	 * The design as {@code running} has run it, or as it was last taken when its data has since grown over the cap: a save that
+	 * threw would lose the whole chunk.
+	 */
+	private PackedDesign asRun(PackedEngine running) {
+		try {
+			return running.snapshot();
+		} catch (IllegalArgumentException e) {
+			if (!overfull)
+				LOGGER.warn("The packed engine at {} holds more than can be saved; it is kept as it was before", worldPosition, e);
+			overfull = true;
+			return design;
+		}
 	}
 
 	@Override
