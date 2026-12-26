@@ -134,6 +134,7 @@ public class CreateEnginesClient {
 		com.createengines.content.starter.StarterWhirSound.clear();
 		com.createengines.client.RainCaps.clear();
 		com.createengines.client.CameraRumble.clear();
+		com.createengines.client.designer.DesignerDyno.clear();
 	}
 
 	/**

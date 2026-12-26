@@ -141,7 +141,7 @@ public class BenchtopDesignerScreen extends AbstractContainerScreen<BenchtopDesi
 		view = new DesignerViewport(leftPos + VIEW_X, topPos + VIEW_Y, VIEW_WIDTH, VIEW_HEIGHT, camera, layer);
 		layers = new DesignerLayers(leftPos + VIEW_X + VIEW_WIDTH + 2, topPos + VIEW_Y, 8, VIEW_HEIGHT, view);
 		dyno = new DesignerDyno(at, view.x, view.y, view.width, view.height);
-		run = new DesignerRunControls(menu.containerId, view.x, view.y + view.height, view.width);
+		run = new DesignerRunControls(menu.containerId, view.x, view.y + view.height, view.width, run);
 		drawn = -1;
 		refresh();
 		if (fresh)

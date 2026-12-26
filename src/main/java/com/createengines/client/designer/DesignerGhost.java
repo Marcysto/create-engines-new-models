@@ -3,6 +3,7 @@ package com.createengines.client.designer;
 import org.jetbrains.annotations.Nullable;
 import org.slf4j.Logger;
 
+import com.createengines.client.render.SparePose;
 import com.createengines.content.pack.designer.DesignerPlacing;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.DefaultVertexFormat;
@@ -65,7 +66,7 @@ final class DesignerGhost {
 				.getBlockEntityRenderDispatcher()
 				.getRenderer(moving);
 			if (renderer != null)
-				renderer.render(moving, AnimationTickHolder.getPartialTicks(), ms, through, light, OverlayTexture.NO_OVERLAY);
+				renderer.render(moving, AnimationTickHolder.getPartialTicks(), SparePose.of(ms), through, light, OverlayTexture.NO_OVERLAY);
 		} catch (RuntimeException e) {
 			LOGGER.warn("The benchtop designer shows {} by its outline alone: it could not be drawn", state, e);
 			broken = state;

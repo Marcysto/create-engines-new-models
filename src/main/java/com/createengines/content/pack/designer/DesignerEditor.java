@@ -146,13 +146,12 @@ public final class DesignerEditor {
 			return false;
 		BlockState replaced = design.getBlockState(placing.target());
 		design.setBlock(placing.target(), placing.state(), 3);
+		// Paid for as soon as it stands: what follows runs other mods' code, and one that throws must not leave the block for nothing
+		if (!player.isCreative())
+			hand.set(held.copyWithCount(held.getCount() - 1));
 		joinPipes(design, placing.target(), replaced);
 		DesignerHands.placed(player, design, placing.target(), item, held);
 		sound(player, design, placing.target(), placing.state(), true);
-		if (!player.isCreative()) {
-			held.shrink(1);
-			hand.set(held);
-		}
 		return true;
 	}
 

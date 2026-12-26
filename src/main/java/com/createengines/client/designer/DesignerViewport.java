@@ -10,6 +10,7 @@ import org.jetbrains.annotations.Nullable;
 import org.lwjgl.opengl.GL11;
 import org.slf4j.Logger;
 
+import com.createengines.client.render.SparePose;
 import com.createengines.content.pack.PackView;
 import com.createengines.content.pack.designer.DesignerEditor;
 import com.createengines.content.pack.designer.DesignerGrid;
@@ -56,6 +57,8 @@ final class DesignerViewport {
 	final DesignerCamera camera;
 
 	private @Nullable SchematicLevel build;
+	/** Every cell of the build that holds a block. Found once for each build shown: a frame asks for them a dozen times and more. */
+	private List<BlockPos> all = List.of();
 	/** How fast each block of the build's drive line turns for the crank's one, worked out when first wanted. */
 	private @Nullable Map<BlockPos, Float> ratios;
 	private float turning;
@@ -81,6 +84,7 @@ final class DesignerViewport {
 
 	void show(SchematicLevel build) {
 		this.build = build;
+		all = standing(build);
 		broken.clear();
 		ratios = null;
 		turning = 0;
@@ -127,7 +131,7 @@ final class DesignerViewport {
 	/** The highest layer with a block in it, or -1 with nothing standing. */
 	int highest() {
 		int top = -1;
-		for (BlockPos cell : all())
+		for (BlockPos cell : all)
 			top = Math.max(top, cell.getY());
 		return top;
 	}
@@ -143,7 +147,6 @@ final class DesignerViewport {
 	/** Puts the whole build in the view, or the sheet with nothing on it. */
 	void frame() {
 		double[] low = {4, 0, 4}, high = {DesignerGrid.WIDTH - 4, 3, DesignerGrid.DEPTH - 4};
-		List<BlockPos> all = all();
 		if (!all.isEmpty()) {
 			low = new double[] {99, 99, 99};
 			high = new double[] {0, 0, 0};
@@ -160,7 +163,6 @@ final class DesignerViewport {
 
 	/** How many cells the build is across, up and deep, or null with nothing standing. */
 	int @Nullable [] box() {
-		List<BlockPos> all = all();
 		if (all.isEmpty())
 			return null;
 		int lowX = 99, lowY = 99, lowZ = 99, highX = 0, highY = 0, highZ = 0;
@@ -177,26 +179,25 @@ final class DesignerViewport {
 
 	/** Whether any block stands in a layer. */
 	boolean uses(int which) {
-		for (BlockPos cell : all())
+		for (BlockPos cell : all)
 			if (cell.getY() == which)
 				return true;
 		return false;
 	}
 
-	private List<BlockPos> all() {
+	private static List<BlockPos> standing(SchematicLevel build) {
 		List<BlockPos> cells = new ArrayList<>();
-		if (build != null)
-			build.getBlockMap()
-				.forEach((cell, state) -> {
-					if (!state.isAir())
-						cells.add(cell);
-				});
+		build.getBlockMap()
+			.forEach((cell, state) -> {
+				if (!state.isAir())
+					cells.add(cell);
+			});
 		return cells;
 	}
 
 	/** Every cell that holds a block and is shown. */
 	private List<BlockPos> cells() {
-		List<BlockPos> cells = all();
+		List<BlockPos> cells = new ArrayList<>(all);
 		cells.removeIf(cell -> cell.getY() > top());
 		return cells;
 	}
@@ -397,7 +398,7 @@ final class DesignerViewport {
 			.getRenderer(entity);
 		if (renderer != null)
 			try {
-				renderer.render(entity, AnimationTickHolder.getPartialTicks(), ms, buffer, LIGHT, OverlayTexture.NO_OVERLAY);
+				renderer.render(entity, AnimationTickHolder.getPartialTicks(), SparePose.of(ms), buffer, LIGHT, OverlayTexture.NO_OVERLAY);
 			} catch (RuntimeException e) {
 				LOGGER.warn("The benchtop designer leaves {} undrawn: it could not be drawn", state, e);
 				broken.add(cell);

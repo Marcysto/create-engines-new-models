@@ -9,6 +9,7 @@ import org.slf4j.Logger;
 
 import com.mojang.logging.LogUtils;
 
+import com.createengines.client.render.SparePose;
 import com.createengines.content.pack.PackCasing;
 import com.createengines.content.pack.PackView;
 import com.createengines.content.pack.PackedEngineBlockEntity;
@@ -122,22 +123,25 @@ public class PackedEngineRenderer extends SafeBlockEntityRenderer<PackedEngineBl
 			var renderers = Minecraft.getInstance()
 				.getBlockEntityRenderDispatcher();
 			float partialTicks = AnimationTickHolder.getPartialTicks();
+			PoseStack own = SparePose.of(ms);
 			for (var each = entities.iterator(); each.hasNext();) {
 				BlockEntity entity = each.next();
 				BlockEntityRenderer<BlockEntity> renderer = renderers.getRenderer(entity);
 				if (renderer == null)
 					continue;
 				BlockPos at = entity.getBlockPos();
-				ms.pushPose();
-				ms.translate(at.getX(), at.getY(), at.getZ());
+				own.pushPose();
+				own.translate(at.getX(), at.getY(), at.getZ());
 				try {
-					renderer.render(entity, partialTicks, ms, buffer, light, OverlayTexture.NO_OVERLAY);
+					renderer.render(entity, partialTicks, own, buffer, light, OverlayTexture.NO_OVERLAY);
 				} catch (RuntimeException e) {
 					// One that cannot be drawn outside the world is left still rather than tried every frame
 					LOGGER.warn("A packed engine leaves {} still: it could not be drawn", entity.getBlockState(), e);
 					each.remove();
+					own = SparePose.of(ms);
+					continue;
 				}
-				ms.popPose();
+				own.popPose();
 			}
 		}
 	}

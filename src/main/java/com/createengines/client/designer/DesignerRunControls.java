@@ -40,11 +40,20 @@ final class DesignerRunControls {
 	private @Nullable PackVoiceCrank voice;
 	private float shaft;
 
-	DesignerRunControls(int container, int x, int bottom, int width) {
+	/** @param before the controls these take over from when the window changes size: their settings, and the voice that is sounding */
+	DesignerRunControls(int container, int x, int bottom, int width, @Nullable DesignerRunControls before) {
 		this.container = container;
 		this.x = x;
 		this.y = bottom - HEIGHT;
 		this.width = width;
+		if (before == null)
+			return;
+		throttle = before.throttle;
+		load = before.load;
+		shaft = before.shaft;
+		since = before.since;
+		// Made afresh, the old voice would be left with no one to silence it, and would sound on after the designer is closed
+		voice = before.voice;
 	}
 
 	private static Component label(String key, Object... args) {

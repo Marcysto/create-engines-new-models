@@ -24,7 +24,7 @@ import net.minecraft.network.chat.Component;
  * The designer's dynamometer, shown in place of its view: the torque and power curves of the build at the designer's size, over a
  * run pinned earlier to compare them with, and what every size would make side by side.
  */
-final class DesignerDyno {
+public final class DesignerDyno {
 
 	private static final int TORQUE = DesignerSkin.BRASS_LIGHT;
 	private static final int POWER = 0xFF73CCFF;
@@ -36,7 +36,7 @@ final class DesignerDyno {
 	private static final int PLOT_TOP = 12, PLOT_HEIGHT = 72, PLOT_LEFT = 4;
 	private static final int TABLE_TOP = 98;
 
-	/** What each designer had pinned, kept while the game runs. */
+	/** What each designer had pinned, kept until its world is left. */
 	private static final Map<BlockPos, DesignerRun> PINS = new HashMap<>();
 
 	private final BlockPos designer;
@@ -48,6 +48,11 @@ final class DesignerDyno {
 		this.y = y;
 		this.width = width;
 		this.height = height;
+	}
+
+	/** Forgets every pinned run: another world, or another dimension, may have a designer at the same place. */
+	public static void clear() {
+		PINS.clear();
 	}
 
 	private static Component label(String key, Object... args) {

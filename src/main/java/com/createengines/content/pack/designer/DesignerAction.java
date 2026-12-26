@@ -142,7 +142,8 @@ public record DesignerAction(int container, int kind, int argument, BlockPos cel
 	/** Does what is asked for {@code player}, if they may ask it. Returns whether anything may have changed. */
 	public boolean apply(Player player) {
 		if (!(player.containerMenu instanceof BenchtopDesignerMenu menu) || menu.containerId != container || !menu.stillValid(player)
-			|| !(player.level() instanceof ServerLevel world) || !allow(player, world.getGameTime()))
+			|| !(player.level() instanceof ServerLevel world) || !allow(player, world.getServer()
+				.getTickCount()))
 			return false;
 		BenchtopDesignerBlockEntity designer = menu.designer();
 		if (kind == HOLD) {
