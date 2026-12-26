@@ -1246,30 +1246,34 @@ spec instead was rejected: config screens look for a `ModConfigSpec`. The table 
   how hard the first firings hit and which miss (for at most 1.5 s, or 2.5 s for a hard one, and at least one firing); a
   stall winds the note down evenly from the speed it was last playing (0.9 s, lugged 1.2 s, starved 1.7 s),
   then the note rocks the crank to rest itself (see "One-shots in the note").
-- **The starter (set beside recordings 2026-12-25).** The author asked for the starter to be tuned to several real ones, as the
+- **The starter (set beside recordings 2026-12-25, softened by ear 2026-12-26).** The author asked for the starter to be tuned to several real ones, as the
   firings and blowers were. Nineteen takes were measured (seven fours, a straight six, a V8, a Land Rover, a tractor, a diesel taxi, van and
   lorry, a fire engine, a mower, and long cranks that never catch), from the BBC sound effects archive and BigSoundBank; none ships.
   - *What was wrong.* The voice was a motor's hum. At the speeds the game cranks at, its loudest band was 60 to 125 Hz and it had 15 to 20 dB
     less than a real one from 1 to 2 kHz. A real starter is heard as its pinion's teeth on the ring gear: 490 to 630 strikes a
     second at a car's 250 RPM, strongest from 500 Hz to 2 kHz.
-  - *The voice* (`StarterSynth`, pure). Each tooth is a strike with a weight and spacing of its own, nine to a pinion, ringing the bell
-    housing (`StarterHousing`, four fixed resonances; a diesel's 18% lower, each starter's a few percent its own). `270 + 1.12 * rpm`
-    strikes a second: a true count would be a rattle at 48 RPM. A stroke swells every band at once for about half its length, 12 dB at
-    1 to 2 kHz and less above, with a low grunt climbing under it, and strokes differ a little by cylinder. The gear comes in 35% high and is
+  - *Too harsh.* Matched to that, the voice had 42% of its sound from 1 to 2 kHz and was about as loud to the ear as an engine running; the
+    author found it "super annoying". They picked two softer takes by ear, and both are used (`StarterVoice`): the Starter is `GEAR`, a duller
+    gear, and the Heavy Starter `MOTOR`, a round low motor whose reduction gearing hides the teeth. So neither matches the recordings' tone now,
+    only their movement.
+  - *The voice* (`StarterSynth`, pure). Each tooth is a rounded strike, its weight and spacing nearly even, nine to a pinion, ringing the bell
+    housing (`StarterHousing`, four fixed resonances from 430 Hz to 2.1 kHz; a diesel's 18% lower, each starter's a few percent its own). `270 + 1.12 * rpm`
+    strikes a second: a true count would be a rattle at 48 RPM. A stroke swells every band at once for about half its length, with a low grunt climbing under it, and strokes differ a little by cylinder. The gear comes in 35% high and is
     pulled down to its pace in a tenth of a second, as the free motor meets the engine.
   - *Letting go.* No whine winding down: in the recordings the gear is gone in a twentieth of a second. A crank that did not catch then rocks on its
     compression, four clacks at 0.12, 0.27, 0.43 and 0.57 s, each fainter. One that caught does not (`setCaught`, from the engine's state).
   - *The clanks.* `starter_engage` is a click and one broad clank as the teeth meet, `starter_release` the solenoid dropping and the
-    pinion stopping behind it (`tools/starter_sounds.py`). Neither has a motor in it now.
-  - *Level.* About 2 dB quieter by loudness than before, in the range small speakers carry, and never past 0.9 of full scale (a diesel six
-    reached 0.98). Tests: `StarterSynthTest`, whose earlier checks are unchanged.
+    pinion stopping behind it (`tools/starter_sounds.py`). Neither has a motor in it now. They play at 0.5 and 0.4 on
+    a Starter, 0.45 and 0.35 on a Heavy Starter.
+  - *Level.* A-weighted, about 7 dB (Starter) and 9.5 dB (Heavy Starter) under the voice matched to recordings, and never past 0.9 of full
+    scale. Tests: `StarterSynthTest`; its rule that the gear outweigh everything else gave way to one that holds the tones picked.
 - **Hot metal (set beside recordings 2026-12-25).** A tick was one 3 kHz tone ringing for 17 ms, which is a glass. In recordings of a cast-iron stove, two
   ovens, a flue pipe, a sheet-metal roof, a sauna stove and sheet metal in the sun (Internet Archive, BigSoundBank; none ships, and no
   recording of an engine cooling was found that could be used) a tick is 20 to 90 modes spread evenly over 1.5 to 10 kHz, most gone in 2 ms.
   `metal_tick` is now six takes of that, two each of a block's iron, an exhaust pipe and a thin heat shield (`tools/tick_sounds.py`).
   `CoolingTicks` (pure) says when they play: most are faint and a few loud, some 18 dB apart, and 35% are answered 0.1 to 0.3 s later by a
-  fainter one from the same place. How often fresh ones come is as it was. Tests: `CoolingTicksTest`, `StruckMetalSoundsTest`. Neither this
-  nor the starter has been heard by the author yet.
+  fainter one from the same place. How often fresh ones come is as it was. Tests: `CoolingTicksTest`, `StruckMetalSoundsTest`. The author
+  has not heard this yet.
 - **Checking it.** `./gradlew runVisualSmokeTest -PsmokeEffects --offline` builds a cold, a rich, a flooded and a dry
   engine and screenshots each effect (about a minute and a half).
 

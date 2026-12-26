@@ -10,6 +10,8 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.EnumSource;
 
 /**
  * The streamed starter: its strokes come at the engine's own rate and are plainly heard in the level, it glides
@@ -72,13 +74,14 @@ class StarterSynthTest {
 		return peak;
 	}
 
-	@Test
-	void strokesComeAtTheEnginesOwnRate() {
+	@ParameterizedTest
+	@EnumSource(StarterVoice.class)
+	void strokesComeAtTheEnginesOwnRate(StarterVoice voice) {
 		// Once spun up, a V8 cranked at 150 rpm compresses ten times a second, a four five, a diesel or not: the crank
 		// slows into each stroke but keeps the starter's speed on average
 		for (boolean diesel : new boolean[] { true, false })
 			for (int cylinders : new int[] { 8, 4 }) {
-				StarterSynth synth = new StarterSynth(1);
+				StarterSynth synth = new StarterSynth(1, voice);
 				crank(synth, 150, cylinders, diesel, 1);
 				double before = synth.strokes();
 				crank(synth, 150, cylinders, diesel, 2);
@@ -93,12 +96,13 @@ class StarterSynthTest {
 		assertEquals(com.createengines.content.EngineNoteSynth.SAMPLE_RATE, StarterSynth.SAMPLE_RATE);
 	}
 
-	@Test
-	void eachStrokeIsPlainlyHeardInTheLevel() {
+	@ParameterizedTest
+	@EnumSource(StarterVoice.class)
+	void eachStrokeIsPlainlyHeardInTheLevel(StarterVoice voice) {
 		// The engines the author tried: a diesel V8 on a button, a diesel V6 on a hand crank
 		float[][] engines = { { 150, 8 }, { 64, 6 }, { 200, 4 } };
 		for (float[] engine : engines) {
-			short[] x = crank(new StarterSynth(7), engine[0], (int) engine[1], true, 3);
+			short[] x = crank(new StarterSynth(7, voice), engine[0], (int) engine[1], true, 3);
 			double[] env = envelope(x, SR);
 			double rate = engine[0] / 60 * engine[1] / 2;
 			double at = swingAt(env, rate);
@@ -108,14 +112,15 @@ class StarterSynthTest {
 		}
 	}
 
-	@Test
-	void atTheSpeedsTheGameTurnsEachStrokeIsHeardOnAnySpeaker() {
+	@ParameterizedTest
+	@EnumSource(StarterVoice.class)
+	void atTheSpeedsTheGameTurnsEachStrokeIsHeardOnAnySpeaker(StarterVoice voice) {
 		// The author heard only the whir in game: at 48 RPM on batteries, or 32 by hand, the rhythm sat below 150 Hz, which
 		// most speakers lose, and a steady gear tone filled the range they carry. There, each stroke must rise and fall
 		float[][] engines = { { 48, 4 }, { 48, 8 }, { 32, 4 } };
 		for (float[] engine : engines) {
 			String what = (int) engine[1] + " cylinders at " + (int) engine[0] + " rpm";
-			short[] x = crank(new StarterSynth(7), engine[0], (int) engine[1], false, 3);
+			short[] x = crank(new StarterSynth(7, voice), engine[0], (int) engine[1], false, 3);
 			double[] all = toDouble(x, SR);
 			double[] heard = band(all, 250, 2000);
 			double[] windows = rms(heard, SR / 20);
@@ -194,10 +199,11 @@ class StarterSynthTest {
 		return sum;
 	}
 
-	@Test
-	void aSpeedReportedInStepsGlidesWithoutAClick() {
-		StarterSynth steady = new StarterSynth(3);
-		StarterSynth stepped = new StarterSynth(3);
+	@ParameterizedTest
+	@EnumSource(StarterVoice.class)
+	void aSpeedReportedInStepsGlidesWithoutAClick(StarterVoice voice) {
+		StarterSynth steady = new StarterSynth(3, voice);
+		StarterSynth stepped = new StarterSynth(3, voice);
 		short[] a = crank(steady, 120, 6, true, 1);
 		short[] part = new short[TICK];
 		int worstSteady = maxStep(a, SR / 2, a.length);
@@ -219,18 +225,20 @@ class StarterSynthTest {
 		return worst;
 	}
 
-	@Test
-	void itIsBoundedAndStartsFromNothing() {
-		short[] x = crank(new StarterSynth(5), 150, 8, true, 2);
+	@ParameterizedTest
+	@EnumSource(StarterVoice.class)
+	void itIsBoundedAndStartsFromNothing(StarterVoice voice) {
+		short[] x = crank(new StarterSynth(5, voice), 150, 8, true, 2);
 		assertTrue(peak(x, 0, 16) < 300, "fades in: " + peak(x, 0, 16));
 		int loudest = peak(x, 0, x.length);
 		assertTrue(loudest > 6000, "something to hear: " + loudest);
 		assertTrue(loudest < Short.MAX_VALUE * 0.92, "never at full scale: " + loudest);
 	}
 
-	@Test
-	void itWindsDownToSilenceAfterLettingGo() {
-		StarterSynth synth = new StarterSynth(9);
+	@ParameterizedTest
+	@EnumSource(StarterVoice.class)
+	void itWindsDownToSilenceAfterLettingGo(StarterVoice voice) {
+		StarterSynth synth = new StarterSynth(9, voice);
 		crank(synth, 150, 8, true, 1);
 		short[] part = new short[TICK];
 		short[] tail = new short[TICK * 30];
@@ -257,10 +265,11 @@ class StarterSynthTest {
 		return tail;
 	}
 
-	@Test
-	void anEngineThatDidNotCatchRocksOnItsCompression() {
-		short[] stalled = letGo(new StarterSynth(17), false);
-		short[] running = letGo(new StarterSynth(17), true);
+	@ParameterizedTest
+	@EnumSource(StarterVoice.class)
+	void anEngineThatDidNotCatchRocksOnItsCompression(StarterVoice voice) {
+		short[] stalled = letGo(new StarterSynth(17, voice), false);
+		short[] running = letGo(new StarterSynth(17, voice), true);
 		// Ticks 2 and 5: the first two rocks, at 0.12 and 0.27 s, the second fainter
 		int first = peak(stalled, TICK * 2, TICK * 4), second = peak(stalled, TICK * 5, TICK * 7);
 		assertTrue(first > 5000 && second > 1000, "the rocks are heard: " + first + ", " + second);
@@ -269,26 +278,50 @@ class StarterSynthTest {
 		assertTrue(peak(running, TICK * 2, TICK * 16) < 0.1 * first, "a running engine does not rock");
 	}
 
-	@Test
-	void theGearIsHeardAndNotAHum() {
-		// Set beside recordings: a real starter is loudest from 500 Hz to 2 kHz, with little under 250. Before that the voice was
-		// mostly a hum round 100 Hz at the speeds the game cranks at
-		float[][] engines = { { 32, 4 }, { 48, 4 }, { 48, 8 }, { 48, 1 }, { 150, 8 }, { 250, 4 } };
-		for (float[] engine : engines)
-			for (boolean diesel : new boolean[] { false, true }) {
-				double[] all = toDouble(crank(new StarterSynth(7), engine[0], (int) engine[1], diesel, 3), SR / 2);
-				double whole = energy(all);
-				String what = (int) engine[1] + " cylinders at " + (int) engine[0] + " rpm, diesel " + diesel;
-				assertTrue(energy(band(all, 400, 2500)) > 0.45 * whole, what + ": the gear is " + energy(band(all, 400, 2500)) / whole);
-				assertTrue(energy(band(all, 30, 200)) < 0.35 * whole, what + ": the hum is " + energy(band(all, 30, 200)) / whole);
-			}
+	private static final float[][] CRANKED = { { 32, 4 }, { 48, 4 }, { 48, 8 }, { 48, 1 }, { 150, 8 }, { 250, 4 } };
+
+	/** The share of a voice's sound between {@code low} and {@code high} Hz, cranking one of {@link #CRANKED}. */
+	private static double share(StarterVoice voice, float[] engine, boolean diesel, double low, double high) {
+		double[] all = toDouble(crank(new StarterSynth(7, voice), engine[0], (int) engine[1], diesel, 3), SR / 2);
+		return energy(band(all, low, high)) / energy(all);
 	}
 
 	@Test
-	void itNeverFallsSilentBetweenStrokes() {
+	void eachVoiceKeepsTheToneTheAuthorPicked() {
+		// Set level with recordings, more than 0.45 of it from 400 Hz to 2.5 kHz, the voice was "super annoying" in game. The
+		// author picked these two by ear (2026-12-26): a duller gear, and for the heavy starter a round motor with little gear in it
+		for (float[] engine : CRANKED)
+			for (boolean diesel : new boolean[] { false, true }) {
+				String what = (int) engine[1] + " cylinders at " + (int) engine[0] + " rpm, diesel " + diesel;
+				double gear = share(StarterVoice.GEAR, engine, diesel, 400, 2500);
+				double motor = share(StarterVoice.MOTOR, engine, diesel, 400, 2500);
+				assertTrue(gear > 0.27, what + ": the gear is " + gear);
+				assertTrue(gear > 1.5 * motor, what + ": the heavy starter has as much gear in it, " + motor + " against " + gear);
+				double hum = share(StarterVoice.GEAR, engine, diesel, 30, 200);
+				assertTrue(hum < 0.35, what + ": the hum is " + hum);
+				double carried = share(StarterVoice.MOTOR, engine, diesel, 250, 2000);
+				assertTrue(carried > 0.17, what + ": only " + carried + " of the heavy starter is where a speaker carries it");
+			}
+	}
+
+	@ParameterizedTest
+	@EnumSource(StarterVoice.class)
+	void itDoesNotGrate(StarterVoice voice) {
+		// Where the ear is sharpest: the voice that grated had over half its sound here
+		double most = voice == StarterVoice.GEAR ? 0.08 : 0.04;
+		for (float[] engine : CRANKED)
+			for (boolean diesel : new boolean[] { false, true }) {
+				double harsh = share(voice, engine, diesel, 1000, 4000);
+				assertTrue(harsh < most, (int) engine[1] + " cylinders at " + (int) engine[0] + " rpm, diesel " + diesel + ": " + harsh);
+			}
+	}
+
+	@ParameterizedTest
+	@EnumSource(StarterVoice.class)
+	void itNeverFallsSilentBetweenStrokes(StarterVoice voice) {
 		// The recordings fall 8 to 12 dB between strokes, and never away to nothing
 		for (float[] engine : new float[][] { { 32, 4 }, { 48, 8 }, { 250, 4 } }) {
-			double[] windows = rms(toDouble(crank(new StarterSynth(7), engine[0], (int) engine[1], false, 3), SR), SR / 50);
+			double[] windows = rms(toDouble(crank(new StarterSynth(7, voice), engine[0], (int) engine[1], false, 3), SR), SR / 50);
 			double loudest = 0, quietest = Double.MAX_VALUE;
 			for (double w : windows) {
 				loudest = Math.max(loudest, w);
@@ -298,20 +331,22 @@ class StarterSynthTest {
 		}
 	}
 
-	@Test
-	void noEngineBringsItNearFullScale() {
+	@ParameterizedTest
+	@EnumSource(StarterVoice.class)
+	void noEngineBringsItNearFullScale(StarterVoice voice) {
 		// The old voice reached 0.98 of it on a straight six diesel
 		for (int seed = 1; seed < 6; seed++)
 			for (int cylinders : new int[] { 1, 4, 6, 12, 32 })
 				for (float rpm : new float[] { 16, 48, 256, 600 }) {
-					short[] x = crank(new StarterSynth(seed * 7919), rpm, cylinders, seed % 2 == 0, 2);
+					short[] x = crank(new StarterSynth(seed * 7919, voice), rpm, cylinders, seed % 2 == 0, 2);
 					assertTrue(peak(x, 0, x.length) < Short.MAX_VALUE * 0.9, cylinders + " at " + rpm + ": " + peak(x, 0, x.length));
 				}
 	}
 
-	@Test
-	void tenMinutesOfWildOrdersLeaveItSounding() {
-		StarterSynth synth = new StarterSynth(23);
+	@ParameterizedTest
+	@EnumSource(StarterVoice.class)
+	void tenMinutesOfWildOrdersLeaveItSounding(StarterVoice voice) {
+		StarterSynth synth = new StarterSynth(23, voice);
 		java.util.Random random = new java.util.Random(3);
 		short[] part = new short[TICK];
 		float[] speeds = { 0, -48, 48, 1e30f, Float.NaN, Float.NEGATIVE_INFINITY, 256 };
@@ -326,24 +361,26 @@ class StarterSynthTest {
 		assertTrue(peak(after, after.length / 2, after.length) > 6000, "still heard afterwards");
 	}
 
-	@Test
-	void garbageInIsSilenceOrSense() {
-		StarterSynth synth = new StarterSynth(11);
+	@ParameterizedTest
+	@EnumSource(StarterVoice.class)
+	void garbageInIsSilenceOrSense(StarterVoice voice) {
+		StarterSynth synth = new StarterSynth(11, voice);
 		synth.set(Float.NaN, -3, true, true, Float.POSITIVE_INFINITY);
 		short[] part = new short[TICK];
 		synth.render(part, 0, TICK);
 		assertEquals(0, peak(part, 0, TICK) > Short.MAX_VALUE * 0.92 ? 1 : 0);
 	}
 
-	@Test
-	void writePreviews() throws IOException {
+	@ParameterizedTest
+	@EnumSource(StarterVoice.class)
+	void writePreviews(StarterVoice voice) throws IOException {
 		Path dir = Path.of("build/starter-preview");
 		Files.createDirectories(dir);
 		Object[][] takes = { { "diesel_v8_150rpm", 150f, 8, true }, { "diesel_v6_hand_64rpm", 64f, 6, true },
 			{ "petrol_i4_200rpm", 200f, 4, false }, { "battery_i4_48rpm", 48f, 4, false }, { "battery_v8_48rpm", 48f, 8, false },
 			{ "hand_i4_32rpm", 32f, 4, false } };
 		for (Object[] take : takes) {
-			StarterSynth synth = new StarterSynth(13);
+			StarterSynth synth = new StarterSynth(13, voice);
 			short[] on = crank(synth, (float) take[1], (int) take[2], (boolean) take[3], 3);
 			short[] off = new short[TICK * 30];
 			short[] part = new short[TICK];
@@ -355,7 +392,8 @@ class StarterSynthTest {
 			short[] all = new short[on.length + off.length];
 			System.arraycopy(on, 0, all, 0, on.length);
 			System.arraycopy(off, 0, all, on.length, off.length);
-			writeWav(dir.resolve(take[0] + ".wav"), all);
+			writeWav(dir.resolve(voice.name()
+				.toLowerCase(java.util.Locale.ROOT) + "_" + take[0] + ".wav"), all);
 		}
 	}
 

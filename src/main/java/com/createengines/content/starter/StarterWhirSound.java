@@ -44,6 +44,7 @@ public final class StarterWhirSound extends AbstractTickableSoundInstance {
 	private static final int WIND_DOWN_TICKS = 30;
 
 	private final StarterBlockEntity starter;
+	private final StarterVoice voice;
 	private final StarterSynth synth;
 	private final long startedAt;
 	/** Whether the pinion was in mesh last tick, so letting go is heard once. */
@@ -59,8 +60,10 @@ public final class StarterWhirSound extends AbstractTickableSoundInstance {
 		super(CESounds.STARTER_WHIR.get(), SoundSource.BLOCKS, SoundInstance.createUnseededRandom());
 		this.starter = starter;
 		this.startedAt = startedAt;
+		this.voice = starter.getBlockState()
+			.getBlock() instanceof StarterBlock block && block.strength() > 1 ? StarterVoice.MOTOR : StarterVoice.GEAR;
 		this.synth = new StarterSynth(starter.getBlockPos()
-			.hashCode());
+			.hashCode(), voice);
 		looping = true;
 		delay = 0;
 		pitch = 1;
@@ -92,7 +95,7 @@ public final class StarterWhirSound extends AbstractTickableSoundInstance {
 		sounds.play(whir);
 		// The pinion throws in with the voice's first moment, not on every replacement of a declined instance
 		if (current == null)
-			oneShot(starter, CESounds.STARTER_ENGAGE.get(), 1);
+			oneShot(starter, CESounds.STARTER_ENGAGE.get(), whir.voice.engage);
 	}
 
 	/** Forgets every voice, for when the player leaves a world: the sound engine has already dropped them. */
@@ -120,7 +123,7 @@ public final class StarterWhirSound extends AbstractTickableSoundInstance {
 		}
 		boolean turning = update();
 		if (meshed && !turning)
-			oneShot(starter, CESounds.STARTER_RELEASE.get(), 0.8f);
+			oneShot(starter, CESounds.STARTER_RELEASE.get(), voice.release);
 		meshed = turning;
 		idle = turning ? 0 : idle + 1;
 		if (idle > WIND_DOWN_TICKS)

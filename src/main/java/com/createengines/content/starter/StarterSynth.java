@@ -5,12 +5,12 @@ package com.createengines.content.starter;
  * moves on every sample, and each cylinder's compression stroke drags the motor down as its piston climbs and lets it go
  * past the top. That drag is what a car starter sounds like ("rur-rur-rur").
  * <p>
- * Set beside recordings of real starters (2026-12-25, docs/DESIGN.md), what is heard is not the motor but the
- * pinion's teeth striking the ring gear: some 500 to 650 strikes a second, no two alike, ringing the bell housing round
- * 0.6 to 3 kHz ({@link StarterHousing}). Each stroke swells the whole sound at once, by 8 to 12 dB in the middle of the
- * range and less above it, for about half its length, and it never falls silent between. The gear comes in high as the
- * free motor meets the engine and is pulled down to its pace. Let go, it stops at once, and an engine that did not
- * catch rocks to and fro on its compression, a few clacks further and further down.
+ * Its movement is that of recorded starters (2026-12-25, docs/DESIGN.md): the pinion's teeth striking the ring gear some
+ * hundreds of times a second and ringing the bell housing ({@link StarterHousing}), each stroke swelling the whole sound at
+ * once for about half its length, and never silence between. The gear comes in high as the free motor meets the engine and
+ * is pulled down to its pace. Let go, it stops at once, and an engine that did not catch rocks to and fro on its
+ * compression, a few clacks further and further down. Its tone is softer than theirs, which grated in game: the teeth are
+ * rounded and nearly even, and how much of them is heard over the motor is the starter's own ({@link StarterVoice}).
  * <p>
  * The game sets what it is cranking ({@link #set}) once a tick; everything is followed smoothly between, so a speed
  * reported in steps is heard as a glide and nothing clicks. Pure Java so it can be tested and rendered to a file.
@@ -46,6 +46,8 @@ public final class StarterSynth {
 	/** When the crank rocks after letting go, in seconds, and how hard each time. */
 	private static final float[] ROCK_AT = { 0.12f, 0.27f, 0.43f, 0.57f };
 	private static final float[] ROCK_LEVEL = { 0.55f, 0.24f, 0.17f, 0.08f };
+	/** How far a tooth's blow is rounded off, twice over: a bare spike is a click, and hundreds a second are a rattle. */
+	private static final float BLOW = 0.14f;
 	private static final float ROCK_FADE = (float) Math.exp(-DT / 0.012);
 	/** Below this a filter's memory is nothing, and slow to reckon with. */
 	private static final float SILENT = 1e-12f;
@@ -79,7 +81,9 @@ public final class StarterSynth {
 	private float strike;
 	private float motorPhase, gruntPhase;
 	private int noise;
+	private float blow, blowSoft;
 	private float hissLow, hissDull, dcIn, dcOut;
+	private final StarterVoice voice;
 	private final StarterHousing housing;
 	private final float[] toothWeight = new float[PINION];
 	private final float[] cylinderWeight = new float[MOST_CYLINDERS];
@@ -89,17 +93,18 @@ public final class StarterSynth {
 	private float rock;
 	private boolean wasMeshed;
 
-	public StarterSynth(int seed) {
+	StarterSynth(int seed, StarterVoice voice) {
+		this.voice = voice;
 		noise = seed == 0 ? 0x2F6E2B1 : seed;
 		// A few steps, as a small seed's first numbers are small ones
 		for (int i = 0; i < 8; i++)
 			nextNoise();
 		for (int i = 0; i < PINION; i++)
-			toothWeight[i] = 1 + 0.35f * nextNoise();
+			toothWeight[i] = 1 + 0.1f * nextNoise();
 		for (int i = 0; i < MOST_CYLINDERS; i++)
 			cylinderWeight[i] = 1 + 0.12f * nextNoise();
 		// No two starters are bolted to quite the same housing
-		housing = new StarterHousing(SAMPLE_RATE, 1 + 0.06f * nextNoise());
+		housing = new StarterHousing(SAMPLE_RATE, 1 + 0.06f * nextNoise(), voice.housing);
 	}
 
 	/**
@@ -167,14 +172,14 @@ public final class StarterSynth {
 				pull = cylinderWeight[(int) ((long) stroke % cylinders)] * (1 + 0.08f * nextNoise());
 			}
 
-			// The teeth: each a strike as short as steel on steel, of its own weight, a little rougher every time
+			// The teeth: each a strike of its own weight, never quite the same twice
 			float teeth = Math.min(MOST_TEETH, TEETH_AT_REST + rpm * TEETH_PER_RPM) * speed * (1 + rush);
 			toothPhase += teeth * DT;
 			float hit = 0;
 			if (toothPhase >= gap) {
 				toothPhase -= gap;
 				tooth = tooth + 1 == PINION ? 0 : tooth + 1;
-				hit = toothWeight[tooth] * (1 + 0.14f * nextNoise());
+				hit = toothWeight[tooth] * (1 + 0.05f * nextNoise());
 				strike = 1;
 				gap = 1 + 0.3f * (toothWeight[tooth] - 1) + 0.02f * nextNoise();
 			}
@@ -190,7 +195,9 @@ public final class StarterSynth {
 			rock *= ROCK_FADE;
 			hissLow += (white - hissLow) * 0.6f;
 			hissDull += (hissLow - hissDull) * 0.22f;
-			float ring = housing.ring(swell * (hit + 0.08f * white * strike + 0.01f * white) + 0.55f * rock * hissDull);
+			blow += (hit - blow) * BLOW;
+			blowSoft += (blow - blowSoft) * BLOW;
+			float ring = housing.ring(swell * (voice.teeth * blowSoft + 0.08f * white * strike + 0.01f * white) + 0.55f * rock * hissDull);
 
 			// Grit between the teeth: what is left of the noise above the housing's own range
 			float grit = (white - hissLow) * airy * (0.25f + 0.75f * strike);
@@ -198,19 +205,24 @@ public final class StarterSynth {
 			// The motor itself, all that is left once it lets go: a low hum, labouring as it is loaded
 			motorPhase = wrap(motorPhase + teeth * 0.5f * DT);
 			float p = motorPhase * TWO_PI;
-			float hum = (float) (Math.sin(p) + 0.5 * Math.sin(2 * p + 0.5) + 0.3 * Math.sin(3 * p + 1.1)) * spin * spin;
+			float hum = (float) (Math.sin(p) + 0.5 * Math.sin(2 * p + 0.5)
+				+ (voice.fullMotor ? 0.5 * Math.sin(3 * p + 1.1) + 0.28 * Math.sin(4 * p + 2) + 0.12 * Math.sin(5 * p + 0.3)
+					: 0.3 * Math.sin(3 * p + 1.1)))
+				* spin * spin * (voice.fullMotor ? mesh : 1);
 			// The block heaving under each stroke, its pitch climbing with the squeeze
 			gruntPhase = wrap(gruntPhase + (65 + 85 * s) * DT);
 			float grunt = (float) Math.sin(gruntPhase * TWO_PI) * load * pull;
 
-			float body = ring + 0.022f * grit + 0.01f * hum * (0.5f + load) + 0.045f * grunt;
-			float x = 0.8f * (float) Math.tanh(4.5f * body) * level;
+			float body = ring + 0.003f * grit + voice.hum * hum * (voice.humAtRest + voice.humUnderLoad * load) + 0.045f * grunt;
+			float x = 0.8f * (float) Math.tanh(voice.drive * body) * level;
 			// Block any offset the clip leaves behind
 			dcOut = x - dcIn + 0.995f * dcOut;
 			dcIn = x;
 			out[offset + i] = (short) Math.round(Math.max(-1, Math.min(1, dcOut)) * 32767);
 		}
 		housing.settle();
+		if (blowSoft < SILENT)
+			blow = blowSoft = 0;
 		if (Math.abs(dcOut) < SILENT)
 			dcOut = 0;
 		if (rock < SILENT)
