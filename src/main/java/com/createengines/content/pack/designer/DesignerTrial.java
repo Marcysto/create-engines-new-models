@@ -80,11 +80,12 @@ final class DesignerTrial {
 	}
 
 	private void tell() {
-		float rpm = (float) run.rpm();
+		// Shaft speed, as a placed pack reports and is heard
+		float rpm = (float) (run.rpm() * EngineController.speedScale());
 		EngineState state = run.stalled() ? EngineState.STALLED : load > 0.95f ? EngineState.OVERLOADED : EngineState.RUNNING;
 		EngineSummary heard = like.tried(state, rpm, load, (float) run.temperature());
 		PacketDistributor.sendToPlayer(player,
-			new DesignerTrialState(container, rpm, (float) (rpm * EngineController.speedScale()), heard.write()));
+			new DesignerTrialState(container, rpm, heard.write()));
 	}
 
 	void close() {

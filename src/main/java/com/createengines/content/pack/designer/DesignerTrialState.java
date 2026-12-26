@@ -14,11 +14,10 @@ import net.neoforged.neoforge.network.registration.PayloadRegistrar;
  * How a build being tried out turns, told to the screen of the player trying it.
  *
  * @param container the menu it is for
- * @param rpm       the engine's speed
  * @param shaft     the speed of its shaft, rotations a minute
  * @param engine    the engine as it sounds, an {@code EngineSummary}; empty once the run is over
  */
-public record DesignerTrialState(int container, float rpm, float shaft, CompoundTag engine) implements CustomPacketPayload {
+public record DesignerTrialState(int container, float shaft, CompoundTag engine) implements CustomPacketPayload {
 
 	public static final Type<DesignerTrialState> TYPE = new Type<>(CreateEngines.asResource("designer_trial"));
 
@@ -29,7 +28,7 @@ public record DesignerTrialState(int container, float rpm, float shaft, Compound
 	private static @Nullable DesignerTrialState latest;
 
 	static DesignerTrialState stopped(int container) {
-		return new DesignerTrialState(container, 0, 0, new CompoundTag());
+		return new DesignerTrialState(container, 0, new CompoundTag());
 	}
 
 	public boolean running() {
@@ -47,17 +46,15 @@ public record DesignerTrialState(int container, float rpm, float shaft, Compound
 
 	private static void write(RegistryFriendlyByteBuf buffer, DesignerTrialState state) {
 		buffer.writeVarInt(state.container);
-		buffer.writeFloat(state.rpm);
 		buffer.writeFloat(state.shaft);
 		buffer.writeNbt(state.engine);
 	}
 
 	private static DesignerTrialState read(RegistryFriendlyByteBuf buffer) {
 		int container = buffer.readVarInt();
-		float rpm = buffer.readFloat();
 		float shaft = buffer.readFloat();
 		CompoundTag engine = buffer.readNbt();
-		return new DesignerTrialState(container, rpm, shaft, engine == null ? new CompoundTag() : engine);
+		return new DesignerTrialState(container, shaft, engine == null ? new CompoundTag() : engine);
 	}
 
 	@Override

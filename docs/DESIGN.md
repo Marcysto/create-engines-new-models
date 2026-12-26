@@ -2209,6 +2209,8 @@ large crank-angle steps and handles stalling mid-tick naturally.
 published speed ×scale, SU per RPM ÷scale, shaft speeds read back ÷scale, and a supercharger on the engine's network has
 its stress per RPM ÷scale. So has an alternator of the engine on that network, and it makes charge and Forge Energy from
 its shaft speed ÷scale (saved as `Gearing`, so a loaded world feels no unscaled stress first). `engine/sim` never sees it, so saved motion and the behaviour guards are unaffected.
+The Benchtop Designer's figures, curves and test run are in shaft speeds too; its heat soak takes the speed back ÷scale
+(`EngineBench`), and a changed scale or speed limit rates the build afresh.
 
 **Running above Create's default 256 RPM limit.** The limit is a server setting (`kinetics.maxRotationSpeed` in
 `create-server.toml`), and we recommend raising it: nothing in the mod assumes 256. The simulation is kept cheap so that

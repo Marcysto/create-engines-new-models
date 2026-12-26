@@ -52,8 +52,8 @@ public class PacketRoundTripGameTests {
 			true));
 		CompoundTag engine = new CompoundTag();
 		engine.putFloat("rpm", 1200);
-		out.add(new Sample(new DesignerTrialState(3, 1200, 64.5f, engine), false));
-		out.add(new Sample(new DesignerTrialState(3, 0, 0, new CompoundTag()), false));
+		out.add(new Sample(new DesignerTrialState(3, 64.5f, engine), false));
+		out.add(new Sample(new DesignerTrialState(3, 0, new CompoundTag()), false));
 		return out;
 	}
 
