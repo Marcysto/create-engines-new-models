@@ -30,10 +30,10 @@ final class DesignerPanel {
 
 	private static final int LINE = 9;
 	/** How far apart the figures stand at most, in a pane with the room. */
-	private static final int LOOSE = 11;
+	private static final int LOOSE = 13;
 	private static final int PAD = 3;
-	/** The rows a pane has room for before they are spread out: the most a sound engine fills. */
-	private static final int ROWS = 8;
+	/** The rows a pane has room for before they are spread out: the most an engine fills, worn parts and all. */
+	private static final int ROWS = 9;
 	/** Most lines the verdict takes with figures under it. */
 	private static final int VERDICT_LINES = 3;
 

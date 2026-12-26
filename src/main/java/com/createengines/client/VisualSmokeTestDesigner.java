@@ -8,6 +8,7 @@ import java.util.function.Supplier;
 import java.util.function.ToDoubleFunction;
 
 import com.createengines.CreateEngines;
+import com.createengines.client.designer.BenchtopDesignerScreen;
 import com.createengines.client.designer.DesignerLayout;
 import com.createengines.content.cylinder.CylinderBlockEntity;
 import com.createengines.content.head.CylinderHeadBlockEntity;
@@ -82,7 +83,7 @@ final class VisualSmokeTestDesigner {
 		click(start + 236, 0);
 		STEPS.add(new Step(start + 240, () -> shot("designer_placed")));
 		// The undo button, the first of the tools
-		over(start + 241, at -> at.toolsX() + 9, at -> at.toolsY() + 9);
+		over(start + 241, at -> at.toolX(0), at -> at.toolY(0));
 		click(start + 242, 0);
 		point(start + 243, 0.48, 0.42);
 		carry(start + 243, () -> CEItems.PISTON.asStack(3));
@@ -109,9 +110,9 @@ final class VisualSmokeTestDesigner {
 		// The hints: the figures in full, a button's, and the list of controls
 		over(start + 317, at -> at.panelX() + 40, at -> 60);
 		STEPS.add(new Step(start + 319, () -> shot("designer_tip_figures")));
-		over(start + 320, at -> at.panelX() + 22, at -> at.viewHeight() - 4);
+		over(start + 320, at -> at.panelX() + 22, at -> at.packY() + 7);
 		STEPS.add(new Step(start + 322, () -> shot("designer_tip_pack")));
-		over(start + 323, at -> at.toolsX() + 29, at -> at.toolsY() + 66);
+		over(start + 323, at -> at.toolX(7), at -> at.toolY(7));
 		STEPS.add(new Step(start + 325, () -> shot("designer_tip_help")));
 
 		// A cylinder at fault, blocks that belong to no engine, and what the designer says when it will not do as asked
@@ -283,7 +284,9 @@ final class VisualSmokeTestDesigner {
 	private static void over(int tick, ToDoubleFunction<DesignerLayout> x, ToDoubleFunction<DesignerLayout> y) {
 		onScreen(tick, screen -> {
 			Minecraft minecraft = Minecraft.getInstance();
-			DesignerLayout layout = DesignerLayout.of(screen.width, screen.height);
+			if (!(screen instanceof BenchtopDesignerScreen designer))
+				return;
+			DesignerLayout layout = designer.layout();
 			double[] at = guiPoint(screen, x.applyAsDouble(layout), y.applyAsDouble(layout));
 			pointer("xpos", at[0] * minecraft.getWindow()
 				.getScreenWidth() / screen.width);

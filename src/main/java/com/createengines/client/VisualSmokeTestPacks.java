@@ -163,8 +163,8 @@ final class VisualSmokeTestPacks {
 		})));
 		VisualSmokeTestDesigner.carry(start + 5, () -> AllItems.BELT_CONNECTOR.asStack(2));
 		// Where the two shafts and the two cogwheels are seen, as shares of the window
-		double[][] shafts = {{0.240, 0.446}, {0.308, 0.533}};
-		double[][] cogs = {{0.313, 0.402}, {0.381, 0.489}};
+		double[][] shafts = {{0.265, 0.446}, {0.333, 0.533}};
+		double[][] cogs = {{0.338, 0.402}, {0.406, 0.489}};
 		VisualSmokeTestDesigner.point(start + 15, shafts[0][0], shafts[0][1]);
 		STEPS.add(new Step(start + 20, () -> VisualSmokeTestDesigner.shot("packs_links")));
 		VisualSmokeTestDesigner.click(start + 21, 0);

@@ -43,6 +43,7 @@ import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
+import net.neoforged.fml.ModList;
 import net.neoforged.neoforge.network.PacketDistributor;
 
 /**
@@ -53,7 +54,6 @@ import net.neoforged.neoforge.network.PacketDistributor;
 public class BenchtopDesignerScreen extends AbstractContainerScreen<BenchtopDesignerMenu> {
 
 	private static final int VIEW_X = DesignerLayout.VIEW_X, VIEW_Y = DesignerLayout.VIEW_Y;
-	private static final int TOOL = 18;
 	/** Pixels the mouse moves before a press is a drag, not a click. */
 	private static final double DRAG = 3;
 	/** Steps of a dial for a notch of the wheel with shift held as well. */
@@ -72,7 +72,7 @@ public class BenchtopDesignerScreen extends AbstractContainerScreen<BenchtopDesi
 
 	private static @Nullable Left left;
 
-	private DesignerLayout layout = DesignerLayout.of(0, 0);
+	private DesignerLayout layout = DesignerLayout.of(0, 0, false);
 	/** Whether the card of controls was clicked open; it also shows while the ? button is pointed at. */
 	private boolean helping;
 	/** The next release belongs to the click that put the card away: with a stack on the cursor it would set it in a slot. */
@@ -125,11 +125,13 @@ public class BenchtopDesignerScreen extends AbstractContainerScreen<BenchtopDesi
 
 	@Override
 	protected void init() {
-		layout = DesignerLayout.of(width, height);
+		layout = DesignerLayout.of(width, height, recipeViewer());
 		imageWidth = layout.width();
 		imageHeight = layout.height();
 		super.init();
-		menu.lay(layout.pocketsX(), layout.stashX(), layout.slotsY());
+		// Off the middle of the window where a recipe viewer wants the room
+		leftPos = layout.left();
+		menu.lay(layout.pocketsX(), layout.stashX(), layout.slotsY(), layout.stashLastRow());
 		BlockPos at = designer().getBlockPos();
 		Left before = left != null && left.designer()
 			.equals(at) ? left : null;
@@ -164,8 +166,9 @@ public class BenchtopDesignerScreen extends AbstractContainerScreen<BenchtopDesi
 		for (PackSize size : PackSize.values())
 			text(x + size.ordinal() * (sizeWide + 2), y, sizeWide, Component.literal(BenchtopDesigner.sizeName(size)), () -> sizeHint(size),
 				() -> send(DesignerAction.SIZE, size.ordinal())).lit(() -> designer().packSize() == size);
-		panel = new DesignerPanel(x + 1, y + 17, wide - 2, viewHeight - 47);
-		int low = y + viewHeight - 27, half = (wide - 1) / 2, second = x + half + 1;
+		int low = topPos + layout.packY();
+		panel = new DesignerPanel(x + 1, y + 17, wide - 2, low - 3 - (y + 17));
+		int half = (wide - 1) / 2, second = x + half + 1;
 		text(x, low, half, label("pack"), () -> label(designer().drafting() ? "tip.pack.draft" : designer().report()
 			.packs() ? "tip.pack" : "tip.pack.not", new ItemStack(CEPackItems.casing(designer().packSize())).getHoverName()),
 			() -> send(DesignerAction.PACK, 0)).when(() -> designer().report()
@@ -234,26 +237,39 @@ public class BenchtopDesignerScreen extends AbstractContainerScreen<BenchtopDesi
 		super.removed();
 	}
 
+	/** Whether a mod that lists items and recipes beside the screen is installed. */
+	private static boolean recipeViewer() {
+		ModList mods = ModList.get();
+		return mods.isLoaded("jei") || mods.isLoaded("emi");
+	}
+
+	/** Where the parts of the screen are, as last laid out. */
+	public DesignerLayout layout() {
+		return layout;
+	}
+
 	private void tools() {
-		tool(0, 0, AllIcons.I_CONFIG_RESET, "undo", () -> send(DesignerAction.UNDO, 0)).when(() -> designer().canUndo());
-		tool(1, 0, AllIcons.I_REFRESH, "redo", () -> send(DesignerAction.REDO, 0)).when(() -> designer().canRedo());
-		tool(0, 1, AllIcons.I_PRIORITY_LOW, "layer_down", () -> layer(-1));
-		tool(1, 1, AllIcons.I_PRIORITY_HIGH, "layer_up", () -> layer(1)).when(() -> view.layer() >= 0);
-		tool(0, 2, AllIcons.I_TARGET, "frame", this::frame);
-		tool(1, 2, AllIcons.I_TOOL_ROTATE, "corner", () -> view.camera.nextCorner());
-		int x = leftPos + layout.toolsX(), y = topPos + layout.toolsY() + 3 * (TOOL + 1);
-		buttons.add(addRenderableWidget(new DesignerButton(x, y, TOOL, TOOL, label("clear"), AllIcons.I_TRASH,
-			() -> label(sure > 0 ? "tip.clear.sure" : "tip.clear"), this::clear).when(() -> !designer().report()
+		tool(0, AllIcons.I_CONFIG_RESET, "undo", () -> send(DesignerAction.UNDO, 0)).when(() -> designer().canUndo());
+		tool(1, AllIcons.I_REFRESH, "redo", () -> send(DesignerAction.REDO, 0)).when(() -> designer().canRedo());
+		tool(2, AllIcons.I_PRIORITY_LOW, "layer_down", () -> layer(-1));
+		tool(3, AllIcons.I_PRIORITY_HIGH, "layer_up", () -> layer(1)).when(() -> view.layer() >= 0);
+		tool(4, AllIcons.I_TARGET, "frame", this::frame);
+		tool(5, AllIcons.I_TOOL_ROTATE, "corner", () -> view.camera.nextCorner());
+		DesignerLayout.Tool at = layout.tool(6);
+		buttons.add(addRenderableWidget(new DesignerButton(leftPos + at.x(), topPos + at.y(), at.width(), at.height(), label("clear"),
+			AllIcons.I_TRASH, () -> label(sure > 0 ? "tip.clear.sure" : "tip.clear"), this::clear).when(() -> !designer().report()
 				.empty())
 				.lit(() -> sure > 0)));
 		// Its hint is the card of controls, which render() draws
-		help = addRenderableWidget(new DesignerButton(x + TOOL + 2, y, TOOL, TOOL, Component.literal("?"), null, Component::empty,
-			() -> helping = !helping)).lit(() -> helping);
+		at = layout.tool(7);
+		help = addRenderableWidget(new DesignerButton(leftPos + at.x(), topPos + at.y(), at.width(), at.height(), Component.literal("?"),
+			null, Component::empty, () -> helping = !helping)).lit(() -> helping);
 	}
 
-	private DesignerButton tool(int column, int line, AllIcons icon, String key, Runnable press) {
-		DesignerButton button = addRenderableWidget(new DesignerButton(leftPos + layout.toolsX() + column * (TOOL + 2),
-			topPos + layout.toolsY() + line * (TOOL + 1), TOOL, TOOL, label(key), icon, () -> label("tip." + key), press));
+	private DesignerButton tool(int index, AllIcons icon, String key, Runnable press) {
+		DesignerLayout.Tool at = layout.tool(index);
+		DesignerButton button = addRenderableWidget(new DesignerButton(leftPos + at.x(), topPos + at.y(), at.width(), at.height(),
+			label(key), icon, () -> label("tip." + key), press));
 		buttons.add(button);
 		return button;
 	}
@@ -447,7 +463,7 @@ public class BenchtopDesignerScreen extends AbstractContainerScreen<BenchtopDesi
 		buttons.forEach(DesignerButton::check);
 		super.render(graphics, mouseX, mouseY, partialTick);
 		if (helping || help.under(mouseX, mouseY)) {
-			DesignerHelp.render(graphics, font, width, height);
+			DesignerHelp.render(graphics, font, leftPos + imageWidth / 2, width, height);
 			return;
 		}
 		renderTooltip(graphics, mouseX, mouseY);

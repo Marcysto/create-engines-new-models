@@ -39,13 +39,16 @@ public class BenchtopDesignerMenu extends AbstractContainerMenu {
 		this.designer = designer;
 		this.inventory = inventory;
 		for (int index = 0; index < STASH + 36; index++)
-			addSlot(slotAt(index, PLAYER_X, STASH_X, SLOTS_Y));
+			addSlot(slotAt(index, PLAYER_X, STASH_X, SLOTS_Y, 54));
 	}
 
 	/** The slot with this number on the screen: the stash's first, then the player's inventory, its hotbar last. */
-	private Slot slotAt(int index, int pocketsX, int stashX, int top) {
-		if (index < STASH)
-			return new SlotItemHandler(designer.stash(), index, stashX + index % STASH_COLUMNS * 18, top + index / STASH_COLUMNS * 18);
+	private Slot slotAt(int index, int pocketsX, int stashX, int top, int stashLastRow) {
+		if (index < STASH) {
+			int row = index / STASH_COLUMNS;
+			return new SlotItemHandler(designer.stash(), index, stashX + index % STASH_COLUMNS * 18,
+				top + (row == 3 ? stashLastRow : row * 18));
+		}
 		int pocket = index - STASH;
 		return pocket < 27 ? pocket(9 + pocket, pocketsX + pocket % 9 * 18, top + pocket / 9 * 18)
 			: pocket(pocket - 27, pocketsX + (pocket - 27) * 18, top + 58);
@@ -55,9 +58,9 @@ public class BenchtopDesignerMenu extends AbstractContainerMenu {
 	 * On the client: moves the slots to where a screen of another size has them. A slot cannot be moved, so each is made anew
 	 * under its old number.
 	 */
-	public void lay(int pocketsX, int stashX, int top) {
+	public void lay(int pocketsX, int stashX, int top, int stashLastRow) {
 		for (int index = 0; index < slots.size(); index++) {
-			Slot moved = slotAt(index, pocketsX, stashX, top);
+			Slot moved = slotAt(index, pocketsX, stashX, top, stashLastRow);
 			moved.index = index;
 			slots.set(index, moved);
 		}

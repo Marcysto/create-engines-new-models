@@ -9,7 +9,7 @@ import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.network.chat.Component;
 
 /**
- * The card of controls the designer's ? button shows, in the middle of the window over a dimmed screen: what to press on the left,
+ * The card of controls the designer's ? button shows, over the middle of the designer's screen: what to press on the left,
  * what it does on the right, under a heading for building and one for the view.
  */
 final class DesignerHelp {
@@ -32,7 +32,8 @@ final class DesignerHelp {
 			.component();
 	}
 
-	static void render(GuiGraphics graphics, Font font, int screenWidth, int screenHeight) {
+	/** @param middle of the designer's screen, which a recipe viewer may have moved off the middle of the window */
+	static void render(GuiGraphics graphics, Font font, int middle, int screenWidth, int screenHeight) {
 		int keys = 0, actions = 0;
 		for (List<String> group : List.of(BUILDING, VIEWING))
 			for (String row : group) {
@@ -41,7 +42,7 @@ final class DesignerHelp {
 			}
 		int width = Math.min(screenWidth - 4, 2 * PAD + keys + GAP + actions);
 		int height = 2 * PAD + 2 * HEADING + APART + (BUILDING.size() + VIEWING.size()) * ROW - 2;
-		int x = (screenWidth - width) / 2, y = (screenHeight - height) / 2;
+		int x = Math.max(2, Math.min(screenWidth - width - 2, middle - width / 2)), y = (screenHeight - height) / 2;
 
 		graphics.pose()
 			.pushPose();

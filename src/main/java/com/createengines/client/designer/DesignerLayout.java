@@ -1,52 +1,59 @@
 package com.createengines.client.designer;
 
 /**
- * Where everything on the designer's screen sits, from its corner. The screen grows with the window, from the smallest a scaled
- * window can be up to a size past which the view gains little: the view and the pane beside it take the room, and the inventory,
- * the tools and the stash along the bottom move apart.
+ * Where everything on the designer's screen sits. There are two arrangements, neither stretched, so that nothing drifts apart:
+ * the narrow one fits the smallest window a scaled game has, with the tools between the inventory and the stash; the wide one
+ * puts the stash beside the inventory under a bigger view, and the tools under the pane. With a recipe viewer installed the
+ * screen leaves room to its right for the viewer's list, moving left or staying narrow to do so.
  *
  * @param width  of the whole screen
  * @param height of the whole screen
+ * @param left   where its left edge goes in the window
  */
-public record DesignerLayout(int width, int height) {
+public record DesignerLayout(int width, int height, int left) {
 
-	private static final int LEAST_WIDTH = 320, LEAST_HEIGHT = 240;
-	private static final int MOST_WIDTH = 440, MOST_HEIGHT = 320;
-	/** Left of the world round the screen, where the window can spare it. */
-	private static final int MARGIN = 8;
+	static final int NARROW = 320, WIDE = 374;
+	/** Past the most, the pane under the figures is only empty. */
+	private static final int LEAST_HEIGHT = 240, MOST_HEIGHT = 264;
+	/** Left of the window beside the screen, and above and below it, where the window can spare it. */
+	private static final int EDGE = 4, ABOVE = 4;
+	/** What a recipe viewer's list wants beside the screen: four columns of items. */
+	static final int VIEWER_ROOM = 98;
 
 	public static final int VIEW_X = 7, VIEW_Y = 17;
-	/** The pane beside the view at its narrowest, and the most it is widened by. */
-	private static final int PANEL_WIDTH = 91, PANEL_MORE = 23;
+	private static final int PANEL_WIDTH = 91;
 	/** Between the view and the pane: the gauge of layers and a gap either side of it. */
 	private static final int GAUGE = 17;
-	/** The tools' two columns. */
-	private static final int TOOLS_WIDTH = 38;
+	private static final int TOOL_HEIGHT = 18;
 
-	public static DesignerLayout of(int screenWidth, int screenHeight) {
-		return new DesignerLayout(Math.max(LEAST_WIDTH, Math.min(MOST_WIDTH, screenWidth - 2 * MARGIN)),
-			Math.max(LEAST_HEIGHT, Math.min(MOST_HEIGHT, screenHeight - 2 * MARGIN)));
+	/** A tool button's place. */
+	record Tool(int x, int y, int width, int height) {
 	}
 
-	private int wider() {
-		return width - LEAST_WIDTH;
+	static DesignerLayout of(int screenWidth, int screenHeight, boolean viewer) {
+		int room = viewer ? VIEWER_ROOM : 0;
+		int width = screenWidth - room - 2 * EDGE >= WIDE ? WIDE : NARROW;
+		int height = Math.max(LEAST_HEIGHT, Math.min(MOST_HEIGHT, screenHeight - 2 * ABOVE));
+		int left = (screenWidth - width) / 2;
+		if (screenWidth - left - width < room)
+			left = Math.max(Math.min(EDGE, left), screenWidth - width - room);
+		return new DesignerLayout(width, height, left);
+	}
+
+	private boolean wide() {
+		return width == WIDE;
 	}
 
 	private int taller() {
 		return height - LEAST_HEIGHT;
 	}
 
-	/** The room left empty between the view and what lies under it. */
-	private int gap() {
-		return Math.min(4, taller());
-	}
-
 	public int panelWidth() {
-		return PANEL_WIDTH + Math.min(PANEL_MORE, wider() / 4);
+		return PANEL_WIDTH;
 	}
 
 	public int panelX() {
-		return width - VIEW_X - panelWidth();
+		return width - VIEW_X - PANEL_WIDTH;
 	}
 
 	public int viewWidth() {
@@ -54,12 +61,12 @@ public record DesignerLayout(int width, int height) {
 	}
 
 	public int viewHeight() {
-		return 136 + taller() - gap();
+		return 136 + taller() - Math.min(4, taller());
 	}
 
 	/** Where the inventory's slots start, or the draft's parts in their place. */
 	public int pocketsX() {
-		return 8 + wider() / 12;
+		return 8;
 	}
 
 	/** The top of the inventory's slots and the stash's. */
@@ -67,18 +74,40 @@ public record DesignerLayout(int width, int height) {
 		return 158 + taller();
 	}
 
-	/** The stash, in the middle of the pane's column. */
+	/** The stash: under the pane, or ending where the gauge does, beside the inventory. */
 	public int stashX() {
-		return panelX() + 1 + (panelWidth() - PANEL_WIDTH) / 2;
+		return wide() ? viewWidth() - 72 : panelX() + 1;
 	}
 
-	/** The tools, halfway between the inventory and the stash. */
-	public int toolsX() {
-		return (pocketsX() + 9 * 18 - 1 + stashX() - 1 - TOOLS_WIDTH) / 2;
+	/** How far under its top the stash's last row lies: beside the inventory it lines up with the hotbar. */
+	public int stashLastRow() {
+		return wide() ? 58 : 54;
 	}
 
-	public int toolsY() {
-		return slotsY() - 1;
+	/** The top of the Pack and Print buttons, which Load and Record follow. */
+	public int packY() {
+		return wide() ? toolsY() - 33 : viewHeight() - 11;
+	}
+
+	private int toolsY() {
+		return wide() ? slotsY() + 38 : slotsY() - 1;
+	}
+
+	/** The tool numbered {@code index}: four to a row under the pane, or two between the inventory and the stash. */
+	Tool tool(int index) {
+		int columns = wide() ? 4 : 2;
+		int size = wide() ? 22 : 18;
+		int x = wide() ? panelX() : 176;
+		return new Tool(x + index % columns * (wide() ? 23 : 20), toolsY() + index / columns * (TOOL_HEIGHT + 1), size, TOOL_HEIGHT);
+	}
+
+	/** The middle of a tool button, for the pictures' pointer. */
+	public int toolX(int index) {
+		return tool(index).x() + tool(index).width() / 2;
+	}
+
+	public int toolY(int index) {
+		return tool(index).y() + TOOL_HEIGHT / 2;
 	}
 
 	/** The left edge of the view's three tabs, which end where the view does. */
