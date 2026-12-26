@@ -4011,8 +4011,12 @@ Stages (each one ships and commits alone):
    lower or emptier tank, and counted the oil and coolant as level, so a tank beside the pack stopped short of filling it. The
    pack's blocks carry its `relay_endpoint` tag, which makes a pack that offers nothing a plain inlet; with the mod loaded
    used oil is drawn only from below or by hand, or it would stop the fuel line (`PipesNPhysicsCompat`). Run with the mod's
-   3.4.0 jar (`PackPipesCompatGameTests`); no run loads it by default and it has no compatibility score. Not covered: an
-   engine standing in the world still runs its head oil into an empty tank on its fuel pipe.
+   3.4.0 jar (`PackPipesCompatGameTests`); no run loads it by default and it has no compatibility score. Not covered then: an
+   engine standing in the world still ran its head oil into an empty tank on its fuel pipe.
+   **Heads in the world (author, 2026-12-26: "fix the pipes n physics mod leak with oil in cylinder heads").** Cylinder heads
+   and rotor housings carry the same tag, and with the mod loaded give a pipe nothing from any face: they fill from a tank or a
+   pump as before, and neither their oil nor their fuel comes back out (`HeadPipesCompatGameTests`). So under that mod a pump
+   can no longer empty a head of the wrong fuel; breaking it does.
    **The editor reworked, and what the stages above left open (author, 2026-12-24: "fix any visual issues in the benchtop designer
    gui, make it more ergonomic to design an engine", then what is unfinished).** The old screen was photographed first
    (`-PsmokeDesigner`): text ran into the stash's slots, the grid cut across the build from below, what the designer said when it

@@ -300,6 +300,9 @@ changes how an existing engine behaves says so in its changelog. More on
 - Changed, **hot engines tick instead of tinkling**: the ticks of a cooling engine were small glassy pings and are now short, dry
   ticks of iron, pipe and thin sheet, six of them where there were three. Most are faint with a loud one now and then, and
   about a third are followed at once by a second from the same spot. They follow the `mechanical` volume as before.
+- Fixed, **oil leaking out of cylinder heads with Create: Pipes'n Physics**: that mod moves fluid by gravity, so a head's
+  oil and fuel ran back down its pipe into an emptier tank. Heads and rotor housings now fill from a tank or a pump as
+  before, and with that mod installed pipes and pumps draw nothing back out of them.
 - Fixed, **goggle readings that stopped following a slow change**: the Engine Governor, MAF Sensor, Carburetor, Supercharger
   and Dynamometer compared each reading with the one just before it instead of the one the goggles last showed, so an engine
   that drifted slowly could go on drifting with the goggles still on the old figure. They now follow it however slowly it moves.

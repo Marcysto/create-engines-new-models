@@ -8,6 +8,18 @@
     {
       "id": "create_engines:packed_engine_part",
       "required": false
+    },
+    {
+      "id": "create_engines:cylinder_head",
+      "required": false
+    },
+    {
+      "id": "create_engines:precision_cylinder_head",
+      "required": false
+    },
+    {
+      "id": "create_engines:rotor_housing",
+      "required": false
     }
   ]
 }

@@ -59,7 +59,7 @@ public class PackPipesCompatGameTests {
 		return PackUnpackGameTests.standingPack(helper, design, PackSize.HALF);
 	}
 
-	private static void pipe(GameTestHelper helper, BlockPos at, Direction.Axis axis) {
+	static void pipe(GameTestHelper helper, BlockPos at, Direction.Axis axis) {
 		BlockState pipe = AllBlocks.FLUID_PIPE.getDefaultState();
 		for (Direction side : Direction.values())
 			pipe = pipe.setValue(FluidPipeBlock.PROPERTY_BY_DIRECTION.get(side), side.getAxis() == axis);
@@ -68,7 +68,7 @@ public class PackPipesCompatGameTests {
 			.setBlock(helper.absolutePos(at), pipe, 2 | 16);
 	}
 
-	private static FluidTankBlockEntity tank(GameTestHelper helper, BlockPos at, int fuel) {
+	static FluidTankBlockEntity tank(GameTestHelper helper, BlockPos at, int fuel) {
 		helper.setBlock(at, AllBlocks.FLUID_TANK.getDefaultState());
 		FluidTankBlockEntity tank = (FluidTankBlockEntity) helper.getBlockEntity(at);
 		if (fuel > 0)
@@ -78,7 +78,7 @@ public class PackPipesCompatGameTests {
 	}
 
 	/** A turning pump east of the casing, pushing {@code towards} (east or west), between two pipes. */
-	private static void pump(GameTestHelper helper, BlockPos at, Direction towards) {
+	static void pump(GameTestHelper helper, BlockPos at, Direction towards) {
 		pipe(helper, at.west(), Direction.Axis.X);
 		pipe(helper, at.east(), Direction.Axis.X);
 		helper.setBlock(at, AllBlocks.MECHANICAL_PUMP.getDefaultState()

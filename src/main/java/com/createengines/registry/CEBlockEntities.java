@@ -2,6 +2,7 @@ package com.createengines.registry;
 
 import static com.createengines.CreateEngines.REGISTRATE;
 
+import com.createengines.compat.pipesnphysics.PipesNPhysicsCompat;
 import com.createengines.content.EnginePartRenderers;
 import com.createengines.content.airflow.HeatExchangerBlockEntity;
 import com.createengines.content.airflow.CarburetorBlockEntity;
@@ -366,9 +367,9 @@ public final class CEBlockEntities {
 
 	public static void registerCapabilities(RegisterCapabilitiesEvent event) {
 		event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, CYLINDER_HEAD.get(),
-			(be, side) -> be.fluidCapability());
+			(be, side) -> PipesNPhysicsCompat.gallery(be.fluidCapability(), side));
 		event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, ROTOR_HOUSING.get(),
-			(be, side) -> be.fluidCapability());
+			(be, side) -> PipesNPhysicsCompat.gallery(be.fluidCapability(), side));
 		event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, PACKED_ENGINE.get(), (be, side) -> be.fluidCapability(side));
 		event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, PACKED_PART.get(), (be, side) -> be.fluidCapability(side));
 		event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, SUMP.get(), (be, side) -> be.fluidCapability());
