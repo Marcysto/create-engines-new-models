@@ -60,7 +60,7 @@ public class PackUnpackGameTests {
 	}
 
 	/** The test engine packed at {@link #PACK}, the area it was built in cleared. */
-	private static PackedEngineBlockEntity runningPack(GameTestHelper helper, PackSize size) {
+	private static PackedEngineBlockEntity testPack(GameTestHelper helper, PackSize size) {
 		return standingPack(helper, PackedEngineGameTests.design(helper), size);
 	}
 
@@ -80,6 +80,13 @@ public class PackUnpackGameTests {
 			.setValue(ProperWaterloggedBlock.WATERLOGGED, false));
 		PackedEngineBlockEntity pack = (PackedEngineBlockEntity) helper.getBlockEntity(at);
 		pack.pack(design, size);
+		return pack;
+	}
+
+	/** {@link #standingPack} with a powered starter against it, which a pack needs to run; clear it before unpacking. */
+	static PackedEngineBlockEntity runningPack(GameTestHelper helper, PackedDesign design, PackSize size) {
+		PackedEngineBlockEntity pack = standingPack(helper, design, size);
+		PackRigs.starter(helper, pack, TestEngine.MOTOR_RPM);
 		return pack;
 	}
 
@@ -126,9 +133,12 @@ public class PackUnpackGameTests {
 
 	@GameTest(template = "empty_large", batch = "pack-unpack", timeoutTicks = 600)
 	public static void anUnpackedEngineComesBackBlockForBlockWithItsFuelAndPacksAgain(GameTestHelper helper) {
-		PackedEngineBlockEntity pack = runningPack(helper, PackSize.QUARTER);
+		PackedEngineBlockEntity pack = testPack(helper, PackSize.QUARTER);
+		PackRigs.starter(helper, pack, TestEngine.MOTOR_RPM);
 		Player player = helper.makeMockPlayer(GameType.SURVIVAL);
 		helper.runAfterDelay(120, () -> {
+			// The starter stands where the engine is to be set down
+			PackRigs.clear(helper, PackRigs.starterAt(pack));
 			PackedDesign before = pack.currentDesign();
 			helper.assertTrue(before != null, "The running pack holds a design");
 			PackCasing casing = pack.casing();
@@ -183,7 +193,7 @@ public class PackUnpackGameTests {
 
 	@GameTest(template = "empty_large", batch = "pack-unpack", timeoutTicks = 1200)
 	public static void anUnpackedEngineStartsAndRunsInTheWorld(GameTestHelper helper) {
-		PackedEngineBlockEntity pack = runningPack(helper, PackSize.HALF);
+		PackedEngineBlockEntity pack = testPack(helper, PackSize.HALF);
 		Player player = helper.makeMockPlayer(GameType.CREATIVE);
 		helper.runAfterDelay(20, () -> {
 			PackUnpacker.Result result = PackUnpacker.unpack(player, level(helper), pack.getBlockPos());
@@ -207,7 +217,7 @@ public class PackUnpackGameTests {
 
 	@GameTest(template = "empty_large", batch = "pack-unpack", timeoutTicks = 400)
 	public static void aBoxThatIsNotClearIsNamedAndNothingChanges(GameTestHelper helper) {
-		PackedEngineBlockEntity pack = runningPack(helper, PackSize.HALF);
+		PackedEngineBlockEntity pack = testPack(helper, PackSize.HALF);
 		Player player = helper.makeMockPlayer(GameType.SURVIVAL);
 		helper.runAfterDelay(10, () -> {
 			PackedDesign design = pack.currentDesign();
@@ -241,7 +251,7 @@ public class PackUnpackGameTests {
 
 	@GameTest(template = "empty_large", batch = "pack-unpack", timeoutTicks = 400)
 	public static void aClaimThatCancelsPlacingStopsTheUnpackAndChangesNothing(GameTestHelper helper) {
-		PackedEngineBlockEntity pack = runningPack(helper, PackSize.EIGHTH);
+		PackedEngineBlockEntity pack = testPack(helper, PackSize.EIGHTH);
 		Player player = helper.makeMockPlayer(GameType.SURVIVAL);
 		helper.runAfterDelay(10, () -> {
 			PackedDesign design = pack.currentDesign();

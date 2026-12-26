@@ -425,7 +425,7 @@ public final class CELang {
 		raw("goggles.starter.by_hand", "Cranking the engine by hand: no redstone needed");
 		raw("goggles.starter.overrun", "Engaged, engine outrunning it");
 		raw("goggles.starter.warming", "Cranking and choking a cold engine");
-		raw("goggles.starter.no_engine", "Not touching a crankshaft");
+		raw("goggles.starter.no_engine", "Not touching a crankshaft or a Packed Engine");
 		raw("goggles.starter.unfed", "Input driven only by its own engine, or by engines not running: it needs another drive");
 		raw("goggles.starter.drawing", "Spending battery charge to turn the engine over");
 		raw("goggles.starter.weak", "Batteries nearly flat: charge them, or an alternator on the crank line will as it turns");
@@ -546,6 +546,7 @@ public final class CELang {
 		raw("goggles.pack", "Packed engine, %1$s size");
 		raw("goggles.pack.figures", "Makes %1$s%% of the output, burns %2$s%% more fuel per SU, sheds %3$s%% of the heat");
 		raw("goggles.pack.refused", "The design holds no working engine, so it sits idle");
+		raw("goggles.pack.stopped", "Stopped: a powered Starter against any side of it cranks it");
 		raw("pack.place.blocked", "This engine's casing is %1$s x %2$s x %3$s blocks and needs that much free room");
 		raw("pack.unpacked", "Set the engine down at full size: %1$s blocks");
 		raw("pack.unpack.empty", "This casing holds no engine");

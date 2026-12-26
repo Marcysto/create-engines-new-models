@@ -32,6 +32,8 @@ FILE_RULES = [
      '.apply(' + SHIM + 'CopyCarriedData.builder())'),
     (BASE + 'gametest/PackedBlockGameTests.java', r'placed\.applyComponentsFromItemStack\(drops\.get\(0\)\);',
      'placed.applyImplicitComponents(new ' + SHIM + 'CarriedData(drops.get(0)));'),
+    (BASE + 'gametest/PackStartingGameTests.java', r'placed\.applyComponentsFromItemStack\(drops\.get\(0\)\);',
+     'placed.applyImplicitComponents(new ' + SHIM + 'CarriedData(drops.get(0)));'),
     (PACK + 'BenchtopDesignerBlock.java', r'player\.openMenu\(menu, buffer -> buffer\.writeBlockPos\(pos\)\);',
      # A GameTest's mock player is no ServerPlayer, and has no screen to open
      'if (player instanceof net.minecraft.server.level.ServerPlayer serving) '

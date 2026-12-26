@@ -180,6 +180,7 @@ public class PackCasingGameTests {
 	@GameTest(template = "empty_large", batch = "pack-casing", timeoutTicks = 400)
 	public static void theLookAClientGetsKnowsHowItsPartsMove(GameTestHelper helper) {
 		PackedEngineBlockEntity pack = placed(helper, PackSize.HALF);
+		PackRigs.starter(helper, pack, TestEngine.MOTOR_RPM);
 		helper.runAfterDelay(30, () -> {
 			var registries = helper.getLevel()
 				.registryAccess();

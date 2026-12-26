@@ -42,7 +42,7 @@ public class PackSavingGameTests {
 
 	@GameTest(template = "empty_large", batch = "pack-saving", timeoutTicks = 400)
 	public static void aRunningPackMarksItsChunkToBeSaved(GameTestHelper helper) {
-		PackedEngineBlockEntity pack = PackUnpackGameTests.standingPack(helper, PackedEngineGameTests.design(helper), PackSize.HALF);
+		PackedEngineBlockEntity pack = PackUnpackGameTests.runningPack(helper, PackedEngineGameTests.design(helper), PackSize.HALF);
 		boolean[] done = new boolean[1];
 		EveryTick.run(helper, () -> {
 			if (done[0] || helper.getTick() < 200 || helper.getLevel()
@@ -64,7 +64,7 @@ public class PackSavingGameTests {
 
 	@GameTest(template = "empty_large", batch = "pack-saving", timeoutTicks = 200)
 	public static void fluidPutIntoOrTakenOutOfAPackMarksItsChunk(GameTestHelper helper) {
-		PackedEngineBlockEntity pack = PackUnpackGameTests.standingPack(helper, PackedEngineGameTests.design(helper), PackSize.HALF);
+		PackedEngineBlockEntity pack = PackUnpackGameTests.runningPack(helper, PackedEngineGameTests.design(helper), PackSize.HALF);
 		helper.runAfterDelay(20, () -> {
 			head(pack).tank()
 				.drain(Integer.MAX_VALUE, FluidAction.EXECUTE);
@@ -86,7 +86,7 @@ public class PackSavingGameTests {
 
 	@GameTest(template = "empty_large", batch = "pack-saving", timeoutTicks = 200)
 	public static void aPackGrownPastTheCapIsSavedAsItWasBefore(GameTestHelper helper) {
-		PackedEngineBlockEntity pack = PackUnpackGameTests.standingPack(helper, PackedEngineGameTests.design(helper), PackSize.HALF);
+		PackedEngineBlockEntity pack = PackUnpackGameTests.runningPack(helper, PackedEngineGameTests.design(helper), PackSize.HALF);
 		helper.runAfterDelay(20, () -> {
 			int blocks = pack.currentDesign()
 				.entries()

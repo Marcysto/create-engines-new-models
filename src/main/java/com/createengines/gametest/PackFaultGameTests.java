@@ -49,7 +49,7 @@ public class PackFaultGameTests {
 
 	@GameTest(template = "empty_large", batch = "pack-fault", timeoutTicks = 700)
 	public static void aDrownedPackSaysSoAndRunsAgainOnceDry(GameTestHelper helper) {
-		PackedEngineBlockEntity pack = PackUnpackGameTests.standingPack(helper, PackedEngineGameTests.design(helper), PackSize.HALF);
+		PackedEngineBlockEntity pack = PackUnpackGameTests.runningPack(helper, PackedEngineGameTests.design(helper), PackSize.HALF);
 		BlockPos at = pack.getBlockPos();
 		helper.runAfterDelay(150, () -> {
 			helper.assertTrue(pack.summary() != null && pack.summary()
@@ -84,7 +84,7 @@ public class PackFaultGameTests {
 	@GameTest(template = "empty_large", batch = FAILS, timeoutTicks = 600)
 	public static void aRodThrownInAPackStopsItsCylinderAndIsHeard(GameTestHelper helper) {
 		GameTestConfig.wearMode(true);
-		PackedEngineBlockEntity pack = PackUnpackGameTests.standingPack(helper, PackedEngineGameTests.design(helper), PackSize.HALF);
+		PackedEngineBlockEntity pack = PackUnpackGameTests.runningPack(helper, PackedEngineGameTests.design(helper), PackSize.HALF);
 		List<Vec3> heard = new ArrayList<>();
 		listener = event -> {
 			if (event.getSound() != null && event.getSound()

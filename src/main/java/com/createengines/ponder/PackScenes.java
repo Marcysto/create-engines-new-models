@@ -1,5 +1,7 @@
 package com.createengines.ponder;
 
+import com.createengines.content.starter.StarterBlock;
+import com.createengines.registry.CEBlocks;
 import com.createengines.registry.CEPackBlocks;
 import com.createengines.registry.CEPackItems;
 import com.simibubi.create.AllBlocks;
@@ -13,6 +15,7 @@ import net.createmod.ponder.api.scene.Selection;
 import net.createmod.catnip.math.Pointing;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 
 /** The designer, its plans and the Packed Engine: a design running at a fraction of its size. Text here is the English source; datagen writes it to the lang file. */
@@ -180,6 +183,37 @@ public final class PackScenes {
 			.text("A Packed Engine runs a whole engine design at a fraction of its size. A big design takes a casing of several blocks. Its shaft is where the design's own shaft leaves it.")
 			.pointAt(util.vector()
 				.topOf(pack))
+			.placeNearTarget();
+		scene.idle(140);
+
+		BlockPos starter = util.grid()
+			.at(2, 1, 2);
+		BlockPos drive = util.grid()
+			.at(2, 1, 1);
+		BlockPos button = util.grid()
+			.at(1, 1, 2);
+		scene.world()
+			.setBlock(starter, CEBlocks.STARTER.getDefaultState()
+				.setValue(StarterBlock.FACING, Direction.SOUTH), false);
+		scene.world()
+			.setBlock(drive, AllBlocks.CREATIVE_MOTOR.getDefaultState()
+				.setValue(DirectionalKineticBlock.FACING, Direction.SOUTH), false);
+		scene.world()
+			.setBlock(button, Blocks.REDSTONE_BLOCK.defaultBlockState(), false);
+		Selection cranking = util.select()
+			.fromTo(2, 1, 1, 2, 1, 2);
+		scene.world()
+			.showSection(cranking.add(util.select()
+				.position(button)), Direction.DOWN);
+		scene.world()
+			.setKineticSpeed(cranking, 32);
+		scene.idle(20);
+		scene.overlay()
+			.showText(130)
+			.attachKeyFrame()
+			.text("It does not start itself. Put a Starter or Heavy Starter against any side, pinion towards it, and power it as on a full engine: a drive and a redstone signal, or a Hand Crank.")
+			.pointAt(util.vector()
+				.topOf(starter))
 			.placeNearTarget();
 		scene.idle(140);
 

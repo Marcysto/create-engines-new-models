@@ -10,6 +10,7 @@ import org.jetbrains.annotations.Nullable;
 import com.createengines.content.crankshaft.CrankshaftBlockEntity;
 import com.createengines.engine.EngineAnchor;
 import com.createengines.engine.EngineController;
+import com.createengines.engine.EngineMount;
 import com.createengines.engine.EngineSummary;
 import com.createengines.engine.WearKeeper;
 import com.createengines.engine.sim.EngineSimulation;
@@ -33,8 +34,9 @@ import net.neoforged.neoforge.fluids.capability.IFluidHandler;
  * scanner's engine hosted on the design's crank, and everything the world would have done for it done here instead. A design
  * level is never ticked by the server, so the pack ticks the crank itself (stage 0's findings, in the roadmap entry):
  * <ul>
- * <li>the engine is scanned once and given to the crank with {@code adoptLayout}, its crank already turning, since no network
- * runs inside to start it;</li>
+ * <li>the engine is scanned once and given to the crank with {@code adoptLayout}. A pack in the world takes up the crank's
+ * saved motion, so it stands until a starter against its casing turns it over ({@link EngineMount}); one that is only measured
+ * or tried has its crank already turning;</li>
  * <li>every kinetic block of the drive line is given its speed from the crank's, through the ratios Create's own propagation
  * gives ({@link GearRatios}), since no network sets them;</li>
  * <li>the world around the engine (air, biome, pollution) is read at the block the pack stands in, and the size is applied to
@@ -48,7 +50,7 @@ public final class PackedEngine {
 	/** Where the design level's cells are: far from every loaded chunk, so nothing in it is also in the world. */
 	public static final BlockPos CORNER = new BlockPos(1_000_000, 64, 1_000_000);
 
-	/** Revolutions a minute a pack's crank is turning at when it starts, or is started again: what its own starter does. */
+	/** Revolutions a minute the crank of a pack that is measured or tried is already turning at, as a starter would have it. */
 	public static final double STARTING_RPM = 300;
 
 	/** Most kinetic blocks looked through for the drive line, as the designer's check does. */
@@ -68,7 +70,6 @@ public final class PackedEngine {
 	private PackTanks tanks;
 	/** The wear mode the engine was built under: its controller reads each part's faults once, when it is built. */
 	private final boolean builtWithWear = Tuning.wearMode;
-	private final PackStarter starter = new PackStarter();
 	/** What had failed in the engine when it was last built, and how often it has been built again since it started. */
 	private Map<BlockPos, Integer> failed = Map.of();
 	private int failedTurbos;
@@ -94,11 +95,21 @@ public final class PackedEngine {
 	}
 
 	/**
-	 * Fills a design level with the design and starts its engine, at {@code size}, standing at {@code anchor} in {@code world}.
+	 * Fills a design level with the design, at {@code size}, standing at {@code anchor} in {@code world}, its engine warm and
+	 * already turning: for one that is measured or tried, with no starter to put against it.
 	 *
 	 * @return the running pack, or null if the design holds no working engine (the designer refuses those before it packs)
 	 */
 	public static @Nullable PackedEngine start(Level world, BlockPos anchor, PackedDesign design, PackSize size) {
+		return start(world, anchor, design, size, null);
+	}
+
+	/**
+	 * The same for a pack in the world: its engine carries on from the motion its crank was saved with, at rest if it has none,
+	 * and is turned over by the starters {@code mount} finds against it.
+	 */
+	static @Nullable PackedEngine start(Level world, BlockPos anchor, PackedDesign design, PackSize size,
+		@Nullable EngineMount mount) {
 		DesignLevel level = new DesignLevel(CORNER, world);
 		design.fill(level, CORNER, world);
 		List<BlockPos> blocks = new ArrayList<>(design.entries()
@@ -117,11 +128,10 @@ public final class PackedEngine {
 			return null;
 
 		crank.anchorTo(new EngineAnchor(world, anchor, CEDataMaps.packFigures(size)
-			.scale()));
-		// Its crank already turning, warmed through and oiled
-		EngineController.Motion spinning = new EngineController.Motion(0, EngineSimulation.rpmToOmega(STARTING_RPM), 1, 1, 0, 1,
-			Thermal.NORMAL, false, null);
-		crank.adoptLayout(layout, spinning);
+			.scale(), mount));
+		// With no mount its crank is already turning, warmed through and oiled; a mounted one takes what the crank saved
+		crank.adoptLayout(layout, mount != null ? null
+			: new EngineController.Motion(0, EngineSimulation.rpmToOmega(STARTING_RPM), 1, 1, 0, 1, Thermal.NORMAL, false, null));
 		List<BlockPos> crankLine = crankLine(layout);
 		Map<BlockPos, Float> ratios = GearRatios.from(level, crankLine, DRIVE_LIMIT);
 		PackedEngine engine = new PackedEngine(level, blocks, size, crank, ratios,
@@ -200,25 +210,23 @@ public final class PackedEngine {
 		stores.tick();
 		crank.tick();
 		ticks++;
-		if (ticks % PackStarter.LOOK_EVERY == 0)
-			startAgain(turning != 0);
 		if (builtWithWear && ticks % WearKeeper.INTERVAL == 0 && readFailures())
 			rebuild();
 	}
 
-	/** Turns a stopped engine over when {@link PackStarter} says so: the same engine, as warm and as oily as it stands. */
-	private void startAgain(boolean turning) {
-		EngineSummary said = crank.summary();
+	/**
+	 * Stops the crank dead, as water does: the engine is as warm and as oily as it was, and stands until a starter turns it
+	 * over again. Nothing to do for one already standing.
+	 */
+	void halt() {
 		EngineController engine = crank.controller();
-		if (said == null || engine == null || !starter.look(said.state(), said.cause(), turning, stores.fuel(), signals.given()))
-			return;
-		EngineController.Motion still = engine.motion();
-		if (still == null)
+		EngineController.Motion moving = engine == null ? null : engine.motion();
+		if (moving == null || moving.omega() == 0)
 			return;
 		EngineLayout layout = engine.layout();
 		crank.releaseEngine();
-		crank.adoptLayout(layout, new EngineController.Motion(still.angle(), EngineSimulation.rpmToOmega(STARTING_RPM), still.direction(),
-			still.film(), still.dilution(), still.condition(), still.temperature(), still.motored(), still.source()));
+		crank.adoptLayout(layout, new EngineController.Motion(moving.angle(), 0, moving.direction(), moving.film(), moving.dilution(),
+			moving.condition(), moving.temperature(), moving.motored(), moving.source()));
 	}
 
 	/** Looks at what has failed in the engine: true if that is not what it was built with. */

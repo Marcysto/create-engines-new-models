@@ -142,6 +142,7 @@ final class VisualSmokeTestPacks {
 			.setValue(PackedEngineBlock.FACING, Direction.EAST), 3);
 		if (level.getBlockEntity(at) instanceof PackedEngineBlockEntity pack)
 			pack.pack(design, size);
+		VisualSmokeTestPackStarter.against(level, at);
 		PACKS.add(at);
 	}
 

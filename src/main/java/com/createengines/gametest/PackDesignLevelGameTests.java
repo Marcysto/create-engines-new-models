@@ -128,7 +128,7 @@ public class PackDesignLevelGameTests {
 	/** A pack that is broken leaves nothing of its level in Create's table of rotation networks, which is kept for the whole session. */
 	@GameTest(template = "empty", timeoutTicks = 200)
 	public static void aPackThatIsGoneIsForgottenByCreate(GameTestHelper helper) {
-		PackedEngineBlockEntity pack = PackUnpackGameTests.standingPack(helper, PackedEngineGameTests.design(helper), PackSize.HALF);
+		PackedEngineBlockEntity pack = PackUnpackGameTests.runningPack(helper, PackedEngineGameTests.design(helper), PackSize.HALF);
 		helper.runAtTickTime(60, () -> {
 			var level = pack.engine()
 				.level();

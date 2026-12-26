@@ -79,7 +79,7 @@ public class ChainedEngineGameTests {
 			if (!helper.getBlockState(pos)
 				.isAir() && !pos.equals(TestEngine.STARTER_POWER))
 				blocks.add(helper.absolutePos(pos));
-		PackedEngineBlockEntity pack = PackUnpackGameTests.standingPack(helper, PackedDesign.capture(helper.getLevel(), blocks), PackSize.HALF);
+		PackedEngineBlockEntity pack = PackUnpackGameTests.runningPack(helper, PackedDesign.capture(helper.getLevel(), blocks), PackSize.HALF);
 		Breaks breaks = new Breaks();
 		EveryTick.run(helper, () -> {
 			breaks.look(pack.turning());

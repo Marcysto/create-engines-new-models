@@ -4064,6 +4064,15 @@ Stages (each one ships and commits alone):
      window (`DesignerHintPlace`); an open designer kept its figures when the wear mode was switched.
    - Tests: `DesignerWearGameTests`, `DesignerHintPlaceTest`.
 
+   **Starters on packs (author, 2026-12-26: "we need a proper way to use starters on packed engines"; chose a starter on the
+   casing).** A pack started itself, and again whenever it could, and a Starter beside it said it touched no engine. The
+   self-start is gone (`PackStarter`). A Starter or Heavy Starter against any face of any casing cell, pinion towards it, now
+   cranks the engine inside by a full engine's rules: stress on its own drive, redstone or a Hand Crank, the design's
+   batteries on a spark engine, never from the pack's own shaft, warming by the heavy one (`PackStarters`, handed to the
+   engine as its anchor's `EngineMount`). A running pack stays running through a save; one put down from its item, or that
+   has been under water, stands. Packs are in no release, so nothing is migrated. The designer's figures and test run still
+   start their copy turning. Tests: `PackStartingGameTests`.
+
 **Size:** very large, the biggest 2.9 item after the port. It stays in 2.9 Tier 2 and can ship stage by stage: stages 0 and 1
 alone give small engines from blueprints.
 

@@ -12,7 +12,7 @@ import com.createengines.content.EngineNotePcm;
 import com.createengines.content.LoopSanity;
 import com.createengines.content.MachineLoopSound;
 import com.createengines.content.VoiceClock;
-import com.createengines.content.crankshaft.CrankshaftBlockEntity;
+import com.createengines.engine.EngineOutput;
 import com.createengines.engine.EngineState;
 import com.createengines.engine.EngineSummary;
 import com.createengines.registry.CESounds;
@@ -142,8 +142,8 @@ public final class StarterWhirSound extends AbstractTickableSoundInstance {
 		BlockPos primary = starter.primaryPos();
 		if (primary != null && starter.getLevel() != null
 			&& starter.getLevel()
-				.getBlockEntity(primary) instanceof CrankshaftBlockEntity crank) {
-			EngineSummary summary = crank.summary();
+				.getBlockEntity(primary) instanceof EngineOutput engine) {
+			EngineSummary summary = engine.summary();
 			if (summary != null) {
 				caught = summary.state() == EngineState.RUNNING || summary.state() == EngineState.OVERLOADED;
 				if (summary.cylinders() > 0)

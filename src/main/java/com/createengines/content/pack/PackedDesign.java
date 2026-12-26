@@ -61,6 +61,24 @@ public final class PackedDesign {
 		this.entries = entries;
 	}
 
+	/**
+	 * The same design with its crank standing still: a pack that is put somewhere does not arrive running, whatever it was taken
+	 * from. Oil and heat stay as they were saved.
+	 */
+	PackedDesign atRest() {
+		List<Entry> still = new ArrayList<>(entries.size());
+		for (Entry entry : entries) {
+			CompoundTag data = entry.data();
+			if (data != null && data.contains("Motion")) {
+				data = data.copy();
+				data.getCompound("Motion")
+					.putDouble("Omega", 0);
+			}
+			still.add(new Entry(entry.offset(), entry.state(), data));
+		}
+		return new PackedDesign(size, still);
+	}
+
 	/** Edges of the design's bounding box, in blocks. */
 	public BlockPos size() {
 		return size;
