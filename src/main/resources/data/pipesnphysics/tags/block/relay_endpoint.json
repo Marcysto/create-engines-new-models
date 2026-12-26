@@ -20,6 +20,14 @@
     {
       "id": "create_engines:rotor_housing",
       "required": false
+    },
+    {
+      "id": "create_engines:sump",
+      "required": false
+    },
+    {
+      "id": "create_engines:radiator",
+      "required": false
     }
   ]
 }

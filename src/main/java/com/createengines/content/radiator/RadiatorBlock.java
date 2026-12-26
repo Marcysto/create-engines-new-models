@@ -39,7 +39,7 @@ public class RadiatorBlock extends Block implements IWrenchable, IBE<RadiatorBlo
 		builder.add(BlazeBurnerBlock.HEAT_LEVEL);
 	}
 
-	/** A bucket (or any fluid container) fills the loop or draws from it. */
+	/** A bucket (or any fluid container) fills the loop or draws from it: a hand names no side ({@code PipesNPhysicsCompat}). */
 	@Override
 	protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos,
 											  Player player, InteractionHand hand, BlockHitResult hit) {
@@ -47,7 +47,8 @@ public class RadiatorBlock extends Block implements IWrenchable, IBE<RadiatorBlo
 			.isEmpty())
 			return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
 		if (!level.isClientSide)
-			FluidUtil.interactWithFluidHandler(player, hand, level, pos, hit.getDirection());
+			withBlockEntityDo(level, pos,
+				radiator -> FluidUtil.interactWithFluidHandler(player, hand, radiator.fluidCapability()));
 		return ItemInteractionResult.sidedSuccess(level.isClientSide);
 	}
 

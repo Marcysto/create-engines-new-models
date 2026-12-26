@@ -303,6 +303,10 @@ changes how an existing engine behaves says so in its changelog. More on
 - Fixed, **oil leaking out of cylinder heads with Create: Pipes'n Physics**: that mod moves fluid by gravity, so a head's
   oil and fuel ran back down its pipe into an emptier tank. Heads and rotor housings now fill from a tank or a pump as
   before, and with that mod installed pipes and pumps draw nothing back out of them.
+- Fixed, **radiators and sumps with Create: Pipes'n Physics**: a Radiator's coolant ran out into a tank beside or below it. It
+  now fills from a tank or a pump and pipes draw nothing back out (a bucket or Jerry Can still does). An Oil Sump's four tanks
+  were read as one, so a full pan could stop a tank beside it filling the rest. Each tank now fills, and with that mod
+  installed used oil leaves through the underside (or by hand).
 - Fixed, **goggle readings that stopped following a slow change**: the Engine Governor, MAF Sensor, Carburetor, Supercharger
   and Dynamometer compared each reading with the one just before it instead of the one the goggles last showed, so an engine
   that drifted slowly could go on drifting with the goggles still on the old figure. They now follow it however slowly it moves.

@@ -58,7 +58,7 @@ public class HeadPipesCompatGameTests {
 	}
 
 	/** A pipe joining two of its sides, placed without neighbour updates, which would close an end with nothing to join. */
-	private static void bend(GameTestHelper helper, BlockPos at, Direction one, Direction other) {
+	static void bend(GameTestHelper helper, BlockPos at, Direction one, Direction other) {
 		BlockState pipe = AllBlocks.FLUID_PIPE.getDefaultState();
 		for (Direction side : Direction.values())
 			pipe = pipe.setValue(FluidPipeBlock.PROPERTY_BY_DIRECTION.get(side), side == one || side == other);

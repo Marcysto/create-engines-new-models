@@ -4017,6 +4017,12 @@ Stages (each one ships and commits alone):
    and rotor housings carry the same tag, and with the mod loaded give a pipe nothing from any face: they fill from a tank or a
    pump as before, and neither their oil nor their fuel comes back out (`HeadPipesCompatGameTests`). So under that mod a pump
    can no longer empty a head of the wrong fuel; breaking it does.
+   **Sumps and Radiators in the world (author, 2026-12-26: "test the sump and radiator with pipes n physics").** A
+   Radiator's coolant levelled out into any tank beside or below it, and a sump was read as one vessel of its four tanks: with
+   oil and coolant full, a level tank stopped the pilot fuel at 110 of 250 mB. Both carry the tag now. A Radiator gives pipes
+   nothing, as a head does; a sump gives its used oil below and by hand only, as a pack does, or that oil stops the line
+   filling it (`SumpRadiatorPipesCompatGameTests`). So under that mod a pump on a pan's side no longer draws used oil, and no
+   pipe drains a Radiator.
    **The editor reworked, and what the stages above left open (author, 2026-12-24: "fix any visual issues in the benchtop designer
    gui, make it more ergonomic to design an engine", then what is unfinished).** The old screen was photographed first
    (`-PsmokeDesigner`): text ran into the stash's slots, the grid cut across the build from below, what the designer said when it

@@ -89,8 +89,10 @@ public class SumpBlock extends Block implements IWrenchable, IBE<SumpBlockEntity
 		if (FluidUtil.getFluidHandler(stack)
 			.isEmpty())
 			return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+		// A hand names no side, so it draws the used oil where a pipe on that face cannot (PipesNPhysicsCompat)
 		if (!level.isClientSide)
-			FluidUtil.interactWithFluidHandler(player, hand, level, pos, hit.getDirection());
+			withBlockEntityDo(level, pos,
+				sump -> FluidUtil.interactWithFluidHandler(player, hand, sump.fluidCapability()));
 		return ItemInteractionResult.sidedSuccess(level.isClientSide);
 	}
 

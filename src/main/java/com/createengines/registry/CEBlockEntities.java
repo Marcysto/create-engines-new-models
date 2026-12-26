@@ -367,13 +367,15 @@ public final class CEBlockEntities {
 
 	public static void registerCapabilities(RegisterCapabilitiesEvent event) {
 		event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, CYLINDER_HEAD.get(),
-			(be, side) -> PipesNPhysicsCompat.gallery(be.fluidCapability(), side));
+			(be, side) -> PipesNPhysicsCompat.fillOnly(be.fluidCapability(), side));
 		event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, ROTOR_HOUSING.get(),
-			(be, side) -> PipesNPhysicsCompat.gallery(be.fluidCapability(), side));
+			(be, side) -> PipesNPhysicsCompat.fillOnly(be.fluidCapability(), side));
 		event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, PACKED_ENGINE.get(), (be, side) -> be.fluidCapability(side));
 		event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, PACKED_PART.get(), (be, side) -> be.fluidCapability(side));
-		event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, SUMP.get(), (be, side) -> be.fluidCapability());
-		event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, RADIATOR.get(), (be, side) -> be.fluidCapability());
+		event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, SUMP.get(),
+			(be, side) -> PipesNPhysicsCompat.pan(be.fluidCapability(), side));
+		event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, RADIATOR.get(),
+			(be, side) -> PipesNPhysicsCompat.fillOnly(be.fluidCapability(), side));
 		event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, NITROUS_VAPORISER.get(), (be, side) -> be.fluidCapability(side));
 		event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, COLUMN_PORT.get(), (be, side) -> be.fluidCapability());
 		event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, COLUMN_PORT.get(), (be, side) -> be.itemCapability());
