@@ -24,6 +24,7 @@ import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
@@ -191,6 +192,13 @@ public class PackOilGameTests {
 			BlockPos cell = cell(helper, pack);
 			Player player = helper.makeMockPlayer(GameType.SURVIVAL);
 			int before = oilIn(engine);
+			// A bucket goes in whole or not at all, so it is poured first, into the empty pan
+			player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(CEFluids.ENGINE_OIL.get()
+				.getBucket()));
+			helper.useBlock(cell, player);
+			helper.assertTrue(player.getMainHandItem()
+				.is(Items.BUCKET) && oilIn(engine) - before == 1000, "The oil bucket should have poured in");
+			before = oilIn(engine);
 			for (BlockPos at : new BlockPos[] { PACK, cell }) {
 				ItemStack can = CEItems.JERRY_CAN.asStack();
 				JerryCanItem.handler(can)
