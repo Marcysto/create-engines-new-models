@@ -13,7 +13,9 @@ import com.simibubi.create.foundation.block.ProperWaterloggedBlock;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.ItemInteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.UseOnContext;
@@ -29,6 +31,7 @@ import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.level.storage.loot.LootParams;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
+import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
@@ -68,6 +71,13 @@ public class PackedPartBlock extends Block implements IBE<PackedPartBlockEntity>
 	private static @Nullable PackedEngineBlockEntity packOf(LevelReader level, BlockPos pos) {
 		return level.getBlockEntity(pos) instanceof PackedPartBlockEntity part && part.pack() != null
 			&& level.getBlockEntity(part.pack()) instanceof PackedEngineBlockEntity pack ? pack : null;
+	}
+
+	/** A bucket or can on any cell is one on the pack. */
+	@Override
+	protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player,
+		InteractionHand hand, BlockHitResult hit) {
+		return PackedEngineBlock.byHand(stack, state, level, packOf(level, pos), player, hand);
 	}
 
 	/** Drawn by the pack's own renderer, which draws the whole design. */

@@ -4,6 +4,9 @@ import java.util.function.Supplier;
 
 import org.jetbrains.annotations.Nullable;
 
+import com.createengines.registry.CEDataMaps;
+import com.createengines.registry.CEFluids;
+
 import net.minecraft.core.Direction;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
@@ -11,8 +14,9 @@ import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 /**
  * One face of a packed engine as a fluid handler (benchtop designer, docs/ROADMAP-3.0.md). The block gives out one of these per
  * face for good, because a capability a block answered {@code null} to is remembered until the block says it changed: this one
- * answers with whatever the pack holds now, and with nothing before its engine has started or on a face that is not an inlet
- * ({@link PackPorts#takesFluidOn}).
+ * answers with whatever the pack holds now, and with nothing before its engine has started. Engine oil and coolant go in on every
+ * face, and everything else, fuel above all, on a fuel inlet alone ({@link PackPorts#takesFuelOn}). On any face only a pan's used
+ * oil comes back out ({@link PackStores#inlet}).
  */
 final class PackedFluidPort implements IFluidHandler {
 
@@ -24,11 +28,26 @@ final class PackedFluidPort implements IFluidHandler {
 		this.pack = pack;
 	}
 
-	private @Nullable IFluidHandler open() {
+	private @Nullable PackedEngine running() {
 		PackedEngineBlockEntity holder = pack.get();
-		PackedEngine running = holder == null ? null : holder.engine();
-		return running != null && running.ports()
-			.takesFluidOn(side) ? running.fluids() : null;
+		return holder == null ? null : holder.engine();
+	}
+
+	private @Nullable IFluidHandler open() {
+		PackedEngine running = running();
+		return running == null ? null : running.fluids();
+	}
+
+	/** The tanks, if this face lets {@code fluid} into them. */
+	private @Nullable IFluidHandler taking(FluidStack fluid) {
+		PackedEngine running = running();
+		return running != null && (running.ports()
+			.takesFuelOn(side) || isService(fluid)) ? running.fluids() : null;
+	}
+
+	/** Oil and coolant: what an engine is kept going with and does not burn. Plant oil burns, so it goes where the fuel does. */
+	private static boolean isService(FluidStack fluid) {
+		return (CEFluids.isLubricant(fluid) || CEFluids.isCoolant(fluid)) && !CEDataMaps.isFuel(fluid);
 	}
 
 	/** The tanks are in the design's own level, which saves nothing: the pack's chunk has to be told that they moved. */
@@ -58,13 +77,13 @@ final class PackedFluidPort implements IFluidHandler {
 
 	@Override
 	public boolean isFluidValid(int tank, FluidStack stack) {
-		IFluidHandler tanks = open();
+		IFluidHandler tanks = taking(stack);
 		return tanks != null && tanks.isFluidValid(tank, stack);
 	}
 
 	@Override
 	public int fill(FluidStack resource, FluidAction action) {
-		IFluidHandler tanks = open();
+		IFluidHandler tanks = taking(resource);
 		int filled = tanks == null ? 0 : tanks.fill(resource, action);
 		moved(action, filled);
 		return filled;

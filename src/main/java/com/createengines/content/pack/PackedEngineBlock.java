@@ -10,9 +10,13 @@ import com.simibubi.create.foundation.block.ProperWaterloggedBlock;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.ItemInteractionResult;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.BlockGetter;
@@ -25,9 +29,11 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.material.FluidState;
+import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
+import net.neoforged.neoforge.fluids.FluidUtil;
 
 /**
  * A packed engine (benchtop designer, docs/ROADMAP-3.0.md): a design running at a fraction of its size, offering its shaft on
@@ -96,6 +102,28 @@ public class PackedEngineBlock extends DirectionalKineticBlock implements IBE<Pa
 		if (!state.is(newState.getBlock()) && level.getBlockEntity(pos) instanceof PackedEngineBlockEntity pack)
 			pack.clearCasing();
 		super.onRemove(state, level, pos, newState, movedByPiston);
+	}
+
+	@Override
+	protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player,
+		InteractionHand hand, BlockHitResult hit) {
+		return byHand(stack, state, level, level.getBlockEntity(pos) instanceof PackedEngineBlockEntity pack ? pack : null,
+			player, hand);
+	}
+
+	/**
+	 * A bucket or can used on any cell of a pack pours into it or draws off its used oil, as at an oil sump, whichever face it
+	 * is clicked on: a hand is not a pipe. A container is never emptied into the world beside the pack, but an empty bucket
+	 * still lifts the water out of a drowned one.
+	 */
+	static ItemInteractionResult byHand(ItemStack stack, BlockState state, Level level, @Nullable PackedEngineBlockEntity pack,
+		Player player, InteractionHand hand) {
+		if (pack == null || state.getValue(WATERLOGGED) && stack.is(Items.BUCKET) || FluidUtil.getFluidHandler(stack)
+			.isEmpty())
+			return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+		if (!level.isClientSide)
+			FluidUtil.interactWithFluidHandler(player, hand, pack.fluidCapability(null));
+		return ItemInteractionResult.sidedSuccess(level.isClientSide);
 	}
 
 	/** A pack with a design keeps its shaft where the design's is: the wrench does not turn it. */

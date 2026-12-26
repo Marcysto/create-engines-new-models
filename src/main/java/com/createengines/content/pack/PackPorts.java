@@ -21,16 +21,16 @@ import net.minecraft.world.level.block.state.BlockState;
  * Where a design meets the world (benchtop designer, docs/ROADMAP-3.0.md): its bounding box is the casing, and what reaches the
  * box edge is a port.
  * <ul>
- * <li><b>Fluid inlets.</b> A pipe, pump, valve or tank on the edge, open towards the outside, makes that face an inlet. A design
- * with no such pipe (a blueprint of the engine's own blocks has none) takes fluid on every face, so a pack can always be fuelled:
- * the casing's own inlet.</li>
+ * <li><b>Fuel inlets.</b> A pipe, pump, valve or tank on the edge, open towards the outside, makes that face a fuel inlet. A
+ * design with no such pipe (a blueprint of the engine's own blocks has none) takes fuel on every face, so a pack can always be
+ * fuelled: the casing's own inlet. Oil and coolant go in, and used oil comes out, on every face either way.</li>
  * <li><b>The output shaft.</b> A block of the drive line whose shaft sticks out of the box. One at the end of a gear train or a chain
  * is preferred to the crank's own end; its ratio to the crank sets the speed the pack offers. A design with none offers the
  * crank's speed.</li>
  * </ul>
  * Faces are the design's own, which is the world's (a pack is not turned to the way it faces; see {@link PackUnpacker}).
  *
- * @param inlets the faces that take fluid
+ * @param inlets the faces that take fuel
  * @param output the block of the drive line the shaft leaves from, or null if none leaves the box
  * @param face   the face of the box that shaft leaves through, or null with {@code output}
  * @param ratio  the output's speed as a multiple of the crank's, signed (1 with no output)
@@ -101,8 +101,8 @@ public record PackPorts(Set<Direction> inlets, @Nullable BlockPos output, @Nulla
 		return Math.abs(Math.abs(ratio) - 1) < 1e-3f && (EngineDriveline.isCarrier(state) || EngineDriveline.isFlywheel(state));
 	}
 
-	/** Whether a face is an inlet. */
-	public boolean takesFluidOn(@Nullable Direction side) {
+	/** Whether a face is a fuel inlet. Oil and coolant go in on any face ({@link PackedFluidPort}). */
+	public boolean takesFuelOn(@Nullable Direction side) {
 		return side == null || inlets.contains(side);
 	}
 

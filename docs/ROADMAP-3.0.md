@@ -4002,6 +4002,10 @@ Stages (each one ships and commits alone):
    through a shaft, cogwheel or flywheel on the crank's end got no output face, so a multi-cell pack of the commonest build
    could turn nothing; those parts turning with the crank now carry the pack's shaft (`PackPorts`), and a pack with no shaft
    out of its design never faces into its own casing. The two shots were looked at; nothing else was, and nothing was listened to.
+   **Oil plumbing (author, 2026-12-26: "oil plumbing needs to be more ergonomic on packed engines").** Engine oil and coolant go
+   in on every face of a pack; fuel only where the design's pipes reach its edge, or anywhere with none, as everything did before.
+   A drain gets the used oil of the design's pans and nothing else, where a pump used to draw the heads' fuel first and so never
+   reached the used oil. A bucket or Jerry Can works by hand on any cell of the casing (`PackOilGameTests`).
    **The editor reworked, and what the stages above left open (author, 2026-12-24: "fix any visual issues in the benchtop designer
    gui, make it more ergonomic to design an engine", then what is unfinished).** The old screen was photographed first
    (`-PsmokeDesigner`): text ran into the stash's slots, the grid cut across the build from below, what the designer said when it

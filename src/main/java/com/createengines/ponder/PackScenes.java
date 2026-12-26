@@ -238,7 +238,7 @@ public final class PackScenes {
 		scene.overlay()
 			.showText(130)
 			.attachKeyFrame()
-			.text("Redstone on a face reaches the blocks on that face of the design, so a Throttle built into it still takes a lever. Fill it through any face, or through the pipes of the design.")
+			.text("Redstone on a face reaches the blocks on that face, so a Throttle built in still takes a lever. Pipe oil and coolant into any face, fuel where the design's pipes reach its edge, or anywhere if none do.")
 			.pointAt(util.vector()
 				.blockSurface(pack, Direction.NORTH))
 			.placeNearTarget();

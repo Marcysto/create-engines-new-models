@@ -104,8 +104,8 @@ public class PackPortsGameTests {
 		helper.assertTrue(ports.inlets()
 			.equals(Set.of(Direction.EAST, Direction.WEST)), "Only the faces the pipe opens towards: " + ports.inlets());
 		helper.assertTrue(ports.output() == null && ports.ratio() == 1, "A design with no shaft offers the crank's speed");
-		helper.assertFalse(ports.takesFluidOn(Direction.UP), "A closed face takes nothing");
-		helper.assertTrue(ports.takesFluidOn(null), "The unsided capability always asks the pack");
+		helper.assertFalse(ports.takesFuelOn(Direction.UP), "A closed face takes no fuel");
+		helper.assertTrue(ports.takesFuelOn(null), "The unsided capability always asks the pack");
 		helper.succeed();
 	}
 

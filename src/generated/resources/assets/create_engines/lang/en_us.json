@@ -1374,7 +1374,7 @@
   "create_engines.ponder.packed_engine.text_2": "It does not start itself. Put a Starter or Heavy Starter against any side, pinion towards it, and power it as on a full engine: a drive and a redstone signal, or a Hand Crank.",
   "create_engines.ponder.packed_engine.text_3": "It makes less power than the full-size engine did, and the smaller it is the thirstier it runs for what it gives. It never runs under water.",
   "create_engines.ponder.packed_engine.text_4": "A small engine sheds heat slowly: run flat out for long it overheats and loses power, unless the design carries radiators or coolant.",
-  "create_engines.ponder.packed_engine.text_5": "Redstone on a face reaches the blocks on that face of the design, so a Throttle built into it still takes a lever. Fill it through any face, or through the pipes of the design.",
+  "create_engines.ponder.packed_engine.text_5": "Redstone on a face reaches the blocks on that face, so a Throttle built in still takes a lever. Pipe oil and coolant into any face, fuel where the design's pipes reach its edge, or anywhere if none do.",
   "create_engines.ponder.packed_engine.text_6": "Sneak and wrench it to set the engine down full size again, with its empty casing handed back.",
   "create_engines.ponder.packed_engine.text_7": "Break it and its item keeps the design as it ran, fuel and wear included, so placing it again loses nothing.",
   "create_engines.ponder.precision_parts.header": "Precision Parts",

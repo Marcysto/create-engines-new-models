@@ -45,14 +45,17 @@ final class PackStores {
 	private static final int SHOT = 100;
 
 	private final List<IFluidHandler> holders;
+	/** The oil pans among the {@link #holders}, which are all a pack gives anything back from. */
+	private final List<IFluidHandler> pans;
 	private final List<IFluidHandler> stores;
 	/** Where each of the {@link #stores} stands in the design. */
 	private final List<BlockPos> at;
 	/** Ticks until the next feed: none before the first. */
 	private int wait;
 
-	private PackStores(List<IFluidHandler> holders, List<IFluidHandler> stores, List<BlockPos> at) {
+	private PackStores(List<IFluidHandler> holders, List<IFluidHandler> pans, List<IFluidHandler> stores, List<BlockPos> at) {
 		this.holders = holders;
+		this.pans = pans;
 		this.stores = stores;
 		this.at = at;
 	}
@@ -72,11 +75,13 @@ final class PackStores {
 			else if (be instanceof RotorHousingBlockEntity housing)
 				holders.add(housing.fluidCapability());
 		}
+		List<IFluidHandler> pans = new ArrayList<>();
 		for (BlockPos pos : blocks) {
 			BlockEntity be = design.getBlockEntity(pos);
-			if (be instanceof SumpBlockEntity sump)
+			if (be instanceof SumpBlockEntity sump) {
 				holders.add(sump.fluidCapability());
-			else if (be instanceof RadiatorBlockEntity radiator)
+				pans.add(sump.fluidCapability());
+			} else if (be instanceof RadiatorBlockEntity radiator)
 				holders.add(radiator.fluidCapability());
 		}
 		List<IFluidHandler> stores = new ArrayList<>();
@@ -95,7 +100,7 @@ final class PackStores {
 				at.add(whole);
 			}
 		}
-		return new PackStores(holders, stores, at);
+		return new PackStores(holders, pans, stores, at);
 	}
 
 	/**
@@ -146,12 +151,36 @@ final class PackStores {
 		return level.getCapability(Capabilities.FluidHandler.BLOCK, pos, null);
 	}
 
-	/** What the casing's inlet fills: the engine's holders, then its stores. */
+	/** What the casing's faces fill, the engine's holders then its stores, and draw from, its pans. */
 	IFluidHandler inlet() {
 		List<IFluidHandler> all = new ArrayList<>(holders);
 		for (IFluidHandler store : stores)
 			all.add(new Store(store));
-		return new CombinedTankWrapper(all.toArray(IFluidHandler[]::new));
+		return new Inlet(all.toArray(IFluidHandler[]::new), new CombinedTankWrapper(pans.toArray(IFluidHandler[]::new)));
+	}
+
+	/**
+	 * The engine's tanks as one. Only what a pan lets go of comes back out, which is its used oil: a head gives its fuel to
+	 * whatever asks, so a pump after the used oil would have emptied the heads of fuel before it got any.
+	 */
+	private static final class Inlet extends CombinedTankWrapper {
+
+		private final IFluidHandler pans;
+
+		Inlet(IFluidHandler[] tanks, IFluidHandler pans) {
+			super(tanks);
+			this.pans = pans;
+		}
+
+		@Override
+		public FluidStack drain(FluidStack resource, FluidAction action) {
+			return pans.drain(resource, action);
+		}
+
+		@Override
+		public FluidStack drain(int maxDrain, FluidAction action) {
+			return pans.drain(maxDrain, action);
+		}
 	}
 
 	/** The fuel in the engine and its stores, mB. */

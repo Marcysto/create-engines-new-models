@@ -198,6 +198,9 @@ changes how an existing engine behaves says so in its changelog. More on
   10, 20 or 35 percent more fuel for each SU and sheds only 24, 15 or 9 percent of the heat the full engine would, from its
   block and its radiators, so a pack of precision parts worked hard overheats and gives up some of that output. Sneak and
   wrench a pack to set the engine down again at full size, with its fuel and wear as they were.
+  Oil and coolant pipe into any face of a pack, whatever side its fuel pipe is on, and a pump on any face draws off the used
+  oil of an Oil Sump in the design and nothing else. A bucket or Jerry Can pours in by hand, and an empty Jerry Can takes the
+  used oil out.
   Redstone at a face of a pack reaches whatever stands on that side of the design, so a Throttle or a fuel cut built into it
   still works, and a running pack smokes, pops and breathes from its miniature openings. It sounds like the engine it was made
   from, higher and quieter the smaller it is: a turbo whistles and blows off, a supercharger whines, nitrous hisses. A pack does
