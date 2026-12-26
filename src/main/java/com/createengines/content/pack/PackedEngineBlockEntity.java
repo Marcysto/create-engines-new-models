@@ -11,6 +11,8 @@ import com.createengines.content.GoggleLines;
 import com.createengines.content.SavedNumbers;
 import com.createengines.content.crankshaft.CrankshaftBlockEntity;
 import com.createengines.engine.Diagnosis;
+import com.createengines.engine.EngineController;
+import com.createengines.engine.EngineOutput;
 import com.createengines.engine.EngineState;
 import com.createengines.engine.EngineSummary;
 import com.createengines.registry.CEDataMaps;
@@ -49,7 +51,7 @@ import net.neoforged.neoforge.fluids.capability.IFluidHandler;
  * <p>
  * A pack never runs underwater, whatever its pipes join: submerged, it offers nothing and its engine is not ticked.
  */
-public class PackedEngineBlockEntity extends GeneratingKineticBlockEntity {
+public class PackedEngineBlockEntity extends GeneratingKineticBlockEntity implements EngineOutput {
 
 	private static final Logger LOGGER = LogUtils.getLogger();
 	/** Ticks between marks on the chunk while the engine turns, as an engine in the world has. */
@@ -84,6 +86,9 @@ public class PackedEngineBlockEntity extends GeneratingKineticBlockEntity {
 	/** How often the engine inside had been built again round a failed part when the look was last taken. */
 	private int rebuilds;
 
+	/** The starters against the casing, the only thing that turns a stopped engine over. */
+	private final PackStarters starters = new PackStarters(this);
+
 	/** One handler for each face and one for none, made once: see {@link PackedFluidPort}. */
 	private final PackedFluidPort[] ports = new PackedFluidPort[7];
 
@@ -94,14 +99,16 @@ public class PackedEngineBlockEntity extends GeneratingKineticBlockEntity {
 	}
 
 	private void stopEngine() {
+		starters.release();
 		if (engine != null)
 			engine.close();
 		engine = null;
 	}
 
-	/** Puts a design in this block, at a size, replacing what it held; it starts running on the next tick. */
+	/** Puts a design in this block, at a size, replacing what it held; it stands still until a starter against it cranks it. */
 	public void pack(PackedDesign design, PackSize size) {
 		clearCasing();
+		design = design.atRest();
 		this.design = design;
 		this.size = size;
 		this.casing = level == null ? null : PackedEngine.casing(level, design, size);
@@ -261,6 +268,9 @@ public class PackedEngineBlockEntity extends GeneratingKineticBlockEntity {
 	/** Under water the engine is not ticked, so what it said last is not so: the client is told of one that stands still. */
 	private void drown() {
 		offer(0, 0);
+		starters.release();
+		if (engine != null)
+			engine.halt();
 		if (turning == 0 && boost.equals(PackBoost.NONE) && (summary == null || !summary.state()
 			.turning()))
 			return;
@@ -268,6 +278,8 @@ public class PackedEngineBlockEntity extends GeneratingKineticBlockEntity {
 		boost = PackBoost.NONE;
 		if (summary != null)
 			summary = summary.heldBy(Diagnosis.Cause.WATER);
+		// Saved as standing, or one unloaded under water would come back still spinning
+		keep();
 		sendData();
 	}
 
@@ -288,7 +300,7 @@ public class PackedEngineBlockEntity extends GeneratingKineticBlockEntity {
 			stopEngine();
 		}
 		if (engine == null) {
-			engine = PackedEngine.start(level, worldPosition, design, size);
+			engine = PackedEngine.start(level, worldPosition, design, size, starters);
 			if (engine == null) {
 				refused = true;
 				sendData();
@@ -301,6 +313,7 @@ public class PackedEngineBlockEntity extends GeneratingKineticBlockEntity {
 			newLook();
 			sendData();
 		}
+		starters.look();
 		engine.signals(this::signal);
 		engine.tick();
 		offer(engine.speed(), engine.capacity());
@@ -371,13 +384,20 @@ public class PackedEngineBlockEntity extends GeneratingKineticBlockEntity {
 				for (int z = 0; z < deep; z++) {
 					beside.set(corner.getX() + (axis == Direction.Axis.X ? out : x), corner.getY() + (axis == Direction.Axis.Y ? out : y),
 						corner.getZ() + (axis == Direction.Axis.Z ? out : z));
-					if (level.isLoaded(beside))
+					if (level.isLoaded(beside) && !starters.claims(beside))
 						best = Math.max(best, level.getSignal(beside, face));
 				}
 		return best;
 	}
 
+	@Override
+	public @Nullable EngineController controller() {
+		return engine == null ? null : engine.crank()
+			.controller();
+	}
+
 	/** What the engine inside reported last: on the client, what the server sent. Null before the engine's first tick. */
+	@Override
 	public @Nullable EngineSummary summary() {
 		return summary;
 	}
@@ -435,6 +455,8 @@ public class PackedEngineBlockEntity extends GeneratingKineticBlockEntity {
 		if (blowers != null)
 			blowers.silence();
 		// Kept, since what it held may still be asked for; it starts again from that if this block should be ticked after all
+		if (level != null && !level.isClientSide)
+			starters.release();
 		if (engine != null)
 			engine.close();
 	}
@@ -497,6 +519,9 @@ public class PackedEngineBlockEntity extends GeneratingKineticBlockEntity {
 		if (packed == null || level == null)
 			return;
 		readPacked(packed, level.registryAccess());
+		// Put down, it stands still, however it was running when it was taken up
+		if (design != null)
+			design = design.atRest();
 		setChanged();
 		sendData();
 	}
@@ -620,8 +645,13 @@ public class PackedEngineBlockEntity extends GeneratingKineticBlockEntity {
 		if (refused)
 			GoggleLines.add(CELang.translate("goggles.pack.refused")
 				.style(ChatFormatting.RED), tooltip, 1);
-		else if (summary != null)
+		else if (summary != null) {
 			CrankshaftBlockEntity.addEngineTooltip(tooltip, summary, isPlayerSneaking);
+			if (!summary.state()
+				.turning())
+				GoggleLines.add(CELang.translate("goggles.pack.stopped")
+					.style(ChatFormatting.GOLD), tooltip, 1);
+		}
 		super.addToGoggleTooltip(tooltip, isPlayerSneaking);
 		return true;
 	}

@@ -122,6 +122,7 @@ final class ShowcaseRunPacks {
 			.setValue(PackedEngineBlock.FACING, Direction.EAST), Block.UPDATE_ALL);
 		if (level.getBlockEntity(pos) instanceof PackedEngineBlockEntity pack) {
 			pack.pack(design, size);
+			VisualSmokeTestPackStarter.against(level, pos);
 			PACKS.add(pos);
 		}
 		Direction out = casing.face() == null ? Direction.EAST : casing.face();

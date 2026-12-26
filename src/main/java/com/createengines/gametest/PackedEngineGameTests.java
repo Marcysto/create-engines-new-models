@@ -38,7 +38,6 @@ public class PackedEngineGameTests {
 					if (!helper.getBlockState(new BlockPos(x, y, z))
 						.isAir())
 						blocks.add(helper.absolutePos(new BlockPos(x, y, z)));
-		// The starter's redstone block would hold it engaged; a pack starts itself
 		return PackedDesign.capture(helper.getLevel(), blocks);
 	}
 

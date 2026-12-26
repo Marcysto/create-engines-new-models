@@ -102,7 +102,10 @@ public class PackWearGameTests {
 			.setValue(ProperWaterloggedBlock.WATERLOGGED, false));
 		PackedEngineBlockEntity pack = (PackedEngineBlockEntity) helper.getBlockEntity(PACK);
 		pack.pack(PackedEngineGameTests.design(helper), PackSize.HALF);
-		helper.runAfterDelay(60, () -> {
+		BlockPos starter = PackRigs.starter(helper, pack, TestEngine.MOTOR_RPM);
+		// Left to run by itself before the switch: what carries on is the engine, not its starter
+		helper.runAfterDelay(150, () -> PackRigs.clear(helper, starter));
+		helper.runAfterDelay(170, () -> {
 			PackedEngine before = pack.engine();
 			helper.assertTrue(before != null && before.summary() != null, "The pack runs before the switch");
 			GameTestConfig.wearMode(true);

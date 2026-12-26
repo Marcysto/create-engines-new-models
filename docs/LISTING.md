@@ -200,10 +200,13 @@ changes how an existing engine behaves says so in its changelog. More on
   wrench a pack to set the engine down again at full size, with its fuel and wear as they were.
   Redstone at a face of a pack reaches whatever stands on that side of the design, so a Throttle or a fuel cut built into it
   still works, and a running pack smokes, pops and breathes from its miniature openings. It sounds like the engine it was made
-  from, higher and quieter the smaller it is: a turbo whistles and blows off, a supercharger whines, nitrous hisses. A pack that
-  ran dry starts again once it has fuel, one under water stands still, and in the wear mode a part that fails in a pack is
-  heard and seen at the pack. A datapack can retune what each size costs, and there is an advancement for working an
-  eighth-size pack.
+  from, higher and quieter the smaller it is: a turbo whistles and blows off, a supercharger whines, nitrous hisses. A pack does
+  not start itself: put a Starter or Heavy Starter against any side of its casing, pinion towards it, and power it as on a full
+  engine: a drive and a redstone signal, a Hand Crank, or, for a spark engine with charged batteries in its design, a signal
+  alone. A lever or redstone block beside the starter powers the starter only, not the face of the pack it also touches. It
+  then runs on, through saves too. One that stalls, runs dry or goes under water stands until it is cranked again,
+  and so does one just put down. In the wear mode a part that fails in a pack is heard and seen at the pack. A datapack can
+  retune what each size costs, and there is an advancement for working an eighth-size pack.
   The Benchtop Designer faces you when placed, and the model engine on it shrinks with the size it is set to.
   Use the designer with an empty hand for its editor: a 3D grid, 16 by 16 blocks and 10 high, where you place, turn and take
   out blocks with the parts in your hand, and where it says why a build will not pack, marking the blocks at fault, or,

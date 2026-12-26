@@ -1,5 +1,6 @@
 package com.createengines.engine;
 
+import java.util.Arrays;
 import java.util.List;
 
 import org.jetbrains.annotations.Nullable;
@@ -15,18 +16,22 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.Level;
 
 /**
- * The starters on one engine's crank. Part of {@link EngineController}: they are looked up once a tick by
- * {@link #resolve} and every later step of that tick uses what it found, in arrays owned here, so nothing allocates.
+ * The starters on one engine's crank, and those put against what it is mounted in ({@link EngineMount}: a packed engine). Part of
+ * {@link EngineController}: they are looked up once a tick by {@link #resolve} and every later step of that tick uses what it
+ * found, in arrays owned here, so nothing allocates until more are mounted than ever were.
  */
 final class EngineStarters {
 
 	private final List<BlockPos> positions;
-	/** Which way the crank line each starter turns is geared, parallel to {@link #positions}; the layout never changes. */
+	/**
+	 * This tick's starters: those of the layout first, parallel to {@link #positions} and null where there is none or it is not
+	 * loaded, then the mounted ones, then nulls.
+	 */
+	private @Nullable StarterBlockEntity[] found;
+	/** Which way the crank line each starter of the layout turns is geared, parallel to {@link #positions}; the layout never changes. */
 	private final int[] sense;
-	/** This tick's block entities, parallel to {@link #positions}; null where there is none or it is not loaded. */
-	private final @Nullable StarterBlockEntity[] found;
 	/** Which of them are pushing this tick. */
-	private final boolean[] pushing;
+	private boolean[] pushing;
 
 	/** The crank speed the engine is being turned at, rad/s, and which way, as {@link #choose} left them. */
 	double floor;
@@ -53,16 +58,65 @@ final class EngineStarters {
 		return 1;
 	}
 
-	void resolve(Level level) {
+	private static @Nullable EngineMount mountOf(CrankshaftBlockEntity primary) {
+		EngineAnchor anchor = primary.anchor();
+		return anchor == null ? null : anchor.mount();
+	}
+
+	/** The block whose network the engine's output turns: what it is mounted in, else its primary crankshaft. */
+	private static KineticBlockEntity shaftOf(CrankshaftBlockEntity primary) {
+		EngineMount mount = mountOf(primary);
+		return mount == null ? primary : mount.shaft();
+	}
+
+	void resolve(Level level, CrankshaftBlockEntity primary) {
+		EngineMount mount = mountOf(primary);
+		List<StarterBlockEntity> mounted = mount == null ? List.of() : mount.starters();
+		int own = positions.size();
+		if (own + mounted.size() > found.length)
+			grow(own + mounted.size());
 		for (int i = 0; i < found.length; i++)
-			found[i] = LoadedBlocks.blockEntity(level, positions.get(i)) instanceof StarterBlockEntity starter ? starter : null;
+			if (i < own)
+				found[i] = LoadedBlocks.blockEntity(level, positions.get(i)) instanceof StarterBlockEntity starter ? starter : null;
+			else
+				found[i] = i - own < mounted.size() ? mounted.get(i - own) : null;
+	}
+
+	private void grow(int size) {
+		found = Arrays.copyOf(found, size);
+		pushing = Arrays.copyOf(pushing, size);
+	}
+
+	/**
+	 * Which way a starter turns the engine. One on the crank turns it as its drive turns. A mounted one turns it the way it runs,
+	 * whichever way its drive turns: the crank is out of sight in there, and backwards it would never fire.
+	 */
+	private int way(int index) {
+		return index < positions.size() ? found[index].crankDirection() * sense[index] : 1;
+	}
+
+	/** Has every starter let go: for an engine that cannot turn over, so that no last cranking stress is left on an input. */
+	void letGo(Level level, CrankshaftBlockEntity primary, BlockPos layoutPrimary) {
+		resolve(level, primary);
+		for (int i = 0; i < found.length; i++)
+			if (found[i] != null) {
+				pushing[i] = false;
+				found[i].updateCranking(reportedTo(i, primary, layoutPrimary), 0, false);
+				found[i].setElectricReady(false);
+			}
+	}
+
+	/** Where a starter is told its engine is: a mounted one is told of the block it is put against. */
+	private BlockPos reportedTo(int index, CrankshaftBlockEntity primary, BlockPos layoutPrimary) {
+		return index < positions.size() ? layoutPrimary : shaftOf(primary).getBlockPos();
 	}
 
 	/** Tells each starter whether what turns its input is a drive at all; before {@link #choose}. */
 	void judgeFeeds(CrankshaftBlockEntity primary) {
+		KineticBlockEntity shaft = shaftOf(primary);
 		for (StarterBlockEntity starter : found)
 			if (starter != null)
-				starter.setUnfed(isUnfed(starter, primary));
+				starter.setUnfed(isUnfed(starter, shaft));
 	}
 
 	/**
@@ -70,18 +124,18 @@ final class EngineStarters {
 	 * keep that engine turning with no fuel for ever, or that of engines none of which is running under its own power,
 	 * which would let two dry engines do the same for each other. Any other source on the network makes it a drive.
 	 */
-	private static boolean isUnfed(StarterBlockEntity starter, CrankshaftBlockEntity primary) {
+	private static boolean isUnfed(StarterBlockEntity starter, KineticBlockEntity shaft) {
 		if (starter.getSpeed() == 0 || !starter.hasNetwork())
 			return false;
-		if (starter.network.equals(primary.network))
+		if (starter.network.equals(shaft.network))
 			return true;
 		boolean idleEngine = false;
 		for (KineticBlockEntity source : starter.getOrCreateNetwork().sources.keySet()) {
 			if (source.getGeneratedSpeed() == 0)
 				continue;
-			if (!(source instanceof CrankshaftBlockEntity crank))
+			if (!(source instanceof EngineOutput output))
 				return false;
-			EngineController engine = crank.controller();
+			EngineController engine = output.controller();
 			if (engine != null && engine.isSustaining())
 				return false;
 			idleEngine = true;
@@ -97,8 +151,9 @@ final class EngineStarters {
 	 */
 	double ownStress(CrankshaftBlockEntity primary) {
 		double stress = 0;
+		KineticBlockEntity shaft = shaftOf(primary);
 		for (StarterBlockEntity starter : found)
-			if (starter != null && starter.hasNetwork() && starter.network.equals(primary.network))
+			if (starter != null && starter.hasNetwork() && starter.network.equals(shaft.network))
 				stress += starter.drag() * Math.abs(starter.getTheoreticalSpeed());
 		return stress;
 	}
@@ -131,14 +186,14 @@ final class EngineStarters {
 				top = omega;
 			if (omega > floor) {
 				floor = omega;
-				floorDirection = starter.crankDirection() * sense[i];
-				leader = positions.get(i);
+				floorDirection = way(i);
+				leader = starter.getBlockPos();
 			}
 		}
 		for (int i = 0; i < found.length; i++) {
 			StarterBlockEntity starter = found[i];
 			pushing[i] = leader != null && starter != null && starter.wantsToCrank()
-				&& starter.crankDirection() * sense[i] == floorDirection
+				&& way(i) == floorDirection
 				&& EngineSimulation.rpmToOmega(starter.crankRpm()) >= top * 0.5;
 		}
 		return leader;
@@ -179,13 +234,13 @@ final class EngineStarters {
 	}
 
 	/** Tells every starter what it did this tick: its share of the effort, and what the batteries behind it are doing. */
-	void report(BlockPos primary, double share, boolean drawsBattery, boolean cranking, BatteryIgnition supply) {
+	void report(CrankshaftBlockEntity primary, BlockPos layoutPrimary, double share, boolean drawsBattery, boolean cranking, BatteryIgnition supply) {
 		for (int i = 0; i < found.length; i++) {
 			StarterBlockEntity starter = found[i];
 			if (starter == null)
 				continue;
 			boolean active = pushing[i];
-			starter.updateCranking(primary, active ? share : 0, active);
+			starter.updateCranking(reportedTo(i, primary, layoutPrimary), active ? share : 0, active);
 			starter.setDrawingCharge(active && drawsBattery && cranking && supply.deliverableShare() > 0);
 			starter.setBatteryWeak(drawsBattery && BatteryChemistry.isLow(supply.deliverableShare()) && starter.wantsToCrank());
 		}

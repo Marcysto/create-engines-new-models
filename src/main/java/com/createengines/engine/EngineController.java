@@ -11,7 +11,6 @@ import com.createengines.config.CEConfig;
 import com.createengines.content.airflow.PortKind;
 import com.createengines.content.camshaft.CamshaftBlockEntity;
 import com.createengines.content.crankshaft.CrankshaftBlockEntity;
-import com.createengines.content.starter.StarterBlockEntity;
 import com.createengines.content.supercharger.SuperchargerBlock;
 import com.createengines.content.turbo.TurbochargerBlock;
 import com.createengines.content.vaporiser.NitrousVaporiserBlockEntity;
@@ -501,12 +500,7 @@ public final class EngineController {
 			// network (and its goggles would still say cranking) for as long as the engine stays split
 			activeStarter = null;
 			cranking = false;
-			for (BlockPos pos : layout.starters())
-				if (LoadedBlocks.blockEntity(level, pos) instanceof StarterBlockEntity starter)
-				{
-					starter.updateCranking(layout.primary(), 0, false);
-					starter.setElectricReady(false);
-				}
+			starters.letGo(level, primary, layout.primary());
 			shaft.publish(ticks);
 			brakes.release(level);
 			ratings.publishCapacity(torqueScale);
@@ -553,7 +547,7 @@ public final class EngineController {
 		// The draw falls with the bank, so it never reaches nothing: a flat bank has to stop turning the engine, or a starter looped
 		// onto its own crank would go on for ever on what is left
 		boolean electricStart = drawsBattery && !com.createengines.engine.sim.BatteryChemistry.isFlat(ignitionSupply.deliverableShare());
-		starters.resolve(level);
+		starters.resolve(level, primary);
 		starters.setElectricReady(electricStart);
 		starters.judgeFeeds(primary);
 		activeStarter = starters.choose(floor, floorDirection);
@@ -592,7 +586,7 @@ public final class EngineController {
 		// A stronger starter takes more of the effort, and gears it down: every starter pushing feels the same stress
 		// on its input, however many there are and however strong, so a heavy one runs a big engine off a weak source
 		double share = crankingStress / Math.max(1, starters.strength());
-		starters.report(layout.primary(), share, drawsBattery, cranking, ignitionSupply);
+		starters.report(primary, layout.primary(), share, drawsBattery, cranking, ignitionSupply);
 		// Charge made from the batteries' own charge by turning a dry engine would run it for ever
 		boolean batteryCranked = drawsBattery && !sim.isSustaining() && !drivenFromOutside() && starters.awaitingBatteries();
 		for (BlockPos pos : layout.alternators())

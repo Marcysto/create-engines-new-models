@@ -55,6 +55,7 @@ public class PackedBlockGameTests {
 		Direction face = faceOf(helper, at);
 		helper.setBlock(at.relative(face), AllBlocks.SHAFT.getDefaultState()
 			.setValue(RotatedPillarKineticBlock.AXIS, face.getAxis()));
+		PackRigs.starter(helper, pack, TestEngine.MOTOR_RPM);
 		return pack;
 	}
 
@@ -141,31 +142,41 @@ public class PackedBlockGameTests {
 	}
 
 	@GameTest(template = "empty_large", batch = "pack-block", timeoutTicks = 3000)
-	public static void aPackThatRanDryStartsAgainOnceItHasFuel(GameTestHelper helper) {
+	public static void aPackThatRanDryNeedsItsStarterOnceItHasFuel(GameTestHelper helper) {
 		PackedEngineBlockEntity pack = packAt(helper, PACK, false, PackedEngineGameTests.design(helper), PackSize.HALF);
 		FluidStack[] fuel = new FluidStack[1];
-		helper.runAfterDelay(2, () -> {
+		helper.runAfterDelay(100, () -> {
+			PackRigs.clear(helper, PackRigs.starterAt(pack));
 			var tank = headOf(pack.engine()).tank();
 			fuel[0] = tank.getFluid()
 				.copy();
 			fuel[0].setAmount(100);
 			tank.drain(tank.getFluidAmount(), IFluidHandler.FluidAction.EXECUTE);
 		});
-		// The flywheel keeps a dry engine turning for a good while
-		boolean[] refilled = new boolean[1];
+		// The flywheel keeps a dry engine turning for a good while; when it was refilled, and then cranked again
+		long[] refilled = new long[1];
+		boolean[] cranked = new boolean[1];
 		EveryTick.run(helper, () -> {
-			if (refilled[0] || fuel[0] == null || pack.summary() == null || pack.summary()
-				.state() != EngineState.STALLED)
+			if (fuel[0] == null || pack.summary() == null)
 				return;
-			refilled[0] = true;
-			helper.assertTrue(pack.getSpeed() == 0, "A dry pack stands still");
-			helper.assertTrue(pack.fluidCapability(null)
-				.fill(fuel[0], IFluidHandler.FluidAction.EXECUTE) == 100, "It takes fuel standing still");
+			if (refilled[0] == 0) {
+				if (pack.summary()
+					.state() != EngineState.STALLED)
+					return;
+				refilled[0] = helper.getTick();
+				helper.assertTrue(pack.getSpeed() == 0, "A dry pack stands still");
+				helper.assertTrue(pack.fluidCapability(null)
+					.fill(fuel[0], IFluidHandler.FluidAction.EXECUTE) == 100, "It takes fuel standing still");
+			} else if (!cranked[0] && helper.getTick() - refilled[0] > 100) {
+				helper.assertTrue(pack.getSpeed() == 0, "Fuel alone does not start it: " + pack.summary());
+				cranked[0] = true;
+				PackRigs.starter(helper, pack, TestEngine.MOTOR_RPM);
+			}
 		});
 		helper.succeedWhen(() -> {
-			helper.assertTrue(refilled[0], "A dry pack stops: " + pack.summary());
+			helper.assertTrue(cranked[0], "A dry pack stops: " + pack.summary());
 			helper.assertTrue(pack.summary()
-				.state() == EngineState.RUNNING && pack.getSpeed() != 0, "Fuelled again, it runs again: " + pack.summary()
+				.state() == EngineState.RUNNING && pack.getSpeed() != 0, "Fuelled and cranked, it runs again: " + pack.summary()
 					.state());
 		});
 	}

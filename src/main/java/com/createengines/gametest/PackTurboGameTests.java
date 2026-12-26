@@ -56,7 +56,7 @@ public class PackTurboGameTests {
 
 	@GameTest(template = "empty", timeoutTicks = 400)
 	public static void aPackTellsItsClientHowFastItsTurboSpins(GameTestHelper helper) {
-		PackedEngineBlockEntity pack = PackUnpackGameTests.standingPack(helper, design(helper), PackSize.HALF);
+		PackedEngineBlockEntity pack = PackUnpackGameTests.runningPack(helper, design(helper), PackSize.HALF);
 		helper.succeedWhen(() -> {
 			helper.assertTrue(pack.spool() > 0.02f, "The wheel spools up: " + pack.spool());
 			float sent = pack.getUpdateTag(helper.getLevel()
@@ -102,8 +102,11 @@ public class PackTurboGameTests {
 				helper.assertTrue(((CrankshaftBlockEntity) helper.getBlockEntity(TestEngine.PRIMARY)).getTheoreticalSpeed() != 0,
 					"The engine is at work when it is recorded");
 				helper.setBlock(TestEngine.MOTOR, Blocks.AIR);
-				pack[0] = PackUnpackGameTests.standingPack(helper, captured(helper), PackSize.HALF);
+				pack[0] = PackUnpackGameTests.runningPack(helper, captured(helper), PackSize.HALF);
 			}
+			// Cranked to life, then left to run by itself
+			if (t == 260)
+				PackRigs.clear(helper, PackRigs.starterAt(pack[0]));
 			if (t > 220 && pack[0].turning() == 0)
 				still[0]++;
 			if (t < 500)
@@ -116,7 +119,7 @@ public class PackTurboGameTests {
 	/** A supercharger in a pack blows for as long as the engine runs, and not only until the engine has weighed its shaft. */
 	@GameTest(template = "empty", timeoutTicks = 700)
 	public static void aPacksSuperchargerBlowsForAsLongAsItRuns(GameTestHelper helper) {
-		PackedEngineBlockEntity pack = PackUnpackGameTests.standingPack(helper, blown(helper), PackSize.HALF);
+		PackedEngineBlockEntity pack = PackUnpackGameTests.runningPack(helper, blown(helper), PackSize.HALF);
 		float[] least = {Float.MAX_VALUE};
 		int[] worst = {0};
 		EveryTick.run(helper, () -> {

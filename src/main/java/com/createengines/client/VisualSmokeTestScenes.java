@@ -168,6 +168,7 @@ final class VisualSmokeTestScenes {
 			level.setBlock(at, com.createengines.registry.CEPackBlocks.PACKED_ENGINE.getDefaultState(), 3);
 			if (level.getBlockEntity(at) instanceof com.createengines.content.pack.PackedEngineBlockEntity pack)
 				pack.pack(design, sizes[i]);
+			VisualSmokeTestPackStarter.against(level, at);
 		}
 	}
 

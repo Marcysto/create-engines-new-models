@@ -57,7 +57,7 @@ public class PackSignalGameTests {
 	@GameTest(template = "empty", batch = "pack-signals", timeoutTicks = 200)
 	public static void aSignalOnAPackFaceOpensTheThrottleOnThatFace(GameTestHelper helper) {
 		PackedDesign design = design(helper);
-		PackedEngineBlockEntity pack = PackUnpackGameTests.standingPack(helper, design, PackSize.HALF);
+		PackedEngineBlockEntity pack = PackUnpackGameTests.runningPack(helper, design, PackSize.HALF);
 		BlockPos corner = pack.casing()
 			.corner(pack.getBlockPos());
 		// Against the casing's north face, and against its south one, which the throttle is not on

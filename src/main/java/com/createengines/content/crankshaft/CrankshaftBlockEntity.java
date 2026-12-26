@@ -17,6 +17,7 @@ import com.createengines.config.CEClientConfig;
 import com.createengines.engine.Diagnosis;
 import com.createengines.engine.EngineAnchor;
 import com.createengines.engine.EngineController;
+import com.createengines.engine.EngineOutput;
 import com.createengines.engine.EngineState;
 import com.createengines.engine.EngineSummary;
 import com.createengines.engine.sim.FiringPattern;
@@ -51,7 +52,7 @@ import net.minecraft.world.phys.Vec3;
  * to its ends. One of them per engine, the primary (lowest along the axis), is the engine's generator and runs its
  * {@link EngineController}. The others just carry rotation and show the engine's figures.
  */
-public class CrankshaftBlockEntity extends GeneratingKineticBlockEntity implements EngineMember, PaintedBlockEntity {
+public class CrankshaftBlockEntity extends GeneratingKineticBlockEntity implements EngineMember, EngineOutput, PaintedBlockEntity {
 	/** The dye on this part's casing, which a state property used to hold (see {@link PaintedBlockEntity}). */
 	private final PaintedBlockEntity.Cell paint = new PaintedBlockEntity.Cell();
 
@@ -286,6 +287,7 @@ public class CrankshaftBlockEntity extends GeneratingKineticBlockEntity implemen
 	}
 
 	/** The engine this crankshaft hosts, if it is the primary of a built one. */
+	@Override
 	public @Nullable EngineController controller() {
 		return controller;
 	}
