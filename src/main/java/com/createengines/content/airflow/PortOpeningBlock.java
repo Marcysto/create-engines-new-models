@@ -75,7 +75,10 @@ public class PortOpeningBlock extends DirectionalBlock implements AirflowPort, I
 
 	/** Whether air can get in or out of this opening at all. */
 	public static boolean isOpen(BlockGetter level, BlockPos pos, BlockState state) {
-		return !openSides(level, pos, state).isEmpty();
+		for (Direction side : Direction.values())
+			if (breathesThrough(state, side) && !covered(level, pos, side))
+				return true;
+		return false;
 	}
 
 	/**

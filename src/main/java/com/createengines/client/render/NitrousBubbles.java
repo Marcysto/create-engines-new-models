@@ -114,7 +114,8 @@ public final class NitrousBubbles {
 		VertexConsumer out = null;
 		BubbleField.Bubble bubble = new BubbleField.Bubble();
 		for (FluidTankBlockEntity tank : tanks) {
-			if (tank.isRemoved() || tank.getFluidLevel() == null || !holdsNitrous(tank))
+			// The last world's tanks are still here until the next scan after a dimension change
+			if (tank.isRemoved() || tank.getLevel() != level || tank.getFluidLevel() == null || !holdsNitrous(tank))
 				continue;
 			BubbleField.Liquid liquid = BubbleField.Liquid.of(tank.getWidth(), tank.getHeight(), tank.getFluidLevel()
 				.getValue(partial));

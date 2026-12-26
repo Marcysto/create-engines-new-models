@@ -52,6 +52,22 @@ public class FlywheelBankGameTests {
 		helper.succeed();
 	}
 
+	/** Any flywheel set on a shaft beyond the crank leads back to it, so the engine is told at once and tools find it there. */
+	@GameTest(template = "empty")
+	public static void aFlywheelBehindAShaftLeadsToItsCrank(GameTestHelper helper) {
+		buildSingleCylinder(helper, true);
+		BlockPos behind = new BlockPos(5, 2, 2);
+		helper.setBlock(new BlockPos(4, 2, 2), AllBlocks.SHAFT.getDefaultState()
+			.setValue(BlockStateProperties.AXIS, Axis.X));
+		for (BlockState flywheel : java.util.List.of(AllBlocks.FLYWHEEL.getDefaultState(), CEBlocks.CAST_FLYWHEEL.getDefaultState(),
+			CEBlocks.DUAL_MASS_FLYWHEEL.getDefaultState())) {
+			helper.setBlock(behind, flywheel.setValue(BlockStateProperties.AXIS, Axis.X));
+			helper.assertTrue(!EngineScanner.crankSeeds(helper.getLevel(), helper.absolutePos(behind))
+				.isEmpty(), "No crank found from " + flywheel);
+		}
+		helper.succeed();
+	}
+
 	/**
 	 * A Dual-Mass Flywheel joins the crank with its primary mass only, and counts its secondary mass apart from the crank's:
 	 * the layout keeps both, a Cast Flywheel on the same line adds no secondary, and the two add up.

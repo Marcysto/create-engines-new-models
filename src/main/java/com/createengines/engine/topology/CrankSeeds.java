@@ -124,7 +124,7 @@ final class CrankSeeds {
 				}
 			}
 		} else if (state.hasProperty(BlockStateProperties.AXIS)
-			&& (AllBlocks.SHAFT.has(state) || AllBlocks.FLYWHEEL.has(state))) {
+			&& (AllBlocks.SHAFT.has(state) || EngineDriveline.isFlywheel(state))) {
 			Axis axis = state.getValue(BlockStateProperties.AXIS);
 			for (AxisDirection sign : AxisDirection.values()) {
 				Direction direction = Direction.fromAxisAndDirection(axis, sign);

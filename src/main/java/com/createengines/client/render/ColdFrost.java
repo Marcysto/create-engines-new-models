@@ -68,7 +68,7 @@ public final class ColdFrost {
 	/** One block's frost: its level, the game time it was last stepped, and what it covers. */
 	private static final class Rime {
 		float level;
-		float stamp = -1;
+		double stamp = -1;
 		boolean cold;
 		List<FrostShape.Box> boxes = List.of();
 		/** The kind of block entity frosted, so another block put in its place takes no frost from it. */
@@ -175,7 +175,8 @@ public final class ColdFrost {
 		ClientLevel level = minecraft.level;
 		if (level == null)
 			return;
-		float now = level.getGameTime() + event.getPartialTick()
+		// A double: in a world played for a week or two a float of the clock moves in steps of two ticks and more
+		double now = level.getGameTime() + (double) event.getPartialTick()
 			.getGameTimeDeltaPartialTick(false);
 		Vec3 camera = event.getCamera()
 			.getPosition();
@@ -187,7 +188,7 @@ public final class ColdFrost {
 		List<BlockPos> gone = new ArrayList<>();
 		for (var entry : RIME.entrySet()) {
 			Rime rime = entry.getValue();
-			float dt = rime.stamp < 0 ? 0 : now - rime.stamp;
+			float dt = rime.stamp < 0 ? 0 : (float) (now - rime.stamp);
 			rime.level = FrostLevel.step(rime.level, rime.cold, dt);
 			rime.stamp = now;
 			// The liquid's level is only read at each scan, so the frost line eases to it rather than jumping

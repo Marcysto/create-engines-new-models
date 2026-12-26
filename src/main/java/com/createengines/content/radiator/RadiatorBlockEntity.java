@@ -63,7 +63,10 @@ public class RadiatorBlockEntity extends SmartBlockEntity implements IHaveGoggle
 
 	protected SmartFluidTankBehaviour coolant;
 
-	private int sinceAir = AIR_INTERVAL;
+	private int sinceAir;
+	/** Ticks from the last look at the air to the next: the first is at once, and the one after it at a place of its own in the second. */
+	private int airDue = 1;
+	private boolean airSeen;
 	private int sinceEngine = ENGINE_TIMEOUT;
 	private int sinceSignal;
 	private int signal;
@@ -169,9 +172,12 @@ public class RadiatorBlockEntity extends SmartBlockEntity implements IHaveGoggle
 			if (!onEngine())
 				showLevel(HeatRecovery.NONE);
 		}
-		if (++sinceAir >= AIR_INTERVAL) {
+		if (++sinceAir >= airDue) {
 			int ticks = sinceAir;
 			sinceAir = 0;
+			// A bank of radiators loads in one tick, and would look round itself in one tick every second from then on
+			airDue = airSeen ? AIR_INTERVAL : 1 + Math.floorMod(worldPosition.hashCode(), AIR_INTERVAL);
+			airSeen = true;
 			fanRpm = lookForFan();
 			speed = measureSpeed(ticks);
 		}
@@ -250,6 +256,8 @@ public class RadiatorBlockEntity extends SmartBlockEntity implements IHaveGoggle
 	private double lookBesideLine() {
 		double best = 0;
 		int spread = PropWash.MAX_SPREAD;
+		// Thousands of cells are looked at, so they are one position, moved
+		BlockPos.MutableBlockPos at = new BlockPos.MutableBlockPos();
 		for (Direction side : Direction.values()) {
 			Direction.Axis[] across = java.util.Arrays.stream(Direction.Axis.values())
 				.filter(a -> a != side.getAxis())
@@ -262,7 +270,9 @@ public class RadiatorBlockEntity extends SmartBlockEntity implements IHaveGoggle
 					for (int b = -spread; b <= spread; b++) {
 						if (a == 0 && b == 0)
 							continue;
-						BlockPos at = column.relative(across[0], a).relative(across[1], b);
+						at.set(column)
+							.move(Direction.get(Direction.AxisDirection.POSITIVE, across[0]), a)
+							.move(Direction.get(Direction.AxisDirection.POSITIVE, across[1]), b);
 						if (!level.isLoaded(at) || !level.getBlockState(at).hasBlockEntity())
 							continue;
 						BlockEntity entity = level.getBlockEntity(at);

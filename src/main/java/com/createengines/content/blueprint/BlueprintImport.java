@@ -94,8 +94,9 @@ public final class BlueprintImport {
 	/** Handles a packet: imports into the blueprint in the player's main hand and tells them how it went. */
 	public static void accept(Player player, String text) {
 		// A flood of imports is dropped, not answered: each one costs the server a full check
-		if (!THROTTLE.allow(player.getUUID(), player.level()
-			.getGameTime()))
+		// Counted in the server's own ticks: the world's clock stands still while the game is frozen (/tick freeze)
+		if (player.getServer() == null || !THROTTLE.allow(player.getUUID(), player.getServer()
+			.getTickCount()))
 			return;
 		ItemStack held = player.getItemInHand(InteractionHand.MAIN_HAND);
 		Result result = importInto(held, text);

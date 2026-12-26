@@ -1,5 +1,7 @@
 package com.createengines.client.render;
 
+import java.util.OptionalDouble;
+
 import com.mojang.blaze3d.vertex.DefaultVertexFormat;
 import com.mojang.blaze3d.vertex.VertexFormat;
 
@@ -29,6 +31,22 @@ public final class CERenderTypes extends RenderType {
 			.setTransparencyState(TRANSLUCENT_TRANSPARENCY)
 			.setCullState(NO_CULL)
 			.setWriteMaskState(COLOR_WRITE)
+			.createCompositeState(false));
+
+	/**
+	 * The game's own outline lines, seen through whatever is in front of them. Turning the depth test off around
+	 * {@code RenderType.lines()} does nothing: that type turns it on again as it is drawn.
+	 */
+	public static final RenderType LINES_THROUGH = create("create_engines_lines_through", DefaultVertexFormat.POSITION_COLOR_NORMAL,
+		VertexFormat.Mode.LINES, 1536, false, false,
+		CompositeState.builder()
+			.setShaderState(RENDERTYPE_LINES_SHADER)
+			.setLineState(new LineStateShard(OptionalDouble.empty()))
+			.setLayeringState(VIEW_OFFSET_Z_LAYERING)
+			.setTransparencyState(TRANSLUCENT_TRANSPARENCY)
+			.setWriteMaskState(COLOR_WRITE)
+			.setCullState(NO_CULL)
+			.setDepthTestState(NO_DEPTH_TEST)
 			.createCompositeState(false));
 
 	private CERenderTypes() {

@@ -164,11 +164,6 @@ public class TransmissionBlockEntity extends SplitShaftBlockEntity {
 	}
 
 	private int signalNow() {
-		if (level == null)
-			return -1;
-		// Reading a signal looks at every neighbour, and at a chunk's edge that would load the chunk beside it
-		if (!Signals.neighboursLoaded(level, worldPosition))
-			return -1;
 		return Gears.fromSignal(Signals.bestNeighbour(level, worldPosition));
 	}
 
@@ -188,7 +183,8 @@ public class TransmissionBlockEntity extends SplitShaftBlockEntity {
 
 	/** Shifts if the gear asked for is not the one in use. The network is detached while it changes, as for a gearshift. */
 	public void updateGear() {
-		if (level == null || level.isClientSide || panel == null)
+		// With a neighbour not loaded its signal cannot be read, and is not gone either: the lazy tick asks again
+		if (level == null || level.isClientSide || panel == null || !Signals.neighboursLoaded(level, worldPosition))
 			return;
 		int signal = signalNow();
 		int wanted = Gears.clamp(wantedGear(signal));

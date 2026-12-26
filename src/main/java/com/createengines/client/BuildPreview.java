@@ -5,6 +5,7 @@ import java.util.List;
 
 import org.jetbrains.annotations.Nullable;
 
+import com.createengines.client.render.CERenderTypes;
 import com.createengines.content.blueprint.BlueprintBuilder;
 import com.createengines.content.blueprint.BlueprintItem;
 import com.createengines.content.blueprint.BlueprintTurner;
@@ -13,7 +14,6 @@ import com.createengines.content.tool.BankBuilderItem;
 import com.createengines.engine.blueprint.Blueprint;
 import com.createengines.engine.blueprint.BlueprintCodec;
 import com.createengines.engine.blueprint.BlueprintException;
-import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 
@@ -85,12 +85,10 @@ public final class BuildPreview {
 		buffers.endBatch(RenderType.lines());
 		if (!blocked.isEmpty()) {
 			// Drawn through the terrain: a cell inside the ground is inside a solid block and would be hidden otherwise
-			RenderSystem.disableDepthTest();
-			lines = buffers.getBuffer(RenderType.lines());
+			lines = buffers.getBuffer(CERenderTypes.LINES_THROUGH);
 			for (AABB box : blocked)
 				LevelRenderer.renderLineBox(pose, lines, box, 1f, 0.2f, 0.2f, 0.9f);
-			buffers.endBatch(RenderType.lines());
-			RenderSystem.enableDepthTest();
+			buffers.endBatch(CERenderTypes.LINES_THROUGH);
 		}
 	}
 

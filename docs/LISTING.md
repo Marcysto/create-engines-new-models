@@ -293,6 +293,16 @@ changes how an existing engine behaves says so in its changelog. More on
   that drifted slowly could go on drifting with the goggles still on the old figure. They now follow it however slowly it moves.
 - Fixed, **an alternator that made nothing after its engine broke**: broken or split while its batteries were cranking it, an
   engine left its alternators switched off, so turning them from something else charged nothing until the engine was whole again.
+- Fixed, **the Bank Builder's preview hiding what is in the way**: a cell that something blocks was meant to be outlined through
+  the ground and through blocks, and was hidden behind them. It is now drawn over them.
+- Fixed, **frost and rime that moved in jerks in an old world**: past some weeks of play, frost on a cold engine and the rime of
+  a nitrous leak grew and faded in steps, coarser the older the world.
+- Fixed, **a blueprint import refused while the game is frozen**: under `/tick freeze` the wait between two imports never ended.
+- Fixed, **a Transmission that left its redstone gear**: with a chunk beside it not loaded, it took its signal for gone and
+  shifted to the gear on its panel. It now holds its gear until it can read the signal.
+- Fixed, **the mod's own flywheels behind a shaft led to no engine**: with a shaft between it and the crank, a Dynamometer, Black
+  Box or Timing Tool on a Cast, Dual-Mass or pack-made flywheel found no engine, and one set there by a machine took up to
+  five seconds to count. They now work as Create's flywheel does.
 - Fixed, **a Jerry Can poured where its player may not build**: in adventure mode a can in hand still poured its fluid out into
   the world. It now asks the same permission as a bucket.
 - Changed, **empty Jerry Cans stack**: empty cans stack to 16 like empty buckets; a can with fluid in it still stacks to one.
@@ -309,7 +319,8 @@ changes how an existing engine behaves says so in its changelog. More on
   clutch dial can now be translated too.
 - Changed (speed only), **less work for the server**: a Summing Differential sends its readout when it changes, not every few
   ticks; a Catalyst Port with nothing to refine no longer searches the recipes every tick, and one that is working
-  picks up a changed recipe within two seconds of a data pack reload; the basin hint looks at mixing recipes only.
+  picks up a changed recipe within two seconds of a data pack reload; the basin hint looks at mixing recipes only. A bank of
+  Radiators no longer looks round itself for a fan all in the same tick.
 - Changed (code only), **less code to carry**: methods and constructors that nothing called were taken out, a cylinder's and a
   rotor chamber's goggle status are worked out in one place, three tanks share one comparator formula, and the JEI refinery
   page draws its arrow with JEI's current call in place of one marked for removal. Nothing a player sees or a world saves
