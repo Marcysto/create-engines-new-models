@@ -194,7 +194,7 @@ changes how an existing engine behaves says so in its changelog. More on
   form, `event.recipes.create_engines.refining(product, feed).heat().speed().catalyst()`; the one-object form works as before.
 - New, **small engines: the Benchtop Designer and the Packed Engine**. The designer packs a whole engine into
   a **Packed Engine**, a block that takes the engine's shape at a half, a quarter or an eighth of its size, shows it running
-  in miniature, takes fuel from a pipe and turns a shaft. It makes 60, 35 or 20 percent of the full engine's output, burns
+  in miniature, its tanks filling and emptying, takes fuel from a pipe and turns a shaft. It makes 60, 35 or 20 percent of the full engine's output, burns
   10, 20 or 35 percent more fuel for each SU and sheds only 24, 15 or 9 percent of the heat the full engine would, from its
   block and its radiators, so a pack of precision parts worked hard overheats and gives up some of that output. Sneak and
   wrench a pack to set the engine down again at full size, with its fuel and wear as they were.

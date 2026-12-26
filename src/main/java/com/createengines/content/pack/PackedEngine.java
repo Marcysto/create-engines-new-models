@@ -64,6 +64,8 @@ public final class PackedEngine {
 	private final PackStores stores;
 	private final PackSignals signals;
 	private @Nullable IFluidHandler fluids;
+	/** What clients are told of the stores' levels, set once by {@link #start}. */
+	private PackTanks tanks;
 	/** The wear mode the engine was built under: its controller reads each part's faults once, when it is built. */
 	private final boolean builtWithWear = Tuning.wearMode;
 	private final PackStarter starter = new PackStarter();
@@ -122,8 +124,10 @@ public final class PackedEngine {
 		crank.adoptLayout(layout, spinning);
 		List<BlockPos> crankLine = crankLine(layout);
 		Map<BlockPos, Float> ratios = GearRatios.from(level, crankLine, DRIVE_LIMIT);
-		return new PackedEngine(level, blocks, size, crank, ratios, PackPorts.find(level, blocks, ratios, crankLine, layout.members()),
-			PackStores.of(level, blocks, verdict.roles()));
+		PackedEngine engine = new PackedEngine(level, blocks, size, crank, ratios,
+			PackPorts.find(level, blocks, ratios, crankLine, layout.members()), PackStores.of(level, blocks, verdict.roles()));
+		engine.tanks = new PackTanks(level, design.size(), engine.stores.at());
+		return engine;
 	}
 
 	/**
@@ -176,6 +180,11 @@ public final class PackedEngine {
 		if (fluids == null)
 			fluids = stores.inlet();
 		return fluids;
+	}
+
+	/** The stores' levels as clients are told of them. */
+	PackTanks tanks() {
+		return tanks;
 	}
 
 	/** Hands the design the redstone the pack's faces receive ({@link PackSignals}); call before {@link #tick}. */

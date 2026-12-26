@@ -46,12 +46,20 @@ final class PackStores {
 
 	private final List<IFluidHandler> holders;
 	private final List<IFluidHandler> stores;
+	/** Where each of the {@link #stores} stands in the design. */
+	private final List<BlockPos> at;
 	/** Ticks until the next feed: none before the first. */
 	private int wait;
 
-	private PackStores(List<IFluidHandler> holders, List<IFluidHandler> stores) {
+	private PackStores(List<IFluidHandler> holders, List<IFluidHandler> stores, List<BlockPos> at) {
 		this.holders = holders;
 		this.stores = stores;
+		this.at = at;
+	}
+
+	/** The cells of the stores, a tank of several cells once. */
+	List<BlockPos> at() {
+		return at;
 	}
 
 	/** The holders and stores among a design's {@code blocks}, filled into {@code design}. */
@@ -72,6 +80,7 @@ final class PackStores {
 				holders.add(radiator.fluidCapability());
 		}
 		List<IFluidHandler> stores = new ArrayList<>();
+		List<BlockPos> at = new ArrayList<>();
 		// A tank of several cells answers from each of them with the one tank it is
 		Set<BlockPos> counted = new HashSet<>();
 		for (BlockPos pos : blocks) {
@@ -81,10 +90,12 @@ final class PackStores {
 			if (!counted.add(whole))
 				continue;
 			IFluidHandler tanks = handler(design, whole);
-			if (tanks != null)
+			if (tanks != null) {
 				stores.add(tanks);
+				at.add(whole);
+			}
 		}
-		return new PackStores(holders, stores);
+		return new PackStores(holders, stores, at);
 	}
 
 	/**
@@ -131,7 +142,7 @@ final class PackStores {
 		return BlockEntityBehaviour.get(level, pos, FluidTransportBehaviour.TYPE) != null;
 	}
 
-	private static @Nullable IFluidHandler handler(Level level, BlockPos pos) {
+	static @Nullable IFluidHandler handler(Level level, BlockPos pos) {
 		return level.getCapability(Capabilities.FluidHandler.BLOCK, pos, null);
 	}
 

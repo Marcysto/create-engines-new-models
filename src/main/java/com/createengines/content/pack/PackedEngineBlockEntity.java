@@ -255,6 +255,7 @@ public class PackedEngineBlockEntity extends GeneratingKineticBlockEntity {
 		if (view != null) {
 			turbos = PackTurbos.of(turbos, view.level());
 			turbos.turn(boost.spool());
+			PackTanks.ease(view.level());
 		}
 	}
 
@@ -326,6 +327,9 @@ public class PackedEngineBlockEntity extends GeneratingKineticBlockEntity {
 			summary = reported;
 			changed = true;
 		}
+		if (level.getGameTime() % PackTanks.LOOK_EVERY == 0 && engine.tanks()
+			.look())
+			changed = true;
 		if (changed)
 			sendData();
 		if (changed || crankSpeed != 0 && level.getGameTime() % KEEP_EVERY == 0)
@@ -550,6 +554,8 @@ public class PackedEngineBlockEntity extends GeneratingKineticBlockEntity {
 				view = null;
 			}
 		casing = view == null ? null : PackCasing.load(tag, view.seen(), size);
+		if (view != null)
+			PackTanks.read(tag, view, registries);
 		invalidateRenderBoundingBox();
 	}
 
@@ -581,14 +587,21 @@ public class PackedEngineBlockEntity extends GeneratingKineticBlockEntity {
 	/** A chunk being sent carries the design as seen. */
 	@Override
 	public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
-		return withLook(super.getUpdateTag(registries));
+		CompoundTag tag = withLook(super.getUpdateTag(registries));
+		if (engine != null)
+			engine.tanks()
+				.writeAll(tag);
+		return tag;
 	}
 
-	/** An update carries it only when it changed: the rest are figures, sent as often as they move. */
+	/** An update carries it only when it changed: the rest are figures and the tanks that have moved, sent as often as they do. */
 	@Override
 	public ClientboundBlockEntityDataPacket getUpdatePacket() {
 		return ClientboundBlockEntityDataPacket.create(this, (entity, registries) -> {
 			CompoundTag tag = super.getUpdateTag(registries);
+			if (engine != null)
+				engine.tanks()
+					.writeDue(tag);
 			if (!lookChanged)
 				return tag;
 			lookChanged = false;

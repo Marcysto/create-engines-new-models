@@ -226,6 +226,55 @@ public class PackStoresGameTests {
 		});
 	}
 
+	/** What a client draws of a pack's tank follows the tank: with the chunk, and in the updates after it. */
+	@GameTest(template = "empty_large", batch = "pack-stores", timeoutTicks = 400)
+	public static void theDrawnTankShowsWhatThePackHolds(GameTestHelper helper) {
+		dryEngineWithPipe(helper);
+		helper.setBlock(STORE, AllBlocks.FLUID_TANK.getDefaultState());
+		helper.runAfterDelay(5, () -> {
+			tankAt(helper, STORE).getTankInventory()
+				.fill(diesel(8000), FluidAction.EXECUTE);
+			PackedEngineBlockEntity pack = PackUnpackGameTests.standingPack(helper, capture(helper), PackSize.HALF);
+			helper.runAfterDelay(30, () -> {
+				var registries = helper.getLevel()
+					.registryAccess();
+				// What a client makes of what it is sent
+				PackedEngineBlockEntity client = new PackedEngineBlockEntity(pack.getType(), pack.getBlockPos(), pack.getBlockState());
+				client.setLevel(helper.getLevel());
+				client.handleUpdateTag(pack.getUpdateTag(registries), registries);
+				FluidTankBlockEntity held = inPack(pack.engine(), FluidTankBlockEntity.class);
+				assertDrawn(helper, client, held);
+				held.getTankInventory()
+					.drain(held.getTankInventory()
+						.getFluidAmount() / 2, FluidAction.EXECUTE);
+				helper.runAfterDelay(11, () -> {
+					client.handleUpdateTag(pack.getUpdatePacket()
+						.getTag(), registries);
+					assertDrawn(helper, client, held);
+					helper.succeed();
+				});
+			});
+		});
+	}
+
+	/** The tank {@code client} draws holds what {@code held}, the pack's own, does, and its level is on its way there. */
+	private static void assertDrawn(GameTestHelper helper, PackedEngineBlockEntity client, FluidTankBlockEntity held) {
+		FluidTankBlockEntity drawn = null;
+		for (var entity : client.view()
+			.level()
+			.getBlockEntities())
+			if (entity instanceof FluidTankBlockEntity tank)
+				drawn = tank;
+		helper.assertTrue(drawn != null, "The tank is drawn");
+		int shown = drawn.getTankInventory()
+			.getFluidAmount();
+		int there = held.getTankInventory()
+			.getFluidAmount();
+		helper.assertTrue(Math.abs(shown - there) <= 80, "The drawn tank shows " + shown + ", the pack's holds " + there);
+		helper.assertTrue(Math.abs(drawn.getFluidLevel()
+			.getChaseTarget() - drawn.getFillState()) < 0.001f, "Its level goes to what it holds");
+	}
+
 	private static BlockPos headOffset(PackedDesign design) {
 		for (PackedDesign.Entry entry : design.entries())
 			if (com.createengines.registry.CEBlocks.CYLINDER_HEAD.has(entry.state()))
