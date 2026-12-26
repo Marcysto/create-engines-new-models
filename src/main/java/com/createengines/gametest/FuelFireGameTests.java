@@ -44,7 +44,7 @@ public class FuelFireGameTests {
 	}
 
 	/** A lone source on a one-block tower runs down its sides onto a flame; it must burn out, not pour for ever. */
-	@GameTest(template = "empty_large", timeoutTicks = 600)
+	@GameTest(template = "empty_large", batch = "fuel-fire-tower", timeoutTicks = 600)
 	public static void aSourceOnATowerBurnsOutAboveAFlame(GameTestHelper helper) {
 		for (int x = 0; x < 5; x++)
 			for (int z = 0; z < 5; z++)
@@ -59,15 +59,29 @@ public class FuelFireGameTests {
 		helper.setBlock(new BlockPos(3, 2, 2), Blocks.FIRE);
 
 		helper.succeedWhen(() -> {
+			// The message says what was there: this has failed on 1.20.1 in a full batch, cause not found
 			helper.assertFalse(helper.getBlockState(top)
 				.getFluidState()
 				.is(CEFluids.GASOLINE.get()
-					.getSource()), "the source on the tower should have burnt");
+					.getSource()), "the source on the tower should have burnt" + column(helper, top));
 			for (int y = 2; y <= 8; y++)
 				helper.assertFalse(helper.getBlockState(new BlockPos(3, y, 2))
 					.getFluidState()
 					.is(CEFluids.GASOLINE.get()), "gasoline still pouring at y=" + y);
 		});
+	}
+
+	/** What stands in the column beside the tower, flame first, and whether the tower ticks: for a failure to report. */
+	private static String column(GameTestHelper helper, BlockPos top) {
+		StringBuilder found = new StringBuilder("; ticking ").append(helper.getLevel()
+			.shouldTickBlocksAt(helper.absolutePos(top)))
+			.append(", tick ")
+			.append(helper.getTick())
+			.append(", beside it from the floor:");
+		for (int y = 2; y <= 8; y++)
+			found.append(' ')
+				.append(helper.getBlockState(new BlockPos(3, y, 2)));
+		return found.toString();
 	}
 
 	@GameTest(template = "empty", timeoutTicks = 200)
