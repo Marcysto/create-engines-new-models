@@ -355,7 +355,7 @@
   "create_engines.designer.screen.mode.run": "Run",
   "create_engines.designer.screen.mode.run.tip": "Try it: a throttle, a load, and how it sounds. Nothing is used up",
   "create_engines.designer.screen.more_dials": " (Tab: next)",
-  "create_engines.designer.screen.no_fuel": "Pour fuel into a head to see its figures",
+  "create_engines.designer.screen.no_fuel": "Pipe a fuel tank to the engine to see its figures",
   "create_engines.designer.screen.no_power": "Makes no power: check its timing and feed",
   "create_engines.designer.screen.no_shaft": "No shaft leaves the build: it would turn nothing",
   "create_engines.designer.screen.none": "None",

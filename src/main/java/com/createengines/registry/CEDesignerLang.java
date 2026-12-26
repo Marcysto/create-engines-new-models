@@ -167,7 +167,7 @@ final class CEDesignerLang {
 		raw("designer.screen.side.up", "Up");
 		raw("designer.screen.side.down", "Down");
 		raw("designer.screen.measuring", "Measuring the engine...");
-		raw("designer.screen.no_fuel", "Pour fuel into a head to see its figures");
+		raw("designer.screen.no_fuel", "Pipe a fuel tank to the engine to see its figures");
 		raw("designer.screen.no_power", "Makes no power: check its timing and feed");
 		raw("designer.screen.help", String.join("\n", "Left click: place or use what you hold", "Drag with it: a straight row, or a column",
 			"Right click: take a block, with shift a part", "Middle click: more of that block", "R: turn what you hold, or the block pointed at",

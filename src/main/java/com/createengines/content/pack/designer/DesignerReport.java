@@ -30,7 +30,7 @@ import net.minecraft.nbt.Tag;
  * @param faultsAt  the faults of each cylinder of {@code faulty}, in its order
  * @param cells     cells the packed engine would stand in, 0 when it would not pack; -1 when it is too big to pack
  * @param shaft     the face of the build its output shaft leaves through, or null with none: such a pack turns nothing
- * @param fuelled   whether a head or rotor housing holds fuel: with none there is nothing to rate
+ * @param fuelled   whether a head, rotor housing or a tank piped to the engine holds fuel: with none there is nothing to rate
  * @param measured  the engine has been run and its curve taken
  * @param figures   peak torque and power at the designer's size; null until measured, and for an engine that makes none
  * @param fuel      fuel burnt at full load at the speed of peak power, mB a minute; 0 with no figures

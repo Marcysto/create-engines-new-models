@@ -145,6 +145,17 @@ public final class PackedEngine {
 		return PackCasing.of(design, size, output == null ? null : output.subtract(CORNER), ports.face());
 	}
 
+	/**
+	 * Whether a design has fuel for its engine, as it would run: in a head or rotor housing, or in a tank that pipes join to it,
+	 * which feeds them ({@link PackStores}).
+	 *
+	 * @param roles what {@link PackRules#check} made of each block
+	 */
+	public static boolean fuelled(Level design, List<BlockPos> blocks, Map<BlockPos, PackRules.Role> roles) {
+		return PackStores.of(design, blocks, roles)
+			.fuel() > 0;
+	}
+
 	private static List<BlockPos> crankLine(EngineLayout layout) {
 		return layout.segments()
 			.stream()

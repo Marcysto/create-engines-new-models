@@ -14,9 +14,7 @@ import com.createengines.content.pack.PackRules;
 import com.createengines.content.pack.PackSize;
 import com.createengines.content.pack.PackedDesign;
 import com.createengines.content.pack.PackedEngine;
-import com.createengines.content.head.CylinderHeadBlockEntity;
 import net.minecraft.server.level.ServerPlayer;
-import com.createengines.content.rotor.RotorHousingBlockEntity;
 import com.createengines.engine.EngineController;
 import com.createengines.engine.sim.PlateFigures;
 import com.createengines.engine.sim.Tuning;
@@ -29,11 +27,9 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 import net.neoforged.neoforge.items.ItemStackHandler;
 
 /**
@@ -212,7 +208,7 @@ public class BenchtopDesignerBlockEntity extends SmartBlockEntity {
 			shaft = casing == null ? null : casing.face();
 		}
 		report = new DesignerReport(false, verdict.reason(), offenders, cylinders, faults, faulty, faultsAt, cells, shaft,
-			fuelled(standing, blocks), false, null, 0, List.of(), List.of());
+			PackedEngine.fuelled(standing.level(), blocks, verdict.roles()), false, null, 0, List.of(), List.of());
 	}
 
 	/** The casing the build would pack into, or null when it is more than a design may be. */
@@ -222,22 +218,6 @@ public class BenchtopDesignerBlockEntity extends SmartBlockEntity {
 		} catch (IllegalArgumentException e) {
 			return null;
 		}
-	}
-
-	private static boolean fuelled(DesignerBuild standing, List<BlockPos> blocks) {
-		for (BlockPos pos : blocks) {
-			BlockEntity entity = standing.level()
-				.getBlockEntity(pos);
-			IFluidHandler holds = entity instanceof CylinderHeadBlockEntity head ? head.fluidCapability()
-				: entity instanceof RotorHousingBlockEntity housing ? housing.fluidCapability() : null;
-			if (holds == null)
-				continue;
-			for (int tank = 0; tank < holds.getTanks(); tank++)
-				if (!holds.getFluidInTank(tank)
-					.isEmpty())
-					return true;
-		}
-		return false;
 	}
 
 	private void stopMeasuring() {
