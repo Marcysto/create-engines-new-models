@@ -148,7 +148,7 @@ final class DesignerRunControls {
 		} else {
 			EngineSummary summary = EngineSummary.read(state.engine());
 			said = summary.state()
-				.turning() ? label("turning", Math.round(state.rpm()), Temperatures.format(Thermal.degrees(summary.temperature()))) : label("stalled");
+				.turning() ? label("turning", Math.round(state.shaft()), Temperatures.format(Thermal.degrees(summary.temperature()))) : label("stalled");
 			if (summary.temperature() >= Thermal.OVERHEATING || !summary.state()
 				.turning())
 				colour = DesignerSkin.WARN;

@@ -22,6 +22,7 @@ import com.createengines.engine.topology.EngineLayout;
 import com.mojang.logging.LogUtils;
 import com.simibubi.create.foundation.blockEntity.SmartBlockEntity;
 import com.simibubi.create.foundation.blockEntity.behaviour.BlockEntityBehaviour;
+import com.simibubi.create.infrastructure.config.AllConfigs;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -64,6 +65,9 @@ public class BenchtopDesignerBlockEntity extends SmartBlockEntity {
 	private boolean reported;
 	/** The wear mode it was worked out under, which decides whether wear and failures count. */
 	private boolean reportedWithWear;
+	/** The shaft gearing and Create's speed limit it was rated under: the figures are in shaft speeds. */
+	private double reportedScale;
+	private int reportedLimit;
 
 	/** The design being run only to be measured, while a screen is open; thrown away once it has been. */
 	private @Nullable DesignerMeasuring measuring;
@@ -156,7 +160,8 @@ public class BenchtopDesignerBlockEntity extends SmartBlockEntity {
 	public void watch() {
 		if (watched <= 0 && !reported)
 			report();
-		else if (reported && reportedWithWear != Tuning.wearMode) {
+		else if (reported && (reportedWithWear != Tuning.wearMode || reportedScale != EngineController.speedScale()
+			|| reportedLimit != AllConfigs.server().kinetics.maxRotationSpeed.get())) {
 			assess();
 			sendData();
 		}
@@ -169,6 +174,8 @@ public class BenchtopDesignerBlockEntity extends SmartBlockEntity {
 	private void assess() {
 		reported = true;
 		reportedWithWear = Tuning.wearMode;
+		reportedScale = EngineController.speedScale();
+		reportedLimit = AllConfigs.server().kinetics.maxRotationSpeed.get();
 		stopMeasuring();
 		stopTrial();
 		rated = false;
