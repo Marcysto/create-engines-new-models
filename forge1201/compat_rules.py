@@ -30,6 +30,7 @@ KEEP = [BASE + 'compat/sable/PropWash.java', BASE + 'client/compat/CompatStatus.
                                                      'EngineMilestoneKubeEvent', 'EngineStateKubeEvent']] + \
     [EMI + name + '.java' for name in ['CEEmiPlugin', 'FuelEmiRecipe', 'PartEmiRecipe', 'RefiningEmiRecipe']] + \
     [BASE + 'compat/bits/BitsChains.java'] + \
+    [BASE + 'compat/pipesnphysics/PipesNPhysicsCompat.java'] + \
     [BASE + 'compat/copycats/' + n + '.java' for n in ['CopycatsPlusBridge', 'CopycatsPlusCompat']] + \
     [BASE + 'compat/pollution/' + n + '.java' for n in ['AreaCapCache', 'PollutionBridge', 'PollutionCompat', 'PollutionProbe']]
 

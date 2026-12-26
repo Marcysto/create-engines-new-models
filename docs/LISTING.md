@@ -201,6 +201,9 @@ changes how an existing engine behaves says so in its changelog. More on
   Oil and coolant pipe into any face of a pack, whatever side its fuel pipe is on, and a pump on any face draws off the used
   oil of an Oil Sump in the design and nothing else. A bucket or Jerry Can pours in by hand, and an empty Jerry Can takes the
   used oil out.
+  With Create: Pipes'n Physics installed, a pack fills from any tank above its inlet and from a pump, however full its oil
+  and coolant are, and its fuel, oil and coolant no longer run out into lower or emptier tanks. Used oil then leaves through
+  the underside only (or by hand).
   Redstone at a face of a pack reaches whatever stands on that side of the design, so a Throttle or a fuel cut built into it
   still works, and a running pack smokes, pops and breathes from its miniature openings. It sounds like the engine it was made
   from, higher and quieter the smaller it is: a turbo whistles and blows off, a supercharger whines, nitrous hisses. A pack does

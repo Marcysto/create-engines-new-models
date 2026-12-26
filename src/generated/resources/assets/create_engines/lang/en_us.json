@@ -1877,6 +1877,7 @@
   "tag.block.create_engines.weight.heavy": "Heavy Engine Blocks",
   "tag.block.create_engines.weight.light": "Light Engine Blocks",
   "tag.block.create_engines.weight.medium": "Medium Engine Blocks",
+  "tag.block.pipesnphysics.relay_endpoint": "Fluid Relays",
   "tag.fluid.c.biodiesel": "Biodiesel",
   "tag.fluid.c.diesel": "Diesel",
   "tag.fluid.c.ethanol": "Ethanol",

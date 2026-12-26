@@ -52,7 +52,8 @@ The **Benchtop Designer** packs a whole engine into a small block, the **Packed 
 its size: it is cranked by a Starter put against it, runs, shows itself in miniature, takes redstone on its faces, makes less
 power and sheds much less heat, and
 unpacks to full size with a sneak and wrench. Oil and coolant pipe into any face, a pump draws only used oil back out, and a
-bucket or Jerry Can works by hand. A tank piped to the engine is the pack's fuel tank, its level seen in the miniature, and other mods' cogwheels, chains, tanks and silos (Create:
+bucket or Jerry Can works by hand. With Create: Pipes'n Physics, tanks above or beside a pack fill it and nothing runs back
+out but used oil, through the underside. A tank piped to the engine is the pack's fuel tank, its level seen in the miniature, and other mods' cogwheels, chains, tanks and silos (Create:
 Bits 'n' Bobs, Create: Connected) work inside it. Build on the designer's own 3D grid, belts and chains included, with undo, a preview of each block,
 rows drawn by dragging and the engine's torque, power and fuel use worked out before you pack it, or load a Blueprint.
 Its dyno tab draws the curves at all three sizes, its run tab lets you try the engine under load before packing, and draft mode designs with parts you have not made yet.

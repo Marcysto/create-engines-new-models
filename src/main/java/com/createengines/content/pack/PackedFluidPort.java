@@ -4,6 +4,7 @@ import java.util.function.Supplier;
 
 import org.jetbrains.annotations.Nullable;
 
+import com.createengines.compat.pipesnphysics.PipesNPhysicsCompat;
 import com.createengines.registry.CEDataMaps;
 import com.createengines.registry.CEFluids;
 
@@ -16,7 +17,7 @@ import net.neoforged.neoforge.fluids.capability.IFluidHandler;
  * face for good, because a capability a block answered {@code null} to is remembered until the block says it changed: this one
  * answers with whatever the pack holds now, and with nothing before its engine has started. Engine oil and coolant go in on every
  * face, and everything else, fuel above all, on a fuel inlet alone ({@link PackPorts#takesFuelOn}). On any face only a pan's used
- * oil comes back out ({@link PackStores#inlet}).
+ * oil comes back out ({@link PackStores#inlet}), and under Pipes'n Physics only below ({@link PipesNPhysicsCompat}).
  */
 final class PackedFluidPort implements IFluidHandler {
 
@@ -48,6 +49,11 @@ final class PackedFluidPort implements IFluidHandler {
 	/** Oil and coolant: what an engine is kept going with and does not burn. Plant oil burns, so it goes where the fuel does. */
 	private static boolean isService(FluidStack fluid) {
 		return (CEFluids.isLubricant(fluid) || CEFluids.isCoolant(fluid)) && !CEDataMaps.isFuel(fluid);
+	}
+
+	/** The tanks a drain may take from, if this face gives anything back at all. */
+	private @Nullable IFluidHandler giving() {
+		return PipesNPhysicsCompat.drawsOn(side) ? open() : null;
 	}
 
 	/** The tanks are in the design's own level, which saves nothing: the pack's chunk has to be told that they moved. */
@@ -91,7 +97,7 @@ final class PackedFluidPort implements IFluidHandler {
 
 	@Override
 	public FluidStack drain(FluidStack resource, FluidAction action) {
-		IFluidHandler tanks = open();
+		IFluidHandler tanks = giving();
 		FluidStack drained = tanks == null ? FluidStack.EMPTY : tanks.drain(resource, action);
 		moved(action, drained.getAmount());
 		return drained;
@@ -99,7 +105,7 @@ final class PackedFluidPort implements IFluidHandler {
 
 	@Override
 	public FluidStack drain(int maxDrain, FluidAction action) {
-		IFluidHandler tanks = open();
+		IFluidHandler tanks = giving();
 		FluidStack drained = tanks == null ? FluidStack.EMPTY : tanks.drain(maxDrain, action);
 		moved(action, drained.getAmount());
 		return drained;

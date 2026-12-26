@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "create_engines:packed_engine",
+      "required": false
+    },
+    {
+      "id": "create_engines:packed_engine_part",
+      "required": false
+    }
+  ]
+}
