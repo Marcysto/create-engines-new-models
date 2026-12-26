@@ -169,11 +169,34 @@ final class CEDesignerLang {
 		raw("designer.screen.measuring", "Measuring the engine...");
 		raw("designer.screen.no_fuel", "Pipe a fuel tank to the engine to see its figures");
 		raw("designer.screen.no_power", "Makes no power: check its timing and feed");
-		raw("designer.screen.help", String.join("\n", "Left click: place or use what you hold", "Drag with it: a straight row, or a column",
-			"Right click: take a block, with shift a part", "Middle click: more of that block", "R: turn what you hold, or the block pointed at",
-			"Ctrl and wheel: set a block's dial (Tab: its next)", "Look around: drag with an empty hand, the wheel button or Alt",
-			"Right drag: move. Wheel: zoom. Shift and wheel: layer", "F: show all. Ctrl+Z, Ctrl+Y: undo, redo"));
+		help();
 		tips();
+	}
+
+	/** The card of controls behind the ? button: each row is what to press ({@code .key}) and what that does. */
+	private static void help() {
+		raw("designer.help.heading.building", "Building");
+		control("place", "Left click", "Place or use what you hold");
+		control("row", "Drag with it", "Lay a row or a column");
+		control("take", "Right click", "Take a block");
+		control("take_part", "Shift + right click", "Take a part out of it");
+		control("pick", "Middle click", "Get more of that block");
+		control("turn", "R", "Turn what you hold or point at");
+		control("dial", "Ctrl + wheel", "Set a block's dial");
+		control("next_dial", "Tab", "Move on to its next dial");
+		control("undo", "Ctrl + Z / Y", "Undo and redo");
+		raw("designer.help.heading.view", "View");
+		control("look", "Drag, empty handed", "Look around");
+		control("look_held", "Alt or wheel drag", "Look around while holding");
+		control("move", "Right drag", "Move the view");
+		control("zoom", "Wheel", "Zoom");
+		control("layer", "Shift + wheel", "Change layer");
+		control("all", "F", "Show the whole build");
+	}
+
+	private static void control(String row, String press, String does) {
+		raw("designer.help." + row + ".key", press);
+		raw("designer.help." + row, does);
 	}
 
 	private static void tips() {

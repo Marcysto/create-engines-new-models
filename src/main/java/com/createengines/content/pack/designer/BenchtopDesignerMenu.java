@@ -19,14 +19,16 @@ import net.neoforged.neoforge.items.SlotItemHandler;
  */
 public class BenchtopDesignerMenu extends AbstractContainerMenu {
 
-	/** Where the slots sit, from the screen's corner: the player's inventory below the view, the designer's stash beside it. */
-	public static final int PLAYER_X = 8;
-	public static final int PLAYER_Y = 158;
-	public static final int STASH_X = 223;
-	public static final int STASH_Y = 158;
+	/**
+	 * Where the slots sit on the smallest screen, from its corner: the player's inventory below the view, the designer's stash
+	 * beside it. A bigger screen moves them ({@link #lay}).
+	 */
+	private static final int PLAYER_X = 8, STASH_X = 223, SLOTS_Y = 158;
 	public static final int STASH_COLUMNS = 5;
+	private static final int STASH = BenchtopDesignerBlockEntity.STASH_SLOTS;
 
 	private final BenchtopDesignerBlockEntity designer;
+	private final Inventory inventory;
 	/** On the server: what this screen builds a draft with. */
 	private final DesignerDraft draft = new DesignerDraft();
 	/** On the client: the player's slots are under the draft's parts. */
@@ -35,16 +37,33 @@ public class BenchtopDesignerMenu extends AbstractContainerMenu {
 	public BenchtopDesignerMenu(MenuType<?> type, int id, Inventory inventory, BenchtopDesignerBlockEntity designer) {
 		super(type, id);
 		this.designer = designer;
-		for (int slot = 0; slot < BenchtopDesignerBlockEntity.STASH_SLOTS; slot++)
-			addSlot(new SlotItemHandler(designer.stash(), slot, STASH_X + slot % STASH_COLUMNS * 18, STASH_Y + slot / STASH_COLUMNS * 18));
-		for (int row = 0; row < 3; row++)
-			for (int column = 0; column < 9; column++)
-				addSlot(pocket(inventory, 9 + row * 9 + column, PLAYER_X + column * 18, PLAYER_Y + row * 18));
-		for (int column = 0; column < 9; column++)
-			addSlot(pocket(inventory, column, PLAYER_X + column * 18, PLAYER_Y + 58));
+		this.inventory = inventory;
+		for (int index = 0; index < STASH + 36; index++)
+			addSlot(slotAt(index, PLAYER_X, STASH_X, SLOTS_Y));
 	}
 
-	private Slot pocket(Inventory inventory, int slot, int x, int y) {
+	/** The slot with this number on the screen: the stash's first, then the player's inventory, its hotbar last. */
+	private Slot slotAt(int index, int pocketsX, int stashX, int top) {
+		if (index < STASH)
+			return new SlotItemHandler(designer.stash(), index, stashX + index % STASH_COLUMNS * 18, top + index / STASH_COLUMNS * 18);
+		int pocket = index - STASH;
+		return pocket < 27 ? pocket(9 + pocket, pocketsX + pocket % 9 * 18, top + pocket / 9 * 18)
+			: pocket(pocket - 27, pocketsX + (pocket - 27) * 18, top + 58);
+	}
+
+	/**
+	 * On the client: moves the slots to where a screen of another size has them. A slot cannot be moved, so each is made anew
+	 * under its old number.
+	 */
+	public void lay(int pocketsX, int stashX, int top) {
+		for (int index = 0; index < slots.size(); index++) {
+			Slot moved = slotAt(index, pocketsX, stashX, top);
+			moved.index = index;
+			slots.set(index, moved);
+		}
+	}
+
+	private Slot pocket(int slot, int x, int y) {
 		return new Slot(inventory, slot, x, y) {
 			@Override
 			public boolean isActive() {

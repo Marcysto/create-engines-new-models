@@ -18,20 +18,16 @@ import com.createengines.content.pack.designer.BenchtopDesignerBlockEntity;
 import com.createengines.content.pack.designer.BenchtopDesignerMenu;
 import com.createengines.content.pack.designer.DesignerAction;
 import com.createengines.content.pack.designer.DesignerBuild;
-import com.createengines.content.pack.designer.DesignerDials;
 import com.createengines.content.pack.designer.DesignerEditor;
-import com.createengines.content.pack.designer.DesignerGrid;
 import com.createengines.content.pack.designer.DesignerLinks;
 import com.createengines.content.pack.designer.DesignerPlacing;
 import com.createengines.content.pack.designer.DesignerReport;
-import com.createengines.content.pack.designer.DesignerTurns;
 import com.createengines.content.pack.designer.DesignerWear;
 import com.createengines.content.pack.designer.DraftPalette;
 import com.createengines.registry.CEDataMaps;
 import com.createengines.registry.CELang;
 import com.createengines.registry.CEPackBlocks;
 import com.createengines.registry.CEPackItems;
-import com.simibubi.create.content.kinetics.belt.item.BeltConnectorItem;
 import com.simibubi.create.foundation.gui.AllIcons;
 
 import net.minecraft.client.gui.GuiGraphics;
@@ -52,16 +48,12 @@ import net.neoforged.neoforge.network.PacketDistributor;
 /**
  * The Benchtop Designer's editor: the build in the view, the designer's verdict and the jobs beside it, the player's inventory, the
  * tools and the stash below. The stack on the cursor is what an edit uses, and a block on it is shown where it would go before it is
- * put there. What each button and key does is in {@code designer.screen.help}. Every edit is made by the server.
+ * put there. What each button and key does is on the card {@link DesignerHelp} draws. Every edit is made by the server.
  */
 public class BenchtopDesignerScreen extends AbstractContainerScreen<BenchtopDesignerMenu> {
 
-	/** The least a scaled window can be, all of it used. */
-	private static final int WIDTH = 320;
-	private static final int HEIGHT = 240;
-	private static final int VIEW_X = 7, VIEW_Y = 17, VIEW_WIDTH = 198, VIEW_HEIGHT = 136;
-	private static final int PANEL_X = 222, PANEL_WIDTH = 91;
-	private static final int TOOLS_X = 176, TOOLS_Y = 157, TOOL = 18;
+	private static final int VIEW_X = DesignerLayout.VIEW_X, VIEW_Y = DesignerLayout.VIEW_Y;
+	private static final int TOOL = 18;
 	/** Pixels the mouse moves before a press is a drag, not a click. */
 	private static final double DRAG = 3;
 	/** Steps of a dial for a notch of the wheel with shift held as well. */
@@ -80,6 +72,12 @@ public class BenchtopDesignerScreen extends AbstractContainerScreen<BenchtopDesi
 
 	private static @Nullable Left left;
 
+	private DesignerLayout layout = DesignerLayout.of(0, 0);
+	/** Whether the card of controls was clicked open; it also shows while the ? button is pointed at. */
+	private boolean helping;
+	/** The next release belongs to the click that put the card away: with a stack on the cursor it would set it in a slot. */
+	private boolean dismissed;
+	private DesignerButton help;
 	private DesignerViewport view;
 	private DesignerPanel panel;
 	private DesignerLayers layers;
@@ -106,14 +104,10 @@ public class BenchtopDesignerScreen extends AbstractContainerScreen<BenchtopDesi
 	/** How far the held block has been turned from the way it would stand by itself, and for which item. */
 	private int turns;
 	private ItemStack turned = ItemStack.EMPTY;
-	/** Which dial of the block pointed at the wheel moves. */
-	private int dial;
-	private @Nullable BlockPos dialled;
+	private final DesignerDialPick dials = new DesignerDialPick();
 
 	public BenchtopDesignerScreen(BenchtopDesignerMenu menu, Inventory inventory, Component title) {
 		super(menu, inventory, title);
-		imageWidth = WIDTH;
-		imageHeight = HEIGHT;
 		titleLabelX = 9;
 		titleLabelY = 6;
 		DesignerNotes.clear();
@@ -131,15 +125,20 @@ public class BenchtopDesignerScreen extends AbstractContainerScreen<BenchtopDesi
 
 	@Override
 	protected void init() {
+		layout = DesignerLayout.of(width, height);
+		imageWidth = layout.width();
+		imageHeight = layout.height();
 		super.init();
+		menu.lay(layout.pocketsX(), layout.stashX(), layout.slotsY());
 		BlockPos at = designer().getBlockPos();
 		Left before = left != null && left.designer()
 			.equals(at) ? left : null;
 		DesignerCamera camera = view != null ? view.camera : before != null ? before.camera() : DesignerViewport.newCamera();
 		int layer = view != null ? view.layer() : before != null ? before.layer() : -1;
 		boolean fresh = view == null && before == null;
-		view = new DesignerViewport(leftPos + VIEW_X, topPos + VIEW_Y, VIEW_WIDTH, VIEW_HEIGHT, camera, layer);
-		layers = new DesignerLayers(leftPos + VIEW_X + VIEW_WIDTH + 2, topPos + VIEW_Y, 8, VIEW_HEIGHT, view);
+		int viewWidth = layout.viewWidth(), viewHeight = layout.viewHeight();
+		view = new DesignerViewport(leftPos + VIEW_X, topPos + VIEW_Y, viewWidth, viewHeight, camera, layer);
+		layers = new DesignerLayers(leftPos + VIEW_X + viewWidth + 2, topPos + VIEW_Y, 8, viewHeight, view);
 		dyno = new DesignerDyno(at, view.x, view.y, view.width, view.height);
 		run = new DesignerRunControls(menu.containerId, view.x, view.y + view.height, view.width, run);
 		drawn = -1;
@@ -149,36 +148,38 @@ public class BenchtopDesignerScreen extends AbstractContainerScreen<BenchtopDesi
 		keep();
 
 		buttons.clear();
-		int x = leftPos + PANEL_X, y = topPos + VIEW_Y - 1;
+		int wide = layout.panelWidth();
+		int x = leftPos + layout.panelX(), y = topPos + VIEW_Y - 1;
 		for (Mode each : Mode.values()) {
 			String key = "mode." + each.name()
 				.toLowerCase(Locale.ROOT);
-			tab(leftPos + 113 + each.ordinal() * 31, topPos + 4, 30, label(key), () -> label(key + ".tip"), () -> show(each))
+			tab(leftPos + layout.tabsX() + each.ordinal() * 31, topPos + 4, 30, label(key), () -> label(key + ".tip"), () -> show(each))
 				.lit(() -> mode == each);
 		}
-		DesignerButton pin = tab(leftPos + VIEW_X + VIEW_WIDTH - 34, topPos + VIEW_Y + 1, 33, label("pin"), () -> label("tip.pin"),
+		DesignerButton pin = tab(leftPos + VIEW_X + viewWidth - 34, topPos + VIEW_Y + 1, 33, label("pin"), () -> label("tip.pin"),
 			() -> dyno.pin(designer().report(), designer().packSize()));
 		pin.lit(() -> dyno.pinned())
 			.shown(() -> mode == Mode.DYNO);
+		int sizeWide = (wide - 4) / 3;
 		for (PackSize size : PackSize.values())
-			text(x + size.ordinal() * 31, y, 29, Component.literal(BenchtopDesigner.sizeName(size)), () -> sizeHint(size),
+			text(x + size.ordinal() * (sizeWide + 2), y, sizeWide, Component.literal(BenchtopDesigner.sizeName(size)), () -> sizeHint(size),
 				() -> send(DesignerAction.SIZE, size.ordinal())).lit(() -> designer().packSize() == size);
-		panel = new DesignerPanel(x + 1, y + 17, PANEL_WIDTH - 2, 89);
-		int low = y + 109;
-		text(x, low, 45, label("pack"), () -> label(designer().drafting() ? "tip.pack.draft" : designer().report()
+		panel = new DesignerPanel(x + 1, y + 17, wide - 2, viewHeight - 47);
+		int low = y + viewHeight - 27, half = (wide - 1) / 2, second = x + half + 1;
+		text(x, low, half, label("pack"), () -> label(designer().drafting() ? "tip.pack.draft" : designer().report()
 			.packs() ? "tip.pack" : "tip.pack.not", new ItemStack(CEPackItems.casing(designer().packSize())).getHoverName()),
 			() -> send(DesignerAction.PACK, 0)).when(() -> designer().report()
 				.packs() && !designer().drafting());
-		text(x + 46, low, 45, label("print"), () -> label(designer().report()
+		text(second, low, wide - half - 1, label("print"), () -> label(designer().report()
 			.packs() ? "tip.print" : "tip.pack.not", ""), () -> send(DesignerAction.PRINT, 0)).when(() -> designer().report()
 				.packs());
-		text(x, low + 15, 45, label("load"), () -> label("tip.load"), () -> send(DesignerAction.LOAD, 0)).when(() -> loadable(held()));
-		text(x + 46, low + 15, 45, label("record"), () -> label("tip.record"), () -> send(DesignerAction.RECORD, 0))
+		text(x, low + 15, half, label("load"), () -> label("tip.load"), () -> send(DesignerAction.LOAD, 0)).when(() -> loadable(held()));
+		text(second, low + 15, wide - half - 1, label("record"), () -> label("tip.record"), () -> send(DesignerAction.RECORD, 0))
 			.when(() -> menu.getCarried()
 				.getItem() instanceof BlueprintItem && designer().report()
 					.cylinders() > 0);
 		draftButtons(x, topPos + 3);
-		search = addRenderableWidget(parts.place(font, leftPos + BenchtopDesignerMenu.PLAYER_X, topPos + BenchtopDesignerMenu.PLAYER_Y - 1));
+		search = addRenderableWidget(parts.place(font, leftPos + layout.pocketsX(), topPos + layout.slotsY() - 1));
 		pockets();
 		tools();
 	}
@@ -194,7 +195,7 @@ public class BenchtopDesignerScreen extends AbstractContainerScreen<BenchtopDesi
 		tab(x + 35, y, 28, label("buy"), () -> label("tip.buy"), () -> send(DesignerAction.DRAFT, 0))
 			.shown(() -> designer().drafting() && !designer().report()
 				.empty());
-		tab(x + 65, y, 26, label("bag"), () -> label("tip.bag"), () -> {
+		tab(x + layout.panelWidth() - 26, y, 26, label("bag"), () -> label("tip.bag"), () -> {
 			bag = !bag;
 			pockets();
 		}).lit(() -> bag)
@@ -240,18 +241,19 @@ public class BenchtopDesignerScreen extends AbstractContainerScreen<BenchtopDesi
 		tool(1, 1, AllIcons.I_PRIORITY_HIGH, "layer_up", () -> layer(1)).when(() -> view.layer() >= 0);
 		tool(0, 2, AllIcons.I_TARGET, "frame", this::frame);
 		tool(1, 2, AllIcons.I_TOOL_ROTATE, "corner", () -> view.camera.nextCorner());
-		buttons.add(addRenderableWidget(new DesignerButton(leftPos + TOOLS_X, topPos + TOOLS_Y + 3 * (TOOL + 1), TOOL, TOOL, label("clear"),
-			AllIcons.I_TRASH, () -> label(sure > 0 ? "tip.clear.sure" : "tip.clear"), this::clear).when(() -> !designer().report()
+		int x = leftPos + layout.toolsX(), y = topPos + layout.toolsY() + 3 * (TOOL + 1);
+		buttons.add(addRenderableWidget(new DesignerButton(x, y, TOOL, TOOL, label("clear"), AllIcons.I_TRASH,
+			() -> label(sure > 0 ? "tip.clear.sure" : "tip.clear"), this::clear).when(() -> !designer().report()
 				.empty())
 				.lit(() -> sure > 0)));
-		buttons.add(addRenderableWidget(new DesignerButton(leftPos + TOOLS_X + TOOL + 2, topPos + TOOLS_Y + 3 * (TOOL + 1), TOOL, TOOL,
-			Component.literal("?"), null, () -> label("help"), () -> {
-			})));
+		// Its hint is the card of controls, which render() draws
+		help = addRenderableWidget(new DesignerButton(x + TOOL + 2, y, TOOL, TOOL, Component.literal("?"), null, Component::empty,
+			() -> helping = !helping)).lit(() -> helping);
 	}
 
 	private DesignerButton tool(int column, int line, AllIcons icon, String key, Runnable press) {
-		DesignerButton button = addRenderableWidget(new DesignerButton(leftPos + TOOLS_X + column * (TOOL + 2),
-			topPos + TOOLS_Y + line * (TOOL + 1), TOOL, TOOL, label(key), icon, () -> label("tip." + key), press));
+		DesignerButton button = addRenderableWidget(new DesignerButton(leftPos + layout.toolsX() + column * (TOOL + 2),
+			topPos + layout.toolsY() + line * (TOOL + 1), TOOL, TOOL, label(key), icon, () -> label("tip." + key), press));
 		buttons.add(button);
 		return button;
 	}
@@ -417,7 +419,9 @@ public class BenchtopDesignerScreen extends AbstractContainerScreen<BenchtopDesi
 		}
 		view.render(graphics, font, new DesignerViewport.Marks(aim == null ? null : aim.cell(), ghosts,
 			drawing && ghosts.isEmpty() ? row.cells() : List.of(), marked, asked, designer().linked()));
-		caption(graphics, aim, ghosts.isEmpty() ? null : ghosts.get(0), drawing ? row.length() : 1);
+		DesignerCaption.render(graphics, font, new DesignerCaption.Scene(view, designer(), held(), wear, dials), aim,
+			ghosts.isEmpty() ? null : ghosts.get(0), drawing ? row.length() : 1, loadable(held()) && view.holds(mouseX, mouseY),
+			links(aim));
 		DesignerNotes.render(graphics, font, view.x, view.y, view.width);
 	}
 
@@ -438,100 +442,14 @@ public class BenchtopDesignerScreen extends AbstractContainerScreen<BenchtopDesi
 		return placings;
 	}
 
-	/** The line along the bottom of the view: what is pointed at and what is wrong with it, or what a click would do. */
-	private void caption(GuiGraphics graphics, DesignerEditor.@Nullable Aim aim, @Nullable DesignerPlacing placing, int row) {
-		Component text;
-		int colour = DesignerSkin.TEXT;
-		if (row > 1)
-			text = label("row", row, held().getHoverName());
-		else if (loadable(held()) && view.holds(mouseX(), mouseY()))
-			text = label("click_loads");
-		else if (links(aim))
-			text = label(linkHint(aim.cell()));
-		else if (placing != null) {
-			text = label(placing.fits() ? "places" : "blocked", held().getHoverName());
-			if (!placing.fits())
-				colour = DesignerSkin.WARN;
-			else if (DesignerTurns.ways(placing.state()) > 1)
-				text = text.copy()
-					.append(label("turns"));
-		} else {
-			BlockState state = aim == null ? null : view.standing(aim.cell());
-			if (state == null) {
-				if (view.layer() < 0)
-					return;
-				text = label("layer", view.layer() + 1);
-				colour = DesignerSkin.DIM;
-			} else {
-				text = state.getBlock()
-					.getName();
-				List<Component> faults = DesignerPanel.faultsIn(designer().report(), aim.cell());
-				if (designer().report()
-					.offenders()
-					.contains(aim.cell()) || !faults.isEmpty())
-					colour = DesignerSkin.WARN;
-				if (!faults.isEmpty())
-					text = text.copy()
-						.append(": ")
-						.append(faults.get(0));
-				DesignerWear part = DesignerWearText.worstIn(wear, aim.cell());
-				// Ctrl is held to set a dial, so its reading takes the line then
-				Component dials = part == null || hasControlDown() ? dials(aim.cell()) : null;
-				if (part != null && !hasControlDown() && (faults.isEmpty() || part.kind()
-					.failure())) {
-					text = DesignerWearText.said(part);
-					if (!part.kit() || part.kind()
-						.failure())
-						colour = DesignerSkin.WARN;
-				}
-				if (dials != null)
-					text = text.copy()
-						.append(" - ")
-						.append(dials);
-			}
-		}
-		graphics.fill(view.x, view.y + view.height - 11, view.x + view.width, view.y + view.height, 0xB0141216);
-		DesignerSkin.cut(graphics, font, text, view.x + 3, view.y + view.height - 9, view.width - 6, colour);
-	}
-
-	/** What a click on this block does with the belt or chain in hand. */
-	private String linkHint(BlockPos cell) {
-		List<BlockPos> linked = designer().linked();
-		if (linked.isEmpty())
-			return "link.start";
-		if (cell.equals(linked.get(linked.size() - 1)))
-			return "link.back";
-		return !(held().getItem() instanceof BeltConnectorItem) && cell.equals(linked.get(0)) ? "link.close" : "link.on";
-	}
-
-	/** The dial the wheel would move, and where it stands. */
-	private @Nullable Component dials(BlockPos cell) {
-		List<DesignerDials.Set> dials = dialsOf(cell);
-		if (dials.isEmpty())
-			return null;
-		var box = dials.get(chosen(cell, dials.size()))
-			.box();
-		Component said = Component.literal(box.label.getString() + " " + box.formatValue());
-		return dials.size() == 1 ? said : said.copy()
-			.append(label("more_dials"));
-	}
-
-	private List<DesignerDials.Set> dialsOf(BlockPos cell) {
-		return view.build() == null ? List.of() : DesignerDials.on(view.build(), DesignerGrid.at(cell));
-	}
-
-	private int chosen(BlockPos cell, int of) {
-		if (!cell.equals(dialled)) {
-			dialled = cell;
-			dial = 0;
-		}
-		return Math.floorMod(dial, of);
-	}
-
 	@Override
 	public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
 		buttons.forEach(DesignerButton::check);
 		super.render(graphics, mouseX, mouseY, partialTick);
+		if (helping || help.under(mouseX, mouseY)) {
+			DesignerHelp.render(graphics, font, width, height);
+			return;
+		}
 		renderTooltip(graphics, mouseX, mouseY);
 		if (!menu.getCarried()
 			.isEmpty())
@@ -589,6 +507,12 @@ public class BenchtopDesignerScreen extends AbstractContainerScreen<BenchtopDesi
 
 	@Override
 	public boolean mouseClicked(double mouseX, double mouseY, int button) {
+		// Any click puts the card of controls away, and does nothing else
+		if (helping) {
+			helping = false;
+			dismissed = true;
+			return true;
+		}
 		if (layers.holds(mouseX, mouseY)) {
 			layers.choose(mouseY);
 			keep();
@@ -652,6 +576,10 @@ public class BenchtopDesignerScreen extends AbstractContainerScreen<BenchtopDesi
 
 	@Override
 	public boolean mouseReleased(double mouseX, double mouseY, int button) {
+		if (dismissed) {
+			dismissed = false;
+			return true;
+		}
 		if (run != null)
 			run.release();
 		if (pressed < 0)
@@ -704,6 +632,8 @@ public class BenchtopDesignerScreen extends AbstractContainerScreen<BenchtopDesi
 
 	@Override
 	public boolean mouseScrolled(double mouseX, double mouseY, double scrollX, double scrollY) {
+		if (helping)
+			return true;
 		if (search.visible && parts.holds(mouseX, mouseY)) {
 			parts.scroll(scrollY);
 			return true;
@@ -724,9 +654,9 @@ public class BenchtopDesignerScreen extends AbstractContainerScreen<BenchtopDesi
 	}
 
 	private void dial(int steps, DesignerEditor.@Nullable Aim aim) {
-		List<DesignerDials.Set> dials = aim == null ? List.of() : dialsOf(aim.cell());
-		if (!dials.isEmpty() && steps != 0)
-			PacketDistributor.sendToServer(DesignerAction.dial(menu.containerId, aim.cell(), chosen(aim.cell(), dials.size()), steps));
+		int dial = aim == null || steps == 0 ? -1 : dials.at(view, aim.cell());
+		if (dial >= 0)
+			PacketDistributor.sendToServer(DesignerAction.dial(menu.containerId, aim.cell(), dial, steps));
 	}
 
 	private double mouseX() {
@@ -741,6 +671,10 @@ public class BenchtopDesignerScreen extends AbstractContainerScreen<BenchtopDesi
 
 	@Override
 	public boolean keyPressed(int key, int scan, int modifiers) {
+		if (helping && key == GLFW.GLFW_KEY_ESCAPE) {
+			helping = false;
+			return true;
+		}
 		// Typing a part's name must not close the screen or turn a block
 		if (search.isFocused() && key != GLFW.GLFW_KEY_ESCAPE) {
 			search.keyPressed(key, scan, modifiers);
@@ -766,8 +700,8 @@ public class BenchtopDesignerScreen extends AbstractContainerScreen<BenchtopDesi
 					return true;
 				}
 				case GLFW.GLFW_KEY_TAB -> {
-					if (aim != null && !dialsOf(aim.cell()).isEmpty())
-						dial = chosen(aim.cell(), Integer.MAX_VALUE) + 1;
+					if (aim != null)
+						dials.next(view, aim.cell());
 					return true;
 				}
 				default -> {

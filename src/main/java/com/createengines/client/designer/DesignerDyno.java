@@ -33,14 +33,16 @@ public final class DesignerDyno {
 	private static final int GRID = 0xFF35343A;
 
 	/** The graph's place in the view, from its top. */
-	private static final int PLOT_TOP = 12, PLOT_HEIGHT = 72, PLOT_LEFT = 4;
-	private static final int TABLE_TOP = 98;
+	private static final int PLOT_TOP = 12, PLOT_LEFT = 4;
+	/** What the view keeps under the graph and above it: the labels and the table of sizes. The graph has the rest. */
+	private static final int AROUND_PLOT = 64;
 
 	/** What each designer had pinned, kept until its world is left. */
 	private static final Map<BlockPos, DesignerRun> PINS = new HashMap<>();
 
 	private final BlockPos designer;
 	private final int x, y, width, height;
+	private final int plotHeight;
 
 	DesignerDyno(BlockPos designer, int x, int y, int width, int height) {
 		this.designer = designer;
@@ -48,6 +50,7 @@ public final class DesignerDyno {
 		this.y = y;
 		this.width = width;
 		this.height = height;
+		plotHeight = height - AROUND_PLOT;
 	}
 
 	/** Forgets every pinned run: another world, or another dimension, may have a designer at the same place. */
@@ -89,7 +92,7 @@ public final class DesignerDyno {
 		float maxPower = Math.max(topPower(run), topPower(pin));
 		int left = x + PLOT_LEFT, top = y + PLOT_TOP, wide = width - 2 * PLOT_LEFT;
 		for (int line = 0; line <= 4; line++)
-			graphics.fill(left, top + line * PLOT_HEIGHT / 4, left + wide, top + line * PLOT_HEIGHT / 4 + 1, GRID);
+			graphics.fill(left, top + line * plotHeight / 4, left + wide, top + line * plotHeight / 4 + 1, GRID);
 		if (maxRpm > 0) {
 			if (pin != null) {
 				curve(graphics, pin, false, maxRpm, maxTorque, PINNED_TORQUE);
@@ -99,15 +102,15 @@ public final class DesignerDyno {
 			curve(graphics, run, true, maxRpm, maxPower, POWER);
 		}
 		Component most = label("rpm", Math.round(maxRpm));
-		graphics.drawString(font, most, left + wide - font.width(most), top + PLOT_HEIGHT + 2, DesignerSkin.DIM, false);
-		graphics.drawString(font, "0", left, top + PLOT_HEIGHT + 2, DesignerSkin.DIM, false);
+		graphics.drawString(font, most, left + wide - font.width(most), top + plotHeight + 2, DesignerSkin.DIM, false);
+		graphics.drawString(font, "0", left, top + plotHeight + 2, DesignerSkin.DIM, false);
 		table(graphics, font, report, size);
 	}
 
 	/** Every size on a line of its own: its most torque and power, and what it keeps of them worked flat out. */
 	private void table(GuiGraphics graphics, Font font, DesignerReport report, PackSize chosen) {
-		int[] columns = {x + 62, x + 120, x + width - 6};
-		int at = y + TABLE_TOP;
+		int[] columns = {x + width * 62 / 198, x + width * 120 / 198, x + width - 6};
+		int at = y + PLOT_TOP + plotHeight + 14;
 		right(graphics, font, label("torque"), columns[0], at, DesignerSkin.DIM);
 		right(graphics, font, label("power"), columns[1], at, DesignerSkin.DIM);
 		right(graphics, font, label("held"), columns[2], at, DesignerSkin.DIM);
@@ -143,7 +146,7 @@ public final class DesignerDyno {
 				before = -1;
 				continue;
 			}
-			int at = top + PLOT_HEIGHT - 1 - Math.round(value / most * (PLOT_HEIGHT - 2));
+			int at = top + plotHeight - 1 - Math.round(value / most * (plotHeight - 2));
 			int from = before < 0 ? at : before;
 			graphics.fill(left + column, Math.min(at, from), left + column + 1, Math.max(at, from) + 1, colour);
 			before = at;
@@ -193,7 +196,7 @@ public final class DesignerDyno {
 		DesignerRun run = report.run(size.ordinal());
 		DesignerRun pin = PINS.get(designer);
 		float maxRpm = Math.max(topRpm(run), topRpm(pin));
-		if (mouseX < left || mouseX >= left + wide || mouseY < top || mouseY >= top + PLOT_HEIGHT || maxRpm <= 0)
+		if (mouseX < left || mouseX >= left + wide || mouseY < top || mouseY >= top + plotHeight || maxRpm <= 0)
 			return said;
 		float rpm = (float) (maxRpm * (mouseX - left) / (wide - 1));
 		said.add(label("rpm", Math.round(rpm)));

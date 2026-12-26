@@ -29,7 +29,11 @@ import net.minecraft.util.FormattedCharSequence;
 final class DesignerPanel {
 
 	private static final int LINE = 9;
+	/** How far apart the figures stand at most, in a pane with the room. */
+	private static final int LOOSE = 11;
 	private static final int PAD = 3;
+	/** The rows a pane has room for before they are spread out: the most a sound engine fills. */
+	private static final int ROWS = 8;
 	/** Most lines the verdict takes with figures under it. */
 	private static final int VERDICT_LINES = 3;
 
@@ -168,13 +172,14 @@ final class DesignerPanel {
 		at += 1;
 		graphics.fill(x + PAD, at, x + width - PAD, at + 1, 0xFF3D3933);
 		at += 3;
+		int apart = Math.max(LINE, Math.min(LOOSE, (height - 2 * PAD - LINE - 4) / ROWS));
 		for (Row row : rows) {
 			if (at + LINE > bottom + 2)
 				break;
 			int wide = font.width(row.value());
 			DesignerSkin.cut(graphics, font, row.name(), x + PAD, at, room - wide - 3, DesignerSkin.DIM);
 			graphics.drawString(font, row.value(), x + width - PAD - wide, at, DesignerSkin.TEXT, false);
-			at += LINE;
+			at += apart;
 		}
 	}
 

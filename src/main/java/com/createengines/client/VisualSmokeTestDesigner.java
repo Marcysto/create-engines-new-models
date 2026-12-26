@@ -5,8 +5,10 @@ import static com.createengines.client.VisualSmokeTest.*;
 import java.util.List;
 import java.util.function.Consumer;
 import java.util.function.Supplier;
+import java.util.function.ToDoubleFunction;
 
 import com.createengines.CreateEngines;
+import com.createengines.client.designer.DesignerLayout;
 import com.createengines.content.cylinder.CylinderBlockEntity;
 import com.createengines.content.head.CylinderHeadBlockEntity;
 import com.createengines.content.blueprint.PartPayment;
@@ -80,7 +82,7 @@ final class VisualSmokeTestDesigner {
 		click(start + 236, 0);
 		STEPS.add(new Step(start + 240, () -> shot("designer_placed")));
 		// The undo button, the first of the tools
-		point(start + 241, 0.556, 0.69);
+		over(start + 241, at -> at.toolsX() + 9, at -> at.toolsY() + 9);
 		click(start + 242, 0);
 		point(start + 243, 0.48, 0.42);
 		carry(start + 243, () -> CEItems.PISTON.asStack(3));
@@ -105,11 +107,11 @@ final class VisualSmokeTestDesigner {
 			press(start + 307 + i, org.lwjgl.glfw.GLFW.GLFW_KEY_PAGE_UP);
 
 		// The hints: the figures in full, a button's, and the list of controls
-		point(start + 317, 0.75, 0.3);
+		over(start + 317, at -> at.panelX() + 40, at -> 60);
 		STEPS.add(new Step(start + 319, () -> shot("designer_tip_figures")));
-		point(start + 320, 0.7, 0.55);
+		over(start + 320, at -> at.panelX() + 22, at -> at.viewHeight() - 4);
 		STEPS.add(new Step(start + 322, () -> shot("designer_tip_pack")));
-		point(start + 323, 0.605, 0.93);
+		over(start + 323, at -> at.toolsX() + 29, at -> at.toolsY() + 66);
 		STEPS.add(new Step(start + 325, () -> shot("designer_tip_help")));
 
 		// A cylinder at fault, blocks that belong to no engine, and what the designer says when it will not do as asked
@@ -132,16 +134,21 @@ final class VisualSmokeTestDesigner {
 		rowsAndDraft(start + 800);
 		worn(start + 900);
 
-		// The sizes a player's window gives: the smallest scaled screen there is, and a full high definition one
+		// The sizes a player's window gives: a full high definition one, a smaller one, and the smallest scaled screen there is
+		STEPS.add(new Step(start + 1005, () -> Minecraft.getInstance()
+			.getWindow()
+			.setWindowed(1920, 1080)));
+		over(start + 1012, at -> at.tabsX() + 77, at -> 10);
+		STEPS.add(new Step(start + 1030, () -> shot("designer_1920")));
 		STEPS.add(new Step(start + 1040, () -> Minecraft.getInstance()
 			.getWindow()
 			.setWindowed(1280, 720)));
-		over(start + 1045, 190, 10);
+		over(start + 1045, at -> at.tabsX() + 77, at -> 10);
 		STEPS.add(new Step(start + 1060, () -> shot("designer_1280")));
 		STEPS.add(new Step(start + 1062, () -> Minecraft.getInstance()
 			.getWindow()
 			.setWindowed(640, 480)));
-		over(start + 1067, 190, 10);
+		over(start + 1067, at -> at.tabsX() + 77, at -> 10);
 		STEPS.add(new Step(start + 1080, () -> shot("designer_640")));
 		STEPS.add(new Step(start + 1090, () -> Minecraft.getInstance()
 			.stop()));
@@ -150,23 +157,23 @@ final class VisualSmokeTestDesigner {
 	/** The view's other uses, by their tabs: the curves of every size, then a test run on its sliders. */
 	private static void tabs(int start) {
 		STEPS.add(new Step(start, () -> withDesigner(designer -> load(designer, pos -> false))));
-		over(start + 2, 159, 10);
+		over(start + 2, at -> at.tabsX() + 46, at -> 10);
 		click(start + 3, 0);
 		STEPS.add(new Step(start + 20, () -> shot("designer_dyno_running")));
 		STEPS.add(new Step(start + 300, () -> shot("designer_dyno")));
 		// Pinned, then the pointer on the graph
-		over(start + 302, 188, 24);
+		over(start + 302, at -> DesignerLayout.VIEW_X + at.viewWidth() - 18, at -> 24);
 		click(start + 303, 0);
 		over(start + 304, 90, 60);
 		STEPS.add(new Step(start + 306, () -> shot("designer_dyno_pinned")));
-		over(start + 308, 190, 10);
+		over(start + 308, at -> at.tabsX() + 77, at -> 10);
 		click(start + 309, 0);
 		over(start + 310, 90, 60);
 		STEPS.add(new Step(start + 340, () -> shot("designer_run_starting")));
 		STEPS.add(new Step(start + 420, () -> shot("designer_run")));
-		over(start + 422, 128, 10);
+		over(start + 422, at -> at.tabsX() + 15, at -> 10);
 		click(start + 423, 0);
-		over(start + 424, 260, 60);
+		over(start + 424, at -> at.panelX() + 38, at -> 60);
 		STEPS.add(new Step(start + 426, () -> shot("designer_tip_flat_out")));
 	}
 
@@ -193,15 +200,15 @@ final class VisualSmokeTestDesigner {
 				.clear();
 			designer.changed();
 		})));
-		over(start + 36, 238, 9);
+		over(start + 36, at -> at.panelX() + 16, at -> 9);
 		click(start + 38, 0);
 		over(start + 44, 100, 90);
 		STEPS.add(new Step(start + 48, () -> shot("designer_draft")));
-		over(start + 50, 60, 163);
+		over(start + 50, at -> at.pocketsX() + 52, at -> at.slotsY() + 5);
 		click(start + 51, 0);
 		onScreen(start + 53, screen -> "cylinder".chars()
 			.forEach(letter -> screen.charTyped((char) letter, 0)));
-		over(start + 55, 17, 180);
+		over(start + 55, at -> at.pocketsX() + 9, at -> at.slotsY() + 22);
 		STEPS.add(new Step(start + 58, () -> shot("designer_draft_search")));
 		click(start + 60, 0);
 		over(start + 62, 100, 95);
@@ -210,9 +217,9 @@ final class VisualSmokeTestDesigner {
 		over(start + 70, 130, 100);
 		click(start + 72, 0);
 		STEPS.add(new Step(start + 80, () -> shot("designer_draft_placed")));
-		over(start + 82, 271, 9);
+		over(start + 82, at -> at.panelX() + 49, at -> 9);
 		STEPS.add(new Step(start + 86, () -> shot("designer_tip_buy")));
-		over(start + 88, 300, 9);
+		over(start + 88, at -> at.panelX() + at.panelWidth() - 13, at -> 9);
 		click(start + 90, 0);
 		STEPS.add(new Step(start + 96, () -> shot("designer_draft_bag")));
 	}
@@ -231,12 +238,12 @@ final class VisualSmokeTestDesigner {
 		})));
 		press(start + 4, org.lwjgl.glfw.GLFW.GLFW_KEY_F);
 		// The head: its gasket is the light wear, and later it is what the rod went through
-		over(start + 6, 101, 64);
+		overHead(start + 6);
 		STEPS.add(new Step(start + 70, () -> shot("designer_worn")));
-		over(start + 72, 260, 60);
+		over(start + 72, at -> at.panelX() + 38, at -> 60);
 		STEPS.add(new Step(start + 78, () -> shot("designer_tip_worn")));
 		STEPS.add(new Step(start + 80, () -> withDesigner(designer -> wear(designer, 0.24, 0.62, true))));
-		over(start + 82, 101, 64);
+		overHead(start + 82);
 		STEPS.add(new Step(start + 96, () -> shot("designer_rod_thrown")));
 		STEPS.add(new Step(start + 98, () -> Tuning.wearMode = false));
 	}
@@ -269,14 +276,25 @@ final class VisualSmokeTestDesigner {
 
 	/** {@link #point}, in places of the designer's screen. */
 	private static void over(int tick, double x, double y) {
+		over(tick, at -> x, at -> y);
+	}
+
+	/** {@link #over}, at a place that moves with the screen's size. */
+	private static void over(int tick, ToDoubleFunction<DesignerLayout> x, ToDoubleFunction<DesignerLayout> y) {
 		onScreen(tick, screen -> {
 			Minecraft minecraft = Minecraft.getInstance();
-			double[] at = guiPoint(screen, x, y);
+			DesignerLayout layout = DesignerLayout.of(screen.width, screen.height);
+			double[] at = guiPoint(screen, x.applyAsDouble(layout), y.applyAsDouble(layout));
 			pointer("xpos", at[0] * minecraft.getWindow()
 				.getScreenWidth() / screen.width);
 			pointer("ypos", at[1] * minecraft.getWindow()
 				.getScreenHeight() / screen.height);
 		});
+	}
+
+	/** Over the test engine's head, once the view has framed it: up and a little left of the view's middle. */
+	private static void overHead(int tick) {
+		over(tick, at -> DesignerLayout.VIEW_X + at.viewWidth() / 2 - 5, at -> DesignerLayout.VIEW_Y + at.viewHeight() / 2 - 21);
 	}
 
 	/** Runs {@code task} on the designer the pictures are of, on the server, setting it down first if need be. */
