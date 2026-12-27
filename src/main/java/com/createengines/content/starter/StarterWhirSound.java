@@ -32,7 +32,8 @@ import net.minecraft.world.entity.player.Player;
 /**
  * The starter motor turning an engine over: one streamed voice per starter, made by {@link StarterSynth} so that every
  * compression stroke of the engine it cranks is heard where it falls and the motor's pitch glides with it, which the
- * game's twenty ticks a second could never place. The pinion's clunk going in and its clack coming out are one-shots.
+ * game's twenty ticks a second could never place. The pinion's clack coming out is a one-shot; its going in is the voice's
+ * own start.
  * Client only; the block entity reaches it from a client-side check so a dedicated server never loads this class.
  */
 public final class StarterWhirSound extends AbstractTickableSoundInstance {
@@ -93,9 +94,6 @@ public final class StarterWhirSound extends AbstractTickableSoundInstance {
 		StarterWhirSound whir = new StarterWhirSound(starter, now);
 		PLAYING.put(starter, whir);
 		sounds.play(whir);
-		// The pinion throws in with the voice's first moment, not on every replacement of a declined instance
-		if (current == null)
-			oneShot(starter, CESounds.STARTER_ENGAGE.get(), whir.voice.engage);
 	}
 
 	/** Forgets every voice, for when the player leaves a world: the sound engine has already dropped them. */

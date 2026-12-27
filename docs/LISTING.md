@@ -294,12 +294,12 @@ changes how an existing engine behaves says so in its changelog. More on
   note like a drum machine's under it. New with it, an unmuffled spark engine **burbles on the overrun**: let go of the
   throttle after working it hard at speed and it pops and crackles for a second or so as the revs drop. It follows the
   bang volume, shows no extra flame, and comes at most once every four seconds. Diesels and muffled engines do not.
-- Changed, **starters grind like starters**: remade after recordings of real ones, from small fours to a V8, a tractor and a
-  diesel lorry, then softened by ear. A Starter is now a dull grind of gear teeth in the bell housing, heaving with every compression
-  stroke of the engine being cranked, and a **Heavy Starter has a voice of its own**, a rounder and lower motor. A diesel's housing
-  rings lower. The pinion goes in with one clank, and letting go stops the sound at once: an engine that did not catch rocks
-  back on its compression with a few fading clacks. Both are quieter than before, the heavy one more so. Existing engines sound
-  different; nothing else about them changes, and no ID, key or setting did.
+- Changed, **starters sound like starters**: the voice is new, measured from a recording of a real truck's starter and made up as
+  it plays. It takes hold, then turns the engine over with a quick "rur-rur-rur", about twelve beats a second like a real one,
+  where it used to beat in time with the slow pistons. A **Heavy Starter** is lower and slower, a diesel's a little so, and a
+  faster crank raises it a little. The pinion no longer clanks going in. Letting go stops the sound at once: an engine that did not
+  catch rocks back on its compression with a few fading knocks. Existing engines sound different; nothing else about them changes,
+  and no ID, key or setting did.
 - Changed, **hot engines tick instead of tinkling**: the ticks of a cooling engine were small glassy pings and are now short, dry
   ticks of iron, pipe and thin sheet, six of them where there were three. Most are faint with a loud one now and then, and
   about a third are followed at once by a second from the same spot. They follow the `mechanical` volume as before.

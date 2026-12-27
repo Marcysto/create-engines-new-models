@@ -23,7 +23,7 @@ public final class CESounds {
 	public static final DeferredHolder<SoundEvent, SoundEvent> ENGINE_NOTE = register("engine_note");
 	/** The starter motor turning an engine over. Streamed from StarterSynth; its recording only stands behind the event. */
 	public static final DeferredHolder<SoundEvent, SoundEvent> STARTER_WHIR = register("starter_whir");
-	/** The starter's pinion thrown into the ring gear as it takes hold: a clunk, a crunch and the motor surging up. */
+	/** No longer played: the streamed starter's own first second is its taking hold. Kept, as no ID is removed. */
 	public static final DeferredHolder<SoundEvent, SoundEvent> STARTER_ENGAGE = register("starter_engage");
 	/** The starter's pinion backing out as it lets go: a clack and the motor winding down. */
 	public static final DeferredHolder<SoundEvent, SoundEvent> STARTER_RELEASE = register("starter_release");

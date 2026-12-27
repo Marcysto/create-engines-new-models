@@ -1248,27 +1248,24 @@ spec instead was rejected: config screens look for a `ModConfigSpec`. The table 
   how hard the first firings hit and which miss (for at most 1.5 s, or 2.5 s for a hard one, and at least one firing); a
   stall winds the note down evenly from the speed it was last playing (0.9 s, lugged 1.2 s, starved 1.7 s),
   then the note rocks the crank to rest itself (see "One-shots in the note").
-- **The starter (set beside recordings 2026-12-25, softened by ear 2026-12-26).** The author asked for the starter to be tuned to several real ones, as the
-  firings and blowers were. Nineteen takes were measured (seven fours, a straight six, a V8, a Land Rover, a tractor, a diesel taxi, van and
-  lorry, a fire engine, a mower, and long cranks that never catch), from the BBC sound effects archive and BigSoundBank; none ships.
-  - *What was wrong.* The voice was a motor's hum. At the speeds the game cranks at, its loudest band was 60 to 125 Hz and it had 15 to 20 dB
-    less than a real one from 1 to 2 kHz. A real starter is heard as its pinion's teeth on the ring gear: 490 to 630 strikes a
-    second at a car's 250 RPM, strongest from 500 Hz to 2 kHz.
-  - *Too harsh.* Matched to that, the voice had 42% of its sound from 1 to 2 kHz and was about as loud to the ear as an engine running; the
-    author found it "super annoying". They picked two softer takes by ear, and both are used (`StarterVoice`): the Starter is `GEAR`, a duller
-    gear, and the Heavy Starter `MOTOR`, a round low motor whose reduction gearing hides the teeth. So neither matches the recordings' tone now,
-    only their movement.
-  - *The voice* (`StarterSynth`, pure). Each tooth is a rounded strike, its weight and spacing nearly even, nine to a pinion, ringing the bell
-    housing (`StarterHousing`, four fixed resonances from 430 Hz to 2.1 kHz; a diesel's 18% lower, each starter's a few percent its own). `270 + 1.12 * rpm`
-    strikes a second: a true count would be a rattle at 48 RPM. A stroke swells every band at once for about half its length, with a low grunt climbing under it, and strokes differ a little by cylinder. The gear comes in 35% high and is
-    pulled down to its pace in a tenth of a second, as the free motor meets the engine.
-  - *Letting go.* No whine winding down: in the recordings the gear is gone in a twentieth of a second. A crank that did not catch then rocks on its
-    compression, four clacks at 0.12, 0.27, 0.43 and 0.57 s, each fainter. One that caught does not (`setCaught`, from the engine's state).
-  - *The clanks.* `starter_engage` is a click and one broad clank as the teeth meet, `starter_release` the solenoid dropping and the
-    pinion stopping behind it (`tools/starter_sounds.py`). Neither has a motor in it now. They play at 0.5 and 0.4 on
-    a Starter, 0.45 and 0.35 on a Heavy Starter.
-  - *Level.* A-weighted, about 7 dB (Starter) and 9.5 dB (Heavy Starter) under the voice matched to recordings, and never past 0.9 of full
-    scale. Tests: `StarterSynthTest`; its rule that the gear outweigh everything else gave way to one that holds the tones picked.
+- **The starter (measured from a recording, picked by ear 2026-12-27).** Two voices built by hand from measurements of nineteen real
+  starters were rejected by the author (one a motor's hum, one "super annoying", the softened takes after it still not a starter).
+  What was accepted is measured from one recording and played on generated sound; no recording ships.
+  - *What is measured* (`tools/starter_voice.py`, which writes `starter_voice.bin`). A [truck's starter heard from inside the
+    cab](https://www.youtube.com/shorts/fnBBfkDAfLo): how loud each of 40 bands (50 Hz to 6 kHz) is every 5 ms through the first
+    second as the starter takes hold, and through one compression stroke (the average of the strokes in three seconds of cranking,
+    one every 85 ms), with its gear's pitch (151 strikes a second). By ear the author then had the strokes' rise and fall
+    exaggerated, the thud at the start taken out, and 0.42 of what the cab muffles put back, judged against a
+    [starter recorded outdoors](https://bigsoundbank.com/car-difficult-start-s0872.html).
+  - *The voice* (`StarterSynth`, pure). Gear teeth and noise through those 40 bands, each set from the table. The strokes come at
+    the truck's pace, about twelve a second, not the pistons': at the game's cranking speeds that would be two a second, which
+    sounds like no starter. A faster crank raises the whole voice a little (at most 1.2 times), a diesel runs it 13% slower, the
+    Heavy Starter 20% slower (`StarterVoice`), each starter is a few percent its own, and each cylinder's stroke has its own weight.
+  - *Letting go.* The gear is gone in a few hundredths of a second. A crank that did not catch then rocks on its compression, four
+    knocks at 0.12, 0.27, 0.43 and 0.57 s, each fainter. One that caught does not (`setCaught`, from the engine's state).
+  - *The clanks.* `starter_release`, the pinion coming out, plays at 0.3. `starter_engage` is no longer played, as the voice's own
+    first second is its taking hold; the sound event stays registered.
+  - *Level.* As loud, A-weighted, as the voice before it, and never past 0.9 of full scale. Tests: `StarterSynthTest`.
 - **Hot metal (set beside recordings 2026-12-25).** A tick was one 3 kHz tone ringing for 17 ms, which is a glass. In recordings of a cast-iron stove, two
   ovens, a flue pipe, a sheet-metal roof, a sauna stove and sheet metal in the sun (Internet Archive, BigSoundBank; none ships, and no
   recording of an engine cooling was found that could be used) a tick is 20 to 90 modes spread evenly over 1.5 to 10 kHz, most gone in 2 ms.

@@ -14,7 +14,7 @@ import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.EnumSource;
 
 /**
- * The streamed starter: its strokes come at the engine's own rate and are plainly heard in the level, it glides
+ * The streamed starter: its strokes come at a starter's pace and are plainly heard in the level, it glides
  * through a speed reported in steps without clicking, stays bounded, and winds down to silence after letting go.
  * Writes previews to build/starter-preview to listen to.
  */
@@ -74,21 +74,28 @@ class StarterSynthTest {
 		return peak;
 	}
 
+	/** Compression strokes a second, once it has taken hold. */
+	private static double strokeRate(StarterVoice voice, float rpm, int cylinders, boolean diesel) {
+		StarterSynth synth = new StarterSynth(7, voice);
+		crank(synth, rpm, cylinders, diesel, 1);
+		double before = synth.strokes();
+		crank(synth, rpm, cylinders, diesel, 3);
+		return (synth.strokes() - before) / 3;
+	}
+
 	@ParameterizedTest
 	@EnumSource(StarterVoice.class)
-	void strokesComeAtTheEnginesOwnRate(StarterVoice voice) {
-		// Once spun up, a V8 cranked at 150 rpm compresses ten times a second, a four five, a diesel or not: the crank
-		// slows into each stroke but keeps the starter's speed on average
-		for (boolean diesel : new boolean[] { true, false })
-			for (int cylinders : new int[] { 8, 4 }) {
-				StarterSynth synth = new StarterSynth(1, voice);
-				crank(synth, 150, cylinders, diesel, 1);
-				double before = synth.strokes();
-				crank(synth, 150, cylinders, diesel, 2);
-				double rate = (synth.strokes() - before) / 2;
-				assertEquals(cylinders * 150 / 120.0, rate, 0.02 * cylinders * 150 / 120.0,
-					cylinders + " cylinders at 150 rpm, diesel " + diesel);
-			}
+	void strokesComeAtAStartersPaceNotThePistons(StarterVoice voice) {
+		// At the pistons' own pace the game's speeds gave two strokes a second, which nothing about a starter sounds like. The
+		// author picked a truck's pace by ear (2026-12-27): about twelve, the heavy starter's voice run slower
+		double usual = strokeRate(voice, 48, 4, false);
+		assertEquals(11.7 * voice.speed, usual, 0.7);
+		for (int cylinders : new int[] { 1, 8 })
+			assertEquals(usual, strokeRate(voice, 48, cylinders, false), 0.03 * usual, cylinders + " cylinders");
+		assertEquals(0.87 * usual, strokeRate(voice, 48, 4, true), 0.03 * usual, "a diesel is slower");
+		double hand = strokeRate(voice, 16, 4, false), fast = strokeRate(voice, 600, 4, false);
+		assertTrue(hand > 0.87 * usual && hand < 0.93 * usual, "a slow crank slows it a little: " + hand);
+		assertTrue(fast > 1.17 * usual && fast < 1.23 * usual, "a fast one hurries it, and no further: " + fast);
 	}
 
 	@Test
@@ -98,46 +105,22 @@ class StarterSynthTest {
 
 	@ParameterizedTest
 	@EnumSource(StarterVoice.class)
-	void eachStrokeIsPlainlyHeardInTheLevel(StarterVoice voice) {
-		// The engines the author tried: a diesel V8 on a button, a diesel V6 on a hand crank
-		float[][] engines = { { 150, 8 }, { 64, 6 }, { 200, 4 } };
-		for (float[] engine : engines) {
-			short[] x = crank(new StarterSynth(7, voice), engine[0], (int) engine[1], true, 3);
-			double[] env = envelope(x, SR);
-			double rate = engine[0] / 60 * engine[1] / 2;
-			double at = swingAt(env, rate);
-			double off = swingAt(env, rate * 1.37);
-			assertTrue(at > 0.35, engine[1] + " cylinders at " + engine[0] + " rpm: loudness swings only " + at + " with each stroke");
-			assertTrue(at > 3 * off, "the swing is at the stroke rate (" + at + "), not elsewhere (" + off + ")");
-		}
-	}
-
-	@ParameterizedTest
-	@EnumSource(StarterVoice.class)
-	void atTheSpeedsTheGameTurnsEachStrokeIsHeardOnAnySpeaker(StarterVoice voice) {
-		// The author heard only the whir in game: at 48 RPM on batteries, or 32 by hand, the rhythm sat below 150 Hz, which
-		// most speakers lose, and a steady gear tone filled the range they carry. There, each stroke must rise and fall
-		float[][] engines = { { 48, 4 }, { 48, 8 }, { 32, 4 } };
-		for (float[] engine : engines) {
-			String what = (int) engine[1] + " cylinders at " + (int) engine[0] + " rpm";
-			short[] x = crank(new StarterSynth(7, voice), engine[0], (int) engine[1], false, 3);
-			double[] all = toDouble(x, SR);
-			double[] heard = band(all, 250, 2000);
-			double[] windows = rms(heard, SR / 20);
-			double loudest = 0, quietest = Double.MAX_VALUE;
-			for (double w : windows) {
-				loudest = Math.max(loudest, w);
-				quietest = Math.min(quietest, w);
+	void eachStrokeIsHeardOnAnySpeaker(StarterVoice voice) {
+		for (float[] engine : CRANKED)
+			for (boolean diesel : new boolean[] { false, true }) {
+				String what = (int) engine[1] + " cylinders at " + (int) engine[0] + " rpm, diesel " + diesel;
+				StarterSynth synth = new StarterSynth(7, voice);
+				crank(synth, engine[0], (int) engine[1], diesel, 1);
+				double before = synth.strokes();
+				double[] all = toDouble(crank(synth, engine[0], (int) engine[1], diesel, 3), 0);
+				double rate = (synth.strokes() - before) / 3;
+				double[] env = envelope(toShort(band(all, 400, 1100)), 0);
+				double at = swingAt(env, rate);
+				assertTrue(at > 0.6, what + ": the audible range swings only " + at + " with each stroke");
+				assertTrue(at > 3 * swingAt(env, rate * 1.37), what + ": the swing is at the stroke rate, not elsewhere");
+				double share = energy(band(all, 400, 2000)) / energy(all);
+				assertTrue(share > 0.12, what + ": only " + share + " of the sound is where a speaker carries it");
 			}
-			double rise = 20 * Math.log10(loudest / quietest);
-			assertTrue(rise > 12, what + ": the audible range rises only " + rise + " dB with each stroke");
-			double rate = engine[0] / 60 * engine[1] / 2;
-			double[] env = envelope(toShort(heard), 0);
-			double at = swingAt(env, rate);
-			assertTrue(at > 0.6 && at > 3 * swingAt(env, rate * 1.37), what + ": the audible range swings " + at + " at the stroke rate");
-			double share = energy(band(all, 400, 2000)) / energy(all);
-			assertTrue(share > 0.08, what + ": only " + share + " of the sound is where a speaker carries it");
-		}
 	}
 
 	private static double[] toDouble(short[] x, int from) {
@@ -288,19 +271,19 @@ class StarterSynthTest {
 
 	@Test
 	void eachVoiceKeepsTheToneTheAuthorPicked() {
-		// Set level with recordings, more than 0.45 of it from 400 Hz to 2.5 kHz, the voice was "super annoying" in game. The
-		// author picked these two by ear (2026-12-26): a duller gear, and for the heavy starter a round motor with little gear in it
+		// Picked by ear (2026-12-27) from takes made after a truck's starter, its cab's muffling part undone: brighter than the
+		// voices of the day before, and the heavy starter's the same one run slower, so deeper
 		for (float[] engine : CRANKED)
 			for (boolean diesel : new boolean[] { false, true }) {
 				String what = (int) engine[1] + " cylinders at " + (int) engine[0] + " rpm, diesel " + diesel;
-				double gear = share(StarterVoice.GEAR, engine, diesel, 400, 2500);
-				double motor = share(StarterVoice.MOTOR, engine, diesel, 400, 2500);
-				assertTrue(gear > 0.27, what + ": the gear is " + gear);
-				assertTrue(gear > 1.5 * motor, what + ": the heavy starter has as much gear in it, " + motor + " against " + gear);
-				double hum = share(StarterVoice.GEAR, engine, diesel, 30, 200);
-				assertTrue(hum < 0.35, what + ": the hum is " + hum);
+				double plain = share(StarterVoice.GEAR, engine, diesel, 400, 2500);
+				double heavy = share(StarterVoice.MOTOR, engine, diesel, 400, 2500);
+				assertTrue(plain > 0.22, what + ": the starter is " + plain);
+				assertTrue(heavy < 0.8 * plain, what + ": the heavy starter is no deeper, " + heavy + " against " + plain);
+				double bass = share(StarterVoice.GEAR, engine, diesel, 30, 200);
+				assertTrue(bass < 0.22, what + ": the bass is " + bass);
 				double carried = share(StarterVoice.MOTOR, engine, diesel, 250, 2000);
-				assertTrue(carried > 0.17, what + ": only " + carried + " of the heavy starter is where a speaker carries it");
+				assertTrue(carried > 0.35, what + ": only " + carried + " of the heavy starter is where a speaker carries it");
 			}
 	}
 
@@ -308,7 +291,7 @@ class StarterSynthTest {
 	@EnumSource(StarterVoice.class)
 	void itDoesNotGrate(StarterVoice voice) {
 		// Where the ear is sharpest: the voice that grated had over half its sound here
-		double most = voice == StarterVoice.GEAR ? 0.08 : 0.04;
+		double most = voice == StarterVoice.GEAR ? 0.11 : 0.09;
 		for (float[] engine : CRANKED)
 			for (boolean diesel : new boolean[] { false, true }) {
 				double harsh = share(voice, engine, diesel, 1000, 4000);

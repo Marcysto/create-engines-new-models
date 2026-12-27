@@ -2,7 +2,8 @@
 
   starter_whir     a steady loop of the motor's whine. Not played: the game streams a starter from StarterSynth (Java),
                    which follows the engine's real compression strokes; this recording only stands behind the event.
-  starter_engage   the solenoid throwing the pinion into the ring gear: a click, then one broad clank as the teeth meet
+  starter_engage   the solenoid throwing the pinion into the ring gear: a click, then one broad clank as the teeth meet.
+                   Not played since the streamed voice has its own taking hold; kept, as its sound event is
   starter_release  the pinion backing out: a clack as the solenoid drops, and the pinion stopping behind it
 
 The last two were set beside recordings of real starters (docs/DESIGN.md), none of which ships.
@@ -57,7 +58,7 @@ CASE = [(900, -10), (1800, -2), (3500, 0), (7000, -8)]
 
 def starter_engage(seed=41):
     """The solenoid throwing the pinion into the ring gear: its plunger's click, then one broad clank with the teeth
-    bouncing into mesh behind it. The motor taking up is StarterSynth's, which starts at the same moment."""
+    bouncing into mesh behind it."""
     rng = np.random.default_rng(seed)
     n = int(0.26 * SR)
     t = np.arange(n) / SR
