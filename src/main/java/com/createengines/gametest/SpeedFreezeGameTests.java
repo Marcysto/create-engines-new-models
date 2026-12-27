@@ -3,6 +3,7 @@ package com.createengines.gametest;
 import static com.createengines.gametest.EngineRigs.*;
 
 import java.util.HashSet;
+import java.util.Locale;
 import java.util.Random;
 import java.util.Set;
 
@@ -15,6 +16,7 @@ import com.createengines.content.rotor.RotorHousingBlockEntity;
 import com.createengines.content.transmission.Gears;
 import com.createengines.content.transmission.TransmissionBlockEntity;
 import com.createengines.engine.EngineSummary;
+import com.createengines.engine.sim.Tuning;
 import com.createengines.registry.CEBlocks;
 import com.createengines.registry.CEFluids;
 import com.simibubi.create.AllBlocks;
@@ -187,7 +189,10 @@ public class SpeedFreezeGameTests {
 	 */
 	static void watch(GameTestHelper helper, Rig rig, BlockPos far) {
 		Set<Float> speeds = new HashSet<>();
+		StringBuilder history = new StringBuilder();
 		EveryTick.run(helper, () -> {
+			if (helper.getTick() % 50 == 0 && helper.getTick() < END)
+				note(history, helper, rig);
 			// Not on the last tick: a test that has just passed there has had its moving structure taken away again
 			if (helper.getTick() < REV_FROM || helper.getTick() >= END)
 				return;
@@ -198,7 +203,7 @@ public class SpeedFreezeGameTests {
 			CrankshaftBlockEntity crank = helper.getBlockEntity(rig.at(TestEngine.PRIMARY));
 			float sent = crank.getGeneratedSpeed();
 			if (sent == 0)
-				helper.fail(stopped(helper, rig));
+				helper.fail(stopped(helper, rig) + " History (tick:rpm/oil/heat/load):" + history);
 			float turning = crank.getTheoreticalSpeed();
 			speeds.add(sent);
 			helper.assertFalse(crank.hasSource(), "At tick " + helper.getTick() + " something else drives the crank at "
@@ -242,7 +247,18 @@ public class SpeedFreezeGameTests {
 		BatteryBlockEntity battery = helper.getBlockEntity(rig.at(TestEngine.BATTERY));
 		return "At tick " + helper.getTick() + " (game time " + helper.getLevel().getGameTime() + ") the engine stopped: fuel "
 			+ housing.tank().getFluidAmount() + ", oil " + housing.oilTank().getFluidAmount() + ", battery " + battery.charge()
-			+ ", " + summary(helper, rig);
+			+ ", raining " + helper.getLevel().isRaining() + ", wear mode " + Tuning.wearMode + ", speed limit "
+			+ AllConfigs.server().kinetics.maxRotationSpeed.get() + ", " + summary(helper, rig);
+	}
+
+	/** One entry of a rig's history: passing runs have read the same here, so a stall shows where it parted from them. */
+	private static void note(StringBuilder history, GameTestHelper helper, Rig rig) {
+		if (helper.getLevel().getBlockEntity(helper.absolutePos(rig.at(TestEngine.PRIMARY))) instanceof CrankshaftBlockEntity crank
+			&& crank.summary() != null) {
+			EngineSummary now = crank.summary();
+			history.append(String.format(Locale.ROOT, " %d:%.1f/%.3f/%.3f/%.3f", helper.getTick(), now.rpm(), now.lubrication(),
+				now.temperature(), now.loadTorque()));
+		}
 	}
 
 	static void shaft(GameTestHelper helper, BlockPos at) {
