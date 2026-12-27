@@ -2,6 +2,7 @@ package com.createengines.content.differential;
 
 import java.util.List;
 
+import com.createengines.engine.ServerLimits;
 import com.createengines.advancement.Operators;
 import com.createengines.content.GoggleLines;
 import com.createengines.engine.FlickerBudget;
@@ -16,7 +17,6 @@ import com.simibubi.create.content.kinetics.base.KineticBlockEntity;
 import com.simibubi.create.content.kinetics.transmission.SplitShaftBlockEntity;
 import com.simibubi.create.foundation.blockEntity.behaviour.BlockEntityBehaviour;
 import com.simibubi.create.foundation.blockEntity.behaviour.scrollValue.ScrollValueBehaviour;
-import com.simibubi.create.infrastructure.config.AllConfigs;
 
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
@@ -165,7 +165,7 @@ public class DifferentialBlockEntity extends SplitShaftBlockEntity {
 	}
 
 	private double ceiling() {
-		return DifferentialSplit.ceiling(getTheoreticalSpeed(), AllConfigs.server().kinetics.maxRotationSpeed.get());
+		return DifferentialSplit.ceiling(getTheoreticalSpeed(), ServerLimits.maxRotationSpeed());
 	}
 
 	public Shares shares() {

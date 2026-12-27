@@ -134,6 +134,26 @@ class ArchitectureRulesTest {
 		assertEquals(Set.of(), stale, "these no longer import client code; remove them from CLIENT_TOUCHING");
 	}
 
+	/**
+	 * Drawing and sound can run once more after leaving a world has unloaded its server configs, where a read throws. Create's
+	 * speed limit and {@code power.rpmScale} are read by both, so only {@code ServerLimits} and code that runs on the server
+	 * alone read them for themselves.
+	 */
+	@Test
+	void theSpeedSettingsAreReadThroughServerLimits() throws IOException {
+		Pattern direct = Pattern.compile("kinetics\\s*\\.\\s*maxRotationSpeed|RPM_SCALE\\s*\\.\\s*get\\b");
+		Set<String> found = new TreeSet<>();
+		for (Path path : sources()) {
+			String rel = rel(path);
+			if (!rel.startsWith("com/createengines/gametest/") && direct.matcher(Files.readString(path)).find())
+				found.add(rel);
+		}
+		assertEquals(new TreeSet<>(Set.of("com/createengines/engine/ServerLimits.java",
+			"com/createengines/engine/ShaftPublisher.java",
+			"com/createengines/content/pack/designer/BenchtopDesignerBlockEntity.java")), found,
+			"read these through ServerLimits where a client can get there");
+	}
+
 	/** The blocks, block entities and items a server loads must not be the ones that import client code. */
 	@Test
 	void serverSideClassesAreNotInTheClientTouchingList() {

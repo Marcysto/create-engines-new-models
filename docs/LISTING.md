@@ -313,6 +313,8 @@ changes how an existing engine behaves says so in its changelog. More on
 - Fixed, **goggle readings that stopped following a slow change**: the Engine Governor, MAF Sensor, Carburetor, Supercharger
   and Dynamometer compared each reading with the one just before it instead of the one the goggles last showed, so an engine
   that drifted slowly could go on drifting with the goggles still on the old figure. They now follow it however slowly it moves.
+- Fixed, **a crash while leaving a world**: the game could stop with "Cannot get config value before config is loaded" if a
+  Differential, a plate or an engine's sound was drawn or ticked in the moment after the world's settings had been unloaded.
 - Fixed, **an alternator that made nothing after its engine broke**: broken or split while its batteries were cranking it, an
   engine left its alternators switched off, so turning them from something else charged nothing until the engine was whole again.
 - Fixed, **the Bank Builder's preview hiding what is in the way**: a cell that something blocks was meant to be outlined through

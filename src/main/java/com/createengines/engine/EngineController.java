@@ -44,7 +44,6 @@ import com.createengines.engine.topology.EngineLayout.Turbo;
 import com.createengines.engine.topology.PrecisionParts;
 import com.createengines.registry.CEDataMaps;
 import com.simibubi.create.content.kinetics.base.KineticBlockEntity;
-import com.simibubi.create.infrastructure.config.AllConfigs;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -707,11 +706,11 @@ public final class EngineController {
 
 	/** How many times as fast as the engine its shaft turns ({@code power.rpmScale}, see {@link OutputGearing}). */
 	public static double speedScale() {
-		return OutputGearing.scale(CEConfig.RPM_SCALE.get(), AllConfigs.server().kinetics.maxRotationSpeed.get());
+		return OutputGearing.scale(ServerLimits.rpmScale(), ServerLimits.maxRotationSpeed());
 	}
 
 	static float engineLimit() {
-		return (float) OutputGearing.engineLimit(speedScale(), AllConfigs.server().kinetics.maxRotationSpeed.get());
+		return (float) OutputGearing.engineLimit(speedScale(), ServerLimits.maxRotationSpeed());
 	}
 
 	/**

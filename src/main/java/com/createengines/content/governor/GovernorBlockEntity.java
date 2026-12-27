@@ -2,6 +2,7 @@ package com.createengines.content.governor;
 
 import java.util.List;
 
+import com.createengines.engine.ServerLimits;
 import com.createengines.content.GoggleLines;
 import com.createengines.content.SavedNumbers;
 import com.createengines.content.SentReading;
@@ -16,7 +17,6 @@ import com.simibubi.create.foundation.blockEntity.behaviour.BehaviourType;
 import com.simibubi.create.foundation.blockEntity.behaviour.BlockEntityBehaviour;
 import com.simibubi.create.foundation.blockEntity.behaviour.ValueBoxTransform;
 import com.simibubi.create.foundation.blockEntity.behaviour.scrollValue.ScrollValueBehaviour;
-import com.simibubi.create.infrastructure.config.AllConfigs;
 
 import net.createmod.catnip.lang.LangBuilder;
 import net.createmod.catnip.math.VecHelper;
@@ -97,7 +97,7 @@ public class GovernorBlockEntity extends SmartBlockEntity implements IHaveGoggle
 	 * lower limit does not shorten the dial, so a speed already set or held in a blueprint stays good.
 	 */
 	public static int maxTarget() {
-		return Math.max(MAX_TARGET, AllConfigs.server().kinetics.maxRotationSpeed.get());
+		return Math.max(MAX_TARGET, ServerLimits.maxRotationSpeed());
 	}
 
 	/** The speed the governor holds, RPM. */

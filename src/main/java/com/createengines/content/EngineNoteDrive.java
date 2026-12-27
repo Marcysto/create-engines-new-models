@@ -1,11 +1,10 @@
 package com.createengines.content;
 
+import com.createengines.engine.ServerLimits;
 import com.createengines.config.CEClientConfig;
-import com.createengines.config.CEConfig;
 import com.createengines.content.crankshaft.CrankshaftBlockEntity;
 import com.createengines.engine.EngineSummary;
 import com.createengines.engine.sim.OutputGearing;
-import com.simibubi.create.infrastructure.config.AllConfigs;
 
 /**
  * Hands one {@link EngineNoteSynth} what its engine is doing each tick, aimed ahead by the time the audio waits to be
@@ -63,8 +62,7 @@ final class EngineNoteDrive {
 	void drive(EngineNoteSynth synth, CrankshaftBlockEntity crank, EngineSummary summary, double phase, long seenAt) {
 		EngineNoteSynth.Params wanted = EngineNoteSound.params(summary);
 		float drawn = crank.getTheoreticalSpeed();
-		synth.setTopRpm((float) OutputGearing.shaftLimit(CEConfig.RPM_SCALE.get(),
-			AllConfigs.server().kinetics.maxRotationSpeed.get()));
+		synth.setTopRpm((float) OutputGearing.shaftLimit(ServerLimits.rpmScale(), ServerLimits.maxRotationSpeed()));
 		// The firings follow the drawn crank, whose speed the engine sends only every half second or so and in steps of a
 		// few percent (ShaftPublisher): heard as the pitch, those were stairs. The voice rises with the engine's own speed,
 		// and so do the firings once there are too many to tell apart. That too is only sent now and then, so both glide.
