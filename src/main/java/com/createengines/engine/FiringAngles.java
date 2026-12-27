@@ -44,6 +44,21 @@ public final class FiringAngles {
 		return angles;
 	}
 
+	/**
+	 * The gaps between consecutive firings around the cycle, from angles already sorted. Cylinders that fire together are 0
+	 * apart, and only the last gap goes round the end of the cycle. Empty when under two fire.
+	 */
+	static float[] intervals(float[] sorted) {
+		if (sorted.length < 2)
+			return new float[0];
+		float[] intervals = new float[sorted.length];
+		int last = sorted.length - 1;
+		for (int i = 0; i < last; i++)
+			intervals[i] = sorted[i + 1] - sorted[i];
+		intervals[last] = sorted[0] + 720 - sorted[last];
+		return intervals;
+	}
+
 	private static int wrap(int tenths) {
 		return Math.floorMod(tenths, CYCLE_TENTHS);
 	}

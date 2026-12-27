@@ -249,15 +249,7 @@ public record EngineSummary(EngineState state, float rpm, float availableTorque,
 
 	/** Gaps between consecutive firings around the 720° cycle. */
 	public float[] firingIntervals() {
-		if (firingAngles.length < 2)
-			return new float[0];
-		float[] intervals = new float[firingAngles.length];
-		for (int i = 0; i < firingAngles.length; i++) {
-			float next = firingAngles[(i + 1) % firingAngles.length];
-			float gap = next - firingAngles[i];
-			intervals[i] = gap <= 0 ? gap + 720 : gap;
-		}
-		return intervals;
+		return FiringAngles.intervals(firingAngles);
 	}
 
 	/** Whether the sync-worthy figures differ noticeably. */

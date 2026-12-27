@@ -91,6 +91,20 @@ class FiringAnglesTest {
 	}
 
 	@Test
+	void cylindersThatFireTogetherAreNoDegreesApart() {
+		assertArrayEquals(new float[] {0, 360, 0, 360}, FiringAngles.intervals(new float[] {0, 0, 360, 360}));
+		assertArrayEquals(new float[] {0, 720}, FiringAngles.intervals(new float[] {90, 90}));
+		assertArrayEquals(new float[] {0, 0, 0, 720}, FiringAngles.intervals(new float[] {5, 5, 5, 5}));
+	}
+
+	@Test
+	void theLastGapGoesRoundTheEndOfTheCycle() {
+		assertArrayEquals(new float[] {180, 180, 180, 180}, FiringAngles.intervals(new float[] {90, 270, 450, 630}));
+		assertEquals(0, FiringAngles.intervals(new float[] {90}).length);
+		assertEquals(0, FiringAngles.intervals(new float[0]).length);
+	}
+
+	@Test
 	void noAnglesIsNoAngles() {
 		assertEquals(0, FiringAngles.toTenths(new float[0]).length);
 		assertEquals(0, FiringAngles.fromTenths(new int[0]).length);

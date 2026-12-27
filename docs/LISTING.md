@@ -323,6 +323,9 @@ changes how an existing engine behaves says so in its changelog. More on
 - Fixed, **frost and rime that moved in jerks in an old world**: past some weeks of play, frost on a cold engine and the rime of
   a nitrous leak grew and faded in steps, coarser the older the world.
 - Fixed, **a blueprint import refused while the game is frozen**: under `/tick freeze` the wait between two imports never ended.
+- Fixed, **firing intervals of cylinders that fire together**: goggles and the Benchtop Designer counted them as 720° apart
+  instead of 0° (two pairs read `720° / 360° / 720° / 360°`, now `0° / 360° / 0° / 360°`). The sneaking goggles' hint for a
+  rough engine blames the spacing whenever two fire together. Reported by Levi.
 - Fixed, **a Transmission that left its redstone gear**: with a chunk beside it not loaded, it took its signal for gone and
   shifted to the gear on its panel. It now holds its gear until it can read the signal.
 - Fixed, **the mod's own flywheels behind a shaft led to no engine**: with a shaft between it and the crank, a Dynamometer, Black

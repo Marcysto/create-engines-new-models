@@ -7,7 +7,7 @@ package com.createengines.engine.sim;
 public enum RoughCause {
 	/** Some cylinders are not firing, so the rest fire in bunches. */
 	MISFIRING,
-	/** The gaps between firings differ a lot: the cam or throw angles are not spread evenly. */
+	/** Cylinders fire together, or the gaps between firings differ a lot: the cam or throw angles are not spread evenly. */
 	UNEVEN,
 	/** Two cylinders or fewer: each pulse is a large share of the cycle, and only mass smooths it. */
 	FEW_CYLINDERS,
@@ -27,9 +27,13 @@ public enum RoughCause {
 			return MISFIRING;
 		if (intervals.length >= 2) {
 			double longest = 0;
-			for (float gap : intervals)
+			double shortest = 720;
+			for (float gap : intervals) {
 				longest = Math.max(longest, gap);
-			if (longest > UNEVEN_RATIO * 720.0 / intervals.length)
+				shortest = Math.min(shortest, gap);
+			}
+			// Under a degree apart is one firing, as FiringPattern counts it
+			if (shortest < 1 || longest > UNEVEN_RATIO * 720.0 / intervals.length)
 				return UNEVEN;
 		}
 		return cylinders <= 2 ? FEW_CYLINDERS : LIGHT;

@@ -21,6 +21,19 @@ class RoughCauseTest {
 	}
 
 	@Test
+	void cylindersFiringTogetherAreUnevenEvenWhenNoGapIsLong() {
+		// six cylinders, two together: the longest gap, 144, is under the ratio's 150
+		assertEquals(RoughCause.UNEVEN, RoughCause.of(6, 6, new float[] {0, 144, 144, 144, 144, 144}));
+	}
+
+	@Test
+	void theLimitsThemselvesAreNotBlamed() {
+		// a degree apart is two firings, and a longest gap of exactly 1.25 times the even one is allowed
+		assertEquals(RoughCause.LIGHT, RoughCause.of(6, 6, new float[] {1, 143, 144, 144, 144, 144}));
+		assertEquals(RoughCause.LIGHT, RoughCause.of(4, 4, new float[] {225, 165, 165, 165}));
+	}
+
+	@Test
 	void fewEvenCylindersAreBlamedOnTheCount() {
 		assertEquals(RoughCause.FEW_CYLINDERS, RoughCause.of(1, 1, new float[0]));
 		assertEquals(RoughCause.FEW_CYLINDERS, RoughCause.of(2, 2, new float[] {360, 360}));
