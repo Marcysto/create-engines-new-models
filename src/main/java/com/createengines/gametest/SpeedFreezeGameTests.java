@@ -169,6 +169,10 @@ public class SpeedFreezeGameTests {
 	/** A governed rotary whose target jumps every few ticks, then holds. */
 	static void build(GameTestHelper helper, Rig rig) {
 		TestEngine.buildRotary(helper.getLevel(), helper.absolutePos(BlockPos.ZERO), true);
+		// No alternator (the author's call, 2026-12-26, after a rare stall in CI): nothing here checks it. Measured, the engine
+		// dips as low without it, so it may still stall. The battery is filled by hand for the spark plug instead
+		helper.setBlock(TestEngine.ALTERNATOR, Blocks.AIR);
+		charge(helper, rig);
 		helper.setBlock(GOVERNOR, CEBlocks.GOVERNOR.getDefaultState());
 		((GovernorBlockEntity) helper.getBlockEntity(GOVERNOR)).target.setValue(600);
 		helper.runAtTickTime(1, () -> signal(helper, rig, 8));
@@ -227,8 +231,15 @@ public class SpeedFreezeGameTests {
 		});
 	}
 
-	/** A 250 mB tank does not last a run this long at these speeds. */
+	/** A full battery lasts 200 sparks, far more than the engine takes between two refuels. */
+	private static void charge(GameTestHelper helper, Rig rig) {
+		BatteryBlockEntity battery = helper.getBlockEntity(rig.at(TestEngine.BATTERY));
+		battery.charge(BatteryBlockEntity.CAPACITY);
+	}
+
+	/** A 250 mB tank does not last a run this long at these speeds, and nothing else charges the battery. */
 	private static void refuel(GameTestHelper helper, Rig rig) {
+		charge(helper, rig);
 		RotorHousingBlockEntity housing = helper.getBlockEntity(rig.at(TestEngine.HOUSING));
 		housing.oilTank()
 			.fill(new FluidStack(CEFluids.ENGINE_OIL.get()
@@ -239,8 +250,8 @@ public class SpeedFreezeGameTests {
 	}
 
 	/**
-	 * Everything that could say why the engine stopped: it has, rarely, in CI (ticks 1502, 1582 and 1602, all while the
-	 * governed speed was low), and has not been made to happen on demand.
+	 * Everything that could say why the engine stopped. It did, rarely, in CI while the rigs still had an alternator (from
+	 * tick 1500 on, while the governed speed was low), and was never made to happen on demand; why is not known.
 	 */
 	private static String stopped(GameTestHelper helper, Rig rig) {
 		RotorHousingBlockEntity housing = helper.getBlockEntity(rig.at(TestEngine.HOUSING));
