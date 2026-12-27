@@ -323,6 +323,10 @@ changes how an existing engine behaves says so in its changelog. More on
 - Fixed, **frost and rime that moved in jerks in an old world**: past some weeks of play, frost on a cold engine and the rime of
   a nitrous leak grew and faded in steps, coarser the older the world.
 - Fixed, **a blueprint import refused while the game is frozen**: under `/tick freeze` the wait between two imports never ended.
+- Fixed, **endless power from a Summing Differential wired back to itself** (existing builds can be affected): two of them
+  feeding each other's sides added the other's output to their own for ever, and an engine at a side whose crankshaft was
+  also on the output's line was counted twice. A side that the output is wired back into, directly or through other Summing
+  Differentials, now gives nothing, as a shaft looped straight back already did. Unhook that side from the output.
 - Fixed, **firing intervals of cylinders that fire together**: goggles and the Benchtop Designer counted them as 720° apart
   instead of 0° (two pairs read `720° / 360° / 720° / 360°`, now `0° / 360° / 0° / 360°`). The sneaking goggles' hint for a
   rough engine blames the spacing whenever two fire together. Reported by Levi.

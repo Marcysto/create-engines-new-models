@@ -37,7 +37,7 @@ import net.minecraft.world.level.block.state.BlockState;
  * network is stressed by it ({@link PlainDraw}).
  * <p>
  * It does not join the engines' networks: only its output face has a shaft. An engine with nothing else on its crank has
- * only this to carry.
+ * only this to carry. A side that the output is wired back into gives nothing ({@link OutputLoop}).
  */
 public class SummingDifferentialBlockEntity extends GeneratingKineticBlockEntity implements OutsideLoadSource {
 
@@ -179,6 +179,13 @@ public class SummingDifferentialBlockEntity extends GeneratingKineticBlockEntity
 		return crank;
 	}
 
+	/** What is at one side: the engine's primary crank, else a plain input, else null. */
+	KineticBlockEntity input(Direction.AxisDirection sign) {
+		Direction face = Direction.get(sign, inputs());
+		CrankshaftBlockEntity crank = primaryOf(crankAt(face));
+		return crank != null ? crank : plainAt(face);
+	}
+
 	/** The speed of the crank at one input face as shown (signed), 0 with none: what the side gear there turns at. */
 	public float sideSpeed(Direction.AxisDirection sign) {
 		Direction face = Direction.get(sign, inputs());
@@ -220,8 +227,11 @@ public class SummingDifferentialBlockEntity extends GeneratingKineticBlockEntity
 		// Two sides on one network, at least one of them plain, have its spare once between them
 		boolean oneNetwork = (plainA != null || plainB != null)
 			&& PlainDraw.sameNetwork(a != null ? a : plainA, b != null ? b : plainB);
-		float capA = a != null ? a.publishedCapacity() : spare(drawA, plainA, oneNetwork ? plainB : null);
-		float capB = b != null ? b.publishedCapacity() : spare(drawB, plainB, oneNetwork ? plainA : null);
+		// What the output is wired back into has nothing of its own to give
+		float capA = OutputLoop.closes(a != null ? a : plainA, this) ? 0
+			: a != null ? a.publishedCapacity() : drawA.spare(plainA, oneNetwork ? plainB : null);
+		float capB = OutputLoop.closes(b != null ? b : plainB, this) ? 0
+			: b != null ? b.publishedCapacity() : drawB.spare(plainB, oneNetwork ? plainA : null);
 		double share = shareOfA();
 		// Coupled lines make one engine of both sides: it has its capacity once, part of it to each side
 		boolean oneEngine = a != null && a == b;
@@ -274,11 +284,6 @@ public class SummingDifferentialBlockEntity extends GeneratingKineticBlockEntity
 
 	/** What the goggles show, as finely as they show it: the loads to a tenth and the shares in percent. */
 	private record Readout(long loadA, long loadB, int shareA, int shareB, DifferentialSum.Dropped dropped, float capacity) {
-	}
-
-	/** What a plain input can spare; nothing for one on the output's own network, which would be feeding itself. */
-	private float spare(PlainDraw draw, KineticBlockEntity plain, KineticBlockEntity sharing) {
-		return PlainDraw.sameNetwork(plain, this) ? 0 : draw.spare(plain, sharing);
 	}
 
 	/** What one side is asked to carry; nothing for a side with no input. */
