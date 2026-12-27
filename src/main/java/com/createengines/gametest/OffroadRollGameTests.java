@@ -39,19 +39,20 @@ public class OffroadRollGameTests {
 		level.setBlock(at, OffroadDifferentialGameTests.mountTowards(helper, mount, local, Direction.EAST), 3);
 		SableTestSupport.Held[] held = new SableTestSupport.Held[1];
 		helper.runAtTickTime(5, () -> held[0] = SableTestSupport.assemble(level, at, at, at.getY()));
-		// Driven along Z at 5 a second, then not driven and spun at 2 radians a second
-		for (int tick = 6; tick <= 40; tick++)
+		// Driven along Z at 5 a second, then not driven and spun at 2 radians a second. Driven only briefly: after some blocks it
+		// is out of this test's own space, where what it runs into stops it (as happened in a whole run of the suite)
+		for (int tick = 6; tick <= 15; tick++)
 			helper.runAtTickTime(tick, () -> SableTestSupport.drive(level, held[0], 0, 0, 5, 0));
-		helper.runAtTickTime(41, () -> {
+		helper.runAtTickTime(16, () -> {
 			BlockEntity wheel = level.getBlockEntity(SableTestSupport.find(level, held[0], mount));
 			helper.assertTrue(near(SableCompat.rollSpeed(wheel, Direction.EAST, 0, 0.75), 5, 0.5),
 				"A wheel facing the way it is carried rolls at that speed: " + SableCompat.rollSpeed(wheel, Direction.EAST, 0, 0.75));
 			helper.assertTrue(near(SableCompat.rollSpeed(wheel, Direction.EAST, Math.PI / 2, 0.75), 0, 0.5),
 				"Turned square across it, it does not roll: " + SableCompat.rollSpeed(wheel, Direction.EAST, Math.PI / 2, 0.75));
 		});
-		for (int tick = 42; tick <= 80; tick++)
+		for (int tick = 17; tick <= 55; tick++)
 			helper.runAtTickTime(tick, () -> SableTestSupport.drive(level, held[0], 0, 0, 0, 2));
-		helper.runAtTickTime(81, () -> {
+		helper.runAtTickTime(56, () -> {
 			BlockEntity wheel = level.getBlockEntity(SableTestSupport.find(level, held[0], mount));
 			// 0.75 out from the structure's centre, turning at 2 a second, the wheel's point moves at 1.5 along Z
 			double rolling = SableCompat.rollSpeed(wheel, Direction.EAST, 0, 0.75);

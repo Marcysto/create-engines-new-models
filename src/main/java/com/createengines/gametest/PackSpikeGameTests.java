@@ -1,6 +1,7 @@
 package com.createengines.gametest;
 
 import com.createengines.CreateEngines;
+import com.createengines.compat.sable.SableCompat;
 import com.createengines.config.CEConfig;
 import java.util.List;
 import java.util.Map;
@@ -26,6 +27,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.QuartPos;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.world.level.Level;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
@@ -172,6 +174,12 @@ public class PackSpikeGameTests {
 		CEConfig.applyTuning();
 	}
 
+	/** The air an engine should read in the block at {@code pos}: Sable's own pressure where it gives one, else by height. */
+	private static double airAt(Level level, BlockPos pos) {
+		double pressure = Tuning.sableAirPressure ? SableCompat.airPressure(level, pos) : Double.NaN;
+		return Double.isNaN(pressure) ? Altitude.density(pos.getY() + 0.5) : pressure;
+	}
+
 	/**
 	 * An engine in a design level reads the world at its anchor, the block the pack stands in, not at the far-off design cell:
 	 * its air thins with the anchor's height, and (with the setting on) takes the anchor's biome for its intake air.
@@ -190,18 +198,21 @@ public class PackSpikeGameTests {
 			helper.assertTrue(layout != null, "The design should scan");
 			CrankshaftBlockEntity crank = (CrankshaftBlockEntity) design.getBlockEntity(primary);
 
-			// Without an anchor the engine reads its own cell, which is at sea level here
+			// Without an anchor the engine reads its own cell, which is at sea level here: full air by height, though Sable's
+			// curve already has it a little thinner
+			double atCell = airAt(design, primary);
+			helper.assertTrue(SableCompat.installed() || atCell == 1, "The design cell should be at sea level: " + atCell);
 			crank.adoptLayout(layout, null);
-			helper.assertTrue(EngineAirProbe.ambientDensity(crank.controller()) == 1,
-				"Air at the design cell should be full: " + EngineAirProbe.ambientDensity(crank.controller()));
+			helper.assertTrue(Math.abs(EngineAirProbe.ambientDensity(crank.controller()) - atCell) < 1e-9,
+				"Air at the design cell should be " + atCell + ": " + EngineAirProbe.ambientDensity(crank.controller()));
 			crank.releaseEngine();
 
 			BlockPos high = helper.absolutePos(new BlockPos(0, 0, 0)).atY(300);
 			crank.anchorTo(new EngineAnchor(helper.getLevel(), high));
 			crank.adoptLayout(layout, null);
 			// The engine reads the middle of the block, as it does for a Sable structure
-			double expected = Altitude.density(300.5);
-			helper.assertTrue(expected < 1, "A block at 300 should have thin air: " + expected);
+			double expected = airAt(helper.getLevel(), high);
+			helper.assertTrue(expected < atCell, "A block at 300 should have thinner air than the design cell: " + expected);
 			helper.assertTrue(Math.abs(EngineAirProbe.ambientDensity(crank.controller()) - expected) < 1e-9,
 				"The engine should breathe the air at its anchor, " + expected + ", not " + EngineAirProbe.ambientDensity(crank.controller()));
 			for (int i = 0; i < 30; i++)
