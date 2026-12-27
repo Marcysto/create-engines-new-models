@@ -239,8 +239,9 @@ public class SpeedFreezeGameTests {
 	}
 
 	/**
-	 * Everything that could say why the engine stopped. It does, rarely, in CI (from tick 1500 on, while the governed speed
-	 * is low), and has not been made to happen on demand; why is not known.
+	 * Everything that could say why the engine stopped. It does now and then, from tick 1500 on: a low signal has the
+	 * governor shut the throttle, the charges drawn then are too lean to light, and the crank runs down before a later one
+	 * reaches ignition. About one copy in ten does, when this test is run as 100 of them.
 	 */
 	private static String stopped(GameTestHelper helper, Rig rig) {
 		RotorHousingBlockEntity housing = helper.getBlockEntity(rig.at(TestEngine.HOUSING));
