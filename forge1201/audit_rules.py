@@ -19,6 +19,8 @@ ADVANCEMENT_HOLDERS = ('for (var holder : server.getAdvancements()\n\t\t\t.getAl
                        + SHIM + 'RecipeHolder<>(each.getId(), each))\n\t\t\t.toList()) {')
 
 FILE_RULES = [
+    # 1.20.1 leaves a world by clearing the level
+    (BASE + 'client/smoke/OrderlyStop.java', r'minecraft\.disconnect\(\);', 'minecraft.clearLevel();'),
     # The sound bench is a ShowcaseRun, which the port does not carry
     (BASE + 'client/VisualSmokeTest.java', r'ShowcaseRunSoundBench\.register\(\);\s*return;',
      'throw new IllegalStateException("The sound bench (ShowcaseRunSoundBench) is not carried to the Forge port");'),

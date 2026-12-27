@@ -2,18 +2,15 @@ package com.createengines.client.smoke;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.server.IntegratedServer;
-import net.neoforged.neoforge.client.event.ClientTickEvent;
-import net.neoforged.neoforge.common.NeoForge;
 
 /**
- * Ends an unattended run with the world's server first and the game after it. Stopping the game with the server still
- * ticking closes the connection under packets the server is sending, and one of those logs "Exception caught in
- * connection" with a ClosedChannelException: an error in the log of a run in which every check passed, which cost the
- * Create 6.0.10-281 compatibility row a point on CI.
+ * Ends an unattended run with the world's server first, then the client's world, then the game. Stopping the game with the
+ * server still ticking closes the connection under packets the server is sending, which logs "Exception caught in
+ * connection". And a client left in the world while the server stops goes on ticking and drawing it with the world's settings
+ * unloaded, which crashed the game in some runs. So the client thread waits here for the server, and leaves the world before
+ * it does anything else.
  */
 final class OrderlyStop {
-
-	private static IntegratedServer stopping;
 
 	private OrderlyStop() {
 	}
@@ -21,20 +18,12 @@ final class OrderlyStop {
 	static void stop() {
 		Minecraft minecraft = Minecraft.getInstance();
 		IntegratedServer server = minecraft.getSingleplayerServer();
-		if (server == null) {
-			minecraft.stop();
-			return;
+		if (server != null) {
+			server.halt(true);
+			if (minecraft.level != null)
+				minecraft.level.disconnect();
+			minecraft.disconnect();
 		}
-		stopping = server;
-		NeoForge.EVENT_BUS.addListener(OrderlyStop::onClientTick);
-		server.halt(false);
-	}
-
-	private static void onClientTick(ClientTickEvent.Post event) {
-		if (stopping != null && stopping.isShutdown()) {
-			stopping = null;
-			Minecraft.getInstance()
-				.stop();
-		}
+		minecraft.stop();
 	}
 }
