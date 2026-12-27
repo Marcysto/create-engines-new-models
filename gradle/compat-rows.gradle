@@ -90,7 +90,9 @@ tasks.matching { it.name == 'runSmokeAuditKubejs' }.configureEach {
   // This row alone also ignores the error Struts, which the mod needs, logs as a dedicated server starts
   ownAllow: 'src/smoke/log-allowlist-bits-n-bobs.txt'],
  [name: 'Connected', folder: 'run/gametest-connected', mods: 'connectedRuntime',
-  require: 'create_engines.requireConnected']].each { row ->
+  require: 'create_engines.requireConnected',
+  // This row alone also ignores the loot tables Connected's jar cannot load without Dye Depot
+  ownAllow: 'src/smoke/log-allowlist-connected.txt']].each { row ->
     def rowDir = file(row.folder)
     def rowMods = configurations.getByName(row.mods).incoming.files
     def scripts = row.name == 'Kubejs'

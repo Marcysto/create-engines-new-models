@@ -118,7 +118,7 @@ public class PackCompatGameTests {
 			PackedEngine running = PackStoresGameTests.start(helper, design);
 			String problem = PackStoresGameTests.role(running, design, state -> state.is(vessel)) != PackRules.Role.FLUID
 				? "a vessel on a fuel pipe is not taken as the pack's tank" : null;
-			PackedEngineBlockEntity pack = PackUnpackGameTests.standingPack(helper, design, PackSize.HALF);
+			PackedEngineBlockEntity pack = PackUnpackGameTests.runningPack(helper, design, PackSize.HALF);
 			String refused = problem;
 			helper.runAfterDelay(100, () -> {
 				String found = refused;
@@ -128,6 +128,8 @@ public class PackCompatGameTests {
 						.summary()
 						.state() != EngineState.RUNNING)
 					found = "a pack fuelled from a vessel does not run";
+				// The starter stands where the engine is to be set down
+				PackRigs.clear(helper, PackRigs.starterAt(pack));
 				PackedDesign ran = pack.currentDesign();
 				PackUnpacker.Result result = unpack(helper, pack);
 				helper.assertTrue(result.status() == PackUnpacker.Status.UNPACKED, "It unpacks: " + result);

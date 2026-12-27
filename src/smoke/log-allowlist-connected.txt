@@ -1,0 +1,7 @@
+# Only in the Create: Connected GameTest row, added to log-allowlist.txt there and nowhere else (approved by the author,
+# 2026-12-26). Create: Connected 1.3.4 ships loot tables for 16 dyeing catalysts it registers only with Dye Depot
+# installed, so without that mod the game cannot load them. Nothing of this mod is involved. Delete this file when the
+# row moves to a Connected release without the errors.
+
+# Those tables' ERROR lines only, so any other loot table that fails to load still fails the row.
+Couldn't parse element ResourceKey\[minecraft:root / minecraft:loot_table\]:create_connected:blocks/dye_depot_([a-z_]+)_fan_dyeing_catalyst - Unknown registry key in ResourceKey\[minecraft:root / minecraft:item\]: create_connected:dye_depot_\1_fan_dyeing_catalyst$
