@@ -4,7 +4,7 @@
 something you never use, or something only the test machine runs into. And 100% does not mean you will see none: a score
 covers only what its checks try, not every way of playing the two together.
 
-[The run that made this score](https://github.com/Marcysto/create-engines-new-models/actions/runs/51443272806), with its logs and reports.
+[The run that made this score](https://github.com/Marcysto/create-engines-new-models/actions/runs/52174529939), with its logs and reports.
 
 ## Failed checks
 
@@ -16,5 +16,5 @@ An engine shrunk to the smallest size and left to gravity stays on the ground: i
 ## Failed GameTests
 
 ~~~text
-adesignenginereadstheworldatitsanchor failed at 1123727, -60, -7197537! Air at the design cell should be full: 0.9860938450892236
+awheelonamovingstructurerollsatthespeeditiscarriedat failed at -2687734, -60, 18241! A wheel facing the way it is carried rolls at that speed: 0.09974334115407957
 ~~~
