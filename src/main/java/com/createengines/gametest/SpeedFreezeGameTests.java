@@ -169,8 +169,8 @@ public class SpeedFreezeGameTests {
 	/** A governed rotary whose target jumps every few ticks, then holds. */
 	static void build(GameTestHelper helper, Rig rig) {
 		TestEngine.buildRotary(helper.getLevel(), helper.absolutePos(BlockPos.ZERO), true);
-		// No alternator (the author's call, 2026-12-26, after a rare stall in CI): nothing here checks it. Measured, the engine
-		// dips as low without it, so it may still stall. The battery is filled by hand for the spark plug instead
+		// No alternator (the author's call, 2026-12-26, after a rare stall in CI): nothing here checks it. It was no cure: the
+		// engine dips as low and has stalled in CI without it. The battery is filled by hand for the spark plug instead
 		helper.setBlock(TestEngine.ALTERNATOR, Blocks.AIR);
 		charge(helper, rig);
 		helper.setBlock(GOVERNOR, CEBlocks.GOVERNOR.getDefaultState());
@@ -250,8 +250,8 @@ public class SpeedFreezeGameTests {
 	}
 
 	/**
-	 * Everything that could say why the engine stopped. It did, rarely, in CI while the rigs still had an alternator (from
-	 * tick 1500 on, while the governed speed was low), and was never made to happen on demand; why is not known.
+	 * Everything that could say why the engine stopped. It does, rarely, in CI, with an alternator on the rig or none (from
+	 * tick 1500 on, while the governed speed is low), and has not been made to happen on demand; why is not known.
 	 */
 	private static String stopped(GameTestHelper helper, Rig rig) {
 		RotorHousingBlockEntity housing = helper.getBlockEntity(rig.at(TestEngine.HOUSING));
