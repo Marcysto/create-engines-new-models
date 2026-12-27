@@ -37,7 +37,7 @@ import net.minecraft.world.level.block.state.BlockState;
  * network is stressed by it ({@link PlainDraw}).
  * <p>
  * It does not join the engines' networks: only its output face has a shaft. An engine with nothing else on its crank has
- * only this to carry. A side that the output is wired back into gives nothing ({@link OutputLoop}).
+ * only this to carry. A side gives only what its line is not already using ({@link SideSupply}).
  */
 public class SummingDifferentialBlockEntity extends GeneratingKineticBlockEntity implements OutsideLoadSource {
 
@@ -60,6 +60,8 @@ public class SummingDifferentialBlockEntity extends GeneratingKineticBlockEntity
 	/** What clients were last sent, so a look that changes none of it sends nothing. */
 	private Readout sent;
 	private int lookTicks;
+	/** The most stress the output has had since the last look: a load there for less than that is still charged. */
+	private float peakStress;
 	/** What a side that is not an engine is charged. */
 	private final PlainDraw drawA;
 	private final PlainDraw drawB;
@@ -211,6 +213,12 @@ public class SummingDifferentialBlockEntity extends GeneratingKineticBlockEntity
 		look();
 	}
 
+	@Override
+	public void updateFromNetwork(float maxStress, float currentStress, int networkSize) {
+		super.updateFromNetwork(maxStress, currentStress, networkSize);
+		peakStress = Math.max(peakStress, currentStress);
+	}
+
 	/** Reads the two engines, moves the output and hands each its share of the load. */
 	private void look() {
 		Direction.Axis axis = inputs();
@@ -227,11 +235,9 @@ public class SummingDifferentialBlockEntity extends GeneratingKineticBlockEntity
 		// Two sides on one network, at least one of them plain, have its spare once between them
 		boolean oneNetwork = (plainA != null || plainB != null)
 			&& PlainDraw.sameNetwork(a != null ? a : plainA, b != null ? b : plainB);
-		// What the output is wired back into has nothing of its own to give
-		float capA = OutputLoop.closes(a != null ? a : plainA, this) ? 0
-			: a != null ? a.publishedCapacity() : drawA.spare(plainA, oneNetwork ? plainB : null);
-		float capB = OutputLoop.closes(b != null ? b : plainB, this) ? 0
-			: b != null ? b.publishedCapacity() : drawB.spare(plainB, oneNetwork ? plainA : null);
+		float[] supply = SideSupply.read(this, a != null ? a : plainA, b != null ? b : plainB);
+		float capA = supply[0];
+		float capB = supply[1];
 		double share = shareOfA();
 		// Coupled lines make one engine of both sides: it has its capacity once, part of it to each side
 		boolean oneEngine = a != null && a == b;
@@ -257,7 +263,8 @@ public class SummingDifferentialBlockEntity extends GeneratingKineticBlockEntity
 				notifyStressCapacityChange(calculateAddedStressCapacity());
 		}
 		// Over the speed the inputs make, not the one last sent (which may lag it): they are asked for the power given out
-		double impact = getTheoreticalSpeed() == 0 ? 0 : DifferentialSum.outputImpact(stress, wantedSpeed);
+		double impact = getTheoreticalSpeed() == 0 ? 0 : DifferentialSum.outputImpact(Math.max(stress, peakStress), wantedSpeed);
+		peakStress = stress;
 		boolean droppedA = dropped == DifferentialSum.Dropped.A;
 		boolean droppedB = dropped == DifferentialSum.Dropped.B;
 		shownA = ask(hasA, impact, capA, share, droppedA, droppedB);

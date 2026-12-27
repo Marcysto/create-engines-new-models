@@ -84,6 +84,9 @@ public class CrankshaftBlockEntity extends GeneratingKineticBlockEntity implemen
 	private float brakeImpact;
 	/** Summing differentials' loads on this crank, stress per RPM: a draw on the engine, unlike a brake's own load. */
 	private final OutsideLoads<BlockPos> outsideLoads = new OutsideLoads<>();
+	/** See {@link #lendCarry}; not saved, the engine says it again. */
+	private boolean lendingCarry;
+	private boolean mounted;
 	/** Ticks between asking those differentials whether they still load this crank. */
 	private static final int OUTSIDE_LOAD_CHECK = 10;
 	/** Set by {@link #holdForTests}: speed and capacity are fixed. */
@@ -400,6 +403,31 @@ public class CrankshaftBlockEntity extends GeneratingKineticBlockEntity implemen
 
 	public float outsideLoad() {
 		return outsideLoads.total();
+	}
+
+	/** What one differential has put on this crank, stress per RPM. */
+	public float outsideLoadFrom(BlockPos source) {
+		return outsideLoads.get(source);
+	}
+
+	/** Says whether the capacity offered is only a carry for a starter: nothing a differential may take. */
+	public void lendCarry(boolean carry) {
+		lendingCarry = carry;
+	}
+
+	public boolean lendsCarry() {
+		return lendingCarry;
+	}
+
+	/** For a crank in a packed engine's own level, which no network reaches: what the pack's network asks, SU. */
+	public void mountedStress(float stress) {
+		this.stress = stress;
+		mounted = true;
+	}
+
+	/** Whether this crank is in a packed engine, which lends its line no carry. */
+	public boolean isMounted() {
+		return mounted;
 	}
 
 	/** The load a brake is putting on this crank's network, stress per RPM. */

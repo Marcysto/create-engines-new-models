@@ -202,6 +202,11 @@ public final class PackedEngine {
 		signals.feed(faces);
 	}
 
+	/** Tells the engine what the pack's network asks of it, SU: no network reaches its own level. */
+	void mountedStress(float stress) {
+		crank.mountedStress(stress);
+	}
+
 	/** One tick of the engine: the drive line follows the crank, the stores feed it, then the crank runs the engine. */
 	public void tick() {
 		float turning = crank.getTheoreticalSpeed();

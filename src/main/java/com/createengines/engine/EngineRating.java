@@ -203,7 +203,9 @@ final class EngineRating {
 			motored = true;
 		// Nor does it coast on speed another drive gave it: turning a dry engine costs that drive nothing, so its flywheel
 		// would hand back free work
-		boolean carry = target == 0 && !braking && (held || !motored) && !engine.sim.isStopped();
+		boolean carry = target == 0 && !braking && (held || !motored) && !engine.sim.isStopped() && !engine.primary.isMounted();
+		// Carried while something turns it, there is nothing behind it that a differential could take to another line
+		engine.primary.lendCarry(carry && held);
 		if (carry) {
 			double speed = Math.abs(engine.primary.getTheoreticalSpeed());
 			double carried = held ? ownStress : engine.primary.networkStress() - engine.brakes.stress();

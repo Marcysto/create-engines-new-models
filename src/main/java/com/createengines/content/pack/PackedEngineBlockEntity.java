@@ -316,6 +316,8 @@ public class PackedEngineBlockEntity extends GeneratingKineticBlockEntity implem
 		}
 		starters.look();
 		engine.signals(this::signal);
+		// An overstressed line has stopped everything on it, so nothing draws on the engine
+		engine.mountedStress(isOverStressed() ? 0 : stress);
 		engine.tick();
 		offer(engine.speed(), engine.capacity());
 		EngineSummary reported = engine.summary();

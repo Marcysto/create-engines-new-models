@@ -327,6 +327,13 @@ changes how an existing engine behaves says so in its changelog. More on
   feeding each other's sides added the other's output to their own for ever, and an engine at a side whose crankshaft was
   also on the output's line was counted twice. A side that the output is wired back into, directly or through other Summing
   Differentials, now gives nothing, as a shaft looped straight back already did. Unhook that side from the output.
+- Fixed, **a Summing Differential handing out power an engine had already used** (existing builds can be affected): each
+  differential on an engine was offered its whole rating, so two on one crankshaft, or one beside machines on the engine's
+  own shaft, took more than the engine made, and the overstressed engine then burned fuel for none of it. A side now gives
+  only what its engine has left. A load switched on only between the differential's looks at its engines is charged too.
+- Fixed, **free charge from a dry engine on its batteries** (existing builds can be affected): an Alternator further along
+  the line of an engine that a battery starter was cranking made several times what the starter drew. Every Alternator on
+  that line now makes nothing until the engine fires, and a Summing Differential gets nothing from the starter's carry.
 - Fixed, **firing intervals of cylinders that fire together**: goggles and the Benchtop Designer counted them as 720° apart
   instead of 0° (two pairs read `720° / 360° / 720° / 360°`, now `0° / 360° / 0° / 360°`). The sneaking goggles' hint for a
   rough engine blames the spacing whenever two fire together. Reported by Levi.

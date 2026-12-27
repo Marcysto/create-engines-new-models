@@ -588,11 +588,11 @@ public final class EngineController {
 		starters.report(primary, layout.primary(), share, drawsBattery, cranking, ignitionSupply);
 		// Charge made from the batteries' own charge by turning a dry engine would run it for ever
 		boolean batteryCranked = drawsBattery && !sim.isSustaining() && !drivenFromOutside() && starters.awaitingBatteries();
-		for (BlockPos pos : layout.alternators())
-			if (LoadedBlocks.blockEntity(level, pos) instanceof com.createengines.content.alternator.AlternatorBlockEntity alternator)
-				alternator.setBatteryCranked(batteryCranked);
 
 		boolean sent = shaft.publish(ticks);
+		// After the speed: the line may only now have formed
+		if (batteryCranked)
+			CrankedAlternators.mark(level, layout, primary);
 		// Turned by a drive, a starter or another firing engine, the engine coasts on that and has nothing of its own to lend
 		ratings.publishCapacity(torqueScale, floor > 0 || brakes.somethingElseDrives(), starters.ownStress(primary));
 		// After the capacity: what the network has to spare for a brake is what is left without this engine's
