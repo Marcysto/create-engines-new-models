@@ -19,8 +19,11 @@ import com.simibubi.create.infrastructure.config.AllConfigs;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Direction.Axis;
+import net.minecraft.gametest.framework.AfterBatch;
+import net.minecraft.gametest.framework.BeforeBatch;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.neoforged.neoforge.gametest.GameTestHolder;
@@ -30,6 +33,37 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 @GameTestHolder(CreateEngines.MOD_ID)
 @PrefixGameTestTemplate(false)
 public class NeutralTransmissionGameTests {
+
+	// Create's speed limit is one setting for the whole server, so it is set for a batch and every test in it needs the same
+	// one. Set by the tests themselves, side by side, the last to "put it back" could leave 512 behind for every later test.
+	private static final String CONTROLLER = "speedController";
+	private static final String FAST_CONTROLLER = "speedController-fast";
+	private static int limitBefore;
+
+	@BeforeBatch(batch = CONTROLLER)
+	public static void holdTheLimit(ServerLevel level) {
+		limit(256);
+	}
+
+	@BeforeBatch(batch = FAST_CONTROLLER)
+	public static void raiseTheLimit(ServerLevel level) {
+		limit(512);
+	}
+
+	@AfterBatch(batch = CONTROLLER)
+	public static void restoreTheLimit(ServerLevel level) {
+		AllConfigs.server().kinetics.maxRotationSpeed.set(limitBefore);
+	}
+
+	@AfterBatch(batch = FAST_CONTROLLER)
+	public static void lowerTheLimit(ServerLevel level) {
+		AllConfigs.server().kinetics.maxRotationSpeed.set(limitBefore);
+	}
+
+	private static void limit(int rpm) {
+		limitBefore = AllConfigs.server().kinetics.maxRotationSpeed.get();
+		AllConfigs.server().kinetics.maxRotationSpeed.set(rpm);
+	}
 
 	/**
 	 * An engine on auto, carrying the presses, loses its exhaust and starts to stop; the panel is moved to neutral {@code
@@ -141,14 +175,12 @@ public class NeutralTransmissionGameTests {
 		controller.targetSpeed.setValue(target);
 	}
 
-	private static void checkNeutralBehindAController(GameTestHelper helper, int target, int maxRpm, int presses) {
-		checkNeutralBehindAController(helper, target, maxRpm, presses, -1);
+	private static void checkNeutralBehindAController(GameTestHelper helper, int target, int presses) {
+		checkNeutralBehindAController(helper, target, presses, -1);
 	}
 
 	/** {@code stallAfter} of 0 or more chokes the exhaust that many ticks before the shift, so the engine is stopping or stopped. */
-	private static void checkNeutralBehindAController(GameTestHelper helper, int target, int maxRpm, int presses, int stallAfter) {
-		int original = AllConfigs.server().kinetics.maxRotationSpeed.get();
-		AllConfigs.server().kinetics.maxRotationSpeed.set(maxRpm);
+	private static void checkNeutralBehindAController(GameTestHelper helper, int target, int presses, int stallAfter) {
 		buildSingleCylinder(helper, true);
 		helper.setBlock(PRESS, CEBlocks.TRANSMISSION.getDefaultState()
 			.setValue(BlockStateProperties.AXIS, Axis.X));
@@ -179,12 +211,9 @@ public class NeutralTransmissionGameTests {
 		for (int tick = 2501; tick <= 2560 + stallAfter; tick += 3)
 			helper.runAtTickTime(tick, () -> {
 				String gone = missingFromControllerRun(helper, presses);
-				if (!gone.isEmpty())
-					AllConfigs.server().kinetics.maxRotationSpeed.set(original);
 				helper.assertTrue(gone.isEmpty(), "After the shift to neutral, destroyed:" + gone);
 			});
 		helper.runAtTickTime(2700 + Math.max(stallAfter, 0), () -> {
-			AllConfigs.server().kinetics.maxRotationSpeed.set(original);
 			if (stallAfter >= 0) {
 				helper.assertTrue(summary(helper).state() == EngineState.STALLED || summary(helper).state() == EngineState.RUNNING,
 					"Unexpected state " + summary(helper));
@@ -199,38 +228,38 @@ public class NeutralTransmissionGameTests {
 	}
 
 	/** Moved from auto to neutral with a speed controller behind it, a transmission and everything after it stay standing. */
-	@GameTest(template = "empty_large", timeoutTicks = 6000, batch = "speedController")
+	@GameTest(template = "empty_large", timeoutTicks = 6000, batch = CONTROLLER)
 	public static void aTransmissionBehindASpeedControllerSurvivesAutoToNeutral(GameTestHelper helper) {
-		checkNeutralBehindAController(helper, 200, 256, 1);
+		checkNeutralBehindAController(helper, 200, 1);
 	}
 
 	/**
 	 * A controller holds its load at one speed whatever gear the box is in, so no gear can relieve it: here the presses
 	 * overload the engine however the box shifts. Neutral still has to leave the box standing.
 	 */
-	@GameTest(template = "empty_large", timeoutTicks = 6000, batch = "speedController")
+	@GameTest(template = "empty_large", timeoutTicks = 6000, batch = FAST_CONTROLLER)
 	public static void aTransmissionBehindAnOverloadingSpeedControllerSurvivesAutoToNeutral(GameTestHelper helper) {
-		checkNeutralBehindAController(helper, 512, 512, 12);
+		checkNeutralBehindAController(helper, 512, 12);
 	}
 
-	@GameTest(template = "empty_large", timeoutTicks = 6000, batch = "speedController")
+	@GameTest(template = "empty_large", timeoutTicks = 6000, batch = CONTROLLER)
 	public static void neutralBehindAControllerAsTheEngineChokesKeepsTheTransmission(GameTestHelper helper) {
-		checkNeutralBehindAController(helper, 200, 256, 1, 2);
+		checkNeutralBehindAController(helper, 200, 1, 2);
 	}
 
-	@GameTest(template = "empty_large", timeoutTicks = 6000, batch = "speedController")
+	@GameTest(template = "empty_large", timeoutTicks = 6000, batch = CONTROLLER)
 	public static void neutralBehindAControllerWhileTheEngineSlowsKeepsTheTransmission(GameTestHelper helper) {
-		checkNeutralBehindAController(helper, 200, 256, 1, 40);
+		checkNeutralBehindAController(helper, 200, 1, 40);
 	}
 
-	@GameTest(template = "empty_large", timeoutTicks = 6000, batch = "speedController")
+	@GameTest(template = "empty_large", timeoutTicks = 6000, batch = CONTROLLER)
 	public static void neutralBehindAControllerOnAStoppedEngineKeepsTheTransmission(GameTestHelper helper) {
-		checkNeutralBehindAController(helper, 200, 256, 1, 700);
+		checkNeutralBehindAController(helper, 200, 1, 700);
 	}
 
-	@GameTest(template = "empty_large", timeoutTicks = 6000, batch = "speedController")
+	@GameTest(template = "empty_large", timeoutTicks = 6000, batch = FAST_CONTROLLER)
 	public static void neutralBehindAFastControllerWhileTheEngineSlowsKeepsTheTransmission(GameTestHelper helper) {
-		checkNeutralBehindAController(helper, 512, 512, 3, 40);
+		checkNeutralBehindAController(helper, 512, 3, 40);
 	}
 
 	private static String missingFromWheelRun(GameTestHelper helper) {
@@ -474,8 +503,8 @@ public class NeutralTransmissionGameTests {
 	}
 
 	/** The same with Create's speed limit raised to 512 and the controller set to run the presses at it. */
-	@GameTest(template = "empty_large", timeoutTicks = 6000, batch = "speedController")
+	@GameTest(template = "empty_large", timeoutTicks = 6000, batch = FAST_CONTROLLER)
 	public static void aTransmissionBehindAFastSpeedControllerSurvivesAutoToNeutral(GameTestHelper helper) {
-		checkNeutralBehindAController(helper, 512, 512, 1);
+		checkNeutralBehindAController(helper, 512, 1);
 	}
 }
