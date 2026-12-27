@@ -114,6 +114,10 @@ public class AlternatorGameTests {
 			helper.assertTrue(alternator.getSpeed() != 0, "The alternator should be turning");
 			int before = sink.getEnergyStored();
 			double[] cost = StressRigs.cost(helper.getLevel(), helper.absolutePos(ALTERNATOR), 2000);
+			// The first batch can run before the compiler has finished with the tick, and an allocation it removes then still
+			// shows (40 bytes a tick in two of fourteen CI runs on 1.20.1). One that stays in the tick shows in every batch
+			for (int batch = 1; batch < 5 && cost[1] >= 1; batch++)
+				cost = StressRigs.cost(helper.getLevel(), helper.absolutePos(ALTERNATOR), 2000);
 			helper.assertTrue(sink.getEnergyStored() > before, "The measured ticks fed the sink");
 			org.slf4j.LoggerFactory.getLogger(AlternatorGameTests.class)
 				.info("Alternator tick: {} ns, {} bytes allocated", Math.round(cost[0]), cost[1]);

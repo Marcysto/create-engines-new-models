@@ -8,6 +8,7 @@ import java.util.Set;
 
 import com.createengines.CreateEngines;
 import com.createengines.config.CEConfig;
+import com.createengines.content.battery.BatteryBlockEntity;
 import com.createengines.content.crankshaft.CrankshaftBlockEntity;
 import com.createengines.content.governor.GovernorBlockEntity;
 import com.createengines.content.rotor.RotorHousingBlockEntity;
@@ -196,8 +197,8 @@ public class SpeedFreezeGameTests {
 				return;
 			CrankshaftBlockEntity crank = helper.getBlockEntity(rig.at(TestEngine.PRIMARY));
 			float sent = crank.getGeneratedSpeed();
-			helper.assertTrue(sent != 0, "At tick " + helper.getTick() + " the engine stopped: engine " + summary(helper, rig).rpm()
-				+ " rpm, " + summary(helper, rig).state());
+			if (sent == 0)
+				helper.fail(stopped(helper, rig));
 			float turning = crank.getTheoreticalSpeed();
 			speeds.add(sent);
 			helper.assertFalse(crank.hasSource(), "At tick " + helper.getTick() + " something else drives the crank at "
@@ -230,6 +231,18 @@ public class SpeedFreezeGameTests {
 		housing.tank()
 			.fill(new FluidStack(CEFluids.GASOLINE.get()
 				.getSource(), 250), FluidAction.EXECUTE);
+	}
+
+	/**
+	 * Everything that could say why the engine stopped: it has, rarely, in CI (ticks 1502, 1582 and 1602, all while the
+	 * governed speed was low), and has not been made to happen on demand.
+	 */
+	private static String stopped(GameTestHelper helper, Rig rig) {
+		RotorHousingBlockEntity housing = helper.getBlockEntity(rig.at(TestEngine.HOUSING));
+		BatteryBlockEntity battery = helper.getBlockEntity(rig.at(TestEngine.BATTERY));
+		return "At tick " + helper.getTick() + " (game time " + helper.getLevel().getGameTime() + ") the engine stopped: fuel "
+			+ housing.tank().getFluidAmount() + ", oil " + housing.oilTank().getFluidAmount() + ", battery " + battery.charge()
+			+ ", " + summary(helper, rig);
 	}
 
 	static void shaft(GameTestHelper helper, BlockPos at) {
