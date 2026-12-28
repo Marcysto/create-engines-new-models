@@ -225,6 +225,14 @@
       "h": "9f40d5eb936f",
       "t": "Haz funcionar un motor hasta que su bloque se haya calentado. Un motor frío ofrece más resistencia hasta entonces."
     },
+    "advancement.create_engines.fuel.carburetor": {
+      "h": "b0d13ac8910e",
+      "t": "Inyección de los pobres"
+    },
+    "advancement.create_engines.fuel.carburetor.desc": {
+      "h": "29479d1c2707",
+      "t": "Haz funcionar un motor cuyo combustible esté mezclado por un Carburador y sin Inyector de combustible en sus culatas."
+    },
     "advancement.create_engines.fuel.closed_loop": {
       "h": "e3f5ddc38dd3",
       "t": "Bucle cerrado"
@@ -368,6 +376,14 @@
     "advancement.create_engines.power.overloaded.desc": {
       "h": "254c3e4bf45a",
       "t": "Exige a un motor más par del que indica su valor nominal."
+    },
+    "advancement.create_engines.power.pocket_power": {
+      "h": "227be2c43fa4",
+      "t": "Potencia de bolsillo"
+    },
+    "advancement.create_engines.power.pocket_power.desc": {
+      "h": "5e423e626b90",
+      "t": "Pon a trabajar un Motor empaquetado a 1/8 de tamaño para que transporte al menos la mitad de la carga que puede soportar."
     },
     "advancement.create_engines.power.power_plant": {
       "h": "96d21700ecc1",
@@ -549,6 +565,10 @@
       "h": "dfcb7c1619d5",
       "t": "Batería"
     },
+    "block.create_engines.benchtop_designer": {
+      "h": "08ca00ca8f75",
+      "t": "Diseñador de mesa"
+    },
     "block.create_engines.black_box": {
       "h": "c73f7473e1e4",
       "t": "Caja negra"
@@ -560,6 +580,10 @@
     "block.create_engines.camshaft": {
       "h": "6606eca6093f",
       "t": "Árbol de levas"
+    },
+    "block.create_engines.carburetor": {
+      "h": "505fce9cd89f",
+      "t": "Carburador"
     },
     "block.create_engines.cast_flywheel": {
       "h": "a0ebcd9a8f9e",
@@ -805,6 +829,14 @@
       "h": "e75f468e6ad4",
       "t": "Vaporizador de nitroso"
     },
+    "block.create_engines.packed_engine": {
+      "h": "086dda613864",
+      "t": "Motor empaquetado"
+    },
+    "block.create_engines.packed_engine_part": {
+      "h": "086dda613864",
+      "t": "Motor empaquetado"
+    },
     "block.create_engines.plant_oil": {
       "h": "950a80e214a2",
       "t": "Aceite vegetal"
@@ -896,6 +928,14 @@
     "config.jade.plugin_create_engines.engine": {
       "h": "b904dfe9d475",
       "t": "Estado del motor"
+    },
+    "create_engines.assembly.fitted": {
+      "h": "b2dc2f40083c",
+      "t": "%1$s de %2$s piezas montadas"
+    },
+    "create_engines.assembly.next": {
+      "h": "44cece6f6fb7",
+      "t": "Siguiente: %1$s"
     },
     "create_engines.battery.reserve.off": {
       "h": "a8cf481feace",
@@ -1105,6 +1145,798 @@
       "h": "a954f9970b61",
       "t": "La ranura del catalizador está llena o contiene un catalizador diferente"
     },
+    "create_engines.designer.assembled": {
+      "h": "854dbac41e22",
+      "t": "Motor empaquetado construido a partir de su plano"
+    },
+    "create_engines.designer.dismantled": {
+      "h": "33e095ac9a72",
+      "t": "Se desmontó el motor"
+    },
+    "create_engines.designer.draft.bought": {
+      "h": "f03e1f505d36",
+      "t": "Piezas compradas: el diseño es real"
+    },
+    "create_engines.designer.draft.no_pack": {
+      "h": "f4e31cd626b0",
+      "t": "No se puede empaquetar un borrador: compra primero sus piezas"
+    },
+    "create_engines.designer.draft.not_empty": {
+      "h": "e9f380156434",
+      "t": "Vacía el diseñador para empezar un borrador"
+    },
+    "create_engines.designer.dyno.held": {
+      "h": "6edbf70bc2ba",
+      "t": "A fondo"
+    },
+    "create_engines.designer.dyno.nothing": {
+      "h": "b291ca7df3c1",
+      "t": "Construye un motor y vierte combustible en una culata para ver sus curvas"
+    },
+    "create_engines.designer.dyno.now": {
+      "h": "2fcd5f5d9390",
+      "t": "Ahora: %1$s/RPM, %2$s SU"
+    },
+    "create_engines.designer.dyno.pinned": {
+      "h": "3a04265f5ba3",
+      "t": "Fijado: %1$s/RPM, %2$s SU"
+    },
+    "create_engines.designer.dyno.power": {
+      "h": "848e96567d6b",
+      "t": "Potencia"
+    },
+    "create_engines.designer.dyno.rpm": {
+      "h": "87d7dd45c359",
+      "t": "%1$s RPM"
+    },
+    "create_engines.designer.dyno.running": {
+      "h": "09f24b787805",
+      "t": "Ejecutando el motor..."
+    },
+    "create_engines.designer.dyno.torque": {
+      "h": "8abc6b3b221b",
+      "t": "Par"
+    },
+    "create_engines.designer.empty": {
+      "h": "89f2c3279b8f",
+      "t": "No hay nada sobre el diseñador"
+    },
+    "create_engines.designer.help.all": {
+      "h": "31eb8d3db5e7",
+      "t": "Mostrar la construcción entera"
+    },
+    "create_engines.designer.help.all.key": {
+      "h": "f67ab10ad4e4",
+      "t": "F"
+    },
+    "create_engines.designer.help.corner": {
+      "h": "9f310a6502a0",
+      "t": "Mirar desde la siguiente esquina"
+    },
+    "create_engines.designer.help.corner.key": {
+      "h": "6b23c0d5f35d",
+      "t": "C"
+    },
+    "create_engines.designer.help.dial": {
+      "h": "e59dafb58eb5",
+      "t": "Ajustar el selector de un bloque"
+    },
+    "create_engines.designer.help.dial.key": {
+      "h": "e2293163b5a7",
+      "t": "Ctrl + rueda"
+    },
+    "create_engines.designer.help.heading.building": {
+      "h": "87c5912f2cef",
+      "t": "Construcción"
+    },
+    "create_engines.designer.help.heading.view": {
+      "h": "dcc839a4015c",
+      "t": "Vista"
+    },
+    "create_engines.designer.help.layer": {
+      "h": "577636cc9aa5",
+      "t": "Cambiar capa"
+    },
+    "create_engines.designer.help.layer.key": {
+      "h": "9559f3a9c986",
+      "t": "Shift + rueda"
+    },
+    "create_engines.designer.help.look": {
+      "h": "19f9c9778a7d",
+      "t": "Mirar alrededor"
+    },
+    "create_engines.designer.help.look.key": {
+      "h": "be17eb9535fd",
+      "t": "Arrastrar en un hueco vacío, flechas"
+    },
+    "create_engines.designer.help.look_held": {
+      "h": "178d2290dfb3",
+      "t": "Mirar alrededor mientras sostienes un bloque"
+    },
+    "create_engines.designer.help.look_held.key": {
+      "h": "90c93a071f43",
+      "t": "Alt o arrastrar con la rueda"
+    },
+    "create_engines.designer.help.modes": {
+      "h": "3779c320efed",
+      "t": "Construir, Dinamómetro, Ejecutar"
+    },
+    "create_engines.designer.help.modes.key": {
+      "h": "b1a61e53fa04",
+      "t": "1 / 2 / 3"
+    },
+    "create_engines.designer.help.move": {
+      "h": "c8ab51d4b93b",
+      "t": "Mover la vista"
+    },
+    "create_engines.designer.help.move.key": {
+      "h": "465c4dbf4b41",
+      "t": "Arrastrar con clic derecho, Shift + flechas"
+    },
+    "create_engines.designer.help.next_dial": {
+      "h": "f44e3bbbef6f",
+      "t": "Pasar a su siguiente selector"
+    },
+    "create_engines.designer.help.next_dial.key": {
+      "h": "90ddf1963abb",
+      "t": "Tab"
+    },
+    "create_engines.designer.help.pick": {
+      "h": "d5669dddcaa3",
+      "t": "Obtener más de ese bloque"
+    },
+    "create_engines.designer.help.pick.key": {
+      "h": "2e1610869102",
+      "t": "Clic central"
+    },
+    "create_engines.designer.help.place": {
+      "h": "7a15e77c726a",
+      "t": "Colocar u usar lo que sostienes"
+    },
+    "create_engines.designer.help.place.key": {
+      "h": "870ebb5b8dcd",
+      "t": "Clic izquierdo"
+    },
+    "create_engines.designer.help.row": {
+      "h": "66c9ccf78bca",
+      "t": "Trazar una fila o una columna"
+    },
+    "create_engines.designer.help.row.key": {
+      "h": "6db69b9df5e8",
+      "t": "Arrastrar con ello"
+    },
+    "create_engines.designer.help.take": {
+      "h": "7aaafd10448a",
+      "t": "Coger un bloque"
+    },
+    "create_engines.designer.help.take.key": {
+      "h": "1ef995a99156",
+      "t": "Clic derecho"
+    },
+    "create_engines.designer.help.take_part": {
+      "h": "11939dc67f21",
+      "t": "Extraer una pieza de él"
+    },
+    "create_engines.designer.help.take_part.key": {
+      "h": "9f7c05b6d21f",
+      "t": "Shift + clic derecho"
+    },
+    "create_engines.designer.help.turn": {
+      "h": "ce2a9c8e378d",
+      "t": "Girar lo que sostienes o apuntas"
+    },
+    "create_engines.designer.help.turn.key": {
+      "h": "8c2574892063",
+      "t": "R"
+    },
+    "create_engines.designer.help.undo": {
+      "h": "79c1cc4152d8",
+      "t": "Deshacer y rehacer"
+    },
+    "create_engines.designer.help.undo.key": {
+      "h": "b6b481531596",
+      "t": "Ctrl + Z / Y"
+    },
+    "create_engines.designer.help.zoom": {
+      "h": "509c517ede79",
+      "t": "Zoom"
+    },
+    "create_engines.designer.help.zoom.key": {
+      "h": "2ba366c73a8b",
+      "t": "Rueda, + / -"
+    },
+    "create_engines.designer.link.no_belt": {
+      "h": "83cd20eb1a21",
+      "t": "No se puede tender ninguna cinta entre esos dos ejes"
+    },
+    "create_engines.designer.link.no_chain": {
+      "h": "80075406d449",
+      "t": "Ninguna cadena puede discurrir de esa forma"
+    },
+    "create_engines.designer.link.short": {
+      "h": "17f1ea3e072b",
+      "t": "Ese bucle requiere %1$s x %2$s"
+    },
+    "create_engines.designer.load_what": {
+      "h": "d1d44ed36738",
+      "t": "Sostén un Plan de diseño grabado o un Motor empaquetado para cargarlo"
+    },
+    "create_engines.designer.missing": {
+      "h": "cb6a29957977",
+      "t": "Te falta lo que requiere esto:"
+    },
+    "create_engines.designer.none_left": {
+      "h": "c891d03d8e55",
+      "t": "No tienes más %1$s"
+    },
+    "create_engines.designer.not_empty": {
+      "h": "d05074d07e0b",
+      "t": "Vacía el diseñador antes de cargar algo en él"
+    },
+    "create_engines.designer.packed": {
+      "h": "810ec6056296",
+      "t": "%1$s empaquetado a un tamaño de %2$s"
+    },
+    "create_engines.designer.printed": {
+      "h": "4a2773ac4e25",
+      "t": "Se imprimió un Plano de motor"
+    },
+    "create_engines.designer.record_what": {
+      "h": "adf6221f4653",
+      "t": "Sostén un Plan de diseño para grabar el motor en él"
+    },
+    "create_engines.designer.refused.coupled_lines": {
+      "h": "7e9113b58977",
+      "t": "%1$s es un motor acoplado, engranado 1:1 a otra línea de cigüeñales: empaqueta cada línea por separado. Bloques de la otra línea:"
+    },
+    "create_engines.designer.refused.loose_blocks": {
+      "h": "ba1c67a64e83",
+      "t": "%1$s contiene bloques que no pertenecen a ningún motor:"
+    },
+    "create_engines.designer.refused.no_engine": {
+      "h": "4c04dd3ff031",
+      "t": "%1$s no contiene ningún motor funcional, por lo que no hay nada que empaquetar"
+    },
+    "create_engines.designer.refused.refused_blocks": {
+      "h": "7b8d2b0524d2",
+      "t": "%1$s contiene bloques que no se pueden empaquetar (motores, otros generadores, estructuras, motores empaquetados):"
+    },
+    "create_engines.designer.refused.several_engines": {
+      "h": "6487f52afe2b",
+      "t": "%1$s contiene más de un motor: empaqueta cada uno por separado. Bloques del segundo:"
+    },
+    "create_engines.designer.run.load": {
+      "h": "8a6bdb6b18da",
+      "t": "Carga"
+    },
+    "create_engines.designer.run.needs": {
+      "h": "b1e082044b54",
+      "t": "Necesita un motor con combustible en una culata"
+    },
+    "create_engines.designer.run.stalled": {
+      "h": "4aee8a4138b1",
+      "t": "Calado: abre el acelerador o reduce la carga"
+    },
+    "create_engines.designer.run.starting": {
+      "h": "82b93630a921",
+      "t": "Arrancando..."
+    },
+    "create_engines.designer.run.throttle": {
+      "h": "289e3f2205c8",
+      "t": "Acelerador"
+    },
+    "create_engines.designer.run.turning": {
+      "h": "aae88e8a2785",
+      "t": "%1$s RPM, %2$s"
+    },
+    "create_engines.designer.screen.all_layers": {
+      "h": "af71e6271c11",
+      "t": "Todas las capas"
+    },
+    "create_engines.designer.screen.bag": {
+      "h": "b053c961f2ac",
+      "t": "Bolsa"
+    },
+    "create_engines.designer.screen.blocked": {
+      "h": "6c771ea52339",
+      "t": "%1$s no cabe ahí"
+    },
+    "create_engines.designer.screen.buy": {
+      "h": "64e3cb0e4960",
+      "t": "Comprar"
+    },
+    "create_engines.designer.screen.casing": {
+      "h": "71d72ad821ac",
+      "t": "Cubierta"
+    },
+    "create_engines.designer.screen.clear": {
+      "h": "83b12c2216ef",
+      "t": "Vaciar"
+    },
+    "create_engines.designer.screen.click_loads": {
+      "h": "ad73934063e7",
+      "t": "Haz clic para cargar esto en el diseñador"
+    },
+    "create_engines.designer.screen.corner": {
+      "h": "fc37f47ed010",
+      "t": "Esquina siguiente"
+    },
+    "create_engines.designer.screen.cylinders": {
+      "h": "8c330f463eae",
+      "t": "Cilindros"
+    },
+    "create_engines.designer.screen.draft": {
+      "h": "ebf12ef47cf5",
+      "t": "Borrador"
+    },
+    "create_engines.designer.screen.empty": {
+      "h": "a4d56d97fdd7",
+      "t": "Coloca piezas en el suelo de la rejilla"
+    },
+    "create_engines.designer.screen.faults": {
+      "h": "a1c40bc99ab6",
+      "t": "%1$s, y %2$s más"
+    },
+    "create_engines.designer.screen.firing": {
+      "h": "1d99d0eaede7",
+      "t": "Encendido"
+    },
+    "create_engines.designer.screen.firing.even": {
+      "h": "8c29bf34483d",
+      "t": "Regular"
+    },
+    "create_engines.designer.screen.firing.uneven": {
+      "h": "9a257dc4f854",
+      "t": "Irregular"
+    },
+    "create_engines.designer.screen.flat_out": {
+      "h": "6edbf70bc2ba",
+      "t": "A fondo"
+    },
+    "create_engines.designer.screen.frame": {
+      "h": "2150d8df37e4",
+      "t": "Mostrar todo"
+    },
+    "create_engines.designer.screen.fuel": {
+      "h": "a80f942f4112",
+      "t": "Combustible"
+    },
+    "create_engines.designer.screen.layer": {
+      "h": "490f4ed7dbc5",
+      "t": "Trabajando en la capa %1$s"
+    },
+    "create_engines.designer.screen.layer_down": {
+      "h": "cb3d1eebccbd",
+      "t": "Bajar capa"
+    },
+    "create_engines.designer.screen.layer_up": {
+      "h": "8b76868c1991",
+      "t": "Subir capa"
+    },
+    "create_engines.designer.screen.link.back": {
+      "h": "d4ed877149af",
+      "t": "Haz clic para recuperar esta pieza"
+    },
+    "create_engines.designer.screen.link.close": {
+      "h": "4d554b459260",
+      "t": "Haz clic para cerrar el bucle"
+    },
+    "create_engines.designer.screen.link.on": {
+      "h": "0aa9bd723923",
+      "t": "Haz clic para extenderlo hasta aquí"
+    },
+    "create_engines.designer.screen.link.start": {
+      "h": "cc5f6f30b611",
+      "t": "Haz clic para iniciarlo aquí"
+    },
+    "create_engines.designer.screen.load": {
+      "h": "8a6bdb6b18da",
+      "t": "Cargar"
+    },
+    "create_engines.designer.screen.measuring": {
+      "h": "13f3eb60b053",
+      "t": "Midiendo el motor..."
+    },
+    "create_engines.designer.screen.mode.build": {
+      "h": "bdd254b65baa",
+      "t": "Construir"
+    },
+    "create_engines.designer.screen.mode.build.tip": {
+      "h": "4fa3656c0bc8",
+      "t": "Trabaja en el diseño"
+    },
+    "create_engines.designer.screen.mode.dyno": {
+      "h": "3a3e57f9f6ae",
+      "t": "Dinamómetro"
+    },
+    "create_engines.designer.screen.mode.dyno.tip": {
+      "h": "dd798780a993",
+      "t": "Sus curvas de par y potencia, y todos los tamaños uno junto a otro"
+    },
+    "create_engines.designer.screen.mode.run": {
+      "h": "00d60e31a4e6",
+      "t": "Ejecutar"
+    },
+    "create_engines.designer.screen.mode.run.tip": {
+      "h": "53d173778a9e",
+      "t": "Pruébalo: un acelerador, una carga y cómo suena. No se consume nada"
+    },
+    "create_engines.designer.screen.more_dials": {
+      "h": "6be0d4471a0d",
+      "t": " (Tab: siguiente)"
+    },
+    "create_engines.designer.screen.no_fuel": {
+      "h": "3f32dbdca147",
+      "t": "Conecta un tanque de combustible al motor para ver sus cifras"
+    },
+    "create_engines.designer.screen.no_power": {
+      "h": "d03d4b150f91",
+      "t": "No produce potencia: comprueba su reglaje y su alimentación"
+    },
+    "create_engines.designer.screen.no_shaft": {
+      "h": "347689302b33",
+      "t": "Ningún eje sale de la construcción: no haría girar nada"
+    },
+    "create_engines.designer.screen.none": {
+      "h": "dc937b598926",
+      "t": "Ninguno"
+    },
+    "create_engines.designer.screen.pack": {
+      "h": "80dc21673e55",
+      "t": "Empaquetar"
+    },
+    "create_engines.designer.screen.per_minute": {
+      "h": "7ffb6eb82c29",
+      "t": "%1$s mB/min"
+    },
+    "create_engines.designer.screen.per_rpm": {
+      "h": "03853f50be83",
+      "t": "%1$s/RPM"
+    },
+    "create_engines.designer.screen.pin": {
+      "h": "ff1cee744146",
+      "t": "Fijar"
+    },
+    "create_engines.designer.screen.places": {
+      "h": "bd501f6a42a4",
+      "t": "Colocar %1$s"
+    },
+    "create_engines.designer.screen.power": {
+      "h": "848e96567d6b",
+      "t": "Potencia"
+    },
+    "create_engines.designer.screen.print": {
+      "h": "df0fe79898ef",
+      "t": "Imprimir"
+    },
+    "create_engines.designer.screen.record": {
+      "h": "bfdd510698ef",
+      "t": "Grabar"
+    },
+    "create_engines.designer.screen.redo": {
+      "h": "74273989b096",
+      "t": "Rehacer"
+    },
+    "create_engines.designer.screen.row": {
+      "h": "feadb2a01fc7",
+      "t": "%1$s x %2$s, clic derecho para cancelar"
+    },
+    "create_engines.designer.screen.search": {
+      "h": "3d2b3284da37",
+      "t": "Buscar piezas"
+    },
+    "create_engines.designer.screen.shaft": {
+      "h": "60315ad5ec0e",
+      "t": "Eje"
+    },
+    "create_engines.designer.screen.side.down": {
+      "h": "b86d11af7918",
+      "t": "Abajo"
+    },
+    "create_engines.designer.screen.side.east": {
+      "h": "4e2cd851cfda",
+      "t": "Este"
+    },
+    "create_engines.designer.screen.side.north": {
+      "h": "43f853bbb592",
+      "t": "Norte"
+    },
+    "create_engines.designer.screen.side.south": {
+      "h": "0dd2dae4dd83",
+      "t": "Sur"
+    },
+    "create_engines.designer.screen.side.up": {
+      "h": "55490a4bf3a8",
+      "t": "Arriba"
+    },
+    "create_engines.designer.screen.side.west": {
+      "h": "41a6741e9a0f",
+      "t": "Oeste"
+    },
+    "create_engines.designer.screen.tip.bag": {
+      "h": "99e2f8fdac05",
+      "t": "Tu propio inventario, de donde tomar un plan de diseño o un plano"
+    },
+    "create_engines.designer.screen.tip.buy": {
+      "h": "0e43d778ec38",
+      "t": "Paga sus piezas con el depósito y tus bolsillos para hacerlo realidad. No se conservan el combustible ni otros contenidos"
+    },
+    "create_engines.designer.screen.tip.casing": {
+      "h": "5d1dbec2ea77",
+      "t": "%1$s bloques empaquetados en %2$s"
+    },
+    "create_engines.designer.screen.tip.clear": {
+      "h": "bdce94562565",
+      "t": "Retirar todo y devolverlo al depósito"
+    },
+    "create_engines.designer.screen.tip.clear.sure": {
+      "h": "193aecaa0e91",
+      "t": "Haz clic de nuevo para retirarlo todo"
+    },
+    "create_engines.designer.screen.tip.corner": {
+      "h": "8c7ded2c7fe6",
+      "t": "Mirar desde la siguiente esquina (C)"
+    },
+    "create_engines.designer.screen.tip.draft": {
+      "h": "8057f19285e9",
+      "t": "Diseña con piezas que no posees. No cuestan nada y nada de lo construido con ellas se puede extraer"
+    },
+    "create_engines.designer.screen.tip.draft.buy_first": {
+      "h": "0d676c89aec2",
+      "t": "Compra sus piezas o vacíalo para salir del borrador"
+    },
+    "create_engines.designer.screen.tip.draft.leave": {
+      "h": "66368a25b1eb",
+      "t": "Salir del borrador"
+    },
+    "create_engines.designer.screen.tip.draft.not_empty": {
+      "h": "e9f380156434",
+      "t": "Vacía el diseñador para empezar un borrador"
+    },
+    "create_engines.designer.screen.tip.firing.even": {
+      "h": "6fb34c7e7bae",
+      "t": "Encendido regular, cada %1$s del cigüeñal"
+    },
+    "create_engines.designer.screen.tip.firing.uneven": {
+      "h": "ce5f26e0d777",
+      "t": "Encendido irregular, a intervalo de %1$s. Usa una Herramienta de reglaje en el cigüeñal para regularizarlo"
+    },
+    "create_engines.designer.screen.tip.flat_out": {
+      "h": "19061772467e",
+      "t": "Trabajando a fondo, su bloque se estabiliza a %1$s y conserva el %2$s%% de su potencia"
+    },
+    "create_engines.designer.screen.tip.flat_out.cool": {
+      "h": "9612738972a1",
+      "t": "Los radiadores del diseño le devuelven más rendimiento"
+    },
+    "create_engines.designer.screen.tip.frame": {
+      "h": "2dfaf19a9f28",
+      "t": "Mostrar la construcción completa en pantalla (F)"
+    },
+    "create_engines.designer.screen.tip.fuel": {
+      "h": "10e8d9ebc571",
+      "t": "Consume %1$s mB de combustible por minuto al producirlo"
+    },
+    "create_engines.designer.screen.tip.layer": {
+      "h": "fb8704afd961",
+      "t": "Trabaja en la capa %1$s: oculta las superiores y los bloques pueden colocarse sin apoyo"
+    },
+    "create_engines.designer.screen.tip.layer_down": {
+      "h": "956824520ee7",
+      "t": "Una capa abajo (Av Pág)"
+    },
+    "create_engines.designer.screen.tip.layer_up": {
+      "h": "75a85754fa27",
+      "t": "Una capa arriba (Re Pág)"
+    },
+    "create_engines.designer.screen.tip.load": {
+      "h": "61527b9c78cb",
+      "t": "Sostén un Plan de diseño grabado, un Plano de motor o un Motor empaquetado para desplegarlo aquí"
+    },
+    "create_engines.designer.screen.tip.no_shaft": {
+      "h": "66e1dce01010",
+      "t": "Ningún eje alcanza el borde de la construcción"
+    },
+    "create_engines.designer.screen.tip.pack": {
+      "h": "9baec21ba54a",
+      "t": "Empaquétalo. Requiere un/a %1$s"
+    },
+    "create_engines.designer.screen.tip.pack.draft": {
+      "h": "f4e31cd626b0",
+      "t": "No se puede empaquetar un borrador: compra primero sus piezas"
+    },
+    "create_engines.designer.screen.tip.pack.not": {
+      "h": "bbdbf4d6fd1e",
+      "t": "Necesita un motor funcional y ningún bloque de sobra"
+    },
+    "create_engines.designer.screen.tip.pin": {
+      "h": "8a7c8d7dd479",
+      "t": "Mantén esta curva en el gráfico para compararla con la siguiente; haz clic de nuevo para soltarla"
+    },
+    "create_engines.designer.screen.tip.power": {
+      "h": "e6e5f214f9dc",
+      "t": "Potencia máxima: %1$s SU a %2$s RPM"
+    },
+    "create_engines.designer.screen.tip.print": {
+      "h": "4c3265f3943d",
+      "t": "Imprime un Plano de motor del mismo. Requiere un papel"
+    },
+    "create_engines.designer.screen.tip.record": {
+      "h": "16e1b477711d",
+      "t": "Sostén un Plan de diseño para grabar el motor en él"
+    },
+    "create_engines.designer.screen.tip.redo": {
+      "h": "3231090430a1",
+      "t": "Rehacer (Ctrl+Y)"
+    },
+    "create_engines.designer.screen.tip.shaft": {
+      "h": "2b94c683c7a5",
+      "t": "Lado de salida del eje: %1$s"
+    },
+    "create_engines.designer.screen.tip.stash": {
+      "h": "22bb2d1e7d0e",
+      "t": "El depósito del diseñador: las piezas retiradas de la construcción vienen aquí, y el empaquetado se cobra primero desde aquí"
+    },
+    "create_engines.designer.screen.tip.torque": {
+      "h": "a4e04b46eb23",
+      "t": "Par máximo: %1$s SU por RPM a %2$s RPM"
+    },
+    "create_engines.designer.screen.tip.undo": {
+      "h": "a67232246217",
+      "t": "Deshacer (Ctrl+Z)"
+    },
+    "create_engines.designer.screen.too_big": {
+      "h": "3a9db46f041d",
+      "t": "Demasiado grande para empaquetarlo a este tamaño"
+    },
+    "create_engines.designer.screen.torque": {
+      "h": "8abc6b3b221b",
+      "t": "Par"
+    },
+    "create_engines.designer.screen.turns": {
+      "h": "4bb711b82161",
+      "t": " (R lo gira)"
+    },
+    "create_engines.designer.screen.undo": {
+      "h": "a8283ade3185",
+      "t": "Deshacer"
+    },
+    "create_engines.designer.screen.worn": {
+      "h": "89c92b524f83",
+      "t": "Piezas desgastadas"
+    },
+    "create_engines.designer.size": {
+      "h": "69a64a1e2268",
+      "t": "Se empaqueta a un tamaño de %1$s"
+    },
+    "create_engines.designer.status.coupled_lines": {
+      "h": "1f34f45920ed",
+      "t": "Dos líneas de cigüeñal están acopladas: empaqueta cada una por separado"
+    },
+    "create_engines.designer.status.loose_blocks": {
+      "h": "166584e49ea8",
+      "t": "Los bloques marcados no pertenecen a ningún motor"
+    },
+    "create_engines.designer.status.no_engine": {
+      "h": "02cd5632c12e",
+      "t": "Aún no hay ningún motor funcional"
+    },
+    "create_engines.designer.status.none": {
+      "h": "4edd52cc436f",
+      "t": "Listo para empaquetar"
+    },
+    "create_engines.designer.status.refused_blocks": {
+      "h": "5ed1609c6100",
+      "t": "Los bloques marcados no se pueden empaquetar"
+    },
+    "create_engines.designer.status.several_engines": {
+      "h": "a13fc556f078",
+      "t": "Más de un motor: empaqueta cada uno por separado"
+    },
+    "create_engines.designer.this_design": {
+      "h": "912513d4224f",
+      "t": "Este diseño"
+    },
+    "create_engines.designer.too_big": {
+      "h": "79dbb11b938c",
+      "t": "Ese diseño es demasiado grande para empaquetarse"
+    },
+    "create_engines.designer.undo.free": {
+      "h": "b90beb3b8715",
+      "t": "Esto se hizo en modo creativo, por lo que solo un jugador en creativo puede desmontarlo"
+    },
+    "create_engines.designer.undo.missing": {
+      "h": "4469e4f2efa4",
+      "t": "Para desmontar esto tendrías que devolver:"
+    },
+    "create_engines.designer.wear.battery": {
+      "h": "dfcb7c1619d5",
+      "t": "Batería"
+    },
+    "create_engines.designer.wear.fit_new": {
+      "h": "6aca04cb4236",
+      "t": "%1$s: instala uno nuevo"
+    },
+    "create_engines.designer.wear.gasket": {
+      "h": "72580753a8c5",
+      "t": "Junta"
+    },
+    "create_engines.designer.wear.gasket_blown": {
+      "h": "464ae036e8c0",
+      "t": "Junta quemada"
+    },
+    "create_engines.designer.wear.head_broken": {
+      "h": "18c42c89cc1d",
+      "t": "Culata rota"
+    },
+    "create_engines.designer.wear.head_warped": {
+      "h": "0369a98b4023",
+      "t": "Culata deformada"
+    },
+    "create_engines.designer.wear.many": {
+      "h": "29da788e7533",
+      "t": "%1$s x %2$s"
+    },
+    "create_engines.designer.wear.more": {
+      "h": "3c56382759b4",
+      "t": "Y %1$s tipos más"
+    },
+    "create_engines.designer.wear.piston": {
+      "h": "f1da8c0d1fea",
+      "t": "Pistón"
+    },
+    "create_engines.designer.wear.piston_seized": {
+      "h": "7f279a12e9b7",
+      "t": "Pistón gripado"
+    },
+    "create_engines.designer.wear.plasma": {
+      "h": "80a41ac42c09",
+      "t": "Sistema de plasma"
+    },
+    "create_engines.designer.wear.plug": {
+      "h": "d54fa6c79d67",
+      "t": "Bujía"
+    },
+    "create_engines.designer.wear.rod": {
+      "h": "485f81348e6f",
+      "t": "Biela"
+    },
+    "create_engines.designer.wear.rod_thrown": {
+      "h": "ea72ac7bae4e",
+      "t": "Biela partida"
+    },
+    "create_engines.designer.wear.seals": {
+      "h": "96d15c35eed6",
+      "t": "Sellos de vértice"
+    },
+    "create_engines.designer.wear.seals_failed": {
+      "h": "7415e1bed694",
+      "t": "Fallo en los sellos de vértice"
+    },
+    "create_engines.designer.wear.turbo": {
+      "h": "5e690061db96",
+      "t": "Turbocompresor"
+    },
+    "create_engines.designer.wear.turbo_failed": {
+      "h": "cf7f0c884068",
+      "t": "Fallo en el turbocompresor"
+    },
+    "create_engines.designer.wear.turbo_leaking": {
+      "h": "fbf62c7dbfac",
+      "t": "Fuga en el sello del turbo"
+    },
+    "create_engines.designer.wear.use_kit": {
+      "h": "641717498127",
+      "t": "%1$s: usa un Kit de mantenimiento"
+    },
+    "create_engines.designer.wear.worn": {
+      "h": "2e9f311452be",
+      "t": "%1$s: %2$s%% de desgaste"
+    },
+    "create_engines.designer.wear.worn.many": {
+      "h": "e4e1aff13357",
+      "t": "%1$s x %2$s, hasta %3$s%% de desgaste"
+    },
     "create_engines.display.engine.boost": {
       "h": "4978a8b35908",
       "t": "Sobrealimentación +%1$s bar"
@@ -1280,6 +2112,10 @@
     "create_engines.display_source.engine_fault": {
       "h": "62cf9f84f511",
       "t": "Fallo del motor"
+    },
+    "create_engines.display_source.engine_firing_order": {
+      "h": "b19e91111029",
+      "t": "Orden de encendido del motor"
     },
     "create_engines.display_source.engine_load": {
       "h": "1657b38ccd7e",
@@ -1476,6 +2312,26 @@
     "create_engines.goggles.cam_ratio.wrong": {
       "h": "06e6c98201e3",
       "t": "Debe girar a la mitad de la velocidad del cigüeñal"
+    },
+    "create_engines.goggles.carburetor": {
+      "h": "505fce9cd89f",
+      "t": "Carburador"
+    },
+    "create_engines.goggles.carburetor.hint": {
+      "h": "bab6346fd1ba",
+      "t": "Mezcla el combustible para cada cilindro de esta toma a partir del aire que absorbió, por lo que las culatas no necesitan Inyector de combustible. Un inyector o un sensor MAF en esta misma toma no hará nada"
+    },
+    "create_engines.goggles.carburetor.mixture": {
+      "h": "41a9ddd1d307",
+      "t": "Manteniendo la mezcla al: %1$s%% de lo equilibrado, no ajustable"
+    },
+    "create_engines.goggles.carburetor.overrides": {
+      "h": "a4d9a09b4659",
+      "t": "El Inyector de combustible de una culata en esta toma queda anulado"
+    },
+    "create_engines.goggles.carburetor.refused": {
+      "h": "60c9e692b8d4",
+      "t": "Este combustible no se mezcla en un carburador: no se administra inyección"
     },
     "create_engines.goggles.cause.build": {
       "h": "7c8ee458b660",
@@ -2077,6 +2933,10 @@
       "h": "712f1e11481e",
       "t": "Cada inyección consume carga de batería para atomizar más fino, quemando más rápido y dejando pasar un 50 por ciento más de combustible en el límite del inyector. Solo consume de baterías que no sean de reserva; sin ninguna de sobra, el inyector funciona como lo haría sin él"
     },
+    "create_engines.goggles.head.carburetted": {
+      "h": "a253566a5b75",
+      "t": "Un Carburador mezcla el combustible; haz clic derecho con un Inyector de combustible para instalar uno en su lugar"
+    },
     "create_engines.goggles.head.coil": {
       "h": "6998abf66c92",
       "t": "Bobina de encendido instalada"
@@ -2393,6 +3253,30 @@
       "h": "8e8a72ba9917",
       "t": "Aceite usado: %1$s mB por minuto"
     },
+    "create_engines.goggles.pack": {
+      "h": "8a0d40461b71",
+      "t": "Motor empaquetado, tamaño de %1$s"
+    },
+    "create_engines.goggles.pack.figures": {
+      "h": "1fcb61d42301",
+      "t": "Genera el %1$s%% del rendimiento, consume un %2$s%% más de combustible por SU, disipa el %3$s%% del calor"
+    },
+    "create_engines.goggles.pack.help": {
+      "h": "167b833bb0fb",
+      "t": "Haz clic derecho con la mano vacía: cómo usarlo"
+    },
+    "create_engines.goggles.pack.refused": {
+      "h": "0389ab426daa",
+      "t": "El diseño no contiene ningún motor en funcionamiento, por lo que no hace nada"
+    },
+    "create_engines.goggles.pack.stopped": {
+      "h": "57abaadf0180",
+      "t": "Detenido: un Arrancador alimentado colocado contra cualquiera de sus lados lo hace girar"
+    },
+    "create_engines.goggles.pack.unpack": {
+      "h": "eb1249093a79",
+      "t": "Agacharse y usar llave inglesa: desempaquetar a tamaño real, %1$s x %2$s x %3$s bloques"
+    },
     "create_engines.goggles.part_of_engine": {
       "h": "daf36bf98a59",
       "t": "Parte de un motor"
@@ -2472,6 +3356,14 @@
     "create_engines.goggles.radiator.air.ram": {
       "h": "bb5888f9fe18",
       "t": "Aire dinámico: %1$sx la refrigeración en aire estático"
+    },
+    "create_engines.goggles.radiator.air.still": {
+      "h": "6a277b272dd7",
+      "t": "Aire estancado: un Ventilador revestido o una hélice soplando hacia él, o la velocidad en una estructura móvil, disipan más calor"
+    },
+    "create_engines.goggles.radiator.air.wash": {
+      "h": "028df4d174d1",
+      "t": "Ráfaga de ventilador: %1$sx de refrigeración por aire estancado"
     },
     "create_engines.goggles.radiator.basin": {
       "h": "47697065b9bb",
@@ -2790,8 +3682,8 @@
       "t": "Inactivo: necesita una señal de redstone y rotación en su entrada, a menos que una batería pueda girarlo (solo motores por chispa)"
     },
     "create_engines.goggles.starter.no_engine": {
-      "h": "51b3d1fcb117",
-      "t": "No está en contacto con un cigüeñal"
+      "h": "4f6cfabecd2d",
+      "t": "No está en contacto con un cigüeñal ni con un Motor empaquetado"
     },
     "create_engines.goggles.starter.overrun": {
       "h": "2a0f9ec5a67b",
@@ -3028,6 +3920,14 @@
     "create_engines.goggles.torsen_differential": {
       "h": "aa78a9901e72",
       "t": "Diferencial de sensor de par"
+    },
+    "create_engines.goggles.torsen_differential.hint": {
+      "h": "c509d25265c6",
+      "t": "La transmisión entra por la cara del eje único y sale por las dos caras a sus lados. Los lados permanecen bloqueados entre sí mientras la carga mayor se mantenga dentro de la relación de sesgo de la más ligera; pasado ese límite, el lado con agarre se libera suavemente, de modo que una rueda que pierde algo de agarre pierde menos que en un diferencial abierto. Una rueda suspendida en el aire supera cualquier relación. El segundo selector es una precarga: un par que cada lado soporta siempre, de modo que una pequeña diferencia entre los lados, como en un terreno irregular, no desplaza el sesgo. Cualquier señal de redstone lo bloquea. Un comparador lee el grado de diferencia entre los lados"
+    },
+    "create_engines.goggles.torsen_differential.preload": {
+      "h": "26f1ffc6e9a9",
+      "t": "Precarga de %1$s: una pequeña diferencia entre los lados no desplaza el sesgo"
     },
     "create_engines.goggles.torsen_differential.ratio": {
       "h": "4e05e5951eab",
@@ -3297,6 +4197,86 @@
       "h": "bb69b0da1b1b",
       "t": "Mantenimiento realizado: desgaste ligero corregido"
     },
+    "create_engines.pack.help.fluids": {
+      "h": "6a9a4fadd617",
+      "t": "Aceite y refrigerante: conéctalos por tubería o viértelos en cualquier cara"
+    },
+    "create_engines.pack.help.fuel.any": {
+      "h": "893c2870f029",
+      "t": "Combustible: conéctalo por tubería a cualquier cara, o viértelo con un cubo o Bidón"
+    },
+    "create_engines.pack.help.fuel.faces": {
+      "h": "005e290fd51b",
+      "t": "Combustible: conéctalo por tubería a la cara %1$s, o viértelo con un cubo o Bidón"
+    },
+    "create_engines.pack.help.fuel.unknown": {
+      "h": "e5753c84206c",
+      "t": "Combustible: conéctalo por tubería donde los conductos del diseño alcancen el borde, o en cualquier cara si ninguno lo hace"
+    },
+    "create_engines.pack.help.parts": {
+      "h": "09e778f9dce3",
+      "t": "¿No hay espacio? Rómpelo, cárgalo en un Diseñador de mesa y presiona Vaciar para recuperar las piezas"
+    },
+    "create_engines.pack.help.redstone": {
+      "h": "b9c40b28bb62",
+      "t": "Redstone: una señal en una cara alcanza las piezas del diseño de ese lado, como un Acelerador"
+    },
+    "create_engines.pack.help.running": {
+      "h": "b42b2b8585e2",
+      "t": "En funcionamiento. Si se cala, se queda sin combustible o se sumerge en agua, su Arrancador debe hacerlo girar de nuevo"
+    },
+    "create_engines.pack.help.shaft": {
+      "h": "92b98d39c799",
+      "t": "Eje: sale por la cara %1$s"
+    },
+    "create_engines.pack.help.start": {
+      "h": "5ee12fdbb9d3",
+      "t": "Arrancar: coloca un Arrancador o Arrancador pesado alimentado contra cualquier lado, con el piñón orientado hacia él"
+    },
+    "create_engines.pack.help.starter_fitted": {
+      "h": "4ba28c4e9284",
+      "t": "Arrancar: el Arrancador adosado necesita energía y una señal, y el motor necesita combustible"
+    },
+    "create_engines.pack.help.title": {
+      "h": "b78413566f97",
+      "t": "Motor empaquetado de tamaño %1$s"
+    },
+    "create_engines.pack.help.unpack": {
+      "h": "6190984aa4a8",
+      "t": "Desempaquetar: agáchate y usa la llave inglesa. Requiere %1$s x %2$s x %3$s bloques de espacio libre que se extienden alejándose de ti; sostén una llave inglesa sobre él para visualizarlo"
+    },
+    "create_engines.pack.place.blocked": {
+      "h": "4fea036d1f12",
+      "t": "La cubierta de este motor ocupa %1$s x %2$s x %3$s bloques y requiere esa cantidad de espacio libre"
+    },
+    "create_engines.pack.preview.blocked": {
+      "h": "f68e28cb3d89",
+      "t": "El desempaquetado necesita %1$s x %2$s x %3$s: despeja los bloques rojos o rodea la estructura para girarla"
+    },
+    "create_engines.pack.preview.clear": {
+      "h": "08df558d78c3",
+      "t": "Agáchate y usa la llave inglesa para desempaquetar aquí: %1$s x %2$s x %3$s"
+    },
+    "create_engines.pack.unpack.blocked": {
+      "h": "ffcf99422e12",
+      "t": "El motor necesita más espacio. Hay un obstáculo en:"
+    },
+    "create_engines.pack.unpack.blocked.hint": {
+      "h": "58e3a198832f",
+      "t": "Sostén la llave inglesa sobre él para visualizar el espacio. Camina a su alrededor para girar dicho espacio, o cárgalo en un Diseñador de mesa y pulsa Vaciar para obtener las piezas"
+    },
+    "create_engines.pack.unpack.empty": {
+      "h": "1e4bb9644e19",
+      "t": "Esta cubierta no contiene ningún motor"
+    },
+    "create_engines.pack.unpack.unloaded": {
+      "h": "16e603f74a17",
+      "t": "Parte del espacio que necesita el motor no está cargado o se encuentra fuera del mundo"
+    },
+    "create_engines.pack.unpacked": {
+      "h": "866e84c80b96",
+      "t": "Motor desplegado a tamaño real: %1$s bloques"
+    },
     "create_engines.part.needs_injector": {
       "h": "05cecd9033d2",
       "t": "Instala primero un inyector: el asistente se coloca sobre él"
@@ -3316,6 +4296,18 @@
     "create_engines.part.rings_full": {
       "h": "bc968dc58083",
       "t": "Este pistón ya tiene todos los segmentos que necesita"
+    },
+    "create_engines.plan.blank": {
+      "h": "2302ac6abb34",
+      "t": "No contiene ningún diseño"
+    },
+    "create_engines.plan.holds": {
+      "h": "d1ede0d032ca",
+      "t": "Motor de tamaño %1$s, %2$s piezas y una cubierta"
+    },
+    "create_engines.plan.more": {
+      "h": "a9c301d1b843",
+      "t": "  y %1$s tipos más"
     },
     "create_engines.plate.measuring": {
       "h": "9f1601bc8b07",
@@ -3374,8 +4366,8 @@
       "t": "Una Llave inglesa corta o restaura la conexión de tubería en el lado donde hagas clic, permitiendo que dos conductos discurran juntos sin unirse."
     },
     "create_engines.ponder.airflow.text_6": {
-      "h": "a1eb8b82f53b",
-      "t": "Las aberturas necesitan una embocadura despejada. Cubrir la toma de aire ahoga a todos los cilindros conectados; un motor que no puede expulsar el escape se asfixia con su propio gas quemado."
+      "h": "210872ab5ecd",
+      "t": "Una Toma de aire respira a través de los cuatro lados de su filtro. Si cubres los cuatro, todos los cilindros asociados se ahogarán; un motor incapaz de expulsar el escape se ahoga con sus propios gases quemados."
     },
     "create_engines.ponder.airflow.text_7": {
       "h": "4bd5ae75451c",
@@ -3456,6 +4448,18 @@
     "create_engines.ponder.battery_sizes.text_9": {
       "h": "6d0f83e7b188",
       "t": "Con el modo de desgaste activado, una batería retiene lentamente menos capacidad cuanto más se utiliza, pero nunca cae por debajo de la mitad: consulta Desgaste y averías."
+    },
+    "create_engines.ponder.benchtop_designer.header": {
+      "h": "20e74cc8a803",
+      "t": "Empaquetar un motor"
+    },
+    "create_engines.ponder.benchtop_designer.text_1": {
+      "h": "b0b783ebd6e3",
+      "t": "En el Diseñador de mesa es donde se empaqueta un motor. Usa un Plan de diseño grabado en él y empaquetará ese motor en un Motor empaquetado, tomando las piezas de tu inventario."
+    },
+    "create_engines.ponder.benchtop_designer.text_2": {
+      "h": "6dd3bbf6a030",
+      "t": "Úsalo con la mano vacía para construir un motor directamente sobre el diseñador, y agáchate para cambiar el tamaño: medio, un cuarto o un octavo. Solo se empaqueta un motor a la vez, y cualquier elemento que no forme parte de ese motor será rechazado, indicando el nombre de los bloques."
     },
     "create_engines.ponder.black_box.header": {
       "h": "e2a5d5020183",
@@ -3557,6 +4561,26 @@
       "h": "bd62144ee000",
       "t": "Un motor con dos líneas de árbol de levas, como un motor en V o bóxer con una leva para cada bancada, necesita una señal en cada línea. La propia salida de un sensor no cuenta."
     },
+    "create_engines.ponder.carburetor.header": {
+      "h": "1dbbb0bbb853",
+      "t": "Mezclar combustible con carburador"
+    },
+    "create_engines.ponder.carburetor.text_1": {
+      "h": "09e84b7a74ea",
+      "t": "Esta culata no tiene Inyector de combustible, por lo que por sí sola no recibe combustible."
+    },
+    "create_engines.ponder.carburetor.text_2": {
+      "h": "bbfa1e684e13",
+      "t": "Un Carburador es un tramo de tubo de admisión que mezcla el combustible por sí mismo. Cada cilindro de su toma recibe su dosis del aire que absorbió, cuando un inyector la habría suministrado."
+    },
+    "create_engines.ponder.carburetor.text_3": {
+      "h": "00d03df0f82c",
+      "t": "Siempre mezcla ligeramente rico, al 115%% del equilibrio, y no tiene ajuste. Un sensor MAF o un inyector en la misma toma no tendrán ningún efecto."
+    },
+    "create_engines.ponder.carburetor.text_4": {
+      "h": "9639eececeb6",
+      "t": "Las Gafas del ingeniero equipadas sobre él muestran la carga de aire de una aspiración y cuánto se desplazó cada dosis."
+    },
     "create_engines.ponder.center_differential.header": {
       "h": "5517809343c2",
       "t": "Tracción total con diferencial central"
@@ -3582,8 +4606,8 @@
       "t": "Cada combustible implica una compensación. Pasa el cursor sobre un cubo o depósito del mismo: su descripción indica cuánta energía lleva, cómo se enciende, cómo soporta el frío, lo limpio que arde y cómo se comporta un derrame."
     },
     "create_engines.ponder.choosing_a_fuel.text_2": {
-      "h": "5250172cfd6f",
-      "t": "La cifra es la energía por cada mB. El aceite vegetal no requiere refinado y soporta bien el frío, pero contiene poco (30) y produce el escape más sucio. El diésel (36) es la opción fiable."
+      "h": "2f765c6aa530",
+      "t": "La cifra es la energía contenida en cada mB. El aceite vegetal no requiere refinado, tolera bien el frío y las mezclas pobres, pero rinde poco (30) y produce el escape más sucio. El diésel (36) es la opción fiable."
     },
     "create_engines.ponder.choosing_a_fuel.text_3": {
       "h": "34656d091585",
@@ -3887,7 +4911,7 @@
     },
     "create_engines.ponder.electric_parts.text_6": {
       "h": "50e3a204c1e1",
-      "t": "La asistencia y la bobina solo consumen de baterías que no sean de reserva, por lo que una Llave inglesa en una batería conserva su carga para el arrancador y las bujías. Las gafas en la culata indican qué está instalado; el Dinamómetro solo los evalúa mientras las baterías tengan carga de sobra."
+      "t": "La asistencia y la bobina solo consumen de baterías que no sean de reserva, por lo que una Llave inglesa en una batería conserva su carga para el arrancador y las bujías. Mirar la culata con las Gafas del ingeniero muestra qué está instalado; el Dinamómetro solo los evalúa mientras las baterías tengan carga de sobra."
     },
     "create_engines.ponder.engine_casing.header": {
       "h": "3736ca80c202",
@@ -4521,6 +5545,58 @@
       "h": "80e3b2a3ffac",
       "t": "La carga se comprime como en la sobrealimentación, por lo que un motor de alta compresión puede sufrir autoencendido antes, y uno con falta de combustible gana poco. Para saber de dónde procede el líquido, consulta Elaboración de óxido nitroso."
     },
+    "create_engines.ponder.pack_assembly.header": {
+      "h": "a7b539db2784",
+      "t": "Empaquetado en cadena de montaje"
+    },
+    "create_engines.ponder.pack_assembly.text_1": {
+      "h": "73395c9d291f",
+      "t": "El diseñador imprime el motor situado sobre él como un Plano de motor a cambio de una hoja de papel. El diseño permanece donde está."
+    },
+    "create_engines.ponder.pack_assembly.text_2": {
+      "h": "856038214b9d",
+      "t": "Un Desplegador que sostenga el plano frente a una cubierta de empaquetado de su tamaño inicia el montaje del motor y conserva el plano."
+    },
+    "create_engines.ponder.pack_assembly.text_3": {
+      "h": "cba99920d92a",
+      "t": "Luego, cada Desplegador que sostenga la pieza que se requiera a continuación montará una. La última pieza dará lugar a un Motor empaquetado."
+    },
+    "create_engines.ponder.pack_assembly.text_4": {
+      "h": "2b9e7629f4f6",
+      "t": "Sin una línea automatizada, usa el plano en el diseñador para construir el motor empaquetado con lo que lleves en tus bolsillos. Si se usa un motor a medio construir en él, se desarmará de nuevo."
+    },
+    "create_engines.ponder.packed_engine.header": {
+      "h": "1c5f0589dfae",
+      "t": "Un motor entero en un solo bloque"
+    },
+    "create_engines.ponder.packed_engine.text_1": {
+      "h": "c6d0802c5c08",
+      "t": "Un Motor empaquetado ejecuta el diseño de un motor completo a una fracción de su tamaño real. Un diseño grande requiere una cubierta de varios bloques. Su eje se sitúa donde el propio eje del diseño sobresalía."
+    },
+    "create_engines.ponder.packed_engine.text_2": {
+      "h": "6fd382f01b86",
+      "t": "No arranca solo. Coloca un Arrancador o Arrancador pesado contra cualquier lado, con el piñón orientado hacia él, y suminístrale energía como a un motor completo: una transmisión y una señal de redstone, o una Manivela."
+    },
+    "create_engines.ponder.packed_engine.text_3": {
+      "h": "a355fc4861dc",
+      "t": "Produce menos potencia que el motor a tamaño real y, cuanto más pequeño es, más combustible consume en proporción al rendimiento entregado. Nunca funciona bajo el agua."
+    },
+    "create_engines.ponder.packed_engine.text_4": {
+      "h": "0878dacb411c",
+      "t": "Un motor pequeño disipa el calor lentamente: si funciona a fondo durante mucho tiempo se sobrecalentará y perderá potencia, a menos que el diseño incluya radiadores o líquido refrigerante."
+    },
+    "create_engines.ponder.packed_engine.text_5": {
+      "h": "c071ff3544e4",
+      "t": "La redstone en una cara alcanza los bloques de esa cara, por lo que un Acelerador integrado aún puede activarse con una palanca. Conecta aceite y refrigerante por tuberías a cualquier cara, y el combustible donde los conductos del diseño lleguen al borde, o en cualquier lugar si no hay ninguno."
+    },
+    "create_engines.ponder.packed_engine.text_6": {
+      "h": "2e49947ed344",
+      "t": "Sostén una llave inglesa sobre él para ver dónde se situaría el motor completo, luego agáchate y usa la llave inglesa para desplegarlo. Haz clic derecho sobre él con la mano vacía para ver las instrucciones de uso."
+    },
+    "create_engines.ponder.packed_engine.text_7": {
+      "h": "b8c0e5a5732a",
+      "t": "Si lo rompes, su objeto conserva el diseño tal como funcionaba, incluidos el combustible y el desgaste, por lo que colocarlo de nuevo no conlleva pérdidas."
+    },
     "create_engines.ponder.precision_parts.header": {
       "h": "763aef8398dd",
       "t": "Piezas de precisión"
@@ -4564,6 +5640,10 @@
     "create_engines.ponder.radiator.text_5": {
       "h": "4e706b75f717",
       "t": "Llénalo con agua o Refrigerante de motor, con un cubo o por tubería. El circuito es cerrado: no se consume nada a menos que el motor alcance una temperatura crítica, momento en el que empieza a hervir."
+    },
+    "create_engines.ponder.radiator.text_6": {
+      "h": "836d8b6e8d8e",
+      "t": "Disipa más calor si recibe un flujo de aire constante. Orienta un Ventilador revestido o una hélice de Aeronautics hacia él, a una distancia de hasta dos bloques de aire, o transporta el motor sobre una estructura móvil de Aeronautics."
     },
     "create_engines.ponder.radiator.text_7": {
       "h": "f9ef941fb471",
@@ -5697,6 +6777,10 @@
       "h": "da9e1f128b6c",
       "t": "Energía: %1$s por mB"
     },
+    "create_engines.tooltip.fuel.forgiving": {
+      "h": "29c356145a53",
+      "t": "Tolerante: una mezcla pobre o rica le supone un impacto menor"
+    },
     "create_engines.tooltip.fuel.spark": {
       "h": "ff86fd7ea084",
       "t": "Requiere bujía: demasiado difícil de encender por compresión"
@@ -5756,6 +6840,26 @@
     "create_engines.tooltip.jerry_can.pour": {
       "h": "b7900e62894a",
       "t": "Agráchate y úsalo en un bloque para verter un cubo de este contenido al suelo"
+    },
+    "create_engines.tooltip.pack.empty": {
+      "h": "9327a2cd7ccb",
+      "t": "No contiene ningún motor: un Diseñador de mesa empaqueta uno"
+    },
+    "create_engines.tooltip.pack.run": {
+      "h": "90e738ac9fe0",
+      "t": "Colócalo, suminístrale combustible y ubica un Arrancador alimentado contra él"
+    },
+    "create_engines.tooltip.pack.size": {
+      "h": "0148e116fdc7",
+      "t": "Tamaño de %1$s, se ubica en %2$s, se desempaqueta en %3$s bloques"
+    },
+    "create_engines.tooltip.pack.unpack": {
+      "h": "a9b5be2bd7b4",
+      "t": "Agáchate y usa la llave inglesa en el motor colocado para desempaquetarlo"
+    },
+    "create_engines.tooltip.pack_casing": {
+      "h": "837c0826e1ad",
+      "t": "Un Diseñador de mesa empaqueta un motor en esto; al desempaquetar se devuelve el motor"
     },
     "create_engines.tooltip.part.balanced_crank_throw": {
       "h": "0fc6c0a525e0",
@@ -5829,6 +6933,10 @@
       "h": "25690d80bef6",
       "t": "Anti-lag"
     },
+    "create_engines.value.anti_lag.level": {
+      "h": "e0d8e9ff4feb",
+      "t": "Nivel %1$s"
+    },
     "create_engines.value.boost_limit": {
       "h": "d5b5d41dc2fe",
       "t": "Límite de sobrealimentación"
@@ -5877,6 +6985,10 @@
       "h": "808002e37f43",
       "t": "Mezcla objetivo"
     },
+    "create_engines.value.off": {
+      "h": "ca7981b46ecf",
+      "t": "Desactivado"
+    },
     "create_engines.value.oil_exchange": {
       "h": "c0670111e409",
       "t": "Intercambio de aceite"
@@ -5896,6 +7008,10 @@
     "create_engines.value.oil_exchange.3": {
       "h": "1278166f1434",
       "t": "Purga"
+    },
+    "create_engines.value.on": {
+      "h": "130011756125",
+      "t": "Activado"
     },
     "create_engines.value.replay": {
       "h": "c8dae6371b33",
@@ -5992,6 +7108,14 @@
     "create_engines.value.torsen_differential_ratio": {
       "h": "adff9e1384cb",
       "t": "Relación de sesgo"
+    },
+    "create_engines.value.torsen_preload": {
+      "h": "b39edfe3bc54",
+      "t": "Precarga"
+    },
+    "create_engines.viewer.packing": {
+      "h": "d1b980dc9aa0",
+      "t": "Un Diseñador de mesa empaqueta un motor en una cubierta de empaquetado, o lo imprime como un Plano de motor sobre una hoja de papel. Un Desplegador que sostenga el plano ante una cubierta de su tamaño inicia el montaje del motor; los Desplegadores que sostengan las piezas requeridas lo completan. Las piezas deben ser nuevas."
     },
     "emi.category.create_engines.fuels": {
       "h": "cd55a9e82486",
@@ -6109,9 +7233,21 @@
       "h": "96a3b328c09e",
       "t": "Cubo de diésel"
     },
+    "item.create_engines.eighth_pack_casing": {
+      "h": "7576c0e9874d",
+      "t": "Cubierta de empaquetado a 1/8 de tamaño"
+    },
+    "item.create_engines.engine_assembly": {
+      "h": "ae6f9db090ec",
+      "t": "Motor en montaje"
+    },
     "item.create_engines.engine_oil_bucket": {
       "h": "eaf1b29e8466",
       "t": "Cubo de aceite de motor"
+    },
+    "item.create_engines.engine_plan": {
+      "h": "7cfdcdd0321c",
+      "t": "Plano de motor"
     },
     "item.create_engines.ethanol_bucket": {
       "h": "4eb28809a377",
@@ -6132,6 +7268,10 @@
     "item.create_engines.glycerin_bucket": {
       "h": "61d7cf52b546",
       "t": "Cubo de glicerina"
+    },
+    "item.create_engines.half_pack_casing": {
+      "h": "d1c7405d9406",
+      "t": "Cubierta de empaquetado a medio tamaño"
     },
     "item.create_engines.headphones": {
       "h": "c3dcca903695",
@@ -6236,6 +7376,10 @@
     "item.create_engines.precision_rotor": {
       "h": "43926b97861a",
       "t": "Rotor de precisión"
+    },
+    "item.create_engines.quarter_pack_casing": {
+      "h": "372a1d54fce2",
+      "t": "Cubierta de empaquetado a 1/4 de tamaño"
     },
     "item.create_engines.rotor": {
       "h": "a70a491eb877",
@@ -6453,6 +7597,10 @@
       "h": "33557e227baf",
       "t": "Silbido de turbo"
     },
+    "tag.block.create_engines.pack_refused": {
+      "h": "b7932da0c712",
+      "t": "Bloques que nunca se empaquetan"
+    },
     "tag.block.create_engines.weight.flywheel": {
       "h": "bcafd714ecda",
       "t": "Bloques pesados para ruedas de inercia"
@@ -6468,6 +7616,10 @@
     "tag.block.create_engines.weight.medium": {
       "h": "815607e3510e",
       "t": "Bloques de motor medianos"
+    },
+    "tag.block.pipesnphysics.relay_endpoint": {
+      "h": "5f11fa31ac20",
+      "t": "Relés de fluidos"
     },
     "tag.fluid.c.biodiesel": {
       "h": "5302949fd4d6",
@@ -6501,6 +7653,10 @@
       "h": "950a80e214a2",
       "t": "Aceite vegetal"
     },
+    "tag.fluid.create_engines.carburetor_fuels": {
+      "h": "d6176ef1dae1",
+      "t": "Combustibles para carburador"
+    },
     "tag.fluid.create_engines.coolants": {
       "h": "f7b1b9bff94b",
       "t": "Refrigerantes"
@@ -6512,6 +7668,10 @@
     "tag.fluid.create_engines.poor_lubricants": {
       "h": "86f30dc8fdc5",
       "t": "Lubricantes deficientes"
+    },
+    "tag.item.create_engines.draft_parts": {
+      "h": "67cea9205a8d",
+      "t": "Piezas de borrador"
     },
     "tag.item.create_engines.ferments_mash": {
       "h": "a4d6202127fe",

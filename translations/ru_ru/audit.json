@@ -344,6 +344,18 @@
     "t": "2dd560a7f269",
     "verdict": "ok"
   },
+  "advancement.create_engines.fuel.carburetor": {
+    "by": "claude",
+    "h": "b0d13ac8910e",
+    "t": "1d1f888762ce",
+    "verdict": "ok"
+  },
+  "advancement.create_engines.fuel.carburetor.desc": {
+    "by": "claude",
+    "h": "29479d1c2707",
+    "t": "53d757ccc19d",
+    "verdict": "ok"
+  },
   "advancement.create_engines.fuel.closed_loop": {
     "by": "claude",
     "h": "e3f5ddc38dd3",
@@ -458,6 +470,18 @@
     "t": "45e83ae6ad8f",
     "verdict": "ok"
   },
+  "advancement.create_engines.fuel.plasma": {
+    "by": "claude",
+    "h": "13b7289b3f95",
+    "t": "8567d3c5ccc5",
+    "verdict": "ok"
+  },
+  "advancement.create_engines.fuel.plasma.desc": {
+    "by": "claude",
+    "h": "dffa822b778d",
+    "t": "53cef26db365",
+    "verdict": "ok"
+  },
   "advancement.create_engines.fuel.smoke_signals": {
     "by": "claude",
     "h": "2d512bbba0c2",
@@ -552,6 +576,18 @@
     "by": "claude",
     "h": "254c3e4bf45a",
     "t": "23d46a34f03c",
+    "verdict": "ok"
+  },
+  "advancement.create_engines.power.pocket_power": {
+    "by": "claude",
+    "h": "227be2c43fa4",
+    "t": "d9dc5ecb01a0",
+    "verdict": "ok"
+  },
+  "advancement.create_engines.power.pocket_power.desc": {
+    "by": "claude",
+    "h": "5e423e626b90",
+    "t": "eb3ffdedb004",
     "verdict": "ok"
   },
   "advancement.create_engines.power.power_plant": {
@@ -830,6 +866,12 @@
     "t": "b112a1670cdc",
     "verdict": "ok"
   },
+  "block.create_engines.benchtop_designer": {
+    "by": "claude",
+    "h": "08ca00ca8f75",
+    "t": "8aae1a530344",
+    "verdict": "ok"
+  },
   "block.create_engines.black_box": {
     "by": "claude",
     "h": "c73f7473e1e4",
@@ -846,6 +888,12 @@
     "by": "claude",
     "h": "6606eca6093f",
     "t": "f768ec71b83f",
+    "verdict": "ok"
+  },
+  "block.create_engines.carburetor": {
+    "by": "claude",
+    "h": "505fce9cd89f",
+    "t": "17cbc2cd1820",
     "verdict": "ok"
   },
   "block.create_engines.cast_flywheel": {
@@ -1148,6 +1196,12 @@
     "t": "f5161edc321e",
     "verdict": "ok"
   },
+  "block.create_engines.jerry_can": {
+    "by": "claude",
+    "h": "3a6a3c4eb6c7",
+    "t": "fc1049837ee2",
+    "verdict": "ok"
+  },
   "block.create_engines.kerosene": {
     "by": "claude",
     "h": "1d58e770b71c",
@@ -1206,6 +1260,18 @@
     "by": "claude",
     "h": "e75f468e6ad4",
     "t": "4d57791b8347",
+    "verdict": "ok"
+  },
+  "block.create_engines.packed_engine": {
+    "by": "claude",
+    "h": "086dda613864",
+    "t": "8087b1e003b5",
+    "verdict": "ok"
+  },
+  "block.create_engines.packed_engine_part": {
+    "by": "claude",
+    "h": "086dda613864",
+    "t": "8087b1e003b5",
     "verdict": "ok"
   },
   "block.create_engines.plant_oil": {
@@ -1350,6 +1416,18 @@
     "by": "claude",
     "h": "b904dfe9d475",
     "t": "f0056ae1cba1",
+    "verdict": "ok"
+  },
+  "create_engines.assembly.fitted": {
+    "by": "claude",
+    "h": "b2dc2f40083c",
+    "t": "7eafd4a160ed",
+    "verdict": "ok"
+  },
+  "create_engines.assembly.next": {
+    "by": "claude",
+    "h": "44cece6f6fb7",
+    "t": "58c0365aa5ed",
     "verdict": "ok"
   },
   "create_engines.battery.reserve.off": {
@@ -1676,6 +1754,1263 @@
     "t": "ca89f72b5d7c",
     "verdict": "ok"
   },
+  "create_engines.designer.assembled": {
+    "fix": "Компактный двигатель собран по чертежу",
+    "h": "854dbac41e22",
+    "severity": "minor",
+    "t": "a6859aef8c82",
+    "verdict": "fixed",
+    "was": "Собрано из чертежа",
+    "why": "A plan is built 'from' with the preposition 'po', and what was built is the pack."
+  },
+  "create_engines.designer.dismantled": {
+    "fix": "Двигатель разобран",
+    "h": "33e095ac9a72",
+    "severity": "major",
+    "t": "daba62be7db5",
+    "verdict": "fixed",
+    "was": "Разобранный двигатель",
+    "why": "Said 'a disassembled engine' instead of reporting that it was taken apart."
+  },
+  "create_engines.designer.draft.bought": {
+    "by": "claude",
+    "h": "f03e1f505d36",
+    "t": "e2a2c7e7d496",
+    "verdict": "ok"
+  },
+  "create_engines.designer.draft.no_pack": {
+    "by": "claude",
+    "h": "f4e31cd626b0",
+    "t": "c0b578ca7afd",
+    "verdict": "ok"
+  },
+  "create_engines.designer.draft.not_empty": {
+    "by": "claude",
+    "h": "e9f380156434",
+    "t": "db9950fefa6a",
+    "verdict": "ok"
+  },
+  "create_engines.designer.dyno.held": {
+    "by": "claude",
+    "h": "6edbf70bc2ba",
+    "t": "adbd514a71b2",
+    "verdict": "ok"
+  },
+  "create_engines.designer.dyno.nothing": {
+    "by": "claude",
+    "h": "b291ca7df3c1",
+    "t": "6e35a580c729",
+    "verdict": "ok"
+  },
+  "create_engines.designer.dyno.now": {
+    "by": "claude",
+    "h": "2fcd5f5d9390",
+    "t": "aaed48d88ea0",
+    "verdict": "ok"
+  },
+  "create_engines.designer.dyno.pinned": {
+    "by": "claude",
+    "h": "3a04265f5ba3",
+    "t": "d3327eeffce0",
+    "verdict": "ok"
+  },
+  "create_engines.designer.dyno.power": {
+    "by": "claude",
+    "h": "848e96567d6b",
+    "t": "636a8acc121c",
+    "verdict": "ok"
+  },
+  "create_engines.designer.dyno.rpm": {
+    "by": "claude",
+    "h": "87d7dd45c359",
+    "t": "87d7dd45c359",
+    "verdict": "ok"
+  },
+  "create_engines.designer.dyno.running": {
+    "by": "claude",
+    "h": "09f24b787805",
+    "t": "338f86075689",
+    "verdict": "ok"
+  },
+  "create_engines.designer.dyno.torque": {
+    "by": "claude",
+    "h": "8abc6b3b221b",
+    "t": "581583bd89f5",
+    "verdict": "ok"
+  },
+  "create_engines.designer.empty": {
+    "by": "claude",
+    "h": "89f2c3279b8f",
+    "t": "21a00d9df33c",
+    "verdict": "ok"
+  },
+  "create_engines.designer.help.all": {
+    "by": "claude",
+    "h": "31eb8d3db5e7",
+    "t": "6d87e5d6f2df",
+    "verdict": "ok"
+  },
+  "create_engines.designer.help.all.key": {
+    "by": "claude",
+    "h": "f67ab10ad4e4",
+    "t": "f67ab10ad4e4",
+    "verdict": "ok"
+  },
+  "create_engines.designer.help.corner": {
+    "fix": "Вид со следующего угла",
+    "h": "9f310a6502a0",
+    "severity": "major",
+    "t": "7bdf8f1ea84d",
+    "verdict": "fixed",
+    "was": "Вид с следующего угла",
+    "why": "Wrong preposition form before a consonant cluster."
+  },
+  "create_engines.designer.help.corner.key": {
+    "by": "claude",
+    "h": "6b23c0d5f35d",
+    "t": "6b23c0d5f35d",
+    "verdict": "ok"
+  },
+  "create_engines.designer.help.dial": {
+    "fix": "Настроить регулятор блока",
+    "h": "e59dafb58eb5",
+    "severity": "major",
+    "t": "789f32071f2d",
+    "verdict": "fixed",
+    "was": "Настроить циферблат блока",
+    "why": "A dial is a setting on a value panel, not a clock face."
+  },
+  "create_engines.designer.help.dial.key": {
+    "by": "claude",
+    "h": "e2293163b5a7",
+    "t": "27be89ba6d87",
+    "verdict": "ok"
+  },
+  "create_engines.designer.help.heading.building": {
+    "by": "claude",
+    "h": "87c5912f2cef",
+    "t": "8c39bb691b95",
+    "verdict": "ok"
+  },
+  "create_engines.designer.help.heading.view": {
+    "by": "claude",
+    "h": "dcc839a4015c",
+    "t": "f1163738deb5",
+    "verdict": "ok"
+  },
+  "create_engines.designer.help.layer": {
+    "by": "claude",
+    "h": "577636cc9aa5",
+    "t": "f5c17e5770e5",
+    "verdict": "ok"
+  },
+  "create_engines.designer.help.layer.key": {
+    "by": "claude",
+    "h": "9559f3a9c986",
+    "t": "d5e6a06a4c63",
+    "verdict": "ok"
+  },
+  "create_engines.designer.help.look": {
+    "by": "claude",
+    "h": "19f9c9778a7d",
+    "t": "1bb867a6ab50",
+    "verdict": "ok"
+  },
+  "create_engines.designer.help.look.key": {
+    "fix": "Тянуть пустое место, стрелки",
+    "h": "be17eb9535fd",
+    "severity": "major",
+    "t": "094585026c2d",
+    "verdict": "fixed",
+    "was": "Зажать ЛКМ, стрелки",
+    "why": "Lost that the drag starts on empty space."
+  },
+  "create_engines.designer.help.look_held": {
+    "fix": "Осмотреться, держа предмет",
+    "h": "178d2290dfb3",
+    "severity": "major",
+    "t": "7c965e2b14a1",
+    "verdict": "fixed",
+    "was": "Осмотреться с зажатием",
+    "why": "Read as looking around with a clamp; it means while holding something."
+  },
+  "create_engines.designer.help.look_held.key": {
+    "by": "claude",
+    "h": "90c93a071f43",
+    "t": "6b6f04e38de1",
+    "verdict": "ok"
+  },
+  "create_engines.designer.help.modes": {
+    "fix": "Сборка, Динамометр, Запуск",
+    "h": "3779c320efed",
+    "severity": "minor",
+    "t": "2cff7cd1e5d7",
+    "verdict": "fixed",
+    "was": "Сборка, Динамометр, Тест",
+    "why": "The third mode is called 'Запуск' on its own button."
+  },
+  "create_engines.designer.help.modes.key": {
+    "by": "claude",
+    "h": "b1a61e53fa04",
+    "t": "b1a61e53fa04",
+    "verdict": "ok"
+  },
+  "create_engines.designer.help.move": {
+    "by": "claude",
+    "h": "c8ab51d4b93b",
+    "t": "feb2664d91ee",
+    "verdict": "ok"
+  },
+  "create_engines.designer.help.move.key": {
+    "by": "claude",
+    "h": "465c4dbf4b41",
+    "t": "a13be1e58f75",
+    "verdict": "ok"
+  },
+  "create_engines.designer.help.next_dial": {
+    "fix": "Перейти к следующему регулятору",
+    "h": "f44e3bbbef6f",
+    "severity": "major",
+    "t": "d8e239bd7803",
+    "verdict": "fixed",
+    "was": "Перейти к следующему циферблату",
+    "why": "A dial is a setting, not a clock face."
+  },
+  "create_engines.designer.help.next_dial.key": {
+    "by": "claude",
+    "h": "90ddf1963abb",
+    "t": "90ddf1963abb",
+    "verdict": "ok"
+  },
+  "create_engines.designer.help.pick": {
+    "by": "claude",
+    "h": "d5669dddcaa3",
+    "t": "ddb212bb05e5",
+    "verdict": "ok"
+  },
+  "create_engines.designer.help.pick.key": {
+    "by": "claude",
+    "h": "2e1610869102",
+    "t": "f22b67f343b0",
+    "verdict": "ok"
+  },
+  "create_engines.designer.help.place": {
+    "by": "claude",
+    "h": "7a15e77c726a",
+    "t": "3697d7c2d6be",
+    "verdict": "ok"
+  },
+  "create_engines.designer.help.place.key": {
+    "by": "claude",
+    "h": "870ebb5b8dcd",
+    "t": "d9a10c109d51",
+    "verdict": "ok"
+  },
+  "create_engines.designer.help.row": {
+    "by": "claude",
+    "h": "66c9ccf78bca",
+    "t": "3bd2895e223d",
+    "verdict": "ok"
+  },
+  "create_engines.designer.help.row.key": {
+    "fix": "Тянуть с предметом в руке",
+    "h": "6db69b9df5e8",
+    "severity": "major",
+    "t": "9b727207d723",
+    "verdict": "fixed",
+    "was": "Протянуть с удерживанием",
+    "why": "Unnatural; it means dragging with the held item."
+  },
+  "create_engines.designer.help.take": {
+    "by": "claude",
+    "h": "7aaafd10448a",
+    "t": "ec6b009284f7",
+    "verdict": "ok"
+  },
+  "create_engines.designer.help.take.key": {
+    "by": "claude",
+    "h": "1ef995a99156",
+    "t": "802f733dc1df",
+    "verdict": "ok"
+  },
+  "create_engines.designer.help.take_part": {
+    "by": "claude",
+    "h": "11939dc67f21",
+    "t": "a6d21c569504",
+    "verdict": "ok"
+  },
+  "create_engines.designer.help.take_part.key": {
+    "by": "claude",
+    "h": "9f7c05b6d21f",
+    "t": "9b09659c6d03",
+    "verdict": "ok"
+  },
+  "create_engines.designer.help.turn": {
+    "by": "claude",
+    "h": "ce2a9c8e378d",
+    "t": "75480fd8b994",
+    "verdict": "ok"
+  },
+  "create_engines.designer.help.turn.key": {
+    "by": "claude",
+    "h": "8c2574892063",
+    "t": "8c2574892063",
+    "verdict": "ok"
+  },
+  "create_engines.designer.help.undo": {
+    "by": "claude",
+    "h": "79c1cc4152d8",
+    "t": "c1ff2617611e",
+    "verdict": "ok"
+  },
+  "create_engines.designer.help.undo.key": {
+    "by": "claude",
+    "h": "b6b481531596",
+    "t": "b6b481531596",
+    "verdict": "ok"
+  },
+  "create_engines.designer.help.zoom": {
+    "by": "claude",
+    "h": "509c517ede79",
+    "t": "e037e967d3d8",
+    "verdict": "ok"
+  },
+  "create_engines.designer.help.zoom.key": {
+    "by": "claude",
+    "h": "2ba366c73a8b",
+    "t": "a85421f1643d",
+    "verdict": "ok"
+  },
+  "create_engines.designer.link.no_belt": {
+    "by": "claude",
+    "h": "83cd20eb1a21",
+    "t": "7969151e92fe",
+    "verdict": "ok"
+  },
+  "create_engines.designer.link.no_chain": {
+    "by": "claude",
+    "h": "80075406d449",
+    "t": "899cdba0c189",
+    "verdict": "ok"
+  },
+  "create_engines.designer.link.short": {
+    "by": "claude",
+    "h": "17f1ea3e072b",
+    "t": "49eee567936b",
+    "verdict": "ok"
+  },
+  "create_engines.designer.load_what": {
+    "by": "claude",
+    "h": "d1d44ed36738",
+    "t": "28e965f78843",
+    "verdict": "ok"
+  },
+  "create_engines.designer.missing": {
+    "by": "claude",
+    "h": "cb6a29957977",
+    "t": "2011c076f22f",
+    "verdict": "ok"
+  },
+  "create_engines.designer.none_left": {
+    "by": "claude",
+    "h": "c891d03d8e55",
+    "t": "c2e992b4ef90",
+    "verdict": "ok"
+  },
+  "create_engines.designer.not_empty": {
+    "by": "claude",
+    "h": "d05074d07e0b",
+    "t": "ff7fbdca8276",
+    "verdict": "ok"
+  },
+  "create_engines.designer.packed": {
+    "fix": "Упаковано: %1$s, масштаб %2$s",
+    "h": "810ec6056296",
+    "severity": "major",
+    "t": "027993c80c5b",
+    "verdict": "fixed",
+    "was": "Компактный %1$s в масштабе %2$s",
+    "why": "Read as 'compact X'; it reports that X was packed."
+  },
+  "create_engines.designer.printed": {
+    "by": "claude",
+    "h": "4a2773ac4e25",
+    "t": "07749e6d765e",
+    "verdict": "ok"
+  },
+  "create_engines.designer.record_what": {
+    "by": "claude",
+    "h": "adf6221f4653",
+    "t": "bcf389de117c",
+    "verdict": "ok"
+  },
+  "create_engines.designer.refused.coupled_lines": {
+    "by": "claude",
+    "h": "7e9113b58977",
+    "t": "54a4e9b4ec8d",
+    "verdict": "ok"
+  },
+  "create_engines.designer.refused.loose_blocks": {
+    "by": "claude",
+    "h": "ba1c67a64e83",
+    "t": "4b45d1839664",
+    "verdict": "ok"
+  },
+  "create_engines.designer.refused.no_engine": {
+    "by": "claude",
+    "h": "4c04dd3ff031",
+    "t": "7ca7c7e7f369",
+    "verdict": "ok"
+  },
+  "create_engines.designer.refused.refused_blocks": {
+    "by": "claude",
+    "h": "7b8d2b0524d2",
+    "t": "75637a851f30",
+    "verdict": "ok"
+  },
+  "create_engines.designer.refused.several_engines": {
+    "by": "claude",
+    "h": "6487f52afe2b",
+    "t": "3ca1b99e573b",
+    "verdict": "ok"
+  },
+  "create_engines.designer.run.load": {
+    "fix": "Нагрузка",
+    "h": "8a6bdb6b18da",
+    "severity": "critical",
+    "t": "37663aa93839",
+    "verdict": "fixed",
+    "was": "Загрузить",
+    "why": "Load is the engine load slider, not the verb to load."
+  },
+  "create_engines.designer.run.needs": {
+    "by": "claude",
+    "h": "b1e082044b54",
+    "t": "da2d99b22e1d",
+    "verdict": "ok"
+  },
+  "create_engines.designer.run.stalled": {
+    "by": "claude",
+    "h": "4aee8a4138b1",
+    "t": "89400522f32e",
+    "verdict": "ok"
+  },
+  "create_engines.designer.run.starting": {
+    "by": "claude",
+    "h": "82b93630a921",
+    "t": "b2e54b70c1b6",
+    "verdict": "ok"
+  },
+  "create_engines.designer.run.throttle": {
+    "by": "claude",
+    "h": "289e3f2205c8",
+    "t": "7e38eb1edd0f",
+    "verdict": "ok"
+  },
+  "create_engines.designer.run.turning": {
+    "by": "claude",
+    "h": "aae88e8a2785",
+    "t": "aae88e8a2785",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.all_layers": {
+    "by": "claude",
+    "h": "af71e6271c11",
+    "t": "ea3bb0e24bb2",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.bag": {
+    "by": "claude",
+    "h": "b053c961f2ac",
+    "t": "0648b2a16e00",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.blocked": {
+    "by": "claude",
+    "h": "6c771ea52339",
+    "t": "cc42161a000d",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.buy": {
+    "by": "claude",
+    "h": "64e3cb0e4960",
+    "t": "f647805b78de",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.casing": {
+    "by": "claude",
+    "h": "71d72ad821ac",
+    "t": "d87efdf031b4",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.clear": {
+    "by": "claude",
+    "h": "83b12c2216ef",
+    "t": "8965271d3c97",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.click_loads": {
+    "by": "claude",
+    "h": "ad73934063e7",
+    "t": "13865776071a",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.corner": {
+    "by": "claude",
+    "h": "fc37f47ed010",
+    "t": "ea2ffad0ea2d",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.cylinders": {
+    "by": "claude",
+    "h": "8c330f463eae",
+    "t": "e9939f6816a4",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.draft": {
+    "by": "claude",
+    "h": "ebf12ef47cf5",
+    "t": "65fd24f1cb37",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.empty": {
+    "by": "claude",
+    "h": "a4d56d97fdd7",
+    "t": "bf649ed249ff",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.faults": {
+    "by": "claude",
+    "h": "a1c40bc99ab6",
+    "t": "2ad5a16e1f7c",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.firing": {
+    "fix": "Вспышки",
+    "h": "1d99d0eaede7",
+    "severity": "major",
+    "t": "2f2e54b54156",
+    "verdict": "fixed",
+    "was": "Зажигание",
+    "why": "The row is about the firing intervals, not the ignition system."
+  },
+  "create_engines.designer.screen.firing.even": {
+    "fix": "Равномерные",
+    "h": "8c29bf34483d",
+    "severity": "major",
+    "t": "12907069d074",
+    "verdict": "fixed",
+    "was": "Равномерная",
+    "why": "Agreement with the row label."
+  },
+  "create_engines.designer.screen.firing.uneven": {
+    "fix": "Неравномерные",
+    "h": "9a257dc4f854",
+    "severity": "major",
+    "t": "cd2f1da7e359",
+    "verdict": "fixed",
+    "was": "Неравномерная",
+    "why": "Agreement with the row label."
+  },
+  "create_engines.designer.screen.flat_out": {
+    "by": "claude",
+    "h": "6edbf70bc2ba",
+    "t": "adbd514a71b2",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.frame": {
+    "by": "claude",
+    "h": "2150d8df37e4",
+    "t": "9a1e6eaffdaa",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.fuel": {
+    "by": "claude",
+    "h": "a80f942f4112",
+    "t": "cccbebbf7054",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.layer": {
+    "by": "claude",
+    "h": "490f4ed7dbc5",
+    "t": "2f9e5295252d",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.layer_down": {
+    "by": "claude",
+    "h": "cb3d1eebccbd",
+    "t": "96a5737bc123",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.layer_up": {
+    "by": "claude",
+    "h": "8b76868c1991",
+    "t": "210b362e0f61",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.link.back": {
+    "by": "claude",
+    "h": "d4ed877149af",
+    "t": "7b965aba1c8d",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.link.close": {
+    "by": "claude",
+    "h": "4d554b459260",
+    "t": "7cbff1d239dc",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.link.on": {
+    "by": "claude",
+    "h": "0aa9bd723923",
+    "t": "d4f920bbaff0",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.link.start": {
+    "by": "claude",
+    "h": "cc5f6f30b611",
+    "t": "cfa4906b0ad6",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.load": {
+    "by": "claude",
+    "h": "8a6bdb6b18da",
+    "t": "9053d64435f1",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.measuring": {
+    "by": "claude",
+    "h": "13f3eb60b053",
+    "t": "7b1d80bbe13e",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.mode.build": {
+    "by": "claude",
+    "h": "bdd254b65baa",
+    "t": "8c39bb691b95",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.mode.build.tip": {
+    "by": "claude",
+    "h": "4fa3656c0bc8",
+    "t": "fab995a4e0c1",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.mode.dyno": {
+    "by": "claude",
+    "h": "3a3e57f9f6ae",
+    "t": "c48cd211301f",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.mode.dyno.tip": {
+    "by": "claude",
+    "h": "dd798780a993",
+    "t": "2cba07444309",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.mode.run": {
+    "by": "claude",
+    "h": "00d60e31a4e6",
+    "t": "f7ffa59af6d1",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.mode.run.tip": {
+    "by": "claude",
+    "h": "53d173778a9e",
+    "t": "d07433d2d86c",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.more_dials": {
+    "by": "claude",
+    "h": "6be0d4471a0d",
+    "t": "7e2a4da64979",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.no_fuel": {
+    "by": "claude",
+    "h": "3f32dbdca147",
+    "t": "285a6a19fa53",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.no_power": {
+    "by": "claude",
+    "h": "d03d4b150f91",
+    "t": "8593df974ba5",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.no_shaft": {
+    "fix": "Ни один вал не выходит из сборки: ей нечего будет вращать",
+    "h": "347689302b33",
+    "severity": "major",
+    "t": "4d1b8e1f784f",
+    "verdict": "fixed",
+    "was": "Вал не выходит из сборки: он ничего не вращает",
+    "why": "'It' is the build, and the pronoun pointed at the shaft."
+  },
+  "create_engines.designer.screen.none": {
+    "by": "claude",
+    "h": "dc937b598926",
+    "t": "43e5ab70f691",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.pack": {
+    "by": "claude",
+    "h": "80dc21673e55",
+    "t": "c99dc680356c",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.per_minute": {
+    "by": "claude",
+    "h": "7ffb6eb82c29",
+    "t": "2962f2c58220",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.per_rpm": {
+    "by": "claude",
+    "h": "03853f50be83",
+    "t": "03853f50be83",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.pin": {
+    "by": "claude",
+    "h": "ff1cee744146",
+    "t": "340e3c751299",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.places": {
+    "by": "claude",
+    "h": "bd501f6a42a4",
+    "t": "1d2f2f3a743f",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.power": {
+    "by": "claude",
+    "h": "848e96567d6b",
+    "t": "636a8acc121c",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.print": {
+    "by": "claude",
+    "h": "df0fe79898ef",
+    "t": "e922cbb35803",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.record": {
+    "by": "claude",
+    "h": "bfdd510698ef",
+    "t": "2b5ecd9aec09",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.redo": {
+    "by": "claude",
+    "h": "74273989b096",
+    "t": "5189135a6110",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.row": {
+    "by": "claude",
+    "h": "feadb2a01fc7",
+    "t": "2418d54c0388",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.search": {
+    "by": "claude",
+    "h": "3d2b3284da37",
+    "t": "62b3207cf069",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.shaft": {
+    "by": "claude",
+    "h": "60315ad5ec0e",
+    "t": "d0c853f404c3",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.side.down": {
+    "by": "claude",
+    "h": "b86d11af7918",
+    "t": "0ab592e07dee",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.side.east": {
+    "by": "claude",
+    "h": "4e2cd851cfda",
+    "t": "fb16df6c9f90",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.side.north": {
+    "by": "claude",
+    "h": "43f853bbb592",
+    "t": "2fff7aa2952e",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.side.south": {
+    "by": "claude",
+    "h": "0dd2dae4dd83",
+    "t": "129a0782a78e",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.side.up": {
+    "by": "claude",
+    "h": "55490a4bf3a8",
+    "t": "3f151d97646a",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.side.west": {
+    "by": "claude",
+    "h": "41a6741e9a0f",
+    "t": "ab185b60dbc9",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.tip.bag": {
+    "fix": "Ваш инвентарь, откуда можно взять чертеж или план двигателя",
+    "h": "99e2f8fdac05",
+    "severity": "minor",
+    "t": "8a2a65102a51",
+    "verdict": "fixed",
+    "was": "Ваш инвентарь, откуда можно взять чертеж",
+    "why": "Dropped the plan."
+  },
+  "create_engines.designer.screen.tip.buy": {
+    "by": "claude",
+    "h": "0e43d778ec38",
+    "t": "a9425510e789",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.tip.casing": {
+    "by": "claude",
+    "h": "5d1dbec2ea77",
+    "t": "474ad17288a4",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.tip.clear": {
+    "by": "claude",
+    "h": "bdce94562565",
+    "t": "cdaa80679be8",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.tip.clear.sure": {
+    "by": "claude",
+    "h": "193aecaa0e91",
+    "t": "6afb4ae6c3c7",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.tip.corner": {
+    "by": "claude",
+    "h": "8c7ded2c7fe6",
+    "t": "7b89e25f5293",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.tip.draft": {
+    "by": "claude",
+    "h": "8057f19285e9",
+    "t": "fa1391568d7d",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.tip.draft.buy_first": {
+    "by": "claude",
+    "h": "0d676c89aec2",
+    "t": "0ce00900ffa9",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.tip.draft.leave": {
+    "by": "claude",
+    "h": "66368a25b1eb",
+    "t": "95d2c4352af1",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.tip.draft.not_empty": {
+    "by": "claude",
+    "h": "e9f380156434",
+    "t": "db9950fefa6a",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.tip.firing.even": {
+    "fix": "Вспышки равномерны: через каждые %1$s поворота коленвала",
+    "h": "6fb34c7e7bae",
+    "severity": "major",
+    "t": "9523a6dc2510",
+    "verdict": "fixed",
+    "was": "Равномерный воспламенительный интервал, каждые %1$s коленвала",
+    "why": "Unnatural 'igniting interval'."
+  },
+  "create_engines.designer.screen.tip.firing.uneven": {
+    "fix": "Вспышки неравномерны, интервал %1$s. Выровняйте их, применив Инструмент настройки фаз к коленвалу",
+    "h": "ce5f26e0d777",
+    "severity": "major",
+    "t": "e48b8a4f09ae",
+    "verdict": "fixed",
+    "was": "Неравномерный воспламенительный интервал, через %1$s. Используйте Инструмент настройки фаз на валу",
+    "why": "Dropped 'to even it out' and used an unnatural term."
+  },
+  "create_engines.designer.screen.tip.flat_out": {
+    "by": "claude",
+    "h": "19061772467e",
+    "t": "513775176b69",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.tip.flat_out.cool": {
+    "by": "claude",
+    "h": "9612738972a1",
+    "t": "c04928365038",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.tip.frame": {
+    "by": "claude",
+    "h": "2dfaf19a9f28",
+    "t": "966d61efc500",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.tip.fuel": {
+    "by": "claude",
+    "h": "10e8d9ebc571",
+    "t": "b19fde1cd635",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.tip.layer": {
+    "fix": "Работа на слое %1$s: слои выше скрыты, блоки можно ставить без опоры",
+    "h": "fb8704afd961",
+    "severity": "critical",
+    "t": "6a3d84d7420c",
+    "verdict": "fixed",
+    "was": "Работа на слое %1$s: скрывает верхние слои, блоки не могут висеть в воздухе",
+    "why": "Said blocks cannot hang in the air; the English says they can."
+  },
+  "create_engines.designer.screen.tip.layer_down": {
+    "by": "claude",
+    "h": "956824520ee7",
+    "t": "0881822ba526",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.tip.layer_up": {
+    "by": "claude",
+    "h": "75a85754fa27",
+    "t": "f0c8b40f86f2",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.tip.load": {
+    "fix": "Возьмите записанный Чертеж, Чертеж двигателя или Компактный двигатель, чтобы разложить его здесь",
+    "h": "61527b9c78cb",
+    "severity": "major",
+    "t": "c61868ab0f3f",
+    "verdict": "fixed",
+    "was": "Возьмите записанный Чертеж или Компактный двигатель, чтобы разместить его здесь",
+    "why": "Dropped the Engine Plan."
+  },
+  "create_engines.designer.screen.tip.no_shaft": {
+    "by": "claude",
+    "h": "66e1dce01010",
+    "t": "1d4251dde248",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.tip.pack": {
+    "by": "claude",
+    "h": "9baec21ba54a",
+    "t": "e41eae8e3625",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.tip.pack.draft": {
+    "by": "claude",
+    "h": "f4e31cd626b0",
+    "t": "c0b578ca7afd",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.tip.pack.not": {
+    "by": "claude",
+    "h": "bbdbf4d6fd1e",
+    "t": "d707a5888281",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.tip.pin": {
+    "by": "claude",
+    "h": "8a7c8d7dd479",
+    "t": "6abbd3e2adea",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.tip.power": {
+    "by": "claude",
+    "h": "e6e5f214f9dc",
+    "t": "9ce8e247fe9e",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.tip.print": {
+    "by": "claude",
+    "h": "4c3265f3943d",
+    "t": "b83cf9e8aeb9",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.tip.record": {
+    "by": "claude",
+    "h": "16e1b477711d",
+    "t": "84484b4522d4",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.tip.redo": {
+    "by": "claude",
+    "h": "3231090430a1",
+    "t": "3a8599bd655f",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.tip.shaft": {
+    "fix": "Сторона, на которую выходит вал: %1$s",
+    "h": "2b94c683c7a5",
+    "severity": "major",
+    "t": "4f7a19309df4",
+    "verdict": "fixed",
+    "was": "Выходной вал выходит на %1$s",
+    "why": "The direction word cannot follow the preposition as written."
+  },
+  "create_engines.designer.screen.tip.stash": {
+    "by": "claude",
+    "h": "22bb2d1e7d0e",
+    "t": "305bf6c86659",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.tip.torque": {
+    "by": "claude",
+    "h": "a4e04b46eb23",
+    "t": "f955a4af08ad",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.tip.undo": {
+    "by": "claude",
+    "h": "a67232246217",
+    "t": "0273b95e0ee7",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.too_big": {
+    "by": "claude",
+    "h": "3a9db46f041d",
+    "t": "0f02e15dfa06",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.torque": {
+    "by": "claude",
+    "h": "8abc6b3b221b",
+    "t": "581583bd89f5",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.turns": {
+    "by": "claude",
+    "h": "4bb711b82161",
+    "t": "63af55336e60",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.undo": {
+    "by": "claude",
+    "h": "a8283ade3185",
+    "t": "7c47f7292ba4",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.worn": {
+    "by": "claude",
+    "h": "89c92b524f83",
+    "t": "0ebdc2cd8740",
+    "verdict": "ok"
+  },
+  "create_engines.designer.size": {
+    "by": "claude",
+    "h": "69a64a1e2268",
+    "t": "9b91036846d1",
+    "verdict": "ok"
+  },
+  "create_engines.designer.status.coupled_lines": {
+    "by": "claude",
+    "h": "1f34f45920ed",
+    "t": "d7440200f6a1",
+    "verdict": "ok"
+  },
+  "create_engines.designer.status.loose_blocks": {
+    "by": "claude",
+    "h": "166584e49ea8",
+    "t": "981e6d15774e",
+    "verdict": "ok"
+  },
+  "create_engines.designer.status.no_engine": {
+    "by": "claude",
+    "h": "02cd5632c12e",
+    "t": "2e7d2ff08642",
+    "verdict": "ok"
+  },
+  "create_engines.designer.status.none": {
+    "by": "claude",
+    "h": "4edd52cc436f",
+    "t": "737dc0e9af51",
+    "verdict": "ok"
+  },
+  "create_engines.designer.status.refused_blocks": {
+    "by": "claude",
+    "h": "5ed1609c6100",
+    "t": "83e8ab18a574",
+    "verdict": "ok"
+  },
+  "create_engines.designer.status.several_engines": {
+    "by": "claude",
+    "h": "a13fc556f078",
+    "t": "8140fad3d3bb",
+    "verdict": "ok"
+  },
+  "create_engines.designer.this_design": {
+    "by": "claude",
+    "h": "912513d4224f",
+    "t": "91456773beeb",
+    "verdict": "ok"
+  },
+  "create_engines.designer.too_big": {
+    "by": "claude",
+    "h": "79dbb11b938c",
+    "t": "56b694df64d4",
+    "verdict": "ok"
+  },
+  "create_engines.designer.undo.free": {
+    "by": "claude",
+    "h": "b90beb3b8715",
+    "t": "547451a07023",
+    "verdict": "ok"
+  },
+  "create_engines.designer.undo.missing": {
+    "by": "claude",
+    "h": "4469e4f2efa4",
+    "t": "abadd7373ec0",
+    "verdict": "ok"
+  },
+  "create_engines.designer.wear.battery": {
+    "by": "claude",
+    "h": "dfcb7c1619d5",
+    "t": "b112a1670cdc",
+    "verdict": "ok"
+  },
+  "create_engines.designer.wear.fit_new": {
+    "by": "claude",
+    "h": "6aca04cb4236",
+    "t": "c42c8f79366f",
+    "verdict": "ok"
+  },
+  "create_engines.designer.wear.gasket": {
+    "by": "claude",
+    "h": "72580753a8c5",
+    "t": "445dd920ece1",
+    "verdict": "ok"
+  },
+  "create_engines.designer.wear.gasket_blown": {
+    "by": "claude",
+    "h": "464ae036e8c0",
+    "t": "92a7f5289376",
+    "verdict": "ok"
+  },
+  "create_engines.designer.wear.head_broken": {
+    "by": "claude",
+    "h": "18c42c89cc1d",
+    "t": "82e86c8c7c1a",
+    "verdict": "ok"
+  },
+  "create_engines.designer.wear.head_warped": {
+    "by": "claude",
+    "h": "0369a98b4023",
+    "t": "1f2f3431ea5e",
+    "verdict": "ok"
+  },
+  "create_engines.designer.wear.many": {
+    "by": "claude",
+    "h": "29da788e7533",
+    "t": "29da788e7533",
+    "verdict": "ok"
+  },
+  "create_engines.designer.wear.more": {
+    "by": "claude",
+    "h": "3c56382759b4",
+    "t": "056b1a490d37",
+    "verdict": "ok"
+  },
+  "create_engines.designer.wear.piston": {
+    "by": "claude",
+    "h": "f1da8c0d1fea",
+    "t": "a948b75afcb7",
+    "verdict": "ok"
+  },
+  "create_engines.designer.wear.piston_seized": {
+    "by": "claude",
+    "h": "7f279a12e9b7",
+    "t": "b03ebf729d70",
+    "verdict": "ok"
+  },
+  "create_engines.designer.wear.plasma": {
+    "by": "claude",
+    "h": "80a41ac42c09",
+    "t": "35e48899ce57",
+    "verdict": "ok"
+  },
+  "create_engines.designer.wear.plug": {
+    "by": "claude",
+    "h": "d54fa6c79d67",
+    "t": "a44b974f1269",
+    "verdict": "ok"
+  },
+  "create_engines.designer.wear.rod": {
+    "by": "claude",
+    "h": "485f81348e6f",
+    "t": "b940cc24fd0e",
+    "verdict": "ok"
+  },
+  "create_engines.designer.wear.rod_thrown": {
+    "fix": "Оборван шатун",
+    "h": "ea72ac7bae4e",
+    "severity": "major",
+    "t": "73a068d3f7b7",
+    "verdict": "fixed",
+    "was": "Обоpван шатун",
+    "why": "A Latin 'p' inside a Russian word, and the usual word order."
+  },
+  "create_engines.designer.wear.seals": {
+    "by": "claude",
+    "h": "96d15c35eed6",
+    "t": "4333e8c77ea4",
+    "verdict": "ok"
+  },
+  "create_engines.designer.wear.seals_failed": {
+    "by": "claude",
+    "h": "7415e1bed694",
+    "t": "87cb5d0b7069",
+    "verdict": "ok"
+  },
+  "create_engines.designer.wear.turbo": {
+    "by": "claude",
+    "h": "5e690061db96",
+    "t": "3961d2dc33c0",
+    "verdict": "ok"
+  },
+  "create_engines.designer.wear.turbo_failed": {
+    "by": "claude",
+    "h": "cf7f0c884068",
+    "t": "767f360877dd",
+    "verdict": "ok"
+  },
+  "create_engines.designer.wear.turbo_leaking": {
+    "by": "claude",
+    "h": "fbf62c7dbfac",
+    "t": "e340395a1ae3",
+    "verdict": "ok"
+  },
+  "create_engines.designer.wear.use_kit": {
+    "by": "claude",
+    "h": "641717498127",
+    "t": "f4adad8c9693",
+    "verdict": "ok"
+  },
+  "create_engines.designer.wear.worn": {
+    "fix": "%1$s: износ %2$s%%",
+    "h": "2e9f311452be",
+    "severity": "minor",
+    "t": "69689dcead4d",
+    "verdict": "fixed",
+    "was": "%1$s износ %2$s%%",
+    "why": "Needs a colon after the part's name."
+  },
+  "create_engines.designer.wear.worn.many": {
+    "by": "claude",
+    "h": "e4e1aff13357",
+    "t": "f1251cd8e32b",
+    "verdict": "ok"
+  },
   "create_engines.display.engine.boost": {
     "by": "claude",
     "h": "4978a8b35908",
@@ -1947,6 +3282,12 @@
     "by": "claude",
     "h": "62cf9f84f511",
     "t": "7e46e5bdaa32",
+    "verdict": "ok"
+  },
+  "create_engines.display_source.engine_firing_order": {
+    "by": "claude",
+    "h": "b19e91111029",
+    "t": "c469ad343afe",
     "verdict": "ok"
   },
   "create_engines.display_source.engine_load": {
@@ -2268,6 +3609,36 @@
     "by": "claude",
     "h": "06e6c98201e3",
     "t": "42844fe9b64b",
+    "verdict": "ok"
+  },
+  "create_engines.goggles.carburetor": {
+    "by": "claude",
+    "h": "505fce9cd89f",
+    "t": "17cbc2cd1820",
+    "verdict": "ok"
+  },
+  "create_engines.goggles.carburetor.hint": {
+    "by": "claude",
+    "h": "bab6346fd1ba",
+    "t": "6533b260b170",
+    "verdict": "ok"
+  },
+  "create_engines.goggles.carburetor.mixture": {
+    "by": "claude",
+    "h": "41a9ddd1d307",
+    "t": "2fcba852f2c2",
+    "verdict": "ok"
+  },
+  "create_engines.goggles.carburetor.overrides": {
+    "by": "claude",
+    "h": "a4d9a09b4659",
+    "t": "67cc8db8014f",
+    "verdict": "ok"
+  },
+  "create_engines.goggles.carburetor.refused": {
+    "by": "claude",
+    "h": "60c9e692b8d4",
+    "t": "c4a2a2c89d15",
     "verdict": "ok"
   },
   "create_engines.goggles.cause.build": {
@@ -3194,6 +4565,12 @@
     "t": "db9229cfc6e2",
     "verdict": "ok"
   },
+  "create_engines.goggles.head.carburetted": {
+    "by": "claude",
+    "h": "a253566a5b75",
+    "t": "8fe22c78279a",
+    "verdict": "ok"
+  },
   "create_engines.goggles.head.coil": {
     "by": "claude",
     "h": "6998abf66c92",
@@ -3249,6 +4626,18 @@
     "by": "claude",
     "h": "c549298d793d",
     "t": "9ba0c2604764",
+    "verdict": "ok"
+  },
+  "create_engines.goggles.head.plasma": {
+    "by": "claude",
+    "h": "16ae4ebf1179",
+    "t": "482d8b3f2cd1",
+    "verdict": "ok"
+  },
+  "create_engines.goggles.head.plasma.hint": {
+    "by": "claude",
+    "h": "de155c55e59b",
+    "t": "651c781d5b00",
     "verdict": "ok"
   },
   "create_engines.goggles.head.spark_plug": {
@@ -3399,6 +4788,12 @@
     "by": "claude",
     "h": "ec11de9db1a6",
     "t": "cefb19692be5",
+    "verdict": "ok"
+  },
+  "create_engines.goggles.ignition.plasma": {
+    "by": "claude",
+    "h": "069c6a1e897e",
+    "t": "de28f479ccb2",
     "verdict": "ok"
   },
   "create_engines.goggles.ignition.spark": {
@@ -3668,6 +5063,45 @@
     "t": "aa95d481fb39",
     "verdict": "ok"
   },
+  "create_engines.goggles.pack": {
+    "by": "claude",
+    "h": "8a0d40461b71",
+    "t": "d8d231ee1a43",
+    "verdict": "ok"
+  },
+  "create_engines.goggles.pack.figures": {
+    "by": "claude",
+    "h": "1fcb61d42301",
+    "t": "fbc73c70c5bb",
+    "verdict": "ok"
+  },
+  "create_engines.goggles.pack.help": {
+    "by": "claude",
+    "h": "167b833bb0fb",
+    "t": "b0bff6386f0f",
+    "verdict": "ok"
+  },
+  "create_engines.goggles.pack.refused": {
+    "fix": "В проекте нет работающего двигателя, поэтому он бездействует",
+    "h": "0389ab426daa",
+    "severity": "critical",
+    "t": "83312b38c686",
+    "verdict": "fixed",
+    "was": "Проект не содержит работающего двигателя, поэтому он работает на холостом ходу",
+    "why": "Said the engine idles; it does nothing."
+  },
+  "create_engines.goggles.pack.stopped": {
+    "by": "claude",
+    "h": "57abaadf0180",
+    "t": "da068a52d0df",
+    "verdict": "ok"
+  },
+  "create_engines.goggles.pack.unpack": {
+    "by": "claude",
+    "h": "eb1249093a79",
+    "t": "ca6d645bd7ad",
+    "verdict": "ok"
+  },
   "create_engines.goggles.part_of_engine": {
     "by": "claude",
     "h": "daf36bf98a59",
@@ -3802,8 +5236,14 @@
   },
   "create_engines.goggles.radiator.air.still": {
     "by": "claude",
-    "h": "90708d20700b",
-    "t": "34c3bf3b3e11",
+    "h": "6a277b272dd7",
+    "t": "8c358ef9269a",
+    "verdict": "ok"
+  },
+  "create_engines.goggles.radiator.air.wash": {
+    "by": "claude",
+    "h": "028df4d174d1",
+    "t": "2744fdf4acf3",
     "verdict": "ok"
   },
   "create_engines.goggles.radiator.basin": {
@@ -4309,8 +5749,8 @@
   },
   "create_engines.goggles.starter.no_engine": {
     "by": "claude",
-    "h": "51b3d1fcb117",
-    "t": "2470b241c191",
+    "h": "4f6cfabecd2d",
+    "t": "548700a43f86",
     "verdict": "ok"
   },
   "create_engines.goggles.starter.overrun": {
@@ -4704,9 +6144,18 @@
     "verdict": "ok"
   },
   "create_engines.goggles.torsen_differential.hint": {
+    "fix": "Привод подводится к грани с одиночным валом и выходит с двух граней по бокам от неё. Стороны блокируются между собой, пока более тяжелая нагрузка находится в пределах коэффициента блокировки по отношению к легкой; при превышении цепкая сторона плавно отключается, поэтому колесо, потерявшее сцепление, теряет меньше, чем на свободном дифференциале. Вывешенное в воздухе колесо выйдет за пределы любого коэффициента. Второй регулятор задаёт преднатяг: крутящий момент, который всегда передаётся на каждую сторону, чтобы небольшая разница между сторонами (например, на неровном грунте) не смещала блокировку. Сигнал редстоуна полностью блокирует его. Компаратор считывает разницу между сторонами",
+    "h": "c509d25265c6",
+    "severity": "major",
+    "t": "51e5a83bce18",
+    "verdict": "fixed",
+    "was": "Привод подводится к грани с одиночным валом и выходит с двух граней по бокам от неё. Стороны блокируются между собой, пока более тяжелая нагрузка находится в пределах коэффициента блокировки по отношению к легкой; при превышении цепкая сторона плавно отключается, поэтому колесо, потерявшее сцепление, теряет меньше, чем на свободном дифференциале. Вывешенное в воздухе колесо выйдет за пределы любого коэффициента. Второй циферблат задаёт преднатяг: крутящий момент, который всегда передаётся на каждую сторону, чтобы небольшая разница между сторонами (например, на неровном грунте) не смещала блокировку. Сигнал редстоуна полностью блокирует его. Компаратор считывает разницу между сторонами",
+    "why": "A dial is a setting, not a clock face."
+  },
+  "create_engines.goggles.torsen_differential.preload": {
     "by": "claude",
-    "h": "31148704f51f",
-    "t": "e3e5eeccd137",
+    "h": "26f1ffc6e9a9",
+    "t": "fa2575af9068",
     "verdict": "ok"
   },
   "create_engines.goggles.torsen_differential.ratio": {
@@ -4961,6 +6410,12 @@
     "t": "3ef3f0d81e9d",
     "verdict": "ok"
   },
+  "create_engines.goggles.wear.heavy_plasma": {
+    "by": "claude",
+    "h": "32ebdd48409b",
+    "t": "ad94597cfc7a",
+    "verdict": "ok"
+  },
   "create_engines.goggles.wear.heavy_plug": {
     "by": "claude",
     "h": "beca533704a6",
@@ -4998,6 +6453,12 @@
     "by": "claude",
     "h": "dfdf9e049af9",
     "t": "276466b62e40",
+    "verdict": "ok"
+  },
+  "create_engines.goggles.wear.plasma": {
+    "by": "claude",
+    "h": "403dc554c344",
+    "t": "b9d0890abe9f",
     "verdict": "ok"
   },
   "create_engines.goggles.wear.plug": {
@@ -5129,6 +6590,135 @@
     "t": "bc5acf8d8d76",
     "verdict": "ok"
   },
+  "create_engines.pack.help.fluids": {
+    "by": "claude",
+    "h": "6a9a4fadd617",
+    "t": "6b4258a4c993",
+    "verdict": "ok"
+  },
+  "create_engines.pack.help.fuel.any": {
+    "by": "claude",
+    "h": "893c2870f029",
+    "t": "082a096bf622",
+    "verdict": "ok"
+  },
+  "create_engines.pack.help.fuel.faces": {
+    "by": "claude",
+    "h": "005e290fd51b",
+    "t": "a27a93fd3a75",
+    "verdict": "ok"
+  },
+  "create_engines.pack.help.fuel.unknown": {
+    "by": "claude",
+    "h": "e5753c84206c",
+    "t": "209531bc2e9d",
+    "verdict": "ok"
+  },
+  "create_engines.pack.help.parts": {
+    "by": "claude",
+    "h": "09e778f9dce3",
+    "t": "ce33f5323266",
+    "verdict": "ok"
+  },
+  "create_engines.pack.help.redstone": {
+    "by": "claude",
+    "h": "b9c40b28bb62",
+    "t": "e21369111269",
+    "verdict": "ok"
+  },
+  "create_engines.pack.help.running": {
+    "by": "claude",
+    "h": "b42b2b8585e2",
+    "t": "29f1ddebc2a4",
+    "verdict": "ok"
+  },
+  "create_engines.pack.help.shaft": {
+    "by": "claude",
+    "h": "92b98d39c799",
+    "t": "284ed378de9b",
+    "verdict": "ok"
+  },
+  "create_engines.pack.help.start": {
+    "by": "claude",
+    "h": "5ee12fdbb9d3",
+    "t": "dd94925a088a",
+    "verdict": "ok"
+  },
+  "create_engines.pack.help.starter_fitted": {
+    "by": "claude",
+    "h": "4ba28c4e9284",
+    "t": "9d1b1e40d536",
+    "verdict": "ok"
+  },
+  "create_engines.pack.help.title": {
+    "by": "claude",
+    "h": "b78413566f97",
+    "t": "161801a53f3b",
+    "verdict": "ok"
+  },
+  "create_engines.pack.help.unpack": {
+    "by": "claude",
+    "h": "6190984aa4a8",
+    "t": "3ca5d45daedb",
+    "verdict": "ok"
+  },
+  "create_engines.pack.place.blocked": {
+    "by": "claude",
+    "h": "4fea036d1f12",
+    "t": "b944a0282952",
+    "verdict": "ok"
+  },
+  "create_engines.pack.preview.blocked": {
+    "by": "claude",
+    "h": "f68e28cb3d89",
+    "t": "e7ec4d26af52",
+    "verdict": "ok"
+  },
+  "create_engines.pack.preview.clear": {
+    "by": "claude",
+    "h": "08df558d78c3",
+    "t": "e65835b2a287",
+    "verdict": "ok"
+  },
+  "create_engines.pack.unpack.blocked": {
+    "fix": "Двигателю нужно больше места. Что-то мешает здесь:",
+    "h": "ffcf99422e12",
+    "severity": "major",
+    "t": "1a9dd2741985",
+    "verdict": "fixed",
+    "was": "Двигателю нужно больше места. Препятствие находится по адресу:",
+    "why": "'At the address' is not how a position is given."
+  },
+  "create_engines.pack.unpack.blocked.hint": {
+    "fix": "Удерживайте гаечный ключ на нём, чтобы увидеть пространство. Обойдите его, чтобы повернуть зону, или загрузите на Настольный конструктор и нажмите «Очистить», чтобы получить детали",
+    "h": "58e3a198832f",
+    "severity": "critical",
+    "t": "dad423ee0944",
+    "verdict": "fixed",
+    "was": "Удерживайте гаечный ключ, чтобы увидеть пространство. Обогатите его, чтобы повернуть зону, или загрузите на Настольный конструктор и нажмите «Очистить» для получения деталей",
+    "why": "Said 'enrich it' instead of 'walk round it'."
+  },
+  "create_engines.pack.unpack.empty": {
+    "by": "claude",
+    "h": "1e4bb9644e19",
+    "t": "dec3bacbfc16",
+    "verdict": "ok"
+  },
+  "create_engines.pack.unpack.unloaded": {
+    "by": "claude",
+    "h": "16e603f74a17",
+    "t": "a27fcdfa65f2",
+    "verdict": "ok"
+  },
+  "create_engines.pack.unpacked": {
+    "fix": "Двигатель установлен в полном размере, блоков: %1$s",
+    "h": "866e84c80b96",
+    "severity": "major",
+    "t": "b422eb226b35",
+    "verdict": "fixed",
+    "was": "Разместите двигатель в полном размере: %1$s блоков",
+    "why": "Shown after unpacking: it reports, it does not ask."
+  },
   "create_engines.part.needs_injector": {
     "by": "claude",
     "h": "05cecd9033d2",
@@ -5147,10 +6737,34 @@
     "t": "72a2ac2b5f30",
     "verdict": "ok"
   },
+  "create_engines.part.no_coil_on_plasma": {
+    "by": "claude",
+    "h": "857349264245",
+    "t": "2412eea0c4a1",
+    "verdict": "ok"
+  },
   "create_engines.part.rings_full": {
     "by": "claude",
     "h": "bc968dc58083",
     "t": "5c7166e04631",
+    "verdict": "ok"
+  },
+  "create_engines.plan.blank": {
+    "by": "claude",
+    "h": "2302ac6abb34",
+    "t": "a93050acfd09",
+    "verdict": "ok"
+  },
+  "create_engines.plan.holds": {
+    "by": "claude",
+    "h": "d1ede0d032ca",
+    "t": "db3439d6dd82",
+    "verdict": "ok"
+  },
+  "create_engines.plan.more": {
+    "by": "claude",
+    "h": "a9c301d1b843",
+    "t": "8b1d44a27895",
     "verdict": "ok"
   },
   "create_engines.plate.measuring": {
@@ -5251,8 +6865,8 @@
   },
   "create_engines.ponder.airflow.text_6": {
     "by": "claude",
-    "h": "a1eb8b82f53b",
-    "t": "e5dbd2fd869c",
+    "h": "210872ab5ecd",
+    "t": "c8f8c1e5d728",
     "verdict": "ok"
   },
   "create_engines.ponder.airflow.text_7": {
@@ -5379,6 +6993,24 @@
     "by": "claude",
     "h": "6d0f83e7b188",
     "t": "013bd64374e4",
+    "verdict": "ok"
+  },
+  "create_engines.ponder.benchtop_designer.header": {
+    "by": "claude",
+    "h": "20e74cc8a803",
+    "t": "613a0847cf42",
+    "verdict": "ok"
+  },
+  "create_engines.ponder.benchtop_designer.text_1": {
+    "by": "claude",
+    "h": "b0b783ebd6e3",
+    "t": "ff15497517e4",
+    "verdict": "ok"
+  },
+  "create_engines.ponder.benchtop_designer.text_2": {
+    "by": "claude",
+    "h": "6dd3bbf6a030",
+    "t": "42b4c7607817",
     "verdict": "ok"
   },
   "create_engines.ponder.black_box.header": {
@@ -5546,6 +7178,36 @@
     "t": "746fe30b714d",
     "verdict": "ok"
   },
+  "create_engines.ponder.carburetor.header": {
+    "by": "claude",
+    "h": "1dbbb0bbb853",
+    "t": "b1589d122a42",
+    "verdict": "ok"
+  },
+  "create_engines.ponder.carburetor.text_1": {
+    "by": "claude",
+    "h": "09e84b7a74ea",
+    "t": "b61a5cfd8939",
+    "verdict": "ok"
+  },
+  "create_engines.ponder.carburetor.text_2": {
+    "by": "claude",
+    "h": "bbfa1e684e13",
+    "t": "1a0d11a9b90a",
+    "verdict": "ok"
+  },
+  "create_engines.ponder.carburetor.text_3": {
+    "by": "claude",
+    "h": "00d03df0f82c",
+    "t": "ceb4268a3535",
+    "verdict": "ok"
+  },
+  "create_engines.ponder.carburetor.text_4": {
+    "by": "claude",
+    "h": "9639eececeb6",
+    "t": "d20ecff05b81",
+    "verdict": "ok"
+  },
   "create_engines.ponder.center_differential.header": {
     "by": "claude",
     "h": "5517809343c2",
@@ -5584,8 +7246,8 @@
   },
   "create_engines.ponder.choosing_a_fuel.text_2": {
     "by": "claude",
-    "h": "5250172cfd6f",
-    "t": "d805831a8d95",
+    "h": "2f765c6aa530",
+    "t": "bc9911286555",
     "verdict": "ok"
   },
   "create_engines.ponder.choosing_a_fuel.text_3": {
@@ -6051,13 +7713,19 @@
     "verdict": "ok"
   },
   "create_engines.ponder.electric_parts.text_5": {
-    "fix": "Оба блока берут энергию только из аккумуляторов, не находящихся в резерве, поэтому использование Гаечного ключа на аккумуляторе сохраняет его заряд для стартера и свечей. Инженерные очки на головке покажут, что установлено; Динамометр учитывает их характеристики только пока в батарейном блоке есть свободный заряд.",
-    "h": "8ff20b1f412e",
+    "fix": "Система плазменного впрыска устанавливается вместо свечи зажигания: сгорание быстрее, смесь ещё беднее, сажи нет, а расход — 400 FE на вспышку против 200 у свечи. Катушка на неё не устанавливается.",
+    "h": "e4074512ab06",
     "severity": "major",
-    "t": "2ab85fc5abbc",
+    "t": "a7dfd12b6ca7",
     "verdict": "fixed",
-    "was": "Оба блока берут энергию только из аккумуляторов, не находящихся в резерве, поэтому использование Гаечного ключа на аккумуляторе сохраняет его заряд для стартера и свечей. Инженерные очки на головке покажут, что установлено; Динамометр учитывает их характеристики только пока в ряду цилиндров есть свободный заряд.",
-    "why": "'bank' here is the battery bank, but 'ряд цилиндров' means a row of cylinders."
+    "was": "Система плазменного впрыска устанавливается вместо свечи зажигания: более быстрое сгорание, ещё более бедная смесь и отсутствие сажи, потребляя 400 FE на вспышку против 200 FE у свечи. Катушка на неё не устанавливается.",
+    "why": "A dangling participle made the sentence ungrammatical."
+  },
+  "create_engines.ponder.electric_parts.text_6": {
+    "by": "claude",
+    "h": "50e3a204c1e1",
+    "t": "0a979e0023d6",
+    "verdict": "ok"
   },
   "create_engines.ponder.engine_casing.header": {
     "by": "claude",
@@ -7079,6 +8747,90 @@
     "was": "Заряд сжимается так же, как при наддуве, поэтому двигатель с высокой степенью сжатия может детонировать раньше, а двигатель с нехваткой топлива получит малый прирост. Откуда берется жидкость, см. «Производство закиси азота».",
     "why": "'pre-ignite' means premature ignition, not detonation."
   },
+  "create_engines.ponder.pack_assembly.header": {
+    "fix": "Упаковка на конвейере",
+    "h": "a7b539db2784",
+    "severity": "major",
+    "t": "b076b6f8906b",
+    "verdict": "fixed",
+    "was": "Линейная сборка упаковки",
+    "why": "Read as assembly of packaging."
+  },
+  "create_engines.ponder.pack_assembly.text_1": {
+    "by": "claude",
+    "h": "73395c9d291f",
+    "t": "e61d331e0f1f",
+    "verdict": "ok"
+  },
+  "create_engines.ponder.pack_assembly.text_2": {
+    "by": "claude",
+    "h": "856038214b9d",
+    "t": "2ad880f8bc14",
+    "verdict": "ok"
+  },
+  "create_engines.ponder.pack_assembly.text_3": {
+    "by": "claude",
+    "h": "cba99920d92a",
+    "t": "d072c0bb0d9f",
+    "verdict": "ok"
+  },
+  "create_engines.ponder.pack_assembly.text_4": {
+    "fix": "Без конвейера используйте чертеж на конструкторе, чтобы собрать Компактный двигатель из инвентаря. Частично собранный двигатель, применённый на нём, снова разбирается.",
+    "h": "2b9e7629f4f6",
+    "severity": "major",
+    "t": "57bef0b38c29",
+    "verdict": "fixed",
+    "was": "Без конвейера используйте чертеж на конструкторе, чтобы собрать модуль из инвентаря. Частично собранный двигатель при использовании на нём снова разбирается.",
+    "why": "The pack is the Packed Engine, not a 'module'."
+  },
+  "create_engines.ponder.packed_engine.header": {
+    "by": "claude",
+    "h": "1c5f0589dfae",
+    "t": "b2b061970f54",
+    "verdict": "ok"
+  },
+  "create_engines.ponder.packed_engine.text_1": {
+    "by": "claude",
+    "h": "c6d0802c5c08",
+    "t": "e860fe9a805d",
+    "verdict": "ok"
+  },
+  "create_engines.ponder.packed_engine.text_2": {
+    "by": "claude",
+    "h": "6fd382f01b86",
+    "t": "aa3b98545382",
+    "verdict": "ok"
+  },
+  "create_engines.ponder.packed_engine.text_3": {
+    "by": "claude",
+    "h": "a355fc4861dc",
+    "t": "e48c4fa67367",
+    "verdict": "ok"
+  },
+  "create_engines.ponder.packed_engine.text_4": {
+    "by": "claude",
+    "h": "0878dacb411c",
+    "t": "51583e1b6db8",
+    "verdict": "ok"
+  },
+  "create_engines.ponder.packed_engine.text_5": {
+    "by": "claude",
+    "h": "c071ff3544e4",
+    "t": "43a783612c79",
+    "verdict": "ok"
+  },
+  "create_engines.ponder.packed_engine.text_6": {
+    "by": "claude",
+    "h": "2e49947ed344",
+    "t": "e38d4e6ce30d",
+    "verdict": "ok"
+  },
+  "create_engines.ponder.packed_engine.text_7": {
+    "by": "claude",
+    "h": "b8c0e5a5732a",
+    "t": "aba71e6ccf4d",
+    "verdict": "ok"
+  },
   "create_engines.ponder.precision_parts.header": {
     "by": "claude",
     "h": "763aef8398dd",
@@ -7150,8 +8902,8 @@
   },
   "create_engines.ponder.radiator.text_6": {
     "by": "claude",
-    "h": "f75d72eb0519",
-    "t": "00587823a4e6",
+    "h": "836d8b6e8d8e",
+    "t": "c0223eead464",
     "verdict": "ok"
   },
   "create_engines.ponder.radiator.text_7": {
@@ -8995,6 +10747,12 @@
     "t": "58cbeedaccc1",
     "verdict": "ok"
   },
+  "create_engines.tooltip.fuel.forgiving": {
+    "by": "claude",
+    "h": "29c356145a53",
+    "t": "b86051321999",
+    "verdict": "ok"
+  },
   "create_engines.tooltip.fuel.spark": {
     "by": "claude",
     "h": "ff86fd7ea084",
@@ -9086,6 +10844,36 @@
     "by": "claude",
     "h": "b7900e62894a",
     "t": "daf36ab92cbe",
+    "verdict": "ok"
+  },
+  "create_engines.tooltip.pack.empty": {
+    "by": "claude",
+    "h": "9327a2cd7ccb",
+    "t": "c5f9d67ef95a",
+    "verdict": "ok"
+  },
+  "create_engines.tooltip.pack.run": {
+    "by": "claude",
+    "h": "90e738ac9fe0",
+    "t": "6e29a4dde76a",
+    "verdict": "ok"
+  },
+  "create_engines.tooltip.pack.size": {
+    "by": "claude",
+    "h": "0148e116fdc7",
+    "t": "adae7eda78a1",
+    "verdict": "ok"
+  },
+  "create_engines.tooltip.pack.unpack": {
+    "by": "claude",
+    "h": "a9b5be2bd7b4",
+    "t": "4a14aa13c4f7",
+    "verdict": "ok"
+  },
+  "create_engines.tooltip.pack_casing": {
+    "by": "claude",
+    "h": "837c0826e1ad",
+    "t": "c50aea7b3fcc",
     "verdict": "ok"
   },
   "create_engines.tooltip.part.balanced_crank_throw": {
@@ -9205,6 +10993,12 @@
     "t": "2b81b17d6308",
     "verdict": "ok"
   },
+  "create_engines.value.anti_lag.level": {
+    "by": "claude",
+    "h": "e0d8e9ff4feb",
+    "t": "8713a1d6f3e1",
+    "verdict": "ok"
+  },
   "create_engines.value.boost_limit": {
     "by": "claude",
     "h": "d5b5d41dc2fe",
@@ -9221,6 +11015,12 @@
     "by": "claude",
     "h": "49e9fb1ba8f9",
     "t": "f225e908b220",
+    "verdict": "ok"
+  },
+  "create_engines.value.gear": {
+    "by": "claude",
+    "h": "d6eaec65e742",
+    "t": "86fcd37c876a",
     "verdict": "ok"
   },
   "create_engines.value.governed_speed": {
@@ -9271,6 +11071,12 @@
     "t": "84f322c6e94c",
     "verdict": "ok"
   },
+  "create_engines.value.off": {
+    "by": "claude",
+    "h": "ca7981b46ecf",
+    "t": "3c151fb25ab8",
+    "verdict": "ok"
+  },
   "create_engines.value.oil_exchange": {
     "by": "claude",
     "h": "c0670111e409",
@@ -9299,6 +11105,12 @@
     "by": "claude",
     "h": "1278166f1434",
     "t": "d58fba662b9e",
+    "verdict": "ok"
+  },
+  "create_engines.value.on": {
+    "by": "claude",
+    "h": "130011756125",
+    "t": "e27b7a6dbd22",
     "verdict": "ok"
   },
   "create_engines.value.replay": {
@@ -9446,6 +11258,18 @@
     "by": "claude",
     "h": "adff9e1384cb",
     "t": "69f3fe9ada8a",
+    "verdict": "ok"
+  },
+  "create_engines.value.torsen_preload": {
+    "by": "claude",
+    "h": "b39edfe3bc54",
+    "t": "be56749a1178",
+    "verdict": "ok"
+  },
+  "create_engines.viewer.packing": {
+    "by": "claude",
+    "h": "d1b980dc9aa0",
+    "t": "27e231eeb1e5",
     "verdict": "ok"
   },
   "emi.category.create_engines.fuels": {
@@ -9625,10 +11449,28 @@
     "t": "a2c2d860b815",
     "verdict": "ok"
   },
+  "item.create_engines.eighth_pack_casing": {
+    "by": "claude",
+    "h": "7576c0e9874d",
+    "t": "167d6db9193c",
+    "verdict": "ok"
+  },
+  "item.create_engines.engine_assembly": {
+    "by": "claude",
+    "h": "ae6f9db090ec",
+    "t": "d0f4dfa68cf2",
+    "verdict": "ok"
+  },
   "item.create_engines.engine_oil_bucket": {
     "by": "claude",
     "h": "eaf1b29e8466",
     "t": "4734453e295e",
+    "verdict": "ok"
+  },
+  "item.create_engines.engine_plan": {
+    "by": "claude",
+    "h": "7cfdcdd0321c",
+    "t": "3335fac9a722",
     "verdict": "ok"
   },
   "item.create_engines.ethanol_bucket": {
@@ -9659,6 +11501,12 @@
     "by": "claude",
     "h": "61d7cf52b546",
     "t": "f82bfcd0e654",
+    "verdict": "ok"
+  },
+  "item.create_engines.half_pack_casing": {
+    "by": "claude",
+    "h": "d1c7405d9406",
+    "t": "a4b1cd9cf817",
     "verdict": "ok"
   },
   "item.create_engines.headphones": {
@@ -9808,6 +11656,12 @@
     "t": "d3ebde431ab5",
     "verdict": "ok"
   },
+  "item.create_engines.plasma_injection_system": {
+    "by": "claude",
+    "h": "ae78c91de4fe",
+    "t": "af91c4bb47d3",
+    "verdict": "ok"
+  },
   "item.create_engines.precision_injector": {
     "by": "claude",
     "h": "7625dacbd2f6",
@@ -9818,6 +11672,12 @@
     "by": "claude",
     "h": "43926b97861a",
     "t": "63ad55f75e51",
+    "verdict": "ok"
+  },
+  "item.create_engines.quarter_pack_casing": {
+    "by": "claude",
+    "h": "372a1d54fce2",
+    "t": "2f9ec2f9c6db",
     "verdict": "ok"
   },
   "item.create_engines.rotor": {
@@ -10147,6 +12007,12 @@
     "t": "266dd72cdc38",
     "verdict": "ok"
   },
+  "tag.block.create_engines.pack_refused": {
+    "by": "claude",
+    "h": "b7932da0c712",
+    "t": "331410ad9733",
+    "verdict": "ok"
+  },
   "tag.block.create_engines.weight.flywheel": {
     "by": "claude",
     "h": "bcafd714ecda",
@@ -10170,6 +12036,15 @@
     "h": "815607e3510e",
     "t": "19a86cc98a09",
     "verdict": "ok"
+  },
+  "tag.block.pipesnphysics.relay_endpoint": {
+    "fix": "Жидкостные ретрансляторы",
+    "h": "5f11fa31ac20",
+    "severity": "major",
+    "t": "707499e64673",
+    "verdict": "fixed",
+    "was": "Топливные реле",
+    "why": "Fluid relays, not fuel relays."
   },
   "tag.fluid.c.biodiesel": {
     "by": "claude",
@@ -10219,6 +12094,12 @@
     "t": "4cc4ccc0d4f9",
     "verdict": "ok"
   },
+  "tag.fluid.create_engines.carburetor_fuels": {
+    "by": "claude",
+    "h": "d6176ef1dae1",
+    "t": "bd2cad56ac9e",
+    "verdict": "ok"
+  },
   "tag.fluid.create_engines.coolants": {
     "by": "claude",
     "h": "f7b1b9bff94b",
@@ -10237,10 +12118,25 @@
     "t": "65fb04d4e159",
     "verdict": "ok"
   },
+  "tag.item.create_engines.draft_parts": {
+    "fix": "Детали для черновика",
+    "h": "67cea9205a8d",
+    "severity": "major",
+    "t": "049589295105",
+    "verdict": "fixed",
+    "was": "Детали для чертежей",
+    "why": "Draft is the designer's draft mode, not blueprints."
+  },
   "tag.item.create_engines.ferments_mash": {
     "by": "claude",
     "h": "a4d6202127fe",
     "t": "cb58d27321c6",
+    "verdict": "ok"
+  },
+  "tag.item.create_engines.sunflowers": {
+    "by": "claude",
+    "h": "5d4ac5019865",
+    "t": "bc3ffdb21bd3",
     "verdict": "ok"
   },
   "tag.item.curios.head": {

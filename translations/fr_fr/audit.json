@@ -353,6 +353,18 @@
     "t": "1e1f0a9d8850",
     "verdict": "ok"
   },
+  "advancement.create_engines.fuel.carburetor": {
+    "by": "claude",
+    "h": "b0d13ac8910e",
+    "t": "fc900fec1501",
+    "verdict": "ok"
+  },
+  "advancement.create_engines.fuel.carburetor.desc": {
+    "by": "claude",
+    "h": "29479d1c2707",
+    "t": "aa152c33bb73",
+    "verdict": "ok"
+  },
   "advancement.create_engines.fuel.closed_loop": {
     "by": "claude",
     "h": "e3f5ddc38dd3",
@@ -461,6 +473,18 @@
     "t": "38b2e4a49296",
     "verdict": "ok"
   },
+  "advancement.create_engines.fuel.plasma": {
+    "by": "claude",
+    "h": "13b7289b3f95",
+    "t": "79bb423c2324",
+    "verdict": "ok"
+  },
+  "advancement.create_engines.fuel.plasma.desc": {
+    "by": "claude",
+    "h": "dffa822b778d",
+    "t": "4d4a1ab9e678",
+    "verdict": "ok"
+  },
   "advancement.create_engines.fuel.smoke_signals": {
     "by": "claude",
     "h": "2d512bbba0c2",
@@ -564,6 +588,18 @@
     "by": "claude",
     "h": "254c3e4bf45a",
     "t": "207a5706f4db",
+    "verdict": "ok"
+  },
+  "advancement.create_engines.power.pocket_power": {
+    "by": "claude",
+    "h": "227be2c43fa4",
+    "t": "3869d89ccabb",
+    "verdict": "ok"
+  },
+  "advancement.create_engines.power.pocket_power.desc": {
+    "by": "claude",
+    "h": "5e423e626b90",
+    "t": "d1601f6f138d",
     "verdict": "ok"
   },
   "advancement.create_engines.power.power_plant": {
@@ -851,6 +887,12 @@
     "t": "43787dab5fe9",
     "verdict": "ok"
   },
+  "block.create_engines.benchtop_designer": {
+    "by": "claude",
+    "h": "08ca00ca8f75",
+    "t": "f4cf81cb6d86",
+    "verdict": "ok"
+  },
   "block.create_engines.black_box": {
     "by": "claude",
     "h": "c73f7473e1e4",
@@ -867,6 +909,12 @@
     "by": "claude",
     "h": "6606eca6093f",
     "t": "b82e7e3adbef",
+    "verdict": "ok"
+  },
+  "block.create_engines.carburetor": {
+    "by": "claude",
+    "h": "505fce9cd89f",
+    "t": "98d1a6cb5bb4",
     "verdict": "ok"
   },
   "block.create_engines.cast_flywheel": {
@@ -1175,6 +1223,12 @@
     "t": "3ca10d94f52a",
     "verdict": "ok"
   },
+  "block.create_engines.jerry_can": {
+    "by": "claude",
+    "h": "3a6a3c4eb6c7",
+    "t": "495c9e9b1e6a",
+    "verdict": "ok"
+  },
   "block.create_engines.kerosene": {
     "by": "claude",
     "h": "1d58e770b71c",
@@ -1233,6 +1287,18 @@
     "by": "claude",
     "h": "e75f468e6ad4",
     "t": "288cd7664290",
+    "verdict": "ok"
+  },
+  "block.create_engines.packed_engine": {
+    "by": "claude",
+    "h": "086dda613864",
+    "t": "de9c83529ec5",
+    "verdict": "ok"
+  },
+  "block.create_engines.packed_engine_part": {
+    "by": "claude",
+    "h": "086dda613864",
+    "t": "de9c83529ec5",
     "verdict": "ok"
   },
   "block.create_engines.plant_oil": {
@@ -1380,6 +1446,18 @@
     "by": "claude",
     "h": "b904dfe9d475",
     "t": "8e7ca2524823",
+    "verdict": "ok"
+  },
+  "create_engines.assembly.fitted": {
+    "by": "claude",
+    "h": "b2dc2f40083c",
+    "t": "d3ddc8629ca3",
+    "verdict": "ok"
+  },
+  "create_engines.assembly.next": {
+    "by": "claude",
+    "h": "44cece6f6fb7",
+    "t": "ee7b8f5894d3",
     "verdict": "ok"
   },
   "create_engines.battery.reserve.off": {
@@ -1697,6 +1775,1227 @@
     "t": "d113f26c1e58",
     "verdict": "ok"
   },
+  "create_engines.designer.assembled": {
+    "fix": "Moteur compacté construit d'après son plan",
+    "h": "854dbac41e22",
+    "severity": "major",
+    "t": "f1967dbf0fc6",
+    "verdict": "fixed",
+    "was": "Modèle compacté construit d'après son plan",
+    "why": "'Modèle' is not what was built; it is the packed engine."
+  },
+  "create_engines.designer.dismantled": {
+    "by": "claude",
+    "h": "33e095ac9a72",
+    "t": "1a8ceb3c2e89",
+    "verdict": "ok"
+  },
+  "create_engines.designer.draft.bought": {
+    "by": "claude",
+    "h": "f03e1f505d36",
+    "t": "19d27f0508a6",
+    "verdict": "ok"
+  },
+  "create_engines.designer.draft.no_pack": {
+    "by": "claude",
+    "h": "f4e31cd626b0",
+    "t": "93709ccf4df2",
+    "verdict": "ok"
+  },
+  "create_engines.designer.draft.not_empty": {
+    "by": "claude",
+    "h": "e9f380156434",
+    "t": "b1511b2dd1e8",
+    "verdict": "ok"
+  },
+  "create_engines.designer.dyno.held": {
+    "by": "claude",
+    "h": "6edbf70bc2ba",
+    "t": "54b24d31eed3",
+    "verdict": "ok"
+  },
+  "create_engines.designer.dyno.nothing": {
+    "by": "claude",
+    "h": "b291ca7df3c1",
+    "t": "c9941657c9a5",
+    "verdict": "ok"
+  },
+  "create_engines.designer.dyno.now": {
+    "by": "claude",
+    "h": "2fcd5f5d9390",
+    "t": "9320bce52d63",
+    "verdict": "ok"
+  },
+  "create_engines.designer.dyno.pinned": {
+    "by": "claude",
+    "h": "3a04265f5ba3",
+    "t": "4855c27757cf",
+    "verdict": "ok"
+  },
+  "create_engines.designer.dyno.power": {
+    "by": "claude",
+    "h": "848e96567d6b",
+    "t": "fd5abf43fc1e",
+    "verdict": "ok"
+  },
+  "create_engines.designer.dyno.rpm": {
+    "fix": "%1$s RPM",
+    "h": "87d7dd45c359",
+    "severity": "minor",
+    "t": "87d7dd45c359",
+    "verdict": "fixed",
+    "was": "Vitesse %1$s RPM",
+    "why": "Added a word the English does not have."
+  },
+  "create_engines.designer.dyno.running": {
+    "by": "claude",
+    "h": "09f24b787805",
+    "t": "ed332bff1642",
+    "verdict": "ok"
+  },
+  "create_engines.designer.dyno.torque": {
+    "by": "claude",
+    "h": "8abc6b3b221b",
+    "t": "8a8d8671fa00",
+    "verdict": "ok"
+  },
+  "create_engines.designer.empty": {
+    "by": "claude",
+    "h": "89f2c3279b8f",
+    "t": "61632fbfc81d",
+    "verdict": "ok"
+  },
+  "create_engines.designer.help.all": {
+    "by": "claude",
+    "h": "31eb8d3db5e7",
+    "t": "8341048f3fa5",
+    "verdict": "ok"
+  },
+  "create_engines.designer.help.all.key": {
+    "by": "claude",
+    "h": "f67ab10ad4e4",
+    "t": "f67ab10ad4e4",
+    "verdict": "ok"
+  },
+  "create_engines.designer.help.corner": {
+    "by": "claude",
+    "h": "9f310a6502a0",
+    "t": "373db4df70c3",
+    "verdict": "ok"
+  },
+  "create_engines.designer.help.corner.key": {
+    "by": "claude",
+    "h": "6b23c0d5f35d",
+    "t": "6b23c0d5f35d",
+    "verdict": "ok"
+  },
+  "create_engines.designer.help.dial": {
+    "by": "claude",
+    "h": "e59dafb58eb5",
+    "t": "8090b15ca13a",
+    "verdict": "ok"
+  },
+  "create_engines.designer.help.dial.key": {
+    "by": "claude",
+    "h": "e2293163b5a7",
+    "t": "748e2ec81c1a",
+    "verdict": "ok"
+  },
+  "create_engines.designer.help.heading.building": {
+    "by": "claude",
+    "h": "87c5912f2cef",
+    "t": "9dc7e90e56b2",
+    "verdict": "ok"
+  },
+  "create_engines.designer.help.heading.view": {
+    "by": "claude",
+    "h": "dcc839a4015c",
+    "t": "b111a2a2185c",
+    "verdict": "ok"
+  },
+  "create_engines.designer.help.layer": {
+    "by": "claude",
+    "h": "577636cc9aa5",
+    "t": "feda2945e354",
+    "verdict": "ok"
+  },
+  "create_engines.designer.help.layer.key": {
+    "by": "claude",
+    "h": "9559f3a9c986",
+    "t": "72f9d4c90e22",
+    "verdict": "ok"
+  },
+  "create_engines.designer.help.look": {
+    "by": "claude",
+    "h": "19f9c9778a7d",
+    "t": "e69f609a4ea2",
+    "verdict": "ok"
+  },
+  "create_engines.designer.help.look.key": {
+    "fix": "Glisser dans le vide, flèches",
+    "h": "be17eb9535fd",
+    "severity": "minor",
+    "t": "cc0b8d8d9ea8",
+    "verdict": "fixed",
+    "was": "Glisser à vide, flèches",
+    "why": "Unnatural phrase for a drag on empty space."
+  },
+  "create_engines.designer.help.look_held": {
+    "fix": "Regarder autour en tenant un bloc",
+    "h": "178d2290dfb3",
+    "severity": "major",
+    "t": "f4804108bac2",
+    "verdict": "fixed",
+    "was": "Regarder autour en maintenant",
+    "why": "Meaningless; it means while holding a block."
+  },
+  "create_engines.designer.help.look_held.key": {
+    "by": "claude",
+    "h": "90c93a071f43",
+    "t": "1f69a602a6ad",
+    "verdict": "ok"
+  },
+  "create_engines.designer.help.modes": {
+    "fix": "Construire, Banc d'essai, Faire tourner",
+    "h": "3779c320efed",
+    "severity": "minor",
+    "t": "9472f26f6811",
+    "verdict": "fixed",
+    "was": "Construire, Banc, Tourner",
+    "why": "Use the names on the mode buttons."
+  },
+  "create_engines.designer.help.modes.key": {
+    "by": "claude",
+    "h": "b1a61e53fa04",
+    "t": "b1a61e53fa04",
+    "verdict": "ok"
+  },
+  "create_engines.designer.help.move": {
+    "by": "claude",
+    "h": "c8ab51d4b93b",
+    "t": "5041bd61ff37",
+    "verdict": "ok"
+  },
+  "create_engines.designer.help.move.key": {
+    "fix": "Glisser avec le clic droit, Maj + flèches",
+    "h": "465c4dbf4b41",
+    "severity": "major",
+    "t": "b2e7c41ee1bf",
+    "verdict": "fixed",
+    "was": "Glisser droit, Maj + flèches",
+    "why": "Said drag straight; it is a right-button drag."
+  },
+  "create_engines.designer.help.next_dial": {
+    "by": "claude",
+    "h": "f44e3bbbef6f",
+    "t": "9e2b803273b9",
+    "verdict": "ok"
+  },
+  "create_engines.designer.help.next_dial.key": {
+    "by": "claude",
+    "h": "90ddf1963abb",
+    "t": "90ddf1963abb",
+    "verdict": "ok"
+  },
+  "create_engines.designer.help.pick": {
+    "by": "claude",
+    "h": "d5669dddcaa3",
+    "t": "27a63cf59cd4",
+    "verdict": "ok"
+  },
+  "create_engines.designer.help.pick.key": {
+    "by": "claude",
+    "h": "2e1610869102",
+    "t": "095a5aed6a80",
+    "verdict": "ok"
+  },
+  "create_engines.designer.help.place": {
+    "by": "claude",
+    "h": "7a15e77c726a",
+    "t": "e3eed644c92c",
+    "verdict": "ok"
+  },
+  "create_engines.designer.help.place.key": {
+    "by": "claude",
+    "h": "870ebb5b8dcd",
+    "t": "8b7ac21cbbed",
+    "verdict": "ok"
+  },
+  "create_engines.designer.help.row": {
+    "by": "claude",
+    "h": "66c9ccf78bca",
+    "t": "fd69b7da3c78",
+    "verdict": "ok"
+  },
+  "create_engines.designer.help.row.key": {
+    "by": "claude",
+    "h": "6db69b9df5e8",
+    "t": "b1f1a29a4196",
+    "verdict": "ok"
+  },
+  "create_engines.designer.help.take": {
+    "by": "claude",
+    "h": "7aaafd10448a",
+    "t": "090ece46e110",
+    "verdict": "ok"
+  },
+  "create_engines.designer.help.take.key": {
+    "by": "claude",
+    "h": "1ef995a99156",
+    "t": "1ffd72cb6e28",
+    "verdict": "ok"
+  },
+  "create_engines.designer.help.take_part": {
+    "by": "claude",
+    "h": "11939dc67f21",
+    "t": "e7c288045bf0",
+    "verdict": "ok"
+  },
+  "create_engines.designer.help.take_part.key": {
+    "by": "claude",
+    "h": "9f7c05b6d21f",
+    "t": "b488cd7e5862",
+    "verdict": "ok"
+  },
+  "create_engines.designer.help.turn": {
+    "by": "claude",
+    "h": "ce2a9c8e378d",
+    "t": "e2fd4a25f69a",
+    "verdict": "ok"
+  },
+  "create_engines.designer.help.turn.key": {
+    "by": "claude",
+    "h": "8c2574892063",
+    "t": "8c2574892063",
+    "verdict": "ok"
+  },
+  "create_engines.designer.help.undo": {
+    "by": "claude",
+    "h": "79c1cc4152d8",
+    "t": "ec808630520f",
+    "verdict": "ok"
+  },
+  "create_engines.designer.help.undo.key": {
+    "by": "claude",
+    "h": "b6b481531596",
+    "t": "b6b481531596",
+    "verdict": "ok"
+  },
+  "create_engines.designer.help.zoom": {
+    "by": "claude",
+    "h": "509c517ede79",
+    "t": "509c517ede79",
+    "verdict": "ok"
+  },
+  "create_engines.designer.help.zoom.key": {
+    "by": "claude",
+    "h": "2ba366c73a8b",
+    "t": "e65b79a96f23",
+    "verdict": "ok"
+  },
+  "create_engines.designer.link.no_belt": {
+    "by": "claude",
+    "h": "83cd20eb1a21",
+    "t": "163835270236",
+    "verdict": "ok"
+  },
+  "create_engines.designer.link.no_chain": {
+    "by": "claude",
+    "h": "80075406d449",
+    "t": "f99ba87b1573",
+    "verdict": "ok"
+  },
+  "create_engines.designer.link.short": {
+    "fix": "Cette boucle demande %1$s x %2$s",
+    "h": "17f1ea3e072b",
+    "severity": "major",
+    "t": "30fd4c215bb3",
+    "verdict": "fixed",
+    "was": "Cette boucle prend %1$s x %2$s",
+    "why": "Unnatural for requiring items."
+  },
+  "create_engines.designer.load_what": {
+    "by": "claude",
+    "h": "d1d44ed36738",
+    "t": "051ea1dc2365",
+    "verdict": "ok"
+  },
+  "create_engines.designer.missing": {
+    "by": "claude",
+    "h": "cb6a29957977",
+    "t": "2bb1e5b8318c",
+    "verdict": "ok"
+  },
+  "create_engines.designer.none_left": {
+    "by": "claude",
+    "h": "c891d03d8e55",
+    "t": "61bcf81c6508",
+    "verdict": "ok"
+  },
+  "create_engines.designer.not_empty": {
+    "by": "claude",
+    "h": "d05074d07e0b",
+    "t": "891fe7d23390",
+    "verdict": "ok"
+  },
+  "create_engines.designer.packed": {
+    "by": "claude",
+    "h": "810ec6056296",
+    "t": "77a6fe853dec",
+    "verdict": "ok"
+  },
+  "create_engines.designer.printed": {
+    "by": "claude",
+    "h": "4a2773ac4e25",
+    "t": "cf6da83d4160",
+    "verdict": "ok"
+  },
+  "create_engines.designer.record_what": {
+    "by": "claude",
+    "h": "adf6221f4653",
+    "t": "f2e810fdae1b",
+    "verdict": "ok"
+  },
+  "create_engines.designer.refused.coupled_lines": {
+    "by": "claude",
+    "h": "7e9113b58977",
+    "t": "7106260a2657",
+    "verdict": "ok"
+  },
+  "create_engines.designer.refused.loose_blocks": {
+    "by": "claude",
+    "h": "ba1c67a64e83",
+    "t": "9dcb0e2eaba3",
+    "verdict": "ok"
+  },
+  "create_engines.designer.refused.no_engine": {
+    "by": "claude",
+    "h": "4c04dd3ff031",
+    "t": "e44524a547af",
+    "verdict": "ok"
+  },
+  "create_engines.designer.refused.refused_blocks": {
+    "by": "claude",
+    "h": "7b8d2b0524d2",
+    "t": "516c13a6b403",
+    "verdict": "ok"
+  },
+  "create_engines.designer.refused.several_engines": {
+    "by": "claude",
+    "h": "6487f52afe2b",
+    "t": "02a60b8790cf",
+    "verdict": "ok"
+  },
+  "create_engines.designer.run.load": {
+    "fix": "Charge",
+    "h": "8a6bdb6b18da",
+    "severity": "critical",
+    "t": "ff9f88ce353a",
+    "verdict": "fixed",
+    "was": "Charger",
+    "why": "Load is the engine load slider, not the verb to load."
+  },
+  "create_engines.designer.run.needs": {
+    "by": "claude",
+    "h": "b1e082044b54",
+    "t": "23e79897d729",
+    "verdict": "ok"
+  },
+  "create_engines.designer.run.stalled": {
+    "by": "claude",
+    "h": "4aee8a4138b1",
+    "t": "41d3caf734af",
+    "verdict": "ok"
+  },
+  "create_engines.designer.run.starting": {
+    "by": "claude",
+    "h": "82b93630a921",
+    "t": "59278a84142e",
+    "verdict": "ok"
+  },
+  "create_engines.designer.run.throttle": {
+    "by": "claude",
+    "h": "289e3f2205c8",
+    "t": "daff937fb832",
+    "verdict": "ok"
+  },
+  "create_engines.designer.run.turning": {
+    "by": "claude",
+    "h": "aae88e8a2785",
+    "t": "aae88e8a2785",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.all_layers": {
+    "by": "claude",
+    "h": "af71e6271c11",
+    "t": "84c2c274358e",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.bag": {
+    "by": "claude",
+    "h": "b053c961f2ac",
+    "t": "98f39aed0432",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.blocked": {
+    "by": "claude",
+    "h": "6c771ea52339",
+    "t": "d6cd19d3ae5f",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.buy": {
+    "by": "claude",
+    "h": "64e3cb0e4960",
+    "t": "bce95918b3ee",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.casing": {
+    "by": "claude",
+    "h": "71d72ad821ac",
+    "t": "25eb92ae54cc",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.clear": {
+    "by": "claude",
+    "h": "83b12c2216ef",
+    "t": "3b9db1750d11",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.click_loads": {
+    "by": "claude",
+    "h": "ad73934063e7",
+    "t": "190505fec840",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.corner": {
+    "by": "claude",
+    "h": "fc37f47ed010",
+    "t": "230931b31585",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.cylinders": {
+    "by": "claude",
+    "h": "8c330f463eae",
+    "t": "36e567e7c0af",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.draft": {
+    "by": "claude",
+    "h": "ebf12ef47cf5",
+    "t": "8c6460cf71af",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.empty": {
+    "by": "claude",
+    "h": "a4d56d97fdd7",
+    "t": "0902f6af5ac9",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.faults": {
+    "by": "claude",
+    "h": "a1c40bc99ab6",
+    "t": "6510ab65ecc2",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.firing": {
+    "by": "claude",
+    "h": "1d99d0eaede7",
+    "t": "0ebe83a7ecc9",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.firing.even": {
+    "by": "claude",
+    "h": "8c29bf34483d",
+    "t": "e06969bd0b41",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.firing.uneven": {
+    "by": "claude",
+    "h": "9a257dc4f854",
+    "t": "46b3093907b4",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.flat_out": {
+    "by": "claude",
+    "h": "6edbf70bc2ba",
+    "t": "54b24d31eed3",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.frame": {
+    "by": "claude",
+    "h": "2150d8df37e4",
+    "t": "ff8a99c5c6f6",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.fuel": {
+    "by": "claude",
+    "h": "a80f942f4112",
+    "t": "0d40b2e9ee0c",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.layer": {
+    "by": "claude",
+    "h": "490f4ed7dbc5",
+    "t": "8fc3c55f36d4",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.layer_down": {
+    "by": "claude",
+    "h": "cb3d1eebccbd",
+    "t": "93679ff73f5b",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.layer_up": {
+    "by": "claude",
+    "h": "8b76868c1991",
+    "t": "7585caa87582",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.link.back": {
+    "by": "claude",
+    "h": "d4ed877149af",
+    "t": "fd34a67e6934",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.link.close": {
+    "by": "claude",
+    "h": "4d554b459260",
+    "t": "a7097fb948c9",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.link.on": {
+    "by": "claude",
+    "h": "0aa9bd723923",
+    "t": "f9d77fdd6aa3",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.link.start": {
+    "by": "claude",
+    "h": "cc5f6f30b611",
+    "t": "79b3338d1f95",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.load": {
+    "by": "claude",
+    "h": "8a6bdb6b18da",
+    "t": "fd351654f44b",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.measuring": {
+    "by": "claude",
+    "h": "13f3eb60b053",
+    "t": "d62a41cebe9f",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.mode.build": {
+    "by": "claude",
+    "h": "bdd254b65baa",
+    "t": "81a8b56e6994",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.mode.build.tip": {
+    "by": "claude",
+    "h": "4fa3656c0bc8",
+    "t": "36ed381be84e",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.mode.dyno": {
+    "by": "claude",
+    "h": "3a3e57f9f6ae",
+    "t": "7a72cf6102fa",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.mode.dyno.tip": {
+    "by": "claude",
+    "h": "dd798780a993",
+    "t": "43450ef365b1",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.mode.run": {
+    "by": "claude",
+    "h": "00d60e31a4e6",
+    "t": "db1b16627675",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.mode.run.tip": {
+    "by": "claude",
+    "h": "53d173778a9e",
+    "t": "a2abdb946f00",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.more_dials": {
+    "by": "claude",
+    "h": "6be0d4471a0d",
+    "t": "2a6390a85f81",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.no_fuel": {
+    "by": "claude",
+    "h": "3f32dbdca147",
+    "t": "ab93f473d912",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.no_power": {
+    "by": "claude",
+    "h": "d03d4b150f91",
+    "t": "08e657d9500a",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.no_shaft": {
+    "fix": "Aucun rotor ne sort de la construction : elle ne ferait rien tourner",
+    "h": "347689302b33",
+    "severity": "major",
+    "t": "b7ac944652af",
+    "verdict": "fixed",
+    "was": "Aucun rotor ne sort de la construction : il ne tournerait rien",
+    "why": "The pronoun did not agree with the construction and the verb was wrong."
+  },
+  "create_engines.designer.screen.none": {
+    "by": "claude",
+    "h": "dc937b598926",
+    "t": "4679b3b12de0",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.pack": {
+    "by": "claude",
+    "h": "80dc21673e55",
+    "t": "899b86019f63",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.per_minute": {
+    "by": "claude",
+    "h": "7ffb6eb82c29",
+    "t": "7ffb6eb82c29",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.per_rpm": {
+    "by": "claude",
+    "h": "03853f50be83",
+    "t": "03853f50be83",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.pin": {
+    "by": "claude",
+    "h": "ff1cee744146",
+    "t": "2fd4abd43fd5",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.places": {
+    "by": "claude",
+    "h": "bd501f6a42a4",
+    "t": "4069692d0736",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.power": {
+    "by": "claude",
+    "h": "848e96567d6b",
+    "t": "fd5abf43fc1e",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.print": {
+    "by": "claude",
+    "h": "df0fe79898ef",
+    "t": "d674258167f2",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.record": {
+    "by": "claude",
+    "h": "bfdd510698ef",
+    "t": "71dc74873e23",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.redo": {
+    "by": "claude",
+    "h": "74273989b096",
+    "t": "4cf3fd72da6f",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.row": {
+    "by": "claude",
+    "h": "feadb2a01fc7",
+    "t": "ddeb32c5e9a4",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.search": {
+    "by": "claude",
+    "h": "3d2b3284da37",
+    "t": "a3d0a55c782a",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.shaft": {
+    "by": "claude",
+    "h": "60315ad5ec0e",
+    "t": "f214fc83fc74",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.side.down": {
+    "by": "claude",
+    "h": "b86d11af7918",
+    "t": "5bd34386f06c",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.side.east": {
+    "by": "claude",
+    "h": "4e2cd851cfda",
+    "t": "9285bed101ce",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.side.north": {
+    "by": "claude",
+    "h": "43f853bbb592",
+    "t": "85fb49e05191",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.side.south": {
+    "by": "claude",
+    "h": "0dd2dae4dd83",
+    "t": "213966193b99",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.side.up": {
+    "by": "claude",
+    "h": "55490a4bf3a8",
+    "t": "8cba739d1f75",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.side.west": {
+    "by": "claude",
+    "h": "41a6741e9a0f",
+    "t": "dcd3756eb0d0",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.tip.bag": {
+    "by": "claude",
+    "h": "99e2f8fdac05",
+    "t": "ed6b50765dff",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.tip.buy": {
+    "by": "claude",
+    "h": "0e43d778ec38",
+    "t": "883986c8c026",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.tip.casing": {
+    "by": "claude",
+    "h": "5d1dbec2ea77",
+    "t": "9f4664c6d4d1",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.tip.clear": {
+    "by": "claude",
+    "h": "bdce94562565",
+    "t": "ca3d99c06379",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.tip.clear.sure": {
+    "by": "claude",
+    "h": "193aecaa0e91",
+    "t": "bc494f115b22",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.tip.corner": {
+    "by": "claude",
+    "h": "8c7ded2c7fe6",
+    "t": "3e2f49c4eaf2",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.tip.draft": {
+    "by": "claude",
+    "h": "8057f19285e9",
+    "t": "2a2e6abb1be0",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.tip.draft.buy_first": {
+    "by": "claude",
+    "h": "0d676c89aec2",
+    "t": "1d7259832f02",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.tip.draft.leave": {
+    "by": "claude",
+    "h": "66368a25b1eb",
+    "t": "f91bd0e8952c",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.tip.draft.not_empty": {
+    "by": "claude",
+    "h": "e9f380156434",
+    "t": "b1511b2dd1e8",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.tip.firing.even": {
+    "by": "claude",
+    "h": "6fb34c7e7bae",
+    "t": "8e78f41e738b",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.tip.firing.uneven": {
+    "by": "claude",
+    "h": "ce5f26e0d777",
+    "t": "edd659819566",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.tip.flat_out": {
+    "by": "claude",
+    "h": "19061772467e",
+    "t": "c04cd9183fd3",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.tip.flat_out.cool": {
+    "by": "claude",
+    "h": "9612738972a1",
+    "t": "b1896fdbb0f9",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.tip.frame": {
+    "by": "claude",
+    "h": "2dfaf19a9f28",
+    "t": "6c750ac8b46f",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.tip.fuel": {
+    "by": "claude",
+    "h": "10e8d9ebc571",
+    "t": "7770bd3989d4",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.tip.layer": {
+    "by": "claude",
+    "h": "fb8704afd961",
+    "t": "9effe951f5a6",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.tip.layer_down": {
+    "by": "claude",
+    "h": "956824520ee7",
+    "t": "9a91732dd853",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.tip.layer_up": {
+    "by": "claude",
+    "h": "75a85754fa27",
+    "t": "d75f4bec958d",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.tip.load": {
+    "by": "claude",
+    "h": "61527b9c78cb",
+    "t": "28d8df3a013e",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.tip.no_shaft": {
+    "by": "claude",
+    "h": "66e1dce01010",
+    "t": "c2b769c33a47",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.tip.pack": {
+    "by": "claude",
+    "h": "9baec21ba54a",
+    "t": "7cb89f1ebacf",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.tip.pack.draft": {
+    "by": "claude",
+    "h": "f4e31cd626b0",
+    "t": "93709ccf4df2",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.tip.pack.not": {
+    "fix": "Nécessite un moteur fonctionnel et aucun bloc en trop",
+    "h": "bbdbf4d6fd1e",
+    "severity": "major",
+    "t": "59a7ac7155bb",
+    "verdict": "fixed",
+    "was": "Nécessite un moteur fonctionnel et aucune pièce volante",
+    "why": "'Loose' was translated literally; it means blocks outside the engine."
+  },
+  "create_engines.designer.screen.tip.pin": {
+    "by": "claude",
+    "h": "8a7c8d7dd479",
+    "t": "ddd1753d5989",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.tip.power": {
+    "by": "claude",
+    "h": "e6e5f214f9dc",
+    "t": "c324ecfd798e",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.tip.print": {
+    "by": "claude",
+    "h": "4c3265f3943d",
+    "t": "9101ea873841",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.tip.record": {
+    "by": "claude",
+    "h": "16e1b477711d",
+    "t": "f2e810fdae1b",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.tip.redo": {
+    "by": "claude",
+    "h": "3231090430a1",
+    "t": "3286010d5596",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.tip.shaft": {
+    "fix": "Côté de sortie du rotor : %1$s",
+    "h": "2b94c683c7a5",
+    "severity": "major",
+    "t": "6481532a75c1",
+    "verdict": "fixed",
+    "was": "Le rotor de sortie part vers le %1$s",
+    "why": "The direction word cannot follow 'vers le'."
+  },
+  "create_engines.designer.screen.tip.stash": {
+    "by": "claude",
+    "h": "22bb2d1e7d0e",
+    "t": "6cb681d48815",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.tip.torque": {
+    "by": "claude",
+    "h": "a4e04b46eb23",
+    "t": "4515f123024d",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.tip.undo": {
+    "by": "claude",
+    "h": "a67232246217",
+    "t": "52572ab8a6ee",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.too_big": {
+    "by": "claude",
+    "h": "3a9db46f041d",
+    "t": "e5ce32ae2aa1",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.torque": {
+    "by": "claude",
+    "h": "8abc6b3b221b",
+    "t": "8a8d8671fa00",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.turns": {
+    "by": "claude",
+    "h": "4bb711b82161",
+    "t": "b085d9939a6b",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.undo": {
+    "by": "claude",
+    "h": "a8283ade3185",
+    "t": "46ad3916f6a0",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.worn": {
+    "by": "claude",
+    "h": "89c92b524f83",
+    "t": "ad02ee95c54e",
+    "verdict": "ok"
+  },
+  "create_engines.designer.size": {
+    "by": "claude",
+    "h": "69a64a1e2268",
+    "t": "5b95ae47e6e2",
+    "verdict": "ok"
+  },
+  "create_engines.designer.status.coupled_lines": {
+    "by": "claude",
+    "h": "1f34f45920ed",
+    "t": "c233c6f8569b",
+    "verdict": "ok"
+  },
+  "create_engines.designer.status.loose_blocks": {
+    "by": "claude",
+    "h": "166584e49ea8",
+    "t": "07b5ab9df3f4",
+    "verdict": "ok"
+  },
+  "create_engines.designer.status.no_engine": {
+    "by": "claude",
+    "h": "02cd5632c12e",
+    "t": "0fad256bb8ce",
+    "verdict": "ok"
+  },
+  "create_engines.designer.status.none": {
+    "by": "claude",
+    "h": "4edd52cc436f",
+    "t": "01bb31032f30",
+    "verdict": "ok"
+  },
+  "create_engines.designer.status.refused_blocks": {
+    "by": "claude",
+    "h": "5ed1609c6100",
+    "t": "1669e4a066a3",
+    "verdict": "ok"
+  },
+  "create_engines.designer.status.several_engines": {
+    "by": "claude",
+    "h": "a13fc556f078",
+    "t": "b118116abea0",
+    "verdict": "ok"
+  },
+  "create_engines.designer.this_design": {
+    "by": "claude",
+    "h": "912513d4224f",
+    "t": "4bccd16e8792",
+    "verdict": "ok"
+  },
+  "create_engines.designer.too_big": {
+    "by": "claude",
+    "h": "79dbb11b938c",
+    "t": "8c4065d2e55d",
+    "verdict": "ok"
+  },
+  "create_engines.designer.undo.free": {
+    "by": "claude",
+    "h": "b90beb3b8715",
+    "t": "36901416558b",
+    "verdict": "ok"
+  },
+  "create_engines.designer.undo.missing": {
+    "by": "claude",
+    "h": "4469e4f2efa4",
+    "t": "d67bc478b887",
+    "verdict": "ok"
+  },
+  "create_engines.designer.wear.battery": {
+    "by": "claude",
+    "h": "dfcb7c1619d5",
+    "t": "43787dab5fe9",
+    "verdict": "ok"
+  },
+  "create_engines.designer.wear.fit_new": {
+    "by": "claude",
+    "h": "6aca04cb4236",
+    "t": "651102db86ab",
+    "verdict": "ok"
+  },
+  "create_engines.designer.wear.gasket": {
+    "by": "claude",
+    "h": "72580753a8c5",
+    "t": "7441df9b3af9",
+    "verdict": "ok"
+  },
+  "create_engines.designer.wear.gasket_blown": {
+    "by": "claude",
+    "h": "464ae036e8c0",
+    "t": "c7b3626154a5",
+    "verdict": "ok"
+  },
+  "create_engines.designer.wear.head_broken": {
+    "by": "claude",
+    "h": "18c42c89cc1d",
+    "t": "f530bd586c4c",
+    "verdict": "ok"
+  },
+  "create_engines.designer.wear.head_warped": {
+    "by": "claude",
+    "h": "0369a98b4023",
+    "t": "2b31fd927e84",
+    "verdict": "ok"
+  },
+  "create_engines.designer.wear.many": {
+    "by": "claude",
+    "h": "29da788e7533",
+    "t": "29da788e7533",
+    "verdict": "ok"
+  },
+  "create_engines.designer.wear.more": {
+    "by": "claude",
+    "h": "3c56382759b4",
+    "t": "2685c735adab",
+    "verdict": "ok"
+  },
+  "create_engines.designer.wear.piston": {
+    "by": "claude",
+    "h": "f1da8c0d1fea",
+    "t": "f1da8c0d1fea",
+    "verdict": "ok"
+  },
+  "create_engines.designer.wear.piston_seized": {
+    "by": "claude",
+    "h": "7f279a12e9b7",
+    "t": "5d6ed083e78e",
+    "verdict": "ok"
+  },
+  "create_engines.designer.wear.plasma": {
+    "by": "claude",
+    "h": "80a41ac42c09",
+    "t": "d8472931d414",
+    "verdict": "ok"
+  },
+  "create_engines.designer.wear.plug": {
+    "by": "claude",
+    "h": "d54fa6c79d67",
+    "t": "b8ea7ddb98d2",
+    "verdict": "ok"
+  },
+  "create_engines.designer.wear.rod": {
+    "by": "claude",
+    "h": "485f81348e6f",
+    "t": "0b31463b53ff",
+    "verdict": "ok"
+  },
+  "create_engines.designer.wear.rod_thrown": {
+    "by": "claude",
+    "h": "ea72ac7bae4e",
+    "t": "d5470081a185",
+    "verdict": "ok"
+  },
+  "create_engines.designer.wear.seals": {
+    "by": "claude",
+    "h": "96d15c35eed6",
+    "t": "82099d13f038",
+    "verdict": "ok"
+  },
+  "create_engines.designer.wear.seals_failed": {
+    "by": "claude",
+    "h": "7415e1bed694",
+    "t": "e7f4186bffcb",
+    "verdict": "ok"
+  },
+  "create_engines.designer.wear.turbo": {
+    "by": "claude",
+    "h": "5e690061db96",
+    "t": "26525b282d69",
+    "verdict": "ok"
+  },
+  "create_engines.designer.wear.turbo_failed": {
+    "by": "claude",
+    "h": "cf7f0c884068",
+    "t": "16b5787b26f9",
+    "verdict": "ok"
+  },
+  "create_engines.designer.wear.turbo_leaking": {
+    "by": "claude",
+    "h": "fbf62c7dbfac",
+    "t": "5c18b32bd8f2",
+    "verdict": "ok"
+  },
+  "create_engines.designer.wear.use_kit": {
+    "by": "claude",
+    "h": "641717498127",
+    "t": "f6fa9703fbed",
+    "verdict": "ok"
+  },
+  "create_engines.designer.wear.worn": {
+    "by": "claude",
+    "h": "2e9f311452be",
+    "t": "5f11d27a59d0",
+    "verdict": "ok"
+  },
+  "create_engines.designer.wear.worn.many": {
+    "by": "claude",
+    "h": "e4e1aff13357",
+    "t": "af82b86d9167",
+    "verdict": "ok"
+  },
   "create_engines.display.engine.boost": {
     "by": "claude",
     "h": "4978a8b35908",
@@ -1968,6 +3267,12 @@
     "by": "claude",
     "h": "62cf9f84f511",
     "t": "9accd8567267",
+    "verdict": "ok"
+  },
+  "create_engines.display_source.engine_firing_order": {
+    "by": "claude",
+    "h": "b19e91111029",
+    "t": "6e25a24df26d",
     "verdict": "ok"
   },
   "create_engines.display_source.engine_load": {
@@ -2268,6 +3573,36 @@
     "by": "claude",
     "h": "06e6c98201e3",
     "t": "bad5434bce08",
+    "verdict": "ok"
+  },
+  "create_engines.goggles.carburetor": {
+    "by": "claude",
+    "h": "505fce9cd89f",
+    "t": "98d1a6cb5bb4",
+    "verdict": "ok"
+  },
+  "create_engines.goggles.carburetor.hint": {
+    "by": "claude",
+    "h": "bab6346fd1ba",
+    "t": "edfc1aa9d65c",
+    "verdict": "ok"
+  },
+  "create_engines.goggles.carburetor.mixture": {
+    "by": "claude",
+    "h": "41a9ddd1d307",
+    "t": "bcc9c09437cf",
+    "verdict": "ok"
+  },
+  "create_engines.goggles.carburetor.overrides": {
+    "by": "claude",
+    "h": "a4d9a09b4659",
+    "t": "a23ee3344a75",
+    "verdict": "ok"
+  },
+  "create_engines.goggles.carburetor.refused": {
+    "by": "claude",
+    "h": "60c9e692b8d4",
+    "t": "a815894803f8",
     "verdict": "ok"
   },
   "create_engines.goggles.cause.build": {
@@ -3218,6 +4553,12 @@
     "t": "756a1fb006a1",
     "verdict": "ok"
   },
+  "create_engines.goggles.head.carburetted": {
+    "by": "claude",
+    "h": "a253566a5b75",
+    "t": "d30746bf1ab4",
+    "verdict": "ok"
+  },
   "create_engines.goggles.head.coil": {
     "by": "claude",
     "h": "6998abf66c92",
@@ -3273,6 +4614,18 @@
     "by": "claude",
     "h": "c549298d793d",
     "t": "3317412762f3",
+    "verdict": "ok"
+  },
+  "create_engines.goggles.head.plasma": {
+    "by": "claude",
+    "h": "16ae4ebf1179",
+    "t": "5b9c7cc627ae",
+    "verdict": "ok"
+  },
+  "create_engines.goggles.head.plasma.hint": {
+    "by": "claude",
+    "h": "de155c55e59b",
+    "t": "08df19579440",
     "verdict": "ok"
   },
   "create_engines.goggles.head.spark_plug": {
@@ -3423,6 +4776,12 @@
     "by": "claude",
     "h": "ec11de9db1a6",
     "t": "17c9670bc1a2",
+    "verdict": "ok"
+  },
+  "create_engines.goggles.ignition.plasma": {
+    "by": "claude",
+    "h": "069c6a1e897e",
+    "t": "c77b75d92c43",
     "verdict": "ok"
   },
   "create_engines.goggles.ignition.spark": {
@@ -3686,6 +5045,42 @@
     "t": "e312daec4343",
     "verdict": "ok"
   },
+  "create_engines.goggles.pack": {
+    "by": "claude",
+    "h": "8a0d40461b71",
+    "t": "28342f881377",
+    "verdict": "ok"
+  },
+  "create_engines.goggles.pack.figures": {
+    "by": "claude",
+    "h": "1fcb61d42301",
+    "t": "3cae93baeb5e",
+    "verdict": "ok"
+  },
+  "create_engines.goggles.pack.help": {
+    "by": "claude",
+    "h": "167b833bb0fb",
+    "t": "ef6254f99f7e",
+    "verdict": "ok"
+  },
+  "create_engines.goggles.pack.refused": {
+    "by": "claude",
+    "h": "0389ab426daa",
+    "t": "4ce49ab55503",
+    "verdict": "ok"
+  },
+  "create_engines.goggles.pack.stopped": {
+    "by": "claude",
+    "h": "57abaadf0180",
+    "t": "e2144c857afb",
+    "verdict": "ok"
+  },
+  "create_engines.goggles.pack.unpack": {
+    "by": "claude",
+    "h": "eb1249093a79",
+    "t": "98267eaa902f",
+    "verdict": "ok"
+  },
   "create_engines.goggles.part_of_engine": {
     "by": "claude",
     "h": "daf36bf98a59",
@@ -3811,8 +5206,14 @@
   },
   "create_engines.goggles.radiator.air.still": {
     "by": "claude",
-    "h": "90708d20700b",
-    "t": "027efd95e542",
+    "h": "6a277b272dd7",
+    "t": "d82d3bd728c3",
+    "verdict": "ok"
+  },
+  "create_engines.goggles.radiator.air.wash": {
+    "by": "claude",
+    "h": "028df4d174d1",
+    "t": "bfd9d72efc2e",
     "verdict": "ok"
   },
   "create_engines.goggles.radiator.basin": {
@@ -4309,8 +5710,8 @@
   },
   "create_engines.goggles.starter.no_engine": {
     "by": "claude",
-    "h": "51b3d1fcb117",
-    "t": "1a398d9e37d1",
+    "h": "4f6cfabecd2d",
+    "t": "ea3a3f0e81b1",
     "verdict": "ok"
   },
   "create_engines.goggles.starter.overrun": {
@@ -4690,8 +6091,14 @@
   },
   "create_engines.goggles.torsen_differential.hint": {
     "by": "claude",
-    "h": "31148704f51f",
-    "t": "4e51d471c8d3",
+    "h": "c509d25265c6",
+    "t": "cbe8794c421f",
+    "verdict": "ok"
+  },
+  "create_engines.goggles.torsen_differential.preload": {
+    "by": "claude",
+    "h": "26f1ffc6e9a9",
+    "t": "e9f283da670f",
     "verdict": "ok"
   },
   "create_engines.goggles.torsen_differential.ratio": {
@@ -4937,6 +6344,15 @@
     "t": "b929a16a361d",
     "verdict": "ok"
   },
+  "create_engines.goggles.wear.heavy_plasma": {
+    "fix": "Usure importante : seul un neuf peut y remédier, et un élément aussi usé rate des allumages",
+    "h": "32ebdd48409b",
+    "severity": "major",
+    "t": "05ef78a37ede",
+    "verdict": "fixed",
+    "was": "Usure importante : seul un neuf peut y remédier, et un élément aussi usé manque des allumages",
+    "why": "'Manque des allumages' is not how a misfire is said."
+  },
   "create_engines.goggles.wear.heavy_plug": {
     "by": "claude",
     "h": "beca533704a6",
@@ -4971,6 +6387,12 @@
     "by": "claude",
     "h": "dfdf9e049af9",
     "t": "c69c96b25e57",
+    "verdict": "ok"
+  },
+  "create_engines.goggles.wear.plasma": {
+    "by": "claude",
+    "h": "403dc554c344",
+    "t": "90a263b14a5f",
     "verdict": "ok"
   },
   "create_engines.goggles.wear.plug": {
@@ -5096,6 +6518,129 @@
     "t": "f59300668da5",
     "verdict": "ok"
   },
+  "create_engines.pack.help.fluids": {
+    "by": "claude",
+    "h": "6a9a4fadd617",
+    "t": "7ce92c36e5f0",
+    "verdict": "ok"
+  },
+  "create_engines.pack.help.fuel.any": {
+    "by": "claude",
+    "h": "893c2870f029",
+    "t": "b88eeaea6520",
+    "verdict": "ok"
+  },
+  "create_engines.pack.help.fuel.faces": {
+    "by": "claude",
+    "h": "005e290fd51b",
+    "t": "10434e5446be",
+    "verdict": "ok"
+  },
+  "create_engines.pack.help.fuel.unknown": {
+    "by": "claude",
+    "h": "e5753c84206c",
+    "t": "08fd4a2c00ac",
+    "verdict": "ok"
+  },
+  "create_engines.pack.help.parts": {
+    "by": "claude",
+    "h": "09e778f9dce3",
+    "t": "06e5d6550f6e",
+    "verdict": "ok"
+  },
+  "create_engines.pack.help.redstone": {
+    "by": "claude",
+    "h": "b9c40b28bb62",
+    "t": "79a5a36c179c",
+    "verdict": "ok"
+  },
+  "create_engines.pack.help.running": {
+    "by": "claude",
+    "h": "b42b2b8585e2",
+    "t": "8436d6218c5d",
+    "verdict": "ok"
+  },
+  "create_engines.pack.help.shaft": {
+    "by": "claude",
+    "h": "92b98d39c799",
+    "t": "c0df0582adcc",
+    "verdict": "ok"
+  },
+  "create_engines.pack.help.start": {
+    "by": "claude",
+    "h": "5ee12fdbb9d3",
+    "t": "c5d383295e73",
+    "verdict": "ok"
+  },
+  "create_engines.pack.help.starter_fitted": {
+    "by": "claude",
+    "h": "4ba28c4e9284",
+    "t": "58011f0675b3",
+    "verdict": "ok"
+  },
+  "create_engines.pack.help.title": {
+    "by": "claude",
+    "h": "b78413566f97",
+    "t": "8ba4579c258c",
+    "verdict": "ok"
+  },
+  "create_engines.pack.help.unpack": {
+    "by": "claude",
+    "h": "6190984aa4a8",
+    "t": "01771ae971f6",
+    "verdict": "ok"
+  },
+  "create_engines.pack.place.blocked": {
+    "by": "claude",
+    "h": "4fea036d1f12",
+    "t": "4c3bd46013e2",
+    "verdict": "ok"
+  },
+  "create_engines.pack.preview.blocked": {
+    "by": "claude",
+    "h": "f68e28cb3d89",
+    "t": "8fa6c480d828",
+    "verdict": "ok"
+  },
+  "create_engines.pack.preview.clear": {
+    "by": "claude",
+    "h": "08df558d78c3",
+    "t": "c5a0bc773e9c",
+    "verdict": "ok"
+  },
+  "create_engines.pack.unpack.blocked": {
+    "by": "claude",
+    "h": "ffcf99422e12",
+    "t": "12d91987b808",
+    "verdict": "ok"
+  },
+  "create_engines.pack.unpack.blocked.hint": {
+    "by": "claude",
+    "h": "58e3a198832f",
+    "t": "ad7c5348a75d",
+    "verdict": "ok"
+  },
+  "create_engines.pack.unpack.empty": {
+    "by": "claude",
+    "h": "1e4bb9644e19",
+    "t": "3bfcfb616568",
+    "verdict": "ok"
+  },
+  "create_engines.pack.unpack.unloaded": {
+    "by": "claude",
+    "h": "16e603f74a17",
+    "t": "77f87b754fe5",
+    "verdict": "ok"
+  },
+  "create_engines.pack.unpacked": {
+    "fix": "Moteur posé à pleine taille : %1$s blocs",
+    "h": "866e84c80b96",
+    "severity": "major",
+    "t": "77911cf19f3b",
+    "verdict": "fixed",
+    "was": "Poser le moteur à pleine taille : %1$s blocs",
+    "why": "Shown after unpacking: it reports, it does not ask."
+  },
   "create_engines.part.needs_injector": {
     "by": "claude",
     "h": "05cecd9033d2",
@@ -5114,10 +6659,34 @@
     "t": "caf89322451a",
     "verdict": "ok"
   },
+  "create_engines.part.no_coil_on_plasma": {
+    "by": "claude",
+    "h": "857349264245",
+    "t": "a9b8b65088fd",
+    "verdict": "ok"
+  },
   "create_engines.part.rings_full": {
     "by": "claude",
     "h": "bc968dc58083",
     "t": "8ff9ddf5cd9e",
+    "verdict": "ok"
+  },
+  "create_engines.plan.blank": {
+    "by": "claude",
+    "h": "2302ac6abb34",
+    "t": "8ad15ba15ad3",
+    "verdict": "ok"
+  },
+  "create_engines.plan.holds": {
+    "by": "claude",
+    "h": "d1ede0d032ca",
+    "t": "604829640cff",
+    "verdict": "ok"
+  },
+  "create_engines.plan.more": {
+    "by": "claude",
+    "h": "a9c301d1b843",
+    "t": "db849e09d31e",
     "verdict": "ok"
   },
   "create_engines.plate.measuring": {
@@ -5206,8 +6775,8 @@
   },
   "create_engines.ponder.airflow.text_6": {
     "by": "claude",
-    "h": "a1eb8b82f53b",
-    "t": "39f3003280e2",
+    "h": "210872ab5ecd",
+    "t": "f6db85451d56",
     "verdict": "ok"
   },
   "create_engines.ponder.airflow.text_7": {
@@ -5334,6 +6903,24 @@
     "by": "claude",
     "h": "6d0f83e7b188",
     "t": "7ee3831c0fcd",
+    "verdict": "ok"
+  },
+  "create_engines.ponder.benchtop_designer.header": {
+    "by": "claude",
+    "h": "20e74cc8a803",
+    "t": "ebb01ade80e8",
+    "verdict": "ok"
+  },
+  "create_engines.ponder.benchtop_designer.text_1": {
+    "by": "claude",
+    "h": "b0b783ebd6e3",
+    "t": "807d21614755",
+    "verdict": "ok"
+  },
+  "create_engines.ponder.benchtop_designer.text_2": {
+    "by": "claude",
+    "h": "6dd3bbf6a030",
+    "t": "7c9a69f44dd0",
     "verdict": "ok"
   },
   "create_engines.ponder.black_box.header": {
@@ -5486,6 +7073,36 @@
     "t": "c7a04f29a86e",
     "verdict": "ok"
   },
+  "create_engines.ponder.carburetor.header": {
+    "by": "claude",
+    "h": "1dbbb0bbb853",
+    "t": "fe029a6e2fcb",
+    "verdict": "ok"
+  },
+  "create_engines.ponder.carburetor.text_1": {
+    "by": "claude",
+    "h": "09e84b7a74ea",
+    "t": "940daa1d4c2c",
+    "verdict": "ok"
+  },
+  "create_engines.ponder.carburetor.text_2": {
+    "by": "claude",
+    "h": "bbfa1e684e13",
+    "t": "2d2a8a749d3f",
+    "verdict": "ok"
+  },
+  "create_engines.ponder.carburetor.text_3": {
+    "by": "claude",
+    "h": "00d03df0f82c",
+    "t": "a62b3521d486",
+    "verdict": "ok"
+  },
+  "create_engines.ponder.carburetor.text_4": {
+    "by": "claude",
+    "h": "9639eececeb6",
+    "t": "bffcc933d14d",
+    "verdict": "ok"
+  },
   "create_engines.ponder.center_differential.header": {
     "by": "claude",
     "h": "5517809343c2",
@@ -5524,8 +7141,8 @@
   },
   "create_engines.ponder.choosing_a_fuel.text_2": {
     "by": "claude",
-    "h": "5250172cfd6f",
-    "t": "aa11040df0f3",
+    "h": "2f765c6aa530",
+    "t": "7b7f1a4a4071",
     "verdict": "ok"
   },
   "create_engines.ponder.choosing_a_fuel.text_3": {
@@ -5980,8 +7597,14 @@
   },
   "create_engines.ponder.electric_parts.text_5": {
     "by": "claude",
-    "h": "8ff20b1f412e",
-    "t": "ae2a340fb94e",
+    "h": "e4074512ab06",
+    "t": "2396ea7981e6",
+    "verdict": "ok"
+  },
+  "create_engines.ponder.electric_parts.text_6": {
+    "by": "claude",
+    "h": "50e3a204c1e1",
+    "t": "42c91e71c059",
     "verdict": "ok"
   },
   "create_engines.ponder.engine_casing.header": {
@@ -6956,6 +8579,90 @@
     "t": "0be538775528",
     "verdict": "ok"
   },
+  "create_engines.ponder.pack_assembly.header": {
+    "by": "claude",
+    "h": "a7b539db2784",
+    "t": "4f4670ec33a5",
+    "verdict": "ok"
+  },
+  "create_engines.ponder.pack_assembly.text_1": {
+    "by": "claude",
+    "h": "73395c9d291f",
+    "t": "fece0bfacc8f",
+    "verdict": "ok"
+  },
+  "create_engines.ponder.pack_assembly.text_2": {
+    "fix": "Un Déployeur tenant le plan face à un carter de compactage de sa taille commence l'assemblage du moteur et conserve le plan.",
+    "h": "856038214b9d",
+    "severity": "major",
+    "t": "3a4cdd33d73e",
+    "verdict": "fixed",
+    "was": "Un Déployeur tenant le plan face à un carter de compactage de sa taille démarre le moteur et conserve le plan.",
+    "why": "Read as starting the engine; it starts the assembly."
+  },
+  "create_engines.ponder.pack_assembly.text_3": {
+    "by": "claude",
+    "h": "cba99920d92a",
+    "t": "93e35864807e",
+    "verdict": "ok"
+  },
+  "create_engines.ponder.pack_assembly.text_4": {
+    "fix": "Sans ligne d'assemblage, utilisez le plan sur le concepteur pour construire le Moteur compacté depuis vos poches. Un moteur à moitié construit utilisé dessus se démonte à nouveau.",
+    "h": "2b9e7629f4f6",
+    "severity": "minor",
+    "t": "7e85d9c0ecac",
+    "verdict": "fixed",
+    "was": "Sans ligne d'assemblage, utilisez le plan sur le concepteur pour construire le bloc compacté depuis vos poches. Un moteur à moitié construit utilisé dessus se démonte à nouveau.",
+    "why": "Call the pack what the item is called."
+  },
+  "create_engines.ponder.packed_engine.header": {
+    "by": "claude",
+    "h": "1c5f0589dfae",
+    "t": "6247d04b9844",
+    "verdict": "ok"
+  },
+  "create_engines.ponder.packed_engine.text_1": {
+    "by": "claude",
+    "h": "c6d0802c5c08",
+    "t": "e2c226eb3d2f",
+    "verdict": "ok"
+  },
+  "create_engines.ponder.packed_engine.text_2": {
+    "by": "claude",
+    "h": "6fd382f01b86",
+    "t": "11c9c6a228cd",
+    "verdict": "ok"
+  },
+  "create_engines.ponder.packed_engine.text_3": {
+    "by": "claude",
+    "h": "a355fc4861dc",
+    "t": "eba2d865130c",
+    "verdict": "ok"
+  },
+  "create_engines.ponder.packed_engine.text_4": {
+    "by": "claude",
+    "h": "0878dacb411c",
+    "t": "3a48fed1f57a",
+    "verdict": "ok"
+  },
+  "create_engines.ponder.packed_engine.text_5": {
+    "by": "claude",
+    "h": "c071ff3544e4",
+    "t": "85278ba3ec8b",
+    "verdict": "ok"
+  },
+  "create_engines.ponder.packed_engine.text_6": {
+    "by": "claude",
+    "h": "2e49947ed344",
+    "t": "65021a6dd55e",
+    "verdict": "ok"
+  },
+  "create_engines.ponder.packed_engine.text_7": {
+    "by": "claude",
+    "h": "b8c0e5a5732a",
+    "t": "ee9b77acde89",
+    "verdict": "ok"
+  },
   "create_engines.ponder.precision_parts.header": {
     "by": "claude",
     "h": "763aef8398dd",
@@ -7024,8 +8731,8 @@
   },
   "create_engines.ponder.radiator.text_6": {
     "by": "claude",
-    "h": "f75d72eb0519",
-    "t": "3af7dcd9a316",
+    "h": "836d8b6e8d8e",
+    "t": "bec534ed6371",
     "verdict": "ok"
   },
   "create_engines.ponder.radiator.text_7": {
@@ -8768,6 +10475,12 @@
     "t": "117e87f10822",
     "verdict": "ok"
   },
+  "create_engines.tooltip.fuel.forgiving": {
+    "by": "claude",
+    "h": "29c356145a53",
+    "t": "a9b79f7c50b7",
+    "verdict": "ok"
+  },
   "create_engines.tooltip.fuel.spark": {
     "by": "claude",
     "h": "ff86fd7ea084",
@@ -8856,6 +10569,36 @@
     "by": "claude",
     "h": "b7900e62894a",
     "t": "8feb12f3210b",
+    "verdict": "ok"
+  },
+  "create_engines.tooltip.pack.empty": {
+    "by": "claude",
+    "h": "9327a2cd7ccb",
+    "t": "a3d1de0856b7",
+    "verdict": "ok"
+  },
+  "create_engines.tooltip.pack.run": {
+    "by": "claude",
+    "h": "90e738ac9fe0",
+    "t": "0cf6efa2f90a",
+    "verdict": "ok"
+  },
+  "create_engines.tooltip.pack.size": {
+    "by": "claude",
+    "h": "0148e116fdc7",
+    "t": "47fc6f9eae82",
+    "verdict": "ok"
+  },
+  "create_engines.tooltip.pack.unpack": {
+    "by": "claude",
+    "h": "a9b5be2bd7b4",
+    "t": "b68a8b528fe2",
+    "verdict": "ok"
+  },
+  "create_engines.tooltip.pack_casing": {
+    "by": "claude",
+    "h": "837c0826e1ad",
+    "t": "9dd4ab6d7cd6",
     "verdict": "ok"
   },
   "create_engines.tooltip.part.balanced_crank_throw": {
@@ -8969,6 +10712,12 @@
     "t": "3f1815610e9b",
     "verdict": "ok"
   },
+  "create_engines.value.anti_lag.level": {
+    "by": "claude",
+    "h": "e0d8e9ff4feb",
+    "t": "2ad5d92df832",
+    "verdict": "ok"
+  },
   "create_engines.value.boost_limit": {
     "by": "claude",
     "h": "d5b5d41dc2fe",
@@ -8985,6 +10734,12 @@
     "by": "claude",
     "h": "49e9fb1ba8f9",
     "t": "6d66aa4c9e07",
+    "verdict": "ok"
+  },
+  "create_engines.value.gear": {
+    "by": "claude",
+    "h": "d6eaec65e742",
+    "t": "243e0a9c93f9",
     "verdict": "ok"
   },
   "create_engines.value.governed_speed": {
@@ -9035,6 +10790,12 @@
     "t": "28a1278c5593",
     "verdict": "ok"
   },
+  "create_engines.value.off": {
+    "by": "claude",
+    "h": "ca7981b46ecf",
+    "t": "da60ff35b212",
+    "verdict": "ok"
+  },
   "create_engines.value.oil_exchange": {
     "by": "claude",
     "h": "c0670111e409",
@@ -9063,6 +10824,12 @@
     "by": "claude",
     "h": "1278166f1434",
     "t": "1e81b72c4db2",
+    "verdict": "ok"
+  },
+  "create_engines.value.on": {
+    "by": "claude",
+    "h": "130011756125",
+    "t": "df16db5ac698",
     "verdict": "ok"
   },
   "create_engines.value.replay": {
@@ -9217,6 +10984,21 @@
     "h": "adff9e1384cb",
     "t": "f437cbf38bae",
     "verdict": "ok"
+  },
+  "create_engines.value.torsen_preload": {
+    "by": "claude",
+    "h": "b39edfe3bc54",
+    "t": "cff052630a67",
+    "verdict": "ok"
+  },
+  "create_engines.viewer.packing": {
+    "fix": "Un Concepteur d'établi compacte un moteur dans un carter de compactage, ou l'imprime sous forme de Plan de moteur contre une feuille de papier. Un Déployeur tenant le plan face à un carter de sa taille commence l'assemblage du moteur ; des Déployeurs tenant les pièces demandées le terminent. Les pièces doivent être neuves.",
+    "h": "d1b980dc9aa0",
+    "severity": "major",
+    "t": "f533fa09e70d",
+    "verdict": "fixed",
+    "was": "Un Concepteur d'établi compacte un moteur dans un carter de compactage, ou l'imprime sous forme de Plan de moteur contre une feuille de papier. Un Déployeur tenant le plan face à un carter de sa taille démarre le moteur ; des Déployeurs tenant les pièces demandées le terminent. Les pièces doivent être neuves.",
+    "why": "Read as starting the engine; it starts the assembly."
   },
   "emi.category.create_engines.fuels": {
     "by": "claude",
@@ -9404,10 +11186,28 @@
     "t": "10978cb35828",
     "verdict": "ok"
   },
+  "item.create_engines.eighth_pack_casing": {
+    "by": "claude",
+    "h": "7576c0e9874d",
+    "t": "5c9ab8fa3009",
+    "verdict": "ok"
+  },
+  "item.create_engines.engine_assembly": {
+    "by": "claude",
+    "h": "ae6f9db090ec",
+    "t": "83586a43c4a8",
+    "verdict": "ok"
+  },
   "item.create_engines.engine_oil_bucket": {
     "by": "claude",
     "h": "eaf1b29e8466",
     "t": "966086921d13",
+    "verdict": "ok"
+  },
+  "item.create_engines.engine_plan": {
+    "by": "claude",
+    "h": "7cfdcdd0321c",
+    "t": "59525b11fa07",
     "verdict": "ok"
   },
   "item.create_engines.ethanol_bucket": {
@@ -9438,6 +11238,12 @@
     "by": "claude",
     "h": "61d7cf52b546",
     "t": "46dfbfe6e228",
+    "verdict": "ok"
+  },
+  "item.create_engines.half_pack_casing": {
+    "by": "claude",
+    "h": "d1c7405d9406",
+    "t": "c0d83d98dab2",
     "verdict": "ok"
   },
   "item.create_engines.headphones": {
@@ -9578,6 +11384,12 @@
     "t": "826fefe8a7d9",
     "verdict": "ok"
   },
+  "item.create_engines.plasma_injection_system": {
+    "by": "claude",
+    "h": "ae78c91de4fe",
+    "t": "7a9a5cd7fc4e",
+    "verdict": "ok"
+  },
   "item.create_engines.precision_injector": {
     "by": "claude",
     "h": "7625dacbd2f6",
@@ -9588,6 +11400,12 @@
     "by": "claude",
     "h": "43926b97861a",
     "t": "0173dcd5f091",
+    "verdict": "ok"
+  },
+  "item.create_engines.quarter_pack_casing": {
+    "by": "claude",
+    "h": "372a1d54fce2",
+    "t": "a155547edf9a",
     "verdict": "ok"
   },
   "item.create_engines.rotor": {
@@ -9926,6 +11744,12 @@
     "t": "85c3c7c2c021",
     "verdict": "ok"
   },
+  "tag.block.create_engines.pack_refused": {
+    "by": "claude",
+    "h": "b7932da0c712",
+    "t": "e87842b97845",
+    "verdict": "ok"
+  },
   "tag.block.create_engines.weight.flywheel": {
     "by": "claude",
     "h": "bcafd714ecda",
@@ -9948,6 +11772,12 @@
     "by": "claude",
     "h": "815607e3510e",
     "t": "4b679226bb72",
+    "verdict": "ok"
+  },
+  "tag.block.pipesnphysics.relay_endpoint": {
+    "by": "claude",
+    "h": "5f11fa31ac20",
+    "t": "0efb42879b52",
     "verdict": "ok"
   },
   "tag.fluid.c.biodiesel": {
@@ -9998,6 +11828,12 @@
     "t": "f665998f107b",
     "verdict": "ok"
   },
+  "tag.fluid.create_engines.carburetor_fuels": {
+    "by": "claude",
+    "h": "d6176ef1dae1",
+    "t": "af075804d2cc",
+    "verdict": "ok"
+  },
   "tag.fluid.create_engines.coolants": {
     "by": "claude",
     "h": "f7b1b9bff94b",
@@ -10016,10 +11852,22 @@
     "t": "caf7ad49e41f",
     "verdict": "ok"
   },
+  "tag.item.create_engines.draft_parts": {
+    "by": "claude",
+    "h": "67cea9205a8d",
+    "t": "e5c0fcff2a46",
+    "verdict": "ok"
+  },
   "tag.item.create_engines.ferments_mash": {
     "by": "claude",
     "h": "a4d6202127fe",
     "t": "8e146334d79a",
+    "verdict": "ok"
+  },
+  "tag.item.create_engines.sunflowers": {
+    "by": "claude",
+    "h": "5d4ac5019865",
+    "t": "f07a3b7a7630",
     "verdict": "ok"
   },
   "tag.item.curios.head": {

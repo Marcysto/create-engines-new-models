@@ -362,6 +362,14 @@
       "h": "9f40d5eb936f",
       "t": "Bir motoru bloğu iyice ısınana kadar çalıştır. Soğuk bir motor ısınana kadar sürtünme oluşturur."
     },
+    "advancement.create_engines.fuel.carburetor": {
+      "h": "b0d13ac8910e",
+      "t": "Fukara Enjeksiyonu"
+    },
+    "advancement.create_engines.fuel.carburetor.desc": {
+      "h": "29479d1c2707",
+      "t": "Kapaklarında Yakıt Enjektörü bulunmayan, yakıtı Karbüratör ile karıştırılan bir motor çalıştır."
+    },
     "advancement.create_engines.fuel.closed_loop": {
       "h": "e3f5ddc38dd3",
       "t": "Kapalı Döngü"
@@ -505,6 +513,14 @@
     "advancement.create_engines.power.overloaded.desc": {
       "h": "254c3e4bf45a",
       "t": "Bir motordan tasarlandığı değerden daha fazla tork isteyin."
+    },
+    "advancement.create_engines.power.pocket_power": {
+      "h": "227be2c43fa4",
+      "t": "Cep Boyut Güç"
+    },
+    "advancement.create_engines.power.pocket_power.desc": {
+      "h": "5e423e626b90",
+      "t": "Sekizde bir boyutlu bir Paketlenmiş Motoru işe koy ve taşıyabileceği yükün en az yarısını taşımasını sağla."
     },
     "advancement.create_engines.power.power_plant": {
       "h": "96d21700ecc1",
@@ -686,6 +702,10 @@
       "h": "dfcb7c1619d5",
       "t": "Batarya"
     },
+    "block.create_engines.benchtop_designer": {
+      "h": "08ca00ca8f75",
+      "t": "Tezgâh Üstü Tasarımcı"
+    },
     "block.create_engines.black_box": {
       "h": "c73f7473e1e4",
       "t": "Kara Kutu"
@@ -697,6 +717,10 @@
     "block.create_engines.camshaft": {
       "h": "6606eca6093f",
       "t": "Kam Şaftı"
+    },
+    "block.create_engines.carburetor": {
+      "h": "505fce9cd89f",
+      "t": "Karbüratör"
     },
     "block.create_engines.cast_flywheel": {
       "h": "a0ebcd9a8f9e",
@@ -942,6 +966,14 @@
       "h": "e75f468e6ad4",
       "t": "Azot Buharlaştırıcı"
     },
+    "block.create_engines.packed_engine": {
+      "h": "086dda613864",
+      "t": "Paketlenmiş Motor"
+    },
+    "block.create_engines.packed_engine_part": {
+      "h": "086dda613864",
+      "t": "Paketlenmiş Motor"
+    },
     "block.create_engines.plant_oil": {
       "h": "950a80e214a2",
       "t": "Bitkisel Yağ"
@@ -1033,6 +1065,14 @@
     "config.jade.plugin_create_engines.engine": {
       "h": "b904dfe9d475",
       "t": "Motor durumu"
+    },
+    "create_engines.assembly.fitted": {
+      "h": "b2dc2f40083c",
+      "t": "%1$s / %2$s parça takıldı"
+    },
+    "create_engines.assembly.next": {
+      "h": "44cece6f6fb7",
+      "t": "Sonraki: %1$s"
     },
     "create_engines.battery.reserve.off": {
       "h": "a8cf481feace",
@@ -1242,6 +1282,798 @@
       "h": "a954f9970b61",
       "t": "Katalizör yuvası dolu veya farklı bir katalizör içeriyor"
     },
+    "create_engines.designer.assembled": {
+      "h": "854dbac41e22",
+      "t": "Paketlenmiş motor planından inşa edildi"
+    },
+    "create_engines.designer.dismantled": {
+      "h": "33e095ac9a72",
+      "t": "Motor söküldü"
+    },
+    "create_engines.designer.draft.bought": {
+      "h": "f03e1f505d36",
+      "t": "Parçalar satın alındı: tasarım gerçek oldu"
+    },
+    "create_engines.designer.draft.no_pack": {
+      "h": "f4e31cd626b0",
+      "t": "Taslak paketlenemez: önce parçalarını satın al"
+    },
+    "create_engines.designer.draft.not_empty": {
+      "h": "e9f380156434",
+      "t": "Bir taslak başlatmak için tasarımcıyı temizle"
+    },
+    "create_engines.designer.dyno.held": {
+      "h": "6edbf70bc2ba",
+      "t": "Tam gaz"
+    },
+    "create_engines.designer.dyno.nothing": {
+      "h": "b291ca7df3c1",
+      "t": "Eğrilerini görmek için bir motor inşa et ve kapağa yakıt dök"
+    },
+    "create_engines.designer.dyno.now": {
+      "h": "2fcd5f5d9390",
+      "t": "Şimdi: %1$s/RPM, %2$s SU"
+    },
+    "create_engines.designer.dyno.pinned": {
+      "h": "3a04265f5ba3",
+      "t": "Sabitlendi: %1$s/RPM, %2$s SU"
+    },
+    "create_engines.designer.dyno.power": {
+      "h": "848e96567d6b",
+      "t": "Güç"
+    },
+    "create_engines.designer.dyno.rpm": {
+      "h": "87d7dd45c359",
+      "t": "%1$s RPM"
+    },
+    "create_engines.designer.dyno.running": {
+      "h": "09f24b787805",
+      "t": "Motor çalışıyor..."
+    },
+    "create_engines.designer.dyno.torque": {
+      "h": "8abc6b3b221b",
+      "t": "Tork"
+    },
+    "create_engines.designer.empty": {
+      "h": "89f2c3279b8f",
+      "t": "Tasarımcının üzerinde hiçbir şey durmuyor"
+    },
+    "create_engines.designer.help.all": {
+      "h": "31eb8d3db5e7",
+      "t": "Tüm yapıyı göster"
+    },
+    "create_engines.designer.help.all.key": {
+      "h": "f67ab10ad4e4",
+      "t": "F"
+    },
+    "create_engines.designer.help.corner": {
+      "h": "9f310a6502a0",
+      "t": "Sonraki köşeden bak"
+    },
+    "create_engines.designer.help.corner.key": {
+      "h": "6b23c0d5f35d",
+      "t": "C"
+    },
+    "create_engines.designer.help.dial": {
+      "h": "e59dafb58eb5",
+      "t": "Bir bloğun kadranını ayarla"
+    },
+    "create_engines.designer.help.dial.key": {
+      "h": "e2293163b5a7",
+      "t": "Ctrl + tekerlek"
+    },
+    "create_engines.designer.help.heading.building": {
+      "h": "87c5912f2cef",
+      "t": "İnşa"
+    },
+    "create_engines.designer.help.heading.view": {
+      "h": "dcc839a4015c",
+      "t": "Görünüm"
+    },
+    "create_engines.designer.help.layer": {
+      "h": "577636cc9aa5",
+      "t": "Katmanı değiştir"
+    },
+    "create_engines.designer.help.layer.key": {
+      "h": "9559f3a9c986",
+      "t": "Shift + tekerlek"
+    },
+    "create_engines.designer.help.look": {
+      "h": "19f9c9778a7d",
+      "t": "Etrafa bak"
+    },
+    "create_engines.designer.help.look.key": {
+      "h": "be17eb9535fd",
+      "t": "Boş alanı sürükle, oklar"
+    },
+    "create_engines.designer.help.look_held": {
+      "h": "178d2290dfb3",
+      "t": "Elinde blok varken etrafa bak"
+    },
+    "create_engines.designer.help.look_held.key": {
+      "h": "90c93a071f43",
+      "t": "Alt veya tekerlekle sürükleme"
+    },
+    "create_engines.designer.help.modes": {
+      "h": "3779c320efed",
+      "t": "İnşa Et, Dinamo, Çalıştır"
+    },
+    "create_engines.designer.help.modes.key": {
+      "h": "b1a61e53fa04",
+      "t": "1 / 2 / 3"
+    },
+    "create_engines.designer.help.move": {
+      "h": "c8ab51d4b93b",
+      "t": "Görünümü taşı"
+    },
+    "create_engines.designer.help.move.key": {
+      "h": "465c4dbf4b41",
+      "t": "Sağ tuşla sürükleme, Shift + oklar"
+    },
+    "create_engines.designer.help.next_dial": {
+      "h": "f44e3bbbef6f",
+      "t": "Sonraki kadranına geç"
+    },
+    "create_engines.designer.help.next_dial.key": {
+      "h": "90ddf1963abb",
+      "t": "Tab"
+    },
+    "create_engines.designer.help.pick": {
+      "h": "d5669dddcaa3",
+      "t": "O bloktan daha fazla al"
+    },
+    "create_engines.designer.help.pick.key": {
+      "h": "2e1610869102",
+      "t": "Orta tık"
+    },
+    "create_engines.designer.help.place": {
+      "h": "7a15e77c726a",
+      "t": "Tuttuğunu yerleştir veya kullan"
+    },
+    "create_engines.designer.help.place.key": {
+      "h": "870ebb5b8dcd",
+      "t": "Sol tık"
+    },
+    "create_engines.designer.help.row": {
+      "h": "66c9ccf78bca",
+      "t": "Bir sıra veya sütun döşe"
+    },
+    "create_engines.designer.help.row.key": {
+      "h": "6db69b9df5e8",
+      "t": "Elindekiyle sürükle"
+    },
+    "create_engines.designer.help.take": {
+      "h": "7aaafd10448a",
+      "t": "Bir blok al"
+    },
+    "create_engines.designer.help.take.key": {
+      "h": "1ef995a99156",
+      "t": "Sağ tık"
+    },
+    "create_engines.designer.help.take_part": {
+      "h": "11939dc67f21",
+      "t": "İçinden bir parça çıkar"
+    },
+    "create_engines.designer.help.take_part.key": {
+      "h": "9f7c05b6d21f",
+      "t": "Shift + sağ tık"
+    },
+    "create_engines.designer.help.turn": {
+      "h": "ce2a9c8e378d",
+      "t": "Tuttuğunu veya doğrulttuğunu döndür"
+    },
+    "create_engines.designer.help.turn.key": {
+      "h": "8c2574892063",
+      "t": "R"
+    },
+    "create_engines.designer.help.undo": {
+      "h": "79c1cc4152d8",
+      "t": "Geri al ve yinele"
+    },
+    "create_engines.designer.help.undo.key": {
+      "h": "b6b481531596",
+      "t": "Ctrl + Z / Y"
+    },
+    "create_engines.designer.help.zoom": {
+      "h": "509c517ede79",
+      "t": "Yakınlaştır"
+    },
+    "create_engines.designer.help.zoom.key": {
+      "h": "2ba366c73a8b",
+      "t": "Tekerlek, + / -"
+    },
+    "create_engines.designer.link.no_belt": {
+      "h": "83cd20eb1a21",
+      "t": "Bu iki şaft arasında hiçbir kayış çalışamaz"
+    },
+    "create_engines.designer.link.no_chain": {
+      "h": "80075406d449",
+      "t": "Hiçbir zincir bu şekilde çalışamaz"
+    },
+    "create_engines.designer.link.short": {
+      "h": "17f1ea3e072b",
+      "t": "Bu döngü %1$s x %2$s gerektirir"
+    },
+    "create_engines.designer.load_what": {
+      "h": "d1d44ed36738",
+      "t": "Yüklemek için kaydedilmiş bir Tasarı veya Paketlenmiş Motor tut"
+    },
+    "create_engines.designer.missing": {
+      "h": "cb6a29957977",
+      "t": "Bunun gerektirdiği şeyler eksik:"
+    },
+    "create_engines.designer.none_left": {
+      "h": "c891d03d8e55",
+      "t": "Başka %1$s kalmadı"
+    },
+    "create_engines.designer.not_empty": {
+      "h": "d05074d07e0b",
+      "t": "Üzerine yükleme yapmadan önce tasarımcıyı temizle"
+    },
+    "create_engines.designer.packed": {
+      "h": "810ec6056296",
+      "t": "%1$s, %2$s boyutunda paketlendi"
+    },
+    "create_engines.designer.printed": {
+      "h": "4a2773ac4e25",
+      "t": "Bir Motor Planı yazdırıldı"
+    },
+    "create_engines.designer.record_what": {
+      "h": "adf6221f4653",
+      "t": "Motoru içine kaydetmek için bir Tasarı tut"
+    },
+    "create_engines.designer.refused.coupled_lines": {
+      "h": "7e9113b58977",
+      "t": "%1$s, başka bir krank hattına 1:1 dişli ile bağlı bir motordur: her hattı tek başına paketle. Diğer hattın blokları:"
+    },
+    "create_engines.designer.refused.loose_blocks": {
+      "h": "ba1c67a64e83",
+      "t": "%1$s hiçbir motora ait olmayan bloklar içeriyor:"
+    },
+    "create_engines.designer.refused.no_engine": {
+      "h": "4c04dd3ff031",
+      "t": "%1$s çalışan bir motor içermiyor, bu yüzden paketlenecek bir şey yok"
+    },
+    "create_engines.designer.refused.refused_blocks": {
+      "h": "7b8d2b0524d2",
+      "t": "%1$s paketlenemeyen bloklar içeriyor (motorlar, diğer jeneratörler, düzenekler, paketlenmiş motorlar):"
+    },
+    "create_engines.designer.refused.several_engines": {
+      "h": "6487f52afe2b",
+      "t": "%1$s birden fazla motor içeriyor: her birini tek başına paketle. İkinci motorun blokları:"
+    },
+    "create_engines.designer.run.load": {
+      "h": "8a6bdb6b18da",
+      "t": "Yük"
+    },
+    "create_engines.designer.run.needs": {
+      "h": "b1e082044b54",
+      "t": "Kapağında yakıt bulunan bir motora ihtiyaç var"
+    },
+    "create_engines.designer.run.stalled": {
+      "h": "4aee8a4138b1",
+      "t": "Stop etti: gaz kelebeğini aç veya yükü hafiflet"
+    },
+    "create_engines.designer.run.starting": {
+      "h": "82b93630a921",
+      "t": "Başlatılıyor..."
+    },
+    "create_engines.designer.run.throttle": {
+      "h": "289e3f2205c8",
+      "t": "Gaz Kelebeği"
+    },
+    "create_engines.designer.run.turning": {
+      "h": "aae88e8a2785",
+      "t": "%1$s RPM, %2$s"
+    },
+    "create_engines.designer.screen.all_layers": {
+      "h": "af71e6271c11",
+      "t": "Tüm katmanlar"
+    },
+    "create_engines.designer.screen.bag": {
+      "h": "b053c961f2ac",
+      "t": "Çanta"
+    },
+    "create_engines.designer.screen.blocked": {
+      "h": "6c771ea52339",
+      "t": "%1$s oraya sığmıyor"
+    },
+    "create_engines.designer.screen.buy": {
+      "h": "64e3cb0e4960",
+      "t": "Satın Al"
+    },
+    "create_engines.designer.screen.casing": {
+      "h": "71d72ad821ac",
+      "t": "Kaplama"
+    },
+    "create_engines.designer.screen.clear": {
+      "h": "83b12c2216ef",
+      "t": "Temizle"
+    },
+    "create_engines.designer.screen.click_loads": {
+      "h": "ad73934063e7",
+      "t": "Bunu tasarımcıya yüklemek için tıkla"
+    },
+    "create_engines.designer.screen.corner": {
+      "h": "fc37f47ed010",
+      "t": "Sonraki köşe"
+    },
+    "create_engines.designer.screen.cylinders": {
+      "h": "8c330f463eae",
+      "t": "Silindirler"
+    },
+    "create_engines.designer.screen.draft": {
+      "h": "ebf12ef47cf5",
+      "t": "Taslak"
+    },
+    "create_engines.designer.screen.empty": {
+      "h": "a4d56d97fdd7",
+      "t": "Parçaları ızgaranın tabanına yerleştir"
+    },
+    "create_engines.designer.screen.faults": {
+      "h": "a1c40bc99ab6",
+      "t": "%1$s ve %2$s tane daha"
+    },
+    "create_engines.designer.screen.firing": {
+      "h": "1d99d0eaede7",
+      "t": "Ateşleme"
+    },
+    "create_engines.designer.screen.firing.even": {
+      "h": "8c29bf34483d",
+      "t": "Düzenli"
+    },
+    "create_engines.designer.screen.firing.uneven": {
+      "h": "9a257dc4f854",
+      "t": "Düzensiz"
+    },
+    "create_engines.designer.screen.flat_out": {
+      "h": "6edbf70bc2ba",
+      "t": "Tam gaz"
+    },
+    "create_engines.designer.screen.frame": {
+      "h": "2150d8df37e4",
+      "t": "Tümünü göster"
+    },
+    "create_engines.designer.screen.fuel": {
+      "h": "a80f942f4112",
+      "t": "Yakıt"
+    },
+    "create_engines.designer.screen.layer": {
+      "h": "490f4ed7dbc5",
+      "t": "%1$s katmanında çalışılıyor"
+    },
+    "create_engines.designer.screen.layer_down": {
+      "h": "cb3d1eebccbd",
+      "t": "Alt katman"
+    },
+    "create_engines.designer.screen.layer_up": {
+      "h": "8b76868c1991",
+      "t": "Üst katman"
+    },
+    "create_engines.designer.screen.link.back": {
+      "h": "d4ed877149af",
+      "t": "Bunu geri almak için tıkla"
+    },
+    "create_engines.designer.screen.link.close": {
+      "h": "4d554b459260",
+      "t": "Döngüyü kapatmak için tıkla"
+    },
+    "create_engines.designer.screen.link.on": {
+      "h": "0aa9bd723923",
+      "t": "Buraya kadar devam ettirmek için tıkla"
+    },
+    "create_engines.designer.screen.link.start": {
+      "h": "cc5f6f30b611",
+      "t": "Buradan başlatmak için tıkla"
+    },
+    "create_engines.designer.screen.load": {
+      "h": "8a6bdb6b18da",
+      "t": "Yükle"
+    },
+    "create_engines.designer.screen.measuring": {
+      "h": "13f3eb60b053",
+      "t": "Motor ölçülüyor..."
+    },
+    "create_engines.designer.screen.mode.build": {
+      "h": "bdd254b65baa",
+      "t": "İnşa Et"
+    },
+    "create_engines.designer.screen.mode.build.tip": {
+      "h": "4fa3656c0bc8",
+      "t": "Tasarım üzerinde çalış"
+    },
+    "create_engines.designer.screen.mode.dyno": {
+      "h": "3a3e57f9f6ae",
+      "t": "Dinamometre"
+    },
+    "create_engines.designer.screen.mode.dyno.tip": {
+      "h": "dd798780a993",
+      "t": "Tork ve güç eğrileri ile tüm boyutlar yan yana"
+    },
+    "create_engines.designer.screen.mode.run": {
+      "h": "00d60e31a4e6",
+      "t": "Çalıştır"
+    },
+    "create_engines.designer.screen.mode.run.tip": {
+      "h": "53d173778a9e",
+      "t": "Dene: bir gaz kelebeği, bir yük ve nasıl ses çıkardığı. Hiçbir şey harcanmaz"
+    },
+    "create_engines.designer.screen.more_dials": {
+      "h": "6be0d4471a0d",
+      "t": " (Tab: sonraki)"
+    },
+    "create_engines.designer.screen.no_fuel": {
+      "h": "3f32dbdca147",
+      "t": "Rakamlarını görmek için motora bir yakıt tankı bağla"
+    },
+    "create_engines.designer.screen.no_power": {
+      "h": "d03d4b150f91",
+      "t": "Güç üretmiyor: zamanlamasını ve beslemesini kontrol et"
+    },
+    "create_engines.designer.screen.no_shaft": {
+      "h": "347689302b33",
+      "t": "Yapıdan çıkan şaft yok: hiçbir şeyi döndürmez"
+    },
+    "create_engines.designer.screen.none": {
+      "h": "dc937b598926",
+      "t": "Hiçbiri"
+    },
+    "create_engines.designer.screen.pack": {
+      "h": "80dc21673e55",
+      "t": "Paketle"
+    },
+    "create_engines.designer.screen.per_minute": {
+      "h": "7ffb6eb82c29",
+      "t": "%1$s mB/dak"
+    },
+    "create_engines.designer.screen.per_rpm": {
+      "h": "03853f50be83",
+      "t": "%1$s/RPM"
+    },
+    "create_engines.designer.screen.pin": {
+      "h": "ff1cee744146",
+      "t": "Sabitle"
+    },
+    "create_engines.designer.screen.places": {
+      "h": "bd501f6a42a4",
+      "t": "%1$s yerleştir"
+    },
+    "create_engines.designer.screen.power": {
+      "h": "848e96567d6b",
+      "t": "Güç"
+    },
+    "create_engines.designer.screen.print": {
+      "h": "df0fe79898ef",
+      "t": "Yazdır"
+    },
+    "create_engines.designer.screen.record": {
+      "h": "bfdd510698ef",
+      "t": "Kaydet"
+    },
+    "create_engines.designer.screen.redo": {
+      "h": "74273989b096",
+      "t": "Yinele"
+    },
+    "create_engines.designer.screen.row": {
+      "h": "feadb2a01fc7",
+      "t": "%1$s x %2$s, sağ tık iptal eder"
+    },
+    "create_engines.designer.screen.search": {
+      "h": "3d2b3284da37",
+      "t": "Parça ara"
+    },
+    "create_engines.designer.screen.shaft": {
+      "h": "60315ad5ec0e",
+      "t": "Şaft"
+    },
+    "create_engines.designer.screen.side.down": {
+      "h": "b86d11af7918",
+      "t": "Aşağı"
+    },
+    "create_engines.designer.screen.side.east": {
+      "h": "4e2cd851cfda",
+      "t": "Doğu"
+    },
+    "create_engines.designer.screen.side.north": {
+      "h": "43f853bbb592",
+      "t": "Kuzey"
+    },
+    "create_engines.designer.screen.side.south": {
+      "h": "0dd2dae4dd83",
+      "t": "Güney"
+    },
+    "create_engines.designer.screen.side.up": {
+      "h": "55490a4bf3a8",
+      "t": "Yukarı"
+    },
+    "create_engines.designer.screen.side.west": {
+      "h": "41a6741e9a0f",
+      "t": "Batı"
+    },
+    "create_engines.designer.screen.tip.bag": {
+      "h": "99e2f8fdac05",
+      "t": "Tasarı veya plan almak için kendi envanterin"
+    },
+    "create_engines.designer.screen.tip.buy": {
+      "h": "0e43d778ec38",
+      "t": "Parçalarını zuladan ve ceplerinden karşıla ve tasarımı gerçek kıl. Yakıt ve diğer içerikler korunmaz"
+    },
+    "create_engines.designer.screen.tip.casing": {
+      "h": "5d1dbec2ea77",
+      "t": "%1$s blok, %2$s içine paketlendi"
+    },
+    "create_engines.designer.screen.tip.clear": {
+      "h": "bdce94562565",
+      "t": "Her şeyi çıkar, zulaya geri gönder"
+    },
+    "create_engines.designer.screen.tip.clear.sure": {
+      "h": "193aecaa0e91",
+      "t": "Her şeyi çıkarmak için tekrar tıkla"
+    },
+    "create_engines.designer.screen.tip.corner": {
+      "h": "8c7ded2c7fe6",
+      "t": "Sonraki köşeden bak (C)"
+    },
+    "create_engines.designer.screen.tip.draft": {
+      "h": "8057f19285e9",
+      "t": "Sahip olmadığın parçalarla tasarla. Hiçbir maliyeti yoktur ve bunlarla inşa edilen hiçbir şey dışarı çıkarılamaz"
+    },
+    "create_engines.designer.screen.tip.draft.buy_first": {
+      "h": "0d676c89aec2",
+      "t": "Taslaktan çıkmak için parçalarını satın al veya temizle"
+    },
+    "create_engines.designer.screen.tip.draft.leave": {
+      "h": "66368a25b1eb",
+      "t": "Taslaktan çık"
+    },
+    "create_engines.designer.screen.tip.draft.not_empty": {
+      "h": "e9f380156434",
+      "t": "Bir taslak başlatmak için tasarımcıyı temizle"
+    },
+    "create_engines.designer.screen.tip.firing.even": {
+      "h": "6fb34c7e7bae",
+      "t": "Krankın her %1$s açısında eşit şekilde ateşler"
+    },
+    "create_engines.designer.screen.tip.firing.uneven": {
+      "h": "ce5f26e0d777",
+      "t": "Eşit olmayan şekilde, %1$s arayla ateşler. Eşitlemek için krank üzerinde Zamanlama Aleti kullan"
+    },
+    "create_engines.designer.screen.tip.flat_out": {
+      "h": "19061772467e",
+      "t": "Tam gaz çalıştırıldığında bloğu %1$s değerinde sabitlenir ve gücünün %% %2$s kadarını korur"
+    },
+    "create_engines.designer.screen.tip.flat_out.cool": {
+      "h": "9612738972a1",
+      "t": "Tasarındaki Radyatörler ona daha fazlasını kazandırır"
+    },
+    "create_engines.designer.screen.tip.frame": {
+      "h": "2dfaf19a9f28",
+      "t": "Tüm yapıyı görünüme getir (F)"
+    },
+    "create_engines.designer.screen.tip.fuel": {
+      "h": "10e8d9ebc571",
+      "t": "Bunu üretirken dakikada %1$s mB yakıt yakar"
+    },
+    "create_engines.designer.screen.tip.layer": {
+      "h": "fb8704afd961",
+      "t": "%1$s katmanında çalış: üsttekiler gizlenir ve bloklar boşlukta durabilir"
+    },
+    "create_engines.designer.screen.tip.layer_down": {
+      "h": "956824520ee7",
+      "t": "Bir katman aşağı (Page Down)"
+    },
+    "create_engines.designer.screen.tip.layer_up": {
+      "h": "75a85754fa27",
+      "t": "Bir katman yukarı (Page Up)"
+    },
+    "create_engines.designer.screen.tip.load": {
+      "h": "61527b9c78cb",
+      "t": "Buraya sermek için kaydedilmiş bir Tasarı, Motor Planı veya Paketlenmiş Motor tut"
+    },
+    "create_engines.designer.screen.tip.no_shaft": {
+      "h": "66e1dce01010",
+      "t": "Hiçbir şaft yapının kenarına ulaşmıyor"
+    },
+    "create_engines.designer.screen.tip.pack": {
+      "h": "9baec21ba54a",
+      "t": "Paketle. Bir adet %1$s gerektirir"
+    },
+    "create_engines.designer.screen.tip.pack.draft": {
+      "h": "f4e31cd626b0",
+      "t": "Taslak paketlenemez: önce parçalarını satın al"
+    },
+    "create_engines.designer.screen.tip.pack.not": {
+      "h": "bbdbf4d6fd1e",
+      "t": "Çalışan bir motor gerekir ve motora ait olmayan blok bulunmamalıdır"
+    },
+    "create_engines.designer.screen.tip.pin": {
+      "h": "8a7c8d7dd479",
+      "t": "Sonraki ile karşılaştırmak için bu eğriyi grafikte tut; bırakmak için tekrar tıkla"
+    },
+    "create_engines.designer.screen.tip.power": {
+      "h": "e6e5f214f9dc",
+      "t": "En yüksek güç: %2$s RPM'de %1$s SU"
+    },
+    "create_engines.designer.screen.tip.print": {
+      "h": "4c3265f3943d",
+      "t": "Motor Planını yazdır. Bir kağıt gerektirir"
+    },
+    "create_engines.designer.screen.tip.record": {
+      "h": "16e1b477711d",
+      "t": "Motoru kaydetmek için bir Tasarı tut"
+    },
+    "create_engines.designer.screen.tip.redo": {
+      "h": "3231090430a1",
+      "t": "Yinele (Ctrl+Y)"
+    },
+    "create_engines.designer.screen.tip.shaft": {
+      "h": "2b94c683c7a5",
+      "t": "Çıkış şaftı şu yöne çıkar: %1$s"
+    },
+    "create_engines.designer.screen.tip.stash": {
+      "h": "22bb2d1e7d0e",
+      "t": "Tasarımcının zulası: yapıdan çıkarılan parçalar buraya gelir ve paketleme ödemesi önce buradan yapılır"
+    },
+    "create_engines.designer.screen.tip.torque": {
+      "h": "a4e04b46eb23",
+      "t": "En yüksek tork: %2$s RPM'de RPM başına %1$s SU"
+    },
+    "create_engines.designer.screen.tip.undo": {
+      "h": "a67232246217",
+      "t": "Geri al (Ctrl+Z)"
+    },
+    "create_engines.designer.screen.too_big": {
+      "h": "3a9db46f041d",
+      "t": "Bu boyutta paketlemek için çok büyük"
+    },
+    "create_engines.designer.screen.torque": {
+      "h": "8abc6b3b221b",
+      "t": "Tork"
+    },
+    "create_engines.designer.screen.turns": {
+      "h": "4bb711b82161",
+      "t": " (R döndürür)"
+    },
+    "create_engines.designer.screen.undo": {
+      "h": "a8283ade3185",
+      "t": "Geri al"
+    },
+    "create_engines.designer.screen.worn": {
+      "h": "89c92b524f83",
+      "t": "Aşınmış parçalar"
+    },
+    "create_engines.designer.size": {
+      "h": "69a64a1e2268",
+      "t": "%1$s boyutunda paketlenir"
+    },
+    "create_engines.designer.status.coupled_lines": {
+      "h": "1f34f45920ed",
+      "t": "İki krank hattı birbirine bağlı: her birini tek başına paketle"
+    },
+    "create_engines.designer.status.loose_blocks": {
+      "h": "166584e49ea8",
+      "t": "İşaretli bloklar hiçbir motora ait değil"
+    },
+    "create_engines.designer.status.no_engine": {
+      "h": "02cd5632c12e",
+      "t": "Henüz çalışan motor yok"
+    },
+    "create_engines.designer.status.none": {
+      "h": "4edd52cc436f",
+      "t": "Paketlemeye hazır"
+    },
+    "create_engines.designer.status.refused_blocks": {
+      "h": "5ed1609c6100",
+      "t": "İşaretli bloklar paketlenemez"
+    },
+    "create_engines.designer.status.several_engines": {
+      "h": "a13fc556f078",
+      "t": "Birden fazla motor: her birini tek başına paketle"
+    },
+    "create_engines.designer.this_design": {
+      "h": "912513d4224f",
+      "t": "Bu tasarım"
+    },
+    "create_engines.designer.too_big": {
+      "h": "79dbb11b938c",
+      "t": "Bu tasarım paketlemek için çok büyük"
+    },
+    "create_engines.designer.undo.free": {
+      "h": "b90beb3b8715",
+      "t": "Bu yaratıcı modda yapıldı, bu yüzden sadece yaratıcı moddaki bir oyuncu bunu geri alabilir"
+    },
+    "create_engines.designer.undo.missing": {
+      "h": "4469e4f2efa4",
+      "t": "Bunu geri almak için şunları geri vermeniz gerekir:"
+    },
+    "create_engines.designer.wear.battery": {
+      "h": "dfcb7c1619d5",
+      "t": "Batarya"
+    },
+    "create_engines.designer.wear.fit_new": {
+      "h": "6aca04cb4236",
+      "t": "%1$s: yenisini tak"
+    },
+    "create_engines.designer.wear.gasket": {
+      "h": "72580753a8c5",
+      "t": "Conta"
+    },
+    "create_engines.designer.wear.gasket_blown": {
+      "h": "464ae036e8c0",
+      "t": "Conta patladı"
+    },
+    "create_engines.designer.wear.head_broken": {
+      "h": "18c42c89cc1d",
+      "t": "Kapak kırık"
+    },
+    "create_engines.designer.wear.head_warped": {
+      "h": "0369a98b4023",
+      "t": "Kapak yamuldu"
+    },
+    "create_engines.designer.wear.many": {
+      "h": "29da788e7533",
+      "t": "%1$s x %2$s"
+    },
+    "create_engines.designer.wear.more": {
+      "h": "3c56382759b4",
+      "t": "Ve %1$s tür daha"
+    },
+    "create_engines.designer.wear.piston": {
+      "h": "f1da8c0d1fea",
+      "t": "Piston"
+    },
+    "create_engines.designer.wear.piston_seized": {
+      "h": "7f279a12e9b7",
+      "t": "Piston sıkıştı"
+    },
+    "create_engines.designer.wear.plasma": {
+      "h": "80a41ac42c09",
+      "t": "Plazma sistemi"
+    },
+    "create_engines.designer.wear.plug": {
+      "h": "d54fa6c79d67",
+      "t": "Buji"
+    },
+    "create_engines.designer.wear.rod": {
+      "h": "485f81348e6f",
+      "t": "Biyel kolu"
+    },
+    "create_engines.designer.wear.rod_thrown": {
+      "h": "ea72ac7bae4e",
+      "t": "Biyel fırladı"
+    },
+    "create_engines.designer.wear.seals": {
+      "h": "96d15c35eed6",
+      "t": "Tepe contaları"
+    },
+    "create_engines.designer.wear.seals_failed": {
+      "h": "7415e1bed694",
+      "t": "Tepe contaları arızalandı"
+    },
+    "create_engines.designer.wear.turbo": {
+      "h": "5e690061db96",
+      "t": "Turboşarj"
+    },
+    "create_engines.designer.wear.turbo_failed": {
+      "h": "cf7f0c884068",
+      "t": "Turboşarj arızalandı"
+    },
+    "create_engines.designer.wear.turbo_leaking": {
+      "h": "fbf62c7dbfac",
+      "t": "Turbo contası sızdırıyor"
+    },
+    "create_engines.designer.wear.use_kit": {
+      "h": "641717498127",
+      "t": "%1$s: bir Bakım Kiti kullan"
+    },
+    "create_engines.designer.wear.worn": {
+      "h": "2e9f311452be",
+      "t": "%1$s %% %2$s aşınmış"
+    },
+    "create_engines.designer.wear.worn.many": {
+      "h": "e4e1aff13357",
+      "t": "%1$s x %2$s, %% %3$s oranına kadar aşınmış"
+    },
     "create_engines.display.engine.boost": {
       "h": "4978a8b35908",
       "t": "Takviye +%1$s bar"
@@ -1417,6 +2249,10 @@
     "create_engines.display_source.engine_fault": {
       "h": "62cf9f84f511",
       "t": "Motor Arızası"
+    },
+    "create_engines.display_source.engine_firing_order": {
+      "h": "b19e91111029",
+      "t": "Motor Ateşleme Sırası"
     },
     "create_engines.display_source.engine_load": {
       "h": "1657b38ccd7e",
@@ -1613,6 +2449,26 @@
     "create_engines.goggles.cam_ratio.wrong": {
       "h": "06e6c98201e3",
       "t": "Krank hızının yarısında dönmelidir"
+    },
+    "create_engines.goggles.carburetor": {
+      "h": "505fce9cd89f",
+      "t": "Karbüratör"
+    },
+    "create_engines.goggles.carburetor.hint": {
+      "h": "bab6346fd1ba",
+      "t": "Bu emişteki her silindirin yakıtını çektiği havadan karıştırır, böylece kapakların Yakıt Enjektörüne ihtiyacı kalmaz. Aynı emişteki bir enjektör veya MAF sensörü hiçbir şey yapmaz"
+    },
+    "create_engines.goggles.carburetor.mixture": {
+      "h": "41a9ddd1d307",
+      "t": "Karışımı şu değerde tutuyor: dengelenmişin %% %1$s kadarı, ayarlanamaz"
+    },
+    "create_engines.goggles.carburetor.overrides": {
+      "h": "a4d9a09b4659",
+      "t": "Bu emişteki bir kapağın Yakıt Enjektörü geçersiz kılındı"
+    },
+    "create_engines.goggles.carburetor.refused": {
+      "h": "60c9e692b8d4",
+      "t": "Bu yakıt karbüratörde karışmaz: püskürtme yapılmaz"
     },
     "create_engines.goggles.cause.build": {
       "h": "7c8ee458b660",
@@ -2214,6 +3070,10 @@
       "h": "712f1e11481e",
       "t": "Her püskürtme, daha ince zerreleştirmek, daha hızlı yanmak ve enjektörün sınırında yarısı kadar daha fazla yakıt geçirmek için batarya şarjı harcar. Yalnızca yedek olmayan bataryalardan güç çeker; ayıracak güç yoksa enjektör destek yokmuş gibi çalışır"
     },
+    "create_engines.goggles.head.carburetted": {
+      "h": "a253566a5b75",
+      "t": "Yakıtı bir Karbüratör karıştırır; yerine bir tane takmak için Yakıt Enjektörü ile sağ tıkla"
+    },
     "create_engines.goggles.head.coil": {
       "h": "6998abf66c92",
       "t": "Ateşleme bobini takılı"
@@ -2530,6 +3390,30 @@
       "h": "8e8a72ba9917",
       "t": "Kullanılan yağ: dakikada %1$s mB"
     },
+    "create_engines.goggles.pack": {
+      "h": "8a0d40461b71",
+      "t": "Paketlenmiş motor, %1$s boyutunda"
+    },
+    "create_engines.goggles.pack.figures": {
+      "h": "1fcb61d42301",
+      "t": "Çıkışın %% %1$s kadarını üretir, SU başına %% %2$s daha fazla yakıt yakar, ısının %% %3$s kadarını atar"
+    },
+    "create_engines.goggles.pack.help": {
+      "h": "167b833bb0fb",
+      "t": "Boş elle sağ tıkla: nasıl kullanılır"
+    },
+    "create_engines.goggles.pack.refused": {
+      "h": "0389ab426daa",
+      "t": "Tasarım çalışan bir motor içermiyor, bu yüzden hiçbir şey yapmadan duruyor"
+    },
+    "create_engines.goggles.pack.stopped": {
+      "h": "57abaadf0180",
+      "t": "Durdu: herhangi bir yanına yerleştirilen güç verilmiş bir Marş Motoru onu çalıştırır"
+    },
+    "create_engines.goggles.pack.unpack": {
+      "h": "eb1249093a79",
+      "t": "Çömel ve ayarlı anahtar kullan: tam boyuta aç, %1$s x %2$s x %3$s blok"
+    },
     "create_engines.goggles.part_of_engine": {
       "h": "daf36bf98a59",
       "t": "Bir motor parçası"
@@ -2609,6 +3493,14 @@
     "create_engines.goggles.radiator.air.ram": {
       "h": "bb5888f9fe18",
       "t": "Dinamik hava: durgun hava soğutmasının %1$sx katı"
+    },
+    "create_engines.goggles.radiator.air.still": {
+      "h": "6a277b272dd7",
+      "t": "Durgun hava: ona doğru üfleyen bir Muhafazalı Fan veya pervane ya da hareketli bir yapı üzerindeki hız daha fazla ısı atar"
+    },
+    "create_engines.goggles.radiator.air.wash": {
+      "h": "028df4d174d1",
+      "t": "Pervane rüzgarı: durgun hava soğutmasının %1$sx katı"
     },
     "create_engines.goggles.radiator.basin": {
       "h": "47697065b9bb",
@@ -2927,8 +3819,8 @@
       "t": "Rölanti: bir Redstone sinyali ve bir batarya döndüremediği sürece girişinde dönme gerektirir (yalnızca kıvılcımlı motorlar)"
     },
     "create_engines.goggles.starter.no_engine": {
-      "h": "51b3d1fcb117",
-      "t": "Bir krank şaftına temas etmiyor"
+      "h": "4f6cfabecd2d",
+      "t": "Bir krank şaftına veya Paketlenmiş Motora temas etmiyor"
     },
     "create_engines.goggles.starter.overrun": {
       "h": "2a0f9ec5a67b",
@@ -3166,6 +4058,14 @@
       "h": "aa78a9901e72",
       "t": "Tork Hissedici Diferansiyel"
     },
+    "create_engines.goggles.torsen_differential.hint": {
+      "h": "c509d25265c6",
+      "t": "Tahrik, tek şaftlı yüzeyden girer ve her iki yanındaki iki yüzeyden çıkar. Ağır taraftaki yük, hafif taraftakinin sapma oranı içinde kaldığı sürece yan taraflar kilitli kalır; oran aşılınca tutunan taraf yumuşak bir şekilde serbest bırakılır, böylece tutuşunu bir miktar kaybeden bir tekerlek açık bir diferansiyele göre daha az kaybeder. Havada asılı kalan bir tekerlek tüm oranların ötesindedir. İkinci kadran bir ön yüktür: her iki tarafın her zaman taşıdığı bir torktur, böylece engebeli arazide olduğu gibi taraflar arasındaki küçük bir fark sapmayı hareket ettirmez. Herhangi bir redstone sinyali bunu kilitler. Bir karşılaştırıcı tarafların ne kadar farklı olduğunu okur"
+    },
+    "create_engines.goggles.torsen_differential.preload": {
+      "h": "26f1ffc6e9a9",
+      "t": "Ön yük %1$s: taraflar arasındaki küçük bir fark sapmayı hareket ettirmez"
+    },
     "create_engines.goggles.torsen_differential.ratio": {
       "h": "4e05e5951eab",
       "t": "Sapma oranı %1$s:1, hissedilen sapma %2$s%% (100 kilitli)"
@@ -3324,7 +4224,7 @@
     },
     "create_engines.goggles.wear.heavy_plasma": {
       "h": "32ebdd48409b",
-      "t": "Ağır aşınma: sadece yenisi çözer ve bu kadar aşınmış olanı ateşleme kaçırır"
+      "t": "Ağır aşınma: yalnızca yenisi çözer; bu kadar aşınmış bir parça ateşleme kaçırır"
     },
     "create_engines.goggles.wear.heavy_plug": {
       "h": "beca533704a6",
@@ -3434,6 +4334,86 @@
       "h": "bb69b0da1b1b",
       "t": "Bakım yapıldı: hafif aşınma düzeltildi"
     },
+    "create_engines.pack.help.fluids": {
+      "h": "6a9a4fadd617",
+      "t": "Yağ ve soğutucu: herhangi bir yüzeye boruyla bağla veya dök"
+    },
+    "create_engines.pack.help.fuel.any": {
+      "h": "893c2870f029",
+      "t": "Yakıt: herhangi bir yüzeye boruyla bağla veya bir kova ya da Bidon ile içeri dök"
+    },
+    "create_engines.pack.help.fuel.faces": {
+      "h": "005e290fd51b",
+      "t": "Yakıt: %1$s yüzeyine boruyla bağla veya bir kova ya da Bidon ile içeri dök"
+    },
+    "create_engines.pack.help.fuel.unknown": {
+      "h": "e5753c84206c",
+      "t": "Yakıt: tasarımın borularının kenara ulaştığı yere boruyla bağla veya hiçbiri ulaşmıyorsa herhangi bir yüzeye bağla"
+    },
+    "create_engines.pack.help.parts": {
+      "h": "09e778f9dce3",
+      "t": "Yer yok mu? Kır, bir Tezgâh Üstü Tasarımcıya yükle ve parçaları geri almak için Temizle'ye bas"
+    },
+    "create_engines.pack.help.redstone": {
+      "h": "b9c40b28bb62",
+      "t": "Redstone: bir yüzeydeki sinyal, o taraftaki Gaz Kelebeği gibi tasarım parçalarına ulaşır"
+    },
+    "create_engines.pack.help.running": {
+      "h": "b42b2b8585e2",
+      "t": "Çalışıyor. Stop ederse, yakıtı biterse veya su altına girerse Marş Motorunun onu tekrar çalıştırması gerekir"
+    },
+    "create_engines.pack.help.shaft": {
+      "h": "92b98d39c799",
+      "t": "Şaft: %1$s yüzeyinden çıkar"
+    },
+    "create_engines.pack.help.start": {
+      "h": "5ee12fdbb9d3",
+      "t": "Çalıştır: herhangi bir yanına, pinyon dişlisi ona bakacak şekilde güç verilmiş bir Marş Motoru veya Ağır Marş Motoru koy"
+    },
+    "create_engines.pack.help.starter_fitted": {
+      "h": "4ba28c4e9284",
+      "t": "Çalıştır: yanındaki Marş Motorunun güce ve sinyale, motorun ise yakıta ihtiyacı vardır"
+    },
+    "create_engines.pack.help.title": {
+      "h": "b78413566f97",
+      "t": "%1$s boyutunda Paketlenmiş Motor"
+    },
+    "create_engines.pack.help.unpack": {
+      "h": "6190984aa4a8",
+      "t": "Paketten çıkar: çömel ve ayarlı anahtar kullan. Senden uzağa doğru uzanan %1$s x %2$s x %3$s bloğa ihtiyacı vardır; neresi olduğunu görmek için üzerinde bir ayarlı anahtar tut"
+    },
+    "create_engines.pack.place.blocked": {
+      "h": "4fea036d1f12",
+      "t": "Bu motorun kaplaması %1$s x %2$s x %3$s bloktur ve o kadar boş alana ihtiyacı vardır"
+    },
+    "create_engines.pack.preview.blocked": {
+      "h": "f68e28cb3d89",
+      "t": "Paketten çıkarmak için %1$s x %2$s x %3$s gereklidir: kırmızı blokları temizle veya döndürmek için etrafında yürü"
+    },
+    "create_engines.pack.preview.clear": {
+      "h": "08df558d78c3",
+      "t": "Burada paketten çıkarmak için çömel ve ayarlı anahtar kullan: %1$s x %2$s x %3$s"
+    },
+    "create_engines.pack.unpack.blocked": {
+      "h": "ffcf99422e12",
+      "t": "Motorun daha fazla alana ihtiyacı var. Şurada bir şey engel oluyor:"
+    },
+    "create_engines.pack.unpack.blocked.hint": {
+      "h": "58e3a198832f",
+      "t": "Alanı görmek için ayarlı anahtarı üzerinde tut. O alanı döndürmek için etrafında yürü veya parçalar için bir Tezgâh Üstü Tasarımcıya yükleyip Temizle'ye bas"
+    },
+    "create_engines.pack.unpack.empty": {
+      "h": "1e4bb9644e19",
+      "t": "Bu kaplama motor içermiyor"
+    },
+    "create_engines.pack.unpack.unloaded": {
+      "h": "16e603f74a17",
+      "t": "Motorun ihtiyaç duyduğu alanın bir kısmı yüklenmedi veya dünyanın dışında"
+    },
+    "create_engines.pack.unpacked": {
+      "h": "866e84c80b96",
+      "t": "Motor tam boyutta yerleştirildi: %1$s blok"
+    },
     "create_engines.part.needs_injector": {
       "h": "05cecd9033d2",
       "t": "Önce bir enjektör takın: destek onun üzerine oturur"
@@ -3453,6 +4433,18 @@
     "create_engines.part.rings_full": {
       "h": "bc968dc58083",
       "t": "Bu piston gereken tüm sekmanlara sahip"
+    },
+    "create_engines.plan.blank": {
+      "h": "2302ac6abb34",
+      "t": "Tasarım içermiyor"
+    },
+    "create_engines.plan.holds": {
+      "h": "d1ede0d032ca",
+      "t": "%1$s boyutunda motor, %2$s parça ve bir kaplama"
+    },
+    "create_engines.plan.more": {
+      "h": "a9c301d1b843",
+      "t": "  ve %1$s tür daha"
     },
     "create_engines.plate.measuring": {
       "h": "9f1601bc8b07",
@@ -3511,8 +4503,8 @@
       "t": "Bir Ayarlı Anahtar, tıkladığınız taraftaki boru bağlantısını keser veya geri yükler, böylece iki hat birleşmeden yan yana yatabilir."
     },
     "create_engines.ponder.airflow.text_6": {
-      "h": "a1eb8b82f53b",
-      "t": "Açıklıkların açık bir ağza ihtiyacı vardır. Hava girişini kapatmak üzerindeki her silindiri aç bırakır; egzoz yapamayan bir motor kendi yanmış gazıyla boğulur."
+      "h": "210872ab5ecd",
+      "t": "Bir Hava Girişi, filtresinin dört yanından nefes alır. Dördünü de kapatırsan üzerindeki her silindir beslemesiz kalır; egzoz yapamayan bir motor kendi yanan gazıyla boğulur."
     },
     "create_engines.ponder.airflow.text_7": {
       "h": "4bd5ae75451c",
@@ -3593,6 +4585,18 @@
     "create_engines.ponder.battery_sizes.text_9": {
       "h": "6d0f83e7b188",
       "t": "Aşınma modu açıkken bir batarya ne kadar çok çekilirse yavaş yavaş o kadar az şarj tutar, asla yarısının altına düşmez: bkz. Aşınma ve Yıpranma."
+    },
+    "create_engines.ponder.benchtop_designer.header": {
+      "h": "20e74cc8a803",
+      "t": "Bir Motoru Paketleme"
+    },
+    "create_engines.ponder.benchtop_designer.text_1": {
+      "h": "b0b783ebd6e3",
+      "t": "Tezgâh Üstü Tasarımcı bir motorun paketlendiği yerdir. Üzerinde kaydedilmiş bir Tasarı kullan ve parçaları senden alarak o motoru bir Paketlenmiş Motora paketlesin."
+    },
+    "create_engines.ponder.benchtop_designer.text_2": {
+      "h": "6dd3bbf6a030",
+      "t": "Doğrudan tasarımcı üzerinde bir motor inşa etmek için boş bir elle kullan ve boyutu değiştirmek için çömel: yarım, çeyrek veya sekizde bir. Aynı anda yalnızca bir motor paketlenir ve o motorun parçası olmayan her şey, blok isimleri belirtilerek reddedilir."
     },
     "create_engines.ponder.black_box.header": {
       "h": "e2a5d5020183",
@@ -3694,6 +4698,26 @@
       "h": "bd62144ee000",
       "t": "Her sıra için bir kamı olan V veya boksör motor gibi iki kam şaftı hattı olan bir motorun her hatta bir sinyale ihtiyacı vardır. Bir sensörün kendi çıkışı sayılmaz."
     },
+    "create_engines.ponder.carburetor.header": {
+      "h": "1dbbb0bbb853",
+      "t": "Yakıtı Karbüratör ile Karıştırma"
+    },
+    "create_engines.ponder.carburetor.text_1": {
+      "h": "09e84b7a74ea",
+      "t": "Bu kapakta Yakıt Enjektörü yoktur, bu yüzden kendi başına yakıt alamaz."
+    },
+    "create_engines.ponder.carburetor.text_2": {
+      "h": "bbfa1e684e13",
+      "t": "Karbüratör, yakıtı kendisi karıştıran bir emiş borusu uzunluğudur. Emişindeki her silindir, bir enjektörün vereceği püskürtmeyi çektiği havadan alır."
+    },
+    "create_engines.ponder.carburetor.text_3": {
+      "h": "00d03df0f82c",
+      "t": "Her zaman biraz zengin karıştırır, dengelenmişin %% 115 kadarıdır ve ayarı yoktur. Aynı emişteki bir MAF Sensörü veya enjektör hiçbir şey yapmaz."
+    },
+    "create_engines.ponder.carburetor.text_4": {
+      "h": "9639eececeb6",
+      "t": "Üzerindeki Mühendis Gözlüğü, bir nefeslik hava yükünü ve her püskürtmenin ne kadar kaydırıldığını gösterir."
+    },
     "create_engines.ponder.center_differential.header": {
       "h": "5517809343c2",
       "t": "Orta Diferansiyel ile Dört Tekerlekten Tahrik"
@@ -3719,8 +4743,8 @@
       "t": "Her yakıt bir takastır. Bir kovanın veya yakıt tankının üzerine gelin: İpucu ne taşıdığını, nasıl yakıldığını, soğuğu nasıl karşıladığını, ne kadar temiz yandığını ve döküldüğünde nasıl davrandığını söyler."
     },
     "create_engines.ponder.choosing_a_fuel.text_2": {
-      "h": "5250172cfd6f",
-      "t": "Rakam her mB'deki enerjidir. Bitkisel Yağ rafine edilmeye ihtiyaç duymaz ve soğuğa aldırış etmez, ancak az enerji taşır (30) ve en kirli egzoza sahiptir. Dizel (36) güvenilir olandır."
+      "h": "2f765c6aa530",
+      "t": "Rakam, her mB'taki enerjidir. Bitkisel yağ rafine edilmeye ihtiyaç duymaz, soğuğa ve zayıf karışıma aldırış etmez, ancak az (30) taşır ve en kirli egzoza sahiptir. Dizel (36) güvenilir olandır."
     },
     "create_engines.ponder.choosing_a_fuel.text_3": {
       "h": "34656d091585",
@@ -4658,6 +5682,58 @@
       "h": "80e3b2a3ffac",
       "t": "Şarj takviye basıncı gibi sıkıştırılır, bu nedenle yüksek kompresyonlu bir motor daha erken ön ateşleme yapabilir ve yakıtı az olan bir motor az kazanır. Sıvının nereden geldiği için Azot Oksit Yapımı bölümüne bakın."
     },
+    "create_engines.ponder.pack_assembly.header": {
+      "h": "a7b539db2784",
+      "t": "Bir Hatta Paketleme"
+    },
+    "create_engines.ponder.pack_assembly.text_1": {
+      "h": "73395c9d291f",
+      "t": "Tasarımcı, üzerinde duran motoru bir kağıt karşılığında Motor Planı olarak yazdırır. Tasarım olduğu yerde kalır."
+    },
+    "create_engines.ponder.pack_assembly.text_2": {
+      "h": "856038214b9d",
+      "t": "Planı kendi boyutundaki bir paket kaplamasına tutan bir Konuşlandırıcı motorun montajını başlatır ve planı elinde tutar."
+    },
+    "create_engines.ponder.pack_assembly.text_3": {
+      "h": "cba99920d92a",
+      "t": "Ardından, bundan sonra istediği parçayı tutan her Konuşlandırıcı bir tanesini takar. Son parça bir Paketlenmiş Motor bırakır."
+    },
+    "create_engines.ponder.pack_assembly.text_4": {
+      "h": "2b9e7629f4f6",
+      "t": "Bir hat olmadan, paketlenmiş motoru ceplerinizden inşa etmek için tasarımcı üzerindeki planı kullanın. Üzerinde kullanılan yarım kalmış bir motor tekrar sökülür."
+    },
+    "create_engines.ponder.packed_engine.header": {
+      "h": "1c5f0589dfae",
+      "t": "Tek Bir Blokta Tüm Bir Motor"
+    },
+    "create_engines.ponder.packed_engine.text_1": {
+      "h": "c6d0802c5c08",
+      "t": "Paketlenmiş Motor, tüm bir motor tasarımını boyutunun küçük bir kısmında çalıştırır. Büyük bir tasarım birkaç blokluk bir kaplama gerektirir. Şaftı, tasarımın kendi şaftının çıktığı yerdir."
+    },
+    "create_engines.ponder.packed_engine.text_2": {
+      "h": "6fd382f01b86",
+      "t": "Kendi kendine başlamaz. Herhangi bir yanına pinyon dişlisi ona bakacak şekilde bir Marş Motoru veya Ağır Marş Motoru koyun ve tam bir motordaki gibi güç verin: bir tahrik ve bir redstone sinyali ya da bir Döndürme Kolu."
+    },
+    "create_engines.ponder.packed_engine.text_3": {
+      "h": "a355fc4861dc",
+      "t": "Tam boyutlu motorun ürettiğinden daha az güç üretir ve ne kadar küçükse ürettiği güce göre o kadar çok yakıt harcar. Asla su altında çalışmaz."
+    },
+    "create_engines.ponder.packed_engine.text_4": {
+      "h": "0878dacb411c",
+      "t": "Küçük bir motor ısıyı yavaş atar: Tasarım radyatör veya soğutucu taşımadığı sürece, uzun süre tam gaz çalıştırılırsa aşırı ısınır ve güç kaybeder."
+    },
+    "create_engines.ponder.packed_engine.text_5": {
+      "h": "c071ff3544e4",
+      "t": "Bir yüzeydeki redstone o yüzeydeki bloklara ulaşır, bu yüzden içine kurulu bir Gaz Kelebeği yine kolla kontrol edilebilir. Yağ ve soğutucuyu herhangi bir yüzeye, yakıtı ise tasarımın borularının kenara ulaştığı yere veya hiçbiri ulaşmıyorsa herhangi bir yere boruyla bağlayın."
+    },
+    "create_engines.ponder.packed_engine.text_6": {
+      "h": "2e49947ed344",
+      "t": "Tam motorun nerede duracağını görmek için üzerinde bir ayarlı anahtar tutun, ardından yere koymak için çömelip ayarlı anahtar kullanın. Nasıl kullanılacağını görmek için boş elle sağ tıklayın."
+    },
+    "create_engines.ponder.packed_engine.text_7": {
+      "h": "b8c0e5a5732a",
+      "t": "Onu kırarsanız eşyası, yakıt ve aşınma dahil tasarımı çalıştığı haliyle korur; böylece tekrar yerleştirmek hiçbir şey kaybettirmez."
+    },
     "create_engines.ponder.precision_parts.header": {
       "h": "763aef8398dd",
       "t": "Hassas Parçalar"
@@ -4701,6 +5777,10 @@
     "create_engines.ponder.radiator.text_5": {
       "h": "4e706b75f717",
       "t": "Kova veya boru ile su veya Motor Soğutucusu ile doldurun. Döngü kapalıdır: Motor kritik derecede ısınıp kaynamaya başlayana kadar hiçbir şey tüketilmez."
+    },
+    "create_engines.ponder.radiator.text_6": {
+      "h": "836d8b6e8d8e",
+      "t": "İçinden hava geçtikçe daha fazla ısı atar. Ona doğru en fazla iki blok hava uzaklığında bir Muhafazalı Fan veya Havacılık pervanesi doğrultun ya da motoru hareketli bir Havacılık yapısı üzerinde taşıyın."
     },
     "create_engines.ponder.radiator.text_7": {
       "h": "f9ef941fb471",
@@ -5834,6 +6914,10 @@
       "h": "da9e1f128b6c",
       "t": "Enerji: mB başına %1$s"
     },
+    "create_engines.tooltip.fuel.forgiving": {
+      "h": "29c356145a53",
+      "t": "Hoşgörülü: fakir veya zengin bir karışım onu pek etkilemez"
+    },
     "create_engines.tooltip.fuel.spark": {
       "h": "ff86fd7ea084",
       "t": "Buji gerektirir: kompresyon ile tutuşması çok zordur"
@@ -5893,6 +6977,26 @@
     "create_engines.tooltip.jerry_can.pour": {
       "h": "b7900e62894a",
       "t": "Yere bir kova dolusu dökmek için bir blok üzerinde çömelip kullanın"
+    },
+    "create_engines.tooltip.pack.empty": {
+      "h": "9327a2cd7ccb",
+      "t": "Motor içermez: bir Tezgâh Üstü Tasarımcı bir tanesini paketler"
+    },
+    "create_engines.tooltip.pack.run": {
+      "h": "90e738ac9fe0",
+      "t": "Yerleştir, yakıt ver ve yanına güç verilmiş bir Marş Motoru koy"
+    },
+    "create_engines.tooltip.pack.size": {
+      "h": "0148e116fdc7",
+      "t": "%1$s boyutunda, %2$s alanda durur, %3$s bloğa açılır"
+    },
+    "create_engines.tooltip.pack.unpack": {
+      "h": "a9b5be2bd7b4",
+      "t": "Yerleştirilen motoru paketten çıkarmak için çömel ve ayarlı anahtar kullan"
+    },
+    "create_engines.tooltip.pack_casing": {
+      "h": "837c0826e1ad",
+      "t": "Bir Tezgâh Üstü Tasarımcı bir motoru bunun içine paketler; paketten çıkarmak onu geri verir"
     },
     "create_engines.tooltip.part.balanced_crank_throw": {
       "h": "0fc6c0a525e0",
@@ -5966,6 +7070,10 @@
       "h": "25690d80bef6",
       "t": "Anti-Lag"
     },
+    "create_engines.value.anti_lag.level": {
+      "h": "e0d8e9ff4feb",
+      "t": "Seviye %1$s"
+    },
     "create_engines.value.boost_limit": {
       "h": "d5b5d41dc2fe",
       "t": "Boost Sınırı"
@@ -6014,6 +7122,10 @@
       "h": "808002e37f43",
       "t": "Karışım Hedefi"
     },
+    "create_engines.value.off": {
+      "h": "ca7981b46ecf",
+      "t": "Kapalı"
+    },
     "create_engines.value.oil_exchange": {
       "h": "c0670111e409",
       "t": "Yağ Değişimi"
@@ -6033,6 +7145,10 @@
     "create_engines.value.oil_exchange.3": {
       "h": "1278166f1434",
       "t": "Yıkama"
+    },
+    "create_engines.value.on": {
+      "h": "130011756125",
+      "t": "Açık"
     },
     "create_engines.value.replay": {
       "h": "c8dae6371b33",
@@ -6129,6 +7245,14 @@
     "create_engines.value.torsen_differential_ratio": {
       "h": "adff9e1384cb",
       "t": "Sapma oranı"
+    },
+    "create_engines.value.torsen_preload": {
+      "h": "b39edfe3bc54",
+      "t": "Ön yük"
+    },
+    "create_engines.viewer.packing": {
+      "h": "d1b980dc9aa0",
+      "t": "Bir Tezgâh Üstü Tasarımcı, bir motoru paket kaplamasına paketler veya bir kağıt karşılığında Motor Planı olarak yazdırır. Planı kendi boyutundaki bir kaplamaya tutan bir Konuşlandırıcı motorun montajını başlatır; istediği parçaları tutan Konuşlandırıcılar onu bitirir. Parçalar yeni olmalıdır."
     },
     "emi.category.create_engines.fuels": {
       "h": "cd55a9e82486",
@@ -6246,9 +7370,21 @@
       "h": "96a3b328c09e",
       "t": "Dizel Kovası"
     },
+    "item.create_engines.eighth_pack_casing": {
+      "h": "7576c0e9874d",
+      "t": "Sekizde Bir Boyutlu Paket Kaplaması"
+    },
+    "item.create_engines.engine_assembly": {
+      "h": "ae6f9db090ec",
+      "t": "Montajdaki Motor"
+    },
     "item.create_engines.engine_oil_bucket": {
       "h": "eaf1b29e8466",
       "t": "Motor Yağı Kovası"
+    },
+    "item.create_engines.engine_plan": {
+      "h": "7cfdcdd0321c",
+      "t": "Motor Planı"
     },
     "item.create_engines.ethanol_bucket": {
       "h": "4eb28809a377",
@@ -6269,6 +7405,10 @@
     "item.create_engines.glycerin_bucket": {
       "h": "61d7cf52b546",
       "t": "Gliserin Kovası"
+    },
+    "item.create_engines.half_pack_casing": {
+      "h": "d1c7405d9406",
+      "t": "Yarı Boyutlu Paket Kaplaması"
     },
     "item.create_engines.headphones": {
       "h": "c3dcca903695",
@@ -6374,6 +7514,10 @@
       "h": "43926b97861a",
       "t": "Hassas Rotor"
     },
+    "item.create_engines.quarter_pack_casing": {
+      "h": "372a1d54fce2",
+      "t": "Çeyrek Boyutlu Paket Kaplaması"
+    },
     "item.create_engines.rotor": {
       "h": "a70a491eb877",
       "t": "Motor Rotoru"
@@ -6454,6 +7598,10 @@
       "h": "a8ba83051549",
       "t": "Create: Engine Engineer"
     },
+    "tag.block.create_engines.pack_refused": {
+      "h": "b7932da0c712",
+      "t": "Asla Paketlenmeyen Bloklar"
+    },
     "tag.block.create_engines.weight.flywheel": {
       "h": "bcafd714ecda",
       "t": "Volan Ağırlık Blokları"
@@ -6469,6 +7617,10 @@
     "tag.block.create_engines.weight.medium": {
       "h": "815607e3510e",
       "t": "Orta Motor Blokları"
+    },
+    "tag.block.pipesnphysics.relay_endpoint": {
+      "h": "5f11fa31ac20",
+      "t": "Sıvı Röleleri"
     },
     "tag.fluid.c.biodiesel": {
       "h": "5302949fd4d6",
@@ -6502,6 +7654,10 @@
       "h": "950a80e214a2",
       "t": "Bitkisel Yağ"
     },
+    "tag.fluid.create_engines.carburetor_fuels": {
+      "h": "d6176ef1dae1",
+      "t": "Karbüratör Yakıtları"
+    },
     "tag.fluid.create_engines.coolants": {
       "h": "f7b1b9bff94b",
       "t": "Motor Soğutucuları"
@@ -6513,6 +7669,10 @@
     "tag.fluid.create_engines.poor_lubricants": {
       "h": "86f30dc8fdc5",
       "t": "Zayıf Yağlayıcılar"
+    },
+    "tag.item.create_engines.draft_parts": {
+      "h": "67cea9205a8d",
+      "t": "Taslak Parçaları"
     },
     "tag.item.create_engines.ferments_mash": {
       "h": "a4d6202127fe",

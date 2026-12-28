@@ -56,7 +56,9 @@
     "flare stack": "a flare stack burns off waste liquid on top of a column",
     "wastegate": "the wastegate lets exhaust past a turbine to limit boost",
     "hopper": "Minecraft's Hopper block, a different thing from Create's funnel",
-    "split pin": "a split pin gives a crank throw two crank pins; a pin is never gasoline"
+    "split pin": "a split pin gives a crank throw two crank pins; a pin is never gasoline",
+    "sits idle": "A packed engine that sits idle does nothing at all; it is not an engine idling.",
+    "drag with": "In the designer's controls, drag means moving the mouse with a button held, not friction."
   },
   "terms": {
     "torque": {"ru_ru": "крутящий момент", "zh_cn": "扭矩"},
@@ -142,6 +144,9 @@
     "wastegate": {"ar_sa": "بوابة الفائض"}
   },
   "skip": {
+    "drag": [
+      "create_engines.designer.help."
+    ],
     "bank": [
       "create_engines.goggles.battery.",
       "create_engines.ponder.battery_sizes.",
@@ -156,6 +161,7 @@
       "create_engines.goggles.alternator.idle",
       "create_engines.goggles.column.limit.no_feed",
       "create_engines.goggles.compression_brake.fuelled",
+      "create_engines.goggles.pack.refused",
       "create_engines.goggles.starter.idle"
     ],
     "head": [

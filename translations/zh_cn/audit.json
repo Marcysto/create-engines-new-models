@@ -392,6 +392,18 @@
     "was": "运行引擎直至其缸体彻底热透。冷机在热透前会受到额外阻力拖累。",
     "why": "Part names say 发动机, so engine should be 发动机 here too (Create steam engine stays 蒸汽引擎)."
   },
+  "advancement.create_engines.fuel.carburetor": {
+    "by": "claude",
+    "h": "b0d13ac8910e",
+    "t": "d515e38cb368",
+    "verdict": "ok"
+  },
+  "advancement.create_engines.fuel.carburetor.desc": {
+    "by": "claude",
+    "h": "29479d1c2707",
+    "t": "6257525fe268",
+    "verdict": "ok"
+  },
   "advancement.create_engines.fuel.closed_loop": {
     "by": "claude",
     "h": "e3f5ddc38dd3",
@@ -527,6 +539,18 @@
     "was": "运行一台引擎，使其排气流经排气热交换器产生足够的高温，并可在放置于其上的工作盆中完成加热配方。",
     "why": "Part names say 发动机, so engine should be 发动机 here too (Create steam engine stays 蒸汽引擎)."
   },
+  "advancement.create_engines.fuel.plasma": {
+    "by": "claude",
+    "h": "13b7289b3f95",
+    "t": "c9c9140a1bcd",
+    "verdict": "ok"
+  },
+  "advancement.create_engines.fuel.plasma.desc": {
+    "by": "claude",
+    "h": "dffa822b778d",
+    "t": "42fb9429607d",
+    "verdict": "ok"
+  },
   "advancement.create_engines.fuel.smoke_signals": {
     "by": "claude",
     "h": "2d512bbba0c2",
@@ -634,6 +658,18 @@
     "verdict": "fixed",
     "was": "让引擎输出超过其额定值的扭矩。",
     "why": "Part names say 发动机, so engine should be 发动机 here too (Create steam engine stays 蒸汽引擎)."
+  },
+  "advancement.create_engines.power.pocket_power": {
+    "by": "claude",
+    "h": "227be2c43fa4",
+    "t": "3a7021a87bb7",
+    "verdict": "ok"
+  },
+  "advancement.create_engines.power.pocket_power.desc": {
+    "by": "claude",
+    "h": "5e423e626b90",
+    "t": "f375a64ee237",
+    "verdict": "ok"
   },
   "advancement.create_engines.power.power_plant": {
     "by": "claude",
@@ -953,6 +989,12 @@
     "t": "8a2fd55b0118",
     "verdict": "ok"
   },
+  "block.create_engines.benchtop_designer": {
+    "by": "claude",
+    "h": "08ca00ca8f75",
+    "t": "156c6e9ffd1d",
+    "verdict": "ok"
+  },
   "block.create_engines.black_box": {
     "by": "claude",
     "h": "c73f7473e1e4",
@@ -969,6 +1011,12 @@
     "by": "claude",
     "h": "6606eca6093f",
     "t": "f8242f9ab1f1",
+    "verdict": "ok"
+  },
+  "block.create_engines.carburetor": {
+    "by": "claude",
+    "h": "505fce9cd89f",
+    "t": "c386750d3f96",
     "verdict": "ok"
   },
   "block.create_engines.cast_flywheel": {
@@ -1271,6 +1319,12 @@
     "t": "a81dcbb6e726",
     "verdict": "ok"
   },
+  "block.create_engines.jerry_can": {
+    "by": "claude",
+    "h": "3a6a3c4eb6c7",
+    "t": "8acbc35cb095",
+    "verdict": "ok"
+  },
   "block.create_engines.kerosene": {
     "by": "claude",
     "h": "1d58e770b71c",
@@ -1329,6 +1383,18 @@
     "by": "claude",
     "h": "e75f468e6ad4",
     "t": "57896627e5f4",
+    "verdict": "ok"
+  },
+  "block.create_engines.packed_engine": {
+    "by": "claude",
+    "h": "086dda613864",
+    "t": "85b3e1d86c0f",
+    "verdict": "ok"
+  },
+  "block.create_engines.packed_engine_part": {
+    "by": "claude",
+    "h": "086dda613864",
+    "t": "85b3e1d86c0f",
     "verdict": "ok"
   },
   "block.create_engines.plant_oil": {
@@ -1474,6 +1540,18 @@
     "verdict": "fixed",
     "was": "引擎状态",
     "why": "Part names say 发动机, so engine should be 发动机 here too (Create steam engine stays 蒸汽引擎)."
+  },
+  "create_engines.assembly.fitted": {
+    "by": "claude",
+    "h": "b2dc2f40083c",
+    "t": "e4809cfa2b6e",
+    "verdict": "ok"
+  },
+  "create_engines.assembly.next": {
+    "by": "claude",
+    "h": "44cece6f6fb7",
+    "t": "fbf16f9a7efc",
+    "verdict": "ok"
   },
   "create_engines.battery.reserve.off": {
     "by": "claude",
@@ -1802,6 +1880,1242 @@
     "t": "ec89518eef9e",
     "verdict": "ok"
   },
+  "create_engines.designer.assembled": {
+    "by": "claude",
+    "h": "854dbac41e22",
+    "t": "c7a0f6451f5a",
+    "verdict": "ok"
+  },
+  "create_engines.designer.dismantled": {
+    "by": "claude",
+    "h": "33e095ac9a72",
+    "t": "a86c7cc660ec",
+    "verdict": "ok"
+  },
+  "create_engines.designer.draft.bought": {
+    "by": "claude",
+    "h": "f03e1f505d36",
+    "t": "cc60eb485ef5",
+    "verdict": "ok"
+  },
+  "create_engines.designer.draft.no_pack": {
+    "by": "claude",
+    "h": "f4e31cd626b0",
+    "t": "67f39abf8328",
+    "verdict": "ok"
+  },
+  "create_engines.designer.draft.not_empty": {
+    "by": "claude",
+    "h": "e9f380156434",
+    "t": "0da906450a7f",
+    "verdict": "ok"
+  },
+  "create_engines.designer.dyno.held": {
+    "by": "claude",
+    "h": "6edbf70bc2ba",
+    "t": "ba74dd63db5a",
+    "verdict": "ok"
+  },
+  "create_engines.designer.dyno.nothing": {
+    "by": "claude",
+    "h": "b291ca7df3c1",
+    "t": "b1a8306ff955",
+    "verdict": "ok"
+  },
+  "create_engines.designer.dyno.now": {
+    "by": "claude",
+    "h": "2fcd5f5d9390",
+    "t": "b573ce9052a4",
+    "verdict": "ok"
+  },
+  "create_engines.designer.dyno.pinned": {
+    "by": "claude",
+    "h": "3a04265f5ba3",
+    "t": "82af726e73f6",
+    "verdict": "ok"
+  },
+  "create_engines.designer.dyno.power": {
+    "by": "claude",
+    "h": "848e96567d6b",
+    "t": "3993e09bcbbe",
+    "verdict": "ok"
+  },
+  "create_engines.designer.dyno.rpm": {
+    "by": "claude",
+    "h": "87d7dd45c359",
+    "t": "87d7dd45c359",
+    "verdict": "ok"
+  },
+  "create_engines.designer.dyno.running": {
+    "by": "claude",
+    "h": "09f24b787805",
+    "t": "e68fcfedfda5",
+    "verdict": "ok"
+  },
+  "create_engines.designer.dyno.torque": {
+    "by": "claude",
+    "h": "8abc6b3b221b",
+    "t": "88a8e2a09be6",
+    "verdict": "ok"
+  },
+  "create_engines.designer.empty": {
+    "by": "claude",
+    "h": "89f2c3279b8f",
+    "t": "3f3daf47fecc",
+    "verdict": "ok"
+  },
+  "create_engines.designer.help.all": {
+    "by": "claude",
+    "h": "31eb8d3db5e7",
+    "t": "3e502a0d0d48",
+    "verdict": "ok"
+  },
+  "create_engines.designer.help.all.key": {
+    "by": "claude",
+    "h": "f67ab10ad4e4",
+    "t": "f67ab10ad4e4",
+    "verdict": "ok"
+  },
+  "create_engines.designer.help.corner": {
+    "fix": "从下一个角落观察",
+    "h": "9f310a6502a0",
+    "severity": "major",
+    "t": "dd226675189c",
+    "verdict": "fixed",
+    "was": "从下一个视角角落查看",
+    "why": "Unnatural phrase for a corner of view."
+  },
+  "create_engines.designer.help.corner.key": {
+    "by": "claude",
+    "h": "6b23c0d5f35d",
+    "t": "6b23c0d5f35d",
+    "verdict": "ok"
+  },
+  "create_engines.designer.help.dial": {
+    "by": "claude",
+    "h": "e59dafb58eb5",
+    "t": "5676f4e10dbf",
+    "verdict": "ok"
+  },
+  "create_engines.designer.help.dial.key": {
+    "by": "claude",
+    "h": "e2293163b5a7",
+    "t": "520c7b94b1a2",
+    "verdict": "ok"
+  },
+  "create_engines.designer.help.heading.building": {
+    "by": "claude",
+    "h": "87c5912f2cef",
+    "t": "ff5327f2178c",
+    "verdict": "ok"
+  },
+  "create_engines.designer.help.heading.view": {
+    "by": "claude",
+    "h": "dcc839a4015c",
+    "t": "1c5c06713870",
+    "verdict": "ok"
+  },
+  "create_engines.designer.help.layer": {
+    "by": "claude",
+    "h": "577636cc9aa5",
+    "t": "20631aa15b10",
+    "verdict": "ok"
+  },
+  "create_engines.designer.help.layer.key": {
+    "by": "claude",
+    "h": "9559f3a9c986",
+    "t": "a49874efc284",
+    "verdict": "ok"
+  },
+  "create_engines.designer.help.look": {
+    "by": "claude",
+    "h": "19f9c9778a7d",
+    "t": "183a412e74a7",
+    "verdict": "ok"
+  },
+  "create_engines.designer.help.look.key": {
+    "by": "claude",
+    "h": "be17eb9535fd",
+    "t": "04d514b8da8f",
+    "verdict": "ok"
+  },
+  "create_engines.designer.help.look_held": {
+    "fix": "手持方块时旋转视角",
+    "h": "178d2290dfb3",
+    "severity": "major",
+    "t": "e250b0aff7c1",
+    "verdict": "fixed",
+    "was": "按住并旋转视角",
+    "why": "Said press and rotate; it means looking around while holding a block."
+  },
+  "create_engines.designer.help.look_held.key": {
+    "by": "claude",
+    "h": "90c93a071f43",
+    "t": "31c786672da1",
+    "verdict": "ok"
+  },
+  "create_engines.designer.help.modes": {
+    "by": "claude",
+    "h": "3779c320efed",
+    "t": "04f9b68cbaea",
+    "verdict": "ok"
+  },
+  "create_engines.designer.help.modes.key": {
+    "by": "claude",
+    "h": "b1a61e53fa04",
+    "t": "b1a61e53fa04",
+    "verdict": "ok"
+  },
+  "create_engines.designer.help.move": {
+    "by": "claude",
+    "h": "c8ab51d4b93b",
+    "t": "6c0a1c8fce40",
+    "verdict": "ok"
+  },
+  "create_engines.designer.help.move.key": {
+    "by": "claude",
+    "h": "465c4dbf4b41",
+    "t": "692c1358d64b",
+    "verdict": "ok"
+  },
+  "create_engines.designer.help.next_dial": {
+    "by": "claude",
+    "h": "f44e3bbbef6f",
+    "t": "feca94b9ef33",
+    "verdict": "ok"
+  },
+  "create_engines.designer.help.next_dial.key": {
+    "by": "claude",
+    "h": "90ddf1963abb",
+    "t": "90ddf1963abb",
+    "verdict": "ok"
+  },
+  "create_engines.designer.help.pick": {
+    "by": "claude",
+    "h": "d5669dddcaa3",
+    "t": "62b8e02ecdd7",
+    "verdict": "ok"
+  },
+  "create_engines.designer.help.pick.key": {
+    "by": "claude",
+    "h": "2e1610869102",
+    "t": "dd753d5d73a7",
+    "verdict": "ok"
+  },
+  "create_engines.designer.help.place": {
+    "by": "claude",
+    "h": "7a15e77c726a",
+    "t": "14249073fe8b",
+    "verdict": "ok"
+  },
+  "create_engines.designer.help.place.key": {
+    "by": "claude",
+    "h": "870ebb5b8dcd",
+    "t": "071f4e13eb8c",
+    "verdict": "ok"
+  },
+  "create_engines.designer.help.row": {
+    "by": "claude",
+    "h": "66c9ccf78bca",
+    "t": "cb385200f42c",
+    "verdict": "ok"
+  },
+  "create_engines.designer.help.row.key": {
+    "by": "claude",
+    "h": "6db69b9df5e8",
+    "t": "71496b989d76",
+    "verdict": "ok"
+  },
+  "create_engines.designer.help.take": {
+    "by": "claude",
+    "h": "7aaafd10448a",
+    "t": "034d5a89810c",
+    "verdict": "ok"
+  },
+  "create_engines.designer.help.take.key": {
+    "by": "claude",
+    "h": "1ef995a99156",
+    "t": "ea35da1a8ffa",
+    "verdict": "ok"
+  },
+  "create_engines.designer.help.take_part": {
+    "by": "claude",
+    "h": "11939dc67f21",
+    "t": "551f21c6cc53",
+    "verdict": "ok"
+  },
+  "create_engines.designer.help.take_part.key": {
+    "by": "claude",
+    "h": "9f7c05b6d21f",
+    "t": "0f49f8bedb40",
+    "verdict": "ok"
+  },
+  "create_engines.designer.help.turn": {
+    "by": "claude",
+    "h": "ce2a9c8e378d",
+    "t": "cedf21cb74b0",
+    "verdict": "ok"
+  },
+  "create_engines.designer.help.turn.key": {
+    "by": "claude",
+    "h": "8c2574892063",
+    "t": "8c2574892063",
+    "verdict": "ok"
+  },
+  "create_engines.designer.help.undo": {
+    "by": "claude",
+    "h": "79c1cc4152d8",
+    "t": "e0dac6c7dae4",
+    "verdict": "ok"
+  },
+  "create_engines.designer.help.undo.key": {
+    "by": "claude",
+    "h": "b6b481531596",
+    "t": "b6b481531596",
+    "verdict": "ok"
+  },
+  "create_engines.designer.help.zoom": {
+    "by": "claude",
+    "h": "509c517ede79",
+    "t": "b762aec769a3",
+    "verdict": "ok"
+  },
+  "create_engines.designer.help.zoom.key": {
+    "by": "claude",
+    "h": "2ba366c73a8b",
+    "t": "9e8cd80132e2",
+    "verdict": "ok"
+  },
+  "create_engines.designer.link.no_belt": {
+    "by": "claude",
+    "h": "83cd20eb1a21",
+    "t": "b2cf55da212b",
+    "verdict": "ok"
+  },
+  "create_engines.designer.link.no_chain": {
+    "by": "claude",
+    "h": "80075406d449",
+    "t": "649a4d6ae5cb",
+    "verdict": "ok"
+  },
+  "create_engines.designer.link.short": {
+    "fix": "该回路需要 %1$s x %2$s",
+    "h": "17f1ea3e072b",
+    "severity": "major",
+    "t": "6fd7fd79f8fc",
+    "verdict": "fixed",
+    "was": "该回路占用 %1$s x %2$s",
+    "why": "The loop needs that many items; it does not occupy them."
+  },
+  "create_engines.designer.load_what": {
+    "by": "claude",
+    "h": "d1d44ed36738",
+    "t": "1ca06b186ffb",
+    "verdict": "ok"
+  },
+  "create_engines.designer.missing": {
+    "by": "claude",
+    "h": "cb6a29957977",
+    "t": "a8161f2a4a78",
+    "verdict": "ok"
+  },
+  "create_engines.designer.none_left": {
+    "by": "claude",
+    "h": "c891d03d8e55",
+    "t": "a7c6568b4c00",
+    "verdict": "ok"
+  },
+  "create_engines.designer.not_empty": {
+    "by": "claude",
+    "h": "d05074d07e0b",
+    "t": "f5c61cb336c4",
+    "verdict": "ok"
+  },
+  "create_engines.designer.packed": {
+    "by": "claude",
+    "h": "810ec6056296",
+    "t": "c21e291924c8",
+    "verdict": "ok"
+  },
+  "create_engines.designer.printed": {
+    "by": "claude",
+    "h": "4a2773ac4e25",
+    "t": "30d086257fd5",
+    "verdict": "ok"
+  },
+  "create_engines.designer.record_what": {
+    "by": "claude",
+    "h": "adf6221f4653",
+    "t": "9f3c56fc55e5",
+    "verdict": "ok"
+  },
+  "create_engines.designer.refused.coupled_lines": {
+    "fix": "%1$s 为联动发动机，与另一条曲轴线保持 1:1 齿轮比：请单独封装每一条。另一条曲轴线的方块：",
+    "h": "7e9113b58977",
+    "severity": "major",
+    "t": "4e652aa06628",
+    "verdict": "fixed",
+    "was": "%1$s 为联动发动机，与另一组曲轴线保持 1:1 齿轮比：请单独封装每条管线。另一管线的方块：",
+    "why": "A crank line was called a pipeline."
+  },
+  "create_engines.designer.refused.loose_blocks": {
+    "by": "claude",
+    "h": "ba1c67a64e83",
+    "t": "53c892c60084",
+    "verdict": "ok"
+  },
+  "create_engines.designer.refused.no_engine": {
+    "by": "claude",
+    "h": "4c04dd3ff031",
+    "t": "577d3be572c5",
+    "verdict": "ok"
+  },
+  "create_engines.designer.refused.refused_blocks": {
+    "by": "claude",
+    "h": "7b8d2b0524d2",
+    "t": "1747283a6f45",
+    "verdict": "ok"
+  },
+  "create_engines.designer.refused.several_engines": {
+    "by": "claude",
+    "h": "6487f52afe2b",
+    "t": "242d4387afd5",
+    "verdict": "ok"
+  },
+  "create_engines.designer.run.load": {
+    "fix": "负载",
+    "h": "8a6bdb6b18da",
+    "severity": "critical",
+    "t": "dccf0e30783d",
+    "verdict": "fixed",
+    "was": "加载",
+    "why": "Load is the engine load slider, not the verb to load."
+  },
+  "create_engines.designer.run.needs": {
+    "by": "claude",
+    "h": "b1e082044b54",
+    "t": "07ff3356165c",
+    "verdict": "ok"
+  },
+  "create_engines.designer.run.stalled": {
+    "by": "claude",
+    "h": "4aee8a4138b1",
+    "t": "011516e7b484",
+    "verdict": "ok"
+  },
+  "create_engines.designer.run.starting": {
+    "by": "claude",
+    "h": "82b93630a921",
+    "t": "fc89857ef917",
+    "verdict": "ok"
+  },
+  "create_engines.designer.run.throttle": {
+    "by": "claude",
+    "h": "289e3f2205c8",
+    "t": "d7a7deddf3af",
+    "verdict": "ok"
+  },
+  "create_engines.designer.run.turning": {
+    "by": "claude",
+    "h": "aae88e8a2785",
+    "t": "aaebd06f5574",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.all_layers": {
+    "by": "claude",
+    "h": "af71e6271c11",
+    "t": "d03bcad27145",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.bag": {
+    "fix": "背包",
+    "h": "b053c961f2ac",
+    "severity": "major",
+    "t": "015845346aa9",
+    "verdict": "fixed",
+    "was": "材料包",
+    "why": "The bag is the player's inventory, not a materials pack."
+  },
+  "create_engines.designer.screen.blocked": {
+    "by": "claude",
+    "h": "6c771ea52339",
+    "t": "2c41fcecc024",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.buy": {
+    "by": "claude",
+    "h": "64e3cb0e4960",
+    "t": "cc6f86bd41a6",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.casing": {
+    "by": "claude",
+    "h": "71d72ad821ac",
+    "t": "1300b263e3ac",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.clear": {
+    "by": "claude",
+    "h": "83b12c2216ef",
+    "t": "1ef3de06b32e",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.click_loads": {
+    "by": "claude",
+    "h": "ad73934063e7",
+    "t": "0982305c7522",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.corner": {
+    "fix": "下一个角落",
+    "h": "fc37f47ed010",
+    "severity": "minor",
+    "t": "6648e352541c",
+    "verdict": "fixed",
+    "was": "下一个视角角落",
+    "why": "Unnatural phrase."
+  },
+  "create_engines.designer.screen.cylinders": {
+    "by": "claude",
+    "h": "8c330f463eae",
+    "t": "8abe9095d6f6",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.draft": {
+    "by": "claude",
+    "h": "ebf12ef47cf5",
+    "t": "2a2fd29bd27a",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.empty": {
+    "by": "claude",
+    "h": "a4d56d97fdd7",
+    "t": "ed01c65354ad",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.faults": {
+    "by": "claude",
+    "h": "a1c40bc99ab6",
+    "t": "10ee4b8552ab",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.firing": {
+    "fix": "点火",
+    "h": "1d99d0eaede7",
+    "severity": "major",
+    "t": "0f883e26eeef",
+    "verdict": "fixed",
+    "was": "正在点火",
+    "why": "A row label, not 'is firing'."
+  },
+  "create_engines.designer.screen.firing.even": {
+    "fix": "均匀",
+    "h": "8c29bf34483d",
+    "severity": "critical",
+    "t": "446f4c0431fe",
+    "verdict": "fixed",
+    "was": "齐平",
+    "why": "Said level or flush; firing intervals are even."
+  },
+  "create_engines.designer.screen.firing.uneven": {
+    "fix": "不均匀",
+    "h": "9a257dc4f854",
+    "severity": "critical",
+    "t": "64bb2ff31331",
+    "verdict": "fixed",
+    "was": "不齐平",
+    "why": "Said not level; firing intervals are uneven."
+  },
+  "create_engines.designer.screen.flat_out": {
+    "by": "claude",
+    "h": "6edbf70bc2ba",
+    "t": "ba74dd63db5a",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.frame": {
+    "by": "claude",
+    "h": "2150d8df37e4",
+    "t": "84941ac6e844",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.fuel": {
+    "by": "claude",
+    "h": "a80f942f4112",
+    "t": "fa273d2fa663",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.layer": {
+    "by": "claude",
+    "h": "490f4ed7dbc5",
+    "t": "e9ede4c0f5f8",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.layer_down": {
+    "by": "claude",
+    "h": "cb3d1eebccbd",
+    "t": "f5e9097eaa61",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.layer_up": {
+    "by": "claude",
+    "h": "8b76868c1991",
+    "t": "6074c06d7f2b",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.link.back": {
+    "by": "claude",
+    "h": "d4ed877149af",
+    "t": "8fa830fe654b",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.link.close": {
+    "by": "claude",
+    "h": "4d554b459260",
+    "t": "753ee1f784f0",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.link.on": {
+    "by": "claude",
+    "h": "0aa9bd723923",
+    "t": "a2516497d3ef",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.link.start": {
+    "by": "claude",
+    "h": "cc5f6f30b611",
+    "t": "86bf1eb953c3",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.load": {
+    "by": "claude",
+    "h": "8a6bdb6b18da",
+    "t": "8f8f90778463",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.measuring": {
+    "by": "claude",
+    "h": "13f3eb60b053",
+    "t": "46efd8d63203",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.mode.build": {
+    "by": "claude",
+    "h": "bdd254b65baa",
+    "t": "cefdf764cd74",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.mode.build.tip": {
+    "by": "claude",
+    "h": "4fa3656c0bc8",
+    "t": "87ba9e8ae787",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.mode.dyno": {
+    "by": "claude",
+    "h": "3a3e57f9f6ae",
+    "t": "b8ca2dffa767",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.mode.dyno.tip": {
+    "by": "claude",
+    "h": "dd798780a993",
+    "t": "b58a2e61e87b",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.mode.run": {
+    "by": "claude",
+    "h": "00d60e31a4e6",
+    "t": "e727ccc2fa58",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.mode.run.tip": {
+    "by": "claude",
+    "h": "53d173778a9e",
+    "t": "9ec55680fdf0",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.more_dials": {
+    "by": "claude",
+    "h": "6be0d4471a0d",
+    "t": "7eb1ea8743ef",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.no_fuel": {
+    "by": "claude",
+    "h": "3f32dbdca147",
+    "t": "cd35d8a80095",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.no_power": {
+    "by": "claude",
+    "h": "d03d4b150f91",
+    "t": "ba523cd7147c",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.no_shaft": {
+    "by": "claude",
+    "h": "347689302b33",
+    "t": "6d900ee02797",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.none": {
+    "by": "claude",
+    "h": "dc937b598926",
+    "t": "484d55613910",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.pack": {
+    "by": "claude",
+    "h": "80dc21673e55",
+    "t": "998280cadf36",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.per_minute": {
+    "by": "claude",
+    "h": "7ffb6eb82c29",
+    "t": "7ffb6eb82c29",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.per_rpm": {
+    "by": "claude",
+    "h": "03853f50be83",
+    "t": "0762f4e19d61",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.pin": {
+    "by": "claude",
+    "h": "ff1cee744146",
+    "t": "47ec18b0f1ab",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.places": {
+    "by": "claude",
+    "h": "bd501f6a42a4",
+    "t": "e2a96535fd51",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.power": {
+    "by": "claude",
+    "h": "848e96567d6b",
+    "t": "3993e09bcbbe",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.print": {
+    "by": "claude",
+    "h": "df0fe79898ef",
+    "t": "d7bfe7b5055c",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.record": {
+    "by": "claude",
+    "h": "bfdd510698ef",
+    "t": "9fad24e2c377",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.redo": {
+    "by": "claude",
+    "h": "74273989b096",
+    "t": "03717b6f1070",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.row": {
+    "by": "claude",
+    "h": "feadb2a01fc7",
+    "t": "a43e8f5b46cf",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.search": {
+    "by": "claude",
+    "h": "3d2b3284da37",
+    "t": "08ddb394542e",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.shaft": {
+    "by": "claude",
+    "h": "60315ad5ec0e",
+    "t": "420fc5c2d5f6",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.side.down": {
+    "by": "claude",
+    "h": "b86d11af7918",
+    "t": "13c12b064b63",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.side.east": {
+    "by": "claude",
+    "h": "4e2cd851cfda",
+    "t": "5469a6af4cea",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.side.north": {
+    "by": "claude",
+    "h": "43f853bbb592",
+    "t": "01bc01b32975",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.side.south": {
+    "by": "claude",
+    "h": "0dd2dae4dd83",
+    "t": "b2f94b103450",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.side.up": {
+    "by": "claude",
+    "h": "55490a4bf3a8",
+    "t": "db5ba671d244",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.side.west": {
+    "by": "claude",
+    "h": "41a6741e9a0f",
+    "t": "b9f0c815459c",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.tip.bag": {
+    "by": "claude",
+    "h": "99e2f8fdac05",
+    "t": "af33741181f3",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.tip.buy": {
+    "by": "claude",
+    "h": "0e43d778ec38",
+    "t": "b3ec9bb4652f",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.tip.casing": {
+    "by": "claude",
+    "h": "5d1dbec2ea77",
+    "t": "fc59063e08ef",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.tip.clear": {
+    "by": "claude",
+    "h": "bdce94562565",
+    "t": "04104deba910",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.tip.clear.sure": {
+    "by": "claude",
+    "h": "193aecaa0e91",
+    "t": "c106a95c9415",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.tip.corner": {
+    "fix": "从下一个角落观察 (C)",
+    "h": "8c7ded2c7fe6",
+    "severity": "minor",
+    "t": "e349502d373a",
+    "verdict": "fixed",
+    "was": "从下一个视角角落查看 (C)",
+    "why": "Unnatural phrase."
+  },
+  "create_engines.designer.screen.tip.draft": {
+    "by": "claude",
+    "h": "8057f19285e9",
+    "t": "b6c7923b1d33",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.tip.draft.buy_first": {
+    "by": "claude",
+    "h": "0d676c89aec2",
+    "t": "7dd06cc98062",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.tip.draft.leave": {
+    "by": "claude",
+    "h": "66368a25b1eb",
+    "t": "383662c47283",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.tip.draft.not_empty": {
+    "by": "claude",
+    "h": "e9f380156434",
+    "t": "0da906450a7f",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.tip.firing.even": {
+    "fix": "点火均匀，曲轴每转动 %1$s 点火一次",
+    "h": "6fb34c7e7bae",
+    "severity": "minor",
+    "t": "653a43f36a54",
+    "verdict": "fixed",
+    "was": "点火平稳，曲轴每转动 %1$s 点火一次",
+    "why": "Even, not smooth."
+  },
+  "create_engines.designer.screen.tip.firing.uneven": {
+    "fix": "点火不均匀，间隔 %1$s。对曲轴使用正时工具可使其均匀",
+    "h": "ce5f26e0d777",
+    "severity": "major",
+    "t": "3a5dc4a8dc38",
+    "verdict": "fixed",
+    "was": "点火不平稳，间隔 %1$s。对曲轴使用正时工具以调平",
+    "why": "Uneven intervals, and the wrong verb for evening them out."
+  },
+  "create_engines.designer.screen.tip.flat_out": {
+    "by": "claude",
+    "h": "19061772467e",
+    "t": "8be50399216c",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.tip.flat_out.cool": {
+    "by": "claude",
+    "h": "9612738972a1",
+    "t": "bbf9f1dae279",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.tip.frame": {
+    "by": "claude",
+    "h": "2dfaf19a9f28",
+    "t": "139a2a4030bd",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.tip.fuel": {
+    "by": "claude",
+    "h": "10e8d9ebc571",
+    "t": "add23fe77cb7",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.tip.layer": {
+    "by": "claude",
+    "h": "fb8704afd961",
+    "t": "92e0626b80ec",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.tip.layer_down": {
+    "by": "claude",
+    "h": "956824520ee7",
+    "t": "1258861d2be5",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.tip.layer_up": {
+    "by": "claude",
+    "h": "75a85754fa27",
+    "t": "fb761bbe6085",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.tip.load": {
+    "by": "claude",
+    "h": "61527b9c78cb",
+    "t": "b7ca9886ddfe",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.tip.no_shaft": {
+    "by": "claude",
+    "h": "66e1dce01010",
+    "t": "4951b83672d7",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.tip.pack": {
+    "by": "claude",
+    "h": "9baec21ba54a",
+    "t": "1ec88008ca3f",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.tip.pack.draft": {
+    "by": "claude",
+    "h": "f4e31cd626b0",
+    "t": "67f39abf8328",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.tip.pack.not": {
+    "fix": "需要一台正常运转的发动机，且没有多余方块",
+    "h": "bbdbf4d6fd1e",
+    "severity": "major",
+    "t": "369a3aa38f4e",
+    "verdict": "fixed",
+    "was": "需要一台正常运转的发动机且无松动方块",
+    "why": "'Loose' was translated literally; it means blocks outside the engine."
+  },
+  "create_engines.designer.screen.tip.pin": {
+    "by": "claude",
+    "h": "8a7c8d7dd479",
+    "t": "dd4ec3a03609",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.tip.power": {
+    "by": "claude",
+    "h": "e6e5f214f9dc",
+    "t": "28cf146f12cf",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.tip.print": {
+    "fix": "打印发动机蓝图图纸。消耗 1 张纸",
+    "h": "4c3265f3943d",
+    "severity": "critical",
+    "t": "322ac5b9ce9a",
+    "verdict": "fixed",
+    "was": "打印发动机蓝图图纸。消耗张 1 纸",
+    "why": "Broken word order for one sheet of paper."
+  },
+  "create_engines.designer.screen.tip.record": {
+    "by": "claude",
+    "h": "16e1b477711d",
+    "t": "68e4d95a42d0",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.tip.redo": {
+    "by": "claude",
+    "h": "3231090430a1",
+    "t": "e7b8259977a0",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.tip.shaft": {
+    "by": "claude",
+    "h": "2b94c683c7a5",
+    "t": "b2e6975fd7fe",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.tip.stash": {
+    "by": "claude",
+    "h": "22bb2d1e7d0e",
+    "t": "6107fc61fdc6",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.tip.torque": {
+    "by": "claude",
+    "h": "a4e04b46eb23",
+    "t": "c0016bc64fb7",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.tip.undo": {
+    "by": "claude",
+    "h": "a67232246217",
+    "t": "2b712a273dd4",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.too_big": {
+    "by": "claude",
+    "h": "3a9db46f041d",
+    "t": "d6f8c937e29d",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.torque": {
+    "by": "claude",
+    "h": "8abc6b3b221b",
+    "t": "88a8e2a09be6",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.turns": {
+    "by": "claude",
+    "h": "4bb711b82161",
+    "t": "3790070a6f9a",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.undo": {
+    "by": "claude",
+    "h": "a8283ade3185",
+    "t": "926a50b98ece",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.worn": {
+    "by": "claude",
+    "h": "89c92b524f83",
+    "t": "33d276421862",
+    "verdict": "ok"
+  },
+  "create_engines.designer.size": {
+    "by": "claude",
+    "h": "69a64a1e2268",
+    "t": "dae4150e6dc1",
+    "verdict": "ok"
+  },
+  "create_engines.designer.status.coupled_lines": {
+    "by": "claude",
+    "h": "1f34f45920ed",
+    "t": "10d8b0714c39",
+    "verdict": "ok"
+  },
+  "create_engines.designer.status.loose_blocks": {
+    "by": "claude",
+    "h": "166584e49ea8",
+    "t": "50d64486c3a4",
+    "verdict": "ok"
+  },
+  "create_engines.designer.status.no_engine": {
+    "by": "claude",
+    "h": "02cd5632c12e",
+    "t": "e0c374e3b64b",
+    "verdict": "ok"
+  },
+  "create_engines.designer.status.none": {
+    "fix": "可以封装",
+    "h": "4edd52cc436f",
+    "severity": "minor",
+    "t": "38bb296d688f",
+    "verdict": "fixed",
+    "was": "准备好封装",
+    "why": "Unnatural phrase."
+  },
+  "create_engines.designer.status.refused_blocks": {
+    "by": "claude",
+    "h": "5ed1609c6100",
+    "t": "1a7e6c3bef0d",
+    "verdict": "ok"
+  },
+  "create_engines.designer.status.several_engines": {
+    "by": "claude",
+    "h": "a13fc556f078",
+    "t": "f556be877ee8",
+    "verdict": "ok"
+  },
+  "create_engines.designer.this_design": {
+    "by": "claude",
+    "h": "912513d4224f",
+    "t": "cd6c081098f7",
+    "verdict": "ok"
+  },
+  "create_engines.designer.too_big": {
+    "by": "claude",
+    "h": "79dbb11b938c",
+    "t": "ca6bc1ff48e1",
+    "verdict": "ok"
+  },
+  "create_engines.designer.undo.free": {
+    "by": "claude",
+    "h": "b90beb3b8715",
+    "t": "16b391896b61",
+    "verdict": "ok"
+  },
+  "create_engines.designer.undo.missing": {
+    "by": "claude",
+    "h": "4469e4f2efa4",
+    "t": "a8be0d8ee1dd",
+    "verdict": "ok"
+  },
+  "create_engines.designer.wear.battery": {
+    "by": "claude",
+    "h": "dfcb7c1619d5",
+    "t": "8a2fd55b0118",
+    "verdict": "ok"
+  },
+  "create_engines.designer.wear.fit_new": {
+    "by": "claude",
+    "h": "6aca04cb4236",
+    "t": "357acc2fada3",
+    "verdict": "ok"
+  },
+  "create_engines.designer.wear.gasket": {
+    "by": "claude",
+    "h": "72580753a8c5",
+    "t": "128301971027",
+    "verdict": "ok"
+  },
+  "create_engines.designer.wear.gasket_blown": {
+    "by": "claude",
+    "h": "464ae036e8c0",
+    "t": "6abc1a6b7074",
+    "verdict": "ok"
+  },
+  "create_engines.designer.wear.head_broken": {
+    "by": "claude",
+    "h": "18c42c89cc1d",
+    "t": "c78c2816ea50",
+    "verdict": "ok"
+  },
+  "create_engines.designer.wear.head_warped": {
+    "by": "claude",
+    "h": "0369a98b4023",
+    "t": "db9be3cd1dd5",
+    "verdict": "ok"
+  },
+  "create_engines.designer.wear.many": {
+    "by": "claude",
+    "h": "29da788e7533",
+    "t": "29da788e7533",
+    "verdict": "ok"
+  },
+  "create_engines.designer.wear.more": {
+    "by": "claude",
+    "h": "3c56382759b4",
+    "t": "b068e9f81f2a",
+    "verdict": "ok"
+  },
+  "create_engines.designer.wear.piston": {
+    "by": "claude",
+    "h": "f1da8c0d1fea",
+    "t": "d1cffb2453cb",
+    "verdict": "ok"
+  },
+  "create_engines.designer.wear.piston_seized": {
+    "by": "claude",
+    "h": "7f279a12e9b7",
+    "t": "b3cf9d8b2a19",
+    "verdict": "ok"
+  },
+  "create_engines.designer.wear.plasma": {
+    "by": "claude",
+    "h": "80a41ac42c09",
+    "t": "49b98ee58f88",
+    "verdict": "ok"
+  },
+  "create_engines.designer.wear.plug": {
+    "by": "claude",
+    "h": "d54fa6c79d67",
+    "t": "794313436815",
+    "verdict": "ok"
+  },
+  "create_engines.designer.wear.rod": {
+    "by": "claude",
+    "h": "485f81348e6f",
+    "t": "c182d80382aa",
+    "verdict": "ok"
+  },
+  "create_engines.designer.wear.rod_thrown": {
+    "by": "claude",
+    "h": "ea72ac7bae4e",
+    "t": "58140076505c",
+    "verdict": "ok"
+  },
+  "create_engines.designer.wear.seals": {
+    "by": "claude",
+    "h": "96d15c35eed6",
+    "t": "cc65f8a7cf3f",
+    "verdict": "ok"
+  },
+  "create_engines.designer.wear.seals_failed": {
+    "by": "claude",
+    "h": "7415e1bed694",
+    "t": "240481bf4061",
+    "verdict": "ok"
+  },
+  "create_engines.designer.wear.turbo": {
+    "by": "claude",
+    "h": "5e690061db96",
+    "t": "31320adbc63d",
+    "verdict": "ok"
+  },
+  "create_engines.designer.wear.turbo_failed": {
+    "by": "claude",
+    "h": "cf7f0c884068",
+    "t": "43c3b6b0913b",
+    "verdict": "ok"
+  },
+  "create_engines.designer.wear.turbo_leaking": {
+    "by": "claude",
+    "h": "fbf62c7dbfac",
+    "t": "68fa273c8cbb",
+    "verdict": "ok"
+  },
+  "create_engines.designer.wear.use_kit": {
+    "by": "claude",
+    "h": "641717498127",
+    "t": "4d5541fe3b1e",
+    "verdict": "ok"
+  },
+  "create_engines.designer.wear.worn": {
+    "by": "claude",
+    "h": "2e9f311452be",
+    "t": "b8ad2d11e5b1",
+    "verdict": "ok"
+  },
+  "create_engines.designer.wear.worn.many": {
+    "by": "claude",
+    "h": "e4e1aff13357",
+    "t": "ab8b8a78bad1",
+    "verdict": "ok"
+  },
   "create_engines.display.engine.boost": {
     "by": "claude",
     "h": "4978a8b35908",
@@ -2074,6 +3388,12 @@
     "verdict": "fixed",
     "was": "引擎故障",
     "why": "Engine is 发动机 in most lines; 引擎 is inconsistent."
+  },
+  "create_engines.display_source.engine_firing_order": {
+    "by": "claude",
+    "h": "b19e91111029",
+    "t": "38bd3ab9ae91",
+    "verdict": "ok"
   },
   "create_engines.display_source.engine_load": {
     "fix": "发动机负载",
@@ -2427,6 +3747,42 @@
     "by": "claude",
     "h": "06e6c98201e3",
     "t": "d62074a302e9",
+    "verdict": "ok"
+  },
+  "create_engines.goggles.carburetor": {
+    "by": "claude",
+    "h": "505fce9cd89f",
+    "t": "c386750d3f96",
+    "verdict": "ok"
+  },
+  "create_engines.goggles.carburetor.hint": {
+    "fix": "根据吸入的空气，为此进气口上的每个气缸混合燃料，因此缸盖无需燃油喷油器。同一进气口上的喷油器或 MAF 传感器将不起作用",
+    "h": "bab6346fd1ba",
+    "severity": "minor",
+    "t": "149c9d8d7e12",
+    "verdict": "fixed",
+    "was": "根据吸入的空气，为此进气口上的每个气缸混合燃料，因此缸盖无需燃油喷油器。同一进气口上的喷油器或 MAF传感器 将不起作用",
+    "why": "Stray space and missing space around MAF."
+  },
+  "create_engines.goggles.carburetor.mixture": {
+    "by": "claude",
+    "h": "41a9ddd1d307",
+    "t": "c513c8208766",
+    "verdict": "ok"
+  },
+  "create_engines.goggles.carburetor.overrides": {
+    "fix": "此进气口上缸盖的燃油喷油器不起作用",
+    "h": "a4d9a09b4659",
+    "severity": "minor",
+    "t": "27fcf6ca694d",
+    "verdict": "fixed",
+    "was": "此进气口上缸盖的燃油喷油器已被覆盖屏蔽",
+    "why": "Doubled and unnatural wording."
+  },
+  "create_engines.goggles.carburetor.refused": {
+    "by": "claude",
+    "h": "60c9e692b8d4",
+    "t": "106ae0f019a0",
     "verdict": "ok"
   },
   "create_engines.goggles.cause.build": {
@@ -3353,6 +4709,12 @@
     "t": "f90cdc24d221",
     "verdict": "ok"
   },
+  "create_engines.goggles.head.carburetted": {
+    "by": "claude",
+    "h": "a253566a5b75",
+    "t": "8ce8142205f3",
+    "verdict": "ok"
+  },
   "create_engines.goggles.head.coil": {
     "by": "claude",
     "h": "6998abf66c92",
@@ -3405,6 +4767,18 @@
     "by": "claude",
     "h": "c549298d793d",
     "t": "4a9da3007446",
+    "verdict": "ok"
+  },
+  "create_engines.goggles.head.plasma": {
+    "by": "claude",
+    "h": "16ae4ebf1179",
+    "t": "b22d5ca3699d",
+    "verdict": "ok"
+  },
+  "create_engines.goggles.head.plasma.hint": {
+    "by": "claude",
+    "h": "de155c55e59b",
+    "t": "0374c1c4b8c4",
     "verdict": "ok"
   },
   "create_engines.goggles.head.spark_plug": {
@@ -3549,6 +4923,12 @@
     "by": "claude",
     "h": "ec11de9db1a6",
     "t": "5b0488212320",
+    "verdict": "ok"
+  },
+  "create_engines.goggles.ignition.plasma": {
+    "by": "claude",
+    "h": "069c6a1e897e",
+    "t": "4210cb07d09a",
     "verdict": "ok"
   },
   "create_engines.goggles.ignition.spark": {
@@ -3812,6 +5192,45 @@
     "t": "626bb52f0de7",
     "verdict": "ok"
   },
+  "create_engines.goggles.pack": {
+    "by": "claude",
+    "h": "8a0d40461b71",
+    "t": "de69b4c65003",
+    "verdict": "ok"
+  },
+  "create_engines.goggles.pack.figures": {
+    "by": "claude",
+    "h": "1fcb61d42301",
+    "t": "d0e7e7006dac",
+    "verdict": "ok"
+  },
+  "create_engines.goggles.pack.help": {
+    "by": "claude",
+    "h": "167b833bb0fb",
+    "t": "7af92a1999e4",
+    "verdict": "ok"
+  },
+  "create_engines.goggles.pack.refused": {
+    "fix": "该设计未包含正常运转的发动机，因此闲置不工作",
+    "h": "0389ab426daa",
+    "severity": "critical",
+    "t": "3147264cc657",
+    "verdict": "fixed",
+    "was": "该设计未包含正常运转的发动机，处于怠速状态",
+    "why": "Said the engine idles; it does nothing."
+  },
+  "create_engines.goggles.pack.stopped": {
+    "by": "claude",
+    "h": "57abaadf0180",
+    "t": "f2cf758a4c27",
+    "verdict": "ok"
+  },
+  "create_engines.goggles.pack.unpack": {
+    "by": "claude",
+    "h": "eb1249093a79",
+    "t": "c74314aca01c",
+    "verdict": "ok"
+  },
   "create_engines.goggles.part_of_engine": {
     "by": "claude",
     "h": "daf36bf98a59",
@@ -3934,8 +5353,14 @@
   },
   "create_engines.goggles.radiator.air.still": {
     "by": "claude",
-    "h": "90708d20700b",
-    "t": "a5884c827d74",
+    "h": "6a277b272dd7",
+    "t": "3b7a7a1e3b55",
+    "verdict": "ok"
+  },
+  "create_engines.goggles.radiator.air.wash": {
+    "by": "claude",
+    "h": "028df4d174d1",
+    "t": "fc0e14ff9d96",
     "verdict": "ok"
   },
   "create_engines.goggles.radiator.basin": {
@@ -4432,8 +5857,8 @@
   },
   "create_engines.goggles.starter.no_engine": {
     "by": "claude",
-    "h": "51b3d1fcb117",
-    "t": "f03ff23b77c6",
+    "h": "4f6cfabecd2d",
+    "t": "90d98c04fa6c",
     "verdict": "ok"
   },
   "create_engines.goggles.starter.overrun": {
@@ -4816,8 +6241,14 @@
   },
   "create_engines.goggles.torsen_differential.hint": {
     "by": "claude",
-    "h": "31148704f51f",
-    "t": "f0dffcf3f2bc",
+    "h": "c509d25265c6",
+    "t": "182ca22acc86",
+    "verdict": "ok"
+  },
+  "create_engines.goggles.torsen_differential.preload": {
+    "by": "claude",
+    "h": "26f1ffc6e9a9",
+    "t": "91f7e9f68e93",
     "verdict": "ok"
   },
   "create_engines.goggles.torsen_differential.ratio": {
@@ -5063,6 +6494,12 @@
     "t": "27863c52ba80",
     "verdict": "ok"
   },
+  "create_engines.goggles.wear.heavy_plasma": {
+    "by": "claude",
+    "h": "32ebdd48409b",
+    "t": "65eb704ad502",
+    "verdict": "ok"
+  },
   "create_engines.goggles.wear.heavy_plug": {
     "by": "claude",
     "h": "beca533704a6",
@@ -5097,6 +6534,12 @@
     "by": "claude",
     "h": "dfdf9e049af9",
     "t": "44bac8fcdc81",
+    "verdict": "ok"
+  },
+  "create_engines.goggles.wear.plasma": {
+    "by": "claude",
+    "h": "403dc554c344",
+    "t": "15f02858f44e",
     "verdict": "ok"
   },
   "create_engines.goggles.wear.plug": {
@@ -5222,6 +6665,129 @@
     "t": "bc67a3e0f77e",
     "verdict": "ok"
   },
+  "create_engines.pack.help.fluids": {
+    "by": "claude",
+    "h": "6a9a4fadd617",
+    "t": "dcafbf4f5f42",
+    "verdict": "ok"
+  },
+  "create_engines.pack.help.fuel.any": {
+    "by": "claude",
+    "h": "893c2870f029",
+    "t": "544ce32f3328",
+    "verdict": "ok"
+  },
+  "create_engines.pack.help.fuel.faces": {
+    "by": "claude",
+    "h": "005e290fd51b",
+    "t": "765395b87d0e",
+    "verdict": "ok"
+  },
+  "create_engines.pack.help.fuel.unknown": {
+    "by": "claude",
+    "h": "e5753c84206c",
+    "t": "24f2aa1bdc23",
+    "verdict": "ok"
+  },
+  "create_engines.pack.help.parts": {
+    "by": "claude",
+    "h": "09e778f9dce3",
+    "t": "3d6bcc3fab9e",
+    "verdict": "ok"
+  },
+  "create_engines.pack.help.redstone": {
+    "by": "claude",
+    "h": "b9c40b28bb62",
+    "t": "f22142027fc6",
+    "verdict": "ok"
+  },
+  "create_engines.pack.help.running": {
+    "by": "claude",
+    "h": "b42b2b8585e2",
+    "t": "b58f6cf30169",
+    "verdict": "ok"
+  },
+  "create_engines.pack.help.shaft": {
+    "by": "claude",
+    "h": "92b98d39c799",
+    "t": "f49324f1882c",
+    "verdict": "ok"
+  },
+  "create_engines.pack.help.start": {
+    "by": "claude",
+    "h": "5ee12fdbb9d3",
+    "t": "93ea5ca7f186",
+    "verdict": "ok"
+  },
+  "create_engines.pack.help.starter_fitted": {
+    "by": "claude",
+    "h": "4ba28c4e9284",
+    "t": "bb2a3bc8b116",
+    "verdict": "ok"
+  },
+  "create_engines.pack.help.title": {
+    "by": "claude",
+    "h": "b78413566f97",
+    "t": "15a0ed141874",
+    "verdict": "ok"
+  },
+  "create_engines.pack.help.unpack": {
+    "by": "claude",
+    "h": "6190984aa4a8",
+    "t": "668f5949ea35",
+    "verdict": "ok"
+  },
+  "create_engines.pack.place.blocked": {
+    "by": "claude",
+    "h": "4fea036d1f12",
+    "t": "54590d08d96e",
+    "verdict": "ok"
+  },
+  "create_engines.pack.preview.blocked": {
+    "by": "claude",
+    "h": "f68e28cb3d89",
+    "t": "1bdcfd10dc4f",
+    "verdict": "ok"
+  },
+  "create_engines.pack.preview.clear": {
+    "by": "claude",
+    "h": "08df558d78c3",
+    "t": "771f39a90840",
+    "verdict": "ok"
+  },
+  "create_engines.pack.unpack.blocked": {
+    "by": "claude",
+    "h": "ffcf99422e12",
+    "t": "5764ddbbcebe",
+    "verdict": "ok"
+  },
+  "create_engines.pack.unpack.blocked.hint": {
+    "by": "claude",
+    "h": "58e3a198832f",
+    "t": "766e49fc980a",
+    "verdict": "ok"
+  },
+  "create_engines.pack.unpack.empty": {
+    "by": "claude",
+    "h": "1e4bb9644e19",
+    "t": "4f51bd395bac",
+    "verdict": "ok"
+  },
+  "create_engines.pack.unpack.unloaded": {
+    "by": "claude",
+    "h": "16e603f74a17",
+    "t": "c619d2752eff",
+    "verdict": "ok"
+  },
+  "create_engines.pack.unpacked": {
+    "fix": "已按完整尺寸放下发动机：%1$s 个方块",
+    "h": "866e84c80b96",
+    "severity": "major",
+    "t": "c459c0be8fe8",
+    "verdict": "fixed",
+    "was": "以完整尺寸放置发动机：%1$s 个方块",
+    "why": "Shown after unpacking: it reports, it does not ask."
+  },
   "create_engines.part.needs_injector": {
     "by": "claude",
     "h": "05cecd9033d2",
@@ -5240,10 +6806,34 @@
     "t": "7e9a1019fdda",
     "verdict": "ok"
   },
+  "create_engines.part.no_coil_on_plasma": {
+    "by": "claude",
+    "h": "857349264245",
+    "t": "cbf83523a19f",
+    "verdict": "ok"
+  },
   "create_engines.part.rings_full": {
     "by": "claude",
     "h": "bc968dc58083",
     "t": "b72eff53f6e6",
+    "verdict": "ok"
+  },
+  "create_engines.plan.blank": {
+    "by": "claude",
+    "h": "2302ac6abb34",
+    "t": "1cf67a5b94f6",
+    "verdict": "ok"
+  },
+  "create_engines.plan.holds": {
+    "by": "claude",
+    "h": "d1ede0d032ca",
+    "t": "381415335687",
+    "verdict": "ok"
+  },
+  "create_engines.plan.more": {
+    "by": "claude",
+    "h": "a9c301d1b843",
+    "t": "6a619e6a0beb",
     "verdict": "ok"
   },
   "create_engines.plate.measuring": {
@@ -5335,8 +6925,8 @@
   },
   "create_engines.ponder.airflow.text_6": {
     "by": "claude",
-    "h": "a1eb8b82f53b",
-    "t": "80f3b31e4ecc",
+    "h": "210872ab5ecd",
+    "t": "e4c30750749c",
     "verdict": "ok"
   },
   "create_engines.ponder.airflow.text_7": {
@@ -5460,6 +7050,24 @@
     "by": "claude",
     "h": "6d0f83e7b188",
     "t": "f5c94f7f55f7",
+    "verdict": "ok"
+  },
+  "create_engines.ponder.benchtop_designer.header": {
+    "by": "claude",
+    "h": "20e74cc8a803",
+    "t": "85b3e1d86c0f",
+    "verdict": "ok"
+  },
+  "create_engines.ponder.benchtop_designer.text_1": {
+    "by": "claude",
+    "h": "b0b783ebd6e3",
+    "t": "6a3b16cef91b",
+    "verdict": "ok"
+  },
+  "create_engines.ponder.benchtop_designer.text_2": {
+    "by": "claude",
+    "h": "6dd3bbf6a030",
+    "t": "c82ebee4c64e",
     "verdict": "ok"
   },
   "create_engines.ponder.black_box.header": {
@@ -5621,6 +7229,36 @@
     "t": "5877288cacc0",
     "verdict": "ok"
   },
+  "create_engines.ponder.carburetor.header": {
+    "by": "claude",
+    "h": "1dbbb0bbb853",
+    "t": "ce253368ee47",
+    "verdict": "ok"
+  },
+  "create_engines.ponder.carburetor.text_1": {
+    "by": "claude",
+    "h": "09e84b7a74ea",
+    "t": "11a42f3577f8",
+    "verdict": "ok"
+  },
+  "create_engines.ponder.carburetor.text_2": {
+    "by": "claude",
+    "h": "bbfa1e684e13",
+    "t": "156763d2997b",
+    "verdict": "ok"
+  },
+  "create_engines.ponder.carburetor.text_3": {
+    "by": "claude",
+    "h": "00d03df0f82c",
+    "t": "c178ac88e6b8",
+    "verdict": "ok"
+  },
+  "create_engines.ponder.carburetor.text_4": {
+    "by": "claude",
+    "h": "9639eececeb6",
+    "t": "091f0c81a245",
+    "verdict": "ok"
+  },
   "create_engines.ponder.center_differential.header": {
     "by": "claude",
     "h": "5517809343c2",
@@ -5659,8 +7297,8 @@
   },
   "create_engines.ponder.choosing_a_fuel.text_2": {
     "by": "claude",
-    "h": "5250172cfd6f",
-    "t": "65ea1bd15390",
+    "h": "2f765c6aa530",
+    "t": "88b2d2a1a2bd",
     "verdict": "ok"
   },
   "create_engines.ponder.choosing_a_fuel.text_3": {
@@ -6124,8 +7762,14 @@
   },
   "create_engines.ponder.electric_parts.text_5": {
     "by": "claude",
-    "h": "8ff20b1f412e",
-    "t": "5bcd3a2f4b64",
+    "h": "e4074512ab06",
+    "t": "ebcd497ae835",
+    "verdict": "ok"
+  },
+  "create_engines.ponder.electric_parts.text_6": {
+    "by": "claude",
+    "h": "50e3a204c1e1",
+    "t": "d2ce242cfb24",
     "verdict": "ok"
   },
   "create_engines.ponder.engine_casing.header": {
@@ -7235,6 +8879,87 @@
     "was": "进气如同受到增压一样被压缩，因此高压缩比引擎可能会更早发生早燃爆震，而燃料不足的引擎收益甚微。关于该液体的制备来源，请参阅“制备一氧化二氮”。",
     "why": "Pre-ignition is 早燃; 早燃爆震 blurs it with knock."
   },
+  "create_engines.ponder.pack_assembly.header": {
+    "by": "claude",
+    "h": "a7b539db2784",
+    "t": "87c230a31c8d",
+    "verdict": "ok"
+  },
+  "create_engines.ponder.pack_assembly.text_1": {
+    "by": "claude",
+    "h": "73395c9d291f",
+    "t": "0c2f16ad3b79",
+    "verdict": "ok"
+  },
+  "create_engines.ponder.pack_assembly.text_2": {
+    "by": "claude",
+    "h": "856038214b9d",
+    "t": "ed0d9069e3ae",
+    "verdict": "ok"
+  },
+  "create_engines.ponder.pack_assembly.text_3": {
+    "by": "claude",
+    "h": "cba99920d92a",
+    "t": "e37d2a3e2b07",
+    "verdict": "ok"
+  },
+  "create_engines.ponder.pack_assembly.text_4": {
+    "by": "claude",
+    "h": "2b9e7629f4f6",
+    "t": "9b35280819af",
+    "verdict": "ok"
+  },
+  "create_engines.ponder.packed_engine.header": {
+    "by": "claude",
+    "h": "1c5f0589dfae",
+    "t": "5c4bd0350c83",
+    "verdict": "ok"
+  },
+  "create_engines.ponder.packed_engine.text_1": {
+    "by": "claude",
+    "h": "c6d0802c5c08",
+    "t": "7e13d7744bcf",
+    "verdict": "ok"
+  },
+  "create_engines.ponder.packed_engine.text_2": {
+    "by": "claude",
+    "h": "6fd382f01b86",
+    "t": "4715d50e8c35",
+    "verdict": "ok"
+  },
+  "create_engines.ponder.packed_engine.text_3": {
+    "fix": "它的输出功率低于全尺寸发动机，且体积越小，单位输出的油耗越高。它在水下无法运行。",
+    "h": "a355fc4861dc",
+    "severity": "major",
+    "t": "1abfc77e93e7",
+    "verdict": "fixed",
+    "was": "它的输出功率低于全尺寸发动机，且体积越小，单位输出的油耗越高。它绝不能在水下运行。",
+    "why": "Read as a prohibition; it cannot run under water."
+  },
+  "create_engines.ponder.packed_engine.text_4": {
+    "by": "claude",
+    "h": "0878dacb411c",
+    "t": "1c263cefeb69",
+    "verdict": "ok"
+  },
+  "create_engines.ponder.packed_engine.text_5": {
+    "by": "claude",
+    "h": "c071ff3544e4",
+    "t": "5dcfccef092e",
+    "verdict": "ok"
+  },
+  "create_engines.ponder.packed_engine.text_6": {
+    "by": "claude",
+    "h": "2e49947ed344",
+    "t": "093a32978e3b",
+    "verdict": "ok"
+  },
+  "create_engines.ponder.packed_engine.text_7": {
+    "by": "claude",
+    "h": "b8c0e5a5732a",
+    "t": "a5ff1d921048",
+    "verdict": "ok"
+  },
   "create_engines.ponder.precision_parts.header": {
     "by": "claude",
     "h": "763aef8398dd",
@@ -7317,13 +9042,10 @@
     "why": "引擎 is used for the engine while the part names and glossary use 发动机."
   },
   "create_engines.ponder.radiator.text_6": {
-    "fix": "有气流穿过时其散热效果更佳。用鼓风机正对它吹风（距离最多两格空气），或将发动机安装在移动的 Aeronautics 结构上。",
-    "h": "f75d72eb0519",
-    "severity": "minor",
-    "t": "15909286e04d",
-    "verdict": "fixed",
-    "was": "有气流穿过时其散热效果更佳。用鼓风机正对它吹风（距离最多两格空气），或将引擎安装在移动的 Aeronautics 结构上。",
-    "why": "引擎 is used for the engine while the part names and glossary use 发动机."
+    "by": "claude",
+    "h": "836d8b6e8d8e",
+    "t": "321baf2c364b",
+    "verdict": "ok"
   },
   "create_engines.ponder.radiator.text_7": {
     "by": "claude",
@@ -9200,6 +10922,12 @@
     "t": "79f0fdf3b6ee",
     "verdict": "ok"
   },
+  "create_engines.tooltip.fuel.forgiving": {
+    "by": "claude",
+    "h": "29c356145a53",
+    "t": "94c940d2d66a",
+    "verdict": "ok"
+  },
   "create_engines.tooltip.fuel.spark": {
     "by": "claude",
     "h": "ff86fd7ea084",
@@ -9288,6 +11016,36 @@
     "by": "claude",
     "h": "b7900e62894a",
     "t": "7af0f5499296",
+    "verdict": "ok"
+  },
+  "create_engines.tooltip.pack.empty": {
+    "by": "claude",
+    "h": "9327a2cd7ccb",
+    "t": "ea0c0932ebf1",
+    "verdict": "ok"
+  },
+  "create_engines.tooltip.pack.run": {
+    "by": "claude",
+    "h": "90e738ac9fe0",
+    "t": "14af1fb0f734",
+    "verdict": "ok"
+  },
+  "create_engines.tooltip.pack.size": {
+    "by": "claude",
+    "h": "0148e116fdc7",
+    "t": "1eb9f4664e03",
+    "verdict": "ok"
+  },
+  "create_engines.tooltip.pack.unpack": {
+    "by": "claude",
+    "h": "a9b5be2bd7b4",
+    "t": "bf67ab2c3d63",
+    "verdict": "ok"
+  },
+  "create_engines.tooltip.pack_casing": {
+    "by": "claude",
+    "h": "837c0826e1ad",
+    "t": "abe1dcfaec57",
     "verdict": "ok"
   },
   "create_engines.tooltip.part.balanced_crank_throw": {
@@ -9410,6 +11168,12 @@
     "was": "偏时点火",
     "why": "Anti-Lag is rendered 偏时点火, which is not the established term."
   },
+  "create_engines.value.anti_lag.level": {
+    "by": "claude",
+    "h": "e0d8e9ff4feb",
+    "t": "946fe51308d8",
+    "verdict": "ok"
+  },
   "create_engines.value.boost_limit": {
     "by": "claude",
     "h": "d5b5d41dc2fe",
@@ -9426,6 +11190,12 @@
     "by": "claude",
     "h": "49e9fb1ba8f9",
     "t": "26855605d128",
+    "verdict": "ok"
+  },
+  "create_engines.value.gear": {
+    "by": "claude",
+    "h": "d6eaec65e742",
+    "t": "c08773a96657",
     "verdict": "ok"
   },
   "create_engines.value.governed_speed": {
@@ -9476,6 +11246,12 @@
     "t": "14ca9071b1fb",
     "verdict": "ok"
   },
+  "create_engines.value.off": {
+    "by": "claude",
+    "h": "ca7981b46ecf",
+    "t": "3fd47edce45b",
+    "verdict": "ok"
+  },
   "create_engines.value.oil_exchange": {
     "fix": "换油",
     "h": "c0670111e409",
@@ -9507,6 +11283,12 @@
     "by": "claude",
     "h": "1278166f1434",
     "t": "e654c38df5ed",
+    "verdict": "ok"
+  },
+  "create_engines.value.on": {
+    "by": "claude",
+    "h": "130011756125",
+    "t": "8da97ddda990",
     "verdict": "ok"
   },
   "create_engines.value.replay": {
@@ -9654,6 +11436,18 @@
     "by": "claude",
     "h": "adff9e1384cb",
     "t": "177bee3ebb06",
+    "verdict": "ok"
+  },
+  "create_engines.value.torsen_preload": {
+    "by": "claude",
+    "h": "b39edfe3bc54",
+    "t": "69738391f503",
+    "verdict": "ok"
+  },
+  "create_engines.viewer.packing": {
+    "by": "claude",
+    "h": "d1b980dc9aa0",
+    "t": "41930de4aed7",
     "verdict": "ok"
   },
   "emi.category.create_engines.fuels": {
@@ -9833,10 +11627,28 @@
     "t": "b116f279feb0",
     "verdict": "ok"
   },
+  "item.create_engines.eighth_pack_casing": {
+    "by": "claude",
+    "h": "7576c0e9874d",
+    "t": "ec68087662a8",
+    "verdict": "ok"
+  },
+  "item.create_engines.engine_assembly": {
+    "by": "claude",
+    "h": "ae6f9db090ec",
+    "t": "48930ddd115b",
+    "verdict": "ok"
+  },
   "item.create_engines.engine_oil_bucket": {
     "by": "claude",
     "h": "eaf1b29e8466",
     "t": "5ca006a72289",
+    "verdict": "ok"
+  },
+  "item.create_engines.engine_plan": {
+    "by": "claude",
+    "h": "7cfdcdd0321c",
+    "t": "5ae6da453f3f",
     "verdict": "ok"
   },
   "item.create_engines.ethanol_bucket": {
@@ -9867,6 +11679,12 @@
     "by": "claude",
     "h": "61d7cf52b546",
     "t": "f5f210bd9b59",
+    "verdict": "ok"
+  },
+  "item.create_engines.half_pack_casing": {
+    "by": "claude",
+    "h": "d1c7405d9406",
+    "t": "9497c8c381c1",
     "verdict": "ok"
   },
   "item.create_engines.headphones": {
@@ -10007,6 +11825,12 @@
     "t": "95d17d9c580f",
     "verdict": "ok"
   },
+  "item.create_engines.plasma_injection_system": {
+    "by": "claude",
+    "h": "ae78c91de4fe",
+    "t": "32b4e62fd2f0",
+    "verdict": "ok"
+  },
   "item.create_engines.precision_injector": {
     "by": "claude",
     "h": "7625dacbd2f6",
@@ -10017,6 +11841,12 @@
     "by": "claude",
     "h": "43926b97861a",
     "t": "8374450bc6a5",
+    "verdict": "ok"
+  },
+  "item.create_engines.quarter_pack_casing": {
+    "by": "claude",
+    "h": "372a1d54fce2",
+    "t": "1315d4b25022",
     "verdict": "ok"
   },
   "item.create_engines.rotor": {
@@ -10343,6 +12173,12 @@
     "t": "2b5377b3e183",
     "verdict": "ok"
   },
+  "tag.block.create_engines.pack_refused": {
+    "by": "claude",
+    "h": "b7932da0c712",
+    "t": "d306f466db9d",
+    "verdict": "ok"
+  },
   "tag.block.create_engines.weight.flywheel": {
     "by": "claude",
     "h": "bcafd714ecda",
@@ -10375,6 +12211,12 @@
     "verdict": "fixed",
     "was": "中型引擎方块",
     "why": "Uses 引擎 where the mod says 发动机."
+  },
+  "tag.block.pipesnphysics.relay_endpoint": {
+    "by": "claude",
+    "h": "5f11fa31ac20",
+    "t": "343fcfa286fd",
+    "verdict": "ok"
   },
   "tag.fluid.c.biodiesel": {
     "by": "claude",
@@ -10424,6 +12266,12 @@
     "t": "82da696404db",
     "verdict": "ok"
   },
+  "tag.fluid.create_engines.carburetor_fuels": {
+    "by": "claude",
+    "h": "d6176ef1dae1",
+    "t": "ccd10ebb8148",
+    "verdict": "ok"
+  },
   "tag.fluid.create_engines.coolants": {
     "by": "claude",
     "h": "f7b1b9bff94b",
@@ -10442,10 +12290,22 @@
     "t": "3a42d369b50f",
     "verdict": "ok"
   },
+  "tag.item.create_engines.draft_parts": {
+    "by": "claude",
+    "h": "67cea9205a8d",
+    "t": "ff81b56d3a1a",
+    "verdict": "ok"
+  },
   "tag.item.create_engines.ferments_mash": {
     "by": "claude",
     "h": "a4d6202127fe",
     "t": "fdc9d1aa58ef",
+    "verdict": "ok"
+  },
+  "tag.item.create_engines.sunflowers": {
+    "by": "claude",
+    "h": "5d4ac5019865",
+    "t": "fef63ae42f14",
     "verdict": "ok"
   },
   "tag.item.curios.head": {
