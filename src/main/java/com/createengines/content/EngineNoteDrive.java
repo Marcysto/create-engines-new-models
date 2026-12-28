@@ -24,6 +24,7 @@ final class EngineNoteDrive {
 	private final NoteLookahead load = new NoteLookahead();
 	private final NoteGlide firingGlide = new NoteGlide();
 	private final NoteGlide voiceGlide = new NoteGlide();
+	private final NoteSwell swell = new NoteSwell();
 
 	/**
 	 * Firings a second from which they are heard as a tone and not one by one, and from which the drawn crank is no longer
@@ -70,8 +71,10 @@ final class EngineNoteDrive {
 		float told = EngineChorus.noteRpm(summary.rpm(), drawn);
 		float tone = toneShare(summary.firingAngles().length, own);
 		long now = System.nanoTime();
-		synth.set(smooth(ahead(wanted.atRpm(told + (own - told) * tone)
-			.voicedAt(own), now), now));
+		synth.set(swell.swelled(smooth(ahead(wanted.atRpm(told + (own - told) * tone)
+			.voicedAt(own), now), now), summary.boost(), now));
+		// The overrun's pops listen for the lift-off itself, which the swell would draw out
+		synth.burbles.asked(wanted.load());
 		synth.setMuffling(summary.muffling());
 		synth.setBangLevel(CEClientConfig.bangVolume());
 		synth.setFaults(summary.sound().faults());

@@ -101,6 +101,20 @@ class NoteBurblesTest {
 		}
 	}
 
+	/** The note's own load sags for a second or two after a lift ({@link NoteSwell}): the pops go by the pedal. */
+	@Test
+	void thePedalLetGoBurblesWhileTheNoteIsStillLoud() {
+		NoteBurbles burbles = new NoteBurbles(3);
+		burbles.asked(1);
+		hold(burbles, 1.5f, 1, 0.9f);
+		burbles.asked(0);
+		hold(burbles, STEP, 1, 0.9f);
+		assertTrue(burbles.going());
+		burbles.asked(1);
+		hold(burbles, STEP, 0, 0.9f);
+		assertFalse(burbles.going(), "and back on it they stop, though the note has yet to swell");
+	}
+
 	@Test
 	void nonsenseIsNotAPull() {
 		NoteBurbles burbles = new NoteBurbles(0);

@@ -1008,6 +1008,16 @@ spec instead was rejected: config screens look for a `ModConfigSpec`. The table 
   - It changes how existing builds sound, at the author's request: a release exception to record for 3.0.0. Not heard by the
     author yet; the sound bench was not run.
   - Tests: `NoteGrowlTest`, `EngineSoundTest`, `ThrottleResponseGameTests`; the earlier note tests kept every limit they had.
+- **The note swells and sags with the throttle (2026-12-27).** The author stepped on a pressure plate on a Throttle and heard
+  a jake brake: loud and hard at once, and quiet again at once on stepping off. A redstone signal moves the valve in a tick and
+  the note followed it within about 0.1 s. `NoteSwell` now draws out the load the note is told (`EngineNoteDrive`, so the room
+  voice too): time constants of 0.45 s up and 0.9 s down, with the crack of each firing to match, so level, crack and growl
+  move together. The overrun's pops still go by the load as asked (`NoteBurbles.asked`): by the sagging one they would never
+  have been earned. The tip-in bark and the lift-off dip are much gentler, as the load they watch now moves slowly. Measured
+  offline at 128 and 240 RPM: full throttle brought the level about 9 dB up within 0.2 s and letting go took 8 dB off within
+  0.4 s; now it takes about 0.7 s up and 2 s down, and the loudest sample falls from about 0.9 to 0.8.
+  - It changes how existing builds sound, at the author's request: a release exception to record for 3.0.0. Not heard in game.
+  - Tests: `NoteSwellTest`, `NoteBurblesTest`.
 - **Dense engines (2026-11-28).** The author found many cylinders at high revs, above all with `rpmScale`, one rough,
   airy tone no louder than a modest engine, with a whistle. Offline renders: past about 30 firings a second the level
   stayed near -10 dB, up to 70% of the sound was not periodic with the engine's cycle, and one firing harmonic on a

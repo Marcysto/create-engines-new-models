@@ -30,6 +30,8 @@ final class NoteBurbles {
 	private static final float WEAKEST = 0.3f;
 	private static final float HARDER = 0.65f;
 
+	/** The load asked of the engine this moment, from the game thread, where the note's own is drawn out; NaN if untold. */
+	private volatile float asked = Float.NaN;
 	private float pull;
 	private float rest;
 	private float left;
@@ -41,15 +43,22 @@ final class NoteBurbles {
 		random = seed == 0 ? 0x4F1BBCDC : seed;
 	}
 
+	/** Takes the load the engine is asked for now, ahead of what the note has swelled or sagged to ({@link NoteSwell}). */
+	void asked(float load) {
+		asked = load;
+	}
+
 	/**
 	 * Watches the throttle.
 	 *
 	 * @param seconds since it was last asked
-	 * @param load    how hard the engine works
+	 * @param heard   how hard the engine is heard to work, used where {@link #asked} was never told
 	 * @param speed   its speed as a share of the fastest its shaft may turn
 	 * @param able    whether it leaves fuel to burn: a spark engine with nothing holding its exhaust or its valves
 	 */
-	void follow(float seconds, float load, float speed, boolean able) {
+	void follow(float seconds, float heard, float speed, boolean able) {
+		float told = asked;
+		float load = Float.isNaN(told) ? heard : told;
 		rest = Math.max(0, rest - seconds);
 		due -= seconds;
 		if (!able || !(load >= 0) || !(speed >= 0)) {

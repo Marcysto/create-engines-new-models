@@ -537,7 +537,8 @@ public class EngineNoteSound extends AbstractTickableSoundInstance {
 		float share = burning && summary.cylinders() > 0 ? Mth.clamp(summary.firing() / (float) summary.cylinders(), 0, 1) : 1;
 		float load = load(summary);
 		return new EngineNoteSynth.Params(Math.abs(summary.rpm()), summary.firingAngles(), share, load, combustion,
-			EngineNoteVoicing.size(summary.cylinders()),sharpness(load, summary.boost()), Mth.clamp(summary.roughness() / ROUGHEST, 0, 1),
+			EngineNoteVoicing.size(summary.cylinders()), NoteSwell.sharpness(load, summary.boost()),
+			Mth.clamp(summary.roughness() / ROUGHEST, 0, 1),
 			EngineNoteSynth.Voice.of(summary.sound()));
 	}
 
@@ -546,11 +547,6 @@ public class EngineNoteSound extends AbstractTickableSoundInstance {
 		float asked = summary.availableTorque() > 0 ? Mth.clamp(summary.loadTorque() / summary.availableTorque(), 0, 1.3f) : 0;
 		return NoteThrottle.worked(asked, summary.sound()
 			.throttle());
-	}
-
-	/** An idling, naturally aspirated engine cracks softly; load and boost make each firing hit harder. */
-	static float sharpness(float load, float boost) {
-		return Mth.clamp(0.15f + 0.55f * Math.min(load, 1f) + 0.5f * Mth.clamp(boost, 0, 1), 0, 1);
 	}
 
 	/**

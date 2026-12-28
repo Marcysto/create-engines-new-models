@@ -241,7 +241,7 @@ public final class EngineNoteSynth {
 	private final NoteUndertone under = new NoteUndertone();
 	/** The one-offs played in this note's own stream: backfires, spits and a stopped crank rocking to rest. */
 	private final NoteBangs bangs = new NoteBangs();
-	private final NoteBurbles burbles;
+	final NoteBurbles burbles;
 	private volatile float bangLevel = 1;
 	private final NoteExit exit = new NoteExit();
 	private final NoteTipIn tipIn = new NoteTipIn();
