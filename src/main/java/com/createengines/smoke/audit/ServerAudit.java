@@ -378,7 +378,8 @@ public final class ServerAudit {
 		level.setBlock(pos, state, 3);
 		BlockState placed = level.getBlockState(pos);
 		if (placed.getBlock() != state.getBlock()) {
-			report.fail("lifecycle", label, "setBlock left " + placed + " (the block replaced itself on placement)");
+			report.fail("lifecycle", label, "setBlock left " + placed + " (the block replaced itself on placement) at "
+				+ pos.toShortString() + ", beside " + beside(level, pos));
 			return;
 		}
 		// The block's questions about itself must all be answerable in a real world
@@ -417,6 +418,17 @@ public final class ServerAudit {
 		report.check("lifecycle", label + " leaves no block entity behind", level.getBlockEntity(pos) == null,
 			"a block entity remained after the block was removed");
 		report.pass("lifecycle", label);
+	}
+
+	/** What stands against {@code pos}: a block just placed is only told to break by a neighbour. */
+	private static List<String> beside(ServerLevel level, BlockPos pos) {
+		List<String> beside = new ArrayList<>();
+		for (net.minecraft.core.Direction side : net.minecraft.core.Direction.values()) {
+			BlockState there = level.getBlockState(pos.relative(side));
+			if (!there.isAir())
+				beside.add(side.getName() + " " + there);
+		}
+		return beside;
 	}
 
 	private static void entityLifecycle(ServerLevel level, BlockPos pos, BlockState state, BlockEntity entity, String label,

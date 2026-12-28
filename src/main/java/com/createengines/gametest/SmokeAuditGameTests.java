@@ -86,16 +86,19 @@ public class SmokeAuditGameTests {
 		conclude(helper, report);
 	}
 
+	/** A sweep's own fixed ground: this test's structure moves between runs, and put sweeps onto other tests' engines. */
+	private static BlockPos sweepOrigin(GameTestHelper helper, int sweep) {
+		return new BlockPos(-6000 - 400 * sweep, helper.absolutePos(BlockPos.ZERO).getY() + 3, -6000);
+	}
+
 	/**
 	 * Every block in every sampled state, placed, queried, ticked, saved, loaded, given garbage data, asked for its
-	 * network packet and broken. The area is far from the test structures so nothing here disturbs them.
+	 * network packet and broken.
 	 */
 	@GameTest(template = "empty", timeoutTicks = 400)
 	public static void everyBlockSurvivesPlacementTickingSavingAndBreaking(GameTestHelper helper) {
 		SmokeReport report = new SmokeReport("lifecycle");
-		BlockPos origin = helper.absolutePos(BlockPos.ZERO)
-			.offset(6000, 3, 6000);
-		ServerAudit.lifecycle(helper.getLevel(), origin, report);
+		ServerAudit.lifecycle(helper.getLevel(), sweepOrigin(helper, 0), report);
 		conclude(helper, report);
 	}
 
@@ -103,11 +106,9 @@ public class SmokeAuditGameTests {
 	@GameTest(template = "empty", batch = "smoke-wear-lifecycle", timeoutTicks = 400)
 	public static void everyBlockSurvivesPlacementTickingSavingAndBreakingWithTheWearModeOn(GameTestHelper helper) {
 		SmokeReport report = new SmokeReport("lifecycle-wear");
-		BlockPos origin = helper.absolutePos(BlockPos.ZERO)
-			.offset(6400, 3, 6000);
 		GameTestConfig.wearMode(true);
 		try {
-			ServerAudit.lifecycle(helper.getLevel(), origin, report);
+			ServerAudit.lifecycle(helper.getLevel(), sweepOrigin(helper, 1), report);
 		} finally {
 			GameTestConfig.wearMode(false);
 		}
@@ -118,9 +119,7 @@ public class SmokeAuditGameTests {
 	@GameTest(template = "empty", batch = "smoke-hostile", timeoutTicks = 400)
 	public static void everyBlockEntitySurvivesBadNumbersInItsSave(GameTestHelper helper) {
 		SmokeReport report = new SmokeReport("hostile");
-		BlockPos origin = helper.absolutePos(BlockPos.ZERO)
-			.offset(6800, 3, 6000);
-		ServerAudit.hostileNumbers(helper.getLevel(), origin, report);
+		ServerAudit.hostileNumbers(helper.getLevel(), sweepOrigin(helper, 2), report);
 		conclude(helper, report);
 	}
 
