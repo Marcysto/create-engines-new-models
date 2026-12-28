@@ -193,6 +193,9 @@ changes how an existing engine behaves says so in its changelog. More on
   parts, one pipe of plant oil, no spark plug or battery, or gasoline with a spark plug for a small engine that revs hard.
   It burns oil as it runs. With a camshaft geared **1:1** to the crank and a Supercharger in its intake it is a blown diesel:
   a lot of torque from a short engine, which does not run at all without the blower. Its goggles say which of the two it is.
+  The Timing Tool spaces their firings inside one turn (an inline four fires every 90 degrees), the goggles and the Display
+  Link give the firing order over that turn, and the Bank Builder fills a two-stroke crank with Ported Cylinders, keeping the
+  ports in a precision build. A blown one takes the Compression Brake; a crankcase one has no valve for a brake to work.
 - New, **more for KubeJS** (1.21.1; the 1.20.1 build does not have these): a startup script can make cylinders, cylinder
   heads and flywheels of a pack's own (`create_engines:cylinder`, `cylinder_head` and `flywheel` block types) with their own
   textures, part effects and masses. A server script's `CreateEnginesEvents.data` adds fuels, retunes cylinders and precision
@@ -297,8 +300,9 @@ changes how an existing engine behaves says so in its changelog. More on
   quieter at any load, to leave room for the growl. No ID or setting changed. New synced key `SoundThrottle`.
 - Changed (existing engines sound different), **the note swells and dies away with the throttle**: a pressure plate or a lever
   on a Throttle used to turn the note up and down all at once, like a brake switching in. It now swells over about a second as
-  the throttle opens and dies down over about two as it shuts, its crack and growl with it. The overrun's pops still come as
-  soon as you let off. No ID, key or setting changed.
+  the throttle opens and dies down over about two as it shuts, its crack and growl with it. A load coming onto or off the
+  shaft is heard the same way, and the bark of a stabbed throttle is much softer. The overrun's pops still come as soon as you
+  let off. No ID, key or setting changed.
 - Changed, **turbos and superchargers breathe**: a turbo's whistle was close to a pure tone and is now singing air, never quite
   still, with the blades chopping the rush round it; a supercharger's whir comes a lobeful at a time under the same whine.
   Letting off the throttle, or opening a wastegate, now makes the compressor flutter: a quick run of soft bursts that slows
