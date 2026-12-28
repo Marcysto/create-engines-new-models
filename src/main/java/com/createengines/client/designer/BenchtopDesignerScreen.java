@@ -715,6 +715,19 @@ public class BenchtopDesignerScreen extends AbstractContainerScreen<BenchtopDesi
 			layer(key == GLFW.GLFW_KEY_PAGE_UP ? 1 : -1);
 			return true;
 		}
+		// Over a slot the numbers move stacks, as in any inventory
+		if (key >= GLFW.GLFW_KEY_1 && key <= GLFW.GLFW_KEY_3 && hoveredSlot == null) {
+			show(Mode.values()[key - GLFW.GLFW_KEY_1]);
+			return true;
+		}
+		if (mode != Mode.DYNO) {
+			if (DesignerKeys.arrow(view.camera, key, hasShiftDown()))
+				return true;
+			if (key == GLFW.GLFW_KEY_C) {
+				view.camera.nextCorner();
+				return true;
+			}
+		}
 		if (mode == Mode.BUILD && view.holds(mouseX(), mouseY())) {
 			DesignerEditor.Aim aim = aim(mouseX(), mouseY());
 			switch (key) {
@@ -736,6 +749,19 @@ public class BenchtopDesignerScreen extends AbstractContainerScreen<BenchtopDesi
 			}
 		}
 		return super.keyPressed(key, scan, modifiers);
+	}
+
+	@Override
+	public boolean charTyped(char typed, int modifiers) {
+		int notches = DesignerKeys.zoom(typed);
+		if (notches == 0 || search.isFocused() || mode == Mode.DYNO)
+			return super.charTyped(typed, modifiers);
+		// Towards what the mouse is on, as the wheel goes, or else the middle of the view
+		if (view.holds(mouseX(), mouseY()))
+			view.zoom(notches, mouseX(), mouseY());
+		else
+			view.camera.zoom(notches);
+		return true;
 	}
 
 	/** Turns the held block before it is put down, or with none in the hand the block pointed at. */

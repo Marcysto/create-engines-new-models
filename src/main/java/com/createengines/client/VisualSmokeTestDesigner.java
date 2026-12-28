@@ -151,7 +151,10 @@ final class VisualSmokeTestDesigner {
 			.setWindowed(640, 480)));
 		over(start + 1067, at -> at.tabsX() + 77, at -> 10);
 		STEPS.add(new Step(start + 1080, () -> shot("designer_640")));
-		STEPS.add(new Step(start + 1090, () -> Minecraft.getInstance()
+		// The list of controls is at its longest against the smallest screen
+		over(start + 1082, at -> at.toolX(7), at -> at.toolY(7));
+		STEPS.add(new Step(start + 1086, () -> shot("designer_640_help")));
+		STEPS.add(new Step(start + 1090,() -> Minecraft.getInstance()
 			.stop()));
 	}
 

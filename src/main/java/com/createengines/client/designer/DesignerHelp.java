@@ -15,7 +15,7 @@ import net.minecraft.network.chat.Component;
 final class DesignerHelp {
 
 	private static final List<String> BUILDING = List.of("place", "row", "take", "take_part", "pick", "turn", "dial", "next_dial", "undo");
-	private static final List<String> VIEWING = List.of("look", "look_held", "move", "zoom", "layer", "all");
+	private static final List<String> VIEWING = List.of("look", "look_held", "move", "zoom", "layer", "all", "corner", "modes");
 
 	/** A row's height, a heading's, and the card's margin inside its frame. */
 	private static final int ROW = 11, HEADING = 14, PAD = 10;

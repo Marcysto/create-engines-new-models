@@ -187,12 +187,14 @@ final class CEDesignerLang {
 		control("next_dial", "Tab", "Move on to its next dial");
 		control("undo", "Ctrl + Z / Y", "Undo and redo");
 		raw("designer.help.heading.view", "View");
-		control("look", "Drag, empty handed", "Look around");
+		control("look", "Empty drag, arrows", "Look around");
 		control("look_held", "Alt or wheel drag", "Look around while holding");
-		control("move", "Right drag", "Move the view");
-		control("zoom", "Wheel", "Zoom");
+		control("move", "Right drag, Shift + arrows", "Move the view");
+		control("zoom", "Wheel, + / -", "Zoom");
 		control("layer", "Shift + wheel", "Change layer");
 		control("all", "F", "Show the whole build");
+		control("corner", "C", "Look from the next corner");
+		control("modes", "1 / 2 / 3", "Build, Dyno, Run");
 	}
 
 	private static void control(String row, String press, String does) {
@@ -220,8 +222,8 @@ final class CEDesignerLang {
 		raw("designer.screen.tip.layer_up", "A layer up (Page Up)");
 		raw("designer.screen.tip.layer", "Work on layer %1$s: hides the ones above, and blocks can stand on nothing");
 		raw("designer.screen.tip.frame", "Bring the whole build into view (F)");
-		raw("designer.screen.tip.corner", "Look from the next corner");
-		raw("designer.screen.tip.clear", "Take everything off, back into the stash");
+		raw("designer.screen.tip.corner", "Look from the next corner (C)");
+		raw("designer.screen.tip.clear","Take everything off, back into the stash");
 		raw("designer.screen.tip.clear.sure", "Click again to take everything off");
 		raw("designer.screen.tip.stash", "The designer's stash: parts taken off the build come here, and packing pays from here first");
 	}
