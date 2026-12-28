@@ -44,7 +44,8 @@ order and the crank animates with them. Layouts are inline, V, flat, W, X and ro
 for bigger engines. A V can run one camshaft in its valley, which keeps every head face free for pipes.
 
 The **Bank Builder** lays out a whole inline, V, flat, W or X bank in one click, fitting the spark plugs you carry and
-adding a cam line if you have a camshaft and lobes. The **Timing Tool** sets the firing order. A **Blueprint** records an
+adding a cam line if you have a camshaft and lobes; it fills a two-stroke crank with Ported Cylinders. The **Timing
+Tool** sets the firing order. A **Blueprint** records an
 engine's layout and every dial, copies the tune to another engine of the same build, builds it again from the parts you
 carry, exports it as a Create schematic or as text, and hangs on the wall in a Framed Blueprint.
 
@@ -117,13 +118,16 @@ overheating engine loses power, up to about a quarter at 165 (servers can turn t
 coolant loop, and an **Exhaust Heat Exchanger** turns exhaust into heat for basins and boilers.
 
 A redstone signal on a camshaft line closes its fuel rack, and full strength cuts the fuel. A **Compression Brake** (on
-pistons) or **Exhaust Brake** (on rotaries) is graded by redstone, stops an engine sooner and holds back a network that
-something else is turning.
+pistons with exhaust valves) or **Exhaust Brake** (on rotaries) is graded by redstone, stops an engine sooner and holds
+back a network that something else is turning.
 
 ## Power and control
 
 - Turbochargers (stacked, twin, variable-geometry, anti-lag), plain and variable-drive superchargers, and intercoolers.
 - Precision cylinders, heads, pistons and injectors, whose effects a data pack can retune.
+- **Two-strokes**, which fire every turn. A Mechanical Saw cuts ports into a Cylinder. With no camshaft it is pumped by its
+  crankcase and runs on one pipe of plant oil, or on gasoline with a spark plug; with a camshaft geared 1:1 and a
+  Supercharger it is a blown diesel, which takes the Compression Brake.
 - **Hi-flow manifolds** that drop in for the standard ones. Wide all the way through, they add about a quarter more torque
   on a V8 at full speed and give back a few percent when slow.
 - Flywheels. A rough engine is rated for less, and rotating mass smooths it.

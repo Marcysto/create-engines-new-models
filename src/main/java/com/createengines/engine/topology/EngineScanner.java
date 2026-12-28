@@ -479,6 +479,8 @@ public final class EngineScanner {
 		double lobeLeaderTdc = Double.NaN;
 		int chamber = -1;
 		boolean injectorAssist;
+		/** A Ported Cylinder's: a two-stroke. */
+		boolean ported;
 		/** Part effects of a pack's or an addon's own blocks in this cylinder, each once (see {@link #addEffect}). */
 		List<String> effects = List.of();
 
@@ -495,7 +497,7 @@ public final class EngineScanner {
 		Cylinder build() {
 			return new Cylinder(pos, throwPos, bore, tdcAngle, head, lobe, camLine, lobeAngle, intake, exhaust,
 				faults, ignition.sparkPlug(), precision, sense, lobeLeaderTdc, chamber, List.copyOf(effects), injectorAssist,
-				ignition.coil(), ignition.plasma());
+				ignition.coil(), ignition.plasma(), ported);
 		}
 
 		CylinderDraft copyAsChamber(int chamber) {
@@ -588,6 +590,7 @@ public final class EngineScanner {
 			draft.faults |= CylinderFault.NO_ROD.bit();
 		if (((CylinderBlock) state.getBlock()).precision())
 			draft.precision |= PrecisionParts.BORE;
+		draft.ported = ((CylinderBlock) state.getBlock()).ported();
 		draft.addEffect(state.getBlock());
 		if (state.getValue(CylinderBlock.FORGED_PISTON))
 			draft.precision |= PrecisionParts.PISTON;
@@ -634,8 +637,9 @@ public final class EngineScanner {
 		// A cam beside the cylinder block works the valves through pushrods, which leaves the head's faces for pipes
 		if (draft.lobe == null)
 			draft.lobe = LobeBesideBlock.find(this::state, pos, bore);
+		// A ported cylinder with no cam is the two-stroke its crankcase pumps, which needs none
 		if (draft.lobe == null)
-			draft.faults |= CylinderFault.NO_CAM.bit();
+			draft.faults |= draft.ported ? 0 : CylinderFault.NO_CAM.bit();
 		else {
 			draft.camLine = camLine(draft.lobe);
 			if (camLines.get(draft.camLine)
@@ -648,6 +652,7 @@ public final class EngineScanner {
 				draft.lobeAngle = lobe.lobeAngle();
 		}
 		draft.faults = CarburettorFit.apply(draft.faults | portFaults(draft), ports, draft.intake, this::state);
+		draft.faults = BlowerFit.apply(draft.faults, draft.ported, draft.lobe != null, ports, draft.intake);
 		return draft;
 	}
 

@@ -239,6 +239,11 @@ public final class CylinderModel implements Breather {
 		return drive.ported();
 	}
 
+	/** Whether this is a two-stroke piston, which fires once every turn of the crank, not every other. */
+	public boolean twoStroke() {
+		return drive instanceof PortedDrive;
+	}
+
 	/** Whether only a spark lights a charge here, as in a rotor chamber. */
 	public boolean sparkOnly() {
 		return drive.sparkOnly();
@@ -300,7 +305,7 @@ public final class CylinderModel implements Breather {
 	 * Only meaningful when the cam is phase-locked.
 	 */
 	public double timingError(int direction) {
-		double error = (2 * lobeAngle - direction * tdcCrankAngle) % 360;
+		double error = (lobeAngle / drive.camRatio() - direction * tdcCrankAngle) % 360;
 		if (error > 180)
 			error -= 360;
 		if (error <= -180)
@@ -308,9 +313,15 @@ public final class CylinderModel implements Breather {
 		return error;
 	}
 
-	/** Rotor angle at which the cam fires this cylinder, assuming the cam is phase-locked. */
+	/**
+	 * Rotor angle, of the engine's 720, at which this cylinder fires, assuming it is in time ({@link #isTimed}). A two-stroke
+	 * fires there, within the first turn, and again a turn later.
+	 */
 	public double firingRotorAngle() {
-		return SimMath.wrap(2 * lobeAngle);
+		if (!twoStroke())
+			return SimMath.wrap(lobeAngle / drive.camRatio());
+		// A crankcase two-stroke has no cam: it fires as its piston reaches the top, whichever way round it turns
+		return SimMath.wrap(drive.ported() ? turning * tdcCrankAngle : lobeAngle, PortedDrive.CYCLE);
 	}
 
 	public @Nullable Camshaft camshaft() {
@@ -333,8 +344,8 @@ public final class CylinderModel implements Breather {
 	 * the crank mirrors the offset, like everything else about timing.
 	 */
 	public void shareLobe(double leaderTdc) {
-		forwardShift = SimMath.wrap(tdcCrankAngle - leaderTdc, 360) / 2;
-		reverseShift = SimMath.wrap(leaderTdc - tdcCrankAngle, 360) / 2;
+		forwardShift = SimMath.wrap(tdcCrankAngle - leaderTdc, 360) * drive.camRatio();
+		reverseShift = SimMath.wrap(leaderTdc - tdcCrankAngle, 360) * drive.camRatio();
 		lobeAngle = dialAngle + (turning > 0 ? forwardShift : reverseShift);
 	}
 
@@ -664,7 +675,7 @@ public final class CylinderModel implements Breather {
 			if (Tuning.quickThrottle)
 				topUp(port, v1, manifold);
 			double exhaustLift = exhaustCurve.at(mid);
-			if (brake != 0)
+			if (brake != 0 && drive.exhaustValve())
 				exhaustLift += CompressionBrake.lift(mid, brake);
 			double behind = exhaustPressure;
 			if (choke != 0)

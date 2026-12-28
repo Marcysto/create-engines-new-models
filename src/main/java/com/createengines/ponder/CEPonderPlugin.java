@@ -4,6 +4,7 @@ import com.createengines.CreateEngines;
 import com.createengines.registry.CECasingBlocks;
 import com.createengines.registry.CEBlocks;
 import com.createengines.registry.CEItems;
+import com.createengines.registry.CETwoStrokeBlocks;
 import com.tterrag.registrate.util.entry.ItemProviderEntry;
 import com.tterrag.registrate.util.entry.RegistryEntry;
 
@@ -34,7 +35,8 @@ public class CEPonderPlugin implements PonderPlugin {
 		scenes.forComponents(CEItems.FUEL_INJECTOR)
 			.addStoryBoard("mixture", AirFuelScenes::mixture);
 		scenes.forComponents(CEBlocks.CYLINDER, CEBlocks.CYLINDER_HEAD, CEItems.PISTON, CEItems.CONNECTING_ROD,
-				CEItems.LIGHT_CONNECTING_ROD, CEItems.HEAVY_CONNECTING_ROD, CEItems.FUEL_INJECTOR)
+				CEItems.LIGHT_CONNECTING_ROD, CEItems.HEAVY_CONNECTING_ROD, CEItems.FUEL_INJECTOR, CETwoStrokeBlocks.PORTED_CYLINDER,
+				CETwoStrokeBlocks.PRECISION_PORTED_CYLINDER)
 			.addStoryBoard("cylinder", CrankScenes::cylinder);
 		scenes.forComponents(CEBlocks.CAMSHAFT, CEBlocks.CAM_LOBE)
 			.addStoryBoard("camshaft", CrankScenes::camshaft);

@@ -90,10 +90,16 @@ final class EngineReadouts {
 			// A stopped engine's cylinders keep the result of the last cycle they ran, which is not firing now
 			if (state.turning() && model.lastCycle().result.fired())
 				firing++;
-			Camshaft camshaft = model.camshaft();
-			if (camshaft != null && camshaft.isPhaseLocked()) {
+			// A rotor's firings are listed below; a two-stroke piston fires again a turn after its first
+			if (model.isTimed() && !engine.layout.cylinders()
+				.get(i)
+				.rotary()) {
 				listedOutlets[listedCount] = base.outletOf()[i];
 				listed[listedCount++] = (float) model.firingRotorAngle();
+				if (model.twoStroke()) {
+					listedOutlets[listedCount] = base.outletOf()[i];
+					listed[listedCount++] = (float) model.firingRotorAngle() + 360;
+				}
 			}
 		}
 		// A rotor fires once a turn of the shaft, which in the engine's 720 degrees is twice; its three chambers are the
@@ -321,10 +327,10 @@ final class EngineReadouts {
 						continue;
 					actuated++;
 					CylinderModel model = engine.models.get(i);
-					if (model != null && camshaft.isPhaseLocked() && Float.isNaN(timing))
+					if (model != null && model.isTimed() && Float.isNaN(timing))
 						timing = (float) model.timingError(engine.sim.direction());
 				}
-				cam.updateStatus(engine.layout.primary(), (float) camshaft.ratio, camshaft.isPhaseLocked(),
+				cam.updateStatus(engine.layout.primary(), (float) camshaft.ratio, camshaft.inTime(), camshaft.servesTwoStroke(),
 					(float) engine.racks[line], actuated, timing);
 			}
 		}
@@ -371,8 +377,7 @@ final class EngineReadouts {
 		boolean piston = !cylinder.rotary();
 		CycleStats last = model == null ? null : model.lastCycle();
 		float timing = Float.NaN;
-		if (piston && model != null && model.camshaft() != null && model.camshaft()
-			.isPhaseLocked())
+		if (piston && model != null && model.camshaft() != null && model.isTimed())
 			timing = (float) model.timingError(engine.sim.direction());
 		FuelSpec fuel = model == null ? null : model.fuelSupply.fuel();
 		List<BlockPos> outlets = engine.exhaust.openings(cylinder.exhaust());

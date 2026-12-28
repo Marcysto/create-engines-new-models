@@ -1,0 +1,10 @@
+{
+  "type": "create:cutting",
+  "ingredients": [
+    {"type": "create_engines:new_part", "item": "create_engines:precision_cylinder"}
+  ],
+  "processing_time": 100,
+  "results": [
+    {"id": "create_engines:precision_ported_cylinder"}
+  ]
+}

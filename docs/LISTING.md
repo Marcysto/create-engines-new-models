@@ -187,6 +187,12 @@ changes how an existing engine behaves says so in its changelog. More on
 
 ## Changelog for 3.0.0
 
+- New, **two-strokes: the Ported Cylinder**, which fires every turn where a four-stroke fires every other one. A Mechanical
+  Saw cuts intake ports into a Cylinder, or into a Precision Cylinder for the precise one. It sits on the same crank throw
+  under the same head and takes the same pistons, rings, rod and injectors. With no camshaft its crankcase pumps it: a few
+  parts, one pipe of plant oil, no spark plug or battery, or gasoline with a spark plug for a small engine that revs hard.
+  It burns oil as it runs. With a camshaft geared **1:1** to the crank and a Supercharger in its intake it is a blown diesel:
+  a lot of torque from a short engine, which does not run at all without the blower. Its goggles say which of the two it is.
 - New, **more for KubeJS** (1.21.1; the 1.20.1 build does not have these): a startup script can make cylinders, cylinder
   heads and flywheels of a pack's own (`create_engines:cylinder`, `cylinder_head` and `flywheel` block types) with their own
   textures, part effects and masses. A server script's `CreateEnginesEvents.data` adds fuels, retunes cylinders and precision

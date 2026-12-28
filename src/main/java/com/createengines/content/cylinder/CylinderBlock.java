@@ -85,6 +85,7 @@ public class CylinderBlock extends DirectionalBlock
 	}
 
 	private final boolean precision;
+	private final boolean ported;
 
 	public CylinderBlock(Properties properties) {
 		this(properties, false);
@@ -92,8 +93,17 @@ public class CylinderBlock extends DirectionalBlock
 
 	/** @param precision a machined, liner-bored cylinder: higher compression and less wall friction */
 	public CylinderBlock(Properties properties, boolean precision) {
+		this(properties, precision, false);
+	}
+
+	/**
+	 * @param precision a machined, liner-bored cylinder: higher compression and less wall friction
+	 * @param ported    a two-stroke's barrel, with intake ports sawn in it: it fires every turn
+	 */
+	public CylinderBlock(Properties properties, boolean precision, boolean ported) {
 		super(properties);
 		this.precision = precision;
+		this.ported = ported;
 		registerDefaultState(defaultBlockState().setValue(FACING, Direction.UP)
 			.setValue(HAS_PISTON, false)
 			.setValue(FORGED_PISTON, false)
@@ -107,6 +117,11 @@ public class CylinderBlock extends DirectionalBlock
 	/** Whether this is the precision cylinder. */
 	public boolean precision() {
 		return precision;
+	}
+
+	/** Whether this is a ported (two-stroke) cylinder. */
+	public boolean ported() {
+		return ported;
 	}
 
 	@Override

@@ -1,5 +1,6 @@
 package com.createengines.engine.topology;
 
+import java.util.Arrays;
 import java.util.List;
 
 import com.createengines.engine.topology.FiringPlanner.Cylinder;
@@ -19,6 +20,8 @@ final class FiringScore {
 	private static final double NEIGHBOUR_WEIGHT = 0.001;
 
 	private final int n;
+	/** How many firings the cycle holds: one for each cylinder and one more for each two-stroke. */
+	private final int firings;
 	private final int direction;
 	private final int[] steps;
 	private final int[] splits;
@@ -27,14 +30,16 @@ final class FiringScore {
 	private final int[] crank;
 	private final double[] bore;
 	private final double[] share;
+	/** For a two-stroke, the index of its second firing; -1 for a cylinder that fires once. */
+	private final int[] second;
 
 	/** The cylinders to fire again when a throw's angle or split moves, or a leader's revolution, ascending. */
 	private final int[][] byThrow;
 	private final int[][] byLeader;
 
-	/** The rotor angle each cylinder fires at. */
+	/** The rotor angle of each firing: each cylinder's first under its own index, two-strokes' second ones after those. */
 	private final double[] fire;
-	/** Cylinder indices in firing order, ties by index. */
+	/** Firing indices in firing order, ties by index. */
 	private final int[] order;
 	private final int[] rank;
 	private final double[] oldFire;
@@ -50,23 +55,27 @@ final class FiringScore {
 		crank = new int[n];
 		bore = new double[n];
 		share = new double[n];
+		second = new int[n];
+		int count = n;
 		for (int i = 0; i < n; i++) {
 			Cylinder cylinder = cylinders.get(i);
 			crank[i] = cylinder.crank();
 			bore[i] = cylinder.bore();
 			share[i] = cylinder.share();
+			second[i] = cylinder.twoStroke() ? count++ : -1;
 		}
+		firings = count;
 		byThrow = dependents(steps.length, true);
 		byLeader = dependents(n, false);
-		fire = new double[n];
-		order = new int[n];
-		rank = new int[n];
-		oldFire = new double[n];
-		oldOrder = new int[n];
-		for (int i = 0; i < n; i++) {
+		fire = new double[firings];
+		order = new int[firings];
+		rank = new int[firings];
+		oldFire = new double[firings];
+		oldOrder = new int[firings];
+		for (int i = 0; i < firings; i++)
 			order[i] = i;
+		for (int i = 0; i < n; i++)
 			fire(i);
-		}
 		sort();
 	}
 
@@ -79,7 +88,7 @@ final class FiringScore {
 			for (int i = 0; i < n; i++)
 				if (throwKeys ? crank[i] == key || crank[leaders[i]] == key : leaders[i] == key)
 					list[count++] = i;
-			found[key] = java.util.Arrays.copyOf(list, count);
+			found[key] = Arrays.copyOf(list, count);
 		}
 		return found;
 	}
@@ -103,13 +112,13 @@ final class FiringScore {
 
 	/** Takes back the firings of the last {@code movedThrow} or {@code movedRevolution}. */
 	void undo() {
-		System.arraycopy(oldFire, 0, fire, 0, n);
-		System.arraycopy(oldOrder, 0, order, 0, n);
+		System.arraycopy(oldFire, 0, fire, 0, firings);
+		System.arraycopy(oldOrder, 0, order, 0, firings);
 	}
 
 	private void refire(int[] changed) {
-		System.arraycopy(fire, 0, oldFire, 0, n);
-		System.arraycopy(order, 0, oldOrder, 0, n);
+		System.arraycopy(fire, 0, oldFire, 0, firings);
+		System.arraycopy(order, 0, oldOrder, 0, firings);
 		for (int i : changed)
 			fire(i);
 		sort();
@@ -117,7 +126,8 @@ final class FiringScore {
 
 	/**
 	 * A cylinder that leads its lobe picks its revolution; one that shares a lobe fires as far after its leader as its top
-	 * dead centre is after the leader's, within one crank turn. A leader has a lower index than its followers.
+	 * dead centre is after the leader's, within one crank turn. A leader has a lower index than its followers. A two-stroke
+	 * has no revolution to pick: it fires within the first turn, and again in the second.
 	 */
 	private void fire(int i) {
 		double tdc = topDeadCentre(i);
@@ -126,6 +136,10 @@ final class FiringScore {
 			fire[i] = wrap(direction * tdc + (revolution[i] ? 360 : 0), FiringPlanner.CYCLE);
 		else
 			fire[i] = wrap(fire[leader] + wrap(direction * (tdc - topDeadCentre(leader)), 360), FiringPlanner.CYCLE);
+		if (second[i] >= 0) {
+			fire[i] = wrap(fire[i], 360);
+			fire[second[i]] = fire[i] + 360;
+		}
 	}
 
 	private double topDeadCentre(int i) {
@@ -134,7 +148,7 @@ final class FiringScore {
 
 	/** An insertion sort: quick here, as the order starts nearly right. */
 	private void sort() {
-		for (int i = 1; i < n; i++) {
+		for (int i = 1; i < firings; i++) {
 			int moving = order[i];
 			double angle = fire[moving];
 			int j = i - 1;
@@ -148,32 +162,51 @@ final class FiringScore {
 		}
 	}
 
-	/** The rotor angle each cylinder fires at, as a copy. */
+	/** The rotor angle each cylinder fires at (a two-stroke's first), as a copy. */
 	double[] fireAngles() {
+		return Arrays.copyOf(fire, n);
+	}
+
+	/** The rotor angle of every firing in the cycle, a two-stroke's two among them, as a copy. */
+	double[] firings() {
 		return fire.clone();
 	}
 
 	/** How bad the current choice is. */
 	double cost() {
-		double ideal = FiringPlanner.CYCLE / n;
+		double ideal = FiringPlanner.CYCLE / firings;
 		double cost = 0;
-		for (int i = 0; i < n; i++) {
-			double gap = i + 1 < n ? fire[order[i + 1]] - fire[order[i]]
-				: fire[order[0]] + FiringPlanner.CYCLE - fire[order[n - 1]];
+		for (int i = 0; i < firings; i++) {
+			double gap = i + 1 < firings ? fire[order[i + 1]] - fire[order[i]]
+				: fire[order[0]] + FiringPlanner.CYCLE - fire[order[firings - 1]];
 			double off = (gap - ideal) / ideal;
 			cost += off * off;
 		}
 
 		if (n > 2) {
-			for (int i = 0; i < n; i++)
+			for (int i = 0; i < firings; i++)
 				rank[order[i]] = i;
-			for (int i = 0; i + 1 < n; i++) {
-				int distance = Math.abs(rank[i] - rank[i + 1]);
-				distance = Math.min(distance, n - distance);
-				cost += NEIGHBOUR_WEIGHT / Math.max(1, distance);
-			}
+			for (int i = 0; i + 1 < n; i++)
+				cost += NEIGHBOUR_WEIGHT / Math.max(1, apart(i, i + 1));
 		}
 		return cost;
+	}
+
+	/** How many firings lie between the nearest firings of two cylinders, round the cycle. */
+	private int apart(int one, int other) {
+		int least = between(rank[one], rank[other]);
+		if (second[one] >= 0)
+			least = Math.min(least, between(rank[second[one]], rank[other]));
+		if (second[other] >= 0)
+			least = Math.min(least, between(rank[one], rank[second[other]]));
+		if (second[one] >= 0 && second[other] >= 0)
+			least = Math.min(least, between(rank[second[one]], rank[second[other]]));
+		return least;
+	}
+
+	private int between(int first, int last) {
+		int distance = Math.abs(first - last);
+		return Math.min(distance, firings - distance);
 	}
 
 	private static double wrap(double degrees, double period) {

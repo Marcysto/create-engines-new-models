@@ -20,7 +20,7 @@ public final class CECreativeOrder {
 		// The engine: crank, cylinders, heads, cams, flywheels
 		section("engine",
 		"crankshaft", "crank_throw", "light_crank_throw", "heavy_crank_throw", "balanced_crank_throw", "cylinder", "precision_cylinder",
-		"cylinder_head", "precision_cylinder_head", "rotor_housing", "cam_lobe", "camshaft", "cast_flywheel",
+		"ported_cylinder", "precision_ported_cylinder", "cylinder_head", "precision_cylinder_head", "rotor_housing", "cam_lobe", "camshaft", "cast_flywheel",
 		"dual_mass_flywheel"),
 
 		// Parts fitted into it

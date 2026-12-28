@@ -44,6 +44,16 @@ interface CycleDrive {
 	default void fit(@Nullable Camshaft camshaft) {
 	}
 
+	/** The camshaft speed, as a share of the crank's, that keeps a cylinder driven this way in time. */
+	default double camRatio() {
+		return Camshaft.FOUR_STROKE_RATIO;
+	}
+
+	/** Whether there is an exhaust valve for a compression brake to open. */
+	default boolean exhaustValve() {
+		return true;
+	}
+
 	/**
 	 * The cycle angle the intake opens by and a cycle ends on: the cam's, unless the intake ports are cut in the barrel and
 	 * follow the piston.

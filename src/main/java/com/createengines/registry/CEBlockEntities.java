@@ -103,7 +103,8 @@ public final class CEBlockEntities {
 	public static final BlockEntityEntry<CylinderBlockEntity> CYLINDER = REGISTRATE
 		.blockEntity("cylinder", CylinderBlockEntity::new)
 		.visual(() -> CylinderVisual::new)
-		.validBlocks(CEBlocks.CYLINDER, CEBlocks.PRECISION_CYLINDER)
+		.validBlocks(CEBlocks.CYLINDER, CEBlocks.PRECISION_CYLINDER, CETwoStrokeBlocks.PORTED_CYLINDER,
+			CETwoStrokeBlocks.PRECISION_PORTED_CYLINDER)
 		.renderer(() -> EnginePartRenderers.Cylinder::new)
 		.register();
 

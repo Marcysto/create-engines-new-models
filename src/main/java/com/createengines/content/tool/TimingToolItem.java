@@ -158,7 +158,7 @@ public class TimingToolItem extends Item {
 
 	/**
 	 * What timing an engine did: the plan it set, and how many cylinders were left out of it. The plan is null if the
-	 * engine had no working cylinder with a cam lobe to time. {@code lines} is how many crankshafts it was timed across.
+	 * engine had no working cylinder to time. {@code lines} is how many crankshafts it was timed across.
 	 */
 	public record Result(@Nullable Plan plan, int skipped, int cylinders, int lines, int rotors,
 						 double rotorDeviation) {
@@ -235,7 +235,7 @@ public class TimingToolItem extends Item {
 			return;
 		}
 		if (result.plan() != null)
-			report(player, result.plan(), result.skipped());
+			report(player, result.plan(), result.skipped(), result.cylinders());
 		if (result.rotors() > 0)
 			reportRotors(player, result, result.plan() == null);
 		if (result.lines() > 1)
@@ -248,7 +248,7 @@ public class TimingToolItem extends Item {
 			CETriggers.EVENT.get()
 				.trigger(server, Milestone.TOOL_USED);
 		Plan plan = result.plan();
-		boolean pistonsTimed = plan != null && plan.even() && plan.order().length >= 4;
+		boolean pistonsTimed = plan != null && plan.even() && result.cylinders() >= 4;
 		boolean rotorsTimed = result.rotorsEven() && result.rotors() >= 2 && (plan == null || plan.even());
 		if ((pistonsTimed || rotorsTimed) && player instanceof ServerPlayer server)
 			CETriggers.EVENT.get()
@@ -318,9 +318,9 @@ public class TimingToolItem extends Item {
 			}
 		for (int i = 0; i < lobeAngles.length; i++)
 			job.lobeEntities()
-				.get(i).lobeAngle.setValue((int) Math.round(plan.lobeAngles()[i] / FiringPlanner.LOBE_STEP));
+				.get(i).lobeAngle.setValue(lobeStep(plan.lobeAngles()[i]));
 
-		double deviation = rotorJobs.isEmpty() ? 0 : timeRotors(rotorJobs, style, direction, plan.fireAngles());
+		double deviation = rotorJobs.isEmpty() ? 0 : timeRotors(rotorJobs, style, direction, plan.firings());
 		return new Result(plan, job.skipped(), job.cylinders()
 			.size(), layout.lines(), rotorJobs.size(), deviation);
 	}
@@ -367,6 +367,11 @@ public class TimingToolItem extends Item {
 		return Math.floorMod((int) Math.round(angle / FiringPlanner.THROW_STEP), (int) (360 / FiringPlanner.THROW_STEP));
 	}
 
+	/** The value a lobe's scroll box takes for {@code angle} cam degrees. */
+	private static int lobeStep(double angle) {
+		return Math.floorMod((int) Math.round(angle / FiringPlanner.LOBE_STEP), (int) (360 / FiringPlanner.LOBE_STEP));
+	}
+
 	/** Which way the crank turns, +1 if it is stopped. */
 	private static int direction(Level level, EngineLayout layout) {
 		if (level.getBlockEntity(layout.primary()) instanceof CrankshaftBlockEntity crank)
@@ -374,7 +379,10 @@ public class TimingToolItem extends Item {
 		return 1;
 	}
 
-	/** Collects the working cylinders that have a cam lobe to be timed by, with the throws and lobes they use. */
+	/**
+	 * Collects the working cylinders that have something to be timed by, with the throws and lobes they use: a cam lobe, or
+	 * for a crankcase two-stroke, which has none, its throw alone.
+	 */
 	private static Job plan(Level level, EngineLayout layout) {
 		Map<BlockPos, Integer> throwIndex = new LinkedHashMap<>();
 		Map<BlockPos, Integer> lobeIndex = new LinkedHashMap<>();
@@ -387,11 +395,13 @@ public class TimingToolItem extends Item {
 			// A rotor has no cam, and is timed by its own eccentric (see timeRotors)
 			if (cylinder.rotary())
 				continue;
+			boolean crankcase = cylinder.ported() && !cylinder.uniflow();
 			BlockPos lobe = cylinder.lobe();
-			if (CylinderFault.disables(cylinder.faults()) || lobe == null
+			CamshaftBlockEntity cam = lobe != null && level.getBlockEntity(lobe) instanceof CamshaftBlockEntity found
+				? found : null;
+			if (CylinderFault.disables(cylinder.faults())
 				|| !(level.getBlockEntity(cylinder.throwPos()) instanceof CrankshaftBlockEntity crank)
-				|| crank.throwAngle == null || !(level.getBlockEntity(lobe) instanceof CamshaftBlockEntity cam)
-				|| cam.lobeAngle == null) {
+				|| crank.throwAngle == null || !crankcase && (cam == null || cam.lobeAngle == null)) {
 				skipped++;
 				continue;
 			}
@@ -400,7 +410,7 @@ public class TimingToolItem extends Item {
 					throwSenses.add(cylinder.sense());
 				return throwEntities.size() - 1;
 			});
-			int lobeNumber = lobeIndex.computeIfAbsent(lobe, $ -> {
+			int lobeNumber = crankcase ? -1 : lobeIndex.computeIfAbsent(lobe, $ -> {
 				lobeEntities.add(cam);
 				return lobeEntities.size() - 1;
 			});
@@ -410,14 +420,13 @@ public class TimingToolItem extends Item {
 			double share = SplitPins.share(at -> level.getBlockState(at), cylinder.throwPos(), cylinder.pos());
 			double bore = Math.round(((cylinder.tdcAngle() + cylinder.sense() * (crank.throwAngle() + share * crank.splitAngle()))
 				% 360 + 360) % 360 * 100) / 100d;
-			cylinders.add(new FiringPlanner.Cylinder(throwNumber, bore, lobeNumber, share));
+			cylinders.add(new FiringPlanner.Cylinder(throwNumber, bore, lobeNumber, share, cylinder.ported()));
 		}
 		return new Job(cylinders, List.copyOf(throwIndex.keySet()), throwEntities, throwSenses, List.copyOf(lobeIndex.keySet()),
 			lobeEntities, skipped);
 	}
 
-	private static void report(Player player, Plan plan, int skipped) {
-		int count = plan.order().length;
+	private static void report(Player player, Plan plan, int skipped, int count) {
 		StringBuilder order = new StringBuilder();
 		for (int index : plan.order()) {
 			if (!order.isEmpty())
@@ -430,7 +439,8 @@ public class TimingToolItem extends Item {
 			message = CELang.translate("tool.timing_tool.single")
 				.component();
 		else if (plan.even())
-			message = CELang.translate("tool.timing_tool.even", count, Math.round(720f / count), order.toString())
+			message = CELang.translate("tool.timing_tool.even", count, Math.round(720f / plan.firings().length),
+					order.toString())
 				.component();
 		else {
 			colour = ChatFormatting.GOLD;
@@ -463,7 +473,7 @@ public class TimingToolItem extends Item {
 	/** The gaps between firings, in degrees, in firing order, for the message. */
 	private static String gaps(Plan plan) {
 		StringBuilder text = new StringBuilder();
-		double[] intervals = FiringPlanner.intervals(plan.fireAngles());
+		double[] intervals = FiringPlanner.intervals(plan.firings());
 		java.util.Arrays.sort(intervals);
 		double last = Double.NaN;
 		for (double gap : intervals) {

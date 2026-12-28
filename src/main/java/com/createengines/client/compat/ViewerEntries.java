@@ -12,6 +12,7 @@ import com.createengines.registry.CEItems;
 import com.createengines.registry.CELang;
 import com.createengines.registry.CEPackBlocks;
 import com.createengines.registry.CEPackItems;
+import com.createengines.registry.CETwoStrokeBlocks;
 
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -78,7 +79,8 @@ public final class ViewerEntries {
 
 	/** Every installable part and where it goes. */
 	public static List<Part> parts() {
-		List<ItemStack> cylinders = stacks(CEBlocks.CYLINDER.asStack(), CEBlocks.PRECISION_CYLINDER.asStack());
+		List<ItemStack> cylinders = stacks(CEBlocks.CYLINDER.asStack(), CEBlocks.PRECISION_CYLINDER.asStack(),
+			CETwoStrokeBlocks.PORTED_CYLINDER.asStack(), CETwoStrokeBlocks.PRECISION_PORTED_CYLINDER.asStack());
 		List<ItemStack> headsAndRotors = stacks(CEBlocks.CYLINDER_HEAD.asStack(), CEBlocks.PRECISION_CYLINDER_HEAD.asStack(),
 			CEBlocks.ROTOR_HOUSING.asStack());
 		List<Part> parts = new ArrayList<>();

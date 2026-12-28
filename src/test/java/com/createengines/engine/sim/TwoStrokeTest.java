@@ -234,6 +234,85 @@ class TwoStrokeTest {
 	}
 
 	@Test
+	void aTwoStrokeCamIsTimedByItsAngleItselfAndAFourStrokeCamByTwiceIt() {
+		Camshaft cam = new Camshaft();
+		cam.ratio = 1;
+		CylinderModel uniflow = CylinderModel.uniflow(CylinderSpec.CRUDE, 100, cam, 107.5);
+		assertEquals(7.5, uniflow.timingError(1), 1e-9);
+		assertEquals(107.5, uniflow.firingRotorAngle(), 1e-9);
+		// Turning the other way it reaches top dead centre at the mirror angle
+		assertEquals(-152.5, uniflow.timingError(-1), 1e-9);
+
+		CylinderModel four = new CylinderModel(CylinderSpec.CRUDE, CamProfile.BASIC, 100, new Camshaft(), 53.75);
+		assertEquals(7.5, four.timingError(1), 1e-9);
+		assertEquals(107.5, four.firingRotorAngle(), 1e-9);
+	}
+
+	@Test
+	void aCrankcaseTwoStrokeFiresAsItsPistonReachesTheTopWhicheverWayItTurns() {
+		CylinderModel crankcase = CylinderModel.crankcase(CylinderSpec.CRUDE, 100);
+		assertTrue(crankcase.twoStroke());
+		assertEquals(100, crankcase.firingRotorAngle(), 1e-9);
+		crankcase.setDirection(-1);
+		assertEquals(260, crankcase.firingRotorAngle(), 1e-9);
+		assertFalse(new CylinderModel(CylinderSpec.CRUDE, CamProfile.BASIC, 0, new Camshaft(), 0).twoStroke());
+		assertFalse(CylinderModel.rotary(CylinderSpec.ROTARY, CamProfile.ROTARY, 0, 0).twoStroke());
+	}
+
+	/** A compression brake opens an exhaust valve, and a crankcase engine's exhaust is a hole in the barrel. */
+	@Test
+	void aCompressionBrakeWorksABlownTwoStrokeAndNothingOnACrankcaseOne() {
+		for (Kind kind : new Kind[] { Kind.CRANKCASE, Kind.UNIFLOW }) {
+			double[] work = new double[2];
+			for (int braked = 0; braked < 2; braked++) {
+				Engine engine = build(kind, kind.fuel, 4);
+				for (CylinderModel cylinder : engine.sim.cylinders()) {
+					cylinder.rack = 0;
+					cylinder.brake = braked;
+				}
+				engine.run(64, 200);
+				for (CylinderModel cylinder : engine.sim.cylinders())
+					work[braked] += cylinder.lastCycle().work;
+			}
+			if (kind == Kind.CRANKCASE)
+				assertEquals(work[0], work[1], 0, "no valve to open");
+			else
+				assertTrue(work[1] < 5 * Math.min(work[0], -1e-9), "braked " + work[1] + " against " + work[0]);
+		}
+	}
+
+	@Test
+	void aSharedLobeFiresEachTwoStrokeAtItsOwnTopDeadCentre() {
+		Camshaft cam = new Camshaft();
+		cam.ratio = 1;
+		CylinderModel follower = CylinderModel.uniflow(CylinderSpec.CRUDE, 90, cam, 0);
+		follower.shareLobe(0);
+		assertEquals(90, follower.lobeShift(), 1e-9);
+		assertEquals(0, follower.timingError(1), 1e-9);
+		// Reversed, its top dead centre comes the other way round from the first one's
+		follower.setDirection(-1);
+		assertEquals(270, follower.lobeShift(), 1e-9);
+		assertEquals(0, follower.timingError(-1), 1e-9);
+	}
+
+	@Test
+	void aCamshaftIsInTimeForWhatItServes() {
+		Camshaft plain = new Camshaft();
+		new CylinderModel(CylinderSpec.CRUDE, CamProfile.BASIC, 0, plain, 0);
+		assertFalse(plain.servesTwoStroke());
+		assertTrue(plain.inTime());
+		plain.ratio = 1;
+		assertFalse(plain.inTime());
+
+		Camshaft ported = new Camshaft();
+		CylinderModel.uniflow(CylinderSpec.CRUDE, 0, ported, 0);
+		assertTrue(ported.servesTwoStroke());
+		assertFalse(ported.inTime(), "half speed is half of what a two-stroke needs");
+		ported.ratio = 1;
+		assertTrue(ported.inTime());
+	}
+
+	@Test
 	void aUniflowCamshaftGearedHalfSpeedInjectsEveryOtherTurn() {
 		Engine engine = build(Kind.UNIFLOW, FuelSpec.DIESEL, 1);
 		engine.cylinder().camshaft().ratio = 0.5;

@@ -137,11 +137,19 @@ public record EngineLayout(BlockPos primary, Axis axis, List<Segment> segments, 
 	public record Cylinder(BlockPos pos, BlockPos throwPos, Direction bore, double tdcAngle, @Nullable BlockPos head,
 						   @Nullable BlockPos lobe, int camLine, double lobeAngle, int intake, int exhaust,
 						   int faults, boolean sparkPlug, int precision, int sense, double lobeLeaderTdc, int chamber,
-						   List<String> effects, boolean injectorAssist, boolean ignitionCoil, boolean plasma) {
+						   List<String> effects, boolean injectorAssist, boolean ignitionCoil, boolean plasma, boolean ported) {
 
 		/** Whether this is one chamber of a Wankel rotor rather than a piston in a bore. */
 		public boolean rotary() {
 			return chamber >= 0;
+		}
+
+		/**
+		 * Whether this is a two-stroke with exhaust valves on a camshaft, which only a blower fills; a ported cylinder with no
+		 * cam at all is pumped by the crankcase instead. A cam cut off by a plain shaft still makes it the blown kind.
+		 */
+		public boolean uniflow() {
+			return ported && (lobe != null || CylinderFault.BROKEN_CAM.in(faults));
 		}
 	}
 

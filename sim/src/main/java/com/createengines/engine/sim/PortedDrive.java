@@ -88,6 +88,18 @@ record PortedDrive(boolean cammed, double portFlow, double pumping, double scave
 			camshaft.serveTwoStroke();
 	}
 
+	/** A crankcase engine's exhaust is a port in the barrel. */
+	@Override
+	public boolean exhaustValve() {
+		return cammed;
+	}
+
+	/** A two-stroke's cam turns once for each firing, so once for each turn of the crank. */
+	@Override
+	public double camRatio() {
+		return 1;
+	}
+
 	/** Where the piston is in cycle degrees of 720: bottom dead centre is 0, firing top dead centre 360. */
 	private static double portCycle(double pistonAngle) {
 		return SimMath.wrap(2 * pistonAngle + 360);

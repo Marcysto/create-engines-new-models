@@ -1423,8 +1423,10 @@ Variable-Drive Supercharger = Variable-Geometry Turbocharger.**
   touching two lobes takes the first the scanner finds (`LobeBesideBlock.find`). The
   extras use the player's real inventory even when creative (a creative builder otherwise has everything and would
   put plugs in every diesel), and a creative player's stack is not used up. The line still has to be geared to half the
-  crank's speed, and the Timing Tool times the lobes. Advancement: Cam Included (`CAMS_LAID`). (The Timing Tool already
-  planned rotor housings; the "rotors are not planned" note above was out of date.)
+  crank's speed (at the crank's own speed for a blown two-stroke), and the Timing Tool times the lobes. Advancement: Cam
+  Included (`CAMS_LAID`). (The Timing Tool already planned rotor housings; the "rotors are not planned" note above was out
+  of date.) A crank whose cylinders are all two-strokes, or an empty one and a builder carrying only Ported Cylinders, is
+  filled with them, and the precision swap keeps the ports.
 - **Muffler** (`MufflerBlock`, `engine.sim.Muffling`). An inline exhaust duct like the intercooler: pipes join its two
   ends. It changes sound only: no power, no back-pressure, no simulation change at all. The scanner lists the mufflers on
   each exhaust `PortNetwork` and, as for turbos, whether the run can go round them (`parallel`). A run is fully muffled by
@@ -2023,6 +2025,13 @@ size, a braked cylinder took up to 3676 SU and never overstressed it.
 A compression release can give back no more than the work of squeezing the charge once a cycle, which is why the pistons'
 share does not rise further with a bigger valve. Releasing twice a cycle, as some real engine brakes do, would be the way to
 a stronger one. The exhaust brake's strength is set by `ExhaustBrake.PRESSURE` alone and scales almost in proportion to it.
+
+**Two-strokes (3.0, 2026-12-27), four crude cylinders measured the same way.** A blown one releases every turn and takes
+19 to 43% of its rated peak at signal 5 to 15 (32 to 128 RPM), more than the four-stroke. A crankcase one has no exhaust
+valve, so the Compression Brake does nothing to it. The Exhaust Brake, which acts on rotors only, was measured on both and
+takes nothing (0% with the fuel cut): a two-stroke has no exhaust stroke to push against the back-pressure. With the fuel
+on, a shut valve does stop either kind, by spoiling the scavenging; wiring that up would make a shut-off switch and no
+brake, so it is not done.
 
 ### 2.4 What "capacity" means
 

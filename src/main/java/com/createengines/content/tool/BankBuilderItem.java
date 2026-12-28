@@ -21,6 +21,7 @@ import com.createengines.content.head.CylinderHeadBlock;
 import com.createengines.registry.CEBlocks;
 import com.createengines.registry.CEItems;
 import com.createengines.registry.CELang;
+import com.createengines.registry.CETwoStrokeBlocks;
 import com.tterrag.registrate.util.entry.ItemEntry;
 
 import net.minecraft.ChatFormatting;
@@ -65,6 +66,9 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties;
  * and also swap those in for the standard parts already on the throws, handing the old ones back. Parts come out of the
  * player's inventory (a creative player needs none); a spot that is already built is only filled in, and a spot that is
  * blocked, or that a claim keeps the player out of, is left alone.
+ * <p>
+ * A crank whose cylinders are all two-strokes, or an empty one and a builder carrying Ported Cylinders and no other, gets
+ * Ported Cylinders; a precision build swaps a Ported Cylinder for the Precision Ported one, so it keeps its ports.
  * <p>
  * Two extras are laid only for a builder who is carrying them, creative or not, so a diesel stays as it should be:
  * <b>spark plugs</b> go into the heads, and <b>camshafts and cam lobes</b> make a cam line beside the bank, parallel to
@@ -348,6 +352,7 @@ public class BankBuilderItem extends Item {
 		int blocked = 0;
 		int missing = 0;
 		int[] counts = new int[2];
+		boolean ported = twoStrokes(level, throwPositions, seats, supplies);
 		for (BlockPos throwPos : throwPositions) {
 			for (Seat seat : seats) {
 				Direction bore = seat.bore();
@@ -360,8 +365,8 @@ public class BankBuilderItem extends Item {
 						blocked++;
 						continue;
 					}
-					Block block = precision ? supplies.takeBlock(CEBlocks.PRECISION_CYLINDER.get())
-						: supplies.takeBlock(CEBlocks.CYLINDER.get(), CEBlocks.PRECISION_CYLINDER.get());
+					Block block = precision ? supplies.takeBlock(cylinderBlock(true, ported))
+						: supplies.takeBlock(cylinderBlock(false, ported), cylinderBlock(true, ported));
 					if (block == null) {
 						missing++;
 						continue;
@@ -378,13 +383,13 @@ public class BankBuilderItem extends Item {
 				boolean wrecked = level.getBlockEntity(cylinderPos) instanceof com.createengines.content.cylinder.CylinderBlockEntity body
 					&& body.showsThrown();
 				if (!wrecked && precision && cylinder.getBlock() instanceof CylinderBlock existing && !existing.precision()) {
-					Block better = supplies.takeBlock(CEBlocks.PRECISION_CYLINDER.get());
+					Block better = supplies.takeBlock(cylinderBlock(true, existing.ported()));
 					if (better != null) {
 						BlockState swapped = better.defaultBlockState();
 						for (var property : cylinder.getProperties())
 							swapped = copy(cylinder, swapped, property);
 						BlockSwap.keepingContents(level, cylinderPos, swapped);
-						supplies.giveBack(new ItemStack(CEBlocks.CYLINDER.get()));
+						supplies.giveBack(new ItemStack(cylinderBlock(false, existing.ported())));
 						cylinder = swapped;
 						counts[1]++;
 					}
@@ -471,6 +476,31 @@ public class BankBuilderItem extends Item {
 		int[] cams = layCams(level, throwPositions, axis, camOffsets(layout, axis, side), supplies, player);
 		return new Result(throwPositions.size(), cylinders, heads, fitted + counts[0], blocked + cams[1],
 			missing + cams[2], counts[1], cams[0]);
+	}
+
+	private static Block cylinderBlock(boolean precision, boolean ported) {
+		if (ported)
+			return (precision ? CETwoStrokeBlocks.PRECISION_PORTED_CYLINDER : CETwoStrokeBlocks.PORTED_CYLINDER).get();
+		return (precision ? CEBlocks.PRECISION_CYLINDER : CEBlocks.CYLINDER).get();
+	}
+
+	/** Whether this bank is to be of two-strokes: see the class. A crank that mixes the two is filled with Cylinders. */
+	private static boolean twoStrokes(Level level, List<BlockPos> throwPositions, List<Seat> seats, Supplies supplies) {
+		boolean found = false;
+		for (BlockPos throwPos : throwPositions)
+			for (Seat seat : seats)
+				if (level.getBlockState(seat.cylinder(throwPos))
+					.getBlock() instanceof CylinderBlock there) {
+					if (!there.ported())
+						return false;
+					found = true;
+				}
+		if (found)
+			return true;
+		return !supplies.hasExtra(cylinderBlock(false, false).asItem())
+			&& !supplies.hasExtra(cylinderBlock(true, false).asItem())
+			&& (supplies.hasExtra(cylinderBlock(false, true).asItem())
+				|| supplies.hasExtra(cylinderBlock(true, true).asItem()));
 	}
 
 	/**

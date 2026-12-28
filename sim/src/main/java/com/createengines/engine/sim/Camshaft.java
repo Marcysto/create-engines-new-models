@@ -35,6 +35,16 @@ public final class Camshaft {
 		twoStroke = true;
 	}
 
+	/** Whether the line works a two-stroke's exhaust valves, so has to turn with the crank. */
+	public boolean servesTwoStroke() {
+		return twoStroke;
+	}
+
+	/** Whether the line turns as fast as what it serves needs: 1:1 for a two-stroke's cylinders, else 1:2. */
+	public boolean inTime() {
+		return twoStroke ? locksAtCrankSpeed() : isPhaseLocked();
+	}
+
 	/** A camshaft for a copy of this line's cylinders, geared as the engine they run on needs it. */
 	Camshaft rig() {
 		Camshaft copy = new Camshaft();

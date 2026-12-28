@@ -330,6 +330,9 @@ public final class CELang {
 		raw("goggles.timing.early", "%1$s° early");
 		raw("goggles.timing.late", "%1$s° late");
 		raw("goggles.timing.unlocked", "drifting: cam is not geared 1:2");
+		raw("goggles.timing.unlocked.two_stroke", "drifting: cam is not geared 1:1");
+		raw("goggles.two_stroke.crankcase", "Two-stroke: pumped by its crankcase");
+		raw("goggles.two_stroke.blown", "Two-stroke: blown, exhaust valves on the cam");
 		raw("goggles.phase", "Top dead centre at crank angle %1$s°");
 		raw("goggles.fault.not_on_throw", "Not mounted on a crank throw");
 		raw("goggles.fault.no_piston", "No piston installed");
@@ -403,6 +406,7 @@ public final class CELang {
 		raw("tooltip.wear.failed", "Wrecked: placing it again repairs nothing");
 		raw("message.wear.seals_fitted", "New apex seals fitted");
 		raw("goggles.fault.no_plug", "No spark plug: the chamber is too long and thin for the charge to light itself");
+		raw("goggles.fault.no_blower", "Blown two-stroke with no Supercharger in its intake: nothing moves air through it");
 
 		raw("goggles.rotor", "Rotor Housing");
 		raw("goggles.rotor.chamber", "Chamber %1$s: %2$s");
@@ -412,6 +416,8 @@ public final class CELang {
 		raw("goggles.cam_ratio", "Speed ratio to crank: %1$s");
 		raw("goggles.cam_ratio.correct", "Geared 1:2 for four-stroke");
 		raw("goggles.cam_ratio.wrong", "Must turn at half crank speed");
+		raw("goggles.cam_ratio.correct.two_stroke", "Geared 1:1 for two-stroke");
+		raw("goggles.cam_ratio.wrong.two_stroke", "Must turn at crank speed");
 		raw("goggles.lobe_cylinders", "Actuates %1$s cylinder(s)");
 		raw("goggles.lobe_shared", "Times the first at its angle; the others follow their own crank angles");
 		raw("goggles.fuel_rack", "Fuel rack: %1$s%%");

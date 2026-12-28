@@ -74,6 +74,7 @@ final class EngineMilestoneReporter {
 		int cylinders = 0;
 		float[] firingAngles = engine.readouts.firingScratch();
 		int firingAngleCount = 0;
+		int timed = 0;
 		for (int i = 0; i < engine.models.size(); i++) {
 			CylinderModel model = engine.models.get(i);
 			cylinders++;
@@ -88,11 +89,14 @@ final class EngineMilestoneReporter {
 			if (!model.lastCycle().result.fired())
 				continue;
 			firing++;
-			if (model.camshaft() != null && model.camshaft()
-				.isPhaseLocked())
-				firingAngles[firingAngleCount++] = (float) model.firingRotorAngle();
 			Cylinder placed = engine.layout.cylinders()
 				.get(i);
+			if (model.isTimed() && !placed.rotary()) {
+				timed++;
+				firingAngles[firingAngleCount++] = (float) model.firingRotorAngle();
+				if (model.twoStroke())
+					firingAngles[firingAngleCount++] = (float) model.firingRotorAngle() + 360;
+			}
 			pushrod |= placed.lobe() != null && placed.lobe()
 				.distManhattan(placed.pos()) == 1;
 			sparkFiring |= model.ignition.installed();
@@ -122,7 +126,7 @@ final class EngineMilestoneReporter {
 				.effective(),
 			rich, boost, dumping, fouling, firing > 0 && balanced, (float) engine.sim.lubrication()
 				.dilution(),
-			pushrod, firingAngleCount == cylinders && cylinders >= EngineMilestones.EVEN_FIRING_CYLINDERS
+			pushrod, timed == cylinders && cylinders >= EngineMilestones.EVEN_FIRING_CYLINDERS
 				&& EngineMilestones.evenFiring(Arrays.copyOf(firingAngles, firingAngleCount)),
 			engine.inputs.mafTrimming, engine.inputs.mafEnriching,
 			engine.inputs.governedTicks >= GOVERNED_TICKS, precision && cylinders >= EngineMilestones.EVEN_FIRING_CYLINDERS,
@@ -164,8 +168,7 @@ final class EngineMilestoneReporter {
 				continue;
 			Cylinder placed = engine.layout.cylinders()
 				.get(i);
-			camTimed |= model.camshaft() != null && model.camshaft()
-				.isPhaseLocked();
+			camTimed |= model.camshaft() != null && model.isTimed();
 			piped |= placed.intake() >= 0 && placed.exhaust() >= 0;
 			throttled |= placed.intake() >= 0 && engine.portOpening[placed.intake()] < EngineMilestones.THROTTLING;
 			precision |= placed.precision();

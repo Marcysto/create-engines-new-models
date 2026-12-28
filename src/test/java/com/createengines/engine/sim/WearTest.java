@@ -228,7 +228,9 @@ class WearTest {
 		assertEquals(com.createengines.engine.topology.CylinderFault.SEIZED, faults[base + 4]);
 		assertEquals(com.createengines.engine.topology.CylinderFault.APEX_FAILED, faults[base + 5]);
 		assertEquals(com.createengines.engine.topology.CylinderFault.WARPED_HEAD, faults[base + 6]);
-		assertEquals(base + 7, faults.length, "nothing else has been added after them without being pinned here");
+		// Not the wear mode's: a blown two-stroke with no Supercharger (3.0)
+		assertEquals(com.createengines.engine.topology.CylinderFault.NO_BLOWER, faults[base + 7]);
+		assertEquals(base + 8, faults.length, "nothing else has been added after them without being pinned here");
 		assertFalse(com.createengines.engine.topology.CylinderFault.disables(com.createengines.engine.topology.CylinderFault.WARPED_HEAD.bit()),
 			"a warped head leaks and the cylinder still fires");
 		assertTrue(com.createengines.engine.topology.CylinderFault.disables(com.createengines.engine.topology.CylinderFault.SEIZED.bit()));

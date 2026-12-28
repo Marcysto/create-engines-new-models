@@ -32,14 +32,33 @@ public final class FiringWords {
 		words.append(offset < 0 ? below : above);
 	}
 
-	/** The firing order as text, as the Timing Tool writes it ("1-3-4-2"), or empty with nothing timed. */
+	/**
+	 * The firing order as text, as the Timing Tool writes it ("1-3-4-2"), or empty with nothing timed. Piston two-strokes
+	 * alone repeat every turn, so theirs is the order of one turn.
+	 */
 	public static String sequence(List<FiringStep> steps) {
 		StringBuilder text = new StringBuilder();
-		for (FiringStep step : steps) {
+		int shown = repeats(steps) ? steps.size() / 2 : steps.size();
+		for (int i = 0; i < shown; i++) {
 			if (!text.isEmpty())
 				text.append('-');
-			text.append(step.cylinder());
+			text.append(steps.get(i)
+				.cylinder());
 		}
 		return text.toString();
+	}
+
+	/** Whether the second half of the steps names the same pistons in the same order as the first. */
+	private static boolean repeats(List<FiringStep> steps) {
+		int half = steps.size() / 2;
+		if (half == 0 || steps.size() != 2 * half)
+			return false;
+		for (int i = 0; i < half; i++)
+			if (steps.get(i)
+				.rotor() || steps.get(i)
+				.cylinder() != steps.get(i + half)
+				.cylinder())
+				return false;
+		return true;
 	}
 }

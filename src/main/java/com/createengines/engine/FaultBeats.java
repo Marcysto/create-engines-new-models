@@ -2,6 +2,7 @@ package com.createengines.engine;
 
 import com.createengines.content.cylinder.CylinderBlockEntity;
 import com.createengines.content.effects.ExhaustLook;
+import com.createengines.engine.sim.Camshaft;
 import com.createengines.engine.sim.CylinderModel;
 import com.createengines.engine.sim.Tuning;
 import com.createengines.engine.topology.CylinderFault;
@@ -67,17 +68,23 @@ final class FaultBeats {
 				// rod or a broken head has nothing left to chuff
 				int faults = engine.faultsOf(cylinder);
 				double angle = firingAngle(cylinder);
-				if (CylinderFault.BLOWN_GASKET.in(faults) && !CylinderFault.THROWN_ROD.in(faults) && !Double.isNaN(angle))
+				if (CylinderFault.BLOWN_GASKET.in(faults) && !CylinderFault.THROWN_ROD.in(faults) && !Double.isNaN(angle)) {
 					found[count++] = FaultBeat.pack(angle, FaultBeat.Kind.GASKET, FaultBeat.LOUDEST);
+					if (cylinder.ported())
+						found[count++] = FaultBeat.pack(angle + 360, FaultBeat.Kind.GASKET, FaultBeat.LOUDEST);
+				}
 				continue;
 			}
-			if (model.camshaft() == null || !model.camshaft().isPhaseLocked())
+			if (!model.isTimed())
 				continue;
 			double angle = model.firingRotorAngle();
 			int knock = Math.round(ExhaustLook.knockPing((float) model.lastCycle().preignition, working)
 				* FaultBeat.LOUDEST);
-			if (knock > 0)
+			if (knock > 0) {
 				found[count++] = FaultBeat.pack(angle, FaultBeat.Kind.KNOCK, knock);
+				if (model.twoStroke())
+					found[count++] = FaultBeat.pack(angle + 360, FaultBeat.Kind.KNOCK, knock);
+			}
 			CylinderBlockEntity body = WearKeeper.body(level, cylinder);
 			int rod = body == null ? 0 : rodLevel(body.rodWear());
 			if (rod > 0) {
@@ -94,16 +101,25 @@ final class FaultBeats {
 		return Arrays.equals(made, beats) ? beats : made;
 	}
 
-	/** Where a cylinder with no model would fire, or NaN where no locked cam times it. */
+	/** Where a cylinder with no model would fire, or NaN where nothing times it; within one turn for a two-stroke. */
 	private double firingAngle(Cylinder cylinder) {
-		if (cylinder.camLine() < 0 || !engine.camshafts.get(cylinder.camLine()).isPhaseLocked())
+		// A crankcase two-stroke has no cam: it fires as its piston reaches the top
+		if (cylinder.ported() && !cylinder.uniflow())
+			return (engine.sim.direction() * cylinder.tdcAngle() % 360 + 360) % 360;
+		if (cylinder.camLine() < 0)
 			return Double.NaN;
+		Camshaft cam = engine.camshafts.get(cylinder.camLine());
+		if (!(cylinder.ported() ? cam.locksAtCrankSpeed() : cam.isPhaseLocked()))
+			return Double.NaN;
+		// How far the cam turns for each degree of crank
+		double ratio = cylinder.ported() ? 1 : Camshaft.FOUR_STROKE_RATIO;
 		double lobe = cylinder.lobeAngle();
 		double leader = cylinder.lobeLeaderTdc();
 		if (!Double.isNaN(leader)) {
 			double apart = engine.sim.direction() > 0 ? cylinder.tdcAngle() - leader : leader - cylinder.tdcAngle();
-			lobe += ((apart % 360 + 360) % 360) / 2;
+			lobe += ((apart % 360 + 360) % 360) * ratio;
 		}
-		return 2 * lobe;
+		double angle = lobe / ratio;
+		return cylinder.ported() ? angle % 360 : angle;
 	}
 }

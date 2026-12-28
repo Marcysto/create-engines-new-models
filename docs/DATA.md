@@ -237,8 +237,8 @@ cylinder block's tier gives it, applied **after** the part effects. It is a data
 
 | Key | Retunes |
 |---|---|
-| `create_engines:cylinder` | cylinders built with the plain Cylinder block |
-| `create_engines:precision_cylinder` | cylinders built with the Precision Cylinder block |
+| `create_engines:cylinder` | cylinders built with the plain Cylinder block, or the Ported Cylinder cut from it |
+| `create_engines:precision_cylinder` | cylinders built with the Precision Cylinder block, or the Precision Ported Cylinder |
 | `create_engines:rotor_housing` | a Wankel rotor chamber, applied after its injector and the server's `rotaryPower` setting |
 
 ```json

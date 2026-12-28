@@ -51,6 +51,8 @@ public class CamshaftBlockEntity extends KineticBlockEntity implements EngineMem
 	private @Nullable BlockPos primaryPos;
 	private float ratio;
 	private boolean phaseLocked;
+	/** The line works a two-stroke's exhaust valves, so belongs at crank speed. */
+	private boolean twoStroke;
 	private float rack;
 	private int actuated;
 	private float timingError;
@@ -82,7 +84,8 @@ public class CamshaftBlockEntity extends KineticBlockEntity implements EngineMem
 
 	/**
 	 * How far the camshaft has turned for drawing, in degrees (not wrapped, and before this block's lobe angle).
-	 * Geared 1:2 to an engine, it is exactly half the crank's, so the valves stay in time with the pistons.
+	 * Geared 1:2 to an engine, it is exactly half the crank's, so the valves stay in time with the pistons; a two-stroke's,
+	 * geared 1:1, is exactly the crank's.
 	 */
 	public double rotation(float renderTime) {
 		float speed = getTheoreticalSpeed();
@@ -90,7 +93,8 @@ public class CamshaftBlockEntity extends KineticBlockEntity implements EngineMem
 			&& LoadedBlocks.blockEntity(level, primaryPos) instanceof CrankshaftBlockEntity crank) {
 			float crankSpeed = crank.getTheoreticalSpeed();
 			if (crankSpeed != 0 && speed != 0)
-				return rotation.follow(renderTime, crank.rotation(renderTime) * Math.signum(speed * crankSpeed) / 2);
+				return rotation.follow(renderTime,
+					crank.rotation(renderTime) * Math.signum(speed * crankSpeed) / (twoStroke ? 1 : 2));
 		}
 		return rotation.at(renderTime, speed);
 	}
@@ -105,10 +109,11 @@ public class CamshaftBlockEntity extends KineticBlockEntity implements EngineMem
 		EngineTopology.markDirty(level, worldPosition);
 	}
 
-	public void updateStatus(BlockPos primary, float ratio, boolean phaseLocked, float rack, int actuated,
+	public void updateStatus(BlockPos primary, float ratio, boolean phaseLocked, boolean twoStroke, float rack, int actuated,
 							 float timingError) {
 		boolean changed = !primary.equals(primaryPos) || Math.abs(ratio - this.ratio) > 0.005f
-			|| phaseLocked != this.phaseLocked || Math.abs(rack - this.rack) > 0.01f || actuated != this.actuated
+			|| phaseLocked != this.phaseLocked || twoStroke != this.twoStroke || Math.abs(rack - this.rack) > 0.01f
+			|| actuated != this.actuated
 			|| Float.isNaN(timingError) != Float.isNaN(this.timingError)
 			|| Math.abs(timingError - this.timingError) > 0.5f;
 		if (!changed)
@@ -116,6 +121,7 @@ public class CamshaftBlockEntity extends KineticBlockEntity implements EngineMem
 		primaryPos = primary;
 		this.ratio = ratio;
 		this.phaseLocked = phaseLocked;
+		this.twoStroke = twoStroke;
 		this.rack = rack;
 		this.actuated = actuated;
 		this.timingError = timingError;
@@ -141,6 +147,9 @@ public class CamshaftBlockEntity extends KineticBlockEntity implements EngineMem
 		tag.put("Primary", NbtUtils.writeBlockPos(primaryPos));
 		tag.putFloat("Ratio", ratio);
 		tag.putBoolean("Locked", phaseLocked);
+		// Only said when true, so that no four-stroke's cam sends a byte more than it did
+		if (twoStroke)
+			tag.putBoolean("TwoStroke", true);
 		tag.putFloat("Rack", rack);
 		tag.putInt("Actuated", actuated);
 		tag.putFloat("Timing", timingError);
@@ -156,6 +165,7 @@ public class CamshaftBlockEntity extends KineticBlockEntity implements EngineMem
 			.orElse(null);
 		ratio = tag.getFloat("Ratio");
 		phaseLocked = tag.getBoolean("Locked");
+		twoStroke = tag.getBoolean("TwoStroke");
 		rack = tag.contains("Rack") ? tag.getFloat("Rack") : 1;
 		actuated = tag.getInt("Actuated");
 		timingError = tag.contains("Timing") ? tag.getFloat("Timing") : Float.NaN;
@@ -169,7 +179,8 @@ public class CamshaftBlockEntity extends KineticBlockEntity implements EngineMem
 			.forGoggles(tooltip);
 		GoggleLines.add(CELang.translate("goggles.cam_ratio", "1:" + CrankshaftBlockEntity.format(ratio == 0 ? 0 : 1 / ratio))
 			.style(ChatFormatting.GRAY), tooltip, 1);
-		GoggleLines.add(CELang.translate(phaseLocked ? "goggles.cam_ratio.correct" : "goggles.cam_ratio.wrong")
+		GoggleLines.add(CELang.translate((phaseLocked ? "goggles.cam_ratio.correct" : "goggles.cam_ratio.wrong")
+				+ (twoStroke ? ".two_stroke" : ""))
 			.style(phaseLocked ? ChatFormatting.GREEN : ChatFormatting.RED), tooltip, 1);
 		if (isLobe()) {
 			GoggleLines.add(CELang.translate("goggles.lobe_cylinders", actuated)

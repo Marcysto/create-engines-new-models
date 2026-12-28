@@ -3,6 +3,7 @@
 	"values": [
 		"create_engines:crankshaft",
 		"create_engines:cylinder",
+		"create_engines:ported_cylinder",
 		"create_engines:turbocharger",
 		"create_engines:variable_turbocharger",
 		"create_engines:supercharger",

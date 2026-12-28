@@ -68,6 +68,8 @@
     "create_engines:variable_governor",
     "create_engines:compression_brake",
     "create_engines:exhaust_brake",
+    "create_engines:ported_cylinder",
+    "create_engines:precision_ported_cylinder",
     "create_engines:nitrous_vaporiser",
     "create_engines:compression_condenser",
     "create_engines:jerry_can",

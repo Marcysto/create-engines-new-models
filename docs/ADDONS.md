@@ -349,7 +349,7 @@ Chamber chamber = new Chamber(geometry, 360, injectionAngle, Double.NaN, 25, 25,
   `intakeOpening` and `exhaustOpening`, 0 to 1. Two pistons in one bore are one volume, the sum of the room both leave.
 - **The cycle** is `cycleDegrees` long: 720 for a four-stroke, 360 for a two-stroke or a uniflow opposed-piston cylinder, which
   fires every turn. Start the cycle where the ports are open, so it never ends in the middle of a burn (a cycle's end drops the
-  fuel still unburnt). The mod adds no two-stroke of its own; this is how an addon brings one.
+  fuel still unburnt). The mod's own two-strokes are its Ported Cylinders; this is how an addon brings another kind.
 - **Scavenging.** With both ports open at once the burnt gas is only swept out if the intake pushes harder than the exhaust holds:
   `setScavengePressure(1.3)` is the blower or crankcase pump of a two-stroke. Boost from the engine's compressors
   (`setIntakePressure`, forwarded from a `Breather`) counts when it is higher.

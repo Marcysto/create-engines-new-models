@@ -7,7 +7,6 @@ import java.util.List;
 import java.util.Set;
 
 import com.createengines.api.FiringStep;
-import com.createengines.engine.sim.Camshaft;
 import com.createengines.engine.sim.CylinderModel;
 import com.createengines.engine.topology.EngineLayout;
 import com.createengines.engine.topology.EngineLayout.Cylinder;
@@ -53,10 +52,13 @@ public final class FiringReadout {
 				steps.add(new FiringStep(FiringWords.tenths(first + 360), number, line, crankThrow, "rotor", true, fired));
 				continue;
 			}
-			Camshaft camshaft = model.camshaft();
-			if (camshaft != null && camshaft.isPhaseLocked())
-				steps.add(new FiringStep(FiringWords.tenths(model.firingRotorAngle()), number, line, crankThrow,
-					bank(placed.throwPos(), placed.pos()), false, fired));
+			if (model.isTimed()) {
+				double angle = model.firingRotorAngle();
+				String bank = bank(placed.throwPos(), placed.pos());
+				steps.add(new FiringStep(FiringWords.tenths(angle), number, line, crankThrow, bank, false, fired));
+				if (model.twoStroke())
+					steps.add(new FiringStep(FiringWords.tenths(angle + 360), number, line, crankThrow, bank, false, fired));
+			}
 		}
 		steps.sort(IN_ORDER);
 		return List.copyOf(steps);

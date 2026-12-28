@@ -7,7 +7,7 @@ package com.createengines.api;
  * @param angle     crank degrees into the engine's 720 degree cycle at which it fires, from 0 up to 720
  * @param cylinder  the cylinder's number, from 1: cylinders are counted along the first crank from its west or north end, then
  *                  along the next, and one with no firing (no cam, or a part missing) keeps its number. A rotor is one
- *                  cylinder and fires twice a cycle
+ *                  cylinder and fires twice a cycle, as does a Ported Cylinder (a two-stroke), which needs no cam without one
  * @param line      which crankshaft it is on, from 1; more than 1 only where cranks are geared together into one engine
  * @param crankThrow which throw along that crankshaft it is on, from 1 at the west or north end
  * @param bank      where the cylinder sits from its throw: {@code up}, {@code down}, {@code north}, {@code south},

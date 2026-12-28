@@ -4657,6 +4657,34 @@ against the Cylinder on the same fuel and parts.
 **Left for stage 3:** timing error and firing order assume a four-stroke, and the compression brake still acts on a
 crankcase engine, which has no valve.
 
+#### Stage 2 built (2026-12-27)
+
+The author said to continue, which is taken as the go-ahead on the stage 1 figures; they are still constants in
+`PortedDrive` and can be retuned until 3.0 ships. The Ported Cylinder and Precision Ported Cylinder are in the game: a
+`CylinderBlock` with its ports cut (so every system that works on a cylinder takes them), a saw recipe for each, models,
+loot, weights, goggle lines, a fault for a blown engine with no Supercharger in its intake, the designer's packing, and
+GameTests. `EngineScanner` makes the crankcase engine of one with no cam and the uniflow engine of one with a cam, whose
+1:1 camshaft reads as correctly geared. Unchanged from the design: both still take an intake and an exhaust on the head.
+
+Still to come in later stages: the valve stems drawn on a blown engine's head are a four-stroke's pair, a crankcase engine
+draws no flash, puffs or gas (it has no cam for them to follow), and neither two-stroke has a voice of its own.
+
+#### Stage 3 built (2026-12-27)
+
+Timing and readouts. The Timing Tool and the firing planner count a two-stroke as two firings a cycle (an inline four is
+even at 90 degrees), set a blown engine's lobe to the angle itself and time a crankcase engine by its throws alone. The
+goggles, the firing order on the Display Link, the API and computers, the wear sounds and the even-firing advancement read
+the same. The Bank Builder fills a two-stroke crank with Ported Cylinders and keeps the ports in a precision build. The
+Compression Brake works a blown engine and does nothing to a crankcase one.
+
+**For the author:** the Exhaust Brake was measured on both and takes nothing with the fuel cut, so it stays for rotors
+only, and a crankcase engine has no brake at all. With the fuel on it would stop either two-stroke at any signal
+([DESIGN.md](DESIGN.md), "How hard the brakes are"): if a redstone shut-off for a crankcase engine is wanted, that is the
+way to build it.
+
+Effects that count an engine's firings from its cylinder count (the packed engine's puffs, the exhaust jets, the rumble and
+intake roar) still take a two-stroke for a four-stroke: they go with stage 4.
+
 ### Temperature mods (author, 2026-12-25; planned)
 
 **Asked for by the author on 2026-12-25** as part of 3.0. **Nothing is built.** The hooks below were read from each mod's

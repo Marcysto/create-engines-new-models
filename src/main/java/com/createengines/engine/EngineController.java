@@ -14,7 +14,6 @@ import com.createengines.content.crankshaft.CrankshaftBlockEntity;
 import com.createengines.content.supercharger.SuperchargerBlock;
 import com.createengines.content.turbo.TurbochargerBlock;
 import com.createengines.content.vaporiser.NitrousVaporiserBlockEntity;
-import com.createengines.engine.sim.CamProfiles;
 import com.createengines.engine.sim.Camshaft;
 import com.createengines.engine.sim.CoolantSupply;
 
@@ -206,14 +205,8 @@ public final class EngineController {
 				continue;
 			}
 			parts++;
-			Camshaft camshaft = cylinder.camLine() >= 0 ? camshafts.get(cylinder.camLine()) : null;
-			// A rotor's ports are cut in its housing, so it needs no camshaft to time them
-			CylinderModel model = cylinder.rotary()
-				? CylinderModel.rotary(size.apply(CEDataMaps.rotaryStats().apply(PrecisionParts.rotarySpec(cylinder.precision()))), CamProfiles.rotary(),
-					cylinder.tdcAngle(), cylinder.chamber())
-				: new CylinderModel(size.apply(CEDataMaps.partStats(PrecisionParts.has(cylinder.precision(), PrecisionParts.BORE))
-						.apply(PrecisionParts.spec(cylinder.precision(), cylinder.effects()))), CamProfiles.basic(), cylinder.tdcAngle(),
-					camshaft, cylinder.lobeAngle());
+			CylinderModel model = CylinderModels.of(cylinder, cylinder.camLine() >= 0 ? camshafts.get(cylinder.camLine()) : null,
+				size);
 			model.fuelSupply = CylinderFault.NO_INJECTOR.in(cylinder.faults()) ? FuelSupply.NONE : carburetted[models.size()] ? new CarburettedSupply(fuelGallery) : fuelGallery;
 			model.ignition = !cylinder.sparkPlug() ? IgnitionSource.NONE : cylinder.plasma() ? plugs.plasmaIgnition() : plugs;
 			model.assist = cylinder.injectorAssist() && !CylinderFault.NO_INJECTOR.in(cylinder.faults()) ? plugs.assist()
@@ -236,6 +229,8 @@ public final class EngineController {
 				model.shareLobe(cylinder.lobeLeaderTdc());
 			models.add(model);
 			working.add(model);
+			// A crankcase two-stroke burns oil with its charge, on top of what its parts use
+			parts += model.burntOilParts();
 		}
 
 		oilParts = parts;

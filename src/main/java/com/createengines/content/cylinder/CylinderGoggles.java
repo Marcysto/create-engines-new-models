@@ -45,6 +45,11 @@ final class CylinderGoggles {
 		if (status == null && cylinder.crankThrow() == null)
 			faults |= CylinderFault.NOT_ON_THROW.bit();
 
+		if (status != null && ported(state))
+			GoggleLines.add(CELang.translate(status.lobe() != null || CylinderFault.BROKEN_CAM.in(faults)
+					? "goggles.two_stroke.blown" : "goggles.two_stroke.crankcase")
+				.style(ChatFormatting.AQUA), tooltip, 1);
+
 		if (status != null && !CylinderFault.disables(faults))
 			addCycle(cylinder, status, tooltip, sneaking);
 		if (status != null && status.fuelCut())
@@ -92,11 +97,16 @@ final class CylinderGoggles {
 			GoggleLines.add(CELang.translate("goggles.timing", CamshaftBlockEntity.timingText(status.timingError()))
 				.style(Math.abs(status.timingError()) < 7.5f ? ChatFormatting.GRAY : ChatFormatting.GOLD), tooltip, 1);
 		else if (status.lobe() != null)
-			GoggleLines.add(CELang.translate("goggles.timing", CELang.translate("goggles.timing.unlocked")
+			GoggleLines.add(CELang.translate("goggles.timing", CELang.translate(ported(cylinder.getBlockState())
+						? "goggles.timing.unlocked.two_stroke" : "goggles.timing.unlocked")
 					.component())
 				.style(ChatFormatting.RED), tooltip, 1);
 		GoggleLines.add(CELang.translate("goggles.phase", Math.round(((status.tdcAngle() % 360) + 360) % 360))
 			.style(ChatFormatting.DARK_GRAY), tooltip, 1);
+	}
+
+	private static boolean ported(BlockState state) {
+		return state.getBlock() instanceof CylinderBlock block && block.ported();
 	}
 
 	/** Whether the head over {@code cylinder} holds a Plasma Injection System. */

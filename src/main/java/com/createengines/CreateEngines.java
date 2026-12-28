@@ -52,6 +52,7 @@ public class CreateEngines {
 		CEBlocks.register();
 		com.createengines.registry.CECrankBlocks.register();
 		com.createengines.registry.CEControlBlocks.register();
+		com.createengines.registry.CETwoStrokeBlocks.register();
 		com.createengines.registry.CENitrousBlocks.register();
 		com.createengines.registry.CEJerryCanBlocks.register();
 		com.createengines.registry.CERefineryBlocks.register();

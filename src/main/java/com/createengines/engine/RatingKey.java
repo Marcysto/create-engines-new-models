@@ -2,7 +2,6 @@ package com.createengines.engine;
 
 import java.util.List;
 
-import com.createengines.engine.sim.Camshaft;
 import com.createengines.engine.sim.CylinderModel;
 import com.createengines.engine.sim.EngineSimulation;
 import com.createengines.engine.sim.Supercharger;
@@ -50,8 +49,7 @@ final class RatingKey {
 			key.add(step(model.wear.seal(), 20));
 			key.add(step(model.wear.drag(), 10));
 			key.add(step(model.wear.misfire(), 20));
-			Camshaft camshaft = model.camshaft();
-			key.add(camshaft != null && camshaft.isPhaseLocked());
+			key.add(model.camshaft() != null && model.isTimed());
 		}
 		for (Turbocharger turbo : sim.turbos()) {
 			key.add(step(turbo.limit, 20));
@@ -93,8 +91,7 @@ final class RatingKey {
 				.viscous(), 1000));
 			key.add(step(model.wear.asNew()
 				.mass(), 1000));
-			Camshaft camshaft = model.camshaft();
-			key.add(camshaft != null && camshaft.isPhaseLocked());
+			key.add(model.camshaft() != null && model.isTimed());
 		}
 		for (Turbocharger turbo : sim.turbos())
 			key.add(step(turbo.limit, 20));

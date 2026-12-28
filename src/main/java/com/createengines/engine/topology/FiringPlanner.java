@@ -10,7 +10,8 @@ import java.util.Random;
  * Works out a firing order for an engine that is already built: which angle each crank throw should be set to and which
  * angle each cam lobe should be set to, so that the cylinders fire as evenly as the layout allows.
  * <p>
- * A cylinder fires at one point in the two crank revolutions of its cycle. Its piston reaches top dead centre at
+ * A four-stroke cylinder fires at one point in the two crank revolutions of its cycle, and a two-stroke once in each of
+ * them, so it counts as two firings 360 degrees apart and has no revolution to choose. Its piston reaches top dead centre at
  * {@code bore - throwAngle} (mod 360), where {@code bore} says which side of the throw it is bored on, and its cam lobe
  * picks which of the two revolutions it fires on: the lobe angle is half of the rotor angle it fires at. So the firing
  * time of a cylinder is set by exactly two things the player can change, its throw angle and its lobe angle, and the
@@ -70,10 +71,15 @@ public final class FiringPlanner {
 	 * @param lobe  index of the cam lobe that works it, shared by every cylinder with the same index
 	 * @param share the part of the throw's split angle its rod's pin is set round from the throw angle: +0.5 or -0.5 for a rod
 	 *              on one of a split pin's two pins, whose top dead centre is set back by that part of it, and 0 for any other
+	 * @param twoStroke whether it fires every turn of the crank; its lobe, if any, turns with the crank, not half as fast
 	 */
-	public record Cylinder(int crank, double bore, int lobe, double share) {
+	public record Cylinder(int crank, double bore, int lobe, double share, boolean twoStroke) {
 		public Cylinder(int crank, double bore, int lobe) {
 			this(crank, bore, lobe, 0);
+		}
+
+		public Cylinder(int crank, double bore, int lobe, double share) {
+			this(crank, bore, lobe, share, false);
 		}
 
 		/** Whether its rod rides one of a split pin's two pins. */
@@ -84,14 +90,16 @@ public final class FiringPlanner {
 
 	/**
 	 * @param throwAngles each throw's angle, degrees
-	 * @param fireAngles  the rotor angle, 0 to 720, each cylinder fires at
+	 * @param fireAngles  the rotor angle, 0 to 720, each cylinder fires at; a two-stroke's first, under 360
 	 * @param lobeAngles  each lobe's angle, cam degrees; lobes that no cylinder uses keep their entry
-	 * @param order       cylinder indices in firing order, starting from the first to fire after top dead centre zero
+	 * @param order       cylinder indices in firing order, starting from the first to fire after top dead centre zero: over the
+	 *                    cycle, a two-stroke twice, but over one turn when every cylinder is a two-stroke
 	 * @param deviation   the largest amount, degrees, any gap between firings is from an even spacing
 	 * @param splitAngles each throw's split angle, degrees; a throw with no split cylinder keeps its entry
+	 * @param firings     the rotor angle of every firing in the cycle: {@code fireAngles}, and a two-stroke's second
 	 */
 	public record Plan(double[] throwAngles, double[] fireAngles, double[] lobeAngles, int[] order, double deviation,
-					   double[] splitAngles) {
+					   double[] splitAngles, double[] firings) {
 		public boolean even() {
 			return deviation < 0.5;
 		}
@@ -119,14 +127,15 @@ public final class FiringPlanner {
 		int n = cylinders.size();
 		int t = currentThrows.length;
 		if (n == 0)
-			return new Plan(currentThrows.clone(), new double[0], lobes.clone(), new int[0], 0, currentSplits.clone());
+			return new Plan(currentThrows.clone(), new double[0], lobes.clone(), new int[0], 0, currentSplits.clone(),
+				new double[0]);
 		int[] splitThrows = style == Style.SMOOTH ? splitThrows(cylinders, t) : new int[0];
 		int[] startSplits = new int[t];
 		for (int i = 0; i < t; i++)
 			startSplits[i] = splitStep(currentSplits[i]);
 
 		int[] leaders = leaders(cylinders);
-		int[] free = freeCylinders(leaders);
+		int[] free = freeCylinders(cylinders, leaders);
 		int[] options = optionsFor(style);
 		State best = null;
 		if (style == Style.CAMS_ONLY && n <= EXHAUSTIVE_LIMIT) {
@@ -162,25 +171,40 @@ public final class FiringPlanner {
 		double[] splitAngles = new double[t];
 		for (int i = 0; i < t; i++)
 			splitAngles[i] = best.splits[i] * SPLIT_STEP;
-		double[] fire = new FiringScore(cylinders, leaders, direction, best.steps, best.splits, best.revolution)
-			.fireAngles();
+		FiringScore score = new FiringScore(cylinders, leaders, direction, best.steps, best.splits, best.revolution);
+		double[] fire = score.fireAngles();
+		double[] firings = score.firings();
 
+		// A lobe is set for the first cylinder on it: to half the angle it fires at, or all of it for a cam at crank speed
 		double[] lobeAngles = lobes.clone();
-		for (int i : free) {
+		for (int i = 0; i < n; i++) {
 			int lobe = cylinders.get(i)
 				.lobe();
-			if (lobe >= 0 && lobe < lobes.length)
-				lobeAngles[lobe] = fire[i] / 2;
+			if (leaders[i] == i && lobe >= 0 && lobe < lobes.length)
+				lobeAngles[lobe] = cylinders.get(i)
+					.twoStroke() ? fire[i] : fire[i] / 2;
 		}
 
-		Integer[] order = new Integer[n];
-		for (int i = 0; i < n; i++)
-			order[i] = i;
-		Arrays.sort(order, Comparator.comparingDouble(i -> fire[i]));
-		int[] firingOrder = new int[n];
-		for (int i = 0; i < n; i++)
-			firingOrder[i] = order[i];
-		return new Plan(throwAngles, fire, lobeAngles, firingOrder, deviation(fire), splitAngles);
+		return new Plan(throwAngles, fire, lobeAngles, order(cylinders, fire), deviation(firings), splitAngles, firings);
+	}
+
+	private static int[] order(List<Cylinder> cylinders, double[] fire) {
+		List<double[]> events = new ArrayList<>();
+		boolean allTwoStroke = true;
+		for (int i = 0; i < cylinders.size(); i++) {
+			events.add(new double[] { fire[i], i });
+			if (cylinders.get(i)
+				.twoStroke())
+				events.add(new double[] { fire[i] + 360, i });
+			else
+				allTwoStroke = false;
+		}
+		events.sort(Comparator.comparingDouble(event -> event[0]));
+		// Two-strokes repeat every turn, so one turn says their whole order
+		int[] order = new int[allTwoStroke ? cylinders.size() : events.size()];
+		for (int i = 0; i < order.length; i++)
+			order[i] = (int) events.get(i)[1];
+		return order;
 	}
 
 	/** The gaps, degrees, between one firing and the next around the cycle, in firing order. */
@@ -263,10 +287,11 @@ public final class FiringPlanner {
 		return leaders;
 	}
 
-	/** The cylinders that choose their own revolution: every one that leads its lobe. */
-	private static int[] freeCylinders(int[] leaders) {
+	/** The cylinders that choose their own revolution: every four-stroke that leads its lobe. */
+	private static int[] freeCylinders(List<Cylinder> cylinders, int[] leaders) {
 		return java.util.stream.IntStream.range(0, leaders.length)
-			.filter(i -> leaders[i] == i)
+			.filter(i -> leaders[i] == i && !cylinders.get(i)
+				.twoStroke())
 			.toArray();
 	}
 
@@ -289,6 +314,10 @@ public final class FiringPlanner {
 		double cost = score.cost();
 		State best = new State(steps.clone(), splits.clone(), revolution.clone(), cost);
 		boolean movableThrows = style != Style.CAMS_ONLY && t > 0;
+		// Two-strokes have no revolution to flip, so an engine of them with nothing else to move is as good as it starts
+		if (!movableThrows && splitThrows.length == 0 && free.length == 0)
+			return best;
+		boolean throwsOnly = free.length == 0 && splitThrows.length == 0;
 		int budget = splitThrows.length > 0 ? SPLIT_STEPS : STEPS;
 		for (int step = 0; step < budget && best.cost > 1e-9; step++) {
 			double temperature = 0.05 * (1 - step / (double) budget) + 1e-6;
@@ -297,12 +326,12 @@ public final class FiringPlanner {
 			int flipped = -1;
 			int splitIndex = -1;
 			int oldSplit = 0;
-			if (movableThrows && random.nextBoolean()) {
+			if (movableThrows && (throwsOnly || random.nextBoolean())) {
 				throwIndex = random.nextInt(t);
 				oldStep = steps[throwIndex];
 				steps[throwIndex] = options[random.nextInt(options.length)];
 				score.movedThrow(throwIndex);
-			} else if (splitThrows.length > 0 && random.nextBoolean()) {
+			} else if (splitThrows.length > 0 && (free.length == 0 || random.nextBoolean())) {
 				splitIndex = splitThrows[random.nextInt(splitThrows.length)];
 				oldSplit = splits[splitIndex];
 				splits[splitIndex] = random.nextInt(splitCount);

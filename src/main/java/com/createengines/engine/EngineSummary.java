@@ -21,7 +21,7 @@ import net.minecraft.nbt.StringTag;
  * @param lubrication      how well oiled the moving parts are, 0 (dry) to 1, counting the oil fuel has thinned
  * @param thinning         share of the oil's strength unburned fuel has taken, 0 to 0.5
  * @param ripple           speed variation over a cycle, fraction of mean speed
- * @param firingAngles     crank angles (0-720) at which each cam-timed cylinder fires, sorted
+ * @param firingAngles     crank angles (0-720) at which each timed cylinder fires, sorted; a two-stroke's two among them
  * @param lines            how many crankshafts are geared together into this engine
  * @param roughness        share of the engine's rating that its uneven running takes off, 0 to 0.4 (see Roughness)
  * @param condition        how fresh the oil is, 0 (spent) to 1 (new)

@@ -42,7 +42,9 @@ public enum CylinderFault {
 	/** The wear mode's: a rotor housing's apex seals have failed, which stops all three chambers until a new set is fitted. */
 	APEX_FAILED(true),
 	/** The wear mode's: heat warped the head, which leaks a share of every burn until it is replaced. The cylinder still fires. */
-	WARPED_HEAD(false);
+	WARPED_HEAD(false),
+	/** A blown two-stroke with no Supercharger in its intake: nothing moves air through it. */
+	NO_BLOWER(false);
 
 	/** Without this the cylinder is not a working piston at all and is left out of the simulation. */
 	public final boolean disablesCylinder;
