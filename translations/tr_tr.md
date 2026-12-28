@@ -1,12 +1,12 @@
-# Turkish (`tr_tr`): 85% translated
+# Turkish (`tr_tr`): 99% translated
 
 | | Lines |
 |---|---|
-| In the English | 1917 |
-| Translated and shipped | 1631 |
+| In the English | 1929 |
+| Translated and shipped | 1921 |
 | of which written by people | 34 |
-| of which made by the machine | 1597 |
-| Still English | 286 |
+| of which made by the machine | 1887 |
+| Still English | 8 |
 
 A share counts the lines of the English that have a translation in the file that ships. It says nothing about how good those lines are: a line a person wrote is the only one a native speaker has read.
 
