@@ -227,7 +227,8 @@ changes how an existing engine behaves says so in its changelog. More on
   works, but a draft cannot be packed and nothing comes out of it until **Buy** takes all its parts, without the fuel.
   Packs and addons add parts to the list with the `create_engines:draft_parts` item tag.
   The held block is shown in place before it is put down, and R turns it. Dragging with a block draws a straight row or
-  column of it, shown before you let go and taken back as one step; dragging with a part fits one to each block it crosses.
+  column of it, every block turned as the first is, shown before you let go and taken back as one step; dragging with a
+  part fits one to each block it crosses.
   A middle click takes more of the block pointed at, Ctrl and the wheel sets a block's dial (a throw's angle, a cam's lobe), and the wrench and the Timing
   Tool work on the build. A Mechanical Belt goes on with a click on each of its two shafts, and a chain of Create: Bits 'n' Bobs
   with a click on each cogwheel and on the first again; both cost what they do in the world and come off whole. Placing and

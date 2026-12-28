@@ -365,12 +365,17 @@ public class BenchtopDesignerScreen extends AbstractContainerScreen<BenchtopDesi
 
 	/** The held block where a click would put it, or null when there is none to put or nowhere to put it. */
 	private @Nullable DesignerPlacing placing(DesignerEditor.@Nullable Aim aim) {
+		return placing(aim, null);
+	}
+
+	/** As above, standing the way {@code like} does, as the blocks of a row do after its first. */
+	private @Nullable DesignerPlacing placing(DesignerEditor.@Nullable Aim aim, @Nullable BlockState like) {
 		if (aim == null || view.build() == null || minecraft == null || minecraft.player == null || loadable(held()) || links(aim))
 			return null;
 		try {
-			DesignerPlacing placing = DesignerPlacing.of(view.build(), minecraft.player, held(), aim, turns());
+			DesignerPlacing placing = DesignerPlacing.of(view.build(), minecraft.player, held(), aim, turns(), like);
 			if (placing != null && placing.fits() && hasShiftDown())
-				placing = DesignerPlacing.of(view.build(), minecraft.player, held(), inCell(aim, placing.cell()), turns());
+				placing = DesignerPlacing.of(view.build(), minecraft.player, held(), inCell(aim, placing.cell()), turns(), like);
 			return placing;
 		} catch (RuntimeException e) {
 			// A block of another mod that cannot be asked on this side: the server still decides, there is only no preview
@@ -450,10 +455,16 @@ public class BenchtopDesignerScreen extends AbstractContainerScreen<BenchtopDesi
 		if (!(held().getItem() instanceof BlockItem) || view.standing(drawn.from) != null)
 			return List.of();
 		List<DesignerPlacing> placings = new ArrayList<>();
+		BlockState first = null;
 		for (BlockPos cell : drawn.cells()) {
-			DesignerPlacing placing = view.standing(cell) != null ? null : placing(inCell(drawn.aim, cell));
-			if (placing != null)
-				placings.add(placing);
+			// The first by the row's own click and the others standing as it does, which is how the server lays them
+			DesignerPlacing placing = view.standing(cell) != null ? null
+				: placing(cell.equals(drawn.from) ? drawn.aim : inCell(drawn.aim, cell), first);
+			if (placing == null)
+				continue;
+			placings.add(placing);
+			if (first == null)
+				first = placing.state();
 		}
 		return placings;
 	}

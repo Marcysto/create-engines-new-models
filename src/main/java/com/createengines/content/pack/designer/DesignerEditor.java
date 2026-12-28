@@ -5,6 +5,7 @@ import java.util.List;
 import java.util.function.BooleanSupplier;
 import java.util.function.Consumer;
 
+import org.jetbrains.annotations.Nullable;
 import org.slf4j.Logger;
 
 import com.createengines.compat.bits.BitsChains;
@@ -97,6 +98,12 @@ public final class DesignerEditor {
 	 */
 	public static boolean apply(Player player, ServerLevel world, BlockPos origin, DesignerBuild build, Op op, Aim aim, int turns, Hand hand,
 		Consumer<ItemStack> back) {
+		return apply(player, world, origin, build, op, aim, turns, null, hand, back);
+	}
+
+	/** As above, for a block of a row, which stands the way {@code like} does: see {@link DesignerPlacing#of}. */
+	static boolean apply(Player player, ServerLevel world, BlockPos origin, DesignerBuild build, Op op, Aim aim, int turns,
+		@Nullable BlockState like, Hand hand, Consumer<ItemStack> back) {
 		if (!DesignerGrid.holds(aim.cell()))
 			return false;
 		SchematicLevel design = build.level();
@@ -108,7 +115,7 @@ public final class DesignerEditor {
 		BlockHitResult hit = DesignerPlacing.hit(aim);
 		try {
 			boolean changed = switch (op) {
-				case USE -> use(player, build, stands ? state : null, hit, aim, turns, hand, back);
+				case USE -> use(player, build, stands ? state : null, hit, aim, turns, like, hand, back);
 				case TAKE_BLOCK -> stands && takeOut(player, world, origin, design, at, back);
 				case TAKE_PART -> stands && takePart(player, design, state, hit, back);
 				case TURN -> stands && turn(player, design, state, hit, back);
@@ -123,8 +130,8 @@ public final class DesignerEditor {
 		}
 	}
 
-	private static boolean use(Player player, DesignerBuild build, BlockState there, BlockHitResult hit, Aim aim, int turns, Hand hand,
-		Consumer<ItemStack> back) {
+	private static boolean use(Player player, DesignerBuild build, BlockState there, BlockHitResult hit, Aim aim, int turns,
+		@Nullable BlockState like, Hand hand, Consumer<ItemStack> back) {
 		SchematicLevel design = build.level();
 		if (hand.get()
 			.isEmpty())
@@ -141,7 +148,7 @@ public final class DesignerEditor {
 			return true;
 		ItemStack held = hand.get()
 			.copy();
-		DesignerPlacing placing = DesignerPlacing.of(design, player, held, aim, turns);
+		DesignerPlacing placing = DesignerPlacing.of(design, player, held, aim, turns, like);
 		if (placing == null || !placing.fits() || !(held.getItem() instanceof BlockItem item))
 			return false;
 		BlockState replaced = design.getBlockState(placing.target());

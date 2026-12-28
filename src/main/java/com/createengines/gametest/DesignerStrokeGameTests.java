@@ -139,6 +139,23 @@ public class DesignerStrokeGameTests {
 	}
 
 	@GameTest(template = "empty_large", timeoutTicks = 200)
+	public static void everyBlockOfARowStandsAsItsFirstDoesHoweverItWasTurned(GameTestHelper helper) {
+		Bench bench = new Bench(helper);
+		bench.hold(CEBlocks.CAM_LOBE.asStack(16));
+		// Three ways to turn a shaft, each row clear of the last
+		for (int turns = 0; turns < 3; turns++) {
+			BlockPos from = CELL.south(turns * 2);
+			helper.assertTrue(DesignerAction.row(MENU, aim(from), from.east(3), turns)
+				.apply(bench.player), "A row is drawn, turned " + turns);
+			BlockState first = bench.standing(from);
+			for (int along = 1; along <= 3; along++)
+				helper.assertTrue(bench.standing(from.east(along))
+					.equals(first), "Turned " + turns + ", " + along + " along stands " + bench.standing(from.east(along)) + ", not " + first);
+		}
+		helper.succeed();
+	}
+
+	@GameTest(template = "empty_large", timeoutTicks = 200)
 	public static void aCrookedRowOrOneOffTheDesignerIsNotObeyed(GameTestHelper helper) {
 		Bench bench = new Bench(helper);
 		bench.hold(AllBlocks.ANDESITE_CASING.asStack(8));

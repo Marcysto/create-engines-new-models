@@ -34,6 +34,16 @@ public record DesignerPlacing(BlockPos target, @Nullable BlockState state) {
 	 * @return null for a stack that sets no block down, or an aim that leaves the grid
 	 */
 	public static @Nullable DesignerPlacing of(SchematicLevel design, Player player, ItemStack held, DesignerEditor.Aim aim, int turns) {
+		return of(design, player, held, aim, turns, null);
+	}
+
+	/**
+	 * As above, for a block of a row after its first.
+	 *
+	 * @param like the first of the row, whose way the block stands instead of choosing its own, or null
+	 */
+	public static @Nullable DesignerPlacing of(SchematicLevel design, Player player, ItemStack held, DesignerEditor.Aim aim, int turns,
+		@Nullable BlockState like) {
 		// A belt's connector is a block's item too, but it runs a belt between two shafts and sets nothing down by itself
 		if (!(held.getItem() instanceof BlockItem item) || DesignerLinks.isBelt(held))
 			return null;
@@ -48,7 +58,9 @@ public record DesignerPlacing(BlockPos target, @Nullable BlockState state) {
 			.getStateForPlacement(context);
 		if (placing == null)
 			return new DesignerPlacing(target, null);
-		placing = DesignerTurns.turned(placing, turns);
+		// A block of a row must not turn again on the turned one before it, which it would take its own way from
+		placing = like != null && like.is(placing.getBlock()) ? DesignerTurns.matching(placing, like)
+			: DesignerTurns.turned(placing, turns);
 		return new DesignerPlacing(target, placing.is(PackRules.REFUSED) || !placing.canSurvive(design, target) ? null : placing);
 	}
 

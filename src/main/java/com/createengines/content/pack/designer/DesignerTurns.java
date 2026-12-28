@@ -44,4 +44,14 @@ public final class DesignerTurns {
 				turned = turned.cycle(way);
 		return turned;
 	}
+
+	/** The block pointing the way {@code like} does, if that is one of the same kind; else as it stands. */
+	public static BlockState matching(BlockState state, BlockState like) {
+		Property<?> way = way(state);
+		return way != null && like.is(state.getBlock()) ? pointed(state, way, like) : state;
+	}
+
+	private static <T extends Comparable<T>> BlockState pointed(BlockState state, Property<T> way, BlockState like) {
+		return state.setValue(way, like.getValue(way));
+	}
 }

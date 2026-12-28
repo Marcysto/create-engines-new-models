@@ -11,6 +11,7 @@ import net.minecraft.core.Vec3i;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
 
 /**
@@ -20,6 +21,7 @@ import net.minecraft.world.phys.Vec3;
  * Where the click has a block under the matching cell it is made there again; where it has not, the block the first click put down
  * is carried on in a straight line. A click that only used what was held (a part fitted, fuel poured) is repeated on standing blocks
  * alone, and one that began on an empty cell fills empty cells alone, so a row never works on what it was not drawn over.
+ * Every block a row puts down points the way its first does.
  */
 public final class DesignerStroke {
 
@@ -43,6 +45,7 @@ public final class DesignerStroke {
 		List<BlockPos> before = build.blocks();
 		boolean changed = DesignerEditor.apply(player, world, origin, build, DesignerEditor.Op.USE, aim, turns, hand, back);
 		BlockPos first = added(before, build.blocks());
+		BlockState like = standing(build, first);
 		for (int i = 1; i <= length && !hand.get()
 			.isEmpty(); i++) {
 			BlockPos cell = start.offset(step.multiply(i));
@@ -54,10 +57,19 @@ public final class DesignerStroke {
 				if (DesignerGrid.holds(into) && !stands(build, into))
 					next = new DesignerEditor.Aim(into, aim.face(), new Vec3(0.5, 0.5, 0.5), aim.yaw(), aim.pitch());
 			}
-			if (next != null)
-				changed |= DesignerEditor.apply(player, world, origin, build, DesignerEditor.Op.USE, next, turns, hand, back);
+			if (next != null) {
+				List<BlockPos> had = build.blocks();
+				changed |= DesignerEditor.apply(player, world, origin, build, DesignerEditor.Op.USE, next, turns, like, hand, back);
+				if (like == null)
+					like = standing(build, added(had, build.blocks()));
+			}
 		}
 		return changed;
+	}
+
+	private static @Nullable BlockState standing(DesignerBuild build, @Nullable BlockPos cell) {
+		return cell == null ? null : build.level()
+			.getBlockState(DesignerGrid.at(cell));
 	}
 
 	private static boolean straight(BlockPos from, BlockPos to) {
