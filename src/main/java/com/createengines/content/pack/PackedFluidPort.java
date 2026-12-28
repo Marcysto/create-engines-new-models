@@ -9,6 +9,7 @@ import com.createengines.registry.CEDataMaps;
 import com.createengines.registry.CEFluids;
 
 import net.minecraft.core.Direction;
+import net.minecraft.world.level.block.entity.BlockEntity;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 
@@ -17,14 +18,17 @@ import net.neoforged.neoforge.fluids.capability.IFluidHandler;
  * face for good, because a capability a block answered {@code null} to is remembered until the block says it changed: this one
  * answers with whatever the pack holds now, and with nothing before its engine has started. Engine oil and coolant go in on every
  * face, and everything else, fuel above all, on a fuel inlet alone ({@link PackPorts#takesFuelOn}). On any face only a pan's used
- * oil comes back out ({@link PackStores#inlet}), and under Pipes'n Physics only below ({@link PipesNPhysicsCompat}).
+ * oil comes back out ({@link PackStores#inlet}), and under Pipes'n Physics only below or to a sucking pump
+ * ({@link PipesNPhysicsCompat}).
  */
 final class PackedFluidPort implements IFluidHandler {
 
+	private final BlockEntity cell;
 	private final @Nullable Direction side;
 	private final Supplier<@Nullable PackedEngineBlockEntity> pack;
 
-	PackedFluidPort(@Nullable Direction side, Supplier<@Nullable PackedEngineBlockEntity> pack) {
+	PackedFluidPort(BlockEntity cell, @Nullable Direction side, Supplier<@Nullable PackedEngineBlockEntity> pack) {
+		this.cell = cell;
 		this.side = side;
 		this.pack = pack;
 	}
@@ -53,7 +57,10 @@ final class PackedFluidPort implements IFluidHandler {
 
 	/** The tanks a drain may take from, if this face gives anything back at all. */
 	private @Nullable IFluidHandler giving() {
-		return PipesNPhysicsCompat.drawsOn(side) ? open() : null;
+		IFluidHandler tanks = open();
+		// The line at this face is only walked when there is something to give
+		return tanks == null || tanks.drain(1, FluidAction.SIMULATE)
+			.isEmpty() || !PipesNPhysicsCompat.drawsOn(cell.getLevel(), cell.getBlockPos(), side) ? null : tanks;
 	}
 
 	/** The tanks are in the design's own level, which saves nothing: the pack's chunk has to be told that they moved. */

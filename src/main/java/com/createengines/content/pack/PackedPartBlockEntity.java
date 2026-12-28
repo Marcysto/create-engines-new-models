@@ -27,7 +27,7 @@ public class PackedPartBlockEntity extends BlockEntity {
 	public PackedPartBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state) {
 		super(type, pos, state);
 		for (int i = 0; i < ports.length; i++)
-			ports[i] = new PackedFluidPort(i == 6 ? null : Direction.values()[i], this::holder);
+			ports[i] = new PackedFluidPort(this, i == 6 ? null : Direction.values()[i], this::holder);
 	}
 
 	/** Sets the pack this part belongs to. */

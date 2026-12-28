@@ -455,8 +455,8 @@ faces; and anything that needs doing regularly (an oil change) can be automated 
   (1000 mB), Used Oil (500, filled only from inside), Coolant (500: Engine Coolant or plain water) and Pilot Fuel (250: any
   fuel that autoignites at 2.0 or less, `CEDataMaps.isPilotFuel`). `fill` sorts a fluid into the right tank wherever it
   comes in; only Used Oil can be drained, by pipe or bucket, so a pump on the pan can never empty the oil or coolant. With
-  Create: Pipes'n Physics a pipe gets it from underneath only, and pipes get nothing out of a Radiator, a head or a rotor
-  housing (`PipesNPhysicsCompat`). An engine finds its pans through `layout.sumps()`, as before. Existing pans keep their oil
+  Create: Pipes'n Physics a pipe gets it from underneath, or on another face only while a turning Mechanical Pump is sucking
+  on that line (`PumpedLine`), and pipes get nothing out of a Radiator, a head or a rotor housing (`PipesNPhysicsCompat`). An engine finds its pans through `layout.sumps()`, as before. Existing pans keep their oil
   tank and gain the rest.
 - **Oil condition** (`Lubrication`): a third figure beside film and dilution, 1 new to 0 spent. Turning spends it,
   `AGE_PER_REV` 1/3000 of a charge a revolution at stress 1; stress is 1 for a warm, clean engine, grows 1.5 per unit of

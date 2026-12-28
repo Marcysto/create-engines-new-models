@@ -7,12 +7,16 @@ import static com.createengines.gametest.PackPipesCompatGameTests.tank;
 import static com.createengines.gametest.PackStoresGameTests.diesel;
 
 import com.createengines.CreateEngines;
+import com.createengines.compat.pipesnphysics.PumpedLine;
 import com.createengines.content.jerrycan.JerryCanItem;
 import com.createengines.content.radiator.RadiatorBlockEntity;
 import com.createengines.content.sump.SumpBlockEntity;
 import com.createengines.registry.CEBlocks;
 import com.createengines.registry.CEFluids;
 import com.createengines.registry.CEItems;
+import com.simibubi.create.AllBlocks;
+import com.simibubi.create.content.fluids.pipes.valve.FluidValveBlock;
+import com.simibubi.create.content.fluids.pump.PumpBlock;
 import com.simibubi.create.content.fluids.tank.FluidTankBlockEntity;
 
 import net.minecraft.core.BlockPos;
@@ -24,6 +28,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.GameType;
+import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.fml.ModList;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.fluids.FluidStack;
@@ -34,8 +39,8 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
 /**
  * Sumps and radiators standing in the world, on pipes under Create: Pipes'n Physics ({@code PipesNPhysicsCompat}): they fill
- * as any tank would, a sump's every tank however full its others are, and nothing runs back out of them but a sump's used oil,
- * underneath. The tests named {@code underPipesPhysics...} with a tank in them only pass over without the mod; to run them, put
+ * as any tank would, a sump's every tank however full its others are, and nothing comes back out of them but a sump's used oil,
+ * underneath or to a sucking pump ({@code PumpedLine}). The tests named {@code underPipesPhysics...} with a tank in them only pass over without the mod; to run them, put
  * its jar (3.4.0 was run) in a GameTest run's mods folder.
  */
 @GameTestHolder(CreateEngines.MOD_ID)
@@ -245,21 +250,100 @@ public class SumpRadiatorPipesCompatGameTests {
 		if (CompatChecks.absent(helper, MOD))
 			return;
 		BlockPos beside = new BlockPos(8, 4, 4);
-		BlockPos pumped = new BlockPos(8, 4, 12);
 		SumpBlockEntity first = pan(helper, beside, 300);
 		FluidTankBlockEntity east = tank(helper, beside.east(2), 0);
 		pipe(helper, beside.east(), Direction.Axis.X);
 		FluidTankBlockEntity west = tank(helper, beside.west(2), 0);
 		pipe(helper, beside.west(), Direction.Axis.X);
-		SumpBlockEntity second = pan(helper, pumped, 300);
-		FluidTankBlockEntity drawn = tank(helper, pumped.east(4), 0);
-		pump(helper, pumped.east(2), Direction.EAST);
 		helper.runAfterDelay(100, () -> {
 			helper.assertTrue(holdsAll(first, 300) && inTank(east) == 0 && inTank(west) == 0,
 				"Nothing ran into the tanks: " + held(first));
-			helper.assertTrue(holdsAll(second, 300) && inTank(drawn) == 0, "The pump got nothing out: " + held(second));
 			helper.succeed();
 		});
+	}
+
+	@GameTest(template = "empty_large", batch = "pack-pipes", timeoutTicks = 400)
+	public static void underPipesPhysicsAPumpDrawsUsedOilFromASumpsSide(GameTestHelper helper) {
+		if (CompatChecks.absent(helper, MOD))
+			return;
+		// Level with the pan, and lifted from under it into a tank that stands higher than the pan
+		BlockPos at = new BlockPos(8, 4, 8);
+		SumpBlockEntity side = pan(helper, at, SumpBlockEntity.USED_CAPACITY);
+		FluidTankBlockEntity level = tank(helper, at.east(4), 0);
+		pump(helper, at.east(2), Direction.EAST);
+		BlockPos low = new BlockPos(8, 8, 20);
+		SumpBlockEntity under = pan(helper, low, SumpBlockEntity.USED_CAPACITY);
+		bend(helper, low.below(), Direction.UP, Direction.EAST);
+		pump(helper, low.below()
+			.east(2), Direction.EAST);
+		bend(helper, low.below()
+			.east(4), Direction.WEST, Direction.UP);
+		pipe(helper, low.east(4), Direction.Axis.Y);
+		FluidTankBlockEntity higher = tank(helper, low.east(4)
+			.above(), 0);
+		// The pipes hold some themselves, so the pans are topped up as an oil exchange would
+		EveryTick.run(helper, () -> {
+			for (SumpBlockEntity sump : new SumpBlockEntity[] { side, under })
+				sump.usedTank()
+					.fill(new FluidStack(CEFluids.USED_OIL.get()
+						.getSource(), 5), FluidAction.EXECUTE);
+		});
+		helper.runAfterDelay(300, () -> {
+			for (FluidTankBlockEntity tank : new FluidTankBlockEntity[] { level, higher })
+				helper.assertTrue(CEFluids.isUsedOil(tank.getTankInventory()
+					.getFluid()) && inTank(tank) > SumpBlockEntity.USED_CAPACITY, "The pump moved used oil: " + inTank(tank));
+			for (SumpBlockEntity sump : new SumpBlockEntity[] { side, under })
+				helper.assertTrue(sump.tank()
+					.getFluidAmount() == SumpBlockEntity.CAPACITY && sump.coolantTank()
+						.getFluidAmount() == SumpBlockEntity.COOLANT_CAPACITY, "Nothing else left the pan: " + held(sump));
+			helper.succeed();
+		});
+	}
+
+	/** The walk itself, which needs none of the mod. */
+	@GameTest(template = "empty_large", batch = "pack-pipes", timeoutTicks = 100)
+	public static void onlyAPumpSuckingOnALineIsFound(GameTestHelper helper) {
+		BlockPos sucking = new BlockPos(8, 4, 4);
+		emptyPan(helper, sucking, 0);
+		pump(helper, sucking.east(2), Direction.EAST);
+		BlockPos pushing = new BlockPos(8, 4, 10);
+		emptyPan(helper, pushing, 0);
+		pump(helper, pushing.east(2), Direction.WEST);
+		BlockPos stopped = new BlockPos(8, 4, 16);
+		emptyPan(helper, stopped, 0);
+		pipe(helper, stopped.east(), Direction.Axis.X);
+		helper.setBlock(stopped.east(2), AllBlocks.MECHANICAL_PUMP.getDefaultState()
+			.setValue(PumpBlock.FACING, Direction.EAST));
+		BlockPos bent = new BlockPos(8, 6, 22);
+		emptyPan(helper, bent, 0);
+		bend(helper, bent.below(), Direction.UP, Direction.EAST);
+		pump(helper, bent.below()
+			.east(2), Direction.EAST);
+		BlockPos valved = new BlockPos(8, 4, 28);
+		emptyPan(helper, valved, 0);
+		BlockState valve = AllBlocks.FLUID_VALVE.getDefaultState()
+			.setValue(FluidValveBlock.FACING, Direction.UP);
+		if (FluidValveBlock.getPipeAxis(valve) != Direction.Axis.X)
+			valve = valve.cycle(FluidValveBlock.AXIS_ALONG_FIRST_COORDINATE);
+		BlockState shut = valve.setValue(FluidValveBlock.ENABLED, false);
+		pump(helper, valved.east(3), Direction.EAST);
+		helper.runAfterDelay(20, () -> {
+			helper.assertTrue(sucks(helper, sucking, Direction.EAST), "A pump pulling along the line");
+			helper.assertTrue(!sucks(helper, sucking, Direction.WEST), "A face with no line");
+			helper.assertTrue(!sucks(helper, pushing, Direction.EAST), "A pump pushing into the pan");
+			helper.assertTrue(!sucks(helper, stopped, Direction.EAST), "A pump that is not turning");
+			helper.assertTrue(sucks(helper, bent, Direction.DOWN), "A pump past a bend");
+			// Set and asked in one tick: with Pipes'n Physics a fresh valve soon opens itself
+			helper.setBlock(valved.east(), shut);
+			helper.assertTrue(!sucks(helper, valved, Direction.EAST), "A pump past a shut valve");
+			helper.setBlock(valved.east(), shut.setValue(FluidValveBlock.ENABLED, true));
+			helper.assertTrue(sucks(helper, valved, Direction.EAST), "A pump past an open valve");
+			helper.succeed();
+		});
+	}
+
+	private static boolean sucks(GameTestHelper helper, BlockPos at, Direction side) {
+		return PumpedLine.sucksFrom(helper.getLevel(), helper.absolutePos(at), side);
 	}
 
 	@GameTest(template = "empty_large", batch = "pack-pipes", timeoutTicks = 300)

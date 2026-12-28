@@ -54,7 +54,7 @@ power and sheds much less heat, and
 unpacks to full size with a sneak and wrench, into a space outlined while you hold the wrench; an empty-hand right-click says
 how to use it. Oil and coolant pipe into any face, a pump draws only used oil back out, and a
 bucket or Jerry Can works by hand. With Create: Pipes'n Physics, tanks above or beside a pack fill it and nothing runs back
-out but used oil, through the underside, and an Oil Sump in the world does the same; heads, rotor housings and Radiators fill
+out but used oil, through the underside or to a pump sucking on it, and an Oil Sump in the world does the same; heads, rotor housings and Radiators fill
 the same way, and pipes draw nothing back out of them. A tank piped to the engine is the pack's fuel tank, its level seen in the miniature, and other mods' cogwheels, chains, tanks and silos (Create:
 Bits 'n' Bobs, Create: Connected) work inside it. Build on the designer's own 3D grid, belts and chains included, with undo, a preview of each block,
 rows drawn by dragging and the engine's torque, power and fuel use worked out before you pack it, or load a Blueprint.

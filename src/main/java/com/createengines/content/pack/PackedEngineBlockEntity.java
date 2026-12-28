@@ -95,7 +95,7 @@ public class PackedEngineBlockEntity extends GeneratingKineticBlockEntity implem
 	public PackedEngineBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state) {
 		super(type, pos, state);
 		for (int i = 0; i < ports.length; i++)
-			ports[i] = new PackedFluidPort(i == 6 ? null : Direction.values()[i], () -> this);
+			ports[i] = new PackedFluidPort(this, i == 6 ? null : Direction.values()[i], () -> this);
 	}
 
 	private void stopEngine() {

@@ -215,6 +215,26 @@ public class PackPipesCompatGameTests {
 	}
 
 	@GameTest(template = "empty_large", batch = "pack-pipes", timeoutTicks = 300)
+	public static void underPipesPhysicsAPumpDrawsUsedOilFromAPacksSide(GameTestHelper helper) {
+		if (CompatChecks.absent(helper, MOD))
+			return;
+		PackedEngineBlockEntity pack = packWithUsedOil(helper);
+		helper.runAfterDelay(10, () -> {
+			FluidTankBlockEntity drawn = tank(helper, EAST.east(3), 0);
+			pump(helper, EAST.east(), Direction.EAST);
+			helper.runAfterDelay(150, () -> {
+				helper.assertTrue(CEFluids.isUsedOil(drawn.getTankInventory()
+					.getFluid()) && drawn.getTankInventory()
+						.getFluidAmount() > 0, "The pump got used oil: " + drawn.getTankInventory()
+							.getFluidAmount());
+				helper.assertTrue(inPack(pack.engine(), SumpBlockEntity.class).usedTank()
+					.isEmpty(), "and emptied the pan of it");
+				helper.succeed();
+			});
+		});
+	}
+
+	@GameTest(template = "empty_large", batch = "pack-pipes", timeoutTicks = 300)
 	public static void underPipesPhysicsUsedOilDrainsFromBelow(GameTestHelper helper) {
 		if (CompatChecks.absent(helper, MOD))
 			return;

@@ -206,7 +206,7 @@ changes how an existing engine behaves says so in its changelog. More on
   used oil out.
   With Create: Pipes'n Physics installed, a pack fills from any tank above its inlet and from a pump, however full its oil
   and coolant are, and its fuel, oil and coolant no longer run out into lower or emptier tanks. Used oil then leaves through
-  the underside only (or by hand).
+  the underside, to a turning pump sucking it out of any face, or by hand.
   Redstone at a face of a pack reaches whatever stands on that side of the design, so a Throttle or a fuel cut built into it
   still works, and a running pack smokes, pops and breathes from its miniature openings. It sounds like the engine it was made
   from, higher and quieter the smaller it is: a turbo whistles and blows off, a supercharger whines, nitrous hisses. A pack does
@@ -312,7 +312,7 @@ changes how an existing engine behaves says so in its changelog. More on
 - Fixed, **radiators and sumps with Create: Pipes'n Physics**: a Radiator's coolant ran out into a tank beside or below it. It
   now fills from a tank or a pump and pipes draw nothing back out (a bucket or Jerry Can still does). An Oil Sump's four tanks
   were read as one, so a full pan could stop a tank beside it filling the rest. Each tank now fills, and with that mod
-  installed used oil leaves through the underside (or by hand).
+  installed used oil leaves through the underside, to a turning pump sucking it out of any face, or by hand.
 - Fixed, **goggle readings that stopped following a slow change**: the Engine Governor, MAF Sensor, Carburetor, Supercharger
   and Dynamometer compared each reading with the one just before it instead of the one the goggles last showed, so an engine
   that drifted slowly could go on drifting with the goggles still on the old figure. They now follow it however slowly it moves.
