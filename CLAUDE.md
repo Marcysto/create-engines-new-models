@@ -115,6 +115,7 @@ code beside it, never inside it, and never edits `compat/behaviour.txt` or `comp
 - When `ce_patch.py` reports `found 0`, Read the lines it points to and fix that one block from them (or use Edit for it). Don't rewrite the patch file with inline Python or heredocs.
 - `tools/ce_lib.py` subcommands are `find`, `api`, `src`, `code`, `res` (there is no `source`): for one's options run `python tools/ce_lib.py src --help`.
 - Doc lines are long, so limit searches over `docs/` and `README.md`: list files with `grep -rlE` first, then `grep -nE PATTERN FILE | cut -c1-200 | head -60`.
+- Run one-off Java harnesses (classes built for Java 21) with `"$JAVA_HOME/bin/java"` from the first try; bare `java` here is Java 8 and fails with `UnsupportedClassVersionError`.
 
 ## Forge port
 
