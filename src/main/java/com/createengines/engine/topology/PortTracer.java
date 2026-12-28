@@ -202,6 +202,71 @@ final class PortTracer {
 		return PipeBore.of(wideMouths, mouths, wideBodies, bodies);
 	}
 
+	/** The port networks of a head or rotor housing, -1 for a kind nothing on it gives. */
+	record HeadPorts(int intake, int exhaust) {
+	}
+
+	/**
+	 * The ports on these faces of the head or rotor housing at {@code head}. Where it has two ducts of one kind, its port
+	 * is the first whose run reaches a clear opening, so a dead end, such as a turbo bolted on with nothing the other side
+	 * of it, does not hide a run that works; where none does it is the first, which is what gets reported. The two are
+	 * numbered in the order of their faces.
+	 */
+	HeadPorts ports(BlockPos head, List<Direction> faces) {
+		List<BlockPos> ducts = new ArrayList<>();
+		List<BlockPos> intakes = new ArrayList<>();
+		List<BlockPos> exhausts = new ArrayList<>();
+		for (Direction face : faces) {
+			BlockPos beside = head.relative(face);
+			PortKind kind = portKindFacing(scanner.state(beside), face);
+			if (kind == null)
+				continue;
+			ducts.add(beside);
+			(kind == PortKind.INTAKE ? intakes : exhausts).add(beside);
+		}
+		BlockPos intake = choose(intakes, PortKind.INTAKE);
+		BlockPos exhaust = choose(exhausts, PortKind.EXHAUST);
+		int in = -1;
+		int out = -1;
+		for (BlockPos duct : ducts) {
+			if (duct.equals(intake))
+				in = portNetwork(duct, PortKind.INTAKE);
+			else if (duct.equals(exhaust))
+				out = portNetwork(duct, PortKind.EXHAUST);
+		}
+		return new HeadPorts(in, out);
+	}
+
+	private @Nullable BlockPos choose(List<BlockPos> ducts, PortKind kind) {
+		if (ducts.size() > 1)
+			for (BlockPos duct : ducts)
+				if (reachesAir(duct, kind))
+					return duct;
+		return ducts.isEmpty() ? null : ducts.get(0);
+	}
+
+	/**
+	 * Whether the run from {@code duct} has a clear opening. A run without one still joins the engine's members, so that
+	 * a change which gives it one is noticed.
+	 */
+	private boolean reachesAir(BlockPos duct, PortKind kind) {
+		Integer known = scanner.portIndex.getOrDefault(kind, Map.of())
+			.get(duct);
+		if (known != null)
+			return scanner.ports.get(known)
+				.openings() > 0;
+		Trace trace = trace(duct, kind, null);
+		for (BlockPos opening : trace.openings) {
+			BlockState state = scanner.state(opening);
+			if (!PortOpeningBlock.isFlooded(scanner.level, opening, state)
+				&& PortOpeningBlock.isOpen(scanner.level, opening, state))
+				return true;
+		}
+		scanner.members.addAll(trace.visited);
+		scanner.members.addAll(trace.openings);
+		return false;
+	}
+
 	int portNetwork(BlockPos start, PortKind kind) {
 		Map<BlockPos, Integer> index = scanner.portIndex.computeIfAbsent(kind, $ -> new HashMap<>());
 		Integer known = index.get(start);

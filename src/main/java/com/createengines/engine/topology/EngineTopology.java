@@ -260,19 +260,42 @@ public final class EngineTopology {
 				&& LoadedBlocks.blockEntity(level, old.getKey()) instanceof CrankshaftBlockEntity be)
 				be.releaseEngine();
 			for (BlockPos member : old.getValue()
-				.members()) {
-				if (enginesByMember.containsKey(member))
-					continue;
-				EngineGlow.set(level, member, false);
-				com.createengines.content.airflow.ExhaustManifoldBlock.setHot(level, member, false);
-				if (level.isLoaded(member) && level.getBlockEntity(member) instanceof EngineMember engineMember)
-					engineMember.detachFromEngine();
-			}
+				.members())
+				if (!enginesByMember.containsKey(member))
+					letGo(level, member);
+			if (old.getValue()
+				.equals(rebuilt.get(old.getKey())))
+				continue;
+			// A run a head passes over stays a member (see PortTracer.ports) but is on no port, so what is on it is let go too
+			for (BlockPos cell : old.getValue()
+				.portCells()
+				.keySet())
+				if (enginesByMember.containsKey(cell) && !ported(cell))
+					letGo(level, cell);
 		}
 
 		for (EngineLayout layout : rebuilt.values())
 			if (LoadedBlocks.blockEntity(level, layout.primary()) instanceof CrankshaftBlockEntity be)
 				be.adoptLayout(layout, carried.get(layout.primary()));
+	}
+
+	/** Whether any engine that has {@code pos} as a member still has it on one of its ports. */
+	private boolean ported(BlockPos pos) {
+		for (BlockPos owner : enginesByMember.get(pos)) {
+			EngineLayout layout = layouts.get(owner);
+			if (layout != null && layout.portCells()
+				.containsKey(pos))
+				return true;
+		}
+		return false;
+	}
+
+	/** What an engine no longer drives at {@code pos} goes cold and forgets it. */
+	private static void letGo(ServerLevel level, BlockPos pos) {
+		EngineGlow.set(level, pos, false);
+		com.createengines.content.airflow.ExhaustManifoldBlock.setHot(level, pos, false);
+		if (level.isLoaded(pos) && level.getBlockEntity(pos) instanceof EngineMember engineMember)
+			engineMember.detachFromEngine();
 	}
 
 	private void collectEngines(BlockPos pos, Set<BlockPos> into) {

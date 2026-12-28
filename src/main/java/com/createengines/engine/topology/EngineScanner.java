@@ -2,6 +2,7 @@ package com.createengines.engine.topology;
 
 import java.util.ArrayDeque;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Comparator;
 import java.util.Deque;
 import java.util.EnumMap;
@@ -553,16 +554,11 @@ public final class EngineScanner {
 		if (!draft.ignition.sparkPlug())
 			draft.faults |= CylinderFault.NO_PLUG.bit();
 
-		for (Direction face : Direction.values()) {
-			if (face.getAxis() == axis)
-				continue;
-			BlockPos neighbour = pos.relative(face);
-			PortKind kind = PortTracer.portKindFacing(state(neighbour), face);
-			if (kind == PortKind.INTAKE && draft.intake < 0)
-				draft.intake = tracer.portNetwork(neighbour, kind);
-			else if (kind == PortKind.EXHAUST && draft.exhaust < 0)
-				draft.exhaust = tracer.portNetwork(neighbour, kind);
-		}
+		PortTracer.HeadPorts found = tracer.ports(pos, Arrays.stream(Direction.values())
+			.filter(face -> face.getAxis() != axis)
+			.toList());
+		draft.intake = found.intake();
+		draft.exhaust = found.exhaust();
 		draft.faults = CarburettorFit.apply(draft.faults | portFaults(draft), ports, draft.intake, this::state);
 
 		List<CylinderDraft> chambers = new ArrayList<>();
@@ -617,22 +613,21 @@ public final class EngineScanner {
 		if (head.getValue(CylinderHeadBlock.FINE_INJECTOR))
 			draft.precision |= PrecisionParts.INJECTOR;
 
+		List<Direction> faces = new ArrayList<>();
 		for (Direction face : Direction.values()) {
 			if (face == bore.getOpposite())
 				continue;
 			BlockPos neighbour = headPos.relative(face);
 			BlockState neighbourState = state(neighbour);
 			if (draft.lobe == null && neighbourState.getBlock() instanceof CamLobeBlock
-				&& neighbourState.getValue(BlockStateProperties.AXIS) != face.getAxis()) {
+				&& neighbourState.getValue(BlockStateProperties.AXIS) != face.getAxis())
 				draft.lobe = neighbour.immutable();
-				continue;
-			}
-			PortKind kind = PortTracer.portKindFacing(neighbourState, face);
-			if (kind == PortKind.INTAKE && draft.intake < 0)
-				draft.intake = tracer.portNetwork(neighbour, kind);
-			else if (kind == PortKind.EXHAUST && draft.exhaust < 0)
-				draft.exhaust = tracer.portNetwork(neighbour, kind);
+			else
+				faces.add(face);
 		}
+		PortTracer.HeadPorts found = tracer.ports(headPos, faces);
+		draft.intake = found.intake();
+		draft.exhaust = found.exhaust();
 
 		// A cam beside the cylinder block works the valves through pushrods, which leaves the head's faces for pipes
 		if (draft.lobe == null)

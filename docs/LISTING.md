@@ -320,6 +320,10 @@ changes how an existing engine behaves says so in its changelog. More on
 - Changed, **hot engines tick instead of tinkling**: the ticks of a cooling engine were small glassy pings and are now short, dry
   ticks of iron, pipe and thin sheet, six of them where there were three. Most are faint with a loud one now and then, and
   about a third are followed at once by a second from the same spot. They follow the `mechanical` volume as before.
+- Fixed, **a turbo on a cylinder head hiding the exhaust that works** (a stopped engine can start running): a head with
+  two exhausts on it took whichever face came first, so a Turbocharger bolted on with no outlet of its own, or a stub of
+  pipe, read as a blocked exhaust beside a good one. A head, or a rotor housing, now takes the first run that reaches a
+  clear opening, for intakes too.
 - Fixed, **oil leaking out of cylinder heads with Create: Pipes'n Physics**: that mod moves fluid by gravity, so a head's
   oil and fuel ran back down its pipe into an emptier tank. Heads and rotor housings now fill from a tank or a pump as
   before, and with that mod installed pipes and pumps draw nothing back out of them.
